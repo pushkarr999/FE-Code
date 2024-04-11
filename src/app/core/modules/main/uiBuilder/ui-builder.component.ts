@@ -1,14 +1,27 @@
-import { Component, EventEmitter, HostListener, Input, Output, SimpleChanges } from '@angular/core';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants'
+import {
+  Component,
+  EventEmitter,
+  HostListener,
+  Input,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import EnumInterface from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { CompactType, DisplayGrid, GridType, GridsterItem, GridsterConfig } from 'angular-gridster2';
+import {
+  CompactType,
+  DisplayGrid,
+  GridType,
+  GridsterItem,
+  GridsterConfig,
+} from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-ui-builder',
   templateUrl: './ui-builder.component.html',
-  styleUrls: ['./ui-builder.component.scss']
+  styleUrls: ['./ui-builder.component.scss'],
 })
 export class UiBuilderComponent {
   /**
@@ -16,30 +29,29 @@ export class UiBuilderComponent {
    */
 
   @Input() gridsterPolicy: { [key: string]: any } = {
-    "viewId": 'main',
-    "TEXT": {
+    viewId: 'main',
+    TEXT: {
       valRepresentation: 0,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:5,
-        y:0,
-        rows:2,
-        cols:10
+      layout: {
+        x: 5,
+        y: 0,
+        rows: 2,
+        cols: 10,
       },
       fLabel: 'Hii',
       fKey: 'Text123',
-      theme:{
-        "color": 'blue'
-      }
-    }
+      theme: {
+        color: 'blue',
+      },
+    },
   };
-  VAL_REPRESENTATION:EnumInterface=VAL_REPRESENTATION;
+  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   @Input() gridsterOptions: GridsterConfig = {};
   isMagic: boolean = false;
   selectedItem!: FieldInterface | null;
-
 
   setGridsterOptions() {
     this.gridsterOptions = {
@@ -48,7 +60,6 @@ export class UiBuilderComponent {
       },
       emptyCellDropCallback: (item: any, itemComponent: any) => {
         // this.onResized();
-
         // this.onEmptyCell(item, itemComponent);
       },
       gridType: GridType.VerticalFixed,
@@ -106,7 +117,7 @@ export class UiBuilderComponent {
     // this.onResized();
   }
 
-  constructor( private commonService: CommonService) {
+  constructor(private commonService: CommonService) {
     console.log('isMagic', this.isMagic);
   }
 
@@ -133,9 +144,9 @@ export class UiBuilderComponent {
       this.setGridsterOptions();
       console.log('Magic listener', element);
     });
-    console.log("received policy",this.gridsterPolicy)
+    console.log('received policy', this.gridsterPolicy);
   }
-  
+
   ngAfterViewInit(): void {
     // this.onResized();
   }
@@ -143,14 +154,13 @@ export class UiBuilderComponent {
   ngOnChanges(changes: SimpleChanges): void {
     this.isMagic = this.commonService.getIsMagic();
     this.setGridsterOptions();
-    console.log("changes have occurred")
+    console.log('changes have occurred');
   }
-
 
   // onEmptyCell(item: any, itemComponent: any) {
   //   console.log(' layout empty in div on  ', item);
 
-  //   let draggedItem = JSON.parse(item.dataTransfer.getData('application/json'));    
+  //   let draggedItem = JSON.parse(item.dataTransfer.getData('application/json'));
   //   draggedItem['layout']['rows'] =
   //     draggedItem['layout']['rows'] || itemComponent.rows;
   //   draggedItem['layout']['cols'] =
@@ -174,8 +184,6 @@ export class UiBuilderComponent {
   //     this.gridsterPolicy
   //   );
   // }
-
-
 
   // selectItem(item: any, event: any): void {
   //   // Toggle the selected state of the item
@@ -237,5 +245,4 @@ export class UiBuilderComponent {
   //   }
   //   this.commonService.callCta(newElement);
   // }
-
 }
