@@ -1,3 +1,4 @@
+import { MaterialModule } from './../material/material.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -5,17 +6,20 @@ import { MainRoutingModule } from './main-routing.module';
 import { NavbarComponent } from './navbar/navbar.component';
 import { UiBuilderComponent } from './uiBuilder/ui-builder.component';
 import { GridsterModule } from 'angular-gridster2';
+import { CustomStyleDirectives } from 'src/app/shared/directives/custom-style.directive';
 
 
 @NgModule({
   declarations: [
     NavbarComponent,
     UiBuilderComponent,
+    CustomStyleDirectives,
   ],
   imports: [
     CommonModule,
     MainRoutingModule,
-    GridsterModule
-  ]
+    GridsterModule,
+    MaterialModule
+  ],
 })
 export class MainModule { }

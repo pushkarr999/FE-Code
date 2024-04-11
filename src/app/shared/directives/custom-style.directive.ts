@@ -1,0 +1,45 @@
+import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
+
+@Directive({
+  selector: '[customStyle]',
+})
+
+/**
+ * This directive is responsible to apply custom css styles to atomic components.
+ * Input: element Object
+ * Output: CSS class attached to component
+ */
+
+export class CustomStyleDirectives implements OnInit {
+
+  @Input('customStyle') element: any;
+  constructor(private elRef: ElementRef, private renderer: Renderer2) {}
+
+  ngOnInit() {
+    //checks if the element is not undefined
+    if (this.element) {
+      //checks if element has theme object to construct css class
+      if (this.element.theme) { 
+        //generate 4 digit random number to attach with fKey to form a unique class name       
+        const randomNumber = Math.floor(1000 + Math.random() * 9000).toString();
+        let key = this.element.fKey?.replaceAll('.', '') + randomNumber;
+        key = key.replaceAll(" ","")
+
+        //add class to the element
+        this.renderer.addClass(this.elRef.nativeElement, key);
+        let css: string = '.' + key + ' {';
+
+        //iterate through theme and construct css class in string
+        for (let key in this.element.theme) {
+          css = css.concat('\n' + key + ' : ' + this.element.theme[key] + ';');
+        }
+        css = css.concat('}');
+        const style = this.renderer.createElement('style');
+
+        //append class
+        style.appendChild(this.renderer.createText(css));
+        this.renderer.appendChild(this.elRef.nativeElement, style);
+      }
+    }
+  }
+}
