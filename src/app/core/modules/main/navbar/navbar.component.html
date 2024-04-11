@@ -1,2 +1,12 @@
-<p>navbar works!</p>
+<div class="sideNavContainer" [ngClass]=" !hideSideNav|| sideNavHover ?'':'minSideNav'">
+    <div class="toggleSidenavBtn">
+        <mat-icon [svgIcon]="hideSideNav && !sideNavHover? 'frontArrow':'backArrow'" mat-button
+        (click)="toggleSideNav()"></mat-icon>
+    </div>
+
+    <div class="linksContainer">    
+        <app-ui-builder [gridsterPolicy]="policy"></app-ui-builder>    
+    </div>
+</div>
+
 <app-ui-builder></app-ui-builder>

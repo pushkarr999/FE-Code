@@ -1,2 +1,16 @@
-<p>ui-builder works!</p>
+<gridster [options]="gridsterOptions" class="canvasContainer" *ngIf="gridsterPolicy">
+    <div *ngFor="let item of gridsterPolicy | keyvalue">
+        <ng-container *ngIf="item.value">
+            <gridster-item 
+            [item]="item.value.layout" *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXT'">
+                <div [customStyle]="item.value" class="textItem">
+                    {{ item.value.fLabel }}
+                    <ng-container *ngIf="item.value.fLabel && item.value.fValue"> : </ng-container>
+                    {{ item.value.fValue }}
+                </div>
+            </gridster-item>
+        </ng-container>
+    </div>
+</gridster>
+
 
