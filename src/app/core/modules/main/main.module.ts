@@ -7,19 +7,16 @@ import { NavbarComponent } from './navbar/navbar.component';
 import { UiBuilderComponent } from './uiBuilder/ui-builder.component';
 import { GridsterModule } from 'angular-gridster2';
 import { CustomStyleDirectives } from 'src/app/shared/directives/custom-style.directive';
-
+import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
 
 @NgModule({
-  declarations: [
-    NavbarComponent,
-    UiBuilderComponent,
-    CustomStyleDirectives,
-  ],
+  declarations: [NavbarComponent, UiBuilderComponent, CustomStyleDirectives],
   imports: [
     CommonModule,
     MainRoutingModule,
     GridsterModule,
-    MaterialModule
+    MaterialModule,
+    AtomicComponentsModule,
   ],
 })
-export class MainModule { }
+export class MainModule {}
