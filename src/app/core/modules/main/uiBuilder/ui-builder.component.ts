@@ -28,8 +28,7 @@ export class UiBuilderComponent {
    * This component provides a rule engine that takes merged policy as an input and outputs the UI.
    */
 
-  @Input() gridsterPolicy: { [key: string]: any } = {
-    viewId: 'main',
+  @Input() gridsterPolicy: { [key: string]: FieldInterface } = {
     TEXT: {
       valRepresentation: 0,
       isVisible: {
@@ -71,7 +70,7 @@ export class UiBuilderComponent {
       outerMarginBottom: null,
       outerMarginLeft: null,
       useTransformPositioning: true,
-      mobileBreakpoint: 200,
+      mobileBreakpoint: 20,
       minCols: 60,
       maxCols: 60,
       minRows: 1,
