@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-main',
@@ -59,5 +60,25 @@ export class MainComponent {
     disableWindowResize: false,
     disableWarnings: false,
     scrollToNewItems: false,
+  };
+
+  gridsterPolicy: { [key: string]: FieldInterface } = {
+    TEXT: {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 5,
+        y: 0,
+        rows: 2,
+        cols: 1,
+      },
+      fKey: 'Text123',
+      fLabel: 'Hii',
+      theme: {
+        color: 'blue',
+      },
+    },
   };
 }

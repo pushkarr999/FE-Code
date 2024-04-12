@@ -28,25 +28,8 @@ export class UiBuilderComponent {
    * This component provides a rule engine that takes merged policy as an input and outputs the UI.
    */
 
-  @Input() gridsterPolicy: { [key: string]: FieldInterface } = {
-    TEXT: {
-      valRepresentation: 0,
-      isVisible: {
-        '1400': true,
-      },
-      layout: {
-        x: 5,
-        y: 0,
-        rows: 2,
-        cols: 10,
-      },
-      fLabel: 'Hii',
-      fKey: 'Text123',
-      theme: {
-        color: 'blue',
-      },
-    },
-  };
+  @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
+  
   VAL_REPRESENTATION:EnumInterface=VAL_REPRESENTATION;
   @Input() gridsterOptions!: GridsterConfig;
   isMagic: boolean = false;
