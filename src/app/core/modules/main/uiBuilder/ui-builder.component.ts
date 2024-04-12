@@ -47,20 +47,13 @@ export class UiBuilderComponent {
       },
     },
   };
-  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
-  @Input() gridsterOptions: GridsterConfig = {};
+  VAL_REPRESENTATION:EnumInterface=VAL_REPRESENTATION;
+  @Input() gridsterOptions!: GridsterConfig;
   isMagic: boolean = false;
   selectedItem!: FieldInterface | null;
 
   setGridsterOptions() {
     this.gridsterOptions = {
-      itemChangeCallback: (item: any, itemComponent: any) => {
-        // this.onResized();
-      },
-      emptyCellDropCallback: (item: any, itemComponent: any) => {
-        // this.onResized();
-        // this.onEmptyCell(item, itemComponent);
-      },
       gridType: GridType.VerticalFixed,
       compactType: CompactType.None,
       margin: 0,
@@ -70,7 +63,7 @@ export class UiBuilderComponent {
       outerMarginBottom: null,
       outerMarginLeft: null,
       useTransformPositioning: true,
-      mobileBreakpoint: 20,
+      mobileBreakpoint: 2,
       minCols: 60,
       maxCols: 60,
       minRows: 1,
@@ -113,7 +106,6 @@ export class UiBuilderComponent {
       disableWarnings: false,
       scrollToNewItems: false,
     };
-    // this.onResized();
   }
 
   constructor(private commonService: CommonService) {
@@ -133,17 +125,17 @@ export class UiBuilderComponent {
   ngOnInit(): void {
     //calculate width
     // this.calculate(window.innerWidth);
-    this.isMagic = this.commonService.getIsMagic();
-    this.setGridsterOptions();
-    this.commonService.getMagicListener().subscribe((element: any) => {
-      //   this.toggleCustomizeWindow();
-      this.isMagic = element.fValue;
-      this.commonService.setIsMagic(element.fValue);
-      this.selectedItem = null;
-      this.setGridsterOptions();
-      console.log('Magic listener', element);
-    });
-    console.log('received policy', this.gridsterPolicy);
+    // this.isMagic = this.commonService.getIsMagic();
+    // this.setGridsterOptions();
+    // this.commonService.getMagicListener().subscribe((element: any) => {
+    //   //   this.toggleCustomizeWindow();
+    //   this.isMagic = element.fValue;
+    //   this.commonService.setIsMagic(element.fValue);
+    //   this.selectedItem = null;
+    //   this.setGridsterOptions();
+    //   console.log('Magic listener', element);
+    // });
+    console.log("received policy",this.gridsterPolicy)
   }
 
   ngAfterViewInit(): void {
@@ -152,8 +144,7 @@ export class UiBuilderComponent {
 
   ngOnChanges(changes: SimpleChanges): void {
     this.isMagic = this.commonService.getIsMagic();
-    this.setGridsterOptions();
-    console.log('changes have occurred');
+    console.log("changes have occurred")
   }
 
   // onEmptyCell(item: any, itemComponent: any) {
