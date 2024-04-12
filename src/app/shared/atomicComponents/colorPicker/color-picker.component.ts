@@ -50,7 +50,7 @@ export class ColorPickerComponent implements AfterViewInit {
 
     const whiteGrad = this.ctx.createLinearGradient(0, 0, width, 0);
     whiteGrad.addColorStop(0, 'rgba(255,255,255,1)');
-    whiteGrad.addColorStop(1, 'rgba(255,255,255,0)');
+    whiteGrad.addColorStop(0.66, 'rgba(255,255,255,0)');
 
     this.ctx.fillStyle = whiteGrad;
     this.ctx.fillRect(0, 0, width, height);
