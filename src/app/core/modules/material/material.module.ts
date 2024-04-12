@@ -3,7 +3,10 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatExpansionModule } from '@angular/material/expansion';
-
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+// import { PortalModule } from '@angular/cdk/portal';
 
 @NgModule({
   declarations: [],
@@ -11,13 +14,20 @@ import { MatExpansionModule } from '@angular/material/expansion';
     CommonModule,
     MatIconModule,
     MatTooltipModule,
-    MatExpansionModule
-
+    MatExpansionModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatMenuModule,
+    // PortalModule,
   ],
-  exports:[
+  exports: [
     MatTooltipModule,
     MatIconModule,
-    MatExpansionModule
-  ]
+    MatExpansionModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatMenuModule,
+    // PortalModule,
+  ],
 })
-export class MaterialModule { }
+export class MaterialModule {}

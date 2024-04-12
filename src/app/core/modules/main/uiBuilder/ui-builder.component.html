@@ -1,3 +1,4 @@
+<button mat-button [matMenuTriggerFor]="menu">Menu</button>
 <gridster [options]="gridsterOptions" class="canvasContainer" *ngIf="gridsterPolicy">
   <div *ngFor="let item of gridsterPolicy | keyvalue">
     <ng-container *ngIf="item.value">
@@ -11,7 +12,11 @@
       </gridster-item>
     </ng-container>
   </div>
-  <gridster-item [item]="{x:12,y:3,cols:14,rows:12}">
+  <gridster-item [item]="{x:12,y:3,cols:24,rows:12}">
     <app-color-picker></app-color-picker>
   </gridster-item>
 </gridster>
+<mat-menu #menu="matMenu">
+  <button mat-menu-item>Item 1</button>
+  <button mat-menu-item>Item 2</button>
+</mat-menu>
