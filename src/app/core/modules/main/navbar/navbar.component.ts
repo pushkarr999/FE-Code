@@ -17,10 +17,10 @@ export class NavbarComponent {
 
   hoverTimeout!: ReturnType<typeof setTimeout>;
   
-  gridsterOptions: GridsterConfig = {
+  gridsterBodyOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
-    compactType: CompactType.CompactLeftAndUp,
-    margin: 3,
+    compactType: CompactType.None,
+    margin: 0,
     outerMargin: true,
     outerMarginTop: null,
     outerMarginRight: null,
@@ -28,8 +28,8 @@ export class NavbarComponent {
     outerMarginLeft: null,
     useTransformPositioning: true,
     mobileBreakpoint: 200,
-    minCols: 10,
-    maxCols: 10,
+    minCols: 1,
+    maxCols: 1,
     minRows: 1,
     maxRows: 300,
     maxItemCols: 1,
@@ -40,7 +40,7 @@ export class NavbarComponent {
     minItemArea: 1,
     defaultItemCols: 1,
     defaultItemRows: 1,
-    fixedRowHeight: 10,
+    fixedRowHeight: 16,
     fixedColWidth: 60,
     keepFixedHeightInMobile: false,
     keepFixedWidthInMobile: false,
@@ -107,8 +107,8 @@ export class NavbarComponent {
         layout:{
           x: 0,
           y:10,
-          rows:5,
-          cols:5
+          rows:100,
+          cols:50
         },
         isVisible:{
           '1400': true

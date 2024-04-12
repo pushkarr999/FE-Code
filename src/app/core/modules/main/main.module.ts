@@ -7,6 +7,7 @@ import { NavbarComponent } from './navbar/navbar.component';
 import { UiBuilderComponent } from './uiBuilder/ui-builder.component';
 import { GridsterModule } from 'angular-gridster2';
 import { CustomStyleDirectives } from 'src/app/shared/directives/custom-style.directive';
+import { MainComponent } from './main/main.component';
 
 
 @NgModule({
@@ -14,6 +15,7 @@ import { CustomStyleDirectives } from 'src/app/shared/directives/custom-style.di
     NavbarComponent,
     UiBuilderComponent,
     CustomStyleDirectives,
+    MainComponent,
   ],
   imports: [
     CommonModule,
