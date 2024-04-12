@@ -2,16 +2,8 @@
   display: flex;
 }
 .colorSwatch {
-  height: 100px;
-  width: 100px;
-  background-color: red;
-}
-
-.colorSpectrum {
-  height: 300px;
-  width: 500px;
-}
-.color-slider {
-  height: 400px;
-  width: 600px;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 4px;
+  margin: auto;
 }

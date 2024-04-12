@@ -1,22 +1,32 @@
 <p>color-picker works!</p>
 <mat-form-field appearance="outline" class="matFormField">
-  <input matInput [(ngModel)]="color" placeholder="Placeholder">
-  <input type="color" matInput id="favcolor" name="favcolor" [value]="color">
-  <!-- <mat-icon matSuffix>sentiment_very_satisfied</mat-icon> -->
+  <div style="display: flex;">
+    <input matInput [(ngModel)]="colorInput" placeholder="Placeholder">
+    <div [matMenuTriggerFor]="menu" #menuContacts="matMenuTrigger" class="colorSwatch"
+      [ngStyle]="{'background-color':colorInput}"></div>
+    <!-- <input type="color" matInput id="favcolor" name="favcolor" [value]="color"> -->
+
+  </div>
 </mat-form-field>
+<!-- <input /> -->
+<mat-menu #menu="matMenu" [id]="'matMenu'">
+  <div [style.background]="colorInput" [(colorPicker)]="colorPickerColor" [cpCancelButton]="true" [cpOKButton]="true"
+    [cpOutputFormat]="'hex'" [cpToggle]="true" [cpDialogDisplay]="'inline'" [cpPositionRelativeToArrow]="true"
+    [cpAlphaChannel]="'disabled'" (colorPickerSelect)="colorPickerValueSet($event);"
+    (colorPickerCancel)="colorPickerValueSet($event)" [cpPosition]="'auto'" [cpOKButtonText]="'Set'">
+  </div>
+</mat-menu>
 
-
-<div class="colorSwatch" [matMenuTriggerFor]="menu" [ngStyle]="{'background-color':color}"></div>
-<mat-menu #menu="matMenu">
+<!-- <div class="colorSwatch" [matMenuTriggerFor]="menu" [ngStyle]="{'background-color':colorInput}"></div>
   <!-- <div class="colorSpectrum1">
 
   </div>
   <div class="colorSpectrum2">
 
   </div> -->
-  <div class="colorSpectrum">
+<!-- <div class="colorSpectrum">
 
     <canvas #canvas class="color-slider" width="50" height="250" (mousedown)="onMouseDown($event)"
       (mousemove)="onMouseMove($event)"> </canvas>
   </div>
-</mat-menu>
+  <div class="colorHue"></div> -->
