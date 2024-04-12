@@ -14,7 +14,7 @@ export default interface FieldInterface {
     fPos?: number;
     desc?: string;
     fLabel?: string;
-    fKey: string;
+    fKey?: string;
     value?: any;
     valRepresentation?: number;
     fType?: number;
@@ -41,6 +41,7 @@ export default interface FieldInterface {
     fIcon?: string;
     refKey?: string;
     unit?: string;
+    labelType?: string,
     layout?: {
         x: number,
         y: number,

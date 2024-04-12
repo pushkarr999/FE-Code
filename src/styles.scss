@@ -1,1 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
+@import url("./app/utilities/constants/constants.scss");
+
+@font-face {
+    font-family: "Volkorn";
+    src: url("./assets/images/Vollkorn/Vollkorn-VariableFont_wght.ttf");
+  }

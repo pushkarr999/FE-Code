@@ -92,7 +92,7 @@ export class NavbarComponent {
         '1400': true
       },
       "privilege" : true,
-      valRepresentation: 0
+      valRepresentation: 100
     },
     "reports" : {
         "fLabel" : "Reports",
@@ -114,7 +114,7 @@ export class NavbarComponent {
           '1400': true
         },
         "privilege" : true,
-        valRepresentation: 0
+        valRepresentation: 100
     },
     "devices" : {
         "fLabel" : "Devices",
@@ -207,6 +207,24 @@ export class NavbarComponent {
         },
         "privilege" : true
     },
+    "text1" : {
+      fKey : "text1",
+      fLabel : "text1",
+      labelType : "h1-medium",
+      theme : {
+        
+      },
+      layout : {
+        x : 0,
+        y : 0,
+        rows : 3,
+        cols : 5
+      },
+      isVisible : {
+        1400 : true,
+      },
+      valRepresentation : 0,
+    }
   }
 
   toggleSideNav() {
