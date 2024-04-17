@@ -11,7 +11,49 @@
       </gridster-item>
     </ng-container>
   </div>
-  <gridster-item [item]="{x:12,y:3,cols:1,rows:12}">
+  <gridster-item [item]="{x:1,y:6,cols:1,rows:12}">
     <app-color-picker></app-color-picker>
+  </gridster-item>
+  <gridster-item [item]="{x:12,y:17,cols:3,rows:12}">
+    <app-checkbox [element]="{
+      fKey: 'checkbox2' ,
+      fLabel: 'Check Me!1212121212asas',
+      fValue: true,
+      canEdit: false,
+    }"></app-checkbox>
+  </gridster-item>
+  <gridster-item [item]="{x:20,y:19,cols:3,rows:12}">
+    <app-toggle [element]="{
+      fKey: 'checkbox24' ,
+      fLabel: 'Toggle',
+      desc:'Checkbox',
+      fValue: true,
+      canEdit: false,
+
+    }"></app-toggle>
+    <app-toggle [element]="{
+        fKey: 'abcdefghijklmnopqrstuvwx:' ,
+        fLabel: 'abcdefghijklmnopqrstuvwx',
+        desc:'Checkbox',
+        fValue: false,
+        canEdit: false,
+
+      }"></app-toggle>
+    <app-toggle [element]="{
+        fKey: 'checkbox24' ,
+        fLabel: 'Toggle',
+        desc:'Checkbox',
+        fValue: true,
+        canEdit: true,
+
+      }"></app-toggle>
+    <app-toggle [element]="{
+          fKey: 'checkbox24' ,
+          fLabel: '',
+          desc:'Checkbox',
+          fValue: true,
+          canEdit: true,
+
+        }"></app-toggle>
   </gridster-item>
 </gridster>
