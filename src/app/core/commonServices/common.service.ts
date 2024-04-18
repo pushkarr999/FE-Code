@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Injectable({
     providedIn: 'root',
@@ -7,21 +8,13 @@ import { Subject } from 'rxjs';
 
 export class CommonService {
 
-    //this variable tells you if the magic mode is currently activated
-    isMagic: boolean = false;
+    private ctaListener = new Subject<FieldInterface>();
 
-    //this is a listener used to listen all magic mode events.
-    private magicListener = new Subject<any>();
-
-    getIsMagic() {
-        return this.isMagic;
+    callCta(element: FieldInterface) {
+        this.ctaListener.next(element);
     }
 
-    setIsMagic(data: any) {
-        this.isMagic = data;
-    }
-
-    getMagicListener() {
-        return this.magicListener.asObservable();
+    getCtaListener() {
+        return this.ctaListener.asObservable();
     }
 }

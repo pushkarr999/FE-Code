@@ -17,6 +17,7 @@ export class CustomStyleDirectives implements OnInit {
 
   ngOnInit() {
     //checks if the element is not undefined
+    console.log("Custom Style received for", this.element)
     if (this.element) {
       //checks if element has theme object to construct css class
       if (this.element.theme) { 

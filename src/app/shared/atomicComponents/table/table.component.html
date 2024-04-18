@@ -1,0 +1,46 @@
+<gridster [options]="gridsterTableOptions">
+    <div *ngFor="let column of columns | keyvalue">
+        <ng-container *ngIf="column.value">
+    
+            <gridster-item *ngIf="column.value.layout !== undefined && column.value.valRepresentation !== undefined" [item]="column.value.layout"
+            class="columnHeight">
+
+                <!-- Make column headers -->
+                <div class="tableHeader tableHeaderCell">
+                    <div class="tableHeaderText"
+                    [ngClass]="{'check': column.value.valRepresentation == 12, 'checkBoxTable': column.value.valRepresentation == 7}">
+                    {{ column.value.fLabel }}
+                    </div>
+                </div>
+
+                <!-- Actual Rows -->
+                <div *ngFor="let row of dataSource?.data; let j = index" class="tableRow bgColors"
+                [ngClass]="{'hoveredRow': hoveredRowIndex === j}" (mouseover)="hoveredRowIndex = j" (mouseout)="hoveredRowIndex = null">
+                    <div [ngClass]="{'check': column.value.valRepresentation == 12, 'checkBoxTable': column.value.valRepresentation == 7}">
+                        <span [ngClass]="column.value.clickable && !column.value.disabled ? 'clickable' : ''" class="tableData">
+                            <div class="textRepresentation"
+                            style="padding-left: 10px !important; padding: 5px;">
+
+                                <ng-container *ngIf="VAL_REPRESENTATION[column.value.valRepresentation]=='TEXT'">
+                                    {{row[column.value.fKey]}}
+                                    <mat-icon *ngIf="column.value.fIcon" [svgIcon]="column.value.fIcon"></mat-icon>
+                                </ng-container>
+
+                                <div *ngIf="VAL_REPRESENTATION[column.value.valRepresentation]=='CHECKBOX'">
+                                    <input id="{{row._id}}" [(ngModel)]="row.fValue" type="checkbox">
+                                    <label for="{{row._id}}"> </label>
+                                </div> 
+                                
+                                <div *ngIf="VAL_REPRESENTATION[column.value.valRepresentation]=='BUTTON'">
+                                    <app-button [element]="column.value"></app-button>
+                                </div>       
+
+                            </div>
+                        </span>
+                    </div>
+                </div>
+
+            </gridster-item>
+        </ng-container>
+    </div>
+</gridster>

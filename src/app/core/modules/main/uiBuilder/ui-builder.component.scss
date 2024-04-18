@@ -1,4 +1,9 @@
-.canvasContainer {
-    height: 500px;
-    width: 500px
+.centerVertically {
+    position: relative;
+    top: 50%;
+}
+
+.tableHeight {
+    height: 70% !important;
+    width: 95% !important;
 }

@@ -6,15 +6,14 @@ import { MainRoutingModule } from './main-routing.module';
 import { NavbarComponent } from './navbar/navbar.component';
 import { UiBuilderComponent } from './uiBuilder/ui-builder.component';
 import { GridsterModule } from 'angular-gridster2';
-import { CustomStyleDirectives } from 'src/app/shared/directives/custom-style.directive';
 import { MainComponent } from './main/main.component';
 import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
+import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 
 @NgModule({
   declarations: [
     NavbarComponent,
     UiBuilderComponent,
-    CustomStyleDirectives,
     MainComponent,
   ],
   imports: [
@@ -22,7 +21,12 @@ import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-c
     MainRoutingModule,
     GridsterModule,
     MaterialModule,
+    DirectivesModule,
     AtomicComponentsModule,
   ],
+  exports: [
+    UiBuilderComponent
+  ]
 })
+
 export class MainModule {}

@@ -5,7 +5,19 @@ import { MainComponent } from './main/main.component';
 const routes: Routes = [
   {
     path: '',
-    component: MainComponent
+    component: MainComponent,
+    children: [
+      {
+        path: 'list/:moduleName',
+        loadChildren: () =>
+          import('../../../modules/listView/list-view.module').then((m) => m.ListViewModule),
+      },
+      {
+        path: 'detail/:moduleName',
+        loadChildren: () =>
+          import('../../../modules/detailView/detail-view.module').then((m) => m.DetailViewModule),
+      }
+    ]
   },
 ];
 

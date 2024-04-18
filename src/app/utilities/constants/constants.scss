@@ -1,0 +1,45 @@
+* {
+    --white-color: #ffffff;
+    --primary-color: #326ee9;
+    --text-body-1-color: #354669;
+    --text-body-2-color: #5b6885;
+    --text-body-3-color: #8492a6;
+    --text-body-4-color: #97a1b6;
+    --text-disabled: #97a1b6;
+
+    --outline-btn-color: #ffffff;
+    --outline-btn-hover: #e5eaf6;
+    --outline-btn-active: #d9e4fa;
+    --outline-btn-disabled: #ebf2ff;
+    --flat-btn-disabled: #d3d4d6;
+
+    --cta-btn-color: #326ee9;
+    --cta-btn-hover: #326ee9;
+    --cta-btn-active: #2658bf;
+    --cta-btn-disabled: #ebf2ff;
+
+    --table-header-color: #eaf1f8;
+    --table-divider-color: #e5ecf6;
+    --table-row-color: #ffffff;
+    --table-row-hover: #F8F9FA;
+    --table-row-active: #E9ECEF;
+
+    --sideNav-background-color: #f3f6fa;
+
+    --error-color: #ea3939;
+    --error-background-color: #f9faff;
+    --success-color: #4cd46a;
+
+    --nav-bar-color: #f3f6fa;
+
+    --close-arrow-color: #2e2e2e;
+    --mat-cell-min-width: 12rem;
+    color: var(--text-body-1-color);
+
+    --slider-color: #326ee9;
+    --slider-ripple-hover: rgba(217, 228, 250, 0.1);
+    --slider-ripple-active: rgba(217, 228, 250, 0.2);
+
+    --mat-option-focus-state-layer-color: #d9e4fa;
+    --mat-option-hover-state-layer-color: #e5eaf6;
+}

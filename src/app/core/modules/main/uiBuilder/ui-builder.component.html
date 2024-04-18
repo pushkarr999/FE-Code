@@ -1,7 +1,11 @@
-<gridster [options]="gridsterOptions" *ngIf="gridsterPolicy">
+<gridster [options]="gridsterOptions" *ngIf="gridsterPolicy" #gridster>
   <div *ngFor="let item of gridsterPolicy | keyvalue">
     <ng-container *ngIf="item.value">
-      <gridster-item [item]="item.value.layout"
+
+      <!-- 
+        ! valRepresentation - TEXT 
+      -->
+      <gridster-item [item]="item.value.layout" (click)="callCta(item.value)"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXT'">
         <div [customStyle]="item.value">
           {{ item.value.fLabel }}
@@ -9,9 +13,34 @@
           {{ item.value.fValue }}
         </div>
       </gridster-item>
+
+      <!-- 
+        ! valRepresentation - DIVIDER 
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'DIVIDER'">
+        <app-divider class="centerVertically" [element]="item.value"></app-divider>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - BUTTON 
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'BUTTON'">
+        <app-button [element]="item.value"></app-button>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - TABLE 
+      -->
+      <gridster-item class="tableHeight" [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TABLE'">
+        <app-table [element]="item.value" [columns]="item.value.childs" [columnWidth]="columnWidth"></app-table>
+      </gridster-item>
+
+
     </ng-container>
   </div>
-  <gridster-item [item]="{x:12,y:3,cols:1,rows:12}">
-    <app-color-picker></app-color-picker>
-  </gridster-item>
 </gridster>
+
+

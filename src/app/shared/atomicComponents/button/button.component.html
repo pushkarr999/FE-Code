@@ -1,0 +1,4 @@
+<button mat-flat-button [customStyle]="element" color="primary" [disabled]="element.disabled" color="primary">
+    <mat-icon mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
+    {{ element.fLabel }}
+</button>
