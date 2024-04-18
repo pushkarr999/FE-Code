@@ -11,7 +11,9 @@ export class LabelTextComponent implements OnInit{
 
   ngOnInit(): void {
     console.log("input object", this.item);
-    
+    if(this.item.value.fLabel && this.item.value.fLabel.length > 25){
+      this.item.value.fLabel = this.item.value.fLabel.substring(0, 22) + '...';
+      console.log("text length greater than 25", this.item.value.fLabel);
+    }
   }
-
 }

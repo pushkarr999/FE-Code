@@ -1,14 +1,17 @@
 <gridster [options]="gridsterOptions" *ngIf="gridsterPolicy">
   <div *ngFor="let item of gridsterPolicy | keyvalue">
     <ng-container *ngIf="item.value">
-      <gridster-item [item]="item.value.layout"
+      <gridster-item [item]="item.value.layout" (click)="onClick(item.value)"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXT'">
-        <!-- <div [customStyle]="item.value" class="textItem">
-          {{ item.value.fLabel }}
-          <ng-container *ngIf="item.value.fLabel && item.value.fValue"> : </ng-container>
-          {{ item.value.fValue }}
-        </div> -->
         <app-label-text [item]="item"></app-label-text>
+      </gridster-item>
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXT_BOX'">
+        <app-text-box [item]="item"></app-text-box>
+      </gridster-item>
+      <gridster-item class="breadcrumb" [item]="item.value.layout"
+      *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'BREADCRUMB'">
+        <app-breadcrumb [breadcrumbs]="breadcrumbs" ></app-breadcrumb>
       </gridster-item>
     </ng-container>
   </div>

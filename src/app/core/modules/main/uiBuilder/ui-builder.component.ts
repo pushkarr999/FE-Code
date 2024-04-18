@@ -17,6 +17,12 @@ import {
   GridsterConfig,
 } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { Router } from '@angular/router';
+
+export interface BreadCrumb {
+  label?: string;
+  url?: string;
+};
 
 @Component({
   selector: 'app-ui-builder',
@@ -91,10 +97,14 @@ export class UiBuilderComponent {
     };
   }
 
-  constructor(private commonService: CommonService) {
+  constructor(private commonService: CommonService, private router: Router) {
     console.log('isMagic', this.isMagic);
   }
 
+  field: FieldInterface = {
+    fKey: "key1",
+    fLabel: "label1"
+  }
   // onResized() {
   //   window.dispatchEvent(new Event('resize'));
   //   console.log('// this.adjustNameGap( itemComponent)');
@@ -105,7 +115,20 @@ export class UiBuilderComponent {
   //   this.onResized();
   // }
 
+  breadcrumbs!:[BreadCrumb];
+
   ngOnInit(): void {
+
+    const str = localStorage.getItem('breadcrumbs');
+
+    console.log(">>>>>", str);
+    
+    
+    if(str != null){
+      this.breadcrumbs = JSON.parse(str)
+    }
+    console.log(">>>>>>", this.breadcrumbs);
+
     //calculate width
     // this.calculate(window.innerWidth);
     // this.isMagic = this.commonService.getIsMagic();
@@ -118,6 +141,7 @@ export class UiBuilderComponent {
     //   this.setGridsterOptions();
     //   console.log('Magic listener', element);
     // });
+    
     console.log("received policy",this.gridsterPolicy)
   }
 
@@ -218,4 +242,28 @@ export class UiBuilderComponent {
   //   }
   //   this.commonService.callCta(newElement);
   // }
+
+  onClick(item:FieldInterface){
+    if(item.fKey !== 'reset'){
+      let value = item.routeTo
+      let route = `/${value}`
+      if(this.router.url != route){
+
+        this.router.navigateByUrl(route).then((x:any)=>{
+          console.log(x, "navigation output");
+          const newBreadcrumb = { label: item.fLabel, url: route };
+          this.breadcrumbs.push(newBreadcrumb);
+          localStorage.setItem('breadcrumbs', JSON.stringify(this.breadcrumbs));
+        })
+      }
+    }else{
+      this.breadcrumbs.splice(0,this.breadcrumbs.length);
+      let value = item.routeTo
+      let route = `/${value}`
+      this.router.navigateByUrl(route)
+      const newBreadcrumb = { label: "Default", url: "/" };
+      this.breadcrumbs.push(newBreadcrumb);
+      localStorage.setItem('breadcrumbs', JSON.stringify(this.breadcrumbs));
+    }
+  }
 }

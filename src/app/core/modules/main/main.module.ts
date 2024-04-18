@@ -9,13 +9,14 @@ import { GridsterModule } from 'angular-gridster2';
 import { CustomStyleDirectives } from 'src/app/shared/directives/custom-style.directive';
 import { MainComponent } from './main/main.component';
 import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
+import { BrowserModule } from '@angular/platform-browser';
+import { RouterModule } from '@angular/router';
 
 
 @NgModule({
   declarations: [
     NavbarComponent,
     UiBuilderComponent,
-    CustomStyleDirectives,
     MainComponent,
   ],
   imports: [
@@ -23,7 +24,10 @@ import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-c
     MainRoutingModule,
     GridsterModule,
     MaterialModule,
-    AtomicComponentsModule
+    AtomicComponentsModule,
+    RouterModule
   ],
+  exports: [
+  ]
 })
 export class MainModule {}

@@ -5,7 +5,31 @@ import { MainComponent } from './main/main.component';
 const routes: Routes = [
   {
     path: '',
-    component: MainComponent
+    component: MainComponent,
+    data: {
+      breadcrumb: 'home'
+    }
+  },
+  {
+    path: 'dash',
+    component: MainComponent,
+    data: {
+      breadcrumb: 'dash'
+    }
+  },
+  {
+    path: 'repo',
+    component: MainComponent,
+    data: {
+      breadcrumb: 'home'
+    }
+  },
+  {
+    path: 'dev',
+    component: MainComponent,
+    data: {
+      breadcrumb: 'dash'
+    }
   },
 ];
 

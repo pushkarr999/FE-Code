@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+    routeTo?:string;
     info?: string;
     isEditor?: boolean;
     role?: string;

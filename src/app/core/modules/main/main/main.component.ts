@@ -63,22 +63,217 @@ export class MainComponent {
   };
 
   gridsterPolicy: { [key: string]: FieldInterface } = {
-    TEXT: {
+    h1Medium: {
       valRepresentation: 0,
       isVisible: {
         '1400': true,
       },
       layout: {
-        x: 5,
-        y: 0,
+        x: 1,
+        y: 1,
         rows: 2,
-        cols: 1,
+        cols: 18,
       },
-      fKey: 'Text123',
-      fLabel: 'Hii',
+      fKey: 'h1Medium',
+      fLabel: 'h1Medium-pneumonoultramicroscopicsilicovolcanoconiosis',
       theme: {
-        color: 'blue',
+        "font-family": "Poppins",
+        "font-weight": 500,
+        "font-size": "1rem",
+        "line-height": "1.3rem",
+        "color": "#212529",
+        "word-wrap": "break-word"
       },
+      routeTo: "dash"
+    },
+    h1Semibold: {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 1,
+        y: 4,
+        rows: 2,
+        cols: 7,
+      },
+      fKey: 'h1Semibold',
+      fLabel: 'h1-semibold',
+      theme: {
+        "font-family": "Poppins",
+        "font-weight": 600,
+        "font-size": "1rem",
+        "line-height": "1.3rem",
+        "color": "#212529",
+      },
+      routeTo: ""
+    },
+    h2Medium: {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 20,
+        y: 1,
+        rows: 2,
+        cols: 7,
+      },
+      fKey: 'h2Medium',
+      fLabel: 'h2-medium',
+      theme: {
+        "font-family": "Poppins",
+        "font-weight": 500,
+        "font-size": "0.875rem",
+        "line-height": "1.1375rem",
+        "color": "#212529",
+      },
+      routeTo: "repo"
+    },
+    h2Semibold: {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 20,
+        y: 5,
+        rows: 2,
+        cols: 7,
+      },
+      fKey: 'h2Semibold',
+      fLabel: 'h2-semibold',
+      theme: {
+        "font-family": "Poppins",
+        "font-weight": 600,
+        "font-size": "0.875rem",
+        "line-height": "1.1375rem",
+        "color": "#212529",
+      },
+      routeTo: "repo"
+    },
+    bRegular: {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 28,
+        y: 1,
+        rows: 2,
+        cols: 7,
+      },
+      fKey: 'bRegular',
+      fLabel: 'b-regular',
+      theme: {
+        "font-family": "Poppins",
+        "font-weight": 400,
+        "font-size": "0.75rem",
+        "line-height": "0.975rem",
+        "color": "#495057",
+      },
+      routeTo: "dev"
+    },
+    bMedium: {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 28,
+        y: 5,
+        rows: 2,
+        cols: 7,
+      },
+      fKey: 'bMedium',
+      fLabel: 'b-medium',
+      theme: {
+        "font-family": "Poppins",
+        "font-weight": 500,
+        "font-size": "0.75rem",
+        "line-height": "0.975rem",
+        "color": "#495057",
+      },
+      routeTo: "dev"
+    },
+    bMiniRegular: {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 28,
+        y: 10,
+        rows: 2,
+        cols: 7,
+      },
+      fKey: 'bMinRegular',
+      fLabel: 'b-mini-regular',
+      theme: {
+        "font-family": "Poppins",
+        "font-weight": 400,
+        "font-size": "0.625rem",
+        "line-height": "0.8125rem",
+        "color": "#495057",
+      },
+      routeTo: "dev"
+    },
+    textBox: {
+      valRepresentation: 3,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 1,
+        y: 15,
+        rows: 3,
+        cols: 10,
+      },
+      fKey: 'textBox',
+      fLabel: 'enter some text',
+      fValue: '',
+      canEdit: true,
+      theme: {
+      },
+    },
+    breadcrumb: {
+      valRepresentation: 5,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 13,
+        y: 15,
+        rows: 3,
+        cols: 45,
+      },
+      fKey: 'breadcrumb',
+      fValue: '',
+      canEdit: true,
+      theme: {
+      },
+    },
+    reset: {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 45,
+        y: 10,
+        rows: 2,
+        cols: 7,
+      },
+      fKey: 'reset',
+      fLabel: 'Reset',
+      theme: {
+        "font-family": "Poppins",
+        "font-weight": 500,
+        "font-size": "0.875rem",
+        "line-height": "1.1375rem",
+        "color": "#212529",
+      },
+      routeTo: ""
     },
   };
 }
