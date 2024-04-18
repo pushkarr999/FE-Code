@@ -6,30 +6,18 @@ const routes: Routes = [
   {
     path: '',
     component: MainComponent,
-    data: {
-      breadcrumb: 'home'
-    }
-  },
-  {
-    path: 'dash',
-    component: MainComponent,
-    data: {
-      breadcrumb: 'dash'
-    }
-  },
-  {
-    path: 'repo',
-    component: MainComponent,
-    data: {
-      breadcrumb: 'home'
-    }
-  },
-  {
-    path: 'dev',
-    component: MainComponent,
-    data: {
-      breadcrumb: 'dash'
-    }
+    children: [
+      {
+        path: 'list/:moduleName',
+        loadChildren: () =>
+          import('../../../modules/listView/list-view.module').then((m) => m.ListViewModule),
+      },
+      {
+        path: 'detail/:moduleName',
+        loadChildren: () =>
+          import('../../../modules/detailView/detail-view.module').then((m) => m.DetailViewModule),
+      }
+    ]
   },
 ];
 

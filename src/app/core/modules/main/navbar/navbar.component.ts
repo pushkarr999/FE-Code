@@ -54,10 +54,10 @@ export class NavbarComponent {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: true,
+      enabled: false,
     },
     resizable: {
-      enabled: true,
+      enabled: false,
     },
     swap: true,
     pushItems: true,
@@ -77,135 +77,99 @@ export class NavbarComponent {
       "fKey" : "dashboard",
       "fIcon" : "dashboard",
       "cta" : {
+        "click" : {
           "type" : (1),
           "detail" : {
-              "url" : "dashboard"
+            "url" : "dashboard",
+            "view" : "list"
           }
+        },
       },
       layout:{
         x: 0,
-        y:0,
-        rows:5,
-        cols:5
+        y:1,
+        rows:2,
+        cols:2
       },
       isVisible:{
         '1400': true
       },
       "privilege" : true,
-      valRepresentation: 100
+      valRepresentation: 0
     },
     "reports" : {
         "fLabel" : "Reports",
         "fIcon" : "reports",
         "fKey" : "report",
-        "cta" : {
-            "type" : (1),
-            "detail" : {
-                "url" : "report"
-            }
-        },
         layout:{
           x: 0,
-          y:10,
-          rows:100,
-          cols:50
+          y:5,
+          rows:2,
+          cols:2
         },
         isVisible:{
           '1400': true
         },
+        "cta" : {
+          "click" : {
+            "type" : (1),
+            "detail" : {
+              "url" : "reports",
+              "view" : "list"
+            }
+          },
+        },
         "privilege" : true,
-        valRepresentation: 100
+        valRepresentation: 0
     },
     "devices" : {
         "fLabel" : "Devices",
         "fIcon" : "device",
         "fKey" : "device",
-        "cta" : {
-            "type" : (1),
-            "detail" : {
-                "url" : "device"
-            }
-        },
         layout:{
           x: 0,
-          y:20,
-          rows:5,
-          cols:5
+          y:10,
+          rows:2,
+          cols:2
         },
-        "privilege" : true
+        "privilege" : true,
+        isVisible:{
+          '1400': true
+        },
+        "cta" : {
+          "click" : {
+            "type" : (1),
+            "detail" : {
+              "url" : "devices",
+              "view" : "list"
+            }
+          },
+        },
+        valRepresentation: 0
     },
     "Workflow" : {
         "fLabel" : "Workflow",
         "fIcon" : "workflow",
         "fKey" : "workflow",
-        "cta" : {
-            "type" : (1),
-            "detail" : {
-                "url" : "workflow"
-            }
-        },
         layout:{
           x: 0,
-          y:30,
-          rows:5,
-          cols:5
+          y:15,
+          rows:2,
+          cols:2
         },
-    },
-    "organization" : {
-        "fLabel" : "Organizations",
-        "fIcon" : "organizations",
-        "fKey" : "organization",
-        "privilege" : true,
-        "childs" : {
-            "dept" : {
-                "fLabel" : "Departments",
-                "fKey" : "department",
-                "fIcon" : "department",
-                "cta" : {
-                    "type" : (1),
-                    "detail" : {
-                        "url" : "organization/department"
-                    }
-                },
-                "privilege" : true
-            },
-            "user" : {
-                "fLabel" : "Users",
-                "fKey" : "user",
-                "fIcon" : "users",
-                "cta" : {
-                    "type" : (1),
-                    "detail" : {
-                        "url" : "organization/user"
-                    }
-                },
-                "privilege" : true
-            },
-            "role" : {
-                "fLabel" : "Role",
-                "fKey" : "role",
-                "fIcon" : "roles",
-                "cta" : {
-                    "type" : (1),
-                    "detail" : {
-                        "url" : "organization/role"
-                    }
-                },
-                "privilege" : true
-            }
-        }
-    },
-    "policy" : {
-        "fLabel" : "Policy",
-        "fIcon" : "workflow",
-        "fKey" : "policy",
+        isVisible:{
+          '1400': true
+        },
         "cta" : {
+          "click" : {
             "type" : (1),
             "detail" : {
-                "url" : "policy"
+              "url" : "workflow",
+              "view" : "detail"
             }
+          },
         },
-        "privilege" : true
+        valRepresentation: 0
     },
     "text1" : {
       fKey : "text1",

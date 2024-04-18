@@ -1,5 +1,6 @@
 export default interface FieldInterface {
     routeTo?:string;
+    clickable?: boolean;
     info?: string;
     isEditor?: boolean;
     role?: string;
@@ -56,13 +57,16 @@ export default interface FieldInterface {
     sourceCollection?: number;
     theme?: object; // check afterward
     cta?: {
-        affected?: any;
-        type: number; // 0- func 1-routing
-        detail: {
-            data?: any;
-            url: string;
-            // addData: any;
-        };
+        [key: string] : {
+            affected?: any;
+            type: number; // 0- func 1-routing
+            detail: {
+                data?: any;
+                url?: string;
+                view?: string;
+                // addData: any;
+            };
+        }
     }; // check afterward
 }
     
