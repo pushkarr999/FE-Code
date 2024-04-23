@@ -1,13 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
-
-
-
-
-export interface BreadCrumb {
-  label?: string;
-  url?: string;
-};
 
 
 
@@ -18,19 +14,17 @@ export interface BreadCrumb {
 })
 export class ListViewComponent {
   
-  breadcrumbs!: [BreadCrumb];
+  constructor(
+    private commonService : CommonService,
+    private router : Router
+  ){
+    
+  }
+
+  
 
   ngOnInit(){
-    console.log("called list view component");
-
-    const str = localStorage.getItem('breadcrumbs');
-
-    console.log(">>>>>", str);
-    
-    
-    if(str != null){
-      this.breadcrumbs = JSON.parse(str)
-    }
+    console.log("LIST VIEW COMPONENT INIT");
   }
 
 }

@@ -22,11 +22,8 @@ import {
 } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { Router } from '@angular/router';
+import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 
-export interface BreadCrumb {
-  label?: string;
-  url?: string;
-};
 
 @Component({
   selector: 'app-ui-builder',
@@ -120,19 +117,19 @@ export class UiBuilderComponent {
     this.onResized();
   }
 
-  breadcrumbs!:[BreadCrumb];
+  breadcrumb!:BreadcrumbInterface[];
 
   ngOnInit(): void {
 
-    const str = localStorage.getItem('breadcrumbs');
+    const str = localStorage.getItem('breadcrumb');
 
     console.log(">>>>>", str);
     
     
     if(str != null){
-      this.breadcrumbs = JSON.parse(str)
+      this.breadcrumb = JSON.parse(str)
     }
-    console.log(">>>>>>", this.breadcrumbs);
+    console.log(">>>>>>", this.breadcrumb);
 
     console.log("received policy",this.gridsterPolicy)
   }
@@ -175,18 +172,18 @@ export class UiBuilderComponent {
         this.router.navigateByUrl(route).then((x:any)=>{
           console.log(x, "navigation output");
           const newBreadcrumb = { label: item.fLabel, url: route };
-          this.breadcrumbs.push(newBreadcrumb);
-          localStorage.setItem('breadcrumbs', JSON.stringify(this.breadcrumbs));
+          this.breadcrumb.push(newBreadcrumb);
+          localStorage.setItem('breadcrumb', JSON.stringify(this.breadcrumb));
         })
       }
     }else{
-      this.breadcrumbs.splice(0,this.breadcrumbs.length);
+      this.breadcrumb.splice(0,this.breadcrumb.length);
       let value = item.routeTo
       let route = `/${value}`
       this.router.navigateByUrl(route)
-      const newBreadcrumb = { label: "Default", url: "/" };
-      this.breadcrumbs.push(newBreadcrumb);
-      localStorage.setItem('breadcrumbs', JSON.stringify(this.breadcrumbs));
+      const newBreadcrumb = { label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/" };
+      this.breadcrumb.push(newBreadcrumb);
+      localStorage.setItem('breadcrumb', JSON.stringify(this.breadcrumb));
     }
   }
 }

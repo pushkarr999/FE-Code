@@ -1,18 +1,21 @@
-<!-- <div class="breadcrumb">
-  <span *ngFor="let item of breadcrumbs; let i = index">
-    <mat-icon svgIcon="frontArrow">
-    </mat-icon>
-    <span>
-      <a  (click)="onClick(item)" [routerLink]="item.url != currentUrl ? item.url : null" routerLinkActive="router-link-active" >{{item.label}}</a>
-    </span>
-  </span>
-  <div>{{breadcrumbs.length}}</div>
-</div> -->
-
-
 <div class="breadcrumb">
-  <span>
-    <mat-icon svgIcon="frontArrow">
-    </mat-icon>
+  <span class="crumbText" *ngFor="let item of visibleCrumbs; let i = index">
+    <span class="crumbText">
+      <a [ngClass]="i === visibleCrumbs.length - 1 ? 'leadingCrumb' : 'trailingCrumb'" (click)="onClick(item)" [matMenuTriggerFor]="item.label == '...'? menu : null">{{
+        item.label && item.label.length > 25
+        ? (item.label | slice : 0 : 22) + "..."
+        : item.label
+      }}</a>
+      <mat-icon *ngIf="i != visibleCrumbs.length - 1" svgIcon="frontArrow"> </mat-icon>
+      <mat-menu class="matMenu" #menu="matMenu">
+        <div class="menuItem" *ngFor="let element of hiddenCrumbs" (click)="onClick(element)">
+          <a class="hiddenCrumbs">{{
+            element.label && element.label.length > 25
+            ? (element.label | slice : 0 : 22) + "..."
+            : element.label
+          }}</a>
+        </div>
+      </mat-menu>
+    </span>
   </span>
 </div>

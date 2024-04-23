@@ -1,8 +1,14 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
+import { filter } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+
+
 
 @Component({
   selector: 'app-main',
@@ -10,19 +16,42 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./main.component.scss']
 })
 export class MainComponent {
-  constructor(private commonService : CommonService,
+  constructor(
+    private commonService : CommonService,
     private router: Router){}
 
+
+  breadcrumb!: BreadcrumbInterface[];
   ngOnInit(){
 
-    //this listens to cta emitted from uiBuilder
+    console.log("main component init", this.router);
+    
+    let breadcrumb;
+    this.breadcrumb = []//{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
+    this.commonService.setBreadcrumb(this.breadcrumb);
+
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
-      console.log("Got to main",element)
+      console.log("Got to main",element);
       if(element.cta){
+        
         const url:any = element?.cta['click']?.detail?.view + '/' + element?.cta['click']?.detail?.url;
         this.router.navigateByUrl(url);
+        
+
+        const crumb = {label: element.fLabel, url: url}
+
+        this.breadcrumb = this.commonService.breadcrumb;
+        const lastCrumb = this.breadcrumb[this.breadcrumb.length-1];
+        
+        if(!this.breadcrumb.length || crumb.url != lastCrumb.url){
+          console.log("get breadcrumb", structuredClone(this.breadcrumb), this.breadcrumb.length);
+
+          this.breadcrumb.push(crumb)
+          this.commonService.setBreadcrumb(this.breadcrumb)
+        }
       }
     })
+
 
   }
   gridsterOptions: GridsterConfig = {
