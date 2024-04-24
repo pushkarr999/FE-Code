@@ -15,19 +15,27 @@ import { PaginatorComponent } from './paginator/paginator.component';
 import { IconComponent } from './icon/icon.component';
 import { ToggleChipComponent } from './toggleChip/toggle-chip.component';
 
+import { ColorPickerModule } from 'ngx-color-picker';
+import { CheckboxComponent } from './checkbox/checkbox.component';
+import { ToggleComponent } from './toggle/toggle.component';
+
 @NgModule({
   declarations: [
     ColorPickerComponent, 
     DividerComponent, 
-    ButtonComponent, TableComponent, TableListViewComponent, TableGroupByComponent, ChipsComponent, PaginatorComponent, IconComponent, ToggleChipComponent,
-  ],
+    ButtonComponent, 
+    TableComponent, TableListViewComponent,
+     TableGroupByComponent, ChipsComponent, PaginatorComponent, 
+    IconComponent,
+     ToggleChipComponent
+  , CheckboxComponent, ToggleComponent],
   imports: [
     CommonModule,
     MaterialModule, 
     FormsModule,
     DirectivesModule,
     GridsterModule
-  ],
+  , ColorPickerModule],
   exports: [
     ColorPickerComponent, 
     DividerComponent,
@@ -36,6 +44,6 @@ import { ToggleChipComponent } from './toggleChip/toggle-chip.component';
     ChipsComponent,
     IconComponent,
     ToggleChipComponent
-  ],
+  , CheckboxComponent, ToggleComponent],
 })
 export class AtomicComponentsModule {}
