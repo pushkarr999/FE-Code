@@ -6,5 +6,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
     0: 'TEXT',
     1: 'DIVIDER',
     2: 'BUTTON',
-    4: 'TABLE'
+    4: 'TABLE',
+    7: 'ICON',
+    8: 'CHIP',
+    9: 'TOGGLE_CHIP'
 };

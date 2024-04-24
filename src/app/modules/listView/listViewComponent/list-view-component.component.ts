@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-list-view-component',
@@ -7,8 +10,600 @@ import { Component } from '@angular/core';
 })
 export class ListViewComponent {
 
+  tableData: { [key: string] : any } = {};
+
+  listViewData: { [key: string] : any} = 
+    { 
+      type: 'list',
+      data:[
+        { "Fruit": "Apple", "Location": "Mumbai", "COLUMN3": "R1C3", "COLUMN4": "R1C4" },
+        { "Fruit": "Apple", "Location": "Mumbai", "COLUMN3": "R2C3", "COLUMN4": "R2C4" },
+        { "Fruit": "Apple", "Location": "Delhi", "COLUMN3": "R3C3", "COLUMN4": "R3C4" },
+        { "Fruit": "Apple", "Location": "Delhi", "COLUMN3": "R4C3", "COLUMN4": "R4C4" },
+        { "Fruit": "Apple", "Location": "", "COLUMN3": "R5C3", "COLUMN4": "R5C4" },
+
+        { "Fruit": "Mango", "Location": "Mumbai", "COLUMN3": "R6C3", "COLUMN4": "R6C4" },
+        { "Fruit": "Mango", "Location": "Delhi", "COLUMN3": "R7C3", "COLUMN4": "R7C4" },
+        { "Fruit": "Mango", "Location": "Delhi", "COLUMN3": "R8C3", "COLUMN4": "R8C4" },
+        { "Fruit": "Mango", "Location": "", "COLUMN3": "R9C3", "COLUMN4": "R9C4" },
+        { "Fruit": "Mango", "Location": "", "COLUMN3": "R10C3", "COLUMN4": "R10C4" },
+
+        { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R11C3", "COLUMN4": "R11C4" },
+        { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R12C3", "COLUMN4": "R12C4" },
+        { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R13C3", "COLUMN4": "R13C4" },
+        { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R14C3", "COLUMN4": "R14C4" },
+        { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R15C3", "COLUMN4": "R15C4" },
+
+        { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R16C3", "COLUMN4": "R16C4" },
+        { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R17C3", "COLUMN4": "R17C4" },
+        { "Fruit": "Orange", "Location": "Delhi", "COLUMN3": "R18C3", "COLUMN4": "R18C4" },
+        { "Fruit": "Orange", "Location": "", "COLUMN3": "R19C3", "COLUMN4": "R19C4" },
+        { "Fruit": "Orange", "Location": "", "COLUMN3": "R20C3", "COLUMN4": "R20C4" },
+
+        { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R21C3", "COLUMN4": "R21C4" },
+        { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R22C3", "COLUMN4": "R22C4" },
+        { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R23C3", "COLUMN4": "R23C4" },
+        { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R24C3", "COLUMN4": "R24C4" },
+        { "Fruit": "Grapes", "Location": "", "COLUMN3": "R25C3", "COLUMN4": "R25C4" }
+      ]
+    }
+  ;
+
+  groupByData: { [key: string] : any} = 
+    {
+      type: 'group',
+      groupId: 0,
+      data: [
+        {
+          key: 'Fruit',
+          value: 'Apple',
+          label: 'Apple',
+          childs:
+            {
+              type: 'group',
+              groupId: 1,
+              data:[
+                {
+                  key: 'Location',
+                  value: 'Mumbai',
+                  label: 'Mumbai',
+                  childs: 
+                    {
+                      type: 'list',
+                      data:[
+                        { "Fruit": "Apple", "Location": "Mumbai", "COLUMN3": "R1C3", "COLUMN4": "R1C4" },
+                        { "Fruit": "Apple", "Location": "Mumbai", "COLUMN3": "R2C3", "COLUMN4": "R2C4" },
+                      ]
+                    }
+                  
+                },
+                {
+                  key: 'Location',
+                  value: 'Delhi',
+                  label: 'Delhi',
+                  childs: 
+                    {
+                      type: 'list',
+                      data:[
+                        { "Fruit": "Apple", "Location": "Delhi", "COLUMN3": "R3C3", "COLUMN4": "R3C4" },
+                        { "Fruit": "Apple", "Location": "Delhi", "COLUMN3": "R4C3", "COLUMN4": "R4C4" },
+                      ]
+                    }
+                  
+                },
+                {
+                  key: 'Others',
+                  value: 'Others',
+                  label: 'Others',
+                  childs: 
+                    {
+                      type: 'list',
+                      data:[
+                        { "Fruit": "Apple", "Location": "", "COLUMN3": "R5C3", "COLUMN4": "R5C4" },
+                      ]
+                    }
+                  
+                },
+              ]
+            }
+        },
+        {
+          key: 'Fruit',
+          value: 'Mango',
+          label: 'Mango',
+          childs:
+            {
+              type: 'group',
+              groupId: 1,
+              data:[
+                {
+                  key: 'Location',
+                  value: 'Mumbai',
+                  label: 'Mumbai',
+                  childs: 
+                    {
+                      type: 'list',
+                      data:[
+                        { "Fruit": "Mango", "Location": "Mumbai", "COLUMN3": "R6C3", "COLUMN4": "R6C4" },
+                      ]
+                    }
+                  
+                },
+                {
+                  key: 'Location',
+                  value: 'Delhi',
+                  label: 'Delhi',
+                  childs: 
+                    {
+                      type:'list',
+                      data:[
+                        { "Fruit": "Mango", "Location": "Delhi", "COLUMN3": "R7C3", "COLUMN4": "R7C4" },
+                        { "Fruit": "Mango", "Location": "Delhi", "COLUMN3": "R8C3", "COLUMN4": "R8C4" },
+                      ]
+                    }
+                  
+                },
+                {
+                  key: 'Others',
+                  value: 'Others',
+                  label: 'Others',
+                  childs: 
+                    {
+                      type: 'list',
+                      data:[
+                        { "Fruit": "Mango", "Location": "", "COLUMN3": "R9C3", "COLUMN4": "R9C4" },
+                        { "Fruit": "Mango", "Location": "", "COLUMN3": "R10C3", "COLUMN4": "R10C4" },
+                      ]
+                    }
+                  
+                },
+              ]
+            }
+        
+        },
+        // {
+        //   key: 'Fruit',
+        //   value: 'Banana',
+        //   label: 'Banana',
+        //   type: 'group',
+        //   childs:[
+        //     {
+        //       key: 'Location',
+        //       value: 'Mumbai',
+        //       label: 'Mumbai',
+        //       type: 'group',
+        //       childs: [
+        //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R11C3", "COLUMN4": "R11C4" },
+        //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R12C3", "COLUMN4": "R12C4" },
+        //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R13C3", "COLUMN4": "R13C4" },
+        //       ]
+        //     },
+        //     {
+        //       key: 'Location',
+        //       value: 'Delhi',
+        //       label: 'Delhi',
+        //       type: 'group',
+        //       childs: [
+        //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R14C3", "COLUMN4": "R14C4" },
+        //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R15C3", "COLUMN4": "R15C4" },
+        //       ]
+        //     },
+
+        //   ]
+        // },
+        // {
+        //   key: 'Fruit',
+        //   value: 'Orange',
+        //   label: 'Orange',
+        //   type: 'group',
+        //   childs:[
+        //     {
+        //       key: 'Location',
+        //       value: 'Mumbai',
+        //       label: 'Mumbai',
+        //       type: 'group',
+        //       childs: [
+        //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R16C3", "COLUMN4": "R16C4" },
+        //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R17C3", "COLUMN4": "R17C4" },
+        //       ]
+        //     },
+        //     {
+        //       key: 'Location',
+        //       value: 'Delhi',
+        //       label: 'Delhi',
+        //       type: 'group',
+        //       childs: [
+        //         { "Fruit": "Orange", "Location": "Delhi", "COLUMN3": "R18C3", "COLUMN4": "R18C4" },
+        //       ]
+        //     },
+        //     {
+        //       key: 'Others',
+        //       value: 'Others',
+        //       label: 'Others',
+        //       type: 'group',
+        //       childs: [
+        //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R19C3", "COLUMN4": "R19C4" },
+        //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R20C3", "COLUMN4": "R20C4" },
+        //       ]
+        //     },
+        //   ]
+        // },
+        // {
+        //   key: 'Fruit',
+        //   value: 'Grapes',
+        //   label: 'Grapes',
+        //   type: 'group',
+        //   childs:[
+        //     {
+        //       key: 'Location',
+        //       value: 'Mumbai',
+        //       label: 'Mumbai',
+        //       type: 'group',
+        //       childs: [
+        //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R21C3", "COLUMN4": "R21C4" },
+        //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R22C3", "COLUMN4": "R22C4" },
+        //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R23C3", "COLUMN4": "R23C4" },
+        //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R24C3", "COLUMN4": "R24C4" },
+        //       ]
+        //     },
+        //     {
+        //       key: 'Others',
+        //       value: 'Others',
+        //       label: 'Others',
+        //       type: 'group',
+        //       childs: [
+        //         { "Fruit": "Grapes", "Location": "", "COLUMN3": "R25C3", "COLUMN4": "R25C4" }
+        //       ]
+        //     },
+        //   ]
+        // },
+      ]
+  }
+  
+
+  groupBy : Array<FieldInterface> = [
+    {
+      fKey: "TEXT123",
+      fLabel: "TEXT234",
+      valRepresentation: 0,
+      layout: {
+        x:0,
+        y:0,
+        rows:1,
+        cols:20
+      }
+    },
+    {
+      fKey: "Location",
+      fLabel: "Location",
+      valRepresentation: 0,
+      layout: {
+        x:21,
+        y:0,
+        rows:1,
+        cols:20
+      }
+    },
+  ]
+
+  gridsterPolicy: { [key: string]: FieldInterface } = {
+    "TEXT": {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:1,
+        y:0,
+        rows:2,
+        cols:1
+      },
+      fLabel: 'Hii',
+      fKey: 'Text123',
+      theme:{
+        "color": 'blue'
+      }
+    },
+    "TEXT2": {
+      valRepresentation: 1,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:5,
+        y:10,
+        rows:5,
+        cols:5
+      },
+      fLabel: 'Hii',
+      fKey: 'Text123',
+      theme:{
+        "background-color": 'blue'
+      }
+    },
+    "TEXT3": {
+      valRepresentation: 2,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:50,
+        y:5,
+        rows:2,
+        cols:10
+      },
+      "cta" : {
+        "click" : {
+          "type" : 0,
+          "detail" : {
+            "url" : "getData",
+            "view" : "list"
+          }
+        },
+      },
+      fLabel: 'Hii',
+      fKey: 'Text123',
+      theme:{
+        "background-color": 'blue'
+      }
+    },
+    "TABLE": {
+      valRepresentation: 4,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:1,
+        y:10,
+        rows:30,
+        cols:58
+      },
+      fLabel: 'Hii',
+      fKey: 'Text123',
+      theme:{
+        "background-color": 'blue'
+      },
+      childs: {
+        "TEXT123": {
+          fKey: "Fruit",
+          fLabel: "Fruit",
+          valRepresentation: 0,
+          layout: {
+            x:0,
+            y:0,
+            rows:1,
+            cols:20
+          }
+        },
+        "TEXT234": {
+          fKey: "Location",
+          fLabel: "Location",
+          valRepresentation: 0,
+          layout: {
+            x:21,
+            y:0,
+            rows:1,
+            cols:20
+          }
+        },
+        "TEXT345": {
+          fKey: "COLUMN3",
+          fLabel: "Column 3",
+          valRepresentation: 2,
+          layout: {
+            x:41,
+            y:0,
+            rows:1,
+            cols:20
+          }
+        },
+        "TEXT456": {
+          fKey: "COLUMN4",
+          fLabel: "Column 4",
+          valRepresentation: 0,
+          layout: {
+            x:61,
+            y:0,
+            rows:1,
+            cols:20
+          }
+        }
+      }
+    },
+    "CHIPS": {
+      valRepresentation: 8,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:15,
+        y:10,
+        rows:5,
+        cols:5
+      },
+      fLabel: 'Hii',
+      fKey: 'Text123',
+      fIcon: 'frontArrow',
+      theme:{
+        "background-color": 'blue'
+      }
+    },
+    "ICON1": {
+      valRepresentation: 7,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:15,
+        y:10,
+        rows:2,
+        cols:2
+      },
+      fValue: 'frontArrow',
+      fKey: 'Text123',
+      theme:{
+        "background-color": 'blue',
+        "scale" : 1,
+      }
+    },
+    "ICON2": {
+      valRepresentation: 7,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:15,
+        y:10,
+        rows:2,
+        cols:2
+      },
+      fValue: 'frontArrow',
+      fKey: 'Text123',
+      theme:{
+        "background-color": 'blue',
+        "scale": 0.67,
+      }
+    },
+    "ICON3": {
+      valRepresentation: 7,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:15,
+        y:10,
+        rows:2,
+        cols:2
+      },
+      fValue: 'frontArrow',
+      fKey: 'Text123',
+      theme:{
+        "background-color": 'blue',
+        "scale": 0.5,
+      }
+    },
+    "ICON4": {
+      valRepresentation: 7,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:15,
+        y:10,
+        rows:2,
+        cols:2
+      },
+      fValue: 'frontArrow',
+      fKey: 'Text123',
+      theme:{
+        "background-color": 'blue',
+        "scale": 0.34,
+      }
+    },
+    "Toggle": {
+      valRepresentation: 9,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:15,
+        y:10,
+        rows:5,
+        cols:3
+      },
+      data: ['&','||','!'],
+      fValue: '&',
+      fKey: 'Text123',
+      theme:{
+        "background-color": 'blue',
+      }
+    },
+  };
+
+  gridsterOptions: GridsterConfig = {
+    gridType: GridType.VerticalFixed,
+    compactType: CompactType.None,
+    margin: 0,
+    outerMargin: true,
+    outerMarginTop: null,
+    outerMarginRight: null,
+    outerMarginBottom: null,
+    outerMarginLeft: null,
+    useTransformPositioning: true,
+    mobileBreakpoint: 2,
+    minCols: 60,
+    maxCols: 60,
+    minRows: 1,
+    maxRows: 100,
+    maxItemCols: 60,
+    minItemCols: 1,
+    maxItemRows: 100,
+    minItemRows: 1,
+    maxItemArea: 50000,
+    minItemArea: 1,
+    defaultItemCols: 1,
+    defaultItemRows: 1,
+    fixedRowHeight: 16,
+    keepFixedHeightInMobile: false,
+    keepFixedWidthInMobile: false,
+    scrollSensitivity: 10,
+    scrollSpeed: 20,
+    enableEmptyCellClick: false,
+    enableOccupiedCellDrop: true,
+    enableEmptyCellContextMenu: true,
+    enableEmptyCellDrop: true,
+    enableEmptyCellDrag: false,
+    emptyCellDragMaxCols: 50,
+    emptyCellDragMaxRows: 50,
+    ignoreMarginInRow: false,
+    draggable: {
+      enabled: true,
+    },
+    resizable: {
+      enabled: true,
+    },
+    swap: true,
+    pushItems: true,
+    disablePushOnDrag: false,
+    disablePushOnResize: false,
+    pushDirections: { north: true, east: true, south: true, west: true },
+    pushResizeItems: false,
+    displayGrid: DisplayGrid.Always,
+    disableWindowResize: false,
+    disableWarnings: false,
+    scrollToNewItems: false,
+  };
+  
+  constructor(private commonService: CommonService){}
+
   ngOnInit(){
+    this.tableData = structuredClone(this.listViewData);
     console.log("called list view component");
+    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
+      if(element.cta){
+        if(element.cta['click']?.type == 0){
+          this.ctaFunctionCaller(element);
+        }
+      }
+    })
+  }
+
+  ctaFunctionCaller(element: FieldInterface){
+    if(element.cta){
+      if(element.cta['click'].detail?.url){
+        const functionName: string = element.cta['click'].detail?.url;
+        console.log("Function Name",functionName)
+        switch(functionName){
+          case 'getData':
+            this.getData(element);
+            break;
+        }
+      }
+    }
+  }
+
+  getData(element: FieldInterface){
+    this.tableData = structuredClone(this.groupByData)
   }
 
 }

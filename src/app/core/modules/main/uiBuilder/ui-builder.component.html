@@ -35,7 +35,32 @@
       -->
       <gridster-item class="tableHeight" [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TABLE'">
-        <app-table [element]="item.value" [columns]="item.value.childs" [columnWidth]="columnWidth"></app-table>
+        <app-table [element]="item.value" [columnData]="tableData" [columns]="item.value.childs" [columnWidth]="columnWidth"
+        [printHeader]="true"></app-table>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - CHIPS 
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CHIP'">
+        <app-chips [element]="item.value"></app-chips>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - ICON 
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'ICON'">
+        <app-icon [element]="item.value"></app-icon>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - TOGGLE CHIP 
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TOGGLE_CHIP'">
+        <app-toggle-chip [element]="item.value"></app-toggle-chip>
       </gridster-item>
 
 

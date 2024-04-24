@@ -1,0 +1,14 @@
+.chipStyle {
+    background-color: var(--chip-background-color) !important;
+    border: 1px solid var(--chip-border-color);
+    width: 100%;
+    height: 1.25rem;
+    display: block;
+}
+
+.iconStyle {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-wrap: wrap;
+}

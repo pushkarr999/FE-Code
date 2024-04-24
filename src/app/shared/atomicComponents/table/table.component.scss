@@ -11,11 +11,6 @@
     border: none; // Remove border from table header
   }
   
-  td {
-    // margin:16px;
-    // border-bottom: 1px solid var(--table-divider-color);
-  }
-  
   tr:hover {
     background-color: var(--table-row-hover) !important;
   }
@@ -28,12 +23,6 @@
     margin-left: 0rem !important;
   }
   
-  .scroll {
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    display: block; //! ask kamran sir
-  }
   
   
   
@@ -104,10 +93,6 @@
     height: 100px;
   }
   
-  .borderHover:hover{
-    // border: 1px solid #ccc;
-  }
-  
   // .pageLoader{
   //   height: 4rem;
   //   width:4rem;
@@ -165,6 +150,24 @@
 
   .hoveredRow {
     background-color: var(--table-row-hover); /* Change the background color as desired */
+  }
+
+  .groupByHeader {
+    display: flex;
+  }
+
+  .tableHeight {
+    height: 100%;
+    // overflow: scroll;
+  }
+
+  .widthScroll{
+    overflow: revert !important;
+    height: 2rem;
+  }
+
+  .gridsterScroll {
+    overflow: revert;
   }
   
 

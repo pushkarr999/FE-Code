@@ -35,6 +35,7 @@ export class UiBuilderComponent {
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   @Input() gridsterOptions!: GridsterConfig;
+  @Input() tableData!: { [key: string] : any};
   isMagic: boolean = false;
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
@@ -123,7 +124,7 @@ export class UiBuilderComponent {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('changes have occurred');
+    console.log('changes have occurred',changes);
   }
 
 

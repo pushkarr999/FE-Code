@@ -15,11 +15,11 @@ export default interface FieldInterface {
     fPos?: number;
     desc?: string;
     fLabel?: string;
-    fKey: string;
+    fKey?: string;
     value?: any;
     valRepresentation?: number;
     fType?: number;
-    fValue?: string | number | boolean;
+    fValue?: any;
     valueOptions?: Array<{
     fKey: string;
     fLabel: string;
@@ -66,5 +66,6 @@ export default interface FieldInterface {
             };
         }
     }; // check afterward
+    data?:any
 }
     

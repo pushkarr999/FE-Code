@@ -20,7 +20,7 @@ export class MainComponent {
     //this listens to cta emitted from uiBuilder
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       console.log("Got to main",element)
-      if(element.cta){
+      if(element.cta && element?.cta['click']?.type === 1){
         const url:any = element?.cta['click']?.detail?.view + '/' + element?.cta['click']?.detail?.url;
         this.router.navigateByUrl(url);
       }

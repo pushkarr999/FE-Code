@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTableModule } from '@angular/material/table';
+import { MatChipsModule } from '@angular/material/chips';
 // import { PortalModule } from '@angular/cdk/portal';
 
 @NgModule({
@@ -21,7 +22,8 @@ import { MatTableModule } from '@angular/material/table';
     MatInputModule,
     MatMenuModule,
     MatDividerModule,
-    MatTableModule
+    MatTableModule,
+    MatChipsModule
     // PortalModule,
   ],
   exports: [
@@ -32,7 +34,8 @@ import { MatTableModule } from '@angular/material/table';
     MatInputModule,
     MatMenuModule,
     MatDividerModule,
-    MatTableModule
+    MatTableModule,
+    MatChipsModule
     // PortalModule,
   ],
 })

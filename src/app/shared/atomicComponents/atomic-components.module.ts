@@ -8,12 +8,18 @@ import { DirectivesModule } from '../directives/directives.module';
 import { ButtonComponent } from './button/button.component';
 import { TableComponent } from './table/table.component';
 import { GridsterModule } from 'angular-gridster2';
+import { TableListViewComponent } from './tableListView/table-list-view.component';
+import { TableGroupByComponent } from './tableGroupBy/table-group-by.component';
+import { ChipsComponent } from './chips/chips.component';
+import { PaginatorComponent } from './paginator/paginator.component';
+import { IconComponent } from './icon/icon.component';
+import { ToggleChipComponent } from './toggleChip/toggle-chip.component';
 
 @NgModule({
   declarations: [
     ColorPickerComponent, 
     DividerComponent, 
-    ButtonComponent, TableComponent,
+    ButtonComponent, TableComponent, TableListViewComponent, TableGroupByComponent, ChipsComponent, PaginatorComponent, IconComponent, ToggleChipComponent,
   ],
   imports: [
     CommonModule,
@@ -26,7 +32,10 @@ import { GridsterModule } from 'angular-gridster2';
     ColorPickerComponent, 
     DividerComponent,
     ButtonComponent,
-    TableComponent
+    TableComponent,
+    ChipsComponent,
+    IconComponent,
+    ToggleChipComponent
   ],
 })
 export class AtomicComponentsModule {}
