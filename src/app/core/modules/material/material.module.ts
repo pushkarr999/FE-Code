@@ -9,7 +9,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTableModule } from '@angular/material/table';
 import { MatChipsModule } from '@angular/material/chips';
-// import { PortalModule } from '@angular/cdk/portal';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSelectModule } from '@angular/material/select';
 
 @NgModule({
   declarations: [],
@@ -23,8 +24,9 @@ import { MatChipsModule } from '@angular/material/chips';
     MatMenuModule,
     MatDividerModule,
     MatTableModule,
-    MatChipsModule
-    // PortalModule,
+    MatChipsModule,
+    MatSnackBarModule,
+    MatSelectModule,
   ],
   exports: [
     MatTooltipModule,
@@ -35,8 +37,9 @@ import { MatChipsModule } from '@angular/material/chips';
     MatMenuModule,
     MatDividerModule,
     MatTableModule,
-    MatChipsModule
-    // PortalModule,
+    MatChipsModule,
+    MatSnackBarModule,
+    MatSelectModule,
   ],
 })
 export class MaterialModule {}

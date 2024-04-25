@@ -3,27 +3,75 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Injectable({
-    providedIn: 'root',
+  providedIn: 'root',
 })
 export class IconRegistryService {
-    title = 'EazyIot';
-    constructor(
-        private iconRegistry: MatIconRegistry,
-        private sanitizer: DomSanitizer
-    ) {}
-    registerIconsFromSVG() {
-        this.iconRegistry.addSvgIcon(
-            'backArrow',
-            this.sanitizer.bypassSecurityTrustResourceUrl(
-                '../assets/images/backArrow.svg', //svg resource
-            )
-        );
+  title = 'EazyIot';
+  constructor(
+    private iconRegistry: MatIconRegistry,
+    private sanitizer: DomSanitizer
+  ) {}
+  registerIconsFromSVG() {
+    this.iconRegistry.addSvgIcon(
+      'backArrow',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/backArrow.svg' //svg resource
+      )
+    );
 
-        this.iconRegistry.addSvgIcon(
-        'frontArrow',
-        this.sanitizer.bypassSecurityTrustResourceUrl(
-            '../assets/images/frontArrow.svg' //svg resource
-        )
-        );
-    }
+    this.iconRegistry.addSvgIcon(
+      'frontArrow',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/frontArrow.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'tick',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/icon-success.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'error',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/icon-error.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'info',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/icon-information.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'loader',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/loader.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'down',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/down.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'tooltip',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/info.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'warn',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/icon-warning.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'modalcross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/modalcross.svg' //svg resource
+      )
+    );
+  }
 }

@@ -1,0 +1,16 @@
+<!-- [ngClass]="{ 'successMessage': data.isSuccess,'warningMessage': data.isWarn, 'infoMessage': data.isInfo,'errorMessage': data.isError,'errorsMessage':data.isError}"> -->
+<div class="toasterDiv"
+  [ngClass]="{ 'successMessage': data.isSuccess,'warningMessage': data.isWarn, 'infoMessage': data.isInfo,'errorMessage': data.isError,'errorsMessage':data.isError}">
+  <div class="leftBar"></div>
+
+  <div class="toasterContent">
+
+    <mat-icon class="toasterIcon" [svgIcon]="getIcon()"></mat-icon>
+    <div class="toasterText">
+      <div class="title">{{ data.title }}</div>
+      <div class="message" *ngIf="data.message?.length>0">{{data.message}}</div>
+    </div>
+
+    <mat-icon class="modalCross" svgIcon="modalcross" (click)="closeToaster()"></mat-icon>
+  </div>
+</div>

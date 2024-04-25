@@ -18,6 +18,10 @@ import { ToggleChipComponent } from './toggleChip/toggle-chip.component';
 import { ColorPickerModule } from 'ngx-color-picker';
 import { CheckboxComponent } from './checkbox/checkbox.component';
 import { ToggleComponent } from './toggle/toggle.component';
+import { ToasterComponent } from './toaster/toaster.component';
+import { CustomTooltipComponent } from './customTooltip/custom-tooltip.component';
+import { LoaderComponent } from './loader/loader.component';
+import { DropdownComponent } from './dropdown/dropdown.component';
 
 @NgModule({
   declarations: [
@@ -28,14 +32,21 @@ import { ToggleComponent } from './toggle/toggle.component';
      TableGroupByComponent, ChipsComponent, PaginatorComponent, 
     IconComponent,
      ToggleChipComponent
-  , CheckboxComponent, ToggleComponent],
+  , CheckboxComponent, ToggleComponent,  CheckboxComponent,
+    ToggleComponent,
+    ToasterComponent,
+    CustomTooltipComponent,
+    LoaderComponent,
+    DropdownComponent,],
   imports: [
     CommonModule,
     MaterialModule, 
     FormsModule,
     DirectivesModule,
     GridsterModule
-  , ColorPickerModule],
+  , ColorPickerModule,
+
+],
   exports: [
     ColorPickerComponent, 
     DividerComponent,
@@ -44,6 +55,11 @@ import { ToggleComponent } from './toggle/toggle.component';
     ChipsComponent,
     IconComponent,
     ToggleChipComponent
-  , CheckboxComponent, ToggleComponent],
+  , CheckboxComponent, ToggleComponent,  CheckboxComponent,
+    ToggleComponent,
+    ToasterComponent,
+    CustomTooltipComponent,
+    LoaderComponent,
+    DropdownComponent,],
 })
 export class AtomicComponentsModule {}

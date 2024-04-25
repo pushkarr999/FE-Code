@@ -1,3 +1,57 @@
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.mat-mdc-select-arrow-wrapper {
+  display: none !important;
+}
+
+.mat-form-field-disabled {
+  .mat-mdc-select-placeholder {
+    color: #dee2e6;
+  }
+  .mat-mdc-select-value-text {
+    color: #495057;
+  }
+}
+.mat-mdc-form-field-type-mat-select .mat-mdc-text-field-wrapper {
+  height: 1.5rem;
+}
+.mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+  padding: 0 !important;
+}
+.mat-mdc-select-placeholder,
+.mat-mdc-select-value {
+  font-size: 0.75rem;
+}
+
+.mat-mdc-option {
+  height: 32px !important;
+  min-height: 32px !important;
+}
+.mat-mdc-option:hover:not(.mdc-list-item--disabled),
+.mat-mdc-option:focus.mdc-list-item,
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  background-color: #f8f9fa !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled)
+  .mdc-list-item__primary-text {
+  color: #326ee9 !important;
+}
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(
+    .mat-mdc-option-multiple
+  ) {
+  background-color: #e9ecef !important;
+}
+.mat-mdc-option .mat-pseudo-checkbox-minimal {
+  display: none;
+}
+.mat-mdc-select-panel {
+  max-height: 15rem !important;
+}
+
 .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
   display: flex;
 }

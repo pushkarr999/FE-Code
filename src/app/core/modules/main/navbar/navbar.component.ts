@@ -54,7 +54,7 @@ export class NavbarComponent {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: false,
+	      enabled: false,
     },
     resizable: {
       enabled: false,

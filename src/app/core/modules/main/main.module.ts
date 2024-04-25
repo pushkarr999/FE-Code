@@ -8,12 +8,15 @@ import { UiBuilderComponent } from './uiBuilder/ui-builder.component';
 import { GridsterModule } from 'angular-gridster2';
 import { MainComponent } from './main/main.component';
 import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
+import { ToolTipRendererDirective } from 'src/app/shared/directives/tooltip-renderer.directive';
 import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 
 @NgModule({
   declarations: [
     NavbarComponent,
     UiBuilderComponent,
+   
+    ToolTipRendererDirective,
     MainComponent,
   ],
   imports: [
