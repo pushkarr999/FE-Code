@@ -1,0 +1,3 @@
+<mat-form-field ngModel class="textBox small" appearance="outline">
+    <input maxlength="25" (input)="inputChanges($event)" [(ngModel)]="element.fValue" matInput [placeholder]="element.fLabel || ''">
+</mat-form-field>

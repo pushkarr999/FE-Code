@@ -19,5 +19,9 @@ export class ChipsComponent {
         'background-color': 'pink'
       }
     }
+    console.log("Element length",this.element.fLabel?.length)
+    if(this.element.fLabel !== undefined && this.element.fLabel?.length > 22){
+      this.element.fLabel = this.element.fLabel.substring(0,22) + '...'
+    }
   }
 }

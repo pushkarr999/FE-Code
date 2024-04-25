@@ -60,7 +60,31 @@
       -->
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TOGGLE_CHIP'">
-        <app-toggle-chip [element]="item.value"></app-toggle-chip>
+        <app-toggle-chip class="chips" [element]="item.value"></app-toggle-chip>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - FILTER
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'FILTER'">
+        <app-filter [element]="item.value"></app-filter>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - TEXTBOX
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXTBOX'">
+        <app-textbox [element]="item.value"></app-textbox>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - TEXTAREA
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXTAREA'">
+        <app-textarea [element]="item.value"></app-textarea>
       </gridster-item>
 
 

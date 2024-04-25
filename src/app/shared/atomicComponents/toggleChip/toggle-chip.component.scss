@@ -2,5 +2,37 @@
     background-color: var(--chip-background-color) !important;
     border: 1px solid var(--chip-border-color);
     width: 1.5rem;
-    height: 1.25rem;
+    height: 100%;
+}
+
+.custom-chip {
+    display: flex;
+    border: 1px solid var(--chip-border-color);
+    border-radius: 1rem;
+    padding: 0rem 0.75rem;
+    background-color: var(--chip-background-color);
+    height: 100%;
+    overflow: hidden;
+    width: 0.75rem;
+    font-size: var(--chip-font-size);
+    font-weight: var(--chip-font-weight);
+    line-height: var(--chip-line-height);
+}
+
+.custom-chip:hover {
+    background-color: var(--chip-hover-color);
+    cursor: pointer;
+}
+
+.operator {
+    width: 100%;
+    display: flex;
+    align-content: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: 100%;
+}
+
+p {
+    display: contents;
 }

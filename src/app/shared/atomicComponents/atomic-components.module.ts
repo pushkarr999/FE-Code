@@ -18,6 +18,9 @@ import { ToggleChipComponent } from './toggleChip/toggle-chip.component';
 import { ColorPickerModule } from 'ngx-color-picker';
 import { CheckboxComponent } from './checkbox/checkbox.component';
 import { ToggleComponent } from './toggle/toggle.component';
+import { FilterComponent } from './filter/filter.component';
+import { TextboxComponent } from './textbox/textbox.component';
+import { TextareaComponent } from './textarea/textarea.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +31,7 @@ import { ToggleComponent } from './toggle/toggle.component';
      TableGroupByComponent, ChipsComponent, PaginatorComponent, 
     IconComponent,
      ToggleChipComponent
-  , CheckboxComponent, ToggleComponent],
+  , CheckboxComponent, ToggleComponent, FilterComponent, TextboxComponent, TextareaComponent],
   imports: [
     CommonModule,
     MaterialModule, 
@@ -44,6 +47,7 @@ import { ToggleComponent } from './toggle/toggle.component';
     ChipsComponent,
     IconComponent,
     ToggleChipComponent
-  , CheckboxComponent, ToggleComponent],
+  , CheckboxComponent, ToggleComponent, TextboxComponent, TextareaComponent,
+FilterComponent],
 })
 export class AtomicComponentsModule {}
