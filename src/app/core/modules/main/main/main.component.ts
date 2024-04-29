@@ -10,7 +10,7 @@ import { ComponentPortal } from '@angular/cdk/portal';
 import { Component, ComponentRef, OnInit } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import {
   CompactType,
   DisplayGrid,
