@@ -15,7 +15,29 @@
 
                 <!-- Actual Rows -->
                 <ng-container>
-                    <app-table-list-view [dataSource]="dataSource" [column]="column.value"></app-table-list-view>
+                    <div *ngFor="let row of dataSource?.data; let j = index" class="tableRow bgColors"
+                        [ngClass]="{'hoveredRow': hoveredRowIndex === j}" (mouseover)="hoveredRowIndex = j" (mouseout)="hoveredRowIndex = null">
+                            <div [ngClass]="{'check': column.value.valRepresentation == 12, 'checkBoxTable': column.value.valRepresentation == 7}">
+                                <span [ngClass]="column.value.clickable && !column.value.disabled ? 'clickable' : ''" class="tableData">
+                                    <div *ngIf="column.value !== undefined" class="textRepresentation"
+                                        style="padding-left: 10px !important; padding: 5px;">
+                                        
+                                        <ng-container *ngIf="column.value.fKey !== undefined && column.value.valRepresentation !== undefined  && VAL_REPRESENTATION[column.value.valRepresentation] === 'TEXT'">
+                                            <div [customStyle]="column">
+                                                {{ row[column.value.fKey] }}
+                                            </div>
+                                        </ng-container>
+
+                                        <div *ngIf="column.value.valRepresentation !== undefined  && VAL_REPRESENTATION[column.value.valRepresentation] === 'BUTTON'">
+                                            <app-button [element]="column"></app-button>
+                                        </div>
+
+                                    </div>
+                                </span>
+                            </div>
+                    </div>
+
+
                 </ng-container>
             </gridster-item>
         </ng-container>
@@ -43,6 +65,6 @@
             </ng-container>
         </div>
     </gridster>
-    <app-table-group-by [dataSource]="dataSource" [type]="dataType" [element]="element" [columnWidth]="columnWidth"
+    <app-table-group-by [dataSource]="dataSource" [type]="dataType" [element]="element" [columnWidth]="columnWidth" [ngStyle]="{'width' : childWidth + 'px', 'display':'block'}"
     [groupId]="columnData['groupId']"></app-table-group-by>
 </div>

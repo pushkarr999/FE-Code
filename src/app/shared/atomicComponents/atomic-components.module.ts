@@ -8,7 +8,6 @@ import { DirectivesModule } from '../directives/directives.module';
 import { ButtonComponent } from './button/button.component';
 import { TableComponent } from './table/table.component';
 import { GridsterModule } from 'angular-gridster2';
-import { TableListViewComponent } from './tableListView/table-list-view.component';
 import { TableGroupByComponent } from './tableGroupBy/table-group-by.component';
 import { ChipsComponent } from './chips/chips.component';
 import { PaginatorComponent } from './paginator/paginator.component';
@@ -21,17 +20,18 @@ import { ToggleComponent } from './toggle/toggle.component';
 import { FilterComponent } from './filter/filter.component';
 import { TextboxComponent } from './textbox/textbox.component';
 import { TextareaComponent } from './textarea/textarea.component';
+import { AccordionComponent } from './accordion/accordion.component';
 
 @NgModule({
   declarations: [
     ColorPickerComponent, 
     DividerComponent, 
     ButtonComponent, 
-    TableComponent, TableListViewComponent,
+    TableComponent,
      TableGroupByComponent, ChipsComponent, PaginatorComponent, 
     IconComponent,
      ToggleChipComponent
-  , CheckboxComponent, ToggleComponent, FilterComponent, TextboxComponent, TextareaComponent],
+  , CheckboxComponent, ToggleComponent, FilterComponent, TextboxComponent, TextareaComponent, AccordionComponent],
   imports: [
     CommonModule,
     MaterialModule, 
@@ -48,6 +48,6 @@ import { TextareaComponent } from './textarea/textarea.component';
     IconComponent,
     ToggleChipComponent
   , CheckboxComponent, ToggleComponent, TextboxComponent, TextareaComponent,
-FilterComponent],
+FilterComponent, AccordionComponent],
 })
 export class AtomicComponentsModule {}

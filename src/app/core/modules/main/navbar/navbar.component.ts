@@ -19,7 +19,7 @@ export class NavbarComponent {
   
   gridsterBodyOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
-    compactType: CompactType.None,
+    compactType: CompactType.CompactUp,
     margin: 0,
     outerMargin: true,
     outerMarginTop: null,
@@ -75,7 +75,7 @@ export class NavbarComponent {
     "dashboard" : {
       "fLabel" : "Dashboards",
       "fKey" : "dashboard",
-      "fIcon" : "dashboard",
+      "fIcon" : "frontArrow",
       "cta" : {
         "click" : {
           "type" : (1),
@@ -88,14 +88,15 @@ export class NavbarComponent {
       layout:{
         x: 0,
         y:1,
-        rows:2,
+        rows:10,
         cols:1
       },
       isVisible:{
         '1400': true
       },
       "privilege" : true,
-      valRepresentation: 0
+      valRepresentation: 14,
+      fValue: true
     },
     "reports" : {
         "fLabel" : "Reports",

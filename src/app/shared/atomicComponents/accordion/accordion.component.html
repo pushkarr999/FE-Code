@@ -1,0 +1,9 @@
+<mat-expansion-panel [expanded]="element.fValue" class="expansionClass" [customStyle]="element" hideToggle="true" (click)="openPanel()">
+    <mat-expansion-panel-header class="expansionHeader">
+        <mat-panel-title>
+            <app-icon [element]="appIcon"></app-icon>
+            <p class="panelTitle">{{element.fValue}}</p>
+            <app-icon [element]="expansionPanelIcon"></app-icon>
+        </mat-panel-title>
+    </mat-expansion-panel-header>
+</mat-expansion-panel>

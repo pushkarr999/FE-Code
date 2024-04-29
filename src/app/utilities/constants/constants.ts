@@ -13,5 +13,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
     9: 'TOGGLE_CHIP',
     10: 'FILTER',
     11: 'TEXTBOX',
-    12: 'TEXTAREA'
+    12: 'TEXTAREA',
+    13: 'RADIO',
+    14: 'ACCORDION'
 };
