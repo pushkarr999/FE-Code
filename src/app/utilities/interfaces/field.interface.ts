@@ -43,7 +43,7 @@ export default interface FieldInterface {
   fIcon?: string;
   refKey?: string;
   unit?: string;
-  layout: {
+  layout?: {
     x: number;
     y: number;
     rows: number;

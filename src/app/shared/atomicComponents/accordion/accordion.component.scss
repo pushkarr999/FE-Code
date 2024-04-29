@@ -1,0 +1,17 @@
+.mat-expansion-panel:not([class*='mat-elevation-z']) {
+    box-shadow: none;
+    border: none;
+    height: 2rem !important;
+}
+
+.expansionHeader {
+    height: 2rem !important;
+    padding: 0;
+    padding-right: 1rem;
+}
+
+.panelTitle {
+    font-size: var(--accordion-header-font-size);
+    line-height: var(--accordion-header-line-height);
+    font-weight: var(--accordion-header-font-weight);
+}

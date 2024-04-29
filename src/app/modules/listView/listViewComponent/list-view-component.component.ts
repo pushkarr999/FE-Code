@@ -363,7 +363,7 @@ export class ListViewComponent {
         "TEXT345": {
           fKey: "COLUMN3",
           fLabel: "Column 3",
-          valRepresentation: 2,
+          valRepresentation: 0,
           layout: {
             x:41,
             y:0,
@@ -500,12 +500,174 @@ export class ListViewComponent {
       layout:{
         x:15,
         y:10,
-        rows:5,
-        cols:3
+        rows:15,
+        cols:15
       },
-      fValue: '',
       fLabel: 'placeholder',
       fKey: 'FILTER123',
+      fIcon: 'frontArrow',
+      fValue:[
+        {
+          fKey:'Filter',
+          data:[],          
+        },
+        {
+          fKey:'GroupBy',
+          data:["Group1","Group2"],          
+        },
+        {
+          fKey:'Query',
+          data:["query1"],          
+        }   
+      ],
+      childs:{
+        "Filter":{
+          fLabel: "Filter",
+          fKey: "Filter",
+          "valRepresentation": 6,
+          fValue:[],
+          childs:{
+            "filter1" : {
+              fKey:"filter1",
+              fLabel: 'Filter 1'
+            },
+            "filter2" : {
+              fKey:"filter2",
+              fLabel: 'Filter 2'
+            },
+            "filter3" : {
+              fKey:"filter3",
+              fLabel: 'Filter 3'
+            }
+          }
+        },
+        "GroupBy":{
+          fLabel: "Group By",
+          fKey: "GroupBy",
+          "valRepresentation": 6,
+          fValue:["Group1","Group2"],
+          childs:{
+            "Group1" : {
+              fKey:"Group1",
+              fLabel: 'Group 1',
+              fValue: true
+            },
+            "Group2" : {
+              fKey:"Group2",
+              fLabel: 'Group 2',
+              fValue: true
+            },
+            "Group3" : {
+              fKey:"Group3",
+              fLabel: 'Group 3'
+            }
+          }
+        },
+        "Query":{
+          fLabel: "Query",
+          fKey: "Query",
+          "valRepresentation": 13,
+          fValue:["query1"],
+          childs:{
+            "query1" : {
+              fLabel: 'Query 1',
+              fKey:"query1",
+              data:[
+                {
+                  fKey:'Filter',
+                  data:[],          
+                },
+                {
+                  fKey:'GroupBy',
+                  data:[],          
+                },
+                {
+                  fKey:'Query',
+                  data:["query1"],          
+                } 
+              ],
+              fValue: false
+            },
+            "query2" : {
+              fLabel: 'Query 2',
+              data:[
+                {
+                  fKey:'Filter',
+                  data:[
+                    {
+                      fKey:"filter1",
+                      fLabel: 'Filter 1'
+                    }, {
+                      fKey: 'toggleElement1234',
+                      fValue: '&',
+                      fLabel: '&',
+                      data: ['&', '||', '!']
+                    },
+                    {
+                      fKey:"filter2",
+                      fLabel: 'Filter 2'
+                    }, {
+                      fKey: 'toggleElement2345',
+                      fValue: '&',
+                      fLabel: '&',
+                      data: ['&', '||', '!']
+                    },
+                    {
+                      fKey:"filter3",
+                      fLabel: 'Filter 3'
+                    }
+                  ],          
+                },
+                {
+                  fKey:'GroupBy',
+                  data:[
+                    {
+                      fKey:"Group1",
+                      fLabel: 'Group 1',
+                    },
+                    {
+                      fKey:"Group2",
+                      fLabel: 'Group 2',
+                    },
+                  ],          
+                },
+                {
+                  fKey:'Query',
+                  data:["query2"],          
+                } 
+              ],
+              fKey:"query2",
+              fValue: false,
+            },
+            "query3" : {
+              fLabel: 'Query 3',
+              data:[
+                {
+                  fKey:'Filter',
+                  data:[],          
+                },
+                {
+                  fKey:'GroupBy',
+                  data:[{
+                    fKey:"Group1",
+                    fLabel: 'Group 1',
+                  },
+                  {
+                    fKey:"Group2",
+                    fLabel: 'Group 2',
+                  }],          
+                },
+                {
+                  fKey:'Query',
+                  data:["query3"],          
+                } 
+              ],
+              fKey:"query3",
+              fValue: true
+            }
+          }
+        }
+      },
       theme:{
         "background-color": 'blue',
       }

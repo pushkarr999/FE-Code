@@ -103,5 +103,26 @@ export class IconRegistryService {
         '../assets/images/modalcross.svg' //svg resource
       )
     );
+
+    this.iconRegistry.addSvgIcon(
+      'downArrow',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/icon-caret-default.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'downArrowActive',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/icon-caret-active-closed.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'upArrowActive',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/icon-caret-active-open.svg' //svg resource
+      )
+    );
   }
 }

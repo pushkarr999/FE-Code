@@ -1,4 +1,3 @@
-<p>textarea works!</p>
 <mat-form-field class="textAreaFormField" appearance="outline">
-    <textarea matInput class="textArea">{{element.fValue}}</textarea>
+    <textarea matInput class="textArea" [placeholder]="element.fLabel || ''">{{element.fValue}}</textarea>
 </mat-form-field>

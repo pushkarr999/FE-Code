@@ -18,6 +18,7 @@ export class TableComponent implements OnChanges {
   hoveredRowIndex!:number | null;
   isGroupBy: boolean = false;
   dataType: string = 'list';
+  childWidth: number = 0;
   @Input() columnWidth!: number;
 
   @Input() columnData!: { [key: string] : any};
@@ -96,7 +97,7 @@ export class TableComponent implements OnChanges {
       this.gridsterTableOptions.fixedColWidth = this.columnWidth;
     this.gridsterTableOptions.minCols = this.element.layout?.cols || 60;
     this.gridsterTableOptions.maxCols = 100;
-    console.log('Table Init',this.columnData,this.columns);
+    console.log('Table Init',this.columnData,this.columns, this.columnWidth);
   }
 
   ngOnChanges(changes: SimpleChanges){
@@ -166,7 +167,18 @@ export class TableComponent implements OnChanges {
       disableWarnings: false,
       scrollToNewItems: false,
     };
-    console.log("This is the new table data",this.columnData,changes)
+    console.log("This is the new table data",this.columnData,changes, this.columnWidth, this.element)
+    let cols = 0;
+    if(this.element.childs !== undefined){
+      let childKeys = Object.keys(this.element.childs);
+      childKeys.forEach((key: string) => {
+        if(this.element.childs !== undefined){
+          let childCols: any = this.element.childs[key].layout?.cols;
+          cols += childCols;
+        }
+      })
+    }
+    this.childWidth = cols * this.columnWidth;
     if(changes['columnData']){
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];

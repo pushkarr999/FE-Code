@@ -44,7 +44,7 @@
       -->
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CHIP'">
-        <app-chips [element]="item.value"></app-chips>
+        <app-chips class="chips" [element]="item.value"></app-chips>
       </gridster-item>
 
       <!-- 
@@ -68,7 +68,7 @@
       -->
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'FILTER'">
-        <app-filter [element]="item.value"></app-filter>
+        <app-filter class="filterHeight" [element]="item.value"></app-filter>
       </gridster-item>
 
       <!-- 
@@ -85,6 +85,14 @@
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXTAREA'">
         <app-textarea [element]="item.value"></app-textarea>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - ACCORDION
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'ACCORDION'">
+        <app-accordion [element]="item.value"></app-accordion>
       </gridster-item>
 
 

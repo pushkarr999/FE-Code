@@ -16,7 +16,8 @@
   <gridster [ngStyle]="{ 'background-color': bgColor }" [options]="gridsterOptions">
     <ng-container *ngFor="let item of gridsterPolicy | keyvalue; let i = index">
 
-      <gridster-item (click)="selectItem(item, $event)" [item]="item.value.layout">
+      <gridster-item *ngIf="item.value && item.value.layout" (click)="selectItem(item, $event)"
+        [item]="item.value.layout">
         <div [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
 
           <mat-form-field

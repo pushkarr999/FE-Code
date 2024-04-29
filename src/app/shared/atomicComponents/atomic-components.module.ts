@@ -8,7 +8,6 @@ import { DirectivesModule } from '../directives/directives.module';
 import { ButtonComponent } from './button/button.component';
 import { TableComponent } from './table/table.component';
 import { GridsterModule } from 'angular-gridster2';
-import { TableListViewComponent } from './tableListView/table-list-view.component';
 import { TableGroupByComponent } from './tableGroupBy/table-group-by.component';
 import { ChipsComponent } from './chips/chips.component';
 import { PaginatorComponent } from './paginator/paginator.component';
@@ -30,6 +29,7 @@ import { PopupMenuComponent } from './popupMenu/popup-menu.component';
 import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-builder.component';
 import { FormComponent } from './form/form.component';
 import { FormBuilderComponent } from './form-builder/form-builder.component';
+import { AccordionComponent } from './accordion/accordion.component';
 
 @NgModule({
   declarations: [
@@ -37,7 +37,7 @@ import { FormBuilderComponent } from './form-builder/form-builder.component';
     DividerComponent,
     ButtonComponent,
     TableComponent,
-    TableListViewComponent,
+
     TableGroupByComponent,
     ChipsComponent,
     PaginatorComponent,
@@ -49,6 +49,7 @@ import { FormBuilderComponent } from './form-builder/form-builder.component';
     FilterComponent,
     TextboxComponent,
     TextareaComponent,
+    AccordionComponent,
     CheckboxComponent,
     ToggleComponent,
     ToasterComponent,
@@ -82,6 +83,7 @@ import { FormBuilderComponent } from './form-builder/form-builder.component';
     TextboxComponent,
     TextareaComponent,
     FilterComponent,
+    AccordionComponent,
     CheckboxComponent,
     ToggleComponent,
     ToasterComponent,
