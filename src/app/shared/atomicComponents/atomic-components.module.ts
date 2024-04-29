@@ -22,44 +22,77 @@ import { ToasterComponent } from './toaster/toaster.component';
 import { CustomTooltipComponent } from './customTooltip/custom-tooltip.component';
 import { LoaderComponent } from './loader/loader.component';
 import { DropdownComponent } from './dropdown/dropdown.component';
+import { FilterComponent } from './filter/filter.component';
+import { TextboxComponent } from './textbox/textbox.component';
+import { TextareaComponent } from './textarea/textarea.component';
+import { TabsComponent } from './tabs/tabs.component';
+import { PopupMenuComponent } from './popupMenu/popup-menu.component';
+import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-builder.component';
+import { FormComponent } from './form/form.component';
+import { FormBuilderComponent } from './form-builder/form-builder.component';
 
 @NgModule({
   declarations: [
-    ColorPickerComponent, 
-    DividerComponent, 
-    ButtonComponent, 
-    TableComponent, TableListViewComponent,
-     TableGroupByComponent, ChipsComponent, PaginatorComponent, 
+    ColorPickerComponent,
+    DividerComponent,
+    ButtonComponent,
+    TableComponent,
+    TableListViewComponent,
+    TableGroupByComponent,
+    ChipsComponent,
+    PaginatorComponent,
     IconComponent,
-     ToggleChipComponent
-  , CheckboxComponent, ToggleComponent,  CheckboxComponent,
+    ToggleChipComponent,
+
+    CheckboxComponent,
+    ToggleComponent,
+    FilterComponent,
+    TextboxComponent,
+    TextareaComponent,
+    CheckboxComponent,
     ToggleComponent,
     ToasterComponent,
     CustomTooltipComponent,
     LoaderComponent,
-    DropdownComponent,],
+    DropdownComponent,
+    TabsComponent,
+    PopupMenuComponent,
+    UiBuilderComponent,
+    FormComponent,
+    FormBuilderComponent,
+  ],
   imports: [
     CommonModule,
-    MaterialModule, 
+    MaterialModule,
     FormsModule,
     DirectivesModule,
-    GridsterModule
-  , ColorPickerModule,
-
-],
+    GridsterModule,
+    ColorPickerModule,
+  ],
   exports: [
-    ColorPickerComponent, 
+    ColorPickerComponent,
     DividerComponent,
     ButtonComponent,
     TableComponent,
     ChipsComponent,
     IconComponent,
-    ToggleChipComponent
-  , CheckboxComponent, ToggleComponent,  CheckboxComponent,
+    ToggleChipComponent,
+    CheckboxComponent,
+    ToggleComponent,
+    TextboxComponent,
+    TextareaComponent,
+    FilterComponent,
+    CheckboxComponent,
     ToggleComponent,
     ToasterComponent,
     CustomTooltipComponent,
     LoaderComponent,
-    DropdownComponent,],
+    DropdownComponent,
+    TabsComponent,
+    PopupMenuComponent,
+    UiBuilderComponent,
+    FormComponent,
+    FormBuilderComponent,
+  ],
 })
 export class AtomicComponentsModule {}

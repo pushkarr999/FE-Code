@@ -1,0 +1,17 @@
+.form-builder {
+  height: 100vh;
+}
+.expansionClass {
+  height: 15rem;
+}
+.jjk {
+  height: 15rem;
+}
+
+.formHeader {
+  display: flex;
+  justify-content: space-between;
+  .buttonDiv {
+    display: flex;
+  }
+}

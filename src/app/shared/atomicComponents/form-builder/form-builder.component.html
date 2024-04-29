@@ -1,0 +1,37 @@
+<form class="form-builder" (ngSubmit)="onSubmit()">
+  <!-- <div class="formHeader">
+    <div class="formTitle">
+      Form Title.
+    </div>
+    <div class="buttonDiv">
+
+      <div>
+        Refrsh
+      </div>
+      <div>
+        Save
+      </div>
+    </div>
+  </div> -->
+  <gridster [ngStyle]="{ 'background-color': bgColor }" [options]="gridsterOptions">
+    <ng-container *ngFor="let item of gridsterPolicy | keyvalue; let i = index">
+
+      <gridster-item (click)="selectItem(item, $event)" [item]="item.value.layout">
+        <div [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
+
+          <mat-form-field
+            *ngIf="item.value.fKey && item.value.valRepresentation && VAL_REPRESENTATION[item.value.valRepresentation] == 'TEXTBOX'">
+            <input #ip type="text" matInput [formControlName]="item.value.fKey" />
+            <mat-error>
+              {{ getErrors(fieldsFormArray.controls[i], item.value.fKey) }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+
+        <app-button
+          *ngIf="item.value.fKey && item.value.valRepresentation && VAL_REPRESENTATION[item.value.valRepresentation] == 'BUTTON'"></app-button>
+      </gridster-item>
+    </ng-container>
+  </gridster>
+</form>

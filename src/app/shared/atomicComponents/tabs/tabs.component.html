@@ -1,0 +1,26 @@
+<div #htmlTabs class="tabs">
+  <mat-tab-group #tabgroup (selectedTabChange)="changeTab(tabgroup, $event)" [@.disabled]="true"
+    [selectedIndex]="tabIndex" mat-stretch-tabs="false">
+
+    <div *ngFor="let tab of displayedTabs;let i=index;">
+
+
+      <mat-tab tabindex="{{i}}" label="{{tab.fLabel}}" class="matTabs">
+
+        <mat-divider class="marginer divider"></mat-divider>
+
+        <ng-template mat-tab-label>
+
+          <div class="matTabLabel">{{tab.fLabel}}</div>
+        </ng-template>
+
+
+
+        Contents for {{tab.fLabel}} {{tabIndex}} tab
+
+      </mat-tab>
+
+    </div>
+  </mat-tab-group>
+
+</div>

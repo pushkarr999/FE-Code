@@ -11,6 +11,9 @@ import { MatTableModule } from '@angular/material/table';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSelectModule } from '@angular/material/select';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatRippleModule } from '@angular/material/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [],
@@ -27,6 +30,10 @@ import { MatSelectModule } from '@angular/material/select';
     MatChipsModule,
     MatSnackBarModule,
     MatSelectModule,
+    MatTabsModule,
+    MatRippleModule,
+    FormsModule,
+    ReactiveFormsModule,
   ],
   exports: [
     MatTooltipModule,
@@ -40,6 +47,10 @@ import { MatSelectModule } from '@angular/material/select';
     MatChipsModule,
     MatSnackBarModule,
     MatSelectModule,
+    MatTabsModule,
+    MatRippleModule,
+    FormsModule,
+    ReactiveFormsModule,
   ],
 })
 export class MaterialModule {}

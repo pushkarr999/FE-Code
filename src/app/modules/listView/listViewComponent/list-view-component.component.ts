@@ -321,32 +321,6 @@ export class ListViewComponent {
         "background-color": 'blue'
       }
     },
-    "TEXT3": {
-      valRepresentation: 2,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:50,
-        y:5,
-        rows:2,
-        cols:10
-      },
-      "cta" : {
-        "click" : {
-          "type" : 0,
-          "detail" : {
-            "url" : "getData",
-            "view" : "list"
-          }
-        },
-      },
-      fLabel: 'Hii',
-      fKey: 'Text123',
-      theme:{
-        "background-color": 'blue'
-      }
-    },
     "TABLE": {
       valRepresentation: 4,
       isVisible: {
@@ -518,6 +492,117 @@ export class ListViewComponent {
         "background-color": 'blue',
       }
     },
+    "FILTER": {
+      valRepresentation: 10,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:15,
+        y:10,
+        rows:5,
+        cols:3
+      },
+      fValue: '',
+      fLabel: 'placeholder',
+      fKey: 'FILTER123',
+      theme:{
+        "background-color": 'blue',
+      }
+    },
+    "BUTTON1": {
+      valRepresentation: 2,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:0,
+        y:5,
+        rows:10,
+        cols:10
+      },
+      "cta" : {
+        "click" : {
+          "type" : 0,
+          "detail" : {
+            "url" : "getData",
+            "view" : "list"
+          }
+        },
+      },
+      fLabel: 'Manage',
+      fIcon: 'frontArrow',
+      fKey: 'Text123',
+      theme:{
+        'border': '1px solid #326EE9 !important',
+        'border-radius': '0.25rem',
+        'color' : '#326EE9'
+      }
+    },
+    "BUTTON2": {
+      valRepresentation: 2,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:0,
+        y:5,
+        rows:10,
+        cols:2
+      },
+      "cta" : {
+        "click" : {
+          "type" : 0,
+          "detail" : {
+            "url" : "getData",
+            "view" : "list"
+          }
+        },
+      },
+      fIcon: 'frontArrow',
+      fKey: 'Text123',
+      theme:{
+        'border': '1px solid #326EE9 !important',
+        'border-radius': '0.25rem',
+        'color' : '#326EE9'
+      }
+    },
+    "TEXTBOX": {
+      valRepresentation: 11,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:15,
+        y:10,
+        rows:15,
+        cols:15
+      },
+      fValue: 'ABC',
+      fLabel: 'placeholder123',
+      fKey: 'FILTER123',
+      theme:{
+        "background-color": 'blue',
+      }
+    },
+    "TEXTAREA": {
+      valRepresentation: 12,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:15,
+        y:10,
+        rows:15,
+        cols:15
+      },
+      fValue: 'ABC',
+      fLabel: 'placeholder123',
+      fKey: 'FILTER123',
+      theme:{
+        "background-color": 'blue',
+      }
+    },
   };
 
   gridsterOptions: GridsterConfig = {
@@ -557,10 +642,10 @@ export class ListViewComponent {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: true,
+      enabled: false,
     },
     resizable: {
-      enabled: true,
+      enabled: false,
     },
     swap: true,
     pushItems: true,

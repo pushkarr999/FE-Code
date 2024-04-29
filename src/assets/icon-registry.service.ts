@@ -56,6 +56,36 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+      'down',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/down.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'chevronRight',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/chevronRight.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'chevronRight',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/chevronRight.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'downArrow',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/downArrow.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'hamburger',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/hamburger.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'tooltip',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/info.svg' //svg resource

@@ -8,6 +8,7 @@
   min-height: 3.5rem;
   max-height: 7.25rem;
   height: 100%;
+  position: relative;
 
   width: 32.5rem;
   max-width: calc(100% - 24px);
@@ -28,15 +29,23 @@
     flex-direction: column;
     font-size: 0.75rem;
     max-width: 25rem;
-
+    width: inherit;
     .title {
       white-space: nowrap;
+      // width: 60ch;
+      width: inherit;
+      max-width: 60ch;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
     }
     .message {
       font-size: 0.75rem;
       // margin-left: 2.75rem;
       font-weight: 400;
+      width: inherit;
       color: #495057;
+      text-wrap: balance;
       margin-bottom: 1rem;
     }
   }
@@ -46,7 +55,7 @@
   }
   .modalCross {
     width: 0.75rem;
-    margin-right: 1rem;
+    // margin-right: 1rem;
     cursor: pointer;
     position: absolute;
     right: 1rem;
@@ -55,6 +64,7 @@
 .leftBar {
   background-color: var(--color);
   width: 1rem;
+  min-width: 1rem;
   border-radius: 0.25rem 0 0 0.25rem;
 }
 
@@ -80,4 +90,9 @@
   --color: var(--error-color);
   color: var(--error-color);
   stroke: var(--error-color);
+}
+@media screen and (max-width: 900px) {
+  .title {
+    max-width: 40ch;
+  }
 }

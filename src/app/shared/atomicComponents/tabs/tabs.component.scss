@@ -1,0 +1,19 @@
+.matTabLabel {
+  font-size: 0.75rem;
+  color: inherit;
+
+  width: 25ch;
+  max-width: 25ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tabs {
+  display: flex;
+}
+.tabIcons {
+  cursor: pointer;
+}
+.matTabs {
+  background-color: red !important;
+}

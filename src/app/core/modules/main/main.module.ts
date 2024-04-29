@@ -12,13 +12,7 @@ import { ToolTipRendererDirective } from 'src/app/shared/directives/tooltip-rend
 import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 
 @NgModule({
-  declarations: [
-    NavbarComponent,
-    UiBuilderComponent,
-   
-    ToolTipRendererDirective,
-    MainComponent,
-  ],
+  declarations: [NavbarComponent, ToolTipRendererDirective, MainComponent],
   imports: [
     CommonModule,
     MainRoutingModule,
@@ -27,9 +21,6 @@ import { DirectivesModule } from 'src/app/shared/directives/directives.module';
     DirectivesModule,
     AtomicComponentsModule,
   ],
-  exports: [
-    UiBuilderComponent
-  ]
+  exports: [AtomicComponentsModule],
 })
-
 export class MainModule {}

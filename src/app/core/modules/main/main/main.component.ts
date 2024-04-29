@@ -1,13 +1,30 @@
-import { Component } from '@angular/core';
+import {
+  FlexibleConnectedPositionStrategy,
+  FlexibleConnectedPositionStrategyOrigin,
+  Overlay,
+  OverlayPositionBuilder,
+  OverlayRef,
+} from '@angular/cdk/overlay';
+import { ComponentPortal } from '@angular/cdk/portal';
+import { Component, ComponentRef, OnInit } from '@angular/core';
+import { MatIcon } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
+import {
+  CompactType,
+  DisplayGrid,
+  GridType,
+  GridsterConfig,
+} from 'angular-gridster2';
+import { CustomTooltipComponent } from 'src/app/shared/atomicComponents/customTooltip/custom-tooltip.component';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss']
+  styleUrls: ['./main.component.scss'],
 })
 export class MainComponent {
   
@@ -18,14 +35,19 @@ export class MainComponent {
     private snackBar: MatSnackBar,
     private _overlayPositionBuilder: OverlayPositionBuilder
   ) {}
-  ngOnInit(): void {   //this listens to cta emitted from uiBuilder
+  ngOnInit(): void {
+    //this listens to cta emitted from uiBuilder
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
-      console.log("Got to main",element)
-      if(element.cta && element?.cta['click']?.type === 1){
-        const url:any = element?.cta['click']?.detail?.view + '/' + element?.cta['click']?.detail?.url;
+      console.log('Got to main', element);
+      if (element.cta && element?.cta['click']?.type === 1) {
+        const url: any =
+          element?.cta['click']?.detail?.view +
+          '/' +
+          element?.cta['click']?.detail?.url;
         this.router.navigateByUrl(url);
       }
-    })
+    });
+  }
 
   private _overlayRef!: OverlayRef;
   openInfoToaster() {
