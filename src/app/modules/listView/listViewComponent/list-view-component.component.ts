@@ -1,769 +1,890 @@
-import { Component } from '@angular/core';
-import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
+import { Component, Input } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+import {
+  CompactType,
+  DisplayGrid,
+  GridType,
+  GridsterConfig,
+} from 'angular-gridster2';
 
 @Component({
   selector: 'app-list-view-component',
   templateUrl: './list-view-component.component.html',
-  styleUrls: ['./list-view-component.component.scss']
+  styleUrls: ['./list-view-component.component.scss'],
 })
 export class ListViewComponent {
+  tableData: { [key: string]: any } = {};
 
-  tableData: { [key: string] : any } = {};
+  listViewData: { [key: string]: any } = {
+    type: 'list',
+    data: [
+      { Fruit: 'Apple', Location: 'Mumbai', COLUMN3: 'R1C3', COLUMN4: 'R1C4' },
+      { Fruit: 'Apple', Location: 'Mumbai', COLUMN3: 'R2C3', COLUMN4: 'R2C4' },
+      { Fruit: 'Apple', Location: 'Delhi', COLUMN3: 'R3C3', COLUMN4: 'R3C4' },
+      { Fruit: 'Apple', Location: 'Delhi', COLUMN3: 'R4C3', COLUMN4: 'R4C4' },
+      { Fruit: 'Apple', Location: '', COLUMN3: 'R5C3', COLUMN4: 'R5C4' },
 
-  listViewData: { [key: string] : any} = 
-    { 
-      type: 'list',
-      data:[
-        { "Fruit": "Apple", "Location": "Mumbai", "COLUMN3": "R1C3", "COLUMN4": "R1C4" },
-        { "Fruit": "Apple", "Location": "Mumbai", "COLUMN3": "R2C3", "COLUMN4": "R2C4" },
-        { "Fruit": "Apple", "Location": "Delhi", "COLUMN3": "R3C3", "COLUMN4": "R3C4" },
-        { "Fruit": "Apple", "Location": "Delhi", "COLUMN3": "R4C3", "COLUMN4": "R4C4" },
-        { "Fruit": "Apple", "Location": "", "COLUMN3": "R5C3", "COLUMN4": "R5C4" },
+      { Fruit: 'Mango', Location: 'Mumbai', COLUMN3: 'R6C3', COLUMN4: 'R6C4' },
+      { Fruit: 'Mango', Location: 'Delhi', COLUMN3: 'R7C3', COLUMN4: 'R7C4' },
+      { Fruit: 'Mango', Location: 'Delhi', COLUMN3: 'R8C3', COLUMN4: 'R8C4' },
+      { Fruit: 'Mango', Location: '', COLUMN3: 'R9C3', COLUMN4: 'R9C4' },
+      { Fruit: 'Mango', Location: '', COLUMN3: 'R10C3', COLUMN4: 'R10C4' },
 
-        { "Fruit": "Mango", "Location": "Mumbai", "COLUMN3": "R6C3", "COLUMN4": "R6C4" },
-        { "Fruit": "Mango", "Location": "Delhi", "COLUMN3": "R7C3", "COLUMN4": "R7C4" },
-        { "Fruit": "Mango", "Location": "Delhi", "COLUMN3": "R8C3", "COLUMN4": "R8C4" },
-        { "Fruit": "Mango", "Location": "", "COLUMN3": "R9C3", "COLUMN4": "R9C4" },
-        { "Fruit": "Mango", "Location": "", "COLUMN3": "R10C3", "COLUMN4": "R10C4" },
+      {
+        Fruit: 'Banana',
+        Location: 'Mumbai',
+        COLUMN3: 'R11C3',
+        COLUMN4: 'R11C4',
+      },
+      {
+        Fruit: 'Banana',
+        Location: 'Mumbai',
+        COLUMN3: 'R12C3',
+        COLUMN4: 'R12C4',
+      },
+      {
+        Fruit: 'Banana',
+        Location: 'Mumbai',
+        COLUMN3: 'R13C3',
+        COLUMN4: 'R13C4',
+      },
+      {
+        Fruit: 'Banana',
+        Location: 'Delhi',
+        COLUMN3: 'R14C3',
+        COLUMN4: 'R14C4',
+      },
+      {
+        Fruit: 'Banana',
+        Location: 'Delhi',
+        COLUMN3: 'R15C3',
+        COLUMN4: 'R15C4',
+      },
 
-        { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R11C3", "COLUMN4": "R11C4" },
-        { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R12C3", "COLUMN4": "R12C4" },
-        { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R13C3", "COLUMN4": "R13C4" },
-        { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R14C3", "COLUMN4": "R14C4" },
-        { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R15C3", "COLUMN4": "R15C4" },
+      {
+        Fruit: 'Orange',
+        Location: 'Mumbai',
+        COLUMN3: 'R16C3',
+        COLUMN4: 'R16C4',
+      },
+      {
+        Fruit: 'Orange',
+        Location: 'Mumbai',
+        COLUMN3: 'R17C3',
+        COLUMN4: 'R17C4',
+      },
+      {
+        Fruit: 'Orange',
+        Location: 'Delhi',
+        COLUMN3: 'R18C3',
+        COLUMN4: 'R18C4',
+      },
+      { Fruit: 'Orange', Location: '', COLUMN3: 'R19C3', COLUMN4: 'R19C4' },
+      { Fruit: 'Orange', Location: '', COLUMN3: 'R20C3', COLUMN4: 'R20C4' },
 
-        { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R16C3", "COLUMN4": "R16C4" },
-        { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R17C3", "COLUMN4": "R17C4" },
-        { "Fruit": "Orange", "Location": "Delhi", "COLUMN3": "R18C3", "COLUMN4": "R18C4" },
-        { "Fruit": "Orange", "Location": "", "COLUMN3": "R19C3", "COLUMN4": "R19C4" },
-        { "Fruit": "Orange", "Location": "", "COLUMN3": "R20C3", "COLUMN4": "R20C4" },
+      {
+        Fruit: 'Grapes',
+        Location: 'Mumbai',
+        COLUMN3: 'R21C3',
+        COLUMN4: 'R21C4',
+      },
+      {
+        Fruit: 'Grapes',
+        Location: 'Mumbai',
+        COLUMN3: 'R22C3',
+        COLUMN4: 'R22C4',
+      },
+      {
+        Fruit: 'Grapes',
+        Location: 'Mumbai',
+        COLUMN3: 'R23C3',
+        COLUMN4: 'R23C4',
+      },
+      {
+        Fruit: 'Grapes',
+        Location: 'Mumbai',
+        COLUMN3: 'R24C3',
+        COLUMN4: 'R24C4',
+      },
+      { Fruit: 'Grapes', Location: '', COLUMN3: 'R25C3', COLUMN4: 'R25C4' },
+    ],
+  };
 
-        { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R21C3", "COLUMN4": "R21C4" },
-        { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R22C3", "COLUMN4": "R22C4" },
-        { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R23C3", "COLUMN4": "R23C4" },
-        { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R24C3", "COLUMN4": "R24C4" },
-        { "Fruit": "Grapes", "Location": "", "COLUMN3": "R25C3", "COLUMN4": "R25C4" }
-      ]
-    }
-  ;
-
-  groupByData: { [key: string] : any} = 
-    {
-      type: 'group',
-      groupId: 0,
-      data: [
-        {
-          key: 'Fruit',
-          value: 'Apple',
-          label: 'Apple',
-          childs:
+  groupByData: { [key: string]: any } = {
+    type: 'group',
+    groupId: 0,
+    data: [
+      {
+        key: 'Fruit',
+        value: 'Apple',
+        label: 'Apple',
+        childs: {
+          type: 'group',
+          groupId: 1,
+          data: [
             {
-              type: 'group',
-              groupId: 1,
-              data:[
-                {
-                  key: 'Location',
-                  value: 'Mumbai',
-                  label: 'Mumbai',
-                  childs: 
-                    {
-                      type: 'list',
-                      data:[
-                        { "Fruit": "Apple", "Location": "Mumbai", "COLUMN3": "R1C3", "COLUMN4": "R1C4" },
-                        { "Fruit": "Apple", "Location": "Mumbai", "COLUMN3": "R2C3", "COLUMN4": "R2C4" },
-                      ]
-                    }
-                  
-                },
-                {
-                  key: 'Location',
-                  value: 'Delhi',
-                  label: 'Delhi',
-                  childs: 
-                    {
-                      type: 'list',
-                      data:[
-                        { "Fruit": "Apple", "Location": "Delhi", "COLUMN3": "R3C3", "COLUMN4": "R3C4" },
-                        { "Fruit": "Apple", "Location": "Delhi", "COLUMN3": "R4C3", "COLUMN4": "R4C4" },
-                      ]
-                    }
-                  
-                },
-                {
-                  key: 'Others',
-                  value: 'Others',
-                  label: 'Others',
-                  childs: 
-                    {
-                      type: 'list',
-                      data:[
-                        { "Fruit": "Apple", "Location": "", "COLUMN3": "R5C3", "COLUMN4": "R5C4" },
-                      ]
-                    }
-                  
-                },
-              ]
-            }
-        },
-        {
-          key: 'Fruit',
-          value: 'Mango',
-          label: 'Mango',
-          childs:
+              key: 'Location',
+              value: 'Mumbai',
+              label: 'Mumbai',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Apple',
+                    Location: 'Mumbai',
+                    COLUMN3: 'R1C3',
+                    COLUMN4: 'R1C4',
+                  },
+                  {
+                    Fruit: 'Apple',
+                    Location: 'Mumbai',
+                    COLUMN3: 'R2C3',
+                    COLUMN4: 'R2C4',
+                  },
+                ],
+              },
+            },
             {
-              type: 'group',
-              groupId: 1,
-              data:[
-                {
-                  key: 'Location',
-                  value: 'Mumbai',
-                  label: 'Mumbai',
-                  childs: 
-                    {
-                      type: 'list',
-                      data:[
-                        { "Fruit": "Mango", "Location": "Mumbai", "COLUMN3": "R6C3", "COLUMN4": "R6C4" },
-                      ]
-                    }
-                  
-                },
-                {
-                  key: 'Location',
-                  value: 'Delhi',
-                  label: 'Delhi',
-                  childs: 
-                    {
-                      type:'list',
-                      data:[
-                        { "Fruit": "Mango", "Location": "Delhi", "COLUMN3": "R7C3", "COLUMN4": "R7C4" },
-                        { "Fruit": "Mango", "Location": "Delhi", "COLUMN3": "R8C3", "COLUMN4": "R8C4" },
-                      ]
-                    }
-                  
-                },
-                {
-                  key: 'Others',
-                  value: 'Others',
-                  label: 'Others',
-                  childs: 
-                    {
-                      type: 'list',
-                      data:[
-                        { "Fruit": "Mango", "Location": "", "COLUMN3": "R9C3", "COLUMN4": "R9C4" },
-                        { "Fruit": "Mango", "Location": "", "COLUMN3": "R10C3", "COLUMN4": "R10C4" },
-                      ]
-                    }
-                  
-                },
-              ]
-            }
-        
+              key: 'Location',
+              value: 'Delhi',
+              label: 'Delhi',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Apple',
+                    Location: 'Delhi',
+                    COLUMN3: 'R3C3',
+                    COLUMN4: 'R3C4',
+                  },
+                  {
+                    Fruit: 'Apple',
+                    Location: 'Delhi',
+                    COLUMN3: 'R4C3',
+                    COLUMN4: 'R4C4',
+                  },
+                ],
+              },
+            },
+            {
+              key: 'Others',
+              value: 'Others',
+              label: 'Others',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Apple',
+                    Location: '',
+                    COLUMN3: 'R5C3',
+                    COLUMN4: 'R5C4',
+                  },
+                ],
+              },
+            },
+          ],
         },
-        // {
-        //   key: 'Fruit',
-        //   value: 'Banana',
-        //   label: 'Banana',
-        //   type: 'group',
-        //   childs:[
-        //     {
-        //       key: 'Location',
-        //       value: 'Mumbai',
-        //       label: 'Mumbai',
-        //       type: 'group',
-        //       childs: [
-        //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R11C3", "COLUMN4": "R11C4" },
-        //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R12C3", "COLUMN4": "R12C4" },
-        //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R13C3", "COLUMN4": "R13C4" },
-        //       ]
-        //     },
-        //     {
-        //       key: 'Location',
-        //       value: 'Delhi',
-        //       label: 'Delhi',
-        //       type: 'group',
-        //       childs: [
-        //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R14C3", "COLUMN4": "R14C4" },
-        //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R15C3", "COLUMN4": "R15C4" },
-        //       ]
-        //     },
+      },
+      {
+        key: 'Fruit',
+        value: 'Mango',
+        label: 'Mango',
+        childs: {
+          type: 'group',
+          groupId: 1,
+          data: [
+            {
+              key: 'Location',
+              value: 'Mumbai',
+              label: 'Mumbai',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Mango',
+                    Location: 'Mumbai',
+                    COLUMN3: 'R6C3',
+                    COLUMN4: 'R6C4',
+                  },
+                ],
+              },
+            },
+            {
+              key: 'Location',
+              value: 'Delhi',
+              label: 'Delhi',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Mango',
+                    Location: 'Delhi',
+                    COLUMN3: 'R7C3',
+                    COLUMN4: 'R7C4',
+                  },
+                  {
+                    Fruit: 'Mango',
+                    Location: 'Delhi',
+                    COLUMN3: 'R8C3',
+                    COLUMN4: 'R8C4',
+                  },
+                ],
+              },
+            },
+            {
+              key: 'Others',
+              value: 'Others',
+              label: 'Others',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Mango',
+                    Location: '',
+                    COLUMN3: 'R9C3',
+                    COLUMN4: 'R9C4',
+                  },
+                  {
+                    Fruit: 'Mango',
+                    Location: '',
+                    COLUMN3: 'R10C3',
+                    COLUMN4: 'R10C4',
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      // {
+      //   key: 'Fruit',
+      //   value: 'Banana',
+      //   label: 'Banana',
+      //   type: 'group',
+      //   childs:[
+      //     {
+      //       key: 'Location',
+      //       value: 'Mumbai',
+      //       label: 'Mumbai',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R11C3", "COLUMN4": "R11C4" },
+      //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R12C3", "COLUMN4": "R12C4" },
+      //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R13C3", "COLUMN4": "R13C4" },
+      //       ]
+      //     },
+      //     {
+      //       key: 'Location',
+      //       value: 'Delhi',
+      //       label: 'Delhi',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R14C3", "COLUMN4": "R14C4" },
+      //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R15C3", "COLUMN4": "R15C4" },
+      //       ]
+      //     },
 
-        //   ]
-        // },
-        // {
-        //   key: 'Fruit',
-        //   value: 'Orange',
-        //   label: 'Orange',
-        //   type: 'group',
-        //   childs:[
-        //     {
-        //       key: 'Location',
-        //       value: 'Mumbai',
-        //       label: 'Mumbai',
-        //       type: 'group',
-        //       childs: [
-        //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R16C3", "COLUMN4": "R16C4" },
-        //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R17C3", "COLUMN4": "R17C4" },
-        //       ]
-        //     },
-        //     {
-        //       key: 'Location',
-        //       value: 'Delhi',
-        //       label: 'Delhi',
-        //       type: 'group',
-        //       childs: [
-        //         { "Fruit": "Orange", "Location": "Delhi", "COLUMN3": "R18C3", "COLUMN4": "R18C4" },
-        //       ]
-        //     },
-        //     {
-        //       key: 'Others',
-        //       value: 'Others',
-        //       label: 'Others',
-        //       type: 'group',
-        //       childs: [
-        //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R19C3", "COLUMN4": "R19C4" },
-        //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R20C3", "COLUMN4": "R20C4" },
-        //       ]
-        //     },
-        //   ]
-        // },
-        // {
-        //   key: 'Fruit',
-        //   value: 'Grapes',
-        //   label: 'Grapes',
-        //   type: 'group',
-        //   childs:[
-        //     {
-        //       key: 'Location',
-        //       value: 'Mumbai',
-        //       label: 'Mumbai',
-        //       type: 'group',
-        //       childs: [
-        //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R21C3", "COLUMN4": "R21C4" },
-        //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R22C3", "COLUMN4": "R22C4" },
-        //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R23C3", "COLUMN4": "R23C4" },
-        //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R24C3", "COLUMN4": "R24C4" },
-        //       ]
-        //     },
-        //     {
-        //       key: 'Others',
-        //       value: 'Others',
-        //       label: 'Others',
-        //       type: 'group',
-        //       childs: [
-        //         { "Fruit": "Grapes", "Location": "", "COLUMN3": "R25C3", "COLUMN4": "R25C4" }
-        //       ]
-        //     },
-        //   ]
-        // },
-      ]
-  }
-  
+      //   ]
+      // },
+      // {
+      //   key: 'Fruit',
+      //   value: 'Orange',
+      //   label: 'Orange',
+      //   type: 'group',
+      //   childs:[
+      //     {
+      //       key: 'Location',
+      //       value: 'Mumbai',
+      //       label: 'Mumbai',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R16C3", "COLUMN4": "R16C4" },
+      //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R17C3", "COLUMN4": "R17C4" },
+      //       ]
+      //     },
+      //     {
+      //       key: 'Location',
+      //       value: 'Delhi',
+      //       label: 'Delhi',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Orange", "Location": "Delhi", "COLUMN3": "R18C3", "COLUMN4": "R18C4" },
+      //       ]
+      //     },
+      //     {
+      //       key: 'Others',
+      //       value: 'Others',
+      //       label: 'Others',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R19C3", "COLUMN4": "R19C4" },
+      //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R20C3", "COLUMN4": "R20C4" },
+      //       ]
+      //     },
+      //   ]
+      // },
+      // {
+      //   key: 'Fruit',
+      //   value: 'Grapes',
+      //   label: 'Grapes',
+      //   type: 'group',
+      //   childs:[
+      //     {
+      //       key: 'Location',
+      //       value: 'Mumbai',
+      //       label: 'Mumbai',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R21C3", "COLUMN4": "R21C4" },
+      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R22C3", "COLUMN4": "R22C4" },
+      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R23C3", "COLUMN4": "R23C4" },
+      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R24C3", "COLUMN4": "R24C4" },
+      //       ]
+      //     },
+      //     {
+      //       key: 'Others',
+      //       value: 'Others',
+      //       label: 'Others',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Grapes", "Location": "", "COLUMN3": "R25C3", "COLUMN4": "R25C4" }
+      //       ]
+      //     },
+      //   ]
+      // },
+    ],
+  };
 
-  groupBy : Array<FieldInterface> = [
+  groupBy: Array<FieldInterface> = [
     {
-      fKey: "TEXT123",
-      fLabel: "TEXT234",
+      fKey: 'TEXT123',
+      fLabel: 'TEXT234',
       valRepresentation: 0,
       layout: {
-        x:0,
-        y:0,
-        rows:1,
-        cols:20
-      }
+        x: 0,
+        y: 0,
+        rows: 1,
+        cols: 20,
+      },
     },
     {
-      fKey: "Location",
-      fLabel: "Location",
+      fKey: 'Location',
+      fLabel: 'Location',
       valRepresentation: 0,
       layout: {
-        x:21,
-        y:0,
-        rows:1,
-        cols:20
-      }
+        x: 21,
+        y: 0,
+        rows: 1,
+        cols: 20,
+      },
     },
-  ]
+  ];
 
   gridsterPolicy: { [key: string]: FieldInterface } = {
-    "TEXT": {
+    TEXT: {
       valRepresentation: 0,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:1,
-        y:0,
-        rows:2,
-        cols:1
+      layout: {
+        x: 1,
+        y: 0,
+        rows: 2,
+        cols: 1,
       },
       fLabel: 'Hii',
       fKey: 'Text123',
-      theme:{
-        "color": 'blue'
-      }
+      theme: {
+        color: 'blue',
+      },
     },
-    "TEXT2": {
+    TEXT2: {
       valRepresentation: 1,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:5,
-        y:10,
-        rows:5,
-        cols:5
+      layout: {
+        x: 5,
+        y: 10,
+        rows: 5,
+        cols: 5,
       },
       fLabel: 'Hii',
       fKey: 'Text123',
-      theme:{
-        "background-color": 'blue'
-      }
+      theme: {
+        'background-color': 'blue',
+      },
     },
-    "TABLE": {
+    TABLE: {
       valRepresentation: 4,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:1,
-        y:10,
-        rows:30,
-        cols:58
+      layout: {
+        x: 1,
+        y: 10,
+        rows: 30,
+        cols: 58,
       },
       fLabel: 'Hii',
       fKey: 'Text123',
-      theme:{
-        "background-color": 'blue'
+      theme: {
+        'background-color': 'blue',
       },
       childs: {
-        "TEXT123": {
-          fKey: "Fruit",
-          fLabel: "Fruit",
+        TEXT123: {
+          fKey: 'Fruit',
+          fLabel: 'Fruit',
           valRepresentation: 0,
           layout: {
-            x:0,
-            y:0,
-            rows:1,
-            cols:20
-          }
+            x: 0,
+            y: 0,
+            rows: 1,
+            cols: 20,
+          },
         },
-        "TEXT234": {
-          fKey: "Location",
-          fLabel: "Location",
+        TEXT234: {
+          fKey: 'Location',
+          fLabel: 'Location',
           valRepresentation: 0,
           layout: {
-            x:21,
-            y:0,
-            rows:1,
-            cols:20
-          }
+            x: 21,
+            y: 0,
+            rows: 1,
+            cols: 20,
+          },
         },
-        "TEXT345": {
-          fKey: "COLUMN3",
-          fLabel: "Column 3",
+        TEXT345: {
+          fKey: 'COLUMN3',
+          fLabel: 'Column 3',
           valRepresentation: 0,
           layout: {
-            x:41,
-            y:0,
-            rows:1,
-            cols:20
-          }
+            x: 41,
+            y: 0,
+            rows: 1,
+            cols: 20,
+          },
         },
-        "TEXT456": {
-          fKey: "COLUMN4",
-          fLabel: "Column 4",
+        TEXT456: {
+          fKey: 'COLUMN4',
+          fLabel: 'Column 4',
           valRepresentation: 0,
           layout: {
-            x:61,
-            y:0,
-            rows:1,
-            cols:20
-          }
-        }
-      }
+            x: 61,
+            y: 0,
+            rows: 1,
+            cols: 20,
+          },
+        },
+      },
     },
-    "CHIPS": {
+    CHIPS: {
       valRepresentation: 8,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:15,
-        y:10,
-        rows:5,
-        cols:5
+      layout: {
+        x: 15,
+        y: 10,
+        rows: 5,
+        cols: 5,
       },
       fLabel: 'Hii',
       fKey: 'Text123',
       fIcon: 'frontArrow',
-      theme:{
-        "background-color": 'blue'
-      }
+      theme: {
+        'background-color': 'blue',
+      },
     },
-    "ICON1": {
+    ICON1: {
       valRepresentation: 7,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:15,
-        y:10,
-        rows:2,
-        cols:2
+      layout: {
+        x: 15,
+        y: 10,
+        rows: 2,
+        cols: 2,
       },
       fValue: 'frontArrow',
       fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-        "scale" : 1,
-      }
+      theme: {
+        'background-color': 'blue',
+        scale: 1,
+      },
     },
-    "ICON2": {
+    ICON2: {
       valRepresentation: 7,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:15,
-        y:10,
-        rows:2,
-        cols:2
+      layout: {
+        x: 15,
+        y: 10,
+        rows: 2,
+        cols: 2,
       },
       fValue: 'frontArrow',
       fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-        "scale": 0.67,
-      }
+      theme: {
+        'background-color': 'blue',
+        scale: 0.67,
+      },
     },
-    "ICON3": {
+    ICON3: {
       valRepresentation: 7,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:15,
-        y:10,
-        rows:2,
-        cols:2
+      layout: {
+        x: 15,
+        y: 10,
+        rows: 2,
+        cols: 2,
       },
       fValue: 'frontArrow',
       fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-        "scale": 0.5,
-      }
+      theme: {
+        'background-color': 'blue',
+        scale: 0.5,
+      },
     },
-    "ICON4": {
+    ICON4: {
       valRepresentation: 7,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:15,
-        y:10,
-        rows:2,
-        cols:2
+      layout: {
+        x: 15,
+        y: 10,
+        rows: 2,
+        cols: 2,
       },
       fValue: 'frontArrow',
       fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-        "scale": 0.34,
-      }
+      theme: {
+        'background-color': 'blue',
+        scale: 0.34,
+      },
     },
-    "Toggle": {
+    Toggle: {
       valRepresentation: 9,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:15,
-        y:10,
-        rows:5,
-        cols:3
+      layout: {
+        x: 15,
+        y: 10,
+        rows: 5,
+        cols: 3,
       },
-      data: ['&','||','!'],
+      data: ['&', '||', '!'],
       fValue: '&',
       fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-      }
+      theme: {
+        'background-color': 'blue',
+      },
     },
-    "FILTER": {
+    FILTER: {
       valRepresentation: 10,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:15,
-        y:10,
-        rows:15,
-        cols:15
+      layout: {
+        x: 15,
+        y: 10,
+        rows: 15,
+        cols: 15,
       },
       fLabel: 'placeholder',
       fKey: 'FILTER123',
       fIcon: 'frontArrow',
-      fValue:[
+      fValue: [
         {
-          fKey:'Filter',
-          data:[],          
+          fKey: 'Filter',
+          data: [],
         },
         {
-          fKey:'GroupBy',
-          data:["Group1","Group2"],          
+          fKey: 'GroupBy',
+          data: ['Group1', 'Group2'],
         },
         {
-          fKey:'Query',
-          data:["query1"],          
-        }   
+          fKey: 'Query',
+          data: ['query1'],
+        },
       ],
-      childs:{
-        "Filter":{
-          fLabel: "Filter",
-          fKey: "Filter",
-          "valRepresentation": 6,
-          fValue:[],
-          childs:{
-            "filter1" : {
-              fKey:"filter1",
-              fLabel: 'Filter 1'
+      childs: {
+        Filter: {
+          fLabel: 'Filter',
+          fKey: 'Filter',
+          valRepresentation: 6,
+          fValue: [],
+          childs: {
+            filter1: {
+              fKey: 'filter1',
+              fLabel: 'Filter 1',
             },
-            "filter2" : {
-              fKey:"filter2",
-              fLabel: 'Filter 2'
+            filter2: {
+              fKey: 'filter2',
+              fLabel: 'Filter 2',
             },
-            "filter3" : {
-              fKey:"filter3",
-              fLabel: 'Filter 3'
-            }
-          }
+            filter3: {
+              fKey: 'filter3',
+              fLabel: 'Filter 3',
+            },
+          },
         },
-        "GroupBy":{
-          fLabel: "Group By",
-          fKey: "GroupBy",
-          "valRepresentation": 6,
-          fValue:["Group1","Group2"],
-          childs:{
-            "Group1" : {
-              fKey:"Group1",
+        GroupBy: {
+          fLabel: 'Group By',
+          fKey: 'GroupBy',
+          valRepresentation: 6,
+          fValue: ['Group1', 'Group2'],
+          childs: {
+            Group1: {
+              fKey: 'Group1',
               fLabel: 'Group 1',
-              fValue: true
+              fValue: true,
             },
-            "Group2" : {
-              fKey:"Group2",
+            Group2: {
+              fKey: 'Group2',
               fLabel: 'Group 2',
-              fValue: true
+              fValue: true,
             },
-            "Group3" : {
-              fKey:"Group3",
-              fLabel: 'Group 3'
-            }
-          }
+            Group3: {
+              fKey: 'Group3',
+              fLabel: 'Group 3',
+            },
+          },
         },
-        "Query":{
-          fLabel: "Query",
-          fKey: "Query",
-          "valRepresentation": 13,
-          fValue:["query1"],
-          childs:{
-            "query1" : {
+        Query: {
+          fLabel: 'Query',
+          fKey: 'Query',
+          valRepresentation: 13,
+          fValue: ['query1'],
+          childs: {
+            query1: {
               fLabel: 'Query 1',
-              fKey:"query1",
-              data:[
+              fKey: 'query1',
+              data: [
                 {
-                  fKey:'Filter',
-                  data:[],          
+                  fKey: 'Filter',
+                  data: [],
                 },
                 {
-                  fKey:'GroupBy',
-                  data:[],          
+                  fKey: 'GroupBy',
+                  data: [],
                 },
                 {
-                  fKey:'Query',
-                  data:["query1"],          
-                } 
+                  fKey: 'Query',
+                  data: ['query1'],
+                },
               ],
-              fValue: false
+              fValue: false,
             },
-            "query2" : {
+            query2: {
               fLabel: 'Query 2',
-              data:[
+              data: [
                 {
-                  fKey:'Filter',
-                  data:[
+                  fKey: 'Filter',
+                  data: [
                     {
-                      fKey:"filter1",
-                      fLabel: 'Filter 1'
-                    }, {
+                      fKey: 'filter1',
+                      fLabel: 'Filter 1',
+                    },
+                    {
                       fKey: 'toggleElement1234',
                       fValue: '&',
                       fLabel: '&',
-                      data: ['&', '||', '!']
+                      data: ['&', '||', '!'],
                     },
                     {
-                      fKey:"filter2",
-                      fLabel: 'Filter 2'
-                    }, {
+                      fKey: 'filter2',
+                      fLabel: 'Filter 2',
+                    },
+                    {
                       fKey: 'toggleElement2345',
                       fValue: '&',
                       fLabel: '&',
-                      data: ['&', '||', '!']
+                      data: ['&', '||', '!'],
                     },
                     {
-                      fKey:"filter3",
-                      fLabel: 'Filter 3'
-                    }
-                  ],          
+                      fKey: 'filter3',
+                      fLabel: 'Filter 3',
+                    },
+                  ],
                 },
                 {
-                  fKey:'GroupBy',
-                  data:[
+                  fKey: 'GroupBy',
+                  data: [
                     {
-                      fKey:"Group1",
+                      fKey: 'Group1',
                       fLabel: 'Group 1',
                     },
                     {
-                      fKey:"Group2",
+                      fKey: 'Group2',
                       fLabel: 'Group 2',
                     },
-                  ],          
+                  ],
                 },
                 {
-                  fKey:'Query',
-                  data:["query2"],          
-                } 
+                  fKey: 'Query',
+                  data: ['query2'],
+                },
               ],
-              fKey:"query2",
+              fKey: 'query2',
               fValue: false,
             },
-            "query3" : {
+            query3: {
               fLabel: 'Query 3',
-              data:[
+              data: [
                 {
-                  fKey:'Filter',
-                  data:[],          
+                  fKey: 'Filter',
+                  data: [],
                 },
                 {
-                  fKey:'GroupBy',
-                  data:[{
-                    fKey:"Group1",
-                    fLabel: 'Group 1',
-                  },
-                  {
-                    fKey:"Group2",
-                    fLabel: 'Group 2',
-                  }],          
+                  fKey: 'GroupBy',
+                  data: [
+                    {
+                      fKey: 'Group1',
+                      fLabel: 'Group 1',
+                    },
+                    {
+                      fKey: 'Group2',
+                      fLabel: 'Group 2',
+                    },
+                  ],
                 },
                 {
-                  fKey:'Query',
-                  data:["query3"],          
-                } 
+                  fKey: 'Query',
+                  data: ['query3'],
+                },
               ],
-              fKey:"query3",
-              fValue: true
-            }
-          }
-        }
+              fKey: 'query3',
+              fValue: true,
+            },
+          },
+        },
       },
-      theme:{
-        "background-color": 'blue',
-      }
+      theme: {
+        'background-color': 'blue',
+      },
     },
-    "BUTTON1": {
+    BUTTON1: {
       valRepresentation: 2,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:0,
-        y:5,
-        rows:10,
-        cols:10
+      layout: {
+        x: 0,
+        y: 5,
+        rows: 10,
+        cols: 10,
       },
-      "cta" : {
-        "click" : {
-          "type" : 0,
-          "detail" : {
-            "url" : "getData",
-            "view" : "list"
-          }
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'getData',
+            view: 'list',
+          },
         },
       },
       fLabel: 'Manage',
       fIcon: 'frontArrow',
       fKey: 'Text123',
-      theme:{
-        'border': '1px solid #326EE9 !important',
+      theme: {
+        border: '1px solid #326EE9 !important',
         'border-radius': '0.25rem',
-        'color' : '#326EE9'
-      }
+        color: '#326EE9',
+      },
+      childs: {
+        TEXT: {
+          valRepresentation: 0,
+          isVisible: {
+            '1400': true,
+          },
+          layout: {
+            x: 1,
+            y: 0,
+            rows: 2,
+            cols: 1,
+          },
+          fLabel: 'Hii',
+          fKey: 'Text123',
+          theme: {
+            color: 'blue',
+          },
+        },
+      },
     },
-    "BUTTON2": {
+    BUTTON2: {
       valRepresentation: 2,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:0,
-        y:5,
-        rows:10,
-        cols:2
+      layout: {
+        x: 0,
+        y: 5,
+        rows: 10,
+        cols: 2,
       },
-      "cta" : {
-        "click" : {
-          "type" : 0,
-          "detail" : {
-            "url" : "getData",
-            "view" : "list"
-          }
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'getData',
+            view: 'list',
+          },
         },
       },
       fIcon: 'frontArrow',
       fKey: 'Text123',
-      theme:{
-        'border': '1px solid #326EE9 !important',
+      theme: {
+        border: '1px solid #326EE9 !important',
         'border-radius': '0.25rem',
-        'color' : '#326EE9'
-      }
+        color: '#326EE9',
+      },
     },
-    "TEXTBOX": {
+    TEXTBOX: {
       valRepresentation: 11,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:15,
-        y:10,
-        rows:15,
-        cols:15
+      layout: {
+        x: 15,
+        y: 10,
+        rows: 15,
+        cols: 15,
       },
       fValue: 'ABC',
       fLabel: 'placeholder123',
       fKey: 'FILTER123',
-      theme:{
-        "background-color": 'blue',
-      }
+      theme: {
+        'background-color': 'blue',
+      },
     },
-    "TEXTAREA": {
+    TEXTAREA: {
       valRepresentation: 12,
       isVisible: {
-        '1400': true
+        '1400': true,
       },
-      layout:{
-        x:15,
-        y:10,
-        rows:15,
-        cols:15
+      layout: {
+        x: 15,
+        y: 10,
+        rows: 15,
+        cols: 15,
       },
       fValue: 'ABC',
       fLabel: 'placeholder123',
       fKey: 'FILTER123',
-      theme:{
-        "background-color": 'blue',
-      }
+      theme: {
+        'background-color': 'blue',
+      },
     },
   };
 
@@ -820,27 +941,27 @@ export class ListViewComponent {
     disableWarnings: false,
     scrollToNewItems: false,
   };
-  
-  constructor(private commonService: CommonService){}
 
-  ngOnInit(){
+  constructor(private commonService: CommonService) {}
+
+  ngOnInit() {
     this.tableData = structuredClone(this.listViewData);
-    console.log("called list view component");
+    console.log('called list view component');
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
-      if(element.cta){
-        if(element.cta['click']?.type == 0){
+      if (element.cta) {
+        if (element.cta['click']?.type == 0) {
           this.ctaFunctionCaller(element);
         }
       }
-    })
+    });
   }
 
-  ctaFunctionCaller(element: FieldInterface){
-    if(element.cta){
-      if(element.cta['click'].detail?.url){
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        console.log("Function Name",functionName)
-        switch(functionName){
+        console.log('Function Name', functionName);
+        switch (functionName) {
           case 'getData':
             this.getData(element);
             break;
@@ -849,8 +970,7 @@ export class ListViewComponent {
     }
   }
 
-  getData(element: FieldInterface){
-    this.tableData = structuredClone(this.groupByData)
+  getData(element: FieldInterface) {
+    this.tableData = structuredClone(this.groupByData);
   }
-
 }

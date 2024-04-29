@@ -5,6 +5,11 @@
 @import url("../src/app/core/modules/material/material.scss");
 @import url("app/utilities/constants/constants.scss");
 
-.mat-mdc-standard-chip .mdc-evolution-chip__action--primary{
-    padding: 0 !important;
+.mat-mdc-standard-chip .mdc-evolution-chip__action--primary {
+  padding: 0 !important;
+}
+
+@font-face {
+  font-family: "Volkorn";
+  src: url("./assets/images/Vollkorn/Vollkorn-VariableFont_wght.ttf");
 }

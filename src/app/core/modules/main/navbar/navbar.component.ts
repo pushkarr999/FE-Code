@@ -1,12 +1,17 @@
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { Component, Input } from '@angular/core';
-import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
+import {
+  CompactType,
+  DisplayGrid,
+  GridType,
+  GridsterConfig,
+} from 'angular-gridster2';
 import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss']
+  styleUrls: ['./navbar.component.scss'],
 })
 export class NavbarComponent {
 
@@ -16,7 +21,7 @@ export class NavbarComponent {
   openTab: string = '';
 
   hoverTimeout!: ReturnType<typeof setTimeout>;
-  
+
   gridsterBodyOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
     compactType: CompactType.CompactUp,
@@ -54,7 +59,7 @@ export class NavbarComponent {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-	      enabled: false,
+      enabled: false,
     },
     resizable: {
       enabled: false,
@@ -72,107 +77,123 @@ export class NavbarComponent {
   };
 
   @Input() policy: { [key: string]: FieldInterface } = {
-    "dashboard" : {
-      "fLabel" : "Dashboards",
-      "fKey" : "dashboard",
-      "fIcon" : "frontArrow",
-      "cta" : {
-        "click" : {
-          "type" : (1),
-          "detail" : {
-            "url" : "dashboard",
-            "view" : "list"
-          }
+    dashboard: {
+      fLabel: 'Dashboards',
+      fKey: 'dashboard',
+      fIcon: 'frontArrow',
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: 'dashboard',
+            view: 'list',
+          },
         },
       },
-      layout:{
+      layout: {
         x: 0,
-        y:1,
-        rows:10,
-        cols:1
+        y: 1,
+        rows: 10,
+        cols: 2,
       },
-      isVisible:{
-        '1400': true
+      isVisible: {
+        '1400': true,
       },
-      "privilege" : true,
+      privilege: true,
       valRepresentation: 14,
-      fValue: true
+      fValue: true,
     },
-    "reports" : {
-        "fLabel" : "Reports",
-        "fIcon" : "reports",
-        "fKey" : "report",
-        layout:{
-          x: 0,
-          y:5,
-          rows:2,
-          cols:1
-        },
-        isVisible:{
-          '1400': true
-        },
-        "cta" : {
-          "click" : {
-            "type" : (1),
-            "detail" : {
-              "url" : "reports",
-              "view" : "list"
-            }
+    reports: {
+      fLabel: 'Reports',
+      fIcon: 'reports',
+      fKey: 'report',
+      layout: {
+        x: 0,
+        y: 5,
+        rows: 2,
+        cols: 2,
+      },
+      isVisible: {
+        '1400': true,
+      },
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: 'reports',
+            view: 'list',
           },
         },
-        "privilege" : true,
-        valRepresentation: 0
+      },
+      privilege: true,
+      valRepresentation: 0,
     },
-    "devices" : {
-        "fLabel" : "Devices",
-        "fIcon" : "device",
-        "fKey" : "device",
-        layout:{
-          x: 0,
-          y:10,
-          rows:2,
-          cols:1
-        },
-        "privilege" : true,
-        isVisible:{
-          '1400': true
-        },
-        "cta" : {
-          "click" : {
-            "type" : (1),
-            "detail" : {
-              "url" : "devices",
-              "view" : "list"
-            }
+    devices: {
+      fLabel: 'Devices',
+      fIcon: 'device',
+      fKey: 'device',
+      layout: {
+        x: 0,
+        y: 10,
+        rows: 2,
+        cols: 2,
+      },
+      privilege: true,
+      isVisible: {
+        '1400': true,
+      },
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: 'devices',
+            view: 'list',
           },
         },
-        valRepresentation: 0
+      },
+      valRepresentation: 0,
     },
-    "Workflow" : {
-        "fLabel" : "Workflow",
-        "fIcon" : "workflow",
-        "fKey" : "workflow",
-        layout:{
-          x: 0,
-          y:15,
-          rows:2,
-          cols:1
-        },
-        isVisible:{
-          '1400': true
-        },
-        "cta" : {
-          "click" : {
-            "type" : (1),
-            "detail" : {
-              "url" : "workflow",
-              "view" : "detail"
-            }
+    Workflow: {
+      fLabel: 'Workflow',
+      fIcon: 'workflow',
+      fKey: 'workflow',
+      layout: {
+        x: 0,
+        y: 15,
+        rows: 2,
+        cols: 2,
+      },
+      isVisible: {
+        '1400': true,
+      },
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: 'workflow',
+            view: 'detail',
           },
         },
-        valRepresentation: 0
+      },
+      valRepresentation: 0,
     },
-  }
+    text1: {
+      fKey: 'text1',
+      fLabel: 'text1',
+      // labelType: 'h1-medium',
+      theme: {},
+      layout: {
+        x: 0,
+        y: 0,
+        rows: 3,
+        cols: 5,
+      },
+      isVisible: {
+        1400: true,
+      },
+      valRepresentation: 0,
+    },
+  };
 
   toggleSideNav() {
     /**

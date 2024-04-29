@@ -21,6 +21,8 @@ import {
   GridsterComponent,
 } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { Router } from '@angular/router';
+import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 
 @Component({
   selector: 'app-ui-builder',
@@ -35,7 +37,7 @@ export class UiBuilderComponent {
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   @Input() gridsterOptions!: GridsterConfig;
-  @Input() tableData!: { [key: string] : any};
+  @Input() tableData!: { [key: string]: any };
   isMagic: boolean = false;
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
@@ -100,10 +102,14 @@ export class UiBuilderComponent {
     };
   }
 
-  constructor(private commonService: CommonService) {
+  constructor(private commonService: CommonService, private router: Router) {
     console.log('isMagic', this.isMagic);
   }
 
+  field: FieldInterface = {
+    fKey: 'key1',
+    fLabel: 'label1',
+  };
   onResized() {
     window.dispatchEvent(new Event('resize'));
     console.log('// this.adjustNameGap( itemComponent)');
@@ -114,7 +120,18 @@ export class UiBuilderComponent {
     this.onResized();
   }
 
+  breadcrumb!: BreadcrumbInterface[];
+
   ngOnInit(): void {
+    const str = localStorage.getItem('breadcrumb');
+
+    console.log('>>>>>', str);
+
+    if (str != null) {
+      this.breadcrumb = JSON.parse(str);
+    }
+    console.log('>>>>>>', this.breadcrumb);
+
     console.log('received policy', this.gridsterPolicy);
   }
 
@@ -145,12 +162,36 @@ export class UiBuilderComponent {
         console.log('Column Width:', this.columnWidth, this.gridsterPolicy);
     }
   }
-
-  callCta(item : FieldInterface){
-    console.log("Clicked Item",item)
-    if(!isNotPresent(item.cta)){
+  callCta(item: FieldInterface) {
+    console.log('Clicked Item', item);
+    if (!isNotPresent(item.cta)) {
       this.commonService.callCta(item);
     }
   }
 
+  // onClick(item: FieldInterface) {
+  //   if (item.fKey !== 'reset') {
+  //     // let value = item.routeTo;
+  //     let route = `/${value}`;
+  //     if (this.router.url != route) {
+  //       this.router.navigateByUrl(route).then((x: any) => {
+  //         console.log(x, 'navigation output');
+  //         const newBreadcrumb = { label: item.fLabel, url: route };
+  //         this.breadcrumb.push(newBreadcrumb);
+  //         localStorage.setItem('breadcrumb', JSON.stringify(this.breadcrumb));
+  //       });
+  //     }
+  //   } else {
+  //     this.breadcrumb.splice(0, this.breadcrumb.length);
+  //     let value = item.routeTo;
+  //     let route = `/${value}`;
+  //     this.router.navigateByUrl(route);
+  //     const newBreadcrumb = {
+  //       label: 'pneumonoultramicroscopicsilicovolcanoconiosis',
+  //       url: '/',
+  //     };
+  //     this.breadcrumb.push(newBreadcrumb);
+  //     localStorage.setItem('breadcrumb', JSON.stringify(this.breadcrumb));
+  //   }
+  // }
 }

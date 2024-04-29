@@ -1,6 +1,16 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ColorPickerComponent } from './colorPicker/color-picker.component';
+import { LabelTextComponent } from './labelText/label-text.component';
+import { MainModule } from 'src/app/core/modules/main/main.module';
+import { CustomStyleDirectives } from '../directives/custom-style.directive';
+import { TextBoxComponent } from './textBox/text-box.component';
+import { MatFormField, MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
+
 import { MaterialModule } from 'src/app/core/modules/material/material.module';
 import { FormsModule } from '@angular/forms';
 import { DividerComponent } from './divider/divider.component';
@@ -36,7 +46,11 @@ import { AccordionComponent } from './accordion/accordion.component';
     ColorPickerComponent,
     DividerComponent,
     ButtonComponent,
+
     TableComponent,
+    LabelTextComponent,
+    TextBoxComponent,
+    BreadcrumbComponent,
 
     TableGroupByComponent,
     ChipsComponent,
@@ -68,6 +82,11 @@ import { AccordionComponent } from './accordion/accordion.component';
     FormsModule,
     DirectivesModule,
     GridsterModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    RouterModule,
     ColorPickerModule,
   ],
   exports: [
@@ -75,6 +94,10 @@ import { AccordionComponent } from './accordion/accordion.component';
     DividerComponent,
     ButtonComponent,
     TableComponent,
+    LabelTextComponent,
+    CustomStyleDirectives,
+    TextBoxComponent,
+    BreadcrumbComponent,
     ChipsComponent,
     IconComponent,
     ToggleChipComponent,

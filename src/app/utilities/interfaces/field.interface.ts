@@ -72,4 +72,3 @@ export default interface FieldInterface {
   }; // check afterward
   data?: any;
 }
-    

@@ -1,69 +1,61 @@
 <gridster [options]="gridsterOptions" *ngIf="gridsterPolicy" #gridster>
   <div *ngFor="let item of gridsterPolicy | keyvalue">
     <ng-container *ngIf="item.value">
-
-      <!-- 
-        ! valRepresentation - TEXT 
+      <!--
+        ! valRepresentation - TEXT
       -->
       <gridster-item [item]="item.value.layout" (click)="callCta(item.value)"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXT'">
-        <div [customStyle]="item.value">
-          {{ item.value.fLabel }}
-          <ng-container *ngIf="item.value.fLabel && item.value.fValue"> : </ng-container>
-          {{ item.value.fValue }}
-        </div>
+        <app-label-text [item]="item"></app-label-text>
       </gridster-item>
-
-      <!-- 
-        ! valRepresentation - DIVIDER 
+      <!--
+        ! valRepresentation - DIVIDER
       -->
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'DIVIDER'">
         <app-divider class="centerVertically" [element]="item.value"></app-divider>
       </gridster-item>
-
-      <!-- 
-        ! valRepresentation - BUTTON 
+      <!--
+        ! valRepresentation - BUTTON
       -->
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'BUTTON'">
         <app-button [element]="item.value"></app-button>
       </gridster-item>
-
-      <!-- 
-        ! valRepresentation - TABLE 
+      <!--
+        ! valRepresentation - TABLE
       -->
       <gridster-item class="tableHeight" [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TABLE'">
-        <app-table [element]="item.value" [columnData]="tableData" [columns]="item.value.childs" [columnWidth]="columnWidth"
-        [printHeader]="true"></app-table>
+        <app-table [element]="item.value" [columnData]="tableData" [columns]="item.value.childs"
+          [columnWidth]="columnWidth" [printHeader]="true"></app-table>
       </gridster-item>
 
-      <!-- 
-        ! valRepresentation - CHIPS 
+      <!--
+        ! valRepresentation - CHIPS
       -->
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CHIP'">
         <app-chips class="chips" [element]="item.value"></app-chips>
       </gridster-item>
 
-      <!-- 
-        ! valRepresentation - ICON 
+      <!--
+        ! valRepresentation - ICON
       -->
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'ICON'">
         <app-icon [element]="item.value"></app-icon>
       </gridster-item>
 
-      <!-- 
-        ! valRepresentation - TOGGLE CHIP 
+      <!--
+        ! valRepresentation - TOGGLE CHIP
       -->
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TOGGLE_CHIP'">
         <app-toggle-chip class="chips" [element]="item.value"></app-toggle-chip>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - FILTER
       -->
       <gridster-item [item]="item.value.layout"
@@ -71,7 +63,7 @@
         <app-filter class="filterHeight" [element]="item.value"></app-filter>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - TEXTBOX
       -->
       <gridster-item [item]="item.value.layout"
@@ -79,7 +71,7 @@
         <app-textbox [element]="item.value"></app-textbox>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - TEXTAREA
       -->
       <gridster-item [item]="item.value.layout"
@@ -87,7 +79,7 @@
         <app-textarea [element]="item.value"></app-textarea>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - ACCORDION
       -->
       <gridster-item [item]="item.value.layout"
