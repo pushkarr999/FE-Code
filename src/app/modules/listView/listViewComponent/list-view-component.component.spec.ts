@@ -1,6 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ListViewComponent } from './list-view-component.component';
+import { Component } from '@angular/core';
+
+@Component({
+  selector: "app-breadcrumb",
+  template: "",
+})
+class MockBreadcrumbComponent {}
 
 describe('ListViewComponentComponent', () => {
   let component: ListViewComponent;
@@ -8,7 +15,7 @@ describe('ListViewComponentComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ListViewComponent]
+      declarations: [ListViewComponent, MockBreadcrumbComponent]
     });
     fixture = TestBed.createComponent(ListViewComponent);
     component = fixture.componentInstance;

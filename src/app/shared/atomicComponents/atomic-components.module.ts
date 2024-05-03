@@ -12,7 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 
 import { MaterialModule } from 'src/app/core/modules/material/material.module';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DividerComponent } from './divider/divider.component';
 import { DirectivesModule } from '../directives/directives.module';
 import { ButtonComponent } from './button/button.component';
@@ -31,8 +31,8 @@ import { GridsterModule } from 'angular-gridster2';
   ],
   imports: [
     CommonModule,
-    MaterialModule, 
-    FormsModule,
+    MaterialModule,
+    ReactiveFormsModule,
     DirectivesModule,
     GridsterModule,
     FormsModule,

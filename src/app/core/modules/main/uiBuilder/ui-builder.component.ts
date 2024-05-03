@@ -121,17 +121,17 @@ export class UiBuilderComponent {
 
   ngOnInit(): void {
 
-    const str = localStorage.getItem('breadcrumb');
+    // const str = localStorage.getItem('breadcrumb');
 
-    console.log(">>>>>", str);
+    // console.log(">>>>>", str);
     
     
-    if(str != null){
-      this.breadcrumb = JSON.parse(str)
-    }
-    console.log(">>>>>>", this.breadcrumb);
+    // if(str != null){
+    //   this.breadcrumb = JSON.parse(str)
+    // }
+    // console.log(">>>>>>", this.breadcrumb);
 
-    console.log("received policy",this.gridsterPolicy)
+    // console.log("received policy",this.gridsterPolicy)
   }
   ngAfterViewInit(): void {
     // this.onResized();
