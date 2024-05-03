@@ -3,8 +3,9 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatExpansionModule } from '@angular/material/expansion';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { RouterModule } from '@angular/router';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTableModule } from '@angular/material/table';
@@ -13,7 +14,11 @@ import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
 import { OwlDateTimeModule, OwlNativeDateTimeModule } from '@danielmoncada/angular-datetime-picker';
 
-// import { PortalModule } from '@angular/cdk/portal';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatRippleModule } from '@angular/material/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [],
@@ -27,14 +32,19 @@ import { OwlDateTimeModule, OwlNativeDateTimeModule } from '@danielmoncada/angul
     MatMenuModule,
     MatDividerModule,
     MatTableModule,
+    FormsModule,
+    RouterModule,
+
     MatChipsModule,
     MatDatepickerModule,
     MatNativeDateModule,
     OwlDateTimeModule,
     OwlNativeDateTimeModule,
-    
-
-    // PortalModule,
+    MatSnackBarModule,
+    MatSelectModule,
+    MatTabsModule,
+    MatRippleModule,
+    ReactiveFormsModule,
   ],
   exports: [
     MatTooltipModule,
@@ -45,12 +55,19 @@ import { OwlDateTimeModule, OwlNativeDateTimeModule } from '@danielmoncada/angul
     MatMenuModule,
     MatDividerModule,
     MatTableModule,
+    FormsModule,
+
     MatChipsModule,
     MatDatepickerModule,
     MatNativeDateModule,
     OwlDateTimeModule,
     OwlNativeDateTimeModule,
-    // PortalModule,
+    MatSnackBarModule,
+    MatSelectModule,
+    MatTabsModule,
+    MatRippleModule,
+    FormsModule,
+    ReactiveFormsModule,
   ],
 })
 export class MaterialModule {}

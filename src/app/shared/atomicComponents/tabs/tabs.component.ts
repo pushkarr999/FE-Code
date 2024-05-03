@@ -37,7 +37,7 @@ export class TabsComponent implements AfterViewInit {
         rows:2,
         cols:1
       },
-      fLabel: 'Hii',
+      label: 'Hii',
       fKey: 'Text123',
       theme:{
         "color": 'blue'
@@ -306,7 +306,7 @@ export class TabsComponent implements AfterViewInit {
     let newTabKey = 'Tab' + + Math.floor(1000 + Math.random() * 9000);
     let allTabNames = []
     for(let tab in this.element.childs){
-      let str = this.element.childs[tab].fLabel
+      let str = this.element.childs[tab].label
       allTabNames.push(str);
     }
 
@@ -319,7 +319,7 @@ export class TabsComponent implements AfterViewInit {
     }
 
     this.element.childs[newTabKey] = {
-      fLabel: 'Tab ' + index,
+      label: 'Tab ' + index,
     }
 
     this.totalTabs++;

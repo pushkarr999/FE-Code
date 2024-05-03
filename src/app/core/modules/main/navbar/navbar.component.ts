@@ -1,13 +1,18 @@
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { Component, Input } from '@angular/core';
-import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
+import {
+  CompactType,
+  DisplayGrid,
+  GridType,
+  GridsterConfig,
+} from 'angular-gridster2';
 import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss']
+  styleUrls: ['./navbar.component.scss'],
 })
 export class NavbarComponent {
 
@@ -19,7 +24,7 @@ export class NavbarComponent {
   openTab: string = '';
 
   hoverTimeout!: ReturnType<typeof setTimeout>;
-  
+
   gridsterBodyOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
     compactType: CompactType.None,
@@ -74,9 +79,9 @@ export class NavbarComponent {
     scrollToNewItems: false,
   };
 
-  @Input() policy: any = {
+  @Input() policy: {[key:string] : FieldInterface} = {
     "dashboard" : {
-      "fLabel" : "Dashboards",
+      "label" : "Dashboards",
       "fKey" : "dashboard",
       "fIcon" : "frontArrow",
       "cta" : {
@@ -88,21 +93,21 @@ export class NavbarComponent {
           }
         },
       },
-      layout:{
+      layout: {
         x: 0,
         y:0,
         rows:10,
         cols:1
       },
-      isVisible:{
-        '1400': true
+      isVisible: {
+        '1400': true,
       },
-      "privilege" : true,
+      privilege: true,
       valRepresentation: 14,
       fValue: true,
       childs:{
         "reports" : {
-          "fLabel" : "Reports",
+          "label" : "Reports",
           "fIcon" : "reports",
           "fKey" : "report",
           isVisible:{
@@ -121,7 +126,7 @@ export class NavbarComponent {
           valRepresentation: 0
         },
         "users" : {
-          "fLabel" : "Users",
+          "label" : "Users",
           "fIcon" : "reports",
           "fKey" : "report",
           isVisible:{
@@ -142,7 +147,7 @@ export class NavbarComponent {
       }
     },
     "reports" : {
-        "fLabel" : "Reports",
+        "label" : "Reports",
         "fIcon" : "reports",
         "fKey" : "report",
         layout:{
@@ -171,7 +176,7 @@ export class NavbarComponent {
         valRepresentation: 2
     },
     "devices" : {
-        "fLabel" : "Devices",
+        "label" : "Devices",
         "fIcon" : "device",
         "fKey" : "device",
         layout:{
@@ -200,7 +205,7 @@ export class NavbarComponent {
         valRepresentation: 2
     },
     "Workflow" : {
-        "fLabel" : "Workflow",
+        "label" : "Workflow",
         "fIcon" : "frontArrow",
         "fKey" : "workflow",
         layout:{
@@ -235,17 +240,25 @@ export class NavbarComponent {
 
       for(let child in this.policy){
         if(this.policy[child] !== undefined){
-          let currentY: any = this.policy[child].layout?.y
-          let elementY: any = gridsterPolicy.y
-  
-          if(currentY > elementY){
-            console.log("policy",this.policy[child])
+          
+          if(this.policy[child].layout !== undefined){
+            let layout = this.policy[child].layout;
+            if(layout !== undefined){
+              let currentY: number  = layout.y
+              let elementY: number = gridsterPolicy.y
+              
+              if(currentY !== undefined && elementY !== undefined){
+                if(currentY > elementY){
+                  console.log("policy",this.policy[child])
 
-            if(gridsterPolicy.action == 'pull')
-            currentY = currentY - (gridsterPolicy.rows-2);
-            if(gridsterPolicy.action == 'push')
-            currentY = currentY + (gridsterPolicy.rows-2);
-            this.policy[child].layout = {...this.policy[child].layout,y : currentY};
+                  if(gridsterPolicy.action == 'pull')
+                  currentY = currentY - (gridsterPolicy.rows-2);
+                  if(gridsterPolicy.action == 'push')
+                  currentY = currentY + (gridsterPolicy.rows-2);
+                  this.policy[child].layout = {...layout ,y : currentY};
+                }
+              }
+            }
           }
         }
       }

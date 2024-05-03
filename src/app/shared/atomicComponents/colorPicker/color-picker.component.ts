@@ -10,6 +10,7 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-color-picker',
@@ -18,6 +19,7 @@ import {
 })
 export class ColorPickerComponent implements OnInit {
   @Input() colorInput: string = '#b4da55';
+  @Input() element!: FieldInterface;
   colorPickerColor: string = '#b4da55';
   hasError: boolean = false;
   @ViewChild('menuContacts') trigger!: any;

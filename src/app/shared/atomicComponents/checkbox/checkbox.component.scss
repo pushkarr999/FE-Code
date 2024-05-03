@@ -1,9 +1,10 @@
 .checkboxContainer {
   display: flex;
   align-items: center;
-  padding: 20px;
+  // padding: 20px;
 }
 .checkboxLabel {
+  padding-bottom: 0.25rem;
   margin-left: 1rem;
   height: 1rem;
   cursor: pointer;

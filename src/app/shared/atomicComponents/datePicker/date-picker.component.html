@@ -8,7 +8,7 @@
 </mat-form-field> -->
 <!-- <button (click)="closeMenu()">Click Me</button> -->
 <mat-form-field ngModel class="inputBoxDate small" appearance="outline">
-    <input maxlength="25" [(ngModel)]="dateTimeInput" matInput [placeholder]="element.fLabel || ''" >
+    <input maxlength="25" [(ngModel)]="dateTimeInput" matInput [placeholder]="element.label || ''" >
     <mat-icon  matSuffix class="iconStyle" mat-icon-button svgIcon="frontArrow" (click)="openMatMenu()" [matMenuTriggerFor]="dateDialog"></mat-icon>
 </mat-form-field>
 

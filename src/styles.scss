@@ -1,10 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
 @import "~@angular/material/prebuilt-themes/deeppurple-amber.css";
 
+@import url("../src/app/shared/common.scss");
+@import url("../src/app/core/modules/material/material.scss");
 @import url("app/utilities/constants/constants.scss");
 
 @import "@danielmoncada/angular-datetime-picker/assets/style/picker.min.css";
 
-.mat-mdc-standard-chip .mdc-evolution-chip__action--primary{
-    padding: 0 !important;
+.mat-mdc-standard-chip .mdc-evolution-chip__action--primary {
+  padding: 0 !important;
+}
+
+@font-face {
+  font-family: "Volkorn";
+  src: url("./assets/images/Vollkorn/Vollkorn-VariableFont_wght.ttf");
 }

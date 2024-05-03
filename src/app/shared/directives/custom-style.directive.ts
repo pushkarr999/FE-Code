@@ -9,9 +9,7 @@ import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
  * Input: element Object
  * Output: CSS class attached to component
  */
-
 export class CustomStyleDirectives implements OnInit {
-
   @Input('customStyle') element: any;
   constructor(private elRef: ElementRef, private renderer: Renderer2) {}
 
@@ -20,11 +18,11 @@ export class CustomStyleDirectives implements OnInit {
     // console.log("Custom Style received for", this.element)
     if (this.element) {
       //checks if element has theme object to construct css class
-      if (this.element.theme) { 
-        //generate 4 digit random number to attach with fKey to form a unique class name       
+      if (this.element.theme) {
+        //generate 4 digit random number to attach with key to form a unique class name
         const randomNumber = Math.floor(1000 + Math.random() * 9000).toString();
-        let key = this.element.fKey?.replaceAll('.', '') + randomNumber;
-        key = key.replaceAll(" ","")
+        let key = this.element.key?.replaceAll('.', '') + randomNumber;
+        key = key.replaceAll(' ', '');
 
         //add class to the element
         this.renderer.addClass(this.elRef.nativeElement, key);

@@ -1,0 +1,12 @@
+.formContainer {
+  width: 100%;
+  display: flex;
+  // gap: 1rem;
+  .formColumn {
+    width: 100%;
+    padding: 1.5rem;
+  }
+  .formColumn:first-child {
+    border-right: 1px solid #eaf1f8;
+  }
+}

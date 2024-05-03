@@ -1,3 +1,61 @@
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.mat-mdc-select-arrow-wrapper {
+  display: none !important;
+}
+
+.mat-form-field-disabled {
+  .mat-mdc-select-placeholder {
+    color: #dee2e6;
+  }
+  .mat-mdc-select-value-text {
+    color: #495057;
+  }
+}
+.mat-mdc-form-field-type-mat-select .mat-mdc-text-field-wrapper {
+  height: 1.5rem;
+}
+.mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+  padding: 0 !important;
+}
+.mdc-text-field--outlined .mdc-text-field__input {
+  height: 1rem !important;
+  margin-block: 2px;
+}
+.mat-mdc-select-placeholder,
+.mat-mdc-select-value {
+  font-size: 0.75rem;
+}
+
+.mat-mdc-option {
+  height: 32px !important;
+  min-height: 32px !important;
+}
+.mat-mdc-option:hover:not(.mdc-list-item--disabled),
+.mat-mdc-option:focus.mdc-list-item,
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  background-color: #f8f9fa !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled)
+  .mdc-list-item__primary-text {
+  color: #326ee9 !important;
+}
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(
+    .mat-mdc-option-multiple
+  ) {
+  background-color: #e9ecef !important;
+}
+.mat-mdc-option .mat-pseudo-checkbox-minimal {
+  display: none;
+}
+.mat-mdc-select-panel {
+  max-height: 15rem !important;
+}
+
 .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
   display: flex;
 }
@@ -5,3 +63,30 @@
   padding-bottom: 0px !important;
 }
 
+.mat-mdc-tab.mdc-tab {
+  padding-inline: 0px;
+  min-width: 180px;
+  max-width: 180px;
+}
+.mat-mdc-tab:not(.mdc-tab--stacked) {
+  :hover {
+  }
+}
+
+.mat-mdc-tab-header-pagination-after {
+  order: 2 !important;
+}
+
+.mat-mdc-tab-header-pagination-before {
+  order: 1 !important;
+}
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: #326ee9 !important;
+}
+.mat-mdc-tab .mdc-tab-indicator__content--underline {
+  border-color: #326ee9 !important;
+}
+
+.mat-mdc-tab-ripple {
+  display: none !important;
+}

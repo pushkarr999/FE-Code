@@ -3,7 +3,7 @@
         <div #scrollableTabHeader class="tabsTitle" *ngIf="element.childs !== undefined">
             <div class="tab" *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
             [ngClass]="i == activeTab? 'activeTab':''" (click)="changeTab(element.childs[tabs], i)">
-                {{element.childs[tabs].fLabel}}
+                {{element.childs[tabs].label}}
             </div>
         </div>
         <div class="tabsPagination">
@@ -21,6 +21,6 @@
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu">
     <div class="hamburgerOptions" *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
         [ngClass]="i == activeTab? 'activeTabHamburger':''" (click)="changeTabHamburger(element.childs[tabs], i)">
-        {{element.childs[tabs].fLabel}}
+        {{element.childs[tabs].label}}
     </div>
 </mat-menu>

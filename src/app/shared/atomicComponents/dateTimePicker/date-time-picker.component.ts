@@ -28,7 +28,7 @@ export class DateTimePickerComponent {
       cols:15
     },
     fValue: 'ABC',
-    fLabel: 'placeholder123',
+    label: 'placeholder123',
     fKey: 'DATE123',
   }
   

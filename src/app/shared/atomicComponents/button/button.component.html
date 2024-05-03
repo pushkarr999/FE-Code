@@ -1,4 +1,18 @@
-<button class="buttonStyle" mat-flat-button (click)="callCta(element)" [customStyle]="element" [disabled]="element.disabled" color="primary">
-    <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
-    <p *ngIf="element.fLabel !== undefined" class="labelButton">{{ element.fLabel }}</p>
+<button *ngIf="element.childs==undefined" class="buttonStyle" mat-flat-button (click)="callCta(element)"
+  [customStyle]="element" [disabled]="element.disabled" color="primary">
+  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
+  <p *ngIf="element.label !== undefined" class="labelButton">{{ element.label }} </p>
 </button>
+<button *ngIf="element.childs!=undefined" [matMenuTriggerFor]="menu" class="buttonStyle" mat-flat-button
+  (click)="callCta(element)" [customStyle]="element" [disabled]="element.disabled" color="primary">
+  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
+  <p *ngIf="element.label !== undefined" class="labelButton">{{ element.label }}</p>
+  <mat-icon class="downArrow" mat-icon-button [svgIcon]="'downArrow'" *ngIf="element.fIcon"></mat-icon>
+</button>
+<mat-menu #menu="matMenu" style="height: 200px;" (close)="closeMenu()">
+  <!-- changes have occurred -->
+
+  <app-ui-builder *ngIf="element.childs!=undefined && isMenuOpen" style="height: 100px;"
+    [gridsterOptions]="gridsterOptions" class="heightClass" [gridsterPolicy]="element.childs "></app-ui-builder>
+
+</mat-menu>

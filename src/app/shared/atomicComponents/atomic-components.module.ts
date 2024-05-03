@@ -1,6 +1,15 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ColorPickerComponent } from './colorPicker/color-picker.component';
+import { LabelTextComponent } from './labelText/label-text.component';
+import { MainModule } from 'src/app/core/modules/main/main.module';
+import { CustomStyleDirectives } from '../directives/custom-style.directive';
+import { MatFormField, MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
+
 import { MaterialModule } from 'src/app/core/modules/material/material.module';
 import { FormsModule } from '@angular/forms';
 import { DividerComponent } from './divider/divider.component';
@@ -17,10 +26,18 @@ import { ToggleChipComponent } from './toggleChip/toggle-chip.component';
 import { ColorPickerModule } from 'ngx-color-picker';
 import { CheckboxComponent } from './checkbox/checkbox.component';
 import { ToggleComponent } from './toggle/toggle.component';
+import { ToasterComponent } from './toaster/toaster.component';
+import { CustomTooltipComponent } from './customTooltip/custom-tooltip.component';
+import { LoaderComponent } from './loader/loader.component';
+import { DropdownComponent } from './dropdown/dropdown.component';
 import { FilterComponent } from './filter/filter.component';
 import { TextboxComponent } from './textbox/textbox.component';
 import { TextareaComponent } from './textarea/textarea.component';
+import { PopupMenuComponent } from './popupMenu/popup-menu.component';
+import { FormComponent } from './form/form.component';
+import { FormBuilderComponent } from './form-builder/form-builder.component';
 import { AccordionComponent } from './accordion/accordion.component';
+import { ContainerComponent } from './container/container.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-builder.component';
 import { DatePickerComponent } from './datePicker/date-picker.component';
@@ -29,31 +46,82 @@ import { DateTimePickerComponent } from './dateTimePicker/date-time-picker.compo
 
 @NgModule({
   declarations: [
-    ColorPickerComponent, 
-    DividerComponent, 
-    ButtonComponent, 
-    TableComponent, UiBuilderComponent,
-    TableGroupByComponent, ChipsComponent, PaginatorComponent, 
+    ColorPickerComponent,
+    DividerComponent,
+    ButtonComponent,
+
+    TableComponent, 
+    UiBuilderComponent,
+    BreadcrumbComponent,
+    LabelTextComponent,
+    TableGroupByComponent,
+    ChipsComponent,
+    PaginatorComponent,
     IconComponent,
-    ToggleChipComponent
-  , CheckboxComponent, ToggleComponent, FilterComponent, TextboxComponent, TextareaComponent, AccordionComponent, TabsComponent, DatePickerComponent, TimepickerComponent, DateTimePickerComponent],
+    ToggleChipComponent, 
+    CheckboxComponent, 
+    ToggleComponent, 
+    FilterComponent, 
+    TextboxComponent, 
+    TextareaComponent, 
+    AccordionComponent, 
+    TabsComponent, 
+    DatePickerComponent, 
+    TimepickerComponent, 
+    DateTimePickerComponent,
+    ToasterComponent,
+    CustomTooltipComponent,
+    LoaderComponent,
+    DropdownComponent,
+    TabsComponent,
+    PopupMenuComponent,
+    UiBuilderComponent,
+    FormComponent,
+    FormBuilderComponent,
+    ContainerComponent,],
   imports: [
     CommonModule,
-    MaterialModule, 
+    MaterialModule,
     FormsModule,
     DirectivesModule,
-    GridsterModule
-  , ColorPickerModule],
+    GridsterModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    RouterModule,
+    ColorPickerModule,
+  ],
   exports: [
     ColorPickerComponent,
     UiBuilderComponent, 
     DividerComponent,
     ButtonComponent,
     TableComponent,
+    LabelTextComponent,
+    CustomStyleDirectives,
+    BreadcrumbComponent,
     ChipsComponent,
     IconComponent,
-    ToggleChipComponent
-  , CheckboxComponent, ToggleComponent, TextboxComponent, TextareaComponent,
-FilterComponent, AccordionComponent, TabsComponent, DatePickerComponent],
+    ToggleChipComponent,
+    CheckboxComponent,
+    ToggleComponent,
+    TextboxComponent,
+    TextareaComponent,
+    FilterComponent,
+    AccordionComponent, TabsComponent, DatePickerComponent,
+    CheckboxComponent,
+    ToggleComponent,
+    ToasterComponent,
+    CustomTooltipComponent,
+    LoaderComponent,
+    DropdownComponent,
+    TabsComponent,
+    PopupMenuComponent,
+    UiBuilderComponent,
+    FormComponent,
+    FormBuilderComponent,
+    ContainerComponent,
+  ],
 })
 export class AtomicComponentsModule {}

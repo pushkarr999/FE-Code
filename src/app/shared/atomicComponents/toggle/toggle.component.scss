@@ -3,10 +3,12 @@
 }
 .toggleLabel {
   // position: fixed;
-  width: 23ch;
-  white-space: nowrap;
-  max-width: 23ch;
+  font-size: 0.75rem;
+  color: #6c757d;
   margin-right: 4px;
+  white-space: nowrap;
+  width: 23ch;
+  max-width: 23ch;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
