@@ -32,6 +32,7 @@
     --table-row-color: #ffffff;
     --table-row-hover: #F8F9FA;
     --table-row-active: #E9ECEF;
+    --table-border-color: #EAF1F8;
 
     --sideNav-background-color: #f3f6fa;
 
@@ -51,4 +52,42 @@
 
     --mat-option-focus-state-layer-color: #d9e4fa;
     --mat-option-hover-state-layer-color: #e5eaf6;
+
+    --chip-background-color: #FFFFFF;
+    --chip-border-color: #ADB5BD;
+    --chip-font-size: 0.75rem;
+    --chip-font-weight: 400;
+    --chip-line-height: 1rem;
+    --chip-hover-color: #ADB5BD;
+
+    --button-background-color: #FFFFFF;
+    --button-hover-color: #F8F9FA;
+    --button-click-color: #E9ECEF;
+    --button-disabled-color: #FFFFFF;
+    --button-font-size: 0.75rem;
+    --button-font-weight: 400;
+    --button-line-height: 1rem;
+
+    --textbox-border-color: #ADB5BD;
+    --textbox-border-hover-color: #ADB5BD;
+    --textbox-border-active-color: #326EE9;
+    --textbox-border-disabled-color: #DEE2E6;
+    --textbox-background-hover-color: #F8F9FA;
+    --textbox-font-size: 0.75rem;
+    --textbox-font-weight: 400;
+    --textbox-line-height: 1rem;
+
+    --textarea-font-size: 0.75rem;
+    --textarea-font-weight: 400;
+    --textarea-line-height: 1rem;
+
+    --filter-font-size: 0.75rem;
+    --filter-font-weight: 400;
+    --filter-line-height: 1rem;
+    --filter-header-font-color: #6C757D;
+    --filter-field-font-color: #4E4F4F;
+
+    --accordion-header-font-size: 0.75rem;
+    --accordion-header-font-weight: 400;
+    --accordion-header-line-height: 1rem; 
 }

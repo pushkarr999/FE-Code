@@ -10,6 +10,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTableModule } from '@angular/material/table';
+import { MatChipsModule } from '@angular/material/chips';
 // import { PortalModule } from '@angular/cdk/portal';
 
 @NgModule({
@@ -24,8 +25,7 @@ import { MatTableModule } from '@angular/material/table';
     MatMenuModule,
     MatDividerModule,
     MatTableModule,
-    FormsModule,
-    RouterModule,
+    MatChipsModule
     // PortalModule,
   ],
   exports: [
@@ -37,7 +37,7 @@ import { MatTableModule } from '@angular/material/table';
     MatMenuModule,
     MatDividerModule,
     MatTableModule,
-    FormsModule,
+    MatChipsModule
     // PortalModule,
   ],
 })

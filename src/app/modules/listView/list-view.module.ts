@@ -4,6 +4,7 @@ import { ListViewComponent } from './listViewComponent/list-view-component.compo
 import { ListViewRoutingModule } from './list-view-routing.module';
 import { BreadcrumbComponent } from 'src/app/shared/atomicComponents/breadcrumb/breadcrumb.component';
 import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
+import { MainModule } from 'src/app/core/modules/main/main.module';
 
 
 
@@ -13,8 +14,9 @@ import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-c
   ],
   imports: [
     CommonModule,
+    ListViewRoutingModule,
     AtomicComponentsModule,
-    ListViewRoutingModule
+    MainModule
   ]
 })
 export class ListViewModule { }

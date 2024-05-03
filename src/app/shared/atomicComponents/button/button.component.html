@@ -1,4 +1,4 @@
-<button mat-flat-button [customStyle]="element" color="primary" [disabled]="element.disabled" color="primary">
-    <mat-icon mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
-    {{ element.fLabel }}
+<button class="buttonStyle" mat-flat-button (click)="callCta(element)" [customStyle]="element" [disabled]="element.disabled" color="primary">
+    <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
+    <p *ngIf="element.fLabel !== undefined" class="labelButton">{{ element.fLabel }}</p>
 </button>

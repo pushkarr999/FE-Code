@@ -4,7 +4,6 @@ import { ColorPickerComponent } from './colorPicker/color-picker.component';
 import { LabelTextComponent } from './labelText/label-text.component';
 import { MainModule } from 'src/app/core/modules/main/main.module';
 import { CustomStyleDirectives } from '../directives/custom-style.directive';
-import { TextBoxComponent } from './textBox/text-box.component';
 import { MatFormField, MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
@@ -18,38 +17,71 @@ import { DirectivesModule } from '../directives/directives.module';
 import { ButtonComponent } from './button/button.component';
 import { TableComponent } from './table/table.component';
 import { GridsterModule } from 'angular-gridster2';
+import { TableGroupByComponent } from './tableGroupBy/table-group-by.component';
+import { ChipsComponent } from './chips/chips.component';
+import { PaginatorComponent } from './paginator/paginator.component';
+import { IconComponent } from './icon/icon.component';
+import { ToggleChipComponent } from './toggleChip/toggle-chip.component';
+
+import { ColorPickerModule } from 'ngx-color-picker';
+import { CheckboxComponent } from './checkbox/checkbox.component';
+import { ToggleComponent } from './toggle/toggle.component';
+import { FilterComponent } from './filter/filter.component';
+import { TextboxComponent } from './textbox/textbox.component';
+import { TextareaComponent } from './textarea/textarea.component';
+import { AccordionComponent } from './accordion/accordion.component';
 
 @NgModule({
   declarations: [
-    ColorPickerComponent, 
-    DividerComponent, 
+    ColorPickerComponent,
+    DividerComponent,
     ButtonComponent,
     TableComponent,
+    TableGroupByComponent,
+    ChipsComponent,
+    PaginatorComponent,
+    IconComponent,
+    ToggleChipComponent,
+    CheckboxComponent,
+    ToggleComponent,
+    FilterComponent,
+    TextboxComponent,
+    TextareaComponent,
+    AccordionComponent,
     LabelTextComponent,
-    TextBoxComponent,
-    BreadcrumbComponent
+    BreadcrumbComponent,
   ],
   imports: [
     CommonModule,
     MaterialModule,
     ReactiveFormsModule,
     DirectivesModule,
-    GridsterModule,
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatIconModule,
-    RouterModule
+    ColorPickerModule,
+    RouterModule,
+    GridsterModule,
   ],
   exports: [
-    ColorPickerComponent, 
+    ColorPickerComponent,
     DividerComponent,
     ButtonComponent,
     TableComponent,
+    ChipsComponent,
+    IconComponent,
+    ToggleChipComponent,
+    CheckboxComponent,
+    ToggleComponent,
+    TextboxComponent,
+    TextareaComponent,
+    FilterComponent,
+    AccordionComponent,
     LabelTextComponent,
     CustomStyleDirectives,
-    TextBoxComponent,
-    BreadcrumbComponent
+    TextboxComponent,
+    BreadcrumbComponent,
   ],
 })
 export class AtomicComponentsModule {}

@@ -6,4 +6,35 @@
 .tableHeight {
     height: 70% !important;
     width: 95% !important;
+    overflow: scroll;
+}
+
+.chips {
+    height: 1.25rem !important;
+    display: block;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+flex-shrink: 0;
+
+}
+/* Track */
+::-webkit-scrollbar-track {
+    background: white;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: #97a1b6;
+    border-radius: 12px;
+}
+
+::-webkit-scrollbar:horizontal {
+/* Set the height of the scrollbar thumb */
+    height: 6px; /* Adjust this value as needed */
+}
+
+.filterHeight {
+    height: 2rem !important;
+    display: block;
 }

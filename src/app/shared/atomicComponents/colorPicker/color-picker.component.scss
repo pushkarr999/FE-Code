@@ -2,16 +2,19 @@
   display: flex;
 }
 .colorSwatch {
-  height: 100px;
-  width: 100px;
-  background-color: red;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 4px;
+  border: 1px solid #adb5bd !important;
+  margin: auto;
+  cursor: pointer;
 }
 
-.colorSpectrum {
-  height: 300px;
-  width: 500px;
+.colorPickerMenu {
+  padding: 1rem;
+  padding-bottom: 12px !important;
 }
-.color-slider {
-  height: 400px;
-  width: 600px;
+
+.mat-error {
+  color: red;
 }

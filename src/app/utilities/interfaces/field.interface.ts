@@ -20,7 +20,7 @@ export default interface FieldInterface {
     value?: any;
     valRepresentation?: number;
     fType?: number;
-    fValue?: string | number | boolean;
+    fValue?: any;
     valueOptions?: Array<{
     fKey: string;
     fLabel: string;
@@ -68,5 +68,6 @@ export default interface FieldInterface {
             };
         }
     }; // check afterward
+    data?:any
 }
     
