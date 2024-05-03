@@ -78,8 +78,8 @@ export class NavbarComponent {
 
   @Input() policy: { [key: string]: FieldInterface } = {
     dashboard: {
-      fLabel: 'Dashboards',
-      fKey: 'dashboard',
+      label: 'Dashboards',
+      key: 'dashboard',
       fIcon: 'frontArrow',
       cta: {
         click: {
@@ -104,9 +104,9 @@ export class NavbarComponent {
       fValue: true,
     },
     reports: {
-      fLabel: 'Reports',
+      label: 'Reports',
       fIcon: 'reports',
-      fKey: 'report',
+      key: 'report',
       layout: {
         x: 0,
         y: 5,
@@ -129,9 +129,9 @@ export class NavbarComponent {
       valRepresentation: 0,
     },
     devices: {
-      fLabel: 'Devices',
+      label: 'Devices',
       fIcon: 'device',
-      fKey: 'device',
+      key: 'device',
       layout: {
         x: 0,
         y: 10,
@@ -154,9 +154,9 @@ export class NavbarComponent {
       valRepresentation: 0,
     },
     Workflow: {
-      fLabel: 'Workflow',
+      label: 'Workflow',
       fIcon: 'workflow',
-      fKey: 'workflow',
+      key: 'workflow',
       layout: {
         x: 0,
         y: 15,
@@ -178,8 +178,8 @@ export class NavbarComponent {
       valRepresentation: 0,
     },
     text1: {
-      fKey: 'text1',
-      fLabel: 'text1',
+      key: 'text1',
+      label: 'text1',
       // labelType: 'h1-medium',
       theme: {},
       layout: {
@@ -212,5 +212,4 @@ export class NavbarComponent {
       this.sideNavHover = value;
     }, HOVER_DEBOUNCE_TIME_IN_MS);
   }
-  
 }

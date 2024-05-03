@@ -5,18 +5,18 @@
     <div *ngFor="let tab of displayedTabs;let i=index;">
 
 
-      <mat-tab tabindex="{{i}}" label="{{tab.fLabel}}" class="matTabs">
+      <mat-tab tabindex="{{i}}" label="{{tab.label}}" class="matTabs">
 
         <mat-divider class="marginer divider"></mat-divider>
 
         <ng-template mat-tab-label>
 
-          <div class="matTabLabel">{{tab.fLabel}}</div>
+          <div class="matTabLabel">{{tab.label}}</div>
         </ng-template>
 
 
 
-        Contents for {{tab.fLabel}} {{tabIndex}} tab
+        Contents for {{tab.label}} {{tabIndex}} tab
 
       </mat-tab>
 

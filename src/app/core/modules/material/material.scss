@@ -21,6 +21,10 @@
 .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
   padding: 0 !important;
 }
+.mdc-text-field--outlined .mdc-text-field__input {
+  height: 1rem !important;
+  margin-block: 2px;
+}
 .mat-mdc-select-placeholder,
 .mat-mdc-select-value {
   font-size: 0.75rem;
@@ -68,6 +72,7 @@
   :hover {
   }
 }
+
 .mat-mdc-tab-header-pagination-after {
   order: 2 !important;
 }

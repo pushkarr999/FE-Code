@@ -1,8 +1,9 @@
 <div class="toggleContainer">
-  <label class="toggleLabel" for="element.fLabel" [ngClass]="{'disabled-label': !element.canEdit}"
-    for="element.fLabel">{{element.fLabel}}<span *ngIf="element.fLabel && element.fLabel.length>0">:</span></label>
+  <label class="toggleLabel" for="element.label" [ngClass]="{'disabled-label': !element.canEdit}"
+    for="element.label">{{element.label}}<span *ngIf="element.label && element.label.length>0">:</span></label>
   <label class="switch" [matTooltip]="element.desc" matTooltipClass="custom-tooltip">
-    <input type="checkbox" [(ngModel)]="element.fValue" [disabled]="!element.canEdit">
+    <input type="checkbox" [(ngModel)]="element.fValue" (change)="onChange(element.fValue)"
+      [disabled]="!element.canEdit">
     <span class="slider" [ngClass]="element.fValue?'checked':'unchecked'"></span>
   </label>
 </div>

@@ -40,6 +40,7 @@ import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-build
 import { FormComponent } from './form/form.component';
 import { FormBuilderComponent } from './form-builder/form-builder.component';
 import { AccordionComponent } from './accordion/accordion.component';
+import { ContainerComponent } from './container/container.component';
 
 @NgModule({
   declarations: [
@@ -75,6 +76,7 @@ import { AccordionComponent } from './accordion/accordion.component';
     UiBuilderComponent,
     FormComponent,
     FormBuilderComponent,
+    ContainerComponent,
   ],
   imports: [
     CommonModule,
@@ -118,6 +120,7 @@ import { AccordionComponent } from './accordion/accordion.component';
     UiBuilderComponent,
     FormComponent,
     FormBuilderComponent,
+    ContainerComponent,
   ],
 })
 export class AtomicComponentsModule {}

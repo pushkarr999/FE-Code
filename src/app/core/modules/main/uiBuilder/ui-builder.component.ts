@@ -45,7 +45,6 @@ export class UiBuilderComponent {
   selectedItem!: FieldInterface | null;
   resizeTimeout!: ReturnType<typeof setTimeout>;
 
-
   setGridsterOptions() {
     this.gridsterOptions = {
       gridType: GridType.VerticalFixed,
@@ -107,8 +106,8 @@ export class UiBuilderComponent {
   }
 
   field: FieldInterface = {
-    fKey: 'key1',
-    fLabel: 'label1',
+    key: 'key1',
+    label: 'label1',
   };
   onResized() {
     window.dispatchEvent(new Event('resize'));
@@ -141,9 +140,8 @@ export class UiBuilderComponent {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('changes have occurred',changes);
+    console.log('changes have occurred', changes);
   }
-
 
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
@@ -151,15 +149,15 @@ export class UiBuilderComponent {
     this.resizeTimeout = setTimeout(() => {
       // this.windowWidth = window.innerWidth;
       this.calculateColumnWidth();
-      console.log("window width changed",window.innerWidth);
+      console.log('window width changed', window.innerWidth);
     }, 500);
   }
 
   calculateColumnWidth() {
     if (this.gridsterComponent) {
-        const gridsterWidth = this.gridsterComponent.el.clientWidth;
-        this.columnWidth = gridsterWidth / this.numberOfCols;
-        console.log('Column Width:', this.columnWidth, this.gridsterPolicy);
+      const gridsterWidth = this.gridsterComponent.el.clientWidth;
+      this.columnWidth = gridsterWidth / this.numberOfCols;
+      console.log('Column Width:', this.columnWidth, this.gridsterPolicy);
     }
   }
   callCta(item: FieldInterface) {
@@ -170,13 +168,13 @@ export class UiBuilderComponent {
   }
 
   // onClick(item: FieldInterface) {
-  //   if (item.fKey !== 'reset') {
+  //   if (item.key !== 'reset') {
   //     // let value = item.routeTo;
   //     let route = `/${value}`;
   //     if (this.router.url != route) {
   //       this.router.navigateByUrl(route).then((x: any) => {
   //         console.log(x, 'navigation output');
-  //         const newBreadcrumb = { label: item.fLabel, url: route };
+  //         const newBreadcrumb = { label: item.label, url: route };
   //         this.breadcrumb.push(newBreadcrumb);
   //         localStorage.setItem('breadcrumb', JSON.stringify(this.breadcrumb));
   //       });

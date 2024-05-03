@@ -17,17 +17,17 @@ import { MatTabGroup } from '@angular/material/tabs';
 })
 export class TabsComponent implements OnInit, AfterViewInit {
   @Input() tabs: any[] = [
-    { fLabel: 'TABTABTABTABTABTABTABTAB 1', fKey: 'tab1' },
-    { fLabel: 'TAB 2', fKey: 'tab2' },
-    { fLabel: 'TAB 3', fKey: 'tab2' },
-    { fLabel: 'TAB 4', fKey: 'tab2' },
-    { fLabel: 'TAB 5', fKey: 'tab2' },
-    { fLabel: 'TAB 6', fKey: 'tab2' },
-    { fLabel: 'TAB 7', fKey: 'tab2' },
-    { fLabel: 'TAB 7', fKey: 'tab2' },
-    { fLabel: 'TAB 9', fKey: 'tab2' },
-    { fLabel: 'TAB 10', fKey: 'tab2' },
-    { fLabel: 'TAB 11', fKey: 'tab2' },
+    { label: 'TABTABTABTABTABTABTABTAB 1', key: 'tab1' },
+    { label: 'TAB 2', key: 'tab2' },
+    { label: 'TAB 3', key: 'tab2' },
+    { label: 'TAB 4', key: 'tab2' },
+    { label: 'TAB 5', key: 'tab2' },
+    { label: 'TAB 6', key: 'tab2' },
+    { label: 'TAB 7', key: 'tab2' },
+    { label: 'TAB 7', key: 'tab2' },
+    { label: 'TAB 9', key: 'tab2' },
+    { label: 'TAB 10', key: 'tab2' },
+    { label: 'TAB 11', key: 'tab2' },
   ];
   displayedTabs: any[] = [];
   firstDisplayedIndex: number = 0;

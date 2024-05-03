@@ -12,16 +12,16 @@ export class ChipsComponent {
 
   ngOnInit() {
     // this.iconElement = {
-    //   fKey: this.element.fKey + 'icon' || '',
+    //   key: this.element.key + 'icon' || '',
     //   fValue: this.element.fIcon,
     //   theme: {
     //     scale: 0.34,
     //     'background-color': 'pink',
     //   },
     // };
-    console.log('Element length', this.element.fLabel?.length);
-    if (this.element.fLabel !== undefined && this.element.fLabel?.length > 22) {
-      this.element.fLabel = this.element.fLabel.substring(0, 22) + '...';
+    console.log('Element length', this.element.label?.length);
+    if (this.element.label !== undefined && this.element.label?.length > 22) {
+      this.element.label = this.element.label.substring(0, 22) + '...';
     }
   }
 }

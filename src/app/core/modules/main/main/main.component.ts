@@ -10,7 +10,7 @@ import { ComponentPortal } from '@angular/cdk/portal';
 import { Component, ComponentRef, OnInit } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import {
   CompactType,
   DisplayGrid,
@@ -53,7 +53,7 @@ export class MainComponent {
           element?.cta['click']?.detail?.url;
         this.router.navigateByUrl(url);
 
-        const crumb = { label: element.fLabel, url: url };
+        const crumb = { label: element.label, url: url };
 
         this.breadcrumb = this.commonService.breadcrumb;
         const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
@@ -136,8 +136,8 @@ export class MainComponent {
         rows: 2,
         cols: 18,
       },
-      fKey: 'h1Medium',
-      fLabel: 'h1Medium-pneumonoultramicroscopicsilicovolcanoconiosis',
+      key: 'h1Medium',
+      label: 'h1Medium-pneumonoultramicroscopicsilicovolcanoconiosis',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 500,
@@ -158,8 +158,8 @@ export class MainComponent {
         rows: 2,
         cols: 7,
       },
-      fKey: 'h1Semibold',
-      fLabel: 'h1-semibold',
+      key: 'h1Semibold',
+      label: 'h1-semibold',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 600,
@@ -179,8 +179,8 @@ export class MainComponent {
         rows: 2,
         cols: 7,
       },
-      fKey: 'h2Medium',
-      fLabel: 'h2-medium',
+      key: 'h2Medium',
+      label: 'h2-medium',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 500,
@@ -200,8 +200,8 @@ export class MainComponent {
         rows: 2,
         cols: 7,
       },
-      fKey: 'h2Semibold',
-      fLabel: 'h2-semibold',
+      key: 'h2Semibold',
+      label: 'h2-semibold',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 600,
@@ -221,8 +221,8 @@ export class MainComponent {
         rows: 2,
         cols: 7,
       },
-      fKey: 'bRegular',
-      fLabel: 'b-regular',
+      key: 'bRegular',
+      label: 'b-regular',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 400,
@@ -242,8 +242,8 @@ export class MainComponent {
         rows: 2,
         cols: 7,
       },
-      fKey: 'bMedium',
-      fLabel: 'b-medium',
+      key: 'bMedium',
+      label: 'b-medium',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 500,
@@ -263,8 +263,8 @@ export class MainComponent {
         rows: 2,
         cols: 7,
       },
-      fKey: 'bMinRegular',
-      fLabel: 'b-mini-regular',
+      key: 'bMinRegular',
+      label: 'b-mini-regular',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 400,
@@ -284,8 +284,8 @@ export class MainComponent {
         rows: 3,
         cols: 10,
       },
-      fKey: 'textBox',
-      fLabel: 'enter some text',
+      key: 'textBox',
+      label: 'enter some text',
       fValue: '',
       canEdit: true,
       theme: {},
@@ -301,7 +301,7 @@ export class MainComponent {
         rows: 3,
         cols: 45,
       },
-      fKey: 'breadcrumb',
+      key: 'breadcrumb',
       fValue: '',
       canEdit: true,
       theme: {},
@@ -317,8 +317,8 @@ export class MainComponent {
         rows: 2,
         cols: 7,
       },
-      fKey: 'reset',
-      fLabel: 'Reset',
+      key: 'reset',
+      label: 'Reset',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 500,

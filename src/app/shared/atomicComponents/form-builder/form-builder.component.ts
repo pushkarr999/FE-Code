@@ -1,4 +1,12 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { KeyValue, KeyValuePipe } from '@angular/common';
+import {
+  Component,
+  Input,
+  OnInit,
+  Output,
+  EventEmitter,
+  ViewChild,
+} from '@angular/core';
 import {
   AbstractControl,
   FormArray,
@@ -16,6 +24,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { ContainerComponent } from '../container/container.component';
 
 @Component({
   selector: 'app-form-builder',
@@ -30,46 +39,212 @@ export class FormBuilderComponent implements OnInit {
   VAL_REPRESENTATION = VAL_REPRESENTATION;
   screenSize: number = 1400;
   selectedItem: any;
+  @ViewChild(ContainerComponent) ContainerComponent!: ContainerComponent;
 
   gridsterOptions: any = {};
   print(item: any): void {
     console.log('item: ', item);
   }
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {
-    title: {
-      fKey: 'title',
-      fLabel: 'Form Title',
+    container: {
+      key: 'container',
+      label: 'Form Title',
+      fValue: '',
+      valueType: 5,
       canEdit: true,
-      valRepresentation: 0,
+      valRepresentation: 17,
       layout: {
         x: 0,
         y: 0,
-        cols: 2,
-        rows: 1,
+        cols: 10,
+        rows: 5,
         dragEnabled: true,
-        resizeEnabled: false,
+        resizeEnabled: true,
 
         // minItemCols: 60,
       },
     },
-    input1: {
-      fKey: 'input1',
-      fLabel: 'input1',
-      fValue: 'input1',
+    // title: {
+    //   key: 'title',
+    //   label: 'Form Title',
+    //   fValue: '',
+    //   valueType: 5,
+    //   canEdit: true,
+    //   valRepresentation: 0,
+    //   layout: {
+    //     x: 0,
+    //     y: 0,
+    //     cols: 10,
+    //     rows: 2,
+    //     dragEnabled: true,
+    //     resizeEnabled: true,
+
+    //     // minItemCols: 60,
+    //   },
+    // },
+    // input1: {
+    //   key: 'input1',
+    //   label: 'input1',
+    //   fValue: 'input1',
+    //   valueType: 5,
+    //   canEdit: true,
+    //   valRepresentation: 11,
+    //   layout: {
+    //     x: 0,
+    //     y: 0,
+    //     cols: 30,
+    //     rows: 2,
+    //     dragEnabled: true,
+    //     resizeEnabled: true,
+
+    //     // minItemCols: 60,
+    //   },
+    // },
+    // input2: {
+    //   key: 'input2',
+    //   label: 'input2',
+    //   fValue: 'input2',
+    //   valueType: 5,
+    //   canEdit: true,
+    //   valRepresentation: 11,
+    //   layout: {
+    //     x: 3,
+    //     y: 3,
+    //     cols: 30,
+    //     rows: 2,
+    //     dragEnabled: true,
+    //     resizeEnabled: true,
+
+    //     // minItemCols: 60,
+    //   },
+    // },
+    // inputogglet2: {
+    //   key: 'toggle',
+    //   label: 'toggle',
+    //   fValue: true,
+    //   valueType: 0,
+    //   canEdit: true,
+    //   valRepresentation: 15,
+    //   layout: {
+    //     x: 3,
+    //     y: 3,
+    //     cols: 30,
+    //     rows: 2,
+    //     dragEnabled: true,
+    //     resizeEnabled: true,
+
+    //     // minItemCols: 60,
+    //   },
+    // },
+
+    // toggl2: {
+    //   key: 'toggl2',
+    //   label: 'toggl2',
+    //   fValue: false,
+    //   valueType: 0,
+    //   canEdit: true,
+    //   valRepresentation: 15,
+    //   layout: {
+    //     x: 3,
+    //     y: 3,
+    //     cols: 30,
+    //     rows: 2,
+    //     dragEnabled: true,
+    //     resizeEnabled: true,
+
+    //     // minItemCols: 60,
+    //   },
+    // },
+    // checkbix: {
+    //   key: 'checkbix',
+    //   label: 'checkbix',
+    //   fValue: false,
+    //   valueType: 0,
+    //   canEdit: true,
+    //   valRepresentation: 6,
+    //   layout: {
+    //     x: 3,
+    //     y: 3,
+    //     cols: 30,
+    //     rows: 2,
+    //     dragEnabled: true,
+    //     resizeEnabled: true,
+
+    //     // minItemCols: 60,
+    //   },
+    // },
+    btn: {
+      key: 'btn',
+      label: 'btn',
+      fValue: 'btn',
       valueType: 5,
       canEdit: true,
-      valRepresentation: 11,
+      valRepresentation: 2,
       layout: {
-        x: 2,
-        y: 0,
-        cols: 10,
-        rows: 4,
-        dragEnabled: false,
-        resizeEnabled: false,
+        x: 5,
+        y: 5,
+        cols: 30,
+        rows: 2,
+        dragEnabled: true,
+        resizeEnabled: true,
 
         // minItemCols: 60,
       },
     },
+    // dropdown: {
+    //   canEdit: true,
+    //   valRepresentation: 16,
+    //   key: 'dropdown',
+    //   layout: {
+    //     x: 5,
+    //     y: 10,
+    //     cols: 30,
+    //     rows: 2,
+    //     dragEnabled: true,
+    //     resizeEnabled: true,
+
+    //     // minItemCols: 60,
+    //   },
+    //   fValue: 'Key 1',
+    //   data: [
+    //     {
+    //       label: 'Label 1',
+    //       key: 'Key 1',
+    //     },
+    //     {
+    //       label: 'Label 2',
+    //       key: 'Key 2',
+    //     },
+    //     {
+    //       label: 'Label 2',
+    //       key: 'Key 2',
+    //     },
+    //     {
+    //       label: 'Label 2',
+    //       key: 'Key 2',
+    //     },
+    //     {
+    //       label: 'Label 2',
+    //       key: 'Key 2',
+    //     },
+    //     {
+    //       label: 'Label 2',
+    //       key: 'Key 2',
+    //     },
+    //     {
+    //       label: 'Label 2',
+    //       key: 'Key 2',
+    //     },
+    //     {
+    //       label: 'Label 2',
+    //       key: 'Key 2',
+    //     },
+    //     {
+    //       label: 'Label 2',
+    //       key: 'Key 2',
+    //     },
+    //   ],
+    // },
   };
 
   setGridsterOptions() {
@@ -136,7 +311,9 @@ export class FormBuilderComponent implements OnInit {
     };
     this.onResized();
   }
-
+  getObjectKeys(obj: FieldInterface): FieldInterface[] {
+    return Object.values(obj);
+  }
   openDropDown = false;
 
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
@@ -148,6 +325,10 @@ export class FormBuilderComponent implements OnInit {
     private commonService: CommonService
   ) {}
   ngOnInit(): void {
+    // const keyValue=new KeyValuePipe().transform(this.gridsterPolicy)
+    // for (let item of ) {
+    // }
+    console.log('');
     this.calculate(window.innerWidth);
     // this.isMagic = this.commonService.getisMagic();
     this.setGridsterOptions();
@@ -162,12 +343,19 @@ export class FormBuilderComponent implements OnInit {
 
     this.addControls();
   }
+  originalOrder = (
+    a: KeyValue<number, string>,
+    b: KeyValue<number, string>
+  ): number => {
+    return 0;
+  };
 
   addControls() {
     this.fieldsFormArray = this.formBuilder.array([]);
 
-    for (const key in this.gridsterPolicy) {
-      const item: FieldInterface = this.gridsterPolicy[key];
+    for (const gridKey in this.gridsterPolicy) {
+      const item: FieldInterface = this.gridsterPolicy[gridKey];
+      console.log('ITEEEEEEEm ', item);
       const childs: any = item.childs;
       let childsLength: number = 0;
       if (item.childs) childsLength = Object.keys(childs)?.length;
@@ -181,17 +369,6 @@ export class FormBuilderComponent implements OnInit {
         console.log('jjjjjjjjjjjjikjkik', item, this.fieldsFormArray);
       }
     }
-    // this.gridsterPolicy.forIn((item: any) => {
-    //   if (item.childs && item.childs.length > 0) {
-    //     console.log('childs', item.childs);
-    //     const tempFormGroup = this.addChildFormGroup(item);
-    //     this.fieldsFormArray.push(tempFormGroup);
-    //   } else {
-    //     const tempFormGroup = this.addFormGroup(item);
-    //     this.fieldsFormArray.push(tempFormGroup);
-    //     console.log('jjjjjjjjjjjjikjkik', item, this.fieldsFormArray);
-    //   }
-    // });
   }
 
   childArray: any;
@@ -276,8 +453,8 @@ export class FormBuilderComponent implements OnInit {
   }
 
   recursiveSetFkeys(element: any) {
-    if (!isNotPresent(element.fKey)) {
-      element['fKey'] =
+    if (!isNotPresent(element.key)) {
+      element['key'] =
         VAL_REPRESENTATION[element.valRepresentation] +
         Math.floor(1000 + Math.random() * 9000);
       element['fId'] =
@@ -310,16 +487,16 @@ export class FormBuilderComponent implements OnInit {
 
   addChildFormGroup(item: any) {
     let childControlGroup = this.formBuilder.group({
-      [item.fKey]: this.formBuilder.array([]),
+      [item.key]: this.formBuilder.array([]),
     });
-    const innerField = childControlGroup.get(item.fKey) as FormArray;
+    const innerField = childControlGroup.get(item.key) as FormArray;
     item.childs.forEach((child: any) => {
       switch (child.valueType) {
         case 0:
           innerField.push(
             this.formBuilder.group({
               // new FormGroup({
-              [child.fKey]: new FormControl(
+              [child.key]: new FormControl(
                 { value: child.fValue, disabled: !child.canEdit },
                 [this.booleanValidator]
               ),
@@ -331,7 +508,7 @@ export class FormBuilderComponent implements OnInit {
           innerField.push(
             this.formBuilder.group({
               // new FormGroup({
-              [child.fKey]: new FormControl(
+              [child.key]: new FormControl(
                 { value: child.fValue, disabled: !child.canEdit },
                 [this.integerValidator]
               ),
@@ -343,7 +520,7 @@ export class FormBuilderComponent implements OnInit {
           innerField.push(
             this.formBuilder.group({
               // new FormGroup({
-              [child.fKey]: new FormControl(
+              [child.key]: new FormControl(
                 { value: child.fValue, disabled: !child.canEdit },
                 [this.shortTextValidator]
               ),
@@ -355,7 +532,7 @@ export class FormBuilderComponent implements OnInit {
           innerField.push(
             this.formBuilder.group({
               // new FormGroup({
-              [child.fKey]: new FormControl(
+              [child.key]: new FormControl(
                 { value: child.fValue, disabled: !child.canEdit },
                 [this.longTextValidator]
               ),
@@ -367,7 +544,7 @@ export class FormBuilderComponent implements OnInit {
           innerField.push(
             this.formBuilder.group({
               // new FormGroup({
-              [child.fKey]: new FormControl({
+              [child.key]: new FormControl({
                 value: child.fValue,
                 disabled: !child.canEdit,
               }),
@@ -380,7 +557,7 @@ export class FormBuilderComponent implements OnInit {
       // innerField.push(
       //   this.formBuilder.group({
       //   // new FormGroup({
-      //     [child.fKey]: new FormControl(
+      //     [child.key]: new FormControl(
       //       { value: child.fValue, disabled: !child.canEdit },
       //       [this.shortText]
       //     ),
@@ -394,11 +571,11 @@ export class FormBuilderComponent implements OnInit {
 
   addFormGroup(item: any) {
     let returnGroup: any;
-
+    console.log('RETURN GROUP', item);
     switch (item.valueType) {
       case 0:
         returnGroup = this.formBuilder.group({
-          [item.fKey]: new FormControl(
+          [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
             [this.booleanValidator]
           ),
@@ -407,7 +584,7 @@ export class FormBuilderComponent implements OnInit {
         break;
       case 3:
         returnGroup = this.formBuilder.group({
-          [item.fKey]: new FormControl(
+          [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
             [this.integerValidator]
           ),
@@ -416,7 +593,7 @@ export class FormBuilderComponent implements OnInit {
         break;
       case 5:
         returnGroup = this.formBuilder.group({
-          [item.fKey]: new FormControl(
+          [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
             [this.shortTextValidator]
           ),
@@ -425,7 +602,7 @@ export class FormBuilderComponent implements OnInit {
         break;
       case 6:
         returnGroup = this.formBuilder.group({
-          [item.fKey]: new FormControl(
+          [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
             [this.longTextValidator]
           ),
@@ -434,14 +611,18 @@ export class FormBuilderComponent implements OnInit {
         break;
       default:
         returnGroup = this.formBuilder.group({
-          [item.fKey]: new FormControl({
-            value: item.fValue,
-            disabled: !item?.canEdit,
-          }),
+          [item.key]: new FormControl(
+            {
+              value: item.fValue,
+              disabled: !item?.canEdit,
+            },
+            []
+          ),
         });
         console.log('addformgroupp', item, returnGroup);
         break;
     }
+    console.log('RETURN GROUP', returnGroup);
     return returnGroup;
   }
 
@@ -491,10 +672,10 @@ export class FormBuilderComponent implements OnInit {
     return valid ? null : { customError: 'minimum 2 max 250' };
   }
 
-  getErrors(control: any, key: string) {
-    // console.log('error message:', control.controls[key]?.errors?.customError);
+  getErrors(control: any, errorKey: string) {
+    // console.log('error message:', control.controls[errorKey]?.errors?.customError);
 
-    return control.controls[key]?.errors?.customError;
+    return control.controls[errorKey]?.errors?.customError;
   }
 
   changeItem(event: any, item: any, ip: any) {
@@ -509,7 +690,7 @@ export class FormBuilderComponent implements OnInit {
   panelExpanded(item: any, event: any) {
     // this.layout2 = {...item.layout, rows: 20}
     // this.gridsterPolicy.forEach((obj: any) => {
-    //   if (obj.fKey == item.fKey) {
+    //   if (obj.key == item.key) {
     //     obj.layout = { ...obj.layout, rows: 20 };
     //     console.log('log gridsterpolicyyy', obj, this.gridsterPolicy);
     //   }
@@ -519,7 +700,7 @@ export class FormBuilderComponent implements OnInit {
   panelCollapsed(item: any, event: any) {
     // this.layout1 = {...item.layout, rows: 4}
     // this.gridsterPolicy.forEach((obj: any) => {
-    //   if (obj.fKey == item.fKey) {
+    //   if (obj.key == item.key) {
     //     obj.layout = { ...obj.layout, rows: 4 };
     //     console.log('log gridsterpolicyyy', obj, this.gridsterPolicy);
     //   }
@@ -544,13 +725,14 @@ export class FormBuilderComponent implements OnInit {
 
     // this.commonService.setValue([
     //   {
-    //     fKey: item.fKey,
+    //     key: item.key,
     //     fValue: event.fValue || event?.target?.value || event?.value,
     //   },
     // ]);
   }
 
   onSubmit() {
+    this.ContainerComponent.onSubmit();
     console.log('form submitted', this.fieldsFormArray.value);
     this.fieldsFormArray.markAllAsTouched();
   }

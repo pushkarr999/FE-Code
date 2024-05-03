@@ -361,8 +361,8 @@ export class ListViewComponent {
 
   groupBy: Array<FieldInterface> = [
     {
-      fKey: 'TEXT123',
-      fLabel: 'TEXT234',
+      key: 'TEXT123',
+      label: 'TEXT234',
       valRepresentation: 0,
       layout: {
         x: 0,
@@ -372,8 +372,8 @@ export class ListViewComponent {
       },
     },
     {
-      fKey: 'Location',
-      fLabel: 'Location',
+      key: 'Location',
+      label: 'Location',
       valRepresentation: 0,
       layout: {
         x: 21,
@@ -396,8 +396,8 @@ export class ListViewComponent {
         rows: 2,
         cols: 1,
       },
-      fLabel: 'Hii',
-      fKey: 'Text123',
+      label: 'Hii',
+      key: 'Text123',
       theme: {
         color: 'blue',
       },
@@ -413,8 +413,8 @@ export class ListViewComponent {
         rows: 5,
         cols: 5,
       },
-      fLabel: 'Hii',
-      fKey: 'Text123',
+      label: 'Hii',
+      key: 'Text123',
       theme: {
         'background-color': 'blue',
       },
@@ -430,15 +430,15 @@ export class ListViewComponent {
         rows: 30,
         cols: 58,
       },
-      fLabel: 'Hii',
-      fKey: 'Text123',
+      label: 'Hii',
+      key: 'Text123',
       theme: {
         'background-color': 'blue',
       },
       childs: {
         TEXT123: {
-          fKey: 'Fruit',
-          fLabel: 'Fruit',
+          key: 'Fruit',
+          label: 'Fruit',
           valRepresentation: 0,
           layout: {
             x: 0,
@@ -448,8 +448,8 @@ export class ListViewComponent {
           },
         },
         TEXT234: {
-          fKey: 'Location',
-          fLabel: 'Location',
+          key: 'Location',
+          label: 'Location',
           valRepresentation: 0,
           layout: {
             x: 21,
@@ -459,8 +459,8 @@ export class ListViewComponent {
           },
         },
         TEXT345: {
-          fKey: 'COLUMN3',
-          fLabel: 'Column 3',
+          key: 'COLUMN3',
+          label: 'Column 3',
           valRepresentation: 0,
           layout: {
             x: 41,
@@ -470,8 +470,8 @@ export class ListViewComponent {
           },
         },
         TEXT456: {
-          fKey: 'COLUMN4',
-          fLabel: 'Column 4',
+          key: 'COLUMN4',
+          label: 'Column 4',
           valRepresentation: 0,
           layout: {
             x: 61,
@@ -493,8 +493,8 @@ export class ListViewComponent {
         rows: 5,
         cols: 5,
       },
-      fLabel: 'Hii',
-      fKey: 'Text123',
+      label: 'Hii',
+      key: 'Text123',
       fIcon: 'frontArrow',
       theme: {
         'background-color': 'blue',
@@ -512,7 +512,7 @@ export class ListViewComponent {
         cols: 2,
       },
       fValue: 'frontArrow',
-      fKey: 'Text123',
+      key: 'Text123',
       theme: {
         'background-color': 'blue',
         scale: 1,
@@ -530,7 +530,7 @@ export class ListViewComponent {
         cols: 2,
       },
       fValue: 'frontArrow',
-      fKey: 'Text123',
+      key: 'Text123',
       theme: {
         'background-color': 'blue',
         scale: 0.67,
@@ -548,7 +548,7 @@ export class ListViewComponent {
         cols: 2,
       },
       fValue: 'frontArrow',
-      fKey: 'Text123',
+      key: 'Text123',
       theme: {
         'background-color': 'blue',
         scale: 0.5,
@@ -566,7 +566,7 @@ export class ListViewComponent {
         cols: 2,
       },
       fValue: 'frontArrow',
-      fKey: 'Text123',
+      key: 'Text123',
       theme: {
         'background-color': 'blue',
         scale: 0.34,
@@ -585,7 +585,7 @@ export class ListViewComponent {
       },
       data: ['&', '||', '!'],
       fValue: '&',
-      fKey: 'Text123',
+      key: 'Text123',
       theme: {
         'background-color': 'blue',
       },
@@ -601,170 +601,170 @@ export class ListViewComponent {
         rows: 15,
         cols: 15,
       },
-      fLabel: 'placeholder',
-      fKey: 'FILTER123',
+      label: 'placeholder',
+      key: 'FILTER123',
       fIcon: 'frontArrow',
       fValue: [
         {
-          fKey: 'Filter',
+          key: 'Filter',
           data: [],
         },
         {
-          fKey: 'GroupBy',
+          key: 'GroupBy',
           data: ['Group1', 'Group2'],
         },
         {
-          fKey: 'Query',
+          key: 'Query',
           data: ['query1'],
         },
       ],
       childs: {
         Filter: {
-          fLabel: 'Filter',
-          fKey: 'Filter',
+          label: 'Filter',
+          key: 'Filter',
           valRepresentation: 6,
           fValue: [],
           childs: {
             filter1: {
-              fKey: 'filter1',
-              fLabel: 'Filter 1',
+              key: 'filter1',
+              label: 'Filter 1',
             },
             filter2: {
-              fKey: 'filter2',
-              fLabel: 'Filter 2',
+              key: 'filter2',
+              label: 'Filter 2',
             },
             filter3: {
-              fKey: 'filter3',
-              fLabel: 'Filter 3',
+              key: 'filter3',
+              label: 'Filter 3',
             },
           },
         },
         GroupBy: {
-          fLabel: 'Group By',
-          fKey: 'GroupBy',
+          label: 'Group By',
+          key: 'GroupBy',
           valRepresentation: 6,
           fValue: ['Group1', 'Group2'],
           childs: {
             Group1: {
-              fKey: 'Group1',
-              fLabel: 'Group 1',
+              key: 'Group1',
+              label: 'Group 1',
               fValue: true,
             },
             Group2: {
-              fKey: 'Group2',
-              fLabel: 'Group 2',
+              key: 'Group2',
+              label: 'Group 2',
               fValue: true,
             },
             Group3: {
-              fKey: 'Group3',
-              fLabel: 'Group 3',
+              key: 'Group3',
+              label: 'Group 3',
             },
           },
         },
         Query: {
-          fLabel: 'Query',
-          fKey: 'Query',
+          label: 'Query',
+          key: 'Query',
           valRepresentation: 13,
           fValue: ['query1'],
           childs: {
             query1: {
-              fLabel: 'Query 1',
-              fKey: 'query1',
+              label: 'Query 1',
+              key: 'query1',
               data: [
                 {
-                  fKey: 'Filter',
+                  key: 'Filter',
                   data: [],
                 },
                 {
-                  fKey: 'GroupBy',
+                  key: 'GroupBy',
                   data: [],
                 },
                 {
-                  fKey: 'Query',
+                  key: 'Query',
                   data: ['query1'],
                 },
               ],
               fValue: false,
             },
             query2: {
-              fLabel: 'Query 2',
+              label: 'Query 2',
               data: [
                 {
-                  fKey: 'Filter',
+                  key: 'Filter',
                   data: [
                     {
-                      fKey: 'filter1',
-                      fLabel: 'Filter 1',
+                      key: 'filter1',
+                      label: 'Filter 1',
                     },
                     {
-                      fKey: 'toggleElement1234',
+                      key: 'toggleElement1234',
                       fValue: '&',
-                      fLabel: '&',
+                      label: '&',
                       data: ['&', '||', '!'],
                     },
                     {
-                      fKey: 'filter2',
-                      fLabel: 'Filter 2',
+                      key: 'filter2',
+                      label: 'Filter 2',
                     },
                     {
-                      fKey: 'toggleElement2345',
+                      key: 'toggleElement2345',
                       fValue: '&',
-                      fLabel: '&',
+                      label: '&',
                       data: ['&', '||', '!'],
                     },
                     {
-                      fKey: 'filter3',
-                      fLabel: 'Filter 3',
+                      key: 'filter3',
+                      label: 'Filter 3',
                     },
                   ],
                 },
                 {
-                  fKey: 'GroupBy',
+                  key: 'GroupBy',
                   data: [
                     {
-                      fKey: 'Group1',
-                      fLabel: 'Group 1',
+                      key: 'Group1',
+                      label: 'Group 1',
                     },
                     {
-                      fKey: 'Group2',
-                      fLabel: 'Group 2',
+                      key: 'Group2',
+                      label: 'Group 2',
                     },
                   ],
                 },
                 {
-                  fKey: 'Query',
+                  key: 'Query',
                   data: ['query2'],
                 },
               ],
-              fKey: 'query2',
+              key: 'query2',
               fValue: false,
             },
             query3: {
-              fLabel: 'Query 3',
+              label: 'Query 3',
               data: [
                 {
-                  fKey: 'Filter',
+                  key: 'Filter',
                   data: [],
                 },
                 {
-                  fKey: 'GroupBy',
+                  key: 'GroupBy',
                   data: [
                     {
-                      fKey: 'Group1',
-                      fLabel: 'Group 1',
+                      key: 'Group1',
+                      label: 'Group 1',
                     },
                     {
-                      fKey: 'Group2',
-                      fLabel: 'Group 2',
+                      key: 'Group2',
+                      label: 'Group 2',
                     },
                   ],
                 },
                 {
-                  fKey: 'Query',
+                  key: 'Query',
                   data: ['query3'],
                 },
               ],
-              fKey: 'query3',
+              key: 'query3',
               fValue: true,
             },
           },
@@ -794,9 +794,9 @@ export class ListViewComponent {
           },
         },
       },
-      fLabel: 'Manage',
+      label: 'Manage',
       fIcon: 'frontArrow',
-      fKey: 'Text123',
+      key: 'Text123',
       theme: {
         border: '1px solid #326EE9 !important',
         'border-radius': '0.25rem',
@@ -814,8 +814,8 @@ export class ListViewComponent {
             rows: 2,
             cols: 1,
           },
-          fLabel: 'Hii',
-          fKey: 'Text123',
+          label: 'Hii',
+          key: 'Text123',
           theme: {
             color: 'blue',
           },
@@ -843,7 +843,7 @@ export class ListViewComponent {
         },
       },
       fIcon: 'frontArrow',
-      fKey: 'Text123',
+      key: 'Text123',
       theme: {
         border: '1px solid #326EE9 !important',
         'border-radius': '0.25rem',
@@ -862,8 +862,8 @@ export class ListViewComponent {
         cols: 15,
       },
       fValue: 'ABC',
-      fLabel: 'placeholder123',
-      fKey: 'FILTER123',
+      label: 'placeholder123',
+      key: 'FILTER123',
       theme: {
         'background-color': 'blue',
       },
@@ -880,8 +880,8 @@ export class ListViewComponent {
         cols: 15,
       },
       fValue: 'ABC',
-      fLabel: 'placeholder123',
-      fKey: 'FILTER123',
+      label: 'placeholder123',
+      key: 'FILTER123',
       theme: {
         'background-color': 'blue',
       },

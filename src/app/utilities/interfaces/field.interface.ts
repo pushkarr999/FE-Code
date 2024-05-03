@@ -14,16 +14,18 @@ export default interface FieldInterface {
   fId?: number;
   fPos?: number;
   desc?: string;
-  fLabel?: string;
+  label?: string;
+  key?: string;
   fKey?: string;
   value?: any;
   valRepresentation?: number;
-  fType?: number;
+  fType?: number; //DEPRECATED
   fValue?: any;
   valueOptions?: Array<{
-    fKey: string;
-    fLabel: string;
+    key: string;
+    label: string;
   }>;
+  placeholder?: string;
   sId?: string;
   dashId?: string;
   sTime?: number;

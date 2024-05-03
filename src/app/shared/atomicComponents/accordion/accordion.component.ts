@@ -4,31 +4,31 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-accordion',
   templateUrl: './accordion.component.html',
-  styleUrls: ['./accordion.component.scss']
+  styleUrls: ['./accordion.component.scss'],
 })
 export class AccordionComponent {
   @Input() element!: FieldInterface;
-  appIcon: FieldInterface = {}
+  appIcon: FieldInterface = {};
   expansionPanelIcon: FieldInterface = {
     fValue: 'downArrow',
-    fKey: 'downArrowExpansionPanel',
-    theme:{
-      'scale':'0.66'
-    }
-  }
+    key: 'downArrowExpansionPanel',
+    theme: {
+      scale: '0.66',
+    },
+  };
 
-  ngOnInit(){
+  ngOnInit() {
     this.appIcon = {
       fValue: this.element.fIcon,
-      fKey: 'icon' + this.element.fKey,
-    }
+      key: 'icon' + this.element.key,
+    };
   }
 
-  openPanel(){
+  openPanel() {
     this.element.fValue = !this.element.fValue;
-    if(this.element.fValue)
+    if (this.element.fValue)
       this.expansionPanelIcon['fValue'] = 'downArrowActive';
-    else{
+    else {
       this.expansionPanelIcon['fValue'] = 'downArrow';
     }
   }

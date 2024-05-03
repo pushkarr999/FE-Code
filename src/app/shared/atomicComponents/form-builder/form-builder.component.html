@@ -1,4 +1,4 @@
-<form class="form-builder" (ngSubmit)="onSubmit()">
+<form class="formBuilder" (ngSubmit)="onSubmit()">
   <!-- <div class="formHeader">
     <div class="formTitle">
       Form Title.
@@ -13,25 +13,42 @@
       </div>
     </div>
   </div> -->
+  <!-- <button type="submit" (click)="onSubmit()"></button> -->
   <gridster [ngStyle]="{ 'background-color': bgColor }" [options]="gridsterOptions">
-    <ng-container *ngFor="let item of gridsterPolicy | keyvalue; let i = index">
+    <ng-container *ngFor="let item of getObjectKeys(gridsterPolicy) ; let i = index">
 
-      <gridster-item *ngIf="item.value && item.value.layout" (click)="selectItem(item, $event)"
-        [item]="item.value.layout">
+      <gridster-item *ngIf="item && item.layout" (click)="selectItem(item, $event)" [item]="item.layout">
+        <!-- <div [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls"> -->
         <div [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
+          <app-toggle [formControlName]="item.key"
+            *ngIf="item.key && item.valRepresentation && VAL_REPRESENTATION[item.valRepresentation] == 'TOGGLE'"></app-toggle>
+          <app-dropdown [formControlName]="item.key" [element]="item"
+            *ngIf="item.key && item.valRepresentation && VAL_REPRESENTATION[item.valRepresentation] == 'DROPDOWN'"></app-dropdown>
+          <app-checkbox [formControlName]="item.key"
+            *ngIf="item.key && item.valRepresentation && VAL_REPRESENTATION[item.valRepresentation] == 'CHECKBOX'"></app-checkbox>
+          <app-textbox [element]="item" [formControlName]="item.key"
+            *ngIf="item.key && item.valRepresentation && VAL_REPRESENTATION[item.valRepresentation] == 'TEXTBOX'"></app-textbox>
+          <!-- <app-text-box [formControlName]="item.key"
+            *ngIf="item.key && item.valRepresentation && VAL_REPRESENTATION[item.valRepresentation] == 'TEXTBOX'"
+            [item]="item"></app-text-box> -->
 
-          <mat-form-field
-            *ngIf="item.value.fKey && item.value.valRepresentation && VAL_REPRESENTATION[item.value.valRepresentation] == 'TEXTBOX'">
-            <input #ip type="text" matInput [formControlName]="item.value.fKey" />
-            <mat-error>
-              {{ getErrors(fieldsFormArray.controls[i], item.value.fKey) }}
-            </mat-error>
-          </mat-form-field>
+
+          <!-- </gridster-item>
+              <gridster-item *ngIf="item && item.layout" (click)="selectItem(item, $event)"
+              [item]="item.layout"> -->
+          <app-label-text
+            *ngIf="item.key!=undefined && item.valRepresentation!=undefined && VAL_REPRESENTATION[item.valRepresentation] == 'TEXT'"
+            [item]="item"></app-label-text>
+          <app-container #ContainerComponent [element]="item" [formControlName]="item.key" [bgColor]="'red'"
+            *ngIf="item.key!=undefined && item.valRepresentation!=undefined && VAL_REPRESENTATION[item.valRepresentation] == 'CONTAINER'">
+
+          </app-container>
+          <!-- </gridster-item>
+      <gridster-item *ngIf="item && item.layout" (click)="selectItem(item, $event)"
+        [item]="item.layout"> -->
+          <app-button [element]="item"
+            *ngIf="item.key && item.valRepresentation && VAL_REPRESENTATION[item.valRepresentation] == 'BUTTON'"></app-button>
         </div>
-
-
-        <app-button
-          *ngIf="item.value.fKey && item.value.valRepresentation && VAL_REPRESENTATION[item.value.valRepresentation] == 'BUTTON'"></app-button>
       </gridster-item>
     </ng-container>
   </gridster>
