@@ -287,450 +287,527 @@ export class ListViewComponent {
   ]
 
   gridsterPolicy: { [key: string]: FieldInterface } = {
-    "TEXT": {
-      valRepresentation: 0,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:1,
-        y:0,
-        rows:2,
-        cols:1
-      },
-      fLabel: 'Hii',
-      fKey: 'Text123',
-      theme:{
-        "color": 'blue'
-      }
-    },
-    "TEXT2": {
-      valRepresentation: 1,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:5,
-        y:10,
-        rows:5,
-        cols:5
-      },
-      fLabel: 'Hii',
-      fKey: 'Text123',
-      theme:{
-        "background-color": 'blue'
-      }
-    },
-    "TABLE": {
-      valRepresentation: 4,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:1,
-        y:10,
-        rows:30,
-        cols:58
-      },
-      fLabel: 'Hii',
-      fKey: 'Text123',
-      theme:{
-        "background-color": 'blue'
-      },
-      childs: {
-        "TEXT123": {
-          fKey: "Fruit",
-          fLabel: "Fruit",
-          valRepresentation: 0,
-          layout: {
-            x:0,
-            y:0,
-            rows:1,
-            cols:20
-          }
-        },
-        "TEXT234": {
-          fKey: "Location",
-          fLabel: "Location",
-          valRepresentation: 0,
-          layout: {
-            x:21,
-            y:0,
-            rows:1,
-            cols:20
-          }
-        },
-        "TEXT345": {
-          fKey: "COLUMN3",
-          fLabel: "Column 3",
-          valRepresentation: 0,
-          layout: {
-            x:41,
-            y:0,
-            rows:1,
-            cols:20
-          }
-        },
-        "TEXT456": {
-          fKey: "COLUMN4",
-          fLabel: "Column 4",
-          valRepresentation: 0,
-          layout: {
-            x:61,
-            y:0,
-            rows:1,
-            cols:20
-          }
-        }
-      }
-    },
-    "CHIPS": {
-      valRepresentation: 8,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:15,
-        y:10,
-        rows:5,
-        cols:5
-      },
-      fLabel: 'Hii',
-      fKey: 'Text123',
-      fIcon: 'frontArrow',
-      theme:{
-        "background-color": 'blue'
-      }
-    },
-    "ICON1": {
-      valRepresentation: 7,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:15,
-        y:10,
-        rows:2,
-        cols:2
-      },
-      fValue: 'frontArrow',
-      fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-        "scale" : 1,
-      }
-    },
-    "ICON2": {
-      valRepresentation: 7,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:15,
-        y:10,
-        rows:2,
-        cols:2
-      },
-      fValue: 'frontArrow',
-      fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-        "scale": 0.67,
-      }
-    },
-    "ICON3": {
-      valRepresentation: 7,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:15,
-        y:10,
-        rows:2,
-        cols:2
-      },
-      fValue: 'frontArrow',
-      fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-        "scale": 0.5,
-      }
-    },
-    "ICON4": {
-      valRepresentation: 7,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:15,
-        y:10,
-        rows:2,
-        cols:2
-      },
-      fValue: 'frontArrow',
-      fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-        "scale": 0.34,
-      }
-    },
-    "Toggle": {
-      valRepresentation: 9,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:15,
-        y:10,
-        rows:5,
-        cols:3
-      },
-      data: ['&','||','!'],
-      fValue: '&',
-      fKey: 'Text123',
-      theme:{
-        "background-color": 'blue',
-      }
-    },
-    "FILTER": {
-      valRepresentation: 10,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:15,
-        y:10,
-        rows:15,
-        cols:15
-      },
-      fLabel: 'placeholder',
-      fKey: 'FILTER123',
-      fIcon: 'frontArrow',
-      fValue:[
-        {
-          fKey:'Filter',
-          data:[],          
-        },
-        {
-          fKey:'GroupBy',
-          data:["Group1","Group2"],          
-        },
-        {
-          fKey:'Query',
-          data:["query1"],          
-        }   
-      ],
-      childs:{
-        "Filter":{
-          fLabel: "Filter",
-          fKey: "Filter",
-          "valRepresentation": 6,
-          fValue:[],
-          childs:{
-            "filter1" : {
-              fKey:"filter1",
-              fLabel: 'Filter 1'
-            },
-            "filter2" : {
-              fKey:"filter2",
-              fLabel: 'Filter 2'
-            },
-            "filter3" : {
-              fKey:"filter3",
-              fLabel: 'Filter 3'
-            }
-          }
-        },
-        "GroupBy":{
-          fLabel: "Group By",
-          fKey: "GroupBy",
-          "valRepresentation": 6,
-          fValue:["Group1","Group2"],
-          childs:{
-            "Group1" : {
-              fKey:"Group1",
-              fLabel: 'Group 1',
-              fValue: true
-            },
-            "Group2" : {
-              fKey:"Group2",
-              fLabel: 'Group 2',
-              fValue: true
-            },
-            "Group3" : {
-              fKey:"Group3",
-              fLabel: 'Group 3'
-            }
-          }
-        },
-        "Query":{
-          fLabel: "Query",
-          fKey: "Query",
-          "valRepresentation": 13,
-          fValue:["query1"],
-          childs:{
-            "query1" : {
-              fLabel: 'Query 1',
-              fKey:"query1",
-              data:[
-                {
-                  fKey:'Filter',
-                  data:[],          
-                },
-                {
-                  fKey:'GroupBy',
-                  data:[],          
-                },
-                {
-                  fKey:'Query',
-                  data:["query1"],          
-                } 
-              ],
-              fValue: false
-            },
-            "query2" : {
-              fLabel: 'Query 2',
-              data:[
-                {
-                  fKey:'Filter',
-                  data:[
-                    {
-                      fKey:"filter1",
-                      fLabel: 'Filter 1'
-                    }, {
-                      fKey: 'toggleElement1234',
-                      fValue: '&',
-                      fLabel: '&',
-                      data: ['&', '||', '!']
-                    },
-                    {
-                      fKey:"filter2",
-                      fLabel: 'Filter 2'
-                    }, {
-                      fKey: 'toggleElement2345',
-                      fValue: '&',
-                      fLabel: '&',
-                      data: ['&', '||', '!']
-                    },
-                    {
-                      fKey:"filter3",
-                      fLabel: 'Filter 3'
-                    }
-                  ],          
-                },
-                {
-                  fKey:'GroupBy',
-                  data:[
-                    {
-                      fKey:"Group1",
-                      fLabel: 'Group 1',
-                    },
-                    {
-                      fKey:"Group2",
-                      fLabel: 'Group 2',
-                    },
-                  ],          
-                },
-                {
-                  fKey:'Query',
-                  data:["query2"],          
-                } 
-              ],
-              fKey:"query2",
-              fValue: false,
-            },
-            "query3" : {
-              fLabel: 'Query 3',
-              data:[
-                {
-                  fKey:'Filter',
-                  data:[],          
-                },
-                {
-                  fKey:'GroupBy',
-                  data:[{
-                    fKey:"Group1",
-                    fLabel: 'Group 1',
-                  },
-                  {
-                    fKey:"Group2",
-                    fLabel: 'Group 2',
-                  }],          
-                },
-                {
-                  fKey:'Query',
-                  data:["query3"],          
-                } 
-              ],
-              fKey:"query3",
-              fValue: true
-            }
-          }
-        }
-      },
-      theme:{
-        "background-color": 'blue',
-      }
-    },
-    "BUTTON1": {
-      valRepresentation: 2,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:0,
-        y:5,
-        rows:10,
-        cols:10
-      },
-      "cta" : {
-        "click" : {
-          "type" : 0,
-          "detail" : {
-            "url" : "getData",
-            "view" : "list"
-          }
-        },
-      },
-      fLabel: 'Manage',
-      fIcon: 'frontArrow',
-      fKey: 'Text123',
-      theme:{
-        'border': '1px solid #326EE9 !important',
-        'border-radius': '0.25rem',
-        'color' : '#326EE9'
-      }
-    },
-    "BUTTON2": {
-      valRepresentation: 2,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:0,
-        y:5,
-        rows:10,
-        cols:2
-      },
-      "cta" : {
-        "click" : {
-          "type" : 0,
-          "detail" : {
-            "url" : "getData",
-            "view" : "list"
-          }
-        },
-      },
-      fIcon: 'frontArrow',
-      fKey: 'Text123',
-      theme:{
-        'border': '1px solid #326EE9 !important',
-        'border-radius': '0.25rem',
-        'color' : '#326EE9'
-      }
-    },
-    "TEXTBOX": {
-      valRepresentation: 11,
+    // "TEXT": {
+    //   valRepresentation: 0,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:1,
+    //     y:0,
+    //     rows:2,
+    //     cols:1
+    //   },
+    //   fLabel: 'Hii',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     "color": 'blue'
+    //   }
+    // },
+    // "TEXT2": {
+    //   valRepresentation: 1,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:5,
+    //     y:10,
+    //     rows:5,
+    //     cols:5
+    //   },
+    //   fLabel: 'Hii',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     "background-color": 'blue'
+    //   }
+    // },
+    // "TABLE": {
+    //   valRepresentation: 4,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:1,
+    //     y:10,
+    //     rows:1,
+    //     cols:1
+    //   },
+    //   fLabel: 'Hii',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     "background-color": 'blue'
+    //   },
+    //   childs: {
+    //     "TEXT123": {
+    //       fKey: "Fruit",
+    //       fLabel: "Fruit",
+    //       valRepresentation: 0,
+    //       layout: {
+    //         x:0,
+    //         y:0,
+    //         rows:1,
+    //         cols:20
+    //       }
+    //     },
+    //     "TEXT234": {
+    //       fKey: "Location",
+    //       fLabel: "Location",
+    //       valRepresentation: 0,
+    //       layout: {
+    //         x:21,
+    //         y:0,
+    //         rows:1,
+    //         cols:20
+    //       }
+    //     },
+    //     "TEXT345": {
+    //       fKey: "COLUMN3",
+    //       fLabel: "Column 3",
+    //       valRepresentation: 0,
+    //       layout: {
+    //         x:41,
+    //         y:0,
+    //         rows:1,
+    //         cols:20
+    //       }
+    //     },
+    //     "TEXT456": {
+    //       fKey: "COLUMN4",
+    //       fLabel: "Column 4",
+    //       valRepresentation: 0,
+    //       layout: {
+    //         x:61,
+    //         y:0,
+    //         rows:1,
+    //         cols:20
+    //       }
+    //     }
+    //   }
+    // },
+    // "CHIPS": {
+    //   valRepresentation: 8,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:15,
+    //     y:10,
+    //     rows:5,
+    //     cols:5
+    //   },
+    //   fLabel: 'Hii',
+    //   fKey: 'Text123',
+    //   fIcon: 'frontArrow',
+    //   theme:{
+    //     "background-color": 'blue'
+    //   }
+    // },
+    // "ICON1": {
+    //   valRepresentation: 7,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:15,
+    //     y:10,
+    //     rows:2,
+    //     cols:2
+    //   },
+    //   fValue: 'frontArrow',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     "background-color": 'blue',
+    //     "scale" : 1,
+    //   }
+    // },
+    // "ICON2": {
+    //   valRepresentation: 7,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:15,
+    //     y:10,
+    //     rows:2,
+    //     cols:2
+    //   },
+    //   fValue: 'frontArrow',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     "background-color": 'blue',
+    //     "scale": 0.67,
+    //   }
+    // },
+    // "ICON3": {
+    //   valRepresentation: 7,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:15,
+    //     y:10,
+    //     rows:2,
+    //     cols:2
+    //   },
+    //   fValue: 'frontArrow',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     "background-color": 'blue',
+    //     "scale": 0.5,
+    //   }
+    // },
+    // "ICON4": {
+    //   valRepresentation: 7,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:15,
+    //     y:10,
+    //     rows:2,
+    //     cols:2
+    //   },
+    //   fValue: 'frontArrow',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     "background-color": 'blue',
+    //     "scale": 0.34,
+    //   }
+    // },
+    // "Toggle": {
+    //   valRepresentation: 9,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:15,
+    //     y:10,
+    //     rows:5,
+    //     cols:3
+    //   },
+    //   data: ['&','||','!'],
+    //   fValue: '&',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     "background-color": 'blue',
+    //   }
+    // },
+    // "FILTER": {
+    //   valRepresentation: 10,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:15,
+    //     y:10,
+    //     rows:15,
+    //     cols:15
+    //   },
+    //   fLabel: 'placeholder',
+    //   fKey: 'FILTER123',
+    //   fIcon: 'frontArrow',
+    //   fValue:[
+    //     {
+    //       fKey:'Filter',
+    //       data:[],          
+    //     },
+    //     {
+    //       fKey:'GroupBy',
+    //       data:["Group1","Group2"],          
+    //     },
+    //     {
+    //       fKey:'Query',
+    //       data:["query1"],          
+    //     }   
+    //   ],
+    //   childs:{
+    //     "Filter":{
+    //       fLabel: "Filter",
+    //       fKey: "Filter",
+    //       "valRepresentation": 6,
+    //       fValue:[],
+    //       childs:{
+    //         "filter1" : {
+    //           fKey:"filter1",
+    //           fLabel: 'Filter 1',
+      
+    //         },
+    //         "filter2" : {
+    //           fKey:"filter2",
+    //           fLabel: 'Filter 2'
+    //         },
+    //         "filter3" : {
+    //           fKey:"filter3",
+    //           fLabel: 'Filter 3'
+    //         }
+    //       }
+    //     },
+    //     "GroupBy":{
+    //       fLabel: "Group By",
+    //       fKey: "GroupBy",
+    //       "valRepresentation": 6,
+    //       fValue:["Group1","Group2"],
+    //       childs:{
+    //         "Group1" : {
+    //           fKey:"Group1",
+    //           fLabel: 'Group 1',
+    //         },
+    //         "Group2" : {
+    //           fKey:"Group2",
+    //           fLabel: 'Group 2',
+    //           fValue: true
+    //         },
+    //         "Group3" : {
+    //           fKey:"Group3",
+    //           fLabel: 'Group 3'
+    //         }
+    //       }
+    //     },
+    //     "Query":{
+    //       fLabel: "Query",
+    //       fKey: "Query",
+    //       "valRepresentation": 13,
+    //       fValue:["query1"],
+    //       childs:{
+    //         "query1" : {
+    //           fLabel: 'Query 1',
+    //           fKey:"query1",
+    //           data:[
+    //             {
+    //               fKey:'Filter',
+    //               data:[],          
+    //             },
+    //             {
+    //               fKey:'GroupBy',
+    //               data:[],          
+    //             },
+    //             {
+    //               fKey:'Query',
+    //               data:["query1"],          
+    //             } 
+    //           ],
+    //           fValue: false
+    //         },
+    //         "query2" : {
+    //           fLabel: 'Query 2',
+    //           data:[
+    //             {
+    //               fKey:'Filter',
+    //               data:[
+    //                 {
+    //                   fKey:"filter1",
+    //                   fLabel: 'Filter 1'
+    //                 }, {
+    //                   fKey: 'toggleElement1234',
+    //                   fValue: '&',
+    //                   fLabel: '&',
+    //                   data: ['&', '||', '!']
+    //                 },
+    //                 {
+    //                   fKey:"filter2",
+    //                   fLabel: 'Filter 2'
+    //                 }, {
+    //                   fKey: 'toggleElement2345',
+    //                   fValue: '&',
+    //                   fLabel: '&',
+    //                   data: ['&', '||', '!']
+    //                 },
+    //                 {
+    //                   fKey:"filter3",
+    //                   fLabel: 'Filter 3'
+    //                 }
+    //               ],          
+    //             },
+    //             {
+    //               fKey:'GroupBy',
+    //               data:[
+    //                 {
+    //                   fKey:"Group1",
+    //                   fLabel: 'Group 1',
+    //                 },
+    //                 {
+    //                   fKey:"Group2",
+    //                   fLabel: 'Group 2',
+    //                 },
+    //               ],          
+    //             },
+    //             {
+    //               fKey:'Query',
+    //               data:["query2"],          
+    //             } 
+    //           ],
+    //           fKey:"query2",
+    //           fValue: false,
+    //         },
+    //         "query3" : {
+    //           fLabel: 'Query 3',
+    //           data:[
+    //             {
+    //               fKey:'Filter',
+    //               data:[],          
+    //             },
+    //             {
+    //               fKey:'GroupBy',
+    //               data:[{
+    //                 fKey:"Group1",
+    //                 fLabel: 'Group 1',
+    //               },
+    //               {
+    //                 fKey:"Group2",
+    //                 fLabel: 'Group 2',
+    //               }],          
+    //             },
+    //             {
+    //               fKey:'Query',
+    //               data:["query3"],          
+    //             } 
+    //           ],
+    //           fKey:"query3",
+    //           fValue: true
+    //         }
+    //       }
+    //     }
+    //   },
+    //   theme:{
+    //     "background-color": 'blue',
+    //   }
+    // },
+    // "BUTTON1": {
+    //   valRepresentation: 2,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:0,
+    //     y:5,
+    //     rows:10,
+    //     cols:10
+    //   },
+    //   "cta" : {
+    //     "click" : {
+    //       "type" : 0,
+    //       "detail" : {
+    //         "url" : "getData",
+    //         "view" : "list"
+    //       }
+    //     },
+    //   },
+    //   fLabel: 'Manage',
+    //   fIcon: 'frontArrow',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     'border': '1px solid #326EE9 !important',
+    //     'border-radius': '0.25rem',
+    //     'color' : '#326EE9'
+    //   }
+    // },
+    // "BUTTON2": {
+    //   valRepresentation: 2,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:0,
+    //     y:5,
+    //     rows:10,
+    //     cols:2
+    //   },
+    //   "cta" : {
+    //     "click" : {
+    //       "type" : 0,
+    //       "detail" : {
+    //         "url" : "getData",
+    //         "view" : "list"
+    //       }
+    //     },
+    //   },
+    //   fIcon: 'frontArrow',
+    //   fKey: 'Text123',
+    //   theme:{
+    //     'border': '1px solid #326EE9 !important',
+    //     'border-radius': '0.25rem',
+    //     'color' : '#326EE9'
+    //   }
+    // },
+    // "TEXTBOX": {
+    //   valRepresentation: 11,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:15,
+    //     y:10,
+    //     rows:15,
+    //     cols:15
+    //   },
+    //   fValue: 'ABC',
+    //   fLabel: 'placeholder123',
+    //   fKey: 'FILTER123',
+    //   theme:{
+    //     "background-color": 'blue',
+    //   }
+    // },
+    // "TEXTAREA": {
+    //   valRepresentation: 12,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:15,
+    //     y:10,
+    //     rows:15,
+    //     cols:15
+    //   },
+    //   fValue: 'ABC',
+    //   fLabel: 'placeholder123',
+    //   fKey: 'FILTER123',
+    //   theme:{
+    //     "background-color": 'blue',
+    //   }
+    // },
+    // "TABS": {
+    //   valRepresentation: 15,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   layout:{
+    //     x:1,
+    //     y:10,
+    //     rows:30,
+    //     cols:58
+    //   },
+    //   childs:{
+    //     "Tab2":{
+    //       fLabel: 'Tab 1'
+    //     },
+    //     "Tab1":{
+    //       fLabel: 'Tab 2'
+    //     },
+    //     "Tab3":{
+    //       fLabel: 'Tab 3'
+    //     },
+    //     "Tab4":{
+    //       fLabel: 'Tab 4'
+    //     },
+    //     "Tab5":{
+    //       fLabel: 'Tab 5'
+    //     },
+    //     "Tab6":{
+    //       fLabel: 'Tab 6'
+    //     },
+    //     "Tab7":{
+    //       fLabel: 'Tab 7'
+    //     },
+    //     "Tab8":{
+    //       fLabel: 'Tab 8'
+    //     },
+    //     "Tab9":{
+    //       fLabel: 'Tab 9'
+    //     }
+    //   }
+    // },
+    "DATE_PICKER": {
+      valRepresentation: 18,
       isVisible: {
         '1400': true
       },
@@ -742,13 +819,10 @@ export class ListViewComponent {
       },
       fValue: 'ABC',
       fLabel: 'placeholder123',
-      fKey: 'FILTER123',
-      theme:{
-        "background-color": 'blue',
-      }
+      fKey: 'DATE123',
     },
-    "TEXTAREA": {
-      valRepresentation: 12,
+    "TIME_PICKER": {
+      valRepresentation: 17,
       isVisible: {
         '1400': true
       },
@@ -758,12 +832,9 @@ export class ListViewComponent {
         rows:15,
         cols:15
       },
-      fValue: 'ABC',
+      fValue: '1340',
       fLabel: 'placeholder123',
-      fKey: 'FILTER123',
-      theme:{
-        "background-color": 'blue',
-      }
+      fKey: 'DATE123',
     },
   };
 

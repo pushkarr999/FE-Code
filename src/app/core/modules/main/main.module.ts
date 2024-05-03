@@ -13,7 +13,6 @@ import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 @NgModule({
   declarations: [
     NavbarComponent,
-    UiBuilderComponent,
     MainComponent,
   ],
   imports: [
@@ -25,7 +24,7 @@ import { DirectivesModule } from 'src/app/shared/directives/directives.module';
     AtomicComponentsModule,
   ],
   exports: [
-    UiBuilderComponent
+    AtomicComponentsModule
   ]
 })
 

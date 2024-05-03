@@ -9,6 +9,10 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTableModule } from '@angular/material/table';
 import { MatChipsModule } from '@angular/material/chips';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatNativeDateModule} from '@angular/material/core';
+import { OwlDateTimeModule, OwlNativeDateTimeModule } from '@danielmoncada/angular-datetime-picker';
+
 // import { PortalModule } from '@angular/cdk/portal';
 
 @NgModule({
@@ -23,7 +27,13 @@ import { MatChipsModule } from '@angular/material/chips';
     MatMenuModule,
     MatDividerModule,
     MatTableModule,
-    MatChipsModule
+    MatChipsModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    OwlDateTimeModule,
+    OwlNativeDateTimeModule,
+    
+
     // PortalModule,
   ],
   exports: [
@@ -35,7 +45,11 @@ import { MatChipsModule } from '@angular/material/chips';
     MatMenuModule,
     MatDividerModule,
     MatTableModule,
-    MatChipsModule
+    MatChipsModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    OwlDateTimeModule,
+    OwlNativeDateTimeModule,
     // PortalModule,
   ],
 })

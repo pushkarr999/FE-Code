@@ -92,7 +92,39 @@
       -->
       <gridster-item [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'ACCORDION'">
-        <app-accordion [element]="item.value"></app-accordion>
+        <app-accordion [element]="item.value" [gridsterPolicy]="gridsterPolicy"></app-accordion>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - TABS
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TABS'">
+        <app-tabs [element]="item.value"></app-tabs>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - DATE_PICKER
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'DATE_PICKER'">
+        <app-date-picker [element]="item.value"></app-date-picker>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - TIME_PICKER
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TIME_PICKER'">
+        <app-timepicker [element]="item.value"></app-timepicker>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - DATE_TIME_PICKER
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'DATE_TIME_PICKER'">
+        <app-date-time-picker [element]="item.value"></app-date-time-picker>
       </gridster-item>
 
 

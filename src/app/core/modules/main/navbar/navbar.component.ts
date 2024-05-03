@@ -2,6 +2,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { Component, Input } from '@angular/core';
 import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
 import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-navbar',
@@ -9,6 +10,8 @@ import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants
   styleUrls: ['./navbar.component.scss']
 })
 export class NavbarComponent {
+
+  constructor(private commonService: CommonService){}
 
   hideSideNav: boolean = false;
   sideNavHover: boolean = false;
@@ -19,7 +22,7 @@ export class NavbarComponent {
   
   gridsterBodyOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
-    compactType: CompactType.CompactUp,
+    compactType: CompactType.None,
     margin: 0,
     outerMargin: true,
     outerMarginTop: null,
@@ -71,7 +74,7 @@ export class NavbarComponent {
     scrollToNewItems: false,
   };
 
-  @Input() policy: { [key: string]: FieldInterface } = {
+  @Input() policy: any = {
     "dashboard" : {
       "fLabel" : "Dashboards",
       "fKey" : "dashboard",
@@ -87,7 +90,7 @@ export class NavbarComponent {
       },
       layout:{
         x: 0,
-        y:1,
+        y:0,
         rows:10,
         cols:1
       },
@@ -96,7 +99,47 @@ export class NavbarComponent {
       },
       "privilege" : true,
       valRepresentation: 14,
-      fValue: true
+      fValue: true,
+      childs:{
+        "reports" : {
+          "fLabel" : "Reports",
+          "fIcon" : "reports",
+          "fKey" : "report",
+          isVisible:{
+            '1400': true
+          },
+          "cta" : {
+            "click" : {
+              "type" : (1),
+              "detail" : {
+                "url" : "reports",
+                "view" : "list"
+              }
+            },
+          },
+          "privilege" : true,
+          valRepresentation: 0
+        },
+        "users" : {
+          "fLabel" : "Users",
+          "fIcon" : "reports",
+          "fKey" : "report",
+          isVisible:{
+            '1400': true
+          },
+          "cta" : {
+            "click" : {
+              "type" : (1),
+              "detail" : {
+                "url" : "reports",
+                "view" : "list"
+              }
+            },
+          },
+          "privilege" : true,
+          valRepresentation: 0
+        },
+      }
     },
     "reports" : {
         "fLabel" : "Reports",
@@ -104,7 +147,7 @@ export class NavbarComponent {
         "fKey" : "report",
         layout:{
           x: 0,
-          y:5,
+          y:3,
           rows:2,
           cols:1
         },
@@ -120,8 +163,12 @@ export class NavbarComponent {
             }
           },
         },
+        theme:{
+          "padding-right": '9rem',
+          "color": "var(--body-regular)"
+        },
         "privilege" : true,
-        valRepresentation: 0
+        valRepresentation: 2
     },
     "devices" : {
         "fLabel" : "Devices",
@@ -129,7 +176,7 @@ export class NavbarComponent {
         "fKey" : "device",
         layout:{
           x: 0,
-          y:10,
+          y:7,
           rows:2,
           cols:1
         },
@@ -146,11 +193,15 @@ export class NavbarComponent {
             }
           },
         },
-        valRepresentation: 0
+        theme:{
+          "padding-right": '9rem',
+          "color": "var(--body-regular)"
+        },
+        valRepresentation: 2
     },
     "Workflow" : {
         "fLabel" : "Workflow",
-        "fIcon" : "workflow",
+        "fIcon" : "frontArrow",
         "fKey" : "workflow",
         layout:{
           x: 0,
@@ -170,8 +221,36 @@ export class NavbarComponent {
             }
           },
         },
-        valRepresentation: 0
+        theme:{
+          "padding-right": '9rem',
+          "color": "var(--body-regular)"
+        },
+        valRepresentation: 2
     },
+  }
+
+  ngOnInit(){
+    this.commonService.getGridsterListener().subscribe((gridsterPolicy: any) => {
+      console.log("Gridster COnfig", gridsterPolicy)
+
+      for(let child in this.policy){
+        if(this.policy[child] !== undefined){
+          let currentY: any = this.policy[child].layout?.y
+          let elementY: any = gridsterPolicy.y
+  
+          if(currentY > elementY){
+            console.log("policy",this.policy[child])
+
+            if(gridsterPolicy.action == 'pull')
+            currentY = currentY - (gridsterPolicy.rows-2);
+            if(gridsterPolicy.action == 'push')
+            currentY = currentY + (gridsterPolicy.rows-2);
+            this.policy[child].layout = {...this.policy[child].layout,y : currentY};
+          }
+        }
+      }
+      console.log("Final Policy",this.policy)
+    })
   }
 
   toggleSideNav() {

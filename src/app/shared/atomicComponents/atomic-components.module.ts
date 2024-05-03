@@ -21,17 +21,22 @@ import { FilterComponent } from './filter/filter.component';
 import { TextboxComponent } from './textbox/textbox.component';
 import { TextareaComponent } from './textarea/textarea.component';
 import { AccordionComponent } from './accordion/accordion.component';
+import { TabsComponent } from './tabs/tabs.component';
+import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-builder.component';
+import { DatePickerComponent } from './datePicker/date-picker.component';
+import { TimepickerComponent } from './timepicker/timepicker.component';
+import { DateTimePickerComponent } from './dateTimePicker/date-time-picker.component';
 
 @NgModule({
   declarations: [
     ColorPickerComponent, 
     DividerComponent, 
     ButtonComponent, 
-    TableComponent,
-     TableGroupByComponent, ChipsComponent, PaginatorComponent, 
+    TableComponent, UiBuilderComponent,
+    TableGroupByComponent, ChipsComponent, PaginatorComponent, 
     IconComponent,
-     ToggleChipComponent
-  , CheckboxComponent, ToggleComponent, FilterComponent, TextboxComponent, TextareaComponent, AccordionComponent],
+    ToggleChipComponent
+  , CheckboxComponent, ToggleComponent, FilterComponent, TextboxComponent, TextareaComponent, AccordionComponent, TabsComponent, DatePickerComponent, TimepickerComponent, DateTimePickerComponent],
   imports: [
     CommonModule,
     MaterialModule, 
@@ -40,7 +45,8 @@ import { AccordionComponent } from './accordion/accordion.component';
     GridsterModule
   , ColorPickerModule],
   exports: [
-    ColorPickerComponent, 
+    ColorPickerComponent,
+    UiBuilderComponent, 
     DividerComponent,
     ButtonComponent,
     TableComponent,
@@ -48,6 +54,6 @@ import { AccordionComponent } from './accordion/accordion.component';
     IconComponent,
     ToggleChipComponent
   , CheckboxComponent, ToggleComponent, TextboxComponent, TextareaComponent,
-FilterComponent, AccordionComponent],
+FilterComponent, AccordionComponent, TabsComponent, DatePickerComponent],
 })
 export class AtomicComponentsModule {}

@@ -1,0 +1,14 @@
+<p>date-time-picker works!</p>
+<mat-form-field ngModel class="inputBoxDate small" appearance="outline">
+    <input maxlength="25" [(ngModel)]="dateTimeInput" matInput [placeholder]="element.fLabel || ''" >
+    <mat-icon  matSuffix class="iconStyle" mat-icon-button svgIcon="frontArrow" (click)="openMatMenu()" [matMenuTriggerFor]="dateDialog"></mat-icon>
+</mat-form-field>
+
+
+<mat-menu class="dateDialog" #dateDialog="matMenu" xPosition="after" [hasBackdrop]="false" (close)="closeMenu()">
+    <div class="datePickerContainer" (click)="stopPropagation($event)">
+        <owl-date-time-inline *ngIf="showDatepicker" [(ngModel)]="dateTimePicker" [pickerType]="'calendar'" #dt1></owl-date-time-inline>
+        <app-timepicker class="timePicker" [element]="timePicker"></app-timepicker>
+        <button mat-button class="setButton">Set</button>
+    </div>
+</mat-menu>

@@ -3,6 +3,8 @@
 
 @import url("app/utilities/constants/constants.scss");
 
+@import "@danielmoncada/angular-datetime-picker/assets/style/picker.min.css";
+
 .mat-mdc-standard-chip .mdc-evolution-chip__action--primary{
     padding: 0 !important;
 }

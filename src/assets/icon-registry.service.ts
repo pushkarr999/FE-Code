@@ -46,5 +46,33 @@ export class IconRegistryService {
                     '../assets/images/icon-caret-active-open.svg' //svg resource
                 )
         );
+
+        this.iconRegistry.addSvgIcon(
+            'addIcon',
+                this.sanitizer.bypassSecurityTrustResourceUrl(
+                    '../assets/images/ion_add-outline.svg' //svg resource
+                )
+        );
+
+        this.iconRegistry.addSvgIcon(
+            'hamburger',
+                this.sanitizer.bypassSecurityTrustResourceUrl(
+                    '../assets/images/quill_hamburger.svg' //svg resource
+                )
+        );
+
+        this.iconRegistry.addSvgIcon(
+            'previous',
+                this.sanitizer.bypassSecurityTrustResourceUrl(
+                    '../assets/images/Previous.svg' //svg resource
+                )
+        );
+
+        this.iconRegistry.addSvgIcon(
+            'next',
+                this.sanitizer.bypassSecurityTrustResourceUrl(
+                    '../assets/images/Next.svg' //svg resource
+                )
+        );
     }
 }
