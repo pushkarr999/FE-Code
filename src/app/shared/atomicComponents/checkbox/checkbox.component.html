@@ -1,0 +1,10 @@
+<div class="checkboxContainer">
+  <div class="checkbox-container">
+    <input [disabled]="!element.canEdit" class="checkboxInput" type="checkbox" [id]="element.key"
+      (click)="toggleCheckbox()" [(ngModel)]="element.fValue">
+    <label [for]="element.key" class="checkbox" [ngClass]="!element.canEdit?'disabled':''"></label>
+  </div>
+  <label [for]="element.key" class="checkboxLabel" [ngClass]="!element.canEdit?'disabled':''">
+    {{element.label}}
+  </label>
+</div>

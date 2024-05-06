@@ -1,0 +1,76 @@
+export default interface FieldInterface {
+  clickable?: boolean;
+  info?: string;
+  isEditor?: boolean;
+  role?: string;
+  access?: string;
+  disabled?: boolean;
+  maxSelect?: number;
+  event?: string;
+  onHover?: boolean;
+  department?: string;
+  keyType?: number;
+  place?: number;
+  fId?: number;
+  fPos?: number;
+  desc?: string;
+  label?: string;
+  key?: string;
+  value?: any;
+  valRepresentation?: number;
+  fType?: number; //DEPRECATED
+  fValue?: any;
+  valueOptions?: Array<{
+    key: string;
+    label: string;
+  }>;
+  placeholder?: string;
+  sId?: string;
+  dashId?: string;
+  sTime?: number;
+  eTime?: number;
+  isRequired?: boolean;
+  canEdit?: boolean;
+  hwConfig?: boolean;
+  parsing?: string;
+  condition?: string;
+  updatedBy?: number;
+  updatedOn?: number;
+  defaultValue?: string | number | boolean;
+  pId?: string;
+  pFid?: string;
+  valueType?: number;
+  isVisible?: any;
+  fIcon?: string;
+  rekey?: string;
+  unit?: string;
+  layout?: {
+    x: number;
+    y: number;
+    rows: number;
+    cols: number;
+    minItemCols?: number;
+    dragEnabled?: boolean;
+    resizeEnabled?: boolean;
+  };
+  childs?: { [key: string]: FieldInterface };
+  privilege?: boolean;
+  dbOperations?: Array<number>;
+  dbOperator?: number;
+  sourceCollection?: number;
+  theme?: object; // check afterward
+  cta?: {
+    [key: string]: {
+      affected?: any;
+      type: number; // 0- func 1-routing
+      detail: {
+        data?: any;
+        url?: string;
+        view?: string;
+        // addData: any;
+      };
+    };
+  }; // check afterward
+  data?: any;
+}
+    

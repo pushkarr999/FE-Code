@@ -1,0 +1,77 @@
+.color-picker .saturation-lightness {
+  border-radius: 8px;
+  border: 1px solid #adb5bd !important;
+}
+.color-picker {
+  border: none !important;
+}
+
+.color-picker .selected-color {
+  width: 2rem !important;
+  height: 1.5rem !important;
+  left: 0rem !important;
+  top: 1.5rem !important;
+  border: 1px solid #adb5bd !important;
+  border-radius: 0.25rem !important;
+}
+.color-picker .type-policy {
+  display: none;
+}
+.color-picker .left,
+.color-picker .box,
+.color-picker .right {
+  font-family: "Poppins" !important;
+  padding-inline: 0rem !important;
+}
+.color-picker .selected-color-background {
+  opacity: 0;
+  margin-left: 8px !important;
+}
+.color-picker .hue {
+  border-radius: 1.5rem;
+  height: 12px !important;
+}
+.color-picker .hue-alpha,
+.color-picker .hex-text {
+  padding-block: 0 !important;
+}
+.color-picker .hex-text {
+  padding-inline-start: 0 !important;
+}
+.color-picker .hex-text .box:nth-child(1):before {
+  content: ":";
+  position: relative;
+  left: -24px;
+}
+.color-picker .hex-text .box input {
+  width: 6.5rem;
+  border-radius: 4px !important;
+  text-align: left;
+  padding-inline: 12px !important;
+}
+.color-picker .hex-text {
+  display: flex !important;
+  gap: 1.5rem !important;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+.color-picker .button-area {
+  padding: 0 !important;
+}
+.color-picker .button-area button {
+  color: rgba(50, 110, 233, 1);
+  background: none;
+  border: none;
+  right: 1rem;
+  bottom: 14px;
+  font-family: "Poppins" !important;
+  position: absolute;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.color-picker .cursor {
+  border-color: rgba(255, 255, 255, 1) !important;
+  width: 12px !important;
+  height: 12px !important;
+}
