@@ -1,0 +1,11 @@
+<!-- <mat-chip class="chipStyle">
+    <div>
+        <app-icon matChipAvatar class="iconStyle" [element]="iconElement"></app-icon>
+        {{element.label}}
+    </div>
+</mat-chip> -->
+
+<div class="custom-chip">
+    <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
+    <p>{{element.label}}</p>
+</div>
