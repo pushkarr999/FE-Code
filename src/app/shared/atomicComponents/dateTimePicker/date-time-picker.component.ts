@@ -29,7 +29,7 @@ export class DateTimePickerComponent {
     },
     fValue: 'ABC',
     label: 'placeholder123',
-    fKey: 'DATE123',
+    key: 'DATE123',
   }
   
   ngOnInit(){

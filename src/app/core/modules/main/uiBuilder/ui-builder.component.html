@@ -6,7 +6,7 @@
       -->
       <gridster-item [item]="item.value.layout" (click)="callCta(item.value)"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXT'">
-        <app-label-text [item]="item"></app-label-text>
+        <app-label-text [item]="item.value"></app-label-text>
       </gridster-item>
       <!--
         ! valRepresentation - DIVIDER
@@ -119,53 +119,42 @@
         <app-date-time-picker [element]="item.value"></app-date-time-picker>
       </gridster-item>
 
+      <!-- 
+        ! valRepresentation - CHECKBOX
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CHECKBOX'">
+        <app-checkbox [element]="item.value"></app-checkbox>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - TOGGLE
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TOGGLE'">
+        <app-toggle [element]="item.value"></app-toggle>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - DROPDOWN
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'DROPDOWN'">
+        <app-dropdown [element]="item.value"></app-dropdown>
+      </gridster-item>
+
+
+      <!-- 
+        ! valRepresentation - COLOR_PICKER
+      -->
+      <gridster-item [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'COLOR_PICKER'">
+        <app-color-picker [element]="item.value"></app-color-picker>
+      </gridster-item>
+
 
     </ng-container>
   </div>
-  <!-- <gridster-item [item]="{x:1,y:6,cols:1,rows:12}">
-    <app-color-picker></app-color-picker>
-  </gridster-item>
-  <gridster-item [item]="{x:12,y:17,cols:3,rows:12}">
-    <app-checkbox [element]="{
-      key: 'checkbox2' ,
-      label: 'Check Me!1212121212asas',
-      fValue: true,
-      canEdit: true,
-    }"></app-checkbox>
-  </gridster-item>
-  <gridster-item [item]="{x:20,y:19,cols:3,rows:12}">
-    <app-toggle [element]="{
-      key: 'checkbox24' ,
-      label: 'Toggle',
-      desc:'Checkbox',
-      fValue: true,
-      canEdit: true,
-
-    }"></app-toggle>
-    <app-toggle [element]="{
-        key: 'abcdefghijklmnopqrstuvwx:' ,
-        label: 'abcdefghijklmnopqrstuvwx',
-        desc:'Checkbox',
-        fValue: false,
-        canEdit: false,
-
-      }"></app-toggle>
-    <app-toggle [element]="{
-        key: 'checkbox24' ,
-        label: 'Toggle',
-        desc:'Checkbox',
-        fValue: true,
-        canEdit: true,
-
-      }"></app-toggle>
-    <app-toggle [element]="{
-          key: 'checkbox24' ,
-          label: '',
-          desc:'Checkbox',
-          fValue: true,
-          canEdit: true,
-
-        }"></app-toggle>
-      </gridster-item>
-    -->
 </gridster>
+
+

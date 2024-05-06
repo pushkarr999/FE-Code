@@ -14,7 +14,7 @@ export class AccordionComponent {
   appIcon: FieldInterface = {}
   expansionPanelIcon: FieldInterface = {
     fValue: 'downArrow',
-    fKey: 'downArrowExpansionPanel',
+    key: 'downArrowExpansionPanel',
     theme:{
       'scale':'0.66'
     }
@@ -30,7 +30,7 @@ export class AccordionComponent {
 
     this.appIcon = {
       fValue: this.element.fIcon,
-      fKey: 'icon' + this.element.fKey,
+      key: 'icon' + this.element.key,
     }
 
     if(this.element.fValue){

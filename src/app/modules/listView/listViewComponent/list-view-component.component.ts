@@ -385,59 +385,59 @@ export class ListViewComponent {
   ];
 
   gridsterPolicy: { [key: string]: FieldInterface } = {
-    // "TEXT": {
-    //   valRepresentation: 0,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:1,
-    //     y:0,
-    //     rows:2,
-    //     cols:1
-    //   },
-    //   label: 'Hii',
-    //   fKey: 'Text123',
-    //   theme:{
-    //     "color": 'blue'
-    //   }
-    // },
-    // "TEXT2": {
-    //   valRepresentation: 1,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:5,
-    //     y:10,
-    //     rows:5,
-    //     cols:5
-    //   },
-    //   label: 'Hii',
-    //   fKey: 'Text123',
-    //   theme:{
-    //     "background-color": 'blue'
-    //   }
-    // },
+    "TEXT": {
+      valRepresentation: 0,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:0,
+        y:4,
+        rows:2,
+        cols:8
+      },
+      label: 'Label Text',
+      key: 'Text123',
+      theme:{
+        "color": 'blue'
+      }
+    },
+    "TEXT2": {
+      valRepresentation: 1,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:41,
+        y:7,
+        rows:3,
+        cols:12
+      },
+      label: 'Text',
+      key: 'Text123',
+      theme:{
+        "background-color": 'blue'
+      }
+    },
     // "TABLE": {
     //   valRepresentation: 4,
     //   isVisible: {
     //     '1400': true
     //   },
     //   layout:{
-    //     x:1,
-    //     y:10,
+    //     x:12,
+    //     y:1,
     //     rows:1,
     //     cols:1
     //   },
     //   label: 'Hii',
-    //   fKey: 'Text123',
+    //   key: 'TABLE123',
     //   theme:{
     //     "background-color": 'blue'
     //   },
     //   childs: {
     //     "TEXT123": {
-    //       fKey: "Fruit",
+    //       key: "Fruit",
     //       label: "Fruit",
     //       valRepresentation: 0,
     //       layout: {
@@ -448,7 +448,7 @@ export class ListViewComponent {
     //       }
     //     },
     //     "TEXT234": {
-    //       fKey: "Location",
+    //       key: "Location",
     //       label: "Location",
     //       valRepresentation: 0,
     //       layout: {
@@ -459,7 +459,7 @@ export class ListViewComponent {
     //       }
     //     },
     //     "TEXT345": {
-    //       fKey: "COLUMN3",
+    //       key: "COLUMN3",
     //       label: "Column 3",
     //       valRepresentation: 0,
     //       layout: {
@@ -470,7 +470,7 @@ export class ListViewComponent {
     //       }
     //     },
     //     "TEXT456": {
-    //       fKey: "COLUMN4",
+    //       key: "COLUMN4",
     //       label: "Column 4",
     //       valRepresentation: 0,
     //       layout: {
@@ -482,42 +482,42 @@ export class ListViewComponent {
     //     }
     //   }
     // },
-    // "CHIPS": {
-    //   valRepresentation: 8,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:15,
-    //     y:10,
-    //     rows:5,
-    //     cols:5
-    //   },
-    //   label: 'Hii',
-    //   fKey: 'Text123',
-    //   fIcon: 'frontArrow',
-    //   theme:{
-    //     "background-color": 'blue'
-    //   }
-    // },
-    // "ICON1": {
-    //   valRepresentation: 7,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:15,
-    //     y:10,
-    //     rows:2,
-    //     cols:2
-    //   },
-    //   fValue: 'frontArrow',
-    //   fKey: 'Text123',
-    //   theme:{
-    //     "background-color": 'blue',
-    //     "scale" : 1,
-    //   }
-    // },
+    "CHIPS": {
+      valRepresentation: 8,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:33,
+        y:1,
+        rows:3,
+        cols:5
+      },
+      label: 'Chip',
+      key: 'Text123',
+      fIcon: 'frontArrow',
+      theme:{
+        "background-color": 'blue'
+      }
+    },
+    "ICON1": {
+      valRepresentation: 7,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:9,
+        y:4,
+        rows:2,
+        cols:2
+      },
+      fValue: 'frontArrow',
+      key: 'Text123',
+      theme:{
+        "background-color": 'blue',
+        "scale" : 1,
+      }
+    },
     // "ICON2": {
     //   valRepresentation: 7,
     //   isVisible: {
@@ -530,7 +530,7 @@ export class ListViewComponent {
     //     cols:2
     //   },
     //   fValue: 'frontArrow',
-    //   fKey: 'Text123',
+    //   key: 'Text123',
     //   theme:{
     //     "background-color": 'blue',
     //     "scale": 0.67,
@@ -548,7 +548,7 @@ export class ListViewComponent {
     //     cols:2
     //   },
     //   fValue: 'frontArrow',
-    //   fKey: 'Text123',
+    //   key: 'Text123',
     //   theme:{
     //     "background-color": 'blue',
     //     "scale": 0.5,
@@ -566,358 +566,358 @@ export class ListViewComponent {
     //     cols:2
     //   },
     //   fValue: 'frontArrow',
-    //   fKey: 'Text123',
+    //   key: 'Text123',
     //   theme:{
     //     "background-color": 'blue',
     //     "scale": 0.34,
     //   }
     // },
-    // "Toggle": {
-    //   valRepresentation: 9,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:15,
-    //     y:10,
-    //     rows:5,
-    //     cols:3
-    //   },
-    //   data: ['&','||','!'],
-    //   fValue: '&',
-    //   fKey: 'Text123',
-    //   theme:{
-    //     "background-color": 'blue',
-    //   }
-    // },
-    // "FILTER": {
-    //   valRepresentation: 10,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:15,
-    //     y:10,
-    //     rows:15,
-    //     cols:15
-    //   },
-    //   label: 'placeholder',
-    //   fKey: 'FILTER123',
-    //   fIcon: 'frontArrow',
-    //   fValue:[
-    //     {
-    //       fKey:'Filter',
-    //       data:[],          
-    //     },
-    //     {
-    //       fKey:'GroupBy',
-    //       data:["Group1","Group2"],          
-    //     },
-    //     {
-    //       fKey:'Query',
-    //       data:["query1"],          
-    //     }   
-    //   ],
-    //   childs:{
-    //     "Filter":{
-    //       label: "Filter",
-    //       fKey: "Filter",
-    //       "valRepresentation": 6,
-    //       fValue:[],
-    //       childs:{
-    //         "filter1" : {
-    //           fKey:"filter1",
-    //           label: 'Filter 1',
+    "Toggle": {
+      valRepresentation: 9,
+      isVisible: {
+        '1400': true
+      },
+      layout: {
+        x: 33,
+        y: 5,
+        rows: 4,
+        cols: 3,
+      },
+      data: ['&','||','!'],
+      fValue: '&',
+      key: 'Text123',
+      theme:{
+        "background-color": 'blue',
+      }
+    },
+    "FILTER": {
+      valRepresentation: 10,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:41,
+        y:1,
+        rows:4,
+        cols:15
+      },
+      label: 'Filter',
+      key: 'FILTER123',
+      fIcon: 'frontArrow',
+      fValue:[
+        {
+          key:'Filter',
+          data:[],          
+        },
+        {
+          key:'GroupBy',
+          data:["Group1","Group2"],          
+        },
+        {
+          key:'Query',
+          data:["query1"],          
+        }   
+      ],
+      childs:{
+        "Filter":{
+          label: "Filter",
+          key: "Filter",
+          "valRepresentation": 6,
+          fValue:[],
+          childs:{
+            "filter1" : {
+              key:"filter1",
+              label: 'Filter 1',
       
-    //         },
-    //         "filter2" : {
-    //           fKey:"filter2",
-    //           label: 'Filter 2'
-    //         },
-    //         "filter3" : {
-    //           fKey:"filter3",
-    //           label: 'Filter 3'
-    //         }
-    //       }
-    //     },
-    //     "GroupBy":{
-    //       label: "Group By",
-    //       fKey: "GroupBy",
-    //       "valRepresentation": 6,
-    //       fValue:["Group1","Group2"],
-    //       childs:{
-    //         "Group1" : {
-    //           fKey:"Group1",
-    //           label: 'Group 1',
-    //         },
-    //         "Group2" : {
-    //           fKey:"Group2",
-    //           label: 'Group 2',
-    //           fValue: true
-    //         },
-    //         "Group3" : {
-    //           fKey:"Group3",
-    //           label: 'Group 3'
-    //         }
-    //       }
-    //     },
-    //     "Query":{
-    //       label: "Query",
-    //       fKey: "Query",
-    //       "valRepresentation": 13,
-    //       fValue:["query1"],
-    //       childs:{
-    //         "query1" : {
-    //           label: 'Query 1',
-    //           fKey:"query1",
-    //           data:[
-    //             {
-    //               fKey:'Filter',
-    //               data:[],          
-    //             },
-    //             {
-    //               fKey:'GroupBy',
-    //               data:[],          
-    //             },
-    //             {
-    //               fKey:'Query',
-    //               data:["query1"],          
-    //             } 
-    //           ],
-    //           fValue: false
-    //         },
-    //         "query2" : {
-    //           label: 'Query 2',
-    //           data:[
-    //             {
-    //               fKey:'Filter',
-    //               data:[
-    //                 {
-    //                   fKey:"filter1",
-    //                   label: 'Filter 1'
-    //                 }, {
-    //                   fKey: 'toggleElement1234',
-    //                   fValue: '&',
-    //                   label: '&',
-    //                   data: ['&', '||', '!']
-    //                 },
-    //                 {
-    //                   fKey:"filter2",
-    //                   label: 'Filter 2'
-    //                 }, {
-    //                   fKey: 'toggleElement2345',
-    //                   fValue: '&',
-    //                   label: '&',
-    //                   data: ['&', '||', '!']
-    //                 },
-    //                 {
-    //                   fKey:"filter3",
-    //                   label: 'Filter 3'
-    //                 }
-    //               ],          
-    //             },
-    //             {
-    //               fKey:'GroupBy',
-    //               data:[
-    //                 {
-    //                   fKey:"Group1",
-    //                   label: 'Group 1',
-    //                 },
-    //                 {
-    //                   fKey:"Group2",
-    //                   label: 'Group 2',
-    //                 },
-    //               ],          
-    //             },
-    //             {
-    //               fKey:'Query',
-    //               data:["query2"],          
-    //             } 
-    //           ],
-    //           fKey:"query2",
-    //           fValue: false,
-    //         },
-    //         "query3" : {
-    //           label: 'Query 3',
-    //           data:[
-    //             {
-    //               fKey:'Filter',
-    //               data:[],          
-    //             },
-    //             {
-    //               fKey:'GroupBy',
-    //               data:[{
-    //                 fKey:"Group1",
-    //                 label: 'Group 1',
-    //               },
-    //               {
-    //                 fKey:"Group2",
-    //                 label: 'Group 2',
-    //               }],          
-    //             },
-    //             {
-    //               fKey:'Query',
-    //               data:["query3"],          
-    //             } 
-    //           ],
-    //           fKey:"query3",
-    //           fValue: true
-    //         }
-    //       }
-    //     }
-    //   },
-    //   theme:{
-    //     "background-color": 'blue',
-    //   }
-    // },
-    // "BUTTON1": {
-    //   valRepresentation: 2,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:0,
-    //     y:5,
-    //     rows:10,
-    //     cols:10
-    //   },
-    //   "cta" : {
-    //     "click" : {
-    //       "type" : 0,
-    //       "detail" : {
-    //         "url" : "getData",
-    //         "view" : "list"
-    //       }
-    //     },
-    //   },
-    //   label: 'Manage',
-    //   fIcon: 'frontArrow',
-    //   fKey: 'Text123',
-    //   theme:{
-    //     'border': '1px solid #326EE9 !important',
-    //     'border-radius': '0.25rem',
-    //     'color' : '#326EE9'
-    //   }
-    // },
-    // "BUTTON2": {
-    //   valRepresentation: 2,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:0,
-    //     y:5,
-    //     rows:10,
-    //     cols:2
-    //   },
-    //   "cta" : {
-    //     "click" : {
-    //       "type" : 0,
-    //       "detail" : {
-    //         "url" : "getData",
-    //         "view" : "list"
-    //       }
-    //     },
-    //   },
-    //   fIcon: 'frontArrow',
-    //   fKey: 'Text123',
-    //   theme:{
-    //     'border': '1px solid #326EE9 !important',
-    //     'border-radius': '0.25rem',
-    //     'color' : '#326EE9'
-    //   }
-    // },
-    // "TEXTBOX": {
-    //   valRepresentation: 11,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:15,
-    //     y:10,
-    //     rows:15,
-    //     cols:15
-    //   },
-    //   fValue: 'ABC',
-    //   label: 'placeholder123',
-    //   fKey: 'FILTER123',
-    //   theme:{
-    //     "background-color": 'blue',
-    //   }
-    // },
-    // "TEXTAREA": {
-    //   valRepresentation: 12,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:15,
-    //     y:10,
-    //     rows:15,
-    //     cols:15
-    //   },
-    //   fValue: 'ABC',
-    //   label: 'placeholder123',
-    //   fKey: 'FILTER123',
-    //   theme:{
-    //     "background-color": 'blue',
-    //   }
-    // },
-    // "TABS": {
-    //   valRepresentation: 15,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   layout:{
-    //     x:1,
-    //     y:10,
-    //     rows:30,
-    //     cols:58
-    //   },
-    //   childs:{
-    //     "Tab2":{
-    //       label: 'Tab 1'
-    //     },
-    //     "Tab1":{
-    //       label: 'Tab 2'
-    //     },
-    //     "Tab3":{
-    //       label: 'Tab 3'
-    //     },
-    //     "Tab4":{
-    //       label: 'Tab 4'
-    //     },
-    //     "Tab5":{
-    //       label: 'Tab 5'
-    //     },
-    //     "Tab6":{
-    //       label: 'Tab 6'
-    //     },
-    //     "Tab7":{
-    //       label: 'Tab 7'
-    //     },
-    //     "Tab8":{
-    //       label: 'Tab 8'
-    //     },
-    //     "Tab9":{
-    //       label: 'Tab 9'
-    //     }
-    //   }
-    // },
-    "DATE_PICKER": {
+            },
+            "filter2" : {
+              key:"filter2",
+              label: 'Filter 2'
+            },
+            "filter3" : {
+              key:"filter3",
+              label: 'Filter 3'
+            }
+          }
+        },
+        "GroupBy":{
+          label: "Group By",
+          key: "GroupBy",
+          "valRepresentation": 6,
+          fValue:["Group1","Group2"],
+          childs:{
+            "Group1" : {
+              key:"Group1",
+              label: 'Group 1',
+            },
+            "Group2" : {
+              key:"Group2",
+              label: 'Group 2',
+              fValue: true
+            },
+            "Group3" : {
+              key:"Group3",
+              label: 'Group 3'
+            }
+          }
+        },
+        "Query":{
+          label: "Query",
+          key: "Query",
+          "valRepresentation": 13,
+          fValue:["query1"],
+          childs:{
+            "query1" : {
+              label: 'Query 1',
+              key:"query1",
+              data:[
+                {
+                  key:'Filter',
+                  data:[],          
+                },
+                {
+                  key:'GroupBy',
+                  data:[],          
+                },
+                {
+                  key:'Query',
+                  data:["query1"],          
+                } 
+              ],
+              fValue: false
+            },
+            "query2" : {
+              label: 'Query 2',
+              data:[
+                {
+                  key:'Filter',
+                  data:[
+                    {
+                      key:"filter1",
+                      label: 'Filter 1'
+                    }, {
+                      key: 'toggleElement1234',
+                      fValue: '&',
+                      label: '&',
+                      data: ['&', '||', '!']
+                    },
+                    {
+                      key:"filter2",
+                      label: 'Filter 2'
+                    }, {
+                      key: 'toggleElement2345',
+                      fValue: '&',
+                      label: '&',
+                      data: ['&', '||', '!']
+                    },
+                    {
+                      key:"filter3",
+                      label: 'Filter 3'
+                    }
+                  ],          
+                },
+                {
+                  key:'GroupBy',
+                  data:[
+                    {
+                      key:"Group1",
+                      label: 'Group 1',
+                    },
+                    {
+                      key:"Group2",
+                      label: 'Group 2',
+                    },
+                  ],          
+                },
+                {
+                  key:'Query',
+                  data:["query2"],          
+                } 
+              ],
+              key:"query2",
+              fValue: false,
+            },
+            "query3" : {
+              label: 'Query 3',
+              data:[
+                {
+                  key:'Filter',
+                  data:[],          
+                },
+                {
+                  key:'GroupBy',
+                  data:[{
+                    key:"Group1",
+                    label: 'Group 1',
+                  },
+                  {
+                    key:"Group2",
+                    label: 'Group 2',
+                  }],          
+                },
+                {
+                  key:'Query',
+                  data:["query3"],          
+                } 
+              ],
+              key:"query3",
+              fValue: true
+            }
+          }
+        }
+      },
+      theme:{
+        "background-color": 'blue',
+      }
+    },
+    "BUTTON1": {
+      valRepresentation: 2,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:0,
+        y:12,
+        rows:4,
+        cols:10
+      },
+      "cta" : {
+        "click" : {
+          "type" : 0,
+          "detail" : {
+            "url" : "getData",
+            "view" : "list"
+          }
+        },
+      },
+      label: 'Button',
+      fIcon: 'frontArrow',
+      key: 'Text123',
+      theme:{
+        'border': '1px solid #326EE9 !important',
+        'border-radius': '0.25rem',
+        'color' : '#326EE9'
+      }
+    },
+    "BUTTON2": {
+      valRepresentation: 2,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:11,
+        y:13,
+        rows:3,
+        cols:2
+      },
+      "cta" : {
+        "click" : {
+          "type" : 0,
+          "detail" : {
+            "url" : "getData",
+            "view" : "list"
+          }
+        },
+      },
+      fIcon: 'frontArrow',
+      key: 'Text123',
+      theme:{
+        'border': '1px solid #326EE9 !important',
+        'border-radius': '0.25rem',
+        'color' : '#326EE9'
+      }
+    },
+    "TEXTBOX": {
+      valRepresentation: 11,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:24,
+        y:13,
+        rows:4,
+        cols:19
+      },
+      fValue: '',
+      label: 'Textbox',
+      key: 'FILTER123',
+      theme:{
+        "background-color": 'blue',
+      }
+    },
+    "TEXTAREA": {
+      valRepresentation: 12,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:32,
+        y:17,
+        rows:6,
+        cols:11
+      },
+      fValue: '',
+      label: 'Textarea',
+      key: 'FILTER123',
+      theme:{
+        "background-color": 'blue',
+      }
+    },
+    "TABS": {
+      valRepresentation: 15,
+      isVisible: {
+        '1400': true
+      },
+      layout:{
+        x:0,
+        y:28,
+        rows:30,
+        cols:58
+      },
+      childs:{
+        "Tab2":{
+          label: 'Tab 1'
+        },
+        "Tab1":{
+          label: 'Tab 2'
+        },
+        "Tab3":{
+          label: 'Tab 3'
+        },
+        "Tab4":{
+          label: 'Tab 4'
+        },
+        "Tab5":{
+          label: 'Tab 5'
+        },
+        "Tab6":{
+          label: 'Tab 6'
+        },
+        "Tab7":{
+          label: 'Tab 7'
+        },
+        "Tab8":{
+          label: 'Tab 8'
+        },
+        "Tab9":{
+          label: 'Tab 9'
+        }
+      }
+    },
+    "DATETIME_PICKER": {
       valRepresentation: 18,
       isVisible: {
         '1400': true,
       },
       layout: {
-        x: 15,
-        y: 10,
-        rows: 15,
+        x: 0,
+        y: 19,
+        rows: 3,
         cols: 15,
       },
-      fValue: 'ABC',
-      label: 'placeholder123',
-      fKey: 'DATE123',
+      fValue: '',
+      label: 'Date-time picker',
+      key: 'DATE123',
     },
     "TIME_PICKER": {
       valRepresentation: 17,
@@ -925,14 +925,135 @@ export class ListViewComponent {
         '1400': true,
       },
       layout: {
-        x: 15,
-        y: 10,
-        rows: 15,
+        x: 0,
+        y: 22,
+        rows: 4,
         cols: 15,
       },
       fValue: '1340',
-      label: 'placeholder123',
-      fKey: 'DATE123',
+      label: 'Timepicker',
+      key: 'DATE123',
+    },
+    "DATE_PICKER": {
+      valRepresentation: 16,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 0,
+        y: 16,
+        rows: 3,
+        cols: 15,
+      },
+      fValue: '',
+      label: 'Date Picker',
+      key: 'DATE123',
+    },
+    "CheckBox":{
+      key: 'checkbox2' ,
+      label: 'Checkbox',
+      fValue: true,
+      canEdit: true,
+      valRepresentation: 6,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 18,
+        y: 1,
+        rows: 3,
+        cols: 12,
+      },
+    },
+    "Toggle123":{
+      key: 'Toggle' ,
+      label: 'Toggle',
+      desc:'TOggle',
+      fValue: true,
+      canEdit: true,
+      valRepresentation: 19,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 18,
+        y: 5,
+        rows: 3,
+        cols: 12,
+      },
+    },
+    "ColorPicker":{
+      key: 'Toggle' ,
+      label: 'Toggle',
+      desc:'TOggle',
+      fValue: true,
+      canEdit: true,
+      valRepresentation: 22,
+      isVisible: {
+        '1400': true,
+      },
+      layout: {
+        x: 18,
+        y: 5,
+        rows: 3,
+        cols: 12,
+      },
+    },
+    dropdown: {
+      canEdit: true,
+      valRepresentation: 20,
+      key: 'dropdown',
+      layout: {
+        x: 32,
+        y: 23,
+        cols: 13,
+        rows: 3,
+        dragEnabled: true,
+        resizeEnabled: true,
+        // minItemCols: 60,
+      },
+      isVisible: {
+        '1400': true,
+      },
+      fValue: 'Key 1',
+      data: [
+        {
+          label: 'Label 1',
+          key: 'Key 1',
+        },
+        {
+          label: 'Label 2',
+          key: 'Key 2',
+        },
+        {
+          label: 'Label 2',
+          key: 'Key 2',
+        },
+        {
+          label: 'Label 2',
+          key: 'Key 2',
+        },
+        {
+          label: 'Label 2',
+          key: 'Key 2',
+        },
+        {
+          label: 'Label 2',
+          key: 'Key 2',
+        },
+        {
+          label: 'Label 2',
+          key: 'Key 2',
+        },
+        {
+          label: 'Label 2',
+          key: 'Key 2',
+        },
+        {
+          label: 'Label 2',
+          key: 'Key 2',
+        },
+      ],
     },
   };
 
@@ -973,10 +1094,10 @@ export class ListViewComponent {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: false,
+      enabled: true,
     },
     resizable: {
-      enabled: false,
+      enabled: true,
     },
     swap: true,
     pushItems: true,
@@ -1021,4 +1142,5 @@ export class ListViewComponent {
   getData(element: FieldInterface) {
     this.tableData = structuredClone(this.groupByData);
   }
+
 }

@@ -424,7 +424,7 @@ export class FormBuilderComponent implements OnInit {
     draggedItem['gridKey'] = this.gridKey;
     draggedItem['canEdit'] = item.canEdit || true;
     draggedItem['valueType'] = 5;
-    this.recursiveSetFkeys(draggedItem);
+    this.recursiveSetkeys(draggedItem);
     // this.commonService.selectedElement(draggedItem);
     // this.gridsterPolicy.view.push(draggedItem);
     // this.commonService.setGridsterPolicy(this.gridsterPolicy)
@@ -452,7 +452,7 @@ export class FormBuilderComponent implements OnInit {
     // }
   }
 
-  recursiveSetFkeys(element: any) {
+  recursiveSetkeys(element: any) {
     if (!isNotPresent(element.key)) {
       element['key'] =
         VAL_REPRESENTATION[element.valRepresentation] +
@@ -464,13 +464,13 @@ export class FormBuilderComponent implements OnInit {
     if (element.hasOwnProperty('childs')) {
       let childs = Object.keys(element.childs);
       childs.forEach((child: any) => {
-        this.recursiveSetFkeys(child);
+        this.recursiveSetkeys(child);
       });
     }
     // if (element.hasOwnProperty('data')) {
     //   let data = Object.keys(element.data);
     //   data.forEach((child: any) => {
-    //     this.recursiveSetFkeys(element.data[child]);
+    //     this.recursiveSetkeys(element.data[child]);
     //   });
     // }
   }

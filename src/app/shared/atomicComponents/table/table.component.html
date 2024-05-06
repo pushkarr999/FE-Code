@@ -22,9 +22,10 @@
                             [ngClass]="{'check': column.value.valRepresentation == 12, 'checkBoxTable': column.value.valRepresentation == 7}">
                             <span [ngClass]="column.value.clickable && !column.value.disabled ? 'clickable' : ''"
                                 class="tableData">
+
                                 <div *ngIf="column.value !== undefined" class="textRepresentation"
                                     style="padding-left: 10px !important; padding: 5px;">
-
+                                    
                                     <ng-container
                                         *ngIf="column.value.key !== undefined && column.value.valRepresentation !== undefined  && VAL_REPRESENTATION[column.value.valRepresentation] === 'TEXT'">
                                         <div [customStyle]="column">

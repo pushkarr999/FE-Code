@@ -19,6 +19,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatRippleModule } from '@angular/material/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {MatDialogModule} from '@angular/material/dialog';
+
 
 @NgModule({
   declarations: [],
@@ -45,6 +47,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     MatTabsModule,
     MatRippleModule,
     ReactiveFormsModule,
+    MatDialogModule
   ],
   exports: [
     MatTooltipModule,
@@ -68,6 +71,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     MatRippleModule,
     FormsModule,
     ReactiveFormsModule,
+    MatDialogModule
   ],
 })
 export class MaterialModule {}

@@ -55,12 +55,7 @@ export class IconRegistryService {
         '../assets/images/down.svg' //svg resource
       )
     );
-    this.iconRegistry.addSvgIcon(
-      'down',
-      this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/down.svg' //svg resource
-      )
-    );
+
     this.iconRegistry.addSvgIcon(
       'chevronRight',
       this.sanitizer.bypassSecurityTrustResourceUrl(

@@ -4,9 +4,11 @@
   // padding: 20px;
 }
 .checkboxLabel {
-  padding-bottom: 0.25rem;
+  // padding-bottom: 0.25rem;
   margin-left: 1rem;
-  height: 1rem;
+  font-size:var(--checkbox-font-size);
+  // height: 1rem;
+  line-height: 130%;
   cursor: pointer;
   max-width: 25ch;
   text-overflow: ellipsis;

@@ -13,7 +13,7 @@
 </mat-form-field>
 
 
-<mat-menu class="dateDialog" #dateDialog="matMenu" xPosition="after" [hasBackdrop]="false" (close)="closeMenu()">
+<mat-menu class="dateDialog" #dateDialog="matMenu" xPosition="after" (close)="closeMenu()">
     <div class="datePickerContainer" (click)="stopPropagation($event)">
         <owl-date-time-inline *ngIf="showDatepicker" [(ngModel)]="dateTimePicker" [pickerType]="'calendar'" #dt1></owl-date-time-inline>
         <button mat-button class="setButton">Set</button>

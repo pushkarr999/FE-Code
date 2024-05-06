@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-toggle',
@@ -14,13 +15,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   ],
 })
 export class ToggleComponent implements ControlValueAccessor {
-  @Input() element = {
-    key: 'checkbox' + Math.random(),
-    label: 'Check Me!',
-    desc: 'Check',
-    fValue: true,
-    canEdit: true,
-  };
+  @Input() element!: FieldInterface;
   writeValue(input: any) {
     console.log('WRITE VALUE', input);
 

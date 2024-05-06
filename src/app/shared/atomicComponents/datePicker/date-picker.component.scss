@@ -149,7 +149,9 @@
 
 ::ng-deep.dateDialog {
     width: 18.5rem !important; //calculate this dynamically
-    height:  23rem !important;
+    height:  25rem !important;
+    min-height: 23rem !important;
+    max-height: 25rem !important;
     max-width: 1000px !important;
     display: flex;
 

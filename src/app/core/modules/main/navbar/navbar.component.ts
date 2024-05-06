@@ -82,7 +82,7 @@ export class NavbarComponent {
   @Input() policy: {[key:string] : FieldInterface} = {
     "dashboard" : {
       "label" : "Dashboards",
-      "fKey" : "dashboard",
+      "key" : "dashboard",
       "fIcon" : "frontArrow",
       "cta" : {
         "click" : {
@@ -109,7 +109,7 @@ export class NavbarComponent {
         "reports" : {
           "label" : "Reports",
           "fIcon" : "reports",
-          "fKey" : "report",
+          "key" : "report",
           isVisible:{
             '1400': true
           },
@@ -128,7 +128,7 @@ export class NavbarComponent {
         "users" : {
           "label" : "Users",
           "fIcon" : "reports",
-          "fKey" : "report",
+          "key" : "report",
           isVisible:{
             '1400': true
           },
@@ -149,7 +149,7 @@ export class NavbarComponent {
     "reports" : {
         "label" : "Reports",
         "fIcon" : "reports",
-        "fKey" : "report",
+        "key" : "report",
         layout:{
           x: 0,
           y:3,
@@ -178,7 +178,7 @@ export class NavbarComponent {
     "devices" : {
         "label" : "Devices",
         "fIcon" : "device",
-        "fKey" : "device",
+        "key" : "device",
         layout:{
           x: 0,
           y:7,
@@ -207,7 +207,7 @@ export class NavbarComponent {
     "Workflow" : {
         "label" : "Workflow",
         "fIcon" : "frontArrow",
-        "fKey" : "workflow",
+        "key" : "workflow",
         layout:{
           x: 0,
           y:15,

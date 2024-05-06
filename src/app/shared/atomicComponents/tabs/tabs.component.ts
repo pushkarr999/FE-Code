@@ -19,6 +19,7 @@ export class TabsComponent implements AfterViewInit {
   previousDisabled: boolean = false;
   nextDisabled: boolean = false;
   resizeTimeout!: ReturnType<typeof setTimeout>;
+  noOfTabs:number = 0;
 
   addIcon!: FieldInterface;
   frontArrow!: FieldInterface;
@@ -33,12 +34,12 @@ export class TabsComponent implements AfterViewInit {
       },
       layout:{
         x:1,
-        y:0,
+        y:1,
         rows:2,
-        cols:1
+        cols:10
       },
-      label: 'Hii',
-      fKey: 'Text123',
+      label: 'Label Text inside Tab',
+      key: 'Text123',
       theme:{
         "color": 'blue'
       }
@@ -164,7 +165,7 @@ export class TabsComponent implements AfterViewInit {
 
     //-----------------------define all the icons necessary for paginator
     this.addIcon = {
-      fKey: 'addIcon' + this.element.fKey,
+      key: 'addIcon' + this.element.key,
       fValue: 'addIcon',
       theme:{
         scale: '0.7'
@@ -172,7 +173,7 @@ export class TabsComponent implements AfterViewInit {
     }
 
     this.backArrow = {
-      fKey: 'backArrow' + this.element.fKey,
+      key: 'backArrow' + this.element.key,
       fValue: 'previous',
       theme:{
         scale: '0.7',
@@ -181,7 +182,7 @@ export class TabsComponent implements AfterViewInit {
     }
 
     this.frontArrow = {
-      fKey: 'frontArrow' + this.element.fKey,
+      key: 'frontArrow' + this.element.key,
       fValue: 'next',
       theme:{
         scale: '0.7'
@@ -189,7 +190,7 @@ export class TabsComponent implements AfterViewInit {
     }
 
     this.hamburger = {
-      fKey: 'hamburger' + this.element.fKey,
+      key: 'hamburger' + this.element.key,
       fValue: 'hamburger',
       theme:{
         scale: '0.7',
@@ -200,11 +201,23 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs = Object.keys(this.element.childs).length - 1
 
+    
 
   }
 
   ngAfterViewInit(){
     setTimeout(() => {
+      const containerElement = this.header.nativeElement;
+      let headerWidth = containerElement.offsetWidth;
+      let useableTabArea = headerWidth - 16 - 150;
+
+      let noOfTabsFloor = Math.floor(useableTabArea / 180);
+      let noOfTabsDecimal = useableTabArea / 180;
+      
+      this.noOfTabs = noOfTabsFloor;
+      if(noOfTabsDecimal - noOfTabsFloor > 0.8){
+        this.noOfTabs += 1; 
+      }
       this.checkPagination();
     },20)
     
@@ -221,19 +234,9 @@ export class TabsComponent implements AfterViewInit {
 
   checkPagination(){
     
-    const containerElement = this.header.nativeElement;
-    let headerWidth = containerElement.offsetWidth;
-    let useableTabArea = headerWidth - 16 - 150;
-
-    let noOfTabsFloor = Math.floor(useableTabArea / 180);
-    let noOfTabsDecimal = useableTabArea / 180;
     
-    let noOfTabs = noOfTabsFloor;
-    if(noOfTabsDecimal - noOfTabsFloor > 0.8){
-      noOfTabs += 1; 
-    }
 
-    this.visibleTabEnd = this.visibleTabStart + noOfTabs - 1;
+    this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
 
     if(this.visibleTabStart <= 0){
       this.previousDisabled = true;
@@ -249,21 +252,30 @@ export class TabsComponent implements AfterViewInit {
       this.nextDisabled = false;
     }
 
-
-    // console.log("Number Of tabs", noOfTabs, this.visibleTabStart, this.visibleTabEnd, this.totalTabs)
-
   }
 
   changeTabHamburger(tab: FieldInterface, index: number){
     if(index > this.visibleTabEnd){
-      console.log("Hiiiiiiiiiii",index,this.visibleTabEnd)
       const containerElement = this.scrollableTabHeader.nativeElement;
       containerElement.scrollBy({
         left: (index - this.visibleTabEnd) * this.tabWidth, // Scroll by 50px horizontally
         behavior: 'smooth' // Use smooth transition
       }); // Scroll right by 50 pixels
-      this.visibleTabEnd--;
-      this.visibleTabStart++;
+      this.visibleTabStart = index - this.noOfTabs + 1;
+      this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
+      this.checkPagination();
+      console.log("Visible Tab",this.visibleTabStart,this.visibleTabEnd)
+    }
+    if(index < this.visibleTabStart){
+      console.log("Hi")
+      const containerElement = this.scrollableTabHeader.nativeElement;
+      containerElement.scrollBy({
+        left: -(index + this.visibleTabEnd) * this.tabWidth, // Scroll by 50px horizontally
+        behavior: 'smooth' // Use smooth transition
+      }); // Scroll right by 50 pixels
+      this.visibleTabStart = index;
+      this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
+      console.log("Visible Tab",this.visibleTabStart,this.visibleTabEnd)
       this.checkPagination();
     }
     this.activeTab = index;

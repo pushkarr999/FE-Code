@@ -9,7 +9,9 @@ import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
  * Input: element Object
  * Output: CSS class attached to component
  */
+
 export class CustomStyleDirectives implements OnInit {
+
   @Input('customStyle') element: any;
   constructor(private elRef: ElementRef, private renderer: Renderer2) {}
 

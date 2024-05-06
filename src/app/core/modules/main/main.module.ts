@@ -31,4 +31,5 @@ import { RouterModule } from '@angular/router';
     AtomicComponentsModule
   ]
 })
+
 export class MainModule {}

@@ -9,14 +9,13 @@ export default interface FieldInterface {
   event?: string;
   onHover?: boolean;
   department?: string;
-  fKeyType?: number;
+  keyType?: number;
   place?: number;
   fId?: number;
   fPos?: number;
   desc?: string;
   label?: string;
   key?: string;
-  fKey?: string;
   value?: any;
   valRepresentation?: number;
   fType?: number; //DEPRECATED
@@ -43,7 +42,7 @@ export default interface FieldInterface {
   valueType?: number;
   isVisible?: any;
   fIcon?: string;
-  refKey?: string;
+  rekey?: string;
   unit?: string;
   layout?: {
     x: number;
@@ -74,3 +73,4 @@ export default interface FieldInterface {
   }; // check afterward
   data?: any;
 }
+    

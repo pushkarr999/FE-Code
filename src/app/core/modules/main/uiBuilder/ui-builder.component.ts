@@ -45,6 +45,7 @@ export class UiBuilderComponent {
   selectedItem!: FieldInterface | null;
   resizeTimeout!: ReturnType<typeof setTimeout>;
 
+
   setGridsterOptions() {
     this.gridsterOptions = {
       gridType: GridType.VerticalFixed,
@@ -143,6 +144,7 @@ export class UiBuilderComponent {
     console.log('changes have occurred', changes);
   }
 
+
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
     clearTimeout(this.resizeTimeout);
@@ -167,29 +169,4 @@ export class UiBuilderComponent {
     }
   }
 
-  // onClick(item: FieldInterface) {
-  //   if (item.key !== 'reset') {
-  //     // let value = item.routeTo;
-  //     let route = `/${value}`;
-  //     if (this.router.url != route) {
-  //       this.router.navigateByUrl(route).then((x: string) => {
-  //         console.log(x, 'navigation output');
-  //         const newBreadcrumb = { label: item.label, url: route };
-  //         this.breadcrumb.push(newBreadcrumb);
-  //         localStorage.setItem('breadcrumb', JSON.stringify(this.breadcrumb));
-  //       });
-  //     }
-  //   } else {
-  //     this.breadcrumb.splice(0, this.breadcrumb.length);
-  //     let value = item.routeTo;
-  //     let route = `/${value}`;
-  //     this.router.navigateByUrl(route);
-  //     const newBreadcrumb = {
-  //       label: 'pneumonoultramicroscopicsilicovolcanoconiosis',
-  //       url: '/',
-  //     };
-  //     this.breadcrumb.push(newBreadcrumb);
-  //     localStorage.setItem('breadcrumb', JSON.stringify(this.breadcrumb));
-  //   }
-  // }
 }

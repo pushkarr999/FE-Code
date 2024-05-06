@@ -1,6 +1,6 @@
-<p>color-picker works!</p>
 <mat-form-field appearance="outline" class="matFormField">
-  <div style="display: flex;">
+  <div style="display: flex;     align-items: center;
+  height: 1.5rem; width:100%">
     <input matInput [(ngModel)]="colorInput" (input)="changeColorInput(colorInput)"
       [placeholder]="element.placeholder ||''">
     <div [matMenuTriggerFor]="menu" #menuContacts="matMenuTrigger" class="colorSwatch"

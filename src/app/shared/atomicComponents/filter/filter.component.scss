@@ -20,6 +20,9 @@
 .filterDiv {
     display: flex;
     height: 2rem;
+    align-items: center;
+    width:100%;
+    justify-content: center;
 }
 
 .filterIcon {
@@ -29,7 +32,7 @@
 
 .filterIconMenu {
     height: 2rem;
-    margin-inline: 0.5rem;
+    margin-inline: 1.5rem;
     cursor: pointer;
 }
 
@@ -235,6 +238,10 @@
     flex-wrap: wrap;
     justify-content: center;
     height: 100%;
+}
+
+.cancelArrow{
+    cursor: pointer;
 }
 
 

@@ -43,6 +43,7 @@ import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-build
 import { DatePickerComponent } from './datePicker/date-picker.component';
 import { TimepickerComponent } from './timepicker/timepicker.component';
 import { DateTimePickerComponent } from './dateTimePicker/date-time-picker.component';
+import { PopupComponent } from './popup/popup.component';
 
 @NgModule({
   declarations: [
@@ -78,7 +79,10 @@ import { DateTimePickerComponent } from './dateTimePicker/date-time-picker.compo
     UiBuilderComponent,
     FormComponent,
     FormBuilderComponent,
-    ContainerComponent,],
+    ContainerComponent,
+    PopupComponent,
+    // ToolTipRendererDirective
+  ],
   imports: [
     CommonModule,
     MaterialModule,
