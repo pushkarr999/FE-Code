@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TextboxComponent } from './textbox.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { FormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 describe('TextboxComponent', () => {
   let component: TextboxComponent;
@@ -8,10 +12,12 @@ describe('TextboxComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TextboxComponent]
+      declarations: [TextboxComponent],
+      imports: [MatFormFieldModule, FormsModule, MatInputModule, BrowserAnimationsModule]
     });
     fixture = TestBed.createComponent(TextboxComponent);
     component = fixture.componentInstance;
+    component.element = {}
     fixture.detectChanges();
   });
 

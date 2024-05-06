@@ -12,6 +12,7 @@ describe('IconComponent', () => {
     });
     fixture = TestBed.createComponent(IconComponent);
     component = fixture.componentInstance;
+    component.element = {}
     fixture.detectChanges();
   });
 

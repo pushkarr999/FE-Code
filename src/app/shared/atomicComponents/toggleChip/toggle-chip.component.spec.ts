@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ToggleChipComponent } from './toggle-chip.component';
+import { CustomStyleDirectives } from '../../directives/custom-style.directive';
 
 describe('ToggleChipComponent', () => {
   let component: ToggleChipComponent;
@@ -8,10 +9,12 @@ describe('ToggleChipComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ToggleChipComponent]
+      declarations: [ToggleChipComponent, CustomStyleDirectives],
+      imports: []
     });
     fixture = TestBed.createComponent(ToggleChipComponent);
     component = fixture.componentInstance;
+    component.element = {}
     fixture.detectChanges();
   });
 

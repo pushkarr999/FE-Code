@@ -6,6 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatInputModule } from '@angular/material/input';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ColorPickerModule } from 'ngx-color-picker';
 
 describe('ColorPickerComponent', () => {
   let component: ColorPickerComponent;
@@ -14,7 +15,7 @@ describe('ColorPickerComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [ColorPickerComponent],
-      imports: [MatFormFieldModule, FormsModule, MatMenuModule, MatInputModule, BrowserAnimationsModule],
+      imports: [MatFormFieldModule, FormsModule, MatMenuModule, MatInputModule, BrowserAnimationsModule, ColorPickerModule],
     });
     fixture = TestBed.createComponent(ColorPickerComponent);
     component = fixture.componentInstance;

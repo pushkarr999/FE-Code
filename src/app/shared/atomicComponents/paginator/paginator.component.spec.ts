@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PaginatorComponent } from './paginator.component';
+import { MatIconModule } from '@angular/material/icon';
 
 describe('PaginatorComponent', () => {
   let component: PaginatorComponent;
@@ -8,7 +9,8 @@ describe('PaginatorComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [PaginatorComponent]
+      declarations: [PaginatorComponent],
+      imports: [MatIconModule]
     });
     fixture = TestBed.createComponent(PaginatorComponent);
     component = fixture.componentInstance;

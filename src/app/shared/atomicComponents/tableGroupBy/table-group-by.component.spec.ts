@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TableGroupByComponent } from './table-group-by.component';
+import { MatTableDataSource } from '@angular/material/table';
 
 describe('TableGroupByComponent', () => {
   let component: TableGroupByComponent;
@@ -12,6 +13,7 @@ describe('TableGroupByComponent', () => {
     });
     fixture = TestBed.createComponent(TableGroupByComponent);
     component = fixture.componentInstance;
+    component.dataSource = new MatTableDataSource<any>;
     fixture.detectChanges();
   });
 

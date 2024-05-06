@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ToggleComponent } from './toggle.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { FormsModule } from '@angular/forms';
 
 describe('ToggleComponent', () => {
   let component: ToggleComponent;
@@ -8,7 +10,8 @@ describe('ToggleComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ToggleComponent]
+      declarations: [ToggleComponent],
+      imports: [MatTooltipModule, FormsModule]
     });
     fixture = TestBed.createComponent(ToggleComponent);
     component = fixture.componentInstance;

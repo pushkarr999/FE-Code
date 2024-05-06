@@ -12,6 +12,7 @@ describe('ChipsComponent', () => {
     });
     fixture = TestBed.createComponent(ChipsComponent);
     component = fixture.componentInstance;
+    component.element = {};
     fixture.detectChanges();
   });
 

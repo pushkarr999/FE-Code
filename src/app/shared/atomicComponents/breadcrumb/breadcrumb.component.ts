@@ -35,7 +35,6 @@ export class BreadcrumbComponent implements OnInit,OnChanges{
   hiddenCrumbs!: BreadcrumbInterface[];
   lastCrumb!: BreadcrumbInterface;
 
-  dummy:any;
   
   
   ngOnInit(): void {
@@ -78,8 +77,8 @@ export class BreadcrumbComponent implements OnInit,OnChanges{
   onClick(item: BreadcrumbInterface){
     console.log("onclick...", this.lastCrumb, ">>>>", item);
     
-    if(item.label != '...' && this.lastCrumb.url != item.url){
-      const url:any = item.url;
+    if(item.label != '...' && this.lastCrumb.url != item.url && item.url){
+      const url:string = item.url;
       this.router.navigateByUrl(url);
 
       this.breadcrumb.push(item)
