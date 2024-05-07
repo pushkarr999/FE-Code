@@ -1,8 +1,23 @@
 <div class="textboxContainer">
-  <label class="toggleLabel" [ngClass]="{'disabled-label': !element.canEdit}">{{element.label}}<span
-      *ngIf="element.label && element.label.length>0">:</span></label>
-  <mat-form-field class="textBox small" appearance="outline">
-    <input maxlength="25" (input)="inputChanges($event)" [(ngModel)]="element.fValue" matInput
-      [placeholder]="element.placeholder || ''" (change)="valueChanged(element.fValue)">
+  <label
+    class="toggleLabel"
+    *ngIf="element.visiblity != 1"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    >{{ element.label
+    }}<span *ngIf="element.label && element.label.length > 0">:</span></label
+  >
+  <mat-form-field
+    [ngClass]="{ maxWidth: element.visiblity != 1 }"
+    class="textBox small"
+    appearance="outline"
+  >
+    <input
+      maxlength="25"
+      (input)="inputChanges($event)"
+      [(ngModel)]="element.fValue"
+      matInput
+      [placeholder]="element.placeholder || ''"
+      (change)="valueChanged(element.fValue)"
+    />
   </mat-form-field>
 </div>

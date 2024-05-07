@@ -44,6 +44,7 @@ import { DatePickerComponent } from './datePicker/date-picker.component';
 import { TimepickerComponent } from './timepicker/timepicker.component';
 import { DateTimePickerComponent } from './dateTimePicker/date-time-picker.component';
 import { PopupComponent } from './popup/popup.component';
+import { ImageComponent } from './image/image.component';
 
 @NgModule({
   declarations: [
@@ -81,6 +82,7 @@ import { PopupComponent } from './popup/popup.component';
     FormBuilderComponent,
     ContainerComponent,
     PopupComponent,
+    ImageComponent,
     // ToolTipRendererDirective
   ],
   imports: [

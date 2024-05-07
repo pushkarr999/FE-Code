@@ -113,39 +113,81 @@ export class IconRegistryService {
       )
     );
 
-        this.iconRegistry.addSvgIcon(
-            'upArrowActive',
-                this.sanitizer.bypassSecurityTrustResourceUrl(
-                    '../assets/images/icon-caret-active-open.svg' //svg resource
-                )
-        );
+    this.iconRegistry.addSvgIcon(
+      'upArrowActive',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/icon-caret-active-open.svg' //svg resource
+      )
+    );
 
-        this.iconRegistry.addSvgIcon(
-            'addIcon',
-                this.sanitizer.bypassSecurityTrustResourceUrl(
-                    '../assets/images/ion_add-outline.svg' //svg resource
-                )
-        );
+    this.iconRegistry.addSvgIcon(
+      'addIcon',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/ion_add-outline.svg' //svg resource
+      )
+    );
 
-        this.iconRegistry.addSvgIcon(
-            'hamburger',
-                this.sanitizer.bypassSecurityTrustResourceUrl(
-                    '../assets/images/quill_hamburger.svg' //svg resource
-                )
-        );
+    this.iconRegistry.addSvgIcon(
+      'hamburger',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/quill_hamburger.svg' //svg resource
+      )
+    );
 
-        this.iconRegistry.addSvgIcon(
-            'previous',
-                this.sanitizer.bypassSecurityTrustResourceUrl(
-                    '../assets/images/Previous.svg' //svg resource
-                )
-        );
+    this.iconRegistry.addSvgIcon(
+      'previous',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Previous.svg' //svg resource
+      )
+    );
 
-        this.iconRegistry.addSvgIcon(
-            'next',
-                this.sanitizer.bypassSecurityTrustResourceUrl(
-                    '../assets/images/Next.svg' //svg resource
-                )
-        );
-    }
+    this.iconRegistry.addSvgIcon(
+      'next',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Next.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'dashboard',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/dashboard.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'reports',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/report.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'devices',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/devices.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'workflow',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/workflow.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'settings',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/settings.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'alert',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/alert.svg' //svg resource
+      )
+    );
+  }
 }

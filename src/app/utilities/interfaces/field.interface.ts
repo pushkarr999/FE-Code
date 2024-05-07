@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+  stroke?: boolean;
   clickable?: boolean;
   info?: string;
   isEditor?: boolean;
@@ -10,11 +11,15 @@ export default interface FieldInterface {
   onHover?: boolean;
   department?: string;
   keyType?: number;
+  visiblity?: number;
   place?: number;
   fId?: number;
   fPos?: number;
   desc?: string;
   label?: string;
+  itemPerPage?: number;
+  itemCount?: number;
+  pageNumber?: number;
   key?: string;
   value?: any;
   valRepresentation?: number;
@@ -72,5 +77,6 @@ export default interface FieldInterface {
     };
   }; // check afterward
   data?: any;
+  skipValidation?: boolean; // if true remove restriction or validation from component
 }
     

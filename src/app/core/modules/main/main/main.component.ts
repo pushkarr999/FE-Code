@@ -22,6 +22,8 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { MatDialog } from '@angular/material/dialog';
+import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 
 @Component({
   selector: 'app-main',
@@ -34,7 +36,8 @@ export class MainComponent {
     private _overlay: Overlay,
     private snackBar: MatSnackBar,
     private _overlayPositionBuilder: OverlayPositionBuilder,
-    private router: Router
+    private router: Router,
+    private dialog: MatDialog
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   ngOnInit() {
@@ -68,6 +71,8 @@ export class MainComponent {
           this.breadcrumb.push(crumb);
           this.commonService.setBreadcrumb(this.breadcrumb);
         }
+
+        element['stroke'] = true;
       }
     });
   }
@@ -430,5 +435,11 @@ export class MainComponent {
         this._overlayRef.detach();
       });
     }
+  }
+  openModal() {
+    this.dialog.open(PopupComponent, {
+      height: '240px',
+      width: '520px',
+    });
   }
 }

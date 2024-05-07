@@ -2,7 +2,9 @@
     position: relative;
     top: 50%;
 }
-
+.gridsterItem{
+    background:inherit;
+}
 .tableHeight {
     height: 70% !important;
     width: 95% !important;
@@ -37,4 +39,18 @@ flex-shrink: 0;
 .filterHeight {
     height: 2rem !important;
     display: block;
+}
+
+.fillContent {
+    height: 100%;
+    width: 100%;
+    display: block;
+}
+
+.gridsterClass {
+    overflow: inherit;
+}
+
+.strokeClass {
+    stroke: pink;
 }

@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TextBoxComponent } from './text-box.component';
+import { ImageComponent } from './image.component';
 
-describe('TextBoxComponent', () => {
-  let component: TextBoxComponent;
-  let fixture: ComponentFixture<TextBoxComponent>;
+describe('ImageComponent', () => {
+  let component: ImageComponent;
+  let fixture: ComponentFixture<ImageComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TextBoxComponent]
+      declarations: [ImageComponent]
     });
-    fixture = TestBed.createComponent(TextBoxComponent);
+    fixture = TestBed.createComponent(ImageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

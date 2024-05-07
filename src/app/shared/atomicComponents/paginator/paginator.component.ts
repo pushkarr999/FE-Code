@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-paginator',
   templateUrl: './paginator.component.html',
-  styleUrls: ['./paginator.component.scss']
+  styleUrls: ['./paginator.component.scss'],
 })
 export class PaginatorComponent {
+  @Input() element!: FieldInterface;
   itemPerPage: number = 10;
   itemCount: number = 20;
   pageNumber: number = 2;
@@ -13,8 +15,14 @@ export class PaginatorComponent {
   startItemNo!: number;
   endItemNo!: number;
 
-  ngOnInit(){
+  ngOnInit() {
+    this.itemPerPage = this.element.itemPerPage || 0;
+    this.itemCount = this.element.itemCount || 0;
+    this.pageNumber = this.element.pageNumber || 0;
     this.startItemNo = this.itemPerPage * (this.pageNumber - 1) + 1;
     this.endItemNo = this.itemPerPage * this.pageNumber;
+    if (this.endItemNo > this.itemCount) {
+      this.endItemNo = this.itemCount;
+    }
   }
 }

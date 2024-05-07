@@ -1,1 +1,32 @@
-<p>popup works!</p>
+<div #popupContainer class="popupContainer">
+  <!-- <div> -->
+
+  <!-- HEADER    X -->
+  <app-ui-builder
+    #popupHeader
+    class="popupHeader"
+    [bgColor]="'#EAF1F8'"
+    [gridsterOptions]="headerAndFooterGridsterOptions"
+    [gridsterPolicy]="headerPolicy"
+  ></app-ui-builder>
+  <!-- </div> -->
+  <!-- <div class="popupBody">
+        BODY
+    </div> -->
+
+  <app-ui-builder
+    #popupBody
+    [bgColor]="'white'"
+    class="popupBody"
+    [gridsterOptions]="bodyGridsterOptions"
+    [gridsterPolicy]="bodyPolicy"
+  ></app-ui-builder>
+
+  <app-ui-builder
+    #popupHeader
+    [bgColor]="'white'"
+    class="popupFooter"
+    [gridsterOptions]="headerAndFooterGridsterOptions"
+    [gridsterPolicy]="footerPolicy"
+  ></app-ui-builder>
+</div>

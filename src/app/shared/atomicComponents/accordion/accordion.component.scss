@@ -1,77 +1,87 @@
 .expansionClass {
-    p {
-        margin: 0;
-        height: 1rem;
-    }
+  p {
+    margin: 0;
+    height: 1rem;
+  }
 
-    ::ng-deep .mat-expansion-panel-body{
-        padding: 0 !important;
-    }
+  ::ng-deep .mat-expansion-panel-body {
+    padding: 0 !important;
+  }
 }
-
 
 .expansionHeader:hover {
-    background-color: var(--accordion-hover-color);
+  background-color: var(--accordion-hover-color);
 }
 
-.expansionHeader:active{
-    background-color: var(--accordion-click-color);
+.expansionHeader:active {
+  background-color: var(--accordion-click-color);
 }
 
-.mat-expansion-panel:not([class*='mat-elevation-z']) {
-    box-shadow: none;
-    border: none;
-    border-radius: 0;
+.mat-expansion-panel:not([class*="mat-elevation-z"]) {
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
 }
 
 .expansionHeader {
-    height: 2rem !important;
-    padding: 0;
-    padding-right: 1rem;
+  height: 2rem !important;
+  padding: 0;
+  padding-right: 1rem;
+  padding-left: 0.75rem;
 }
 
 .panelTitle {
-    font-size: var(--accordion-header-font-size);
-    line-height: var(--accordion-header-line-height);
-    font-weight: var(--accordion-header-font-weight);
-    color: var(--accordion-font-header-color);
+  font-size: var(--accordion-header-font-size);
+  line-height: var(--accordion-header-line-height);
+  font-weight: var(--accordion-header-font-weight);
+  color: inherit;
+  margin-left: 0.25rem !important;
 }
 
 .openIcon {
-    position: absolute;
-    right: 1rem;
+  position: absolute;
+  right: 1rem;
 }
 
 .expanded {
-    background-color: var(--accordion-click-color) !important;
-    color: var(--primary-color);
-    .expansionHeader:hover {
-        background-color: var(--accordion-click-color);
-    }
-    .mat-expansion-panel-header.mat-expanded:hover{
-        background: red;
-    }
+  background-color: var(--accordion-click-color) !important;
+  .expansionHeader:hover {
+    background-color: var(--accordion-click-color);
+  }
+  .mat-expansion-panel-header.mat-expanded:hover {
+    background: red;
+  }
 }
 
 .expanded:hover {
+  background-color: var(--accordion-click-color);
+  .expansionHeader {
     background-color: var(--accordion-click-color);
-    .expansionHeader {
-        background-color: var(--accordion-click-color);
-    }
+  }
 }
 
-.childTitles{
-    font-size: var(--accordion-header-font-size);
-    line-height: var(--accordion-header-line-height);
-    font-weight: var(--accordion-header-font-weight);
-    color: var(--accordion-font-body-color);
-    cursor: pointer;
-    padding-inline: 2rem;
-    height: 2rem !important;
-    display: flex;
-    align-items: center;
+.childTitles {
+  font-size: var(--accordion-header-font-size);
+  line-height: var(--accordion-header-line-height);
+  font-weight: var(--accordion-header-font-weight);
+  color: var(--accordion-font-body-color);
+  cursor: pointer;
+  padding-inline: 2.5rem;
+  height: 2rem !important;
+  display: flex;
+  align-items: center;
 }
 
 .childTitles:hover {
-    background-color: var(--accordion-hover-color);
+  background-color: var(--accordion-hover-color);
+}
+
+.iconRegular {
+  stroke: var(--body-regular);
+  color: var(--accordion-font-header-color);
+}
+
+.strokeClass {
+  stroke: var(--primary-color) !important;
+  color: var(--primary-color) !important;
 }

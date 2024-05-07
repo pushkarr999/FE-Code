@@ -1,15 +1,36 @@
-<mat-expansion-panel [expanded]="element.fValue" class="expansionClass" [customStyle]="element" hideToggle="true">
-    <mat-expansion-panel-header (click)="openPanel($event)" class="expansionHeader" [ngClass]="element.fValue ? 'expanded' : ''">
-        <mat-panel-title>
-            <app-icon [element]="appIcon"></app-icon>
-            <p class="panelTitle" [ngClass]="element.fValue ? 'expanded' : ''">{{element.label}}</p>
-            <app-icon class="openIcon" [element]="expansionPanelIcon"></app-icon>
-        </mat-panel-title>
-    </mat-expansion-panel-header>
+<mat-expansion-panel
+  [expanded]="element.fValue"
+  class="expansionClass"
+  [customStyle]="element"
+  hideToggle="true"
+>
+  <mat-expansion-panel-header
+    (click)="openPanel($event)"
+    class="expansionHeader"
+    [ngClass]="element.fValue ? 'expanded' : ''"
+  >
+    <mat-panel-title [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'">
+      <app-icon [element]="appIcon"></app-icon>
+      <p
+        class="panelTitle"
+        [ngClass]="element.fValue ? 'expanded' : ''"
+        (click)="callCta(element)"
+      >
+        {{ element.label }}
+      </p>
+      <app-icon class="openIcon" [element]="expansionPanelIcon"></app-icon>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
 
-    <div class="forLoop" *ngFor="let child of element.childs | keyvalue">
-        <ng-container *ngIf="child.value">
-            <p class="childTitles">{{child.value.label}}</p>
-        </ng-container>
-    </div>
+  <div class="forLoop" *ngFor="let child of element.childs | keyvalue">
+    <ng-container *ngIf="child.value">
+      <p
+        class="childTitles"
+        (click)="callCta(child.value)"
+        [ngClass]="child.value.stroke ? 'strokeClass' : 'iconRegular'"
+      >
+        {{ child.value.label }}
+      </p>
+    </ng-container>
+  </div>
 </mat-expansion-panel>

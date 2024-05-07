@@ -8,7 +8,12 @@ import {
   NG_VALUE_ACCESSOR,
   ValidationErrors,
 } from '@angular/forms';
-import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
+import {
+  CompactType,
+  DisplayGrid,
+  GridType,
+  GridsterConfig,
+} from 'angular-gridster2';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -25,14 +30,11 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class ContainerComponent implements OnInit, ControlValueAccessor {
-  gridsterOptions: any = {};
-  @Input() bgColor: string = 'white';
-  @Input() element!: FieldInterface;
-  fieldsFormArray!: FormArray<any>;
+  gridsterOptions: GridsterConfig = {}; // Options required for gridster
+  @Input() bgColor: string = 'white'; // states the background color to be set for gridster element
+  @Input() element!: FieldInterface; // container containing childs form elements
+  fieldsFormArray!: FormArray<FormControl>;
 
-  print(item: any): void {
-    console.log('item: ', item);
-  }
   VAL_REPRESENTATION = VAL_REPRESENTATION;
 
   constructor(private formBuilder: FormBuilder) {}
@@ -76,8 +78,8 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
   };
   setGridsterOptions() {
     this.gridsterOptions = {
-      itemChangeCallback: (item: any, itemComponent: any) => {},
-      emptyCellDropCallback: (item: any, itemComponent: any) => {},
+      itemChangeCallback: () => {},
+      emptyCellDropCallback: () => {},
       gridType: GridType.VerticalFixed,
       compactType: CompactType.None,
       margin: 0,
@@ -155,13 +157,13 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
       console.log('jjjjjjjjjjjjikjkik', item, this.fieldsFormArray);
     }
   }
-  addFormGroup(item: any) {
+  addFormGroup(item: FieldInterface) {
     let returnGroup: any;
     console.log('RETURN GROUP', item);
     switch (item.valueType) {
       case 0:
         returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
+          [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
             [this.booleanValidator]
           ),
@@ -170,7 +172,7 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
         break;
       case 3:
         returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
+          [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
             [this.integerValidator]
           ),
@@ -179,7 +181,7 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
         break;
       case 5:
         returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
+          [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
             [this.shortTextValidator]
           ),
@@ -188,7 +190,7 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
         break;
       case 6:
         returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
+          [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
             [this.longTextValidator]
           ),
@@ -197,7 +199,7 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
         break;
       default:
         returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
+          [item.key || '']: new FormControl(
             {
               value: item.fValue,
               disabled: !item?.canEdit,

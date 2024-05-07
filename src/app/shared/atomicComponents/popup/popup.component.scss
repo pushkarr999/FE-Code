@@ -1,0 +1,20 @@
+.popupContainer{display: flex;
+    flex-direction: column;
+    height: 100%;
+    .popupHeader{
+        display:flex;
+        width:100%;
+        justify-content:space-between;
+        background-color:#EAF1F8;
+        height:2.5rem; border-bottom: 1px solid var(--Colors-Outlines-divider, #EAF1F8)
+    }
+    .popupBody{
+        flex-grow:2;
+    }
+
+    .popupFooter{
+        height:2.5rem;
+
+        border-top: 1px solid var(--Colors-Outlines-divider, #EAF1F8)
+    }
+}

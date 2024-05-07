@@ -1,11 +1,25 @@
 .header {
-    height: 6.5vh;
+  height: 8.6vh;
+  box-shadow: 0px 2px 2px 0px #00000029;
+  z-index: 1000;
+  position: relative;
 }
 
 .body {
-    height: 87vh;
+  height: 74.2vh;
 }
 
 .footer {
-    height: 6.5vh;
+  height: 17.2vh;
+  box-shadow: 0px -1px 4px 0px #00000029;
+  z-index: 1000;
+  position: relative;
+}
+
+.navbarHeader {
+  overflow: hidden;
+}
+
+.navbarBody {
+  overflow: hidden;
 }

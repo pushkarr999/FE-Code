@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { isNotPresent } from 'src/app/utilities/helpers';
@@ -12,6 +13,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ButtonComponent {
   @Input() element!: FieldInterface;
   isMenuOpen: boolean = false;
+  isLinkActive: boolean = false;
   gridsterOptions = {
     gridType: GridType.VerticalFixed,
     compactType: CompactType.None,
@@ -65,7 +67,10 @@ export class ButtonComponent {
     disableWarnings: false,
     scrollToNewItems: false,
   };
-  constructor(private commonService: CommonService) {}
+
+  constructor(private commonService: CommonService, private router: Router) {}
+
+  ngOnInit() {}
 
   callCta(item: FieldInterface) {
     console.log('Clicked Item', item);

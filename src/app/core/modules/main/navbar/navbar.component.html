@@ -1,9 +1,26 @@
 <div>
-    <div class="header">
-        <img class="" src="../../../../../assets/images/logo.png" alt="EazyIoT Logo">
-    </div>
-    <div class="body">
-        <app-ui-builder [gridsterOptions]="gridsterBodyOptions" [gridsterPolicy]="policy"></app-ui-builder> 
-    </div>
-    <div class="footer">Footer</div>
+  <div #header class="header">
+    <app-ui-builder
+      [gridsterOptions]="gridsterHeaderOptions"
+      [gridsterPolicy]="policy['header']"
+      class="navbarHeader"
+      [bgColor]="'white'"
+    ></app-ui-builder>
+  </div>
+  <div class="body">
+    <app-ui-builder
+      class="navbarBody"
+      [bgColor]="'white'"
+      [gridsterOptions]="gridsterBodyOptions"
+      [gridsterPolicy]="policy['body']"
+    ></app-ui-builder>
+  </div>
+  <div class="footer" #footer>
+    <app-ui-builder
+      [gridsterOptions]="gridsterFooterOptions"
+      [gridsterPolicy]="policy['footer']"
+      class="navbarFooter"
+      [bgColor]="'white'"
+    ></app-ui-builder>
+  </div>
 </div>

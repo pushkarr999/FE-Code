@@ -1,10 +1,13 @@
 .mainContainer {
-    display: flex;
-    height: 100vh;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .navBarContainer {
-    width: 16.67%;
+  width: 16.67%;
+  box-shadow: 0px 0px 4px 0px #00000040;
+  z-index: 1;
 }
 
 .bodyContainer {
