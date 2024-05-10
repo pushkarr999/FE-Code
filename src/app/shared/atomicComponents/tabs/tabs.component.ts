@@ -1,50 +1,47 @@
-import { AfterViewInit, Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
-import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  Input,
+  ViewChild,
+} from '@angular/core';
+import {
+  CompactType,
+  DisplayGrid,
+  GridType,
+  GridsterConfig,
+} from 'angular-gridster2';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-tabs',
   templateUrl: './tabs.component.html',
-  styleUrls: ['./tabs.component.scss']
+  styleUrls: ['./tabs.component.scss'],
 })
 export class TabsComponent implements AfterViewInit {
   @Input() element!: any;
-  @Input() activeTab: number = 0;
+  @Input() activeTabIndex: number = 0;
+  activeTab!: FieldInterface;
   @Input() isMagic: boolean = true;
 
-  visibleTabStart:number=0;
-  visibleTabEnd:number=0;
-  totalTabs:any=0;
+  visibleTabStart: number = 0;
+  visibleTabEnd: number = 0;
+  totalTabs: any = 0;
   tabWidth: number = 180;
   previousDisabled: boolean = false;
   nextDisabled: boolean = false;
   resizeTimeout!: ReturnType<typeof setTimeout>;
-  noOfTabs:number = 0;
+  noOfTabs: number = 0;
+  @Input() magicModeEnabled: boolean = false;
 
   addIcon!: FieldInterface;
   frontArrow!: FieldInterface;
   backArrow!: FieldInterface;
   hamburger!: FieldInterface;
 
-  gridsterPolicy: { [key: string]: FieldInterface } = {
-    "TEXT": {
-      valRepresentation: 0,
-      isVisible: {
-        '1400': true
-      },
-      layout:{
-        x:1,
-        y:1,
-        rows:2,
-        cols:10
-      },
-      label: 'Label Text inside Tab',
-      key: 'Text123',
-      theme:{
-        "color": 'blue'
-      }
-    },
-  };
+  @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
 
   gridsterOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
@@ -57,8 +54,8 @@ export class TabsComponent implements AfterViewInit {
     outerMarginLeft: null,
     useTransformPositioning: true,
     mobileBreakpoint: 2,
-    minCols: 58,
-    maxCols: 58,
+    minCols: 24,
+    maxCols: 24,
     minRows: 1,
     maxRows: 100,
     maxItemCols: 60,
@@ -103,109 +100,113 @@ export class TabsComponent implements AfterViewInit {
   @ViewChild('scrollableTabHeader') scrollableTabHeader!: ElementRef;
   @ViewChild('header') header!: ElementRef;
 
+  constructor(private commonService: CommonService) {}
+
   getObjectKeys(obj: FieldInterface): string[] {
     return Object.keys(obj);
   }
 
-  ngOnInit(){
+  ngOnInit() {
+    if (!this.magicModeEnabled) {
+      this.gridsterOptions = {
+        gridType: GridType.VerticalFixed,
+        compactType: CompactType.None,
+        margin: 0,
+        outerMargin: true,
+        outerMarginTop: null,
+        outerMarginRight: null,
+        outerMarginBottom: null,
+        outerMarginLeft: null,
+        useTransformPositioning: true,
+        mobileBreakpoint: 2,
+        minCols: this.element.layout.cols,
+        maxCols: this.element.layout.cols,
+        minRows: 1,
+        maxRows: 100,
+        maxItemCols: 60,
+        minItemCols: 1,
+        maxItemRows: 100,
+        minItemRows: 1,
+        maxItemArea: 50000,
+        minItemArea: 1,
+        defaultItemCols: 1,
+        defaultItemRows: 1,
+        fixedRowHeight: 16,
+        keepFixedHeightInMobile: false,
+        keepFixedWidthInMobile: false,
+        scrollSensitivity: 10,
+        scrollSpeed: 20,
+        enableEmptyCellClick: false,
+        enableOccupiedCellDrop: true,
+        enableEmptyCellContextMenu: true,
+        enableEmptyCellDrop: true,
+        enableEmptyCellDrag: false,
+        emptyCellDragMaxCols: 50,
+        emptyCellDragMaxRows: 50,
+        ignoreMarginInRow: false,
+        draggable: {
+          enabled: false,
+        },
+        resizable: {
+          enabled: false,
+        },
+        swap: true,
+        pushItems: true,
+        disablePushOnDrag: false,
+        disablePushOnResize: false,
+        pushDirections: { north: true, east: true, south: true, west: true },
+        pushResizeItems: false,
+        displayGrid: DisplayGrid.Always,
+        disableWindowResize: false,
+        disableWarnings: false,
+        scrollToNewItems: false,
+      };
 
-    this.gridsterOptions = {
-      gridType: GridType.VerticalFixed,
-      compactType: CompactType.None,
-      margin: 0,
-      outerMargin: true,
-      outerMarginTop: null,
-      outerMarginRight: null,
-      outerMarginBottom: null,
-      outerMarginLeft: null,
-      useTransformPositioning: true,
-      mobileBreakpoint: 2,
-      minCols: this.element.layout.cols,
-      maxCols: this.element.layout.cols,
-      minRows: 1,
-      maxRows: 100,
-      maxItemCols: 60,
-      minItemCols: 1,
-      maxItemRows: 100,
-      minItemRows: 1,
-      maxItemArea: 50000,
-      minItemArea: 1,
-      defaultItemCols: 1,
-      defaultItemRows: 1,
-      fixedRowHeight: 16,
-      keepFixedHeightInMobile: false,
-      keepFixedWidthInMobile: false,
-      scrollSensitivity: 10,
-      scrollSpeed: 20,
-      enableEmptyCellClick: false,
-      enableOccupiedCellDrop: true,
-      enableEmptyCellContextMenu: true,
-      enableEmptyCellDrop: true,
-      enableEmptyCellDrag: false,
-      emptyCellDragMaxCols: 50,
-      emptyCellDragMaxRows: 50,
-      ignoreMarginInRow: false,
-      draggable: {
-        enabled: false,
-      },
-      resizable: {
-        enabled: false,
-      },
-      swap: true,
-      pushItems: true,
-      disablePushOnDrag: false,
-      disablePushOnResize: false,
-      pushDirections: { north: true, east: true, south: true, west: true },
-      pushResizeItems: false,
-      displayGrid: DisplayGrid.Always,
-      disableWindowResize: false,
-      disableWarnings: false,
-      scrollToNewItems: false,
-    };
+      //-----------------------define all the icons necessary for paginator
+      this.addIcon = {
+        key: 'addIcon' + this.element.key,
+        fValue: 'addIcon',
+        theme: {
+          scale: '0.7',
+        },
+      };
 
-    //-----------------------define all the icons necessary for paginator
-    this.addIcon = {
-      key: 'addIcon' + this.element.key,
-      fValue: 'addIcon',
-      theme:{
-        scale: '0.7'
-      }
+      this.backArrow = {
+        key: 'backArrow' + this.element.key,
+        fValue: 'previous',
+        theme: {
+          scale: '0.7',
+          'margin-left': '0.5rem',
+        },
+      };
+
+      this.frontArrow = {
+        key: 'frontArrow' + this.element.key,
+        fValue: 'next',
+        theme: {
+          scale: '0.7',
+        },
+      };
+
+      this.hamburger = {
+        key: 'hamburger' + this.element.key,
+        fValue: 'hamburger',
+        theme: {
+          scale: '0.7',
+          'margin-left': '0.5rem',
+        },
+      };
+      //--------------------------------------
+
+      this.totalTabs = Object.keys(this.element.childs).length - 1;
     }
-
-    this.backArrow = {
-      key: 'backArrow' + this.element.key,
-      fValue: 'previous',
-      theme:{
-        scale: '0.7',
-        'margin-left': '0.5rem'
-      }
-    }
-
-    this.frontArrow = {
-      key: 'frontArrow' + this.element.key,
-      fValue: 'next',
-      theme:{
-        scale: '0.7'
-      }
-    }
-
-    this.hamburger = {
-      key: 'hamburger' + this.element.key,
-      fValue: 'hamburger',
-      theme:{
-        scale: '0.7',
-        'margin-left': '0.5rem'
-      }
-    }
-    //--------------------------------------
-
-    this.totalTabs = Object.keys(this.element.childs).length - 1
-
-    
-
+    this.changeTabPolicy();
+    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
+      this.magicModeEnabled = element;
+    });
   }
 
-  ngAfterViewInit(){
+  ngAfterViewInit() {
     setTimeout(() => {
       const containerElement = this.header.nativeElement;
       let headerWidth = containerElement.offsetWidth;
@@ -213,14 +214,72 @@ export class TabsComponent implements AfterViewInit {
 
       let noOfTabsFloor = Math.floor(useableTabArea / 180);
       let noOfTabsDecimal = useableTabArea / 180;
-      
+
       this.noOfTabs = noOfTabsFloor;
-      if(noOfTabsDecimal - noOfTabsFloor > 0.8){
-        this.noOfTabs += 1; 
+      if (noOfTabsDecimal - noOfTabsFloor > 0.8) {
+        this.noOfTabs += 1;
       }
       this.checkPagination();
-    },20)
-    
+
+      //different gridsterOptions for magic mode tab (used in sidenav as toolbox)
+      if (this.magicModeEnabled) {
+        this.gridsterOptions = {
+          gridType: GridType.VerticalFixed,
+          compactType: CompactType.None,
+          margin: 0,
+          outerMargin: true,
+          outerMarginTop: null,
+          outerMarginRight: null,
+          outerMarginBottom: null,
+          outerMarginLeft: null,
+          useTransformPositioning: true,
+          mobileBreakpoint: 2,
+          minCols: 13,
+          maxCols: 13,
+          minRows: 1,
+          maxRows: 100,
+          maxItemCols: 60,
+          minItemCols: 1,
+          maxItemRows: 100,
+          minItemRows: 1,
+          maxItemArea: 50000,
+          minItemArea: 1,
+          defaultItemCols: 1,
+          defaultItemRows: 1,
+          fixedRowHeight: 16,
+          keepFixedHeightInMobile: false,
+          keepFixedWidthInMobile: false,
+          scrollSensitivity: 10,
+          scrollSpeed: 20,
+          enableEmptyCellClick: false,
+          enableOccupiedCellDrop: true,
+          enableEmptyCellContextMenu: true,
+          enableEmptyCellDrop: true,
+          enableEmptyCellDrag: false,
+          emptyCellDragMaxCols: 50,
+          emptyCellDragMaxRows: 50,
+          ignoreMarginInRow: false,
+          draggable: {
+            enabled: false,
+          },
+          resizable: {
+            enabled: false,
+          },
+          swap: true,
+          pushItems: true,
+          disablePushOnDrag: false,
+          disablePushOnResize: false,
+          pushDirections: { north: true, east: true, south: true, west: true },
+          pushResizeItems: false,
+          displayGrid: DisplayGrid.Always,
+          disableWindowResize: false,
+          disableWarnings: false,
+          scrollToNewItems: false,
+        };
+      }
+    }, 20);
+
+    // this.setGridsterOptions();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -229,84 +288,140 @@ export class TabsComponent implements AfterViewInit {
     this.resizeTimeout = setTimeout(() => {
       // this.windowWidth = window.innerWidth;
       this.checkPagination();
+      if (this.magicModeEnabled) {
+        this.gridsterOptions = {
+          gridType: GridType.VerticalFixed,
+          compactType: CompactType.None,
+          margin: 0,
+          outerMargin: true,
+          outerMarginTop: null,
+          outerMarginRight: null,
+          outerMarginBottom: null,
+          outerMarginLeft: null,
+          useTransformPositioning: true,
+          mobileBreakpoint: 2,
+          minCols: 13,
+          maxCols: 13,
+          minRows: 1,
+          maxRows: 100,
+          maxItemCols: 60,
+          minItemCols: 1,
+          maxItemRows: 100,
+          minItemRows: 1,
+          maxItemArea: 50000,
+          minItemArea: 1,
+          defaultItemCols: 1,
+          defaultItemRows: 1,
+          fixedRowHeight: 16,
+          keepFixedHeightInMobile: false,
+          keepFixedWidthInMobile: false,
+          scrollSensitivity: 10,
+          scrollSpeed: 20,
+          enableEmptyCellClick: false,
+          enableOccupiedCellDrop: true,
+          enableEmptyCellContextMenu: true,
+          enableEmptyCellDrop: true,
+          enableEmptyCellDrag: false,
+          emptyCellDragMaxCols: 50,
+          emptyCellDragMaxRows: 50,
+          ignoreMarginInRow: false,
+          draggable: {
+            enabled: false,
+          },
+          resizable: {
+            enabled: false,
+          },
+          swap: true,
+          pushItems: true,
+          disablePushOnDrag: false,
+          disablePushOnResize: false,
+          pushDirections: { north: true, east: true, south: true, west: true },
+          pushResizeItems: false,
+          displayGrid: DisplayGrid.Always,
+          disableWindowResize: false,
+          disableWarnings: false,
+          scrollToNewItems: false,
+        };
+      }
     }, 500);
   }
 
-  checkPagination(){
-    
-    
-
+  checkPagination() {
     this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
 
-    if(this.visibleTabStart <= 0){
+    if (this.visibleTabStart <= 0) {
       this.previousDisabled = true;
-    }
-    else{
+    } else {
       this.previousDisabled = false;
     }
 
-    if(this.visibleTabEnd >= this.totalTabs){
+    if (this.visibleTabEnd >= this.totalTabs) {
       this.nextDisabled = true;
-    }
-    else{
+    } else {
       this.nextDisabled = false;
     }
 
   }
 
-  changeTabHamburger(tab: FieldInterface, index: number){
-    if(index > this.visibleTabEnd){
+  changeTabHamburger(tab: FieldInterface, index: number) {
+    if (index > this.visibleTabEnd) {
       const containerElement = this.scrollableTabHeader.nativeElement;
       containerElement.scrollBy({
         left: (index - this.visibleTabEnd) * this.tabWidth, // Scroll by 50px horizontally
-        behavior: 'smooth' // Use smooth transition
+        behavior: 'smooth', // Use smooth transition
       }); // Scroll right by 50 pixels
       this.visibleTabStart = index - this.noOfTabs + 1;
       this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
       this.checkPagination();
-      console.log("Visible Tab",this.visibleTabStart,this.visibleTabEnd)
+      console.log('Visible Tab', this.visibleTabStart, this.visibleTabEnd);
     }
-    if(index < this.visibleTabStart){
-      console.log("Hi")
+    if (index < this.visibleTabStart) {
+      console.log('Hi');
       const containerElement = this.scrollableTabHeader.nativeElement;
       containerElement.scrollBy({
         left: -(index + this.visibleTabEnd) * this.tabWidth, // Scroll by 50px horizontally
-        behavior: 'smooth' // Use smooth transition
+        behavior: 'smooth', // Use smooth transition
       }); // Scroll right by 50 pixels
       this.visibleTabStart = index;
       this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
-      console.log("Visible Tab",this.visibleTabStart,this.visibleTabEnd)
+      console.log('Visible Tab', this.visibleTabStart, this.visibleTabEnd);
       this.checkPagination();
     }
-    this.activeTab = index;
+    this.activeTabIndex = index;
+    this.changeTabPolicy();
   }
 
-  changeTab(tab: FieldInterface, index: number){
-    this.activeTab = index;
+  changeTab(tab: FieldInterface, index: number) {
+    this.activeTabIndex = index;
+    this.changeTabPolicy();
   }
 
-  paginationPrevious(){
+  changeTabPolicy() {
+    let objectKeys = Object.keys(this.element.childs);
+    let key = objectKeys[this.activeTabIndex];
+    this.gridsterPolicy = this.element.childs[key].childs;
+    // console.log('New Child Policy', this.gridsterPolicy);
+  }
 
-    if(!this.previousDisabled){
+  paginationPrevious() {
+    if (!this.previousDisabled) {
       const containerElement = this.scrollableTabHeader.nativeElement;
       containerElement.scrollBy({
         left: -1 * this.tabWidth, // Scroll by 50px horizontally
-        behavior: 'smooth' // Use smooth transition
+        behavior: 'smooth', // Use smooth transition
       });
       this.visibleTabEnd++;
       this.visibleTabStart--;
       this.checkPagination();
     }
-
   }
 
   paginationNext() {
-
-    if(!this.nextDisabled){
+    if (!this.nextDisabled) {
       const containerElement = this.scrollableTabHeader.nativeElement;
       containerElement.scrollBy({
         left: this.tabWidth, // Scroll by 50px horizontally
-        behavior: 'smooth' // Use smooth transition
+        behavior: 'smooth', // Use smooth transition
       }); // Scroll right by 50 pixels
       this.visibleTabEnd--;
       this.visibleTabStart++;
@@ -315,24 +430,24 @@ export class TabsComponent implements AfterViewInit {
   }
 
   addNewTab() {
-    let newTabKey = 'Tab' + + Math.floor(1000 + Math.random() * 9000);
-    let allTabNames = []
-    for(let tab in this.element.childs){
-      let str = this.element.childs[tab].label
+    let newTabKey = 'Tab' + +Math.floor(1000 + Math.random() * 9000);
+    let allTabNames = [];
+    for (let tab in this.element.childs) {
+      let str = this.element.childs[tab].label;
       allTabNames.push(str);
     }
 
     let index = this.totalTabs + 1;
-    if(allTabNames.includes('Tab ' + index)){ 
-      console.log("toa",this.totalTabs+1)     
-      while(allTabNames.includes('Tab ' + index)){
+    if (allTabNames.includes('Tab ' + index)) {
+      console.log('toa', this.totalTabs + 1);
+      while (allTabNames.includes('Tab ' + index)) {
         index++;
       }
     }
 
     this.element.childs[newTabKey] = {
       label: 'Tab ' + index,
-    }
+    };
 
     this.totalTabs++;
     this.nextDisabled = false;

@@ -115,10 +115,10 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: true,
+        enabled: false,
       },
       resizable: {
-        enabled: true,
+        enabled: false,
       },
       swap: true,
       pushItems: true,
@@ -133,6 +133,7 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
     };
   }
   ngOnInit(): void {
+    this.gridsterPolicy = this.element.childs || {};
     this.setGridsterOptions();
     this.addControls();
     // this.fieldsFormArray

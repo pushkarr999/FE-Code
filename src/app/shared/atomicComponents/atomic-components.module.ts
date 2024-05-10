@@ -45,6 +45,8 @@ import { TimepickerComponent } from './timepicker/timepicker.component';
 import { DateTimePickerComponent } from './dateTimePicker/date-time-picker.component';
 import { PopupComponent } from './popup/popup.component';
 import { ImageComponent } from './image/image.component';
+import { CardComponent } from './card/card.component';
+import { FloatingWindowComponent } from './floatingWindow/floating-window.component';
 
 @NgModule({
   declarations: [
@@ -52,7 +54,7 @@ import { ImageComponent } from './image/image.component';
     DividerComponent,
     ButtonComponent,
 
-    TableComponent, 
+    TableComponent,
     UiBuilderComponent,
     BreadcrumbComponent,
     LabelTextComponent,
@@ -60,16 +62,16 @@ import { ImageComponent } from './image/image.component';
     ChipsComponent,
     PaginatorComponent,
     IconComponent,
-    ToggleChipComponent, 
-    CheckboxComponent, 
-    ToggleComponent, 
-    FilterComponent, 
-    TextboxComponent, 
-    TextareaComponent, 
-    AccordionComponent, 
-    TabsComponent, 
-    DatePickerComponent, 
-    TimepickerComponent, 
+    ToggleChipComponent,
+    CheckboxComponent,
+    ToggleComponent,
+    FilterComponent,
+    TextboxComponent,
+    TextareaComponent,
+    AccordionComponent,
+    TabsComponent,
+    DatePickerComponent,
+    TimepickerComponent,
     DateTimePickerComponent,
     ToasterComponent,
     CustomTooltipComponent,
@@ -83,6 +85,8 @@ import { ImageComponent } from './image/image.component';
     ContainerComponent,
     PopupComponent,
     ImageComponent,
+    CardComponent,
+    FloatingWindowComponent,
     // ToolTipRendererDirective
   ],
   imports: [
@@ -100,7 +104,7 @@ import { ImageComponent } from './image/image.component';
   ],
   exports: [
     ColorPickerComponent,
-    UiBuilderComponent, 
+    UiBuilderComponent,
     DividerComponent,
     ButtonComponent,
     TableComponent,
@@ -115,7 +119,9 @@ import { ImageComponent } from './image/image.component';
     TextboxComponent,
     TextareaComponent,
     FilterComponent,
-    AccordionComponent, TabsComponent, DatePickerComponent,
+    AccordionComponent,
+    TabsComponent,
+    DatePickerComponent,
     CheckboxComponent,
     ToggleComponent,
     ToasterComponent,
@@ -128,6 +134,7 @@ import { ImageComponent } from './image/image.component';
     FormComponent,
     FormBuilderComponent,
     ContainerComponent,
+    FloatingWindowComponent,
   ],
 })
 export class AtomicComponentsModule {}

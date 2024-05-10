@@ -157,7 +157,10 @@
         [item]="item.value.layout"
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TABS'"
       >
-        <app-tabs [element]="item.value"></app-tabs>
+        <app-tabs
+          [element]="item.value"
+          [magicModeEnabled]="magicModeEnabled"
+        ></app-tabs>
       </gridster-item>
 
       <!-- 
@@ -246,6 +249,30 @@
         *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'PAGINATOR'"
       >
         <app-paginator [element]="item.value"></app-paginator>
+      </gridster-item>
+
+      <!-- 
+        ! valRepresentation - CARD
+      -->
+      <gridster-item
+        draggable="true"
+        (dragstart)="onDragStart($event, item.value)"
+        class="gridsterItem"
+        [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CARD' && magicModeEnabled"
+      >
+        <app-card
+          [element]="item.value"
+          [magicModeEnabled]="magicModeEnabled"
+        ></app-card>
+      </gridster-item>
+
+      <gridster-item
+        class="gridsterItem"
+        [item]="item.value.layout"
+        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CARD' && !magicModeEnabled"
+      >
+        <app-card [element]="item.value"></app-card>
       </gridster-item>
     </ng-container>
   </div>

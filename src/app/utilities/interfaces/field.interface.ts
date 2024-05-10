@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+  action?: string;
   stroke?: boolean;
   clickable?: boolean;
   info?: string;
@@ -11,7 +12,7 @@ export default interface FieldInterface {
   onHover?: boolean;
   department?: string;
   keyType?: number;
-  visiblity?: number;
+  visibility?: number;
   place?: number;
   fId?: number;
   fPos?: number;

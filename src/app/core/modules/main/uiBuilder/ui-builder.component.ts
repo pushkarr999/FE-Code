@@ -35,17 +35,19 @@ export class UiBuilderComponent {
    */
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
-  @Input() bgColor!:string;
+  @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   @Input() gridsterOptions!: GridsterConfig;
   @Input() tableData!: { [key: string]: any };
+  @Input() magicModeEnabled: boolean = false;
+
   isMagic: boolean = false;
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
   numberOfCols: number = 60;
   selectedItem!: FieldInterface | null;
   resizeTimeout!: ReturnType<typeof setTimeout>;
-
+  viewId!: number;
 
   constructor(private commonService: CommonService, private router: Router) {
     console.log('isMagic', this.isMagic);
@@ -68,6 +70,7 @@ export class UiBuilderComponent {
   breadcrumb!: BreadcrumbInterface[];
 
   ngOnInit(): void {
+    this.viewId = Math.floor(1000 + Math.random() * 9000);
     const str = localStorage.getItem('breadcrumb');
 
     console.log('>>>>>', str);
@@ -78,6 +81,10 @@ export class UiBuilderComponent {
     console.log('>>>>>>', this.breadcrumb);
 
     console.log('received policy', this.gridsterPolicy);
+
+    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
+      this.magicModeEnabled = element;
+    });
   }
 
   ngAfterViewInit(): void {
@@ -88,7 +95,6 @@ export class UiBuilderComponent {
   ngOnChanges(changes: SimpleChanges): void {
     console.log('changes have occurred', changes);
   }
-
 
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
@@ -114,4 +120,12 @@ export class UiBuilderComponent {
     }
   }
 
+  //-----------draggable code experimentation
+  onDragStart(event: any, item: FieldInterface) {
+    item['action'] = 'create';
+    event?.dataTransfer.setData('application/json', JSON.stringify(item));
+    event.dataTransfer.dropEffect = 'move';
+    console.log('drag started');
+  }
+  //-----------------------------------------
 }

@@ -7,7 +7,14 @@ import {
   OverlayRef,
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import { Component, ComponentRef, OnInit } from '@angular/core';
+import {
+  Component,
+  ComponentRef,
+  ElementRef,
+  HostListener,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { NavigationEnd, Router } from '@angular/router';
@@ -40,9 +47,748 @@ export class MainComponent {
     private dialog: MatDialog
   ) {}
   breadcrumb!: BreadcrumbInterface[];
+  magicModeEnabled: boolean = false;
+
+  @ViewChild('topNav') topNav!: ElementRef;
+  @ViewChild('sideNav') sideNav!: ElementRef;
+
+  magicModePolicy = {
+    header: {
+      ICON1: {
+        valRepresentation: 23,
+        isVisible: {
+          '1400': true,
+        },
+        layout: {
+          x: 0,
+          y: 0,
+          rows: 8,
+          cols: 8,
+        },
+        fValue: '../../../../../assets/images/logo.png',
+        key: 'Text123',
+        theme: {
+          width: '65%',
+          'margin-left': '8%',
+        },
+      },
+      Toggle123: {
+        key: 'Toggle',
+        desc: 'TOggle',
+        fValue: true,
+        canEdit: true,
+        // visibility: 1,
+        // label: 'Edit Mode',
+        valRepresentation: 19,
+        isVisible: {
+          '1400': true,
+        },
+        theme: {
+          display: 'flex',
+          'justify-items': 'flex-start',
+        },
+        layout: {
+          x: 59,
+          y: 2,
+          rows: 4,
+          cols: 2,
+        },
+      },
+      settings: {
+        valRepresentation: 7,
+        isVisible: {
+          '1400': true,
+        },
+        layout: {
+          x: 61,
+          y: 2,
+          rows: 4,
+          cols: 3,
+        },
+        fValue: 'settings',
+        key: 'Text123',
+        theme: {
+          width: '24px',
+          height: '24px',
+          'margin-left': '40%',
+        },
+        childs: {
+          TEXT: {
+            valRepresentation: 2,
+            isVisible: {
+              '1400': true,
+            },
+            layout: {
+              x: 1,
+              y: 0,
+              rows: 2,
+              cols: 1,
+            },
+            label: 'Exit',
+            key: 'Text123',
+            cta: {
+              click: {
+                type: 0,
+                detail: {
+                  url: 'closeMagic',
+                  view: 'navbar',
+                },
+              },
+            },
+            theme: {
+              color: 'var(--body-regular)',
+              'font-size': '12px',
+              display: 'flex',
+              'justify-items': 'flex-start',
+            },
+          },
+        },
+      },
+    },
+
+    body: {
+      TABS: {
+        valRepresentation: 15,
+        isVisible: {
+          '1400': true,
+        },
+        layout: {
+          x: 0,
+          y: 0,
+          rows: 1,
+          cols: 1,
+        },
+        childs: {
+          components: {
+            label: 'Components',
+            childs: {
+              TEXT: {
+                valRepresentation: 11,
+                visibility: 1,
+                isVisible: {
+                  '1400': true,
+                },
+                layout: {
+                  x: 1,
+                  y: 1,
+                  rows: 2,
+                  cols: 11,
+                },
+                key: 'Text123',
+                label: 'Search',
+                theme: {
+                  color: 'blue',
+                },
+              },
+              CARD: {
+                valRepresentation: 25,
+                isVisible: {
+                  '1400': true,
+                },
+                layout: {
+                  x: 1,
+                  y: 4,
+                  rows: 6,
+                  cols: 5,
+                },
+                label: 'Label Text inside Tab',
+                key: 'Text123',
+                theme: {
+                  color: 'blue',
+                },
+                data: [
+                  {
+                    valRepresentation: 0,
+                    isVisible: {
+                      '1400': true,
+                    },
+                    layout: {
+                      rows: 5,
+                      cols: 10,
+                    },
+                    key: 'Text123',
+                    label: 'Search',
+                  },
+                ],
+                childs: {
+                  ICON: {
+                    valRepresentation: 7,
+                    isVisible: {
+                      '1400': true,
+                    },
+                    layout: {
+                      x: 0,
+                      y: 3,
+                      rows: 3,
+                      cols: 1,
+                    },
+                    fValue: 'dashboard',
+                    key: 'Text123',
+                    theme: {
+                      stroke: '#495057',
+                      width: '100%',
+                    },
+                  },
+                  TEXT: {
+                    valRepresentation: 0,
+                    isVisible: {
+                      '1400': true,
+                    },
+                    layout: {
+                      x: 0,
+                      y: 8,
+                      rows: 3,
+                      cols: 1,
+                    },
+                    label: 'C1',
+                    key: 'Text123',
+                    theme: {
+                      'font-size': '12px',
+                      width: '100%',
+                      display: 'flex',
+                      'align-items': 'baseline',
+                      'justify-content': 'center',
+                    },
+                  },
+                },
+              },
+              CARD2: {
+                valRepresentation: 25,
+                isVisible: {
+                  '1400': true,
+                },
+                layout: {
+                  x: 7,
+                  y: 4,
+                  rows: 6,
+                  cols: 5,
+                },
+                label: 'Label Text inside Tab',
+                key: 'Text123',
+                theme: {
+                  color: 'blue',
+                },
+                childs: {
+                  ICON: {
+                    valRepresentation: 7,
+                    isVisible: {
+                      '1400': true,
+                    },
+                    layout: {
+                      x: 0,
+                      y: 3,
+                      rows: 3,
+                      cols: 1,
+                    },
+                    fValue: 'dashboard',
+                    key: 'Text123',
+                    theme: {
+                      stroke: '#495057',
+                      width: '100%',
+                    },
+                  },
+                  TEXT: {
+                    valRepresentation: 0,
+                    isVisible: {
+                      '1400': true,
+                    },
+                    layout: {
+                      x: 0,
+                      y: 8,
+                      rows: 3,
+                      cols: 1,
+                    },
+                    label: 'C2',
+                    key: 'Text123',
+                    theme: {
+                      'font-size': '12px',
+                      width: '100%',
+                      display: 'flex',
+                      'align-items': 'baseline',
+                      'justify-content': 'center',
+                    },
+                  },
+                },
+              },
+              CARD3: {
+                valRepresentation: 25,
+                isVisible: {
+                  '1400': true,
+                },
+                layout: {
+                  x: 1,
+                  y: 11,
+                  rows: 6,
+                  cols: 5,
+                },
+                label: 'Label Text inside Tab',
+                key: 'Text123',
+                theme: {
+                  color: 'blue',
+                },
+                childs: {
+                  ICON: {
+                    valRepresentation: 7,
+                    isVisible: {
+                      '1400': true,
+                    },
+                    layout: {
+                      x: 0,
+                      y: 3,
+                      rows: 3,
+                      cols: 1,
+                    },
+                    fValue: 'dashboard',
+                    key: 'Text123',
+                    theme: {
+                      stroke: '#495057',
+                      width: '100%',
+                    },
+                  },
+                  TEXT: {
+                    valRepresentation: 0,
+                    isVisible: {
+                      '1400': true,
+                    },
+                    layout: {
+                      x: 0,
+                      y: 8,
+                      rows: 3,
+                      cols: 1,
+                    },
+                    label: 'C3',
+                    key: 'Text123',
+                    theme: {
+                      'font-size': '12px',
+                      width: '100%',
+                      display: 'flex',
+                      'align-items': 'baseline',
+                      'justify-content': 'center',
+                    },
+                  },
+                },
+              },
+              CARD4: {
+                valRepresentation: 25,
+                isVisible: {
+                  '1400': true,
+                },
+                layout: {
+                  x: 7,
+                  y: 11,
+                  rows: 6,
+                  cols: 5,
+                },
+                label: 'Label Text inside Tab',
+                key: 'Text123',
+                theme: {
+                  color: 'blue',
+                },
+                childs: {
+                  ICON: {
+                    valRepresentation: 7,
+                    isVisible: {
+                      '1400': true,
+                    },
+                    layout: {
+                      x: 0,
+                      y: 3,
+                      rows: 3,
+                      cols: 1,
+                    },
+                    fValue: 'dashboard',
+                    key: 'Text123',
+                    theme: {
+                      stroke: '#495057',
+                      width: '100%',
+                    },
+                  },
+                  TEXT: {
+                    valRepresentation: 0,
+                    isVisible: {
+                      '1400': true,
+                    },
+                    layout: {
+                      x: 0,
+                      y: 8,
+                      rows: 3,
+                      cols: 1,
+                    },
+                    label: 'C4',
+                    key: 'Text123',
+                    theme: {
+                      'font-size': '12px',
+                      width: '100%',
+                      display: 'flex',
+                      'align-items': 'baseline',
+                      'justify-content': 'center',
+                    },
+                  },
+                },
+              },
+            },
+          },
+          fields: {
+            label: 'Fields',
+            childs: {
+              TEXT: {
+                valRepresentation: 0,
+                isVisible: {
+                  '1400': true,
+                },
+                layout: {
+                  x: 1,
+                  y: 1,
+                  rows: 2,
+                  cols: 1,
+                },
+                label: 'Babel Text inside Tab',
+                key: 'Text123',
+                theme: {
+                  color: 'blue',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+
+  magicModeTopNavGridsterOptions: GridsterConfig = {
+    gridType: GridType.Fixed,
+    compactType: CompactType.None,
+    margin: 0,
+    outerMargin: true,
+    outerMarginTop: null,
+    outerMarginRight: null,
+    outerMarginBottom: null,
+    outerMarginLeft: null,
+    useTransformPositioning: true,
+    mobileBreakpoint: 2,
+    minCols: 1,
+    maxCols: 70,
+    minRows: 1,
+    maxRows: 100,
+    maxItemCols: 70,
+    minItemCols: 1,
+    maxItemRows: 100,
+    minItemRows: 1,
+    maxItemArea: 50000,
+    minItemArea: 1,
+    defaultItemCols: 1,
+    defaultItemRows: 1,
+    fixedRowHeight: 16,
+    fixedColWidth: 16,
+    keepFixedHeightInMobile: false,
+    keepFixedWidthInMobile: false,
+    scrollSensitivity: 10,
+    scrollSpeed: 20,
+    enableEmptyCellClick: false,
+    enableOccupiedCellDrop: true,
+    enableEmptyCellContextMenu: true,
+    enableEmptyCellDrop: true,
+    enableEmptyCellDrag: false,
+    emptyCellDragMaxCols: 50,
+    emptyCellDragMaxRows: 50,
+    ignoreMarginInRow: false,
+    draggable: {
+      enabled: false,
+    },
+    resizable: {
+      enabled: false,
+    },
+    swap: true,
+    pushItems: true,
+    disablePushOnDrag: false,
+    disablePushOnResize: false,
+    pushDirections: { north: true, east: true, south: true, west: true },
+    pushResizeItems: false,
+    displayGrid: DisplayGrid.Always,
+    disableWindowResize: false,
+    disableWarnings: false,
+    scrollToNewItems: false,
+  };
+
+  magicModeSideNavGridsterOptions: GridsterConfig = {
+    gridType: GridType.Fixed,
+    compactType: CompactType.None,
+    margin: 0,
+    outerMargin: true,
+    outerMarginTop: null,
+    outerMarginRight: null,
+    outerMarginBottom: null,
+    outerMarginLeft: null,
+    useTransformPositioning: true,
+    mobileBreakpoint: 2,
+    minCols: 1,
+    maxCols: 1,
+    minRows: 1,
+    maxRows: 1,
+    maxItemCols: 1,
+    minItemCols: 1,
+    maxItemRows: 1,
+    minItemRows: 1,
+    maxItemArea: 1,
+    minItemArea: 1,
+    defaultItemCols: 1,
+    defaultItemRows: 1,
+    fixedRowHeight: 60,
+    fixedColWidth: 60,
+    keepFixedHeightInMobile: false,
+    keepFixedWidthInMobile: false,
+    scrollSensitivity: 10,
+    scrollSpeed: 20,
+    enableEmptyCellClick: false,
+    enableOccupiedCellDrop: true,
+    enableEmptyCellContextMenu: true,
+    enableEmptyCellDrop: true,
+    enableEmptyCellDrag: false,
+    emptyCellDragMaxCols: 50,
+    emptyCellDragMaxRows: 50,
+    ignoreMarginInRow: false,
+    draggable: {
+      enabled: false,
+    },
+    resizable: {
+      enabled: false,
+    },
+    swap: true,
+    pushItems: true,
+    disablePushOnDrag: false,
+    disablePushOnResize: false,
+    pushDirections: { north: true, east: true, south: true, west: true },
+    pushResizeItems: false,
+    displayGrid: DisplayGrid.Always,
+    disableWindowResize: false,
+    disableWarnings: false,
+    scrollToNewItems: false,
+  };
+
+  //---handles resize events to resize gridster of magic mode nav
+  onResized() {
+    window.dispatchEvent(new Event('resize'));
+    console.log('// this.adjustNameGap( itemComponent)');
+  }
+
+  @HostListener('window:resize', ['$event'])
+  windowResized() {
+    this.onResized();
+  }
+  resizeTimeout!: ReturnType<typeof setTimeout>;
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event) {
+    clearTimeout(this.resizeTimeout);
+    this.resizeTimeout = setTimeout(() => {
+      // this.windowWidth = window.innerWidth;
+      this.setTopNavOptions();
+      this.setSideNavOptions();
+    }, 500);
+  }
+
+  //top nav options
+  setTopNavOptions() {
+    if (this.topNav && this.topNav.nativeElement) {
+      const headerWidth = this.topNav.nativeElement.offsetWidth;
+      const headerHeight = this.topNav.nativeElement.offsetHeight;
+
+      this.magicModeTopNavGridsterOptions = {
+        gridType: GridType.Fixed,
+        compactType: CompactType.None,
+        margin: 0,
+        outerMargin: true,
+        outerMarginTop: null,
+        outerMarginRight: null,
+        outerMarginBottom: null,
+        outerMarginLeft: null,
+        useTransformPositioning: true,
+        mobileBreakpoint: 2,
+        minCols: 1,
+        maxCols: 70,
+        minRows: 1,
+        maxRows: 100,
+        maxItemCols: 70,
+        minItemCols: 1,
+        maxItemRows: 100,
+        minItemRows: 1,
+        maxItemArea: 50000,
+        minItemArea: 1,
+        defaultItemCols: 1,
+        defaultItemRows: 1,
+        fixedRowHeight: headerHeight / 8,
+        fixedColWidth: headerWidth / 64,
+        keepFixedHeightInMobile: false,
+        keepFixedWidthInMobile: false,
+        scrollSensitivity: 10,
+        scrollSpeed: 20,
+        enableEmptyCellClick: false,
+        enableOccupiedCellDrop: true,
+        enableEmptyCellContextMenu: true,
+        enableEmptyCellDrop: true,
+        enableEmptyCellDrag: false,
+        emptyCellDragMaxCols: 50,
+        emptyCellDragMaxRows: 50,
+        ignoreMarginInRow: false,
+        draggable: {
+          enabled: false,
+        },
+        resizable: {
+          enabled: false,
+        },
+        swap: true,
+        pushItems: true,
+        disablePushOnDrag: false,
+        disablePushOnResize: false,
+        pushDirections: { north: true, east: true, south: true, west: true },
+        pushResizeItems: false,
+        displayGrid: DisplayGrid.Always,
+        disableWindowResize: false,
+        disableWarnings: false,
+        scrollToNewItems: false,
+      };
+
+      console.log('Width of header:', headerWidth);
+    }
+  }
+
+  setSideNavOptions() {
+    if (this.sideNav && this.sideNav.nativeElement) {
+      const headerWidth = this.sideNav.nativeElement.offsetWidth;
+      const headerHeight = this.sideNav.nativeElement.offsetHeight;
+
+      this.magicModeSideNavGridsterOptions = {
+        gridType: GridType.Fixed,
+        compactType: CompactType.None,
+        margin: 0,
+        outerMargin: true,
+        outerMarginTop: null,
+        outerMarginRight: null,
+        outerMarginBottom: null,
+        outerMarginLeft: null,
+        useTransformPositioning: true,
+        mobileBreakpoint: 2,
+        minCols: 1,
+        maxCols: 1,
+        minRows: 1,
+        maxRows: 1,
+        maxItemCols: 1,
+        minItemCols: 1,
+        maxItemRows: 1,
+        minItemRows: 1,
+        maxItemArea: 1,
+        minItemArea: 1,
+        defaultItemCols: 1,
+        defaultItemRows: 1,
+        fixedRowHeight: headerHeight,
+        fixedColWidth: headerWidth,
+        keepFixedHeightInMobile: false,
+        keepFixedWidthInMobile: false,
+        scrollSensitivity: 10,
+        scrollSpeed: 20,
+        enableEmptyCellClick: false,
+        enableOccupiedCellDrop: true,
+        enableEmptyCellContextMenu: true,
+        enableEmptyCellDrop: true,
+        enableEmptyCellDrag: false,
+        emptyCellDragMaxCols: 50,
+        emptyCellDragMaxRows: 50,
+        ignoreMarginInRow: false,
+        draggable: {
+          enabled: false,
+        },
+        resizable: {
+          enabled: false,
+        },
+        swap: true,
+        pushItems: true,
+        disablePushOnDrag: false,
+        disablePushOnResize: false,
+        pushDirections: { north: true, east: true, south: true, west: true },
+        pushResizeItems: false,
+        displayGrid: DisplayGrid.Always,
+        disableWindowResize: false,
+        disableWarnings: false,
+        scrollToNewItems: false,
+      };
+
+      console.log('Width of header:', headerWidth);
+    }
+  }
+  //-----------------------------------------------------------------------------
+
+  ngAfterViewInit() {
+    // console.log("width",this.header.nativeElement.getBoundingRect().width)
+    this.setTopNavOptions();
+    this.setSideNavOptions();
+  }
+  makeFloatingWindow() {
+    var dragItem = document.querySelector('#item');
+    var header = document.querySelector('#header');
+    var container = document.querySelector('#mainContainer');
+    console.log('CONTAINER', container, header, dragItem);
+    var active = false;
+    var currentX: any;
+    var currentY: any;
+    var initialX: any;
+    var initialY: any;
+    var xOffset = 0;
+    var yOffset = 0;
+
+    container?.addEventListener('touchstart', dragStart, false);
+    container?.addEventListener('touchend', dragEnd, false);
+    container?.addEventListener('touchmove', drag, false);
+
+    container?.addEventListener('mousedown', dragStart, false);
+    container?.addEventListener('mouseup', dragEnd, false);
+    container?.addEventListener('mousemove', drag, false);
+
+    function dragStart(e: any) {
+      console.log;
+      if (e.type === 'touchstart') {
+        initialX = e.touches[0].clientX - xOffset;
+        initialY = e.touches[0].clientY - yOffset;
+      } else {
+        initialX = e.clientX - xOffset;
+        initialY = e.clientY - yOffset;
+      }
+      if (e.target === dragItem || e.target === header) {
+        active = true;
+      }
+    }
+
+    function dragEnd(e: any) {
+      initialX = currentX;
+      initialY = currentY;
+
+      active = false;
+    }
+
+    function drag(e: any) {
+      if (active) {
+        e.preventDefault();
+
+        if (e.type === 'touchmove') {
+          currentX = e.touches[0].clientX - initialX;
+          currentY = e.touches[0].clientY - initialY;
+        } else {
+          currentX = e.clientX - initialX;
+          currentY = e.clientY - initialY;
+        }
+
+        xOffset = currentX;
+        yOffset = currentY;
+
+        setTranslate(currentX, currentY, dragItem);
+      }
+    }
+
+    function setTranslate(xPos: any, yPos: any, el: any) {
+      el.style.transform = 'translate3d(' + xPos + 'px, ' + yPos + 'px, 0)';
+    }
+  }
   ngOnInit() {
     console.log('main component init', this.router);
-
+    this.makeFloatingWindow();
     let breadcrumb;
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     this.commonService.setBreadcrumb(this.breadcrumb);
@@ -73,6 +819,12 @@ export class MainComponent {
         }
 
         element['stroke'] = true;
+      }
+
+      if (element.cta) {
+        if (element.cta['click']?.type == 0) {
+          this.ctaFunctionCaller(element);
+        }
       }
     });
   }
@@ -113,10 +865,10 @@ export class MainComponent {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: true,
+      enabled: false,
     },
     resizable: {
-      enabled: true,
+      enabled: false,
     },
     swap: true,
     pushItems: true,
@@ -441,5 +1193,36 @@ export class MainComponent {
       height: '240px',
       width: '520px',
     });
+  }
+
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+        console.log('Function Name', functionName);
+        switch (functionName) {
+          case 'openMagic':
+            this.openMagicMode();
+            break;
+          case 'closeMagic':
+            this.closeMagicMode();
+            break;
+        }
+      }
+    }
+  }
+
+  openMagicMode() {
+    this.magicModeEnabled = true;
+    this.commonService.setMagicModeToggle(this.magicModeEnabled);
+    setTimeout(() => {
+      this.setTopNavOptions();
+      this.setSideNavOptions();
+    }, 100);
+  }
+
+  closeMagicMode() {
+    this.magicModeEnabled = false;
+    this.commonService.setMagicModeToggle(this.magicModeEnabled);
   }
 }

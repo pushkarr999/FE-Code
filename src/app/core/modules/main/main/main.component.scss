@@ -2,6 +2,7 @@
   display: flex;
   height: 100vh;
   overflow: hidden;
+  width: 100%;
 }
 
 .navBarContainer {
@@ -16,4 +17,55 @@
 }
 .backdropClass {
   background-color: transparent;
+}
+
+.magicModeContainer {
+  height: 100vh;
+  overflow: hidden;
+  display: block;
+
+  .magicModeTopNav {
+    height: 5vh;
+    background-color: white;
+  }
+
+  .magicModeFlexBox {
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    background-color: #dbdcde;
+
+    .magicModeSideNav {
+      height: 96%;
+      width: 16%;
+      background-color: blanchedalmond;
+    }
+
+    .magicModeCanvas {
+      height: 81.5%;
+      width: 78%;
+      margin-inline: 3%;
+      display: flex;
+
+      // ! change this overflow later
+      overflow: hidden;
+    }
+  }
+}
+
+.navbar {
+  height: 100%;
+  display: block;
+}
+
+#item {
+  position: absolute;
+  // width: 100px;
+  // height: 100px;
+  background: #b4da55;
+  top: 25%;
+  left: 25%;
+  touch-action: none;
+  user-select: none;
+  z-index: 1000;
 }

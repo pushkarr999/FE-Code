@@ -13,6 +13,22 @@
     stroke: #dee2e6;
   }
 }
+.dropdownContainer {
+  display: flex;
+  .dropdownLabel {
+    // position: fixed;
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    width: 23ch;
+    max-width: 23ch;
+    min-width: 23ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
 .dropdown {
   display: flex;
 
@@ -20,12 +36,13 @@
   width: 100%;
 
 }
-.dropDownInputField{
-
-  ::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
-    padding-top:0 !important;
+.dropDownInputField {
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding-top: 0 !important;
   }
-  }
+}
 .matOptions {
   height: 2rem;
 }

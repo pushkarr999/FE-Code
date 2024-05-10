@@ -15,7 +15,9 @@ export class CommonService {
   hiddenCrumb!: BreadcrumbInterface[];
 
   private ctaListener = new Subject<FieldInterface>();
-  private gridsterListener = new Subject<{[key: string] : FieldInterface}>();
+  private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
+  private magicModeToggleListener = new Subject<boolean>();
+  private magicModeAction = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
 
@@ -57,16 +59,31 @@ export class CommonService {
     this.breadcrumbListener.next(this.breadcrumb);
   }
 
-    getCtaListener() {
-        return this.ctaListener.asObservable();
-    }
+  getCtaListener() {
+    return this.ctaListener.asObservable();
+  }
 
-    emitGridster(gridsterPolicy:  GridsterConfig){
-        this.gridsterListener.next(gridsterPolicy);
-    }
+  setMagicModeToggle(element: boolean) {
+    this.magicModeToggleListener.next(element);
+  }
 
-    getGridsterListener(){
-        return this.gridsterListener.asObservable();
-    }
+  getMagicModeToggle() {
+    return this.magicModeToggleListener.asObservable();
+  }
 
+  setMagicModeAction(element: any) {
+    this.magicModeAction.next(element);
+  }
+
+  getMagicModeAction() {
+    return this.magicModeAction.asObservable();
+  }
+
+  emitGridster(gridsterPolicy: GridsterConfig) {
+    this.gridsterListener.next(gridsterPolicy);
+  }
+
+  getGridsterListener() {
+    return this.gridsterListener.asObservable();
+  }
 }

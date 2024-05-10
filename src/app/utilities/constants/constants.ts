@@ -28,4 +28,5 @@ export const VAL_REPRESENTATION: EnumInterface = {
   22: 'COLOR_PICKER',
   23: 'IMAGE',
   24: 'PAGINATOR',
+  25: 'CARD',
 };

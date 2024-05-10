@@ -99,7 +99,7 @@ export class NavbarComponent implements AfterViewInit {
     outerMarginBottom: null,
     outerMarginLeft: null,
     useTransformPositioning: true,
-    mobileBreakpoint: 200,
+    mobileBreakpoint: 2,
     minCols: 1,
     maxCols: 1,
     minRows: 1,
@@ -153,7 +153,7 @@ export class NavbarComponent implements AfterViewInit {
     outerMarginBottom: null,
     outerMarginLeft: null,
     useTransformPositioning: true,
-    mobileBreakpoint: 20,
+    mobileBreakpoint: 2,
     minCols: 12,
     maxCols: 12,
     minRows: 12,
@@ -453,7 +453,7 @@ export class NavbarComponent implements AfterViewInit {
           height: '24px',
         },
         childs: {
-          TEXT: {
+          BUTTON: {
             valRepresentation: 2,
             isVisible: {
               '1400': true,
@@ -463,6 +463,15 @@ export class NavbarComponent implements AfterViewInit {
               y: 0,
               rows: 2,
               cols: 1,
+            },
+            cta: {
+              click: {
+                type: 0,
+                detail: {
+                  url: 'openMagic',
+                  view: 'navbar',
+                },
+              },
             },
             label: 'Magic Mode',
             key: 'Text123',
@@ -599,6 +608,14 @@ export class NavbarComponent implements AfterViewInit {
           }
         }
       }
+    });
+
+    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
+      console.log('Got to magic mode', element);
+      setTimeout(() => {
+        this.setHeaderOptions();
+        this.setFooterOptions();
+      }, 500);
     });
   }
 

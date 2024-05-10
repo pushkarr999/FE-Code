@@ -1,11 +1,45 @@
-<div class="mainContainer">
-  <div class="navBarContainer">
-    <!-- calling navbar -->
-    <app-navbar></app-navbar>
+<!-- this is the main screen div -->
+
+<div id="mainContainer" class="magicModeContainer">
+  <div id="item">
+    -|-|-
+
+    <app-floating-window></app-floating-window>
   </div>
-  <div class="bodyContainer">
-    <!-- calling main view -->
-    <!-- <button (click)="openModal()">OPEN MODAL</button> -->
-    <router-outlet></router-outlet>
+  <!-- this is the top nav of magic mode -->
+  <div class="magicModeTopNav" *ngIf="magicModeEnabled" #topNav>
+    ==
+    <app-ui-builder
+      [gridsterOptions]="magicModeTopNavGridsterOptions"
+      [gridsterPolicy]="magicModePolicy['header']"
+      [bgColor]="'white'"
+    ></app-ui-builder>
+  </div>
+
+  <div
+    class="magicModeFlexBox"
+    [ngStyle]="{ height: magicModeEnabled ? '95vh' : '100vh' }"
+  >
+    <!-- this is the side nav of magic mode -->
+    <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
+      <app-ui-builder
+        [gridsterOptions]="magicModeSideNavGridsterOptions"
+        [magicModeEnabled]="magicModeEnabled"
+        [gridsterPolicy]="magicModePolicy['body']"
+        [bgColor]="'white'"
+      ></app-ui-builder>
+    </div>
+    <!-- this is the user mode -->
+    <div [ngClass]="magicModeEnabled ? 'magicModeCanvas' : 'mainContainer'">
+      <div class="navBarContainer">
+        <!-- calling navbar -->
+        <app-navbar class="navbar"></app-navbar>
+      </div>
+      <div class="bodyContainer">
+        <!-- calling main view -->
+        <!-- <button (click)="openModal()">OPEN MODAL</button> -->
+        <router-outlet></router-outlet>
+      </div>
+    </div>
   </div>
 </div>

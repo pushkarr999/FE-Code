@@ -1,0 +1,10 @@
+<div class="cardContainer" #cardContainer>
+  <app-ui-builder
+    *ngIf="element.childs !== undefined"
+    [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="element.childs"
+    [bgColor]="'white'"
+    [magicModeEnabled]="magicModeEnabled"
+  >
+  </app-ui-builder>
+</div>

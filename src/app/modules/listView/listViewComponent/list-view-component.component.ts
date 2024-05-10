@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, SimpleChange } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
@@ -10,6 +10,7 @@ import {
   GridType,
   GridsterConfig,
 } from 'angular-gridster2';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
 
 @Component({
   selector: 'app-list-view-component',
@@ -418,7 +419,7 @@ export class ListViewComponent {
           rows: 2,
           cols: 28,
         },
-        visiblity: 1,
+        visibility: 1,
         fValue: '',
         label: 'Textbox',
         key: 'FILTER123',
@@ -1143,6 +1144,38 @@ export class ListViewComponent {
     };
   }
   gridsterPolicy: { [key: string]: FieldInterface } = {
+    valueType: {
+      key: 'valueType',
+      label: 'Data Type',
+      placeholder: 'Enter key',
+      valueType: 5,
+
+      canEdit: true,
+      valRepresentation: 20,
+      layout: {
+        x: 0,
+        y: 1,
+        cols: 30,
+        rows: 2,
+        dragEnabled: true,
+        resizeEnabled: true,
+        // minItemCols: 60,
+      },
+      isVisible: {
+        '1400': true,
+      },
+      fValue: 'Key 1',
+      data: [
+        {
+          label: 'Label 1',
+          key: 'Key 1',
+        },
+        {
+          label: 'Label 3',
+          key: 'Key 2',
+        },
+      ],
+    },
     TEXT: {
       valRepresentation: 0,
       isVisible: {
@@ -1171,7 +1204,7 @@ export class ListViewComponent {
         rows: 2,
         cols: 28,
       },
-      visiblity: 1,
+      visibility: 1,
       fValue: '',
       label: 'Textbox',
       key: 'FILTER123',
@@ -1896,6 +1929,9 @@ export class ListViewComponent {
   };
 
   gridsterOptions: GridsterConfig = {
+    emptyCellDropCallback: (item: any, itemComponent: any) => {
+      this.onEmptyCell(item, itemComponent);
+    },
     gridType: GridType.VerticalFixed,
     compactType: CompactType.None,
     margin: 0,
@@ -1932,10 +1968,10 @@ export class ListViewComponent {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: true,
+      enabled: false,
     },
     resizable: {
-      enabled: true,
+      enabled: false,
     },
     swap: true,
     pushItems: true,
@@ -1943,17 +1979,84 @@ export class ListViewComponent {
     disablePushOnResize: false,
     pushDirections: { north: true, east: true, south: true, west: true },
     pushResizeItems: false,
-    displayGrid: DisplayGrid.Always,
+    displayGrid: DisplayGrid.OnDragAndResize,
     disableWindowResize: false,
     disableWarnings: false,
     scrollToNewItems: false,
   };
 
-  constructor(private commonService: CommonService) {}
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService
+  ) {}
 
   ngOnInit() {
     this.tableData = structuredClone(this.listViewData);
     console.log('called list view component');
+
+    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
+      console.log('Got to magic mode', element);
+      setTimeout(() => {
+        this.gridsterOptions = {
+          emptyCellDropCallback: (item: any, itemComponent: any) => {
+            this.onEmptyCell(item, itemComponent);
+          },
+
+          gridType: GridType.VerticalFixed,
+          compactType: CompactType.None,
+          margin: 0,
+          outerMargin: true,
+          outerMarginTop: null,
+          outerMarginRight: null,
+          outerMarginBottom: null,
+          outerMarginLeft: null,
+          useTransformPositioning: true,
+          mobileBreakpoint: 2,
+          minCols: 60,
+          maxCols: 60,
+          minRows: 1,
+          maxRows: 100,
+          maxItemCols: 60,
+          minItemCols: 1,
+          maxItemRows: 100,
+          minItemRows: 1,
+          maxItemArea: 50000,
+          minItemArea: 1,
+          defaultItemCols: 1,
+          defaultItemRows: 1,
+          fixedRowHeight: 16,
+          keepFixedHeightInMobile: false,
+          keepFixedWidthInMobile: false,
+          scrollSensitivity: 10,
+          scrollSpeed: 20,
+          enableEmptyCellClick: true,
+          enableOccupiedCellDrop: true,
+          enableEmptyCellContextMenu: true,
+          enableEmptyCellDrop: true,
+          enableEmptyCellDrag: false,
+          emptyCellDragMaxCols: 50,
+          emptyCellDragMaxRows: 50,
+          ignoreMarginInRow: false,
+          draggable: {
+            enabled: true,
+          },
+          resizable: {
+            enabled: true,
+          },
+          swap: true,
+          pushItems: true,
+          disablePushOnDrag: false,
+          disablePushOnResize: false,
+          pushDirections: { north: true, east: true, south: true, west: true },
+          pushResizeItems: false,
+          displayGrid: DisplayGrid.OnDragAndResize,
+          disableWindowResize: false,
+          disableWarnings: false,
+          scrollToNewItems: false,
+        };
+      }, 500);
+    });
+
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       if (element.cta) {
         if (element.cta['click']?.type == 0) {
@@ -1961,6 +2064,96 @@ export class ListViewComponent {
         }
       }
     });
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: ['00000001'],
+    //   fields: {
+    //     projection: {},
+    //     query: [],
+    //     fieldViews: [],
+    //   },
+    //   collection: 'viewmaps',
+    // };
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: {
+    //     projection: {
+    //       textTitle: 1,
+    //       searchBox: 1,
+    //       icon1: 1,
+    //       icon2: 1,
+    //       pagination: 1,
+    //       deviceListTable: {
+    //         _id: 1,
+    //         name: 1,
+    //       },
+    //     },
+    //     query: [
+    //       ['deviceListTable', 'skip', 0],
+    //       ['deviceListTable', 'limit', 10],
+    //     ],
+    //     fieldViews: [
+    //       '00001001',
+    //       '00001002',
+    //       '00001003',
+    //       '00001004',
+    //       '00001005',
+    //       '00000008',
+    //       '00000196',
+    //       '00000225',
+    //     ],
+    //   },
+    //   collection: 'devices',
+    // };
+    // this.backendService.getViewMap(data).subscribe(
+    //   (result: any) => {
+    //     console.log('search result: ', result);
+    //     // this.tableData = [];
+    //   },
+    //   (err) => {
+    //     console.log('search error: ', err);
+    //   }
+    // );
+
+    //! HERE VIEW_MAP IS HARDCODED
+    this.getViewMap('00000001');
+  }
+
+  ngOnChanges(changes: SimpleChange) {
+    console.log('These are the changes', changes);
+  }
+
+  //This function is responsible to get the view_map onInit
+  getViewMap(_id: string) {
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      resource_id: [_id],
+      fields: {
+        projection: {},
+        query: [],
+        fieldViews: [],
+      },
+      collection: 'viewmaps',
+    };
+
+    this.backendService.read(data).subscribe(
+      (result: any) => {
+        console.log('search result: ', result);
+        // this.tableData = [];
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -1979,5 +2172,19 @@ export class ListViewComponent {
 
   getData(element: FieldInterface) {
     this.tableData = structuredClone(this.groupByData);
+  }
+
+  onEmptyCell(item: any, itemComponent: any) {
+    let droppedElement = JSON.parse(
+      item.dataTransfer.getData('application/json')
+    );
+
+    if (droppedElement.data !== undefined) {
+      let renderElement = droppedElement.data[0];
+      renderElement['layout'].x = itemComponent.x;
+      renderElement['layout'].y = itemComponent.y;
+      this.gridsterPolicy['ABC'] = renderElement;
+      console.log('Dropped', renderElement, itemComponent);
+    }
   }
 }

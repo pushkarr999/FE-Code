@@ -1,13 +1,18 @@
 <div class="textboxContainer">
   <label
     class="toggleLabel"
-    *ngIf="element.visiblity != 1"
+    *ngIf="element.visibility != 1"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
     >{{ element.label
-    }}<span *ngIf="element.label && element.label.length > 0">:</span></label
+    }}<span
+      *ngIf="
+        element.label && element.label.length > 0 && element.visibility != 1
+      "
+      >:</span
+    ></label
   >
   <mat-form-field
-    [ngClass]="{ maxWidth: element.visiblity != 1 }"
+    [ngClass]="{ maxWidth: element.visibility != 1 }"
     class="textBox small"
     appearance="outline"
   >

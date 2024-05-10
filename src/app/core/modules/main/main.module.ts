@@ -25,11 +25,9 @@ import { RouterModule } from '@angular/router';
     MaterialModule,
     DirectivesModule,
     AtomicComponentsModule,
-    RouterModule
+    RouterModule,
   ],
-  exports: [
-    AtomicComponentsModule
-  ]
+  exports: [AtomicComponentsModule],
 })
 
 export class MainModule {}
