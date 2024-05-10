@@ -1,9 +1,15 @@
 .paginator {
-    display: flex;
-    align-content: center;
-    flex-wrap: wrap;
+  display: flex;
+  align-content: center;
+  flex-wrap: wrap;
+  .navigation {
+    cursor: pointer;
+  }
+  .disabled {
+    cursor: not-allowed;
+  }
 }
 
 .margin {
-    margin-left: 0.5rem;
+  margin-left: 0.5rem;
 }

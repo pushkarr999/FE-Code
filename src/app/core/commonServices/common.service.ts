@@ -18,6 +18,7 @@ export class CommonService {
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<boolean>();
   private magicModeAction = new Subject<any>();
+  private pageListener = new Subject<number>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
 
@@ -85,5 +86,14 @@ export class CommonService {
 
   getGridsterListener() {
     return this.gridsterListener.asObservable();
+  }
+
+
+  getPageListener() {
+    return this.pageListener.asObservable();
+  }
+  changePage(page: number) {
+    console.log('PAGE chnage event called in cs');
+    this.pageListener.next(page);
   }
 }

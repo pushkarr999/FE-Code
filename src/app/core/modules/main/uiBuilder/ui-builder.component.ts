@@ -96,6 +96,7 @@ export class UiBuilderComponent {
     console.log('changes have occurred', changes);
   }
 
+
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
     clearTimeout(this.resizeTimeout);

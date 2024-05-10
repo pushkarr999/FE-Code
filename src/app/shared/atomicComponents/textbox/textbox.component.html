@@ -24,5 +24,6 @@
       [placeholder]="element.placeholder || ''"
       (change)="valueChanged(element.fValue)"
     />
+ <mat-icon *ngIf="element.fIcon" [svgIcon]="element.fIcon" style="width: 1rem;"></mat-icon>
   </mat-form-field>
 </div>
