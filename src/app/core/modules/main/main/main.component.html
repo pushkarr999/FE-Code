@@ -4,7 +4,23 @@
     <app-navbar></app-navbar>
   </div>
   <div class="bodyContainer">
-    <!-- calling main view -->
+    <!-- <mat-icon [id]="'tooltip'" [svgIcon]="'tooltip'" (click)="openInfoTooltip('tooltip')"></mat-icon>
+    <button (click)="openWarnToaster()">OPEN WARN TOASTER</button>
+    <button (click)="openInfoToaster()">OPEN Info TOASTER</button>
+    <button (click)="openSuccessToaster()">OPEN Success TOASTER</button>
+    <button (click)="openErrorToaster()">OPEN Error TOASTER</button>
+
+    <app-loader></app-loader>
+    <label [customToolTip]="'User name'">
+      SARVESH
+    </label>
+    <mat-icon [id]="'second'" [svgIcon]="'tooltip'" (click)="openInfoTooltip('second')"></mat-icon> -->
+    <!--
+    <app-popup-menu></app-popup-menu>
+    <app-dropdown></app-dropdown>
+    <app-tabs></app-tabs> -->
+    <!-- This will become a router outlet later -->
+    <!-- <app-ui-builder [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy"></app-ui-builder> -->
     <!-- <button (click)="openModal()">OPEN MODAL</button> -->
     <router-outlet></router-outlet>
   </div>

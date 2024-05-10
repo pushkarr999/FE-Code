@@ -341,10 +341,8 @@ export class MainComponent {
       verticalPosition: 'bottom',
       data: {
         isInfo: true,
-        title:
-          'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV dasdasdsdasdsad',
-        message:
-          'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV lorem ipsum locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEVlocus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
+        title: 'Info message',
+        message: 'Server started successfully on port 3000',
       },
     });
   }
@@ -355,22 +353,22 @@ export class MainComponent {
       verticalPosition: 'bottom',
       data: {
         isWarn: true,
-        title: 'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
-        message:
-          'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV lorem ipsum locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEVlocus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
+        title: 'Warning message',
+        message: `(node:166777) [MONGOOSE] Warning: mongoose: Cannot specify a custom index on "_id" for model name "dashboard", MongoDB does not allow overwriting the default "_id" index. See https://bit.ly/mongodb-id-index
+          `,
       },
     });
   }
   openSuccessToaster() {
     this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 1000000000000,
+      duration: 5000,
       horizontalPosition: 'start',
       verticalPosition: 'bottom',
       data: {
         isSuccess: true,
-        title: 'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
-        message:
-          'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV lorem ipsum locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEVlocus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
+        title: 'This is a success message',
+        // message:
+        //   'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV lorem ipsum locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEVlocus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
       },
     });
   }
@@ -381,9 +379,11 @@ export class MainComponent {
       verticalPosition: 'bottom',
       data: {
         isError: true,
-        title: 'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
-        message:
-          'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV lorem ipsum locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEVlocus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
+        title: 'Something went wrong',
+        message: `return new TSError(diagnosticText, diagnosticCodes, diagnostics);
+                  TSError: ⨯ Unable to compile TypeScript:
+                  src/main/write/writeController.ts:25:77 - error TS2339: Property '_doc' does not exist on type 'ViewMapInterface'.
+                  25 const extractedFieldIdsFromViewMap = extractFieldIdsFromViewMap(viewMap._doc.main)`,
       },
     });
   }
@@ -423,7 +423,7 @@ export class MainComponent {
       tooltipRef.instance.isLeft = true;
       tooltipRef.instance.overLayRef = this._overlayRef;
       tooltipRef.instance.description =
-        'Amidst the towering skyscrapers, bustling streets, and endless chatter, a solitary figure finds solace in the quiet sanctuary of a hidden garden, where time seems to stand still.';
+        'This is testing tooltip for demo purposes only.';
       console.log('_overlayRef ', this._overlayRef, positionStrategy.positions);
       this._overlayRef.hostElement.addEventListener('click', () => {
         console.log('_overlayRef ', this._overlayRef);

@@ -1,6 +1,11 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { CompactType, DisplayGrid, GridType, GridsterConfig } from 'angular-gridster2';
+import {
+  CompactType,
+  DisplayGrid,
+  GridType,
+  GridsterConfig,
+} from 'angular-gridster2';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import EnumInterface from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -9,19 +14,18 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-table',
   templateUrl: './table.component.html',
-  styleUrls: ['./table.component.scss']
+  styleUrls: ['./table.component.scss'],
 })
 export class TableComponent implements OnChanges {
-
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   dataSource!: MatTableDataSource<any>;
-  hoveredRowIndex!:number | null;
+  hoveredRowIndex!: number | null;
   isGroupBy: boolean = false;
   dataType: string = 'list';
   childWidth: number = 0;
   @Input() columnWidth!: number;
 
-  @Input() columnData!: { [key: string] : any};
+  @Input() columnData!: { [key: string]: any };
   @Input() printHeader!: boolean;
   @Input() element!: FieldInterface;
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
@@ -89,19 +93,21 @@ export class TableComponent implements OnChanges {
     scrollToNewItems: false,
   };
 
-  ngOnInit(){
+  ngOnInit() {
+    console.log('TABLE INIT ', structuredClone(this.element));
+    this.columnData = this.element.fValue;
+    console.log('TABLE INIT ', this.columnData);
 
-    if(this.columnData['type'] == 'list')
+    if (this.columnData['type'] == 'list')
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
-    if(this.columnWidth > 0)
+    if (this.columnWidth > 0)
       this.gridsterTableOptions.fixedColWidth = this.columnWidth;
     this.gridsterTableOptions.minCols = this.element.layout?.cols || 60;
     this.gridsterTableOptions.maxCols = 100;
-    console.log('Table Init',this.columnData,this.columns, this.columnWidth);
+    console.log('Table Init', this.columnData, this.columns, this.columnWidth);
   }
 
-  ngOnChanges(changes: SimpleChanges){
-
+  ngOnChanges(changes: SimpleChanges) {
     this.gridsterTableOptions.fixedColWidth = this.columnWidth;
     this.gridsterTableOptions = {
       gridType: GridType.Fixed,
@@ -167,19 +173,25 @@ export class TableComponent implements OnChanges {
       disableWarnings: false,
       scrollToNewItems: false,
     };
-    console.log("This is the new table data",this.columnData,changes, this.columnWidth, this.element)
+    console.log(
+      'This is the new table data',
+      this.columnData,
+      changes,
+      this.columnWidth,
+      this.element
+    );
     let cols = 0;
-    if(this.element.childs !== undefined){
+    if (this.element.childs !== undefined) {
       let childKeys = Object.keys(this.element.childs);
       childKeys.forEach((key: string) => {
-        if(this.element.childs !== undefined){
+        if (this.element.childs !== undefined) {
           let childCols: any = this.element.childs[key].layout?.cols;
           cols += childCols;
         }
-      })
+      });
     }
     this.childWidth = cols * this.columnWidth;
-    if(changes['columnData']){
+    if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];
     }

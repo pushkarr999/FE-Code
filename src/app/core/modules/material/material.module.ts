@@ -46,6 +46,7 @@ import {MatDialogModule} from '@angular/material/dialog';
     MatSelectModule,
     MatTabsModule,
     MatRippleModule,
+    FormsModule,
     ReactiveFormsModule,
     MatDialogModule
   ],

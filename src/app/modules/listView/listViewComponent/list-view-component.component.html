@@ -1,12 +1,5 @@
-<app-breadcrumb></app-breadcrumb> <button (click)="changeResource(60)">+</button
->{{ this.resourceCount }}
-<button (click)="changeResource(-60)">-</button>
-<app-ui-builder
-  [bgColor]="'#fff'"
-  [gridsterOptions]="gridsterOptions"
-  [gridsterPolicy]="gridsterPolicy"
-  [tableData]="tableData"
-  class="listView"
-></app-ui-builder>
+<app-breadcrumb></app-breadcrumb>
+<app-ui-builder [bgColor]="'#fff'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy"
+  [tableData]="tableData" class="listView"></app-ui-builder>
 <!-- <app-form></app-form> -->
 <!-- <app-form-builder></app-form-builder> -->

@@ -1,6 +1,8 @@
 export default interface FieldInterface {
   stroke?: boolean;
   clickable?: boolean;
+  fieldviews_id?: string;
+  _id?: string;
   info?: string;
   isEditor?: boolean;
   role?: string;

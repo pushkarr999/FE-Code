@@ -15,7 +15,8 @@ export class CommonService {
   hiddenCrumb!: BreadcrumbInterface[];
 
   private ctaListener = new Subject<FieldInterface>();
-  private gridsterListener = new Subject<{[key: string] : FieldInterface}>();
+  private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
+  private pageListener = new Subject<number>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
 
@@ -57,16 +58,23 @@ export class CommonService {
     this.breadcrumbListener.next(this.breadcrumb);
   }
 
-    getCtaListener() {
-        return this.ctaListener.asObservable();
-    }
+  getCtaListener() {
+    return this.ctaListener.asObservable();
+  }
 
-    emitGridster(gridsterPolicy:  GridsterConfig){
-        this.gridsterListener.next(gridsterPolicy);
-    }
+  emitGridster(gridsterPolicy: GridsterConfig) {
+    this.gridsterListener.next(gridsterPolicy);
+  }
 
-    getGridsterListener(){
-        return this.gridsterListener.asObservable();
-    }
+  getGridsterListener() {
+    return this.gridsterListener.asObservable();
+  }
 
+  getPageListener() {
+    return this.pageListener.asObservable();
+  }
+  changePage(page: number) {
+    console.log('PAGE chnage event called in cs');
+    this.pageListener.next(page);
+  }
 }

@@ -26,6 +26,24 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+      'plus',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/plus.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'archive',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/archive.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'filter',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/filter.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'tick',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/icon-success.svg' //svg resource
@@ -55,7 +73,12 @@ export class IconRegistryService {
         '../assets/images/down.svg' //svg resource
       )
     );
-
+    this.iconRegistry.addSvgIcon(
+      'down',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/down.svg' //svg resource
+      )
+    );
     this.iconRegistry.addSvgIcon(
       'chevronRight',
       this.sanitizer.bypassSecurityTrustResourceUrl(

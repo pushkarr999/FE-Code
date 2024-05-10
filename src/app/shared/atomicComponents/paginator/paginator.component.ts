@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -15,6 +16,8 @@ export class PaginatorComponent {
   startItemNo!: number;
   endItemNo!: number;
 
+  constructor(private commonService: CommonService) {}
+
   ngOnInit() {
     this.itemPerPage = this.element.itemPerPage || 0;
     this.itemCount = this.element.itemCount || 0;
@@ -23,6 +26,17 @@ export class PaginatorComponent {
     this.endItemNo = this.itemPerPage * this.pageNumber;
     if (this.endItemNo > this.itemCount) {
       this.endItemNo = this.itemCount;
+    }
+  }
+
+  goNextPage(shouldNotNavigate: boolean) {
+    if (!shouldNotNavigate) {
+      this.commonService.changePage(1);
+    }
+  }
+  goPreviousPage(shouldNotNavigate: boolean) {
+    if (!shouldNotNavigate) {
+      this.commonService.changePage(-1);
     }
   }
 }
