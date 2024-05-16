@@ -70,7 +70,11 @@ export class ButtonComponent {
 
   constructor(private commonService: CommonService, private router: Router) {}
 
-  ngOnInit() {}
+  ngOnInit() {
+    if (this.element) {
+      console.log('element passed to app-button', this.element);
+    }
+  }
 
   callCta(item: FieldInterface) {
     console.log('Clicked Item', item);

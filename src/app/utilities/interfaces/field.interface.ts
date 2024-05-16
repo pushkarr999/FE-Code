@@ -30,7 +30,9 @@ export default interface FieldInterface {
   fValue?: any;
   valueOptions?: Array<{
     key: string;
+    fValue?: any;
     label: string;
+    canEdit: boolean;
   }>;
   placeholder?: string;
   sId?: string;

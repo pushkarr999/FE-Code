@@ -1,14 +1,10 @@
 <div class="floatingWindowContainer">
-  <div class="header">
+  <!-- <div class="header">
     <div>Edit Properties</div>
     <div>X</div>
-  </div>
-  <app-ui-builder
-    class="body"
-    [bgColor]="'white'"
-    [gridsterOptions]="gridsterOptions"
-    [gridsterPolicy]="gridsterPolicy"
-  ></app-ui-builder>
+  </div> -->
+  <app-ui-builder class="body" [bgColor]="'white'" [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="gridsterPolicy"></app-ui-builder>
   <!-- <app-form-builder
     [bgColor]="'red'"
     [gridsterOptions]="gridsterOptions"
@@ -17,7 +13,7 @@
   ></app-form-builder> -->
 
   <div class="header">
-    <div>Delete Field</div>
-    <div>Save Changes</div>
+    <div class="delete">Delete Field</div>
+    <div class="save" (click)="print()" style="cursor: pointer;">Save Changes</div>
   </div>
 </div>

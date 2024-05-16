@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-checkbox',
@@ -13,16 +14,31 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     },
   ],
 })
-export class CheckboxComponent implements ControlValueAccessor {
-  @Input() element: any = {
+export class CheckboxComponent implements ControlValueAccessor, OnInit {
+  @Input() element: FieldInterface = {
     key: 'checkbox' + Math.random(),
     label: 'Check Me!',
     fValue: true,
     canEdit: true,
   };
-  toggleCheckbox() {
+
+  ngOnInit(): void {
+    console.log('ELEMENT', this.element);
+  }
+  toggleCheckbox(key: string): void {
     if (this.element.canEdit) {
-      this.element.fValue = !this.element.fValue;
+      // this.element.fValue = !this.element.fValue;
+      console.log('TOGGLECHECKBOX  ', this.element.fValue);
+      const index = this.element.fValue?.indexOf(key);
+      console.log('index  ', index, key);
+
+      if (index == -1) {
+        this.element.fValue.push(key);
+      } else {
+        this.element.fValue.splice(index, 1);
+      }
+      console.log('TOGGLECHECKBOX  ', this.element.fValue);
+
       this.onChange(this.element.fValue);
     }
   }

@@ -105,6 +105,7 @@ export class TableComponent implements OnChanges {
       this.gridsterTableOptions.fixedColWidth = this.columnWidth;
     this.gridsterTableOptions.minCols = this.element.layout?.cols || 60;
     this.gridsterTableOptions.maxCols = 100;
+    console.log('Table Init', this.columnData, this.columns, this.columnWidth);
   }
 
   ngOnChanges(changes: SimpleChanges) {

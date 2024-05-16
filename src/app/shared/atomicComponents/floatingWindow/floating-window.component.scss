@@ -6,10 +6,34 @@
     justify-content: space-between;
     align-items: center;
     background-color: #eaf1f8;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
   .body {
     display: block;
     width: 30rem;
     height: 35rem;
   }
+}
+
+.delete {
+  color: var(--error-color);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 0.975rem;
+}
+
+.delete:hover {
+  cursor: pointer;
+}
+
+.save {
+  color: var(--primary-color);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 0.975rem;
+}
+
+.sace:hover {
+  cursor: pointer;
 }

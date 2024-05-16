@@ -24,6 +24,8 @@ export class TextboxComponent implements ControlValueAccessor {
   }
 
   inputChanges(event: any) {
+    console.log('textboxChange ', event.target.value);
+
     // if(event.target.value.length > 25){
     //   console.log("Changes", event.target.value)
     //   this.element.fValue = structuredClone(this.oldValue);
@@ -32,11 +34,13 @@ export class TextboxComponent implements ControlValueAccessor {
     //   this.element.fValue = event.target.value;
     //   this.oldValue = event.target.value;
     // }
-    // this.valueChanged(event?.target?.value?.length);
+    this.valueChanged(event?.target?.value);
   }
 
   valueChanged(value: any): void {
+    console.log('TEXBOX: valueChanged ', value);
     this.onChange(value);
+    this.element.fValue = value;
   }
   writeValue(input: any) {
     console.log('WRITE VALUE', input);

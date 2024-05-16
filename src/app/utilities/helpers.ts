@@ -1,3 +1,4 @@
+import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
 import FieldInterface from './interfaces/field.interface';
 
@@ -70,6 +71,21 @@ export const makeGridsterPolicy = (
   return policy;
 };
 
+export const combineData = (
+  policy: { [key: string]: FieldInterface },
+  data: any
+) => {
+  for (let element in policy) {
+    if (policy[element].key && data[policy[element].key || '']) {
+      policy[element].fValue = data[policy[element].key || ''];
+    }
+
+    if (policy[element].childs) {
+      combineData(policy[element].childs || {}, data);
+    }
+  }
+  return policy;
+};
 export const returnResult = () => {
   return {
     fields: [
@@ -252,4 +268,80 @@ export const returnResult = () => {
       },
     },
   };
+};
+
+export const flattenObj = (ob: any, parentKey = '', flattened = {}) => {
+  // The object which contains the
+  // final result
+  let result: any = {};
+  // loop through the object "ob"
+  for (const i in ob) {
+    // We check the type of the i using
+    // typeof() function and recursively
+    // call the function again
+    if (
+      ob[i] != undefined &&
+      typeof ob[i] === 'object' &&
+      !Array.isArray(ob[i])
+    ) {
+      const temp = flattenObj(ob[i]);
+      for (const j in temp) {
+        // Store temp in result
+        result[i + '.' + j] = temp[j];
+      }
+    }
+
+    // Else store ob[i] in result directly
+    else {
+      result[i] = ob[i];
+    }
+  }
+  return result;
+};
+export const unflattenObject = (data: any) => {
+  let result = {};
+  for (let i in data) {
+    let keys = i.split('.');
+    keys.reduce((acc: any, value, index) => {
+      return (
+        acc[value] ||
+        (acc[value] = isNaN(Number(keys[index + 1]))
+          ? keys.length - 1 === index
+            ? data[i]
+            : {}
+          : [])
+      );
+    }, result);
+  }
+  return result;
+};
+export const getRecursiveFvalue = (
+  policy: any,
+  fields: any,
+  fieldViews: any,
+  extra: any
+) => {
+  for (let field in policy) {
+    console.log('GETTING FVALUE', policy[field].key, policy[field]);
+
+    if (
+      // policy[field].hasOwnProperty('fValue') &&
+      FIELD_PROPERTIES.includes(policy[field].key)
+    ) {
+      console.log('GETTING field', field);
+      fields[policy[field].key] = policy[field].fValue;
+    } else if (
+      // policy[field].hasOwnProperty('fValue') &&
+      FIELDVIEW_PROPERTIES.includes(policy[field].key)
+    ) {
+      console.log('GETTING fieldview', field);
+      fieldViews[policy[field].key] = policy[field].fValue;
+    } else {
+      extra[policy[field].key] = policy[field].fValue;
+    }
+
+    if (policy[field].hasOwnProperty('childs')) {
+      getRecursiveFvalue(policy[field].childs, fields, fieldViews, extra);
+    }
+  }
 };
