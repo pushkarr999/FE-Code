@@ -1,10 +1,26 @@
-<app-breadcrumb></app-breadcrumb>
-<app-ui-builder
-  [bgColor]="'#fff'"
-  [gridsterOptions]="gridsterOptions"
-  [gridsterPolicy]="gridsterPolicy"
-  [tableData]="tableData"
-  class="listView"
-></app-ui-builder>
+<div class="listViewComponent">
+  <div class="headerListView">
+    <app-breadcrumb></app-breadcrumb>
+    <app-ui-builder
+      [bgColor]="'#fff'"
+      [gridsterOptions]="gridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['header']"
+      [gridKey]="'header'"
+      [viewMap]="viewMap"
+    ></app-ui-builder>
+  </div>
+
+  <div class="bodyListView">
+    <app-ui-builder
+      [bgColor]="'#F9FAFA'"
+      [gridsterOptions]="gridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['body']"
+      [tableData]="tableData"
+      [gridKey]="'body'"
+      [viewMap]="viewMap"
+    ></app-ui-builder>
+  </div>
+</div>
+
 <!-- <app-form></app-form> -->
 <!-- <app-form-builder></app-form-builder> -->

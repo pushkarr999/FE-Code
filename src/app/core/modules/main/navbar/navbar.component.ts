@@ -201,8 +201,8 @@ export class NavbarComponent implements AfterViewInit {
     header: {
       ICON1: {
         valRepresentation: 23,
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         layout: {
           x: 0,
@@ -238,8 +238,8 @@ export class NavbarComponent implements AfterViewInit {
           rows: 2,
           cols: 1,
         },
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         privilege: true,
         valRepresentation: 14,
@@ -249,8 +249,8 @@ export class NavbarComponent implements AfterViewInit {
             label: 'Departments',
             fIcon: 'department',
             key: 'department',
-            isVisible: {
-              '1400': true,
+            visible: {
+              isVisible: true,
             },
             cta: {
               click: {
@@ -268,8 +268,8 @@ export class NavbarComponent implements AfterViewInit {
             label: 'Users',
             fIcon: 'users',
             key: 'users',
-            isVisible: {
-              '1400': true,
+            visible: {
+              isVisible: true,
             },
             cta: {
               click: {
@@ -295,8 +295,8 @@ export class NavbarComponent implements AfterViewInit {
           rows: 2,
           cols: 1,
         },
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         cta: {
           click: {
@@ -329,8 +329,8 @@ export class NavbarComponent implements AfterViewInit {
           cols: 1,
         },
         privilege: true,
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         cta: {
           click: {
@@ -361,8 +361,8 @@ export class NavbarComponent implements AfterViewInit {
           rows: 2,
           cols: 1,
         },
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         cta: {
           click: {
@@ -393,8 +393,8 @@ export class NavbarComponent implements AfterViewInit {
           rows: 2,
           cols: 1,
         },
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         cta: {
           click: {
@@ -419,8 +419,8 @@ export class NavbarComponent implements AfterViewInit {
     footer: {
       IMG: {
         valRepresentation: 23,
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         layout: {
           x: 1,
@@ -437,8 +437,8 @@ export class NavbarComponent implements AfterViewInit {
       },
       settings: {
         valRepresentation: 7,
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         layout: {
           x: 10,
@@ -455,8 +455,8 @@ export class NavbarComponent implements AfterViewInit {
         childs: {
           BUTTON: {
             valRepresentation: 2,
-            isVisible: {
-              '1400': true,
+            visible: {
+              isVisible: true,
             },
             layout: {
               x: 1,
@@ -486,8 +486,8 @@ export class NavbarComponent implements AfterViewInit {
       },
       alerts: {
         valRepresentation: 7,
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         layout: {
           x: 8,

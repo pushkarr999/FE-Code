@@ -1,12 +1,13 @@
 .checkboxContainer {
   display: flex;
-  align-items: center;
+  // align-items: center;
+  flex-direction: column;
   // padding: 20px;
 }
 .checkboxLabel {
   // padding-bottom: 0.25rem;
   margin-left: 1rem;
-  font-size:var(--checkbox-font-size);
+  font-size: var(--checkbox-font-size);
   // height: 1rem;
   line-height: 130%;
   cursor: pointer;
@@ -86,4 +87,21 @@ input {
   border-right: none;
   border-top: none;
   // transform: translate(-50%, -50%);
+}
+
+.Label {
+  // position: fixed;
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-right: 4px;
+  white-space: nowrap;
+  width: 23ch;
+  max-width: 23ch;
+  min-width: 23ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.checkboxWIthLabel {
+  display: flex;
 }

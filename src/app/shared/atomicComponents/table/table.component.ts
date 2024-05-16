@@ -1,3 +1,4 @@
+import { flattenObject } from './../../../utilities/helpers';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import {
@@ -6,6 +7,7 @@ import {
   GridType,
   GridsterConfig,
 } from 'angular-gridster2';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import EnumInterface from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -20,10 +22,14 @@ export class TableComponent implements OnChanges {
 
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   dataSource!: MatTableDataSource<any>;
+  magicModeEnabled: boolean = false;
   hoveredRowIndex!: number | null;
   isGroupBy: boolean = false;
   dataType: string = 'list';
   childWidth: number = 0;
+
+  selectAllCheckBox: boolean = false;
+
   @Input() columnWidth!: number;
 
   @Input() columnData!: { [key: string]: any };
@@ -41,7 +47,7 @@ export class TableComponent implements OnChanges {
     outerMarginLeft: null,
     useTransformPositioning: true,
     mobileBreakpoint: 200,
-    minCols: 60,
+    minCols: 30,
     maxCols: 100,
     minRows: 1,
     maxRows: 1,
@@ -94,13 +100,24 @@ export class TableComponent implements OnChanges {
     scrollToNewItems: false,
   };
 
+  constructor(private commonService: CommonService) {}
   ngOnInit() {
-    console.log('TABLE INIT ', structuredClone(this.element));
-    this.columnData = this.element.fValue;
-    console.log('TABLE INIT ', this.columnData);
+    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
+      this.magicModeEnabled = element;
+    });
 
-    if (this.columnData['type'] == 'list')
-      this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
+    //this is to flatten the backend data like fields{desc} converts to fields.desc
+    this.element.fValue.forEach((value: any, index: number) => {
+      this.element.fValue[index] = flattenObject(value);
+      // !dangerous hardcode for checkbox in table
+      this.element.fValue[index]['check'] = false;
+    });
+    this.columnData = this.element.fValue;
+
+    // if (this.columnData['type'] == 'list')
+    // ! edit this for groupBy later
+    this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+    console.log('TABLE INIT ', this.dataSource.data);
     if (this.columnWidth > 0)
       this.gridsterTableOptions.fixedColWidth = this.columnWidth;
     this.gridsterTableOptions.minCols = this.element.layout?.cols || 60;
@@ -120,7 +137,7 @@ export class TableComponent implements OnChanges {
       outerMarginLeft: null,
       useTransformPositioning: true,
       mobileBreakpoint: 200,
-      minCols: 60,
+      minCols: 30,
       maxCols: 100,
       minRows: 1,
       maxRows: 1,
@@ -147,10 +164,10 @@ export class TableComponent implements OnChanges {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: true,
+        enabled: this.magicModeEnabled,
       },
       resizable: {
-        enabled: true,
+        enabled: this.magicModeEnabled,
         handles: {
           s: false,
           e: true,
@@ -197,4 +214,30 @@ export class TableComponent implements OnChanges {
     }
   }
 
+  callCta(column: FieldInterface, row: any, index: number) {
+    console.log('Table Clicked', column, row);
+    let cta = column.cta;
+
+    //this cta routes
+    if (cta !== undefined && column.key !== 'check') {
+      column.label = row['_id'];
+      cta['click'].detail.url = row['_id'];
+      this.commonService.callCta(column);
+    }
+
+    // !dangerous hardcode for checkbox
+
+    if (cta !== undefined && column.key === 'check') {
+      if (index == -1) {
+        this.selectAllCheckBox = !this.selectAllCheckBox;
+        this.element.fValue.forEach((value: any, index: number) => {
+          this.element.fValue[index]['check'] = this.selectAllCheckBox;
+        });
+      } else {
+        this.element.fValue[index]['check'] =
+          !this.element.fValue[index]['check'];
+      }
+      this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+    }
+  }
 }

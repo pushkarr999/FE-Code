@@ -56,8 +56,8 @@ export class MainComponent {
     header: {
       ICON1: {
         valRepresentation: 23,
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         layout: {
           x: 0,
@@ -80,8 +80,8 @@ export class MainComponent {
         // visibility: 1,
         // label: 'Edit Mode',
         valRepresentation: 19,
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         theme: {
           display: 'flex',
@@ -96,8 +96,8 @@ export class MainComponent {
       },
       settings: {
         valRepresentation: 7,
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         layout: {
           x: 61,
@@ -115,8 +115,8 @@ export class MainComponent {
         childs: {
           TEXT: {
             valRepresentation: 2,
-            isVisible: {
-              '1400': true,
+            visible: {
+              isVisible: true,
             },
             layout: {
               x: 1,
@@ -149,8 +149,8 @@ export class MainComponent {
     body: {
       TABS: {
         valRepresentation: 15,
-        isVisible: {
-          '1400': true,
+        visible: {
+          isVisible: true,
         },
         layout: {
           x: 0,
@@ -165,8 +165,8 @@ export class MainComponent {
               TEXT: {
                 valRepresentation: 11,
                 visibility: 1,
-                isVisible: {
-                  '1400': true,
+                visible: {
+                  isVisible: true,
                 },
                 layout: {
                   x: 1,
@@ -182,8 +182,8 @@ export class MainComponent {
               },
               CARD: {
                 valRepresentation: 25,
-                isVisible: {
-                  '1400': true,
+                visible: {
+                  isVisible: true,
                 },
                 layout: {
                   x: 1,
@@ -196,25 +196,11 @@ export class MainComponent {
                 theme: {
                   color: 'blue',
                 },
-                data: [
-                  {
-                    valRepresentation: 0,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    layout: {
-                      rows: 5,
-                      cols: 10,
-                    },
-                    key: 'Text123',
-                    label: 'Search',
-                  },
-                ],
                 childs: {
                   ICON: {
                     valRepresentation: 7,
-                    isVisible: {
-                      '1400': true,
+                    visible: {
+                      isVisible: true,
                     },
                     layout: {
                       x: 0,
@@ -222,7 +208,7 @@ export class MainComponent {
                       rows: 3,
                       cols: 1,
                     },
-                    fValue: 'dashboard',
+                    fValue: 'integer',
                     key: 'Text123',
                     theme: {
                       stroke: '#495057',
@@ -231,8 +217,8 @@ export class MainComponent {
                   },
                   TEXT: {
                     valRepresentation: 0,
-                    isVisible: {
-                      '1400': true,
+                    visible: {
+                      isVisible: true,
                     },
                     layout: {
                       x: 0,
@@ -240,7 +226,7 @@ export class MainComponent {
                       rows: 3,
                       cols: 1,
                     },
-                    label: 'C1',
+                    label: 'Integer',
                     key: 'Text123',
                     theme: {
                       'font-size': '12px',
@@ -254,8 +240,8 @@ export class MainComponent {
               },
               CARD2: {
                 valRepresentation: 25,
-                isVisible: {
-                  '1400': true,
+                visible: {
+                  isVisible: true,
                 },
                 layout: {
                   x: 7,
@@ -271,8 +257,8 @@ export class MainComponent {
                 childs: {
                   ICON: {
                     valRepresentation: 7,
-                    isVisible: {
-                      '1400': true,
+                    visible: {
+                      isVisible: true,
                     },
                     layout: {
                       x: 0,
@@ -280,7 +266,7 @@ export class MainComponent {
                       rows: 3,
                       cols: 1,
                     },
-                    fValue: 'dashboard',
+                    fValue: 'float',
                     key: 'Text123',
                     theme: {
                       stroke: '#495057',
@@ -289,8 +275,8 @@ export class MainComponent {
                   },
                   TEXT: {
                     valRepresentation: 0,
-                    isVisible: {
-                      '1400': true,
+                    visible: {
+                      isVisible: true,
                     },
                     layout: {
                       x: 0,
@@ -298,7 +284,7 @@ export class MainComponent {
                       rows: 3,
                       cols: 1,
                     },
-                    label: 'C2',
+                    label: 'Float',
                     key: 'Text123',
                     theme: {
                       'font-size': '12px',
@@ -312,8 +298,8 @@ export class MainComponent {
               },
               CARD3: {
                 valRepresentation: 25,
-                isVisible: {
-                  '1400': true,
+                visible: {
+                  isVisible: true,
                 },
                 layout: {
                   x: 1,
@@ -326,11 +312,36 @@ export class MainComponent {
                 theme: {
                   color: 'blue',
                 },
+                data: [
+                  {
+                    type: 3,
+                    dbConfig: {
+                      source: 'devices',
+                      index: false,
+                      dbType: 0,
+                    },
+                  },
+                  {
+                    // !SCREEN SIZE HARDCODED
+                    '1240': {
+                      valRepresentation: 0,
+                      label: 'Search',
+                      visible: {
+                        isVisible: true,
+                      },
+                      layout: {
+                        rows: 5,
+                        cols: 10,
+                      },
+                      key: 'Text123',
+                    },
+                  },
+                ],
                 childs: {
                   ICON: {
                     valRepresentation: 7,
-                    isVisible: {
-                      '1400': true,
+                    visible: {
+                      isVisible: true,
                     },
                     layout: {
                       x: 0,
@@ -338,7 +349,7 @@ export class MainComponent {
                       rows: 3,
                       cols: 1,
                     },
-                    fValue: 'dashboard',
+                    fValue: 'string',
                     key: 'Text123',
                     theme: {
                       stroke: '#495057',
@@ -347,8 +358,8 @@ export class MainComponent {
                   },
                   TEXT: {
                     valRepresentation: 0,
-                    isVisible: {
-                      '1400': true,
+                    visible: {
+                      isVisible: true,
                     },
                     layout: {
                       x: 0,
@@ -356,7 +367,7 @@ export class MainComponent {
                       rows: 3,
                       cols: 1,
                     },
-                    label: 'C3',
+                    label: 'String',
                     key: 'Text123',
                     theme: {
                       'font-size': '12px',
@@ -370,8 +381,8 @@ export class MainComponent {
               },
               CARD4: {
                 valRepresentation: 25,
-                isVisible: {
-                  '1400': true,
+                visible: {
+                  isVisible: true,
                 },
                 layout: {
                   x: 7,
@@ -387,8 +398,8 @@ export class MainComponent {
                 childs: {
                   ICON: {
                     valRepresentation: 7,
-                    isVisible: {
-                      '1400': true,
+                    visible: {
+                      isVisible: true,
                     },
                     layout: {
                       x: 0,
@@ -396,7 +407,7 @@ export class MainComponent {
                       rows: 3,
                       cols: 1,
                     },
-                    fValue: 'dashboard',
+                    fValue: 'boolean',
                     key: 'Text123',
                     theme: {
                       stroke: '#495057',
@@ -405,8 +416,8 @@ export class MainComponent {
                   },
                   TEXT: {
                     valRepresentation: 0,
-                    isVisible: {
-                      '1400': true,
+                    visible: {
+                      isVisible: true,
                     },
                     layout: {
                       x: 0,
@@ -414,7 +425,7 @@ export class MainComponent {
                       rows: 3,
                       cols: 1,
                     },
-                    label: 'C4',
+                    label: 'Boolean',
                     key: 'Text123',
                     theme: {
                       'font-size': '12px',
@@ -433,8 +444,8 @@ export class MainComponent {
             childs: {
               TEXT: {
                 valRepresentation: 0,
-                isVisible: {
-                  '1400': true,
+                visible: {
+                  isVisible: true,
                 },
                 layout: {
                   x: 1,
@@ -884,8 +895,8 @@ export class MainComponent {
   gridsterPolicy: { [key: string]: FieldInterface } = {
     h1Medium: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 1,
@@ -906,8 +917,8 @@ export class MainComponent {
     },
     h1Semibold: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 1,
@@ -927,8 +938,8 @@ export class MainComponent {
     },
     h2Medium: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 20,
@@ -948,8 +959,8 @@ export class MainComponent {
     },
     h2Semibold: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 20,
@@ -969,8 +980,8 @@ export class MainComponent {
     },
     bRegular: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 28,
@@ -990,8 +1001,8 @@ export class MainComponent {
     },
     bMedium: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 28,
@@ -1011,8 +1022,8 @@ export class MainComponent {
     },
     bMiniRegular: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 28,
@@ -1032,8 +1043,8 @@ export class MainComponent {
     },
     textBox: {
       valRepresentation: 3,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 1,
@@ -1049,8 +1060,8 @@ export class MainComponent {
     },
     breadcrumb: {
       valRepresentation: 5,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 13,
@@ -1065,8 +1076,8 @@ export class MainComponent {
     },
     reset: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 45,

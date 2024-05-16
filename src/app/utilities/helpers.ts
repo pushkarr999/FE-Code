@@ -1,5 +1,8 @@
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
 import FieldInterface from './interfaces/field.interface';
+import ViewMapInterface, {
+  viewMapHelperInterface,
+} from './interfaces/viewMap.interface';
 
 export const isNotPresent = (data: any) => {
   return data === null || data === undefined;
@@ -25,7 +28,7 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
 export const makeGridsterPolicy = (
   policy: { [key: string]: FieldInterface },
   fields: FieldInterface[],
-  fieldViews: FieldInterface[],
+  fieldViews: any,
   data: any,
   resourceCount?: number,
   resourcePerPage?: number,
@@ -41,7 +44,7 @@ export const makeGridsterPolicy = (
     if (fieldViewIndex != -1) {
       policy[element] = {
         ...policy[element],
-        ...fieldViews[fieldViewIndex],
+        ...fieldViews[fieldViewIndex].view['1240'],
       };
     }
     if (fieldIndex != -1) {
@@ -70,186 +73,141 @@ export const makeGridsterPolicy = (
   return policy;
 };
 
-export const returnResult = () => {
-  return {
-    fields: [
-      {
-        key: 'Text123',
-        isVisible: {
-          '1400': true,
-        },
+export const getKeysFromObject = (
+  mapObject: { [key: string]: viewMapHelperInterface } | undefined, //figure out how to get rid of this undefined (this comes because childs is optional)
+  keys: string[],
+  fieldviews: string[],
+  tableElementKey?: string,
+  tableKeys?: string[],
+  tableViewIds?: string[],
+  tableProjection?: any
+) => {
+  if (mapObject !== undefined) {
+    for (let obj in mapObject) {
+      //this block of if is used for tables, it pushes key normally if not a table but if its a child inside table it pushes with a dot
+      if (
+        isNotPresent(mapObject[obj].elementType) &&
+        mapObject[obj].elementType !== 0
+      ) {
+        if (tableElementKey === '' && tableElementKey !== undefined)
+          keys.push(mapObject[obj].key);
+        else {
+          tableViewIds?.push(mapObject[obj].fieldviews_id);
+          keys.push(tableElementKey + '.' + mapObject[obj].key);
+        }
+      }
+      fieldviews.push(mapObject[obj].fieldviews_id);
+      if (
+        !isNotPresent(mapObject[obj].childs) &&
+        mapObject[obj].childs !== undefined
+      ) {
+        if (!isNotPresent(mapObject[obj].elementType)) {
+          if (mapObject[obj].elementType == 0) {
+            tableViewIds?.push(mapObject[obj].fieldviews_id);
+            tableKeys?.push(mapObject[obj].key);
+          }
+          getKeysFromObject(
+            mapObject[obj].childs,
+            keys,
+            fieldviews,
+            mapObject[obj].key,
+            tableKeys,
+            tableViewIds
+          );
+        } else {
+          getKeysFromObject(
+            mapObject[obj].childs,
+            keys,
+            fieldviews,
+            '',
+            tableKeys,
+            tableViewIds
+          );
+        }
+      }
+    }
+  }
+};
 
-        label: 'Device',
-      },
-      {
-        isVisible: {
-          '1400': true,
-        },
-        visiblity: 1,
-        fValue: '',
-        label: 'Textbox',
-        key: 'TEXTBOX123',
-        placeholder: 'Search',
-      },
-      {
-        isVisible: {
-          '1400': true,
-        },
-        fValue: 'plus',
-        key: 'ICON1',
-      },
-      {
-        isVisible: {
-          '1400': true,
-        },
-        fValue: 'archive',
-        key: 'ICON2',
-      },
-      {
-        isVisible: {
-          '1400': true,
-        },
-        // itemCount: this.resourceCount,
-        // itemPerPage: this.resourcePerPage,
-        // pageNumber: this.activePage,
-        key: 'page',
-      },
-      {
-        isVisible: {
-          '1400': true,
-        },
-        label: 'Hii',
-        key: 'TABLE123',
-      },
-      {
-        label: 'DEVICE ID',
+export const getKeysFromViewMap = (
+  viewMap: ViewMapInterface,
+  keys: string[],
+  fieldviews: string[],
+  tableKeys?: string[],
+  tableViewIds?: string[],
+  tableProjection?: any
+) => {
+  console.log('currentViewMap', viewMap);
+  if (!isNotPresent(viewMap['header'])) {
+    let header: { [key: string]: viewMapHelperInterface } = viewMap['header'];
+    getKeysFromObject(
+      header,
+      keys,
+      fieldviews,
+      '',
+      tableKeys,
+      tableViewIds,
+      tableProjection
+    );
+  }
+  if (!isNotPresent(viewMap['body'])) {
+    let body: { [key: string]: viewMapHelperInterface } = viewMap['body'];
+    getKeysFromObject(
+      body,
+      keys,
+      fieldviews,
+      '',
+      tableKeys,
+      tableViewIds,
+      tableProjection
+    );
+  }
+  if (!isNotPresent(viewMap['footer'])) {
+    let footer: { [key: string]: viewMapHelperInterface } = viewMap['footer'];
+    getKeysFromObject(
+      footer,
+      keys,
+      fieldviews,
+      '',
+      tableKeys,
+      tableViewIds,
+      tableProjection
+    );
+  }
+  return [keys, fieldviews, tableKeys, tableViewIds];
+};
 
-        key: 'sId',
-      },
-      {
-        key: 'name',
-        label: 'DEVICE NAME',
-      },
-    ],
-    fieldViews: [
-      {
-        _id: '0001',
+export const getProjectionFromKeys = (keys: string[]) => {
+  let projection: any = {};
+  if (keys.length > 0) {
+    for (let key of keys) {
+      if (key.includes('.')) {
+        let tableKeys = key.split('.');
+        if (isNotPresent(projection[tableKeys[0]])) {
+          projection[tableKeys[0]] = {};
+        }
 
-        valRepresentation: 0,
-        layout: {
-          x: 1,
-          y: 0,
-          rows: 2,
-          cols: 8,
-        },
-      },
-      {
-        _id: '0002',
+        // !change this logic later
+        if (tableKeys.length == 3) {
+          projection[tableKeys[0]][tableKeys[1] + '.' + tableKeys[2]] = 1;
+        } else {
+          projection[tableKeys[0]][tableKeys[1]] = 1;
+        }
+      } else projection[key] = 1;
+    }
+  }
 
-        theme: {
-          'background-color': 'blue',
-        },
-        valRepresentation: 11,
-        fIcon: 'filter',
-        layout: {
-          x: 39,
-          y: 0,
-          rows: 2,
-          cols: 20,
-        },
-      },
-      {
-        _id: '0003',
+  return projection;
+};
 
-        valRepresentation: 7,
-        layout: {
-          x: 1,
-          y: 2,
-          rows: 2,
-          cols: 1,
-        },
-        theme: {
-          scale: 1,
-          width: '16px',
-        },
-      },
-      {
-        _id: '0004',
-
-        valRepresentation: 7,
-        layout: {
-          x: 2,
-          y: 2,
-          rows: 2,
-          cols: 2,
-        },
-        theme: {
-          scale: 1,
-          width: '16px',
-          'padding-left': '0.75rem',
-        },
-      },
-
-      {
-        _id: '0005',
-
-        valRepresentation: 24,
-        layout: {
-          x: 52,
-          y: 2,
-          rows: 2,
-          cols: 7,
-        },
-      },
-      {
-        _id: '0006',
-
-        valRepresentation: 4,
-        layout: {
-          x: 0,
-          y: 5,
-          rows: 1,
-          cols: 60,
-        },
-        theme: {
-          'background-color': 'blue',
-        },
-      },
-      {
-        _id: '0007',
-
-        layout: {
-          x: 0,
-          y: 0,
-          rows: 1,
-          cols: 20,
-        },
-        valRepresentation: 0,
-      },
-      {
-        _id: '0008',
-
-        valRepresentation: 0,
-        layout: {
-          x: 21,
-          y: 0,
-          rows: 1,
-          cols: 40,
-        },
-      },
-    ],
-    data: {
-      TABLE123: {
-        type: 'list',
-        data: [
-          { sId: '001', name: 'DEVICE 1' },
-          { sId: '002', name: 'DEVICE 2' },
-          { sId: '003', name: 'DEVICE 3' },
-          { sId: '004', name: 'DEVICE 4' },
-          { sId: '005', name: 'DEVICE 5' },
-          { sId: '006', name: 'DEVICE 6' },
-        ],
-      },
-    },
-  };
+export const flattenObject = (obj: any, prefix: string = ''): any => {
+  return Object.keys(obj).reduce((acc: any, key: string) => {
+    const propName = prefix ? `${prefix}.${key}` : key;
+    if (typeof obj[key] === 'object' && obj[key] !== null) {
+      const flattened = flattenObject(obj[key], propName);
+      return { ...acc, ...flattened };
+    } else {
+      return { ...acc, [propName]: obj[key] };
+    }
+  }, {});
 };

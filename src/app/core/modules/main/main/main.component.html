@@ -4,7 +4,7 @@
   <div id="item">
     -|-|-
 
-    <app-floating-window></app-floating-window>
+    <!-- <app-floating-window></app-floating-window> -->
   </div>
   <!-- this is the top nav of magic mode -->
   <div class="magicModeTopNav" *ngIf="magicModeEnabled" #topNav>
@@ -13,6 +13,7 @@
       [gridsterOptions]="magicModeTopNavGridsterOptions"
       [gridsterPolicy]="magicModePolicy['header']"
       [bgColor]="'white'"
+      [gridKey]="'topNav'"
     ></app-ui-builder>
   </div>
 
@@ -27,6 +28,7 @@
         [magicModeEnabled]="magicModeEnabled"
         [gridsterPolicy]="magicModePolicy['body']"
         [bgColor]="'white'"
+        [gridKey]="'sideNav'"
       ></app-ui-builder>
     </div>
     <!-- this is the user mode -->

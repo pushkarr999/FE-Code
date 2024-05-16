@@ -69,8 +69,8 @@ export class FloatingWindowComponent implements OnInit {
   gridsterPolicy: any = {
     TABS: {
       valRepresentation: 15,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 0,

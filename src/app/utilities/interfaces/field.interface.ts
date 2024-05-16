@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+  gridKey?: string;
   action?: string;
   stroke?: boolean;
   clickable?: boolean;
@@ -30,7 +31,9 @@ export default interface FieldInterface {
   fValue?: any;
   valueOptions?: Array<{
     key: string;
-    label: string;
+    label?: string;
+    fValue?: any;
+    canEdit: boolean;
   }>;
   placeholder?: string;
   sId?: string;
@@ -48,7 +51,7 @@ export default interface FieldInterface {
   pId?: string;
   pFid?: string;
   valueType?: number;
-  isVisible?: any;
+  visible?: any;
   fIcon?: string;
   rekey?: string;
   unit?: string;
