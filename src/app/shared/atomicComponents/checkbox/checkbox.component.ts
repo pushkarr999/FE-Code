@@ -15,20 +15,20 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class CheckboxComponent implements ControlValueAccessor, OnInit {
-  @Input() element: FieldInterface = {
-    key: 'checkbox' + Math.random(),
-    label: 'Check Me!',
-    fValue: true,
-    canEdit: true,
-  };
+  @Input() element!: FieldInterface;
+  @Input() rowValue!: any;
 
   ngOnInit(): void {
-    console.log('ELEMENT', this.element);
+    this.element = structuredClone(this.element);
+    if (this.rowValue !== undefined) {
+      if (this.element.valueOptions !== undefined)
+        this.element.valueOptions[0].key =
+          this.element.valueOptions[0].key + this.rowValue['_id'];
+    }
   }
   toggleCheckbox(key: string): void {
     if (this.element.canEdit) {
       // this.element.fValue = !this.element.fValue;
-      console.log('TOGGLECHECKBOX  ', this.element.fValue);
       const index = this.element.fValue?.indexOf(key);
       console.log('index  ', index, key);
 
@@ -37,8 +37,8 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
       } else {
         this.element.fValue.splice(index, 1);
       }
-      console.log('TOGGLECHECKBOX  ', this.element.fValue);
 
+      console.log('TOGGLE_CHECKBOX  ', this.element);
       this.onChange(this.element.fValue);
     }
   }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 import {
   CompactType,
@@ -13,6 +13,7 @@ import {
   getRecursiveFvalue,
   unflattenObject,
 } from 'src/app/utilities/helpers';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-floating-window',
@@ -20,6 +21,9 @@ import {
   styleUrls: ['./floating-window.component.scss'],
 })
 export class FloatingWindowComponent implements OnInit {
+  @Input() element!: FieldInterface;
+
+  @Output() closeWindowEmitter: EventEmitter<any> = new EventEmitter();
   constructor(private backendService: BackendService) {}
   gridsterOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
@@ -77,8 +81,8 @@ export class FloatingWindowComponent implements OnInit {
   gridsterPolicy: any = {
     TABS: {
       valRepresentation: 15,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 0,
@@ -221,7 +225,7 @@ export class FloatingWindowComponent implements OnInit {
                     rows: 5,
                     cols: 30,
                   },
-                  fValue: '',
+                  fValue: 'abc',
                   label: 'List of choices',
                   key: 'valueOptions',
                   theme: {
@@ -307,6 +311,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 30,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Edit
             container2: {
               valRepresentation: 21,
@@ -316,7 +334,7 @@ export class FloatingWindowComponent implements OnInit {
               canEdit: true,
               layout: {
                 x: 3,
-                y: 31,
+                y: 33,
                 rows: 11,
                 cols: 52,
               },
@@ -370,6 +388,35 @@ export class FloatingWindowComponent implements OnInit {
                     },
                   ],
                 },
+                label: {
+                  key: 'testLabel',
+                  fValue: 'Field Editable Conditions',
+                  placeholder: 'Enter key',
+                  valueType: 5,
+                  canEdit: true,
+                  valRepresentation: 0,
+                  layout: {
+                    x: 0,
+                    y: 7,
+                    rows: 2,
+                    cols: 7,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  theme: {
+                    'font-size': '0.75rem',
+                    'line-height': '0.975rem',
+                    color: '#6c757d',
+                    'white-space': 'nowrap',
+                    width: '23ch',
+                    'max-width': '23ch',
+                    'text-overflow': 'ellipsis',
+                    overflow: 'hidden',
+                  },
+                },
                 expr: {
                   key: 'edit.condition.expr',
                   label: 'Field Editable Conditions',
@@ -404,6 +451,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider2: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 44,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Visible
             container3: {
               label: 'Visible',
@@ -413,7 +474,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 43,
+                y: 47,
                 rows: 14,
                 cols: 52,
               },
@@ -495,7 +556,7 @@ export class FloatingWindowComponent implements OnInit {
                 },
                 visiblity: {
                   key: 'visiblity',
-                  label: 'Dependent field',
+                  label: 'Display type',
                   placeholder: 'Enter key',
                   valueType: 5,
 
@@ -537,6 +598,20 @@ export class FloatingWindowComponent implements OnInit {
                 'font-size': '0.875rem', // 14px
                 'line-height': '1.138rem', // 18.2px
               },
+            },
+            // e2e divider
+            divider3: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 61,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
             },
           },
         },
@@ -701,19 +776,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
-            // divider: {
-            //   valRepresentation: 1,
-            //   isVisible: {
-            //     '1400': true,
-            //   },
-            //   layout: {
-            //     x: 2,
-            //     y: 21,
-            //     rows: 1,
-            //     cols: 60,
-            //   },
-            //   key: 'divi123',
-            // },
+            // e2e divider
+            divider2: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 21,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Deletion
             container2: {
               valRepresentation: 21,
@@ -722,7 +798,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 22,
+                y: 24,
                 rows: 8,
                 cols: 52,
               },
@@ -786,6 +862,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider3: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 32,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Validation - req
             container3: {
               valRepresentation: 21,
@@ -794,7 +884,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 31,
+                y: 35,
                 rows: 14,
                 cols: 52,
               },
@@ -918,6 +1008,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider4: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 49,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Validation - unique
             container4: {
               valRepresentation: 21,
@@ -926,8 +1030,8 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 46,
-                rows: 15,
+                y: 52,
+                rows: 14,
                 cols: 52,
               },
               childs: {
@@ -1050,6 +1154,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider5: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 66,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Validation - data
             container5: {
               valRepresentation: 21,
@@ -1058,7 +1176,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 61,
+                y: 69,
                 rows: 14,
                 cols: 52,
               },
@@ -1182,6 +1300,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider6: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 83,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Queries
             container6: {
               valRepresentation: 21,
@@ -1190,7 +1322,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 76,
+                y: 86,
                 rows: 8,
                 cols: 52,
               },
@@ -1252,6 +1384,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider7: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 94,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Relation
             container7: {
               valRepresentation: 21,
@@ -1260,7 +1406,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 85,
+                y: 97,
                 rows: 11,
                 cols: 52,
               },
@@ -1369,6 +1515,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider8: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 108,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Role Access
             container8: {
               valRepresentation: 21,
@@ -1377,7 +1537,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 98,
+                y: 111,
                 rows: 11,
                 cols: 52,
               },
@@ -1472,6 +1632,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider9: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 122,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Parsing UI to Database
             container9: {
               valRepresentation: 21,
@@ -1480,7 +1654,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 110,
+                y: 125,
                 rows: 8,
                 cols: 52,
               },
@@ -1550,6 +1724,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider10: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 133,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Parsing Database to UI
             container10: {
               valRepresentation: 21,
@@ -1558,7 +1746,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 119,
+                y: 136,
                 rows: 8,
                 cols: 52,
               },
@@ -1628,6 +1816,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider11: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 144,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Parsing Device to Database
             container11: {
               valRepresentation: 21,
@@ -1636,7 +1838,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 128,
+                y: 147,
                 rows: 8,
                 cols: 52,
               },
@@ -1706,6 +1908,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider12: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 155,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
             //Parsing Database to Device
             container12: {
               valRepresentation: 21,
@@ -1714,7 +1930,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               layout: {
                 x: 3,
-                y: 137,
+                y: 158,
                 rows: 8,
                 cols: 52,
               },
@@ -1784,6 +2000,20 @@ export class FloatingWindowComponent implements OnInit {
                 'line-height': '1.138rem', // 18.2px
               },
             },
+            // e2e divider
+            divider13: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 166,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
           },
         },
         Tab4: {
@@ -1797,7 +2027,7 @@ export class FloatingWindowComponent implements OnInit {
               layout: {
                 x: 3,
                 y: 1,
-                rows: 11,
+                rows: 11, //short-12 e2e-11
                 cols: 52,
               },
               label: 'Database Storage',
@@ -1883,276 +2113,348 @@ export class FloatingWindowComponent implements OnInit {
                     color: '#326EE9',
                   },
                 },
+                // divider: {// short
+                //   valRepresentation: 1,
+                //   isVisible: {
+                //     '1400': true,
+                //   },
+                //   layout: {
+                //     x: 0,
+                //     y: 10,
+                //     rows: 1,
+                //     cols: 30,
+                //   },
+                //   key: 'divi123',
+                // },
+              },
+            },
+            // e2e divider
+            divider: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 11,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
+
+            container3: {
+              valRepresentation: 21,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 3,
+                y: 15, //short-15 e2e-14
+                rows: 14, //short-15 e2e-14
+                cols: 52,
+              },
+              label: 'Data Updation',
+              theme: {
+                color: 'var(--body-title)',
+                'background-color': 'white',
+                'font-weight': 600,
+                'font-size': '0.875rem', // 14px
+                'line-height': '1.138rem', // 18.2px
+              },
+              key: 'Text123',
+              childs: {
+                updateOn: {
+                  key: 'update.updateSource',
+                  label: 'Update data on',
+                  placeholder: 'Enter key',
+                  valueType: 5,
+
+                  canEdit: true,
+                  valRepresentation: 20,
+                  layout: {
+                    x: 0,
+                    y: 1,
+                    rows: 2,
+                    cols: 30,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                    // minItemCols: 60,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  fValue: 'Key 1',
+                  data: [
+                    {
+                      label: 'Label 1',
+                      key: 'Key 1',
+                    },
+                    {
+                      label: 'Label 3',
+                      key: 'Key 2',
+                    },
+                  ],
+                },
+                send: {
+                  key: 'update.sendToDevice',
+                  label: 'Send data to device',
+                  placeholder: 'Enter key',
+                  valueType: 5,
+                  canEdit: true,
+                  valRepresentation: 6,
+                  layout: {
+                    x: 0,
+                    y: 4,
+                    rows: 2,
+                    cols: 30,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                    // minItemCols: 60,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  fValue: ['Yes'],
+                  valueOptions: [
+                    {
+                      canEdit: true,
+                      fValue: true,
+                      key: 'Yes',
+                    },
+                  ],
+                },
+                Dependent: {
+                  key: 'update.condition.dependentField',
+                  label: 'Update data on',
+                  placeholder: 'Enter key',
+                  valueType: 5,
+
+                  canEdit: true,
+                  valRepresentation: 20,
+                  layout: {
+                    x: 0,
+                    y: 7,
+                    rows: 2,
+                    cols: 30,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                    // minItemCols: 60,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  fValue: 'Key 1',
+                  data: [
+                    {
+                      label: 'Label 1',
+                      key: 'Key 1',
+                    },
+                    {
+                      label: 'Label 3',
+                      key: 'Key 2',
+                    },
+                  ],
+                },
+                expr: {
+                  key: 'visible.condition.expr',
+                  label: 'Update data condition',
+                  placeholder: 'Enter key',
+                  valueType: 5,
+
+                  canEdit: true,
+                  valRepresentation: 2,
+                  layout: {
+                    x: 13,
+                    y: 10,
+                    rows: 2,
+                    cols: 15,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                    // minItemCols: 60,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  theme: {
+                    border: '1px solid #326EE9 !important',
+                    color: '#326EE9',
+                  },
+                },
+                // short
                 // divider: {
                 //   valRepresentation: 1,
                 //   isVisible: {
                 //     '1400': true,
                 //   },
                 //   layout: {
-                //     x: 2,
-                //     y: 11,
+                //     x: 0,
+                //     y: 13,
                 //     rows: 1,
-                //     cols: 60,
+                //     cols: 30,
                 //   },
                 //   key: 'divi123',
                 // },
               },
             },
-            // container3: {
-            //   valRepresentation: 21,
-            //   isVisible: {
-            //     '1400': true,
-            //   },
-            //   layout: {
-            //     x: 3,
-            //     y: 13,
-            //     rows: 14,
-            //     cols: 52,
-            //   },
-            //   label: 'Data Updation',
-            //   theme: {
-            //     color: 'var(--body-title)',
-            //     'background-color': 'white',
-            //     'font-weight': 600,
-            //     'font-size': '0.875rem', // 14px
-            //     'line-height': '1.138rem', // 18.2px
-            //   },
-            //   key: 'Text123',
-            //   childs: {
-            //     updateOn: {
-            //       key: 'update.updateSource',
-            //       label: 'Update data on',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
 
-            //       canEdit: true,
-            //       valRepresentation: 20,
-            //       layout: {
-            //         x: 0,
-            //         y: 1,
-            //         rows: 2,
-            //         cols: 30,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       fValue: 'Key 1',
-            //       data: [
-            //         {
-            //           label: 'Label 1',
-            //           key: 'Key 1',
-            //         },
-            //         {
-            //           label: 'Label 3',
-            //           key: 'Key 2',
-            //         },
-            //       ],
-            //     },
-            //     send: {
-            //       key: 'update.sendToDevice',
-            //       label: 'Send data to device',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
-            //       canEdit: true,
-            //       valRepresentation: 6,
-            //       layout: {
-            //         x: 0,
-            //         y: 4,
-            //         rows: 2,
-            //         cols: 30,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       fValue: ['Yes'],
-            //       valueOptions: [
-            //         {
-            //           canEdit: true,
-            //           fValue: true,
-            //           key: 'Yes',
-            //         },
-            //       ],
-            //     },
-            //     Dependent: {
-            //       key: 'update.condition.dependentField',
-            //       label: 'Update data on',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
+            // e2e
+            divider2: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 28, //27
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
+            container4: {
+              valRepresentation: 21,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 3,
+                y: 32, //short-29 e2e-30
+                rows: 11, //short-12 e2e-11
+                cols: 52,
+              },
+              label: 'Data Configuration',
+              theme: {
+                color: 'var(--body-title)',
+                'background-color': 'white',
+                'font-weight': 600,
+                'font-size': '0.875rem', // 14px
+                'line-height': '1.138rem', // 18.2px
+              },
+              key: 'Text123',
+              childs: {
+                databaseType: {
+                  key: 'dbConfig.dbType',
+                  label: 'Database type',
+                  placeholder: 'Enter key',
+                  valueType: 5,
 
-            //       canEdit: true,
-            //       valRepresentation: 20,
-            //       layout: {
-            //         x: 0,
-            //         y: 7,
-            //         rows: 2,
-            //         cols: 30,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       fValue: 'Key 1',
-            //       data: [
-            //         {
-            //           label: 'Label 1',
-            //           key: 'Key 1',
-            //         },
-            //         {
-            //           label: 'Label 3',
-            //           key: 'Key 2',
-            //         },
-            //       ],
-            //     },
-            //     expr: {
-            //       key: 'visible.condition.expr',
-            //       label: 'Update data condition',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
+                  canEdit: true,
+                  valRepresentation: 20,
+                  layout: {
+                    x: 0,
+                    y: 1,
+                    rows: 2,
+                    cols: 30,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                    // minItemCols: 60,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  fValue: 'Key 1',
+                  data: [
+                    {
+                      label: 'Label 1',
+                      key: 'Key 1',
+                    },
+                    {
+                      label: 'Label 3',
+                      key: 'Key 2',
+                    },
+                  ],
+                },
+                collectionType: {
+                  key: 'dbConfig.source',
+                  label: 'Collection',
+                  placeholder: 'Enter key',
+                  valueType: 5,
 
-            //       canEdit: true,
-            //       valRepresentation: 2,
-            //       layout: {
-            //         x: 13,
-            //         y: 10,
-            //         rows: 2,
-            //         cols: 15,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       theme: {
-            //         border: '1px solid #326EE9 !important',
-            //         color: '#326EE9',
-            //       },
-            //     },
-            //   },
-            // },
-            // container4: {
-            //   valRepresentation: 21,
-            //   isVisible: {
-            //     '1400': true,
-            //   },
-            //   layout: {
-            //     x: 3,
-            //     y: 28,
-            //     rows: 10,
-            //     cols: 52,
-            //   },
-            //   label: 'Data Updation',
-            //   theme: {
-            //     color: 'var(--body-title)',
-            //     'background-color': 'white',
-            //     'font-weight': 600,
-            //     'font-size': '0.875rem', // 14px
-            //     'line-height': '1.138rem', // 18.2px
-            //   },
-            //   key: 'Text123',
-            //   childs: {
-            //     databaseType: {
-            //       key: 'dbConfig.dbType',
-            //       label: 'Database type',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
+                  canEdit: true,
+                  valRepresentation: 20,
+                  layout: {
+                    x: 0,
+                    y: 4,
+                    rows: 2,
+                    cols: 30,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                    // minItemCols: 60,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  fValue: 'Key 1',
+                  data: [
+                    {
+                      label: 'Label 1',
+                      key: 'Key 1',
+                    },
+                    {
+                      label: 'Label 3',
+                      key: 'Key 2',
+                    },
+                  ],
+                },
+                send: {
+                  key: 'dbConfig.index',
+                  label: 'This field is an index',
+                  placeholder: 'Enter key',
+                  valueType: 5,
+                  canEdit: true,
+                  valRepresentation: 6,
+                  layout: {
+                    x: 0,
+                    y: 7,
+                    rows: 2,
+                    cols: 30,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                    // minItemCols: 60,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  fValue: [],
+                  valueOptions: [
+                    {
+                      canEdit: true,
+                      fValue: true,
+                      key: 'Yes',
+                    },
+                  ],
+                },
+                divider: {
+                  valRepresentation: 1,
+                  isVisible: {
+                    '1400': true,
+                  },
+                  layout: {
+                    x: 0,
+                    y: 10,
+                    rows: 1,
+                    cols: 30,
+                  },
+                  key: 'divi123',
+                },
+              },
+            },
 
-            //       canEdit: true,
-            //       valRepresentation: 20,
-            //       layout: {
-            //         x: 0,
-            //         y: 1,
-            //         rows: 2,
-            //         cols: 30,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       fValue: 'Key 1',
-            //       data: [
-            //         {
-            //           label: 'Label 1',
-            //           key: 'Key 1',
-            //         },
-            //         {
-            //           label: 'Label 3',
-            //           key: 'Key 2',
-            //         },
-            //       ],
-            //     },
-            //     collectionType: {
-            //       key: 'dbConfig.source',
-            //       label: 'Collection',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
-
-            //       canEdit: true,
-            //       valRepresentation: 20,
-            //       layout: {
-            //         x: 0,
-            //         y: 4,
-            //         rows: 2,
-            //         cols: 30,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       fValue: 'Key 1',
-            //       data: [
-            //         {
-            //           label: 'Label 1',
-            //           key: 'Key 1',
-            //         },
-            //         {
-            //           label: 'Label 3',
-            //           key: 'Key 2',
-            //         },
-            //       ],
-            //     },
-            //     send: {
-            //       key: 'dbConfig.index',
-            //       label: 'This field is an index',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
-            //       canEdit: true,
-            //       valRepresentation: 6,
-            //       layout: {
-            //         x: 0,
-            //         y: 7,
-            //         rows: 2,
-            //         cols: 30,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       fValue: ['Yes'],
-            //       valueOptions: [
-            //         {
-            //           canEdit: true,
-            //           fValue: true,
-            //           key: 'Yes',
-            //         },
-            //       ],
-            //     },
-            //   },
-            // },
+            // e2e
+            divider3: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 42, //40
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
           },
         },
         Tab5: {
@@ -2193,10 +2495,6 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   key: '2000.visible',
                   canEdit: true,
-                  theme: {
-                    border: '1px solid #326EE9 !important',
-                    color: '#326EE9',
-                  },
                 },
                 theme2000: {
                   key: '2000.theme',
@@ -2223,15 +2521,70 @@ export class FloatingWindowComponent implements OnInit {
                     color: '#326EE9',
                   },
                 },
-                theme2: {
-                  key: 'validation1.function',
-                  label: 'Validation expression',
+              },
+            },
+            // e2e divider
+            divider: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 9,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
+            container3: {
+              valRepresentation: 21,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 3,
+                y: 12,
+                rows: 8,
+                cols: 52,
+              },
+              label: 'Laptop',
+              theme: {
+                color: 'var(--body-title)',
+                'background-color': 'white',
+                'font-weight': 600,
+                'font-size': '0.875rem', // 14px
+                'line-height': '1.138rem', // 18.2px
+              },
+              key: 'Text123',
+              childs: {
+                '1440.visible': {
+                  valRepresentation: 19,
+                  isVisible: {
+                    '1400': true,
+                  },
+                  label: 'Visible on screen size',
+                  layout: {
+                    x: 0,
+                    y: 1,
+                    rows: 2,
+                    cols: 30,
+                  },
+                  key: '1440.visible',
+                  canEdit: true,
+                  theme: {},
+                },
+                theme: {
+                  key: '1440.theme',
+                  label: 'Edit CSS',
+                  placeholder: 'Enter key',
                   valueType: 5,
+
                   canEdit: true,
                   valRepresentation: 2,
                   layout: {
                     x: 13,
-                    y: 7,
+                    y: 4,
                     rows: 2,
                     cols: 15,
                     dragEnabled: true,
@@ -2248,212 +2601,191 @@ export class FloatingWindowComponent implements OnInit {
                 },
               },
             },
-            // container3: {
-            //   valRepresentation: 21,
-            //   isVisible: {
-            //     '1400': true,
-            //   },
-            //   layout: {
-            //     x: 3,
-            //     y: 10,
-            //     rows: 8,
-            //     cols: 52,
-            //   },
-            //   label: 'Laptop',
-            //   theme: {
-            //     color: 'var(--body-title)',
-            //     'background-color': 'white',
-            //     'font-weight': 600,
-            //     'font-size': '0.875rem', // 14px
-            //     'line-height': '1.138rem', // 18.2px
-            //   },
-            //   key: 'Text123',
-            //   childs: {
-            //     '1440.visible': {
-            //       valRepresentation: 19,
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       label: 'Visible on screen size',
-            //       layout: {
-            //         x: 0,
-            //         y: 1,
-            //         rows: 2,
-            //         cols: 30,
-            //       },
-            //       key: '1440.visible',
-            //       canEdit: true,
-            //       theme: {},
-            //     },
-            //     theme: {
-            //       key: '1440.theme',
-            //       label: 'Edit CSS',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
+            // e2e divider
+            divider2: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 20,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
+            container4: {
+              valRepresentation: 21,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 3,
+                y: 23,
+                rows: 8,
+                cols: 52,
+              },
+              label: 'Tablet',
+              theme: {
+                color: 'var(--body-title)',
+                'background-color': 'white',
+                'font-weight': 600,
+                'font-size': '0.875rem', // 14px
+                'line-height': '1.138rem', // 18.2px
+              },
+              key: 'Text123',
+              childs: {
+                '1240.visible': {
+                  valRepresentation: 19,
+                  isVisible: {
+                    '1400': true,
+                  },
+                  label: 'Visible on screen size',
+                  layout: {
+                    x: 0,
+                    y: 1,
+                    rows: 2,
+                    cols: 30,
+                  },
+                  key: '1240.visible',
+                  canEdit: true,
+                  theme: {},
+                },
+                theme: {
+                  key: '1240.theme',
+                  label: 'Edit CSS',
+                  placeholder: 'Enter key',
+                  valueType: 5,
 
-            //       canEdit: true,
-            //       valRepresentation: 2,
-            //       layout: {
-            //         x: 13,
-            //         y: 6,
-            //         rows: 2,
-            //         cols: 15,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       theme: {
-            //         border: '1px solid #326EE9 !important',
-            //         color: '#326EE9',
-            //       },
-            //     },
-            //   },
-            // },
-            // container4: {
-            //   valRepresentation: 21,
-            //   isVisible: {
-            //     '1400': true,
-            //   },
-            //   layout: {
-            //     x: 3,
-            //     y: 19,
-            //     rows: 8,
-            //     cols: 52,
-            //   },
-            //   label: 'Tablet',
-            //   theme: {
-            //     color: 'var(--body-title)',
-            //     'background-color': 'white',
-            //     'font-weight': 600,
-            //     'font-size': '0.875rem', // 14px
-            //     'line-height': '1.138rem', // 18.2px
-            //   },
-            //   key: 'Text123',
-            //   childs: {
-            //     '1240.visible': {
-            //       valRepresentation: 19,
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       label: 'Visible on screen size',
-            //       layout: {
-            //         x: 0,
-            //         y: 0,
-            //         rows: 2,
-            //         cols: 30,
-            //       },
-            //       key: '1240.visible',
-            //       canEdit: true,
-            //       theme: {},
-            //     },
-            //     theme: {
-            //       key: '1240.theme',
-            //       label: 'Edit CSS',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
-
-            //       canEdit: true,
-            //       valRepresentation: 2,
-            //       layout: {
-            //         x: 0,
-            //         y: 4,
-            //         cols: 30,
-            //         rows: 2,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       theme: {
-            //         border: '1px solid #326EE9 !important',
-            //         color: '#326EE9',
-            //       },
-            //     },
-            //   },
-            // },
-            // container5: {
-            //   valRepresentation: 21,
-            //   isVisible: {
-            //     '1400': true,
-            //   },
-            //   layout: {
-            //     x: 3,
-            //     y: 2,
-            //     rows: 10,
-            //     cols: 52,
-            //   },
-            //   label: 'Laptop',
-            //   theme: {
-            //     color: 'var(--body-title)',
-            //     'background-color': 'white',
-            //     'font-weight': 600,
-            //     'font-size': '0.875rem', // 14px
-            //     'line-height': '1.138rem', // 18.2px
-            //   },
-            //   key: 'Text123',
-            //   childs: {
-            //     '900.visible': {
-            //       valRepresentation: 19,
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       label: 'Visible on screen size',
-            //       layout: {
-            //         x: 0,
-            //         y: 0,
-            //         rows: 2,
-            //         cols: 30,
-            //       },
-            //       key: '900.visible',
-            //       canEdit: true,
-            //       theme: {},
-            //     },
-            //     theme: {
-            //       key: '900.theme',
-            //       label: 'Edit CSS',
-            //       placeholder: 'Enter key',
-            //       valueType: 5,
-            //       canEdit: true,
-            //       valRepresentation: 2,
-            //       layout: {
-            //         x: 0,
-            //         y: 4,
-            //         cols: 30,
-            //         rows: 2,
-            //         dragEnabled: true,
-            //         resizeEnabled: true,
-            //         // minItemCols: 60,
-            //       },
-            //       isVisible: {
-            //         '1400': true,
-            //       },
-            //       theme: {
-            //         border: '1px solid #326EE9 !important',
-            //         color: '#326EE9',
-            //       },
-            //     },
-            //   },
-            // },
+                  canEdit: true,
+                  valRepresentation: 2,
+                  layout: {
+                    x: 13,
+                    y: 4,
+                    rows: 2,
+                    cols: 15,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                    // minItemCols: 60,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  theme: {
+                    border: '1px solid #326EE9 !important',
+                    color: '#326EE9',
+                  },
+                },
+              },
+            },
+            // e2e divider
+            divider3: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 31,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
+            container5: {
+              valRepresentation: 21,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 3,
+                y: 34,
+                rows: 8,
+                cols: 52,
+              },
+              label: 'Laptop',
+              theme: {
+                color: 'var(--body-title)',
+                'background-color': 'white',
+                'font-weight': 600,
+                'font-size': '0.875rem', // 14px
+                'line-height': '1.138rem', // 18.2px
+              },
+              key: 'Text123',
+              childs: {
+                '900.visible': {
+                  valRepresentation: 19,
+                  isVisible: {
+                    '1400': true,
+                  },
+                  label: 'Visible on screen size',
+                  layout: {
+                    x: 0,
+                    y: 1,
+                    rows: 2,
+                    cols: 30,
+                  },
+                  key: '900.visible',
+                  canEdit: true,
+                  theme: {},
+                },
+                theme: {
+                  key: '900.theme',
+                  label: 'Edit CSS',
+                  placeholder: 'Enter key',
+                  valueType: 5,
+                  canEdit: true,
+                  valRepresentation: 2,
+                  layout: {
+                    x: 13,
+                    y: 4,
+                    rows: 2,
+                    cols: 15,
+                    dragEnabled: true,
+                    resizeEnabled: true,
+                    // minItemCols: 60,
+                  },
+                  isVisible: {
+                    '1400': true,
+                  },
+                  theme: {
+                    border: '1px solid #326EE9 !important',
+                    color: '#326EE9',
+                  },
+                },
+              },
+            },
+            // e2e divider
+            divider4: {
+              valRepresentation: 1,
+              isVisible: {
+                '1400': true,
+              },
+              layout: {
+                x: 0,
+                y: 42,
+                rows: 2,
+                cols: 60,
+              },
+              key: 'divi123',
+            },
           },
         },
       },
     },
   };
   ngOnInit() {
+    console.log('SELECTED ELEMENT ', this.element);
     const input = {
       orgs_id: '00000002',
       departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      resource_id: ['00000105'],
+      resource_id: [this.element._id],
       fields: {
         projection: {},
-        fieldViews: ['00000102'],
+        fieldViews: [this.element.fieldviews_id],
       },
       collection: 'fields',
     };
@@ -2474,15 +2806,53 @@ export class FloatingWindowComponent implements OnInit {
     let fieldViews = {};
     let extra = {};
     getRecursiveFvalue(this.gridsterPolicy, fields, fieldViews, extra);
-    // fields = unflattenObject(fields);
-    // fieldViews = unflattenObject(fieldViews);
-    // extra = unflattenObject(extra);
+    fields = unflattenObject(fields);
+    fieldViews = unflattenObject(fieldViews);
+    extra = unflattenObject(extra);
     console.log(
       'BIFURCATED FIELDS ',
       this.gridsterPolicy,
       fields,
       fieldViews,
       extra
+    );
+    const fieldData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: fields,
+      source: 'fields',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', ['00000181']]],
+    };
+    const fieldViewData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: { view: fieldViews },
+      source: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', ['00000131']]],
+    };
+    this.backendService.updateField(fieldData).subscribe(
+      (fieldResult: any) => {
+        console.log('field updated', fieldResult);
+
+        this.backendService.updateField(fieldViewData).subscribe(
+          (fieldViewResult: any) => {
+            console.log('field updated', fieldViewResult);
+            // close floating window
+          },
+          (error: any) => {
+            console.log('error while updating', error);
+          }
+        );
+      },
+      (error: any) => {
+        console.log('error while updating', error);
+      }
     );
   }
 }

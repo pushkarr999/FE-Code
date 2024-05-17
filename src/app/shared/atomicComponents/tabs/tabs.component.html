@@ -1,80 +1,38 @@
-<div class="tabsContainer" *ngIf="!magicModeEnabled">
+<div class="tabsContainer" *ngIf="!magicModeEnabled && element.elementType!=2" [customStyle]="element">
   <div #header class="tabsHeader">
-    <div
-      #scrollableTabHeader
-      class="tabsTitle"
-      *ngIf="element.childs !== undefined"
-    >
-      <div
-        class="tab"
-        *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
-        [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
-        (click)="changeTab(element.childs[tabs], i)"
-      >
+    <div #scrollableTabHeader class="tabsTitle" *ngIf="element.childs !== undefined">
+      <div class="tab" *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
+        [ngClass]="i == activeTabIndex ? 'activeTab' : ''" (click)="changeTab(element.childs[tabs], i)">
         {{ element.childs[tabs].label }}
       </div>
     </div>
     <div class="tabsPagination">
-      <app-icon
-        *ngIf="isMagic"
-        class="iconStyle"
-        (click)="addNewTab()"
-        [element]="addIcon"
-      ></app-icon>
-      <app-icon
-        [ngClass]="previousDisabled ? 'disabled' : ''"
-        (click)="paginationPrevious()"
-        class="iconStyle"
-        [element]="backArrow"
-      ></app-icon>
-      <app-icon
-        [ngClass]="nextDisabled ? 'disabled' : ''"
-        (click)="paginationNext()"
-        class="iconStyle"
-        [element]="frontArrow"
-      ></app-icon>
-      <app-icon
-        [matMenuTriggerFor]="hamburgerMenu"
-        class="iconStyle"
-        [element]="hamburger"
-      ></app-icon>
+      <app-icon *ngIf="isMagic" class="iconStyle" (click)="addNewTab()" [element]="addIcon"></app-icon>
+      <app-icon [ngClass]="previousDisabled ? 'disabled' : ''" (click)="paginationPrevious()" class="iconStyle"
+        [element]="backArrow"></app-icon>
+      <app-icon [ngClass]="nextDisabled ? 'disabled' : ''" (click)="paginationNext()" class="iconStyle"
+        [element]="frontArrow"></app-icon>
+      <app-icon [matMenuTriggerFor]="hamburgerMenu" class="iconStyle" [element]="hamburger"></app-icon>
     </div>
   </div>
-  <!-- <app-ui-builder
-    [gridsterOptions]="gridsterOptions"
-    [gridsterPolicy]="gridsterPolicy"
-  ></app-ui-builder> -->
-
-  <app-form-builder
-    [gridsterOptions]="gridsterOptions"
-    [gridsterPolicy]="gridsterPolicy"
-  ></app-form-builder>
+  <app-ui-builder [bgColor]="bgColor" [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="gridsterPolicy"></app-ui-builder>
+  <!-- <app-form-builder style="overflow: scroll;" [bgColor]="'white'" [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="gridsterPolicy"></app-form-builder> -->
 </div>
 
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu">
-  <div
-    class="hamburgerOptions"
-    *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
-    [ngClass]="i == activeTabIndex ? 'activeTabHamburger' : ''"
-    (click)="changeTabHamburger(element.childs[tabs], i)"
-  >
+  <div class="hamburgerOptions" *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
+    [ngClass]="i == activeTabIndex ? 'activeTabHamburger' : ''" (click)="changeTabHamburger(element.childs[tabs], i)">
     {{ element.childs[tabs].label }}
   </div>
 </mat-menu>
 
-<div class="tabsContainer" *ngIf="magicModeEnabled">
+<div class="tabsContainer" *ngIf="magicModeEnabled " [customStyle]="element">
   <div #header class="magicModeTabsHeader">
-    <div
-      #scrollableTabHeader
-      class="magicModeTab"
-      *ngIf="element.childs !== undefined"
-    >
-      <div
-        class="tab"
-        *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
-        [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
-        (click)="changeTab(element.childs[tabs], i)"
-      >
+    <div #scrollableTabHeader class="magicModeTab" *ngIf="element.childs !== undefined">
+      <div class="tab" *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
+        [ngClass]="i == activeTabIndex ? 'activeTab' : ''" (click)="changeTab(element.childs[tabs], i)">
         {{ element.childs[tabs].label }}
       </div>
     </div>

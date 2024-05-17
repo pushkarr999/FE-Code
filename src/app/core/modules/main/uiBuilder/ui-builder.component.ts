@@ -23,6 +23,8 @@ import {
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { Router } from '@angular/router';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
   selector: 'app-ui-builder',
@@ -35,9 +37,12 @@ export class UiBuilderComponent {
    */
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
+  @Input() gridKey: string = '';
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   @Input() gridsterOptions!: GridsterConfig;
+  @Input() viewMap!: ViewMapInterface;
+  gridsterActiveOptions!: GridsterConfig;
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
 
@@ -49,7 +54,11 @@ export class UiBuilderComponent {
   resizeTimeout!: ReturnType<typeof setTimeout>;
   viewId!: number;
 
-  constructor(private commonService: CommonService, private router: Router) {
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+    private backendService: BackendService
+  ) {
     console.log('isMagic', this.isMagic);
   }
 
@@ -78,6 +87,7 @@ export class UiBuilderComponent {
     if (str != null) {
       this.breadcrumb = JSON.parse(str);
     }
+
     console.log('>>>>>>', this.breadcrumb);
 
     console.log('received policy', this.gridsterPolicy);
@@ -88,12 +98,12 @@ export class UiBuilderComponent {
   }
 
   ngAfterViewInit(): void {
-    // this.onResized();
     this.calculateColumnWidth();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log('changes have occurred', changes);
+    this.setGridsterOptions();
   }
 
 
@@ -105,6 +115,66 @@ export class UiBuilderComponent {
       this.calculateColumnWidth();
       console.log('window width changed', window.innerWidth);
     }, 500);
+  }
+
+  setGridsterOptions() {
+    this.gridsterActiveOptions = {
+      emptyCellDropCallback: (item: any, itemComponent: any) => {
+        this.onEmptyCell(item, itemComponent);
+      },
+      gridType: this.gridsterOptions.gridType,
+      compactType: CompactType.None,
+      margin: 0,
+      outerMargin: true,
+      outerMarginTop: null,
+      outerMarginRight: null,
+      outerMarginBottom: null,
+      outerMarginLeft: null,
+      useTransformPositioning: true,
+      mobileBreakpoint: this.gridsterOptions.mobileBreakpoint,
+      minCols: this.gridsterOptions.minCols,
+      maxCols: this.gridsterOptions.maxCols,
+      minRows: this.gridsterOptions.minRows,
+      maxRows: this.gridsterOptions.maxRows,
+      maxItemCols: this.gridsterOptions.maxItemCols,
+      minItemCols: this.gridsterOptions.minItemCols,
+      maxItemRows: 100,
+      minItemRows: 1,
+      maxItemArea: 50000,
+      minItemArea: 1,
+      defaultItemCols: 1,
+      defaultItemRows: 1,
+      fixedRowHeight: this.gridsterOptions.fixedRowHeight,
+      fixedColWidth: this.gridsterOptions.fixedColWidth,
+      keepFixedHeightInMobile: false,
+      keepFixedWidthInMobile: false,
+      scrollSensitivity: 10,
+      scrollSpeed: 20,
+      enableEmptyCellClick: false,
+      enableOccupiedCellDrop: true,
+      enableEmptyCellContextMenu: true,
+      enableEmptyCellDrop: true,
+      enableEmptyCellDrag: false,
+      emptyCellDragMaxCols: 50,
+      emptyCellDragMaxRows: 50,
+      ignoreMarginInRow: false,
+      draggable: {
+        enabled: this.gridsterOptions.draggable?.enabled,
+      },
+      resizable: {
+        enabled: this.gridsterOptions.resizable?.enabled,
+      },
+      swap: true,
+      pushItems: true,
+      disablePushOnDrag: false,
+      disablePushOnResize: false,
+      pushDirections: { north: true, east: true, south: true, west: true },
+      pushResizeItems: false,
+      displayGrid: DisplayGrid.OnDragAndResize,
+      disableWindowResize: false,
+      disableWarnings: false,
+      scrollToNewItems: false,
+    };
   }
 
   calculateColumnWidth() {
@@ -119,14 +189,116 @@ export class UiBuilderComponent {
     if (!isNotPresent(item.cta)) {
       this.commonService.callCta(item);
     }
+    this.commonService.handleSelect(item);
   }
 
   //-----------draggable code experimentation
   onDragStart(event: any, item: FieldInterface) {
     item['action'] = 'create';
+    item['gridKey'] = this.gridKey;
     event?.dataTransfer.setData('application/json', JSON.stringify(item));
     event.dataTransfer.dropEffect = 'move';
-    console.log('drag started');
+    console.log('drag started', this.gridsterOptions);
   }
   //-----------------------------------------
+
+  onEmptyCell(item: any, itemComponent: any) {
+    let droppedElement = JSON.parse(
+      item.dataTransfer.getData('application/json')
+    );
+
+    console.log('Dropped ELement', droppedElement.data);
+    if (droppedElement.data !== undefined) {
+      let fieldViews = droppedElement.data[1];
+      let fields = droppedElement.data[0];
+
+      // !SCREEN SIZE HARDCODED
+      fieldViews['1240']['layout'].x = itemComponent.x;
+      fieldViews['1240']['layout'].y = itemComponent.y;
+
+      this.createFields(fields, fieldViews);
+
+      // this.gridsterPolicy['header']['ABC'] = fieldViews;
+      console.log('Dropped', fieldViews, itemComponent);
+    }
+  }
+
+  createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: fields,
+      viewMapId: '00000001',
+      source: 'fields',
+    };
+
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fields', result);
+        this.createFieldViews(fieldViews, result.savedData);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
+    let fieldId: string = field._id || '';
+    let fieldKey: string = field.key || '';
+
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: fieldId,
+        fields_id: fieldId,
+        view: fieldViews,
+      },
+      source: 'fieldviews',
+    };
+
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fieldViews', result);
+        let viewMapObj: any = {
+          key: fieldKey,
+          fieldviews_id: result.savedData._id,
+        };
+
+        this.insertInViewMap(viewMapObj, fieldId);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  insertInViewMap(obj: any, id: string) {
+    if (this.gridKey == 'header') {
+      this.viewMap.header[id] = obj;
+    } else if (this.gridKey == 'body') {
+      this.viewMap.header[id] = obj;
+    } else if (this.gridKey == 'footer') {
+      this.viewMap.header[id] = obj;
+    }
+
+    //handle a case in if where the obj goes inside child
+    const data = {
+      _id: '00000001',
+      view: this.viewMap,
+    };
+    this.backendService.update(data).subscribe(
+      (result: any) => {
+        console.log('result of update viewMap', result);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
 }

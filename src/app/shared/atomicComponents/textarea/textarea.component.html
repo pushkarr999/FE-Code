@@ -5,7 +5,7 @@
         element.label && element.label.length > 0 && element.visibility != 1
       ">:</span></label>
   <mat-form-field class="textAreaFormField" appearance="outline">
-    <textarea matInput class="textArea" (change)="onChange(element.fValue)"
+    <textarea matInput class="textArea" (input)="inputChanges($event)"
       [placeholder]="element.label || ''">{{element.fValue}}</textarea>
   </mat-form-field>
 </div>

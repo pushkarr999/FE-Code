@@ -1,277 +1,302 @@
-<gridster
-  [options]="gridsterOptions"
-  class="gridsterClass"
-  *ngIf="gridsterPolicy"
-  #gridster
-  [ngStyle]="{ 'background-color': bgColor }"
->
+<gridster [options]="gridsterActiveOptions" class="gridsterClass" *ngIf="gridsterPolicy" #gridster
+  [ngStyle]="{ 'background-color': bgColor }">
   <div *ngFor="let item of gridsterPolicy | keyvalue">
     <ng-container *ngIf="item.value">
       <!--
         ! valRepresentation - TEXT
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        (click)="callCta(item.value)"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXT'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" (click)="callCta(item.value)" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'TEXT'
+        ">
         <app-label-text [item]="item.value"></app-label-text>
       </gridster-item>
       <!--
         ! valRepresentation - DIVIDER
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'DIVIDER'"
-      >
-        <app-divider
-          class="centerVertically"
-          [element]="item.value"
-        ></app-divider>
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'DIVIDER'
+        ">
+        <app-divider class="centerVertically" [element]="item.value"></app-divider>
       </gridster-item>
       <!--
         ! valRepresentation - BUTTON
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'BUTTON'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'BUTTON'
+        ">
         <app-button [element]="item.value"></app-button>
       </gridster-item>
       <!--
         ! valRepresentation - TABLE
       -->
-      <gridster-item
-        class="tableHeight gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TABLE'"
-      >
-        <app-table
-          [element]="item.value"
-          [columnData]="tableData"
-          [columns]="item.value.childs"
-          [columnWidth]="columnWidth"
-          [printHeader]="true"
-        ></app-table>
+      <gridster-item class="tableHeight gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'TABLE'
+        ">
+        <app-table [element]="item.value" [columnData]="tableData" [columns]="item.value.childs"
+          [columnWidth]="columnWidth" [printHeader]="true"></app-table>
       </gridster-item>
 
       <!--
         ! valRepresentation - CHIPS
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CHIP'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'CHIP'
+        ">
         <app-chips class="chips" [element]="item.value"></app-chips>
       </gridster-item>
 
       <!--
         ! valRepresentation - ICON
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'ICON'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'ICON'
+        ">
         <app-icon [element]="item.value"></app-icon>
       </gridster-item>
 
       <!--
         ! valRepresentation - IMAGE
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'IMAGE'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'IMAGE'
+        ">
         <app-image class="fillContent" [element]="item.value"></app-image>
       </gridster-item>
 
       <!--
         ! valRepresentation - TOGGLE CHIP
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TOGGLE_CHIP'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'TOGGLE_CHIP'
+        ">
         <app-toggle-chip class="chips" [element]="item.value"></app-toggle-chip>
       </gridster-item>
 
       <!--
         ! valRepresentation - FILTER
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'FILTER'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'FILTER'
+        ">
         <app-filter class="filterHeight" [element]="item.value"></app-filter>
       </gridster-item>
 
       <!--
         ! valRepresentation - TEXTBOX
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXTBOX'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'TEXTBOX'
+        ">
         <app-textbox [element]="item.value"></app-textbox>
       </gridster-item>
 
       <!--
         ! valRepresentation - TEXTAREA
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TEXTAREA'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'TEXTAREA'
+        ">
         <app-textarea [element]="item.value"></app-textarea>
       </gridster-item>
 
       <!--
         ! valRepresentation - ACCORDION
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'ACCORDION'"
-      >
-        <app-accordion
-          [element]="item.value"
-          [gridsterPolicy]="gridsterPolicy"
-        ></app-accordion>
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'ACCORDION'
+        ">
+        <app-accordion [element]="item.value" [gridsterPolicy]="gridsterPolicy"></app-accordion>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - TABS
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TABS'"
-      >
-        <app-tabs
-          [element]="item.value"
-          [magicModeEnabled]="magicModeEnabled"
-        ></app-tabs>
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'TABS'
+        ">
+        <app-tabs [bgColor]="bgColor" [element]="item.value" [magicModeEnabled]="magicModeEnabled"></app-tabs>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - DATE_PICKER
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'DATE_PICKER'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'DATE_PICKER'
+        ">
         <app-date-picker [element]="item.value"></app-date-picker>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - TIME_PICKER
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TIME_PICKER'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'TIME_PICKER'
+        ">
         <app-timepicker [element]="item.value"></app-timepicker>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - DATE_TIME_PICKER
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'DATE_TIME_PICKER'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] ===
+            'DATE_TIME_PICKER'
+        ">
         <app-date-time-picker [element]="item.value"></app-date-time-picker>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - CHECKBOX
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CHECKBOX'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'CHECKBOX'
+        ">
         <app-checkbox [element]="item.value"></app-checkbox>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - TOGGLE
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'TOGGLE'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'TOGGLE'
+        ">
         <app-toggle [element]="item.value"></app-toggle>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - DROPDOWN
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'DROPDOWN'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'DROPDOWN'
+        ">
         <app-dropdown [element]="item.value"></app-dropdown>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - COLOR_PICKER
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'COLOR_PICKER'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'COLOR_PICKER'
+        ">
         <app-color-picker [element]="item.value"></app-color-picker>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - PAGINATOR
       -->
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'PAGINATOR'"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'PAGINATOR'
+        ">
         <app-paginator [element]="item.value"></app-paginator>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - CARD
       -->
-      <gridster-item
-        draggable="true"
-        (dragstart)="onDragStart($event, item.value)"
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CARD' && magicModeEnabled"
-      >
-        <app-card
-          [element]="item.value"
-          [magicModeEnabled]="magicModeEnabled"
-        ></app-card>
+      <gridster-item draggable="true" (dragstart)="onDragStart($event, item.value)" class="gridsterItem"
+        [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'CARD' &&
+          magicModeEnabled
+        ">
+        <app-card [element]="item.value" [magicModeEnabled]="magicModeEnabled"></app-card>
       </gridster-item>
 
-      <gridster-item
-        class="gridsterItem"
-        [item]="item.value.layout"
-        *ngIf="item.value.layout !== undefined && item.value.valRepresentation !== undefined  && item.value.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.value.valRepresentation ] === 'CARD' && !magicModeEnabled"
-      >
+      <gridster-item class="gridsterItem" [item]="item.value.layout" *ngIf="
+          item.value.layout !== undefined &&
+          item.value.valRepresentation !== undefined &&
+          item.value.visible !== undefined &&
+          item.value.visible.isVisible &&
+          VAL_REPRESENTATION[item.value.valRepresentation] === 'CARD' &&
+          !magicModeEnabled
+        ">
         <app-card [element]="item.value"></app-card>
       </gridster-item>
     </ng-container>

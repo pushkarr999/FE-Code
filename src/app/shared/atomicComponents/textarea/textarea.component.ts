@@ -10,8 +10,21 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class TextareaComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   ngOnInit() {
-    console.log('ELEMENT ', this.element);
+    if (this.element) {
+      console.log('element in text-area:', this.element);
+    }
   }
+
+  inputChanges(event: any) {
+    this.valueChanged(event.target?.value);
+  }
+
+  valueChanged(value: any) {
+    console.log('text-area current value', value);
+    this.onChange(value);
+    this.element.fValue = value;
+  }
+
   writeValue(input: any) {
     console.log('WRITE VALUE', input);
 

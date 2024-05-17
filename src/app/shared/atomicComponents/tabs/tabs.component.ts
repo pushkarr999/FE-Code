@@ -23,6 +23,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class TabsComponent implements AfterViewInit {
   @Input() element!: any;
   @Input() activeTabIndex: number = 0;
+  @Input() bgColor!: string;
   activeTab!: FieldInterface;
   @Input() isMagic: boolean = true;
 

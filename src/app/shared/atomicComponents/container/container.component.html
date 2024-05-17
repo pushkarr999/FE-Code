@@ -29,6 +29,10 @@
             VAL_REPRESENTATION[item.valRepresentation] == 'TEXTBOX'
           "></app-textbox>
 
+          <app-divider class="centerVertically" *ngIf="item.key &&
+          item.valRepresentation &&
+          VAL_REPRESENTATION[item.valRepresentation] == 'DIVIDER'" [element]="item"></app-divider>
+
           <app-label-text *ngIf="
             item.key != undefined &&
             item.valRepresentation != undefined &&

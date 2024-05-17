@@ -1,26 +1,26 @@
 <!-- this is the main screen div -->
-
+<!-- <button (click)="toggleWindow()">EDIT</button> -->
 <div id="mainContainer" class="magicModeContainer">
-  <div id="item">
+  <div id="item" *ngIf="floatingWindowVisible">
     <div class="header">
       <div id="header">Edit Properties</div>
-      <div>X</div>
+      <div (click)="toggleWindow()">X</div>
     </div>
 
-    <app-floating-window></app-floating-window>
+    <app-floating-window [element]="selectedElement"></app-floating-window>
   </div>
   <!-- this is the top nav of magic mode -->
   <div class="magicModeTopNav" *ngIf="magicModeEnabled" #topNav>
     ==
     <app-ui-builder [gridsterOptions]="magicModeTopNavGridsterOptions" [gridsterPolicy]="magicModePolicy['header']"
-      [bgColor]="'white'"></app-ui-builder>
+      [bgColor]="'white'" [gridKey]="'topNav'"></app-ui-builder>
   </div>
 
   <div class="magicModeFlexBox" [ngStyle]="{ height: magicModeEnabled ? '95vh' : '100vh' }">
     <!-- this is the side nav of magic mode -->
     <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
       <app-ui-builder [gridsterOptions]="magicModeSideNavGridsterOptions" [magicModeEnabled]="magicModeEnabled"
-        [gridsterPolicy]="magicModePolicy['body']" [bgColor]="'white'"></app-ui-builder>
+        [gridsterPolicy]="magicModePolicy['body']" [bgColor]="'white'" [gridKey]="'sideNav'"></app-ui-builder>
     </div>
     <!-- this is the user mode -->
     <div [ngClass]="magicModeEnabled ? 'magicModeCanvas' : 'mainContainer'">

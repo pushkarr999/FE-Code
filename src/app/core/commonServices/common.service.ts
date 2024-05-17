@@ -21,6 +21,7 @@ export class CommonService {
   private pageListener = new Subject<number>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
+  private selectListener = new Subject<FieldInterface>();
 
   callCta(element: FieldInterface) {
     this.ctaListener.next(element);
@@ -95,5 +96,12 @@ export class CommonService {
   changePage(page: number) {
     console.log('PAGE chnage event called in cs');
     this.pageListener.next(page);
+  }
+
+  getSelectListener() {
+    return this.selectListener.asObservable(); //
+  }
+  handleSelect(field: FieldInterface) {
+    this.selectListener.next(field);
   }
 }

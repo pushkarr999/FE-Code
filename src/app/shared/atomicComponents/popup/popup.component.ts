@@ -29,8 +29,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
   bodyPolicy: { [key: string]: FieldInterface } = {
     TEXT2: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       skipValidation: true,
       layout: {
@@ -52,8 +52,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
   headerPolicy: { [key: string]: FieldInterface } = {
     TEXT2: {
       valRepresentation: 0,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 0,
@@ -88,8 +88,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
   footerPolicy: { [key: string]: FieldInterface } = {
     TEXT2: {
       valRepresentation: 2,
-      isVisible: {
-        '1400': true,
+      visible: {
+        isVisible: true,
       },
       layout: {
         x: 26,
