@@ -311,6 +311,7 @@ export class UiBuilderComponent {
     let newField = { ...field, ...fieldView.view };
     newField = insertFieldViewsIntoScreenSize(newField);
     this.gridsterPolicy[id] = newField;
+    this.gridsterPolicy = structuredClone(this.gridsterPolicy);
     console.log(
       'Updated Policy',
       this.gridsterPolicy,

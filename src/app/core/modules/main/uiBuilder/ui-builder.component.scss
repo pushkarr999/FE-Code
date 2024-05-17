@@ -1,56 +1,55 @@
 .centerVertically {
-    position: relative;
-    top: 50%;
+  position: relative;
+  top: 50%;
 }
-.gridsterItem{
-    background:inherit;
+.gridsterItem {
+  background: inherit;
 }
 .tableHeight {
-    height: 70% !important;
-    width: 95% !important;
-    overflow: scroll;
+  height: 80% !important;
+  width: 95% !important;
+  overflow: scroll;
 }
 
 .chips {
-    height: 1.25rem !important;
-    display: block;
+  height: 1.25rem !important;
+  display: block;
 }
 
 ::-webkit-scrollbar {
-    width: 6px;
-flex-shrink: 0;
-
+  width: 6px;
+  flex-shrink: 0;
 }
 /* Track */
 ::-webkit-scrollbar-track {
-    background: white;
+  background: white;
 }
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background: #97a1b6;
-    border-radius: 12px;
+  background: #97a1b6;
+  border-radius: 12px;
 }
 
 ::-webkit-scrollbar:horizontal {
-/* Set the height of the scrollbar thumb */
-    height: 6px; /* Adjust this value as needed */
+  /* Set the height of the scrollbar thumb */
+  height: 6px; /* Adjust this value as needed */
 }
 
 .filterHeight {
-    height: 2rem !important;
-    display: block;
+  height: 2rem !important;
+  display: block;
 }
 
 .fillContent {
-    height: 100%;
-    width: 100%;
-    display: block;
+  height: 100%;
+  width: 100%;
+  display: block;
 }
 
 .gridsterClass {
-    overflow: inherit;
+  overflow: inherit;
 }
 
 .strokeClass {
-    stroke: pink;
+  stroke: pink;
 }

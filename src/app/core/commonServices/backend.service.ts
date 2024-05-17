@@ -16,7 +16,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.43:3002/' + 'api/read', data, { headers });
+    }>('http://192.168.1.31:3002/' + 'api/read', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -26,7 +26,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.43:3002/' + 'api/write', data, { headers });
+    }>('http://192.168.1.31:3002/' + 'api/write', data, { headers });
   }
 
   update(data: any): Observable<any> {
