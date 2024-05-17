@@ -366,6 +366,9 @@ export const getRecursiveFvalue = (
     if (policy[field].hasOwnProperty('childs')) {
       getRecursiveFvalue(policy[field].childs, fields, fieldViews, extra);
     }
+    if (policy[field].hasOwnProperty('1240')) {
+      getRecursiveFvalue(policy[field], fields, fieldViews, extra);
+    }
   }
 };
 

@@ -7,7 +7,7 @@
       <div (click)="toggleWindow()">X</div>
     </div>
 
-    <app-floating-window [element]="selectedElement"></app-floating-window>
+    <app-floating-window (closeWindowEmitter)="getNotification()" [element]="selectedElement"></app-floating-window>
   </div>
   <!-- this is the top nav of magic mode -->
   <div class="magicModeTopNav" *ngIf="magicModeEnabled" #topNav>

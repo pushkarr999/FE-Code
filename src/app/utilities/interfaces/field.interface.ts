@@ -32,8 +32,8 @@ export default interface FieldInterface {
   isVisible?: any;
   valueOptions?: Array<{
     key: string;
-    label?: string;
     fValue?: any;
+    label: string;
     canEdit: boolean;
   }>;
   placeholder?: string;

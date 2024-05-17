@@ -247,12 +247,8 @@
           item.value['1240'].visible !== undefined &&
           item.value['1240'].visible.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
-        "
-      >
-        <app-tabs
-          [element]="item.value['1240']"
-          [magicModeEnabled]="magicModeEnabled"
-        ></app-tabs>
+        ">
+        <app-tabs [bgColor]="bgColor" [element]="item.value['1240']" [magicModeEnabled]="magicModeEnabled"></app-tabs>
       </gridster-item>
 
       <!-- 

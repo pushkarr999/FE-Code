@@ -113,5 +113,7 @@ export const FIELDVIEW_PROPERTIES = [
   '1440.visible',
   '2000.theme',
   '2000.visible',
+  '_id',
+  'fieldviews_id',
   '1240.valRepresentation',
 ];

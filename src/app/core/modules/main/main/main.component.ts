@@ -54,6 +54,7 @@ export class MainComponent {
 
   @ViewChild('topNav') topNav!: ElementRef;
   @ViewChild('sideNav') sideNav!: ElementRef;
+
   floatingWindowVisible: Boolean = false;
   selectedElement!: FieldInterface;
 
@@ -792,6 +793,8 @@ export class MainComponent {
     this.setSideNavOptions();
   }
   makeFloatingWindow() {
+    console.log('make it draggable');
+
     var dragItem = document.querySelector('#item');
     var header = document.querySelector('#header');
     var container = document.querySelector('#mainContainer');
@@ -835,6 +838,7 @@ export class MainComponent {
     function drag(e: any) {
       if (active) {
         e.preventDefault();
+        // console.log('dragging ', e, e.movementX, e.movementY, container);
 
         if (e.type === 'touchmove') {
           currentX = e.touches[0].clientX - initialX;
@@ -1171,6 +1175,11 @@ export class MainComponent {
     },
   };
   private _overlayRef!: OverlayRef;
+
+  getNotification() {
+    this.toggleWindow();
+  }
+
   openInfoToaster() {
     this.snackBar.openFromComponent(ToasterComponent, {
       duration: 1000000000000,

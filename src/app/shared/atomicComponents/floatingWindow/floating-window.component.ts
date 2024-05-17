@@ -25,6 +25,8 @@ export class FloatingWindowComponent implements OnInit {
 
   @Output() closeWindowEmitter: EventEmitter<any> = new EventEmitter();
   constructor(private backendService: BackendService) {}
+  editingField!: FieldInterface;
+  editingFieldView!: FieldInterface;
   gridsterOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
     compactType: CompactType.None,
@@ -2792,10 +2794,22 @@ export class FloatingWindowComponent implements OnInit {
       collection: 'fields',
     };
     this.backendService.read(input).subscribe((data: any) => {
-      const fieldViewData = flattenObj(data.result.fieldView[0].view);
-      const fieldData = flattenObj(data.result.data);
-      console.log('READ API response ', { ...fieldViewData, ...fieldData });
-      combineData(this.gridsterPolicy, { ...fieldViewData, ...fieldData });
+      this.editingFieldView = {
+        ...flattenObj(data.result.fieldView[0].view),
+        fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+      };
+      this.editingField = flattenObj(data.result.data);
+      const combinedData = {
+        ...this.editingFieldView,
+        ...this.editingField,
+        fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+      };
+      console.log(
+        'combinedData ',
+        structuredClone(data.result.fieldView[0]),
+        combinedData
+      );
+      combineData(this.gridsterPolicy, combinedData);
       this.gridsterPolicy = structuredClone(this.gridsterPolicy);
       console.log('ADDING STRING FORM ', this.gridsterPolicy);
     });
@@ -2804,7 +2818,7 @@ export class FloatingWindowComponent implements OnInit {
 
   print() {
     console.log('GRDISTER POLICY SET ', this.gridsterPolicy);
-    let fields = {};
+    let fields: FieldInterface = {};
     let fieldViews = {};
     let extra = {};
     getRecursiveFvalue(this.gridsterPolicy, fields, fieldViews, extra);
@@ -2826,8 +2840,9 @@ export class FloatingWindowComponent implements OnInit {
       data: fields,
       source: 'fields',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', ['00000181']]],
+      query: [['_id', 'in', [this.editingField._id]]],
     };
+    console.log('editingFieldView ', this.editingFieldView);
     const fieldViewData = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -2836,7 +2851,7 @@ export class FloatingWindowComponent implements OnInit {
       data: { view: fieldViews },
       source: 'fieldviews',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', ['00000131']]],
+      query: [['_id', 'in', [this.editingFieldView.fieldviews_id]]],
     };
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
@@ -2846,6 +2861,7 @@ export class FloatingWindowComponent implements OnInit {
           (fieldViewResult: any) => {
             console.log('field updated', fieldViewResult);
             // close floating window
+            this.notifyMain();
           },
           (error: any) => {
             console.log('error while updating', error);
@@ -2856,5 +2872,8 @@ export class FloatingWindowComponent implements OnInit {
         console.log('error while updating', error);
       }
     );
+  }
+  notifyMain() {
+    this.closeWindowEmitter.emit();
   }
 }

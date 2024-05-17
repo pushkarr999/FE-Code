@@ -537,6 +537,7 @@ export class FormBuilderComponent implements OnInit {
   // function called when form is submitted
   onSubmit() {
     console.log('form submitted', this.fieldsFormArray.value);
+    console.log('form submitted', this.fieldsFormArray);
     this.fieldsFormArray.markAllAsTouched();
   }
 }
