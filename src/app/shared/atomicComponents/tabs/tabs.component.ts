@@ -24,6 +24,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class TabsComponent implements AfterViewInit {
   @Input() element!: any;
   @Input() activeTabIndex: number = 0;
+  @Input() bgColor!: string;
   activeTab!: FieldInterface;
   @Input() isMagic: boolean = true;
 
@@ -58,10 +59,10 @@ export class TabsComponent implements AfterViewInit {
     minCols: 24,
     maxCols: 24,
     minRows: 1,
-    maxRows: 100,
+    maxRows: 10000,
     maxItemCols: 60,
     minItemCols: 1,
-    maxItemRows: 100,
+    maxItemRows: 10000,
     minItemRows: 1,
     maxItemArea: 50000,
     minItemArea: 1,
@@ -81,10 +82,10 @@ export class TabsComponent implements AfterViewInit {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: false,
+      enabled: true,
     },
     resizable: {
-      enabled: false,
+      enabled: true,
     },
     swap: true,
     pushItems: true,
@@ -133,7 +134,7 @@ export class TabsComponent implements AfterViewInit {
         minCols: this.element.layout.cols,
         maxCols: this.element.layout.cols,
         minRows: 1,
-        maxRows: 100,
+        maxRows: 10000,
         maxItemCols: 60,
         minItemCols: 1,
         maxItemRows: 100,
@@ -252,7 +253,7 @@ export class TabsComponent implements AfterViewInit {
           minCols: 13,
           maxCols: 13,
           minRows: 1,
-          maxRows: 100,
+          maxRows: 10000,
           maxItemCols: 60,
           minItemCols: 1,
           maxItemRows: 100,
@@ -318,7 +319,7 @@ export class TabsComponent implements AfterViewInit {
           minCols: 13,
           maxCols: 13,
           minRows: 1,
-          maxRows: 100,
+          maxRows: 10000,
           maxItemCols: 60,
           minItemCols: 1,
           maxItemRows: 100,
@@ -375,7 +376,6 @@ export class TabsComponent implements AfterViewInit {
     } else {
       this.nextDisabled = false;
     }
-
   }
 
   changeTabHamburger(tab: FieldInterface, index: number) {

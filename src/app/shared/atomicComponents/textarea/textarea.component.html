@@ -1,3 +1,11 @@
-<mat-form-field class="textAreaFormField" appearance="outline">
-    <textarea matInput class="textArea" [placeholder]="element.label || ''">{{element.fValue}}</textarea>
-</mat-form-field>
+<div class="textareaContainer">
+  <label class="textAreaLabel" *ngIf="element.visibility != 1" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
+    element.label
+    }}<span *ngIf="
+        element.label && element.label.length > 0 && element.visibility != 1
+      ">:</span></label>
+  <mat-form-field class="textAreaFormField" appearance="outline">
+    <textarea matInput class="textArea" (input)="inputChanges($event)"
+      [placeholder]="element.label || ''">{{element.fValue}}</textarea>
+  </mat-form-field>
+</div>

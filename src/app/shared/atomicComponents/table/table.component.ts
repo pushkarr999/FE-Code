@@ -1,4 +1,4 @@
-import { flattenObject } from './../../../utilities/helpers';
+import { flattenObject2 } from './../../../utilities/helpers';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import {
@@ -20,7 +20,6 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   styleUrls: ['./table.component.scss'],
 })
 export class TableComponent implements OnChanges {
-
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   dataSource!: MatTableDataSource<any>;
   magicModeEnabled: boolean = false;
@@ -120,7 +119,7 @@ export class TableComponent implements OnChanges {
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
     this.element.fValue.forEach((value: any, index: number) => {
-      this.element.fValue[index] = flattenObject(value);
+      this.element.fValue[index] = flattenObject2(value);
       // !dangerous hardcode for checkbox in table
       this.element.fValue[index]['check'] = false;
     });
@@ -283,16 +282,23 @@ export class TableComponent implements OnChanges {
     }
 
     console.log('Child Found', child);
+
+    //! PUSH ALL PROPERTIES IN FIELD_VIEW
+    let apiChild = {
+      theme: child['1240'].theme,
+      layout: child['1240'].layout,
+    };
     if (child['1240'].layout !== undefined) {
       child['1240'].layout.cols -= skipCols;
     }
+
     droppedElement['1240']['layout'].x = child['1240'].layout.x - skipCols;
     droppedElement['1240']['layout'].y = 0;
     droppedElement['1240']['layout'].rows = 1;
     droppedElement['1240']['layout'].cols = skipCols;
 
     const view: FieldInterface = {
-      '1240': child['1240'],
+      '1240': apiChild,
       valRepresentation: child.valRepresentation,
     };
 

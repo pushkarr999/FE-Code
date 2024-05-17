@@ -76,6 +76,9 @@
   }
 }
 
+
+
+
 ::-webkit-scrollbar {
   display: none;
 }
@@ -127,6 +130,9 @@
   align-items: center;
   border-bottom: 1px solid var(--tabs-header-border-color);
   overflow: hidden;
+  z-index: 1000000000;
+  position: relative;
+  box-shadow: 0px 1px 4px 0px #00000018;
   .magicModeTab {
     margin-left: 1rem;
     width: 90%;

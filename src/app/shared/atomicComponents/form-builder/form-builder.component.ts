@@ -51,18 +51,38 @@ export class FormBuilderComponent implements OnInit {
       key: 'container',
       label: 'Form Title',
       fValue: '',
-      valueType: 5,
+      // valueType: 5,
       canEdit: true,
-      valRepresentation: 17,
+      valRepresentation: 21,
       layout: {
         x: 0,
         y: 0,
-        cols: 10,
+        cols: 20,
         rows: 5,
         dragEnabled: true,
         resizeEnabled: true,
 
         // minItemCols: 60,
+      },
+      childs: {
+        title: {
+          key: 'title',
+          label: 'Form Title',
+          fValue: 'Sar',
+          valueType: 5,
+          canEdit: true,
+          valRepresentation: 11,
+          layout: {
+            x: 0,
+            y: 0,
+            cols: 60,
+            rows: 2,
+            dragEnabled: true,
+            resizeEnabled: true,
+
+            // minItemCols: 60,
+          },
+        },
       },
     },
     // title: {

@@ -23,7 +23,8 @@ export class CustomStyleDirectives implements OnInit {
       if (this.element.theme) {
         //generate 4 digit random number to attach with key to form a unique class name
         const randomNumber = Math.floor(1000 + Math.random() * 9000).toString();
-        let key = this.element.key?.replaceAll('.', '') + randomNumber;
+        let key =
+          'cStyle' + this.element.key?.replaceAll('.', '') + randomNumber;
         key = key.replaceAll(' ', '');
 
         //add class to the element

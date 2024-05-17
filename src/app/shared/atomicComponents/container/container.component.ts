@@ -1,4 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import {
   AbstractControl,
   ControlValueAccessor,
@@ -29,7 +38,11 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     },
   ],
 })
-export class ContainerComponent implements OnInit, ControlValueAccessor {
+export class ContainerComponent
+  implements OnInit, ControlValueAccessor, OnChanges, AfterViewInit
+{
+  @ViewChild('containerComponent', { static: true })
+  containerComponent!: ElementRef;
   gridsterOptions: GridsterConfig = {}; // Options required for gridster
   @Input() bgColor: string = 'white'; // states the background color to be set for gridster element
   @Input() element!: FieldInterface; // container containing childs form elements
@@ -136,11 +149,32 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
     this.gridsterPolicy = this.element.childs || {};
     this.setGridsterOptions();
     this.addControls();
-    // this.fieldsFormArray
-    // this.fieldsFormArray.valueChanges.subscribe((data) => {
-    //   console.log('DAAATA');
-    //   this.onChange(this.fieldsFormArray.value);
-    // });
+    this.onChange(this.fieldsFormArray.value);
+
+    // console.log('DAAATA ',this.fieldsFormArray.);
+
+    this.fieldsFormArray.valueChanges.subscribe((data) => {
+      console.log('DAAATA ');
+      this.onChange(this.fieldsFormArray.value);
+    });
+  }
+  ngAfterViewInit(): void {
+    // setTimeout(() => {
+    //   console.log(
+    //     'containerComponent ',
+    //     this.containerComponent.nativeElement.offsetHeight
+    //   );
+    // }, 20);
+  }
+  inputChanges(event: any) {
+    this.onChange(event.target.value);
+  }
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log('CONTAINER VLAUE ', this.element.childs);
+    this.gridsterPolicy = this.element.childs || {};
+    this.setGridsterOptions();
+    this.addControls();
+    this.onChange(this.fieldsFormArray.value);
   }
   getObjectValues(obj: FieldInterface): FieldInterface[] {
     return Object.values(obj);
@@ -187,6 +221,7 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
             [this.shortTextValidator]
           ),
         });
+
         console.log('addformgroupp', item, returnGroup);
         break;
       case 6:
@@ -268,7 +303,8 @@ export class ContainerComponent implements OnInit, ControlValueAccessor {
   }
 
   onChange = (input: any) => {
-    console.log('WRITE VALUE', input);
+    console.log('CONTAINER VLAUE WRITE VALUE', input);
+    this.writeValue(input);
   };
 
   registerOnChange(onChange: any) {

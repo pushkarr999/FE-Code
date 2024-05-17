@@ -1,4 +1,8 @@
-<div class="tabsContainer" *ngIf="!magicModeEnabled">
+<div
+  class="tabsContainer"
+  *ngIf="!magicModeEnabled && element.elementType != 2"
+  [customStyle]="element"
+>
   <div #header class="tabsHeader">
     <div
       #scrollableTabHeader
@@ -40,15 +44,13 @@
       ></app-icon>
     </div>
   </div>
-  <!-- <app-ui-builder
+  <app-ui-builder
+    [bgColor]="bgColor"
     [gridsterOptions]="gridsterOptions"
     [gridsterPolicy]="gridsterPolicy"
-  ></app-ui-builder> -->
-
-  <app-form-builder
-    [gridsterOptions]="gridsterOptions"
-    [gridsterPolicy]="gridsterPolicy"
-  ></app-form-builder>
+  ></app-ui-builder>
+  <!-- <app-form-builder style="overflow: scroll;" [bgColor]="'white'" [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="gridsterPolicy"></app-form-builder> -->
 </div>
 
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu">
@@ -62,7 +64,7 @@
   </div>
 </mat-menu>
 
-<div class="tabsContainer" *ngIf="magicModeEnabled">
+<div class="tabsContainer" *ngIf="magicModeEnabled" [customStyle]="element">
   <div #header class="magicModeTabsHeader">
     <div
       #scrollableTabHeader
@@ -85,4 +87,35 @@
     [gridsterPolicy]="gridsterPolicy"
     [magicModeEnabled]="magicModeEnabled"
   ></app-ui-builder>
+</div>
+
+<div
+  class="tabsContainer"
+  *ngIf="element.elementType == 2"
+  [customStyle]="element"
+>
+  <div #header class="magicModeTabsHeader">
+    <div
+      #scrollableTabHeader
+      class="magicModeTab"
+      *ngIf="element.childs !== undefined"
+    >
+      <div
+        class="tab"
+        *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
+        [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
+        (click)="changeTab(element.childs[tabs], i)"
+      >
+        {{ element.childs[tabs].label }}
+      </div>
+    </div>
+  </div>
+  <!-- <app-ui-builder [gridsterOptions]="gridsterOptions" [bgColor]="'white'" [gridsterPolicy]="gridsterPolicy"
+    [magicModeEnabled]="magicModeEnabled"></app-ui-builder> -->
+  <app-form-builder
+    style="overflow: scroll"
+    [bgColor]="'white'"
+    [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="gridsterPolicy"
+  ></app-form-builder>
 </div>

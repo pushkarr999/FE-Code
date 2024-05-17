@@ -1,3 +1,12 @@
 <app-breadcrumb></app-breadcrumb>
-<div>DETAIL VIEW</div>
-<!-- <app-ui-builder [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy"></app-ui-builder> -->
+<div class="detailViewComponent">
+  <div class="headerdetailView">
+    <app-ui-builder [bgColor]="'#fff'" [gridsterOptions]="headerGridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['header']" [gridKey]="'header'" [viewMap]="viewMap"></app-ui-builder>
+  </div>
+
+  <div class="bodydetailView">
+    <app-ui-builder [bgColor]="'#F9FAFA'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['body']"
+      [gridKey]="'body'" [viewMap]="viewMap"></app-ui-builder>
+  </div>
+</div>

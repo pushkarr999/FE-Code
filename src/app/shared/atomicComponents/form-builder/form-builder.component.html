@@ -1,83 +1,52 @@
 <form class="formBuilder" (ngSubmit)="onSubmit()">
-  <gridster
-    [ngStyle]="{ 'background-color': bgColor }"
-    [options]="gridsterOptions"
-  >
-    <ng-container
-      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
-    >
-      <gridster-item
-        *ngIf="item && item.layout"
-        (click)="selectItem(item, $event)"
-        [item]="item.layout"
-      >
-        <div
-          [formGroup]="$any(fieldsFormArray.controls[i])"
-          class="form-group-controls"
-        >
-          <app-toggle
-            [formControlName]="item.key"
-            *ngIf="
+  <gridster [ngStyle]="{ 'background-color': bgColor }" [options]="gridsterOptions">
+    <ng-container *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
+      <gridster-item *ngIf="item && item.layout" (click)="selectItem(item, $event)" [item]="item.layout">
+        <div style="height: 100%;" [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
+          <app-toggle [formControlName]="item.key" *ngIf="
               item.key &&
               item.valRepresentation &&
               VAL_REPRESENTATION[item.valRepresentation] == 'TOGGLE'
-            "
-          ></app-toggle>
-          <app-dropdown
-            [formControlName]="item.key"
-            [element]="item"
-            *ngIf="
+            "></app-toggle>
+          <app-divider class="centerVertically" *ngIf="item.key &&
+          item.valRepresentation &&
+          VAL_REPRESENTATION[item.valRepresentation] == 'DIVIDER'" [element]="item"></app-divider>
+          <app-textarea [formControlName]="item.key"
+            *ngIf=" item.key !==undefined && item.valRepresentation !== undefined  && item.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.valRepresentation ] === 'TEXTAREA'"
+            [element]="item"></app-textarea>
+          <app-dropdown [formControlName]="item.key" [element]="item" *ngIf="
               item.key &&
               item.valRepresentation &&
               VAL_REPRESENTATION[item.valRepresentation] == 'DROPDOWN'
-            "
-          ></app-dropdown>
-          <app-checkbox
-            [formControlName]="item.key"
-            *ngIf="
+            "></app-dropdown>
+          <app-checkbox [formControlName]="item.key" *ngIf="
               item.key &&
               item.valRepresentation &&
               VAL_REPRESENTATION[item.valRepresentation] == 'CHECKBOX'
-            "
-          ></app-checkbox>
-          <app-textbox
-            [element]="item"
-            [formControlName]="item.key"
-            *ngIf="
+            "></app-checkbox>
+          <app-textbox [element]="item" [formControlName]="item.key" *ngIf="
               item.key &&
               item.valRepresentation &&
               VAL_REPRESENTATION[item.valRepresentation] == 'TEXTBOX'
-            "
-          ></app-textbox>
+            "></app-textbox>
 
-          <app-label-text
-            *ngIf="
+          <app-label-text *ngIf="
               item.key != undefined &&
               item.valRepresentation != undefined &&
               VAL_REPRESENTATION[item.valRepresentation] == 'TEXT'
-            "
-            [item]="item"
-          ></app-label-text>
-          <app-container
-            #ContainerComponent
-            [element]="item"
-            [formControlName]="item.key"
-            [bgColor]="'red'"
-            *ngIf="
+            " [item]="item"></app-label-text>
+
+          <app-container [element]="item" [formControlName]="item.key" [bgColor]="'white'" *ngIf="
               item.key != undefined &&
               item.valRepresentation != undefined &&
               VAL_REPRESENTATION[item.valRepresentation] == 'CONTAINER'
-            "
-          >
+            ">
           </app-container>
-          <app-button
-            [element]="item"
-            *ngIf="
+          <app-button [element]="item" *ngIf="
               item.key &&
               item.valRepresentation &&
               VAL_REPRESENTATION[item.valRepresentation] == 'BUTTON'
-            "
-          ></app-button>
+            "></app-button>
         </div>
       </gridster-item>
     </ng-container>

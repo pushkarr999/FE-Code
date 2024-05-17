@@ -1,10 +1,13 @@
 <!-- this is the main screen div -->
 
 <div id="mainContainer" class="magicModeContainer">
-  <div id="item">
-    -|-|-
+  <div id="item" *ngIf="floatingWindowVisible">
+    <div class="header">
+      <div id="header">Edit Properties</div>
+      <div (click)="toggleWindow()">X</div>
+    </div>
 
-    <!-- <app-floating-window></app-floating-window> -->
+    <app-floating-window [element]="selectedElement"></app-floating-window>
   </div>
   <!-- this is the top nav of magic mode -->
   <div class="magicModeTopNav" *ngIf="magicModeEnabled" #topNav>

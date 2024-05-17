@@ -193,6 +193,7 @@ export class UiBuilderComponent {
     if (!isNotPresent(item.cta)) {
       this.commonService.callCta(item);
     }
+    this.commonService.handleSelect(item);
   }
 
   //-----------draggable code experimentation

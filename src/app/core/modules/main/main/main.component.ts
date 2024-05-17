@@ -54,6 +54,8 @@ export class MainComponent {
 
   @ViewChild('topNav') topNav!: ElementRef;
   @ViewChild('sideNav') sideNav!: ElementRef;
+  floatingWindowVisible: Boolean = false;
+  selectedElement!: FieldInterface;
 
   magicModePolicy: any = {
     header: {
@@ -811,7 +813,6 @@ export class MainComponent {
     container?.addEventListener('mousemove', drag, false);
 
     function dragStart(e: any) {
-      console.log;
       if (e.type === 'touchstart') {
         initialX = e.touches[0].clientX - xOffset;
         initialY = e.touches[0].clientY - yOffset;
@@ -903,6 +904,13 @@ export class MainComponent {
           this.magicModeEnabled = element['isMagicEnabled'];
         if (typeof element['source'] == 'string')
           this.sourceCollection = element['source'];
+      });
+
+    this.commonService
+      .getSelectListener()
+      .subscribe((element: FieldInterface) => {
+        this.selectedElement = element;
+        this.toggleWindow();
       });
   }
   gridsterOptions: GridsterConfig = {
@@ -1314,6 +1322,15 @@ export class MainComponent {
         console.log('search error: ', err);
       }
     );
+  }
+
+  toggleWindow() {
+    this.floatingWindowVisible = !this.floatingWindowVisible;
+    if (this.floatingWindowVisible) {
+      setTimeout(() => {
+        this.makeFloatingWindow();
+      }, 20);
+    }
   }
 
   ctaFunctionCaller(element: FieldInterface) {

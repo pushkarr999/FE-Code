@@ -3,7 +3,10 @@
 }
 .toggleLabel {
   // position: fixed;
+  display: flex;
+  align-items: center;
   font-size: 0.75rem;
+  line-height: 0.975rem;
   color: #6c757d;
   margin-right: 4px;
   white-space: nowrap;

@@ -32,11 +32,12 @@ export class TextboxComponent implements ControlValueAccessor {
     //   this.element.fValue = event.target.value;
     //   this.oldValue = event.target.value;
     // }
-    // this.valueChanged(event?.target?.value?.length);
+    this.valueChanged(event?.target?.value);
   }
 
   valueChanged(value: any): void {
     this.onChange(value);
+    this.element.fValue = value;
   }
   writeValue(input: any) {
     console.log('WRITE VALUE', input);

@@ -29,6 +29,7 @@ export default interface FieldInterface {
   valRepresentation?: number;
   fType?: number; //DEPRECATED
   fValue?: any;
+  isVisible?: any;
   valueOptions?: Array<{
     key: string;
     label?: string;

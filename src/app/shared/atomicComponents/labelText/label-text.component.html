@@ -1,1 +1,6 @@
-<label [customStyle]="item">{{item.label}}</label>
+<label class="Label" *ngIf="item.visibility != 1" [ngClass]="{ 'disabled-label': !item.canEdit }">{{
+  item.label
+  }}<span *ngIf="
+        item.label && item.label.length > 0 && item.visibility != 1
+      ">:</span></label>
+<label [customStyle]="item">{{item.fValue}}</label>
