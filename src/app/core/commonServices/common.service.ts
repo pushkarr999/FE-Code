@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { GridsterConfig } from 'angular-gridster2';
 import { Subject } from 'rxjs';
-import { modifyBreadcrumb } from 'src/app/utilities/helpers';
+import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -13,14 +13,25 @@ export class CommonService {
   breadcrumb!: BreadcrumbInterface[];
   visibleCrumb!: BreadcrumbInterface[];
   hiddenCrumb!: BreadcrumbInterface[];
+  tabIndexes: { [key: string]: number } = {};
 
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
-  private magicModeToggleListener = new Subject<boolean>();
+  private magicModeToggleListener = new Subject<{
+    [key: string]: string | boolean;
+  }>();
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
+
+  getTabIndexes() {
+    return this.tabIndexes;
+  }
+
+  setTabIndexes(key: string, index: number) {
+    this.tabIndexes[key] = index;
+  }
 
   callCta(element: FieldInterface) {
     this.ctaListener.next(element);
@@ -64,7 +75,7 @@ export class CommonService {
     return this.ctaListener.asObservable();
   }
 
-  setMagicModeToggle(element: boolean) {
+  setMagicModeToggle(element: { [key: string]: string | boolean }) {
     this.magicModeToggleListener.next(element);
   }
 

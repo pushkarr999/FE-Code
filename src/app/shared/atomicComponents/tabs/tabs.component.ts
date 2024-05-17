@@ -13,6 +13,7 @@ import {
   GridsterConfig,
 } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -107,6 +108,16 @@ export class TabsComponent implements AfterViewInit {
   }
 
   ngOnInit() {
+    //set Tab Index or get if re-init
+    let tabIndexes = this.commonService.getTabIndexes();
+    console.log('TAB INIT CALLED', tabIndexes);
+    if (isNotPresent(tabIndexes[this.element.key])) {
+      console.log('TAB INIT CALLED', this.activeTabIndex);
+      this.commonService.setTabIndexes(this.element.key, 0);
+    } else {
+      this.activeTabIndex = tabIndexes[this.element.key];
+    }
+
     if (!this.magicModeEnabled) {
       this.gridsterOptions = {
         gridType: GridType.VerticalFixed,
@@ -200,10 +211,14 @@ export class TabsComponent implements AfterViewInit {
 
       this.totalTabs = Object.keys(this.element.childs).length - 1;
     }
+
     this.changeTabPolicy();
-    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
-      this.magicModeEnabled = element;
-    });
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        if (typeof element['isMagicEnabled'] == 'boolean')
+          this.magicModeEnabled = element['isMagicEnabled'];
+      });
   }
 
   ngAfterViewInit() {
@@ -388,19 +403,22 @@ export class TabsComponent implements AfterViewInit {
       this.checkPagination();
     }
     this.activeTabIndex = index;
+    this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
   }
 
   changeTab(tab: FieldInterface, index: number) {
     this.activeTabIndex = index;
+    this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
+    this.commonService.callCta(tab);
   }
 
   changeTabPolicy() {
     let objectKeys = Object.keys(this.element.childs);
     let key = objectKeys[this.activeTabIndex];
     this.gridsterPolicy = this.element.childs[key].childs;
-    // console.log('New Child Policy', this.gridsterPolicy);
+    console.log('New Child Policy', structuredClone(this.gridsterPolicy));
   }
 
   paginationPrevious() {

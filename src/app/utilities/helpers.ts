@@ -1,3 +1,4 @@
+import { keysToInsertInsideScreen, screenSizes } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
 import FieldInterface from './interfaces/field.interface';
 import ViewMapInterface, {
@@ -25,6 +26,21 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
   return [arr1, arr2];
 };
 
+export const insertFieldViewsIntoScreenSize = (obj: any) => {
+  let keys: string[] = keysToInsertInsideScreen;
+
+  for (let key of keys) {
+    console.log('Key in insert', key);
+    if (!isNotPresent(obj['1240'])) {
+      if (!isNotPresent(obj[key])) {
+        obj['1240'][key] = obj[key];
+      }
+    }
+  }
+
+  return obj;
+};
+
 export const makeGridsterPolicy = (
   policy: { [key: string]: FieldInterface },
   fields: FieldInterface[],
@@ -44,7 +60,7 @@ export const makeGridsterPolicy = (
     if (fieldViewIndex != -1) {
       policy[element] = {
         ...policy[element],
-        ...fieldViews[fieldViewIndex].view['1240'],
+        ...fieldViews[fieldViewIndex].view,
       };
     }
     if (fieldIndex != -1) {
@@ -61,6 +77,8 @@ export const makeGridsterPolicy = (
       policy[element].itemPerPage = resourcePerPage;
       policy[element].pageNumber = activePage;
     }
+    policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
+    console.log('policy element', policy[element]);
     if (policy[element].childs) {
       makeGridsterPolicy(
         policy[element].childs || {},
@@ -75,7 +93,7 @@ export const makeGridsterPolicy = (
 
 export const getKeysFromObject = (
   mapObject: { [key: string]: viewMapHelperInterface } | undefined, //figure out how to get rid of this undefined (this comes because childs is optional)
-  keys: string[],
+  keys: any,
   fieldviews: string[],
   tableElementKey?: string,
   tableKeys?: string[],
@@ -89,11 +107,24 @@ export const getKeysFromObject = (
         isNotPresent(mapObject[obj].elementType) &&
         mapObject[obj].elementType !== 0
       ) {
-        if (tableElementKey === '' && tableElementKey !== undefined)
-          keys.push(mapObject[obj].key);
-        else {
+        if (tableElementKey === '' && tableElementKey !== undefined) {
+          console.log('Keys inside', mapObject[obj].key);
+          // keys.push(mapObject[obj].key);
+          keys[mapObject[obj].key] = 1;
+        } else {
+          console.log('Keys inside outside', mapObject[obj].key);
           tableViewIds?.push(mapObject[obj].fieldviews_id);
-          keys.push(tableElementKey + '.' + mapObject[obj].key);
+          if (
+            tableElementKey !== undefined &&
+            isNotPresent(keys[tableElementKey])
+          ) {
+            keys[tableElementKey] = {};
+          }
+          console.log('Keys is this', keys);
+
+          if (tableElementKey !== undefined)
+            keys[tableElementKey][mapObject[obj].key] = 1;
+          // keys.push(tableElementKey + '.' + mapObject[obj].key);
         }
       }
       fieldviews.push(mapObject[obj].fieldviews_id);
@@ -131,7 +162,7 @@ export const getKeysFromObject = (
 
 export const getKeysFromViewMap = (
   viewMap: ViewMapInterface,
-  keys: string[],
+  keys: any,
   fieldviews: string[],
   tableKeys?: string[],
   tableViewIds?: string[],

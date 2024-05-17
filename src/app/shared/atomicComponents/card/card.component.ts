@@ -72,9 +72,12 @@ export class CardComponent implements AfterViewInit {
   };
 
   ngOnInit() {
-    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
-      this.magicModeEnabled = element;
-    });
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        if (typeof element['isMagicEnabled'] == 'boolean')
+          this.magicModeEnabled = element['isMagicEnabled'];
+      });
   }
 
   ngAfterViewInit() {

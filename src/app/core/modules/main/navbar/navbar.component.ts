@@ -200,306 +200,334 @@ export class NavbarComponent implements AfterViewInit {
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {
       ICON1: {
-        valRepresentation: 23,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          x: 0,
-          y: 0,
-          rows: 2,
-          cols: 3,
-        },
-        fValue: '../../../../../assets/images/logo.png',
-        key: 'Text123',
-        theme: {
-          width: '50%',
-          'margin-left': '0.5rem',
+        '1240': {
+          valRepresentation: 23,
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            x: 0,
+            y: 0,
+            rows: 2,
+            cols: 3,
+          },
+          fValue: '../../../../../assets/images/logo.png',
+          key: 'Text123',
+          theme: {
+            width: '50%',
+            'margin-left': '0.5rem',
+          },
         },
       },
     },
     body: {
       organization: {
-        label: 'Organization',
-        key: 'org',
-        fIcon: 'dashboard',
-        cta: {
-          click: {
-            type: 1,
-            detail: {
-              url: 'org',
-              view: 'list',
-            },
-          },
-        },
-        layout: {
-          x: 0,
-          y: 10,
-          rows: 2,
-          cols: 1,
-        },
-        visible: {
-          isVisible: true,
-        },
-        privilege: true,
-        valRepresentation: 14,
-        fValue: false,
-        childs: {
-          reports: {
-            label: 'Departments',
-            fIcon: 'department',
-            key: 'department',
-            visible: {
-              isVisible: true,
-            },
-            cta: {
-              click: {
-                type: 1,
-                detail: {
-                  url: 'department',
-                  view: 'list',
-                },
+        '1240': {
+          label: 'Organization',
+          key: 'org',
+          fIcon: 'dashboard',
+          cta: {
+            click: {
+              type: 1,
+              detail: {
+                url: 'org',
+                view: 'list',
               },
             },
-            privilege: true,
-            valRepresentation: 0,
           },
-          users: {
-            label: 'Users',
-            fIcon: 'users',
-            key: 'users',
-            visible: {
-              isVisible: true,
-            },
-            cta: {
-              click: {
-                type: 1,
-                detail: {
-                  url: 'users',
-                  view: 'list',
+          layout: {
+            x: 0,
+            y: 10,
+            rows: 2,
+            cols: 1,
+          },
+          visible: {
+            isVisible: true,
+          },
+          privilege: true,
+          valRepresentation: 14,
+          fValue: false,
+          childs: {
+            reports: {
+              '1240': {
+                label: 'Departments',
+                fIcon: 'department',
+                key: 'department',
+                visible: {
+                  isVisible: true,
                 },
+                cta: {
+                  click: {
+                    type: 1,
+                    detail: {
+                      url: 'department',
+                      view: 'list',
+                    },
+                  },
+                },
+                privilege: true,
+                valRepresentation: 0,
               },
             },
-            privilege: true,
-            valRepresentation: 0,
+            users: {
+              '1240': {
+                label: 'Users',
+                fIcon: 'users',
+                key: 'users',
+                visible: {
+                  isVisible: true,
+                },
+                cta: {
+                  click: {
+                    type: 1,
+                    detail: {
+                      url: 'users',
+                      view: 'list',
+                    },
+                  },
+                },
+                privilege: true,
+                valRepresentation: 0,
+              },
+            },
           },
         },
       },
       reports: {
-        label: 'Reports',
-        fIcon: 'reports',
-        key: 'report',
-        layout: {
-          x: 0,
-          y: 4,
-          rows: 2,
-          cols: 1,
-        },
-        visible: {
-          isVisible: true,
-        },
-        cta: {
-          click: {
-            type: 1,
-            detail: {
-              url: 'reports',
-              view: 'list',
+        '1240': {
+          label: 'Reports',
+          fIcon: 'reports',
+          key: 'report',
+          layout: {
+            x: 0,
+            y: 4,
+            rows: 2,
+            cols: 1,
+          },
+          visible: {
+            isVisible: true,
+          },
+          cta: {
+            click: {
+              type: 1,
+              detail: {
+                url: 'reports',
+                view: 'list',
+              },
             },
           },
+          theme: {
+            color: 'var(--body-regular)',
+            display: 'flex !important',
+            'align-items': 'center !important',
+            'justify-content': 'flex-start !important',
+            'margin-left': '0.5rem',
+            gap: '0.5rem',
+          },
+          privilege: true,
+          valRepresentation: 2,
         },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'margin-left': '0.5rem',
-          gap: '0.5rem',
-        },
-        privilege: true,
-        valRepresentation: 2,
       },
       devices: {
-        label: 'Devices',
-        fIcon: 'devices',
-        key: 'device',
-        layout: {
-          x: 0,
-          y: 7,
-          rows: 2,
-          cols: 1,
-        },
-        privilege: true,
-        visible: {
-          isVisible: true,
-        },
-        cta: {
-          click: {
-            type: 1,
-            detail: {
-              url: 'devices',
-              view: 'list',
+        '1240': {
+          label: 'Devices',
+          fIcon: 'devices',
+          key: 'device',
+          layout: {
+            x: 0,
+            y: 7,
+            rows: 2,
+            cols: 1,
+          },
+          privilege: true,
+          visible: {
+            isVisible: true,
+          },
+          cta: {
+            click: {
+              type: 1,
+              detail: {
+                url: 'devices',
+                view: 'list',
+              },
             },
           },
+          theme: {
+            color: 'var(--body-regular)',
+            display: 'flex !important',
+            'align-items': 'center !important',
+            'justify-content': 'flex-start !important',
+            'margin-left': '0.5rem',
+            gap: '0.5rem',
+          },
+          valRepresentation: 2,
         },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'margin-left': '0.5rem',
-          gap: '0.5rem',
-        },
-        valRepresentation: 2,
       },
       Workflow: {
-        label: 'Workflow',
-        fIcon: 'workflow',
-        key: 'workflow',
-        layout: {
-          x: 0,
-          y: 13,
-          rows: 2,
-          cols: 1,
-        },
-        visible: {
-          isVisible: true,
-        },
-        cta: {
-          click: {
-            type: 1,
-            detail: {
-              url: 'workflow',
-              view: 'detail',
+        '1240': {
+          label: 'Workflow',
+          fIcon: 'workflow',
+          key: 'workflow',
+          layout: {
+            x: 0,
+            y: 13,
+            rows: 2,
+            cols: 1,
+          },
+          visible: {
+            isVisible: true,
+          },
+          cta: {
+            click: {
+              type: 1,
+              detail: {
+                url: 'workflow',
+                view: 'detail',
+              },
             },
           },
+          theme: {
+            color: 'var(--body-regular)',
+            display: 'flex !important',
+            'align-items': 'center !important',
+            'justify-content': 'flex-start !important',
+            'margin-left': '0.5rem',
+            gap: '0.5rem',
+          },
+          valRepresentation: 2,
         },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'margin-left': '0.5rem',
-          gap: '0.5rem',
-        },
-        valRepresentation: 2,
       },
       Dashboard: {
-        label: 'Dashboard',
-        fIcon: 'dashboard',
-        key: 'dashboard',
-        layout: {
-          x: 0,
-          y: 1,
-          rows: 2,
-          cols: 1,
-        },
-        visible: {
-          isVisible: true,
-        },
-        cta: {
-          click: {
-            type: 1,
-            detail: {
-              url: 'dashboard',
-              view: 'list',
+        '1240': {
+          label: 'Dashboard',
+          fIcon: 'dashboard',
+          key: 'dashboard',
+          layout: {
+            x: 0,
+            y: 1,
+            rows: 2,
+            cols: 1,
+          },
+          visible: {
+            isVisible: true,
+          },
+          cta: {
+            click: {
+              type: 1,
+              detail: {
+                url: 'dashboard',
+                view: 'list',
+              },
             },
           },
+          theme: {
+            color: 'var(--body-regular)',
+            display: 'flex !important',
+            'align-items': 'center !important',
+            'justify-content': 'flex-start !important',
+            'margin-left': '0.5rem',
+            gap: '0.5rem',
+          },
+          valRepresentation: 2,
         },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'margin-left': '0.5rem',
-          gap: '0.5rem',
-        },
-        valRepresentation: 2,
       },
     },
     footer: {
       IMG: {
-        valRepresentation: 23,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          x: 1,
-          y: 0,
-          rows: 7,
-          cols: 10,
-        },
-        fValue: '../../../../../assets/images/client.png',
-        key: 'Text123',
-        theme: {
-          width: '80%',
-          'margin-left': '6%',
+        '1240': {
+          valRepresentation: 23,
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            x: 1,
+            y: 0,
+            rows: 7,
+            cols: 10,
+          },
+          fValue: '../../../../../assets/images/client.png',
+          key: 'Text123',
+          theme: {
+            width: '80%',
+            'margin-left': '6%',
+          },
         },
       },
       settings: {
-        valRepresentation: 7,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          x: 10,
-          y: 8,
-          rows: 3,
-          cols: 2,
-        },
-        fValue: 'settings',
-        key: 'Text123',
-        theme: {
-          width: '24px',
-          height: '24px',
-        },
-        childs: {
-          BUTTON: {
-            valRepresentation: 2,
-            visible: {
-              isVisible: true,
-            },
-            layout: {
-              x: 1,
-              y: 0,
-              rows: 2,
-              cols: 1,
-            },
-            cta: {
-              click: {
-                type: 0,
-                detail: {
-                  url: 'openMagic',
-                  view: 'navbar',
+        '1240': {
+          valRepresentation: 7,
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            x: 10,
+            y: 8,
+            rows: 3,
+            cols: 2,
+          },
+          fValue: 'settings',
+          key: 'Text123',
+          theme: {
+            width: '24px',
+            height: '24px',
+          },
+          childs: {
+            BUTTON: {
+              key: 'Text123',
+              visible: {
+                isVisible: true,
+              },
+              '1240': {
+                valRepresentation: 2,
+                visible: {
+                  isVisible: true,
+                },
+                layout: {
+                  x: 1,
+                  y: 0,
+                  rows: 2,
+                  cols: 1,
+                },
+                cta: {
+                  click: {
+                    type: 0,
+                    detail: {
+                      url: 'openMagic',
+                      view: 'navbar',
+                    },
+                  },
+                },
+                label: 'Magic Mode',
+
+                theme: {
+                  color: 'var(--body-regular)',
+                  'font-size': '12px',
+                  display: 'flex',
+                  'justify-items': 'flex-start',
                 },
               },
-            },
-            label: 'Magic Mode',
-            key: 'Text123',
-            theme: {
-              color: 'var(--body-regular)',
-              'font-size': '12px',
-              display: 'flex',
-              'justify-items': 'flex-start',
             },
           },
         },
       },
       alerts: {
-        valRepresentation: 7,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          x: 8,
-          y: 8,
-          rows: 3,
-          cols: 2,
-        },
-        fValue: 'alert',
-        key: 'Text123',
-        theme: {
-          width: '24px',
-          height: '24px',
+        '1240': {
+          valRepresentation: 7,
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            x: 8,
+            y: 8,
+            rows: 3,
+            cols: 2,
+          },
+          fValue: 'alert',
+          key: 'Text123',
+          theme: {
+            width: '24px',
+            height: '24px',
+          },
         },
       },
     },
@@ -610,13 +638,15 @@ export class NavbarComponent implements AfterViewInit {
       }
     });
 
-    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
-      console.log('Got to magic mode', element);
-      setTimeout(() => {
-        this.setHeaderOptions();
-        this.setFooterOptions();
-      }, 500);
-    });
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        console.log('Got to magic mode', element);
+        setTimeout(() => {
+          this.setHeaderOptions();
+          this.setFooterOptions();
+        }, 500);
+      });
   }
 
   ngAfterViewInit() {

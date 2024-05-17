@@ -1,4 +1,7 @@
-import { isNotPresent } from './../../../../utilities/helpers';
+import {
+  isNotPresent,
+  insertFieldViewsIntoScreenSize,
+} from './../../../../utilities/helpers';
 import {
   Component,
   ElementRef,
@@ -53,7 +56,7 @@ export class UiBuilderComponent {
   selectedItem!: FieldInterface | null;
   resizeTimeout!: ReturnType<typeof setTimeout>;
   viewId!: number;
-
+  screenSize: string = '1240';
   constructor(
     private commonService: CommonService,
     private router: Router,
@@ -82,7 +85,7 @@ export class UiBuilderComponent {
     this.viewId = Math.floor(1000 + Math.random() * 9000);
     const str = localStorage.getItem('breadcrumb');
 
-    console.log('>>>>>', str);
+    console.log('>>>>>', this.gridsterPolicy);
 
     if (str != null) {
       this.breadcrumb = JSON.parse(str);
@@ -90,9 +93,12 @@ export class UiBuilderComponent {
 
     console.log('>>>>>>', this.breadcrumb);
 
-    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
-      this.magicModeEnabled = element;
-    });
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        if (typeof element['isMagicEnabled'] == 'boolean')
+          this.magicModeEnabled = element['isMagicEnabled'];
+      });
   }
 
   ngAfterViewInit(): void {
@@ -195,7 +201,7 @@ export class UiBuilderComponent {
     item['gridKey'] = this.gridKey;
     event?.dataTransfer.setData('application/json', JSON.stringify(item));
     event.dataTransfer.dropEffect = 'move';
-    console.log('drag started', this.gridsterOptions);
+    console.log('drag started', item);
   }
   //-----------------------------------------
 
@@ -203,8 +209,8 @@ export class UiBuilderComponent {
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );
-
-    console.log('Dropped ELement', droppedElement.data);
+    droppedElement = droppedElement['1240'];
+    console.log('Dropped ELement', droppedElement);
     if (droppedElement.data !== undefined) {
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
@@ -216,7 +222,7 @@ export class UiBuilderComponent {
       this.createFields(fields, fieldViews);
 
       // this.gridsterPolicy['header']['ABC'] = fieldViews;
-      console.log('Dropped', fieldViews, itemComponent);
+      console.log('Dropped', this.gridKey);
     }
   }
 
@@ -267,7 +273,7 @@ export class UiBuilderComponent {
           fieldviews_id: result.savedData._id,
         };
 
-        this.insertInViewMap(viewMapObj, fieldId);
+        this.insertInViewMap(viewMapObj, field, result.savedData);
       },
       (err) => {
         console.log('search error: ', err);
@@ -275,13 +281,16 @@ export class UiBuilderComponent {
     );
   }
 
-  insertInViewMap(obj: any, id: string) {
-    if (this.gridKey == 'header') {
-      this.viewMap.header[id] = obj;
-    } else if (this.gridKey == 'body') {
-      this.viewMap.header[id] = obj;
-    } else if (this.gridKey == 'footer') {
-      this.viewMap.header[id] = obj;
+  insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
+    let id: string = field._id || '';
+    if (id !== '') {
+      if (this.gridKey == 'header') {
+        this.viewMap.header[id] = obj;
+      } else if (this.gridKey == 'body') {
+        this.viewMap.body[id] = obj;
+      } else if (this.gridKey == 'footer') {
+        this.viewMap.footer[id] = obj;
+      }
     }
 
     //handle a case in if where the obj goes inside child
@@ -296,6 +305,17 @@ export class UiBuilderComponent {
       (err) => {
         console.log('search error: ', err);
       }
+    );
+
+    let newField = { ...field, ...fieldView.view };
+    newField = insertFieldViewsIntoScreenSize(newField);
+    this.gridsterPolicy[id] = newField;
+    console.log(
+      'Updated Policy',
+      this.gridsterPolicy,
+      field,
+      fieldView,
+      newField
     );
   }
 }

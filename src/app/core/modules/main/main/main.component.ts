@@ -31,6 +31,7 @@ import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interfa
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
 
 @Component({
   selector: 'app-main',
@@ -44,102 +45,114 @@ export class MainComponent {
     private snackBar: MatSnackBar,
     private _overlayPositionBuilder: OverlayPositionBuilder,
     private router: Router,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private backendService: BackendService
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
+  sourceCollection: string = '';
 
   @ViewChild('topNav') topNav!: ElementRef;
   @ViewChild('sideNav') sideNav!: ElementRef;
 
-  magicModePolicy = {
+  magicModePolicy: any = {
     header: {
       ICON1: {
-        valRepresentation: 23,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          x: 0,
-          y: 0,
-          rows: 8,
-          cols: 8,
-        },
-        fValue: '../../../../../assets/images/logo.png',
         key: 'Text123',
-        theme: {
-          width: '65%',
-          'margin-left': '8%',
+        '1240': {
+          valRepresentation: 23,
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            x: 0,
+            y: 0,
+            rows: 8,
+            cols: 8,
+          },
+          fValue: '../../../../../assets/images/logo.png',
+
+          theme: {
+            width: '65%',
+            'margin-left': '8%',
+          },
         },
       },
       Toggle123: {
         key: 'Toggle',
-        desc: 'TOggle',
-        fValue: true,
-        canEdit: true,
-        // visibility: 1,
-        // label: 'Edit Mode',
-        valRepresentation: 19,
-        visible: {
-          isVisible: true,
-        },
-        theme: {
-          display: 'flex',
-          'justify-items': 'flex-start',
-        },
-        layout: {
-          x: 59,
-          y: 2,
-          rows: 4,
-          cols: 2,
+        '1240': {
+          desc: 'TOggle',
+          fValue: true,
+          canEdit: true,
+          // visibility: 1,
+          // label: 'Edit Mode',
+          valRepresentation: 19,
+          visible: {
+            isVisible: true,
+          },
+          theme: {
+            display: 'flex',
+            'justify-items': 'flex-start',
+          },
+          layout: {
+            x: 59,
+            y: 2,
+            rows: 4,
+            cols: 2,
+          },
         },
       },
       settings: {
-        valRepresentation: 7,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          x: 61,
-          y: 2,
-          rows: 4,
-          cols: 3,
-        },
-        fValue: 'settings',
         key: 'Text123',
-        theme: {
-          width: '24px',
-          height: '24px',
-          'margin-left': '40%',
-        },
-        childs: {
-          TEXT: {
-            valRepresentation: 2,
-            visible: {
-              isVisible: true,
-            },
-            layout: {
-              x: 1,
-              y: 0,
-              rows: 2,
-              cols: 1,
-            },
-            label: 'Exit',
-            key: 'Text123',
-            cta: {
-              click: {
-                type: 0,
-                detail: {
-                  url: 'closeMagic',
-                  view: 'navbar',
+        '1240': {
+          valRepresentation: 7,
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            x: 61,
+            y: 2,
+            rows: 4,
+            cols: 3,
+          },
+          fValue: 'settings',
+
+          theme: {
+            width: '24px',
+            height: '24px',
+            'margin-left': '40%',
+          },
+          childs: {
+            TEXT: {
+              '1240': {
+                valRepresentation: 2,
+                visible: {
+                  isVisible: true,
+                },
+                layout: {
+                  x: 1,
+                  y: 0,
+                  rows: 2,
+                  cols: 1,
+                },
+                label: 'Exit',
+                key: 'Text123',
+                cta: {
+                  click: {
+                    type: 0,
+                    detail: {
+                      url: 'closeMagic',
+                      view: 'navbar',
+                    },
+                  },
+                },
+                theme: {
+                  color: 'var(--body-regular)',
+                  'font-size': '12px',
+                  display: 'flex',
+                  'justify-items': 'flex-start',
                 },
               },
-            },
-            theme: {
-              color: 'var(--body-regular)',
-              'font-size': '12px',
-              display: 'flex',
-              'justify-items': 'flex-start',
             },
           },
         },
@@ -148,315 +161,359 @@ export class MainComponent {
 
     body: {
       TABS: {
-        valRepresentation: 15,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          x: 0,
-          y: 0,
-          rows: 1,
-          cols: 1,
-        },
-        childs: {
-          components: {
-            label: 'Components',
-            childs: {
-              TEXT: {
-                valRepresentation: 11,
-                visibility: 1,
-                visible: {
-                  isVisible: true,
-                },
-                layout: {
-                  x: 1,
-                  y: 1,
-                  rows: 2,
-                  cols: 11,
-                },
-                key: 'Text123',
-                label: 'Search',
-                theme: {
-                  color: 'blue',
-                },
-              },
-              CARD: {
-                valRepresentation: 25,
-                visible: {
-                  isVisible: true,
-                },
-                layout: {
-                  x: 1,
-                  y: 4,
-                  rows: 6,
-                  cols: 5,
-                },
-                label: 'Label Text inside Tab',
-                key: 'Text123',
-                theme: {
-                  color: 'blue',
-                },
-                childs: {
-                  ICON: {
-                    valRepresentation: 7,
+        '1240': {
+          valRepresentation: 15,
+          key: 'magicModeTabs',
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            x: 0,
+            y: 0,
+            rows: 1,
+            cols: 1,
+          },
+          childs: {
+            components: {
+              label: 'Components',
+              key: 'componentTabs',
+              childs: {
+                TEXT: {
+                  '1240': {
+                    valRepresentation: 11,
+                    visibility: 1,
                     visible: {
                       isVisible: true,
                     },
                     layout: {
-                      x: 0,
-                      y: 3,
-                      rows: 3,
-                      cols: 1,
+                      x: 1,
+                      y: 1,
+                      rows: 2,
+                      cols: 11,
                     },
-                    fValue: 'integer',
                     key: 'Text123',
+                    label: 'Search',
                     theme: {
-                      stroke: '#495057',
-                      width: '100%',
+                      color: 'blue',
                     },
                   },
-                  TEXT: {
-                    valRepresentation: 0,
+                },
+                CARD: {
+                  '1240': {
+                    valRepresentation: 25,
                     visible: {
                       isVisible: true,
                     },
                     layout: {
-                      x: 0,
-                      y: 8,
-                      rows: 3,
-                      cols: 1,
+                      x: 1,
+                      y: 4,
+                      rows: 6,
+                      cols: 5,
                     },
-                    label: 'Integer',
+                    label: 'Label Text inside Tab',
                     key: 'Text123',
                     theme: {
-                      'font-size': '12px',
-                      width: '100%',
-                      display: 'flex',
-                      'align-items': 'baseline',
-                      'justify-content': 'center',
+                      color: 'blue',
                     },
-                  },
-                },
-              },
-              CARD2: {
-                valRepresentation: 25,
-                visible: {
-                  isVisible: true,
-                },
-                layout: {
-                  x: 7,
-                  y: 4,
-                  rows: 6,
-                  cols: 5,
-                },
-                label: 'Label Text inside Tab',
-                key: 'Text123',
-                theme: {
-                  color: 'blue',
-                },
-                childs: {
-                  ICON: {
-                    valRepresentation: 7,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 0,
-                      y: 3,
-                      rows: 3,
-                      cols: 1,
-                    },
-                    fValue: 'float',
-                    key: 'Text123',
-                    theme: {
-                      stroke: '#495057',
-                      width: '100%',
-                    },
-                  },
-                  TEXT: {
-                    valRepresentation: 0,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 0,
-                      y: 8,
-                      rows: 3,
-                      cols: 1,
-                    },
-                    label: 'Float',
-                    key: 'Text123',
-                    theme: {
-                      'font-size': '12px',
-                      width: '100%',
-                      display: 'flex',
-                      'align-items': 'baseline',
-                      'justify-content': 'center',
-                    },
-                  },
-                },
-              },
-              CARD3: {
-                valRepresentation: 25,
-                visible: {
-                  isVisible: true,
-                },
-                layout: {
-                  x: 1,
-                  y: 11,
-                  rows: 6,
-                  cols: 5,
-                },
-                label: 'Label Text inside Tab',
-                key: 'Text123',
-                theme: {
-                  color: 'blue',
-                },
-                data: [
-                  {
-                    type: 3,
-                    dbConfig: {
-                      source: 'devices',
-                      index: false,
-                      dbType: 0,
-                    },
-                  },
-                  {
-                    // !SCREEN SIZE HARDCODED
-                    '1240': {
-                      valRepresentation: 0,
-                      label: 'Search',
-                      visible: {
-                        isVisible: true,
+                    childs: {
+                      ICON: {
+                        '1240': {
+                          valRepresentation: 7,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 3,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          fValue: 'integer',
+                          key: 'Text123',
+                          theme: {
+                            stroke: '#495057',
+                            width: '100%',
+                          },
+                        },
                       },
-                      layout: {
-                        rows: 5,
-                        cols: 10,
+                      TEXT: {
+                        '1240': {
+                          valRepresentation: 0,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 8,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          label: 'Integer',
+                          key: 'Text123',
+                          theme: {
+                            'font-size': '12px',
+                            width: '100%',
+                            display: 'flex',
+                            'align-items': 'baseline',
+                            'justify-content': 'center',
+                          },
+                        },
                       },
-                      key: 'Text123',
                     },
                   },
-                ],
-                childs: {
-                  ICON: {
-                    valRepresentation: 7,
+                },
+                CARD2: {
+                  '1240': {
+                    valRepresentation: 25,
                     visible: {
                       isVisible: true,
                     },
                     layout: {
-                      x: 0,
-                      y: 3,
-                      rows: 3,
-                      cols: 1,
+                      x: 7,
+                      y: 4,
+                      rows: 6,
+                      cols: 5,
                     },
-                    fValue: 'string',
+                    label: 'Label Text inside Tab',
                     key: 'Text123',
                     theme: {
-                      stroke: '#495057',
-                      width: '100%',
+                      color: 'blue',
+                    },
+                    childs: {
+                      ICON: {
+                        '1240': {
+                          valRepresentation: 7,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 3,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          fValue: 'float',
+                          key: 'Text123',
+                          theme: {
+                            stroke: '#495057',
+                            width: '100%',
+                          },
+                        },
+                      },
+                      TEXT: {
+                        key: 'Text123',
+                        '1240': {
+                          valRepresentation: 0,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 8,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          label: 'Float',
+
+                          theme: {
+                            'font-size': '12px',
+                            width: '100%',
+                            display: 'flex',
+                            'align-items': 'baseline',
+                            'justify-content': 'center',
+                          },
+                        },
+                      },
                     },
                   },
-                  TEXT: {
-                    valRepresentation: 0,
+                },
+                CARD3: {
+                  '1240': {
+                    valRepresentation: 25,
                     visible: {
                       isVisible: true,
                     },
                     layout: {
-                      x: 0,
-                      y: 8,
-                      rows: 3,
-                      cols: 1,
+                      x: 1,
+                      y: 11,
+                      rows: 6,
+                      cols: 5,
                     },
-                    label: 'String',
+                    label: 'Label Text inside Tab',
                     key: 'Text123',
                     theme: {
-                      'font-size': '12px',
-                      width: '100%',
-                      display: 'flex',
-                      'align-items': 'baseline',
-                      'justify-content': 'center',
+                      color: 'blue',
+                    },
+                    data: [
+                      {
+                        type: 3,
+                        dbConfig: {
+                          source: 'devices',
+                          index: false,
+                          dbType: 0,
+                        },
+                      },
+                      {
+                        // !SCREEN SIZE HARDCODED
+                        '1240': {
+                          valRepresentation: 0,
+                          label: 'Search',
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            rows: 5,
+                            cols: 10,
+                          },
+                          key: 'Text123',
+                        },
+                      },
+                    ],
+                    childs: {
+                      ICON: {
+                        '1240': {
+                          valRepresentation: 7,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 3,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          fValue: 'string',
+                          key: 'Text123',
+                          theme: {
+                            stroke: '#495057',
+                            width: '100%',
+                          },
+                        },
+                      },
+                      TEXT: {
+                        '1240': {
+                          valRepresentation: 0,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 8,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          label: 'String',
+                          key: 'Text123',
+                          theme: {
+                            'font-size': '12px',
+                            width: '100%',
+                            display: 'flex',
+                            'align-items': 'baseline',
+                            'justify-content': 'center',
+                          },
+                        },
+                      },
                     },
                   },
                 },
-              },
-              CARD4: {
-                valRepresentation: 25,
-                visible: {
-                  isVisible: true,
-                },
-                layout: {
-                  x: 7,
-                  y: 11,
-                  rows: 6,
-                  cols: 5,
-                },
-                label: 'Label Text inside Tab',
-                key: 'Text123',
-                theme: {
-                  color: 'blue',
-                },
-                childs: {
-                  ICON: {
-                    valRepresentation: 7,
+                CARD4: {
+                  '1240': {
+                    valRepresentation: 25,
                     visible: {
                       isVisible: true,
                     },
                     layout: {
-                      x: 0,
-                      y: 3,
-                      rows: 3,
-                      cols: 1,
+                      x: 7,
+                      y: 11,
+                      rows: 6,
+                      cols: 5,
                     },
-                    fValue: 'boolean',
+                    label: 'Label Text inside Tab',
                     key: 'Text123',
                     theme: {
-                      stroke: '#495057',
-                      width: '100%',
+                      color: 'blue',
                     },
-                  },
-                  TEXT: {
-                    valRepresentation: 0,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 0,
-                      y: 8,
-                      rows: 3,
-                      cols: 1,
-                    },
-                    label: 'Boolean',
-                    key: 'Text123',
-                    theme: {
-                      'font-size': '12px',
-                      width: '100%',
-                      display: 'flex',
-                      'align-items': 'baseline',
-                      'justify-content': 'center',
+                    childs: {
+                      ICON: {
+                        '1240': {
+                          valRepresentation: 7,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 3,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          fValue: 'boolean',
+                          key: 'Text123',
+                          theme: {
+                            stroke: '#495057',
+                            width: '100%',
+                          },
+                        },
+                      },
+                      TEXT: {
+                        '1240': {
+                          valRepresentation: 0,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 8,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          label: 'Boolean',
+                          key: 'Text123',
+                          theme: {
+                            'font-size': '12px',
+                            width: '100%',
+                            display: 'flex',
+                            'align-items': 'baseline',
+                            'justify-content': 'center',
+                          },
+                        },
+                      },
                     },
                   },
                 },
               },
             },
-          },
-          fields: {
-            label: 'Fields',
-            childs: {
-              TEXT: {
-                valRepresentation: 0,
-                visible: {
-                  isVisible: true,
+            fields: {
+              label: 'Fields',
+              key: 'fieldTabs',
+              cta: {
+                click: {
+                  type: 0,
+                  detail: {
+                    url: 'getExistingFields',
+                    view: 'magicMode',
+                  },
                 },
-                layout: {
-                  x: 1,
-                  y: 1,
-                  rows: 2,
-                  cols: 1,
-                },
-                label: 'Babel Text inside Tab',
-                key: 'Text123',
-                theme: {
-                  color: 'blue',
+              },
+              childs: {
+                TEXT: {
+                  '1240': {
+                    valRepresentation: 11,
+                    visibility: 1,
+                    visible: {
+                      isVisible: true,
+                    },
+                    layout: {
+                      x: 1,
+                      y: 1,
+                      rows: 2,
+                      cols: 11,
+                    },
+                    key: 'Text123',
+                    label: 'Search',
+                    theme: {
+                      color: 'blue',
+                    },
+                  },
                 },
               },
             },
@@ -838,6 +895,15 @@ export class MainComponent {
         }
       }
     });
+
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        if (typeof element['isMagicEnabled'] == 'boolean')
+          this.magicModeEnabled = element['isMagicEnabled'];
+        if (typeof element['source'] == 'string')
+          this.sourceCollection = element['source'];
+      });
   }
   gridsterOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
@@ -1206,6 +1272,50 @@ export class MainComponent {
     });
   }
 
+  getExistingFields() {
+    console.log('Getting existing fields', this.sourceCollection);
+
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: {
+        projection: {
+          fieldListTable: {
+            label: 1,
+            key: 1,
+          },
+        },
+        query: [
+          ['fieldListTable', 'skip', 0],
+          // ["name","groupList",""]
+        ],
+        fieldViews: ['00000125', '00000124', '00000123', '00000130'],
+      },
+      collection: 'fields',
+    };
+
+    this.backendService.read(data).subscribe(
+      (result: any) => {
+        console.log('This is the result', result);
+
+        // !THIS IS HARDCODED
+
+        this.createDynamicCard(
+          this.magicModePolicy['body'].TABS['1240'].childs.fields.childs,
+          result.result.data.fieldListTable
+        );
+        this.magicModePolicy['body'] = structuredClone(
+          this.magicModePolicy['body']
+        );
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
@@ -1218,6 +1328,9 @@ export class MainComponent {
           case 'closeMagic':
             this.closeMagicMode();
             break;
+          case 'getExistingFields':
+            this.getExistingFields();
+            break;
         }
       }
     }
@@ -1225,7 +1338,10 @@ export class MainComponent {
 
   openMagicMode() {
     this.magicModeEnabled = true;
-    this.commonService.setMagicModeToggle(this.magicModeEnabled);
+    let passObject = {
+      isMagicEnabled: true,
+    };
+    this.commonService.setMagicModeToggle(passObject);
     setTimeout(() => {
       this.setTopNavOptions();
       this.setSideNavOptions();
@@ -1234,6 +1350,109 @@ export class MainComponent {
 
   closeMagicMode() {
     this.magicModeEnabled = false;
-    this.commonService.setMagicModeToggle(this.magicModeEnabled);
+    let passObject = {
+      isMagicEnabled: false,
+    };
+    this.commonService.setMagicModeToggle(passObject);
+  }
+
+  createDynamicCard(
+    policy: { [key: string]: FieldInterface },
+    resultData: Array<{ [key: string]: string }>
+  ) {
+    console.log('Creating dynamic card', policy, resultData);
+    let card = {
+      '1240': {
+        valRepresentation: 25,
+        visible: {
+          isVisible: true,
+        },
+        field_key: 'newField',
+        layout: {
+          x: 1,
+          y: 4,
+          rows: 6,
+          cols: 5,
+        },
+        label: 'Label Text inside Tab',
+        key: 'Text123',
+        theme: {
+          color: 'blue',
+        },
+        childs: {
+          ICON: {
+            '1240': {
+              valRepresentation: 7,
+              visible: {
+                isVisible: true,
+              },
+              layout: {
+                x: 0,
+                y: 3,
+                rows: 3,
+                cols: 1,
+              },
+              fValue: 'integer',
+              key: 'Text123',
+              theme: {
+                stroke: '#495057',
+                width: '100%',
+              },
+            },
+          },
+          TEXT: {
+            '1240': {
+              valRepresentation: 0,
+              visible: {
+                isVisible: true,
+              },
+              field_key: 'ab',
+              layout: {
+                x: 0,
+                y: 8,
+                rows: 3,
+                cols: 1,
+              },
+              label: 'Integer',
+              key: 'Text123',
+              theme: {
+                'font-size': '12px',
+                width: '100%',
+                display: 'flex',
+                'align-items': 'baseline',
+                'justify-content': 'center',
+              },
+            },
+          },
+        },
+      },
+    };
+
+    let row = 1;
+    let column = 4;
+    let noOfCard = 0;
+    for (let data of resultData) {
+      if (noOfCard == 2) {
+        noOfCard = 0;
+        column += 7;
+        row = 1;
+      }
+      let subCard = structuredClone(card);
+      //used for fieldView Creation
+      subCard['1240'].layout.x = row;
+      subCard['1240'].layout.y = column;
+      subCard['1240'].field_key = data['key'];
+      subCard['1240'].label = data['label'];
+
+      //used for card display
+      subCard['1240'].key = data['_id'];
+      subCard['1240'].childs.TEXT['1240'].label = data['label'];
+      subCard['1240'].childs.TEXT['1240'].key = data['_id'];
+
+      row += 6;
+      noOfCard++;
+      policy[data['_id']] = subCard;
+    }
+    // (1,4) (7,4) (1,11)
   }
 }

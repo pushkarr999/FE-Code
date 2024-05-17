@@ -70,6 +70,10 @@ export default interface FieldInterface {
   dbOperator?: number;
   sourceCollection?: number;
   theme?: object; // check afterward
+
+  // !change this later
+  1240?: any;
+  view?: FieldInterface;
   cta?: {
     [key: string]: {
       affected?: any;

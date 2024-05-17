@@ -7,11 +7,12 @@ import {
   GridType,
   GridsterConfig,
 } from 'angular-gridster2';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import EnumInterface from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
   selector: 'app-table',
@@ -28,15 +29,19 @@ export class TableComponent implements OnChanges {
   dataType: string = 'list';
   childWidth: number = 0;
 
+  hoverTimeout!: any;
   selectAllCheckBox: boolean = false;
 
   @Input() columnWidth!: number;
-
+  @Input() viewMap!: ViewMapInterface;
   @Input() columnData!: { [key: string]: any };
   @Input() printHeader!: boolean;
   @Input() element!: FieldInterface;
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
   @Input() gridsterTableOptions: GridsterConfig = {
+    emptyCellDropCallback: (item: any, itemComponent: any) => {
+      this.onEmptyCell(item, itemComponent);
+    },
     gridType: GridType.Fixed,
     compactType: CompactType.CompactLeft,
     margin: 0,
@@ -73,10 +78,10 @@ export class TableComponent implements OnChanges {
     emptyCellDragMaxRows: 50,
     ignoreMarginInRow: false,
     draggable: {
-      enabled: false,
+      enabled: true,
     },
     resizable: {
-      enabled: false,
+      enabled: true,
       handles: {
         s: false,
         e: true,
@@ -100,11 +105,18 @@ export class TableComponent implements OnChanges {
     scrollToNewItems: false,
   };
 
-  constructor(private commonService: CommonService) {}
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService
+  ) {}
+
   ngOnInit() {
-    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
-      this.magicModeEnabled = element;
-    });
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        if (typeof element['isMagicEnabled'] == 'boolean')
+          this.magicModeEnabled = element['isMagicEnabled'];
+      });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
     this.element.fValue.forEach((value: any, index: number) => {
@@ -127,8 +139,11 @@ export class TableComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     this.gridsterTableOptions.fixedColWidth = this.columnWidth;
     this.gridsterTableOptions = {
+      emptyCellDropCallback: (item: any, itemComponent: any) => {
+        this.onEmptyCell(item, itemComponent);
+      },
       gridType: GridType.Fixed,
-      compactType: CompactType.CompactLeft,
+      compactType: CompactType.None,
       margin: 0,
       outerMargin: true,
       outerMarginTop: null,
@@ -164,10 +179,10 @@ export class TableComponent implements OnChanges {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: this.magicModeEnabled,
+        enabled: true,
       },
       resizable: {
-        enabled: this.magicModeEnabled,
+        enabled: true,
         handles: {
           s: false,
           e: true,
@@ -239,5 +254,191 @@ export class TableComponent implements OnChanges {
       }
       this.dataSource = new MatTableDataSource<any>(this.element.fValue);
     }
+  }
+
+  onEmptyCell(item: any, itemComponent: any) {
+    let droppedElement = JSON.parse(
+      item.dataTransfer.getData('application/json')
+    );
+
+    let skipCols = 2;
+    let x = itemComponent.x;
+    let child: FieldInterface = {};
+
+    // This resets the drag when we drop. The elements falls back into their space
+    if (this.element.childs !== undefined) {
+      let childKeys = Object.keys(this.element.childs);
+      childKeys.forEach((key: string) => {
+        if (this.element.childs !== undefined) {
+          let childCols: any = this.element.childs[key]['1240'].layout?.cols;
+          let childX: any = this.element.childs[key]['1240'].layout?.x;
+
+          let colSpan = childCols + childX;
+          console.log('Child Found', x, childX, colSpan);
+          if (x > childX && x < colSpan) {
+            child = this.element.childs[key];
+          }
+        }
+      });
+    }
+
+    console.log('Child Found', child);
+    if (child['1240'].layout !== undefined) {
+      child['1240'].layout.cols -= skipCols;
+    }
+    droppedElement['1240']['layout'].x = child['1240'].layout.x - skipCols;
+    droppedElement['1240']['layout'].y = 0;
+    droppedElement['1240']['layout'].rows = 1;
+    droppedElement['1240']['layout'].cols = skipCols;
+
+    const view: FieldInterface = {
+      '1240': child['1240'],
+      valRepresentation: child.valRepresentation,
+    };
+
+    if (child['label'] !== undefined) {
+      view['label'] = child['label'];
+    }
+
+    const updatedFieldView = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        view: view,
+      },
+      source: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [child['_id']]]],
+    };
+
+    console.log(
+      'Dropped ELement In Table',
+      itemComponent,
+      droppedElement,
+      this.element,
+      this.viewMap
+    );
+
+    this.createFieldViews(itemComponent, droppedElement, updatedFieldView);
+  }
+
+  createFieldViews(itemComponent: any, item: any, fieldView: any) {
+    let fieldId: string = item['1240'].key;
+    let fieldKey: string = item['1240'].field_key;
+
+    //! CAN BE OPTIMIZED
+    let fieldViews: FieldInterface = {
+      valRepresentation: 0,
+      label: item['1240'].label,
+      '1240': {
+        layout: item['1240'].layout,
+        theme: {
+          'font-size': '12px !important',
+          'font-weight': '400',
+          color: '#5B6885',
+          cursor: 'pointer',
+        },
+      },
+    };
+
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: fieldId,
+        fields_id: fieldId,
+        view: fieldViews,
+      },
+      source: 'fieldviews',
+    };
+
+    console.log('FIELD VIEW NEW', data);
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fieldViews', result);
+        let fieldviews_id = result.savedData._id;
+        let viewMapObj: any = {
+          key: fieldKey,
+          fieldviews_id: result.savedData._id,
+        };
+
+        this.updateViewMap(
+          viewMapObj,
+          fieldId,
+          fieldKey,
+          fieldviews_id,
+          fieldView
+        );
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  updateViewMap(
+    obj: any,
+    fieldId: string,
+    fieldKey: string,
+    fieldviews_id: string,
+    fieldView: any
+  ) {
+    //handle a case in if where the obj goes inside child
+    let insertObj = {
+      fieldviews_id: fieldviews_id,
+      key: fieldKey,
+    };
+
+    //! DANGEROUS HARDCODED FOR LIST VIEW TABLE
+    let bodyKeys = Object.keys(this.viewMap.body);
+    if (
+      this.viewMap.body[bodyKeys[0]].childs !== undefined &&
+      fieldId !== undefined
+    ) {
+      let child: any = this.viewMap.body[bodyKeys[0]].childs;
+      child[fieldId] = insertObj;
+    }
+    console.log('This is the viewMap', this.viewMap, bodyKeys[0]);
+    const data = {
+      _id: '00000001',
+      view: this.viewMap,
+    };
+    this.backendService.update(data).subscribe(
+      (result: any) => {
+        console.log('result of update viewMap', result);
+        this.updateCorrespondingFieldView(fieldView);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  updateCorrespondingFieldView(fieldView: any) {
+    this.backendService.updateAPI(fieldView).subscribe(
+      (result: any) => {
+        console.log('result of update viewMap', result);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  hoverFunction(column: FieldInterface, skipCols: number) {
+    if (column['_id'] !== undefined && column['1240'].layout !== undefined) {
+      console.log('Drag enter called', column, this.element);
+      column['1240'].layout.x += skipCols;
+      column['1240'].layout = { ...column['1240'].layout };
+    }
+  }
+
+  dropFunction(event: any) {
+    event.preventDefault();
+    console.log('This is a drop function');
   }
 }

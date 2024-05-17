@@ -30,3 +30,20 @@ export const VAL_REPRESENTATION: EnumInterface = {
   24: 'PAGINATOR',
   25: 'CARD',
 };
+
+export const keysToInsertInsideScreen: string[] = [
+  'valRepresentation',
+  'label',
+  'cta',
+  'visible',
+  'visibility',
+  'itemCount',
+  'itemPerPage',
+  'pageNumber',
+  'childs',
+  'fValue',
+  'canEdit',
+  'key',
+];
+
+export const screenSizes: string[] = ['1240'];

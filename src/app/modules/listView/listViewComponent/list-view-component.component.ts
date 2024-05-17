@@ -29,6 +29,8 @@ export class ListViewComponent implements OnInit {
   resourceCount: number = 150;
   resourcePerPage: number = 50;
   activePage: number = 1;
+  isMagicModeEnabled: boolean = false;
+  sourceCollection: string = '';
 
   tableKeys: string[] = [];
   fieldViewIds: string[] = [];
@@ -292,9 +294,6 @@ export class ListViewComponent implements OnInit {
   };
 
   gridsterOptions: GridsterConfig = {
-    // emptyCellDropCallback: (item: any, itemComponent: any) => {
-    //   this.onEmptyCell(item, itemComponent);
-    // },
     gridType: GridType.VerticalFixed,
     compactType: CompactType.None,
     margin: 0,
@@ -414,67 +413,73 @@ export class ListViewComponent implements OnInit {
   fieldViews: FieldInterface[] = [];
 
   ngOnInit() {
-    this.commonService.getMagicModeToggle().subscribe((element: boolean) => {
-      console.log('Got to magic mode', element);
-      setTimeout(() => {
-        this.gridsterOptions = {
-          //        emptyCellDropCallback: (item: any, itemComponent: any) => {
-          //   this.onEmptyCell(item, itemComponent);
-          // },
-          gridType: GridType.VerticalFixed,
-          compactType: CompactType.None,
-          margin: 0,
-          outerMargin: true,
-          outerMarginTop: null,
-          outerMarginRight: null,
-          outerMarginBottom: null,
-          outerMarginLeft: null,
-          useTransformPositioning: true,
-          mobileBreakpoint: 2,
-          minCols: 60,
-          maxCols: 60,
-          minRows: 1,
-          maxRows: 100,
-          maxItemCols: 60,
-          minItemCols: 1,
-          maxItemRows: 100,
-          minItemRows: 1,
-          maxItemArea: 50000,
-          minItemArea: 1,
-          defaultItemCols: 1,
-          defaultItemRows: 1,
-          fixedRowHeight: 16,
-          keepFixedHeightInMobile: false,
-          keepFixedWidthInMobile: false,
-          scrollSensitivity: 10,
-          scrollSpeed: 20,
-          enableEmptyCellClick: true,
-          enableOccupiedCellDrop: true,
-          enableEmptyCellContextMenu: true,
-          enableEmptyCellDrop: true,
-          enableEmptyCellDrag: false,
-          emptyCellDragMaxCols: 50,
-          emptyCellDragMaxRows: 50,
-          ignoreMarginInRow: false,
-          draggable: {
-            enabled: true,
-          },
-          resizable: {
-            enabled: true,
-          },
-          swap: true,
-          pushItems: true,
-          disablePushOnDrag: false,
-          disablePushOnResize: false,
-          pushDirections: { north: true, east: true, south: true, west: true },
-          pushResizeItems: false,
-          displayGrid: DisplayGrid.OnDragAndResize,
-          disableWindowResize: false,
-          disableWarnings: false,
-          scrollToNewItems: false,
-        };
-      }, 500);
-    });
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        console.log('Got to magic mode', element);
+        if (typeof element['isMagicEnabled'] == 'boolean')
+          this.isMagicModeEnabled = element['isMagicEnabled'];
+        setTimeout(() => {
+          this.gridsterOptions = {
+            gridType: GridType.VerticalFixed,
+            compactType: CompactType.None,
+            margin: 0,
+            outerMargin: true,
+            outerMarginTop: null,
+            outerMarginRight: null,
+            outerMarginBottom: null,
+            outerMarginLeft: null,
+            useTransformPositioning: true,
+            mobileBreakpoint: 2,
+            minCols: 60,
+            maxCols: 60,
+            minRows: 1,
+            maxRows: 100,
+            maxItemCols: 60,
+            minItemCols: 1,
+            maxItemRows: 100,
+            minItemRows: 1,
+            maxItemArea: 50000,
+            minItemArea: 1,
+            defaultItemCols: 1,
+            defaultItemRows: 1,
+            fixedRowHeight: 16,
+            keepFixedHeightInMobile: false,
+            keepFixedWidthInMobile: false,
+            scrollSensitivity: 10,
+            scrollSpeed: 20,
+            enableEmptyCellClick: true,
+            enableOccupiedCellDrop: true,
+            enableEmptyCellContextMenu: true,
+            enableEmptyCellDrop: true,
+            enableEmptyCellDrag: false,
+            emptyCellDragMaxCols: 50,
+            emptyCellDragMaxRows: 50,
+            ignoreMarginInRow: false,
+            draggable: {
+              enabled: this.isMagicModeEnabled,
+            },
+            resizable: {
+              enabled: this.isMagicModeEnabled,
+            },
+            swap: true,
+            pushItems: true,
+            disablePushOnDrag: false,
+            disablePushOnResize: false,
+            pushDirections: {
+              north: true,
+              east: true,
+              south: true,
+              west: true,
+            },
+            pushResizeItems: false,
+            displayGrid: DisplayGrid.OnDragAndResize,
+            disableWindowResize: false,
+            disableWarnings: false,
+            scrollToNewItems: false,
+          };
+        }, 500);
+      });
 
     // this.setGridsterPolicy();
 
@@ -570,7 +575,14 @@ export class ListViewComponent implements OnInit {
       (result: any) => {
         // this.tableData = [];
         this.viewMap = result.result.data.view;
+        this.sourceCollection = result.result.data.source;
 
+        //remember source of the viewMap
+        let passObj = {
+          isMagicEnabled: this.isMagicModeEnabled,
+          source: this.sourceCollection,
+        };
+        this.commonService.setMagicModeToggle(passObj);
         console.log('VIewMap', this.viewMap);
         const [
           fieldKeys,
@@ -578,13 +590,12 @@ export class ListViewComponent implements OnInit {
           tableKeys,
           tableViewIDs,
           tableProjection,
-        ] = getKeysFromViewMap(this.viewMap, [], [], [], [], {});
+        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
+        console.log('Projection', fieldKeys);
         let query: any = [];
-        let projection = getProjectionFromKeys(fieldKeys || []);
+        let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewID || [];
-
-        console.log('Projection', fieldKeys, projection);
 
         this.tableKeys = tableKeys || [];
         this.fieldViewIds = fieldViewID || [];
