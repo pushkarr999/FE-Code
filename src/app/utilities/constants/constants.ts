@@ -101,7 +101,7 @@ export const FIELD_PROPERTIES = [
   'access.control',
   'dependent',
   'parentId',
-  'visiblity',
+  'visibility',
 ];
 
 export const FIELDVIEW_PROPERTIES = [

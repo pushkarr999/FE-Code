@@ -2817,7 +2817,7 @@ export class FloatingWindowComponent implements OnInit {
   }
 
   print() {
-    console.log('GRDISTER POLICY SET ', this.gridsterPolicy);
+    console.log('inside print GRDISTER POLICY SET ', this.gridsterPolicy);
     let fields: FieldInterface = {};
     let fieldViews = {};
     let extra = {};
@@ -2853,6 +2853,30 @@ export class FloatingWindowComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.editingFieldView.fieldviews_id]]],
     };
+    // const temp = fieldViewData.data.view;
+
+    fieldViewData.data.view = {
+      ...fieldViewData.data.view,
+      1240: {
+        layout: {
+          x: 2,
+          y: 1,
+          rows: 1,
+          cols: 2,
+        },
+        valRepresentation: 0,
+      },
+      valRepresentation: 0,
+    };
+
+    console.log('fieldviewdata before update call', fieldViewData);
+    // fieldViewData.data.view.1240.layout = {
+    //   "x" : 2,
+    //   "y" : 1,
+    //   "rows" : 1,
+    //   "cols" : 2
+    // }
+
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
         console.log('field updated', fieldResult);
