@@ -29,6 +29,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   23: 'IMAGE',
   24: 'PAGINATOR',
   25: 'CARD',
+  26: 'FORM',
+  27: 'FORMBUILDER',
 };
 
 export const keysToInsertInsideScreen: string[] = [
@@ -113,5 +115,10 @@ export const FIELDVIEW_PROPERTIES = [
   '1440.visible',
   '2000.theme',
   '2000.visible',
+  '1240',
+  'cta',
+  'elementType',
+  'valRepresentation',
+  '_id',
   '1240.valRepresentation',
 ];

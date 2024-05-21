@@ -7,6 +7,7 @@ import {
   EventEmitter,
   ViewChild,
 } from '@angular/core';
+
 import {
   AbstractControl,
   FormArray,
@@ -18,12 +19,19 @@ import {
   CompactType,
   DisplayGrid,
   GridType,
+  GridsterConfig,
   GridsterItem,
 } from 'angular-gridster2';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
-import { isNotPresent } from 'src/app/utilities/helpers';
+import {
+  convertArrayToObject,
+  insertFieldViewsIntoScreenSize,
+  isNotPresent,
+} from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
   selector: 'app-form-builder',
@@ -33,244 +41,81 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class FormBuilderComponent implements OnInit {
   @Input() bgColor: string = 'transparent'; // background color of gridster
   @Input() isMagic: boolean = true; // whether magic mode is enabled or not
-  @Input() gridKey!: string; // what is parent of formBuilder component
+  @Input() gridKey!: number | string; // what is parent of formBuilder component
+  @Input() viewMap!: ViewMapInterface;
+  @Input() viewMapId: string = '00000002';
 
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
   selectedItem: any; // which item is selected in magic mode while editing
 
-  @Input() gridsterOptions: any = {}; // options needed for gridster
-
+  @Input() gridsterOptions!: GridsterConfig; // options needed for gridster
+  activeGridtserOption!: GridsterConfig;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
 
-  @Input() gridsterPolicy: { [key: string]: FieldInterface } = {
-    // policy to be rendered
-    container: {
-      key: 'container',
-      label: 'Form Title',
-      fValue: '',
-      // valueType: 5,
-      canEdit: true,
-      valRepresentation: 21,
-      layout: {
-        x: 0,
-        y: 0,
-        cols: 20,
-        rows: 5,
-        dragEnabled: true,
-        resizeEnabled: true,
-
-        // minItemCols: 60,
-      },
-      childs: {
-        title: {
-          key: 'title',
-          label: 'Form Title',
-          fValue: 'Sar',
-          valueType: 5,
-          canEdit: true,
-          valRepresentation: 11,
-          layout: {
-            x: 0,
-            y: 0,
-            cols: 60,
-            rows: 2,
-            dragEnabled: true,
-            resizeEnabled: true,
-
-            // minItemCols: 60,
-          },
-        },
-      },
-    },
-    // title: {
-    //   key: 'title',
-    //   label: 'Form Title',
-    //   fValue: '',
-    //   valueType: 5,
-    //   canEdit: true,
-    //   valRepresentation: 0,
-    //   layout: {
-    //     x: 0,
-    //     y: 0,
-    //     cols: 10,
-    //     rows: 2,
-    //     dragEnabled: true,
-    //     resizeEnabled: true,
-
-    //     // minItemCols: 60,
-    //   },
-    // },
-    input1: {
-      key: 'input1',
-      label: 'input1',
-      fValue: 'input1',
-      valueType: 5,
-      canEdit: true,
-      valRepresentation: 11,
-      layout: {
-        x: 0,
-        y: 0,
-        cols: 30,
-        rows: 2,
-        dragEnabled: true,
-        resizeEnabled: true,
-
-        // minItemCols: 60,
-      },
-    },
-    // input2: {
-    //   key: 'input2',
-    //   label: 'input2',
-    //   fValue: 'input2',
-    //   valueType: 5,
-    //   canEdit: true,
-    //   valRepresentation: 11,
-    //   layout: {
-    //     x: 3,
-    //     y: 3,
-    //     cols: 30,
-    //     rows: 2,
-    //     dragEnabled: true,
-    //     resizeEnabled: true,
-
-    //     // minItemCols: 60,
-    //   },
-    // },
-    // inputogglet2: {
-    //   key: 'toggle',
-    //   label: 'toggle',
-    //   fValue: true,
-    //   valueType: 0,
-    //   canEdit: true,
-    //   valRepresentation: 15,
-    //   layout: {
-    //     x: 3,
-    //     y: 3,
-    //     cols: 30,
-    //     rows: 2,
-    //     dragEnabled: true,
-    //     resizeEnabled: true,
-
-    //     // minItemCols: 60,
-    //   },
-    // },
-
-    // toggl2: {
-    //   key: 'toggl2',
-    //   label: 'toggl2',
-    //   fValue: false,
-    //   valueType: 0,
-    //   canEdit: true,
-    //   valRepresentation: 15,
-    //   layout: {
-    //     x: 3,
-    //     y: 3,
-    //     cols: 30,
-    //     rows: 2,
-    //     dragEnabled: true,
-    //     resizeEnabled: true,
-
-    //     // minItemCols: 60,
-    //   },
-    // },
-    // checkbix: {
-    //   key: 'checkbix',
-    //   label: 'checkbix',
-    //   fValue: false,
-    //   valueType: 0,
-    //   canEdit: true,
-    //   valRepresentation: 6,
-    //   layout: {
-    //     x: 3,
-    //     y: 3,
-    //     cols: 30,
-    //     rows: 2,
-    //     dragEnabled: true,
-    //     resizeEnabled: true,
-
-    //     // minItemCols: 60,
-    //   },
-    // },
-    btn: {
-      key: 'btn',
-      label: 'btn',
-      fValue: 'btn',
-      valueType: 5,
-      canEdit: true,
-      valRepresentation: 2,
-      layout: {
-        x: 5,
-        y: 5,
-        cols: 30,
-        rows: 2,
-        dragEnabled: true,
-        resizeEnabled: true,
-
-        // minItemCols: 60,
-      },
-    },
-    // dropdown: {
-    //   canEdit: true,
-    //   valRepresentation: 16,
-    //   key: 'dropdown',
-    //   layout: {
-    //     x: 5,
-    //     y: 10,
-    //     cols: 30,
-    //     rows: 2,
-    //     dragEnabled: true,
-    //     resizeEnabled: true,
-
-    //     // minItemCols: 60,
-    //   },
-    //   fValue: 'Key 1',
-    //   data: [
-    //     {
-    //       label: 'Label 1',
-    //       key: 'Key 1',
-    //     },
-    //     {
-    //       label: 'Label 2',
-    //       key: 'Key 2',
-    //     },
-    //     {
-    //       label: 'Label 2',
-    //       key: 'Key 2',
-    //     },
-    //     {
-    //       label: 'Label 2',
-    //       key: 'Key 2',
-    //     },
-    //     {
-    //       label: 'Label 2',
-    //       key: 'Key 2',
-    //     },
-    //     {
-    //       label: 'Label 2',
-    //       key: 'Key 2',
-    //     },
-    //     {
-    //       label: 'Label 2',
-    //       key: 'Key 2',
-    //     },
-    //     {
-    //       label: 'Label 2',
-    //       key: 'Key 2',
-    //     },
-    //     {
-    //       label: 'Label 2',
-    //       key: 'Key 2',
-    //     },
-    //   ],
-    // },
-  };
+  @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
 
   setGridsterOptions() {
     // sets the gridster options
-    this.gridsterOptions = structuredClone(this.gridsterOptions);
+    this.activeGridtserOption = {
+      emptyCellDropCallback: (item: any, itemComponent: any) => {
+        console.log('EMPTY CELL DROP CALLBACK');
+        this.onEmptyCellForm(item, itemComponent);
+      },
+      gridType: GridType.VerticalFixed,
+      compactType: CompactType.None,
+      margin: 0,
+      outerMargin: true,
+      outerMarginTop: null,
+      outerMarginRight: null,
+      outerMarginBottom: null,
+      outerMarginLeft: null,
+      useTransformPositioning: true,
+      mobileBreakpoint: 2,
+      minCols: this.gridsterOptions.minCols,
+      maxCols: this.gridsterOptions.maxCols,
+      minRows: 1,
+      maxRows: 10000,
+      maxItemCols: 60,
+      minItemCols: 1,
+      maxItemRows: 100,
+      minItemRows: 1,
+      maxItemArea: 50000,
+      minItemArea: 1,
+      defaultItemCols: 1,
+      defaultItemRows: 1,
+      fixedRowHeight: 16,
+      keepFixedHeightInMobile: false,
+      keepFixedWidthInMobile: false,
+      scrollSensitivity: 10,
+      scrollSpeed: 20,
+      enableEmptyCellClick: false,
+      enableOccupiedCellDrop: true,
+      enableEmptyCellContextMenu: true,
+      enableEmptyCellDrop: true,
+      enableEmptyCellDrag: false,
+      emptyCellDragMaxCols: 50,
+      emptyCellDragMaxRows: 50,
+      ignoreMarginInRow: false,
+      draggable: {
+        enabled: false,
+      },
+      resizable: {
+        enabled: false,
+      },
+      swap: true,
+      pushItems: true,
+      disablePushOnDrag: false,
+      disablePushOnResize: false,
+      pushDirections: { north: true, east: true, south: true, west: true },
+      pushResizeItems: false,
+      displayGrid: DisplayGrid.Always,
+      disableWindowResize: false,
+      disableWarnings: false,
+      scrollToNewItems: false,
+    };
     this.onResized();
   }
   getObjectValues(obj: FieldInterface): FieldInterface[] {
@@ -279,7 +124,9 @@ export class FormBuilderComponent implements OnInit {
   }
 
   constructor(
-    private formBuilder: FormBuilder // angular form builder used to create form.
+    private formBuilder: FormBuilder, // angular form builder used to create form.,
+    private commonService: CommonService,
+    private backendService: BackendService
   ) {}
   ngOnInit(): void {
     this.calculate(window.innerWidth);
@@ -341,29 +188,209 @@ export class FormBuilderComponent implements OnInit {
     console.log(' layout change in div on  ', item, itemComponent);
   }
 
-  onEmptyCell(item: any, itemComponent: any) {
-    // function called when element is dropped on empty cell
-    console.log(' layout empty in div on  ', item);
+  onEmptyCellForm(item: any, itemComponent: any) {
+    let droppedElement = JSON.parse(
+      item.dataTransfer.getData('application/json')
+    );
+    let action = droppedElement['action'];
+    console.log('Action is', action, droppedElement);
+    if (action === 'create' && droppedElement['1240'].data !== undefined) {
+      droppedElement = droppedElement['1240'];
+      let fieldViews = droppedElement.data[1];
+      let fields = droppedElement.data[0];
 
-    let draggedItem = JSON.parse(item.dataTransfer.getData('application/json'));
-    draggedItem['layout']['rows'] =
-      draggedItem['layout']['rows'] || itemComponent.rows;
-    draggedItem['layout']['cols'] =
-      draggedItem['layout']['cols'] || itemComponent;
-    draggedItem['layout']['x'] = itemComponent.x;
-    draggedItem['layout']['y'] = itemComponent.y;
-    draggedItem['action'] = 'create';
-    draggedItem['policy'] = this.gridsterPolicy;
-    draggedItem['gridKey'] = this.gridKey;
-    draggedItem['canEdit'] = item.canEdit || true;
-    draggedItem['valueType'] = 5;
-    this.recursiveSetFkeys(draggedItem);
-    // this.commonService.selectedElement(draggedItem);
-    // this.gridsterPolicy.view.push(draggedItem);
-    // this.commonService.setGridsterPolicy(this.gridsterPolicy)
-    // this.gridsterPolicy.push(draggedItem);
-    this.addControls();
-    console.log('ajseufkcbds', draggedItem);
+      // !SCREEN SIZE HARDCODED
+      fieldViews['1240']['layout'].x = itemComponent.x;
+      fieldViews['1240']['layout'].y = itemComponent.y;
+      this.createFields(fields, fieldViews);
+    } else if (action === 'existingField') {
+      droppedElement['1240']['layout'].x = itemComponent.x;
+      droppedElement['1240']['layout'].y = itemComponent.y;
+
+      this.createExistingFieldViews(itemComponent, droppedElement);
+    }
+  }
+
+  // This creates fields on drag and drop of new fields
+  createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: fields,
+      viewMapId: this.viewMapId,
+      source: 'fields',
+    };
+
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fields', result);
+        this.createFieldViews(fieldViews, result.savedData);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  // This creates field views on drag and drop of existing fields
+  createExistingFieldViews(itemComponent: any, item: any) {
+    let fieldId: string = item['1240'].key;
+    let fieldKey: string = item['1240'].field_key;
+
+    //! CAN BE OPTIMIZED
+    let fieldViews: FieldInterface = {
+      valRepresentation: 0,
+      label: item['1240'].label,
+      '1240': {
+        layout: item['1240'].layout,
+        theme: {
+          'font-size': '12px !important',
+          'font-weight': '400',
+        },
+      },
+    };
+
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: fieldId,
+        fields_id: fieldId,
+        view: fieldViews,
+      },
+      source: 'fieldviews',
+    };
+
+    console.log('FIELD VIEW NEW', data);
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fieldViews', result);
+        let fieldviews_id = result.savedData._id;
+        let viewMapObj: any = {
+          key: fieldKey,
+          fieldviews_id: result.savedData._id,
+        };
+
+        let fieldObj = {
+          _id: fieldId,
+        };
+
+        this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  // This creates field views on drag and drop of new fields
+  createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
+    let fieldId: string = field._id || '';
+    let fieldKey: string = field.key || '';
+
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: fieldId,
+        fields_id: fieldId,
+        view: fieldViews,
+      },
+      source: 'fieldviews',
+    };
+
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fieldViews', result);
+        let viewMapObj: any = {
+          key: fieldKey,
+          fieldviews_id: result.savedData._id,
+        };
+
+        this.insertInViewMap(viewMapObj, field, result.savedData);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  // This updates viewMap on drag and drop of new fields
+  insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
+    let id: string = field._id || '';
+    if (id !== '') {
+      if (this.gridKey == 'header') {
+        this.viewMap.header[id] = obj;
+      } else if (this.gridKey == 'body') {
+        this.viewMap.body[id] = obj;
+      } else if (this.gridKey == 'footer') {
+        this.viewMap.footer[id] = obj;
+      }
+    }
+
+    let body = this.viewMap['body'];
+    let bodyKeys = Object.keys(body);
+    let tabs = body[bodyKeys[0]].childs;
+    if (tabs !== undefined) {
+      let tabKeys = Object.keys(tabs);
+      let key: any = this.gridKey;
+      let tabPolicy = tabs[tabKeys[key]].childs;
+      if (tabPolicy !== undefined) tabPolicy[id] = obj;
+    }
+    console.log('ViewMap inserted', this.viewMap);
+    //handle a case in if where the obj goes inside child
+    // const data = {
+    //   _id: '00000001',
+    //   view: this.viewMap,
+    // };
+
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        view: this.viewMap,
+      },
+      source: 'viewmaps',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.viewMapId]]],
+    };
+    this.backendService.updateAPI(data).subscribe(
+      (result: any) => {
+        console.log('result of update viewMap', result);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+
+    let newField = { ...field, ...fieldView.view };
+    newField = insertFieldViewsIntoScreenSize(newField);
+    // ! SEVERE SCREEN SIZE HARDCODE
+    if (isNotPresent(newField['1240'].visible)) {
+      newField['1240'].visible = {
+        isVisible: true,
+      };
+    }
+    // ! ---------------------------
+
+    // this.gridsterPolicy[id] = newField;
+    // this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+    // // this.commonService.handleSelect(newField);
+    // console.log(
+    //   'Updated Policy',
+    //   this.gridsterPolicy,
+    //   field,
+    //   fieldView,
+    //   newField
+    // );
   }
 
   selectItem(item: any, event: any): void {
@@ -535,8 +562,12 @@ export class FormBuilderComponent implements OnInit {
   }
 
   // function called when form is submitted
-  onSubmit() {
+  onSubmit(item: FieldInterface) {
     console.log('form submitted', this.fieldsFormArray.value);
+    console.log('form submitted ', item);
+
+    item.fValue = this.fieldsFormArray.value;
+    if (!isNotPresent(item.fValue)) this.commonService.callCta(item);
     this.fieldsFormArray.markAllAsTouched();
   }
 }

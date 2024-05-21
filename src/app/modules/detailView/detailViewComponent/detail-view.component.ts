@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
   CompactType,
   DisplayGrid,
@@ -6,7 +7,9 @@ import {
   GridsterConfig,
 } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  convertArrayToObject,
   getKeysFromViewMap,
   makeGridsterPolicy,
 } from 'src/app/utilities/helpers';
@@ -23,7 +26,7 @@ import ViewMapInterface, {
 export class DetailViewComponent implements OnInit {
   viewMap!: ViewMapInterface;
   viewMapId: string = '00000002';
-
+  resourceId!: string;
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
@@ -142,8 +145,34 @@ export class DetailViewComponent implements OnInit {
   };
   ngOnInit(): void {
     this.getViewMap('00000002');
+    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
+      if (element.cta) {
+        if (element.cta['click']?.type == 0) {
+          this.ctaFunctionCaller(element);
+        }
+      }
+    });
+    console.log('route ', this.route.url.split('/').at(-1));
+    this.resourceId = this.route.url.split('/').at(-1) as string;
   }
-  constructor(private backendService: BackendService) {}
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+        console.log('Function Name', functionName);
+        switch (functionName) {
+          case 'updateAPI':
+            this.updateAPI(element);
+            break;
+        }
+      }
+    }
+  }
+  constructor(
+    private backendService: BackendService,
+    private commonService: CommonService,
+    private route: Router
+  ) {}
 
   getViewMap(_id: string) {
     const data = {
@@ -177,7 +206,7 @@ export class DetailViewComponent implements OnInit {
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
         let query: any = [
-          ['_id', 'eq', '0000000000000201'],
+          ['_id', 'eq', this.resourceId],
           ['I', 'last', ''],
         ];
         let projection = fieldKeys;
@@ -235,5 +264,21 @@ export class DetailViewComponent implements OnInit {
         console.log('search error: ', err);
       }
     );
+  }
+  updateAPI(item: FieldInterface) {
+    console.log('UPDATE API ', item.fValue);
+    const updateData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: convertArrayToObject(item.fValue),
+      source: 'devices',
+      viewMapId: '00000001',
+      query: [['_id', 'in', [this.resourceId]]],
+    };
+    this.backendService.updateAPI(updateData).subscribe((result: any) => {
+      console.log('UPDATE API RESULTS ', result);
+    });
   }
 }

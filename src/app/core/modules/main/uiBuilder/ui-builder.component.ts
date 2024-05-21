@@ -1,6 +1,10 @@
 import {
   isNotPresent,
   insertFieldViewsIntoScreenSize,
+  getRecursiveFvalue,
+  unflattenObject,
+  getBifurcatedDataFromField,
+  flattenObj,
 } from './../../../../utilities/helpers';
 import {
   Component,
@@ -120,6 +124,10 @@ export class UiBuilderComponent {
       emptyCellDropCallback: (item: any, itemComponent: any) => {
         this.onEmptyCell(item, itemComponent);
       },
+      itemChangeCallback: (item: any, itemComponent: any) => {
+        console.log('ITEM CALLED', item, itemComponent);
+        this.onPositionChanged(itemComponent.el?.id);
+      },
       gridType: this.gridsterOptions.gridType,
       compactType: CompactType.None,
       margin: 0,
@@ -187,7 +195,9 @@ export class UiBuilderComponent {
     if (!isNotPresent(item.cta)) {
       this.commonService.callCta(item);
     }
-    this.commonService.handleSelect(item);
+    if (this.magicModeEnabled) {
+      this.commonService.handleSelect(item);
+    }
   }
 
   //-----------draggable code experimentation
@@ -221,6 +231,54 @@ export class UiBuilderComponent {
       droppedElement['1240']['layout'].y = itemComponent.y;
 
       this.createExistingFieldViews(itemComponent, droppedElement);
+    }
+  }
+
+  onPositionChanged(item: string) {
+    if (this.magicModeEnabled) {
+      console.log('ITEM CHANGE', item);
+      console.log('CHANGED ITEM ', this.gridsterPolicy[item]);
+      let fields: FieldInterface = {};
+      let fieldViews: FieldInterface = {};
+      let extra = {};
+      getBifurcatedDataFromField(
+        flattenObj(this.gridsterPolicy[item]),
+        fields,
+        fieldViews,
+        extra
+      );
+      fields = unflattenObject(fields);
+      fieldViews = unflattenObject(fieldViews);
+      extra = unflattenObject(extra);
+
+      getBifurcatedDataFromField(extra, {}, fieldViews, {});
+      console.log(
+        'BIFURCATED FIELDS ',
+        this.gridsterPolicy[item],
+        fields,
+        'FIELDVIEWS ',
+        fieldViews,
+        extra
+      );
+      const fieldViewData = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        data: { view: fieldViews },
+        source: 'fieldviews',
+        // "viewMapId": "00000001",
+        query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
+      };
+      console.log('fieldviewsDATA ', fieldViews);
+      this.backendService.updateAPI(fieldViewData).subscribe(
+        (fieldViewResult: any) => {
+          console.log('field updated', fieldViewResult);
+        },
+        (error: any) => {
+          console.log('error while updating', error);
+        }
+      );
     }
   }
 

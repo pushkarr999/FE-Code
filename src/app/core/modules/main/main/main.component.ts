@@ -55,6 +55,7 @@ export class MainComponent {
 
   @ViewChild('topNav') topNav!: ElementRef;
   @ViewChild('sideNav') sideNav!: ElementRef;
+
   floatingWindowVisible: Boolean = false;
   selectedElement!: FieldInterface;
 
@@ -358,6 +359,7 @@ export class MainComponent {
                       },
                       {
                         // !SCREEN SIZE HARDCODED
+                        valRepresentation: 0,
                         '1240': {
                           valRepresentation: 0,
                           label: 'Search',
@@ -1172,6 +1174,11 @@ export class MainComponent {
     },
   };
   private _overlayRef!: OverlayRef;
+
+  getNotification() {
+    this.toggleWindow();
+  }
+
   openInfoToaster() {
     this.snackBar.openFromComponent(ToasterComponent, {
       duration: 1000000000000,

@@ -12,6 +12,7 @@
       -->
 
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         (click)="callCta(item.value['1240'])"
@@ -29,6 +30,7 @@
         ! valRepresentation - DIVIDER
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -48,6 +50,7 @@
         ! valRepresentation - BUTTON
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -64,6 +67,7 @@
         ! valRepresentation - TABLE
       -->
       <gridster-item
+        [id]="item.key"
         class="tableHeight gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -89,6 +93,7 @@
         ! valRepresentation - CHIPS
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -106,6 +111,7 @@
         ! valRepresentation - ICON
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -123,6 +129,7 @@
         ! valRepresentation - IMAGE
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -143,6 +150,7 @@
         ! valRepresentation - TOGGLE CHIP
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -164,6 +172,7 @@
         ! valRepresentation - FILTER
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -184,6 +193,7 @@
         ! valRepresentation - TEXTBOX
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -201,6 +211,7 @@
         ! valRepresentation - TEXTAREA
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -219,6 +230,7 @@
         ! valRepresentation - ACCORDION
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -236,10 +248,11 @@
         ></app-accordion>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - TABS
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -251,15 +264,18 @@
         "
       >
         <app-tabs
+          [bgColor]="bgColor"
           [element]="item.value['1240']"
           [magicModeEnabled]="magicModeEnabled"
+          [viewMap]="viewMap"
         ></app-tabs>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - DATE_PICKER
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -274,10 +290,11 @@
         <app-date-picker [element]="item.value['1240']"></app-date-picker>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - TIME_PICKER
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -292,10 +309,11 @@
         <app-timepicker [element]="item.value['1240']"></app-timepicker>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - DATE_TIME_PICKER
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -312,10 +330,11 @@
         ></app-date-time-picker>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - CHECKBOX
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -330,10 +349,11 @@
         <app-checkbox [element]="item.value['1240']"></app-checkbox>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - TOGGLE
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -347,10 +367,11 @@
         <app-toggle [element]="item.value['1240']"></app-toggle>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - DROPDOWN
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -365,10 +386,11 @@
         <app-dropdown [element]="item.value['1240']"></app-dropdown>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - COLOR_PICKER
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -383,10 +405,11 @@
         <app-color-picker [element]="item.value['1240']"></app-color-picker>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - PAGINATOR
       -->
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="
@@ -401,10 +424,11 @@
         <app-paginator [element]="item.value['1240']"></app-paginator>
       </gridster-item>
 
-      <!-- 
+      <!--
         ! valRepresentation - CARD
       -->
       <gridster-item
+        [id]="item.key"
         draggable="true"
         (dragstart)="onDragStart($event, item.value)"
         class="gridsterItem"
@@ -425,6 +449,7 @@
       </gridster-item>
 
       <gridster-item
+        [id]="item.key"
         class="gridsterItem"
         [item]="item.value['1240'].layout"
         *ngIf="

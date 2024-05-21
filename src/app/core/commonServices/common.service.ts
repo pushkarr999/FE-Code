@@ -16,7 +16,7 @@ export class CommonService {
   tabIndexes: { [key: string]: number } = {};
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
-
+  magicMode: boolean = false;
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{
@@ -95,11 +95,15 @@ export class CommonService {
   }
 
   setMagicModeToggle(element: { [key: string]: string | boolean }) {
+    this.magicMode = element['isMagicEnabled'] as boolean;
     this.magicModeToggleListener.next(element);
   }
 
   getMagicModeToggle() {
     return this.magicModeToggleListener.asObservable();
+  }
+  getMagicMode() {
+    return this.magicMode;
   }
 
   setMagicModeAction(element: any) {
