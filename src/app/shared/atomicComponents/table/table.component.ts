@@ -33,6 +33,7 @@ export class TableComponent implements OnChanges {
 
   @Input() columnWidth!: number;
   @Input() viewMap!: ViewMapInterface;
+  @Input() viewMapId!: string;
   @Input() columnData!: { [key: string]: any };
   @Input() printHeader!: boolean;
   @Input() element!: FieldInterface;
@@ -327,9 +328,24 @@ export class TableComponent implements OnChanges {
       this.viewMap
     );
 
-    this.createFieldViews(itemComponent, droppedElement, updatedFieldView);
+    if (droppedElement['action'] == 'existingField')
+      this.createFieldViews(itemComponent, droppedElement, updatedFieldView);
+    else if (droppedElement['action'] == 'create') {
+      droppedElement = droppedElement['1240'];
+      let fieldViews = droppedElement.data[1];
+      let fields = droppedElement.data[0];
+
+      // !SCREEN SIZE HARDCODED
+      fieldViews['1240']['layout'].x = child['1240'].layout.x - skipCols;
+      fieldViews['1240']['layout'].y = 0;
+      fieldViews['1240']['layout'].rows = 1;
+      fieldViews['1240']['layout'].cols = skipCols;
+
+      this.createFields(fields, fieldViews, updatedFieldView);
+    }
   }
 
+  //This is for existing fields
   createFieldViews(itemComponent: any, item: any, fieldView: any) {
     let fieldId: string = item['1240'].key;
     let fieldKey: string = item['1240'].field_key;
@@ -372,13 +388,7 @@ export class TableComponent implements OnChanges {
           fieldviews_id: result.savedData._id,
         };
 
-        this.updateViewMap(
-          viewMapObj,
-          fieldId,
-          fieldKey,
-          fieldviews_id,
-          fieldView
-        );
+        this.updateViewMap(fieldId, fieldKey, fieldviews_id, fieldView);
       },
       (err) => {
         console.log('search error: ', err);
@@ -387,7 +397,6 @@ export class TableComponent implements OnChanges {
   }
 
   updateViewMap(
-    obj: any,
     fieldId: string,
     fieldKey: string,
     fieldviews_id: string,
@@ -410,13 +419,20 @@ export class TableComponent implements OnChanges {
     }
     console.log('This is the viewMap', this.viewMap, bodyKeys[0]);
     const data = {
-      _id: '00000001',
-      view: this.viewMap,
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        view: this.viewMap,
+      },
+      source: 'viewmaps',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.viewMapId]]],
     };
-    this.backendService.update(data).subscribe(
+    this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('result of update viewMap', result);
-        this.updateCorrespondingFieldView(fieldView);
+        this.updateCorrespondingFieldView(fieldView, fieldviews_id, fieldKey);
       },
       (err) => {
         console.log('search error: ', err);
@@ -424,10 +440,96 @@ export class TableComponent implements OnChanges {
     );
   }
 
-  updateCorrespondingFieldView(fieldView: any) {
+  updateCorrespondingFieldView(
+    fieldView: any,
+    fieldviews_id: string,
+    fieldKey: string
+  ) {
     this.backendService.updateAPI(fieldView).subscribe(
       (result: any) => {
+        let projection = this.commonService.getFieldProjection();
+        let fieldView = this.commonService.getFieldViewsId();
+
+        projection['deviceListTable'][fieldKey] = 1;
+        fieldView.push(fieldviews_id);
+        this.commonService.setFieldProjection(projection);
+        this.commonService.setFieldViewsId(fieldView);
+
+        this.commonService.changePage(0);
         console.log('result of update viewMap', result);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  createFields(
+    fields: FieldInterface,
+    fieldViews: FieldInterface,
+    updatedFieldView: FieldInterface
+  ) {
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: fields,
+      viewMapId: this.viewMapId,
+      source: 'fields',
+    };
+
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fields', result);
+        this.createNewFieldViews(
+          fieldViews,
+          result.savedData,
+          updatedFieldView
+        );
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  // This creates field views on drag and drop of new fields
+  createNewFieldViews(
+    fieldViews: FieldInterface,
+    field: FieldInterface,
+    updatedFieldView: FieldInterface
+  ) {
+    let fieldId: string = field._id || '';
+    let fieldKey: string = field.key || '';
+
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: fieldId,
+        fields_id: fieldId,
+        view: fieldViews,
+      },
+      source: 'fieldviews',
+    };
+
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fieldViews', result);
+        let viewMapObj: any = {
+          key: fieldKey,
+          fieldviews_id: result.savedData._id,
+        };
+        this.updateViewMap(
+          fieldId,
+          fieldKey,
+          result.savedData._id,
+          updatedFieldView
+        );
+        // this.insertInViewMap(viewMapObj, field, result.savedData);
       },
       (err) => {
         console.log('search error: ', err);

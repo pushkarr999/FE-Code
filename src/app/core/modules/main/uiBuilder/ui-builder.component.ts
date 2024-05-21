@@ -45,6 +45,7 @@ export class UiBuilderComponent {
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   @Input() gridsterOptions!: GridsterConfig;
   @Input() viewMap!: ViewMapInterface;
+  @Input() viewMapId!: string;
   gridsterActiveOptions!: GridsterConfig;
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
@@ -71,7 +72,6 @@ export class UiBuilderComponent {
   };
   onResized() {
     window.dispatchEvent(new Event('resize'));
-    console.log('// this.adjustNameGap( itemComponent)');
   }
 
   @HostListener('window:resize', ['$event'])
@@ -85,13 +85,9 @@ export class UiBuilderComponent {
     this.viewId = Math.floor(1000 + Math.random() * 9000);
     const str = localStorage.getItem('breadcrumb');
 
-    console.log('>>>>>', this.gridsterPolicy);
-
     if (str != null) {
       this.breadcrumb = JSON.parse(str);
     }
-
-    console.log('>>>>>>', this.breadcrumb);
 
     this.commonService
       .getMagicModeToggle()
@@ -106,10 +102,8 @@ export class UiBuilderComponent {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('changes have occurred', changes);
     this.setGridsterOptions();
   }
-
 
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
@@ -198,11 +192,11 @@ export class UiBuilderComponent {
 
   //-----------draggable code experimentation
   onDragStart(event: any, item: FieldInterface) {
-    item['action'] = 'create';
+    if (item['action'] == undefined) item['action'] = 'create';
     item['gridKey'] = this.gridKey;
     event?.dataTransfer.setData('application/json', JSON.stringify(item));
     event.dataTransfer.dropEffect = 'move';
-    console.log('drag started', item);
+    console.log('drag started', item, event);
   }
   //-----------------------------------------
 
@@ -210,9 +204,10 @@ export class UiBuilderComponent {
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );
-    droppedElement = droppedElement['1240'];
-    console.log('Dropped ELement', droppedElement);
-    if (droppedElement.data !== undefined) {
+    let action = droppedElement['action'];
+    console.log('Action is', action, droppedElement);
+    if (action === 'create' && droppedElement['1240'].data !== undefined) {
+      droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
 
@@ -221,12 +216,15 @@ export class UiBuilderComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
 
       this.createFields(fields, fieldViews);
+    } else if (action === 'existingField') {
+      droppedElement['1240']['layout'].x = itemComponent.x;
+      droppedElement['1240']['layout'].y = itemComponent.y;
 
-      // this.gridsterPolicy['header']['ABC'] = fieldViews;
-      console.log('Dropped', this.gridKey);
+      this.createExistingFieldViews(itemComponent, droppedElement);
     }
   }
 
+  // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
     const data = {
       orgs_id: '00000002',
@@ -234,7 +232,7 @@ export class UiBuilderComponent {
       users_id: '00000001',
       roles_id: '00000001',
       data: fields,
-      viewMapId: '00000001',
+      viewMapId: this.viewMapId,
       source: 'fields',
     };
 
@@ -249,6 +247,60 @@ export class UiBuilderComponent {
     );
   }
 
+  // This creates field views on drag and drop of existing fields
+  createExistingFieldViews(itemComponent: any, item: any) {
+    let fieldId: string = item['1240'].key;
+    let fieldKey: string = item['1240'].field_key;
+
+    //! CAN BE OPTIMIZED
+    let fieldViews: FieldInterface = {
+      valRepresentation: 0,
+      label: item['1240'].label,
+      '1240': {
+        layout: item['1240'].layout,
+        theme: {
+          'font-size': '12px !important',
+          'font-weight': '400',
+        },
+      },
+    };
+
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: fieldId,
+        fields_id: fieldId,
+        view: fieldViews,
+      },
+      source: 'fieldviews',
+    };
+
+    console.log('FIELD VIEW NEW', data);
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fieldViews', result);
+        let fieldviews_id = result.savedData._id;
+        let viewMapObj: any = {
+          key: fieldKey,
+          fieldviews_id: result.savedData._id,
+        };
+
+        let fieldObj = {
+          _id: fieldId,
+        };
+
+        this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+  }
+
+  // This creates field views on drag and drop of new fields
   createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
@@ -282,6 +334,7 @@ export class UiBuilderComponent {
     );
   }
 
+  // This updates viewMap on drag and drop of new fields
   insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
     let id: string = field._id || '';
     if (id !== '') {
@@ -295,11 +348,24 @@ export class UiBuilderComponent {
     }
 
     //handle a case in if where the obj goes inside child
+    // const data = {
+    //   _id: '00000001',
+    //   view: this.viewMap,
+    // };
+
     const data = {
-      _id: '00000001',
-      view: this.viewMap,
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        view: this.viewMap,
+      },
+      source: 'viewmaps',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.viewMapId]]],
     };
-    this.backendService.update(data).subscribe(
+    this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('result of update viewMap', result);
       },
@@ -310,8 +376,17 @@ export class UiBuilderComponent {
 
     let newField = { ...field, ...fieldView.view };
     newField = insertFieldViewsIntoScreenSize(newField);
+    // ! SEVERE SCREEN SIZE HARDCODE
+    if (isNotPresent(newField['1240'].visible)) {
+      newField['1240'].visible = {
+        isVisible: true,
+      };
+    }
+    // ! ---------------------------
+
     this.gridsterPolicy[id] = newField;
     this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+    // this.commonService.handleSelect(newField);
     console.log(
       'Updated Policy',
       this.gridsterPolicy,

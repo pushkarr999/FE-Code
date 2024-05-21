@@ -22,6 +22,7 @@ import ViewMapInterface, {
 })
 export class DetailViewComponent implements OnInit {
   viewMap!: ViewMapInterface;
+  viewMapId: string = '00000002';
 
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},

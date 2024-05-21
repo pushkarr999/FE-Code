@@ -14,6 +14,8 @@ export class CommonService {
   visibleCrumb!: BreadcrumbInterface[];
   hiddenCrumb!: BreadcrumbInterface[];
   tabIndexes: { [key: string]: number } = {};
+  fieldViewIds: string[] = [];
+  fieldProjection: any = {};
 
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
@@ -25,6 +27,22 @@ export class CommonService {
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FieldInterface>();
+
+  getFieldViewsId() {
+    return this.fieldViewIds;
+  }
+
+  setFieldViewsId(fieldViewIds: string[]) {
+    this.fieldViewIds = fieldViewIds;
+  }
+
+  getFieldProjection() {
+    return this.fieldProjection;
+  }
+
+  setFieldProjection(projection: any) {
+    this.fieldProjection = projection;
+  }
 
   getTabIndexes() {
     return this.tabIndexes;

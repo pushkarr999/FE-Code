@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { Location } from '@angular/common';
 import {
   FlexibleConnectedPositionStrategy,
   FlexibleConnectedPositionStrategyOrigin,
@@ -46,7 +46,8 @@ export class MainComponent {
     private _overlayPositionBuilder: OverlayPositionBuilder,
     private router: Router,
     private dialog: MatDialog,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private location: Location
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
@@ -1358,6 +1359,7 @@ export class MainComponent {
     let passObject = {
       isMagicEnabled: true,
     };
+    this.location.go('magic' + this.router.url);
     this.commonService.setMagicModeToggle(passObject);
     setTimeout(() => {
       this.setTopNavOptions();
@@ -1366,6 +1368,9 @@ export class MainComponent {
   }
 
   closeMagicMode() {
+    let url = this.router.url;
+    url.replace('magic', '');
+    this.location.go(url);
     this.magicModeEnabled = false;
     let passObject = {
       isMagicEnabled: false,
@@ -1379,6 +1384,7 @@ export class MainComponent {
   ) {
     console.log('Creating dynamic card', policy, resultData);
     let card = {
+      action: 'existingFields',
       '1240': {
         valRepresentation: 25,
         visible: {
@@ -1456,6 +1462,7 @@ export class MainComponent {
       }
       let subCard = structuredClone(card);
       //used for fieldView Creation
+      subCard['action'] = 'existingField';
       subCard['1240'].layout.x = row;
       subCard['1240'].layout.y = column;
       subCard['1240'].field_key = data['key'];

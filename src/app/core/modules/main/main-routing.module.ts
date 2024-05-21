@@ -10,19 +10,23 @@ const routes: Routes = [
       {
         path: 'list/:moduleName',
         loadChildren: () =>
-          import('../../../modules/listView/list-view.module').then((m) => m.ListViewModule),
+          import('../../../modules/listView/list-view.module').then(
+            (m) => m.ListViewModule
+          ),
       },
       {
         path: 'detail/:moduleName',
         loadChildren: () =>
-          import('../../../modules/detailView/detail-view.module').then((m) => m.DetailViewModule),
-      }
-    ]
+          import('../../../modules/detailView/detail-view.module').then(
+            (m) => m.DetailViewModule
+          ),
+      },
+    ],
   },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class MainRoutingModule { }
+export class MainRoutingModule {}
