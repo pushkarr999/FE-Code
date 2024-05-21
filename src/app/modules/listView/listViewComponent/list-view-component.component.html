@@ -1,6 +1,7 @@
 <div class="listViewComponent">
   <div class="headerListView">
     <app-breadcrumb></app-breadcrumb>
+    <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader>
     <app-ui-builder
       [bgColor]="'#fff'"
       [gridsterOptions]="gridsterOptions"
@@ -11,6 +12,10 @@
   </div>
 
   <div class="bodyListView">
+    <app-loader
+      style="margin: 50%; display: block"
+      *ngIf="isLoading"
+    ></app-loader>
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
       [gridsterOptions]="gridsterOptions"

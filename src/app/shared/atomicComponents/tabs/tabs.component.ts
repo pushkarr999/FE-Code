@@ -408,6 +408,8 @@ export class TabsComponent implements AfterViewInit {
   }
 
   changeTab(tab: FieldInterface, index: number) {
+    console.log('change tab called..');
+
     this.activeTabIndex = index;
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
@@ -469,7 +471,5 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs++;
     this.nextDisabled = false;
-
   }
-
 }

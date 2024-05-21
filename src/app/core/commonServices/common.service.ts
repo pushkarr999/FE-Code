@@ -8,12 +8,12 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Injectable({
   providedIn: 'root',
 })
-
 export class CommonService {
   breadcrumb!: BreadcrumbInterface[];
   visibleCrumb!: BreadcrumbInterface[];
   hiddenCrumb!: BreadcrumbInterface[];
   tabIndexes: { [key: string]: number } = {};
+  currentUrl: any;
 
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
@@ -99,7 +99,6 @@ export class CommonService {
   getGridsterListener() {
     return this.gridsterListener.asObservable();
   }
-
 
   getPageListener() {
     return this.pageListener.asObservable();

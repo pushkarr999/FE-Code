@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 import {
   CompactType,
   DisplayGrid,
@@ -6,6 +7,7 @@ import {
   GridsterConfig,
 } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   getKeysFromViewMap,
   makeGridsterPolicy,
@@ -139,10 +141,37 @@ export class DetailViewComponent implements OnInit {
     disableWarnings: false,
     scrollToNewItems: false,
   };
+  isLoading: Boolean = true;
+  // uri: any;
   ngOnInit(): void {
+    // this.router.events.subscribe((event) => {
+    //   if (event instanceof NavigationEnd) {
+    //     const currentUrl = event.urlAfterRedirects;
+    //     this.uri = currentUrl;
+    //     console.log('Current URL:', currentUrl);
+    //   }
+    // });
+
     this.getViewMap('00000002');
   }
-  constructor(private backendService: BackendService) {}
+  constructor(
+    private backendService: BackendService,
+    private commonService: CommonService,
+    private router: Router
+  ) {}
+
+  getIdFromUrl(url: any) {
+    // Extract the query string part from the URL
+    const queryString = url.split('?')[1];
+
+    // Parse the query string
+    const params = new URLSearchParams(queryString);
+
+    // Get the 'id' parameter
+    const id = params.get('id');
+
+    return id;
+  }
 
   getViewMap(_id: string) {
     const data = {
@@ -159,8 +188,10 @@ export class DetailViewComponent implements OnInit {
       collection: 'viewmaps',
     };
 
+    this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        this.isLoading = false;
         console.log('getViewMap result: ', result);
         // this.tableData = [];
 
@@ -175,10 +206,18 @@ export class DetailViewComponent implements OnInit {
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
+        // let query: any = [
+        //   ['_id', 'eq', '0000000000000201'],
+        //   ['I', 'last', ''],
+        // ];
+        console.log('ROUTE ', this.router.url);
+
+        const currentId = this.getIdFromUrl(this.commonService.currentUrl);
         let query: any = [
-          ['_id', 'eq', '0000000000000201'],
+          ['_id', 'eq', currentId],
           ['I', 'last', ''],
         ];
+
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewID || [];
 
@@ -186,11 +225,14 @@ export class DetailViewComponent implements OnInit {
         this.getViewData(query, projection, fieldviews_id);
       },
       (err) => {
+        this.isLoading = true;
         console.log('search error: ', err);
       }
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
+    console.log('check kar', query);
+
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -205,8 +247,10 @@ export class DetailViewComponent implements OnInit {
       collection: 'devices',
     };
 
+    this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        this.isLoading = false;
         // makeGridsterPolicy()
         console.log('search result: ', result);
         // makeGridsterPolicy()
@@ -231,6 +275,7 @@ export class DetailViewComponent implements OnInit {
         console.log('New gridster', structuredClone(this.gridsterPolicy));
       },
       (err) => {
+        this.isLoading = true;
         console.log('search error: ', err);
       }
     );

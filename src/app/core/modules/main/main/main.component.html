@@ -1,15 +1,19 @@
 <!-- this is the main screen div -->
-
-<div id="mainContainer" class="magicModeContainer">
+<app-loader class="loader" *ngIf="isLoading == true"></app-loader>
+<div *ngIf="isLoading != true" id="mainContainer" class="magicModeContainer">
   <div id="item" *ngIf="floatingWindowVisible">
     <div class="header">
       <div id="header">Edit Properties</div>
       <div (click)="toggleWindow()">X</div>
     </div>
 
-    <app-floating-window (closeWindowEmitter)="getNotification()" [element]="selectedElement"></app-floating-window>
+    <app-floating-window
+      (closeWindowEmitter)="getNotification()"
+      [element]="selectedElement"
+    ></app-floating-window>
   </div>
   <!-- this is the top nav of magic mode -->
+  <!-- <app-loader></app-loader> -->
   <div class="magicModeTopNav" *ngIf="magicModeEnabled" #topNav>
     ==
     <app-ui-builder
@@ -25,6 +29,7 @@
     [ngStyle]="{ height: magicModeEnabled ? '95vh' : '100vh' }"
   >
     <!-- this is the side nav of magic mode -->
+    <!-- <app-loader></app-loader> -->
     <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
       <app-ui-builder
         [gridsterOptions]="magicModeSideNavGridsterOptions"

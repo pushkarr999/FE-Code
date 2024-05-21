@@ -1,12 +1,27 @@
 <app-breadcrumb></app-breadcrumb>
 <div class="detailViewComponent">
   <div class="headerdetailView">
-    <app-ui-builder [bgColor]="'#fff'" [gridsterOptions]="headerGridsterOptions"
-      [gridsterPolicy]="gridsterPolicy['header']" [gridKey]="'header'" [viewMap]="viewMap"></app-ui-builder>
+    <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader>
+    <app-ui-builder
+      [bgColor]="'#fff'"
+      [gridsterOptions]="headerGridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['header']"
+      [gridKey]="'header'"
+      [viewMap]="viewMap"
+    ></app-ui-builder>
   </div>
 
   <div class="bodydetailView">
-    <app-ui-builder [bgColor]="'#F9FAFA'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['body']"
-      [gridKey]="'body'" [viewMap]="viewMap"></app-ui-builder>
+    <app-loader
+      style="margin: 50%; display: block"
+      *ngIf="isLoading"
+    ></app-loader>
+    <app-ui-builder
+      [bgColor]="'#F9FAFA'"
+      [gridsterOptions]="gridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['body']"
+      [gridKey]="'body'"
+      [viewMap]="viewMap"
+    ></app-ui-builder>
   </div>
 </div>
