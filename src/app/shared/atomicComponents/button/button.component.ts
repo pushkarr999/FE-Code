@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -12,6 +12,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class ButtonComponent {
   @Input() element!: FieldInterface;
+  @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
   gridsterOptions = {
@@ -82,6 +83,7 @@ export class ButtonComponent {
     if (!isNotPresent(item.cta)) {
       this.commonService.callCta(item);
     }
+    this.submitEmitter.emit();
   }
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;

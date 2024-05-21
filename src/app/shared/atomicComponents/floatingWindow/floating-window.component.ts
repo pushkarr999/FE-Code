@@ -102,2679 +102,2697 @@ export class FloatingWindowComponent implements OnInit {
             childs: {
               //General
               container: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                canEdit: true,
-                layout: {
-                  x: 3,
-                  y: 1,
-                  rows: 29,
-                  cols: 52,
-                },
-                childs: {
-                  label: {
-                    key: 'label',
-                    label: 'Label',
-                    placeholder: 'Enter Label',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 11,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-
-                      // minItemCols: 60,
-                    },
+                1240: {
+                  valRepresentation: 21,
+                  isVisible: {
+                    '1400': true,
                   },
-                  key: {
-                    key: 'key',
-                    label: ' Key (prefix - fields.)',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 11,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-
-                      // minItemCols: 60,
-                    },
+                  canEdit: true,
+                  layout: {
+                    x: 3,
+                    y: 1,
+                    rows: 29,
+                    cols: 52,
                   },
-                  valueType: {
-                    key: 'valueType',
-                    label: 'Data Type',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 7,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  valRep: {
-                    key: '1240.valRepresentation',
-                    label: 'Value representation',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 10,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 0,
-                    data: [
-                      {
-                        label: 'TEXT',
-                        key: 0,
-                      },
-                      {
-                        label: 'TEXTBOX',
-                        key: 3,
-                      },
-
-                      {
-                        label: 'DROPDOWN',
-                        key: 20,
-                      },
-                    ],
-                  },
-                  TEXTAREA: {
-                    valRepresentation: 12,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    layout: {
-                      x: 0,
-                      y: 13,
-                      rows: 5,
-                      cols: 30,
-                    },
-                    fValue: 'abc',
-                    label: 'List of choices',
-                    key: 'valueOptions',
-                    theme: {
-                      'background-color': 'blue',
-                    },
-                  },
-                  help: {
-                    key: 'help',
-                    label: 'Tooltip display text',
-                    placeholder: 'Enter Label',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 11,
-                    layout: {
-                      x: 0,
-                      y: 19,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-
-                      // minItemCols: 60,
-                    },
-                  },
-                  group: {
-                    key: 'group',
-                    label: 'Group',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 22,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  placeHolder: {
-                    key: 'placeHolder',
-                    label: 'PlaceHolder',
-                    placeholder: 'Enter placeHolder',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 11,
-                    layout: {
-                      x: 0,
-                      y: 25,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-
-                      // minItemCols: 60,
-                    },
-                  },
-                },
-                key: 'general',
-                label: 'General',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 30,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Edit
-              container2: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                canEdit: true,
-                layout: {
-                  x: 3,
-                  y: 33,
-                  rows: 11,
-                  cols: 52,
-                },
-                key: 'EDIT',
-                childs: {
-                  isEditable: {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Editable Field',
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    fValue: '&',
-                    key: 'edit.isEditable',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  Dependent: {
-                    key: 'edit.condition.dependentField',
-                    label: 'Dependent field',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  label: {
-                    key: 'testLabel',
-                    fValue: 'Field Editable Conditions',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 0,
-                    layout: {
-                      x: 0,
-                      y: 7,
-                      rows: 2,
-                      cols: 7,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      'font-size': '0.75rem',
-                      'line-height': '0.975rem',
-                      color: '#6c757d',
-                      'white-space': 'nowrap',
-                      width: '23ch',
-                      'max-width': '23ch',
-                      'text-overflow': 'ellipsis',
-                      overflow: 'hidden',
-                    },
-                  },
-                  expr: {
-                    key: 'edit.condition.expr',
-                    label: 'Field Editable Conditions',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 7,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-                label: 'Edit',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider2: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 44,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Visible
-              container3: {
-                label: 'Visible',
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 47,
-                  rows: 14,
-                  cols: 52,
-                },
-                key: 'Visible',
-                childs: {
-                  isEditable: {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Visible Field',
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    fValue: '&',
-                    key: 'visible.isEditable',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  Dependent: {
-                    key: 'visible.condition.dependentField',
-                    label: 'Dependent field',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  expr: {
-                    key: 'visible.condition.expr',
-                    label: 'Field visible Conditions',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 7,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                  visiblity: {
-                    key: 'visiblity',
-                    label: 'Display type',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 10,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Only Label',
-                        key: 0,
-                      },
-                      {
-                        label: 'Only Field',
-                        key: 1,
-                      },
-                      {
-                        label: 'Both Label and Field',
-                        key: 2,
-                      },
-                    ],
-                  },
-                },
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider3: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 61,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-            },
-          },
-          Tab3: {
-            label: 'Advanced',
-            childs: {
-              //Field Behaviour
-              container: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 1,
-                  rows: 20,
-                  cols: 52,
-                },
-                childs: {
-                  realTimeUpdate: {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Update inreal time',
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    fValue: 'true',
-                    key: 'realTimeUpdate',
-                    canEdit: true,
-                    theme: {
-                      'font-weight': 400,
-                      'font-size': '0.875rem', // 14px
-                      'line-height': '1.138rem', // 18.2px
-                    },
-                  },
-                  getSource: {
-                    key: 'getSource',
-                    label: 'Data source',
-                    placeholder: 'Select source',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  copyValue: {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Copy value',
-                    layout: {
-                      x: 0,
-                      y: 7,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    fValue: 'true',
-                    key: 'copyValue',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  systemField: {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'System field',
-                    layout: {
-                      x: 0,
-                      y: 10,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    fValue: 'true',
-                    key: 'systemField',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  logChanges: {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Activity log',
-                    layout: {
-                      x: 0,
-                      y: 13,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    fValue: 'true',
-                    key: 'logChanges',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  parentId: {
-                    key: 'parentId',
-                    label: 'Parent',
-                    placeholder: 'Select field',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 16,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                },
-                key: 'Text123',
-                label: 'Field Behaviour',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider2: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 21,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Deletion
-              container2: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 24,
-                  rows: 8,
-                  cols: 52,
-                },
-                childs: {
-                  type: {
-                    key: 'onDelete.type',
-                    label: 'Deletion behaviour',
-                    placeholder: 'Select behaviour',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  value: {
-                    key: 'onDelete.value',
-                    label: 'Fall back value',
-                    placeholder: 'Enter fallback value',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 11,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                  },
-                },
-                key: 'deletion',
-                label: 'Deletion',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider3: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 32,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Validation - req
-              container3: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 35,
-                  rows: 14,
-                  cols: 52,
-                },
-                childs: {
-                  validationType: {
-                    key: 'validation0.validationType',
-                    label: 'Validation type',
-                    placeholder: 'Select behaviour',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  Dependent: {
-                    key: 'validation0.dependentField',
-                    label: 'Dependent field',
-                    placeholder: 'Select dependent field',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  function: {
-                    key: 'validation0.function',
-                    label: 'Validation expression',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 7,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                  query: {
-                    key: 'validation0.query',
-                    label: 'Validation query',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 10,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-                key: 'validation0',
-                label: 'reqValidation',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider4: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 49,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Validation - unique
-              container4: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 52,
-                  rows: 14,
-                  cols: 52,
-                },
-                childs: {
-                  validationType: {
-                    key: 'validation1.validationType',
-                    label: 'Validation type',
-                    placeholder: 'Select behaviour',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  Dependent: {
-                    key: 'validation1.dependentField',
-                    label: 'Dependent field',
-                    placeholder: 'Select dependent field',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  function: {
-                    key: 'validation1.function',
-                    label: 'Validation expression',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 7,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                  query: {
-                    key: 'validation1.query',
-                    label: 'Validation query',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 10,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-                key: 'validation1',
-                label: 'uniqueValidation',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider5: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 66,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Validation - data
-              container5: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 69,
-                  rows: 14,
-                  cols: 52,
-                },
-                childs: {
-                  validationType: {
-                    key: 'validation2.validationType',
-                    label: 'Validation type',
-                    placeholder: 'Select behaviour',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  Dependent: {
-                    key: 'validation2.dependentField',
-                    label: 'Dependent field',
-                    placeholder: 'Select dependent field',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  function: {
-                    key: 'validation2.function',
-                    label: 'Validation expression',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 7,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                  query: {
-                    key: 'validation2.query',
-                    label: 'Validation query',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 10,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-                key: 'validation2',
-                label: 'dataValidation',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider6: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 83,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Queries
-              container6: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 86,
-                  rows: 8,
-                  cols: 52,
-                },
-                childs: {
-                  userQuery: {
-                    key: 'query.userQuery',
-                    label: 'User Query',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 1,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                  query: {
-                    key: 'query.defaultQuery',
-                    label: 'Default Query',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 4,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-                key: 'queries',
-                label: 'Queries',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider7: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 94,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Relation
-              container7: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 97,
-                  rows: 11,
-                  cols: 52,
-                },
-                childs: {
-                  source: {
-                    key: 'relation.source',
-                    label: 'Source collection',
-                    placeholder: 'Select source collection',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  key: {
-                    key: 'relation.key',
-                    label: 'Fields',
-                    placeholder: 'Select keys',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  localKey: {
-                    key: 'relation.localKey',
-                    label: 'Source field',
-                    placeholder: 'Select field',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 7,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                },
-                key: 'relation',
-                label: 'Relation',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider8: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 108,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Role Access
-              container8: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 111,
-                  rows: 11,
-                  cols: 52,
-                },
-                childs: {
-                  accessControl: {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Allow role access',
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    fValue: 'true',
-                    key: 'accessControl',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  view: {
-                    key: 'access.view',
-                    label: 'Roles with read access',
-                    placeholder: 'Select roles',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  control: {
-                    key: 'access.control',
-                    label: 'Roles with write access',
-                    placeholder: 'Select roles',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 7,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                },
-                key: 'Text123',
-                label: 'Role Access',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider9: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 122,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Parsing UI to Database
-              container9: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 125,
-                  rows: 8,
-                  cols: 52,
-                },
-                childs: {
-                  Dependent: {
-                    key: 'parsing.ui2db.dependentField',
-                    label: 'Dependent Field',
-                    placeholder: 'Select dependent field',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  Parser: {
-                    key: 'parsing.ui2db.parsing',
-                    label: 'Parser',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 4,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-                key: 'parsing.ui2db',
-                label: 'Parsing UI to Database',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider10: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 133,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Parsing Database to UI
-              container10: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 136,
-                  rows: 8,
-                  cols: 52,
-                },
-                childs: {
-                  Dependent: {
-                    key: 'parsing.db2ui.dependentField',
-                    label: 'Dependent Field',
-                    placeholder: 'Select dependent field',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  Parser: {
-                    key: 'parsing.db2ui.parsing',
-                    label: 'Parser',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 4,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-                key: 'parsing.db2ui',
-                label: 'Parsing Database to UI',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider11: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 144,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Parsing Device to Database
-              container11: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 147,
-                  rows: 8,
-                  cols: 52,
-                },
-                childs: {
-                  Dependent: {
-                    key: 'parsing.device2db.dependentField',
-                    label: 'Dependent Field',
-                    placeholder: 'Select dependent field',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  Parser: {
-                    key: 'parsing.device2db.parsing',
-                    label: 'Parser',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 4,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-                key: 'parsing.device2db',
-                label: 'Parsing Device to Database',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider12: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 155,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              //Parsing Database to Device
-              container12: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 158,
-                  rows: 8,
-                  cols: 52,
-                },
-                childs: {
-                  Dependent: {
-                    key: 'parsing.db2device.dependentField',
-                    label: 'Dependent Field',
-                    placeholder: 'Select dependent field',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  Parser: {
-                    key: 'parsing.db2device.parsing',
-                    label: 'Parser',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 4,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-                key: 'parsing.db2device',
-                label: 'Parsing Database to Device',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-              },
-              // e2e divider
-              divider13: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 166,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-            },
-          },
-          Tab4: {
-            label: 'Database',
-            childs: {
-              container2: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 1,
-                  rows: 11, //short-12 e2e-11
-                  cols: 52,
-                },
-                label: 'Database Storage',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-                key: 'Text123',
-                childs: {
-                  'create.canStore': {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Store in Database',
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    key: 'create.canStore',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  Dependent: {
-                    key: 'create.condition.dependentField',
-                    label: 'Dependent field',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  expr: {
-                    key: 'create.condition.expr',
-                    label: 'Store data condition',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 7,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                  // divider: {// short
-                  //   valRepresentation: 1,
-                  //   isVisible: {
-                  //     '1400': true,
-                  //   },
-                  //   layout: {
-                  //     x: 0,
-                  //     y: 10,
-                  //     rows: 1,
-                  //     cols: 30,
-                  //   },
-                  //   key: 'divi123',
-                  // },
-                },
-              },
-              // e2e divider
-              divider: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 11,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-
-              container3: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 15, //short-15 e2e-14
-                  rows: 14, //short-15 e2e-14
-                  cols: 52,
-                },
-                label: 'Data Updation',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-                key: 'Text123',
-                childs: {
-                  updateOn: {
-                    key: 'update.updateSource',
-                    label: 'Update data on',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  send: {
-                    key: 'update.sendToDevice',
-                    label: 'Send data to device',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 6,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: ['Yes'],
-                    valueOptions: [
-                      {
+                  childs: {
+                    label: {
+                      1240: {
+                        key: 'label',
+                        label: 'Label',
+                        placeholder: 'Enter Label',
+                        valueType: 5,
                         canEdit: true,
-                        fValue: true,
-                        key: 'Yes',
-                      },
-                    ],
-                  },
-                  Dependent: {
-                    key: 'update.condition.dependentField',
-                    label: 'Update data on',
-                    placeholder: 'Enter key',
-                    valueType: 5,
+                        valRepresentation: 11,
+                        layout: {
+                          x: 0,
+                          y: 1,
+                          rows: 2,
+                          cols: 30,
+                          dragEnabled: true,
+                          resizeEnabled: true,
 
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 7,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
+                          // minItemCols: 60,
+                        },
                       },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  expr: {
-                    key: 'visible.condition.expr',
-                    label: 'Update data condition',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 10,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
                     },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                  // short
-                  // divider: {
-                  //   valRepresentation: 1,
-                  //   isVisible: {
-                  //     '1400': true,
-                  //   },
-                  //   layout: {
-                  //     x: 0,
-                  //     y: 13,
-                  //     rows: 1,
-                  //     cols: 30,
-                  //   },
-                  //   key: 'divi123',
-                  // },
-                },
-              },
-
-              // e2e
-              divider2: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 28, //27
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              container4: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 32, //short-29 e2e-30
-                  rows: 11, //short-12 e2e-11
-                  cols: 52,
-                },
-                label: 'Data Configuration',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-                key: 'Text123',
-                childs: {
-                  databaseType: {
-                    key: 'dbConfig.dbType',
-                    label: 'Database type',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  collectionType: {
-                    key: 'dbConfig.source',
-                    label: 'Collection',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-
-                    canEdit: true,
-                    valRepresentation: 20,
-                    layout: {
-                      x: 0,
-                      y: 4,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: 'Key 1',
-                    data: [
-                      {
-                        label: 'Label 1',
-                        key: 'Key 1',
-                      },
-                      {
-                        label: 'Label 3',
-                        key: 'Key 2',
-                      },
-                    ],
-                  },
-                  send: {
-                    key: 'dbConfig.index',
-                    label: 'This field is an index',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 6,
-                    layout: {
-                      x: 0,
-                      y: 7,
-                      rows: 2,
-                      cols: 30,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    fValue: [],
-                    valueOptions: [
-                      {
+                    key: {
+                      1240: {
+                        key: 'key',
+                        label: ' Key (prefix - fields.)',
+                        placeholder: 'Enter key',
+                        valueType: 5,
                         canEdit: true,
-                        fValue: true,
-                        key: 'Yes',
+                        valRepresentation: 11,
+                        layout: {
+                          x: 0,
+                          y: 4,
+                          rows: 2,
+                          cols: 30,
+                          dragEnabled: true,
+                          resizeEnabled: true,
+
+                          // minItemCols: 60,
+                        },
                       },
-                    ],
-                  },
-                  divider: {
-                    valRepresentation: 1,
-                    isVisible: {
-                      '1400': true,
                     },
-                    layout: {
-                      x: 0,
-                      y: 10,
-                      rows: 1,
-                      cols: 30,
+                    valueType: {
+                      1240: {
+                        key: 'valueType',
+                        label: 'Data Type',
+                        placeholder: 'Enter key',
+                        valueType: 5,
+                        canEdit: true,
+                        valRepresentation: 20,
+                        layout: {
+                          x: 0,
+                          y: 7,
+                          rows: 2,
+                          cols: 30,
+                          dragEnabled: true,
+                          resizeEnabled: true,
+                          // minItemCols: 60,
+                        },
+                        isVisible: {
+                          '1400': true,
+                        },
+                        fValue: 'Key 1',
+                        data: [
+                          {
+                            label: 'Label 1',
+                            key: 'Key 1',
+                          },
+                          {
+                            label: 'Label 3',
+                            key: 'Key 2',
+                          },
+                        ],
+                      },
                     },
-                    key: 'divi123',
-                  },
-                },
-              },
+                    valRep: {
+                      1240: {
+                        key: '1240.valRepresentation',
+                        label: 'Value representation',
+                        placeholder: 'Enter key',
+                        valueType: 5,
+                        canEdit: true,
+                        valRepresentation: 20,
+                        layout: {
+                          x: 0,
+                          y: 10,
+                          rows: 2,
+                          cols: 30,
+                          dragEnabled: true,
+                          resizeEnabled: true,
+                          // minItemCols: 60,
+                        },
+                        isVisible: {
+                          '1400': true,
+                        },
+                        fValue: 0,
+                        data: [
+                          {
+                            label: 'TEXT',
+                            key: 0,
+                          },
+                          {
+                            label: 'TEXTBOX',
+                            key: 3,
+                          },
 
-              // e2e
-              divider3: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
+                          {
+                            label: 'DROPDOWN',
+                            key: 20,
+                          },
+                        ],
+                      },
+                    },
+                    TEXTAREA: {
+                      1240: {
+                        valRepresentation: 12,
+                        isVisible: {
+                          '1400': true,
+                        },
+                        layout: {
+                          x: 0,
+                          y: 13,
+                          rows: 5,
+                          cols: 30,
+                        },
+                        fValue: 'abc',
+                        label: 'List of choices',
+                        key: 'valueOptions',
+                        theme: {
+                          'background-color': 'blue',
+                        },
+                      },
+                    },
+                    help: {
+                      1240: {
+                        key: 'help',
+                        label: 'Tooltip display text',
+                        placeholder: 'Enter Label',
+                        valueType: 5,
+                        canEdit: true,
+                        valRepresentation: 11,
+                        layout: {
+                          x: 0,
+                          y: 19,
+                          rows: 2,
+                          cols: 30,
+                          dragEnabled: true,
+                          resizeEnabled: true,
+
+                          // minItemCols: 60,
+                        },
+                      },
+                    },
+                    group: {
+                      1240: {
+                        key: 'group',
+                        label: 'Group',
+                        placeholder: 'Enter key',
+                        valueType: 5,
+
+                        canEdit: true,
+                        valRepresentation: 20,
+                        layout: {
+                          x: 0,
+                          y: 22,
+                          rows: 2,
+                          cols: 30,
+                          dragEnabled: true,
+                          resizeEnabled: true,
+                          // minItemCols: 60,
+                        },
+                        isVisible: {
+                          '1400': true,
+                        },
+                        fValue: 'Key 1',
+                        data: [
+                          {
+                            label: 'Label 1',
+                            key: 'Key 1',
+                          },
+                          {
+                            label: 'Label 3',
+                            key: 'Key 2',
+                          },
+                        ],
+                      },
+                    },
+                    placeHolder: {
+                      1240: {
+                        key: 'placeHolder',
+                        label: 'PlaceHolder',
+                        placeholder: 'Enter placeHolder',
+                        valueType: 5,
+                        canEdit: true,
+                        valRepresentation: 11,
+                        layout: {
+                          x: 0,
+                          y: 25,
+                          rows: 2,
+                          cols: 30,
+                          dragEnabled: true,
+                          resizeEnabled: true,
+
+                          // minItemCols: 60,
+                        },
+                      },
+                    },
+                  },
+                  key: 'general',
+                  label: 'General',
+                  theme: {
+                    color: 'var(--body-title)',
+                    'background-color': 'white',
+                    'font-weight': 600,
+                    'font-size': '0.875rem', // 14px
+                    'line-height': '1.138rem', // 18.2px
+                  },
                 },
-                layout: {
-                  x: 0,
-                  y: 42, //40
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
               },
+              // e2e divider
+              // divider: {
+              //   valRepresentation: 1,
+              //   isVisible: {
+              //     '1400': true,
+              //   },
+              //   layout: {
+              //     x: 0,
+              //     y: 30,
+              //     rows: 2,
+              //     cols: 60,
+              //   },
+              //   key: 'divi123',
+              // },
+              // //Edit
+              // container2: {
+              //   valRepresentation: 21,
+              //   isVisible: {
+              //     '1400': true,
+              //   },
+              //   canEdit: true,
+              //   layout: {
+              //     x: 3,
+              //     y: 33,
+              //     rows: 11,
+              //     cols: 52,
+              //   },
+              //   key: 'EDIT',
+              //   childs: {
+              //     isEditable: {
+              //       valRepresentation: 19,
+              //       isVisible: {
+              //         '1400': true,
+              //       },
+              //       label: 'Editable Field',
+              //       layout: {
+              //         x: 0,
+              //         y: 1,
+              //         rows: 2,
+              //         cols: 30,
+              //       },
+              //       fValue: '&',
+              //       key: 'edit.isEditable',
+              //       canEdit: true,
+              //       theme: {},
+              //     },
+              //     Dependent: {
+              //       key: 'edit.condition.dependentField',
+              //       label: 'Dependent field',
+              //       placeholder: 'Enter key',
+              //       valueType: 5,
+              //       canEdit: true,
+              //       valRepresentation: 20,
+              //       layout: {
+              //         x: 0,
+              //         y: 4,
+              //         rows: 2,
+              //         cols: 30,
+              //         dragEnabled: true,
+              //         resizeEnabled: true,
+              //         // minItemCols: 60,
+              //       },
+              //       isVisible: {
+              //         '1400': true,
+              //       },
+              //       fValue: 'Key 1',
+              //       data: [
+              //         {
+              //           label: 'Label 1',
+              //           key: 'Key 1',
+              //         },
+              //         {
+              //           label: 'Label 3',
+              //           key: 'Key 2',
+              //         },
+              //       ],
+              //     },
+              //     label: {
+              //       key: 'testLabel',
+              //       fValue: 'Field Editable Conditions',
+              //       placeholder: 'Enter key',
+              //       valueType: 5,
+              //       canEdit: true,
+              //       valRepresentation: 0,
+              //       layout: {
+              //         x: 0,
+              //         y: 7,
+              //         rows: 2,
+              //         cols: 7,
+              //         dragEnabled: true,
+              //         resizeEnabled: true,
+              //       },
+              //       isVisible: {
+              //         '1400': true,
+              //       },
+              //       theme: {
+              //         'font-size': '0.75rem',
+              //         'line-height': '0.975rem',
+              //         color: '#6c757d',
+              //         'white-space': 'nowrap',
+              //         width: '23ch',
+              //         'max-width': '23ch',
+              //         'text-overflow': 'ellipsis',
+              //         overflow: 'hidden',
+              //       },
+              //     },
+              //     expr: {
+              //       key: 'edit.condition.expr',
+              //       label: 'Field Editable Conditions',
+              //       placeholder: 'Enter key',
+              //       valueType: 5,
+              //       canEdit: true,
+              //       valRepresentation: 2,
+              //       layout: {
+              //         x: 13,
+              //         y: 7,
+              //         rows: 2,
+              //         cols: 15,
+              //         dragEnabled: true,
+              //         resizeEnabled: true,
+              //         // minItemCols: 60,
+              //       },
+              //       isVisible: {
+              //         '1400': true,
+              //       },
+              //       theme: {
+              //         border: '1px solid #326EE9 !important',
+              //         color: '#326EE9',
+              //       },
+              //     },
+              //   },
+              //   label: 'Edit',
+              //   theme: {
+              //     color: 'var(--body-title)',
+              //     'background-color': 'white',
+              //     'font-weight': 600,
+              //     'font-size': '0.875rem', // 14px
+              //     'line-height': '1.138rem', // 18.2px
+              //   },
+              // },
+              // // e2e divider
+              // divider2: {
+              //   valRepresentation: 1,
+              //   isVisible: {
+              //     '1400': true,
+              //   },
+              //   layout: {
+              //     x: 0,
+              //     y: 44,
+              //     rows: 2,
+              //     cols: 60,
+              //   },
+              //   key: 'divi123',
+              // },
+              // //Visible
+              // container3: {
+              //   label: 'Visible',
+              //   valRepresentation: 21,
+              //   isVisible: {
+              //     '1400': true,
+              //   },
+              //   layout: {
+              //     x: 3,
+              //     y: 47,
+              //     rows: 14,
+              //     cols: 52,
+              //   },
+              //   key: 'Visible',
+              //   childs: {
+              //     isEditable: {
+              //       valRepresentation: 19,
+              //       isVisible: {
+              //         '1400': true,
+              //       },
+              //       label: 'Visible Field',
+              //       layout: {
+              //         x: 0,
+              //         y: 1,
+              //         rows: 2,
+              //         cols: 30,
+              //       },
+              //       fValue: '&',
+              //       key: 'visible.isEditable',
+              //       canEdit: true,
+              //       theme: {},
+              //     },
+              //     Dependent: {
+              //       key: 'visible.condition.dependentField',
+              //       label: 'Dependent field',
+              //       placeholder: 'Enter key',
+              //       valueType: 5,
+
+              //       canEdit: true,
+              //       valRepresentation: 20,
+              //       layout: {
+              //         x: 0,
+              //         y: 4,
+              //         rows: 2,
+              //         cols: 30,
+              //         dragEnabled: true,
+              //         resizeEnabled: true,
+              //         // minItemCols: 60,
+              //       },
+              //       isVisible: {
+              //         '1400': true,
+              //       },
+              //       fValue: 'Key 1',
+              //       data: [
+              //         {
+              //           label: 'Label 1',
+              //           key: 'Key 1',
+              //         },
+              //         {
+              //           label: 'Label 3',
+              //           key: 'Key 2',
+              //         },
+              //       ],
+              //     },
+              //     expr: {
+              //       key: 'visible.condition.expr',
+              //       label: 'Field visible Conditions',
+              //       placeholder: 'Enter key',
+              //       valueType: 5,
+
+              //       canEdit: true,
+              //       valRepresentation: 2,
+              //       layout: {
+              //         x: 13,
+              //         y: 7,
+              //         rows: 2,
+              //         cols: 15,
+              //         dragEnabled: true,
+              //         resizeEnabled: true,
+              //         // minItemCols: 60,
+              //       },
+              //       isVisible: {
+              //         '1400': true,
+              //       },
+              //       theme: {
+              //         border: '1px solid #326EE9 !important',
+              //         color: '#326EE9',
+              //       },
+              //     },
+              //     visiblity: {
+              //       key: 'visiblity',
+              //       label: 'Display type',
+              //       placeholder: 'Enter key',
+              //       valueType: 5,
+
+              //       canEdit: true,
+              //       valRepresentation: 20,
+              //       layout: {
+              //         x: 0,
+              //         y: 10,
+              //         rows: 2,
+              //         cols: 30,
+              //         dragEnabled: true,
+              //         resizeEnabled: true,
+              //         // minItemCols: 60,
+              //       },
+              //       isVisible: {
+              //         '1400': true,
+              //       },
+              //       fValue: 'Key 1',
+              //       data: [
+              //         {
+              //           label: 'Only Label',
+              //           key: 0,
+              //         },
+              //         {
+              //           label: 'Only Field',
+              //           key: 1,
+              //         },
+              //         {
+              //           label: 'Both Label and Field',
+              //           key: 2,
+              //         },
+              //       ],
+              //     },
+              //   },
+              //   theme: {
+              //     color: 'var(--body-title)',
+              //     'background-color': 'white',
+              //     'font-weight': 600,
+              //     'font-size': '0.875rem', // 14px
+              //     'line-height': '1.138rem', // 18.2px
+              //   },
+              // },
+              // // e2e divider
+              // divider3: {
+              //   valRepresentation: 1,
+              //   isVisible: {
+              //     '1400': true,
+              //   },
+              //   layout: {
+              //     x: 0,
+              //     y: 61,
+              //     rows: 2,
+              //     cols: 60,
+              //   },
+              //   key: 'divi123',
+              // },
             },
           },
-          Tab5: {
-            label: 'Visualisation',
-            childs: {
-              container2: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 1,
-                  rows: 8,
-                  cols: 52,
-                },
-                label: 'Desktop & TV',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-                key: 'Text123',
-                childs: {
-                  visible2000: {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Visible on screen size',
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    key: '2000.visible',
-                    canEdit: true,
-                  },
-                  theme2000: {
-                    key: '2000.theme',
-                    label: 'Edit CSS',
-                    placeholder: 'Enter key',
-                    valueType: 5,
+          // Tab3: {
+          //   label: 'Advanced',
+          //   childs: {
+          //     //Field Behaviour
+          //     container: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 1,
+          //         rows: 20,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         realTimeUpdate: {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'Update inreal time',
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           fValue: 'true',
+          //           key: 'realTimeUpdate',
+          //           canEdit: true,
+          //           theme: {
+          //             'font-weight': 400,
+          //             'font-size': '0.875rem', // 14px
+          //             'line-height': '1.138rem', // 18.2px
+          //           },
+          //         },
+          //         getSource: {
+          //           key: 'getSource',
+          //           label: 'Data source',
+          //           placeholder: 'Select source',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         copyValue: {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'Copy value',
+          //           layout: {
+          //             x: 0,
+          //             y: 7,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           fValue: 'true',
+          //           key: 'copyValue',
+          //           canEdit: true,
+          //           theme: {},
+          //         },
+          //         systemField: {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'System field',
+          //           layout: {
+          //             x: 0,
+          //             y: 10,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           fValue: 'true',
+          //           key: 'systemField',
+          //           canEdit: true,
+          //           theme: {},
+          //         },
+          //         logChanges: {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'Activity log',
+          //           layout: {
+          //             x: 0,
+          //             y: 13,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           fValue: 'true',
+          //           key: 'logChanges',
+          //           canEdit: true,
+          //           theme: {},
+          //         },
+          //         parentId: {
+          //           key: 'parentId',
+          //           label: 'Parent',
+          //           placeholder: 'Select field',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 16,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //       },
+          //       key: 'Text123',
+          //       label: 'Field Behaviour',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider2: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 21,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Deletion
+          //     container2: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 24,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         type: {
+          //           key: 'onDelete.type',
+          //           label: 'Deletion behaviour',
+          //           placeholder: 'Select behaviour',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         value: {
+          //           key: 'onDelete.value',
+          //           label: 'Fall back value',
+          //           placeholder: 'Enter fallback value',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 11,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //         },
+          //       },
+          //       key: 'deletion',
+          //       label: 'Deletion',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider3: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 32,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Validation - req
+          //     container3: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 35,
+          //         rows: 14,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         validationType: {
+          //           key: 'validation0.validationType',
+          //           label: 'Validation type',
+          //           placeholder: 'Select behaviour',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         Dependent: {
+          //           key: 'validation0.dependentField',
+          //           label: 'Dependent field',
+          //           placeholder: 'Select dependent field',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         function: {
+          //           key: 'validation0.function',
+          //           label: 'Validation expression',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 7,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //         query: {
+          //           key: 'validation0.query',
+          //           label: 'Validation query',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 10,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //       key: 'validation0',
+          //       label: 'reqValidation',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider4: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 49,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Validation - unique
+          //     container4: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 52,
+          //         rows: 14,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         validationType: {
+          //           key: 'validation1.validationType',
+          //           label: 'Validation type',
+          //           placeholder: 'Select behaviour',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         Dependent: {
+          //           key: 'validation1.dependentField',
+          //           label: 'Dependent field',
+          //           placeholder: 'Select dependent field',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         function: {
+          //           key: 'validation1.function',
+          //           label: 'Validation expression',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 7,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //         query: {
+          //           key: 'validation1.query',
+          //           label: 'Validation query',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 10,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //       key: 'validation1',
+          //       label: 'uniqueValidation',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider5: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 66,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Validation - data
+          //     container5: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 69,
+          //         rows: 14,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         validationType: {
+          //           key: 'validation2.validationType',
+          //           label: 'Validation type',
+          //           placeholder: 'Select behaviour',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         Dependent: {
+          //           key: 'validation2.dependentField',
+          //           label: 'Dependent field',
+          //           placeholder: 'Select dependent field',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         function: {
+          //           key: 'validation2.function',
+          //           label: 'Validation expression',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 7,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //         query: {
+          //           key: 'validation2.query',
+          //           label: 'Validation query',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 10,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //       key: 'validation2',
+          //       label: 'dataValidation',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider6: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 83,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Queries
+          //     container6: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 86,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         userQuery: {
+          //           key: 'query.userQuery',
+          //           label: 'User Query',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //         query: {
+          //           key: 'query.defaultQuery',
+          //           label: 'Default Query',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //       key: 'queries',
+          //       label: 'Queries',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider7: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 94,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Relation
+          //     container7: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 97,
+          //         rows: 11,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         source: {
+          //           key: 'relation.source',
+          //           label: 'Source collection',
+          //           placeholder: 'Select source collection',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         key: {
+          //           key: 'relation.key',
+          //           label: 'Fields',
+          //           placeholder: 'Select keys',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         localKey: {
+          //           key: 'relation.localKey',
+          //           label: 'Source field',
+          //           placeholder: 'Select field',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 7,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //       },
+          //       key: 'relation',
+          //       label: 'Relation',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider8: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 108,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Role Access
+          //     container8: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 111,
+          //         rows: 11,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         accessControl: {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'Allow role access',
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           fValue: 'true',
+          //           key: 'accessControl',
+          //           canEdit: true,
+          //           theme: {},
+          //         },
+          //         view: {
+          //           key: 'access.view',
+          //           label: 'Roles with read access',
+          //           placeholder: 'Select roles',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         control: {
+          //           key: 'access.control',
+          //           label: 'Roles with write access',
+          //           placeholder: 'Select roles',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 7,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //       },
+          //       key: 'Text123',
+          //       label: 'Role Access',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider9: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 122,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Parsing UI to Database
+          //     container9: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 125,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         Dependent: {
+          //           key: 'parsing.ui2db.dependentField',
+          //           label: 'Dependent Field',
+          //           placeholder: 'Select dependent field',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         Parser: {
+          //           key: 'parsing.ui2db.parsing',
+          //           label: 'Parser',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //       key: 'parsing.ui2db',
+          //       label: 'Parsing UI to Database',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider10: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 133,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Parsing Database to UI
+          //     container10: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 136,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         Dependent: {
+          //           key: 'parsing.db2ui.dependentField',
+          //           label: 'Dependent Field',
+          //           placeholder: 'Select dependent field',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         Parser: {
+          //           key: 'parsing.db2ui.parsing',
+          //           label: 'Parser',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //       key: 'parsing.db2ui',
+          //       label: 'Parsing Database to UI',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider11: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 144,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Parsing Device to Database
+          //     container11: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 147,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         Dependent: {
+          //           key: 'parsing.device2db.dependentField',
+          //           label: 'Dependent Field',
+          //           placeholder: 'Select dependent field',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         Parser: {
+          //           key: 'parsing.device2db.parsing',
+          //           label: 'Parser',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //       key: 'parsing.device2db',
+          //       label: 'Parsing Device to Database',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider12: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 155,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     //Parsing Database to Device
+          //     container12: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 158,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       childs: {
+          //         Dependent: {
+          //           key: 'parsing.db2device.dependentField',
+          //           label: 'Dependent Field',
+          //           placeholder: 'Select dependent field',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         Parser: {
+          //           key: 'parsing.db2device.parsing',
+          //           label: 'Parser',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //       key: 'parsing.db2device',
+          //       label: 'Parsing Database to Device',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider13: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 166,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //   },
+          // },
+          // Tab4: {
+          //   label: 'Database',
+          //   childs: {
+          //     container2: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 1,
+          //         rows: 11, //short-12 e2e-11
+          //         cols: 52,
+          //       },
+          //       label: 'Database Storage',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //       key: 'Text123',
+          //       childs: {
+          //         'create.canStore': {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'Store in Database',
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           key: 'create.canStore',
+          //           canEdit: true,
+          //           theme: {},
+          //         },
+          //         Dependent: {
+          //           key: 'create.condition.dependentField',
+          //           label: 'Dependent field',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
 
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 4,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-              },
-              // e2e divider
-              divider: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 9,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              container3: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 12,
-                  rows: 8,
-                  cols: 52,
-                },
-                label: 'Laptop',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-                key: 'Text123',
-                childs: {
-                  '1440.visible': {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Visible on screen size',
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    key: '1440.visible',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  theme: {
-                    key: '1440.theme',
-                    label: 'Edit CSS',
-                    placeholder: 'Enter key',
-                    valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         expr: {
+          //           key: 'create.condition.expr',
+          //           label: 'Store data condition',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
 
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 4,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-              },
-              // e2e divider
-              divider2: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 20,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              container4: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 23,
-                  rows: 8,
-                  cols: 52,
-                },
-                label: 'Tablet',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-                key: 'Text123',
-                childs: {
-                  '1240.visible': {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Visible on screen size',
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    key: '1240.visible',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  theme: {
-                    key: '1240.theme',
-                    label: 'Edit CSS',
-                    placeholder: 'Enter key',
-                    valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 7,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //         // divider: {// short
+          //         //   valRepresentation: 1,
+          //         //   isVisible: {
+          //         //     '1400': true,
+          //         //   },
+          //         //   layout: {
+          //         //     x: 0,
+          //         //     y: 10,
+          //         //     rows: 1,
+          //         //     cols: 30,
+          //         //   },
+          //         //   key: 'divi123',
+          //         // },
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 11,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
 
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 4,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-              },
-              // e2e divider
-              divider3: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 31,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-              container5: {
-                valRepresentation: 21,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 3,
-                  y: 34,
-                  rows: 8,
-                  cols: 52,
-                },
-                label: 'Laptop',
-                theme: {
-                  color: 'var(--body-title)',
-                  'background-color': 'white',
-                  'font-weight': 600,
-                  'font-size': '0.875rem', // 14px
-                  'line-height': '1.138rem', // 18.2px
-                },
-                key: 'Text123',
-                childs: {
-                  '900.visible': {
-                    valRepresentation: 19,
-                    isVisible: {
-                      '1400': true,
-                    },
-                    label: 'Visible on screen size',
-                    layout: {
-                      x: 0,
-                      y: 1,
-                      rows: 2,
-                      cols: 30,
-                    },
-                    key: '900.visible',
-                    canEdit: true,
-                    theme: {},
-                  },
-                  theme: {
-                    key: '900.theme',
-                    label: 'Edit CSS',
-                    placeholder: 'Enter key',
-                    valueType: 5,
-                    canEdit: true,
-                    valRepresentation: 2,
-                    layout: {
-                      x: 13,
-                      y: 4,
-                      rows: 2,
-                      cols: 15,
-                      dragEnabled: true,
-                      resizeEnabled: true,
-                      // minItemCols: 60,
-                    },
-                    isVisible: {
-                      '1400': true,
-                    },
-                    theme: {
-                      border: '1px solid #326EE9 !important',
-                      color: '#326EE9',
-                    },
-                  },
-                },
-              },
-              // e2e divider
-              divider4: {
-                valRepresentation: 1,
-                isVisible: {
-                  '1400': true,
-                },
-                layout: {
-                  x: 0,
-                  y: 42,
-                  rows: 2,
-                  cols: 60,
-                },
-                key: 'divi123',
-              },
-            },
-          },
+          //     container3: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 15, //short-15 e2e-14
+          //         rows: 14, //short-15 e2e-14
+          //         cols: 52,
+          //       },
+          //       label: 'Data Updation',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //       key: 'Text123',
+          //       childs: {
+          //         updateOn: {
+          //           key: 'update.updateSource',
+          //           label: 'Update data on',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         send: {
+          //           key: 'update.sendToDevice',
+          //           label: 'Send data to device',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 6,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: ['Yes'],
+          //           valueOptions: [
+          //             {
+          //               canEdit: true,
+          //               fValue: true,
+          //               key: 'Yes',
+          //             },
+          //           ],
+          //         },
+          //         Dependent: {
+          //           key: 'update.condition.dependentField',
+          //           label: 'Update data on',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 7,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         expr: {
+          //           key: 'visible.condition.expr',
+          //           label: 'Update data condition',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 10,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //         // short
+          //         // divider: {
+          //         //   valRepresentation: 1,
+          //         //   isVisible: {
+          //         //     '1400': true,
+          //         //   },
+          //         //   layout: {
+          //         //     x: 0,
+          //         //     y: 13,
+          //         //     rows: 1,
+          //         //     cols: 30,
+          //         //   },
+          //         //   key: 'divi123',
+          //         // },
+          //       },
+          //     },
+
+          //     // e2e
+          //     divider2: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 28, //27
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     container4: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 32, //short-29 e2e-30
+          //         rows: 11, //short-12 e2e-11
+          //         cols: 52,
+          //       },
+          //       label: 'Data Configuration',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //       key: 'Text123',
+          //       childs: {
+          //         databaseType: {
+          //           key: 'dbConfig.dbType',
+          //           label: 'Database type',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         collectionType: {
+          //           key: 'dbConfig.source',
+          //           label: 'Collection',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+
+          //           canEdit: true,
+          //           valRepresentation: 20,
+          //           layout: {
+          //             x: 0,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: 'Key 1',
+          //           data: [
+          //             {
+          //               label: 'Label 1',
+          //               key: 'Key 1',
+          //             },
+          //             {
+          //               label: 'Label 3',
+          //               key: 'Key 2',
+          //             },
+          //           ],
+          //         },
+          //         send: {
+          //           key: 'dbConfig.index',
+          //           label: 'This field is an index',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 6,
+          //           layout: {
+          //             x: 0,
+          //             y: 7,
+          //             rows: 2,
+          //             cols: 30,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           fValue: [],
+          //           valueOptions: [
+          //             {
+          //               canEdit: true,
+          //               fValue: true,
+          //               key: 'Yes',
+          //             },
+          //           ],
+          //         },
+          //         divider: {
+          //           valRepresentation: 1,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           layout: {
+          //             x: 0,
+          //             y: 10,
+          //             rows: 1,
+          //             cols: 30,
+          //           },
+          //           key: 'divi123',
+          //         },
+          //       },
+          //     },
+
+          //     // e2e
+          //     divider3: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 42, //40
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //   },
+          // },
+          // Tab5: {
+          //   label: 'Visualisation',
+          //   childs: {
+          //     container2: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 1,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       label: 'Desktop & TV',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //       key: 'Text123',
+          //       childs: {
+          //         visible2000: {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'Visible on screen size',
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           key: '2000.visible',
+          //           canEdit: true,
+          //         },
+          //         theme2000: {
+          //           key: '2000.theme',
+          //           label: 'Edit CSS',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 9,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     container3: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 12,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       label: 'Laptop',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //       key: 'Text123',
+          //       childs: {
+          //         '1440.visible': {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'Visible on screen size',
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           key: '1440.visible',
+          //           canEdit: true,
+          //           theme: {},
+          //         },
+          //         theme: {
+          //           key: '1440.theme',
+          //           label: 'Edit CSS',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider2: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 20,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     container4: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 23,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       label: 'Tablet',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //       key: 'Text123',
+          //       childs: {
+          //         '1240.visible': {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'Visible on screen size',
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           key: '1240.visible',
+          //           canEdit: true,
+          //           theme: {},
+          //         },
+          //         theme: {
+          //           key: '1240.theme',
+          //           label: 'Edit CSS',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider3: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 31,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //     container5: {
+          //       valRepresentation: 21,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 3,
+          //         y: 34,
+          //         rows: 8,
+          //         cols: 52,
+          //       },
+          //       label: 'Laptop',
+          //       theme: {
+          //         color: 'var(--body-title)',
+          //         'background-color': 'white',
+          //         'font-weight': 600,
+          //         'font-size': '0.875rem', // 14px
+          //         'line-height': '1.138rem', // 18.2px
+          //       },
+          //       key: 'Text123',
+          //       childs: {
+          //         '900.visible': {
+          //           valRepresentation: 19,
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           label: 'Visible on screen size',
+          //           layout: {
+          //             x: 0,
+          //             y: 1,
+          //             rows: 2,
+          //             cols: 30,
+          //           },
+          //           key: '900.visible',
+          //           canEdit: true,
+          //           theme: {},
+          //         },
+          //         theme: {
+          //           key: '900.theme',
+          //           label: 'Edit CSS',
+          //           placeholder: 'Enter key',
+          //           valueType: 5,
+          //           canEdit: true,
+          //           valRepresentation: 2,
+          //           layout: {
+          //             x: 13,
+          //             y: 4,
+          //             rows: 2,
+          //             cols: 15,
+          //             dragEnabled: true,
+          //             resizeEnabled: true,
+          //             // minItemCols: 60,
+          //           },
+          //           isVisible: {
+          //             '1400': true,
+          //           },
+          //           theme: {
+          //             border: '1px solid #326EE9 !important',
+          //             color: '#326EE9',
+          //           },
+          //         },
+          //       },
+          //     },
+          //     // e2e divider
+          //     divider4: {
+          //       valRepresentation: 1,
+          //       isVisible: {
+          //         '1400': true,
+          //       },
+          //       layout: {
+          //         x: 0,
+          //         y: 42,
+          //         rows: 2,
+          //         cols: 60,
+          //       },
+          //       key: 'divi123',
+          //     },
+          //   },
+          // },
         },
       },
     },
@@ -2857,16 +2875,16 @@ export class FloatingWindowComponent implements OnInit {
       (fieldResult: any) => {
         console.log('field updated', fieldResult);
 
-        this.backendService.updateAPI(fieldViewData).subscribe(
-          (fieldViewResult: any) => {
-            console.log('field updated', fieldViewResult);
-            // close floating window
-            this.notifyMain();
-          },
-          (error: any) => {
-            console.log('error while updating', error);
-          }
-        );
+        // this.backendService.updateAPI(fieldViewData).subscribe(
+        //   (fieldViewResult: any) => {
+        //     console.log('field updated', fieldViewResult);
+        // close floating window
+        this.notifyMain();
+        // },
+        // (error: any) => {
+        //   console.log('error while updating', error);
+        // }
+        // );
       },
       (error: any) => {
         console.log('error while updating', error);

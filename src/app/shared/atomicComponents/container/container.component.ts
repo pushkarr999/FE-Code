@@ -151,7 +151,7 @@ export class ContainerComponent
     this.addControls();
     this.onChange(this.fieldsFormArray.value);
 
-    // console.log('DAAATA ',this.fieldsFormArray.);
+    console.log('CONTAINER INIT ');
 
     this.fieldsFormArray.valueChanges.subscribe((data) => {
       console.log('DAAATA ');
@@ -177,6 +177,7 @@ export class ContainerComponent
     this.onChange(this.fieldsFormArray.value);
   }
   getObjectValues(obj: FieldInterface): FieldInterface[] {
+    console.log(' Object.values(obj)', Object.values(obj));
     return Object.values(obj);
   }
 
