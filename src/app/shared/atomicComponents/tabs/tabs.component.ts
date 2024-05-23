@@ -15,6 +15,7 @@ import {
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
   selector: 'app-tabs',
@@ -25,6 +26,7 @@ export class TabsComponent implements AfterViewInit {
   @Input() element!: any;
   @Input() activeTabIndex: number = 0;
   @Input() bgColor!: string;
+  @Input() viewMap!: ViewMapInterface;
   activeTab!: FieldInterface;
   @Input() isMagic: boolean = true;
 
@@ -110,6 +112,8 @@ export class TabsComponent implements AfterViewInit {
 
   ngOnInit() {
     //set Tab Index or get if re-init
+    this.magicModeEnabled = this.commonService.getMagicMode();
+
     let tabIndexes = this.commonService.getTabIndexes();
     console.log('TAB INIT CALLED', tabIndexes);
     if (isNotPresent(tabIndexes[this.element.key])) {
@@ -238,7 +242,7 @@ export class TabsComponent implements AfterViewInit {
       this.checkPagination();
 
       //different gridsterOptions for magic mode tab (used in sidenav as toolbox)
-      if (this.magicModeEnabled) {
+      if (this.magicModeEnabled && this.element.elementType !== 3) {
         this.gridsterOptions = {
           gridType: GridType.VerticalFixed,
           compactType: CompactType.None,
@@ -304,7 +308,7 @@ export class TabsComponent implements AfterViewInit {
     this.resizeTimeout = setTimeout(() => {
       // this.windowWidth = window.innerWidth;
       this.checkPagination();
-      if (this.magicModeEnabled) {
+      if (this.magicModeEnabled && this.element.elementType !== 3) {
         this.gridsterOptions = {
           gridType: GridType.VerticalFixed,
           compactType: CompactType.None,
@@ -408,8 +412,6 @@ export class TabsComponent implements AfterViewInit {
   }
 
   changeTab(tab: FieldInterface, index: number) {
-    console.log('change tab called..');
-
     this.activeTabIndex = index;
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
@@ -471,5 +473,7 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs++;
     this.nextDisabled = false;
+
   }
+
 }

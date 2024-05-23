@@ -89,7 +89,6 @@ export class CardComponent implements AfterViewInit {
   //---handles resize events to resize gridster of card
   onResized() {
     window.dispatchEvent(new Event('resize'));
-    console.log('// this.adjustNameGap( itemComponent)');
   }
 
   @HostListener('window:resize', ['$event'])
@@ -155,8 +154,6 @@ export class CardComponent implements AfterViewInit {
         disableWarnings: false,
         scrollToNewItems: false,
       };
-
-      console.log('Width of Card:', headerWidth);
     }
   }
 }

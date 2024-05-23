@@ -1,51 +1,53 @@
-<form class="formBuilder" (ngSubmit)="onSubmit()">
-  <gridster [ngStyle]="{ 'background-color': bgColor }" [options]="gridsterOptions">
+<form class="formBuilder">
+  <gridster [ngStyle]="{ 'background-color': bgColor }" [options]="activeGridtserOption">
     <ng-container *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
-      <gridster-item *ngIf="item && item.layout" (click)="selectItem(item, $event)" [item]="item.layout">
+      <gridster-item *ngIf="item && item['1240'].layout" (click)="selectItem(item, $event)"
+        [item]="item['1240'].layout">
         <div style="height: 100%;" [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
           <app-toggle [formControlName]="item.key" *ngIf="
               item.key &&
-              item.valRepresentation &&
-              VAL_REPRESENTATION[item.valRepresentation] == 'TOGGLE'
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
             "></app-toggle>
           <app-divider class="centerVertically" *ngIf="item.key &&
-          item.valRepresentation &&
-          VAL_REPRESENTATION[item.valRepresentation] == 'DIVIDER'" [element]="item"></app-divider>
+          item['1240'].valRepresentation &&
+          VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'" [element]="item"></app-divider>
           <app-textarea [formControlName]="item.key"
-            *ngIf=" item.key !==undefined && item.valRepresentation !== undefined  && item.isVisible?.['1400'] &&  VAL_REPRESENTATION[item.valRepresentation ] === 'TEXTAREA'"
+            *ngIf=" item.key !==undefined && item['1240'].valRepresentation !== undefined  && VAL_REPRESENTATION[item['1240'].valRepresentation ] === 'TEXTAREA'"
             [element]="item"></app-textarea>
           <app-dropdown [formControlName]="item.key" [element]="item" *ngIf="
               item.key &&
-              item.valRepresentation &&
-              VAL_REPRESENTATION[item.valRepresentation] == 'DROPDOWN'
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
             "></app-dropdown>
           <app-checkbox [formControlName]="item.key" *ngIf="
               item.key &&
-              item.valRepresentation &&
-              VAL_REPRESENTATION[item.valRepresentation] == 'CHECKBOX'
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
             "></app-checkbox>
           <app-textbox [element]="item" [formControlName]="item.key" *ngIf="
               item.key &&
-              item.valRepresentation &&
-              VAL_REPRESENTATION[item.valRepresentation] == 'TEXTBOX'
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
             "></app-textbox>
 
           <app-label-text *ngIf="
               item.key != undefined &&
-              item.valRepresentation != undefined &&
-              VAL_REPRESENTATION[item.valRepresentation] == 'TEXT'
+              item['1240'].valRepresentation != undefined &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
             " [item]="item"></app-label-text>
 
-          <app-container [element]="item" [formControlName]="item.key" [bgColor]="'white'" *ngIf="
-              item.key != undefined &&
-              item.valRepresentation != undefined &&
-              VAL_REPRESENTATION[item.valRepresentation] == 'CONTAINER'
+          <app-container [element]="item" [formControlName]="item['1240'].key" [bgColor]="'white'" *ngIf="
+              item['1240'].key != undefined &&
+              item['1240'].valRepresentation != undefined &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CONTAINER'
             ">
           </app-container>
-          <app-button [element]="item" *ngIf="
+
+          <app-button [element]="item" (submitEmitter)="onSubmit(item)" *ngIf="
               item.key &&
-              item.valRepresentation &&
-              VAL_REPRESENTATION[item.valRepresentation] == 'BUTTON'
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'
             "></app-button>
         </div>
       </gridster-item>

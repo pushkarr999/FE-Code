@@ -24,9 +24,11 @@ export class AppComponent {
     //     const str = localStorage.getItem('lastElement');
     //     if(str != null){
     //       console.log("refreshed..", JSON.parse(str));
+          
     //     }
     //   }
     // })
+    
   }
   ngOnInit() {
     this.iconRegistryService.registerIconsFromSVG();

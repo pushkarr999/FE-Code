@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { Location } from '@angular/common';
 import {
   FlexibleConnectedPositionStrategy,
   FlexibleConnectedPositionStrategyOrigin,
@@ -51,7 +51,8 @@ export class MainComponent {
     private _overlayPositionBuilder: OverlayPositionBuilder,
     private router: Router,
     private dialog: MatDialog,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private location: Location
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
@@ -367,6 +368,7 @@ export class MainComponent {
                       },
                       {
                         // !SCREEN SIZE HARDCODED
+                        valRepresentation: 0,
                         '1240': {
                           valRepresentation: 0,
                           label: 'Search',
@@ -808,8 +810,6 @@ export class MainComponent {
     this.setSideNavOptions();
   }
   makeFloatingWindow() {
-    console.log('make it draggable');
-
     var dragItem = document.querySelector('#item');
     var header = document.querySelector('#header');
     var container = document.querySelector('#mainContainer');
@@ -853,7 +853,6 @@ export class MainComponent {
     function drag(e: any) {
       if (active) {
         e.preventDefault();
-        // console.log('dragging ', e, e.movementX, e.movementY, container);
 
         if (e.type === 'touchmove') {
           currentX = e.touches[0].clientX - initialX;
@@ -920,11 +919,7 @@ export class MainComponent {
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean') {
-          // setTimeout(() => {
           this.isLoading = false;
-          console.log('magic mode..', this.isLoading);
-          // }, 200);
-
           this.magicModeEnabled = element['isMagicEnabled'];
         }
 
@@ -1492,14 +1487,12 @@ export class MainComponent {
   }
 
   openMagicMode() {
-    // setTimeout(() => {
     this.isLoading = true;
-    console.log('magic mode.', this.isLoading);
-    // }, 200);
     // this.magicModeEnabled = true; // not needed
     let passObject = {
       isMagicEnabled: true,
     };
+    this.location.go('magic' + this.router.url);
     this.commonService.setMagicModeToggle(passObject);
     setTimeout(() => {
       this.setTopNavOptions();
@@ -1508,10 +1501,10 @@ export class MainComponent {
   }
 
   closeMagicMode() {
-    // setTimeout(() => {
+    let url = this.router.url;
+    url.replace('magic', '');
+    this.location.go(url);
     this.isLoading = true;
-    console.log('magic mode.', this.isLoading);
-    // }, 200);
 
     // this.magicModeEnabled = false; // not needed
     let passObject = {
@@ -1526,6 +1519,7 @@ export class MainComponent {
   ) {
     console.log('Creating dynamic card', policy, resultData);
     let card = {
+      action: 'existingFields',
       '1240': {
         valRepresentation: 25,
         visible: {
@@ -1603,6 +1597,7 @@ export class MainComponent {
       }
       let subCard = structuredClone(card);
       //used for fieldView Creation
+      subCard['action'] = 'existingField';
       subCard['1240'].layout.x = row;
       subCard['1240'].layout.y = column;
       subCard['1240'].field_key = data['key'];

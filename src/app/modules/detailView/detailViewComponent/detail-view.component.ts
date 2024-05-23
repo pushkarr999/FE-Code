@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
   CompactType,
   DisplayGrid,
@@ -9,6 +9,7 @@ import {
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  convertArrayToObject,
   getKeysFromViewMap,
   makeGridsterPolicy,
 } from 'src/app/utilities/helpers';
@@ -24,7 +25,8 @@ import ViewMapInterface, {
 })
 export class DetailViewComponent implements OnInit {
   viewMap!: ViewMapInterface;
-
+  viewMapId: string = '00000002';
+  resourceId!: string;
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
@@ -142,36 +144,36 @@ export class DetailViewComponent implements OnInit {
     scrollToNewItems: false,
   };
   isLoading: Boolean = true;
-  // uri: any;
   ngOnInit(): void {
-    // this.router.events.subscribe((event) => {
-    //   if (event instanceof NavigationEnd) {
-    //     const currentUrl = event.urlAfterRedirects;
-    //     this.uri = currentUrl;
-    //     console.log('Current URL:', currentUrl);
-    //   }
-    // });
-
     this.getViewMap('00000002');
+    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
+      if (element.cta) {
+        if (element.cta['click']?.type == 0) {
+          this.ctaFunctionCaller(element);
+        }
+      }
+    });
+    console.log('route ', this.route.url.split('/').at(-1));
+    this.resourceId = this.route.url.split('/').at(-1) as string;
+  }
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+        console.log('Function Name', functionName);
+        switch (functionName) {
+          case 'updateAPI':
+            this.updateAPI(element);
+            break;
+        }
+      }
+    }
   }
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
-    private router: Router
+    private route: Router
   ) {}
-
-  getIdFromUrl(url: any) {
-    // Extract the query string part from the URL
-    const queryString = url.split('?')[1];
-
-    // Parse the query string
-    const params = new URLSearchParams(queryString);
-
-    // Get the 'id' parameter
-    const id = params.get('id');
-
-    return id;
-  }
 
   getViewMap(_id: string) {
     const data = {
@@ -206,15 +208,8 @@ export class DetailViewComponent implements OnInit {
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-        // let query: any = [
-        //   ['_id', 'eq', '0000000000000201'],
-        //   ['I', 'last', ''],
-        // ];
-        console.log('ROUTE ', this.router.url);
-
-        const currentId = this.getIdFromUrl(this.commonService.currentUrl);
         let query: any = [
-          ['_id', 'eq', currentId],
+          ['_id', 'eq', this.resourceId],
           ['I', 'last', ''],
         ];
 
@@ -231,8 +226,6 @@ export class DetailViewComponent implements OnInit {
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
-    console.log('check kar', query);
-
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -279,5 +272,21 @@ export class DetailViewComponent implements OnInit {
         console.log('search error: ', err);
       }
     );
+  }
+  updateAPI(item: FieldInterface) {
+    console.log('UPDATE API ', item.fValue);
+    const updateData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: convertArrayToObject(item.fValue),
+      source: 'devices',
+      viewMapId: '00000001',
+      query: [['_id', 'in', [this.resourceId]]],
+    };
+    this.backendService.updateAPI(updateData).subscribe((result: any) => {
+      console.log('UPDATE API RESULTS ', result);
+    });
   }
 }

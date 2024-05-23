@@ -371,6 +371,25 @@ export const getRecursiveFvalue = (
     }
   }
 };
+export const getBifurcatedDataFromField = (
+  mergedField: any,
+  fields: any,
+  fieldViews: any,
+  extra: any
+) => {
+  console.log('[INPUT] getBifurcatedDataFromField ', mergedField);
+  for (let field in mergedField) {
+    if (FIELD_PROPERTIES.includes(field)) {
+      console.log('GETTING field', mergedField[field]);
+      fields[field] = mergedField[field];
+    } else if (FIELDVIEW_PROPERTIES.includes(field)) {
+      console.log('GETTING fieldview', mergedField[field]);
+      fieldViews[field] = mergedField[field];
+    } else {
+      extra[field] = mergedField[field];
+    }
+  }
+};
 
 export const getKeysFromObject = (
   mapObject: { [key: string]: viewMapHelperInterface } | undefined, //figure out how to get rid of this undefined (this comes because childs is optional)
@@ -521,4 +540,20 @@ export const flattenObject2 = (obj: any, prefix: string = ''): any => {
       return { ...acc, [propName]: obj[key] };
     }
   }, {});
+};
+export const convertArrayToObject = (array: any[]) => {
+  console.log('convertArrayToObject ', array);
+  // Initialize an empty object to store the merged key-value pairs
+  let result: any = {};
+
+  // Iterate through each object in the array
+  array.forEach((obj) => {
+    // Merge the key-value pairs of the current object into the result object
+    Object.keys(obj).forEach((key) => {
+      result[key] = obj[key];
+    });
+  });
+
+  // Return the merged object
+  return result;
 };

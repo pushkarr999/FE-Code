@@ -8,11 +8,15 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Injectable({
   providedIn: 'root',
 })
+
 export class CommonService {
   breadcrumb!: BreadcrumbInterface[];
   visibleCrumb!: BreadcrumbInterface[];
   hiddenCrumb!: BreadcrumbInterface[];
   tabIndexes: { [key: string]: number } = {};
+  fieldViewIds: string[] = [];
+  fieldProjection: any = {};
+  magicMode: boolean = false;
   currentUrl: any;
 
   private ctaListener = new Subject<FieldInterface>();
@@ -25,6 +29,22 @@ export class CommonService {
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FieldInterface>();
+
+  getFieldViewsId() {
+    return this.fieldViewIds;
+  }
+
+  setFieldViewsId(fieldViewIds: string[]) {
+    this.fieldViewIds = fieldViewIds;
+  }
+
+  getFieldProjection() {
+    return this.fieldProjection;
+  }
+
+  setFieldProjection(projection: any) {
+    this.fieldProjection = projection;
+  }
 
   getTabIndexes() {
     return this.tabIndexes;
@@ -77,11 +97,15 @@ export class CommonService {
   }
 
   setMagicModeToggle(element: { [key: string]: string | boolean }) {
+    this.magicMode = element['isMagicEnabled'] as boolean;
     this.magicModeToggleListener.next(element);
   }
 
   getMagicModeToggle() {
     return this.magicModeToggleListener.asObservable();
+  }
+  getMagicMode() {
+    return this.magicMode;
   }
 
   setMagicModeAction(element: any) {
@@ -99,6 +123,7 @@ export class CommonService {
   getGridsterListener() {
     return this.gridsterListener.asObservable();
   }
+
 
   getPageListener() {
     return this.pageListener.asObservable();

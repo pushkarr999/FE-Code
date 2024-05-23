@@ -354,6 +354,7 @@ export class ListViewComponent implements OnInit {
   ) {}
 
   viewMap!: ViewMapInterface;
+  viewMapId: string = '';
 
   fields: FieldInterface[] = [
     //   {
@@ -493,7 +494,7 @@ export class ListViewComponent implements OnInit {
         users_id: '00000001',
         roles_id: '00000001',
         fields: {
-          projection: this.fieldProjection,
+          projection: this.commonService.getFieldProjection(),
           query: [
             [
               this.tableKeys[0],
@@ -502,7 +503,7 @@ export class ListViewComponent implements OnInit {
             ],
             [this.tableKeys[0], 'limit', this.resourcePerPage],
           ],
-          fieldViews: this.fieldViewIds,
+          fieldViews: this.commonService.getFieldViewsId(),
         },
         collection: 'devices',
       };
@@ -580,6 +581,7 @@ export class ListViewComponent implements OnInit {
         this.isLoading = false;
         // this.tableData = [];
         this.viewMap = result.result.data.view;
+        this.viewMapId = result.result.data._id;
         this.sourceCollection = result.result.data.source;
 
         //remember source of the viewMap
@@ -604,6 +606,8 @@ export class ListViewComponent implements OnInit {
 
         this.tableKeys = tableKeys || [];
         this.fieldViewIds = fieldViewIDs || [];
+        this.commonService.setFieldViewsId(fieldViewIDs);
+        this.commonService.setFieldProjection(projection);
         this.fieldProjection = projection;
 
         if (tableKeys !== undefined && tableKeys.length > 0) {

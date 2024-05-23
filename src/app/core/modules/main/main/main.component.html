@@ -13,9 +13,7 @@
     ></app-floating-window>
   </div>
   <!-- this is the top nav of magic mode -->
-  <!-- <app-loader></app-loader> -->
   <div class="magicModeTopNav" *ngIf="magicModeEnabled" #topNav>
-    ==
     <app-ui-builder
       [gridsterOptions]="magicModeTopNavGridsterOptions"
       [gridsterPolicy]="magicModePolicy['header']"
@@ -29,7 +27,6 @@
     [ngStyle]="{ height: magicModeEnabled ? '95vh' : '100vh' }"
   >
     <!-- this is the side nav of magic mode -->
-    <!-- <app-loader></app-loader> -->
     <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
       <app-ui-builder
         [gridsterOptions]="magicModeSideNavGridsterOptions"
