@@ -233,7 +233,6 @@ export class UiBuilderComponent {
       this.createExistingFieldViews(itemComponent, droppedElement);
     }
   }
-
   onPositionChanged(item: string) {
     if (this.magicModeEnabled) {
       console.log('ITEM CHANGE', item);
@@ -250,8 +249,8 @@ export class UiBuilderComponent {
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
-
-      getBifurcatedDataFromField(extra, {}, fieldViews, {});
+      let newFieldVIews = {};
+      getBifurcatedDataFromField(extra, {}, newFieldVIews, {});
       console.log(
         'BIFURCATED FIELDS ',
         this.gridsterPolicy[item],
@@ -265,7 +264,7 @@ export class UiBuilderComponent {
         departments_id: '00000001',
         users_id: '00000001',
         roles_id: '00000001',
-        data: { view: fieldViews },
+        data: { view: { ...fieldViews, ...newFieldVIews } },
         source: 'fieldviews',
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],

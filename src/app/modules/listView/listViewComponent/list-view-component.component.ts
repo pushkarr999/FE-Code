@@ -349,9 +349,11 @@ export class ListViewComponent implements OnInit {
 
   constructor(
     private commonService: CommonService,
-    private backendService: BackendService
-  ) {}
+    private backendService: BackendService,
 
+    private route: Router
+  ) {}
+  collection!: string;
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
 
@@ -414,6 +416,10 @@ export class ListViewComponent implements OnInit {
   fieldViews: FieldInterface[] = [];
 
   ngOnInit() {
+    this.collection = this.route.url.split('/').at(-1) || ' ';
+    console.log('route ', this.collection);
+    // this.resourceId = this.route.url.split('/').at(-1) as string;
+
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -504,7 +510,7 @@ export class ListViewComponent implements OnInit {
           ],
           fieldViews: this.commonService.getFieldViewsId(),
         },
-        collection: 'devices',
+        collection: this.collection,
       };
 
       this.backendService.read(data).subscribe(
@@ -549,7 +555,9 @@ export class ListViewComponent implements OnInit {
     });
 
     //! HERE VIEW_MAP ID IS HARDCODED
-    this.getViewMap('00000001');
+    if (this.collection == 'fields') {
+      this.getViewMap('00000005');
+    } else this.getViewMap('00000001');
   }
 
   ngOnChanges(changes: SimpleChange) {
@@ -612,7 +620,7 @@ export class ListViewComponent implements OnInit {
           ];
         }
 
-        this.getViewData(query, projection, fieldviews_id);
+        this.getViewData(query, projection, fieldviews_id); //! PLEASE ADD QUERY OBJECT AGAIn
         console.log('search result: ', projection);
       },
       (err) => {
@@ -632,7 +640,7 @@ export class ListViewComponent implements OnInit {
         query: query,
         fieldViews: fieldviews_id,
       },
-      collection: 'devices',
+      collection: this.collection,
     };
 
     this.backendService.read(data).subscribe(
@@ -641,7 +649,11 @@ export class ListViewComponent implements OnInit {
         console.log('search result: ', result);
         // makeGridsterPolicy()
         // ! softCode this later
-        this.resourceCount = result.result.data['deviceCount'][0].deviceCount;
+        if (result.result.data['deviceCount']) {
+          this.resourceCount = result.result.data['deviceCount'][0].deviceCount;
+        } else {
+          this.resourceCount = result.result.data['fieldsCount'][0].fieldsCount;
+        }
         this.gridsterPolicy['header'] = structuredClone(
           this.viewMap.header
         ) as any;

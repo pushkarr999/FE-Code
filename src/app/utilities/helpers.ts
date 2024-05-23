@@ -403,10 +403,7 @@ export const getKeysFromObject = (
   if (mapObject !== undefined) {
     for (let obj in mapObject) {
       //this block of if is used for tables, it pushes key normally if not a table but if its a child inside table it pushes with a dot
-      if (
-        isNotPresent(mapObject[obj].elementType) &&
-        mapObject[obj].elementType !== 0
-      ) {
+      if (isNotPresent(mapObject[obj].elementType)) {
         if (tableElementKey === '' && tableElementKey !== undefined) {
           console.log('Keys inside', mapObject[obj].key);
           // keys.push(mapObject[obj].key);
@@ -436,15 +433,25 @@ export const getKeysFromObject = (
           if (mapObject[obj].elementType == 0) {
             tableViewIds?.push(mapObject[obj].fieldviews_id);
             tableKeys?.push(mapObject[obj].key);
+            getKeysFromObject(
+              mapObject[obj].childs,
+              keys,
+              fieldviews,
+              mapObject[obj].key,
+              tableKeys,
+              tableViewIds
+            );
+          } else {
+            keys[mapObject[obj].key] = 1;
+            getKeysFromObject(
+              mapObject[obj].childs,
+              keys,
+              fieldviews,
+              '',
+              tableKeys,
+              tableViewIds
+            );
           }
-          getKeysFromObject(
-            mapObject[obj].childs,
-            keys,
-            fieldviews,
-            mapObject[obj].key,
-            tableKeys,
-            tableViewIds
-          );
         } else {
           getKeysFromObject(
             mapObject[obj].childs,
@@ -556,4 +563,27 @@ export const convertArrayToObject = (array: any[]) => {
 
   // Return the merged object
   return result;
+};
+
+export const insertIntoViewMap = (
+  viewMap: { [key: string]: viewMapHelperInterface } | undefined,
+  gridKey: string | number,
+  obj: any,
+  id: string
+) => {
+  if (viewMap !== undefined) {
+    let keys = Object.keys(viewMap);
+    for (let key of keys) {
+      console.log('key in viewMap', viewMap[key].key);
+      if (viewMap[key].key == gridKey) {
+        if (viewMap[key].childs !== undefined) {
+          let childs: any = viewMap[key].childs;
+          childs[id] = obj;
+        }
+      }
+      if (!isNotPresent(viewMap[key].childs)) {
+        insertIntoViewMap(viewMap[key].childs, gridKey, obj, id);
+      }
+    }
+  }
 };

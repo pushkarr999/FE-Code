@@ -1,4 +1,4 @@
-import { Location } from '@angular/common';
+import { CommonModule,Location } from '@angular/common';
 import {
   FlexibleConnectedPositionStrategy,
   FlexibleConnectedPositionStrategyOrigin,

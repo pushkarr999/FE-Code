@@ -421,6 +421,7 @@ export class TabsComponent implements AfterViewInit {
   changeTabPolicy() {
     let objectKeys = Object.keys(this.element.childs);
     let key = objectKeys[this.activeTabIndex];
+    console.log('CHANGE tab policy ', this.element.childs, key);
     this.gridsterPolicy = this.element.childs[key].childs;
     console.log('New Child Policy', structuredClone(this.gridsterPolicy));
   }
@@ -473,7 +474,5 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs++;
     this.nextDisabled = false;
-
   }
-
 }

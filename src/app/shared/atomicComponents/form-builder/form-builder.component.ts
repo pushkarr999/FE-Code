@@ -6,6 +6,8 @@ import {
   Output,
   EventEmitter,
   ViewChild,
+  OnChanges,
+  SimpleChanges,
 } from '@angular/core';
 
 import {
@@ -28,6 +30,7 @@ import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import {
   convertArrayToObject,
   insertFieldViewsIntoScreenSize,
+  insertIntoViewMap,
   isNotPresent,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -38,7 +41,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   templateUrl: './form-builder.component.html',
   styleUrls: ['./form-builder.component.scss'],
 })
-export class FormBuilderComponent implements OnInit {
+export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() bgColor: string = 'transparent'; // background color of gridster
   @Input() isMagic: boolean = true; // whether magic mode is enabled or not
   @Input() gridKey!: number | string; // what is parent of formBuilder component
@@ -74,11 +77,11 @@ export class FormBuilderComponent implements OnInit {
       outerMarginLeft: null,
       useTransformPositioning: true,
       mobileBreakpoint: 2,
-      minCols: this.gridsterOptions.minCols,
-      maxCols: this.gridsterOptions.maxCols,
+      minCols: 1,
+      maxCols: 1,
       minRows: 1,
       maxRows: 10000,
-      maxItemCols: 60,
+      maxItemCols: 1,
       minItemCols: 1,
       maxItemRows: 100,
       minItemRows: 1,
@@ -120,6 +123,7 @@ export class FormBuilderComponent implements OnInit {
   }
   getObjectValues(obj: FieldInterface): FieldInterface[] {
     // return policy as array
+    // console.log('GETOBJECTVALUES ', Object.values(obj));
     return Object.values(obj);
   }
 
@@ -128,13 +132,20 @@ export class FormBuilderComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService
   ) {}
+
   ngOnInit(): void {
     this.calculate(window.innerWidth);
     this.setGridsterOptions();
     // this.gridsterPolicy=ele
     this.addControls();
   }
-
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log('Gridkey of form', this.gridKey, this.viewMap);
+    // this.calculate(window.innerWidth);
+    // this.setGridsterOptions();
+    // // this.gridsterPolicy=ele
+    // this.addControls();
+  }
   addControls() {
     // function which adds controls to form.
     this.fieldsFormArray = this.formBuilder.array([]);
@@ -202,6 +213,8 @@ export class FormBuilderComponent implements OnInit {
       // !SCREEN SIZE HARDCODED
       fieldViews['1240']['layout'].x = itemComponent.x;
       fieldViews['1240']['layout'].y = itemComponent.y;
+      fieldViews['1240']['layout'].cols = 1;
+      fieldViews['1240']['layout'].rows = 2;
       this.createFields(fields, fieldViews);
     } else if (action === 'existingField') {
       droppedElement['1240']['layout'].x = itemComponent.x;
@@ -334,16 +347,8 @@ export class FormBuilderComponent implements OnInit {
       }
     }
 
-    let body = this.viewMap['body'];
-    let bodyKeys = Object.keys(body);
-    let tabs = body[bodyKeys[0]].childs;
-    if (tabs !== undefined) {
-      let tabKeys = Object.keys(tabs);
-      let key: any = this.gridKey;
-      let tabPolicy = tabs[tabKeys[key]].childs;
-      if (tabPolicy !== undefined) tabPolicy[id] = obj;
-    }
     console.log('ViewMap inserted', this.viewMap);
+    insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
     //handle a case in if where the obj goes inside child
     // const data = {
     //   _id: '00000001',
@@ -547,18 +552,6 @@ export class FormBuilderComponent implements OnInit {
     // console.log('error message:', control.controls[errorKey]?.errors?.customError);
 
     return control.controls[errorKey]?.errors?.customError;
-  }
-
-  //! will be changed
-  ctaSet(event: any, item: any) {
-    let newElement = { ...item };
-    if (isNotPresent(item.fValue)) {
-      newElement = {
-        ...item,
-        fValue: event?.value || event?.target?.value,
-      };
-    }
-    this.ctaEmitter.emit(newElement);
   }
 
   // function called when form is submitted

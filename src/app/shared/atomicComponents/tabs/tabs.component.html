@@ -16,14 +16,14 @@
       <app-icon [matMenuTriggerFor]="hamburgerMenu" class="iconStyle" [element]="hamburger"></app-icon>
     </div>
   </div>
-  UIBUILDER
-  <app-ui-builder [bgColor]="bgColor" [gridsterOptions]="gridsterOptions"
-    [gridsterPolicy]="gridsterPolicy"></app-ui-builder>
+
+  <app-ui-builder [bgColor]="bgColor" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy"
+    [viewMap]="viewMap"></app-ui-builder>
   <!-- <app-form-builder style="overflow: scroll;" [bgColor]="'white'" [gridsterOptions]="gridsterOptions"
     [gridsterPolicy]="gridsterPolicy"></app-form-builder> -->
 </div>
-{{ element.elementType}}
-<div class="tabsContainer" *ngIf=" element.elementType==3" [customStyle]="element">
+
+<div class="tabsContainer" *ngIf="element.elementType==3" [customStyle]="element">
   <div #header class="tabsHeader">
     <div #scrollableTabHeader class="tabsTitle" *ngIf="element.childs !== undefined">
       <div class="tab" *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
@@ -40,12 +40,14 @@
       <app-icon [matMenuTriggerFor]="hamburgerMenu" class="iconStyle" [element]="hamburger"></app-icon>
     </div>
   </div>
-  <!-- <app-ui-builder [bgColor]="bgColor" [gridsterOptions]="gridsterOptions"
-    [gridsterPolicy]="gridsterPolicy"></app-ui-builder> -->
-  FORMBUILDER
-  <app-form-builder style="overflow: scroll;" [bgColor]="'white'" [gridsterOptions]="gridsterOptions"
-    [gridsterPolicy]="gridsterPolicy" [viewMap]="viewMap" [gridKey]="activeTabIndex"></app-form-builder>
+  <app-ui-builder [bgColor]="bgColor" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy"
+    [viewMap]="viewMap"></app-ui-builder>
+  <!-- <app-form-builder style="overflow: scroll;" [bgColor]="'white'" [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="gridsterPolicy" [viewMap]="viewMap" [gridKey]="activeTabIndex"></app-form-builder> -->
+
+
 </div>
+
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu">
   <div class="hamburgerOptions" *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
     [ngClass]="i == activeTabIndex ? 'activeTabHamburger' : ''" (click)="changeTabHamburger(element.childs[tabs], i)">
@@ -63,9 +65,10 @@
     </div>
   </div>
   <app-ui-builder [gridsterOptions]="gridsterOptions" [bgColor]="'white'" [gridsterPolicy]="gridsterPolicy"
-    [magicModeEnabled]="magicModeEnabled"></app-ui-builder>
+    [magicModeEnabled]="magicModeEnabled" [viewMap]="viewMap"></app-ui-builder>
 </div>
-shows tab{{ magicModeEnabled }}{{ element.elementType==2}}
+
+
 <div class="tabsContainer" *ngIf=" magicModeEnabled && element.elementType==2 " [customStyle]="element">
   <div #header class="magicModeTabsHeader">
     <div #scrollableTabHeader class="magicModeTab" *ngIf="element.childs !== undefined">

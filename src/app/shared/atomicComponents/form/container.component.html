@@ -1,0 +1,39 @@
+<div class="formContainer">
+  <gridster class="gridsterScroll" [options]="gridsterOptions">
+    <div *ngFor="let column of child | keyvalue">
+      <ng-container *ngIf="column.value">
+
+        <gridster-item [id]="column.key" class="gridsterItem" [item]="column.value['1240'].layout" *ngIf="
+          column.value['1240'].layout !== undefined &&
+          column.value['1240'].valRepresentation !== undefined &&
+          column.value['1240'].visible !== undefined &&
+          column.value['1240'].visible.isVisible &&
+          VAL_REPRESENTATION[column.value['1240'].valRepresentation] === 'TEXT'
+        ">
+          <app-label-text [item]="column.value['1240']"></app-label-text>
+        </gridster-item>
+
+        <gridster-item [id]="column.key" class="gridsterItem" [item]="column.value['1240'].layout" *ngIf="
+          column.value['1240'].layout !== undefined &&
+          column.value['1240'].valRepresentation !== undefined &&
+          column.value['1240'].visible !== undefined &&
+          column.value['1240'].visible.isVisible &&
+          VAL_REPRESENTATION[column.value['1240'].valRepresentation] === 'FORM_BUILDER'
+        ">
+          <app-form-builder [gridKey]="column.value.key" [viewMap]="viewMap"
+            [gridsterPolicy]="column.value['1240'].childs"></app-form-builder>
+        </gridster-item>
+
+        <gridster-item [id]="column.key" class="gridsterItem" [item]="column.value['1240'].layout" *ngIf="
+          column.value['1240'].layout !== undefined &&
+          column.value['1240'].valRepresentation !== undefined &&
+          column.value['1240'].visible !== undefined &&
+          column.value['1240'].visible.isVisible &&
+          VAL_REPRESENTATION[column.value['1240'].valRepresentation] === 'ICON'
+        ">
+          <app-icon [element]="column.value['1240']"></app-icon>
+        </gridster-item>
+      </ng-container>
+    </div>
+  </gridster>
+</div>

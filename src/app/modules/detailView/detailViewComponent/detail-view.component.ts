@@ -205,10 +205,7 @@ export class DetailViewComponent implements OnInit {
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-        let query: any = [
-          ['_id', 'eq', this.resourceId],
-          ['I', 'last', ''],
-        ];
+        let query: any = [['_id', 'eq', this.resourceId]];
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewID || [];
 
