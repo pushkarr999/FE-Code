@@ -444,7 +444,7 @@ export class UiBuilderComponent {
 
     this.gridsterPolicy[id] = newField;
     this.gridsterPolicy = structuredClone(this.gridsterPolicy);
-    // this.commonService.handleSelect(newField);
+    this.commonService.handleSelect(newField);
     console.log(
       'Updated Policy',
       this.gridsterPolicy,

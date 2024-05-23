@@ -333,19 +333,19 @@ export class FloatingWindowComponent implements OnInit {
                 },
               },
               // e2e divider
-              // divider: {
-              //   valRepresentation: 1,
-              //   isVisible: {
-              //     '1400': true,
-              //   },
-              //   layout: {
-              //     x: 0,
-              //     y: 30,
-              //     rows: 2,
-              //     cols: 60,
-              //   },
-              //   key: 'divi123',
-              // },
+              divider: {
+                valRepresentation: 1,
+                isVisible: {
+                  '1400': true,
+                },
+                layout: {
+                  x: 0,
+                  y: 30,
+                  rows: 2,
+                  cols: 60,
+                },
+                key: 'divi123',
+              },
               // //Edit
               // container2: {
               //   valRepresentation: 21,

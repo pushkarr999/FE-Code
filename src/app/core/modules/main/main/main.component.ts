@@ -58,6 +58,7 @@ export class MainComponent {
 
   floatingWindowVisible: Boolean = false;
   selectedElement!: FieldInterface;
+  isLoading: Boolean = false;
 
   magicModePolicy: any = {
     header: {
@@ -903,8 +904,11 @@ export class MainComponent {
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        if (typeof element['isMagicEnabled'] == 'boolean')
+        if (typeof element['isMagicEnabled'] == 'boolean') {
+          this.isLoading = false;
           this.magicModeEnabled = element['isMagicEnabled'];
+        }
+
         if (typeof element['source'] == 'string')
           this.sourceCollection = element['source'];
       });
@@ -1362,7 +1366,8 @@ export class MainComponent {
   }
 
   openMagicMode() {
-    this.magicModeEnabled = true;
+    this.isLoading = true;
+    // this.magicModeEnabled = true; // not needed
     let passObject = {
       isMagicEnabled: true,
     };
@@ -1378,7 +1383,9 @@ export class MainComponent {
     let url = this.router.url;
     url.replace('magic', '');
     this.location.go(url);
-    this.magicModeEnabled = false;
+    this.isLoading = true;
+
+    // this.magicModeEnabled = false; // not needed
     let passObject = {
       isMagicEnabled: false,
     };

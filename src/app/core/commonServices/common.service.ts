@@ -17,6 +17,8 @@ export class CommonService {
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
   magicMode: boolean = false;
+  currentUrl: any;
+
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{

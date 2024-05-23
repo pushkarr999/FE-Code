@@ -1,6 +1,7 @@
 <app-breadcrumb></app-breadcrumb>
 <div class="detailViewComponent">
   <div class="headerdetailView">
+    <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader>
     <app-ui-builder
       [bgColor]="'#fff'"
       [gridsterOptions]="headerGridsterOptions"
@@ -12,6 +13,10 @@
   </div>
 
   <div class="bodydetailView">
+    <app-loader
+      style="margin: 50%; display: block"
+      *ngIf="isLoading"
+    ></app-loader>
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
       [gridsterOptions]="gridsterOptions"

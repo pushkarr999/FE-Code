@@ -31,6 +31,7 @@ export class ListViewComponent implements OnInit {
   activePage: number = 1;
   isMagicModeEnabled: boolean = false;
   sourceCollection: string = '';
+  isLoading: Boolean = true;
 
   tableKeys: string[] = [];
   fieldViewIds: string[] = [];
@@ -507,8 +508,10 @@ export class ListViewComponent implements OnInit {
         collection: 'devices',
       };
 
+      this.isLoading = true;
       this.backendService.read(data).subscribe(
         (result: any) => {
+          this.isLoading = false;
           this.gridsterPolicy['header'] = structuredClone(
             this.viewMap.header
           ) as any;
@@ -572,8 +575,10 @@ export class ListViewComponent implements OnInit {
       collection: 'viewmaps',
     };
 
+    this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        this.isLoading = false;
         // this.tableData = [];
         this.viewMap = result.result.data.view;
         this.viewMapId = result.result.data._id;
@@ -635,8 +640,10 @@ export class ListViewComponent implements OnInit {
       collection: 'devices',
     };
 
+    this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        this.isLoading = !true;
         // makeGridsterPolicy()
         console.log('search result: ', result);
         // makeGridsterPolicy()

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
   CompactType,
   DisplayGrid,
@@ -143,6 +143,7 @@ export class DetailViewComponent implements OnInit {
     disableWarnings: false,
     scrollToNewItems: false,
   };
+  isLoading: Boolean = true;
   ngOnInit(): void {
     this.getViewMap('00000002');
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
@@ -189,8 +190,10 @@ export class DetailViewComponent implements OnInit {
       collection: 'viewmaps',
     };
 
+    this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        this.isLoading = false;
         console.log('getViewMap result: ', result);
         // this.tableData = [];
 
@@ -209,6 +212,7 @@ export class DetailViewComponent implements OnInit {
           ['_id', 'eq', this.resourceId],
           ['I', 'last', ''],
         ];
+
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewID || [];
 
@@ -216,6 +220,7 @@ export class DetailViewComponent implements OnInit {
         this.getViewData(query, projection, fieldviews_id);
       },
       (err) => {
+        this.isLoading = true;
         console.log('search error: ', err);
       }
     );
@@ -235,8 +240,10 @@ export class DetailViewComponent implements OnInit {
       collection: 'devices',
     };
 
+    this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        this.isLoading = false;
         // makeGridsterPolicy()
         console.log('search result: ', result);
         // makeGridsterPolicy()
@@ -261,6 +268,7 @@ export class DetailViewComponent implements OnInit {
         console.log('New gridster', structuredClone(this.gridsterPolicy));
       },
       (err) => {
+        this.isLoading = true;
         console.log('search error: ', err);
       }
     );
