@@ -557,8 +557,8 @@ export class FloatingWindowComponent implements OnInit {
                       color: '#326EE9',
                     },
                   },
-                  visiblity: {
-                    key: 'visiblity',
+                  visibility: {
+                    key: 'visibility',
                     label: 'Display type',
                     placeholder: 'Enter key',
                     valueType: 5,

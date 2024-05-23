@@ -124,7 +124,7 @@ export const returnResult = () => {
         isVisible: {
           '1400': true,
         },
-        visiblity: 1,
+        visibility: 1,
         fValue: '',
         label: 'Textbox',
         key: 'TEXTBOX123',

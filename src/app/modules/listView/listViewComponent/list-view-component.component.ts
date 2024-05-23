@@ -367,7 +367,7 @@ export class ListViewComponent implements OnInit {
     //     isVisible: {
     //       '1400': true,
     //     },
-    //     visiblity: 1,
+    //     visibility: 1,
     //     fValue: '',
     //     label: 'Textbox',
     //     key: 'TEXTBOX123',
@@ -591,7 +591,7 @@ export class ListViewComponent implements OnInit {
         console.log('VIewMap', this.viewMap);
         const [
           fieldKeys,
-          fieldViewID,
+          fieldViewIDs,
           tableKeys,
           tableViewIDs,
           tableProjection,
@@ -600,10 +600,10 @@ export class ListViewComponent implements OnInit {
         console.log('Projection', fieldKeys);
         let query: any = [];
         let projection = fieldKeys;
-        let fieldviews_id: string[] = fieldViewID || [];
+        let fieldviews_id: string[] = fieldViewIDs || [];
 
         this.tableKeys = tableKeys || [];
-        this.fieldViewIds = fieldViewID || [];
+        this.fieldViewIds = fieldViewIDs || [];
         this.fieldProjection = projection;
 
         if (tableKeys !== undefined && tableKeys.length > 0) {

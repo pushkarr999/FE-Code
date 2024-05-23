@@ -197,6 +197,8 @@ export class NavbarComponent implements AfterViewInit {
     scrollToNewItems: false,
   };
 
+  // @Input() policy: any;
+
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {
       ICON1: {

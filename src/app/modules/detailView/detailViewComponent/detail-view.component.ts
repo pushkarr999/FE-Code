@@ -200,7 +200,7 @@ export class DetailViewComponent implements OnInit {
         console.log('VIewMap', this.viewMap);
         const [
           fieldKeys,
-          fieldViewID,
+          fieldViewIDs,
           tableKeys,
           tableViewIDs,
           tableProjection,
@@ -219,7 +219,7 @@ export class DetailViewComponent implements OnInit {
         ];
 
         let projection = fieldKeys;
-        let fieldviews_id: string[] = fieldViewID || [];
+        let fieldviews_id: string[] = fieldViewIDs || [];
 
         console.log('Projection', fieldKeys, projection);
         this.getViewData(query, projection, fieldviews_id);
