@@ -297,7 +297,7 @@ export class NavbarComponent implements AfterViewInit {
       },
       reports: {
         '1240': {
-          label: 'Reports',
+          label: 'Fields',
           fIcon: 'reports',
           key: 'report',
           layout: {
@@ -313,7 +313,7 @@ export class NavbarComponent implements AfterViewInit {
             click: {
               type: 1,
               detail: {
-                url: 'reports',
+                url: 'fields',
                 view: 'list',
               },
             },

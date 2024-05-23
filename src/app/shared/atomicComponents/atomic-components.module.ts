@@ -34,10 +34,10 @@ import { FilterComponent } from './filter/filter.component';
 import { TextboxComponent } from './textbox/textbox.component';
 import { TextareaComponent } from './textarea/textarea.component';
 import { PopupMenuComponent } from './popupMenu/popup-menu.component';
-import { FormComponent } from './form/form.component';
+import { ContainerComponent } from './form/container.component';
 import { FormBuilderComponent } from './form-builder/form-builder.component';
 import { AccordionComponent } from './accordion/accordion.component';
-import { ContainerComponent } from './container/container.component';
+import { FormWrapperComponent } from './container/form-wrapper.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-builder.component';
 import { DatePickerComponent } from './datePicker/date-picker.component';
@@ -80,9 +80,9 @@ import { FloatingWindowComponent } from './floatingWindow/floating-window.compon
     TabsComponent,
     PopupMenuComponent,
     UiBuilderComponent,
-    FormComponent,
-    FormBuilderComponent,
     ContainerComponent,
+    FormBuilderComponent,
+    FormWrapperComponent,
     PopupComponent,
     ImageComponent,
     CardComponent,
@@ -131,9 +131,9 @@ import { FloatingWindowComponent } from './floatingWindow/floating-window.compon
     TabsComponent,
     PopupMenuComponent,
     UiBuilderComponent,
-    FormComponent,
-    FormBuilderComponent,
     ContainerComponent,
+    FormBuilderComponent,
+    FormWrapperComponent,
     FloatingWindowComponent,
   ],
 })

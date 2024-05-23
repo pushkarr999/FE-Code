@@ -6,6 +6,8 @@ import {
   Output,
   EventEmitter,
   ViewChild,
+  OnChanges,
+  SimpleChanges,
 } from '@angular/core';
 
 import {
@@ -22,12 +24,14 @@ import {
   GridsterConfig,
   GridsterItem,
 } from 'angular-gridster2';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import {
   convertArrayToObject,
   insertFieldViewsIntoScreenSize,
+  insertIntoViewMap,
   isNotPresent,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -38,7 +42,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   templateUrl: './form-builder.component.html',
   styleUrls: ['./form-builder.component.scss'],
 })
-export class FormBuilderComponent implements OnInit {
+export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() bgColor: string = 'transparent'; // background color of gridster
   @Input() isMagic: boolean = true; // whether magic mode is enabled or not
   @Input() gridKey!: number | string; // what is parent of formBuilder component
@@ -48,9 +52,10 @@ export class FormBuilderComponent implements OnInit {
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
   selectedItem: any; // which item is selected in magic mode while editing
-
+  magicModeEnabled: boolean = false; // whether magic mode is enabled
   @Input() gridsterOptions!: GridsterConfig; // options needed for gridster
   activeGridtserOption!: GridsterConfig;
+  subscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
@@ -74,11 +79,11 @@ export class FormBuilderComponent implements OnInit {
       outerMarginLeft: null,
       useTransformPositioning: true,
       mobileBreakpoint: 2,
-      minCols: this.gridsterOptions.minCols,
-      maxCols: this.gridsterOptions.maxCols,
+      minCols: 1,
+      maxCols: 1,
       minRows: 1,
       maxRows: 10000,
-      maxItemCols: 60,
+      maxItemCols: 1,
       minItemCols: 1,
       maxItemRows: 100,
       minItemRows: 1,
@@ -128,13 +133,53 @@ export class FormBuilderComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService
   ) {}
+
   ngOnInit(): void {
     this.calculate(window.innerWidth);
     this.setGridsterOptions();
     // this.gridsterPolicy=ele
     this.addControls();
+    this.subscription = this.commonService
+      .getCtaListener()
+      .subscribe((element: FieldInterface) => {
+        if (element.cta) {
+          if (element.cta['click']?.type == 0) {
+            this.ctaFunctionCaller(element);
+          }
+        }
+      });
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        if (typeof element['isMagicEnabled'] == 'boolean')
+          this.magicModeEnabled = element['isMagicEnabled'];
+      });
   }
 
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
+
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+        console.log('Function Name', functionName);
+        switch (functionName) {
+          case 'formSubmit':
+            this.onSubmit(element);
+            break;
+        }
+      }
+    }
+  }
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log('Gridkey of form', this.gridKey, this.viewMap);
+    // this.calculate(window.innerWidth);
+    // this.setGridsterOptions();
+    // // this.gridsterPolicy=ele
+    this.addControls();
+  }
   addControls() {
     // function which adds controls to form.
     this.fieldsFormArray = this.formBuilder.array([]);
@@ -202,6 +247,8 @@ export class FormBuilderComponent implements OnInit {
       // !SCREEN SIZE HARDCODED
       fieldViews['1240']['layout'].x = itemComponent.x;
       fieldViews['1240']['layout'].y = itemComponent.y;
+      fieldViews['1240']['layout'].cols = 1;
+      fieldViews['1240']['layout'].rows = 2;
       this.createFields(fields, fieldViews);
     } else if (action === 'existingField') {
       droppedElement['1240']['layout'].x = itemComponent.x;
@@ -334,16 +381,8 @@ export class FormBuilderComponent implements OnInit {
       }
     }
 
-    let body = this.viewMap['body'];
-    let bodyKeys = Object.keys(body);
-    let tabs = body[bodyKeys[0]].childs;
-    if (tabs !== undefined) {
-      let tabKeys = Object.keys(tabs);
-      let key: any = this.gridKey;
-      let tabPolicy = tabs[tabKeys[key]].childs;
-      if (tabPolicy !== undefined) tabPolicy[id] = obj;
-    }
     console.log('ViewMap inserted', this.viewMap);
+    insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
     //handle a case in if where the obj goes inside child
     // const data = {
     //   _id: '00000001',
@@ -365,6 +404,12 @@ export class FormBuilderComponent implements OnInit {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('result of update viewMap', result);
+        this.gridsterPolicy[id] = newField;
+        this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+        this.addControls();
+        let floatingWindow = structuredClone(newField);
+        floatingWindow['fieldviews_id'] = fieldView._id;
+        this.commonService.handleSelect(floatingWindow);
       },
       (err) => {
         console.log('search error: ', err);
@@ -381,9 +426,6 @@ export class FormBuilderComponent implements OnInit {
     }
     // ! ---------------------------
 
-    // this.gridsterPolicy[id] = newField;
-    // this.gridsterPolicy = structuredClone(this.gridsterPolicy);
-    // // this.commonService.handleSelect(newField);
     // console.log(
     //   'Updated Policy',
     //   this.gridsterPolicy,
@@ -398,6 +440,9 @@ export class FormBuilderComponent implements OnInit {
     // Toggle the selected state of the item
 
     event.stopPropagation();
+    if (this.magicModeEnabled) {
+      this.commonService.handleSelect(item);
+    }
   }
 
   recursiveSetFkeys(element: any) {
@@ -438,7 +483,10 @@ export class FormBuilderComponent implements OnInit {
   addFormGroup(item: any) {
     //> returns formGroup object to be added to the form.
     let returnGroup: any;
-    console.log('RETURN GROUP', item);
+    console.log('RETURN GROUP while addFormGroup', structuredClone(item));
+
+    item = item['1240'];
+    console.log('RETURN GROUP while addFormGroup', structuredClone(item));
     switch (item.valueType) {
       case 0:
         returnGroup = this.formBuilder.group({
@@ -565,8 +613,16 @@ export class FormBuilderComponent implements OnInit {
   onSubmit(item: FieldInterface) {
     console.log('form submitted', this.fieldsFormArray.value);
     console.log('form submitted ', item);
-
+    item = structuredClone(item);
     item.fValue = this.fieldsFormArray.value;
+    item.cta = {
+      click: {
+        type: 0,
+        detail: {
+          url: 'updateAPI',
+        },
+      },
+    };
     if (!isNotPresent(item.fValue)) this.commonService.callCta(item);
     this.fieldsFormArray.markAllAsTouched();
   }

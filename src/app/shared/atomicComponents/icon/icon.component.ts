@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -65,6 +66,7 @@ export class IconComponent {
     scrollToNewItems: false,
   };
 
+  constructor(private commonService: CommonService) {}
   ngOnInit() {
     console.log('This is icon', this.element);
 
@@ -85,5 +87,6 @@ export class IconComponent {
 
   callCta(element: FieldInterface) {
     this.isMenuOpen = !this.isMenuOpen;
+    this.commonService.callCta(element);
   }
 }

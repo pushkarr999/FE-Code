@@ -250,8 +250,8 @@ export class UiBuilderComponent {
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
-
-      getBifurcatedDataFromField(extra, {}, fieldViews, {});
+      let newFieldVIews = {};
+      getBifurcatedDataFromField(extra, {}, newFieldVIews, {});
       console.log(
         'BIFURCATED FIELDS ',
         this.gridsterPolicy[item],
@@ -265,7 +265,7 @@ export class UiBuilderComponent {
         departments_id: '00000001',
         users_id: '00000001',
         roles_id: '00000001',
-        data: { view: fieldViews },
+        data: { view: { ...fieldViews, ...newFieldVIews } },
         source: 'fieldviews',
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
@@ -432,7 +432,11 @@ export class UiBuilderComponent {
       }
     );
 
-    let newField = { ...field, ...fieldView.view };
+    let newField = {
+      ...field,
+      ...fieldView.view,
+      fieldviews_id: fieldView._id,
+    };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
     if (isNotPresent(newField['1240'].visible)) {
@@ -444,13 +448,19 @@ export class UiBuilderComponent {
 
     this.gridsterPolicy[id] = newField;
     this.gridsterPolicy = structuredClone(this.gridsterPolicy);
-    this.commonService.handleSelect(newField);
+    console.log('FIELD FOR HANDLESELECT ', newField, newField['1240']);
+
+    const handleSelectField = {
+      ...structuredClone(newField),
+      ...newField['1240'],
+    };
+    this.commonService.handleSelect(handleSelectField);
     console.log(
       'Updated Policy',
       this.gridsterPolicy,
       field,
-      fieldView,
-      newField
+      structuredClone(handleSelectField),
+      fieldView
     );
   }
 }

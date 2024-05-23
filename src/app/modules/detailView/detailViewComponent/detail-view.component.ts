@@ -6,6 +6,7 @@ import {
   GridType,
   GridsterConfig,
 } from 'angular-gridster2';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
@@ -144,18 +145,31 @@ export class DetailViewComponent implements OnInit {
     scrollToNewItems: false,
   };
   isLoading: Boolean = true;
+  subscription!: Subscription;
+
   ngOnInit(): void {
     this.getViewMap('00000002');
-    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
-      if (element.cta) {
-        if (element.cta['click']?.type == 0) {
-          this.ctaFunctionCaller(element);
-        }
-      }
+    this.commonService.getPageListener().subscribe((data) => {
+      console.log('get page listener ', data);
+      this.getViewMap('00000002');
     });
+    this.subscription = this.commonService
+      .getCtaListener()
+      .subscribe((element: FieldInterface) => {
+        if (element.cta) {
+          if (element.cta['click']?.type == 0) {
+            this.ctaFunctionCaller(element);
+          }
+        }
+      });
     console.log('route ', this.route.url.split('/').at(-1));
     this.resourceId = this.route.url.split('/').at(-1) as string;
   }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
+
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
@@ -208,11 +222,7 @@ export class DetailViewComponent implements OnInit {
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-        let query: any = [
-          ['_id', 'eq', this.resourceId],
-          ['I', 'last', ''],
-        ];
-
+        let query: any = [['_id', 'eq', this.resourceId]];
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
 

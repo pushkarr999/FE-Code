@@ -350,9 +350,11 @@ export class ListViewComponent implements OnInit {
 
   constructor(
     private commonService: CommonService,
-    private backendService: BackendService
-  ) {}
+    private backendService: BackendService,
 
+    private route: Router
+  ) {}
+  collection!: string;
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
 
@@ -415,6 +417,10 @@ export class ListViewComponent implements OnInit {
   fieldViews: FieldInterface[] = [];
 
   ngOnInit() {
+    this.collection = this.route.url.split('/').at(-1) || ' ';
+    console.log('route ', this.collection);
+    // this.resourceId = this.route.url.split('/').at(-1) as string;
+
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -487,6 +493,19 @@ export class ListViewComponent implements OnInit {
 
     this.commonService.getPageListener().subscribe((page: number) => {
       console.log('PAGE CHANGED ', page);
+      const [fieldKeys, fieldViewID, tableKeys, tableViewIDs, tableProjection] =
+        getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+
+      console.log('Projection', fieldKeys);
+      let query: any = [];
+      let projection = fieldKeys;
+      let fieldviews_id: string[] = fieldViewID || [];
+
+      this.tableKeys = tableKeys || [];
+      this.fieldViewIds = fieldViewID || [];
+      this.commonService.setFieldViewsId(fieldViewID);
+      this.commonService.setFieldProjection(projection);
+      this.fieldProjection = projection;
       this.activePage += page;
       const data = {
         orgs_id: '00000002',
@@ -505,7 +524,7 @@ export class ListViewComponent implements OnInit {
           ],
           fieldViews: this.commonService.getFieldViewsId(),
         },
-        collection: 'devices',
+        collection: this.collection,
       };
 
       this.isLoading = true;
@@ -540,7 +559,6 @@ export class ListViewComponent implements OnInit {
           console.log('search error: ', err);
         }
       );
-      // this.setGridsterPolicy();
     });
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
@@ -552,7 +570,9 @@ export class ListViewComponent implements OnInit {
     });
 
     //! HERE VIEW_MAP ID IS HARDCODED
-    this.getViewMap('00000001');
+    if (this.collection == 'fields') {
+      this.getViewMap('00000005');
+    } else this.getViewMap('00000001');
   }
 
   ngOnChanges(changes: SimpleChange) {
@@ -617,7 +637,7 @@ export class ListViewComponent implements OnInit {
           ];
         }
 
-        this.getViewData(query, projection, fieldviews_id);
+        this.getViewData(query, projection, fieldviews_id); //! PLEASE ADD QUERY OBJECT AGAIn
         console.log('search result: ', projection);
       },
       (err) => {
@@ -637,7 +657,7 @@ export class ListViewComponent implements OnInit {
         query: query,
         fieldViews: fieldviews_id,
       },
-      collection: 'devices',
+      collection: this.collection,
     };
 
     this.isLoading = true;
@@ -648,7 +668,11 @@ export class ListViewComponent implements OnInit {
         console.log('search result: ', result);
         // makeGridsterPolicy()
         // ! softCode this later
-        this.resourceCount = result.result.data['deviceCount'][0].deviceCount;
+        if (result.result.data['deviceCount']) {
+          this.resourceCount = result.result.data['deviceCount'][0].deviceCount;
+        } else {
+          this.resourceCount = result.result.data['fieldsCount'][0].fieldsCount;
+        }
         this.gridsterPolicy['header'] = structuredClone(
           this.viewMap.header
         ) as any;

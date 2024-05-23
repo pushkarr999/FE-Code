@@ -288,7 +288,9 @@ export class TableComponent implements OnChanges {
     let apiChild = {
       theme: child['1240'].theme,
       layout: child['1240'].layout,
+      valRepresentation: child['1240'].valRepresentation,
     };
+
     if (child['1240'].layout !== undefined) {
       child['1240'].layout.cols -= skipCols;
     }
@@ -300,11 +302,10 @@ export class TableComponent implements OnChanges {
 
     const view: FieldInterface = {
       '1240': apiChild,
-      valRepresentation: child.valRepresentation,
     };
 
-    if (child['label'] !== undefined) {
-      view['label'] = child['label'];
+    if (child['cta'] !== undefined) {
+      view['cta'] = child['cta'];
     }
 
     const updatedFieldView = {
@@ -388,7 +389,13 @@ export class TableComponent implements OnChanges {
           fieldviews_id: result.savedData._id,
         };
 
-        this.updateViewMap(fieldId, fieldKey, fieldviews_id, fieldView);
+        this.updateViewMap(
+          fieldId,
+          fieldKey,
+          fieldviews_id,
+          fieldView,
+          fieldViews
+        );
       },
       (err) => {
         console.log('search error: ', err);
@@ -400,7 +407,8 @@ export class TableComponent implements OnChanges {
     fieldId: string,
     fieldKey: string,
     fieldviews_id: string,
-    fieldView: any
+    fieldView: any,
+    fieldViews: any
   ) {
     //handle a case in if where the obj goes inside child
     let insertObj = {
@@ -432,7 +440,13 @@ export class TableComponent implements OnChanges {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        this.updateCorrespondingFieldView(fieldView, fieldviews_id, fieldKey);
+        this.updateCorrespondingFieldView(
+          fieldView,
+          fieldviews_id,
+          fieldKey,
+          fieldViews,
+          fieldId
+        );
       },
       (err) => {
         console.log('search error: ', err);
@@ -443,7 +457,9 @@ export class TableComponent implements OnChanges {
   updateCorrespondingFieldView(
     fieldView: any,
     fieldviews_id: string,
-    fieldKey: string
+    fieldKey: string,
+    fieldViews: any,
+    fieldId: string
   ) {
     this.backendService.updateAPI(fieldView).subscribe(
       (result: any) => {
@@ -456,6 +472,11 @@ export class TableComponent implements OnChanges {
         this.commonService.setFieldViewsId(fieldView);
 
         this.commonService.changePage(0);
+        let droppedView = fieldViews['1240'];
+
+        droppedView['fieldviews_id'] = fieldviews_id;
+        droppedView['_id'] = fieldId;
+        this.commonService.handleSelect(droppedView);
         console.log('result of update viewMap', result);
       },
       (err) => {
@@ -527,7 +548,8 @@ export class TableComponent implements OnChanges {
           fieldId,
           fieldKey,
           result.savedData._id,
-          updatedFieldView
+          updatedFieldView,
+          fieldViews
         );
         // this.insertInViewMap(viewMapObj, field, result.savedData);
       },
@@ -548,5 +570,12 @@ export class TableComponent implements OnChanges {
   dropFunction(event: any) {
     event.preventDefault();
     console.log('This is a drop function');
+  }
+
+  handleSelect(element: FieldInterface) {
+    // console.log('Element is clicked', element);
+    if (this.magicModeEnabled) {
+      this.commonService.handleSelect(element);
+    }
   }
 }
