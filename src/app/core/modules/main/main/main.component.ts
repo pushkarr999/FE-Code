@@ -1,4 +1,4 @@
-import { Location } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import {
   FlexibleConnectedPositionStrategy,
   FlexibleConnectedPositionStrategyOrigin,
@@ -360,7 +360,7 @@ export class MainComponent {
                       },
                       {
                         // !SCREEN SIZE HARDCODED
-                        valRepresentation: 0,
+
                         '1240': {
                           valRepresentation: 0,
                           label: 'Search',

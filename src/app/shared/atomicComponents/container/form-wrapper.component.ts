@@ -27,25 +27,25 @@ import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
-  selector: 'app-container',
-  templateUrl: './container.component.html',
-  styleUrls: ['./container.component.scss'],
+  selector: 'app-form-wrapper',
+  templateUrl: './form-wrapper.component.html',
+  styleUrls: ['./form-wrapper.component.scss'],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
       multi: true,
-      useExisting: ContainerComponent,
+      useExisting: FormWrapperComponent,
     },
   ],
 })
-export class ContainerComponent
+export class FormWrapperComponent
   implements OnInit, ControlValueAccessor, OnChanges, AfterViewInit
 {
-  @ViewChild('containerComponent', { static: true })
-  containerComponent!: ElementRef;
+  @ViewChild('FormWrapperComponent', { static: true })
+  FormWrapperComponent!: ElementRef;
   gridsterOptions: GridsterConfig = {}; // Options required for gridster
   @Input() bgColor: string = 'white'; // states the background color to be set for gridster element
-  @Input() element!: FieldInterface; // container containing childs form elements
+  @Input() element!: FieldInterface; // FormWrapper containing childs form elements
   fieldsFormArray!: FormArray<FormControl>;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION;
@@ -146,12 +146,12 @@ export class ContainerComponent
     };
   }
   ngOnInit(): void {
-    this.gridsterPolicy = this.element.childs || {};
+    this.gridsterPolicy = this.element['1240'].childs || {};
     this.setGridsterOptions();
     this.addControls();
     this.onChange(this.fieldsFormArray.value);
 
-    console.log('CONTAINER INIT ');
+    console.log('FormWrapper INIT ', this.element, this.gridsterPolicy);
 
     this.fieldsFormArray.valueChanges.subscribe((data) => {
       console.log('DAAATA ');
@@ -161,8 +161,8 @@ export class ContainerComponent
   ngAfterViewInit(): void {
     // setTimeout(() => {
     //   console.log(
-    //     'containerComponent ',
-    //     this.containerComponent.nativeElement.offsetHeight
+    //     'FormWrapperComponent ',
+    //     this.FormWrapperComponent.nativeElement.offsetHeight
     //   );
     // }, 20);
   }
@@ -170,7 +170,7 @@ export class ContainerComponent
     this.onChange(event.target.value);
   }
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('CONTAINER VLAUE ', this.element.childs);
+    console.log('FormWrapper VLAUE ', this.element.childs);
     this.gridsterPolicy = this.element.childs || {};
     this.setGridsterOptions();
     this.addControls();
@@ -195,6 +195,7 @@ export class ContainerComponent
   addFormGroup(item: FieldInterface) {
     let returnGroup: any;
     console.log('RETURN GROUP', item);
+    item = item['1240'];
     switch (item.valueType) {
       case 0:
         returnGroup = this.formBuilder.group({
@@ -303,7 +304,7 @@ export class ContainerComponent
   }
 
   onChange = (input: any) => {
-    console.log('CONTAINER VLAUE WRITE VALUE', input);
+    console.log('FormWrapper VLAUE WRITE VALUE', input);
     this.writeValue(input);
   };
 

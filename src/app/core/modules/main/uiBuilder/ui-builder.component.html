@@ -203,6 +203,7 @@
           item.value['1240'].visible.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXTBOX'
         "
+        (click)="callCta(item.value['1240'])"
       >
         <app-textbox [element]="item.value['1240']"></app-textbox>
       </gridster-item>
@@ -463,8 +464,28 @@
       >
         <app-card [element]="item.value['1240']"></app-card>
       </gridster-item>
+
+      <!--
+        ! valRepresentation - CONTAINER
+      -->
+      <gridster-item
+        [id]="item.key"
+        class="gridsterItem"
+        [item]="item.value['1240'].layout"
+        *ngIf="
+          item.value['1240'].layout !== undefined &&
+          item.value['1240'].valRepresentation !== undefined &&
+          item.value['1240'].visible !== undefined &&
+          item.value['1240'].visible.isVisible &&
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+            'CONTAINER'
+        "
+      >
+        <app-container
+          [element]="item.value"
+          [viewMap]="viewMap"
+        ></app-container>
+      </gridster-item>
     </ng-container>
   </div>
 </gridster>
-
-
