@@ -48,6 +48,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() gridKey!: number | string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId: string = '00000002';
+  @Input() dontHandleSelect: boolean = false;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
@@ -138,6 +139,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.calculate(window.innerWidth);
     this.setGridsterOptions();
     // this.gridsterPolicy=ele
+    this.magicModeEnabled = this.commonService.getMagicMode();
     this.addControls();
     this.subscription = this.commonService
       .getCtaListener()
@@ -438,9 +440,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   selectItem(item: any, event: any): void {
     // function called when clicked on element in magic mode.
     // Toggle the selected state of the item
-
     event.stopPropagation();
-    if (this.magicModeEnabled) {
+    if (this.magicModeEnabled && !this.dontHandleSelect) {
       this.commonService.handleSelect(item);
     }
   }
@@ -625,5 +626,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     };
     if (!isNotPresent(item.fValue)) this.commonService.callCta(item);
     this.fieldsFormArray.markAllAsTouched();
+  }
+
+  handleSelect(element: FieldInterface) {
+    console.log('This is clicked', element);
+    // this.commonService.handleSelect(element);
   }
 }

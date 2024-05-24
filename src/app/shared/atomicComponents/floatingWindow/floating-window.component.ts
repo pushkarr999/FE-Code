@@ -3058,8 +3058,8 @@ export class FloatingWindowComponent implements OnInit {
       ...fieldViews,
       1240: {
         ...fieldViews['1240'],
-        layout: this.element.layout,
-        theme: this.element.theme,
+        layout: this.element.layout || this.element['1240'].layout,
+        theme: this.element.theme || this.element['1240'].theme,
       },
     };
     const fieldViewData: any = {

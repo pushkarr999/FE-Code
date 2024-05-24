@@ -211,7 +211,7 @@ export class DetailViewComponent implements OnInit {
         console.log('getViewMap result: ', result);
         // this.tableData = [];
 
-        this.viewMap = result.result.data.view;
+        this.viewMap = structuredClone(result.result.data.view);
 
         console.log('VIewMap', this.viewMap);
         const [
