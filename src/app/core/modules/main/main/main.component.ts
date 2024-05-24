@@ -873,7 +873,12 @@ export class MainComponent {
           element?.cta['click']?.detail?.view +
           '/' +
           element?.cta['click']?.detail?.url;
-        this.router.navigateByUrl(url);
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigateByUrl(url);
+          });
+        // this.router.navigateByUrl(url);
 
         const crumb = { label: element.label, url: url };
 

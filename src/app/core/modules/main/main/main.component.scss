@@ -57,13 +57,17 @@
   height: 100%;
   display: block;
 }
-
+.windowCross {
+  stroke: #6c757d;
+  cursor: pointer;
+  width: 0.5rem;
+}
 #item {
   box-shadow: 0px 0px 8px 0px #00000073;
   position: absolute;
   // width: 100px;
   // height: 100px;
-  background: #b4da55;
+  background: white;
   top: 25%;
   left: 25%;
   touch-action: none;

@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MainComponent } from './main/main.component';
+import { LoaderComponent } from 'src/app/shared/atomicComponents/loader/loader.component';
 
 const routes: Routes = [
   {
@@ -20,6 +21,10 @@ const routes: Routes = [
           import('../../../modules/detailView/detail-view.module').then(
             (m) => m.DetailViewModule
           ),
+      },
+      {
+        path: 'loader',
+        component: LoaderComponent,
       },
     ],
   },

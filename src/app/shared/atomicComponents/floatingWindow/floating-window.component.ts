@@ -23,6 +23,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class FloatingWindowComponent implements OnInit {
   @Input() element!: FieldInterface;
+  isLoading: boolean = false;
 
   @Output() closeWindowEmitter: EventEmitter<any> = new EventEmitter();
   constructor(
@@ -221,11 +222,6 @@ export class FloatingWindowComponent implements OnInit {
                           {
                             label: 'TEXTBOX',
                             key: 11,
-                          },
-
-                          {
-                            label: 'DROPDOWN',
-                            key: 20,
                           },
                         ],
                       },
@@ -3003,6 +2999,7 @@ export class FloatingWindowComponent implements OnInit {
       },
       collection: 'fields',
     };
+    this.isLoading = true;
     this.backendService.read(input).subscribe((data: any) => {
       this.editingFieldView = {
         ...flattenObj(data.result.fieldView[0].view),
@@ -3022,6 +3019,7 @@ export class FloatingWindowComponent implements OnInit {
       combineData(this.gridsterPolicy, combinedData);
       this.gridsterPolicy = structuredClone(this.gridsterPolicy);
       console.log('ADDING STRING FORM ', this.gridsterPolicy);
+      this.isLoading = false;
     });
     console.log('GRDISTER POLICY SET ', this.gridsterPolicy);
   }
@@ -3058,8 +3056,8 @@ export class FloatingWindowComponent implements OnInit {
       ...fieldViews,
       1240: {
         ...fieldViews['1240'],
-        layout: this.element.layout || this.element['1240'].layout,
-        theme: this.element.theme || this.element['1240'].theme,
+        layout: this.element.layout || this.element['1240']?.layout,
+        theme: this.element.theme || this.element['1240']?.theme || {},
       },
     };
     const fieldViewData: any = {

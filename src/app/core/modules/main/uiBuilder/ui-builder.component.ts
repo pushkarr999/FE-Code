@@ -257,7 +257,8 @@ export class UiBuilderComponent {
         this.gridsterPolicy[item],
         fields,
         'FIELDVIEWS ',
-        fieldViews,
+        structuredClone(fieldViews),
+        structuredClone(newFieldVIews),
         extra
       );
       const fieldViewData = {
@@ -265,12 +266,18 @@ export class UiBuilderComponent {
         departments_id: '00000001',
         users_id: '00000001',
         roles_id: '00000001',
-        data: { view: { ...fieldViews, ...newFieldVIews } },
+        data: {
+          view: {
+            ...fieldViews,
+            ...newFieldVIews,
+            1240: { ...this.gridsterPolicy[item]['1240'] },
+          },
+        },
         source: 'fieldviews',
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
-      console.log('fieldviewsDATA ', fieldViews);
+      console.log('fieldviewsDATA ', fieldViewData);
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
           console.log('field updated', fieldViewResult);
