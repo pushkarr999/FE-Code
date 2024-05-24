@@ -608,12 +608,16 @@ export class NavbarComponent implements AfterViewInit {
     //this handles navigation link strokes
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       console.log('Got to navbar', element);
-      if (element.cta && element?.cta['click']?.type === 1) {
-        const url: string =
+      const editMode = this.commonService.getEditMode();
+      if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
+        let url: string =
           '/' +
           element?.cta['click']?.detail?.view +
           '/' +
           element?.cta['click']?.detail?.url;
+        if (this.commonService.getMagicMode()) {
+          url = '/magic' + url;
+        }
         this.router.navigateByUrl(url);
 
         for (let link in this.policy['body']) {

@@ -1,5 +1,6 @@
 <form class="formBuilder">
   <gridster
+    class="formBuilderGridster"
     [ngStyle]="{ 'background-color': bgColor }"
     [options]="activeGridtserOption"
   >
@@ -12,7 +13,7 @@
           item['1240'] != undefined &&
           item['1240'].layout != undefined
         "
-        (click)="selectItem(item, $event)"
+        (dblclick)="selectItem(item, $event)"
         [item]="item['1240'].layout"
       >
         <div

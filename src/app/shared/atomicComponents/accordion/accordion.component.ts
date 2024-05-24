@@ -79,8 +79,8 @@ export class AccordionComponent {
 
   callCta(item: FieldInterface) {
     console.log('Clicked Item', item);
-
-    if (!isNotPresent(item.cta)) {
+    const editMode = this.commonService.getEditMode();
+    if (!isNotPresent(item.cta) && !editMode) {
       this.commonService.callCta(item);
     }
   }

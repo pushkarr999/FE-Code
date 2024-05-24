@@ -32,6 +32,8 @@ import { Router } from '@angular/router';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-ui-builder',
@@ -65,7 +67,8 @@ export class UiBuilderComponent {
   constructor(
     private commonService: CommonService,
     private router: Router,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private snackBar: MatSnackBar
   ) {
     console.log('isMagic', this.isMagic);
   }
@@ -191,10 +194,18 @@ export class UiBuilderComponent {
     }
   }
   callCta(item: FieldInterface) {
-    console.log('Clicked Item', item);
-    if (!isNotPresent(item.cta)) {
+    const editMode = this.commonService.getEditMode();
+    if (item['cta'] && item?.cta['click'].detail.url == 'toggleEditMode') {
       this.commonService.callCta(item);
     }
+    console.log('Clicked Item', item);
+    if (!isNotPresent(item.cta) && !editMode) {
+      console.log('editMode', editMode);
+      this.commonService.callCta(item);
+    }
+  }
+
+  selectItem(item: FieldInterface) {
     if (this.magicModeEnabled) {
       this.commonService.handleSelect(item);
     }
@@ -273,6 +284,15 @@ export class UiBuilderComponent {
       console.log('fieldviewsDATA ', fieldViews);
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isSuccess: true,
+              title: 'Successfully updated',
+            },
+          });
           console.log('field updated', fieldViewResult);
         },
         (error: any) => {
@@ -297,6 +317,15 @@ export class UiBuilderComponent {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('result of fields', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field',
+          },
+        });
         this.createFieldViews(fieldViews, result.savedData);
       },
       (err) => {
@@ -351,6 +380,15 @@ export class UiBuilderComponent {
         };
 
         this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field view',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -385,6 +423,15 @@ export class UiBuilderComponent {
         };
 
         this.insertInViewMap(viewMapObj, field, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field view',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -426,6 +473,15 @@ export class UiBuilderComponent {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('result of update viewMap', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully updated view map.',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);

@@ -33,6 +33,93 @@ export const VAL_REPRESENTATION: EnumInterface = {
   27: 'FORM_BUILDER',
 };
 
+export const valTypeData: { [key: number]: any } = {
+  0: [
+    {
+      label: 'Check box',
+      key: 6,
+    },
+    {
+      label: 'Toggle',
+      key: 19,
+    },
+  ],
+  1: [
+    {
+      label: 'Textbox',
+      key: 11,
+    },
+    {
+      label: 'Text',
+      key: 0,
+    },
+  ],
+  2: [
+    {
+      label: 'Textbox',
+      key: 11,
+    },
+    {
+      label: 'Text',
+      key: 0,
+    },
+    {
+      label: 'Time',
+      key: 17,
+    },
+  ],
+  3: [
+    {
+      label: 'Textbox',
+      key: 11,
+    },
+    {
+      label: 'Text',
+      key: 0,
+    },
+    {
+      label: 'Chip',
+      key: 8,
+    },
+    {
+      label: 'Text Area',
+      key: 12,
+    },
+    {
+      label: 'Code Editor',
+      key: 28,
+    },
+  ],
+  4: [
+    {
+      label: 'Chip',
+      key: 9,
+    },
+    {
+      label: 'Dropdown',
+      key: 20,
+    },
+    {
+      label: 'Checkbox',
+      key: 6,
+    },
+  ],
+  5: [
+    {
+      label: 'Date',
+      key: 16,
+    },
+    {
+      label: 'Time',
+      key: 17,
+    },
+    {
+      label: 'Datetime',
+      key: 18,
+    },
+  ],
+};
+
 export const keysToInsertInsideScreen: string[] = [
   'valRepresentation',
   'label',

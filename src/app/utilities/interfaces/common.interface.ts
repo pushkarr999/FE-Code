@@ -1,3 +1,3 @@
 export default interface EnumInterface {
-    [key: number]: string;
+  [key: number]: string;
 }
