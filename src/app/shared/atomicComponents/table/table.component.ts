@@ -594,7 +594,8 @@ export class TableComponent implements OnChanges {
   }
 
   handleSelect(element: FieldInterface) {
-    // console.log('Element is clicked', element);
+    console.log('Element is clicked', this.magicModeEnabled);
+
     if (this.magicModeEnabled) {
       this.commonService.handleSelect(element);
     }

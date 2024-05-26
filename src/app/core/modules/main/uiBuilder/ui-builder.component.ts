@@ -118,7 +118,7 @@ export class UiBuilderComponent {
     this.resizeTimeout = setTimeout(() => {
       // this.windowWidth = window.innerWidth;
       this.calculateColumnWidth();
-      console.log('window width changed', window.innerWidth);
+      // console.log('window width changed', window.innerWidth);
     }, 500);
   }
 
@@ -128,7 +128,7 @@ export class UiBuilderComponent {
         this.onEmptyCell(item, itemComponent);
       },
       itemChangeCallback: (item: any, itemComponent: any) => {
-        console.log('ITEM CALLED', item, itemComponent);
+        // console.log('ITEM CALLED', item, itemComponent);
         this.onPositionChanged(itemComponent.el?.id);
       },
       gridType: this.gridsterOptions.gridType,
@@ -190,7 +190,7 @@ export class UiBuilderComponent {
     if (this.gridsterComponent) {
       const gridsterWidth = this.gridsterComponent.el.clientWidth;
       this.columnWidth = gridsterWidth / this.numberOfCols;
-      console.log('Column Width:', this.columnWidth, this.gridsterPolicy);
+      // console.log('Column Width:', this.columnWidth, this.gridsterPolicy);
     }
   }
   callCta(item: FieldInterface) {
@@ -247,8 +247,8 @@ export class UiBuilderComponent {
 
   onPositionChanged(item: string) {
     if (this.magicModeEnabled) {
-      console.log('ITEM CHANGE', item);
-      console.log('CHANGED ITEM ', this.gridsterPolicy[item]);
+      // console.log('ITEM CHANGE', item);
+      // console.log('CHANGED ITEM ', this.gridsterPolicy[item]);
       let fields: FieldInterface = {};
       let fieldViews: FieldInterface = {};
       let extra = {};

@@ -30,9 +30,12 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import {
   convertArrayToObject,
+  flattenObj,
+  getBifurcatedDataFromField,
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
+  unflattenObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -67,10 +70,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   setGridsterOptions() {
     // sets the gridster options
+
     this.activeGridtserOption = {
       emptyCellDropCallback: (item: any, itemComponent: any) => {
         console.log('EMPTY CELL DROP CALLBACK');
         this.onEmptyCellForm(item, itemComponent);
+      },
+      itemChangeCallback: (item: any, itemComponent: any) => {
+        console.log('ITEM CALLED', item, itemComponent);
+        this.onPositionChanged(itemComponent.el?.id);
       },
       gridType: GridType.VerticalFixed,
       compactType: CompactType.None,
@@ -108,10 +116,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: false,
+        enabled: this.magicModeEnabled && !this.dontHandleSelect,
       },
       resizable: {
-        enabled: false,
+        enabled: this.magicModeEnabled && !this.dontHandleSelect,
       },
       swap: true,
       pushItems: true,
@@ -124,13 +132,67 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       disableWarnings: false,
       scrollToNewItems: false,
     };
+    console.log(
+      'SETTING GRIDSTER OPTIONS in FB ',
+      this.activeGridtserOption.draggable
+    );
     this.onResized();
   }
   getObjectValues(obj: FieldInterface): FieldInterface[] {
     // return policy as array
     return Object.values(obj);
   }
-
+  onPositionChanged(item: string) {
+    if (this.magicModeEnabled && !this.dontHandleSelect) {
+      console.log('ITEM CHANGE', item);
+      console.log(
+        'CHANGED ITEM ',
+        this.gridsterPolicy,
+        this.gridsterPolicy[item]
+      );
+      let fields: FieldInterface = {};
+      let fieldViews: FieldInterface = {};
+      let extra = {};
+      getBifurcatedDataFromField(
+        flattenObj(this.gridsterPolicy[item]),
+        fields,
+        fieldViews,
+        extra
+      );
+      fields = unflattenObject(fields);
+      fieldViews = unflattenObject(fieldViews);
+      extra = unflattenObject(extra);
+      let newFieldVIews = {};
+      getBifurcatedDataFromField(extra, {}, newFieldVIews, {});
+      console.log(
+        'BIFURCATED FIELDS ',
+        this.gridsterPolicy[item],
+        fields,
+        'FIELDVIEWS ',
+        fieldViews,
+        extra
+      );
+      const fieldViewData = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        data: { view: { ...fieldViews, ...newFieldVIews } },
+        source: 'fieldviews',
+        // "viewMapId": "00000001",
+        query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
+      };
+      console.log('fieldviewsDATA ', fieldViews);
+      this.backendService.updateAPI(fieldViewData).subscribe(
+        (fieldViewResult: any) => {
+          console.log('field updated', fieldViewResult);
+        },
+        (error: any) => {
+          console.log('error while updating', error);
+        }
+      );
+    }
+  }
   constructor(
     private formBuilder: FormBuilder, // angular form builder used to create form.,
     private commonService: CommonService,
@@ -158,6 +220,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
+        this.setGridsterOptions();
       });
   }
 

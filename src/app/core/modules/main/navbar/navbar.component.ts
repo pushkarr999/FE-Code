@@ -615,10 +615,12 @@ export class NavbarComponent implements AfterViewInit {
           element?.cta['click']?.detail?.view +
           '/' +
           element?.cta['click']?.detail?.url;
-        if (this.commonService.getMagicMode()) {
-          url = '/magic' + url;
-        }
-        this.router.navigateByUrl(url);
+        // this.router.navigateByUrl(url);
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigateByUrl(url);
+          });
 
         for (let link in this.policy['body']) {
           // console.log('Link Item', link);

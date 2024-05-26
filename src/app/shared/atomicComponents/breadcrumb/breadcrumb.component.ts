@@ -17,17 +17,13 @@ export interface BreadCrumb {
   selector: 'app-breadcrumb',
   templateUrl: './breadcrumb.component.html',
   styleUrls: ['./breadcrumb.component.scss'],
-  encapsulation: ViewEncapsulation.None // should not be used, figure out some other way to apply css
+  encapsulation: ViewEncapsulation.None, // should not be used, figure out some other way to apply css
 })
-
-
-export class BreadcrumbComponent implements OnInit,OnChanges{
-
-  constructor(private commonService: CommonService, private router: Router){
-    console.log("breadcrumb constructor");
+export class BreadcrumbComponent implements OnInit, OnChanges {
+  constructor(private commonService: CommonService, private router: Router) {
+    console.log('breadcrumb constructor');
   }
-  
-  
+
   currentUrl = this.router.url;
 
   breadcrumb!: BreadcrumbInterface[];
@@ -35,9 +31,8 @@ export class BreadcrumbComponent implements OnInit,OnChanges{
   hiddenCrumbs!: BreadcrumbInterface[];
   lastCrumb!: BreadcrumbInterface;
 
-  dummy:any;
-  
-  
+  dummy: any;
+
   ngOnInit(): void {
     this.breadcrumb = this.commonService.breadcrumb;
     this.visibleCrumbs = this.commonService.visibleCrumb;
@@ -45,46 +40,50 @@ export class BreadcrumbComponent implements OnInit,OnChanges{
     
     console.log("breadcrumb init", this.breadcrumb);
 
-    if(this.breadcrumb && this.breadcrumb.length == 0){
+    console.log('breadcrumb init', this.breadcrumb);
+
+    if (this.breadcrumb && this.breadcrumb.length == 0) {
       const str = localStorage.getItem('lastElement');
-      console.log("refreshed..", str);
-        if(str != null){
-          let obj = JSON.parse(str);
-          console.log("check local breadcrumb", structuredClone(this.breadcrumb));
-          // this.breadcrumb.push(obj);
-          this.visibleCrumbs.push(obj);
-        }
+      console.log('refreshed..', str);
+      if (str != null) {
+        let obj = JSON.parse(str);
+        console.log('check local breadcrumb', structuredClone(this.breadcrumb));
+        // this.breadcrumb.push(obj);
+        this.visibleCrumbs.push(obj);
+      }
     }
 
-    console.log("visible crumb..", structuredClone(this.visibleCrumbs));
-    this.lastCrumb = this.breadcrumb[this.breadcrumb.length-1];
+    console.log('visible crumb..', structuredClone(this.visibleCrumbs));
+    this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
 
-    this.commonService.getBreadcrumbListener().subscribe((breadcrumb: BreadcrumbInterface[])=>{
-    
-      this.breadcrumb = this.commonService.breadcrumb;
-      this.visibleCrumbs = this.commonService.visibleCrumb;
-      this.hiddenCrumbs = this.commonService.hiddenCrumb;
-      this.lastCrumb = this.breadcrumb[this.breadcrumb.length-1];
-
-    })
-
+    this.commonService
+      .getBreadcrumbListener()
+      .subscribe((breadcrumb: BreadcrumbInterface[]) => {
+        this.breadcrumb = this.commonService.breadcrumb;
+        this.visibleCrumbs = this.commonService.visibleCrumb;
+        this.hiddenCrumbs = this.commonService.hiddenCrumb;
+        this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+      });
   }
   ngOnChanges(changes: SimpleChanges): void {
-    console.log("changed...");
-    
+    console.log('changed...');
   }
 
+  onClick(item: BreadcrumbInterface) {
+    console.log('onclick...', this.lastCrumb, '>>>>', item);
 
-  onClick(item: BreadcrumbInterface){
-    console.log("onclick...", this.lastCrumb, ">>>>", item);
-    
-    if(item.label != '...' && this.lastCrumb.url != item.url){
-      const url:any = item.url;
-      this.router.navigateByUrl(url);
+    if (item.label != '...' && this.lastCrumb.url != item.url) {
+      const url: any = item.url;
+      // this.router.navigateByUrl(url);
+      this.router
+        .navigateByUrl('/loader', { skipLocationChange: true })
+        .then(() => {
+          this.router.navigateByUrl(url);
+        });
 
-      this.breadcrumb.push(item)
-      this.commonService.setBreadcrumb(this.breadcrumb)
-      console.log("last crumb url is same as clicked url");
+      this.breadcrumb.push(item);
+      this.commonService.setBreadcrumb(this.breadcrumb);
+      console.log('last crumb url is same as clicked url');
     }
   }
 

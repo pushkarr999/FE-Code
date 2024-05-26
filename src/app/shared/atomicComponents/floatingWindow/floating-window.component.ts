@@ -26,6 +26,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class FloatingWindowComponent implements OnInit {
   @Input() element!: FieldInterface;
+  isLoading: boolean = false;
 
   @Output() closeWindowEmitter: EventEmitter<any> = new EventEmitter();
   constructor(
@@ -3007,6 +3008,7 @@ export class FloatingWindowComponent implements OnInit {
       },
       collection: 'fields',
     };
+    this.isLoading = true;
     this.backendService.read(input).subscribe((data: any) => {
       this.editingFieldView = {
         ...flattenObj(data.result.fieldView[0].view),
@@ -3035,7 +3037,10 @@ export class FloatingWindowComponent implements OnInit {
           valTypeData[combinedData.valueType];
       }
       this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+      console.log('ADDING STRING FORM ', this.gridsterPolicy);
+      this.isLoading = false;
     });
+    console.log('GRDISTER POLICY SET ', this.gridsterPolicy);
   }
 
   print() {

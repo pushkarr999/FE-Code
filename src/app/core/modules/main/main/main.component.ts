@@ -1311,7 +1311,12 @@ export class MainComponent {
           element?.cta['click']?.detail?.view +
           '/' +
           element?.cta['click']?.detail?.url;
-        this.router.navigateByUrl(url);
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigateByUrl(url);
+          });
+        // this.router.navigateByUrl(url);
 
         const crumb = { label: element.label, url: url };
 
@@ -1342,6 +1347,14 @@ export class MainComponent {
         editMode &&
         element.cta !== undefined &&
         element.cta['click'].detail.url == 'closeMagic'
+      ) {
+        this.ctaFunctionCaller(element);
+      }
+
+      if (
+        editMode &&
+        element.cta !== undefined &&
+        element.cta['click'].detail.url == 'getExistingFields'
       ) {
         this.ctaFunctionCaller(element);
       }
