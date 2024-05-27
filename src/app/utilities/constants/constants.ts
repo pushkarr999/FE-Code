@@ -122,3 +122,5 @@ export const FIELDVIEW_PROPERTIES = [
   '_id',
   '1240.valRepresentation',
 ];
+
+export const backendUrl = 'http://192.168.1.20:3002/';

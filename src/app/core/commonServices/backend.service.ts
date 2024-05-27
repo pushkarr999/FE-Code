@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
+import { backendUrl } from 'src/app/utilities/constants/constants';
 
 // const backendUrl = environment.apiUrl + 'dashboard/';
 @Injectable({
@@ -16,7 +17,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.52:3002/' + 'api/read', data, { headers });
+    }>(backendUrl + 'api/read', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -26,7 +27,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.52:3002/' + 'api/write', data, { headers });
+    }>(backendUrl + 'api/write', data, { headers });
   }
 
   update(data: any): Observable<any> {
@@ -36,7 +37,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.52:3002/' + 'api/update', data, { headers });
+    }>(backendUrl + 'api/update', data, { headers });
   }
 
   updateAPI(data: any): Observable<any> {
@@ -46,6 +47,6 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.52:3002/' + 'api/update', data, { headers });
+    }>(backendUrl + 'api/update', data, { headers });
   }
 }
