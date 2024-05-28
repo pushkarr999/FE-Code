@@ -316,6 +316,8 @@ export const flattenObj = (ob: any, parentKey = '', flattened = {}) => {
     if (
       ob[i] != undefined &&
       typeof ob[i] === 'object' &&
+      i != 'theme' &&
+      i != 'layout' &&
       !Array.isArray(ob[i])
     ) {
       const temp = flattenObj(ob[i]);
@@ -396,7 +398,7 @@ export const getBifurcatedDataFromField = (
       console.log('GETTING field', mergedField[field]);
       fields[field] = mergedField[field];
     } else if (FIELDVIEW_PROPERTIES.includes(field)) {
-      console.log('GETTING fieldview', mergedField[field]);
+      // console.log('GETTING fieldview', mergedField[field]);
       fieldViews[field] = mergedField[field];
     } else {
       extra[field] = mergedField[field];

@@ -19,11 +19,15 @@ export interface BreadCrumb {
   styleUrls: ['./breadcrumb.component.scss'],
   encapsulation: ViewEncapsulation.None, // should not be used, figure out some other way to apply css
 })
-export class BreadcrumbComponent implements OnInit, OnChanges {
-  constructor(private commonService: CommonService, private router: Router) {
-    console.log('breadcrumb constructor');
-  }
 
+
+export class BreadcrumbComponent implements OnInit,OnChanges{
+
+  constructor(private commonService: CommonService, private router: Router){
+    console.log("breadcrumb constructor");
+  }
+  
+  
   currentUrl = this.router.url;
 
   breadcrumb!: BreadcrumbInterface[];
@@ -56,14 +60,15 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     console.log('visible crumb..', structuredClone(this.visibleCrumbs));
     this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
 
-    this.commonService
-      .getBreadcrumbListener()
-      .subscribe((breadcrumb: BreadcrumbInterface[]) => {
-        this.breadcrumb = this.commonService.breadcrumb;
-        this.visibleCrumbs = this.commonService.visibleCrumb;
-        this.hiddenCrumbs = this.commonService.hiddenCrumb;
-        this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
-      });
+    this.commonService.getBreadcrumbListener().subscribe((breadcrumb: BreadcrumbInterface[])=>{
+    
+      this.breadcrumb = this.commonService.breadcrumb;
+      this.visibleCrumbs = this.commonService.visibleCrumb;
+      this.hiddenCrumbs = this.commonService.hiddenCrumb;
+      this.lastCrumb = this.breadcrumb[this.breadcrumb.length-1];
+
+    })
+
   }
   ngOnChanges(changes: SimpleChanges): void {
     console.log('changed...');

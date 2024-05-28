@@ -162,8 +162,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
-      let newFieldVIews = {};
-      getBifurcatedDataFromField(extra, {}, newFieldVIews, {});
+
       console.log(
         'BIFURCATED FIELDS ',
         this.gridsterPolicy[item],
@@ -177,7 +176,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         departments_id: '00000001',
         users_id: '00000001',
         roles_id: '00000001',
-        data: { view: { ...fieldViews, ...newFieldVIews } },
+        data: { view: { ...fieldViews } },
         source: 'fieldviews',
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
