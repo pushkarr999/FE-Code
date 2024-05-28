@@ -8,6 +8,7 @@ import {
 } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { valTypeData } from 'src/app/utilities/constants/constants';
 import {
   combineData,
   flattenObj,
@@ -15,6 +16,8 @@ import {
   unflattenObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-floating-window',
@@ -23,11 +26,13 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class FloatingWindowComponent implements OnInit {
   @Input() element!: FieldInterface;
+  isLoading: boolean = false;
 
   @Output() closeWindowEmitter: EventEmitter<any> = new EventEmitter();
   constructor(
     private backendService: BackendService,
-    private commonService: CommonService
+    private commonService: CommonService,
+    private snackBar: MatSnackBar
   ) {}
   editingField!: FieldInterface;
   editingFieldView!: FieldInterface;
@@ -2993,6 +2998,7 @@ export class FloatingWindowComponent implements OnInit {
       },
       collection: 'fields',
     };
+    this.isLoading = true;
     this.backendService.read(input).subscribe((data: any) => {
       this.editingFieldView = {
         ...flattenObj(data.result.fieldView[0].view),
@@ -3007,11 +3013,22 @@ export class FloatingWindowComponent implements OnInit {
       console.log(
         'combinedData ',
         structuredClone(data.result.fieldView[0]),
-        combinedData
+        combinedData,
+        combinedData.valueType
       );
       combineData(this.gridsterPolicy, combinedData);
+      console.log('ADDING STRING FORM ', this.gridsterPolicy);
+
+      //! DANGEROUS HARDCODE TO REPLACE VAL_REPRESENTATION
+      if (combinedData.valueType !== undefined) {
+        this.gridsterPolicy['TABS']['1240']['childs']['Tab2']['childs'][
+          'container'
+        ]['1240']['childs']['valRep']['1240']['data'] =
+          valTypeData[combinedData.valueType];
+      }
       this.gridsterPolicy = structuredClone(this.gridsterPolicy);
       console.log('ADDING STRING FORM ', this.gridsterPolicy);
+      this.isLoading = false;
     });
     console.log('GRDISTER POLICY SET ', this.gridsterPolicy);
   }
@@ -3030,7 +3047,8 @@ export class FloatingWindowComponent implements OnInit {
       this.gridsterPolicy,
       fields,
       fieldViews,
-      extra
+      extra,
+      this.element
     );
     const fieldData = {
       orgs_id: '00000002',
@@ -3048,10 +3066,17 @@ export class FloatingWindowComponent implements OnInit {
       ...fieldViews,
       1240: {
         ...fieldViews['1240'],
-        layout: this.element.layout,
-        theme: this.element.theme,
+        layout: this.element.layout || this.element['1240'].layout,
       },
     };
+    if (
+      this.element.theme !== undefined ||
+      (this.element['1240'] !== undefined &&
+        this.element['1240'].theme !== undefined)
+    ) {
+      fieldViews['1240']['theme'] =
+        this.element.theme || this.element['1240'].theme;
+    }
     const fieldViewData: any = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -3087,6 +3112,15 @@ export class FloatingWindowComponent implements OnInit {
             // close floating window
             this.commonService.changePage(0);
             this.notifyMain();
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: true,
+                title: 'Successfully updated',
+              },
+            });
           },
           (error: any) => {
             console.log('error while updating', error);

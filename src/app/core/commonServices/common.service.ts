@@ -17,6 +17,7 @@ export class CommonService {
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
   magicMode: boolean = false;
+  editMode: boolean = false;
   currentUrl: any;
 
   private ctaListener = new Subject<FieldInterface>();
@@ -29,6 +30,15 @@ export class CommonService {
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FieldInterface>();
+
+  // This returns if edit mode is on in magic mode
+  getEditMode() {
+    return this.editMode;
+  }
+
+  setEditMode(mode: boolean) {
+    this.editMode = mode;
+  }
 
   getFieldViewsId() {
     return this.fieldViewIds;

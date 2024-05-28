@@ -40,3 +40,9 @@
 .sace:hover {
   cursor: pointer;
 }
+.loader {
+  margin: 50%;
+  transform: translate(-50%);
+  display: block;
+  height: 100%;
+}

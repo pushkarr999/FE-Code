@@ -571,8 +571,9 @@ export class NavbarComponent implements AfterViewInit {
 
     //this is to make link in nav active on load
     for (let link in this.policy['body']) {
-      // console.log('Link Item', link);
-      let element = this.policy['body'][link];
+      console.log('get policy..', structuredClone(this.policy), '>>', link);
+
+      let element = this.policy['body'][link][1240];
       element['stroke'] = false;
 
       if (element.cta !== undefined) {
@@ -582,13 +583,14 @@ export class NavbarComponent implements AfterViewInit {
           '/' +
           element?.cta['click']?.detail?.url;
 
+        console.log('router-url..', this.router.url, 'temp url..', url);
         if (url == this.router.url) {
           element['stroke'] = true;
         }
 
         if (element.hasOwnProperty('childs')) {
           for (let child in element['childs']) {
-            if (element['childs'][child]?.cta !== undefined) {
+            if (element['childs'][child][1240]?.cta !== undefined) {
               let cta = element['childs'][child]?.cta;
               if (cta !== undefined) {
                 const childUrl: string =
@@ -597,7 +599,7 @@ export class NavbarComponent implements AfterViewInit {
                   '/' +
                   cta['click']?.detail?.url;
                 if (childUrl == this.router.url) {
-                  element['childs'][child]['stroke'] = true;
+                  element['childs'][child][1240]['stroke'] = true;
                   element['stroke'] = true;
                 }
               }
@@ -610,17 +612,23 @@ export class NavbarComponent implements AfterViewInit {
     //this handles navigation link strokes
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       console.log('Got to navbar', element);
-      if (element.cta && element?.cta['click']?.type === 1) {
-        const url: string =
+      const editMode = this.commonService.getEditMode();
+      if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
+        let url: string =
           '/' +
           element?.cta['click']?.detail?.view +
           '/' +
           element?.cta['click']?.detail?.url;
-        this.router.navigateByUrl(url);
+        // this.router.navigateByUrl(url);
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigateByUrl(url);
+          });
 
         for (let link in this.policy['body']) {
           // console.log('Link Item', link);
-          let elementLink = this.policy['body'][link];
+          let elementLink = this.policy['body'][link][1240];
 
           if (elementLink.key !== element.key) {
             elementLink['stroke'] = false;
@@ -629,7 +637,7 @@ export class NavbarComponent implements AfterViewInit {
           //if any of the accordion childs is selected
           if (elementLink.hasOwnProperty('childs')) {
             for (let child in elementLink['childs']) {
-              if (elementLink['childs'][child].key === element.key) {
+              if (elementLink['childs'][child][1240].key === element.key) {
                 elementLink['stroke'] = true;
               } else {
                 elementLink['childs'][child]['stroke'] = false;

@@ -18,6 +18,8 @@ import {
   makeGridsterPolicy,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 
 @Component({
   selector: 'app-list-view-component',
@@ -351,6 +353,7 @@ export class ListViewComponent implements OnInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
+    private snackBar: MatSnackBar,
 
     private route: Router
   ) {}
@@ -754,6 +757,15 @@ export class ListViewComponent implements OnInit {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('result of fields', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field',
+          },
+        });
         this.createFieldViews(fieldViews, result.savedData);
       },
       (err) => {
@@ -779,6 +791,15 @@ export class ListViewComponent implements OnInit {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('result of fieldViews', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field view',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);

@@ -123,7 +123,7 @@ export class TabsComponent implements AfterViewInit {
       this.activeTabIndex = tabIndexes[this.element.key];
     }
 
-    if (!this.magicModeEnabled) {
+    if (this.element.elementType == 3) {
       this.gridsterOptions = {
         gridType: GridType.VerticalFixed,
         compactType: CompactType.None,
@@ -177,45 +177,45 @@ export class TabsComponent implements AfterViewInit {
         disableWarnings: false,
         scrollToNewItems: false,
       };
-
-      //-----------------------define all the icons necessary for paginator
-      this.addIcon = {
-        key: 'addIcon' + this.element.key,
-        fValue: 'addIcon',
-        theme: {
-          scale: '0.7',
-        },
-      };
-
-      this.backArrow = {
-        key: 'backArrow' + this.element.key,
-        fValue: 'previous',
-        theme: {
-          scale: '0.7',
-          'margin-left': '0.5rem',
-        },
-      };
-
-      this.frontArrow = {
-        key: 'frontArrow' + this.element.key,
-        fValue: 'next',
-        theme: {
-          scale: '0.7',
-        },
-      };
-
-      this.hamburger = {
-        key: 'hamburger' + this.element.key,
-        fValue: 'hamburger',
-        theme: {
-          scale: '0.7',
-          'margin-left': '0.5rem',
-        },
-      };
-      //--------------------------------------
-
-      this.totalTabs = Object.keys(this.element.childs).length - 1;
     }
+    //-----------------------define all the icons necessary for paginator
+    this.addIcon = {
+      key: 'addIcon' + this.element.key,
+      fValue: 'addIcon',
+      theme: {
+        scale: '0.7',
+      },
+    };
+
+    this.backArrow = {
+      key: 'backArrow' + this.element.key,
+      fValue: 'previous',
+      theme: {
+        scale: '0.7',
+        'margin-left': '0.5rem',
+      },
+    };
+
+    this.frontArrow = {
+      key: 'frontArrow' + this.element.key,
+      fValue: 'next',
+      theme: {
+        scale: '0.7',
+      },
+    };
+
+    this.hamburger = {
+      key: 'hamburger' + this.element.key,
+      fValue: 'hamburger',
+      theme: {
+        scale: '0.7',
+        'margin-left': '0.5rem',
+      },
+    };
+    //--------------------------------------
+
+    this.totalTabs = Object.keys(this.element.childs).length - 1;
+    // }
 
     this.changeTabPolicy();
     this.commonService

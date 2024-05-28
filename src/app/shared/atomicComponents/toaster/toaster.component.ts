@@ -22,12 +22,14 @@ export class ToasterComponent implements OnInit {
       );
       this.data.title = this.data.title.slice(0, 60) + '...';
     }
-    if (this.data.message.length > 160) {
-      console.log(
-        'this.data.message.slice(0, 160); ',
-        this.data.message.slice(0, 160)
-      );
-      this.data.message = this.data.message.slice(0, 160) + '...';
+    if (this.data.message) {
+      if (this.data.message.length > 160) {
+        console.log(
+          'this.data.message.slice(0, 160); ',
+          this.data.message.slice(0, 160)
+        );
+        this.data.message = this.data.message.slice(0, 160) + '...';
+      }
     }
   }
   closeToaster() {

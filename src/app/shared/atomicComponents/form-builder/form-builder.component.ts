@@ -30,12 +30,17 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import {
   convertArrayToObject,
+  flattenObj,
+  getBifurcatedDataFromField,
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
+  unflattenObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-form-builder',
@@ -48,6 +53,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() gridKey!: number | string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId: string = '00000002';
+  @Input() dontHandleSelect: boolean = false;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
@@ -64,10 +70,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   setGridsterOptions() {
     // sets the gridster options
+
     this.activeGridtserOption = {
       emptyCellDropCallback: (item: any, itemComponent: any) => {
         console.log('EMPTY CELL DROP CALLBACK');
         this.onEmptyCellForm(item, itemComponent);
+      },
+      itemChangeCallback: (item: any, itemComponent: any) => {
+        console.log('ITEM CALLED', item, itemComponent);
+        this.onPositionChanged(itemComponent.el?.id);
       },
       gridType: GridType.VerticalFixed,
       compactType: CompactType.None,
@@ -105,10 +116,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: false,
+        enabled: this.magicModeEnabled && !this.dontHandleSelect,
       },
       resizable: {
-        enabled: false,
+        enabled: this.magicModeEnabled && !this.dontHandleSelect,
       },
       swap: true,
       pushItems: true,
@@ -121,23 +132,79 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       disableWarnings: false,
       scrollToNewItems: false,
     };
+    console.log(
+      'SETTING GRIDSTER OPTIONS in FB ',
+      this.activeGridtserOption.draggable
+    );
     this.onResized();
   }
   getObjectValues(obj: FieldInterface): FieldInterface[] {
     // return policy as array
     return Object.values(obj);
   }
-
+  onPositionChanged(item: string) {
+    if (this.magicModeEnabled && !this.dontHandleSelect) {
+      console.log('ITEM CHANGE', item);
+      console.log(
+        'CHANGED ITEM ',
+        this.gridsterPolicy,
+        this.gridsterPolicy[item]
+      );
+      let fields: FieldInterface = {};
+      let fieldViews: FieldInterface = {};
+      let extra = {};
+      getBifurcatedDataFromField(
+        flattenObj(this.gridsterPolicy[item]),
+        fields,
+        fieldViews,
+        extra
+      );
+      fields = unflattenObject(fields);
+      fieldViews = unflattenObject(fieldViews);
+      extra = unflattenObject(extra);
+      let newFieldVIews = {};
+      getBifurcatedDataFromField(extra, {}, newFieldVIews, {});
+      console.log(
+        'BIFURCATED FIELDS ',
+        this.gridsterPolicy[item],
+        fields,
+        'FIELDVIEWS ',
+        fieldViews,
+        extra
+      );
+      const fieldViewData = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        data: { view: { ...fieldViews[1240], ...newFieldVIews } }, // used to avoid removal of elements on saveChanges
+        source: 'fieldviews',
+        // "viewMapId": "00000001",
+        query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
+      };
+      console.log('fieldviewsDATA ', fieldViews);
+      this.backendService.updateAPI(fieldViewData).subscribe(
+        (fieldViewResult: any) => {
+          console.log('field updated', fieldViewResult);
+        },
+        (error: any) => {
+          console.log('error while updating', error);
+        }
+      );
+    }
+  }
   constructor(
     private formBuilder: FormBuilder, // angular form builder used to create form.,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
     this.calculate(window.innerWidth);
     this.setGridsterOptions();
     // this.gridsterPolicy=ele
+    this.magicModeEnabled = this.commonService.getMagicMode();
     this.addControls();
     this.subscription = this.commonService
       .getCtaListener()
@@ -153,6 +220,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
+        this.setGridsterOptions();
       });
   }
 
@@ -274,6 +342,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (result: any) => {
         console.log('result of fields', result);
         this.createFieldViews(fieldViews, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field view',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -327,6 +404,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         };
 
         this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully updated',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -361,6 +447,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         };
 
         this.insertInViewMap(viewMapObj, field, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field view',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -410,6 +505,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let floatingWindow = structuredClone(newField);
         floatingWindow['fieldviews_id'] = fieldView._id;
         this.commonService.handleSelect(floatingWindow);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully updated',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -438,9 +542,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   selectItem(item: any, event: any): void {
     // function called when clicked on element in magic mode.
     // Toggle the selected state of the item
-
     event.stopPropagation();
-    if (this.magicModeEnabled) {
+    if (this.magicModeEnabled && !this.dontHandleSelect) {
       this.commonService.handleSelect(item);
     }
   }
@@ -614,6 +717,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     console.log('form submitted', this.fieldsFormArray.value);
     console.log('form submitted ', item);
     item = structuredClone(item);
+    const editMode = this.commonService.getEditMode();
     item.fValue = this.fieldsFormArray.value;
     item.cta = {
       click: {
@@ -623,7 +727,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         },
       },
     };
-    if (!isNotPresent(item.fValue)) this.commonService.callCta(item);
+    if (!isNotPresent(item.fValue) && !editMode)
+      this.commonService.callCta(item);
     this.fieldsFormArray.markAllAsTouched();
   }
 }

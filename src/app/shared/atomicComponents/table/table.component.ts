@@ -179,10 +179,10 @@ export class TableComponent implements OnChanges {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: true,
+        enabled: false,
       },
       resizable: {
-        enabled: true,
+        enabled: false,
         handles: {
           s: false,
           e: true,
@@ -230,29 +230,50 @@ export class TableComponent implements OnChanges {
   }
 
   callCta(column: FieldInterface, row: any, index: number) {
-    console.log('Table Clicked', column, row);
-    let cta = column.cta;
+    const magicModeEnabled = this.commonService.getMagicMode();
+    const editMode = this.commonService.getEditMode();
+    console.log('editMode and magicMode', editMode, magicModeEnabled);
+    if (!editMode) {
+      console.log('Table Clicked', column, row);
+      let cta = column.cta;
 
-    //this cta routes
-    if (cta !== undefined && column.key !== 'check') {
-      column.label = row['_id'];
-      cta['click'].detail.url = row['_id'];
-      this.commonService.callCta(column);
-    }
-
-    // !dangerous hardcode for checkbox
-
-    if (cta !== undefined && column.key === 'check') {
-      if (index == -1) {
-        this.selectAllCheckBox = !this.selectAllCheckBox;
-        this.element.fValue.forEach((value: any, index: number) => {
-          this.element.fValue[index]['check'] = this.selectAllCheckBox;
-        });
-      } else {
-        this.element.fValue[index]['check'] =
-          !this.element.fValue[index]['check'];
+      //this cta routes
+      if (cta !== undefined && column.key !== 'check') {
+        column.label = row['_id'];
+        cta['click'].detail.url = row['_id'];
+        this.commonService.callCta(column);
       }
-      this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+
+      // !dangerous hardcode for checkbox
+
+      if (cta !== undefined && column.key === 'check') {
+        if (index == -1) {
+          this.selectAllCheckBox = !this.selectAllCheckBox;
+          this.element.fValue.forEach((value: any, index: number) => {
+            this.element.fValue[index]['check'] = this.selectAllCheckBox;
+          });
+        } else {
+          this.element.fValue[index]['check'] =
+            !this.element.fValue[index]['check'];
+          if (
+            this.selectAllCheckBox &&
+            this.element.fValue[index]['check'] == false
+          ) {
+            this.selectAllCheckBox = false;
+          }
+          // check if all true
+          let allTrue = true;
+          this.element.fValue.forEach((value: any, ind: number) => {
+            if (!this.element.fValue[ind]['check']) {
+              allTrue = false;
+            }
+          });
+          if (allTrue) {
+            this.selectAllCheckBox = true;
+          }
+        }
+        this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+      }
     }
   }
 
@@ -573,7 +594,8 @@ export class TableComponent implements OnChanges {
   }
 
   handleSelect(element: FieldInterface) {
-    // console.log('Element is clicked', element);
+    console.log('Element is clicked', this.magicModeEnabled);
+
     if (this.magicModeEnabled) {
       this.commonService.handleSelect(element);
     }

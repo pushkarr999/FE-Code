@@ -3,7 +3,9 @@
     <div>Edit Properties</div>
     <div>X</div>
   </div> -->
-  <app-ui-builder class="body" [bgColor]="'white'" [gridsterOptions]="gridsterOptions"
+  <app-loader class="loader" *ngIf="isLoading"></app-loader>
+
+  <app-ui-builder *ngIf="!isLoading" class="body" [bgColor]="'white'" [gridsterOptions]="gridsterOptions"
     [gridsterPolicy]="gridsterPolicy"></app-ui-builder>
   <!-- <app-form-builder
     [bgColor]="'red'"
