@@ -1,4 +1,9 @@
-import { flattenObject2 } from './../../../utilities/helpers';
+import {
+  flattenObj,
+  flattenObject2,
+  getBifurcatedDataFromField,
+  unflattenObject,
+} from './../../../utilities/helpers';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import {
@@ -38,9 +43,17 @@ export class TableComponent implements OnChanges {
   @Input() printHeader!: boolean;
   @Input() element!: FieldInterface;
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
+  cloneColumns!: { [key: string]: FieldInterface } | undefined;
+  resizeTimeout!: ReturnType<typeof setTimeout>;
   @Input() gridsterTableOptions: GridsterConfig = {
     emptyCellDropCallback: (item: any, itemComponent: any) => {
       this.onEmptyCell(item, itemComponent);
+    },
+    itemChangeCallback: (item: any, itemComponent: any) => {
+      this.onColumnChanged(itemComponent.el?.id, item);
+    },
+    itemResizeCallback: (item: any, itemComponent: any) => {
+      this.onResizeChanged(item, itemComponent);
     },
     gridType: GridType.Fixed,
     compactType: CompactType.CompactLeft,
@@ -111,11 +124,15 @@ export class TableComponent implements OnChanges {
   ) {}
 
   ngOnInit() {
+    this.cloneColumns = structuredClone(this.columns);
+
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
+        console.log('Changes on table', this.magicModeEnabled);
+        this.setGridsterOptions();
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
@@ -136,14 +153,19 @@ export class TableComponent implements OnChanges {
     this.gridsterTableOptions.maxCols = 100;
   }
 
-  ngOnChanges(changes: SimpleChanges) {
-    this.gridsterTableOptions.fixedColWidth = this.columnWidth;
+  setGridsterOptions() {
     this.gridsterTableOptions = {
       emptyCellDropCallback: (item: any, itemComponent: any) => {
         this.onEmptyCell(item, itemComponent);
       },
+      itemChangeCallback: (item: any, itemComponent: any) => {
+        this.onColumnChanged(itemComponent.el?.id, item);
+      },
+      itemResizeCallback: (item: any, itemComponent: any) => {
+        this.onResizeChanged(itemComponent.el?.id, itemComponent);
+      },
       gridType: GridType.Fixed,
-      compactType: CompactType.None,
+      compactType: CompactType.CompactLeftAndUp,
       margin: 0,
       outerMargin: true,
       outerMarginTop: null,
@@ -179,10 +201,10 @@ export class TableComponent implements OnChanges {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: false,
+        enabled: this.magicModeEnabled,
       },
       resizable: {
-        enabled: false,
+        enabled: this.magicModeEnabled,
         handles: {
           s: false,
           e: true,
@@ -205,6 +227,13 @@ export class TableComponent implements OnChanges {
       disableWarnings: false,
       scrollToNewItems: false,
     };
+    this.cloneColumns = structuredClone(this.columns);
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    console.log('Changes on table', this.magicModeEnabled);
+    this.gridsterTableOptions.fixedColWidth = this.columnWidth;
+    this.setGridsterOptions();
     console.log(
       'This is the new table data',
       this.columnData,
@@ -599,5 +628,108 @@ export class TableComponent implements OnChanges {
     if (this.magicModeEnabled) {
       this.commonService.handleSelect(element);
     }
+  }
+
+  onResizeChanged(item: any, element: any) {
+    console.log('Item Resized', element['$item']);
+    if (this.magicModeEnabled && this.columns !== undefined) {
+      let fields: FieldInterface = {};
+      let fieldViews: FieldInterface = {};
+      let extra = {};
+      getBifurcatedDataFromField(
+        flattenObj(this.columns[item]),
+        fields,
+        fieldViews,
+        extra
+      );
+
+      fields = unflattenObject(fields);
+      fieldViews = unflattenObject(fieldViews);
+      extra = unflattenObject(extra);
+
+      //! SCREEN SIZE HARDCODE
+      fieldViews['1240'].layout = element['$item'];
+      const fieldViewData = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        data: { view: { ...fieldViews } },
+        source: 'fieldviews',
+        // "viewMapId": "00000001",
+        query: [['_id', 'in', [this.columns[item].fieldviews_id]]],
+      };
+      console.log('fieldviewsDATA Resized ', fieldViewData);
+      this.backendService.updateAPI(fieldViewData).subscribe(
+        (fieldViewResult: any) => {
+          console.log('field updated', fieldViewResult);
+        },
+        (error: any) => {
+          console.log('error while updating', error);
+        }
+      );
+    }
+  }
+
+  onColumnChanged(item: any, element: any) {
+    clearTimeout(this.resizeTimeout);
+    this.resizeTimeout = setTimeout(() => {
+      if (
+        this.magicModeEnabled &&
+        this.columns !== undefined &&
+        this.cloneColumns !== undefined
+      ) {
+        console.log('Column Changed Happened', item);
+        let keys = Object.keys(this.columns);
+        for (let child of keys) {
+          let clone = this.cloneColumns[child];
+          let og = this.columns[child];
+          if (clone['1240'].layout.x != og['1240'].layout.x) {
+            console.log('There is a change in', og);
+            if (this.magicModeEnabled) {
+              let fields: FieldInterface = {};
+              let fieldViews: FieldInterface = {};
+              let extra = {};
+              getBifurcatedDataFromField(
+                flattenObj(og),
+                fields,
+                fieldViews,
+                extra
+              );
+              fields = unflattenObject(fields);
+              fieldViews = unflattenObject(fieldViews);
+              extra = unflattenObject(extra);
+
+              const fieldViewData = {
+                orgs_id: '00000002',
+                departments_id: '00000001',
+                users_id: '00000001',
+                roles_id: '00000001',
+                data: { view: { ...fieldViews } },
+                source: 'fieldviews',
+                // "viewMapId": "00000001",
+                query: [['_id', 'in', [og.fieldviews_id]]],
+              };
+              console.log('fieldviewsDATA ', fieldViewData);
+              this.backendService.updateAPI(fieldViewData).subscribe(
+                (fieldViewResult: any) => {
+                  console.log('field updated', fieldViewResult);
+                },
+                (error: any) => {
+                  console.log('error while updating', error);
+                }
+              );
+            }
+          }
+        }
+        this.cloneColumns = structuredClone(this.columns);
+        console.log('Updated and new copy', this.cloneColumns, this.columns);
+      }
+    }, 20);
+    console.log('Item changed', item, element);
+  }
+
+  onDrop() {
+    console.log('This is a drop');
   }
 }

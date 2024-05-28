@@ -118,7 +118,6 @@ export class UiBuilderComponent {
     this.resizeTimeout = setTimeout(() => {
       // this.windowWidth = window.innerWidth;
       this.calculateColumnWidth();
-      // console.log('window width changed', window.innerWidth);
     }, 500);
   }
 
@@ -128,7 +127,6 @@ export class UiBuilderComponent {
         this.onEmptyCell(item, itemComponent);
       },
       itemChangeCallback: (item: any, itemComponent: any) => {
-        // console.log('ITEM CALLED', item, itemComponent);
         this.onPositionChanged(itemComponent.el?.id);
       },
       gridType: this.gridsterOptions.gridType,
@@ -190,7 +188,6 @@ export class UiBuilderComponent {
     if (this.gridsterComponent) {
       const gridsterWidth = this.gridsterComponent.el.clientWidth;
       this.columnWidth = gridsterWidth / this.numberOfCols;
-      // console.log('Column Width:', this.columnWidth, this.gridsterPolicy);
     }
   }
   callCta(item: FieldInterface) {
@@ -247,8 +244,6 @@ export class UiBuilderComponent {
 
   onPositionChanged(item: string) {
     if (this.magicModeEnabled) {
-      // console.log('ITEM CHANGE', item);
-      // console.log('CHANGED ITEM ', this.gridsterPolicy[item]);
       let fields: FieldInterface = {};
       let fieldViews: FieldInterface = {};
       let extra = {};
@@ -261,15 +256,12 @@ export class UiBuilderComponent {
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
-      let newFieldVIews = {};
-      getBifurcatedDataFromField(extra, {}, newFieldVIews, {});
       console.log(
         'BIFURCATED FIELDS ',
         this.gridsterPolicy[item],
         fields,
         'FIELDVIEWS ',
         structuredClone(fieldViews),
-        structuredClone(newFieldVIews),
         extra
       );
       const fieldViewData = {
@@ -277,13 +269,7 @@ export class UiBuilderComponent {
         departments_id: '00000001',
         users_id: '00000001',
         roles_id: '00000001',
-        data: {
-          view: {
-            ...fieldViews,
-            ...newFieldVIews,
-            1240: { ...this.gridsterPolicy[item]['1240'] },
-          },
-        },
+        data: { view: { ...fieldViews } },
         source: 'fieldviews',
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],

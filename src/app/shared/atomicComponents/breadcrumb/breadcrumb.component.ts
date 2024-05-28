@@ -22,8 +22,7 @@ export interface BreadCrumb {
   selector: 'app-breadcrumb',
   templateUrl: './breadcrumb.component.html',
   styleUrls: ['./breadcrumb.component.scss'],
-  encapsulation: ViewEncapsulation.None, // should not be used, figure out some other way to apply css
-  encapsulation: ViewEncapsulation.None, // should not be used, figure out some other way to apply css
+  encapsulation: ViewEncapsulation.None, //! should not be used, figure out some other way to apply css
 })
 export class BreadcrumbComponent implements OnInit, OnChanges {
   constructor(private commonService: CommonService, private router: Router) {

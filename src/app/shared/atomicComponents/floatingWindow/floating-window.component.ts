@@ -27,7 +27,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class FloatingWindowComponent implements OnInit {
   @Input() element!: FieldInterface;
   isLoading: boolean = false;
-  isLoading: boolean = false;
 
   @Output() closeWindowEmitter: EventEmitter<any> = new EventEmitter();
   constructor(
