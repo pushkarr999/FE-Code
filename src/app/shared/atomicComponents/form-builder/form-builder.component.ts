@@ -39,6 +39,8 @@ import {
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-form-builder',
@@ -194,7 +196,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   constructor(
     private formBuilder: FormBuilder, // angular form builder used to create form.,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -339,6 +342,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (result: any) => {
         console.log('result of fields', result);
         this.createFieldViews(fieldViews, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field view',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -392,6 +404,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         };
 
         this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully updated',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -426,6 +447,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         };
 
         this.insertInViewMap(viewMapObj, field, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field view',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -475,6 +505,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let floatingWindow = structuredClone(newField);
         floatingWindow['fieldviews_id'] = fieldView._id;
         this.commonService.handleSelect(floatingWindow);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully updated',
+          },
+        });
       },
       (err) => {
         console.log('search error: ', err);
@@ -667,6 +706,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     console.log('form submitted', this.fieldsFormArray.value);
     console.log('form submitted ', item);
     item = structuredClone(item);
+    const editMode = this.commonService.getEditMode();
     item.fValue = this.fieldsFormArray.value;
     item.cta = {
       click: {
@@ -676,12 +716,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         },
       },
     };
-    if (!isNotPresent(item.fValue)) this.commonService.callCta(item);
+    if (!isNotPresent(item.fValue) && !editMode)
+      this.commonService.callCta(item);
     this.fieldsFormArray.markAllAsTouched();
-  }
-
-  handleSelect(element: FieldInterface) {
-    console.log('This is clicked', element);
-    // this.commonService.handleSelect(element);
   }
 }

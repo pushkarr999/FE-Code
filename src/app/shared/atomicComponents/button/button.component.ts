@@ -78,12 +78,22 @@ export class ButtonComponent {
   }
 
   callCta(item: FieldInterface) {
+    const editMode = this.commonService.getEditMode();
     console.log('Clicked Item', item);
     this.isMenuOpen = !this.isMenuOpen;
-    if (!isNotPresent(item.cta)) {
+    if (
+      editMode &&
+      item.cta !== undefined &&
+      item.cta['click'].detail.url == 'closeMagic'
+    ) {
       this.commonService.callCta(item);
     }
-    this.submitEmitter.emit();
+    if (!editMode) {
+      if (!isNotPresent(item.cta)) {
+        this.commonService.callCta(item);
+      }
+      this.submitEmitter.emit();
+    }
   }
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;

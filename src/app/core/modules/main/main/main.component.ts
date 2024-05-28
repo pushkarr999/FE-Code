@@ -59,6 +59,7 @@ export class MainComponent {
   floatingWindowVisible: Boolean = false;
   selectedElement!: FieldInterface;
   isLoading: Boolean = false;
+  editMode: boolean = false;
 
   magicModePolicy: any = {
     header: {
@@ -83,7 +84,7 @@ export class MainComponent {
           },
         },
       },
-      Toggle123: {
+      toggleEditMode: {
         key: 'Toggle',
         '1240': {
           desc: 'TOggle',
@@ -98,6 +99,15 @@ export class MainComponent {
           theme: {
             display: 'flex',
             'justify-items': 'flex-start',
+          },
+          cta: {
+            click: {
+              type: 0,
+              detail: {
+                url: 'toggleEditMode',
+                view: 'main',
+              },
+            },
           },
           layout: {
             x: 59,
@@ -183,9 +193,9 @@ export class MainComponent {
               label: 'Components',
               key: 'componentTabs',
               childs: {
-                TEXT: {
+                COMPONENTS_TEXT: {
                   '1240': {
-                    valRepresentation: 11,
+                    valRepresentation: 0,
                     visibility: 1,
                     visible: {
                       isVisible: true,
@@ -196,14 +206,16 @@ export class MainComponent {
                       rows: 2,
                       cols: 11,
                     },
-                    key: 'Text123',
-                    label: 'Search',
+                    key: 'componentsText',
+                    label: 'Components',
                     theme: {
-                      color: 'blue',
+                      'font-weight': '500',
+                      'font-size': '12px',
+                      color: '#212529',
                     },
                   },
                 },
-                CARD: {
+                FORM: {
                   '1240': {
                     valRepresentation: 25,
                     visible: {
@@ -211,7 +223,7 @@ export class MainComponent {
                     },
                     layout: {
                       x: 1,
-                      y: 4,
+                      y: 3,
                       rows: 6,
                       cols: 5,
                     },
@@ -220,6 +232,200 @@ export class MainComponent {
                     theme: {
                       color: 'blue',
                     },
+                    childs: {
+                      ICON: {
+                        '1240': {
+                          valRepresentation: 7,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 3,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          fValue: 'form',
+                          key: 'Text123',
+                          theme: {
+                            stroke: '#495057',
+                            width: '100%',
+                          },
+                        },
+                      },
+                      TEXT: {
+                        '1240': {
+                          valRepresentation: 0,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 8,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          label: 'Form',
+                          key: 'Text123',
+                          theme: {
+                            'font-size': '12px',
+                            width: '100%',
+                            display: 'flex',
+                            'align-items': 'baseline',
+                            'justify-content': 'center',
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+
+                CONTAINER: {
+                  '1240': {
+                    valRepresentation: 25,
+                    visible: {
+                      isVisible: true,
+                    },
+                    layout: {
+                      x: 7,
+                      y: 3,
+                      rows: 6,
+                      cols: 5,
+                    },
+                    label: 'Label Text inside Tab',
+                    key: 'Text123',
+                    theme: {
+                      color: 'blue',
+                    },
+                    childs: {
+                      ICON: {
+                        '1240': {
+                          valRepresentation: 7,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 3,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          fValue: 'container',
+                          key: 'Text123',
+                          theme: {
+                            stroke: '#495057',
+                            width: '100%',
+                          },
+                        },
+                      },
+                      TEXT: {
+                        key: 'Text123',
+                        '1240': {
+                          valRepresentation: 0,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 8,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          label: 'Container',
+
+                          theme: {
+                            'font-size': '12px',
+                            width: '100%',
+                            display: 'flex',
+                            'align-items': 'baseline',
+                            'justify-content': 'center',
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+                divider: {
+                  1240: {
+                    valRepresentation: 1,
+                    visible: {
+                      isVisible: true,
+                    },
+                    layout: {
+                      x: 0,
+                      y: 10, //27
+                      rows: 2,
+                      cols: 13,
+                    },
+                    key: 'divider',
+                  },
+                },
+                FIELDS_TEXT: {
+                  '1240': {
+                    valRepresentation: 0,
+                    visibility: 1,
+                    visible: {
+                      isVisible: true,
+                    },
+                    layout: {
+                      x: 1,
+                      y: 12,
+                      rows: 2,
+                      cols: 11,
+                    },
+                    key: 'fieldTypesText',
+                    label: 'Field Types',
+                    theme: {
+                      'font-weight': '500',
+                      'font-size': '12px',
+                      color: '#212529',
+                    },
+                  },
+                },
+
+                INTEGER: {
+                  '1240': {
+                    valRepresentation: 25,
+                    visible: {
+                      isVisible: true,
+                    },
+                    layout: {
+                      x: 1,
+                      y: 14,
+                      rows: 6,
+                      cols: 5,
+                    },
+                    label: 'Label Text inside Tab',
+                    key: 'Text123',
+                    theme: {
+                      color: 'blue',
+                    },
+                    data: [
+                      {
+                        type: 1,
+                        dbConfig: {
+                          source: 'devices',
+                          index: false,
+                          dbType: 0,
+                        },
+                      },
+                      {
+                        // !SCREEN SIZE HARDCODED
+
+                        '1240': {
+                          valRepresentation: 11,
+                          label: 'Search',
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            rows: 5,
+                            cols: 10,
+                          },
+                          key: 'Text123',
+                        },
+                      },
+                    ],
                     childs: {
                       ICON: {
                         '1240': {
@@ -267,7 +473,7 @@ export class MainComponent {
                     },
                   },
                 },
-                CARD2: {
+                FLOAT: {
                   '1240': {
                     valRepresentation: 25,
                     visible: {
@@ -275,7 +481,7 @@ export class MainComponent {
                     },
                     layout: {
                       x: 7,
-                      y: 4,
+                      y: 14,
                       rows: 6,
                       cols: 5,
                     },
@@ -284,6 +490,32 @@ export class MainComponent {
                     theme: {
                       color: 'blue',
                     },
+                    data: [
+                      {
+                        type: 2,
+                        dbConfig: {
+                          source: 'devices',
+                          index: false,
+                          dbType: 0,
+                        },
+                      },
+                      {
+                        // !SCREEN SIZE HARDCODED
+
+                        '1240': {
+                          valRepresentation: 11,
+                          label: 'Search',
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            rows: 5,
+                            cols: 10,
+                          },
+                          key: 'Text123',
+                        },
+                      },
+                    ],
                     childs: {
                       ICON: {
                         '1240': {
@@ -306,7 +538,6 @@ export class MainComponent {
                         },
                       },
                       TEXT: {
-                        key: 'Text123',
                         '1240': {
                           valRepresentation: 0,
                           visible: {
@@ -319,7 +550,7 @@ export class MainComponent {
                             cols: 1,
                           },
                           label: 'Float',
-
+                          key: 'Text123',
                           theme: {
                             'font-size': '12px',
                             width: '100%',
@@ -332,7 +563,7 @@ export class MainComponent {
                     },
                   },
                 },
-                CARD3: {
+                STRING: {
                   '1240': {
                     valRepresentation: 25,
                     visible: {
@@ -340,7 +571,7 @@ export class MainComponent {
                     },
                     layout: {
                       x: 1,
-                      y: 11,
+                      y: 21,
                       rows: 6,
                       cols: 5,
                     },
@@ -422,7 +653,7 @@ export class MainComponent {
                     },
                   },
                 },
-                CARD4: {
+                BOOLEAN: {
                   '1240': {
                     valRepresentation: 25,
                     visible: {
@@ -430,7 +661,7 @@ export class MainComponent {
                     },
                     layout: {
                       x: 7,
-                      y: 11,
+                      y: 21,
                       rows: 6,
                       cols: 5,
                     },
@@ -439,6 +670,32 @@ export class MainComponent {
                     theme: {
                       color: 'blue',
                     },
+                    data: [
+                      {
+                        type: 0,
+                        dbConfig: {
+                          source: 'devices',
+                          index: false,
+                          dbType: 0,
+                        },
+                      },
+                      {
+                        // !SCREEN SIZE HARDCODED
+
+                        '1240': {
+                          valRepresentation: 6,
+                          label: 'Search',
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            rows: 5,
+                            cols: 10,
+                          },
+                          key: 'Text123',
+                        },
+                      },
+                    ],
                     childs: {
                       ICON: {
                         '1240': {
@@ -473,6 +730,186 @@ export class MainComponent {
                             cols: 1,
                           },
                           label: 'Boolean',
+                          key: 'Text123',
+                          theme: {
+                            'font-size': '12px',
+                            width: '100%',
+                            display: 'flex',
+                            'align-items': 'baseline',
+                            'justify-content': 'center',
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+                DATE_TIME: {
+                  '1240': {
+                    valRepresentation: 25,
+                    visible: {
+                      isVisible: true,
+                    },
+                    layout: {
+                      x: 1,
+                      y: 28,
+                      rows: 6,
+                      cols: 5,
+                    },
+                    label: 'Label Text inside Tab',
+                    key: 'Text123',
+                    theme: {
+                      color: 'blue',
+                    },
+                    data: [
+                      {
+                        type: 5,
+                        dbConfig: {
+                          source: 'devices',
+                          index: false,
+                          dbType: 0,
+                        },
+                      },
+                      {
+                        // !SCREEN SIZE HARDCODED
+
+                        '1240': {
+                          valRepresentation: 18,
+                          label: 'Search',
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            rows: 5,
+                            cols: 10,
+                          },
+                          key: 'Text123',
+                        },
+                      },
+                    ],
+                    childs: {
+                      ICON: {
+                        '1240': {
+                          valRepresentation: 7,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 3,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          fValue: 'datetime',
+                          key: 'Text123',
+                          theme: {
+                            stroke: '#495057',
+                            width: '100%',
+                          },
+                        },
+                      },
+                      TEXT: {
+                        '1240': {
+                          valRepresentation: 0,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 8,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          label: 'Date and Time',
+                          key: 'Text123',
+                          theme: {
+                            'font-size': '12px',
+                            width: '100%',
+                            display: 'flex',
+                            'align-items': 'baseline',
+                            'justify-content': 'center',
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+                SELECTION: {
+                  '1240': {
+                    valRepresentation: 25,
+                    visible: {
+                      isVisible: true,
+                    },
+                    layout: {
+                      x: 7,
+                      y: 28,
+                      rows: 6,
+                      cols: 5,
+                    },
+                    label: 'Label Text inside Tab',
+                    key: 'Text123',
+                    theme: {
+                      color: 'blue',
+                    },
+                    data: [
+                      {
+                        type: 4,
+                        dbConfig: {
+                          source: 'devices',
+                          index: false,
+                          dbType: 0,
+                        },
+                      },
+                      {
+                        // !SCREEN SIZE HARDCODED
+
+                        '1240': {
+                          valRepresentation: 20,
+                          label: 'Search',
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            rows: 5,
+                            cols: 10,
+                          },
+                          key: 'Text123',
+                        },
+                      },
+                    ],
+                    childs: {
+                      ICON: {
+                        '1240': {
+                          valRepresentation: 7,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 3,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          fValue: 'selection',
+                          key: 'Text123',
+                          theme: {
+                            stroke: '#495057',
+                            width: '100%',
+                          },
+                        },
+                      },
+                      TEXT: {
+                        '1240': {
+                          valRepresentation: 0,
+                          visible: {
+                            isVisible: true,
+                          },
+                          layout: {
+                            x: 0,
+                            y: 8,
+                            rows: 3,
+                            cols: 1,
+                          },
+                          label: 'Selection',
                           key: 'Text123',
                           theme: {
                             'font-size': '12px',
@@ -868,7 +1305,8 @@ export class MainComponent {
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       console.log('Got to main', element);
-      if (element.cta && element?.cta['click']?.type === 1) {
+      const editMode = this.commonService.getEditMode();
+      if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
         const url: string =
           element?.cta['click']?.detail?.view +
           '/' +
@@ -900,7 +1338,29 @@ export class MainComponent {
       }
 
       if (element.cta) {
-        if (element.cta['click']?.type == 0) {
+        if (element.cta['click']?.type == 0 && !editMode) {
+          this.ctaFunctionCaller(element);
+        }
+      }
+
+      if (
+        editMode &&
+        element.cta !== undefined &&
+        element.cta['click'].detail.url == 'closeMagic'
+      ) {
+        this.ctaFunctionCaller(element);
+      }
+
+      if (
+        editMode &&
+        element.cta !== undefined &&
+        element.cta['click'].detail.url == 'getExistingFields'
+      ) {
+        this.ctaFunctionCaller(element);
+      }
+
+      if (element.cta) {
+        if (element.cta['click']?.detail.url == 'toggleEditMode' && editMode) {
           this.ctaFunctionCaller(element);
         }
       }
@@ -1221,8 +1681,8 @@ export class MainComponent {
       data: {
         isSuccess: true,
         title: 'This is a success message',
-        // message:
-        //   'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV lorem ipsum locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEVlocus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
+        message:
+          'locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV lorem ipsum locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV locus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEVlocus INTERNATIONAL CENTRE FOR ENTREPRENEURSHIP DEV',
       },
     });
   }
@@ -1241,6 +1701,7 @@ export class MainComponent {
       },
     });
   }
+
   openInfoTooltip(id: string): void {
     const element = document.getElementById(id);
     console.log('opening info tooltip ', element);
@@ -1350,6 +1811,12 @@ export class MainComponent {
     }
   }
 
+  toggleEditMode(element: FieldInterface) {
+    this.editMode = !this.editMode;
+    element['fValue'] = !this.editMode;
+    this.commonService.setEditMode(this.editMode);
+  }
+
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
@@ -1365,6 +1832,9 @@ export class MainComponent {
           case 'getExistingFields':
             this.getExistingFields();
             break;
+          case 'toggleEditMode':
+            this.toggleEditMode(element);
+            break;
         }
       }
     }
@@ -1377,6 +1847,8 @@ export class MainComponent {
       isMagicEnabled: true,
     };
     this.location.go('magic' + this.router.url);
+    this.editMode = true;
+    this.commonService.setEditMode(true);
     this.commonService.setMagicModeToggle(passObject);
     setTimeout(() => {
       this.setTopNavOptions();
@@ -1389,7 +1861,8 @@ export class MainComponent {
     url.replace('magic', '');
     this.location.go(url);
     this.isLoading = true;
-
+    this.editMode = false;
+    this.commonService.setEditMode(false);
     // this.magicModeEnabled = false; // not needed
     let passObject = {
       isMagicEnabled: false,

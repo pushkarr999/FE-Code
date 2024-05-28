@@ -235,5 +235,33 @@ export class IconRegistryService {
         '../assets/images/boolean.svg' //svg resource
       )
     );
+
+    this.iconRegistry.addSvgIcon(
+      'form',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/form.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'container',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/container.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'datetime',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/datetime.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'selection',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/selection.svg' //svg resource
+      )
+    );
   }
 }

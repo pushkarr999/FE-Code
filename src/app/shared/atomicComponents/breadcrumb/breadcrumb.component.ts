@@ -13,7 +13,6 @@ import { distinctUntilChanged, every, filter, map } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 
-
 export interface BreadCrumb {
   label?: string;
   url?: string;
@@ -23,6 +22,7 @@ export interface BreadCrumb {
   selector: 'app-breadcrumb',
   templateUrl: './breadcrumb.component.html',
   styleUrls: ['./breadcrumb.component.scss'],
+  encapsulation: ViewEncapsulation.None, // should not be used, figure out some other way to apply css
   encapsulation: ViewEncapsulation.None, // should not be used, figure out some other way to apply css
 })
 export class BreadcrumbComponent implements OnInit, OnChanges {
@@ -43,6 +43,8 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     this.breadcrumb = this.commonService.breadcrumb;
     this.visibleCrumbs = this.commonService.visibleCrumb;
     this.hiddenCrumbs = this.commonService.hiddenCrumb;
+
+    console.log('breadcrumb init', this.breadcrumb);
 
     console.log('breadcrumb init', this.breadcrumb);
 

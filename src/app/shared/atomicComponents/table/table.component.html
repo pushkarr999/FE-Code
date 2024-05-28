@@ -15,7 +15,7 @@
       >
         <!-- Make column headers -->
         <div
-          (click)="handleSelect(column.value)"
+          (dblclick)="handleSelect(column.value)"
           class="tableHeader tableHeaderCell"
           *ngIf="printHeader && column.value['1240'].valRepresentation !== 6"
         >

@@ -1,11 +1,11 @@
 <form class="formBuilder">
-  <gridster [ngStyle]="{ 'background-color': bgColor }" [options]="activeGridtserOption">
+  <gridster class="formBuilderGridster" [ngStyle]="{ 'background-color': bgColor }" [options]="activeGridtserOption">
     <ng-container *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
       <gridster-item *ngIf="
           item != undefined &&
           item['1240'] != undefined &&
           item['1240'].layout != undefined
-        " [id]="item['1240']._id" (click)="selectItem(item, $event)" [item]="item['1240'].layout">
+        " (dblclick)="selectItem(item, $event)" [item]="item['1240'].layout" [id]="item['1240']._id">
         <div style="height: 100%" [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
           <app-toggle [formControlName]="item.key" *ngIf="
               item.key &&
