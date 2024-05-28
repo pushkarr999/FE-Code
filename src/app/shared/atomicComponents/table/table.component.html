@@ -3,7 +3,7 @@
   <div *ngFor="let column of columns | keyvalue">
     <ng-container *ngIf="column.value">
       <gridster-item
-        id="dropZone"
+        [id]="column.key"
         *ngIf="
           column.value['1240'].layout !== undefined &&
           column.value['1240'].valRepresentation !== undefined

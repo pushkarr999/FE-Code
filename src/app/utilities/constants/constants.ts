@@ -195,19 +195,15 @@ export const FIELD_PROPERTIES = [
 
 export const FIELDVIEW_PROPERTIES = [
   '900.theme',
-  '900.visible',
   '1240.theme',
-  '1240.visible',
   '1440.theme',
-  '1440.visible',
   '2000.theme',
-  '2000.visible',
   '1240',
   'cta',
   'elementType',
-  'valRepresentation',
   '_id',
   '1240.valRepresentation',
+  '1240.layout',
 ];
 
 export const backendUrl = 'http://192.168.1.20:3002/';
