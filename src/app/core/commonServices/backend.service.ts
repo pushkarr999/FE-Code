@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
 import { backendUrl } from 'src/app/utilities/constants/constants';
 
-// const backendUrl = environment.apiUrl + 'dashboard/';
+// const backendUrl = 'http://localhost:3002/api/' + 'dashboard/';
 @Injectable({
   providedIn: 'root',
 })

@@ -9,6 +9,11 @@ const routes: Routes = [
     component: MainComponent,
     children: [
       {
+        path: "",
+        redirectTo: "list/devices",
+        pathMatch: "full"
+      },
+      {
         path: 'list/:moduleName',
         loadChildren: () =>
           import('../../../modules/listView/list-view.module').then(

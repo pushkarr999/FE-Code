@@ -12,10 +12,14 @@ import {
   GridType,
   GridsterConfig,
 } from 'angular-gridster2';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { isNotPresent } from 'src/app/utilities/helpers';
+import { insertFieldViewsIntoScreenSize, insertIntoViewMap, isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import ViewMapInterface, { viewMapHelperInterface } from 'src/app/utilities/interfaces/viewMap.interface';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 
 @Component({
   selector: 'app-tabs',
@@ -27,8 +31,10 @@ export class TabsComponent implements AfterViewInit {
   @Input() activeTabIndex: number = 0;
   @Input() bgColor!: string;
   @Input() viewMap!: ViewMapInterface;
+  @Input() viewMapId!: string
   activeTab!: FieldInterface;
-  @Input() isMagic: boolean = true;
+  @Input() isMagic: boolean = false;
+  @Input() gridKey!: string
 
   visibleTabStart: number = 0;
   visibleTabEnd: number = 0;
@@ -100,11 +106,23 @@ export class TabsComponent implements AfterViewInit {
     disableWarnings: false,
     scrollToNewItems: false,
   };
+  lastTabValue!: any
+  lastTabIndex: number = 0
+  commonApiData = {
+    orgs_id: '00000002',
+    departments_id: '00000001',
+    users_id: '00000001',
+    roles_id: '00000001',
+  }
 
   @ViewChild('scrollableTabHeader') scrollableTabHeader!: ElementRef;
   @ViewChild('header') header!: ElementRef;
 
-  constructor(private commonService: CommonService) {}
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService,
+    private snackBar: MatSnackBar
+  ) {}
 
   getObjectKeys(obj: FieldInterface): string[] {
     return Object.keys(obj);
@@ -178,6 +196,7 @@ export class TabsComponent implements AfterViewInit {
         scrollToNewItems: false,
       };
     }
+    console.log("Element in tabs ", this.element)
     //-----------------------define all the icons necessary for paginator
     this.addIcon = {
       key: 'addIcon' + this.element.key,
@@ -224,6 +243,16 @@ export class TabsComponent implements AfterViewInit {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
       });
+    this.lastTab()
+    console.log("Last tab value ", this.lastTabValue)
+  }
+
+  lastTab(){
+    console.log("Elements in last tab ", this.element)
+      const childObject = this.element["childs"]
+      const childObjArray = Object.keys(childObject)
+      this.lastTabIndex = childObjArray.length - 1
+      this.lastTabValue = childObject[childObjArray[this.lastTabIndex]] 
   }
 
   ngAfterViewInit() {
@@ -411,11 +440,11 @@ export class TabsComponent implements AfterViewInit {
     this.changeTabPolicy();
   }
 
-  changeTab(tab: FieldInterface, index: number) {
+  changeTab(tab: FieldInterface, index: number, cta = true) {
     this.activeTabIndex = index;
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
-    this.commonService.callCta(tab);
+    if(cta) this.commonService.callCta(tab);
   }
 
   changeTabPolicy() {
@@ -452,6 +481,7 @@ export class TabsComponent implements AfterViewInit {
   }
 
   addNewTab() {
+    this.addFieldsForNewTab()
     let newTabKey = 'Tab' + +Math.floor(1000 + Math.random() * 9000);
     let allTabNames = [];
     for (let tab in this.element.childs) {
@@ -467,11 +497,153 @@ export class TabsComponent implements AfterViewInit {
       }
     }
 
-    this.element.childs[newTabKey] = {
-      label: 'Tab ' + index,
-    };
-
     this.totalTabs++;
     this.nextDisabled = false;
   }
+
+  addFieldsForNewTab(){
+    const apiData = {
+      ...this.commonApiData,
+      data: {
+        type: 0,
+        dbConfig: {
+          source: "devices",
+          index: false,
+          dbType: 0
+        }
+      },
+      viewMapId: this.viewMapId,
+      source: 'fields',
+    };
+    this.backendService.write(apiData).subscribe(
+      (result: any) => {
+          this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully created field',
+          },
+        });
+        this.addFieldViewForNewTab(result.savedData);
+      },
+      (err) => {
+        console.log('Error in tab while adding fields: ', err);
+      }
+    );
+  }
+
+  addFieldViewForNewTab(field: FieldInterface){
+    const fieldViewData = {
+        cta: this.lastTabValue["1240"]?.cta||this.lastTabValue.cta,
+        "1240": {
+          layout: {x: this.lastTabValue["1240"].layout.x + 1, y: this.lastTabValue["1240"].layout.y + 1, rows: this.lastTabValue["1240"].layout.rows + 1, cols: this.lastTabValue["1240"].layout.cols +1},
+          theme: this.lastTabValue["1240"].theme
+      }
+    }
+    const fieldViewApiData = {
+      ...this.commonApiData,
+      data: {
+        fields_id: field._id,
+        name: field._id, 
+        view: fieldViewData
+      },
+      source: "fieldviews"
+    }
+    this.backendService.write(fieldViewApiData).subscribe((result) => {
+      console.log("Tab field added ", result)
+      const addFieldInViewMap = {
+        key: field.key,
+        fieldviews_id: result.savedData._id
+      }
+      this.insertInViewMap(addFieldInViewMap, field, result.savedData)
+    }, error=> {
+      console.log("Error in tab while adding field view ", error)
+    })
+
+  }
+
+  insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
+    let id: string = field._id || '';
+    // if (id !== '') {
+    //   if (this.gridKey == 'header') {
+    //     this.viewMap.header[id] = obj;
+    //   } else if (this.gridKey == 'body') {
+    //     this.viewMap.body[id] = obj;
+    //   } else if (this.gridKey == 'footer') {
+    //     this.viewMap.footer[id] = obj;
+    //   }
+    // }
+
+    console.log('ViewMap inserted', this.viewMap);
+    insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
+    //handle a case in if where the obj goes inside child
+    // const data = {
+    //   _id: '00000001',
+    //   view: this.viewMap,
+    // };
+
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        view: this.viewMap,
+      },
+      source: 'viewmaps',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', ["00000002"]]],
+    };
+    this.backendService.updateAPI(data).subscribe(
+      (result: any) => {
+        console.log('result of update viewMap', result);
+        this.gridsterPolicy[id] = newField;
+        this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+        let floatingWindow = structuredClone(newField);
+        floatingWindow['fieldviews_id'] = fieldView._id;
+        this.commonService.handleSelect(floatingWindow as FloatingWindowInterface);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Successfully updated',
+          },
+        });
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
+
+    let newField = { ...field, ...fieldView.view };
+    newField = insertFieldViewsIntoScreenSize(newField);
+    // ! SEVERE SCREEN SIZE HARDCODE
+    if (isNotPresent(newField['1240'].visible)) {
+      newField['1240'].visible = {
+        isVisible: true,
+      };
+    }
+    // ! ---------------------------
+
+    // console.log(
+    //   'Updated Policy',
+    //   this.gridsterPolicy,
+    //   field,
+    //   fieldView,
+    //   newField
+    // );
+  }
+
+  selectItem(item: FloatingWindowInterface, event:Event){
+    event.stopPropagation()
+    if(this.magicModeEnabled){
+      console.log("Handle select open floating window ", item)
+      this.commonService.handleSelect(item)
+    }
+  }
+
 }
