@@ -539,13 +539,13 @@ export class NavbarComponent implements AfterViewInit {
     this.commonService
       .getGridsterListener()
       .subscribe((gridsterPolicy: any) => {
-        console.log('Gridster COnfig', gridsterPolicy);
+        console.log('Gridster COnfig', structuredClone(gridsterPolicy));
 
         for (let child in this.policy['body']) {
           if (this.policy['body'][child] !== undefined) {
             console.log('policy', this.policy['body'][child]);
-            if (this.policy['body'][child].layout !== undefined) {
-              let layout = this.policy['body'][child].layout;
+            if (this.policy['body'][child][1240].layout !== undefined) {
+              let layout = this.policy['body'][child][1240].layout;
               if (layout !== undefined) {
                 let currentY: number = layout.y;
                 let elementY: number = gridsterPolicy.y;
@@ -556,7 +556,7 @@ export class NavbarComponent implements AfterViewInit {
                       currentY = currentY - (gridsterPolicy.rows - 2);
                     if (gridsterPolicy.action == 'push')
                       currentY = currentY + (gridsterPolicy.rows - 2);
-                    this.policy['body'][child].layout = {
+                    this.policy['body'][child][1240].layout = {
                       ...layout,
                       y: currentY,
                     };

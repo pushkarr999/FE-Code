@@ -13,11 +13,13 @@ import {
   combineData,
   flattenObj,
   getRecursiveFvalue,
+  removeFromViewMap,
   unflattenObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
   selector: 'app-floating-window',
@@ -26,6 +28,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class FloatingWindowComponent implements OnInit {
   @Input() element!: FieldInterface;
+  viewMap!: ViewMapInterface;
+  viewMapId!: string;
   isLoading: boolean = false;
 
   @Output() closeWindowEmitter: EventEmitter<any> = new EventEmitter();
@@ -2986,6 +2990,9 @@ export class FloatingWindowComponent implements OnInit {
   };
   ngOnInit() {
     console.log('SELECTED ELEMENT ', this.element);
+
+    this.getViewMap();
+
     const input = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -3090,7 +3097,7 @@ export class FloatingWindowComponent implements OnInit {
     // const temp = fieldViewData.data.view;
 
     console.log(
-      'fieldviewdata before update call',
+      'fieldViewData before update call',
       this.element,
       fieldViewData,
       fieldData
@@ -3132,6 +3139,82 @@ export class FloatingWindowComponent implements OnInit {
       }
     );
   }
+  delete() {
+    console.log('element to be deleted..', this.element, this.viewMap);
+
+    let fieldId = this.element._id;
+    let fieldViewId;
+    if (this.element[1240] != undefined) {
+      fieldViewId = this.element[1240].fieldviews_id;
+    } else {
+      fieldViewId = this.element.fieldviews_id;
+    }
+
+    let removedFieldViewId = false;
+    if (this.viewMap != undefined) {
+      removedFieldViewId = removeFromViewMap(this.viewMap['body'], fieldViewId);
+      if (this.viewMap['header'] && !removedFieldViewId) {
+        removedFieldViewId = removeFromViewMap(
+          this.viewMap['header'],
+          fieldViewId
+        );
+      } else if (this.viewMap['footer']) {
+        removedFieldViewId = removeFromViewMap(
+          this.viewMap['footer'],
+          fieldViewId
+        );
+      }
+    }
+
+    if (removedFieldViewId) {
+      console.log('after deleting..', structuredClone(this.viewMap));
+      this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+      const fieldViewToBeDeleted = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000011',
+        collection: 'fieldviews',
+        query: [
+          ['_id', 'in', [fieldViewId]],
+          // more array can be added
+        ],
+      };
+
+      // delete fieldviews
+      this.backendService.delete(fieldViewToBeDeleted).subscribe(
+        (result) => {},
+        (error: any) => {}
+      );
+
+      const viewMapToBeUpdated = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        data: {
+          view: this.viewMap,
+        },
+        source: 'viewmaps',
+        // "viewMapId": "00000001",
+        query: [['_id', 'in', [this.viewMapId]]],
+      };
+      // update viewMap
+      this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+        (result) => {
+          this.commonService.changePage(0);
+          this.notifyMain();
+        },
+        (error: any) => {}
+      );
+    }
+  }
+
+  getViewMap() {
+    this.viewMap = this.commonService.getViewDetails().viewMap;
+    this.viewMapId = this.commonService.getViewDetails().viewMapId;
+  }
+
   notifyMain() {
     this.closeWindowEmitter.emit();
   }

@@ -602,3 +602,27 @@ export const insertIntoViewMap = (
     }
   }
 };
+
+export const removeFromViewMap = (
+  viewMap: { [key: string]: any } | undefined,
+  fieldViewId: string | undefined
+): boolean => {
+  let removedFieldViewId = false;
+
+  for (const fid in viewMap) {
+    if (viewMap.hasOwnProperty(fid)) {
+      if (viewMap[fid] && viewMap[fid].fieldviews_id == fieldViewId) {
+        delete viewMap[fid];
+        removedFieldViewId = true;
+        return removedFieldViewId;
+      } else if (viewMap[fid].hasOwnProperty('childs')) {
+        removedFieldViewId = removeFromViewMap(
+          viewMap[fid].childs,
+          fieldViewId
+        );
+      }
+    }
+  }
+
+  return removedFieldViewId;
+};

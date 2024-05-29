@@ -4,12 +4,14 @@ import { Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Injectable({
   providedIn: 'root',
 })
-
 export class CommonService {
+  viewMap!: ViewMapInterface;
+  viewMapId: string = '';
   breadcrumb!: BreadcrumbInterface[];
   visibleCrumb!: BreadcrumbInterface[];
   hiddenCrumb!: BreadcrumbInterface[];
@@ -134,7 +136,6 @@ export class CommonService {
     return this.gridsterListener.asObservable();
   }
 
-
   getPageListener() {
     return this.pageListener.asObservable();
   }
@@ -148,5 +149,15 @@ export class CommonService {
   }
   handleSelect(field: FieldInterface) {
     this.selectListener.next(field);
+  }
+
+  setViewDetails(viewMap: ViewMapInterface, viewMapId: string) {
+    this.viewMap = viewMap;
+    this.viewMapId = viewMapId;
+  }
+
+  getViewDetails() {
+    let viewMapDetails = { viewMap: this.viewMap, viewMapId: this.viewMapId };
+    return viewMapDetails;
   }
 }

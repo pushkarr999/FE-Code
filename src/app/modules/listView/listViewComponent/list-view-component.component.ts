@@ -496,6 +496,8 @@ export class ListViewComponent implements OnInit {
 
     this.commonService.getPageListener().subscribe((page: number) => {
       console.log('PAGE CHANGED ', page);
+      this.viewMap = this.commonService.getViewDetails().viewMap;
+      this.viewMapId = this.commonService.getViewDetails().viewMapId;
       const [fieldKeys, fieldViewID, tableKeys, tableViewIDs, tableProjection] =
         getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
@@ -607,6 +609,7 @@ export class ListViewComponent implements OnInit {
         this.viewMapId = result.result.data._id;
         this.sourceCollection = result.result.data.source;
 
+        this.commonService.setViewDetails(this.viewMap, this.viewMapId);
         //remember source of the viewMap
         let passObj = {
           isMagicEnabled: this.isMagicModeEnabled,
