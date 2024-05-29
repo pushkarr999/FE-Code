@@ -363,7 +363,7 @@ export class TabsComponent implements AfterViewInit {
           scrollToNewItems: false,
         };
       }
-    }, 500);
+    }, 50);
   }
 
   checkPagination() {
@@ -473,7 +473,5 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs++;
     this.nextDisabled = false;
-
   }
-
 }

@@ -1,13 +1,35 @@
 <div class="textboxContainer">
-  <label class="toggleLabel" *ngIf="element.visibility != 3" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
-    element.label
-    }}<span *ngIf="
+  <label
+    class="toggleLabel"
+    *ngIf="element.visibility != 3"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    >{{ element.label
+    }}<span
+      *ngIf="
         element.label && element.label.length > 0 && element.visibility != 3
-      ">:</span></label>
-  <mat-form-field [ngClass]="{ maxWidth: element.visibility != 3 }" class="textBox small" appearance="outline"
-    *ngIf="element.visibility!=2">
-    <input maxlength="25" (input)="inputChanges($event)" [(ngModel)]="element.fValue" matInput
-      [placeholder]="element.placeholder || ''" (change)="valueChanged(element.fValue)" />
-    <mat-icon *ngIf="element.fIcon" [svgIcon]="element.fIcon" style="width: 1rem;"></mat-icon>
+      "
+      >:</span
+    ></label
+  >
+  <mat-form-field
+    [ngClass]="{ maxWidth: element.visibility != 3 }"
+    class="textBox small"
+    appearance="outline"
+    *ngIf="element.visibility != 2"
+  >
+    <input
+      maxlength="25"
+      (input)="inputChanges($event)"
+      [disabled]="!element.canEdit"
+      [(ngModel)]="element.fValue"
+      matInput
+      [placeholder]="element.placeholder || ''"
+      (change)="valueChanged(element.fValue)"
+    />
+    <mat-icon
+      *ngIf="element.fIcon"
+      [svgIcon]="element.fIcon"
+      style="width: 1rem"
+    ></mat-icon>
   </mat-form-field>
 </div>

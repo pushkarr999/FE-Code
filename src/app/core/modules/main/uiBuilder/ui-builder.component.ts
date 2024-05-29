@@ -187,6 +187,7 @@ export class UiBuilderComponent {
     if (this.gridsterComponent) {
       const gridsterWidth = this.gridsterComponent.el.clientWidth;
       this.columnWidth = gridsterWidth / this.numberOfCols;
+      // this.setGridsterOptions();
       if (this.gridKey == 'header') {
         this.commonService.setBreadCrumbMargin(this.columnWidth * 1);
       }

@@ -1,5 +1,9 @@
 <!-- ! i have removed *ngIf="columnData['type'] === 'list'" to only show list view now -->
-<gridster class="gridsterScroll" [options]="gridsterTableOptions">
+<gridster
+  class="gridsterScroll"
+  [options]="gridsterTableOptions"
+  (click)="($event.stopPropagation)"
+>
   <div *ngFor="let column of columns | keyvalue">
     <ng-container *ngIf="column.value">
       <gridster-item
@@ -15,7 +19,7 @@
       >
         <!-- Make column headers -->
         <div
-          (dblclick)="handleSelect(column.value)"
+          (dblclick)="handleSelect(column.value, $event)"
           class="tableHeader tableHeaderCell"
           *ngIf="printHeader && column.value['1240'].valRepresentation !== 6"
         >

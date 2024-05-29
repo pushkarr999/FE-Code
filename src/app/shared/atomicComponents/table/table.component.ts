@@ -125,6 +125,8 @@ export class TableComponent implements OnChanges {
 
   ngOnInit() {
     this.cloneColumns = structuredClone(this.columns);
+    this.magicModeEnabled = this.commonService.getMagicMode();
+    this.setGridsterOptions();
 
     this.commonService
       .getMagicModeToggle()
@@ -625,7 +627,8 @@ export class TableComponent implements OnChanges {
     console.log('This is a drop function');
   }
 
-  handleSelect(element: FieldInterface) {
+  handleSelect(element: FieldInterface, event: Event) {
+    event.stopPropagation();
     console.log('Element is clicked', this.magicModeEnabled);
 
     if (this.magicModeEnabled) {
