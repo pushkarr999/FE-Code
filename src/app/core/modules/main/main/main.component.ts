@@ -32,12 +32,12 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import {
   getKeysFromViewMap,
   makeGridsterPolicy,
 } from 'src/app/utilities/helpers';
-
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -62,7 +62,7 @@ export class MainComponent {
   @ViewChild('sideNav') sideNav!: ElementRef;
 
   floatingWindowVisible: Boolean = false;
-  selectedElement!: FieldInterface;
+  selectedElement!: FloatingWindowInterface;
   isLoading: Boolean = false;
   editMode: boolean = false;
   viewMap!: ViewMapInterface;
@@ -1394,7 +1394,7 @@ export class MainComponent {
 
     this.commonService
       .getSelectListener()
-      .subscribe((element: FieldInterface) => {
+      .subscribe((element: { field: FieldInterface; action: string }) => {
         this.selectedElement = element;
         this.toggleWindow();
       });
@@ -1934,7 +1934,11 @@ export class MainComponent {
 
   toggleEditMode(element: FieldInterface) {
     this.editMode = !this.editMode;
-    element['fValue'] = !this.editMode;
+    if (element['fValue']) {
+      element['fValue'] = false;
+    } else {
+      element['fValue'] = true;
+    }
     this.commonService.setEditMode(this.editMode);
   }
 

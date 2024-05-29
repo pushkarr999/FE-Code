@@ -75,6 +75,7 @@ export default interface FieldInterface {
   // !change this later
   1240?: any;
   view?: FieldInterface;
+  affected?: any;
   cta?: {
     [key: string]: {
       affected?: any;

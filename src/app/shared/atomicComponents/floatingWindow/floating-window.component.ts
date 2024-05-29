@@ -20,6 +20,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 
 @Component({
   selector: 'app-floating-window',
@@ -27,9 +28,10 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   styleUrls: ['./floating-window.component.scss'],
 })
 export class FloatingWindowComponent implements OnInit {
-  @Input() element!: FieldInterface;
+  @Input() element!: FloatingWindowInterface;
   viewMap!: ViewMapInterface;
   viewMapId!: string;
+  selectedElement!: FieldInterface;
   isLoading: boolean = false;
 
   @Output() closeWindowEmitter: EventEmitter<any> = new EventEmitter();
@@ -154,7 +156,7 @@ export class FloatingWindowComponent implements OnInit {
                         label: ' Key (prefix - fields.)',
                         placeholder: 'Enter key',
                         valueType: 5,
-                        canEdit: true,
+                        canEdit: false,
                         valRepresentation: 11,
                         layout: {
                           x: 0,
@@ -2989,6 +2991,13 @@ export class FloatingWindowComponent implements OnInit {
     },
   };
   ngOnInit() {
+    this.selectedElement = this.element.field;
+    if (this.element.action == 'create') {
+      //! DANGEROUS HARDCODE FOR KEY
+      this.gridsterPolicy['TABS']['1240'].childs['Tab2'].childs.container[
+        '1240'
+      ].childs.key['1240'].canEdit = true;
+    }
     console.log('SELECTED ELEMENT ', this.element);
 
     this.getViewMap();
@@ -2998,10 +3007,10 @@ export class FloatingWindowComponent implements OnInit {
       departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      resource_id: [this.element._id],
+      resource_id: [this.selectedElement._id],
       fields: {
         projection: {},
-        fieldViews: [this.element.fieldviews_id],
+        fieldViews: [this.selectedElement.fieldviews_id],
       },
       collection: 'fields',
     };
@@ -3037,11 +3046,11 @@ export class FloatingWindowComponent implements OnInit {
       console.log('ADDING STRING FORM ', this.gridsterPolicy);
       this.isLoading = false;
     });
-    console.log('GRDISTER POLICY SET ', this.gridsterPolicy);
+    console.log('GRIDSTER POLICY SET ', this.gridsterPolicy);
   }
 
   print() {
-    console.log('GRDISTER POLICY SET ', this.gridsterPolicy);
+    console.log('GRIDSTER POLICY SET ', this.gridsterPolicy);
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
@@ -3073,17 +3082,28 @@ export class FloatingWindowComponent implements OnInit {
       ...fieldViews,
       1240: {
         ...fieldViews['1240'],
-        layout: this.element.layout || this.element['1240'].layout,
+        layout:
+          this.selectedElement.layout || this.selectedElement['1240'].layout,
       },
     };
+
     if (
-      this.element.theme !== undefined ||
-      (this.element['1240'] !== undefined &&
-        this.element['1240'].theme !== undefined)
+      this.selectedElement.theme !== undefined ||
+      (this.selectedElement['1240'] !== undefined &&
+        this.selectedElement['1240'].theme !== undefined)
     ) {
       fieldViews['1240']['theme'] =
-        this.element.theme || this.element['1240'].theme;
+        this.selectedElement.theme || this.selectedElement['1240'].theme;
     }
+
+    if (this.selectedElement.cta !== undefined) {
+      fieldViews['cta'] = this.selectedElement.cta;
+    }
+
+    if (this.selectedElement.affected !== undefined) {
+      fieldViews['cta'] = this.selectedElement.affected;
+    }
+
     const fieldViewData: any = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -3102,12 +3122,6 @@ export class FloatingWindowComponent implements OnInit {
       fieldViewData,
       fieldData
     );
-    // fieldViewData.data.view.1240.layout = {
-    //   "x" : 2,
-    //   "y" : 1,
-    //   "rows" : 1,
-    //   "cols" : 2
-    // }
 
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
@@ -3142,12 +3156,12 @@ export class FloatingWindowComponent implements OnInit {
   delete() {
     console.log('element to be deleted..', this.element, this.viewMap);
 
-    let fieldId = this.element._id;
+    let fieldId = this.selectedElement._id;
     let fieldViewId;
-    if (this.element[1240] != undefined) {
-      fieldViewId = this.element[1240].fieldviews_id;
+    if (this.selectedElement[1240] != undefined) {
+      fieldViewId = this.selectedElement[1240].fieldviews_id;
     } else {
-      fieldViewId = this.element.fieldviews_id;
+      fieldViewId = this.selectedElement.fieldviews_id;
     }
 
     let removedFieldViewId = false;

@@ -1,4 +1,11 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
+  ViewEncapsulation,
+} from '@angular/core';
 import { BreadcrumbService } from './breadcrumb.service';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -10,8 +17,7 @@ import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interfa
 export interface BreadCrumb {
   label?: string;
   url?: string;
-};
-
+}
 
 @Component({
   selector: 'app-breadcrumb',
@@ -19,30 +25,26 @@ export interface BreadCrumb {
   styleUrls: ['./breadcrumb.component.scss'],
   encapsulation: ViewEncapsulation.None, // should not be used, figure out some other way to apply css
 })
-
-
-export class BreadcrumbComponent implements OnInit,OnChanges{
-
-  constructor(private commonService: CommonService, private router: Router){
-    console.log("breadcrumb constructor");
+export class BreadcrumbComponent implements OnInit, OnChanges {
+  constructor(private commonService: CommonService, private router: Router) {
+    console.log('breadcrumb constructor');
   }
-  
-  
+
   currentUrl = this.router.url;
 
   breadcrumb!: BreadcrumbInterface[];
   visibleCrumbs!: BreadcrumbInterface[];
   hiddenCrumbs!: BreadcrumbInterface[];
   lastCrumb!: BreadcrumbInterface;
-
+  margin: number = 0;
   dummy: any;
 
   ngOnInit(): void {
     this.breadcrumb = this.commonService.breadcrumb;
     this.visibleCrumbs = this.commonService.visibleCrumb;
     this.hiddenCrumbs = this.commonService.hiddenCrumb;
-    
-    console.log("breadcrumb init", this.breadcrumb);
+
+    console.log('breadcrumb init', this.breadcrumb);
 
     console.log('breadcrumb init', this.breadcrumb);
 
@@ -60,15 +62,23 @@ export class BreadcrumbComponent implements OnInit,OnChanges{
     console.log('visible crumb..', structuredClone(this.visibleCrumbs));
     this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
 
-    this.commonService.getBreadcrumbListener().subscribe((breadcrumb: BreadcrumbInterface[])=>{
-    
-      this.breadcrumb = this.commonService.breadcrumb;
-      this.visibleCrumbs = this.commonService.visibleCrumb;
-      this.hiddenCrumbs = this.commonService.hiddenCrumb;
-      this.lastCrumb = this.breadcrumb[this.breadcrumb.length-1];
+    this.commonService
+      .getBreadcrumbListener()
+      .subscribe((breadcrumb: BreadcrumbInterface[]) => {
+        this.breadcrumb = this.commonService.breadcrumb;
+        this.visibleCrumbs = this.commonService.visibleCrumb;
+        this.hiddenCrumbs = this.commonService.hiddenCrumb;
+        this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+      });
 
-    })
-
+    this.commonService
+      .getBreadCrumbMarginListener()
+      .subscribe((margin: number) => {
+        console.log('Margin Loaded', margin);
+        setTimeout(() => {
+          this.margin = margin;
+        }, 200);
+      });
   }
   ngOnChanges(changes: SimpleChanges): void {
     console.log('changed...');

@@ -4,6 +4,7 @@ import { Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Injectable({
@@ -31,7 +32,8 @@ export class CommonService {
   private pageListener = new Subject<number>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
-  private selectListener = new Subject<FieldInterface>();
+  private selectListener = new Subject<FloatingWindowInterface>();
+  private breadCrumbMargin = new Subject<number>();
 
   // This returns if edit mode is on in magic mode
   getEditMode() {
@@ -108,6 +110,14 @@ export class CommonService {
     return this.ctaListener.asObservable();
   }
 
+  getBreadCrumbMarginListener() {
+    return this.breadCrumbMargin.asObservable();
+  }
+
+  setBreadCrumbMargin(margin: number) {
+    this.breadCrumbMargin.next(margin);
+  }
+
   setMagicModeToggle(element: { [key: string]: string | boolean }) {
     this.magicMode = element['isMagicEnabled'] as boolean;
     this.magicModeToggleListener.next(element);
@@ -147,7 +157,7 @@ export class CommonService {
   getSelectListener() {
     return this.selectListener.asObservable(); //
   }
-  handleSelect(field: FieldInterface) {
+  handleSelect(field: FloatingWindowInterface) {
     this.selectListener.next(field);
   }
 

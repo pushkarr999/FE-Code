@@ -17,6 +17,7 @@
     appearance="outline"
   >
     <input
+      [disabled]="!element.canEdit"
       maxlength="25"
       (input)="inputChanges($event)"
       [(ngModel)]="element.fValue"
@@ -24,6 +25,10 @@
       [placeholder]="element.placeholder || ''"
       (change)="valueChanged(element.fValue)"
     />
- <mat-icon *ngIf="element.fIcon" [svgIcon]="element.fIcon" style="width: 1rem;"></mat-icon>
+    <mat-icon
+      *ngIf="element.fIcon"
+      [svgIcon]="element.fIcon"
+      style="width: 1rem"
+    ></mat-icon>
   </mat-form-field>
 </div>

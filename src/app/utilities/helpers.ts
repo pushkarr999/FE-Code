@@ -101,8 +101,8 @@ export const combineData = (policy: any, data: any) => {
     console.log('combining Policy ', element, policy);
     if (
       policy[element] !== undefined &&
-      policy[element].key &&
-      data[policy[element].key]
+      policy[element].key !== undefined &&
+      data[policy[element].key] !== undefined
     ) {
       policy[element].fValue = data[policy[element].key];
     }
@@ -318,6 +318,8 @@ export const flattenObj = (ob: any, parentKey = '', flattened = {}) => {
       typeof ob[i] === 'object' &&
       i != 'theme' &&
       i != 'layout' &&
+      i !== 'cta' &&
+      i !== 'affected' &&
       !Array.isArray(ob[i])
     ) {
       const temp = flattenObj(ob[i]);
@@ -372,7 +374,6 @@ export const getRecursiveFvalue = (
       policy[field].key !== undefined &&
       FIELDVIEW_PROPERTIES.includes(policy[field].key)
     ) {
-      console.log('GETTING fieldview', field);
       fieldViews[policy[field].key] = policy[field].fValue;
     } else if (policy[field] !== undefined) {
       extra[policy[field].key] = policy[field].fValue;

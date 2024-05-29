@@ -503,7 +503,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.addControls();
         let floatingWindow = structuredClone(newField);
         floatingWindow['fieldviews_id'] = fieldView._id;
-        this.commonService.handleSelect(floatingWindow);
+        this.commonService.handleSelect({
+          field: floatingWindow,
+          action: 'create',
+        });
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -543,7 +546,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // Toggle the selected state of the item
     event.stopPropagation();
     if (this.magicModeEnabled && !this.dontHandleSelect) {
-      this.commonService.handleSelect(item);
+      this.commonService.handleSelect({ field: item, action: 'edit' });
     }
   }
 
