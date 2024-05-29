@@ -3157,71 +3157,75 @@ export class FloatingWindowComponent implements OnInit {
     console.log('element to be deleted..', this.element, this.viewMap);
 
     let fieldId = this.selectedElement._id;
-    let fieldViewId;
+    let fieldViewId: string | undefined;
     if (this.selectedElement[1240] != undefined) {
       fieldViewId = this.selectedElement[1240].fieldviews_id;
     } else {
       fieldViewId = this.selectedElement.fieldviews_id;
     }
 
-    let removedFieldViewId = false;
-    if (this.viewMap != undefined) {
-      removedFieldViewId = removeFromViewMap(this.viewMap['body'], fieldViewId);
-      if (this.viewMap['header'] && !removedFieldViewId) {
-        removedFieldViewId = removeFromViewMap(
-          this.viewMap['header'],
-          fieldViewId
-        );
-      } else if (this.viewMap['footer']) {
-        removedFieldViewId = removeFromViewMap(
-          this.viewMap['footer'],
-          fieldViewId
-        );
-      }
-    }
+    const fieldViewToBeDeleted = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000011',
+      collection: 'fieldviews',
+      query: [
+        ['_id', 'in', [fieldViewId]],
+        // more array can be added
+      ],
+    };
 
-    if (removedFieldViewId) {
-      console.log('after deleting..', structuredClone(this.viewMap));
-      this.commonService.setViewDetails(this.viewMap, this.viewMapId);
-      const fieldViewToBeDeleted = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000011',
-        collection: 'fieldviews',
-        query: [
-          ['_id', 'in', [fieldViewId]],
-          // more array can be added
-        ],
-      };
+    // delete fieldviews
+    this.backendService.delete(fieldViewToBeDeleted).subscribe(
+      (result) => {
+        let removedFieldViewId = false;
+        if (this.viewMap != undefined) {
+          removedFieldViewId = removeFromViewMap(
+            this.viewMap['body'],
+            fieldViewId
+          );
+          if (this.viewMap['header'] && !removedFieldViewId) {
+            removedFieldViewId = removeFromViewMap(
+              this.viewMap['header'],
+              fieldViewId
+            );
+          } else if (this.viewMap['footer']) {
+            removedFieldViewId = removeFromViewMap(
+              this.viewMap['footer'],
+              fieldViewId
+            );
+          }
+        }
 
-      // delete fieldviews
-      this.backendService.delete(fieldViewToBeDeleted).subscribe(
-        (result) => {},
-        (error: any) => {}
-      );
+        if (removedFieldViewId) {
+          console.log('after deleting..', structuredClone(this.viewMap));
+          this.commonService.setViewDetails(this.viewMap, this.viewMapId);
 
-      const viewMapToBeUpdated = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000001',
-        data: {
-          view: this.viewMap,
-        },
-        source: 'viewmaps',
-        // "viewMapId": "00000001",
-        query: [['_id', 'in', [this.viewMapId]]],
-      };
-      // update viewMap
-      this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
-        (result) => {
-          this.commonService.changePage(0);
-          this.notifyMain();
-        },
-        (error: any) => {}
-      );
-    }
+          const viewMapToBeUpdated = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            data: {
+              view: this.viewMap,
+            },
+            source: 'viewmaps',
+            // "viewMapId": "00000001",
+            query: [['_id', 'in', [this.viewMapId]]],
+          };
+          // update viewMap
+          this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+            (result) => {
+              this.commonService.changePage(0);
+              this.notifyMain();
+            },
+            (error: any) => {}
+          );
+        }
+      },
+      (error: any) => {}
+    );
   }
 
   getViewMap() {

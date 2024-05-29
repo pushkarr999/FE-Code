@@ -57,6 +57,6 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'api/main/delete', data, { headers });
+    }>(backendUrl + 'api/delete', data, { headers });
   }
 }

@@ -217,4 +217,4 @@ export const FIELDVIEW_PROPERTIES = [
   '_id',
 ];
 
-export const backendUrl = 'http://192.168.1.45:3002/';
+export const backendUrl = 'http://192.168.1.36:3002/';
