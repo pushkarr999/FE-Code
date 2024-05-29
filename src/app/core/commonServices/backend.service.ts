@@ -17,7 +17,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('api/read', data, { headers });
+    }>('https://utopiatech.eazyiot.in/' + 'api/read', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -27,7 +27,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('api/write', data, { headers });
+    }>('https://utopiatech.eazyiot.in/' + 'api/write', data, { headers });
   }
 
   update(data: any): Observable<any> {
@@ -37,7 +37,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('api/update', data, { headers });
+    }>('https://utopiatech.eazyiot.in/' + 'api/update', data, { headers });
   }
 
   updateAPI(data: any): Observable<any> {
@@ -47,7 +47,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('api/update', data, { headers });
+    }>('https://utopiatech.eazyiot.in/' + 'api/update', data, { headers });
   }
 
   delete(data: any): Observable<any> {
