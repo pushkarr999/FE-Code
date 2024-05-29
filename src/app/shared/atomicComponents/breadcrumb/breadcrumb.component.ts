@@ -45,8 +45,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
 
     console.log('breadcrumb init', this.breadcrumb);
 
-    console.log('breadcrumb init', this.breadcrumb);
-
     if (this.breadcrumb && this.breadcrumb.length == 0) {
       const str = localStorage.getItem('lastElement');
       console.log('refreshed..', str);

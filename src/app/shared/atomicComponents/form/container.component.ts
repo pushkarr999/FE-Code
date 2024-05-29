@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, HostListener, Input } from '@angular/core';
 import {
   CompactType,
   DisplayGrid,
@@ -45,7 +45,7 @@ export class ContainerComponent {
     minItemArea: 1,
     defaultItemCols: 1,
     defaultItemRows: 1,
-    fixedRowHeight: 40,
+    fixedRowHeight: 16,
     keepFixedHeightInMobile: false,
     keepFixedWidthInMobile: false,
     scrollSensitivity: 10,
@@ -85,6 +85,14 @@ export class ContainerComponent {
     disableWarnings: false,
     scrollToNewItems: false,
   };
+  onResized() {
+    // window.dispatchEvent(new Event('resize'));
+  }
+
+  @HostListener('window:resize', ['$event'])
+  windowResized() {
+    this.onResized();
+  }
 
   constructor(private commonService: CommonService) {}
   ngOnInit() {
@@ -104,7 +112,7 @@ export class ContainerComponent {
       outerMarginBottom: null,
       outerMarginLeft: null,
       useTransformPositioning: true,
-      mobileBreakpoint: 200,
+      mobileBreakpoint: 1,
       minCols: this.element['1240'].fValue,
       maxCols: this.element['1240'].fValue,
       minRows: 1,
@@ -117,7 +125,7 @@ export class ContainerComponent {
       minItemArea: 1,
       defaultItemCols: 1,
       defaultItemRows: 1,
-      fixedRowHeight: 40,
+      fixedRowHeight: 16,
       keepFixedHeightInMobile: false,
       keepFixedWidthInMobile: false,
       scrollSensitivity: 10,
@@ -158,5 +166,12 @@ export class ContainerComponent {
       scrollToNewItems: false,
     };
     console.log('This is element in container', this.child);
+  }
+  onDragStart(event: any, item: FieldInterface) {
+    if (item['action'] == undefined) item['action'] = 'create';
+    // item['gridKey'] = this.gridKey;
+    event?.dataTransfer.setData('application/json', JSON.stringify(item));
+    event.dataTransfer.dropEffect = 'move';
+    console.log('drag started', item, event);
   }
 }

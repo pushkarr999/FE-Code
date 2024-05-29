@@ -19,7 +19,7 @@
     <!-- this is the side nav of magic mode -->
     <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
       <app-ui-builder [gridsterOptions]="magicModeSideNavGridsterOptions" [magicModeEnabled]="magicModeEnabled"
-        [gridsterPolicy]="magicModePolicy['body']" [bgColor]="'white'" [gridKey]="'sideNav'"></app-ui-builder>
+        [gridsterPolicy]="magicModePolicy['body']" [bgColor]="'#fbfcfd'" [gridKey]="'sideNav'"></app-ui-builder>
     </div>
     <!-- this is the user mode -->
     <div [ngClass]="magicModeEnabled ? 'magicModeCanvas' : 'mainContainer'">

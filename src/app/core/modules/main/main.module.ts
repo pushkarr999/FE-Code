@@ -14,10 +14,8 @@ import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 
-
-
 @NgModule({
-  declarations: [NavbarComponent, ToolTipRendererDirective, MainComponent],
+  declarations: [NavbarComponent, MainComponent],
   imports: [
     CommonModule,
     MainRoutingModule,
@@ -29,5 +27,4 @@ import { RouterModule } from '@angular/router';
   ],
   exports: [AtomicComponentsModule],
 })
-
 export class MainModule {}

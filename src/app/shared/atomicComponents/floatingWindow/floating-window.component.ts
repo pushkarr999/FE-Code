@@ -624,15 +624,15 @@ export class FloatingWindowComponent implements OnInit {
                         fValue: 'Key 1',
                         data: [
                           {
-                            label: 'Only Label',
+                            label: 'Both Label and Field',
                             key: 1,
                           },
                           {
-                            label: 'Only Field',
+                            label: 'Only Label',
                             key: 2,
                           },
                           {
-                            label: 'Both Label and Field',
+                            label: 'Only Value',
                             key: 3,
                           },
                         ],

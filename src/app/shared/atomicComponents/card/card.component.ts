@@ -72,6 +72,7 @@ export class CardComponent implements AfterViewInit {
   };
 
   ngOnInit() {
+    console.log('CARDS Input  ', this.element, this.element.elementType);
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -87,23 +88,26 @@ export class CardComponent implements AfterViewInit {
   }
 
   //---handles resize events to resize gridster of card
-  onResized() {
-    window.dispatchEvent(new Event('resize'));
-  }
+  // onResized() {
+  //   window.dispatchEvent(new Event('resize'));
+  //   // this.setGridsterOptions();
+  // }
 
-  @HostListener('window:resize', ['$event'])
-  windowResized() {
-    this.onResized();
-  }
+  // @HostListener('window:resize', ['$event'])
+  // windowResized() {
+  //   this.onResized();
+  // }
   resizeTimeout!: ReturnType<typeof setTimeout>;
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
-    clearTimeout(this.resizeTimeout);
-    this.resizeTimeout = setTimeout(() => {
-      // this.windowWidth = window.innerWidth;
-      this.setGridsterOptions();
-    }, 500);
-  }
+  // @HostListener('window:resize', ['$event'])
+  // onResize(event: Event) {
+  //   clearTimeout(this.resizeTimeout);
+  //   this.resizeTimeout = setTimeout(() => {
+  //     // this.windowWidth = window.innerWidth;
+  //     console.log('CARD RESIZED');
+
+  //     this.setGridsterOptions();
+  //   }, 500);
+  // }
 
   //top nav options
   setGridsterOptions() {

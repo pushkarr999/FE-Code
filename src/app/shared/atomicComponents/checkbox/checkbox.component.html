@@ -1,11 +1,11 @@
 <div class="checkboxWIthLabel">
 
-  <label class="Label" *ngIf="element.visibility != 1" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
+  <label class="Label" *ngIf="element.visibility!=3" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
     element.label
     }}<span *ngIf="
         element.label && element.label.length > 0 && element.visibility != 1
       ">:</span></label>
-  <div class="checkboxContainer">
+  <div class="checkboxContainer" *ngIf="element.visibility!=2">
     <div *ngFor="let child of element.valueOptions">
 
       <div class="checkbox-container">

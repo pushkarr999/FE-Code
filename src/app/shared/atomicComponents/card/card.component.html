@@ -1,10 +1,9 @@
-<div class="cardContainer" #cardContainer>
-  <app-ui-builder
-    *ngIf="element.childs !== undefined"
-    [gridsterOptions]="gridsterOptions"
-    [gridsterPolicy]="element.childs"
-    [bgColor]="'white'"
-    [magicModeEnabled]="magicModeEnabled"
-  >
+<div class="cardContainer" #cardContainer *ngIf="element.elementType!=5">
+  <app-ui-builder *ngIf="element.childs !== undefined" [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="element.childs" [bgColor]="'white'" [magicModeEnabled]="magicModeEnabled">
   </app-ui-builder>
+</div>
+<div class="infoCardContainer" *ngIf="element.elementType==5">
+  <mat-icon class="cardIcon" *ngIf="element.fIcon!=undefined" [svgIcon]="element.fIcon"></mat-icon>
+  <div class="cardTitle" [customToolTip]="element.label">{{element.label}}</div>
 </div>
