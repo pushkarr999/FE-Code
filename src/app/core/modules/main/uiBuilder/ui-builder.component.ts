@@ -263,7 +263,7 @@ export class UiBuilderComponent {
         this.gridsterPolicy[item],
         fields,
         'FIELDVIEWS ',
-        fieldViews,
+        structuredClone(fieldViews),
         extra
       );
       const fieldViewData = {
@@ -276,7 +276,7 @@ export class UiBuilderComponent {
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
-      console.log('fieldviewsDATA ', fieldViews);
+      console.log('fieldviewsDATA ', fieldViewData);
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
           this.snackBar.openFromComponent(ToasterComponent, {

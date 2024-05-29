@@ -47,6 +47,7 @@ import { PopupComponent } from './popup/popup.component';
 import { ImageComponent } from './image/image.component';
 import { CardComponent } from './card/card.component';
 import { FloatingWindowComponent } from './floatingWindow/floating-window.component';
+import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directive';
 
 @NgModule({
   declarations: [
@@ -87,7 +88,7 @@ import { FloatingWindowComponent } from './floatingWindow/floating-window.compon
     ImageComponent,
     CardComponent,
     FloatingWindowComponent,
-    // ToolTipRendererDirective
+    ToolTipRendererDirective,
   ],
   imports: [
     CommonModule,

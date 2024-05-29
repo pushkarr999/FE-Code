@@ -1,5 +1,6 @@
 export default interface FieldInterface {
   gridKey?: string;
+  type?: number;
   action?: string;
   stroke?: boolean;
   clickable?: boolean;
@@ -29,6 +30,7 @@ export default interface FieldInterface {
   valRepresentation?: number;
   fType?: number; //DEPRECATED
   fValue?: any;
+  elementType?: number;
   isVisible?: any;
   valueOptions?: Array<{
     key: string;

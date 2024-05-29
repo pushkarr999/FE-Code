@@ -132,7 +132,7 @@ export class FloatingWindowComponent implements OnInit {
                         label: 'Label',
                         placeholder: 'Enter Label',
                         valueType: 5,
-                        canEdit: true,
+                        canEdit: false,
                         valRepresentation: 11,
                         layout: {
                           x: 0,
@@ -631,15 +631,15 @@ export class FloatingWindowComponent implements OnInit {
                         fValue: 'Key 1',
                         data: [
                           {
-                            label: 'Only Label',
+                            label: 'Both Label and Value',
                             key: 1,
                           },
                           {
-                            label: 'Only Field',
+                            label: 'Only Label',
                             key: 2,
                           },
                           {
-                            label: 'Both Label and Field',
+                            label: 'Only Value',
                             key: 3,
                           },
                         ],
@@ -3039,11 +3039,11 @@ export class FloatingWindowComponent implements OnInit {
       console.log('ADDING STRING FORM ', this.gridsterPolicy);
 
       //! DANGEROUS HARDCODE TO REPLACE VAL_REPRESENTATION
-      if (combinedData.valueType !== undefined) {
+      if (combinedData.type !== undefined) {
         this.gridsterPolicy['TABS']['1240']['childs']['Tab2']['childs'][
           'container'
         ]['1240']['childs']['valRep']['1240']['data'] =
-          valTypeData[combinedData.valueType];
+          valTypeData[combinedData.type];
       }
       this.gridsterPolicy = structuredClone(this.gridsterPolicy);
       console.log('ADDING STRING FORM ', this.gridsterPolicy);

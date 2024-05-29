@@ -13,6 +13,17 @@
           <app-label-text [item]="column.value['1240']"></app-label-text>
         </gridster-item>
 
+        <gridster-item [id]="column.key" class="gridsterItem" [item]="column.value['1240'].layout" draggable="true"
+          (dragstart)="onDragStart($event, column.value)" *ngIf="
+        column.value['1240'].layout !== undefined &&
+        column.value['1240'].valRepresentation !== undefined &&
+        column.value['1240'].visible !== undefined &&
+        column.value['1240'].visible.isVisible &&
+        VAL_REPRESENTATION[column.value['1240'].valRepresentation] === 'CARD'
+      ">
+          <app-card [element]="column.value['1240']"></app-card>
+        </gridster-item>
+
         <gridster-item [id]="column.key" class="gridsterItem" [item]="column.value['1240'].layout" *ngIf="
           column.value['1240'].layout !== undefined &&
           column.value['1240'].valRepresentation !== undefined &&

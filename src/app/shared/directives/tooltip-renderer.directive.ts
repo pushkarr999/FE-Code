@@ -27,7 +27,7 @@ export class ToolTipRendererDirective {
   @Input() showToolTip: boolean = true;
 
   //If this is specified then specified text will be showin in the tooltip
-  @Input(`customToolTip`) text!: string;
+  @Input(`customToolTip`) text!: string | undefined;
 
   //If this is specified then specified template will be rendered in the tooltip
   @Input() contentTemplate!: TemplateRef<any>;
@@ -74,7 +74,7 @@ export class ToolTipRendererDirective {
     if (this._overlayRef && !this._overlayRef.hasAttached()) {
       const tooltipRef: ComponentRef<CustomTooltipComponent> =
         this._overlayRef.attach(new ComponentPortal(CustomTooltipComponent));
-      tooltipRef.instance.text = this.text;
+      tooltipRef.instance.text = this.text as string;
     }
   }
 

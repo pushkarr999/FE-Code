@@ -544,6 +544,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   selectItem(item: any, event: any): void {
     // function called when clicked on element in magic mode.
     // Toggle the selected state of the item
+
     event.stopPropagation();
     if (this.magicModeEnabled && !this.dontHandleSelect) {
       this.commonService.handleSelect({ field: item, action: 'edit' });
@@ -700,18 +701,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // console.log('error message:', control.controls[errorKey]?.errors?.customError);
 
     return control.controls[errorKey]?.errors?.customError;
-  }
-
-  //! will be changed
-  ctaSet(event: any, item: any) {
-    let newElement = { ...item };
-    if (isNotPresent(item.fValue)) {
-      newElement = {
-        ...item,
-        fValue: event?.value || event?.target?.value,
-      };
-    }
-    this.ctaEmitter.emit(newElement);
   }
 
   // function called when form is submitted

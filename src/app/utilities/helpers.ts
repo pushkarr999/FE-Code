@@ -97,6 +97,8 @@ export const makeGridsterPolicy = (
 };
 
 export const combineData = (policy: any, data: any) => {
+  console.log('combining Policy ', policy);
+
   for (let element in policy) {
     console.log('combining Policy ', element, policy);
     if (

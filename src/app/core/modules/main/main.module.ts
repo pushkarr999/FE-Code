@@ -17,7 +17,7 @@ import { RouterModule } from '@angular/router';
 
 
 @NgModule({
-  declarations: [NavbarComponent, ToolTipRendererDirective, MainComponent],
+  declarations: [NavbarComponent, MainComponent],
   imports: [
     CommonModule,
     MainRoutingModule,

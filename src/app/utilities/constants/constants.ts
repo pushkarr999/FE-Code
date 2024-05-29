@@ -216,3 +216,7 @@ export const FIELDVIEW_PROPERTIES = [
   'elementType',
   '_id',
 ];
+export const ELEMENT_TYPES: EnumInterface = {
+  2: 'TABS_WITHOUT_PAGINATION',
+  5: 'INFO_CARDS',
+};

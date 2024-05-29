@@ -1,10 +1,4 @@
-<label
-  class="toggleLabel"
-  [ngClass]="{ 'disabled-label': !item.canEdit }"
-  [customStyle]="item"
-  >{{ item.label
-  }}<span *ngIf="item.label && item.label.length > 0 && item.visibility != 1"
-    >:</span
-  ></label
->
-<label [customStyle]="item">{{ item.fValue }}</label>
+<label class="toggleLabel" *ngIf="item.visibility!=3" [ngClass]="{ 'disabled-label': !item.canEdit }"
+  [customStyle]="item">{{ item.label
+  }}<span *ngIf="item.label && item.label.length > 0 && item.visibility != 1">:</span></label>
+<label *ngIf="item.visibility!=2" [customStyle]="item">{{ item.fValue }}</label>
