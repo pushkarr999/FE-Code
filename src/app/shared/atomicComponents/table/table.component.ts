@@ -186,7 +186,7 @@ export class TableComponent implements OnChanges {
       minItemArea: 1,
       defaultItemCols: 1,
       defaultItemRows: 1,
-      // fixedRowHeight: 'auto',
+      fixedRowHeight: 40,
       fixedColWidth: this.columnWidth,
       keepFixedHeightInMobile: false,
       keepFixedWidthInMobile: false,
@@ -526,7 +526,10 @@ export class TableComponent implements OnChanges {
 
         droppedView['fieldviews_id'] = fieldviews_id;
         droppedView['_id'] = fieldId;
-        this.commonService.handleSelect(droppedView);
+        this.commonService.handleSelect({
+          field: droppedView,
+          action: 'create',
+        });
         console.log('result of update viewMap', result);
       },
       (err) => {
@@ -626,7 +629,7 @@ export class TableComponent implements OnChanges {
     console.log('Element is clicked', this.magicModeEnabled);
 
     if (this.magicModeEnabled) {
-      this.commonService.handleSelect(element);
+      this.commonService.handleSelect({ field: element, action: 'edit' });
     }
   }
 

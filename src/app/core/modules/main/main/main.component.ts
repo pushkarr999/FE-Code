@@ -32,6 +32,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 
 @Component({
   selector: 'app-main',
@@ -57,7 +58,7 @@ export class MainComponent {
   @ViewChild('sideNav') sideNav!: ElementRef;
 
   floatingWindowVisible: Boolean = false;
-  selectedElement!: FieldInterface;
+  selectedElement!: FloatingWindowInterface;
   isLoading: Boolean = false;
   editMode: boolean = false;
 
@@ -1380,7 +1381,7 @@ export class MainComponent {
 
     this.commonService
       .getSelectListener()
-      .subscribe((element: FieldInterface) => {
+      .subscribe((element: { field: FieldInterface; action: string }) => {
         this.selectedElement = element;
         this.toggleWindow();
       });
@@ -1813,7 +1814,11 @@ export class MainComponent {
 
   toggleEditMode(element: FieldInterface) {
     this.editMode = !this.editMode;
-    element['fValue'] = !this.editMode;
+    if (element['fValue']) {
+      element['fValue'] = false;
+    } else {
+      element['fValue'] = true;
+    }
     this.commonService.setEditMode(this.editMode);
   }
 

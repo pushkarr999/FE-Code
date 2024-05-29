@@ -1,7 +1,6 @@
 import {
   isNotPresent,
   insertFieldViewsIntoScreenSize,
-  getRecursiveFvalue,
   unflattenObject,
   getBifurcatedDataFromField,
   flattenObj,
@@ -188,6 +187,9 @@ export class UiBuilderComponent {
     if (this.gridsterComponent) {
       const gridsterWidth = this.gridsterComponent.el.clientWidth;
       this.columnWidth = gridsterWidth / this.numberOfCols;
+      if (this.gridKey == 'header') {
+        this.commonService.setBreadCrumbMargin(this.columnWidth * 1);
+      }
     }
   }
   callCta(item: FieldInterface) {
@@ -204,7 +206,7 @@ export class UiBuilderComponent {
 
   selectItem(item: FieldInterface) {
     if (this.magicModeEnabled) {
-      this.commonService.handleSelect(item);
+      this.commonService.handleSelect({ field: item, action: 'edit' });
     }
   }
 
@@ -503,7 +505,10 @@ export class UiBuilderComponent {
       ...structuredClone(newField),
       ...newField['1240'],
     };
-    this.commonService.handleSelect(handleSelectField);
+    this.commonService.handleSelect({
+      field: handleSelectField,
+      action: 'create',
+    });
     console.log(
       'Updated Policy',
       this.gridsterPolicy,
