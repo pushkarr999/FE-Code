@@ -197,6 +197,8 @@ export class NavbarComponent implements AfterViewInit {
     scrollToNewItems: false,
   };
 
+  // @Input() policy: any;
+
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {
       ICON1: {
@@ -537,13 +539,13 @@ export class NavbarComponent implements AfterViewInit {
     this.commonService
       .getGridsterListener()
       .subscribe((gridsterPolicy: any) => {
-        console.log('Gridster COnfig', gridsterPolicy);
+        console.log('Gridster COnfig', structuredClone(gridsterPolicy));
 
         for (let child in this.policy['body']) {
           if (this.policy['body'][child] !== undefined) {
             console.log('policy', this.policy['body'][child]);
-            if (this.policy['body'][child].layout !== undefined) {
-              let layout = this.policy['body'][child].layout;
+            if (this.policy['body'][child][1240].layout !== undefined) {
+              let layout = this.policy['body'][child][1240].layout;
               if (layout !== undefined) {
                 let currentY: number = layout.y;
                 let elementY: number = gridsterPolicy.y;
@@ -554,7 +556,7 @@ export class NavbarComponent implements AfterViewInit {
                       currentY = currentY - (gridsterPolicy.rows - 2);
                     if (gridsterPolicy.action == 'push')
                       currentY = currentY + (gridsterPolicy.rows - 2);
-                    this.policy['body'][child].layout = {
+                    this.policy['body'][child][1240].layout = {
                       ...layout,
                       y: currentY,
                     };
@@ -569,8 +571,9 @@ export class NavbarComponent implements AfterViewInit {
 
     //this is to make link in nav active on load
     for (let link in this.policy['body']) {
-      // console.log('Link Item', link);
-      let element = this.policy['body'][link];
+      console.log('get policy..', structuredClone(this.policy), '>>', link);
+
+      let element = this.policy['body'][link][1240];
       element['stroke'] = false;
 
       if (element.cta !== undefined) {
@@ -580,13 +583,14 @@ export class NavbarComponent implements AfterViewInit {
           '/' +
           element?.cta['click']?.detail?.url;
 
+        console.log('router-url..', this.router.url, 'temp url..', url);
         if (url == this.router.url) {
           element['stroke'] = true;
         }
 
         if (element.hasOwnProperty('childs')) {
           for (let child in element['childs']) {
-            if (element['childs'][child]?.cta !== undefined) {
+            if (element['childs'][child][1240]?.cta !== undefined) {
               let cta = element['childs'][child]?.cta;
               if (cta !== undefined) {
                 const childUrl: string =
@@ -595,7 +599,7 @@ export class NavbarComponent implements AfterViewInit {
                   '/' +
                   cta['click']?.detail?.url;
                 if (childUrl == this.router.url) {
-                  element['childs'][child]['stroke'] = true;
+                  element['childs'][child][1240]['stroke'] = true;
                   element['stroke'] = true;
                 }
               }
@@ -624,7 +628,7 @@ export class NavbarComponent implements AfterViewInit {
 
         for (let link in this.policy['body']) {
           // console.log('Link Item', link);
-          let elementLink = this.policy['body'][link];
+          let elementLink = this.policy['body'][link][1240];
 
           if (elementLink.key !== element.key) {
             elementLink['stroke'] = false;
@@ -633,7 +637,7 @@ export class NavbarComponent implements AfterViewInit {
           //if any of the accordion childs is selected
           if (elementLink.hasOwnProperty('childs')) {
             for (let child in elementLink['childs']) {
-              if (elementLink['childs'][child].key === element.key) {
+              if (elementLink['childs'][child][1240].key === element.key) {
                 elementLink['stroke'] = true;
               } else {
                 elementLink['childs'][child]['stroke'] = false;

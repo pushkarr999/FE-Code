@@ -373,7 +373,7 @@ export class ListViewComponent implements OnInit {
     //     isVisible: {
     //       '1400': true,
     //     },
-    //     visiblity: 1,
+    //     visibility: 1,
     //     fValue: '',
     //     label: 'Textbox',
     //     key: 'TEXTBOX123',
@@ -496,6 +496,8 @@ export class ListViewComponent implements OnInit {
 
     this.commonService.getPageListener().subscribe((page: number) => {
       console.log('PAGE CHANGED ', page);
+      this.viewMap = this.commonService.getViewDetails().viewMap;
+      this.viewMapId = this.commonService.getViewDetails().viewMapId;
       const [fieldKeys, fieldViewID, tableKeys, tableViewIDs, tableProjection] =
         getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
@@ -607,6 +609,7 @@ export class ListViewComponent implements OnInit {
         this.viewMapId = result.result.data._id;
         this.sourceCollection = result.result.data.source;
 
+        this.commonService.setViewDetails(this.viewMap, this.viewMapId);
         //remember source of the viewMap
         let passObj = {
           isMagicEnabled: this.isMagicModeEnabled,
@@ -616,7 +619,7 @@ export class ListViewComponent implements OnInit {
         console.log('VIewMap', this.viewMap);
         const [
           fieldKeys,
-          fieldViewID,
+          fieldViewIDs,
           tableKeys,
           tableViewIDs,
           tableProjection,
@@ -625,11 +628,11 @@ export class ListViewComponent implements OnInit {
         console.log('Projection', fieldKeys);
         let query: any = [];
         let projection = fieldKeys;
-        let fieldviews_id: string[] = fieldViewID || [];
+        let fieldviews_id: string[] = fieldViewIDs || [];
 
         this.tableKeys = tableKeys || [];
-        this.fieldViewIds = fieldViewID || [];
-        this.commonService.setFieldViewsId(fieldViewID);
+        this.fieldViewIds = fieldViewIDs || [];
+        this.commonService.setFieldViewsId(fieldViewIDs);
         this.commonService.setFieldProjection(projection);
         this.fieldProjection = projection;
 

@@ -150,6 +150,8 @@ export class DetailViewComponent implements OnInit {
   ngOnInit(): void {
     this.getViewMap('00000002');
     this.commonService.getPageListener().subscribe((data) => {
+      this.viewMap = this.commonService.getViewDetails().viewMap;
+      this.viewMapId = this.commonService.getViewDetails().viewMapId;
       console.log('get page listener ', data);
       this.getViewMap('00000002');
     });
@@ -212,11 +214,11 @@ export class DetailViewComponent implements OnInit {
         // this.tableData = [];
 
         this.viewMap = structuredClone(result.result.data.view);
-
+        this.commonService.setViewDetails(this.viewMap, this.viewMapId);
         console.log('VIewMap', this.viewMap);
         const [
           fieldKeys,
-          fieldViewID,
+          fieldViewIDs,
           tableKeys,
           tableViewIDs,
           tableProjection,
@@ -224,7 +226,7 @@ export class DetailViewComponent implements OnInit {
 
         let query: any = [['_id', 'eq', this.resourceId]];
         let projection = fieldKeys;
-        let fieldviews_id: string[] = fieldViewID || [];
+        let fieldviews_id: string[] = fieldViewIDs || [];
 
         console.log('Projection', fieldKeys, projection);
         this.getViewData(query, projection, fieldviews_id);

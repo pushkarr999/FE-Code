@@ -13,11 +13,13 @@ import {
   combineData,
   flattenObj,
   getRecursiveFvalue,
+  removeFromViewMap,
   unflattenObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 
 @Component({
@@ -27,6 +29,8 @@ import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindow
 })
 export class FloatingWindowComponent implements OnInit {
   @Input() element!: FloatingWindowInterface;
+  viewMap!: ViewMapInterface;
+  viewMapId!: string;
   selectedElement!: FieldInterface;
   isLoading: boolean = false;
 
@@ -186,15 +190,31 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
+                        fValue: 3,
                         data: [
                           {
-                            label: 'Label 1',
-                            key: 'Key 1',
+                            label: 'Boolean',
+                            key: 0,
                           },
                           {
-                            label: 'Label 3',
-                            key: 'Key 2',
+                            label: 'Integer',
+                            key: 1,
+                          },
+                          {
+                            label: 'Float',
+                            key: 2,
+                          },
+                          {
+                            label: 'String',
+                            key: 3,
+                          },
+                          {
+                            label: 'Array',
+                            key: 4,
+                          },
+                          {
+                            label: 'Object',
+                            key: 5,
                           },
                         ],
                       },
@@ -298,22 +318,13 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
-                        data: [
-                          {
-                            label: 'Label 1',
-                            key: 'Key 1',
-                          },
-                          {
-                            label: 'Label 3',
-                            key: 'Key 2',
-                          },
-                        ],
+                        fValue: '',
+                        data: [],
                       },
                     },
-                    placeHolder: {
+                    placeholder: {
                       1240: {
-                        key: 'placeHolder',
+                        key: 'placeholder',
                         label: 'PlaceHolder',
                         placeholder: 'Enter placeHolder',
                         valueType: 5,
@@ -612,7 +623,7 @@ export class FloatingWindowComponent implements OnInit {
                         key: 'visibility',
                         label: 'Display type',
                         placeholder: 'Enter visibility',
-                        valueType: 5,
+                        valueType: 1,
 
                         canEdit: true,
                         valRepresentation: 20,
@@ -696,7 +707,7 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        label: 'Update inreal time',
+                        label: 'Update in real time',
                         layout: {
                           x: 0,
                           y: 1,
@@ -733,15 +744,15 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
+                        fValue: 1,
                         data: [
                           {
-                            label: 'Label 1',
-                            key: 'Key 1',
+                            label: 'database',
+                            key: 0,
                           },
                           {
-                            label: 'Label 3',
-                            key: 'Key 2',
+                            label: 'device',
+                            key: 1,
                           },
                         ],
                       },
@@ -759,7 +770,7 @@ export class FloatingWindowComponent implements OnInit {
                           rows: 2,
                           cols: 30,
                         },
-                        fValue: 'true',
+                        fValue: 'false',
                         key: 'copyValue',
                         canEdit: true,
                         theme: {},
@@ -778,7 +789,7 @@ export class FloatingWindowComponent implements OnInit {
                           rows: 2,
                           cols: 30,
                         },
-                        fValue: 'true',
+                        fValue: 'false',
                         key: 'systemField',
                         canEdit: true,
                         theme: {},
@@ -797,7 +808,7 @@ export class FloatingWindowComponent implements OnInit {
                           rows: 2,
                           cols: 30,
                         },
-                        fValue: 'true',
+                        fValue: 'false',
                         key: 'logChanges',
                         canEdit: true,
                         theme: {},
@@ -823,17 +834,8 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
-                        data: [
-                          {
-                            label: 'Label 1',
-                            key: 'Key 1',
-                          },
-                          {
-                            label: 'Label 3',
-                            key: 'Key 2',
-                          },
-                        ],
+                        fValue: 0,
+                        data: [],
                       },
                     },
                   },
@@ -898,15 +900,27 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
+                        fValue: 2,
                         data: [
                           {
-                            label: 'Label 1',
-                            key: 'Key 1',
+                            label: 'set Null',
+                            key: 0,
                           },
                           {
-                            label: 'Label 3',
-                            key: 'Key 2',
+                            label: 'set defaultValue',
+                            key: 1,
+                          },
+                          {
+                            label: 'set some user provided value',
+                            key: 2,
+                          },
+                          {
+                            label: 'cascade',
+                            key: 3,
+                          },
+                          {
+                            label: 'restrict',
+                            key: 4,
                           },
                         ],
                       },
@@ -1690,7 +1704,7 @@ export class FloatingWindowComponent implements OnInit {
                           rows: 2,
                           cols: 30,
                         },
-                        fValue: 'true',
+                        fValue: false,
                         key: 'accessControl',
                         canEdit: true,
                         theme: {},
@@ -1716,17 +1730,8 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
-                        data: [
-                          {
-                            label: 'Label 1',
-                            key: 'Key 1',
-                          },
-                          {
-                            label: 'Label 3',
-                            key: 'Key 2',
-                          },
-                        ],
+                        fValue: 0,
+                        data: ['00000023', '00000032'],
                       },
                     },
                     control: {
@@ -1749,17 +1754,8 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
-                        data: [
-                          {
-                            label: 'Label 1',
-                            key: 'Key 1',
-                          },
-                          {
-                            label: 'Label 3',
-                            key: 'Key 2',
-                          },
-                        ],
+                        fValue: 0,
+                        data: ['00000023', '00000032'],
                       },
                     },
                   },
@@ -2211,6 +2207,7 @@ export class FloatingWindowComponent implements OnInit {
                         key: 'create.canStore',
                         canEdit: true,
                         theme: {},
+                        fValue: true,
                       },
                     },
                     Dependent: {
@@ -2350,15 +2347,15 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
+                        fValue: 0,
                         data: [
                           {
-                            label: 'Label 1',
-                            key: 'Key 1',
+                            label: 'hardware',
+                            key: 0,
                           },
                           {
-                            label: 'Label 3',
-                            key: 'Key 2',
+                            label: 'software',
+                            key: 1,
                           },
                         ],
                       },
@@ -2383,7 +2380,7 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: ['Yes'],
+                        fValue: true,
                         valueOptions: [
                           {
                             canEdit: true,
@@ -2510,7 +2507,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   key: 'Text123',
                   childs: {
-                    databaseType: {
+                    'dbConfig.dbType': {
                       1240: {
                         key: 'dbConfig.dbType',
                         label: 'Database type',
@@ -2531,15 +2528,15 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
+                        fValue: 1,
                         data: [
                           {
-                            label: 'Label 1',
-                            key: 'Key 1',
+                            label: 'mongodb',
+                            key: 0,
                           },
                           {
-                            label: 'Label 3',
-                            key: 'Key 2',
+                            label: 'influxdb',
+                            key: 1,
                           },
                         ],
                       },
@@ -2552,7 +2549,7 @@ export class FloatingWindowComponent implements OnInit {
                         valueType: 5,
 
                         canEdit: true,
-                        valRepresentation: 20,
+                        valRepresentation: 11,
                         layout: {
                           x: 0,
                           y: 4,
@@ -2565,17 +2562,7 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: 'Key 1',
-                        data: [
-                          {
-                            label: 'Label 1',
-                            key: 'Key 1',
-                          },
-                          {
-                            label: 'Label 3',
-                            key: 'Key 2',
-                          },
-                        ],
+                        fValue: '..',
                       },
                     },
                     send: {
@@ -2598,7 +2585,7 @@ export class FloatingWindowComponent implements OnInit {
                         isVisible: {
                           '1400': true,
                         },
-                        fValue: [],
+                        fValue: true,
                         valueOptions: [
                           {
                             canEdit: true,
@@ -2673,8 +2660,11 @@ export class FloatingWindowComponent implements OnInit {
                     visible2000: {
                       1240: {
                         valRepresentation: 19,
-                        isVisible: {
-                          '1400': true,
+                        // isVisible: {
+                        //   '1400': true,
+                        // },
+                        visible: {
+                          isVisible: true,
                         },
                         label: 'Visible on screen size',
                         layout: {
@@ -2683,8 +2673,9 @@ export class FloatingWindowComponent implements OnInit {
                           rows: 2,
                           cols: 30,
                         },
-                        key: '2000.visible',
+                        key: '2000.visible.isVisible',
                         canEdit: true,
+                        fValue: false,
                       },
                     },
                     theme2000: {
@@ -2758,8 +2749,8 @@ export class FloatingWindowComponent implements OnInit {
                     '1440.visible': {
                       1240: {
                         valRepresentation: 19,
-                        isVisible: {
-                          '1400': true,
+                        visible: {
+                          isVisible: true,
                         },
                         label: 'Visible on screen size',
                         layout: {
@@ -2768,9 +2759,10 @@ export class FloatingWindowComponent implements OnInit {
                           rows: 2,
                           cols: 30,
                         },
-                        key: '1440.visible',
+                        key: '1240.visible.isVisible',
                         canEdit: true,
                         theme: {},
+                        fValue: false,
                       },
                     },
                     theme: {
@@ -2822,8 +2814,8 @@ export class FloatingWindowComponent implements OnInit {
               container4: {
                 1240: {
                   valRepresentation: 21,
-                  isVisible: {
-                    '1400': true,
+                  visible: {
+                    isVisible: true,
                   },
                   layout: {
                     x: 3,
@@ -2844,8 +2836,8 @@ export class FloatingWindowComponent implements OnInit {
                     '1240.visible': {
                       1240: {
                         valRepresentation: 19,
-                        isVisible: {
-                          '1400': true,
+                        visible: {
+                          isVisible: true,
                         },
                         label: 'Visible on screen size',
                         layout: {
@@ -2854,9 +2846,10 @@ export class FloatingWindowComponent implements OnInit {
                           rows: 2,
                           cols: 30,
                         },
-                        key: '1240.visible',
+                        key: '1240.visible.isVisible',
                         canEdit: true,
                         theme: {},
+                        fValue: false,
                       },
                     },
                     theme: {
@@ -2930,8 +2923,8 @@ export class FloatingWindowComponent implements OnInit {
                     '900.visible': {
                       1240: {
                         valRepresentation: 19,
-                        isVisible: {
-                          '1400': true,
+                        visible: {
+                          isVisible: true,
                         },
                         label: 'Visible on screen size',
                         layout: {
@@ -2940,9 +2933,10 @@ export class FloatingWindowComponent implements OnInit {
                           rows: 2,
                           cols: 30,
                         },
-                        key: '900.visible',
+                        key: '900.visible.isVisible',
                         canEdit: true,
                         theme: {},
+                        fValue: false,
                       },
                     },
                     theme: {
@@ -3005,6 +2999,9 @@ export class FloatingWindowComponent implements OnInit {
       ].childs.key['1240'].canEdit = true;
     }
     console.log('SELECTED ELEMENT ', this.element);
+
+    this.getViewMap();
+
     const input = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -3120,7 +3117,7 @@ export class FloatingWindowComponent implements OnInit {
     // const temp = fieldViewData.data.view;
 
     console.log(
-      'fieldviewdata before update call',
+      'fieldViewData before update call',
       this.element,
       fieldViewData,
       fieldData
@@ -3156,6 +3153,82 @@ export class FloatingWindowComponent implements OnInit {
       }
     );
   }
+  delete() {
+    console.log('element to be deleted..', this.element, this.viewMap);
+
+    let fieldId = this.selectedElement._id;
+    let fieldViewId;
+    if (this.selectedElement[1240] != undefined) {
+      fieldViewId = this.selectedElement[1240].fieldviews_id;
+    } else {
+      fieldViewId = this.selectedElement.fieldviews_id;
+    }
+
+    let removedFieldViewId = false;
+    if (this.viewMap != undefined) {
+      removedFieldViewId = removeFromViewMap(this.viewMap['body'], fieldViewId);
+      if (this.viewMap['header'] && !removedFieldViewId) {
+        removedFieldViewId = removeFromViewMap(
+          this.viewMap['header'],
+          fieldViewId
+        );
+      } else if (this.viewMap['footer']) {
+        removedFieldViewId = removeFromViewMap(
+          this.viewMap['footer'],
+          fieldViewId
+        );
+      }
+    }
+
+    if (removedFieldViewId) {
+      console.log('after deleting..', structuredClone(this.viewMap));
+      this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+      const fieldViewToBeDeleted = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000011',
+        collection: 'fieldviews',
+        query: [
+          ['_id', 'in', [fieldViewId]],
+          // more array can be added
+        ],
+      };
+
+      // delete fieldviews
+      this.backendService.delete(fieldViewToBeDeleted).subscribe(
+        (result) => {},
+        (error: any) => {}
+      );
+
+      const viewMapToBeUpdated = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        data: {
+          view: this.viewMap,
+        },
+        source: 'viewmaps',
+        // "viewMapId": "00000001",
+        query: [['_id', 'in', [this.viewMapId]]],
+      };
+      // update viewMap
+      this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+        (result) => {
+          this.commonService.changePage(0);
+          this.notifyMain();
+        },
+        (error: any) => {}
+      );
+    }
+  }
+
+  getViewMap() {
+    this.viewMap = this.commonService.getViewDetails().viewMap;
+    this.viewMapId = this.commonService.getViewDetails().viewMapId;
+  }
+
   notifyMain() {
     this.closeWindowEmitter.emit();
   }

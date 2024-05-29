@@ -33,7 +33,11 @@ import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
-
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import {
+  getKeysFromViewMap,
+  makeGridsterPolicy,
+} from 'src/app/utilities/helpers';
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -61,6 +65,9 @@ export class MainComponent {
   selectedElement!: FloatingWindowInterface;
   isLoading: Boolean = false;
   editMode: boolean = false;
+  viewMap!: ViewMapInterface;
+  fieldViewIds: string[] = [];
+  fieldProjection: any = {};
 
   magicModePolicy: any = {
     header: {
@@ -1009,6 +1016,12 @@ export class MainComponent {
     },
   };
 
+  navbarPolicy: any = {
+    header: {},
+    body: {},
+    footer: {},
+  };
+
   magicModeTopNavGridsterOptions: GridsterConfig = {
     gridType: GridType.Fixed,
     compactType: CompactType.None,
@@ -1427,6 +1440,7 @@ export class MainComponent {
         this.selectedElement = element;
         this.toggleWindow();
       });
+    // this.getViewMap('00000004'); // gor navbar
   }
   gridsterOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
@@ -1689,6 +1703,112 @@ export class MainComponent {
 
   getNotification() {
     this.toggleWindow();
+  }
+
+  getViewMap(_id: string) {
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      resource_id: [_id],
+      fields: {
+        projection: {},
+        query: [],
+        fieldViews: [],
+      },
+      collection: 'viewmaps',
+    };
+    this.isLoading = true;
+    this.backendService.read(data).subscribe(
+      (result: any) => {
+        this.isLoading = false;
+
+        this.viewMap = result.result.data.view;
+        this.sourceCollection = result.result.data.source;
+
+        const [
+          fieldKeys,
+          fieldViewIDs,
+          tableKeys,
+          tableViewIDs,
+          tableProjection,
+        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+
+        let query: any = [[]];
+        let projection = fieldKeys;
+        let fieldviews_id: string[] = fieldViewIDs || [];
+
+        this.fieldViewIds = fieldViewIDs || [];
+        this.fieldProjection = projection;
+
+        this.getViewData(query, projection, fieldviews_id);
+        console.log(
+          'after getViewData..',
+          'fieldViewIDs:',
+          structuredClone(this.fieldViewIds),
+          'fieldKeys:',
+          structuredClone(this.fieldProjection)
+        );
+      },
+      (error) => {
+        console.log('search error: ', error);
+      }
+    );
+  }
+
+  getViewData(query: any, projection: any, fieldviews_id: string[]) {
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: {
+        projection: projection,
+        query: query,
+        fieldViews: fieldviews_id,
+      },
+      collection: 'fields',
+    };
+    this.isLoading = true;
+    this.backendService.read(data).subscribe(
+      (result: any) => {
+        this.isLoading = false;
+        // ! softCode this later
+        this.navbarPolicy['header'] = structuredClone(
+          this.viewMap.header
+        ) as any;
+        makeGridsterPolicy(
+          this.navbarPolicy['header'],
+          result.result.fields,
+          result.result.fieldView,
+          {}
+        );
+
+        this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
+        makeGridsterPolicy(
+          this.navbarPolicy['body'],
+          result.result.fields,
+          result.result.fieldView,
+          {}
+        );
+
+        this.navbarPolicy['footer'] = structuredClone(
+          this.viewMap.footer
+        ) as any;
+        makeGridsterPolicy(
+          this.navbarPolicy['footer'],
+          result.result.fields,
+          result.result.fieldView,
+          {}
+        );
+
+        console.log('Navbar Policy..', structuredClone(this.navbarPolicy));
+      },
+      (err) => {
+        console.log('search error: ', err);
+      }
+    );
   }
 
   openInfoToaster() {

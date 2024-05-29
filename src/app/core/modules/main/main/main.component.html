@@ -4,7 +4,11 @@
   <div id="item" *ngIf="floatingWindowVisible">
     <div class="header">
       <div id="header">Edit Properties</div>
-      <mat-icon class="windowCross" (click)="toggleWindow()" [svgIcon]="'modalcross'"></mat-icon>
+      <mat-icon
+        class="windowCross"
+        (click)="toggleWindow()"
+        [svgIcon]="'modalcross'"
+      ></mat-icon>
     </div>
 
     <app-floating-window
