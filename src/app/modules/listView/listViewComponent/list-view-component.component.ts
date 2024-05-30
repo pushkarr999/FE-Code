@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, SimpleChange } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -354,7 +354,7 @@ export class ListViewComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-
+    private activatedRoute: ActivatedRoute,
     private route: Router
   ) {}
   collection!: string;
@@ -420,8 +420,14 @@ export class ListViewComponent implements OnInit {
   fieldViews: FieldInterface[] = [];
 
   ngOnInit() {
-    this.collection = this.route.url.split('/').at(-1) || ' ';
-    console.log('route ', this.collection);
+    // this.collection = this.route;
+    console.log('route ', this.route);
+    this.activatedRoute.queryParams.subscribe((params) => {
+      console.log('route', params);
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
     this.commonService

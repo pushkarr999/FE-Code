@@ -12,7 +12,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { distinctUntilChanged, every, filter, map } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
-
+import { areObjectsEqual } from 'src/app/utilities/helpers';
 
 export interface BreadCrumb {
   label?: string;
@@ -85,14 +85,23 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
 
   onClick(item: BreadcrumbInterface) {
     console.log('onclick...', this.lastCrumb, '>>>>', item);
-
-    if (item.label != '...' && this.lastCrumb.url != item.url) {
+    console.log(
+      'current url:',
+      item.url,
+      !areObjectsEqual(this.lastCrumb.params, item.params)
+    );
+    if (
+      item.label != '...' &&
+      (this.lastCrumb.url != item.url ||
+        !areObjectsEqual(this.lastCrumb.params, item.params))
+    ) {
       const url: any = item.url;
+      const queryParams: any = item.params;
       // this.router.navigateByUrl(url);
       this.router
         .navigateByUrl('/loader', { skipLocationChange: true })
         .then(() => {
-          this.router.navigateByUrl(url);
+          this.router.navigate([url], { queryParams });
         });
 
       this.breadcrumb.push(item);

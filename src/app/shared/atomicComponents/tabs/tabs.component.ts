@@ -473,5 +473,7 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs++;
     this.nextDisabled = false;
+
   }
+
 }

@@ -228,5 +228,3 @@ export const ELEMENT_TYPES: EnumInterface = {
   2: 'TABS_WITHOUT_PAGINATION',
   5: 'INFO_CARDS',
 };
-
-export const backendUrl = 'http://192.168.1.45:3002/';

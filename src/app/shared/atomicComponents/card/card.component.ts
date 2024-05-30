@@ -72,6 +72,7 @@ export class CardComponent implements AfterViewInit {
   };
 
   ngOnInit() {
+    console.log('CARDS Input  ', this.element, this.element.elementType);
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {

@@ -9,14 +9,14 @@ const routes: Routes = [
     component: MainComponent,
     children: [
       {
-        path: 'list/:moduleName',
+        path: 'list',
         loadChildren: () =>
           import('../../../modules/listView/list-view.module').then(
             (m) => m.ListViewModule
           ),
       },
       {
-        path: 'detail/:moduleName',
+        path: 'detail',
         loadChildren: () =>
           import('../../../modules/detailView/detail-view.module').then(
             (m) => m.DetailViewModule

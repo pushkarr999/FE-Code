@@ -272,6 +272,7 @@ export class TableComponent implements OnChanges {
       if (cta !== undefined && column.key !== 'check') {
         column.label = row['_id'];
         cta['click'].detail.url = row['_id'];
+        cta['click'].detail.data.params.resourceId = row['_id'];
         this.commonService.callCta(column);
       }
 

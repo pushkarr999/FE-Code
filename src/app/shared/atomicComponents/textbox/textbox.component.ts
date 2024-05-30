@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -17,7 +18,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class TextboxComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   oldValue!: string;
+  changeTimeout!: ReturnType<typeof setTimeout>;
 
+  constructor(private commonService: CommonService) {}
   ngOnInit() {
     console.log('Change Happened');
     this.oldValue = structuredClone(this.element.fValue);
@@ -33,6 +36,13 @@ export class TextboxComponent implements ControlValueAccessor {
     //   this.oldValue = event.target.value;
     // }
     this.valueChanged(event?.target?.value);
+
+    if (this.element.cta !== undefined) {
+      clearTimeout(this.changeTimeout);
+      this.changeTimeout = setTimeout(() => {
+        this.commonService.callCta(this.element);
+      }, 1000);
+    }
   }
 
   valueChanged(value: any): void {
