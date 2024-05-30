@@ -3206,7 +3206,6 @@ export class FloatingWindowComponent implements OnInit {
             );
           }
         }
-        console.log('.,.,.,', removedFieldViewId);
 
         if (removedFieldViewId) {
           this.commonService.setViewDetails(this.viewMap, this.viewMapId);
