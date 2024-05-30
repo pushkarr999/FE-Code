@@ -1171,8 +1171,6 @@ export class MainComponent {
         disableWarnings: false,
         scrollToNewItems: false,
       };
-
-      console.log('Width of header:', headerWidth);
     }
   }
 
@@ -1235,8 +1233,6 @@ export class MainComponent {
         disableWarnings: false,
         scrollToNewItems: false,
       };
-
-      console.log('Width of header:', headerWidth);
     }
   }
   //-----------------------------------------------------------------------------

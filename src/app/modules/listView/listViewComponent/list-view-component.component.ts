@@ -766,13 +766,22 @@ export class ListViewComponent implements OnInit {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully created field',
+            title: result.message,
           },
         });
         this.createFieldViews(fieldViews, result.savedData);
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }
@@ -800,12 +809,21 @@ export class ListViewComponent implements OnInit {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully created field view',
+            title: result.message,
           },
         });
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }

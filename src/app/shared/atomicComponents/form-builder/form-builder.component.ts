@@ -73,11 +73,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.activeGridtserOption = {
       emptyCellDropCallback: (item: any, itemComponent: any) => {
-        console.log('EMPTY CELL DROP CALLBACK');
         this.onEmptyCellForm(item, itemComponent);
       },
       itemChangeCallback: (item: any, itemComponent: any) => {
-        console.log('ITEM CALLED', item, itemComponent);
         this.onPositionChanged(itemComponent.el?.id);
       },
       gridType: GridType.VerticalFixed,
@@ -132,10 +130,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       disableWarnings: false,
       scrollToNewItems: false,
     };
-    console.log(
-      'SETTING GRIDSTER OPTIONS in FB ',
-      this.activeGridtserOption.draggable
-    );
     this.onResized();
   }
   getObjectValues(obj: FieldInterface): FieldInterface[] {
@@ -143,13 +137,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     return Object.values(obj);
   }
   onPositionChanged(item: string) {
+    // item is fields_id
     if (this.magicModeEnabled && !this.dontHandleSelect) {
-      console.log('ITEM CHANGE', item);
-      console.log(
-        'CHANGED ITEM ',
-        this.gridsterPolicy,
-        this.gridsterPolicy[item]
-      );
       let fields: FieldInterface = {};
       let fieldViews: FieldInterface = {};
       let extra = {};
@@ -163,14 +152,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
 
-      console.log(
-        'BIFURCATED FIELDS ',
-        this.gridsterPolicy[item],
-        fields,
-        'FIELDVIEWS ',
-        fieldViews,
-        extra
-      );
       const fieldViewData = {
         orgs_id: '00000002',
         departments_id: '00000001',
@@ -181,7 +162,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
-      console.log('fieldviewsDATA ', fieldViews);
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
           console.log('field updated', fieldViewResult);
@@ -241,7 +221,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
   }
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('Gridkey of form', this.gridKey, this.viewMap);
     // this.calculate(window.innerWidth);
     // this.setGridsterOptions();
     // // this.gridsterPolicy=ele
@@ -253,11 +232,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     for (const gridKey in this.gridsterPolicy) {
       const item: FieldInterface = this.gridsterPolicy[gridKey];
-      console.log('adding control ITEM', item);
 
       const tempFormGroup = this.addFormGroup(item);
       this.fieldsFormArray.push(tempFormGroup);
-      console.log('after add FIELDSFORMARRAY ', item, this.fieldsFormArray);
     }
   }
 
@@ -347,12 +324,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully created field view',
+            title: result.message,
           },
         });
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }
@@ -409,12 +395,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully updated',
+            title: result.message,
           },
         });
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }
@@ -452,12 +447,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully created field view',
+            title: result.message,
           },
         });
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }
@@ -513,12 +517,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully updated',
+            title: result.message,
           },
         });
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
 
@@ -588,10 +601,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   addFormGroup(item: any) {
     //> returns formGroup object to be added to the form.
     let returnGroup: any;
-    console.log('RETURN GROUP while addFormGroup', structuredClone(item));
 
     item = item['1240'];
-    console.log('RETURN GROUP while addFormGroup', structuredClone(item));
     switch (item.valueType) {
       case 0:
         returnGroup = this.formBuilder.group({
@@ -600,7 +611,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [this.booleanValidator]
           ),
         });
-        console.log('addformgroupp', item, returnGroup);
         break;
       case 3:
         returnGroup = this.formBuilder.group({
@@ -609,7 +619,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [this.integerValidator]
           ),
         });
-        console.log('addformgroupp', item, returnGroup);
         break;
       case 5:
         returnGroup = this.formBuilder.group({
@@ -618,7 +627,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [this.shortTextValidator]
           ),
         });
-        console.log('addformgroupp', item, returnGroup);
         break;
       case 6:
         returnGroup = this.formBuilder.group({
@@ -627,7 +635,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             [this.longTextValidator]
           ),
         });
-        console.log('addformgroupp', item, returnGroup);
         break;
       default:
         returnGroup = this.formBuilder.group({
@@ -639,10 +646,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             []
           ),
         });
-        console.log('addformgroupp', item, returnGroup);
         break;
     }
-    console.log('RETURN GROUP', returnGroup);
     return returnGroup;
   }
 

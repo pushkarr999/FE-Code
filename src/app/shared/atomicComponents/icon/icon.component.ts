@@ -68,8 +68,6 @@ export class IconComponent {
 
   constructor(private commonService: CommonService) {}
   ngOnInit() {
-    console.log('This is icon', this.element);
-
     if (this.element.hasOwnProperty('childs')) {
       for (let childs in this.element['childs']) {
         if (this.element['childs'][childs] !== undefined) {

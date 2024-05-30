@@ -185,16 +185,13 @@ export class FormWrapperComponent
 
     for (const gridKey in this.gridsterPolicy) {
       const item: FieldInterface = this.gridsterPolicy[gridKey];
-      console.log('ITEEEEEEEm ', item);
 
       const tempFormGroup = this.addFormGroup(item);
       this.fieldsFormArray.push(tempFormGroup);
-      console.log('jjjjjjjjjjjjikjkik', item, this.fieldsFormArray);
     }
   }
   addFormGroup(item: FieldInterface) {
     let returnGroup: any;
-    console.log('RETURN GROUP', item);
     item = item['1240'];
     switch (item.valueType) {
       case 0:
@@ -204,7 +201,6 @@ export class FormWrapperComponent
             [this.booleanValidator]
           ),
         });
-        console.log('addformgroupp', item, returnGroup);
         break;
       case 3:
         returnGroup = this.formBuilder.group({
@@ -213,7 +209,6 @@ export class FormWrapperComponent
             [this.integerValidator]
           ),
         });
-        console.log('addformgroupp', item, returnGroup);
         break;
       case 5:
         returnGroup = this.formBuilder.group({
@@ -223,7 +218,6 @@ export class FormWrapperComponent
           ),
         });
 
-        console.log('addformgroupp', item, returnGroup);
         break;
       case 6:
         returnGroup = this.formBuilder.group({
@@ -232,7 +226,6 @@ export class FormWrapperComponent
             [this.longTextValidator]
           ),
         });
-        console.log('addformgroupp', item, returnGroup);
         break;
       default:
         returnGroup = this.formBuilder.group({
@@ -244,10 +237,8 @@ export class FormWrapperComponent
             []
           ),
         });
-        console.log('addformgroupp', item, returnGroup);
         break;
     }
-    console.log('RETURN GROUP', returnGroup);
     return returnGroup;
   }
 

@@ -31,7 +31,6 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
   let keys: string[] = keysToInsertInsideScreen;
 
   for (let key of keys) {
-    console.log('Key in insert', key);
     if (!isNotPresent(obj['1240'])) {
       if (!isNotPresent(obj[key])) {
         obj['1240'][key] = obj[key];
@@ -51,6 +50,8 @@ export const makeGridsterPolicy = (
   resourcePerPage?: number,
   activePage?: number
 ) => {
+  console.log('makeGridsterPolicy..', policy, fields, fieldViews);
+
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -83,7 +84,6 @@ export const makeGridsterPolicy = (
       policy[element].pageNumber = activePage;
     }
     policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
-    console.log('policy element', policy[element]);
     if (policy[element].childs) {
       makeGridsterPolicy(
         policy[element].childs || {},
@@ -366,7 +366,6 @@ export const getRecursiveFvalue = (
       policy[field].key !== undefined &&
       FIELD_PROPERTIES.includes(policy[field].key)
     ) {
-      console.log('GETTING field', field);
       fields[policy[field].key] = policy[field].fValue;
     } else if (
       // policy[field].hasOwnProperty('fValue') &&
@@ -396,10 +395,8 @@ export const getBifurcatedDataFromField = (
   console.log('[INPUT] getBifurcatedDataFromField ', mergedField);
   for (let field in mergedField) {
     if (FIELD_PROPERTIES.includes(field)) {
-      console.log('GETTING field', mergedField[field]);
       fields[field] = mergedField[field];
     } else if (FIELDVIEW_PROPERTIES.includes(field)) {
-      // console.log('GETTING fieldview', mergedField[field]);
       fieldViews[field] = mergedField[field];
     } else {
       extra[field] = mergedField[field];
@@ -421,11 +418,9 @@ export const getKeysFromObject = (
       //this block of if is used for tables, it pushes key normally if not a table but if its a child inside table it pushes with a dot
       if (isNotPresent(mapObject[obj].elementType)) {
         if (tableElementKey === '' && tableElementKey !== undefined) {
-          console.log('Keys inside', mapObject[obj].key);
           // keys.push(mapObject[obj].key);
           keys[mapObject[obj].key] = 1;
         } else {
-          console.log('Keys inside outside', mapObject[obj].key);
           tableViewIds?.push(mapObject[obj].fieldviews_id);
           if (
             tableElementKey !== undefined &&
@@ -590,7 +585,6 @@ export const insertIntoViewMap = (
   if (viewMap !== undefined) {
     let keys = Object.keys(viewMap);
     for (let key of keys) {
-      console.log('key in viewMap', viewMap[key].key);
       if (viewMap[key].key == gridKey) {
         if (viewMap[key].childs !== undefined) {
           let childs: any = viewMap[key].childs;
