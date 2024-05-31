@@ -412,12 +412,21 @@ export class UiBuilderComponent {
             verticalPosition: 'bottom',
             data: {
               isSuccess: true,
-              title: 'Successfully updated',
+              title: fieldViewResult.message,
             },
           });
           console.log('field updated', fieldViewResult);
         },
         (error: any) => {
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: error.error.message,
+            },
+          });
           console.log('error while updating', error);
         }
       );
@@ -445,13 +454,22 @@ export class UiBuilderComponent {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully created field',
+            title: result.message,
           },
         });
         this.createFieldViews(fieldViews, result.savedData);
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }
@@ -508,12 +526,21 @@ export class UiBuilderComponent {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully created field view',
+            title: result.message,
           },
         });
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }
@@ -551,12 +578,21 @@ export class UiBuilderComponent {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully created field view',
+            title: result.message,
           },
         });
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }
@@ -601,12 +637,21 @@ export class UiBuilderComponent {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully updated view map.',
+            title: result.message,
           },
         });
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
 

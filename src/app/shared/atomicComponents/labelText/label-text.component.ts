@@ -10,7 +10,6 @@ export class LabelTextComponent implements OnInit {
   @Input() item!: FieldInterface;
 
   ngOnInit(): void {
-    console.log('input object', this.item);
     if (
       this.item.label &&
       this.item.label.length > 25 &&

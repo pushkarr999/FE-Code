@@ -749,7 +749,6 @@ export class NavbarComponent implements AfterViewInit {
         scrollToNewItems: false,
       };
       this.policy = { ...this.policy };
-      console.log('Width of header:', headerWidth);
     }
   }
 
@@ -811,7 +810,6 @@ export class NavbarComponent implements AfterViewInit {
         scrollToNewItems: false,
       };
       this.policy['footer'] = structuredClone(this.policy['footer']);
-      console.log('Width of header:', footerHeight);
     }
   }
 
