@@ -2,7 +2,6 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
-  HostListener,
   Input,
   ViewChild,
 } from '@angular/core';
@@ -86,29 +85,6 @@ export class CardComponent implements AfterViewInit {
     }, 500);
   }
 
-  //---handles resize events to resize gridster of card
-  // onResized() {
-  //   window.dispatchEvent(new Event('resize'));
-  //   // this.setGridsterOptions();
-  // }
-
-  // @HostListener('window:resize', ['$event'])
-  // windowResized() {
-  //   this.onResized();
-  // }
-  resizeTimeout!: ReturnType<typeof setTimeout>;
-  // @HostListener('window:resize', ['$event'])
-  // onResize(event: Event) {
-  //   clearTimeout(this.resizeTimeout);
-  //   this.resizeTimeout = setTimeout(() => {
-  //     // this.windowWidth = window.innerWidth;
-  //     console.log('CARD RESIZED');
-
-  //     this.setGridsterOptions();
-  //   }, 500);
-  // }
-
-  //top nav options
   setGridsterOptions() {
     if (this.cardContainer && this.cardContainer.nativeElement) {
       const headerWidth = this.cardContainer.nativeElement.offsetWidth;

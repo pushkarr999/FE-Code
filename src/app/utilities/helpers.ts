@@ -629,3 +629,21 @@ export const removeFromViewMap = (
 
   return removedFieldViewId;
 };
+
+export function getPartialEditValue(
+  formFields: any,
+  validationValue: any,
+  returnValue: any = {}
+) {
+  for (let key in formFields) {
+    // Check if the key exists in the second object
+    if (validationValue.hasOwnProperty(key)) {
+      // If the values for the matching key are different, store in the third object
+      console.log('value changed: ', returnValue, validationValue, formFields);
+      if (formFields[key] != validationValue[key]) {
+        returnValue[key] = formFields[key];
+      }
+    }
+  }
+  return returnValue;
+}

@@ -1133,15 +1133,6 @@ export class MainComponent {
   };
 
   //---handles resize events to resize gridster of magic mode nav
-  onResized() {
-    window.dispatchEvent(new Event('resize'));
-    console.log('// this.adjustNameGap( itemComponent)');
-  }
-
-  @HostListener('window:resize', ['$event'])
-  windowResized() {
-    this.onResized();
-  }
   resizeTimeout!: ReturnType<typeof setTimeout>;
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
@@ -1150,6 +1141,8 @@ export class MainComponent {
       // this.windowWidth = window.innerWidth;
       this.setTopNavOptions();
       this.setSideNavOptions();
+
+      console.log('Resize event called', event);
     }, 500);
   }
 
@@ -2011,6 +2004,7 @@ export class MainComponent {
   openMagicMode() {
     this.isLoading = true;
     // this.magicModeEnabled = true; // not needed
+    window.dispatchEvent(new Event('resize'));
     let passObject = {
       isMagicEnabled: true,
     };
@@ -2018,6 +2012,7 @@ export class MainComponent {
     this.editMode = true;
     this.commonService.setEditMode(true);
     this.commonService.setMagicModeToggle(passObject);
+
     setTimeout(() => {
       this.setTopNavOptions();
       this.setSideNavOptions();
@@ -2026,6 +2021,7 @@ export class MainComponent {
 
   closeMagicMode() {
     let url = this.router.url;
+    window.dispatchEvent(new Event('resize'));
     url.replace('magic', '');
     this.location.go(url);
     this.isLoading = true;
