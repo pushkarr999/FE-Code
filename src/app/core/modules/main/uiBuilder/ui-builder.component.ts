@@ -404,32 +404,34 @@ export class UiBuilderComponent {
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
       console.log('fieldviewsDATA ', fieldViewData);
-      this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: fieldViewResult.message,
-            },
-          });
-          console.log('field updated', fieldViewResult);
-        },
-        (error: any) => {
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: error.error.message,
-            },
-          });
-          console.log('error while updating', error);
-        }
-      );
+      if (this.gridsterPolicy[item].fieldviews_id != undefined) {
+        this.backendService.updateAPI(fieldViewData).subscribe(
+          (fieldViewResult: any) => {
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: true,
+                title: fieldViewResult.message,
+              },
+            });
+            console.log('field updated', fieldViewResult);
+          },
+          (error: any) => {
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: error.error.message,
+              },
+            });
+            console.log('error while updating', error);
+          }
+        );
+      }
     }
   }
 
@@ -439,6 +441,7 @@ export class UiBuilderComponent {
       orgs_id: '00000002',
       departments_id: '00000001',
       users_id: '00000001',
+
       roles_id: '00000001',
       data: fields,
       viewMapId: this.viewMapId,
@@ -483,6 +486,7 @@ export class UiBuilderComponent {
     let fieldViews: FieldInterface = {
       valRepresentation: 0,
       label: item['1240'].label,
+      canEdit: item['1240'].canEdit,
       '1240': {
         layout: item['1240'].layout,
         theme: {

@@ -10,9 +10,12 @@
 }
 
 .formBuilderGridster {
-  padding-inline: 1rem !important;
+  width: calc(100% - 2rem);
+  margin-inline: 1rem !important;
 }
-
+.formbuilderFloatingWindow {
+  margin-inline: 1rem !important;
+}
 .formHeader {
   display: flex;
   justify-content: space-between;
@@ -24,4 +27,21 @@
 .centerVertically {
   position: relative;
   top: 50%;
+}
+
+.formHeaderHC {
+  display: flex;
+  width: calc(100% - 2rem);
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-inline: 1rem;
+  margin-top: 1rem;
+}
+
+.formTitleNew {
+  font-size: 10.81px;
+  font-weight: 600;
+  line-height: 14.06px;
+  color: #212529;
 }

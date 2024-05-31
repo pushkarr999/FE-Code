@@ -244,6 +244,32 @@ export class MainComponent {
                     theme: {
                       color: 'blue',
                     },
+                    data: [
+                      {
+                        type: 3,
+                        dbConfig: {
+                          source: 'devices',
+                          index: false,
+                          dbType: 0,
+                        },
+                      },
+                      {
+                        // !SCREEN SIZE HARDCODED
+
+                        '1240': {
+                          valRepresentation: 27,
+                          visible: {
+                            isVisible: true,
+                          },
+                          visibility: 3,
+                          layout: {
+                            rows: 5,
+                            cols: 1,
+                          },
+                          key: 'Text123',
+                        },
+                      },
+                    ],
                     // childs: {
                     //   ICON: {
                     //     '1240': {
@@ -1369,7 +1395,10 @@ export class MainComponent {
         //  +
         // '/' +
         // element?.cta['click']?.detail?.url;
-        const queryParams: any = element?.cta['click']?.detail?.data?.params;
+        let queryParams: any = element?.cta['click']?.detail?.data?.params;
+        if (this.magicModeEnabled) {
+          queryParams = { ...queryParams, magic: true };
+        }
         console.log('URL in mainComponent ', url);
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
@@ -1829,7 +1858,7 @@ export class MainComponent {
             if (this.magicModeEnabled) {
               setTimeout(() => {
                 this.openMagicMode();
-              }, 50);
+              }, 2000);
             }
           }
         });
@@ -2156,52 +2185,6 @@ export class MainComponent {
         theme: {
           color: 'blue',
         },
-        // childs: {
-        //   ICON: {
-        //     '1240': {
-        //       valRepresentation: 7,
-        //       visible: {
-        //         isVisible: true,
-        //       },
-        //       layout: {
-        //         x: 0,
-        //         y: 3,
-        //         rows: 3,
-        //         cols: 1,
-        //       },
-        //       fValue: 'integer',
-        //       key: 'Text123',
-        //       theme: {
-        //         stroke: '#495057',
-        //         width: '100%',
-        //       },
-        //     },
-        //   },
-        //   TEXT: {
-        //     '1240': {
-        //       valRepresentation: 0,
-        //       visible: {
-        //         isVisible: true,
-        //       },
-        //       field_key: 'ab',
-        //       layout: {
-        //         x: 0,
-        //         y: 8,
-        //         rows: 3,
-        //         cols: 1,
-        //       },
-        //       label: 'Integer',
-        //       key: 'Text123',
-        //       theme: {
-        //         'font-size': '12px',
-        //         width: '100%',
-        //         display: 'flex',
-        //         'align-items': 'baseline',
-        //         'justify-content': 'center',
-        //       },
-        //     },
-        //   },
-        // },
       },
     };
 

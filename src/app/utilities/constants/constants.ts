@@ -218,6 +218,8 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.fIcon',
   '1440.fIcon',
   '2000.fIcon',
+  '1240.canEdit',
+
   '1240',
   'cta',
   'affected',

@@ -3189,6 +3189,8 @@ export class FloatingWindowComponent implements OnInit {
     this.backendService.delete(fieldViewToBeDeleted).subscribe(
       (result) => {
         let removedFieldViewId = false;
+        console.log('On delete view details', structuredClone(this.viewMap));
+        this.getViewMap();
         if (this.viewMap != undefined) {
           removedFieldViewId = removeFromViewMap(
             this.viewMap['body'],
