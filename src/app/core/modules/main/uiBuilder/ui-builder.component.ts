@@ -63,6 +63,70 @@ export class UiBuilderComponent {
   resizeTimeout!: ReturnType<typeof setTimeout>;
   viewId!: number;
   screenSize: string = '1240';
+  containerOptions: GridsterConfig = {
+    gridType: GridType.VerticalFixed,
+    compactType: CompactType.CompactLeft,
+    margin: 32,
+    outerMargin: true,
+    outerMarginTop: null,
+    outerMarginRight: null,
+    outerMarginBottom: null,
+    outerMarginLeft: null,
+    useTransformPositioning: true,
+    mobileBreakpoint: 200,
+    minCols: 2,
+    maxCols: 2,
+    minRows: 1,
+    maxRows: 1000,
+    maxItemCols: 2,
+    minItemCols: 1,
+    maxItemRows: 100,
+    minItemRows: 1,
+    maxItemArea: 50000,
+    minItemArea: 1,
+    defaultItemCols: 1,
+    defaultItemRows: 1,
+    fixedRowHeight: 16,
+    keepFixedHeightInMobile: false,
+    keepFixedWidthInMobile: false,
+    scrollSensitivity: 10,
+    scrollSpeed: 20,
+    enableEmptyCellClick: false,
+    enableEmptyCellContextMenu: true,
+    enableEmptyCellDrop: true,
+    enableOccupiedCellDrop: true,
+    enableEmptyCellDrag: false,
+    emptyCellDragMaxCols: 50,
+    emptyCellDragMaxRows: 50,
+    ignoreMarginInRow: false,
+    draggable: {
+      enabled: false,
+    },
+    resizable: {
+      enabled: false,
+      handles: {
+        s: false,
+        e: true,
+        n: false,
+        w: false,
+        se: false,
+        ne: false,
+        sw: false,
+        nw: false,
+      },
+    },
+    swap: true,
+    pushItems: true,
+    disablePushOnDrag: false,
+    disablePushOnResize: false,
+    pushDirections: { north: true, east: true, south: true, west: true },
+    pushResizeItems: false,
+    displayGrid: DisplayGrid.Always,
+    disableWindowResize: false,
+    disableWarnings: false,
+    scrollToNewItems: false,
+  };
+
   constructor(
     private commonService: CommonService,
     private router: Router,
@@ -76,14 +140,6 @@ export class UiBuilderComponent {
     key: 'key1',
     label: 'label1',
   };
-  onResized() {
-    window.dispatchEvent(new Event('resize'));
-  }
-
-  @HostListener('window:resize', ['$event'])
-  windowResized() {
-    this.onResized();
-  }
 
   breadcrumb!: BreadcrumbInterface[];
 
@@ -116,17 +172,82 @@ export class UiBuilderComponent {
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
       // this.windowWidth = window.innerWidth;
+      this.setGridsterOptions();
       this.calculateColumnWidth();
     }, 500);
   }
 
   setGridsterOptions() {
+    this.containerOptions = {
+      gridType: GridType.VerticalFixed,
+      compactType: CompactType.CompactLeft,
+      margin: 32,
+      outerMargin: true,
+      outerMarginTop: null,
+      outerMarginRight: null,
+      outerMarginBottom: null,
+      outerMarginLeft: null,
+      useTransformPositioning: true,
+      mobileBreakpoint: 200,
+      minCols: 2,
+      maxCols: 2,
+      minRows: 1,
+      maxRows: 1000,
+      maxItemCols: 2,
+      minItemCols: 1,
+      maxItemRows: 100,
+      minItemRows: 1,
+      maxItemArea: 50000,
+      minItemArea: 1,
+      defaultItemCols: 1,
+      defaultItemRows: 1,
+      fixedRowHeight: 16,
+      keepFixedHeightInMobile: false,
+      keepFixedWidthInMobile: false,
+      scrollSensitivity: 10,
+      scrollSpeed: 20,
+      enableEmptyCellClick: false,
+      enableEmptyCellContextMenu: true,
+      enableEmptyCellDrop: true,
+      enableOccupiedCellDrop: true,
+      enableEmptyCellDrag: false,
+      emptyCellDragMaxCols: 50,
+      emptyCellDragMaxRows: 50,
+      ignoreMarginInRow: false,
+      draggable: {
+        enabled: false,
+      },
+      resizable: {
+        enabled: false,
+        handles: {
+          s: false,
+          e: true,
+          n: false,
+          w: false,
+          se: false,
+          ne: false,
+          sw: false,
+          nw: false,
+        },
+      },
+      swap: true,
+      pushItems: true,
+      disablePushOnDrag: false,
+      disablePushOnResize: false,
+      pushDirections: { north: true, east: true, south: true, west: true },
+      pushResizeItems: false,
+      displayGrid: DisplayGrid.Always,
+      disableWindowResize: false,
+      disableWarnings: false,
+      scrollToNewItems: false,
+    };
+    this.containerOptions = structuredClone(this.containerOptions);
     this.gridsterActiveOptions = {
       emptyCellDropCallback: (item: any, itemComponent: any) => {
         this.onEmptyCell(item, itemComponent);
       },
       itemChangeCallback: (item: any, itemComponent: any) => {
-        this.onPositionChanged(itemComponent.el?.id);
+        if(!this.magicModeEnabled) this.onPositionChanged(itemComponent.el?.id);
       },
       gridType: this.gridsterOptions.gridType,
       compactType: CompactType.None,

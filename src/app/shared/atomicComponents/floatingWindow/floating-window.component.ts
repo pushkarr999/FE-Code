@@ -2992,6 +2992,7 @@ export class FloatingWindowComponent implements OnInit {
   };
   ngOnInit() {
     this.selectedElement = this.element.field;
+    console.log("Selected element in floating window ", this.selectedElement)
     if (this.element.action == 'create') {
       //! DANGEROUS HARDCODE FOR KEY
       this.gridsterPolicy['TABS']['1240'].childs['Tab2'].childs.container[

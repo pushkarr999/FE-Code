@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
 import { backendUrl } from 'src/app/utilities/constants/constants';
 
-// const backendUrl = 'http://localhost:3002/api/' + 'dashboard/';
+// const backendUrl = 'http://localhost:3002/http://localhost:3002/api/' + 'dashboard/';
 @Injectable({
   providedIn: 'root',
 })
@@ -17,7 +17,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('api/read', data, { headers });
+    }>('http://localhost:3002/api/read', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -27,7 +27,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('api/write', data, { headers });
+    }>('http://localhost:3002/api/write', data, { headers });
   }
 
   update(data: any): Observable<any> {
@@ -37,7 +37,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('api/update', data, { headers });
+    }>('http://localhost:3002/api/update', data, { headers });
   }
 
   updateAPI(data: any): Observable<any> {
@@ -47,7 +47,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('api/update', data, { headers });
+    }>('http://localhost:3002/api/update', data, { headers });
   }
 
   delete(data: any): Observable<any> {
@@ -56,6 +56,6 @@ export class BackendService {
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
-    }>('api/delete', data, { headers });
+    }>('http://localhost:3002/api/delete', data, { headers });
   }
 }

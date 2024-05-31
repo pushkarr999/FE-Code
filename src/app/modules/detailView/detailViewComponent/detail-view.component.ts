@@ -148,12 +148,12 @@ export class DetailViewComponent implements OnInit {
   subscription!: Subscription;
 
   ngOnInit(): void {
-    this.getViewMap('00000002');
+    this.getViewMap('00000008');
     this.commonService.getPageListener().subscribe((data) => {
       this.viewMap = this.commonService.getViewDetails().viewMap;
       this.viewMapId = this.commonService.getViewDetails().viewMapId;
       console.log('get page listener ', data);
-      this.getViewMap('00000002');
+      this.getViewMap('00000008');
     });
     this.subscription = this.commonService
       .getCtaListener()

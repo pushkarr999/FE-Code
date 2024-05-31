@@ -665,21 +665,11 @@ export class NavbarComponent implements AfterViewInit {
     this.setFooterOptions();
   }
 
-  onResized() {
-    window.dispatchEvent(new Event('resize'));
-    console.log('// this.adjustNameGap( itemComponent)');
-  }
-
-  @HostListener('window:resize', ['$event'])
-  windowResized() {
-    this.onResized();
-  }
   resizeTimeout!: ReturnType<typeof setTimeout>;
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
-      // this.windowWidth = window.innerWidth;
       this.setHeaderOptions();
       this.setFooterOptions();
       console.log('window width changed', window.innerWidth);
@@ -808,14 +798,6 @@ export class NavbarComponent implements AfterViewInit {
       this.policy['footer'] = structuredClone(this.policy['footer']);
       console.log('Width of header:', footerHeight);
     }
-  }
-
-  toggleSideNav() {
-    /**
-     * This function is trigged on clicking the hide side nan button and hides/unhides the sidenav
-     */
-    window.dispatchEvent(new Event('resize'));
-    this.hideSideNav = !this.hideSideNav;
   }
 
   toggleHoverState(value: boolean) {

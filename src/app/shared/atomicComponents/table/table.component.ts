@@ -4,7 +4,7 @@ import {
   getBifurcatedDataFromField,
   unflattenObject,
 } from './../../../utilities/helpers';
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import {
   CompactType,
@@ -24,7 +24,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.scss'],
 })
-export class TableComponent implements OnChanges {
+export class TableComponent implements OnChanges, AfterViewInit {
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   dataSource!: MatTableDataSource<any>;
   magicModeEnabled: boolean = false;
@@ -35,6 +35,8 @@ export class TableComponent implements OnChanges {
 
   hoverTimeout!: any;
   selectAllCheckBox: boolean = false;
+  callResize = false
+  lastColumn!: FieldInterface | undefined
 
   @Input() columnWidth!: number;
   @Input() viewMap!: ViewMapInterface;
@@ -53,7 +55,8 @@ export class TableComponent implements OnChanges {
       this.onColumnChanged(itemComponent.el?.id, item);
     },
     itemResizeCallback: (item: any, itemComponent: any) => {
-      this.onResizeChanged(item, itemComponent);
+        // if(!this.magicModeEnabled)
+           this.onResizeChanged(item, itemComponent);
     },
     gridType: GridType.Fixed,
     compactType: CompactType.CompactLeft,
@@ -125,6 +128,7 @@ export class TableComponent implements OnChanges {
 
   ngOnInit() {
     this.cloneColumns = structuredClone(this.columns);
+    this.lastColumn = this.columns![Object.keys(this.columns as { [key: string]: FieldInterface })[0]] 
     this.magicModeEnabled = this.commonService.getMagicMode();
     this.setGridsterOptions();
 
@@ -134,6 +138,7 @@ export class TableComponent implements OnChanges {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
         console.log('Changes on table', this.magicModeEnabled);
+        this.lastColumn = undefined
         this.setGridsterOptions();
       });
 
@@ -153,6 +158,26 @@ export class TableComponent implements OnChanges {
       this.gridsterTableOptions.fixedColWidth = this.columnWidth;
     this.gridsterTableOptions.minCols = this.element.layout?.cols || 60;
     this.gridsterTableOptions.maxCols = 100;
+    // console.log("Last column before ", this.lastColumn)
+    // this.getLastColumn()
+    // console.log("Last column after ", this.lastColumn)
+  }
+  ngAfterViewInit(): void {
+    console.log("Last column before ", this.lastColumn)
+    this.getLastColumn()
+    console.log("Last column after ", this.lastColumn)
+  }
+
+  getLastColumn(){
+    for(let col in this.columns){
+      if(this.lastColumn){
+        if(this.columns[col]["1240"]["layout"]["x"] > this.lastColumn!["1240"]["layout"]["x"]){
+          this.lastColumn = this.columns[col]
+        }
+      }else{
+        this.lastColumn = this.columns![Object.keys(this.columns as { [key: string]: FieldInterface })[0]]
+      }
+    }
   }
 
   setGridsterOptions() {
@@ -164,7 +189,9 @@ export class TableComponent implements OnChanges {
         this.onColumnChanged(itemComponent.el?.id, item);
       },
       itemResizeCallback: (item: any, itemComponent: any) => {
-        this.onResizeChanged(itemComponent.el?.id, itemComponent);
+        console.log("Item component ", itemComponent)
+        // console.log("Item resize condition ", this.callResize, " Id ", itemComponent.el?.id == this.lastColumn!["_id"])
+        if(this.callResize || (this.lastColumn && itemComponent.el?.id == this.lastColumn["_id"])) this.onResizeChanged(itemComponent.el?.id, itemComponent);
       },
       gridType: GridType.Fixed,
       compactType: CompactType.CompactLeftAndUp,
@@ -504,6 +531,7 @@ export class TableComponent implements OnChanges {
         console.log('search error: ', err);
       }
     );
+    this.callResize = false
   }
 
   updateCorrespondingFieldView(
@@ -668,6 +696,7 @@ export class TableComponent implements OnChanges {
       console.log('fieldviewsDATA Resized ', fieldViewData);
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
+          this.getLastColumn()
           console.log('field updated', fieldViewResult);
         },
         (error: any) => {
@@ -728,7 +757,9 @@ export class TableComponent implements OnChanges {
             }
           }
         }
+        this.callResize = true
         this.cloneColumns = structuredClone(this.columns);
+        this.getLastColumn()
         console.log('Updated and new copy', this.cloneColumns, this.columns);
       }
     }, 20);

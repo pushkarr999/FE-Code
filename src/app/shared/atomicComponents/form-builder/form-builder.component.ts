@@ -8,6 +8,7 @@ import {
   ViewChild,
   OnChanges,
   SimpleChanges,
+  HostListener,
 } from '@angular/core';
 
 import {
@@ -21,6 +22,7 @@ import {
   CompactType,
   DisplayGrid,
   GridType,
+  GridsterComponent,
   GridsterConfig,
   GridsterItem,
 } from 'angular-gridster2';
@@ -32,6 +34,7 @@ import {
   convertArrayToObject,
   flattenObj,
   getBifurcatedDataFromField,
+  getPartialEditValue,
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
@@ -54,6 +57,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId: string = '00000002';
   @Input() dontHandleSelect: boolean = false;
+  @ViewChild('gridsterForm') gridster!: GridsterComponent;
+  oldValue: any;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
@@ -61,6 +66,70 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   magicModeEnabled: boolean = false; // whether magic mode is enabled
   @Input() gridsterOptions!: GridsterConfig; // options needed for gridster
   activeGridtserOption!: GridsterConfig;
+  containerOptions: GridsterConfig = {
+    gridType: GridType.VerticalFixed,
+    compactType: CompactType.CompactLeft,
+    margin: 32,
+    outerMargin: true,
+    outerMarginTop: null,
+    outerMarginRight: null,
+    outerMarginBottom: null,
+    outerMarginLeft: null,
+    useTransformPositioning: true,
+    mobileBreakpoint: 200,
+    minCols: 2,
+    maxCols: 2,
+    minRows: 1,
+    maxRows: 1000,
+    maxItemCols: 2,
+    minItemCols: 1,
+    maxItemRows: 100,
+    minItemRows: 1,
+    maxItemArea: 50000,
+    minItemArea: 1,
+    defaultItemCols: 1,
+    defaultItemRows: 1,
+    fixedRowHeight: 16,
+    keepFixedHeightInMobile: false,
+    keepFixedWidthInMobile: false,
+    scrollSensitivity: 10,
+    scrollSpeed: 20,
+    enableEmptyCellClick: false,
+    enableEmptyCellContextMenu: true,
+    enableEmptyCellDrop: true,
+    enableOccupiedCellDrop: true,
+    enableEmptyCellDrag: false,
+    emptyCellDragMaxCols: 50,
+    emptyCellDragMaxRows: 50,
+    ignoreMarginInRow: false,
+    draggable: {
+      enabled: false,
+    },
+    resizable: {
+      enabled: false,
+      handles: {
+        s: false,
+        e: true,
+        n: false,
+        w: false,
+        se: false,
+        ne: false,
+        sw: false,
+        nw: false,
+      },
+    },
+    swap: true,
+    pushItems: true,
+    disablePushOnDrag: false,
+    disablePushOnResize: false,
+    pushDirections: { north: true, east: true, south: true, west: true },
+    pushResizeItems: false,
+    displayGrid: DisplayGrid.Always,
+    disableWindowResize: false,
+    disableWarnings: false,
+    scrollToNewItems: false,
+  };
+
   subscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
@@ -70,7 +139,70 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   setGridsterOptions() {
     // sets the gridster options
-
+    this.containerOptions = {
+      gridType: GridType.VerticalFixed,
+      compactType: CompactType.CompactLeft,
+      margin: 32,
+      outerMargin: true,
+      outerMarginTop: null,
+      outerMarginRight: null,
+      outerMarginBottom: null,
+      outerMarginLeft: null,
+      useTransformPositioning: true,
+      mobileBreakpoint: 200,
+      minCols: 2,
+      maxCols: 2,
+      minRows: 1,
+      maxRows: 1000,
+      maxItemCols: 2,
+      minItemCols: 1,
+      maxItemRows: 100,
+      minItemRows: 1,
+      maxItemArea: 50000,
+      minItemArea: 1,
+      defaultItemCols: 1,
+      defaultItemRows: 1,
+      fixedRowHeight: 16,
+      keepFixedHeightInMobile: false,
+      keepFixedWidthInMobile: false,
+      scrollSensitivity: 10,
+      scrollSpeed: 20,
+      enableEmptyCellClick: false,
+      enableEmptyCellContextMenu: true,
+      enableEmptyCellDrop: true,
+      enableOccupiedCellDrop: true,
+      enableEmptyCellDrag: false,
+      emptyCellDragMaxCols: 50,
+      emptyCellDragMaxRows: 50,
+      ignoreMarginInRow: false,
+      draggable: {
+        enabled: false,
+      },
+      resizable: {
+        enabled: false,
+        handles: {
+          s: false,
+          e: true,
+          n: false,
+          w: false,
+          se: false,
+          ne: false,
+          sw: false,
+          nw: false,
+        },
+      },
+      swap: true,
+      pushItems: true,
+      disablePushOnDrag: false,
+      disablePushOnResize: false,
+      pushDirections: { north: true, east: true, south: true, west: true },
+      pushResizeItems: false,
+      displayGrid: DisplayGrid.Always,
+      disableWindowResize: false,
+      disableWarnings: false,
+      scrollToNewItems: false,
+    };
+    this.containerOptions = structuredClone(this.containerOptions);
     this.activeGridtserOption = {
       emptyCellDropCallback: (item: any, itemComponent: any) => {
         console.log('EMPTY CELL DROP CALLBACK');
@@ -80,29 +212,30 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('ITEM CALLED', item, itemComponent);
         this.onPositionChanged(itemComponent.el?.id);
       },
-      gridType: GridType.VerticalFixed,
+      gridType: this.gridsterOptions.gridType,
       compactType: CompactType.None,
-      margin: 0,
+      margin: this.gridsterOptions.margin,
       outerMargin: true,
       outerMarginTop: null,
       outerMarginRight: null,
       outerMarginBottom: null,
       outerMarginLeft: null,
       useTransformPositioning: true,
-      mobileBreakpoint: 2,
-      minCols: 1,
-      maxCols: 1,
-      minRows: 1,
-      maxRows: 10000,
-      maxItemCols: 1,
-      minItemCols: 1,
+      mobileBreakpoint: this.gridsterOptions.mobileBreakpoint,
+      minCols: this.gridsterOptions.minCols,
+      maxCols: this.gridsterOptions.maxCols,
+      minRows: this.gridsterOptions.minRows,
+      maxRows: this.gridsterOptions.maxRows,
+      maxItemCols: this.gridsterOptions.maxItemCols,
+      minItemCols: this.gridsterOptions.minItemCols,
       maxItemRows: 100,
       minItemRows: 1,
       maxItemArea: 50000,
       minItemArea: 1,
       defaultItemCols: 1,
       defaultItemRows: 1,
-      fixedRowHeight: 16,
+      fixedRowHeight: this.gridsterOptions.fixedRowHeight,
+      fixedColWidth: this.gridsterOptions.fixedColWidth,
       keepFixedHeightInMobile: false,
       keepFixedWidthInMobile: false,
       scrollSensitivity: 10,
@@ -136,14 +269,26 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       'SETTING GRIDSTER OPTIONS in FB ',
       this.activeGridtserOption.draggable
     );
-    this.onResized();
   }
+
+  //---handles resize events to resize gridster of magic mode nav
+  resizeTimeout!: ReturnType<typeof setTimeout>;
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event) {
+    clearTimeout(this.resizeTimeout);
+    this.resizeTimeout = setTimeout(() => {
+      // this.gridster.$options.api.resize();
+      console.log('Resize event called in form');
+      this.setGridsterOptions();
+    }, 500);
+  }
+
   getObjectValues(obj: FieldInterface): FieldInterface[] {
     // return policy as array
     return Object.values(obj);
   }
   onPositionChanged(item: string) {
-    if (this.magicModeEnabled && !this.dontHandleSelect) {
+    if (!this.magicModeEnabled && !this.dontHandleSelect) {
       console.log('ITEM CHANGE', item);
       console.log(
         'CHANGED ITEM ',
@@ -200,10 +345,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ) {}
 
   ngOnInit(): void {
+    this.magicModeEnabled = this.commonService.getMagicMode();
     this.calculate(window.innerWidth);
     this.setGridsterOptions();
     // this.gridsterPolicy=ele
-    this.magicModeEnabled = this.commonService.getMagicMode();
     this.addControls();
     this.subscription = this.commonService
       .getCtaListener()
@@ -219,7 +364,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-        this.setGridsterOptions();
+        // this.gridster.$options.api.resize();[]
+        // this.setGridsterOptions();
       });
   }
 
@@ -243,7 +389,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     console.log('Gridkey of form', this.gridKey, this.viewMap);
     // this.calculate(window.innerWidth);
-    // this.setGridsterOptions();
+    this.setGridsterOptions();
     // // this.gridsterPolicy=ele
     this.addControls();
   }
@@ -259,6 +405,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.fieldsFormArray.push(tempFormGroup);
       console.log('after add FIELDSFORMARRAY ', item, this.fieldsFormArray);
     }
+    this.oldValue = structuredClone(this.fieldsFormArray.value);
   }
 
   childArray: any; //! mostly deprecated
@@ -291,10 +438,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     return childGroup;
   }
 
-  onResized() {
-    // resize event called when item resized which is calling window resize event
-    window.dispatchEvent(new Event('resize'));
-  }
 
   onLayoutChange(item: any, itemComponent: any) {
     console.log(' layout change in div on  ', item, itemComponent);
@@ -315,7 +458,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].x = itemComponent.x;
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = 1;
-      fieldViews['1240']['layout'].rows = 2;
+      fieldViews['1240']['layout'].rows = 1;
       this.createFields(fields, fieldViews);
     } else if (action === 'existingField') {
       droppedElement['1240']['layout'].x = itemComponent.x;
@@ -710,6 +853,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     item = structuredClone(item);
     const editMode = this.commonService.getEditMode();
     item.fValue = this.fieldsFormArray.value;
+    console.log(
+      'GETTING PARTIAL EDIT',
+      this.fieldsFormArray.value,
+      this.oldValue
+    );
+    const returnValue = getPartialEditValue(
+      this.fieldsFormArray.value,
+      this.oldValue
+    );
+    console.log('GETTING PARTIAL EDIT', returnValue);
     item.cta = {
       click: {
         type: 0,

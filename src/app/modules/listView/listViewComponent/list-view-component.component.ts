@@ -577,7 +577,7 @@ export class ListViewComponent implements OnInit {
     //! HERE VIEW_MAP ID IS HARDCODED
     if (this.collection == 'fields') {
       this.getViewMap('00000005');
-    } else this.getViewMap('00000001');
+    } else this.getViewMap('00000007');
   }
 
   ngOnChanges(changes: SimpleChange) {
