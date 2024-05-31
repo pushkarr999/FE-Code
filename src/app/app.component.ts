@@ -39,7 +39,6 @@ export class AppComponent {
       if (event instanceof NavigationEnd) {
         const currentUrl = event.urlAfterRedirects;
         this.commonService.currentUrl = currentUrl;
-        console.log('Current URL:', currentUrl);
       }
     });
   }

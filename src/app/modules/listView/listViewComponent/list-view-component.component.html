@@ -2,30 +2,14 @@
   <div class="headerListView">
     <app-breadcrumb></app-breadcrumb>
     <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader>
-    <app-ui-builder
-      [bgColor]="'#fff'"
-      [gridsterOptions]="gridsterOptions"
-      [gridsterPolicy]="gridsterPolicy['header']"
-      [gridKey]="'header'"
-      [viewMap]="viewMap"
-      [viewMapId]="viewMapId"
-    ></app-ui-builder>
+    <app-ui-builder [bgColor]="'#fff'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['header']"
+      [gridKey]="'header'" [viewMap]="viewMap" [viewMapId]="viewMapId"></app-ui-builder>
   </div>
 
   <div class="bodyListView">
-    <app-loader
-      style="margin: 50%; display: block"
-      *ngIf="isLoading"
-    ></app-loader>
-    <app-ui-builder
-      [bgColor]="'#F9FAFA'"
-      [gridsterOptions]="gridsterOptions"
-      [gridsterPolicy]="gridsterPolicy['body']"
-      [tableData]="tableData"
-      [gridKey]="'body'"
-      [viewMap]="viewMap"
-      [viewMapId]="viewMapId"
-    ></app-ui-builder>
+    <app-loader style="margin: 50%; display: block" *ngIf="isLoading"></app-loader>
+    <app-ui-builder [bgColor]="'#F9FAFA'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['body']"
+      [tableData]="tableData" [gridKey]="'body'" [viewMap]="viewMap" [viewMapId]="viewMapId"></app-ui-builder>
   </div>
 </div>
 

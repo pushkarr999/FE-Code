@@ -1,6 +1,7 @@
 import {
   isNotPresent,
   insertFieldViewsIntoScreenSize,
+  getRecursiveFvalue,
   unflattenObject,
   getBifurcatedDataFromField,
   flattenObj,
@@ -316,7 +317,11 @@ export class UiBuilderComponent {
   }
   callCta(item: FieldInterface) {
     const editMode = this.commonService.getEditMode();
-    if (item['cta'] && item?.cta['click'].detail.url == 'toggleEditMode') {
+    if (
+      item['cta'] &&
+      item?.cta['click'] &&
+      item?.cta['click'].detail.url == 'toggleEditMode'
+    ) {
       this.commonService.callCta(item);
     }
     console.log('Clicked Item', item);

@@ -28,6 +28,7 @@ export class DetailViewComponent implements OnInit {
   viewMap!: ViewMapInterface;
   viewMapId: string = '00000002';
   resourceId!: string;
+  collection!: string;
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
@@ -165,7 +166,16 @@ export class DetailViewComponent implements OnInit {
         }
       });
     console.log('route ', this.route.url.split('/').at(-1));
-    this.resourceId = this.route.url.split('/').at(-1) as string;
+    // this.resourceId = this.route.url.split('/').at(-1) as string;
+    this.activatedRoute.queryParams.subscribe((params) => {
+      console.log('activated route params', params);
+      if (params['resourceId'] != undefined) {
+        this.resourceId = params['resourceId'];
+      }
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
   }
 
   ngOnDestroy() {
@@ -188,7 +198,8 @@ export class DetailViewComponent implements OnInit {
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
-    private route: Router
+    private route: Router,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   getViewMap(_id: string) {
@@ -249,7 +260,7 @@ export class DetailViewComponent implements OnInit {
         fieldViews: fieldviews_id,
         conditionSource: ['getSource', 'eq', 0],
       },
-      collection: 'devices',
+      collection: this.collection,
     };
 
     this.isLoading = true;
@@ -293,7 +304,7 @@ export class DetailViewComponent implements OnInit {
       users_id: '00000001',
       roles_id: '00000001',
       data: convertArrayToObject(item.fValue),
-      source: 'devices',
+      source: this.collection,
       viewMapId: '00000001',
       query: [['_id', 'in', [this.resourceId]]],
     };

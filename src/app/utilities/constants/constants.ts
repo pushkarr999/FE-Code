@@ -229,4 +229,3 @@ export const ELEMENT_TYPES: EnumInterface = {
   5: 'INFO_CARDS',
 };
 
-export const backendUrl = 'http://192.168.1.45:3002/';
