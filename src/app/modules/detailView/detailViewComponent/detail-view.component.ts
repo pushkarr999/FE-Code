@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
   CompactType,
@@ -9,6 +10,7 @@ import {
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   convertArrayToObject,
   getKeysFromViewMap,
@@ -29,6 +31,7 @@ export class DetailViewComponent implements OnInit {
   viewMapId: string = '00000002';
   resourceId!: string;
   collection!: string;
+  isMagicModeEnabled!: boolean;
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
@@ -176,6 +179,74 @@ export class DetailViewComponent implements OnInit {
         this.collection = params['collection'];
       }
     });
+
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        console.log('Got to magic mode', element);
+        if (typeof element['isMagicEnabled'] == 'boolean')
+          this.isMagicModeEnabled = element['isMagicEnabled'];
+        setTimeout(() => {
+          this.headerGridsterOptions = {
+            gridType: GridType.VerticalFixed,
+            compactType: CompactType.None,
+            margin: 0,
+            outerMargin: true,
+            outerMarginTop: null,
+            outerMarginRight: null,
+            outerMarginBottom: null,
+            outerMarginLeft: null,
+            useTransformPositioning: true,
+            mobileBreakpoint: 2,
+            minCols: 60,
+            maxCols: 60,
+            minRows: 1,
+            maxRows: 100,
+            maxItemCols: 60,
+            minItemCols: 1,
+            maxItemRows: 100,
+            minItemRows: 1,
+            maxItemArea: 50000,
+            minItemArea: 1,
+            defaultItemCols: 1,
+            defaultItemRows: 1,
+            fixedRowHeight: 16,
+            keepFixedHeightInMobile: false,
+            keepFixedWidthInMobile: false,
+            scrollSensitivity: 10,
+            scrollSpeed: 20,
+            enableEmptyCellClick: true,
+            enableOccupiedCellDrop: true,
+            enableEmptyCellContextMenu: true,
+            enableEmptyCellDrop: true,
+            enableEmptyCellDrag: false,
+            emptyCellDragMaxCols: 50,
+            emptyCellDragMaxRows: 50,
+            ignoreMarginInRow: false,
+            draggable: {
+              enabled: this.isMagicModeEnabled,
+            },
+            resizable: {
+              enabled: this.isMagicModeEnabled,
+            },
+            swap: true,
+            pushItems: true,
+            disablePushOnDrag: false,
+            disablePushOnResize: false,
+            pushDirections: {
+              north: true,
+              east: true,
+              south: true,
+              west: true,
+            },
+            pushResizeItems: false,
+            displayGrid: DisplayGrid.OnDragAndResize,
+            disableWindowResize: false,
+            disableWarnings: false,
+            scrollToNewItems: false,
+          };
+        }, 500);
+      });
   }
 
   ngOnDestroy() {
@@ -199,7 +270,8 @@ export class DetailViewComponent implements OnInit {
     private backendService: BackendService,
     private commonService: CommonService,
     private route: Router,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private snackBar: MatSnackBar
   ) {}
 
   getViewMap(_id: string) {
@@ -308,8 +380,30 @@ export class DetailViewComponent implements OnInit {
       viewMapId: '00000001',
       query: [['_id', 'in', [this.resourceId]]],
     };
-    this.backendService.updateAPI(updateData).subscribe((result: any) => {
-      console.log('UPDATE API RESULTS ', result);
-    });
+    this.backendService.updateAPI(updateData).subscribe(
+      (result: any) => {
+        console.log('UPDATE API RESULTS ', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (err) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'An error occurred',
+          },
+        });
+      }
+    );
   }
 }

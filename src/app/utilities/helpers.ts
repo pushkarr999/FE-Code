@@ -564,14 +564,17 @@ export const convertArrayToObject = (array: any[]) => {
   // Initialize an empty object to store the merged key-value pairs
   let result: any = {};
 
-  // Iterate through each object in the array
-  array.forEach((obj) => {
-    // Merge the key-value pairs of the current object into the result object
-    Object.keys(obj).forEach((key) => {
-      result[key] = obj[key];
+  if (Array.isArray(array)) {
+    // Iterate through each object in the array
+    array.forEach((obj) => {
+      // Merge the key-value pairs of the current object into the result object
+      Object.keys(obj).forEach((key) => {
+        result[key] = obj[key];
+      });
     });
-  });
-
+  } else {
+    result = array;
+  }
   // Return the merged object
   return result;
 };
@@ -589,6 +592,10 @@ export const insertIntoViewMap = (
         if (viewMap[key].childs !== undefined) {
           let childs: any = viewMap[key].childs;
           childs[id] = obj;
+        } else {
+          viewMap[key]['childs'] = {};
+          let childs: any = viewMap[key].childs;
+          childs[id] = obj;
         }
       }
       if (!isNotPresent(viewMap[key].childs)) {
@@ -597,6 +604,33 @@ export const insertIntoViewMap = (
     }
   }
 };
+
+// export const removeFromViewMap = (
+//   viewMap: { [key: string]: any } | undefined,
+//   fieldViewId: string | undefined
+// ): boolean => {
+//   let removedFieldViewId = false;
+
+//   for (const fid in viewMap) {
+//     if (viewMap.hasOwnProperty(fid)) {
+//       console.log('view details checking if', viewMap[fid]);
+//       if (viewMap[fid] && viewMap[fid].fieldviews_id == fieldViewId) {
+//         console.log('view details inside if', viewMap[fid]);
+//         delete viewMap[fid];
+//         removedFieldViewId = true;
+//         return removedFieldViewId;
+//       } else if (viewMap[fid].hasOwnProperty('childs')) {
+//         console.log('view details childs if', viewMap[fid].childs);
+//         removedFieldViewId = removeFromViewMap(
+//           viewMap[fid].childs,
+//           fieldViewId
+//         );
+//       }
+//     }
+//   }
+
+//   return removedFieldViewId;
+// };
 
 export const removeFromViewMap = (
   viewMap: { [key: string]: any } | undefined,
@@ -609,12 +643,13 @@ export const removeFromViewMap = (
       if (viewMap[fid] && viewMap[fid].fieldviews_id == fieldViewId) {
         delete viewMap[fid];
         removedFieldViewId = true;
-        return removedFieldViewId;
+        // No return here, to continue checking other elements in the loop
       } else if (viewMap[fid].hasOwnProperty('childs')) {
-        removedFieldViewId = removeFromViewMap(
-          viewMap[fid].childs,
-          fieldViewId
-        );
+        console.log('view details childs if', viewMap[fid].childs);
+        // Update removedFieldViewId based on the recursive call
+        removedFieldViewId =
+          removeFromViewMap(viewMap[fid].childs, fieldViewId) ||
+          removedFieldViewId; // Use logical OR to preserve 'true' value
       }
     }
   }
@@ -655,27 +690,11 @@ export const areObjectsEqual = (obj1: any, obj2: any) => {
 
   return true;
 };
-export const updateKeyInViewMap = (
-  viewMap: any,
-  fieldId: any,
-  fieldViewId: any,
-  newKey: any
-) => {
-  // viewMapInterface can be used when viewmaps will have header, body and footer
-  console.log(
-    'inside updateKeyInViewMap',
-    // structuredClone(viewMap),
-    fieldId,
-    fieldViewId,
-    newKey
-  );
-  for (const key in viewMap) {
-    if (key == fieldId && viewMap[key]['fieldviews_id']) {
-      viewMap[key].key = newKey;
-      console.log('updateKeyInViewMap >>>>', viewMap);
-    }
-    if (key.hasOwnProperty('childs')) {
-      updateKeyInViewMap(viewMap[key]['childs'], fieldId, fieldViewId, newKey);
-    }
-  }
-};
+
+export function mergeArrayOfObjects(arr: any) {
+  return arr.reduce((result: any, obj: any) => {
+    const key = Object.keys(obj)[0]; // Get the key of the object
+    result[key] = obj[key]; // Assign the key-value pair to the result object
+    return result;
+  }, {});
+}

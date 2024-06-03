@@ -27,6 +27,7 @@ export class TabsComponent implements AfterViewInit {
   @Input() activeTabIndex: number = 0;
   @Input() bgColor!: string;
   @Input() viewMap!: ViewMapInterface;
+  @Input() viewMapId!: string;
   activeTab!: FieldInterface;
   @Input() isMagic: boolean = true;
 

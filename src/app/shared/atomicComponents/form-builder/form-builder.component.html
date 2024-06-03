@@ -1,7 +1,17 @@
-<form class="formBuilder">
+<form class="formBuilder" (dblclick)="selectItem(element, $event)">
+  <div *ngIf="element !== undefined" class="formHeaderHC">
+    <p class="formTitleNew">{{ element.label }}</p>
+    <mat-icon
+      [svgIcon]="'save'"
+      [customStyle]="formTheme"
+      (click)="onSubmit(formSubmit)"
+    ></mat-icon>
+  </div>
   <gridster
     #gridsterForm
-    class="formBuilderGridster"
+    [ngClass]="
+      !dontHandleSelect ? 'formBuilderGridster' : 'formbuilderFloatingWindow'
+    "
     [ngStyle]="{ 'background-color': bgColor }"
     [options]="activeGridtserOption"
   >
@@ -119,6 +129,7 @@
 
           <app-container
             [element]="item"
+            [viewMapId]="viewMapId"
             [gridsterOptions]="containerOptions"
             *ngIf="
               item.key &&

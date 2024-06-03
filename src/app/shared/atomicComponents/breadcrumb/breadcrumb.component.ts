@@ -96,7 +96,11 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         !areObjectsEqual(this.lastCrumb.params, item.params))
     ) {
       const url: any = item.url;
-      const queryParams: any = item.params;
+      const magicModeEnabled = this.commonService.getMagicMode();
+      let queryParams: any = item.params;
+      if (magicModeEnabled) {
+        queryParams = { ...queryParams, magic: true };
+      }
       // this.router.navigateByUrl(url);
       this.router
         .navigateByUrl('/loader', { skipLocationChange: true })
