@@ -54,8 +54,10 @@
           "
         >
           <app-form-builder
-            [gridKey]="column.value.key"
+            [element]="column.value"
+            [gridKey]="column.value.key || ''"
             [viewMap]="viewMap"
+            [viewMapId]="viewMapId"
             [gridsterPolicy]="column.value['1240'].childs"
             [gridsterOptions]="formOptions"
           ></app-form-builder>

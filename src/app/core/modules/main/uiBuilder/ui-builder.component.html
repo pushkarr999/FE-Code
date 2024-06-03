@@ -507,6 +507,8 @@
         <app-container
           [element]="item.value"
           [viewMap]="viewMap"
+          [viewMapId]="viewMapId"
+          [gridKey]="item.value.key || ''"
           [gridsterOptions]="containerOptions"
         ></app-container>
       </gridster-item>

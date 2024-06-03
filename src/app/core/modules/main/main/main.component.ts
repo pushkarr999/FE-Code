@@ -17,7 +17,7 @@ import {
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
   CompactType,
   DisplayGrid,
@@ -50,6 +50,7 @@ export class MainComponent {
     private snackBar: MatSnackBar,
     private _overlayPositionBuilder: OverlayPositionBuilder,
     private router: Router,
+    private route: ActivatedRoute,
     private dialog: MatDialog,
     private backendService: BackendService,
     private location: Location
@@ -68,6 +69,7 @@ export class MainComponent {
   viewMap!: ViewMapInterface;
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
+  existingFields!: Array<{ [key: string]: string }>;
 
   magicModePolicy: any = {
     header: {
@@ -242,6 +244,32 @@ export class MainComponent {
                     theme: {
                       color: 'blue',
                     },
+                    data: [
+                      {
+                        type: 3,
+                        dbConfig: {
+                          source: 'devices',
+                          index: false,
+                          dbType: 0,
+                        },
+                      },
+                      {
+                        // !SCREEN SIZE HARDCODED
+
+                        '1240': {
+                          valRepresentation: 27,
+                          visible: {
+                            isVisible: true,
+                          },
+                          visibility: 3,
+                          layout: {
+                            rows: 5,
+                            cols: 1,
+                          },
+                          key: 'Text123',
+                        },
+                      },
+                    ],
                     // childs: {
                     //   ICON: {
                     //     '1240': {
@@ -975,6 +1003,7 @@ export class MainComponent {
                     visible: {
                       isVisible: true,
                     },
+                    fValue: '',
                     layout: {
                       x: 1,
                       y: 1,
@@ -985,6 +1014,15 @@ export class MainComponent {
                     label: 'Search',
                     theme: {
                       color: 'blue',
+                    },
+                    canEdit: true,
+                    cta: {
+                      click: {
+                        type: 0,
+                        detail: {
+                          url: 'filterExistingFields',
+                        },
+                      },
                     },
                   },
                 },
@@ -1206,8 +1244,6 @@ export class MainComponent {
         disableWarnings: false,
         scrollToNewItems: false,
       };
-
-      console.log('Width of header:', headerWidth);
     }
   }
 
@@ -1270,8 +1306,6 @@ export class MainComponent {
         disableWarnings: false,
         scrollToNewItems: false,
       };
-
-      console.log('Width of header:', headerWidth);
     }
   }
   //-----------------------------------------------------------------------------
@@ -1347,6 +1381,7 @@ export class MainComponent {
   }
   ngOnInit() {
     console.log('main component init', this.router);
+
     this.makeFloatingWindow();
     let breadcrumb;
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
@@ -1356,18 +1391,22 @@ export class MainComponent {
       console.log('Got to main', element);
       const editMode = this.commonService.getEditMode();
       if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
-        const url: string =
-          element?.cta['click']?.detail?.view +
-          '/' +
-          element?.cta['click']?.detail?.url;
+        const url: string = element?.cta['click']?.detail?.view as string;
+        //  +
+        // '/' +
+        // element?.cta['click']?.detail?.url;
+        let queryParams: any = element?.cta['click']?.detail?.data?.params;
+        if (this.magicModeEnabled) {
+          queryParams = { ...queryParams, magic: true };
+        }
+        console.log('URL in mainComponent ', url);
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
-            this.router.navigateByUrl(url);
+            this.router.navigate([url], { queryParams });
           });
         // this.router.navigateByUrl(url);
-
-        const crumb = { label: element.label, url: url };
+        const crumb = { label: element.label, url: url, params: queryParams };
 
         this.breadcrumb = this.commonService.breadcrumb;
         const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
@@ -1388,6 +1427,15 @@ export class MainComponent {
 
       if (element.cta) {
         if (element.cta['click']?.type == 0 && !editMode) {
+          this.ctaFunctionCaller(element);
+        }
+      }
+
+      if (element.cta) {
+        if (
+          element.cta['click']?.type == 0 &&
+          element.cta['click'].detail.url == 'filterExistingFields'
+        ) {
           this.ctaFunctionCaller(element);
         }
       }
@@ -1434,6 +1482,14 @@ export class MainComponent {
         this.toggleWindow();
       });
     this.getViewMap('00000004'); // gor navbar
+  }
+
+  serialize(obj: any): string {
+    return Object.keys(obj)
+      .map(
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
+      )
+      .join('&');
   }
   gridsterOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
@@ -1795,7 +1851,17 @@ export class MainComponent {
           result.result.fieldView,
           {}
         );
-
+        this.route.queryParams.subscribe((params) => {
+          console.log('route', params);
+          if (params['magic'] != undefined) {
+            this.magicModeEnabled = params['magic'];
+            if (this.magicModeEnabled) {
+              setTimeout(() => {
+                this.openMagicMode();
+              }, 2000);
+            }
+          }
+        });
         console.log('Navbar Policy..', structuredClone(this.navbarPolicy));
       },
       (err) => {
@@ -1941,13 +2007,17 @@ export class MainComponent {
     this.backendService.read(data).subscribe(
       (result: any) => {
         console.log('This is the result', result);
-
+        this.existingFields = result.result.data.fieldListTable;
+        this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.TEXT[
+          '1240'
+        ].fValue = '';
         // !THIS IS HARDCODED
 
         this.createDynamicCard(
           this.magicModePolicy['body'].TABS['1240'].childs.fields.childs
             .container['1240'].childs,
-          result.result.data.fieldListTable
+          this.existingFields,
+          ''
         );
         this.magicModePolicy['body'] = structuredClone(
           this.magicModePolicy['body']
@@ -1996,11 +2066,36 @@ export class MainComponent {
           case 'toggleEditMode':
             this.toggleEditMode(element);
             break;
+          case 'filterExistingFields':
+            this.filterExistingFields(element);
+            break;
         }
       }
     }
   }
 
+  filterExistingFields(element: FieldInterface) {
+    console.log('FILTER EXISTING FIELDS', element);
+    this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.container[
+      '1240'
+    ].childs = {};
+
+    // this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.container[
+    //   '1240'
+    // ].childs = structuredClone(
+    //   this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.container[
+    //     '1240'
+    //   ].childs
+    // );
+    this.magicModePolicy = structuredClone(this.magicModePolicy);
+    this.createDynamicCard(
+      this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.container[
+        '1240'
+      ].childs,
+      this.existingFields,
+      element.fValue
+    );
+  }
   openMagicMode() {
     this.isLoading = true;
     // this.magicModeEnabled = true; // not needed
@@ -2008,7 +2103,20 @@ export class MainComponent {
     let passObject = {
       isMagicEnabled: true,
     };
-    this.location.go('magic' + this.router.url);
+    console.log('OPENMAGICMODE');
+    // this.location.go('magic' + this.router.url);
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        magic: true,
+      },
+      queryParamsHandling: 'merge',
+      // preserve the existing query params in the route
+      skipLocationChange: false,
+      // do not trigger navigation
+    });
+
     this.editMode = true;
     this.commonService.setEditMode(true);
     this.commonService.setMagicModeToggle(passObject);
@@ -2022,8 +2130,16 @@ export class MainComponent {
   closeMagicMode() {
     let url = this.router.url;
     window.dispatchEvent(new Event('resize'));
-    url.replace('magic', '');
-    this.location.go(url);
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        magic: null,
+      },
+      queryParamsHandling: 'merge',
+      // preserve the existing query params in the route
+      skipLocationChange: false,
+      // do not trigger navigation
+    });
     this.isLoading = true;
     this.editMode = false;
     this.commonService.setEditMode(false);
@@ -2036,8 +2152,17 @@ export class MainComponent {
 
   createDynamicCard(
     policy: { [key: string]: FieldInterface },
-    resultData: Array<{ [key: string]: string }>
+    resultData: Array<{ [key: string]: string }>,
+    searchField?: string
   ) {
+    if (searchField != undefined && searchField.length > 0) {
+      console.log('FILTERINGFIELDS', searchField);
+      resultData = resultData.filter((data) => {
+        return data['label'].toLowerCase().includes(searchField.toLowerCase());
+      });
+    }
+    console.log('FILTERINGFIELDS', resultData.length);
+
     console.log('Creating dynamic card', policy, resultData);
     let card = {
       action: 'existingFields',
@@ -2060,52 +2185,6 @@ export class MainComponent {
         theme: {
           color: 'blue',
         },
-        // childs: {
-        //   ICON: {
-        //     '1240': {
-        //       valRepresentation: 7,
-        //       visible: {
-        //         isVisible: true,
-        //       },
-        //       layout: {
-        //         x: 0,
-        //         y: 3,
-        //         rows: 3,
-        //         cols: 1,
-        //       },
-        //       fValue: 'integer',
-        //       key: 'Text123',
-        //       theme: {
-        //         stroke: '#495057',
-        //         width: '100%',
-        //       },
-        //     },
-        //   },
-        //   TEXT: {
-        //     '1240': {
-        //       valRepresentation: 0,
-        //       visible: {
-        //         isVisible: true,
-        //       },
-        //       field_key: 'ab',
-        //       layout: {
-        //         x: 0,
-        //         y: 8,
-        //         rows: 3,
-        //         cols: 1,
-        //       },
-        //       label: 'Integer',
-        //       key: 'Text123',
-        //       theme: {
-        //         'font-size': '12px',
-        //         width: '100%',
-        //         display: 'flex',
-        //         'align-items': 'baseline',
-        //         'justify-content': 'center',
-        //       },
-        //     },
-        //   },
-        // },
       },
     };
 
@@ -2133,8 +2212,9 @@ export class MainComponent {
 
       row += 6;
       noOfCard++;
-      policy[data['_id']] = subCard;
+      policy[data['_id']] = structuredClone(subCard);
     }
+    window.dispatchEvent(new Event('resize'));
     // (1,4) (7,4) (1,11)
   }
 }

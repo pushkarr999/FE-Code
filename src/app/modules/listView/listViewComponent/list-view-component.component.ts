@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, SimpleChange } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -354,7 +354,7 @@ export class ListViewComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-
+    private activatedRoute: ActivatedRoute,
     private route: Router
   ) {}
   collection!: string;
@@ -420,8 +420,14 @@ export class ListViewComponent implements OnInit {
   fieldViews: FieldInterface[] = [];
 
   ngOnInit() {
-    this.collection = this.route.url.split('/').at(-1) || ' ';
-    console.log('route ', this.collection);
+    // this.collection = this.route;
+    console.log('route ', this.route);
+    this.activatedRoute.queryParams.subscribe((params) => {
+      console.log('route', params);
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
     this.commonService
@@ -766,13 +772,22 @@ export class ListViewComponent implements OnInit {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully created field',
+            title: result.message,
           },
         });
         this.createFieldViews(fieldViews, result.savedData);
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }
@@ -800,12 +815,21 @@ export class ListViewComponent implements OnInit {
           verticalPosition: 'bottom',
           data: {
             isSuccess: true,
-            title: 'Successfully created field view',
+            title: result.message,
           },
         });
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
       }
     );
   }

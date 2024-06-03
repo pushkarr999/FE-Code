@@ -218,6 +218,8 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.fIcon',
   '1440.fIcon',
   '2000.fIcon',
+  '1240.canEdit',
+
   '1240',
   'cta',
   'affected',
@@ -229,4 +231,3 @@ export const ELEMENT_TYPES: EnumInterface = {
   5: 'INFO_CARDS',
 };
 
-export const backendUrl = 'http://192.168.1.45:3002/';

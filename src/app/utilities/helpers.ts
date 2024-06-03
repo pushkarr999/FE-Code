@@ -31,7 +31,6 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
   let keys: string[] = keysToInsertInsideScreen;
 
   for (let key of keys) {
-    console.log('Key in insert', key);
     if (!isNotPresent(obj['1240'])) {
       if (!isNotPresent(obj[key])) {
         obj['1240'][key] = obj[key];
@@ -83,7 +82,6 @@ export const makeGridsterPolicy = (
       policy[element].pageNumber = activePage;
     }
     policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
-    console.log('policy element', policy[element]);
     if (policy[element].childs) {
       makeGridsterPolicy(
         policy[element].childs || {},
@@ -368,7 +366,6 @@ export const getRecursiveFvalue = (
       policy[field].key !== undefined &&
       FIELD_PROPERTIES.includes(policy[field].key)
     ) {
-      console.log('GETTING field', field);
       fields[policy[field].key] = policy[field].fValue;
     } else if (
       // policy[field].hasOwnProperty('fValue') &&
@@ -398,10 +395,8 @@ export const getBifurcatedDataFromField = (
   console.log('[INPUT] getBifurcatedDataFromField ', mergedField);
   for (let field in mergedField) {
     if (FIELD_PROPERTIES.includes(field)) {
-      console.log('GETTING field', mergedField[field]);
       fields[field] = mergedField[field];
     } else if (FIELDVIEW_PROPERTIES.includes(field)) {
-      // console.log('GETTING fieldview', mergedField[field]);
       fieldViews[field] = mergedField[field];
     } else {
       extra[field] = mergedField[field];
@@ -423,11 +418,9 @@ export const getKeysFromObject = (
       //this block of if is used for tables, it pushes key normally if not a table but if its a child inside table it pushes with a dot
       if (isNotPresent(mapObject[obj].elementType)) {
         if (tableElementKey === '' && tableElementKey !== undefined) {
-          console.log('Keys inside', mapObject[obj].key);
           // keys.push(mapObject[obj].key);
           keys[mapObject[obj].key] = 1;
         } else {
-          console.log('Keys inside outside', mapObject[obj].key);
           tableViewIds?.push(mapObject[obj].fieldviews_id);
           if (
             tableElementKey !== undefined &&
@@ -571,14 +564,17 @@ export const convertArrayToObject = (array: any[]) => {
   // Initialize an empty object to store the merged key-value pairs
   let result: any = {};
 
-  // Iterate through each object in the array
-  array.forEach((obj) => {
-    // Merge the key-value pairs of the current object into the result object
-    Object.keys(obj).forEach((key) => {
-      result[key] = obj[key];
+  if (Array.isArray(array)) {
+    // Iterate through each object in the array
+    array.forEach((obj) => {
+      // Merge the key-value pairs of the current object into the result object
+      Object.keys(obj).forEach((key) => {
+        result[key] = obj[key];
+      });
     });
-  });
-
+  } else {
+    result = array;
+  }
   // Return the merged object
   return result;
 };
@@ -592,9 +588,12 @@ export const insertIntoViewMap = (
   if (viewMap !== undefined) {
     let keys = Object.keys(viewMap);
     for (let key of keys) {
-      console.log('key in viewMap', viewMap[key].key);
       if (viewMap[key].key == gridKey) {
         if (viewMap[key].childs !== undefined) {
+          let childs: any = viewMap[key].childs;
+          childs[id] = obj;
+        } else {
+          viewMap[key]['childs'] = {};
           let childs: any = viewMap[key].childs;
           childs[id] = obj;
         }
@@ -605,6 +604,33 @@ export const insertIntoViewMap = (
     }
   }
 };
+
+// export const removeFromViewMap = (
+//   viewMap: { [key: string]: any } | undefined,
+//   fieldViewId: string | undefined
+// ): boolean => {
+//   let removedFieldViewId = false;
+
+//   for (const fid in viewMap) {
+//     if (viewMap.hasOwnProperty(fid)) {
+//       console.log('view details checking if', viewMap[fid]);
+//       if (viewMap[fid] && viewMap[fid].fieldviews_id == fieldViewId) {
+//         console.log('view details inside if', viewMap[fid]);
+//         delete viewMap[fid];
+//         removedFieldViewId = true;
+//         return removedFieldViewId;
+//       } else if (viewMap[fid].hasOwnProperty('childs')) {
+//         console.log('view details childs if', viewMap[fid].childs);
+//         removedFieldViewId = removeFromViewMap(
+//           viewMap[fid].childs,
+//           fieldViewId
+//         );
+//       }
+//     }
+//   }
+
+//   return removedFieldViewId;
+// };
 
 export const removeFromViewMap = (
   viewMap: { [key: string]: any } | undefined,
@@ -617,12 +643,13 @@ export const removeFromViewMap = (
       if (viewMap[fid] && viewMap[fid].fieldviews_id == fieldViewId) {
         delete viewMap[fid];
         removedFieldViewId = true;
-        return removedFieldViewId;
+        // No return here, to continue checking other elements in the loop
       } else if (viewMap[fid].hasOwnProperty('childs')) {
-        removedFieldViewId = removeFromViewMap(
-          viewMap[fid].childs,
-          fieldViewId
-        );
+        console.log('view details childs if', viewMap[fid].childs);
+        // Update removedFieldViewId based on the recursive call
+        removedFieldViewId =
+          removeFromViewMap(viewMap[fid].childs, fieldViewId) ||
+          removedFieldViewId; // Use logical OR to preserve 'true' value
       }
     }
   }
@@ -646,4 +673,28 @@ export function getPartialEditValue(
     }
   }
   return returnValue;
+}
+export const areObjectsEqual = (obj1: any, obj2: any) => {
+  const keys1 = Object.keys(obj1);
+  const keys2 = Object.keys(obj2);
+
+  if (keys1.length !== keys2.length) {
+    return false;
+  }
+
+  for (const key of keys1) {
+    if (obj1[key] !== obj2[key]) {
+      return false;
+    }
+  }
+
+  return true;
+};
+
+export function mergeArrayOfObjects(arr: any) {
+  return arr.reduce((result: any, obj: any) => {
+    const key = Object.keys(obj)[0]; // Get the key of the object
+    result[key] = obj[key]; // Assign the key-value pair to the result object
+    return result;
+  }, {});
 }

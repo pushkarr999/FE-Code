@@ -1,3 +1,11 @@
+import {
+  flattenObj,
+  getBifurcatedDataFromField,
+  insertFieldViewsIntoScreenSize,
+  insertIntoViewMap,
+  isNotPresent,
+  unflattenObject,
+} from './../../../utilities/helpers';
 import { Component, HostListener, Input, ViewChild } from '@angular/core';
 import {
   CompactType,
@@ -11,6 +19,9 @@ import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import EnumInterface from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-container',
@@ -19,12 +30,14 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 })
 export class ContainerComponent {
   @Input() element!: any;
-  child!: FieldInterface;
+  child!: { [key: string]: FieldInterface };
   @Input() viewMap!: ViewMapInterface;
   magicModeEnabled!: boolean;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   @ViewChild('gridsterContainer') gridster!: GridsterComponent;
   @Input() gridsterOptions!: GridsterConfig;
+  @Input() viewMapId!: string;
+  @Input() gridKey!: string;
 
   activeGridsterOptions!: GridsterConfig;
 
@@ -82,11 +95,15 @@ export class ContainerComponent {
     disableWarnings: false,
     scrollToNewItems: false,
   };
-  constructor(private commonService: CommonService) {}
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService,
+    private snackBar: MatSnackBar
+  ) {}
   ngOnInit() {
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
-    // ! SOFTOCODE THIS LATER
+    // ! SOFT_CODE THIS LATER
     console.log('This is a container element', this.element);
     let keys: any = Object.keys(this.element);
     this.child = this.element['1240'].childs;
@@ -95,12 +112,12 @@ export class ContainerComponent {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-        console.log('Magic MOde Enetered');
         // this.gridster.gridRenderer.updateGridster();
         // this.gridster.$options.api.resize();
 
         // this.setGridsterOptions();
       });
+    this.magicModeEnabled = this.commonService.getMagicMode();
     this.setGridsterOptions();
     console.log('This is element in container', this.child);
   }
@@ -166,6 +183,12 @@ export class ContainerComponent {
     };
     this.formOptions = structuredClone(this.formOptions);
     this.activeGridsterOptions = {
+      emptyCellDropCallback: (item: any, itemComponent: any) => {
+        this.onEmptyCellContainer(item, itemComponent);
+      },
+      itemChangeCallback: (item: any, itemComponent: any) => {
+        this.onPositionChangedContainer(itemComponent.el?.id);
+      },
       gridType: this.gridsterOptions.gridType,
       compactType: CompactType.None,
       margin: 0,
@@ -247,5 +270,311 @@ export class ContainerComponent {
     event?.dataTransfer.setData('application/json', JSON.stringify(item));
     event.dataTransfer.dropEffect = 'move';
     console.log('drag started', item, event);
+  }
+
+  onEmptyCellContainer(item: any, itemComponent: any) {
+    let droppedElement = JSON.parse(
+      item.dataTransfer.getData('application/json')
+    );
+    let action = droppedElement['action'];
+    console.log('Action is', action, droppedElement);
+    if (action === 'create' && droppedElement['1240'].data !== undefined) {
+      droppedElement = droppedElement['1240'];
+      let fieldViews = droppedElement.data[1];
+      let fields = droppedElement.data[0];
+
+      // !SCREEN SIZE HARDCODED
+      fieldViews['1240']['layout'].x = itemComponent.x;
+      fieldViews['1240']['layout'].y = itemComponent.y;
+      fieldViews['1240']['layout'].cols = 1;
+      fieldViews['1240']['layout'].rows = 10;
+      this.createFields(fields, fieldViews);
+    } else if (action === 'existingField') {
+      droppedElement['1240']['layout'].x = itemComponent.x;
+      droppedElement['1240']['layout'].y = itemComponent.y;
+
+      this.createExistingFieldViews(itemComponent, droppedElement);
+    }
+  }
+
+  // This creates fields on drag and drop of new fields
+  createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: fields,
+      viewMapId: this.viewMapId,
+      source: 'fields',
+    };
+
+    console.log('data of create fields', data, this.gridKey);
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fields', result);
+        this.createFieldViews(fieldViews, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
+      }
+    );
+  }
+
+  // This creates field views on drag and drop of existing fields
+  createExistingFieldViews(itemComponent: any, item: any) {
+    let fieldId: string = item['1240'].key;
+    let fieldKey: string = item['1240'].field_key;
+
+    //! CAN BE OPTIMIZED
+    let fieldViews: FieldInterface = {
+      valRepresentation: 0,
+      label: item['1240'].label,
+      '1240': {
+        layout: item['1240'].layout,
+        theme: {
+          'font-size': '12px !important',
+          'font-weight': '400',
+        },
+      },
+    };
+
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: fieldId,
+        fields_id: fieldId,
+        view: fieldViews,
+      },
+      source: 'fieldviews',
+    };
+
+    console.log('FIELD VIEW NEW', data);
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fieldViews', result);
+        let fieldviews_id = result.savedData._id;
+        let viewMapObj: any = {
+          key: fieldKey,
+          fieldviews_id: result.savedData._id,
+        };
+
+        let fieldObj = {
+          _id: fieldId,
+        };
+
+        this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
+      }
+    );
+  }
+
+  // This creates field views on drag and drop of new fields
+  createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
+    let fieldId: string = field._id || '';
+    let fieldKey: string = field.key || '';
+
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: fieldId,
+        fields_id: fieldId,
+        view: fieldViews,
+      },
+      source: 'fieldviews',
+    };
+
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('result of fieldViews', result);
+        let viewMapObj: any = {
+          key: fieldKey,
+          fieldviews_id: result.savedData._id,
+        };
+
+        this.insertInViewMap(viewMapObj, field, result.savedData);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
+      }
+    );
+  }
+
+  // This updates viewMap on drag and drop of new fields
+  insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
+    let id: string = field._id || '';
+    if (id !== '') {
+      if (this.gridKey == 'header') {
+        this.viewMap.header[id] = obj;
+      } else if (this.gridKey == 'body') {
+        this.viewMap.body[id] = obj;
+      } else if (this.gridKey == 'footer') {
+        this.viewMap.footer[id] = obj;
+      }
+    }
+
+    console.log('ViewMap inserted', this.viewMap);
+    insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
+    //handle a case in if where the obj goes inside child
+    // const data = {
+    //   _id: '00000001',
+    //   view: this.viewMap,
+    // };
+
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        view: this.viewMap,
+      },
+      source: 'viewmaps',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.viewMapId]]],
+    };
+    this.backendService.updateAPI(data).subscribe(
+      (result: any) => {
+        console.log('result of update viewMap', result);
+        this.commonService.setViewDetails(result.data.view, result.data._id);
+        this.child[id] = newField;
+        this.child = structuredClone(this.child);
+        let floatingWindow = structuredClone(newField);
+        floatingWindow['fieldviews_id'] = fieldView._id;
+        this.commonService.handleSelect({
+          field: floatingWindow,
+          action: 'create',
+        });
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (error) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
+      }
+    );
+
+    let newField = { ...field, ...fieldView.view };
+    newField = insertFieldViewsIntoScreenSize(newField);
+    // ! SEVERE SCREEN SIZE HARDCODE
+    if (isNotPresent(newField['1240'].visible)) {
+      newField['1240'].visible = {
+        isVisible: true,
+      };
+    }
+    // ! ---------------------------
+  }
+
+  onPositionChangedContainer(item: string) {
+    if (this.magicModeEnabled) {
+      let fields: FieldInterface = {};
+      let fieldViews: FieldInterface = {};
+      let extra = {};
+      getBifurcatedDataFromField(
+        flattenObj(this.child[item]),
+        fields,
+        fieldViews,
+        extra
+      );
+      fields = unflattenObject(fields);
+      fieldViews = unflattenObject(fieldViews);
+      extra = unflattenObject(extra);
+
+      const fieldViewData = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        data: { view: { ...fieldViews } },
+        source: 'fieldviews',
+        // "viewMapId": "00000001",
+        query: [['_id', 'in', [this.child[item].fieldviews_id]]],
+      };
+      this.backendService.updateAPI(fieldViewData).subscribe(
+        (fieldViewResult: any) => {
+          console.log('field updated', fieldViewResult);
+        },
+        (error: any) => {
+          console.log('error while updating', error);
+        }
+      );
+    }
   }
 }

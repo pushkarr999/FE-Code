@@ -3140,11 +3140,20 @@ export class FloatingWindowComponent implements OnInit {
               verticalPosition: 'bottom',
               data: {
                 isSuccess: true,
-                title: 'Successfully updated',
+                title: fieldResult.message,
               },
             });
           },
           (error: any) => {
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: error.error.message,
+              },
+            });
             console.log('error while updating', error);
           }
         );
@@ -3155,11 +3164,11 @@ export class FloatingWindowComponent implements OnInit {
     );
   }
   delete() {
-    console.log('element to be deleted..', this.element, this.viewMap);
+    console.log('element to be deleted..', this.selectedElement, this.viewMap);
 
     let fieldId = this.selectedElement._id;
     let fieldViewId: string | undefined;
-    if (this.selectedElement[1240] != undefined) {
+    if (this.selectedElement.fieldviews_id == undefined) {
       fieldViewId = this.selectedElement[1240].fieldviews_id;
     } else {
       fieldViewId = this.selectedElement.fieldviews_id;
@@ -3181,6 +3190,8 @@ export class FloatingWindowComponent implements OnInit {
     this.backendService.delete(fieldViewToBeDeleted).subscribe(
       (result) => {
         let removedFieldViewId = false;
+        console.log('On delete view details', structuredClone(this.viewMap));
+        this.getViewMap();
         if (this.viewMap != undefined) {
           removedFieldViewId = removeFromViewMap(
             this.viewMap['body'],
@@ -3200,7 +3211,6 @@ export class FloatingWindowComponent implements OnInit {
         }
 
         if (removedFieldViewId) {
-          console.log('after deleting..', structuredClone(this.viewMap));
           this.commonService.setViewDetails(this.viewMap, this.viewMapId);
 
           const viewMapToBeUpdated = {
@@ -3220,12 +3230,41 @@ export class FloatingWindowComponent implements OnInit {
             (result) => {
               this.commonService.changePage(0);
               this.notifyMain();
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isSuccess: true,
+                  title: result.message,
+                },
+              });
             },
-            (error: any) => {}
+            (error: any) => {
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: error.error.message,
+                },
+              });
+            }
           );
         }
       },
-      (error: any) => {}
+      (error: any) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+      }
     );
   }
 

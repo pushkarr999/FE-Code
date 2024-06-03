@@ -713,6 +713,12 @@ export class TabsComponent implements AfterViewInit {
         this.gridsterPolicy[id] = newField;
         this.gridsterPolicy = structuredClone(this.gridsterPolicy);
         let floatingWindow = structuredClone(newField);
+        this.element.childs[id] = {
+          label: field.label,
+          cta: fieldView["1240"]?.cta || fieldView["cta"]
+        }
+        this.lastTab()
+        this.changeTab(newField, this.lastTabIndex, false)
         floatingWindow['fieldviews_id'] = fieldView._id;
         console.log("Sending data to floating window ", floatingWindow)
         this.commonService.handleSelect({field: floatingWindow as FloatingWindowInterface, action: "create"});

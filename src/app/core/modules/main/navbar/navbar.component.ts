@@ -315,6 +315,11 @@ export class NavbarComponent implements AfterViewInit {
               detail: {
                 url: 'fields',
                 view: 'list',
+                data: {
+                  params: {
+                    collection: 'fields',
+                  },
+                },
               },
             },
           },
@@ -351,6 +356,11 @@ export class NavbarComponent implements AfterViewInit {
               detail: {
                 url: 'devices',
                 view: 'list',
+                data: {
+                  params: {
+                    collection: 'devices',
+                  },
+                },
               },
             },
           },
@@ -614,18 +624,17 @@ export class NavbarComponent implements AfterViewInit {
       console.log('Got to navbar', element);
       const editMode = this.commonService.getEditMode();
       if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
-        let url: string =
-          '/' +
-          element?.cta['click']?.detail?.view +
-          '/' +
-          element?.cta['click']?.detail?.url;
-        // this.router.navigateByUrl(url);
-        this.router
-          .navigateByUrl('/loader', { skipLocationChange: true })
-          .then(() => {
-            this.router.navigateByUrl(url);
-          });
-
+        const url: string = element?.cta['click']?.detail?.view as string;
+        //  +
+        // '/' +
+        // element?.cta['click']?.detail?.url;
+        const queryParams: any = element?.cta['click']?.detail?.data.params;
+        // console.log('FINAL URL: ', finalUrl);
+        // this.router
+        //   .navigateByUrl('/loader', { skipLocationChange: true })
+        //   .then(() => {
+        //     this.router.navigate([url], { queryParams });
+        //   });
         for (let link in this.policy['body']) {
           // console.log('Link Item', link);
           let elementLink = this.policy['body'][link][1240];
@@ -658,7 +667,13 @@ export class NavbarComponent implements AfterViewInit {
         }, 500);
       });
   }
-
+  serialize(obj: any): string {
+    return Object.keys(obj)
+      .map(
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
+      )
+      .join('&');
+  }
   ngAfterViewInit() {
     // console.log("width",this.header.nativeElement.getBoundingRect().width)
     this.setHeaderOptions();
@@ -734,7 +749,6 @@ export class NavbarComponent implements AfterViewInit {
         scrollToNewItems: false,
       };
       this.policy = { ...this.policy };
-      console.log('Width of header:', headerWidth);
     }
   }
 
@@ -796,7 +810,6 @@ export class NavbarComponent implements AfterViewInit {
         scrollToNewItems: false,
       };
       this.policy['footer'] = structuredClone(this.policy['footer']);
-      console.log('Width of header:', footerHeight);
     }
   }
 
