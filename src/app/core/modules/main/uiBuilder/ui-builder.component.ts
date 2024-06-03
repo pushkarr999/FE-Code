@@ -134,7 +134,7 @@ export class UiBuilderComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar
   ) {
-    console.log('isMagic', this.isMagic);
+    // console.log('isMagic', this.isMagic);
   }
 
   field: FieldInterface = {

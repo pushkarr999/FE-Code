@@ -655,3 +655,27 @@ export const areObjectsEqual = (obj1: any, obj2: any) => {
 
   return true;
 };
+export const updateKeyInViewMap = (
+  viewMap: any,
+  fieldId: any,
+  fieldViewId: any,
+  newKey: any
+) => {
+  // viewMapInterface can be used when viewmaps will have header, body and footer
+  console.log(
+    'inside updateKeyInViewMap',
+    // structuredClone(viewMap),
+    fieldId,
+    fieldViewId,
+    newKey
+  );
+  for (const key in viewMap) {
+    if (key == fieldId && viewMap[key]['fieldviews_id']) {
+      viewMap[key].key = newKey;
+      console.log('updateKeyInViewMap >>>>', viewMap);
+    }
+    if (key.hasOwnProperty('childs')) {
+      updateKeyInViewMap(viewMap[key]['childs'], fieldId, fieldViewId, newKey);
+    }
+  }
+};
