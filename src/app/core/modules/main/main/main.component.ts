@@ -1028,6 +1028,7 @@ export class MainComponent {
                 },
                 container: {
                   1240: {
+                    elementType: 7,
                     valRepresentation: 26,
                     visible: {
                       isVisible: true,

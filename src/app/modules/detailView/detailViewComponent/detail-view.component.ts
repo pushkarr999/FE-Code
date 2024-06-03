@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
   CompactType,
@@ -9,6 +10,7 @@ import {
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   convertArrayToObject,
   getKeysFromViewMap,
@@ -268,7 +270,8 @@ export class DetailViewComponent implements OnInit {
     private backendService: BackendService,
     private commonService: CommonService,
     private route: Router,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private snackBar: MatSnackBar
   ) {}
 
   getViewMap(_id: string) {
@@ -377,8 +380,30 @@ export class DetailViewComponent implements OnInit {
       viewMapId: '00000001',
       query: [['_id', 'in', [this.resourceId]]],
     };
-    this.backendService.updateAPI(updateData).subscribe((result: any) => {
-      console.log('UPDATE API RESULTS ', result);
-    });
+    this.backendService.updateAPI(updateData).subscribe(
+      (result: any) => {
+        console.log('UPDATE API RESULTS ', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (err) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'An error occurred',
+          },
+        });
+      }
+    );
   }
 }

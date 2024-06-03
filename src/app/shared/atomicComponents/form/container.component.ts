@@ -226,10 +226,12 @@ export class ContainerComponent {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: this.magicModeEnabled,
+        enabled:
+          this.magicModeEnabled && this.element['1240'].elementType !== 7,
       },
       resizable: {
-        enabled: this.magicModeEnabled,
+        enabled:
+          this.magicModeEnabled && this.element['1240'].elementType !== 7,
         handles: {
           s: true,
           e: true,
