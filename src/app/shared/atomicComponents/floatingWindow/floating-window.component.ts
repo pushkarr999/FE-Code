@@ -2993,13 +2993,15 @@ export class FloatingWindowComponent implements OnInit {
   };
   ngOnInit() {
     this.selectedElement = this.element.field;
-    if (this.element.action == 'create') {
+    if (
+      this.element.action == 'create' &&
+      this.element.field.valueType != undefined
+    ) {
       //! DANGEROUS HARDCODE FOR KEY
       this.gridsterPolicy['TABS']['1240'].childs['Tab2'].childs.container[
         '1240'
       ].childs.key['1240'].canEdit = true;
     }
-    console.log('SELECTED ELEMENT ', this.element);
 
     this.getViewMap();
 

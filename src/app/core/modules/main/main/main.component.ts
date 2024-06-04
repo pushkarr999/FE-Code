@@ -1482,7 +1482,7 @@ export class MainComponent {
         this.selectedElement = element;
         this.toggleWindow();
       });
-    this.getViewMap('00000004'); // gor navbar
+    this.getViewMap('00000004'); // for navbar
   }
 
   serialize(obj: any): string {

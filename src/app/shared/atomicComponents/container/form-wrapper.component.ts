@@ -295,7 +295,7 @@ export class FormWrapperComponent
   }
 
   onChange = (input: any) => {
-    console.log('FormWrapper VLAUE WRITE VALUE', input);
+    console.log('FormWrapper VALUE WRITE VALUE', input);
     this.writeValue(input);
   };
 

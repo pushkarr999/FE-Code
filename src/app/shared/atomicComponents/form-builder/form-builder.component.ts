@@ -464,7 +464,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item.dataTransfer.getData('application/json')
     );
     let action = droppedElement['action'];
-    console.log('Action is', action, droppedElement);
+    console.log('Action is', action, structuredClone(droppedElement));
     if (action === 'create' && droppedElement['1240'].data !== undefined) {
       droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
@@ -703,7 +703,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         floatingWindow['fieldviews_id'] = fieldView._id;
         this.commonService.handleSelect({
           field: floatingWindow,
-          action: 'create',
+          action: 'create', // can be existingField
         });
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
