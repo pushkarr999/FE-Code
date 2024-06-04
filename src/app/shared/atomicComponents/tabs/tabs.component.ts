@@ -118,6 +118,7 @@ export class TabsComponent implements AfterViewInit {
   fieldViewData: Array<any> = []
   addTabAndContainer = ["tab", "container"]
   addFieldInViewMap: any = {}
+  tabIndex: number = 0
 
   @ViewChild('scrollableTabHeader') scrollableTabHeader!: ElementRef;
   @ViewChild('header') header!: ElementRef;
@@ -596,9 +597,9 @@ export class TabsComponent implements AfterViewInit {
 
   addNewTab() {
     
-    for(let addTAndC of this.addTabAndContainer){
-      this.addFieldsForNewTab(addTAndC)
-    }
+    // for(let addTAndC of this.addTabAndContainer){
+      this.addFieldsForNewTab(this.addTabAndContainer[this.tabIndex])
+    // }
     let newTabKey = 'Tab' + +Math.floor(1000 + Math.random() * 9000);
     let allTabNames = [];
     for (let tab in this.element.childs) {
@@ -700,16 +701,20 @@ export class TabsComponent implements AfterViewInit {
     this.backendService.write(fieldViewApiData).subscribe((result) => {
       console.log("Tab field added ", result)
       this.fieldViewData.push(result.savedData)
+      this.tabIndex++
       if(type == "tab"){
         this.addFieldInViewMap = {
           key: field.key,
           fieldviews_id: result.savedData._id,
 
         }
-  
       }else if(type == "container"){
         this.addFieldInViewMap = {...this.addFieldInViewMap, childs: { [field["_id"] as string]: {key: field.key, fieldviews_id: result.savedData._id}}}
         this.insertInViewMap(this.addFieldInViewMap)
+      }
+      console.log("Tab index in add new Field views ", this.tabIndex)
+      if(this.tabIndex < this.addTabAndContainer.length){
+        this.addFieldsForNewTab(this.addTabAndContainer[this.tabIndex])
       }
     }, error=> {
       console.log("Error in tab while adding field view ", error)
