@@ -377,7 +377,7 @@ export class DetailViewComponent implements OnInit {
       roles_id: '00000001',
       data: convertArrayToObject(item.fValue),
       source: this.collection,
-      viewMapId: '00000001',
+      viewMapId: '00000002',
       query: [['_id', 'in', [this.resourceId]]],
     };
     this.backendService.updateAPI(updateData).subscribe(

@@ -299,10 +299,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       disableWarnings: false,
       scrollToNewItems: false,
     };
-    console.log(
-      'SETTING GRIDSTER OPTIONS in FB ',
-      this.activeGridtserOption.draggable
-    );
+    // console.log(
+    //   'SETTING GRIDSTER OPTIONS in FB ',
+    //   this.activeGridtserOption.draggable
+    // );
   }
 
   //---handles resize events to resize gridster of magic mode nav
@@ -454,7 +454,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     return childGroup;
   }
-
 
   onLayoutChange(item: any, itemComponent: any) {
     console.log(' layout change in div on  ', item, itemComponent);

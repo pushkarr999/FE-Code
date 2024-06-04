@@ -95,10 +95,10 @@ export const makeGridsterPolicy = (
 };
 
 export const combineData = (policy: any, data: any) => {
-  console.log('combining Policy ', policy);
+  // console.log('combining Policy ', policy);
 
   for (let element in policy) {
-    console.log('combining Policy ', element, policy);
+    // console.log('combining Policy ', element, policy);
     if (
       policy[element] !== undefined &&
       policy[element].key !== undefined &&
@@ -360,7 +360,6 @@ export const getRecursiveFvalue = (
   extra: any
 ) => {
   for (let field in policy) {
-    console.log('Policy of field in get value', policy, policy[field]);
     if (
       policy[field] !== undefined &&
       policy[field].key !== undefined &&
@@ -697,4 +696,38 @@ export function mergeArrayOfObjects(arr: any) {
     result[key] = obj[key]; // Assign the key-value pair to the result object
     return result;
   }, {});
+}
+
+export function updateKeyInViewMap(
+  viewMap: any,
+  fieldId: any,
+  fieldViewId: any,
+  newKey: any
+): boolean {
+  let shouldStop = false;
+  for (const key in viewMap) {
+    // console.log(
+    //   'update key ..',
+    //   key,
+    //   structuredClone(viewMap),
+    //   fieldId,
+    //   fieldViewId,
+    //   newKey,
+    //   key == fieldId,
+    //   viewMap[key].fieldviews_id == fieldViewId
+    // );
+    if (key == fieldId && viewMap[key].fieldviews_id == fieldViewId) {
+      viewMap[key].key = newKey;
+      shouldStop = true;
+    }
+    if (viewMap[key].hasOwnProperty('childs') == true) {
+      shouldStop = updateKeyInViewMap(
+        viewMap[key].childs,
+        fieldId,
+        fieldViewId,
+        newKey
+      );
+    }
+  }
+  return shouldStop;
 }

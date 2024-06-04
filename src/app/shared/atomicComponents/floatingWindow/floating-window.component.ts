@@ -15,6 +15,7 @@ import {
   getRecursiveFvalue,
   removeFromViewMap,
   unflattenObject,
+  updateKeyInViewMap,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -3114,14 +3115,49 @@ export class FloatingWindowComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.editingFieldView.fieldviews_id]]],
     };
-    // const temp = fieldViewData.data.view;
 
     console.log(
-      'fieldViewData before update call',
-      this.element,
-      fieldViewData,
-      fieldData
+      'viewMap updated..',
+      this.viewMap['body'],
+      this.editingField._id
     );
+
+    let shouldStop = updateKeyInViewMap(
+      this.viewMap['body'],
+      this.editingField._id,
+      this.editingFieldView.fieldviews_id,
+      fields.key
+    );
+    if (!shouldStop) {
+      shouldStop = updateKeyInViewMap(
+        this.viewMap['header'],
+        this.editingField._id,
+        this.editingFieldView.fieldviews_id,
+        fields.key
+      );
+      if (!shouldStop) {
+        shouldStop = updateKeyInViewMap(
+          this.viewMap['footer'],
+          this.editingField._id,
+          this.editingFieldView.fieldviews_id,
+          fields.key
+        );
+      }
+    }
+
+    const viewMapData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        view: this.viewMap,
+      },
+      source: 'viewmaps',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.viewMapId]]],
+    };
+    this.backendService.updateAPI(viewMapData).subscribe((result) => {});
 
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
