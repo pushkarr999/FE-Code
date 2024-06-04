@@ -415,6 +415,7 @@ export const getKeysFromObject = (
 ) => {
   if (mapObject !== undefined) {
     for (let obj in mapObject) {
+      console.log("Map Object in keys ", obj, "Map obj value ", mapObject[obj])
       //this block of if is used for tables, it pushes key normally if not a table but if its a child inside table it pushes with a dot
       if (isNotPresent(mapObject[obj].elementType)) {
         if (tableElementKey === '' && tableElementKey !== undefined) {

@@ -15,7 +15,7 @@ export class LabelTextComponent implements OnInit {
       this.item.label.length > 25 &&
       !this.item.skipValidation
     ) {
-      this.item.label = this.item.label.substring(0, 22) + '...';
+      // this.item.label = this.item.label.substring(0, 22) + '...';
       console.log('text length greater than 25', this.item.label);
     }
   }

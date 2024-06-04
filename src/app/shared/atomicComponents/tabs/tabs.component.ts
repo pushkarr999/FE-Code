@@ -114,6 +114,10 @@ export class TabsComponent implements AfterViewInit {
     users_id: '00000001',
     roles_id: '00000001',
   }
+  fieldData: Array<FieldInterface> = []
+  fieldViewData: Array<any> = []
+  addTabAndContainer = ["tab", "container"]
+  addFieldInViewMap: any = {}
 
   @ViewChild('scrollableTabHeader') scrollableTabHeader!: ElementRef;
   @ViewChild('header') header!: ElementRef;
@@ -591,7 +595,10 @@ export class TabsComponent implements AfterViewInit {
   }
 
   addNewTab() {
-    this.addFieldsForNewTab()
+    
+    for(let addTAndC of this.addTabAndContainer){
+      this.addFieldsForNewTab(addTAndC)
+    }
     let newTabKey = 'Tab' + +Math.floor(1000 + Math.random() * 9000);
     let allTabNames = [];
     for (let tab in this.element.childs) {
@@ -612,7 +619,7 @@ export class TabsComponent implements AfterViewInit {
 
   }
 
-  addFieldsForNewTab(){
+  addFieldsForNewTab(type: string){
     const apiData = {
       ...this.commonApiData,
       data: {
@@ -628,16 +635,31 @@ export class TabsComponent implements AfterViewInit {
     };
     this.backendService.write(apiData).subscribe(
       (result: any) => {
+        console.log("Field data ", result)
+        if(result.savedData != undefined){
           this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Successfully created field',
-          },
-        });
-        this.addFieldViewForNewTab(result.savedData);
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isSuccess: true,
+              title: 'Successfully created field',
+            },
+          });
+          console.log("Field saved data ", result.savedData)
+          this.fieldData.push(result.savedData)
+          this.addFieldViewForNewTab(result.savedData, type);
+        }else if("error" in result){
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: "start",
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: "Some error occured while creating field"
+            }
+          })
+        }
       },
       (err) => {
         console.log('Error in tab while adding fields: ', err);
@@ -645,14 +667,27 @@ export class TabsComponent implements AfterViewInit {
     );
   }
 
-  addFieldViewForNewTab(field: FieldInterface){
-    const fieldViewData = {
+  addFieldViewForNewTab(field: FieldInterface, type: string){
+    console.log("Field in add field view ", field)
+    console.log("Type in add field view ", type)
+    const fieldViewData: {cta: object, "1240": object, theme?: object} = {
         cta: this.lastTabValue["1240"]?.cta||this.lastTabValue.cta,
         "1240": {
-          layout: {x: this.lastTabValue["1240"].layout.x + 1, y: this.lastTabValue["1240"].layout.y + 1, rows: this.lastTabValue["1240"].layout.rows + 1, cols: this.lastTabValue["1240"].layout.cols +1},
-          theme: this.lastTabValue["1240"].theme
+          layout: type == "tab" ? 
+                  {x: this.lastTabValue["1240"].layout.x + 1, y: this.lastTabValue["1240"].layout.y + 1, rows: this.lastTabValue["1240"].layout.rows + 1, cols: this.lastTabValue["1240"].layout.cols +1}
+              : {
+                    "x" : 0,
+                    "y" : 1,
+                    "rows" : 60,
+                    "cols" : 60
+                  },
+                  "valRepresentation" : 26,
+                  "fValue" : 2
+                },
+            }
+      if(type == "tab"){
+        fieldViewData["theme"] = this.lastTabValue["1240"].theme
       }
-    }
     const fieldViewApiData = {
       ...this.commonApiData,
       data: {
@@ -664,19 +699,27 @@ export class TabsComponent implements AfterViewInit {
     }
     this.backendService.write(fieldViewApiData).subscribe((result) => {
       console.log("Tab field added ", result)
-      const addFieldInViewMap = {
-        key: field.key,
-        fieldviews_id: result.savedData._id
+      this.fieldViewData.push(result.savedData)
+      if(type == "tab"){
+        this.addFieldInViewMap = {
+          key: field.key,
+          fieldviews_id: result.savedData._id,
+
+        }
+  
+      }else if(type == "container"){
+        this.addFieldInViewMap = {...this.addFieldInViewMap, childs: { [field["_id"] as string]: {key: field.key, fieldviews_id: result.savedData._id}}}
+        this.insertInViewMap(this.addFieldInViewMap)
       }
-      this.insertInViewMap(addFieldInViewMap, field, result.savedData)
     }, error=> {
       console.log("Error in tab while adding field view ", error)
     })
 
   }
 
-  insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
-    let id: string = field._id || '';
+  // field: FieldInterface, fieldView: FieldInterface
+  insertInViewMap(obj: any) {
+    let id: string = this.fieldData[0]._id || '';
     // if (id !== '') {
     //   if (this.gridKey == 'header') {
     //     this.viewMap.header[id] = obj;
@@ -686,9 +729,11 @@ export class TabsComponent implements AfterViewInit {
     //     this.viewMap.footer[id] = obj;
     //   }
     // }
-
-    console.log('ViewMap inserted', this.viewMap);
+    console.log("Obj in insert in view Map ", structuredClone(obj))
+    console.log('ViewMap inserted', structuredClone(this.viewMap));
+    console.log("Grid key in tab ", this.gridKey )
     insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
+    console.log("ViewMap After insert into ", structuredClone(this.viewMap))
     //handle a case in if where the obj goes inside child
     // const data = {
     //   _id: '00000001',
@@ -714,12 +759,12 @@ export class TabsComponent implements AfterViewInit {
         this.gridsterPolicy = structuredClone(this.gridsterPolicy);
         let floatingWindow = structuredClone(newField);
         this.element.childs[id] = {
-          label: field.label,
-          cta: fieldView["1240"]?.cta || fieldView["cta"]
+          label: this.fieldData[0].label,
+          cta: this.fieldViewData[0]["1240"]?.cta || this.fieldViewData[0]["cta"]
         }
         this.lastTab()
         this.changeTab(newField, this.lastTabIndex, false)
-        floatingWindow['fieldviews_id'] = fieldView._id;
+        floatingWindow['fieldviews_id'] = this.fieldViewData[0]._id;
         console.log("Sending data to floating window ", floatingWindow)
         this.commonService.handleSelect({field: floatingWindow as FloatingWindowInterface, action: "create"});
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -737,7 +782,7 @@ export class TabsComponent implements AfterViewInit {
       }
     );
 
-    let newField = { ...field, ...fieldView.view };
+    let newField = { ...this.fieldData[0], ...this.fieldViewData[0].view };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
     if (isNotPresent(newField['1240'].visible)) {
