@@ -20,20 +20,14 @@ export class AppComponent {
     // localStorage.setItem('breadcrumb', '');
     // this.subscription =router.events.subscribe((event)=>{
     //   if(event instanceof NavigationStart){
-    //     console.log("refreshed..", event.url, localStorage.getItem('lastElement'));
     //     const str = localStorage.getItem('lastElement');
     //     if(str != null){
-    //       console.log("refreshed..", JSON.parse(str));
-          
     //     }
     //   }
     // })
-    
   }
   ngOnInit() {
     this.iconRegistryService.registerIconsFromSVG();
-
-    console.log('inside app component', this.router);
 
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -43,5 +37,3 @@ export class AppComponent {
     });
   }
 }
-
-

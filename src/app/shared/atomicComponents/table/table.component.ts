@@ -133,7 +133,7 @@ export class TableComponent implements OnChanges {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-        console.log('Changes on table', this.magicModeEnabled);
+
         this.setGridsterOptions();
       });
 
@@ -148,7 +148,7 @@ export class TableComponent implements OnChanges {
     // if (this.columnData['type'] == 'list')
     // ! edit this for groupBy later
     this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-    console.log('TABLE INIT ', this.dataSource.data);
+
     if (this.columnWidth > 0)
       this.gridsterTableOptions.fixedColWidth = this.columnWidth;
     this.gridsterTableOptions.minCols = this.element.layout?.cols || 60;
@@ -233,16 +233,8 @@ export class TableComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('Changes on table', this.magicModeEnabled);
     this.gridsterTableOptions.fixedColWidth = this.columnWidth;
     this.setGridsterOptions();
-    console.log(
-      'This is the new table data',
-      this.columnData,
-      changes,
-      this.columnWidth,
-      this.element
-    );
     let cols = 0;
     if (this.element.childs !== undefined) {
       let childKeys = Object.keys(this.element.childs);
@@ -263,9 +255,8 @@ export class TableComponent implements OnChanges {
   callCta(column: FieldInterface, row: any, index: number) {
     const magicModeEnabled = this.commonService.getMagicMode();
     const editMode = this.commonService.getEditMode();
-    console.log('editMode and magicMode', editMode, magicModeEnabled);
+
     if (!editMode) {
-      console.log('Table Clicked', column, row);
       let cta = column.cta;
 
       //this cta routes
@@ -327,15 +318,13 @@ export class TableComponent implements OnChanges {
           let childX: any = this.element.childs[key]['1240'].layout?.x;
 
           let colSpan = childCols + childX;
-          console.log('Child Found', x, childX, colSpan);
+
           if (x > childX && x < colSpan) {
             child = this.element.childs[key];
           }
         }
       });
     }
-
-    console.log('Child Found', child);
 
     //! PUSH ALL PROPERTIES IN FIELD_VIEW
     let apiChild = {
@@ -373,14 +362,6 @@ export class TableComponent implements OnChanges {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [child['_id']]]],
     };
-
-    console.log(
-      'Dropped ELement In Table',
-      itemComponent,
-      droppedElement,
-      this.element,
-      this.viewMap
-    );
 
     if (droppedElement['action'] == 'existingField')
       this.createFieldViews(itemComponent, droppedElement, updatedFieldView);
@@ -432,10 +413,8 @@ export class TableComponent implements OnChanges {
       source: 'fieldviews',
     };
 
-    console.log('FIELD VIEW NEW', data);
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -450,9 +429,7 @@ export class TableComponent implements OnChanges {
           fieldViews
         );
       },
-      (err) => {
-        console.log('search error: ', err);
-      }
+      (err) => {}
     );
   }
 
@@ -478,7 +455,7 @@ export class TableComponent implements OnChanges {
       let child: any = this.viewMap.body[bodyKeys[0]].childs;
       child[fieldId] = insertObj;
     }
-    console.log('This is the viewMap', this.viewMap, bodyKeys[0]);
+
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -501,9 +478,7 @@ export class TableComponent implements OnChanges {
           fieldId
         );
       },
-      (err) => {
-        console.log('search error: ', err);
-      }
+      (err) => {}
     );
   }
 
@@ -533,11 +508,8 @@ export class TableComponent implements OnChanges {
           field: droppedView,
           action: 'create',
         });
-        console.log('result of update viewMap', result);
       },
-      (err) => {
-        console.log('search error: ', err);
-      }
+      (err) => {}
     );
   }
 
@@ -558,16 +530,13 @@ export class TableComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fields', result);
         this.createNewFieldViews(
           fieldViews,
           result.savedData,
           updatedFieldView
         );
       },
-      (err) => {
-        console.log('search error: ', err);
-      }
+      (err) => {}
     );
   }
 
@@ -595,7 +564,6 @@ export class TableComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
@@ -609,15 +577,12 @@ export class TableComponent implements OnChanges {
         );
         // this.insertInViewMap(viewMapObj, field, result.savedData);
       },
-      (err) => {
-        console.log('search error: ', err);
-      }
+      (err) => {}
     );
   }
 
   hoverFunction(column: FieldInterface, skipCols: number) {
     if (column['_id'] !== undefined && column['1240'].layout !== undefined) {
-      console.log('Drag enter called', column, this.element);
       column['1240'].layout.x += skipCols;
       column['1240'].layout = { ...column['1240'].layout };
     }
@@ -625,12 +590,10 @@ export class TableComponent implements OnChanges {
 
   dropFunction(event: any) {
     event.preventDefault();
-    console.log('This is a drop function');
   }
 
   handleSelect(element: FieldInterface, event: Event) {
     event.stopPropagation();
-    console.log('Element is clicked', this.magicModeEnabled);
 
     if (this.magicModeEnabled) {
       this.commonService.handleSelect({ field: element, action: 'edit' });
@@ -638,7 +601,6 @@ export class TableComponent implements OnChanges {
   }
 
   onResizeChanged(item: any, element: any) {
-    console.log('Item Resized', element['$item']);
     if (this.magicModeEnabled && this.columns !== undefined) {
       let fields: FieldInterface = {};
       let fieldViews: FieldInterface = {};
@@ -666,14 +628,10 @@ export class TableComponent implements OnChanges {
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.columns[item].fieldviews_id]]],
       };
-      console.log('fieldviewsDATA Resized ', fieldViewData);
+
       this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {
-          console.log('field updated', fieldViewResult);
-        },
-        (error: any) => {
-          console.log('error while updating', error);
-        }
+        (fieldViewResult: any) => {},
+        (error: any) => {}
       );
     }
   }
@@ -686,13 +644,11 @@ export class TableComponent implements OnChanges {
         this.columns !== undefined &&
         this.cloneColumns !== undefined
       ) {
-        console.log('Column Changed Happened', item);
         let keys = Object.keys(this.columns);
         for (let child of keys) {
           let clone = this.cloneColumns[child];
           let og = this.columns[child];
           if (clone['1240'].layout.x != og['1240'].layout.x) {
-            console.log('There is a change in', og);
             if (this.magicModeEnabled) {
               let fields: FieldInterface = {};
               let fieldViews: FieldInterface = {};
@@ -717,26 +673,18 @@ export class TableComponent implements OnChanges {
                 // "viewMapId": "00000001",
                 query: [['_id', 'in', [og.fieldviews_id]]],
               };
-              console.log('fieldviewsDATA ', fieldViewData);
+
               this.backendService.updateAPI(fieldViewData).subscribe(
-                (fieldViewResult: any) => {
-                  console.log('field updated', fieldViewResult);
-                },
-                (error: any) => {
-                  console.log('error while updating', error);
-                }
+                (fieldViewResult: any) => {},
+                (error: any) => {}
               );
             }
           }
         }
         this.cloneColumns = structuredClone(this.columns);
-        console.log('Updated and new copy', this.cloneColumns, this.columns);
       }
     }, 20);
-    console.log('Item changed', item, element);
   }
 
-  onDrop() {
-    console.log('This is a drop');
-  }
+  onDrop() {}
 }

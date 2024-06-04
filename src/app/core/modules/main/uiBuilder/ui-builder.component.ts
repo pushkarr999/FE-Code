@@ -133,9 +133,7 @@ export class UiBuilderComponent {
     private router: Router,
     private backendService: BackendService,
     private snackBar: MatSnackBar
-  ) {
-    console.log('isMagic', this.isMagic);
-  }
+  ) {}
 
   field: FieldInterface = {
     key: 'key1',
@@ -324,9 +322,8 @@ export class UiBuilderComponent {
     ) {
       this.commonService.callCta(item);
     }
-    console.log('Clicked Item', item);
+
     if (!isNotPresent(item.cta) && !editMode) {
-      console.log('editMode', editMode);
       this.commonService.callCta(item);
     }
   }
@@ -343,7 +340,6 @@ export class UiBuilderComponent {
     item['gridKey'] = this.gridKey;
     event?.dataTransfer.setData('application/json', JSON.stringify(item));
     event.dataTransfer.dropEffect = 'move';
-    console.log('drag started', item, event);
   }
   //-----------------------------------------
 
@@ -352,7 +348,7 @@ export class UiBuilderComponent {
       item.dataTransfer.getData('application/json')
     );
     let action = droppedElement['action'];
-    console.log('Action is', action, droppedElement);
+
     if (action === 'create' && droppedElement['1240'].data !== undefined) {
       droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
@@ -385,14 +381,6 @@ export class UiBuilderComponent {
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
-      console.log(
-        'BIFURCATED FIELDS ',
-        this.gridsterPolicy[item],
-        fields,
-        'FIELDVIEWS ',
-        structuredClone(fieldViews),
-        extra
-      );
       const fieldViewData = {
         orgs_id: '00000002',
         departments_id: '00000001',
@@ -403,7 +391,7 @@ export class UiBuilderComponent {
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
-      console.log('fieldviewsDATA ', fieldViewData);
+
       if (this.gridsterPolicy[item].fieldviews_id != undefined) {
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
@@ -416,7 +404,6 @@ export class UiBuilderComponent {
                 title: fieldViewResult.message,
               },
             });
-            console.log('field updated', fieldViewResult);
           },
           (error: any) => {
             this.snackBar.openFromComponent(ToasterComponent, {
@@ -428,7 +415,6 @@ export class UiBuilderComponent {
                 title: error.error.message,
               },
             });
-            console.log('error while updating', error);
           }
         );
       }
@@ -450,7 +436,6 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fields', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -472,7 +457,6 @@ export class UiBuilderComponent {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }
@@ -509,10 +493,8 @@ export class UiBuilderComponent {
       source: 'fieldviews',
     };
 
-    console.log('FIELD VIEW NEW', data);
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -544,7 +526,6 @@ export class UiBuilderComponent {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }
@@ -569,7 +550,6 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
@@ -596,7 +576,6 @@ export class UiBuilderComponent {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }
@@ -634,7 +613,6 @@ export class UiBuilderComponent {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('result of update viewMap', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -655,7 +633,6 @@ export class UiBuilderComponent {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
 
@@ -675,7 +652,6 @@ export class UiBuilderComponent {
 
     this.gridsterPolicy[id] = newField;
     this.gridsterPolicy = structuredClone(this.gridsterPolicy);
-    console.log('FIELD FOR HANDLESELECT ', newField, newField['1240']);
 
     const handleSelectField = {
       ...structuredClone(newField),
@@ -685,12 +661,5 @@ export class UiBuilderComponent {
       field: handleSelectField,
       action: 'create',
     });
-    console.log(
-      'Updated Policy',
-      this.gridsterPolicy,
-      field,
-      structuredClone(handleSelectField),
-      fieldView
-    );
   }
 }

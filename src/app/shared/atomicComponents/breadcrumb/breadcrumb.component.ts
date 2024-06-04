@@ -26,9 +26,7 @@ export interface BreadCrumb {
   encapsulation: ViewEncapsulation.None, //! should not be used, figure out some other way to apply css
 })
 export class BreadcrumbComponent implements OnInit, OnChanges {
-  constructor(private commonService: CommonService, private router: Router) {
-    console.log('breadcrumb constructor');
-  }
+  constructor(private commonService: CommonService, private router: Router) {}
 
   currentUrl = this.router.url;
 
@@ -44,21 +42,17 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     this.visibleCrumbs = this.commonService.visibleCrumb;
     this.hiddenCrumbs = this.commonService.hiddenCrumb;
 
-
-    console.log('breadcrumb init', this.breadcrumb);
-
     if (this.breadcrumb && this.breadcrumb.length == 0) {
       const str = localStorage.getItem('lastElement');
-      console.log('refreshed..', str);
+
       if (str != null) {
         let obj = JSON.parse(str);
-        console.log('check local breadcrumb', structuredClone(this.breadcrumb));
+
         // this.breadcrumb.push(obj);
         this.visibleCrumbs.push(obj);
       }
     }
 
-    console.log('visible crumb..', structuredClone(this.visibleCrumbs));
     this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
 
     this.commonService
@@ -73,23 +67,14 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     this.commonService
       .getBreadCrumbMarginListener()
       .subscribe((margin: number) => {
-        console.log('Margin Loaded', margin);
         setTimeout(() => {
           this.margin = margin;
         }, 200);
       });
   }
-  ngOnChanges(changes: SimpleChanges): void {
-    console.log('changed...');
-  }
+  ngOnChanges(changes: SimpleChanges): void {}
 
   onClick(item: BreadcrumbInterface) {
-    console.log('onclick...', this.lastCrumb, '>>>>', item);
-    console.log(
-      'current url:',
-      item.url,
-      !areObjectsEqual(this.lastCrumb.params, item.params)
-    );
     if (
       item.label != '...' &&
       (this.lastCrumb.url != item.url ||
@@ -110,8 +95,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
 
       this.breadcrumb.push(item);
       this.commonService.setBreadcrumb(this.breadcrumb);
-      console.log('last crumb url is same as clicked url');
     }
   }
-
 }

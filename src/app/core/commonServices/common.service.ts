@@ -10,7 +10,6 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 @Injectable({
   providedIn: 'root',
 })
-
 export class CommonService {
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
@@ -90,19 +89,15 @@ export class CommonService {
     }
 
     try {
-      console.log('got some solution..', structuredClone(this.breadcrumb));
       if (this.breadcrumb.length > 0) {
         localStorage.setItem(
           'lastElement',
           JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
         );
       }
-    } catch (error) {
-      console.log('got an error..');
-    }
+    } catch (error) {}
 
     // const str = localStorage.getItem('lastElement');
-    // console.log("get string from local", str);
 
     this.breadcrumbListener.next(this.breadcrumb);
   }
@@ -147,12 +142,10 @@ export class CommonService {
     return this.gridsterListener.asObservable();
   }
 
-
   getPageListener() {
     return this.pageListener.asObservable();
   }
   changePage(page: number) {
-    console.log('PAGE chnage event called in cs');
     this.pageListener.next(page);
   }
 

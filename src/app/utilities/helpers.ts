@@ -11,8 +11,6 @@ export const isNotPresent = (data: any) => {
 };
 
 export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
-  console.log('entered modifyBreadcrumb in helpers..');
-
   const arr1 = [
     breadcrumb[0],
     { label: '...', url: '/dummy' },
@@ -95,10 +93,7 @@ export const makeGridsterPolicy = (
 };
 
 export const combineData = (policy: any, data: any) => {
-  // console.log('combining Policy ', policy);
-
   for (let element in policy) {
-    // console.log('combining Policy ', element, policy);
     if (
       policy[element] !== undefined &&
       policy[element].key !== undefined &&
@@ -391,7 +386,6 @@ export const getBifurcatedDataFromField = (
   fieldViews: any,
   extra: any
 ) => {
-  console.log('[INPUT] getBifurcatedDataFromField ', mergedField);
   for (let field in mergedField) {
     if (FIELD_PROPERTIES.includes(field)) {
       fields[field] = mergedField[field];
@@ -427,7 +421,6 @@ export const getKeysFromObject = (
           ) {
             keys[tableElementKey] = {};
           }
-          console.log('Keys is this', keys);
 
           if (tableElementKey !== undefined)
             keys[tableElementKey][mapObject[obj].key] = 1;
@@ -485,7 +478,6 @@ export const getKeysFromViewMap = (
   tableViewIds?: string[],
   tableProjection?: any
 ) => {
-  console.log('currentViewMap', viewMap);
   if (!isNotPresent(viewMap['header'])) {
     let header: { [key: string]: viewMapHelperInterface } = viewMap['header'];
     getKeysFromObject(
@@ -559,7 +551,6 @@ export const flattenObject2 = (obj: any, prefix: string = ''): any => {
   }, {});
 };
 export const convertArrayToObject = (array: any[]) => {
-  console.log('convertArrayToObject ', array);
   // Initialize an empty object to store the merged key-value pairs
   let result: any = {};
 
@@ -612,14 +603,11 @@ export const insertIntoViewMap = (
 
 //   for (const fid in viewMap) {
 //     if (viewMap.hasOwnProperty(fid)) {
-//       console.log('view details checking if', viewMap[fid]);
 //       if (viewMap[fid] && viewMap[fid].fieldviews_id == fieldViewId) {
-//         console.log('view details inside if', viewMap[fid]);
 //         delete viewMap[fid];
 //         removedFieldViewId = true;
 //         return removedFieldViewId;
 //       } else if (viewMap[fid].hasOwnProperty('childs')) {
-//         console.log('view details childs if', viewMap[fid].childs);
 //         removedFieldViewId = removeFromViewMap(
 //           viewMap[fid].childs,
 //           fieldViewId
@@ -644,7 +632,6 @@ export const removeFromViewMap = (
         removedFieldViewId = true;
         // No return here, to continue checking other elements in the loop
       } else if (viewMap[fid].hasOwnProperty('childs')) {
-        console.log('view details childs if', viewMap[fid].childs);
         // Update removedFieldViewId based on the recursive call
         removedFieldViewId =
           removeFromViewMap(viewMap[fid].childs, fieldViewId) ||
@@ -665,7 +652,6 @@ export function getPartialEditValue(
     // Check if the key exists in the second object
     if (validationValue.hasOwnProperty(key)) {
       // If the values for the matching key are different, store in the third object
-      console.log('value changed: ', returnValue, validationValue, formFields);
       if (formFields[key] != validationValue[key]) {
         returnValue[key] = formFields[key];
       }
@@ -706,16 +692,6 @@ export function updateKeyInViewMap(
 ): boolean {
   let shouldStop = false;
   for (const key in viewMap) {
-    // console.log(
-    //   'update key ..',
-    //   key,
-    //   structuredClone(viewMap),
-    //   fieldId,
-    //   fieldViewId,
-    //   newKey,
-    //   key == fieldId,
-    //   viewMap[key].fieldviews_id == fieldViewId
-    // );
     if (key == fieldId && viewMap[key].fieldviews_id == fieldViewId) {
       viewMap[key].key = newKey;
       shouldStop = true;

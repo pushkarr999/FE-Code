@@ -73,13 +73,12 @@ export class ButtonComponent {
 
   ngOnInit() {
     if (this.element) {
-      console.log('element passed to app-button', this.element);
     }
   }
 
   callCta(item: FieldInterface) {
     const editMode = this.commonService.getEditMode();
-    console.log('Clicked Item', item);
+
     this.isMenuOpen = !this.isMenuOpen;
     if (
       editMode &&

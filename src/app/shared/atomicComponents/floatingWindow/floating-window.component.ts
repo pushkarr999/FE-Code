@@ -3029,14 +3029,7 @@ export class FloatingWindowComponent implements OnInit {
         ...this.editingField,
         fieldviews_id: structuredClone(data.result.fieldView[0]._id),
       };
-      console.log(
-        'combinedData ',
-        structuredClone(data.result.fieldView[0]),
-        combinedData,
-        combinedData.valueType
-      );
       combineData(this.gridsterPolicy, combinedData);
-      console.log('ADDING STRING FORM ', this.gridsterPolicy);
 
       //! DANGEROUS HARDCODE TO REPLACE VAL_REPRESENTATION
       if (combinedData.type !== undefined) {
@@ -3046,14 +3039,12 @@ export class FloatingWindowComponent implements OnInit {
           valTypeData[combinedData.type];
       }
       this.gridsterPolicy = structuredClone(this.gridsterPolicy);
-      console.log('ADDING STRING FORM ', this.gridsterPolicy);
+
       this.isLoading = false;
     });
-    console.log('GRIDSTER POLICY SET ', this.gridsterPolicy);
   }
 
   print() {
-    console.log('GRIDSTER POLICY SET ', this.gridsterPolicy);
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
@@ -3061,14 +3052,6 @@ export class FloatingWindowComponent implements OnInit {
     fields = unflattenObject(fields);
     fieldViews = unflattenObject(fieldViews);
     extra = unflattenObject(extra);
-    console.log(
-      'BIFURCATED FIELDS ',
-      this.gridsterPolicy,
-      fields,
-      fieldViews,
-      extra,
-      this.element
-    );
     const fieldData = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -3079,7 +3062,6 @@ export class FloatingWindowComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.editingField._id]]],
     };
-    console.log('editingFieldView ', fieldViews);
 
     fieldViews = {
       ...fieldViews,
@@ -3117,12 +3099,6 @@ export class FloatingWindowComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.editingFieldView.fieldviews_id]]],
     };
-
-    console.log(
-      'viewMap updated..',
-      this.viewMap['body'],
-      this.editingField._id
-    );
 
     let shouldStop = updateKeyInViewMap(
       this.viewMap['body'],
@@ -3163,11 +3139,8 @@ export class FloatingWindowComponent implements OnInit {
 
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
-        console.log('field updated', fieldResult);
-
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
-            console.log('field updated', fieldViewResult);
             // close floating window
             this.commonService.changePage(0);
             this.notifyMain();
@@ -3191,18 +3164,13 @@ export class FloatingWindowComponent implements OnInit {
                 title: error.error.message,
               },
             });
-            console.log('error while updating', error);
           }
         );
       },
-      (error: any) => {
-        console.log('error while updating', error);
-      }
+      (error: any) => {}
     );
   }
   delete() {
-    console.log('element to be deleted..', this.selectedElement, this.viewMap);
-
     let fieldId = this.selectedElement._id;
     let fieldViewId: string | undefined;
     if (this.selectedElement.fieldviews_id == undefined) {
@@ -3227,7 +3195,7 @@ export class FloatingWindowComponent implements OnInit {
     this.backendService.delete(fieldViewToBeDeleted).subscribe(
       (result) => {
         let removedFieldViewId = false;
-        console.log('On delete view details', structuredClone(this.viewMap));
+
         this.getViewMap();
         if (this.viewMap != undefined) {
           removedFieldViewId = removeFromViewMap(

@@ -116,9 +116,8 @@ export class TabsComponent implements AfterViewInit {
     this.magicModeEnabled = this.commonService.getMagicMode();
 
     let tabIndexes = this.commonService.getTabIndexes();
-    console.log('TAB INIT CALLED', tabIndexes);
+
     if (isNotPresent(tabIndexes[this.element.key])) {
-      console.log('TAB INIT CALLED', this.activeTabIndex);
       this.commonService.setTabIndexes(this.element.key, 0);
     } else {
       this.activeTabIndex = tabIndexes[this.element.key];
@@ -417,7 +416,6 @@ export class TabsComponent implements AfterViewInit {
           scrollToNewItems: false,
         };
       } else {
-        console.log('Tabs init changed');
         this.gridsterOptions = {
           gridType: GridType.VerticalFixed,
           compactType: CompactType.None,
@@ -474,7 +472,6 @@ export class TabsComponent implements AfterViewInit {
       }
       this.gridsterOptions = structuredClone(this.gridsterOptions);
     }, 500);
-    console.log('Resize event called', event);
   }
 
   checkPagination() {
@@ -503,10 +500,8 @@ export class TabsComponent implements AfterViewInit {
       this.visibleTabStart = index - this.noOfTabs + 1;
       this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
       this.checkPagination();
-      console.log('Visible Tab', this.visibleTabStart, this.visibleTabEnd);
     }
     if (index < this.visibleTabStart) {
-      console.log('Hi');
       const containerElement = this.scrollableTabHeader.nativeElement;
       containerElement.scrollBy({
         left: -(index + this.visibleTabEnd) * this.tabWidth, // Scroll by 50px horizontally
@@ -514,7 +509,7 @@ export class TabsComponent implements AfterViewInit {
       }); // Scroll right by 50 pixels
       this.visibleTabStart = index;
       this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
-      console.log('Visible Tab', this.visibleTabStart, this.visibleTabEnd);
+
       this.checkPagination();
     }
     this.activeTabIndex = index;
@@ -533,7 +528,6 @@ export class TabsComponent implements AfterViewInit {
     let objectKeys = Object.keys(this.element.childs);
     let key = objectKeys[this.activeTabIndex];
     this.gridsterPolicy = this.element.childs[key].childs;
-    console.log('New Child Policy', structuredClone(this.gridsterPolicy));
   }
 
   paginationPrevious() {
@@ -572,7 +566,6 @@ export class TabsComponent implements AfterViewInit {
 
     let index = this.totalTabs + 1;
     if (allTabNames.includes('Tab ' + index)) {
-      console.log('toa', this.totalTabs + 1);
       while (allTabNames.includes('Tab ' + index)) {
         index++;
       }
@@ -584,7 +577,5 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs++;
     this.nextDisabled = false;
-
   }
-
 }

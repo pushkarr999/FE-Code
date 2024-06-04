@@ -156,7 +156,7 @@ export class DetailViewComponent implements OnInit {
     this.commonService.getPageListener().subscribe((data) => {
       this.viewMap = this.commonService.getViewDetails().viewMap;
       this.viewMapId = this.commonService.getViewDetails().viewMapId;
-      console.log('get page listener ', data);
+
       this.getViewMap('00000002');
     });
     this.subscription = this.commonService
@@ -168,10 +168,9 @@ export class DetailViewComponent implements OnInit {
           }
         }
       });
-    console.log('route ', this.route.url.split('/').at(-1));
+
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRoute.queryParams.subscribe((params) => {
-      console.log('activated route params', params);
       if (params['resourceId'] != undefined) {
         this.resourceId = params['resourceId'];
       }
@@ -183,7 +182,6 @@ export class DetailViewComponent implements OnInit {
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log('Got to magic mode', element);
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
         setTimeout(() => {
@@ -257,7 +255,7 @@ export class DetailViewComponent implements OnInit {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        console.log('Function Name', functionName);
+
         switch (functionName) {
           case 'updateAPI':
             this.updateAPI(element);
@@ -293,12 +291,12 @@ export class DetailViewComponent implements OnInit {
     this.backendService.read(data).subscribe(
       (result: any) => {
         this.isLoading = false;
-        console.log('getViewMap result: ', result);
+
         // this.tableData = [];
 
         this.viewMap = structuredClone(result.result.data.view);
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
-        console.log('VIewMap', this.viewMap);
+
         const [
           fieldKeys,
           fieldViewIDs,
@@ -311,12 +309,10 @@ export class DetailViewComponent implements OnInit {
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
 
-        console.log('Projection', fieldKeys, projection);
         this.getViewData(query, projection, fieldviews_id);
       },
       (err) => {
         this.isLoading = true;
-        console.log('search error: ', err);
       }
     );
   }
@@ -340,7 +336,7 @@ export class DetailViewComponent implements OnInit {
       (result: any) => {
         this.isLoading = false;
         // makeGridsterPolicy()
-        console.log('search result: ', result);
+
         // makeGridsterPolicy()
         // ! softCode this later
         this.gridsterPolicy['header'] = structuredClone(
@@ -360,16 +356,13 @@ export class DetailViewComponent implements OnInit {
           result.result.fieldView,
           result.result.data
         );
-        console.log('New gridster', structuredClone(this.gridsterPolicy));
       },
       (err) => {
         this.isLoading = true;
-        console.log('search error: ', err);
       }
     );
   }
   updateAPI(item: FieldInterface) {
-    console.log('UPDATE API ', item.fValue);
     const updateData = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -382,7 +375,6 @@ export class DetailViewComponent implements OnInit {
     };
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
-        console.log('UPDATE API RESULTS ', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 2000,
           horizontalPosition: 'start',

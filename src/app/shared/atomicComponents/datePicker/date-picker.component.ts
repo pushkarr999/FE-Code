@@ -1,12 +1,17 @@
-import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  Input,
+  ViewChild,
+} from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-
 
 @Component({
   selector: 'app-date-picker',
   templateUrl: './date-picker.component.html',
-  styleUrls: ['./date-picker.component.scss']
+  styleUrls: ['./date-picker.component.scss'],
 })
 export class DatePickerComponent {
   @Input() element!: FieldInterface;
@@ -18,31 +23,27 @@ export class DatePickerComponent {
 
   @ViewChild('dateDialog') menu: any;
 
-
-  ngOnInit(){
+  ngOnInit() {
     this.dateTimeInput = structuredClone(this.element.fValue);
   }
 
-  openMatMenu(){
+  openMatMenu() {
     this.dateTimePicker = structuredClone(this.dateTimeInput);
     this.showDatepicker = true;
     // this.dateTimePicker.open();
   }
-  
-  closeMenu(){
-    console.log("hii")
+
+  closeMenu() {
     this.showDatepicker = false;
   }
 
-  stopPropagation(event: any){
-    if(event.target !== null && event.target.className == 'setButton'){
+  stopPropagation(event: any) {
+    if (event.target !== null && event.target.className == 'setButton') {
       this.dateTimeInput = structuredClone(this.dateTimePicker);
       this.showDatepicker = false;
       this.element.fValue = structuredClone(this.dateTimeInput);
-    }
-    else{
+    } else {
       event.stopPropagation();
     }
   }
-
 }

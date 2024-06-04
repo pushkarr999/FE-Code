@@ -1180,8 +1180,6 @@ export class MainComponent {
       // this.windowWidth = window.innerWidth;
       this.setTopNavOptions();
       this.setSideNavOptions();
-
-      console.log('Resize event called', event);
     }, 500);
   }
 
@@ -1312,7 +1310,6 @@ export class MainComponent {
   //-----------------------------------------------------------------------------
 
   ngAfterViewInit() {
-    // console.log("width",this.header.nativeElement.getBoundingRect().width)
     this.setTopNavOptions();
     this.setSideNavOptions();
   }
@@ -1320,7 +1317,7 @@ export class MainComponent {
     var dragItem = document.querySelector('#item');
     var header = document.querySelector('#header');
     var container = document.querySelector('#mainContainer');
-    console.log('CONTAINER', container, header, dragItem);
+
     var active = false;
     var currentX: any;
     var currentY: any;
@@ -1381,15 +1378,12 @@ export class MainComponent {
     }
   }
   ngOnInit() {
-    console.log('main component init', this.router);
-
     this.makeFloatingWindow();
     let breadcrumb;
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     this.commonService.setBreadcrumb(this.breadcrumb);
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
-      console.log('Got to main', element);
       const editMode = this.commonService.getEditMode();
       if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
         const url: string = element?.cta['click']?.detail?.view as string;
@@ -1400,7 +1394,7 @@ export class MainComponent {
         if (this.magicModeEnabled) {
           queryParams = { ...queryParams, magic: true };
         }
-        console.log('URL in mainComponent ', url);
+
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
@@ -1413,12 +1407,6 @@ export class MainComponent {
         const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
 
         if (!this.breadcrumb.length || crumb.url != lastCrumb.url) {
-          console.log(
-            'get breadcrumb',
-            structuredClone(this.breadcrumb),
-            this.breadcrumb.length
-          );
-
           this.breadcrumb.push(crumb);
           this.commonService.setBreadcrumb(this.breadcrumb);
         }
@@ -1793,17 +1781,8 @@ export class MainComponent {
         this.fieldProjection = projection;
 
         this.getViewData(query, projection, fieldviews_id);
-        console.log(
-          'after getViewData..',
-          'fieldViewIDs:',
-          structuredClone(this.fieldViewIds),
-          'fieldKeys:',
-          structuredClone(this.fieldProjection)
-        );
       },
-      (error) => {
-        console.log('search error: ', error);
-      }
+      (error) => {}
     );
   }
 
@@ -1853,7 +1832,6 @@ export class MainComponent {
           {}
         );
         this.route.queryParams.subscribe((params) => {
-          console.log('route', params);
           if (params['magic'] != undefined) {
             this.magicModeEnabled = params['magic'];
             if (this.magicModeEnabled) {
@@ -1863,11 +1841,8 @@ export class MainComponent {
             }
           }
         });
-        console.log('Navbar Policy..', structuredClone(this.navbarPolicy));
       },
-      (err) => {
-        console.log('search error: ', err);
-      }
+      (err) => {}
     );
   }
 
@@ -1927,7 +1902,7 @@ export class MainComponent {
 
   openInfoTooltip(id: string): void {
     const element = document.getElementById(id);
-    console.log('opening info tooltip ', element);
+
     const positionStrategy = this._overlayPositionBuilder
       .flexibleConnectedTo(element as FlexibleConnectedPositionStrategyOrigin)
       .withPositions([
@@ -1962,14 +1937,11 @@ export class MainComponent {
       tooltipRef.instance.overLayRef = this._overlayRef;
       tooltipRef.instance.description =
         'This is testing tooltip for demo purposes only.';
-      console.log('_overlayRef ', this._overlayRef, positionStrategy.positions);
+
       this._overlayRef.hostElement.addEventListener('click', () => {
-        console.log('_overlayRef ', this._overlayRef);
         this._overlayRef.detach();
       });
       this._overlayRef.backdropClick().subscribe((clickEvent: Event) => {
-        console.log('clickEvent ', clickEvent);
-        console.log('_overlayRef ', this._overlayRef);
         this._overlayRef.detach();
       });
     }
@@ -1982,8 +1954,6 @@ export class MainComponent {
   }
 
   getExistingFields() {
-    console.log('Getting existing fields', this.sourceCollection);
-
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -2007,7 +1977,6 @@ export class MainComponent {
 
     this.backendService.read(data).subscribe(
       (result: any) => {
-        console.log('This is the result', result);
         this.existingFields = result.result.data.fieldListTable;
         this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.TEXT[
           '1240'
@@ -2024,9 +1993,7 @@ export class MainComponent {
           this.magicModePolicy['body']
         );
       },
-      (err) => {
-        console.log('search error: ', err);
-      }
+      (err) => {}
     );
   }
 
@@ -2053,7 +2020,7 @@ export class MainComponent {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        console.log('Function Name', functionName);
+
         switch (functionName) {
           case 'openMagic':
             this.openMagicMode();
@@ -2076,7 +2043,6 @@ export class MainComponent {
   }
 
   filterExistingFields(element: FieldInterface) {
-    console.log('FILTER EXISTING FIELDS', element);
     this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.container[
       '1240'
     ].childs = {};
@@ -2104,7 +2070,7 @@ export class MainComponent {
     let passObject = {
       isMagicEnabled: true,
     };
-    console.log('OPENMAGICMODE');
+
     // this.location.go('magic' + this.router.url);
 
     this.router.navigate([], {
@@ -2157,14 +2123,11 @@ export class MainComponent {
     searchField?: string
   ) {
     if (searchField != undefined && searchField.length > 0) {
-      console.log('FILTERINGFIELDS', searchField);
       resultData = resultData.filter((data) => {
         return data['label'].toLowerCase().includes(searchField.toLowerCase());
       });
     }
-    console.log('FILTERINGFIELDS', resultData.length);
 
-    console.log('Creating dynamic card', policy, resultData);
     let card = {
       action: 'existingFields',
       '1240': {
