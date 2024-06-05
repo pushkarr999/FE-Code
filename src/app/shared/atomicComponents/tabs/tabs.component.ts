@@ -136,8 +136,11 @@ export class TabsComponent implements AfterViewInit {
   ngOnInit() {
     //set Tab Index or get if re-init
     this.magicModeEnabled = this.commonService.getMagicMode();
-
+    this.lastTab()
     let tabIndexes = this.commonService.getTabIndexes();
+    if(tabIndexes[this.element.key] > this.lastTabIndex){
+      this.commonService.setTabIndexes(this.element.key, this.lastTabIndex)
+    }
     console.log('TAB INIT CALLED', tabIndexes);
     if (isNotPresent(tabIndexes[this.element.key])) {
       console.log('TAB INIT CALLED', this.activeTabIndex);
@@ -302,7 +305,6 @@ export class TabsComponent implements AfterViewInit {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
       });
-    this.lastTab()
     console.log("Last tab value ", this.lastTabValue)
   }
 
@@ -810,7 +812,7 @@ export class TabsComponent implements AfterViewInit {
     event.stopPropagation()
     if(this.magicModeEnabled){
       console.log("Handle select open floating window ", item)
-      this.commonService.handleSelect(item)
+      this.commonService.handleSelect({field: item, action: "edit"})
     }
   }
 
