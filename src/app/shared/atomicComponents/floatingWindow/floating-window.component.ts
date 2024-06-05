@@ -3018,30 +3018,36 @@ export class FloatingWindowComponent implements OnInit {
       collection: 'fields',
     };
     this.isLoading = true;
-    this.backendService.read(input).subscribe((data: any) => {
-      this.editingFieldView = {
-        ...flattenObj(data.result.fieldView[0].view),
-        fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-      };
-      this.editingField = flattenObj(data.result.data);
-      const combinedData = {
-        ...this.editingFieldView,
-        ...this.editingField,
-        fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-      };
-      combineData(this.gridsterPolicy, combinedData);
+    this.backendService.read(input).subscribe(
+      (result: any) => {
+        console.log('!! response from read', result);
+        this.editingFieldView = {
+          ...flattenObj(result.result.fieldView[0].view),
+          fieldviews_id: structuredClone(result.result.fieldView[0]._id),
+        };
+        this.editingField = flattenObj(result.result.data);
+        const combinedData = {
+          ...this.editingFieldView,
+          ...this.editingField,
+          fieldviews_id: structuredClone(result.result.fieldView[0]._id),
+        };
+        combineData(this.gridsterPolicy, combinedData);
 
-      //! DANGEROUS HARDCODE TO REPLACE VAL_REPRESENTATION
-      if (combinedData.type !== undefined) {
-        this.gridsterPolicy['TABS']['1240']['childs']['Tab2']['childs'][
-          'container'
-        ]['1240']['childs']['valRep']['1240']['data'] =
-          valTypeData[combinedData.type];
+        //! DANGEROUS HARDCODE TO REPLACE VAL_REPRESENTATION
+        if (combinedData.type !== undefined) {
+          this.gridsterPolicy['TABS']['1240']['childs']['Tab2']['childs'][
+            'container'
+          ]['1240']['childs']['valRep']['1240']['data'] =
+            valTypeData[combinedData.type];
+        }
+        this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+
+        this.isLoading = false;
+      },
+      (error) => {
+        console.log('!! error from read', error);
       }
-      this.gridsterPolicy = structuredClone(this.gridsterPolicy);
-
-      this.isLoading = false;
-    });
+    );
   }
 
   print() {
@@ -3135,12 +3141,21 @@ export class FloatingWindowComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId]]],
     };
-    this.backendService.updateAPI(viewMapData).subscribe((result) => {});
+    this.backendService.updateAPI(viewMapData).subscribe(
+      (result) => {
+        console.log('!! response from updateAPI', result);
+      },
+      (error) => {
+        console.log('!! error from updateAPI', error);
+      }
+    );
 
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
+        console.log('!! response from updateAPI', fieldResult);
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
+            console.log('!! response from updateAPI', fieldViewResult);
             // close floating window
             this.commonService.changePage(0);
             this.notifyMain();
@@ -3155,6 +3170,7 @@ export class FloatingWindowComponent implements OnInit {
             });
           },
           (error: any) => {
+            console.log('!! error from updateAPI', error);
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -3167,7 +3183,9 @@ export class FloatingWindowComponent implements OnInit {
           }
         );
       },
-      (error: any) => {}
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+      }
     );
   }
   delete() {
@@ -3194,6 +3212,7 @@ export class FloatingWindowComponent implements OnInit {
     // delete fieldviews
     this.backendService.delete(fieldViewToBeDeleted).subscribe(
       (result) => {
+        console.log('!! response from delete', result);
         let removedFieldViewId = false;
 
         this.getViewMap();
@@ -3233,6 +3252,7 @@ export class FloatingWindowComponent implements OnInit {
           // update viewMap
           this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
             (result) => {
+              console.log('!! response from updateAPI', result);
               this.commonService.changePage(0);
               this.notifyMain();
               this.snackBar.openFromComponent(ToasterComponent, {
@@ -3246,6 +3266,7 @@ export class FloatingWindowComponent implements OnInit {
               });
             },
             (error: any) => {
+              console.log('!! error from updateAPI', error);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -3260,6 +3281,7 @@ export class FloatingWindowComponent implements OnInit {
         }
       },
       (error: any) => {
+        console.log('!! error from delete', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

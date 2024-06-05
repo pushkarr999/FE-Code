@@ -537,6 +537,7 @@ export class ListViewComponent implements OnInit {
       this.isLoading = true;
       this.backendService.read(data).subscribe(
         (result: any) => {
+          console.log('!! response from read', result);
           this.isLoading = false;
           this.gridsterPolicy['header'] = structuredClone(
             this.viewMap.header
@@ -561,7 +562,9 @@ export class ListViewComponent implements OnInit {
             result.result.data
           );
         },
-        (err) => {}
+        (error) => {
+          console.log('!! error from read', error);
+        }
       );
     });
 
@@ -600,6 +603,7 @@ export class ListViewComponent implements OnInit {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.isLoading = false;
         // this.tableData = [];
         this.viewMap = result.result.data.view;
@@ -641,7 +645,9 @@ export class ListViewComponent implements OnInit {
 
         this.getViewData(query, projection, fieldviews_id); //! PLEASE ADD QUERY OBJECT AGAIn
       },
-      (err) => {}
+      (error) => {
+        console.log('!! error from read', error);
+      }
     );
   }
 
@@ -662,6 +668,7 @@ export class ListViewComponent implements OnInit {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.isLoading = !true;
         // makeGridsterPolicy()
 
@@ -693,7 +700,9 @@ export class ListViewComponent implements OnInit {
           result.result.data
         );
       },
-      (err) => {}
+      (error) => {
+        console.log('!! error from read', error);
+      }
     );
   }
 
@@ -747,6 +756,7 @@ export class ListViewComponent implements OnInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -759,6 +769,7 @@ export class ListViewComponent implements OnInit {
         this.createFieldViews(fieldViews, result.savedData);
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -788,6 +799,7 @@ export class ListViewComponent implements OnInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -799,6 +811,7 @@ export class ListViewComponent implements OnInit {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

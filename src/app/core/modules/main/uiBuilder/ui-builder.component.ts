@@ -395,6 +395,7 @@ export class UiBuilderComponent {
       if (this.gridsterPolicy[item].fieldviews_id != undefined) {
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
+            console.log('!! response from updateAPI', fieldViewResult);
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -406,6 +407,7 @@ export class UiBuilderComponent {
             });
           },
           (error: any) => {
+            console.log('!! error from updateAPI', error);
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -436,6 +438,7 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -448,6 +451,7 @@ export class UiBuilderComponent {
         this.createFieldViews(fieldViews, result.savedData);
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -495,6 +499,7 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -517,6 +522,7 @@ export class UiBuilderComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -550,6 +556,7 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
@@ -567,6 +574,7 @@ export class UiBuilderComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -613,6 +621,7 @@ export class UiBuilderComponent {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
+        console.log('!! response from updateAPI', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -624,6 +633,7 @@ export class UiBuilderComponent {
         });
       },
       (error) => {
+        console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

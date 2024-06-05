@@ -344,8 +344,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
       this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {},
-        (error: any) => {}
+        (fieldViewResult: any) => {
+          console.log('!! response from updateAPI', fieldViewResult);
+        },
+        (error: any) => {
+          console.log('!! error from updateAPI', error);
+        }
       );
     }
   }
@@ -476,6 +480,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.savedData);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -488,6 +493,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -535,6 +541,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -557,6 +564,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -590,6 +598,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
@@ -607,6 +616,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -655,6 +665,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
+        console.log('!! response from updateAPI', result);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         if (this.gridsterPolicy !== undefined) {
           this.gridsterPolicy[id] = newField;
@@ -683,6 +694,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
       },
       (error) => {
+        console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

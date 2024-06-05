@@ -415,6 +415,7 @@ export class TableComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -429,7 +430,9 @@ export class TableComponent implements OnChanges {
           fieldViews
         );
       },
-      (err) => {}
+      (error) => {
+        console.log('!! error from write', error);
+      }
     );
   }
 
@@ -470,6 +473,7 @@ export class TableComponent implements OnChanges {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
+        console.log('!! response from updateAPI', result);
         this.updateCorrespondingFieldView(
           fieldView,
           fieldviews_id,
@@ -478,7 +482,9 @@ export class TableComponent implements OnChanges {
           fieldId
         );
       },
-      (err) => {}
+      (error) => {
+        console.log('!! error from updateAPI', error);
+      }
     );
   }
 
@@ -491,6 +497,7 @@ export class TableComponent implements OnChanges {
   ) {
     this.backendService.updateAPI(fieldView).subscribe(
       (result: any) => {
+        console.log('!! response from updateAPI', result);
         let projection = this.commonService.getFieldProjection();
         let fieldView = this.commonService.getFieldViewsId();
 
@@ -509,7 +516,9 @@ export class TableComponent implements OnChanges {
           action: 'create',
         });
       },
-      (err) => {}
+      (error) => {
+        console.log('!! error from updateAPI', error);
+      }
     );
   }
 
@@ -530,13 +539,16 @@ export class TableComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         this.createNewFieldViews(
           fieldViews,
           result.savedData,
           updatedFieldView
         );
       },
-      (err) => {}
+      (error) => {
+        console.log('!! error from write', error);
+      }
     );
   }
 
@@ -564,6 +576,7 @@ export class TableComponent implements OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
@@ -577,7 +590,9 @@ export class TableComponent implements OnChanges {
         );
         // this.insertInViewMap(viewMapObj, field, result.savedData);
       },
-      (err) => {}
+      (error) => {
+        console.log('!! error from write', error);
+      }
     );
   }
 
@@ -630,8 +645,12 @@ export class TableComponent implements OnChanges {
       };
 
       this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {},
-        (error: any) => {}
+        (fieldViewResult: any) => {
+          console.log('!! response from updateAPI', fieldViewResult);
+        },
+        (error: any) => {
+          console.log('!! error from updateAPI', error);
+        }
       );
     }
   }
@@ -675,8 +694,12 @@ export class TableComponent implements OnChanges {
               };
 
               this.backendService.updateAPI(fieldViewData).subscribe(
-                (fieldViewResult: any) => {},
-                (error: any) => {}
+                (fieldViewResult: any) => {
+                  console.log('!! response from updateAPI', fieldViewResult);
+                },
+                (error: any) => {
+                  console.log('!! error from updateAPI', error);
+                }
               );
             }
           }

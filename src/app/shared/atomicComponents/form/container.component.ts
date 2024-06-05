@@ -310,6 +310,7 @@ export class ContainerComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.savedData);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -322,6 +323,7 @@ export class ContainerComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -368,6 +370,7 @@ export class ContainerComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -390,6 +393,7 @@ export class ContainerComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -423,6 +427,7 @@ export class ContainerComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
+        console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
@@ -440,6 +445,7 @@ export class ContainerComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -487,6 +493,7 @@ export class ContainerComponent {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
+        console.log('!! response from updateAPI', result);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         this.child[id] = newField;
         this.child = structuredClone(this.child);
@@ -507,6 +514,7 @@ export class ContainerComponent {
         });
       },
       (error) => {
+        console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -556,8 +564,12 @@ export class ContainerComponent {
         query: [['_id', 'in', [this.child[item].fieldviews_id]]],
       };
       this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {},
-        (error: any) => {}
+        (fieldViewResult: any) => {
+          console.log('!! response from updateAPI', fieldViewResult);
+        },
+        (error: any) => {
+          console.log('!! error from updateAPI', error);
+        }
       );
     }
   }

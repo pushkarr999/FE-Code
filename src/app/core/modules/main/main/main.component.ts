@@ -1760,6 +1760,8 @@ export class MainComponent {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
+
         this.isLoading = false;
 
         this.viewMap = result.result.data.view;
@@ -1782,7 +1784,9 @@ export class MainComponent {
 
         this.getViewData(query, projection, fieldviews_id);
       },
-      (error) => {}
+      (error) => {
+        console.log('!! error from read', error);
+      }
     );
   }
 
@@ -1802,6 +1806,7 @@ export class MainComponent {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
@@ -1842,7 +1847,9 @@ export class MainComponent {
           }
         });
       },
-      (err) => {}
+      (error) => {
+        console.log('!! error from read', error);
+      }
     );
   }
 
@@ -1977,6 +1984,7 @@ export class MainComponent {
 
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.existingFields = result.result.data.fieldListTable;
         this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.TEXT[
           '1240'
@@ -1993,7 +2001,9 @@ export class MainComponent {
           this.magicModePolicy['body']
         );
       },
-      (err) => {}
+      (error) => {
+        console.log('!! error from read', error);
+      }
     );
   }
 

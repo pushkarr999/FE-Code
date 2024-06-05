@@ -290,6 +290,7 @@ export class DetailViewComponent implements OnInit {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.isLoading = false;
 
         // this.tableData = [];
@@ -311,7 +312,8 @@ export class DetailViewComponent implements OnInit {
 
         this.getViewData(query, projection, fieldviews_id);
       },
-      (err) => {
+      (error) => {
+        console.log('!! error from read', error);
         this.isLoading = true;
       }
     );
@@ -334,6 +336,7 @@ export class DetailViewComponent implements OnInit {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.isLoading = false;
         // makeGridsterPolicy()
 
@@ -357,7 +360,8 @@ export class DetailViewComponent implements OnInit {
           result.result.data
         );
       },
-      (err) => {
+      (error) => {
+        console.log('!! error from read', error);
         this.isLoading = true;
       }
     );
@@ -375,6 +379,7 @@ export class DetailViewComponent implements OnInit {
     };
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
+        console.log('!! response from updateAPI', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 2000,
           horizontalPosition: 'start',
@@ -385,7 +390,8 @@ export class DetailViewComponent implements OnInit {
           },
         });
       },
-      (err) => {
+      (error) => {
+        console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 2000,
           horizontalPosition: 'start',
