@@ -1,3 +1,4 @@
+import { CommonService } from '../core/commonServices/common.service';
 import { keysToInsertInsideScreen, screenSizes } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
@@ -48,7 +49,8 @@ export const makeGridsterPolicy = (
   data: any,
   resourceCount?: number,
   resourcePerPage?: number,
-  activePage?: number
+  activePage?: number,
+  commonService?: CommonService
 ) => {
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
@@ -64,6 +66,47 @@ export const makeGridsterPolicy = (
       };
     }
     if (fieldIndex != -1) {
+      // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
+      if (
+        fields[fieldIndex].edit?.isEditable &&
+        fields[fieldIndex].edit != undefined &&
+        fields[fieldIndex].edit?.condition != undefined &&
+        fields[fieldIndex].edit?.condition?.expr != undefined &&
+        (fields[fieldIndex].edit?.condition?.expr as string).length > 0
+      ) {
+        evaluateEditCondtions(fields[fieldIndex], data);
+      } else {
+        fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
+      }
+      if (
+        fields[fieldIndex].visible?.isVisible &&
+        fields[fieldIndex].visible != undefined &&
+        fields[fieldIndex].visible?.condition != undefined &&
+        fields[fieldIndex].visible?.condition?.expr != undefined &&
+        (fields[fieldIndex].visible?.condition?.expr as string).length > 0
+      ) {
+        evaluateVisibleCondtions(fields[fieldIndex], data);
+      } else {
+        fields[fieldIndex].isVisible = fields[fieldIndex].visible?.isVisible;
+      }
+      if (fields[fieldIndex].accessControl) {
+        const roleId = commonService?.getUserDetails().roleId;
+        if (roleId != undefined) {
+          const isVisible = fields[fieldIndex].access?.view?.includes(roleId);
+          const canEdit = fields[fieldIndex].access?.control?.includes(roleId);
+
+          fields[fieldIndex].isVisible = isVisible;
+          fields[fieldIndex].canEdit = canEdit;
+          console.log(
+            'ISVisible',
+            structuredClone(fields[fieldIndex]._id),
+            structuredClone(fields[fieldIndex].label),
+            isVisible,
+            // canEdit,
+            roleId
+          );
+        }
+      }
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
@@ -87,12 +130,78 @@ export const makeGridsterPolicy = (
         policy[element].childs || {},
         fields,
         fieldViews,
-        data
+        data,
+        resourceCount,
+        resourceCount,
+        activePage,
+        commonService
       );
     }
   }
   return policy;
 };
+
+export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
+  console.log('EVALUATING CONDITION', field, data);
+  if (field.edit !== undefined && field.edit.condition !== undefined) {
+    const newData = getFilteredData(
+      data,
+      field.edit.condition.dependentField as string[],
+      field.key as string
+    );
+    const functionExpression = evaluateFunction(
+      field.edit.condition.expr,
+      newData
+    );
+    console.log('EVALUATING edit CONDITION', functionExpression);
+
+    field.canEdit = field?.edit?.isEditable && functionExpression;
+  }
+  return field;
+};
+export const getFilteredData = (
+  data: any,
+  fields: string[],
+  fieldKey: string
+) => {
+  data = structuredClone(data);
+  const newData: any = {};
+  // for (let key in data) {
+  //   if (fields.includes(key) || key == fieldKey) {
+  //     newData[key] = data[key];
+  //   }
+  // }
+  return newData;
+};
+
+export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
+  if (field.visible !== undefined && field.visible.condition !== undefined) {
+    console.log('EVALUATING visible CONDITION', field, data);
+    const newData = getFilteredData(
+      data,
+      field.visible.condition.dependentField as string[],
+      field.key as string
+    );
+    const functionExpression = evaluateFunction(
+      field.visible.condition.expr,
+      newData
+    );
+    console.log('EVALUATING visible CONDITION', functionExpression);
+
+    field.isVisible = field?.edit?.isEditable && functionExpression;
+  }
+  return field;
+};
+
+export function evaluateFunction(func: any, data: any) {
+  try {
+    // console.log('evaluating function in helper ', func, data);
+    // const newData =  new Function(`return ${func}`)()(data);
+    return true;
+  } catch {
+    return data;
+  }
+}
 
 export const combineData = (policy: any, data: any) => {
   console.log('combining Policy ', policy);

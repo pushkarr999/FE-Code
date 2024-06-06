@@ -283,8 +283,8 @@ export class TabsComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     setTimeout(() => {
-      const containerElement = this.header.nativeElement;
-      let headerWidth = containerElement.offsetWidth;
+      const containerElement = this.header?.nativeElement;
+      let headerWidth = containerElement?.offsetWidth;
       let useableTabArea = headerWidth - 16 - 150;
 
       let noOfTabsFloor = Math.floor(useableTabArea / 180);

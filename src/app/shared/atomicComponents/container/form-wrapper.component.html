@@ -3,11 +3,15 @@
   <div [customStyle]="element">{{ element['1240'].label }}</div>
   <gridster [ngStyle]="{ 'background-color': bgColor }" [options]="gridsterOptions" class="gridsterPolicy">
     <ng-container *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
-      <gridster-item *ngIf="item && item['1240'].layout" [item]="item['1240'].layout">
+      <gridster-item *ngIf="item &&
+            item.isVisible &&
+
+      item['1240'].layout" [item]="item['1240'].layout">
         <!-- <div [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls"> -->
         <div [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls" (submit)="(onSubmit)">
           <app-toggle [formControlName]="item['1240'].key" [element]="item['1240']" *ngIf="
             item['1240'].key !==undefined && item['1240'].valRepresentation !== undefined &&
+
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
           "></app-toggle>
           <app-textarea [formControlName]="item['1240'].key"

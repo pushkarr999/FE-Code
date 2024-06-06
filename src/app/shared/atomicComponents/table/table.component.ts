@@ -18,6 +18,8 @@ import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import EnumInterface from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-table',
@@ -120,7 +122,8 @@ export class TableComponent implements OnChanges {
 
   constructor(
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit() {
@@ -260,7 +263,8 @@ export class TableComponent implements OnChanges {
     }
   }
 
-  callCta(column: FieldInterface, row: any, index: number) {
+  callCta(column: FieldInterface, row: any, index: number, event?: Event) {
+    if (event != undefined) event.stopPropagation();
     const magicModeEnabled = this.commonService.getMagicMode();
     const editMode = this.commonService.getEditMode();
     console.log('editMode and magicMode', editMode, magicModeEnabled);
@@ -317,6 +321,7 @@ export class TableComponent implements OnChanges {
     let skipCols = 2;
     let x = itemComponent.x;
     let child: FieldInterface = {};
+    const keysInPolicy = Object.keys(this.element.childs as Object);
 
     // This resets the drag when we drop. The elements falls back into their space
     if (this.element.childs !== undefined) {
@@ -382,7 +387,10 @@ export class TableComponent implements OnChanges {
       this.viewMap
     );
 
-    if (droppedElement['action'] == 'existingField')
+    if (
+      droppedElement['action'] == 'existingField' &&
+      !keysInPolicy.includes(droppedElement['1240'].key)
+    )
       this.createFieldViews(itemComponent, droppedElement, updatedFieldView);
     else if (droppedElement['action'] == 'create') {
       droppedElement = droppedElement['1240'];
@@ -396,9 +404,21 @@ export class TableComponent implements OnChanges {
       fieldViews['1240']['layout'].cols = skipCols;
 
       this.createFields(fields, fieldViews, updatedFieldView);
+    } else {
+      this.throwError('Cannot add same field twice');
     }
   }
-
+  throwError(message: string) {
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        isError: true,
+        title: message,
+      },
+    });
+  }
   //This is for existing fields
   createFieldViews(itemComponent: any, item: any, fieldView: any) {
     let fieldId: string = item['1240'].key;

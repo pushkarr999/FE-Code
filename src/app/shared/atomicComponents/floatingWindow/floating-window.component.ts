@@ -95,8 +95,10 @@ export class FloatingWindowComponent implements OnInit {
     disableWarnings: false,
     scrollToNewItems: false,
   };
+
   gridsterPolicy: any = {
     TABS: {
+      isVisible: true,
       '1240': {
         valRepresentation: 15,
         visible: {
@@ -117,6 +119,7 @@ export class FloatingWindowComponent implements OnInit {
             childs: {
               //General
               container: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -131,6 +134,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     label: {
+                      isVisible: true,
                       1240: {
                         key: 'label',
                         label: 'Label',
@@ -151,6 +155,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     key: {
+                      isVisible: true,
                       1240: {
                         key: 'key',
                         label: ' Key (prefix - fields.)',
@@ -171,6 +176,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     valueType: {
+                      isVisible: true,
                       1240: {
                         key: 'valueType',
                         label: 'Data Type',
@@ -220,6 +226,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     valRep: {
+                      isVisible: true,
                       1240: {
                         key: '1240.valRepresentation',
                         label: 'Value representation',
@@ -258,6 +265,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     TEXTAREA: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 12,
                         isVisible: {
@@ -278,6 +286,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     help: {
+                      isVisible: true,
                       1240: {
                         key: 'help',
                         label: 'Tooltip display text',
@@ -298,6 +307,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     group: {
+                      isVisible: true,
                       1240: {
                         key: 'group',
                         label: 'Group',
@@ -323,6 +333,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     placeholder: {
+                      isVisible: true,
                       1240: {
                         key: 'placeholder',
                         label: 'PlaceHolder',
@@ -356,6 +367,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // e2e divider
               divider: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -372,6 +384,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               //Edit
               container2: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -387,6 +400,7 @@ export class FloatingWindowComponent implements OnInit {
                   key: 'EDIT',
                   childs: {
                     isEditable: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         isVisible: {
@@ -406,6 +420,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     Dependent: {
+                      isVisible: true,
                       1240: {
                         key: 'edit.condition.dependentField',
                         label: 'Dependent field',
@@ -439,6 +454,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     label: {
+                      isVisible: true,
                       1240: {
                         key: 'testLabel',
                         fValue: 'Field Editable Conditions',
@@ -470,6 +486,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     expr: {
+                      isVisible: true,
                       1240: {
                         key: 'edit.condition.expr',
                         label: 'Field Editable Conditions',
@@ -508,6 +525,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // // e2e divider
               divider2: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -524,6 +542,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // //Visible
               container3: {
+                isVisible: true,
                 1240: {
                   label: 'Visible',
                   valRepresentation: 21,
@@ -539,6 +558,7 @@ export class FloatingWindowComponent implements OnInit {
                   key: 'Visible',
                   childs: {
                     isEditable: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         isVisible: {
@@ -558,6 +578,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     Dependent: {
+                      isVisible: true,
                       1240: {
                         key: 'visible.condition.dependentField',
                         label: 'Dependent field',
@@ -592,6 +613,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     expr: {
+                      isVisible: true,
                       1240: {
                         key: 'visible.condition.expr',
                         label: 'Field visible Conditions',
@@ -619,6 +641,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     visibility: {
+                      isVisible: true,
                       1240: {
                         key: 'visibility',
                         label: 'Display type',
@@ -668,6 +691,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // // e2e divider
               divider3: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -689,6 +713,7 @@ export class FloatingWindowComponent implements OnInit {
             childs: {
               //Field Behaviour
               container: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -702,6 +727,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     realTimeUpdate: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         isVisible: {
@@ -725,6 +751,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     getSource: {
+                      isVisible: true,
                       1240: {
                         key: 'getSource',
                         label: 'Data source',
@@ -758,6 +785,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     copyValue: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         isVisible: {
@@ -777,6 +805,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     systemField: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         isVisible: {
@@ -796,6 +825,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     logChanges: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         isVisible: {
@@ -815,6 +845,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     parentId: {
+                      isVisible: true,
                       1240: {
                         key: 'parentId',
                         label: 'Parent',
@@ -852,6 +883,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // e2e divider
               divider2: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -868,6 +900,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // //Deletion
               container2: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -881,6 +914,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     type: {
+                      isVisible: true,
                       1240: {
                         key: 'onDelete.type',
                         label: 'Deletion behaviour',
@@ -926,6 +960,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     value: {
+                      isVisible: true,
                       1240: {
                         key: 'onDelete.value',
                         label: 'Fall back value',
@@ -972,6 +1007,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // //Validation - req
               container3: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -985,6 +1021,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     validationType: {
+                      isVisible: true,
                       1240: {
                         key: 'validation0.validationType',
                         label: 'Validation type',
@@ -1018,6 +1055,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     Dependent: {
+                      isVisible: true,
                       1240: {
                         key: 'validation0.dependentField',
                         label: 'Dependent field',
@@ -1051,6 +1089,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     function: {
+                      isVisible: true,
                       1240: {
                         key: 'validation0.function',
                         label: 'Validation expression',
@@ -1076,6 +1115,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     query: {
+                      isVisible: true,
                       1240: {
                         key: 'validation0.query',
                         label: 'Validation query',
@@ -1114,6 +1154,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // e2e divider
               divider4: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -1130,6 +1171,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               //Validation - unique
               container4: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -1143,6 +1185,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     validationType: {
+                      isVisible: true,
                       1240: {
                         key: 'validation1.validationType',
                         label: 'Validation type',
@@ -1176,6 +1219,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     Dependent: {
+                      isVisible: true,
                       1240: {
                         key: 'validation1.dependentField',
                         label: 'Dependent field',
@@ -1209,6 +1253,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     function: {
+                      isVisible: true,
                       1240: {
                         key: 'validation1.function',
                         label: 'Validation expression',
@@ -1234,6 +1279,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     query: {
+                      isVisible: true,
                       1240: {
                         key: 'validation1.query',
                         label: 'Validation query',
@@ -1272,6 +1318,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // e2e divider
               divider5: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -1288,6 +1335,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // //Validation - data
               container5: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -1301,6 +1349,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     validationType: {
+                      isVisible: true,
                       1240: {
                         key: 'validation2.validationType',
                         label: 'Validation type',
@@ -1334,6 +1383,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     Dependent: {
+                      isVisible: true,
                       1240: {
                         key: 'validation2.dependentField',
                         label: 'Dependent field',
@@ -1367,6 +1417,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     function: {
+                      isVisible: true,
                       1240: {
                         key: 'validation2.function',
                         label: 'Validation expression',
@@ -1392,6 +1443,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     query: {
+                      isVisible: true,
                       1240: {
                         key: 'validation2.query',
                         label: 'Validation query',
@@ -1430,6 +1482,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // // e2e divider
               divider6: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -1446,6 +1499,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // //Queries
               container6: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -1459,6 +1513,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     userQuery: {
+                      isVisible: true,
                       1240: {
                         key: 'query.userQuery',
                         label: 'User Query',
@@ -1484,6 +1539,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     query: {
+                      isVisible: true,
                       1240: {
                         key: 'query.defaultQuery',
                         label: 'Default Query',
@@ -1522,6 +1578,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // // e2e divider
               divider7: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -1538,6 +1595,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // //Relation
               container7: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -1551,6 +1609,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     source: {
+                      isVisible: true,
                       1240: {
                         key: 'relation.source',
                         label: 'Source collection',
@@ -1584,6 +1643,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     key: {
+                      isVisible: true,
                       1240: {
                         key: 'relation.key',
                         label: 'Fields',
@@ -1617,6 +1677,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     localKey: {
+                      isVisible: true,
                       1240: {
                         key: 'relation.localKey',
                         label: 'Source field',
@@ -1663,6 +1724,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // // e2e divider
               divider8: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -1679,6 +1741,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // //Role Access
               container8: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -1692,6 +1755,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     accessControl: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         isVisible: {
@@ -1711,6 +1775,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     view: {
+                      isVisible: true,
                       1240: {
                         key: 'access.view',
                         label: 'Roles with read access',
@@ -1735,6 +1800,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     control: {
+                      isVisible: true,
                       1240: {
                         key: 'access.control',
                         label: 'Roles with write access',
@@ -1773,6 +1839,7 @@ export class FloatingWindowComponent implements OnInit {
 
               // // e2e divider
               divider9: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -1789,6 +1856,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               //Parsing UI to Database
               container9: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -1802,6 +1870,7 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   childs: {
                     Dependent: {
+                      isVisible: true,
                       1240: {
                         key: 'parsing.ui2db.dependentField',
                         label: 'Dependent Field',
@@ -1835,6 +1904,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     Parser: {
+                      isVisible: true,
                       1240: {
                         key: 'parsing.ui2db.parsing',
                         label: 'Parser',
@@ -1874,6 +1944,7 @@ export class FloatingWindowComponent implements OnInit {
 
               // // e2e divider
               divider10: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -2170,6 +2241,7 @@ export class FloatingWindowComponent implements OnInit {
             label: 'Database',
             childs: {
               container2: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -2192,6 +2264,7 @@ export class FloatingWindowComponent implements OnInit {
                   key: 'Text123',
                   childs: {
                     'create.canStore': {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         isVisible: {
@@ -2211,6 +2284,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     Dependent: {
+                      isVisible: true,
                       1240: {
                         key: 'create.condition.dependentField',
                         label: 'Dependent field',
@@ -2245,6 +2319,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     expr: {
+                      isVisible: true,
                       1240: {
                         key: 'create.condition.expr',
                         label: 'Store data condition',
@@ -2289,6 +2364,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // e2e divider
               divider: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -2305,6 +2381,7 @@ export class FloatingWindowComponent implements OnInit {
               },
 
               container3: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -2327,6 +2404,7 @@ export class FloatingWindowComponent implements OnInit {
                   key: 'Text123',
                   childs: {
                     updateOn: {
+                      isVisible: true,
                       1240: {
                         key: 'update.updateSource',
                         label: 'Update data on',
@@ -2361,6 +2439,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     send: {
+                      isVisible: true,
                       1240: {
                         key: 'update.sendToDevice',
                         label: 'Send data to device',
@@ -2391,6 +2470,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     Dependent: {
+                      isVisible: true,
                       1240: {
                         key: 'update.condition.dependentField',
                         label: 'Update data on',
@@ -2425,6 +2505,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     expr: {
+                      isVisible: true,
                       1240: {
                         key: 'visible.condition.expr',
                         label: 'Update data condition',
@@ -2471,6 +2552,7 @@ export class FloatingWindowComponent implements OnInit {
 
               // e2e
               divider2: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -2486,6 +2568,7 @@ export class FloatingWindowComponent implements OnInit {
                 },
               },
               container4: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -2508,6 +2591,7 @@ export class FloatingWindowComponent implements OnInit {
                   key: 'Text123',
                   childs: {
                     'dbConfig.dbType': {
+                      isVisible: true,
                       1240: {
                         key: 'dbConfig.dbType',
                         label: 'Database type',
@@ -2542,6 +2626,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     collectionType: {
+                      isVisible: true,
                       1240: {
                         key: 'dbConfig.source',
                         label: 'Collection',
@@ -2566,6 +2651,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     send: {
+                      isVisible: true,
                       1240: {
                         key: 'dbConfig.index',
                         label: 'This field is an index',
@@ -2596,6 +2682,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     divider: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 1,
                         isVisible: {
@@ -2616,6 +2703,7 @@ export class FloatingWindowComponent implements OnInit {
 
               // e2e
               divider3: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -2636,6 +2724,7 @@ export class FloatingWindowComponent implements OnInit {
             label: 'Visualisation',
             childs: {
               container2: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -2658,6 +2747,7 @@ export class FloatingWindowComponent implements OnInit {
                   key: 'Text123',
                   childs: {
                     visible2000: {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         // isVisible: {
@@ -2679,6 +2769,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     theme2000: {
+                      isVisible: true,
                       1240: {
                         key: '2000.theme',
                         label: 'Edit CSS',
@@ -2710,6 +2801,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // e2e divider
               divider: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -2725,6 +2817,7 @@ export class FloatingWindowComponent implements OnInit {
                 },
               },
               container3: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -2747,6 +2840,7 @@ export class FloatingWindowComponent implements OnInit {
                   key: 'Text123',
                   childs: {
                     '1440.visible': {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         visible: {
@@ -2766,6 +2860,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     theme: {
+                      isVisible: true,
                       1240: {
                         key: '1440.theme',
                         label: 'Edit CSS',
@@ -2797,6 +2892,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // e2e divider
               divider2: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -2812,6 +2908,7 @@ export class FloatingWindowComponent implements OnInit {
                 },
               },
               container4: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   visible: {
@@ -2833,7 +2930,9 @@ export class FloatingWindowComponent implements OnInit {
                   },
                   key: 'Text123',
                   childs: {
+                    isVisible: true,
                     '1240.visible': {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         visible: {
@@ -2853,6 +2952,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     theme: {
+                      isVisible: true,
                       1240: {
                         key: '1240.theme',
                         label: 'Edit CSS',
@@ -2884,6 +2984,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // e2e divider
               divider3: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -2899,6 +3000,7 @@ export class FloatingWindowComponent implements OnInit {
                 },
               },
               container5: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 21,
                   isVisible: {
@@ -2921,6 +3023,7 @@ export class FloatingWindowComponent implements OnInit {
                   key: 'Text123',
                   childs: {
                     '900.visible': {
+                      isVisible: true,
                       1240: {
                         valRepresentation: 19,
                         visible: {
@@ -2940,6 +3043,7 @@ export class FloatingWindowComponent implements OnInit {
                       },
                     },
                     theme: {
+                      isVisible: true,
                       1240: {
                         key: '900.theme',
                         label: 'Edit CSS',
@@ -2970,6 +3074,7 @@ export class FloatingWindowComponent implements OnInit {
               },
               // e2e divider
               divider4: {
+                isVisible: true,
                 1240: {
                   valRepresentation: 1,
                   isVisible: {
@@ -2990,6 +3095,7 @@ export class FloatingWindowComponent implements OnInit {
       },
     },
   };
+
   ngOnInit() {
     this.selectedElement = this.element.field;
     if (this.element.action == 'create') {

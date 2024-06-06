@@ -54,7 +54,6 @@ import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directi
     ColorPickerComponent,
     DividerComponent,
     ButtonComponent,
-
     TableComponent,
     UiBuilderComponent,
     BreadcrumbComponent,

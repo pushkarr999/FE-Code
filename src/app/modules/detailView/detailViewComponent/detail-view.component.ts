@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
   CompactType,
@@ -9,8 +10,10 @@ import {
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   convertArrayToObject,
+  flattenObj,
   getKeysFromViewMap,
   makeGridsterPolicy,
 } from 'src/app/utilities/helpers';
@@ -24,12 +27,17 @@ import ViewMapInterface, {
   templateUrl: './detail-view.component.html',
   styleUrls: ['./detail-view.component.scss'],
 })
-export class DetailViewComponent implements OnInit {
+export class DetailViewComponent implements OnInit, OnDestroy {
   viewMap!: ViewMapInterface;
   viewMapId: string = '00000002';
   resourceId!: string;
   collection!: string;
   isMagicModeEnabled!: boolean;
+  isBodyLoading!: boolean;
+  fields!: FieldInterface[];
+  fieldViews!: FieldInterface[];
+  data: any;
+
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
@@ -148,15 +156,18 @@ export class DetailViewComponent implements OnInit {
   };
   isLoading: Boolean = true;
   subscription!: Subscription;
-
+  pageListener!: Subscription;
+  magicListener!: Subscription;
   ngOnInit(): void {
     this.getViewMap('00000002');
-    this.commonService.getPageListener().subscribe((data) => {
-      this.viewMap = this.commonService.getViewDetails().viewMap;
-      this.viewMapId = this.commonService.getViewDetails().viewMapId;
-      console.log('get page listener ', data);
-      this.getViewMap('00000002');
-    });
+    this.pageListener = this.commonService
+      .getPageListener()
+      .subscribe((data) => {
+        this.viewMap = this.commonService.getViewDetails().viewMap;
+        this.viewMapId = this.commonService.getViewDetails().viewMapId;
+        console.log('get page listener ', data);
+        this.getViewMap('00000002');
+      });
     this.subscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -178,7 +189,7 @@ export class DetailViewComponent implements OnInit {
       }
     });
 
-    this.commonService
+    this.magicListener = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         console.log('Got to magic mode', element);
@@ -249,6 +260,8 @@ export class DetailViewComponent implements OnInit {
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+    this.pageListener.unsubscribe();
+    this.magicListener.unsubscribe();
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -268,7 +281,8 @@ export class DetailViewComponent implements OnInit {
     private backendService: BackendService,
     private commonService: CommonService,
     private route: Router,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private snackBar: MatSnackBar
   ) {}
 
   getViewMap(_id: string) {
@@ -287,6 +301,7 @@ export class DetailViewComponent implements OnInit {
     };
 
     this.isLoading = true;
+    this.isBodyLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
         this.isLoading = false;
@@ -336,34 +351,46 @@ export class DetailViewComponent implements OnInit {
     this.backendService.read(data).subscribe(
       (result: any) => {
         this.isLoading = false;
-        // makeGridsterPolicy()
+        this.fields = result.result.fields,
+          this.fieldViews = result.result.fieldView,
+          this.data = result.result.data;
         console.log('search result: ', result);
-        // makeGridsterPolicy()
         // ! softCode this later
-        this.gridsterPolicy['header'] = structuredClone(
-          this.viewMap.header
-        ) as any;
-        makeGridsterPolicy(
-          this.gridsterPolicy['header'],
-          result.result.fields,
-          result.result.fieldView,
-          result.result.data
-        );
-
-        this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
-        makeGridsterPolicy(
-          this.gridsterPolicy['body'],
-          result.result.fields,
-          result.result.fieldView,
-          result.result.data
-        );
-        console.log('New gridster', structuredClone(this.gridsterPolicy));
+        this.makePolicy();
       },
       (err) => {
         this.isLoading = true;
         console.log('search error: ', err);
       }
     );
+  }
+
+  makePolicy() {
+    this.gridsterPolicy['header'] = structuredClone(this.viewMap.header) as any;
+    makeGridsterPolicy(
+      this.gridsterPolicy['header'],
+      this.fields,
+      this.fieldViews,
+      this.data,
+      0,
+      0,
+      0,
+      this.commonService
+    );
+
+    this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
+    makeGridsterPolicy(
+      this.gridsterPolicy['body'],
+      this.fields,
+      this.fieldViews,
+      this.data,
+      0,
+      0,
+      0,
+      this.commonService
+    );
+    console.log('New gridster', structuredClone(this.gridsterPolicy));
+    this.isBodyLoading = false;
   }
   updateAPI(item: FieldInterface) {
     console.log('UPDATE API ', item.fValue);
@@ -374,11 +401,24 @@ export class DetailViewComponent implements OnInit {
       roles_id: '00000001',
       data: convertArrayToObject(item.fValue),
       source: this.collection,
-      viewMapId: '00000001',
+      viewMapId: '00000002',
       query: [['_id', 'in', [this.resourceId]]],
     };
+    this.isBodyLoading = true;
     this.backendService.updateAPI(updateData).subscribe((result: any) => {
       console.log('UPDATE API RESULTS ', result);
+      const updatedData = flattenObj(result.data);
+      this.data = { ...this.data, ...updatedData };
+      this.makePolicy();
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isSuccess: true,
+          title: result.message,
+        },
+      });
     });
   }
 }

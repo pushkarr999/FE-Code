@@ -38,6 +38,7 @@ import {
   getKeysFromViewMap,
   makeGridsterPolicy,
 } from 'src/app/utilities/helpers';
+import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -75,6 +76,7 @@ export class MainComponent {
     header: {
       ICON1: {
         key: 'Text123',
+        isVisible: true,
         '1240': {
           valRepresentation: 23,
           visible: {
@@ -96,6 +98,7 @@ export class MainComponent {
       },
       toggleEditMode: {
         key: 'Toggle',
+        isVisible: true,
         '1240': {
           desc: 'TOggle',
           fValue: true,
@@ -129,6 +132,7 @@ export class MainComponent {
       },
       settings: {
         key: 'Text123',
+        isVisible: true,
         '1240': {
           valRepresentation: 7,
           visible: {
@@ -149,6 +153,7 @@ export class MainComponent {
           },
           childs: {
             TEXT: {
+              isVisible: true,
               '1240': {
                 valRepresentation: 2,
                 visible: {
@@ -186,6 +191,7 @@ export class MainComponent {
 
     body: {
       TABS: {
+        isVisible: true,
         '1240': {
           valRepresentation: 15,
           key: 'magicModeTabs',
@@ -204,6 +210,7 @@ export class MainComponent {
               key: 'componentTabs',
               childs: {
                 COMPONENTS_TEXT: {
+                  isVisible: true,
                   '1240': {
                     valRepresentation: 0,
                     visibility: 1,
@@ -226,6 +233,7 @@ export class MainComponent {
                   },
                 },
                 FORM: {
+                  isVisible: true,
                   '1240': {
                     valRepresentation: 25,
                     elementType: 5,
@@ -256,6 +264,7 @@ export class MainComponent {
                       {
                         // !SCREEN SIZE HARDCODED
 
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 27,
                           visible: {
@@ -272,7 +281,7 @@ export class MainComponent {
                     ],
                     // childs: {
                     //   ICON: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 7,
                     //       visible: {
                     //         isVisible: true,
@@ -292,7 +301,7 @@ export class MainComponent {
                     //     },
                     //   },
                     //   TEXT: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 0,
                     //       visible: {
                     //         isVisible: true,
@@ -319,6 +328,7 @@ export class MainComponent {
                 },
 
                 CONTAINER: {
+                  isVisible: true,
                   '1240': {
                     valRepresentation: 25,
                     elementType: 5,
@@ -339,6 +349,7 @@ export class MainComponent {
                     },
                     childs: {
                       ICON: {
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 7,
                           visible: {
@@ -360,6 +371,7 @@ export class MainComponent {
                       },
                       TEXT: {
                         key: 'Text123',
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 0,
                           visible: {
@@ -386,6 +398,7 @@ export class MainComponent {
                   },
                 },
                 divider: {
+                  isVisible: true,
                   1240: {
                     valRepresentation: 1,
                     visible: {
@@ -401,6 +414,7 @@ export class MainComponent {
                   },
                 },
                 FIELDS_TEXT: {
+                  isVisible: true,
                   '1240': {
                     valRepresentation: 0,
                     visibility: 1,
@@ -424,6 +438,7 @@ export class MainComponent {
                 },
 
                 INTEGER: {
+                  isVisible: true,
                   '1240': {
                     elementType: 5,
                     fIcon: 'integer',
@@ -454,6 +469,7 @@ export class MainComponent {
                       {
                         // !SCREEN SIZE HARDCODED
 
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 11,
                           label: 'Search',
@@ -471,7 +487,7 @@ export class MainComponent {
                     ],
                     // childs: {
                     //   ICON: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 7,
                     //       visible: {
                     //         isVisible: true,
@@ -491,7 +507,7 @@ export class MainComponent {
                     //     },
                     //   },
                     //   TEXT: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 0,
                     //       visible: {
                     //         isVisible: true,
@@ -517,6 +533,7 @@ export class MainComponent {
                   },
                 },
                 FLOAT: {
+                  isVisible: true,
                   '1240': {
                     elementType: 5,
                     valRepresentation: 25,
@@ -547,6 +564,7 @@ export class MainComponent {
                       {
                         // !SCREEN SIZE HARDCODED
 
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 11,
                           label: 'Search',
@@ -564,7 +582,7 @@ export class MainComponent {
                     ],
                     // childs: {
                     //   ICON: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 7,
                     //       visible: {
                     //         isVisible: true,
@@ -584,7 +602,7 @@ export class MainComponent {
                     //     },
                     //   },
                     //   TEXT: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 0,
                     //       visible: {
                     //         isVisible: true,
@@ -610,6 +628,7 @@ export class MainComponent {
                   },
                 },
                 STRING: {
+                  isVisible: true,
                   '1240': {
                     elementType: 5,
                     valRepresentation: 25,
@@ -640,6 +659,7 @@ export class MainComponent {
                       {
                         // !SCREEN SIZE HARDCODED
 
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 0,
                           label: 'Search',
@@ -656,7 +676,7 @@ export class MainComponent {
                     ],
                     // childs: {
                     //   ICON: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 7,
                     //       visible: {
                     //         isVisible: true,
@@ -676,7 +696,7 @@ export class MainComponent {
                     //     },
                     //   },
                     //   TEXT: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 0,
                     //       visible: {
                     //         isVisible: true,
@@ -702,6 +722,7 @@ export class MainComponent {
                   },
                 },
                 BOOLEAN: {
+                  isVisible: true,
                   '1240': {
                     elementType: 5,
 
@@ -733,6 +754,7 @@ export class MainComponent {
                       {
                         // !SCREEN SIZE HARDCODED
 
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 6,
                           label: 'Search',
@@ -749,7 +771,7 @@ export class MainComponent {
                     ],
                     // childs: {
                     //   ICON: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 7,
                     //       visible: {
                     //         isVisible: true,
@@ -769,7 +791,7 @@ export class MainComponent {
                     //     },
                     //   },
                     //   TEXT: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 0,
                     //       visible: {
                     //         isVisible: true,
@@ -795,6 +817,7 @@ export class MainComponent {
                   },
                 },
                 DATE_TIME: {
+                  isVisible: true,
                   '1240': {
                     elementType: 5,
                     valRepresentation: 25,
@@ -825,6 +848,7 @@ export class MainComponent {
                       {
                         // !SCREEN SIZE HARDCODED
 
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 18,
                           label: 'Search',
@@ -841,7 +865,7 @@ export class MainComponent {
                     ],
                     // childs: {
                     //   ICON: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 7,
                     //       visible: {
                     //         isVisible: true,
@@ -861,7 +885,7 @@ export class MainComponent {
                     //     },
                     //   },
                     //   TEXT: {
-                    //     '1240': {
+                    //   isVisible:true,  '1240': {
                     //       valRepresentation: 0,
                     //       visible: {
                     //         isVisible: true,
@@ -887,6 +911,7 @@ export class MainComponent {
                   },
                 },
                 SELECTION: {
+                  isVisible: true,
                   '1240': {
                     elementType: 5,
                     valRepresentation: 25,
@@ -917,6 +942,7 @@ export class MainComponent {
                       {
                         // !SCREEN SIZE HARDCODED
 
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 20,
                           label: 'Search',
@@ -933,6 +959,7 @@ export class MainComponent {
                     ],
                     childs: {
                       ICON: {
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 7,
                           visible: {
@@ -953,6 +980,7 @@ export class MainComponent {
                         },
                       },
                       TEXT: {
+                        isVisible: true,
                         '1240': {
                           valRepresentation: 0,
                           visible: {
@@ -997,6 +1025,7 @@ export class MainComponent {
               },
               childs: {
                 TEXT: {
+                  isVisible: true,
                   '1240': {
                     valRepresentation: 11,
                     visibility: 3,
@@ -1027,6 +1056,7 @@ export class MainComponent {
                   },
                 },
                 container: {
+                  isVisible: true,
                   1240: {
                     elementType: 7,
                     valRepresentation: 26,
@@ -1180,8 +1210,6 @@ export class MainComponent {
       // this.windowWidth = window.innerWidth;
       this.setTopNavOptions();
       this.setSideNavOptions();
-
-      console.log('Resize event called', event);
     }, 500);
   }
 
@@ -1382,9 +1410,12 @@ export class MainComponent {
   }
   ngOnInit() {
     console.log('main component init', this.router);
+    const userDetails: UserDetailInterface = {
+      roleId: '00000002',
+    };
+    this.commonService.setUserDetails(userDetails);
 
     this.makeFloatingWindow();
-    let breadcrumb;
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     this.commonService.setBreadcrumb(this.breadcrumb);
 
@@ -2167,6 +2198,8 @@ export class MainComponent {
     console.log('Creating dynamic card', policy, resultData);
     let card = {
       action: 'existingFields',
+      isVisible: true,
+
       '1240': {
         elementType: 5,
         valRepresentation: 25,

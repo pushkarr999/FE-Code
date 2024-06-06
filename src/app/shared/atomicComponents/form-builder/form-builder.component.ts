@@ -247,7 +247,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.onPositionChanged(itemComponent.el?.id);
       },
       gridType: this.gridsterOptions.gridType,
-      compactType: CompactType.None,
+      compactType: CompactType.CompactLeftAndUp,
       margin: this.gridsterOptions.margin,
       outerMargin: true,
       outerMarginTop: null,
@@ -422,7 +422,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       const tempFormGroup = this.addFormGroup(item);
       this.fieldsFormArray.push(tempFormGroup);
     }
-    this.oldValue = structuredClone(this.fieldsFormArray.value);
+    this.oldValue = structuredClone(this.fieldsFormArray.value || {});
   }
 
   childArray: any; //! mostly deprecated
@@ -464,6 +464,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );
+    console.log('gridsterPolicy on Add ', this.gridsterPolicy, droppedElement);
+    const keysInPolicy = Object.keys(this.gridsterPolicy);
+
     let action = droppedElement['action'];
     console.log('Action is', action, droppedElement);
     if (action === 'create' && droppedElement['1240'].data !== undefined) {
@@ -478,14 +481,31 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].rows = 1;
       fieldViews['1240']['canEdit'] = true;
       this.createFields(fields, fieldViews);
-    } else if (action === 'existingField') {
+    } else if (
+      action === 'existingField' &&
+      !keysInPolicy.includes(droppedElement['1240'].key)
+    ) {
       droppedElement['1240']['layout'].x = itemComponent.x;
       droppedElement['1240']['layout'].y = itemComponent.y;
       droppedElement['1240']['layout'].cols = 1;
       droppedElement['1240']['layout'].rows = 1;
 
       this.createExistingFieldViews(itemComponent, droppedElement);
+    } else {
+      this.throwError('Cannot add same field twice');
     }
+  }
+
+  throwError(message: string) {
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        isError: true,
+        title: message,
+      },
+    });
   }
 
   // This creates fields on drag and drop of new fields
