@@ -12,6 +12,7 @@
         [id]="column.key"
         *ngIf="
           column.value['1240'].layout !== undefined &&
+          column.value.isVisible &&
           column.value['1240'].valRepresentation !== undefined
         "
         [item]="column.value['1240'].layout"
@@ -168,23 +169,16 @@
   >
     <div *ngFor="let column of columns | keyvalue">
       <ng-container *ngIf="column.value">
-        <gridster-item
-          *ngIf="
+        <gridster-item *ngIf="
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined
-          "
-          [item]="column.value['1240'].layout"
-          class="columnHeight"
-        >
+          " [item]="column.value['1240'].layout" class="columnHeight">
           <!-- Make column headers -->
           <div class="tableHeader tableHeaderCell">
-            <div
-              class="tableHeaderText"
-              [ngClass]="{
+            <div class="tableHeaderText" [ngClass]="{
                 check: column.value['1240'].valRepresentation == 12,
                 checkBoxTable: column.value['1240'].valRepresentation == 7
-              }"
-            >
+              }">
               {{ column.value["1240"].label }}
             </div>
           </div>

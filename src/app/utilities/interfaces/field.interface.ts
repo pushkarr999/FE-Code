@@ -9,7 +9,8 @@ export default interface FieldInterface {
   info?: string;
   isEditor?: boolean;
   role?: string;
-  access?: string;
+  access?: any;
+  accessControl?: boolean;
   disabled?: boolean;
   maxSelect?: number;
   event?: string;
@@ -66,6 +67,13 @@ export default interface FieldInterface {
     minItemCols?: number;
     dragEnabled?: boolean;
     resizeEnabled?: boolean;
+  };
+  edit?: {
+    condition?: {
+      dependentField?: string[];
+      expr?: string;
+    };
+    isEditable?: boolean;
   };
   childs?: { [key: string]: FieldInterface };
   privilege?: boolean;

@@ -5,6 +5,7 @@ import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
+import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Injectable({
@@ -23,6 +24,8 @@ export class CommonService {
   magicMode: boolean = false;
   editMode: boolean = false;
   currentUrl: any;
+
+  userDetails!: UserDetailInterface;
 
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
@@ -67,6 +70,13 @@ export class CommonService {
 
   setTabIndexes(key: string, index: number) {
     this.tabIndexes[key] = index;
+  }
+
+  setUserDetails(details: UserDetailInterface) {
+    this.userDetails = details;
+  }
+  getUserDetails() {
+    return this.userDetails;
   }
 
   callCta(element: FieldInterface) {

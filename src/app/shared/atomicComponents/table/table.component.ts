@@ -27,6 +27,8 @@ import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import EnumInterface from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-table',
@@ -206,7 +208,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   constructor(
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit() {
@@ -563,7 +566,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     }
   }
 
-  callCta(column: FieldInterface, row: any, index: number) {
+  callCta(column: FieldInterface, row: any, index: number, event?: Event) {
+    if (event != undefined) event.stopPropagation();
     const magicModeEnabled = this.commonService.getMagicMode();
     const editMode = this.commonService.getEditMode();
     console.log('editMode and magicMode', editMode, magicModeEnabled);
@@ -619,18 +623,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     let x = itemComponent.x;
     let child: FieldInterface = {};
-    console.log('Dropped inside', itemComponent, droppedElement);
+    const keysInPolicy = Object.keys(this.element.childs as Object);
 
-    // This gets the child on which we have dropped
-    let occupiedCols = 0;
-
+    // This resets the drag when we drop. The elements falls back into their space
     if (this.element.childs !== undefined) {
       let childKeys = Object.keys(this.element.childs);
       childKeys.forEach((key: string) => {
         if (this.element.childs !== undefined) {
           let childCols: any = this.element.childs[key]['1240'].layout?.cols;
           let childX: any = this.element.childs[key]['1240'].layout?.x;
-          occupiedCols += childCols;
           let colSpan = childCols + childX;
           console.log('Child Found', x, childX, colSpan);
           if (x > childX && x < colSpan) {
@@ -639,8 +640,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
       });
     }
-
-    console.log('Child Found', occupiedCols);
 
     //! PUSH ALL PROPERTIES IN FIELD_VIEW
     // let apiChild = {
@@ -1014,12 +1013,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   onColumnChanged(item: any, element: any) {
-    console.log(
-      'Column Changed',
-      this.magicModeEnabled,
-      this.columns,
-      this.cloneColumns
-    );
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
       if (

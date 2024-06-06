@@ -21,8 +21,8 @@
       maxlength="25"
       (input)="inputChanges($event)"
       [(ngModel)]="element.fValue"
-      [disabled]="!element.canEdit"
       matInput
+      [disabled]="!element.canEdit"
       [placeholder]="element.placeholder || ''"
       (change)="valueChanged(element.fValue)"
     />

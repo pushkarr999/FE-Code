@@ -279,6 +279,7 @@ export class ContainerComponent {
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );
+    const keysInPolicy = Object.keys(this.child);
     let action = droppedElement['action'];
     console.log('Action is', action, droppedElement);
     if (action === 'create' && droppedElement['1240'].data !== undefined) {
@@ -292,14 +293,29 @@ export class ContainerComponent {
       fieldViews['1240']['layout'].cols = 1;
       fieldViews['1240']['layout'].rows = 10;
       this.createFields(fields, fieldViews);
-    } else if (action === 'existingField') {
+    } else if (
+      action === 'existingField' &&
+      !keysInPolicy.includes(droppedElement['1240'].key)
+    ) {
       droppedElement['1240']['layout'].x = itemComponent.x;
       droppedElement['1240']['layout'].y = itemComponent.y;
 
       this.createExistingFieldViews(itemComponent, droppedElement);
+    } else {
+      this.throwError('Cannot add same field twice');
     }
   }
-
+  throwError(message: string) {
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        isError: true,
+        title: message,
+      },
+    });
+  }
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
     const data = {
