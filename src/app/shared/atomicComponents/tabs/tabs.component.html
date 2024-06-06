@@ -19,29 +19,35 @@
       </div>
     </div>
     <div class="tabsPagination">
-      <app-icon
-        *ngIf="isMagic"
+      <mat-icon
+        [svgIcon]="addIcon.fValue"
+        [customStyle]="addIcon"
         class="iconStyle"
         (click)="addNewTab()"
-        [element]="addIcon"
-      ></app-icon>
-      <app-icon
-        [ngClass]="previousDisabled ? 'disabled' : ''"
+      ></mat-icon>
+      <mat-icon
+        [svgIcon]="backArrow.fValue"
+        [customStyle]="backArrow"
+        class="iconStyle"
         (click)="paginationPrevious()"
+      ></mat-icon>
+      <mat-icon
+        [svgIcon]="frontArrow.fValue"
+        [customStyle]="frontArrow"
         class="iconStyle"
-        [element]="backArrow"
-      ></app-icon>
-      <app-icon
-        [ngClass]="nextDisabled ? 'disabled' : ''"
         (click)="paginationNext()"
+      ></mat-icon>
+      <mat-icon
+        [matMenuTriggerFor]="hamburgerMenu"
+        [svgIcon]="hamburger.fValue"
+        [customStyle]="hamburger"
         class="iconStyle"
-        [element]="frontArrow"
-      ></app-icon>
-      <app-icon
+      ></mat-icon>
+      <!-- <app-icon
         [matMenuTriggerFor]="hamburgerMenu"
         class="iconStyle"
         [element]="hamburger"
-      ></app-icon>
+      ></app-icon> -->
     </div>
   </div>
   <app-ui-builder
