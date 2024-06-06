@@ -30,7 +30,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class ContainerComponent {
   @Input() element!: any;
-  child!: { [key: string]: FieldInterface };
+  child: { [key: string]: FieldInterface } = {};
   @Input() viewMap!: ViewMapInterface;
   magicModeEnabled!: boolean;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
@@ -106,7 +106,8 @@ export class ContainerComponent {
     // ! SOFT_CODE THIS LATER
     console.log('This is a container element', this.element);
     let keys: any = Object.keys(this.element);
-    this.child = this.element['1240'].childs;
+    this.child = this.element['1240'].childs || {};
+    console.log("View Map ID in container ", this.viewMapId)
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {

@@ -35,6 +35,7 @@ export class DetailViewComponent implements OnInit {
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
+    footer: {},
   };
   headerGridsterOptions: GridsterConfig = {
     // emptyCellDropCallback: (item: any, itemComponent: any) => {
@@ -306,7 +307,6 @@ export class DetailViewComponent implements OnInit {
           tableViewIDs,
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-
         let query: any = [['_id', 'eq', this.resourceId]];
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
@@ -361,6 +361,17 @@ export class DetailViewComponent implements OnInit {
           result.result.data
         );
         console.log('New gridster', structuredClone(this.gridsterPolicy));
+        this.gridsterPolicy['footer'] = structuredClone(this.viewMap['footer']);
+        makeGridsterPolicy(
+          this.gridsterPolicy['footer'],
+          result.result.fields,
+          result.result.fieldView,
+          result.result.data
+        );
+        console.log(
+          'New gridster after footer',
+          structuredClone(this.gridsterPolicy)
+        );
       },
       (err) => {
         this.isLoading = true;

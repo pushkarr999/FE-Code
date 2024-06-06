@@ -3201,7 +3201,8 @@ export class FloatingWindowComponent implements OnInit {
               this.viewMap['header'],
               fieldViewId
             );
-          } else if (this.viewMap['footer']) {
+          }
+          if (this.viewMap['footer'] && !removedFieldViewId) {
             removedFieldViewId = removeFromViewMap(
               this.viewMap['footer'],
               fieldViewId

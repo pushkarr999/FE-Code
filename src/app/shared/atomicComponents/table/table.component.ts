@@ -11,6 +11,7 @@ import {
   OnChanges,
   SimpleChanges,
   ViewChild,
+  AfterViewInit,
 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import {
@@ -32,7 +33,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.scss'],
 })
-export class TableComponent implements OnChanges {
+export class TableComponent implements OnChanges, AfterViewInit {
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   dataSource!: MatTableDataSource<any>;
   magicModeEnabled: boolean = false;
@@ -46,6 +47,9 @@ export class TableComponent implements OnChanges {
   defaultCols: number = 5;
   minCols: number = 5;
   totalCols: number = 58;
+
+  callResize = false;
+  lastColumn!: FieldInterface | undefined;
 
   @ViewChild('header') tableHeader!: GridsterComponent;
   @ViewChild('body') tableBody!: ElementRef;
@@ -207,6 +211,10 @@ export class TableComponent implements OnChanges {
 
   ngOnInit() {
     this.cloneColumns = structuredClone(this.columns);
+    this.lastColumn =
+      this.columns![
+        Object.keys(this.columns as { [key: string]: FieldInterface })[0]
+      ];
     this.magicModeEnabled = this.commonService.getMagicMode();
     this.setGridsterOptions();
 
@@ -216,6 +224,7 @@ export class TableComponent implements OnChanges {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
         console.log('Changes on table', this.magicModeEnabled);
+        this.lastColumn = undefined;
         this.setGridsterOptions();
       });
 
@@ -246,8 +255,31 @@ export class TableComponent implements OnChanges {
     this.gridsterScrollContainer =
       this.tableHeader.el.querySelector('.gridster') || this.tableHeader.el;
 
-    if (!this.gridsterScrollContainer) {
-      console.error('Could not find the gridster scroll container.');
+    console.log(
+      'Could not find the gridster scroll container.',
+      this.gridsterScrollContainer
+    );
+
+    // console.log("Last column before ", this.lastColumn)
+    this.getLastColumn();
+    // console.log("Last column after ", this.lastColumn)
+  }
+
+  getLastColumn() {
+    for (let col in this.columns) {
+      if (this.lastColumn) {
+        if (
+          this.columns[col]['1240']['layout']['x'] >
+          this.lastColumn!['1240']['layout']['x']
+        ) {
+          this.lastColumn = this.columns[col];
+        }
+      } else {
+        this.lastColumn =
+          this.columns![
+            Object.keys(this.columns as { [key: string]: FieldInterface })[0]
+          ];
+      }
     }
   }
 
@@ -260,7 +292,13 @@ export class TableComponent implements OnChanges {
         this.onColumnChanged(itemComponent.el?.id, item);
       },
       itemResizeCallback: (item: any, itemComponent: any) => {
-        this.onResizeChanged(itemComponent.el?.id, itemComponent);
+        console.log('Item component ', itemComponent);
+        // console.log("Item resize condition ", this.callResize, " Id ", itemComponent.el?.id == this.lastColumn!["_id"])
+        if (
+          this.callResize ||
+          (this.lastColumn && itemComponent.el?.id == this.lastColumn['_id'])
+        )
+          this.onResizeChanged(itemComponent.el?.id, itemComponent);
       },
       gridType: GridType.HorizontalFixed,
       compactType: CompactType.CompactLeftAndUp,
@@ -418,7 +456,7 @@ export class TableComponent implements OnChanges {
       this.columnWidth,
       this.element
     );
-    this.autoResize();
+    // this.autoResize();
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];
@@ -502,7 +540,7 @@ export class TableComponent implements OnChanges {
               this.loading = true;
               this.backendService.updateAPI(data).subscribe(
                 (result: any) => {
-                  console.log('result of auto resize', result);
+                  console.log('result of auto resize', this.tableHeader.el);
                   this.loading = false;
                   this.gridsterScrollContainer =
                     this.tableHeader.el.querySelector('.gridster') ||
@@ -743,6 +781,7 @@ export class TableComponent implements OnChanges {
         console.log('search error: ', err);
       }
     );
+    this.callResize = false;
   }
 
   updateCorrespondingFieldView(
@@ -964,6 +1003,8 @@ export class TableComponent implements OnChanges {
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
           console.log('field updated', fieldViewResult, this.columns);
+          this.getLastColumn();
+          console.log('field updated', fieldViewResult);
         },
         (error: any) => {
           console.log('error while updating', error);
@@ -1029,7 +1070,9 @@ export class TableComponent implements OnChanges {
             }
           }
         }
+        this.callResize = true;
         this.cloneColumns = structuredClone(this.columns);
+        this.getLastColumn();
         console.log('Updated and new copy', this.cloneColumns, this.columns);
       }
     }, 20);
