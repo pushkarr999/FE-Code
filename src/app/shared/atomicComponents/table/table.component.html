@@ -1,8 +1,10 @@
 <!-- ! i have removed *ngIf="columnData['type'] === 'list'" to only show list view now -->
 <gridster
-  class="gridsterScroll"
-  [options]="gridsterTableOptions"
+  *ngIf="!loading"
+  class="gridsterScrollHeader"
+  [options]="gridsterTableHeaderOptions"
   (click)="($event.stopPropagation)"
+  #header
 >
   <div *ngFor="let column of columns | keyvalue">
     <ng-container *ngIf="column.value">
@@ -14,8 +16,8 @@
         "
         [item]="column.value['1240'].layout"
         class="columnHeight"
-        (dragenter)="hoverFunction(column.value, 2)"
-        (dragleave)="hoverFunction(column.value, -2)"
+        (dragover)="hoverFunction($event)"
+        (dragleave)="onDragLeave($event)"
       >
         <!-- Make column headers -->
         <div
@@ -46,7 +48,37 @@
             />
           </div>
         </div>
+      </gridster-item>
+    </ng-container>
+  </div>
+</gridster>
 
+<gridster
+  *ngIf="!loading"
+  class="gridsterScroll"
+  [options]="gridsterTableBodyOptions"
+  (click)="($event.stopPropagation)"
+  (scroll)="onScroll($event)"
+  #body
+>
+  <div *ngFor="let column of columns | keyvalue">
+    <ng-container *ngIf="column.value">
+      <gridster-item
+        [id]="column.key"
+        *ngIf="
+          column.value['1240'].layout !== undefined &&
+          column.value['1240'].valRepresentation !== undefined
+        "
+        [item]="{
+          x: column.value['1240'].layout.x,
+          y: column.value['1240'].layout.y,
+          cols: column.value['1240'].layout.cols,
+          rows: 1
+        }"
+        class="columnHeight"
+        (dragover)="hoverFunction($event)"
+        (dragleave)="onDragLeave($event)"
+      >
         <!-- Actual Rows -->
         <ng-container>
           <div
@@ -130,7 +162,7 @@
 
 <div *ngIf="columnData['type'] === 'group'" class="tableHeight">
   <gridster
-    [options]="gridsterTableOptions"
+    [options]="gridsterTableBodyOptions"
     class="widthScroll"
     *ngIf="printHeader"
   >

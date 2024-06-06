@@ -797,7 +797,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   addFormGroup(item: any) {
     //> returns formGroup object to be added to the form.
     let returnGroup: any;
-
     item = item['1240'];
     switch (item.valueType) {
       case 0:

@@ -139,10 +139,6 @@ td {
   padding-left: 10px;
 }
 
-.columnHeight {
-  height: auto !important;
-}
-
 .hoveredRow {
   background-color: var(
     --table-row-hover
@@ -164,15 +160,26 @@ td {
 }
 
 .gridsterScroll {
-  overflow: revert;
+  overflow-y: auto;
+  overflow-x: scroll;
   background-color: white;
+}
+
+.gridsterScrollHeader {
+  overflow: auto;
+  background-color: white;
+  height: 32px;
+}
+
+.gridsterScrollHeader::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 12px;
 }
 
 .checkBoxInput {
   cursor: pointer;
 }
 
-.headerExp {
-  display: flex;
-  height: 40px;
+.columnHeight {
+  height: auto !important;
 }
