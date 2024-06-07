@@ -58,7 +58,7 @@ export class FilterComponent {
         const index = parent.fValue.findIndex(
           (obj: any) => obj.key === child.key
         );
-        console.log('Index', index);
+
         if (parent.key == 'Filter' && index != 0) {
           parent.fValue.splice(index - 1, 2);
         } else if (parent.key == 'Filter' && index == 0) {
@@ -97,7 +97,6 @@ export class FilterComponent {
           let childs: any = currentSection.childs;
           const childKeys = Object.keys(childs);
           childKeys.forEach((field: any) => {
-            console.log('Current Section', currentSection);
             let includesArray: any = [];
             currentSection.fValue.forEach((val: any) => {
               if (val.key !== undefined) {
@@ -111,7 +110,6 @@ export class FilterComponent {
             }
           });
         }
-        // console.log("Element childs",this.element.childs[section.key])
       });
     }
 
@@ -120,8 +118,6 @@ export class FilterComponent {
         key.data = parent.fValue;
       }
     });
-
-    console.log('parent clicked', this.element);
   }
 
   removeChip(filter: any, fValue: any, index: number) {
@@ -145,11 +141,9 @@ export class FilterComponent {
       }
       this.element.fValue[0].data = fValue;
     }
-    console.log('element', this.element);
   }
 
   toggleChip(element: FieldInterface) {
-    console.log(element);
     element.fValue = structuredClone(element.data.pop());
     element.label = element.fValue;
     element.data.unshift(structuredClone(element.fValue));

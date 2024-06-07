@@ -179,10 +179,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           }
         }
       });
-    console.log('route ', this.route.url.split('/').at(-1));
+
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRoute.queryParams.subscribe((params) => {
-      console.log('activated route params', params);
       if (params['resourceId'] != undefined) {
         this.resourceId = params['resourceId'];
       }
@@ -194,7 +193,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.magicListener = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log('Got to magic mode', element);
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
         setTimeout(() => {
@@ -270,7 +268,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        console.log('Function Name', functionName);
+
         switch (functionName) {
           case 'updateAPI':
             this.updateAPI(element);
@@ -306,13 +304,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.isLoading = false;
-        console.log('getViewMap result: ', result);
+
         // this.tableData = [];
 
         this.viewMap = structuredClone(result.result.data.view);
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
-        console.log('VIewMap', this.viewMap);
+
         const [
           fieldKeys,
           fieldViewIDs,
@@ -324,12 +323,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
 
-        console.log('Projection', fieldKeys, projection);
         this.getViewData(query, projection, fieldviews_id);
       },
-      (err) => {
+      (error) => {
+        console.log('!! error from read', error);
         this.isLoading = true;
-        console.log('search error: ', err);
       }
     );
   }
@@ -389,9 +387,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         );
         this.makePolicy();
       },
-      (err) => {
+      (error) => {
+        console.log('!! error from read', error);
         this.isLoading = true;
-        console.log('search error: ', err);
       }
     );
   }
@@ -424,7 +422,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = false;
   }
   updateAPI(item: FieldInterface) {
-    console.log('UPDATE API ', item.fValue);
     const updateData = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -453,7 +450,8 @@ console.log('UPDATE API RESULTS ', result);
           },
         });
       },
-      (err) => {
+      (error) => {
+        console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 2000,
           horizontalPosition: 'start',

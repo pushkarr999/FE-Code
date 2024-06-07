@@ -49,16 +49,15 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
 
     if (this.breadcrumb && this.breadcrumb.length == 0) {
       const str = localStorage.getItem('lastElement');
-      console.log('refreshed..', str);
+
       if (str != null) {
         let obj = JSON.parse(str);
-        console.log('check local breadcrumb', structuredClone(this.breadcrumb));
+
         // this.breadcrumb.push(obj);
         this.visibleCrumbs.push(obj);
       }
     }
 
-    console.log('visible crumb..', structuredClone(this.visibleCrumbs));
     this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
 
     this.commonService
@@ -110,8 +109,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
 
       this.breadcrumb.push(item);
       this.commonService.setBreadcrumb(this.breadcrumb);
-      console.log('last crumb url is same as clicked url');
     }
   }
-
 }

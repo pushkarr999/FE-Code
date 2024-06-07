@@ -22,13 +22,11 @@ export class TextboxComponent implements ControlValueAccessor {
 
   constructor(private commonService: CommonService) {}
   ngOnInit() {
-    console.log('Change Happened');
     this.oldValue = structuredClone(this.element.fValue);
   }
 
   inputChanges(event: any) {
     // if(event.target.value.length > 25){
-    //   console.log("Changes", event.target.value)
     //   this.element.fValue = structuredClone(this.oldValue);
     // }
     // else{
@@ -50,14 +48,10 @@ export class TextboxComponent implements ControlValueAccessor {
     this.element.fValue = value;
   }
   writeValue(input: any) {
-    console.log('WRITE VALUE', input);
-
     this.element.fValue = input;
   }
 
-  onChange = (input: any) => {
-    console.log('WRITE VALUE', input);
-  };
+  onChange = (input: any) => {};
 
   registerOnChange(onChange: any) {
     this.onChange = onChange;

@@ -549,11 +549,8 @@ export class NavbarComponent implements AfterViewInit {
     this.commonService
       .getGridsterListener()
       .subscribe((gridsterPolicy: any) => {
-        console.log('Gridster COnfig', structuredClone(gridsterPolicy));
-
         for (let child in this.policy['body']) {
           if (this.policy['body'][child] !== undefined) {
-            console.log('policy', this.policy['body'][child]);
             if (this.policy['body'][child][1240].layout !== undefined) {
               let layout = this.policy['body'][child][1240].layout;
               if (layout !== undefined) {
@@ -576,13 +573,10 @@ export class NavbarComponent implements AfterViewInit {
             }
           }
         }
-        console.log('Final Policy', this.policy);
       });
 
     //this is to make link in nav active on load
     for (let link in this.policy['body']) {
-      console.log('get policy..', structuredClone(this.policy), '>>', link);
-
       let element = this.policy['body'][link][1240];
       element['stroke'] = false;
 
@@ -593,7 +587,6 @@ export class NavbarComponent implements AfterViewInit {
           '/' +
           element?.cta['click']?.detail?.url;
 
-        console.log('router-url..', this.router.url, 'temp url..', url);
         if (url == this.router.url) {
           element['stroke'] = true;
         }
@@ -621,7 +614,6 @@ export class NavbarComponent implements AfterViewInit {
 
     //this handles navigation link strokes
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
-      console.log('Got to navbar', element);
       const editMode = this.commonService.getEditMode();
       if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
         const url: string = element?.cta['click']?.detail?.view as string;
@@ -629,14 +621,12 @@ export class NavbarComponent implements AfterViewInit {
         // '/' +
         // element?.cta['click']?.detail?.url;
         const queryParams: any = element?.cta['click']?.detail?.data.params;
-        // console.log('FINAL URL: ', finalUrl);
         // this.router
         //   .navigateByUrl('/loader', { skipLocationChange: true })
         //   .then(() => {
         //     this.router.navigate([url], { queryParams });
         //   });
         for (let link in this.policy['body']) {
-          // console.log('Link Item', link);
           let elementLink = this.policy['body'][link][1240];
 
           if (elementLink.key !== element.key) {
@@ -660,7 +650,6 @@ export class NavbarComponent implements AfterViewInit {
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log('Got to magic mode', element);
         setTimeout(() => {
           this.setHeaderOptions();
           this.setFooterOptions();
@@ -675,7 +664,6 @@ export class NavbarComponent implements AfterViewInit {
       .join('&');
   }
   ngAfterViewInit() {
-    // console.log("width",this.header.nativeElement.getBoundingRect().width)
     this.setHeaderOptions();
     this.setFooterOptions();
   }
@@ -687,7 +675,6 @@ export class NavbarComponent implements AfterViewInit {
     this.resizeTimeout = setTimeout(() => {
       this.setHeaderOptions();
       this.setFooterOptions();
-      console.log('window width changed', window.innerWidth);
     }, 500);
   }
 

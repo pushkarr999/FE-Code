@@ -570,7 +570,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     if (event != undefined) event.stopPropagation();
     const magicModeEnabled = this.commonService.getMagicMode();
     const editMode = this.commonService.getEditMode();
-    console.log('editMode and magicMode', editMode, magicModeEnabled);
+
     if (!editMode) {
       console.log('Table Clicked', column, row);
       let cta = column.cta;
@@ -623,6 +623,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     let x = itemComponent.x;
     let child: FieldInterface = {};
+    console.log('Dropped inside', itemComponent, droppedElement);
+
+    // This gets the child on which we have dropped
+    let occupiedCols = 0;
     const keysInPolicy = Object.keys(this.element.childs as Object);
 
     // This resets the drag when we drop. The elements falls back into their space
@@ -632,8 +636,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (this.element.childs !== undefined) {
           let childCols: any = this.element.childs[key]['1240'].layout?.cols;
           let childX: any = this.element.childs[key]['1240'].layout?.x;
+          occupiedCols += childCols;
           let colSpan = childCols + childX;
-          console.log('Child Found', x, childX, colSpan);
+
           if (x > childX && x < colSpan) {
             child = this.element.childs[key];
           }

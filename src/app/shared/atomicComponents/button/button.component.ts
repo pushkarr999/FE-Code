@@ -79,7 +79,7 @@ export class ButtonComponent {
 
   callCta(item: FieldInterface) {
     const editMode = this.commonService.getEditMode();
-    console.log('Clicked Item', item);
+
     this.isMenuOpen = !this.isMenuOpen;
     if (
       editMode &&

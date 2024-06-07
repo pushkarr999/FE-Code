@@ -421,9 +421,8 @@ export class ListViewComponent implements OnInit {
 
   ngOnInit() {
     // this.collection = this.route;
-    console.log('route ', this.route);
+
     this.activatedRoute.queryParams.subscribe((params) => {
-      console.log('route', params);
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
       }
@@ -433,7 +432,6 @@ export class ListViewComponent implements OnInit {
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log('Got to magic mode', element);
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
         setTimeout(() => {
@@ -501,13 +499,11 @@ export class ListViewComponent implements OnInit {
     // this.setGridsterPolicy();
 
     this.commonService.getPageListener().subscribe((page: number) => {
-      console.log('PAGE CHANGED ', page);
       this.viewMap = this.commonService.getViewDetails().viewMap;
       this.viewMapId = this.commonService.getViewDetails().viewMapId;
       const [fieldKeys, fieldViewID, tableKeys, tableViewIDs, tableProjection] =
         getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-      console.log('Projection', fieldKeys);
       let query: any = [];
       let projection = fieldKeys;
       let fieldviews_id: string[] = fieldViewID || [];
@@ -541,6 +537,7 @@ export class ListViewComponent implements OnInit {
       this.isLoading = true;
       this.backendService.read(data).subscribe(
         (result: any) => {
+          console.log('!! response from read', result);
           this.isLoading = false;
           this.gridsterPolicy['header'] = structuredClone(
             this.viewMap.header
@@ -564,10 +561,9 @@ export class ListViewComponent implements OnInit {
             result.result.fieldView,
             result.result.data
           );
-          console.log('New gridster', this.gridsterPolicy);
         },
-        (err) => {
-          console.log('search error: ', err);
+        (error) => {
+          console.log('!! error from read', error);
         }
       );
     });
@@ -586,9 +582,7 @@ export class ListViewComponent implements OnInit {
     } else this.getViewMap('00000001');
   }
 
-  ngOnChanges(changes: SimpleChange) {
-    console.log('These are the changes', changes);
-  }
+  ngOnChanges(changes: SimpleChange) {}
 
   //This function is responsible to get the view_map onInit
   getViewMap(_id: string) {
@@ -609,6 +603,7 @@ export class ListViewComponent implements OnInit {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.isLoading = false;
         // this.tableData = [];
         this.viewMap = result.result.data.view;
@@ -622,7 +617,7 @@ export class ListViewComponent implements OnInit {
           source: this.sourceCollection,
         };
         this.commonService.setMagicModeToggle(passObj);
-        console.log('VIewMap', this.viewMap);
+
         const [
           fieldKeys,
           fieldViewIDs,
@@ -631,7 +626,6 @@ export class ListViewComponent implements OnInit {
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-        console.log('Projection', fieldKeys);
         let query: any = [];
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
@@ -650,10 +644,9 @@ export class ListViewComponent implements OnInit {
         }
 
         this.getViewData(query, projection, fieldviews_id); //! PLEASE ADD QUERY OBJECT AGAIn
-        console.log('search result: ', projection);
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        console.log('!! error from read', error);
       }
     );
   }
@@ -675,9 +668,10 @@ export class ListViewComponent implements OnInit {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.isLoading = !true;
         // makeGridsterPolicy()
-        console.log('search result: ', result);
+
         // makeGridsterPolicy()
         // ! softCode this later
         if (result.result.data['deviceCount']) {
@@ -705,10 +699,9 @@ export class ListViewComponent implements OnInit {
           result.result.fieldView,
           result.result.data
         );
-        console.log('New gridster', structuredClone(this.gridsterPolicy));
       },
-      (err) => {
-        console.log('search error: ', err);
+      (error) => {
+        console.log('!! error from read', error);
       }
     );
   }
@@ -717,7 +710,7 @@ export class ListViewComponent implements OnInit {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        console.log('Function Name', functionName);
+
         switch (functionName) {
           case 'getData':
             this.getData(element);
@@ -736,7 +729,6 @@ export class ListViewComponent implements OnInit {
   //     item.dataTransfer.getData('application/json')
   //   );
 
-  //   console.log('Dropped ELement', droppedElement);
   //   if (droppedElement.data !== undefined) {
   //     let fieldViews = droppedElement.data[1];
   //     let fields = droppedElement.data[0];
@@ -748,7 +740,6 @@ export class ListViewComponent implements OnInit {
   //     this.createFields(fields, fieldViews);
 
   //     this.gridsterPolicy['header']['ABC'] = fieldViews;
-  //     console.log('Dropped', fieldViews, itemComponent);
   //   }
   // }
 
@@ -765,7 +756,7 @@ export class ListViewComponent implements OnInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fields', result);
+        console.log('!! response from write', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -778,6 +769,7 @@ export class ListViewComponent implements OnInit {
         this.createFieldViews(fieldViews, result.savedData);
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -787,7 +779,6 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }
@@ -808,7 +799,7 @@ export class ListViewComponent implements OnInit {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
+        console.log('!! response from write', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -820,6 +811,7 @@ export class ListViewComponent implements OnInit {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -829,7 +821,6 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }

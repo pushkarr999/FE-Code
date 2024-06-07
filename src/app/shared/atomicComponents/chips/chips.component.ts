@@ -19,7 +19,7 @@ export class ChipsComponent {
     //     'background-color': 'pink',
     //   },
     // };
-    console.log('Element length', this.element.label?.length);
+
     if (this.element.label !== undefined && this.element.label?.length > 22) {
       this.element.label = this.element.label.substring(0, 22) + '...';
     }

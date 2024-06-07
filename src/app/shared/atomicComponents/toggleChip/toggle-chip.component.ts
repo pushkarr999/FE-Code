@@ -16,6 +16,6 @@ export class ToggleChipComponent {
   callCta(element: FieldInterface){
     console.log(element)
     element.fValue = structuredClone(element.data.pop());
-    element.data.unshift(structuredClone(element.fValue))
+    element.data.unshift(structuredClone(element.fValue));
   }
 }

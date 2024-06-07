@@ -29,7 +29,6 @@ export class ColorPickerComponent implements OnInit {
   }
 
   colorPickerValueSet(colorChanged: string) {
-    console.log('colorPickerValueSet ', colorChanged);
     if (colorChanged) {
       this.colorInput = colorChanged;
       this.colorPickerColor = colorChanged;
@@ -37,7 +36,6 @@ export class ColorPickerComponent implements OnInit {
     this.trigger?.closeMenu();
   }
   changeColorInput(color: string) {
-    console.log('colorChanged', color);
     if (color.includes('#')) {
       this.hasError = false;
       this.colorPickerColor = color;

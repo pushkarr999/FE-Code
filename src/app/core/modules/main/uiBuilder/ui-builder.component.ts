@@ -133,9 +133,7 @@ export class UiBuilderComponent {
     private router: Router,
     private backendService: BackendService,
     private snackBar: MatSnackBar
-  ) {
-    console.log('isMagic', this.isMagic);
-  }
+  ) {}
 
   field: FieldInterface = {
     key: 'key1',
@@ -324,9 +322,8 @@ export class UiBuilderComponent {
     ) {
       this.commonService.callCta(item);
     }
-    console.log('Clicked Item', item);
+
     if (!isNotPresent(item.cta) && !editMode) {
-      console.log('editMode', editMode);
       this.commonService.callCta(item);
     }
   }
@@ -343,7 +340,6 @@ export class UiBuilderComponent {
     item['gridKey'] = this.gridKey;
     event?.dataTransfer.setData('application/json', JSON.stringify(item));
     event.dataTransfer.dropEffect = 'move';
-    console.log('drag started', item, event);
   }
   //-----------------------------------------
 
@@ -402,14 +398,6 @@ export class UiBuilderComponent {
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
-      console.log(
-        'BIFURCATED FIELDS ',
-        this.gridsterPolicy[item],
-        fields,
-        'FIELDVIEWS ',
-        structuredClone(fieldViews),
-        extra
-      );
       const fieldViewData = {
         orgs_id: '00000002',
         departments_id: '00000001',
@@ -420,10 +408,11 @@ export class UiBuilderComponent {
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
-      console.log('fieldviewsDATA ', fieldViewData);
+
       if (this.gridsterPolicy[item].fieldviews_id != undefined) {
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
+            console.log('!! response from updateAPI', fieldViewResult);
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -436,6 +425,7 @@ export class UiBuilderComponent {
             console.log('field updated', fieldViewResult);
           },
           (error: any) => {
+            console.log('!! error from updateAPI', error);
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -467,7 +457,7 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fields', result);
+        console.log('!! response from write', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -480,6 +470,7 @@ export class UiBuilderComponent {
         this.createFieldViews(fieldViews, result.savedData);
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -526,10 +517,9 @@ export class UiBuilderComponent {
       source: 'fieldviews',
     };
 
-    console.log('FIELD VIEW NEW', data);
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
+        console.log('!! response from write', result);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -552,6 +542,7 @@ export class UiBuilderComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -586,7 +577,7 @@ export class UiBuilderComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
+        console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
@@ -604,6 +595,7 @@ export class UiBuilderComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -651,7 +643,7 @@ export class UiBuilderComponent {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('result of update viewMap', result);
+        console.log('!! response from updateAPI', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -663,6 +655,7 @@ export class UiBuilderComponent {
         });
       },
       (error) => {
+        console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -702,12 +695,5 @@ export class UiBuilderComponent {
       field: handleSelectField,
       action: 'create',
     });
-    console.log(
-      'Updated Policy',
-      this.gridsterPolicy,
-      field,
-      structuredClone(handleSelectField),
-      fieldView
-    );
   }
 }
