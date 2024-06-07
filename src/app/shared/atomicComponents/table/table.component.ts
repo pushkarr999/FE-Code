@@ -12,6 +12,7 @@ import {
   SimpleChanges,
   ViewChild,
   AfterViewInit,
+  Renderer2,
 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import {
@@ -43,7 +44,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   isGroupBy: boolean = false;
   dataType: string = 'list';
   childWidth: number = 0;
-
+  selectedKey: string = '';
   //** These constants are for tables */
   addLeft!: boolean;
   defaultCols: number = 5;
@@ -209,7 +210,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit() {
@@ -227,6 +229,44 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
         console.log('Changes on table', this.magicModeEnabled);
+        if (this.magicModeEnabled) {
+          if (
+            this.element.fValue == undefined &&
+            this.element.childs !== undefined
+          ) {
+            let objectKeys = Object.keys(this.element.childs);
+            let fValue = [];
+            for (let i = 0; i < 3; i++) {
+              let obj: any = {};
+              objectKeys.forEach((value: string) => {
+                if (
+                  this.columns !== undefined &&
+                  this.columns[value] !== undefined
+                ) {
+                  if (this.columns[value].key == 'check') {
+                    obj[value] = false;
+                  } else {
+                    obj[value] = '';
+                  }
+                }
+              });
+              fValue.push(obj);
+
+              this.element.fValue = fValue;
+            }
+          }
+
+          this.element.fValue.forEach((value: any, index: number) => {
+            this.element.fValue[index] = flattenObject2(value);
+            // !dangerous hardcode for checkbox in table
+            this.element.fValue[index]['check'] = false;
+          });
+          this.columnData = this.element.fValue;
+
+          // if (this.columnData['type'] == 'list')
+          // ! edit this for groupBy later
+          this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+        }
         this.lastColumn = undefined;
         this.setGridsterOptions();
       });
@@ -380,7 +420,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.onResizeChanged(itemComponent.el?.id, itemComponent);
       },
       gridType: GridType.HorizontalFixed,
-      compactType: CompactType.CompactLeft,
+      compactType: CompactType.CompactLeftAndUp,
       margin: 0,
       outerMargin: true,
       outerMarginTop: null,
@@ -454,10 +494,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.setGridsterOptions();
     console.log(
       'This is the new table data',
-      this.columnData,
-      changes,
-      this.columnWidth,
-      this.element
+
+      this.magicModeEnabled
     );
     // this.autoResize();
     if (changes['columnData']) {
@@ -924,12 +962,18 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   currentTarget!: HTMLElement;
-  hoverFunction(event: Event) {
+  hoverFunction(event: Event, column: FieldInterface) {
     var dropzone = event.currentTarget as HTMLElement;
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
-      if (dropzone !== null && dropzone !== undefined) {
+      if (
+        dropzone !== null &&
+        dropzone !== undefined &&
+        column.key !== undefined
+      ) {
         this.currentTarget = dropzone;
+        const element = document.getElementById(column.key);
+
         // Typecast event to MouseEvent to access clientX
         var mouseEvent = event as MouseEvent;
         // Calculate the position of the mouse relative to the width of the currentTarget element
@@ -939,20 +983,31 @@ export class TableComponent implements OnChanges, AfterViewInit {
         var percentage = (mouseX / width) * 100;
         // Apply left border if the mouse is in the first 50% of the width, otherwise apply right border
         if (percentage <= 50) {
-          dropzone.style.borderLeft = '1px solid red';
+          dropzone.style.borderLeft = '2px solid #326EE9';
           dropzone.style.borderRight = 'none';
+
+          this.renderer.setStyle(element, 'border-left', '2px solid #326EE9');
+          this.renderer.setStyle(element, 'border-right', 'none');
+
           this.addLeft = true;
         } else {
-          dropzone.style.borderRight = '1px solid red';
+          dropzone.style.borderRight = '2px solid #326EE9';
           dropzone.style.borderLeft = 'none';
+          this.renderer.setStyle(element, 'border-right', '2px solid #326EE9');
+          this.renderer.setStyle(element, 'border-left', 'none');
+
           this.addLeft = false;
         }
       }
     }, 50);
   }
 
-  onDragLeave(event: Event) {
+  onDragLeave(event: Event, column: FieldInterface) {
     const dropzone = event.currentTarget as HTMLElement;
+    if (column.key !== undefined) {
+      const element = document.getElementById(column.key);
+      this.renderer.setStyle(element, 'border', 'none');
+    }
     dropzone.style.border = 'none';
   }
 
@@ -971,8 +1026,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   onResizeChanged(item: any, element: any) {
-    console.log('Item Resized', element['$item']);
-    if (this.magicModeEnabled && this.columns !== undefined) {
+    if (
+      this.magicModeEnabled &&
+      this.columns !== undefined &&
+      this.columns[item] !== undefined &&
+      this.columns[item].key !== 'check'
+    ) {
+      console.log('Item Resized', this.columns[item], element);
       let fields: FieldInterface = {};
       let fieldViews: FieldInterface = {};
       let extra = {};
@@ -1084,6 +1144,27 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // Set the Gridster's scroll position to match the div2's scroll position
       // this.gridsterScrollContainer.scrollTop = targetDiv.scrollTop;
       this.gridsterScrollContainer.scrollLeft = targetDiv.scrollLeft;
+    }
+  }
+
+  selectedItem(element: FieldInterface) {
+    console.log('Table selected', element);
+
+    if (element.key !== undefined && this.selectedKey == '') {
+      const column = document.getElementById(element.key);
+      const columnBody = document.getElementById(element.key + 'data');
+      this.renderer.setStyle(column, 'border-left', '1px solid #326EE9');
+      this.renderer.setStyle(column, 'border-top', '1px solid #326EE9');
+      this.renderer.setStyle(column, 'border-right', '1px solid #326EE9');
+      this.renderer.setStyle(columnBody, 'border-left', '1px solid #326EE9');
+      this.renderer.setStyle(columnBody, 'border-bottom', '1px solid #326EE9');
+      this.renderer.setStyle(columnBody, 'border-right', '1px solid #326EE9');
+      this.selectedKey = element.key;
+    } else if (element.key !== undefined && this.selectedKey != '') {
+      const column = document.getElementById(element.key);
+      const columnBody = document.getElementById(element.key + 'data');
+      this.renderer.setStyle(column, 'border', 'none');
+      this.renderer.setStyle(columnBody, 'border', 'none');
     }
   }
 }
