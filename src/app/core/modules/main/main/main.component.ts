@@ -1992,6 +1992,9 @@ export class MainComponent {
     this.dialog.open(PopupComponent, {
       height: '240px',
       width: '520px',
+      data: {
+        key: 'value',
+      },
     });
   }
 

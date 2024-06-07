@@ -89,6 +89,7 @@ import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directi
     CardComponent,
     FloatingWindowComponent,
     ToolTipRendererDirective,
+    PopupComponent,
   ],
   imports: [
     CommonModule,
@@ -136,6 +137,7 @@ import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directi
     FormBuilderComponent,
     FormWrapperComponent,
     FloatingWindowComponent,
+    PopupComponent,
   ],
 })
 export class AtomicComponentsModule {}

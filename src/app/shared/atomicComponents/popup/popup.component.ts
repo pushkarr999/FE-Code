@@ -216,7 +216,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
     scrollToNewItems: false,
   };
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    console.log('element data in pop up component', this.elementData);
+  }
   ngAfterViewInit(): void {
     setTimeout(() => {
       const screenWidth = this.popupContainer?.nativeElement?.offsetWidth;

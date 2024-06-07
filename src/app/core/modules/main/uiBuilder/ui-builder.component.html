@@ -9,12 +9,10 @@
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
         (click)="callCta(item.value['1240'])" (dblclick)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
-item.value['1240'].valRepresentation !== undefined &&
+          item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
           item.value['1240'].visible.isVisible &&
-          
           item.value.isVisible &&
-
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
         ">
         <app-label-text [item]="item.value['1240']"></app-label-text>
@@ -195,16 +193,9 @@ item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible.isVisible &&
           item.value.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
-        "
-      >
-        <app-tabs
-          [bgColor]="bgColor"
-          [element]="item.value['1240']"
-          [magicModeEnabled]="magicModeEnabled"
-          [viewMap]="viewMap"
-          [viewMapId]="viewMapId"
-          [gridKey]="item.value.key || ''"
-        ></app-tabs>
+        ">
+        <app-tabs [bgColor]="bgColor" [element]="item.value['1240']" [magicModeEnabled]="magicModeEnabled"
+          [viewMap]="viewMap" [viewMapId]="viewMapId" [gridKey]="item.value.key || ''"></app-tabs>
       </gridster-item>
 
       <!--

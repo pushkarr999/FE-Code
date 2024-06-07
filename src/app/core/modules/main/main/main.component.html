@@ -4,22 +4,41 @@
   <div id="item" *ngIf="floatingWindowVisible">
     <div class="header">
       <div id="header">Edit Properties</div>
-      <mat-icon class="windowCross" (click)="toggleWindow()" [svgIcon]="'modalcross'"></mat-icon>
+      <mat-icon
+        class="windowCross"
+        (click)="toggleWindow()"
+        [svgIcon]="'modalcross'"
+      ></mat-icon>
     </div>
 
-    <app-floating-window (closeWindowEmitter)="getNotification()" [element]="selectedElement"></app-floating-window>
+    <app-floating-window
+      (closeWindowEmitter)="getNotification()"
+      [element]="selectedElement"
+    ></app-floating-window>
   </div>
   <!-- this is the top nav of magic mode -->
   <div class="magicModeTopNav" *ngIf="magicModeEnabled" #topNav>
-    <app-ui-builder [gridsterOptions]="magicModeTopNavGridsterOptions" [gridsterPolicy]="magicModePolicy['header']"
-      [bgColor]="'white'" [gridKey]="'topNav'"></app-ui-builder>
+    <app-ui-builder
+      [gridsterOptions]="magicModeTopNavGridsterOptions"
+      [gridsterPolicy]="magicModePolicy['header']"
+      [bgColor]="'white'"
+      [gridKey]="'topNav'"
+    ></app-ui-builder>
   </div>
 
-  <div class="magicModeFlexBox" [ngStyle]="{ height: magicModeEnabled ? '95vh' : '100vh' }">
+  <div
+    class="magicModeFlexBox"
+    [ngStyle]="{ height: magicModeEnabled ? '95vh' : '100vh' }"
+  >
     <!-- this is the side nav of magic mode -->
     <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
-      <app-ui-builder [gridsterOptions]="magicModeSideNavGridsterOptions" [magicModeEnabled]="magicModeEnabled"
-        [gridsterPolicy]="magicModePolicy['body']" [bgColor]="'#fbfcfd'" [gridKey]="'sideNav'"></app-ui-builder>
+      <app-ui-builder
+        [gridsterOptions]="magicModeSideNavGridsterOptions"
+        [magicModeEnabled]="magicModeEnabled"
+        [gridsterPolicy]="magicModePolicy['body']"
+        [bgColor]="'#fbfcfd'"
+        [gridKey]="'sideNav'"
+      ></app-ui-builder>
     </div>
     <!-- this is the user mode -->
     <div [ngClass]="magicModeEnabled ? 'magicModeCanvas' : 'mainContainer'">
@@ -29,7 +48,8 @@
       </div>
       <div class="bodyContainer">
         <!-- calling main view -->
-        <!-- <button (click)="openModal()">OPEN MODAL</button> -->
+        <button (click)="openModal()">OPEN MODAL</button>
+        <!-- <app-popup></app-popup> -->
         <router-outlet></router-outlet>
       </div>
     </div>
