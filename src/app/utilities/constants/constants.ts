@@ -31,6 +31,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   25: 'CARD',
   26: 'CONTAINER',
   27: 'FORM_BUILDER',
+  28: 'CODE_EDITOR',
 };
 
 export const valTypeData: { [key: number]: any } = {
@@ -229,5 +230,7 @@ export const FIELDVIEW_PROPERTIES = [
 export const ELEMENT_TYPES: EnumInterface = {
   2: 'TABS_WITHOUT_PAGINATION',
   5: 'INFO_CARDS',
+  6: 'CODE_MODAL',
+  7: 'ALERT_MODAL',
 };
 

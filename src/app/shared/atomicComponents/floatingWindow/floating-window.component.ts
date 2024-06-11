@@ -3108,6 +3108,7 @@ export class FloatingWindowComponent implements OnInit {
         '1240'
       ].childs.key['1240'].canEdit = true;
     }
+    console.log('SELECTED ELEMENT ', this.element);
 
     this.getViewMap();
 

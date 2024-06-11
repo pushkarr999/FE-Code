@@ -55,6 +55,7 @@ export class UiBuilderComponent {
   gridsterActiveOptions!: GridsterConfig;
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
+  @Input() inputValue!: any;
 
   isMagic: boolean = false;
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
@@ -409,7 +410,6 @@ export class UiBuilderComponent {
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
-
       if (this.gridsterPolicy[item].fieldviews_id != undefined) {
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
