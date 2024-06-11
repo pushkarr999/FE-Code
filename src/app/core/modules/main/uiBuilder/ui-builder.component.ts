@@ -348,6 +348,7 @@ export class UiBuilderComponent {
   //-----------------------------------------
 
   onEmptyCell(item: any, itemComponent: any) {
+    console.log('DROPPED item', item, itemComponent);
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );
@@ -355,8 +356,8 @@ export class UiBuilderComponent {
     const keysInPolicy = Object.keys(this.gridsterPolicy);
 
     console.log('Action is', action, droppedElement);
-    if (action === 'create' && droppedElement['1240'].data !== undefined) {
-      droppedElement = droppedElement['1240'];
+    if (action === 'create' && droppedElement.data !== undefined) {
+      // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
 

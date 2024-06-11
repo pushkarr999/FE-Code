@@ -11,8 +11,7 @@
         (openedChange)="(dropdown.toggle)" (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="'Placeholder'">
         <mat-option *ngIf="element?.data?.length == 0 && !isLoading" value="null" class="matOptions">
-          <mat-icon svgIcon="loader"></mat-icon>
-        </mat-option>
+          <mat-icon svgIcon="loader"></mat-icon> </mat-option>
         <div *ngFor="let data of element.data">
           <mat-option [value]="data.key" *ngIf="data.label != ''">{{
             data.label

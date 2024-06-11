@@ -1,0 +1,16 @@
+.existingfieldCards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.mat-accordion .mat-expansion-panel:last-of-type {
+  box-shadow: none;
+  background-color: #373a3d;
+}
+.mat-expansion-panel-header-title,
+.mat-expansion-panel-header-description {
+  color: var(--magic-toolbar-title-color);
+}
+::ng-deep .mat-expansion-indicator::after {
+  color: var(--magic-toolbar-title-color) !important;
+}

@@ -1890,7 +1890,7 @@ export class MainComponent {
             if (this.magicModeEnabled) {
               setTimeout(() => {
                 this.openMagicMode();
-              }, 2000);
+              }, 200);
             }
           }
         });

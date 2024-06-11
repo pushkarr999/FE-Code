@@ -156,6 +156,7 @@ export class CommonService {
     return this.gridsterListener.asObservable();
   }
 
+
   getPageListener() {
     return this.pageListener.asObservable();
   }

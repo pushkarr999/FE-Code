@@ -1,0 +1,13 @@
+<mat-accordion>
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        {{label}}
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="existingfieldCards">
+      <app-magic-cards style="flex-grow: 2;" [element]="item" *ngFor="let item of existingFieldList"></app-magic-cards>
+    </div>
+  </mat-expansion-panel>
+
+</mat-accordion>

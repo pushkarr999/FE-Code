@@ -1,0 +1,28 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MagicNavbarComponent } from './magicNavbar/magic-navbar.component';
+import { MaterialModule } from '../material/material.module';
+import { MagicCardsComponent } from './magicCards/magic-cards.component';
+import { MagicAccordionsComponent } from './magic-accordions/magic-accordions.component';
+
+import { MagicTextboxComponent } from './magicTextbox/magic-textbox.component';
+import { MagicDropdownComponent } from './magicDropdown/magic-dropdown.component';
+import { MagicToggleComponent } from './magicToggle/magic-toggle.component';
+import { MagicCheckboxComponent } from './magicCheckbox/magic-checkbox.component';
+import { MagicButtonComponent } from './magicButton/magic-button.component';
+
+@NgModule({
+  declarations: [
+    MagicNavbarComponent,
+    MagicCardsComponent,
+    MagicAccordionsComponent,
+    MagicTextboxComponent,
+    MagicDropdownComponent,
+    MagicToggleComponent,
+    MagicCheckboxComponent,
+    MagicButtonComponent,
+  ],
+  imports: [CommonModule, MaterialModule],
+  exports: [MagicNavbarComponent],
+})
+export class MagicModule {}

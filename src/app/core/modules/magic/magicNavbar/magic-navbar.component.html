@@ -1,0 +1,58 @@
+<div class="magicToolbar">
+  <div class="magicTabs">
+    <div class="tab" [ngClass]="[tab.active?'activeTab':'',tab.disabled?'disabled':''] "
+      *ngFor=" let tab of tabs;let index=index" (click)=" selectTab(index,tab.disabled)">
+      <mat-icon class="tabIcon" *ngIf=" tab.icon!=undefined " [svgIcon]="tab.icon"></mat-icon>
+    </div>
+    <div>
+
+    </div>
+
+
+
+  </div>
+  <div class="magicToolbarContent">
+    <div *ngIf="activeTabIndex==0">
+      <div class="componentArea">
+
+        <div class="title">Component</div>
+        <div class="componentsCards">
+          <app-magic-cards [element]="item" *ngFor="let item of componentList"></app-magic-cards>
+        </div>
+      </div>
+      <div class="fieldArea">
+        <div class="title">New Field</div>
+        <div class="componentsCards">
+          <app-magic-cards [element]="item" *ngFor="let item of newFieldList"></app-magic-cards>
+        </div>
+      </div>
+      <div class="existingfieldArea">
+        <!-- <div class="title">Existing Fields</div> -->
+        <app-magic-accordions [label]="'Existing Fields'"
+          [existingFieldList]="existingFieldList"></app-magic-accordions>
+      </div>
+    </div>
+    <div *ngIf="activeTabIndex==1">
+      <app-magic-checkbox></app-magic-checkbox>
+    </div>
+    <div *ngIf="activeTabIndex==2">
+      fieldView
+    </div>
+    <div *ngIf="activeTabIndex==3" class="fieldsTab">
+      <ng-container *ngFor="let item of fieldsTabProperties">
+
+        <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11"></app-magic-textbox>
+        <app-magic-toggle [element]="item" *ngIf="item.valRepresentation==19"></app-magic-toggle>
+      </ng-container>
+
+      <app-magic-button [element]="{label:'SAVE'}"></app-magic-button>
+
+    </div>
+  </div>
+  <div class="magicToolbarFooter">
+    <div class="exitButton" (click)="closeMagicMode()">
+
+      <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> EXIT
+    </div>
+  </div>
+</div>

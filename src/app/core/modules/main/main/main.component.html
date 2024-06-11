@@ -1,7 +1,7 @@
 <!-- this is the main screen div -->
 <app-loader class="loader" *ngIf="isLoading == true"></app-loader>
 <div *ngIf="isLoading != true" id="mainContainer" class="magicModeContainer">
-  <div id="item" *ngIf="floatingWindowVisible">
+  <div id="item" *ngIf="false">
     <div class="header">
       <div id="header">Edit Properties</div>
       <mat-icon class="windowCross" (click)="toggleWindow()" [svgIcon]="'modalcross'"></mat-icon>
@@ -10,22 +10,24 @@
     <app-floating-window (closeWindowEmitter)="getNotification()" [element]="selectedElement"></app-floating-window>
   </div>
   <!-- this is the top nav of magic mode -->
-  <div class="magicModeTopNav" *ngIf="magicModeEnabled" #topNav>
+  <!-- <div class="magicModeTopNav" *ngIf="false" #topNav>
     <app-ui-builder [gridsterOptions]="magicModeTopNavGridsterOptions" [gridsterPolicy]="magicModePolicy['header']"
       [bgColor]="'white'" [gridKey]="'topNav'"></app-ui-builder>
-  </div>
+  </div> -->
 
-  <div class="magicModeFlexBox" [ngStyle]="{ height: magicModeEnabled ? '95vh' : '100vh' }">
+  <div class="magicModeFlexBox" [ngStyle]="{ height:  '100vh' }">
     <!-- this is the side nav of magic mode -->
-    <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
+    <!-- <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
       <app-ui-builder [gridsterOptions]="magicModeSideNavGridsterOptions" [magicModeEnabled]="magicModeEnabled"
         [gridsterPolicy]="magicModePolicy['body']" [bgColor]="'#fbfcfd'" [gridKey]="'sideNav'"></app-ui-builder>
-    </div>
+    </div> -->
     <!-- this is the user mode -->
-    <div [ngClass]="magicModeEnabled ? 'magicModeCanvas' : 'mainContainer'">
+    <!-- [ngClass]="magicModeEnabled ? 'magicModeCanvas' : 'mainContainer'" -->
+    <div class="mainContainer">
       <div class="navBarContainer">
         <!-- calling navbar -->
-        <app-navbar class="navbar" [policy]="navbarPolicy"></app-navbar>
+        <app-navbar *ngIf="!magicModeEnabled" class="navbar" [policy]="navbarPolicy"></app-navbar>
+        <app-magic-navbar></app-magic-navbar>
       </div>
       <div class="bodyContainer">
         <!-- calling main view -->

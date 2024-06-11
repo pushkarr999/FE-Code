@@ -1,0 +1,323 @@
+import { Component, OnInit } from '@angular/core';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { flattenObj } from 'src/app/utilities/helpers';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import magictabInterface from 'src/app/utilities/interfaces/magictab.interface';
+
+@Component({
+  selector: 'app-magic-navbar',
+  templateUrl: './magic-navbar.component.html',
+  styleUrls: ['./magic-navbar.component.scss'],
+})
+export class MagicNavbarComponent implements OnInit {
+  isLoading: boolean = false;
+  activeTabIndex: number = 0;
+  selectedElement!: FieldInterface;
+  tabs: Array<magictabInterface> = [
+    {
+      icon: 'selectedMagicAdd',
+      defaultIcon: 'magicAdd',
+      selectedIcon: 'selectedMagicAdd',
+      active: true,
+    },
+
+    {
+      selectedIcon: 'selectedViewMap',
+      defaultIcon: 'viewMap',
+      icon: 'viewMap',
+      disabledIcon: 'disabledViewMap',
+    },
+    {
+      disabled: true,
+      canBeDisabled: true,
+      defaultIcon: 'fieldView',
+      selectedIcon: 'selectedFieldView',
+      disabledIcon: 'disabledFieldView',
+      icon: 'disabledFieldView',
+    },
+    {
+      canBeDisabled: true,
+      defaultIcon: 'fields',
+      selectedIcon: 'selectedFields',
+      disabledIcon: 'disabledFields',
+      icon: 'disabledFields',
+      disabled: true,
+    },
+  ];
+
+  componentList: any = [
+    {
+      icon: 'form',
+    },
+    {
+      icon: 'tab',
+      disabled: true,
+    },
+    {
+      icon: 'table',
+    },
+    {
+      icon: 'accordion',
+    },
+  ];
+  newFieldList: any = [
+    {
+      icon: 'integer',
+      data: [
+        {
+          type: 1,
+          dbConfig: {
+            source: 'devices',
+            index: false,
+            dbType: 0,
+          },
+        },
+        {
+          // !SCREEN SIZE HARDCODED
+
+          isVisible: true,
+          '1240': {
+            valRepresentation: 11,
+            label: 'Search',
+            visible: {
+              isVisible: true,
+            },
+            visibility: 3,
+            layout: {
+              rows: 5,
+              cols: 10,
+            },
+            key: 'Text123',
+          },
+        },
+      ],
+    },
+    {
+      icon: 'float',
+    },
+    {
+      icon: 'string',
+    },
+    {
+      icon: 'boolean',
+    },
+    {
+      icon: 'datetime',
+    },
+    {
+      icon: 'selection',
+    },
+    {
+      icon: 'one2many',
+    },
+    {
+      icon: 'many2one',
+    },
+    {
+      icon: 'many2many',
+    },
+    {
+      icon: 'link',
+    },
+  ];
+  existingFieldList: any = [
+    {
+      label: 'Integer',
+      icon: 'integer',
+      data: [
+        {
+          type: 1,
+          dbConfig: {
+            source: 'devices',
+            index: false,
+            dbType: 0,
+          },
+        },
+        {
+          // !SCREEN SIZE HARDCODED
+
+          isVisible: true,
+          '1240': {
+            valRepresentation: 11,
+            label: 'Search',
+            visible: {
+              isVisible: true,
+            },
+            visibility: 3,
+            layout: {
+              rows: 5,
+              cols: 10,
+            },
+            key: 'Text123',
+          },
+        },
+      ],
+    },
+  ];
+
+  fieldsTabProperties: FieldInterface[] = [
+    {
+      key: 'label',
+      label: 'Label',
+      valRepresentation: 11,
+      fValue: 'xyz',
+      canEdit: true,
+    },
+    {
+      key: 'key',
+      fValue: 'x1yz',
+      label: 'Key',
+      valRepresentation: 11,
+      canEdit: false,
+    },
+    {
+      key: 'help',
+      fValue: 'xy2z',
+      label: 'Help text',
+      valRepresentation: 11,
+      canEdit: true,
+    },
+    {
+      key: 'systemField',
+      fValue: true,
+      label: 'System Field',
+      valRepresentation: 19,
+      canEdit: true,
+    },
+  ];
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService
+  ) {}
+  selectTab(index: number, isDisabled: boolean | undefined): void {
+    if (!isDisabled) {
+      this.activeTabIndex = index;
+      if (index < 2) {
+        this.toggleDisabledTabs(true);
+      }
+      this.tabs.forEach((tab: magictabInterface, i: number) => {
+        if (i == index) {
+          tab.active = true;
+          tab.icon = tab.selectedIcon;
+        } else if (tab.disabled) {
+          tab.active = false;
+          tab.icon = tab.disabledIcon;
+        } else {
+          tab.active = false;
+          tab.icon = tab.defaultIcon;
+        }
+      });
+    }
+  }
+  getFieldValue() {
+    console.log('FIELD VALUE ', this.fieldsTabProperties);
+  }
+  ngOnInit() {
+    this.getExistingFields();
+    this.commonService
+      .getSelectListener()
+      .subscribe((element: { field: FieldInterface; action: string }) => {
+        this.selectedElement = element.field;
+
+        const input = {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+          users_id: '00000001',
+          roles_id: '00000001',
+          resource_id: [this.selectedElement._id],
+          fields: {
+            projection: {},
+            fieldViews: [this.selectedElement.fieldviews_id],
+          },
+          collection: 'fields',
+        };
+        this.isLoading = true;
+        this.backendService.read(input).subscribe((data: any) => {
+          this.fieldsTabProperties.forEach((field: FieldInterface) => {
+            const editingFieldView = {
+              ...flattenObj(data.result.fieldView[0].view),
+              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            };
+            const editingField = flattenObj(data.result.data);
+            this.selectedElement = {
+              ...editingFieldView,
+              ...editingField,
+              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            };
+
+            const selectedKeys = Object.keys(this.selectedElement);
+
+            if (
+              field.key != undefined &&
+              selectedKeys.includes(field.key as string)
+            ) {
+              field.fValue = (this.selectedElement as any)[field.key];
+            }
+          });
+          this.isLoading = false;
+        });
+
+        this.toggleDisabledTabs(false);
+        console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
+        this.selectTab(3, false);
+      });
+  }
+  toggleDisabledTabs(disabled: boolean) {
+    this.tabs.forEach((tab: magictabInterface) => {
+      if (tab.canBeDisabled) {
+        tab.disabled = disabled;
+      }
+    });
+    console.log('toggleDISABLED TAB ', this.tabs);
+  }
+
+  closeMagicMode() {
+    this.commonService.callCta({
+      cta: {
+        click: {
+          type: 0,
+          detail: {
+            url: 'closeMagic',
+            view: 'navbar',
+          },
+        },
+      },
+    });
+  }
+
+  getExistingFields() {
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: {
+        projection: {
+          fieldListTable: {
+            label: 1,
+            key: 1,
+          },
+        },
+        query: [
+          ['fieldListTable', 'skip', 0],
+          // ["name","groupList",""]
+        ],
+        fieldViews: ['00000125', '00000124', '00000123', '00000130'],
+      },
+      collection: 'fields',
+    };
+    this.existingFieldList = [];
+    this.backendService.read(data).subscribe(
+      (result: any) => {
+        console.log('getExistingFields success', result);
+        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
+          this.existingFieldList.push({ ...field, icon: 'string' });
+        });
+      },
+      (err) => {
+        console.log('getExistingFields error: ', err);
+      }
+    );
+  }
+}

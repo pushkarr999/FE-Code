@@ -1,0 +1,10 @@
+<div class="textboxContainer">
+  <label class="magicTexboxLabel" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
+    element.label
+    }}<span class='magicTexboxLabel'>:</span></label>
+  <mat-form-field [ngClass]="{ maxWidth: element.visibility != 3 }" class="textBox small" appearance="outline">
+    <input maxlength="25" (input)="inputChanges($event)" [(ngModel)]="element.fValue" matInput
+      [disabled]="!element.canEdit" [placeholder]=" element.placeholder || ''" />
+    <mat-icon *ngIf="element.fIcon" [svgIcon]="element.fIcon" style="width: 1rem"></mat-icon>
+  </mat-form-field>
+</div>
