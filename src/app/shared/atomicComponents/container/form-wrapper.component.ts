@@ -154,16 +154,11 @@ export class FormWrapperComponent
     console.log('FormWrapper INIT ', this.element, this.gridsterPolicy);
 
     this.fieldsFormArray.valueChanges.subscribe((data) => {
-      console.log('DAAATA ');
       this.onChange(this.fieldsFormArray.value);
     });
   }
   ngAfterViewInit(): void {
     // setTimeout(() => {
-    //   console.log(
-    //     'FormWrapperComponent ',
-    //     this.FormWrapperComponent.nativeElement.offsetHeight
-    //   );
     // }, 20);
   }
   inputChanges(event: any) {
@@ -267,7 +262,6 @@ export class FormWrapperComponent
   }
 
   booleanValidator(control: AbstractControl): ValidationErrors | null {
-    console.log('validator boolean', control);
     const valid = typeof control.value === 'boolean';
     return valid ? null : { customError: 'Must be either true or false' };
   }
@@ -289,13 +283,10 @@ export class FormWrapperComponent
   }
 
   writeValue(input: any) {
-    console.log('WRITE VALUE', input);
-
     this.element.fValue = input;
   }
 
   onChange = (input: any) => {
-    console.log('FormWrapper VLAUE WRITE VALUE', input);
     this.writeValue(input);
   };
 
@@ -304,7 +295,6 @@ export class FormWrapperComponent
   }
   registerOnTouched(onTouched: any) {}
   onSubmit() {
-    console.log('form submitted', this.fieldsFormArray.value);
     this.fieldsFormArray.markAllAsTouched();
     this.onChange(this.fieldsFormArray.value);
   }

@@ -22,12 +22,9 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     console.log('DROPDOWN INIT ', this.element);
   }
   callDropDownCta(event: MatSelectChange, dropdown: FieldInterface) {
-    console.log('SELECTION CHANGED ', this.element);
     this.onChange(this.element.fValue);
   }
   writeValue(input: any) {
-    console.log('WRITE VALUE', input);
-
     this.element.fValue = input;
   }
 

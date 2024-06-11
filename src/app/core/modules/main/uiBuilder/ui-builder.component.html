@@ -195,9 +195,16 @@ item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible.isVisible &&
           item.value.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
-        ">
-        <app-tabs [bgColor]="bgColor" [element]="item.value['1240']" [magicModeEnabled]="magicModeEnabled"
-          [viewMap]="viewMap" [viewMapId]="viewMapId"></app-tabs>
+        "
+      >
+        <app-tabs
+          [bgColor]="bgColor"
+          [element]="item.value['1240']"
+          [magicModeEnabled]="magicModeEnabled"
+          [viewMap]="viewMap"
+          [viewMapId]="viewMapId"
+          [gridKey]="item.value.key || ''"
+        ></app-tabs>
       </gridster-item>
 
       <!--

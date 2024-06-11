@@ -14,13 +14,14 @@
         *ngFor="let tabs of getObjectKeys(element.childs); let i = index"
         [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
         (click)="changeTab(element.childs[tabs], i)"
+        (dblclick)="selectItem(element.childs[tabs]['1240'], $event)"
       >
         {{ element.childs[tabs].label }}
       </div>
     </div>
     <div class="tabsPagination">
       <app-icon
-        *ngIf="isMagic"
+        *ngIf="magicModeEnabled"
         class="iconStyle"
         (click)="addNewTab()"
         [element]="addIcon"

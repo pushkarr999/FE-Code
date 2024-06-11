@@ -43,7 +43,6 @@ export class DateTimePickerComponent {
   }
 
   closeMenu() {
-    console.log('hii');
     this.showDatepicker = false;
   }
 

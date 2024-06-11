@@ -1,3 +1,4 @@
+
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -41,6 +42,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
+    footer: {},
   };
   headerGridsterOptions: GridsterConfig = {
     // emptyCellDropCallback: (item: any, itemComponent: any) => {
@@ -177,10 +179,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           }
         }
       });
-    console.log('route ', this.route.url.split('/').at(-1));
+
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRoute.queryParams.subscribe((params) => {
-      console.log('activated route params', params);
       if (params['resourceId'] != undefined) {
         this.resourceId = params['resourceId'];
       }
@@ -192,7 +193,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.magicListener = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log('Got to magic mode', element);
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
         setTimeout(() => {
@@ -268,7 +268,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        console.log('Function Name', functionName);
+
         switch (functionName) {
           case 'updateAPI':
             this.updateAPI(element);
@@ -304,13 +304,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log('!! response from read', result);
         this.isLoading = false;
-        console.log('getViewMap result: ', result);
+
         // this.tableData = [];
 
         this.viewMap = structuredClone(result.result.data.view);
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
-        console.log('VIewMap', this.viewMap);
+
         const [
           fieldKeys,
           fieldViewIDs,
@@ -318,17 +319,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           tableViewIDs,
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-
         let query: any = [['_id', 'eq', this.resourceId]];
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
 
-        console.log('Projection', fieldKeys, projection);
         this.getViewData(query, projection, fieldviews_id);
       },
-      (err) => {
+      (error) => {
+        console.log('!! error from read', error);
         this.isLoading = true;
-        console.log('search error: ', err);
       }
     );
   }
@@ -355,12 +354,42 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.fieldViews = result.result.fieldView,
           this.data = result.result.data;
         console.log('search result: ', result);
+        // makeGridsterPolicy()
         // ! softCode this later
+        this.gridsterPolicy['header'] = structuredClone(
+          this.viewMap.header
+        ) as any;
+        makeGridsterPolicy(
+          this.gridsterPolicy['header'],
+          result.result.fields,
+          result.result.fieldView,
+          result.result.data
+        );
+
+        this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
+        makeGridsterPolicy(
+          this.gridsterPolicy['body'],
+          result.result.fields,
+          result.result.fieldView,
+          result.result.data
+        );
+        console.log('New gridster', structuredClone(this.gridsterPolicy));
+        this.gridsterPolicy['footer'] = structuredClone(this.viewMap['footer']);
+        makeGridsterPolicy(
+          this.gridsterPolicy['footer'],
+          result.result.fields,
+          result.result.fieldView,
+          result.result.data
+        );
+        console.log(
+          'New gridster after footer',
+          structuredClone(this.gridsterPolicy)
+        );
         this.makePolicy();
       },
-      (err) => {
+      (error) => {
+        console.log('!! error from read', error);
         this.isLoading = true;
-        console.log('search error: ', err);
       }
     );
   }
@@ -393,7 +422,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = false;
   }
   updateAPI(item: FieldInterface) {
-    console.log('UPDATE API ', item.fValue);
     const updateData = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -405,20 +433,35 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       query: [['_id', 'in', [this.resourceId]]],
     };
     this.isBodyLoading = true;
-    this.backendService.updateAPI(updateData).subscribe((result: any) => {
-      console.log('UPDATE API RESULTS ', result);
+    this.backendService.updateAPI(updateData).subscribe(
+      (result: any) => {
+        console.log('UPDATE API RESULTS ', result);
+console.log('UPDATE API RESULTS ', result);
       const updatedData = flattenObj(result.data);
       this.data = { ...this.data, ...updatedData };
       this.makePolicy();
-      this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 2000,
-        horizontalPosition: 'start',
-        verticalPosition: 'bottom',
-        data: {
-          isSuccess: true,
-          title: result.message,
-        },
-      });
-    });
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (error) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'An error occurred',
+          },
+        });
+      }
+    );
   }
 }

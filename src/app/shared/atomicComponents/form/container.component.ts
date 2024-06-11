@@ -30,7 +30,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class ContainerComponent {
   @Input() element!: any;
-  child!: { [key: string]: FieldInterface };
+  child: { [key: string]: FieldInterface } = {};
   @Input() viewMap!: ViewMapInterface;
   magicModeEnabled!: boolean;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
@@ -104,9 +104,10 @@ export class ContainerComponent {
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
     // ! SOFT_CODE THIS LATER
-    console.log('This is a container element', this.element);
+
     let keys: any = Object.keys(this.element);
-    this.child = this.element['1240'].childs;
+    this.child = this.element['1240'].childs || {};
+    console.log("View Map ID in container ", this.viewMapId)
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -271,7 +272,6 @@ export class ContainerComponent {
     // item['gridKey'] = this.gridKey;
     event?.dataTransfer.setData('application/json', JSON.stringify(item));
     event.dataTransfer.dropEffect = 'move';
-    console.log('drag started', item, event);
   }
 
   onEmptyCellContainer(item: any, itemComponent: any) {
@@ -280,7 +280,7 @@ export class ContainerComponent {
     );
     const keysInPolicy = Object.keys(this.child);
     let action = droppedElement['action'];
-    console.log('Action is', action, droppedElement);
+
     if (action === 'create' && droppedElement['1240'].data !== undefined) {
       droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
@@ -330,7 +330,7 @@ export class ContainerComponent {
     console.log('data of create fields', data, this.gridKey);
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fields', result);
+        console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.savedData);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -343,6 +343,7 @@ export class ContainerComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -388,10 +389,9 @@ export class ContainerComponent {
       source: 'fieldviews',
     };
 
-    console.log('FIELD VIEW NEW', data);
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
+        console.log('!! response from write', result);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -414,6 +414,7 @@ export class ContainerComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -423,7 +424,6 @@ export class ContainerComponent {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }
@@ -448,7 +448,7 @@ export class ContainerComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
+        console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
@@ -466,6 +466,7 @@ export class ContainerComponent {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -475,7 +476,6 @@ export class ContainerComponent {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }
@@ -493,7 +493,6 @@ export class ContainerComponent {
       }
     }
 
-    console.log('ViewMap inserted', this.viewMap);
     insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
     //handle a case in if where the obj goes inside child
     // const data = {
@@ -515,7 +514,7 @@ export class ContainerComponent {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('result of update viewMap', result);
+        console.log('!! response from updateAPI', result);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         this.child[id] = newField;
         this.child = structuredClone(this.child);
@@ -536,6 +535,7 @@ export class ContainerComponent {
         });
       },
       (error) => {
+        console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -545,7 +545,6 @@ export class ContainerComponent {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
 
@@ -587,10 +586,10 @@ export class ContainerComponent {
       };
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
-          console.log('field updated', fieldViewResult);
+          console.log('!! response from updateAPI', fieldViewResult);
         },
         (error: any) => {
-          console.log('error while updating', error);
+          console.log('!! error from updateAPI', error);
         }
       );
     }

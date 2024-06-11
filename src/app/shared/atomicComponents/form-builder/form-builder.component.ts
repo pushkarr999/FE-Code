@@ -299,10 +299,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       disableWarnings: false,
       scrollToNewItems: false,
     };
-    console.log(
-      'SETTING GRIDSTER OPTIONS in FB ',
-      this.activeGridtserOption.draggable
-    );
   }
 
   //---handles resize events to resize gridster of magic mode nav
@@ -312,7 +308,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
       // this.gridster.$options.api.resize();
-      console.log('Resize event called in form');
+
       this.setGridsterOptions();
     }, 500);
   }
@@ -349,10 +345,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       };
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
-          console.log('field updated', fieldViewResult);
+          console.log('!! response from updateAPI', fieldViewResult);
         },
         (error: any) => {
-          console.log('error while updating', error);
+          console.log('!! error from updateAPI', error);
         }
       );
     }
@@ -397,7 +393,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-        console.log('Function Name', functionName);
+
         switch (functionName) {
           case 'formSubmit':
             this.onSubmit(element);
@@ -434,31 +430,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     childKey: any
   ) {
     let childGroup = this.fieldsFormArray.controls[parentIdx].get(key);
-    console.log(
-      'inside getChildsArray....',
-      this.fieldsFormArray.controls[parentIdx],
-      parentIdx
-    );
 
     this.childArray = childGroup;
-    console.log(
-      'Child group ',
-      childGroup,
-      this.childArray.controls[childIndex].controls[childKey],
-      this.childArray.controls[childIndex].controls[childKey].hasError(
-        'lengthError'
-      ),
-      '>>>',
-      childKey
-    );
 
     return childGroup;
   }
 
-
-  onLayoutChange(item: any, itemComponent: any) {
-    console.log(' layout change in div on  ', item, itemComponent);
-  }
+  onLayoutChange(item: any, itemComponent: any) {}
 
   onEmptyCellForm(item: any, itemComponent: any) {
     let droppedElement = JSON.parse(
@@ -468,7 +446,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const keysInPolicy = Object.keys(this.gridsterPolicy);
 
     let action = droppedElement['action'];
-    console.log('Action is', action, droppedElement);
+
     if (action === 'create' && droppedElement['1240'].data !== undefined) {
       droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
@@ -522,7 +500,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fields', result);
+        console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.savedData);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -535,6 +513,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -544,7 +523,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }
@@ -581,10 +559,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       source: 'fieldviews',
     };
 
-    console.log('FIELD VIEW NEW', data);
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
+        console.log('!! response from write', result);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
           key: fieldKey,
@@ -607,6 +584,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -616,7 +594,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }
@@ -641,7 +618,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('result of fieldViews', result);
+        console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
@@ -659,6 +636,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
       },
       (error) => {
+        console.log('!! error from write', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -668,7 +646,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
   }
@@ -687,7 +664,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
 
     insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
-    console.log('ViewMap inserted', this.viewMap);
+
     //handle a case in if where the obj goes inside child
     // const data = {
     //   _id: '00000001',
@@ -708,7 +685,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('result of update viewMap', result);
+        console.log('!! response from updateAPI', result);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         if (this.gridsterPolicy !== undefined) {
           this.gridsterPolicy[id] = newField;
@@ -724,7 +701,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         floatingWindow['fieldviews_id'] = fieldView._id;
         this.commonService.handleSelect({
           field: floatingWindow,
-          action: 'create',
+          action: 'create', // can be existingField
         });
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -737,6 +714,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
       },
       (error) => {
+        console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -746,7 +724,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             title: error.error.message,
           },
         });
-        console.log('search error: ', error);
       }
     );
 
@@ -759,14 +736,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       };
     }
     // ! ---------------------------
-
-    // console.log(
-    //   'Updated Policy',
-    //   this.gridsterPolicy,
-    //   field,
-    //   fieldView,
-    //   newField
-    // );
   }
 
   selectItem(item: any, event: any): void {
@@ -817,7 +786,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   addFormGroup(item: any) {
     //> returns formGroup object to be added to the form.
     let returnGroup: any;
-
     item = item['1240'];
     switch (item.valueType) {
       case 0:
@@ -894,7 +862,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   booleanValidator(control: AbstractControl): ValidationErrors | null {
-    console.log('validator boolean', control);
     const valid = typeof control.value === 'boolean';
     return valid ? null : { customError: 'Must be either true or false' };
   }
@@ -918,22 +885,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   //>  returns the error for the field.
 
   getErrors(control: any, errorKey: string) {
-    // console.log('error message:', control.controls[errorKey]?.errors?.customError);
-
     return control.controls[errorKey]?.errors?.customError;
   }
 
   // function called when form is submitted
   onSubmit(item: FieldInterface) {
-    console.log('form submitted', this.fieldsFormArray.value);
-    console.log('form submitted ', item);
     item = structuredClone(item);
     const editMode = this.commonService.getEditMode();
-    console.log(
-      'GETTING PARTIAL EDIT',
-      this.fieldsFormArray.value,
-      this.oldValue
-    );
     const newValue = mergeArrayOfObjects(
       structuredClone(this.fieldsFormArray.value)
     );
@@ -941,7 +899,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const returnValue = getPartialEditValue(newValue, oldValue);
 
     item.fValue = returnValue;
-    console.log('GETTING PARTIAL EDIT', returnValue);
+
     //! HARDCODE CHANGE AFTERWARDS
     item.cta = {
       click: {

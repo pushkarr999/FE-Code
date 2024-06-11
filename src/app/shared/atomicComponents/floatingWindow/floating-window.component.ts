@@ -15,6 +15,7 @@ import {
   getRecursiveFvalue,
   removeFromViewMap,
   unflattenObject,
+  updateKeyInViewMap,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -3098,13 +3099,15 @@ export class FloatingWindowComponent implements OnInit {
 
   ngOnInit() {
     this.selectedElement = this.element.field;
-    if (this.element.action == 'create') {
+    if (
+      this.element.action == 'create' &&
+      this.element.field.valueType != undefined
+    ) {
       //! DANGEROUS HARDCODE FOR KEY
       this.gridsterPolicy['TABS']['1240'].childs['Tab2'].childs.container[
         '1240'
       ].childs.key['1240'].canEdit = true;
     }
-    console.log('SELECTED ELEMENT ', this.element);
 
     this.getViewMap();
 
@@ -3112,6 +3115,7 @@ export class FloatingWindowComponent implements OnInit {
       orgs_id: '00000002',
       departments_id: '00000001',
       users_id: '00000001',
+
       roles_id: '00000001',
       resource_id: [this.selectedElement._id],
       fields: {
@@ -3156,7 +3160,6 @@ export class FloatingWindowComponent implements OnInit {
   }
 
   print() {
-    console.log('GRIDSTER POLICY SET ', this.gridsterPolicy);
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
@@ -3164,14 +3167,6 @@ export class FloatingWindowComponent implements OnInit {
     fields = unflattenObject(fields);
     fieldViews = unflattenObject(fieldViews);
     extra = unflattenObject(extra);
-    console.log(
-      'BIFURCATED FIELDS ',
-      this.gridsterPolicy,
-      fields,
-      fieldViews,
-      extra,
-      this.element
-    );
     const fieldData = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -3182,7 +3177,6 @@ export class FloatingWindowComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.editingField._id]]],
     };
-    console.log('editingFieldView ', fieldViews);
 
     fieldViews = {
       ...fieldViews,
@@ -3222,20 +3216,56 @@ export class FloatingWindowComponent implements OnInit {
     };
     // const temp = fieldViewData.data.view;
 
-    console.log(
-      'fieldViewData before update call',
-      this.element,
-      fieldViewData,
-      fieldData
+    let shouldStop = updateKeyInViewMap(
+      this.viewMap['body'],
+      this.editingField._id,
+      this.editingFieldView.fieldviews_id,
+      fields.key
+    );
+    if (!shouldStop) {
+      shouldStop = updateKeyInViewMap(
+        this.viewMap['header'],
+        this.editingField._id,
+        this.editingFieldView.fieldviews_id,
+        fields.key
+      );
+      if (!shouldStop) {
+        shouldStop = updateKeyInViewMap(
+          this.viewMap['footer'],
+          this.editingField._id,
+          this.editingFieldView.fieldviews_id,
+          fields.key
+        );
+      }
+    }
+
+    const viewMapData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        view: this.viewMap,
+      },
+      source: 'viewmaps',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.viewMapId]]],
+    };
+    this.backendService.updateAPI(viewMapData).subscribe(
+      (result) => {
+        console.log('!! response from updateAPI', result);
+      },
+      (error) => {
+        console.log('!! error from updateAPI', error);
+      }
     );
 
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
-        console.log('field updated', fieldResult);
-
+        console.log('!! response from updateAPI', fieldResult);
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
-            console.log('field updated', fieldViewResult);
+            console.log('!! response from updateAPI', fieldViewResult);
             // close floating window
             this.commonService.changePage(0);
             this.notifyMain();
@@ -3250,6 +3280,7 @@ export class FloatingWindowComponent implements OnInit {
             });
           },
           (error: any) => {
+            console.log('!! error from updateAPI', error);
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -3259,18 +3290,15 @@ export class FloatingWindowComponent implements OnInit {
                 title: error.error.message,
               },
             });
-            console.log('error while updating', error);
           }
         );
       },
       (error: any) => {
-        console.log('error while updating', error);
+        console.log('!! error from updateAPI', error);
       }
     );
   }
   delete() {
-    console.log('element to be deleted..', this.selectedElement, this.viewMap);
-
     let fieldId = this.selectedElement._id;
     let fieldViewId: string | undefined;
     if (this.selectedElement.fieldviews_id == undefined) {
@@ -3294,8 +3322,9 @@ export class FloatingWindowComponent implements OnInit {
     // delete fieldviews
     this.backendService.delete(fieldViewToBeDeleted).subscribe(
       (result) => {
+        console.log('!! response from delete', result);
         let removedFieldViewId = false;
-        console.log('On delete view details', structuredClone(this.viewMap));
+
         this.getViewMap();
         if (this.viewMap != undefined) {
           removedFieldViewId = removeFromViewMap(
@@ -3307,7 +3336,8 @@ export class FloatingWindowComponent implements OnInit {
               this.viewMap['header'],
               fieldViewId
             );
-          } else if (this.viewMap['footer']) {
+          }
+          if (this.viewMap['footer'] && !removedFieldViewId) {
             removedFieldViewId = removeFromViewMap(
               this.viewMap['footer'],
               fieldViewId
@@ -3333,6 +3363,7 @@ export class FloatingWindowComponent implements OnInit {
           // update viewMap
           this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
             (result) => {
+              console.log('!! response from updateAPI', result);
               this.commonService.changePage(0);
               this.notifyMain();
               this.snackBar.openFromComponent(ToasterComponent, {
@@ -3346,6 +3377,7 @@ export class FloatingWindowComponent implements OnInit {
               });
             },
             (error: any) => {
+              console.log('!! error from updateAPI', error);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -3360,6 +3392,7 @@ export class FloatingWindowComponent implements OnInit {
         }
       },
       (error: any) => {
+        console.log('!! error from delete', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

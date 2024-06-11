@@ -30,7 +30,6 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     if (this.element.canEdit) {
       // this.element.fValue = !this.element.fValue;
       const index = this.element.fValue?.indexOf(key);
-      console.log('index  ', index, key);
 
       if (index == -1) {
         this.element.fValue.push(key);
@@ -38,20 +37,15 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         this.element.fValue.splice(index, 1);
       }
 
-      console.log('TOGGLE_CHECKBOX  ', this.element);
       this.onChange(this.element.fValue);
     }
   }
 
   writeValue(input: any) {
-    console.log('WRITE VALUE', input);
-
     this.element.fValue = input;
   }
 
-  onChange = (input: any) => {
-    console.log('WRITE VALUE', input);
-  };
+  onChange = (input: any) => {};
 
   registerOnChange(onChange: any) {
     this.onChange = onChange;
