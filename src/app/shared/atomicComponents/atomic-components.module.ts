@@ -48,6 +48,7 @@ import { ImageComponent } from './image/image.component';
 import { CardComponent } from './card/card.component';
 import { FloatingWindowComponent } from './floatingWindow/floating-window.component';
 import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directive';
+import { CodeEditorComponent } from './codeEditor/code-editor.component';
 
 @NgModule({
   declarations: [
@@ -90,6 +91,8 @@ import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directi
     FloatingWindowComponent,
     ToolTipRendererDirective,
     PopupComponent,
+    CodeEditorComponent,
+    CodeEditorComponent,
   ],
   imports: [
     CommonModule,
@@ -138,6 +141,7 @@ import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directi
     FormWrapperComponent,
     FloatingWindowComponent,
     PopupComponent,
+    CodeEditorComponent,
   ],
 })
 export class AtomicComponentsModule {}

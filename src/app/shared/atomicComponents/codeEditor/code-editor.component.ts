@@ -1,0 +1,53 @@
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  Input,
+  ViewChild,
+} from '@angular/core';
+import * as ace from 'ace-builds';
+
+@Component({
+  selector: 'app-code-editor',
+  templateUrl: './code-editor.component.html',
+  styleUrls: ['./code-editor.component.scss'],
+})
+export class CodeEditorComponent implements AfterViewInit {
+  @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
+
+  @Input() inputValue!: any;
+  @Input() element!: any;
+  aceEditor: any;
+  // editorValue: any;
+
+  ngOnInit() {
+    console.log('code editor initiated', structuredClone(this.inputValue));
+    this.inputValue = JSON.stringify(this.inputValue, null, 2);
+  }
+
+  ngAfterViewInit(): void {
+    this.aceEditor = ace.edit(this.editor.nativeElement);
+    ace.config.set('fontSize', '14px');
+
+    ace.config.set(
+      'basePath',
+      'https://unpkg.com/ace-builds@1.4.12/src-noconflict'
+    );
+
+    // content to be shown in code editor
+    this.aceEditor.session.setValue(`${this.inputValue}`);
+
+    this.aceEditor.setTheme('ace/theme/twilight');
+    this.aceEditor.session.setMode('ace/mode/scss');
+
+    this.aceEditor.on('change', () => {
+      //   console.log(aceEditor.getValue());
+      this.getEditorValue();
+    });
+  }
+  getEditorValue() {
+    let editorValue = this.aceEditor.getValue();
+    this.element.fValue = editorValue;
+    console.log('code value..', structuredClone(editorValue), this.element);
+  }
+}

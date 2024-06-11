@@ -55,6 +55,7 @@ export class UiBuilderComponent {
   gridsterActiveOptions!: GridsterConfig;
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
+  @Input() inputValue!: any;
 
   isMagic: boolean = false;
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
@@ -143,6 +144,8 @@ export class UiBuilderComponent {
   breadcrumb!: BreadcrumbInterface[];
 
   ngOnInit(): void {
+    console.log('ui builder init', structuredClone(this.gridsterPolicy));
+
     this.viewId = Math.floor(1000 + Math.random() * 9000);
     const str = localStorage.getItem('breadcrumb');
 

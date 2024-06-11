@@ -546,6 +546,8 @@ export class NavbarComponent implements AfterViewInit {
   };
 
   ngOnInit() {
+    console.log('navbar init', this.policy['body']);
+
     this.commonService
       .getGridsterListener()
       .subscribe((gridsterPolicy: any) => {

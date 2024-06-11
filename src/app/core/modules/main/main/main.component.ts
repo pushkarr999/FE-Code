@@ -1773,6 +1773,322 @@ export class MainComponent {
       },
     },
   };
+
+  codeModalPolicy = {
+    '00000123': {
+      '1240': {
+        layout: {
+          x: 0,
+          y: 0,
+          rows: 50,
+          cols: 30,
+        },
+        theme: {},
+        elementType: 6,
+        visible: {
+          isVisible: true,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        valRepresentation: 28,
+        fIcon: 'devices',
+        label: 'Devices',
+        cta: {
+          click: {
+            type: 1,
+            detail: {
+              url: '',
+              view: '',
+              data: {
+                params: {
+                  collection: '',
+                },
+              },
+            },
+          },
+        },
+        visibility: 1,
+        canEdit: false,
+        key: 'devicesSidebarLink',
+        _id: '00000303',
+        fieldviews_id: '00001303',
+        stroke: false,
+      },
+      key: 'devicesSidebarLink',
+      fieldviews_id: '00001303',
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: '',
+            view: '',
+            data: {
+              params: {
+                collection: '',
+              },
+            },
+          },
+        },
+      },
+      _id: '00000303',
+      label: 'Devices',
+      placeholder: '',
+      valueType: 0,
+      valueOptions: [{}],
+      create: {
+        canStore: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      edit: {
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+        isEditable: true,
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      update: {
+        updateSource: 0,
+        sendToDevice: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      onDelete: {
+        type: 0,
+        value: null,
+      },
+      parsing: {
+        db2ui: {
+          dependentField: [],
+          parsing: '',
+        },
+        ui2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        device2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2device: {
+          dependentField: [],
+          parsing: '',
+        },
+      },
+      validation: [],
+      query: {
+        userQuery: [],
+        defaultQuery: [],
+      },
+      realTimeUpdate: true,
+      getSource: 0,
+      type: 0,
+      copyValue: true,
+      help: 'This is code',
+      relation: {},
+      dbConfig: {
+        dbType: 0,
+        source: 'some source',
+        index: false,
+      },
+      orgs: [
+        {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+        },
+      ],
+      group: [],
+      systemField: true,
+      logChanges: true,
+      createdBy: '00000001',
+      modifiedBy: '00000002',
+      state: 0,
+      accessControl: true,
+      access: {
+        view: ['00000001'],
+        control: ['00000001'],
+      },
+      dependent: [],
+      parentId: [],
+      visibility: 1,
+      canEdit: false,
+      isVisible: true,
+    },
+  };
+  alertModalPolicy = {
+    '00000123': {
+      '1240': {
+        layout: {
+          x: 0,
+          y: 0,
+          rows: 7,
+          cols: 30,
+        },
+        theme: {
+          'background-color': '#484C50',
+          'font-family': 'poppins',
+          color: 'white !important',
+          'font-weight': '500',
+          'font-size': '0.75rem !important',
+          'line-height': '0.975rem',
+        },
+        elementType: 7,
+        visible: {
+          isVisible: true,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        valRepresentation: 0,
+        fIcon: 'devices',
+        label: 'Devices',
+        cta: {
+          click: {
+            type: 1,
+            detail: {
+              url: '',
+              view: '',
+              data: {
+                params: {
+                  collection: '',
+                },
+              },
+            },
+          },
+        },
+        visibility: 1,
+        canEdit: false,
+        key: 'devicesSidebarLink',
+        _id: '00000303',
+        fieldviews_id: '00001303',
+        stroke: false,
+      },
+      key: 'devicesSidebarLink',
+      fieldviews_id: '00001303',
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: '',
+            view: '',
+            data: {
+              params: {
+                collection: '',
+              },
+            },
+          },
+        },
+      },
+      _id: '00000303',
+      label: 'Devices',
+      placeholder: '',
+      valueType: 0,
+      valueOptions: [{}],
+      create: {
+        canStore: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      edit: {
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+        isEditable: true,
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      update: {
+        updateSource: 0,
+        sendToDevice: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      onDelete: {
+        type: 0,
+        value: null,
+      },
+      parsing: {
+        db2ui: {
+          dependentField: [],
+          parsing: '',
+        },
+        ui2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        device2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2device: {
+          dependentField: [],
+          parsing: '',
+        },
+      },
+      validation: [],
+      query: {
+        userQuery: [],
+        defaultQuery: [],
+      },
+      realTimeUpdate: true,
+      getSource: 0,
+      type: 0,
+      copyValue: true,
+      help: 'This is code',
+      relation: {},
+      dbConfig: {
+        dbType: 0,
+        source: 'some source',
+        index: false,
+      },
+      orgs: [
+        {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+        },
+      ],
+      group: [],
+      systemField: true,
+      logChanges: true,
+      createdBy: '00000001',
+      modifiedBy: '00000002',
+      state: 0,
+      accessControl: true,
+      access: {
+        view: ['00000001'],
+        control: ['00000001'],
+      },
+      dependent: [],
+      parentId: [],
+      visibility: 1,
+      canEdit: false,
+      isVisible: true,
+    },
+  };
   private _overlayRef!: OverlayRef;
 
   getNotification() {
@@ -1988,12 +2304,55 @@ export class MainComponent {
       });
     }
   }
+
   openModal() {
     this.dialog.open(PopupComponent, {
-      height: '240px',
-      width: '520px',
+      height: '55rem', // 55rem
+      width: '35rem', // 35rem
       data: {
-        key: 'value',
+        key: 'edit theme',
+        theme: {
+          color: 'red',
+          height: '2rem',
+        },
+        elementType: 6,
+        buttonLabel: 'save',
+        buttonStyle: {
+          'background-color': '#282B2E !important',
+          height: '2rem !important',
+          width: '5rem !important',
+          color: '#30D5C8',
+
+          position: 'absolute',
+          right: '0.75rem',
+        },
+        modalPolicy: this.codeModalPolicy,
+      },
+    });
+  }
+
+  openAlertModal() {
+    this.dialog.open(PopupComponent, {
+      height: '12rem', // 55rem
+      width: '35rem', // 35rem
+      data: {
+        key: 'edit theme',
+        theme: {
+          color: 'red',
+          height: '2rem',
+        },
+        elementType: 7,
+        buttonLabel: 'delete',
+        buttonStyle: {
+          'background-color': '#282B2E !important',
+          width: '5rem !important',
+          height: '2rem !important',
+          color: '#F36565',
+
+          position: 'absolute',
+          right: '0.75rem',
+        },
+        modalPolicy: this.alertModalPolicy,
       },
     });
   }

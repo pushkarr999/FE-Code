@@ -116,7 +116,12 @@ export class IconRegistryService {
         '../assets/images/modalcross.svg' //svg resource
       )
     );
-
+    this.iconRegistry.addSvgIcon(
+      'delete',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/delete.svg' //svg resource
+      )
+    );
     this.iconRegistry.addSvgIcon(
       'downArrow',
       this.sanitizer.bypassSecurityTrustResourceUrl(
