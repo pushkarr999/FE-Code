@@ -5,11 +5,7 @@
       <mat-icon class="tabIcon" *ngIf=" tab.icon!=undefined " [svgIcon]="tab.icon"></mat-icon>
     </div>
     <div>
-
     </div>
-
-
-
   </div>
   <div class="magicToolbarContent">
     <div *ngIf="activeTabIndex==0">
@@ -32,8 +28,12 @@
           [existingFieldList]="existingFieldList"></app-magic-accordions>
       </div>
     </div>
-    <div *ngIf="activeTabIndex==1">
-      <app-magic-checkbox></app-magic-checkbox>
+    <div *ngIf="activeTabIndex==1" class="viewMapTabArea">
+      <ng-container *ngFor="let item of viewMapTabProperties">
+        <app-magic-checkbox *ngIf="item.valRepresentation == 6" [element]="item"></app-magic-checkbox>
+        <app-magic-textbox *ngIf="item.valRepresentation == 11" [element]="item"></app-magic-textbox>
+        <app-magic-dropdown *ngIf="item.valRepresentation == 20" [element]="item"></app-magic-dropdown>
+      </ng-container>
     </div>
     <div *ngIf="activeTabIndex==2">
       fieldView

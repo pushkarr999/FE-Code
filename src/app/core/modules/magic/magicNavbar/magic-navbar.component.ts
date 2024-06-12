@@ -186,6 +186,77 @@ export class MagicNavbarComponent implements OnInit {
       canEdit: true,
     },
   ];
+
+  viewMapTabProperties: FieldInterface[] = [
+    {
+      key: 'label',
+      label: 'Label',
+      valRepresentation: 6,
+      fValue: 'false',
+      canEdit: true,
+    },
+    {
+      key: 'name',
+      fValue: 'viewMap name here',
+      label: 'Name',
+      valRepresentation: 11,
+      canEdit: true,
+    },
+    {
+      key: 'type',
+      fValue: 'pineapple',
+      label: 'Fruits',
+      valRepresentation: 20,
+      canEdit: true,
+      valueOptions: [
+        {
+          key: 'fruit1',
+          label: 'guava',
+          canEdit: false,
+        },
+        {
+          key: 'fruit2',
+          label: 'grapes',
+          canEdit: false,
+        },
+        {
+          key: 'fruit3',
+          label: 'pineapple',
+          canEdit: false,
+        },
+        {
+          key: 'fruit1',
+          label: 'guava',
+          canEdit: false,
+        },
+        {
+          key: 'fruit2',
+          label: 'grapes',
+          canEdit: false,
+        },
+        {
+          key: 'fruit3',
+          label: 'pineapple',
+          canEdit: false,
+        },
+        {
+          key: 'fruit1',
+          label: 'guava',
+          canEdit: false,
+        },
+        {
+          key: 'fruit2',
+          label: 'grapes',
+          canEdit: false,
+        },
+        {
+          key: 'fruit3',
+          label: 'pineapple',
+          canEdit: false,
+        },
+      ],
+    },
+  ];
   constructor(
     private commonService: CommonService,
     private backendService: BackendService

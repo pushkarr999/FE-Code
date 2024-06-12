@@ -107,6 +107,15 @@
     }
   }
 }
+
+.viewMapTabArea {
+  padding-inline-start: 1rem;
+  padding-block: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
 @keyframes slide {
   from {
     left: 0;
