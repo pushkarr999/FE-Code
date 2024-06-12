@@ -23,6 +23,16 @@
     margin-left: 0.75rem;
     padding-left: 0.75rem;
   }
+  .magicCardsIcon {
+    width: 1rem;
+  }
+}
+.magicCardsContainer:hover:not(.disabled) {
+  border: 1px solid #30d5c8;
+}
+.dragging {
+  // border: 1px solid #30d5c8;
+  background-color: var(--magic-button-click-color);
 }
 .cardsWithLabel {
   padding-inline: 0.75rem;

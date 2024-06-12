@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -8,7 +8,10 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class MagicTextboxComponent {
   @Input() element!: FieldInterface;
+  @Output() change = new EventEmitter<any>();
   inputChanges(event: Event) {
     console.log('INPUT CHNAGED', event);
+    this.change.emit(event);
   }
+  valueChanges(event: Event) {}
 }

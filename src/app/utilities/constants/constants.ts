@@ -34,6 +34,15 @@ export const VAL_REPRESENTATION: EnumInterface = {
   28: 'CODE_EDITOR',
 };
 
+export const VALUE_TYPE_ENUM: EnumInterface = {
+  0: 'boolean',
+  1: 'integer',
+  2: 'float',
+  3: 'string',
+  4: 'array',
+  5: 'object',
+};
+
 export const valTypeData: { [key: number]: any } = {
   0: [
     {
@@ -233,4 +242,3 @@ export const ELEMENT_TYPES: EnumInterface = {
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
 };
-

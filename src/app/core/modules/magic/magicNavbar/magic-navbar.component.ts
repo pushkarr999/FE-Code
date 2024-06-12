@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { VALUE_TYPE_ENUM } from 'src/app/utilities/constants/constants';
 import { flattenObj } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import magictabInterface from 'src/app/utilities/interfaces/magictab.interface';
@@ -188,7 +191,8 @@ export class MagicNavbarComponent implements OnInit {
   ];
   constructor(
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private snackBar: MatSnackBar
   ) {}
   selectTab(index: number, isDisabled: boolean | undefined): void {
     if (!isDisabled) {
@@ -219,7 +223,6 @@ export class MagicNavbarComponent implements OnInit {
       .getSelectListener()
       .subscribe((element: { field: FieldInterface; action: string }) => {
         this.selectedElement = element.field;
-
         const input = {
           orgs_id: '00000002',
           departments_id: '00000001',
@@ -234,20 +237,21 @@ export class MagicNavbarComponent implements OnInit {
         };
         this.isLoading = true;
         this.backendService.read(input).subscribe((data: any) => {
+          const editingFieldView = {
+            ...flattenObj(data.result.fieldView[0].view),
+            fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+          };
+          const editingField = flattenObj(data.result.data);
+          this.selectedElement = {
+            ...editingFieldView,
+            ...editingField,
+            fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+          };
+          console.log('SELECTEDELEMENT', this.selectedElement);
+
+          const selectedKeys = Object.keys(this.selectedElement);
+
           this.fieldsTabProperties.forEach((field: FieldInterface) => {
-            const editingFieldView = {
-              ...flattenObj(data.result.fieldView[0].view),
-              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-            };
-            const editingField = flattenObj(data.result.data);
-            this.selectedElement = {
-              ...editingFieldView,
-              ...editingField,
-              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-            };
-
-            const selectedKeys = Object.keys(this.selectedElement);
-
             if (
               field.key != undefined &&
               selectedKeys.includes(field.key as string)
@@ -297,26 +301,112 @@ export class MagicNavbarComponent implements OnInit {
           fieldListTable: {
             label: 1,
             key: 1,
+            valueType: 1,
           },
         },
         query: [
           ['fieldListTable', 'skip', 0],
           // ["name","groupList",""]
         ],
-        fieldViews: ['00000125', '00000124', '00000123', '00000130'],
+        fieldViews: [
+          '00000125',
+          '00000124',
+          '00000123',
+          '00000130',
+          '00000211',
+        ],
       },
       collection: 'fields',
     };
+    this.isLoading = true;
     this.existingFieldList = [];
     this.backendService.read(data).subscribe(
       (result: any) => {
         console.log('getExistingFields success', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
-          this.existingFieldList.push({ ...field, icon: 'string' });
+          console.log('EXISTING field', field);
+          this.existingFieldList.push({
+            ...field,
+            icon: VALUE_TYPE_ENUM[field.valueType as number],
+          });
         });
+        this.isLoading = false;
       },
       (err) => {
         console.log('getExistingFields error: ', err);
+      }
+    );
+  }
+
+  saveField() {
+    const fields: any = {};
+    this.fieldsTabProperties.forEach((field) => {
+      if (field.key != undefined) fields[field.key] = field.fValue;
+    });
+    const fieldData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: fields,
+      source: 'fields',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.selectedElement._id]]],
+    };
+    this.backendService.updateAPI(fieldData).subscribe(
+      (fieldResult: any) => {
+        console.log('!! response from updateAPI', fieldResult);
+
+        this.commonService.changePage(0);
+        // this.notifyMain();
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+      }
+    );
+  }
+  deleteField() {
+    const fieldViewToBeDeleted = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000011',
+      collection: 'fields',
+      query: [
+        ['_id', 'in', [this.selectedElement._id]],
+        // more array can be added
+      ],
+    };
+
+    // delete fieldviews
+    this.backendService.delete(fieldViewToBeDeleted).subscribe(
+      (result) => {
+        console.log('!! response from delete', result);
+        this.activeTabIndex = 0;
+        this.selectTab(this.activeTabIndex, false);
+        this.commonService.changePage(0);
+        let removedFieldViewId = false;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Deleted Successfully',
+          },
+        });
+      },
+      (error: any) => {
+        console.log('!! error from delete', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
       }
     );
   }
