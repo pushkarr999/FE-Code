@@ -24,7 +24,7 @@
       </div>
       <div class="existingfieldArea">
         <!-- <div class="title">Existing Fields</div> -->
-        <app-magic-accordions [label]="'Existing Fields'"
+        <app-magic-accordions [label]="'Existing Fields'" *ngIf="!isLoading"
           [existingFieldList]="existingFieldList"></app-magic-accordions>
       </div>
     </div>
@@ -36,23 +36,30 @@
       </ng-container>
     </div>
     <div *ngIf="activeTabIndex==2">
-      fieldView
+      <app-magic-accordions [label]="'TV'" *ngIf="!isLoading" [element]="selectedElement"></app-magic-accordions>
     </div>
     <div *ngIf="activeTabIndex==3" class="fieldsTab">
       <ng-container *ngFor="let item of fieldsTabProperties">
 
         <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11"></app-magic-textbox>
-        <app-magic-toggle [element]="item" *ngIf="item.valRepresentation==19"></app-magic-toggle>
+        <app-magic-toggle style="margin-right:1.75rem" [element]="item"
+          *ngIf="item.valRepresentation==19"></app-magic-toggle>
       </ng-container>
 
-      <app-magic-button [element]="{label:'SAVE'}"></app-magic-button>
+      <div class="buttonDiv">
+
+        <app-magic-button (click)="deleteField()"
+          [element]="{label:'Delete' ,fIcon:'magicDelete',canEdit:true,theme:{border:'1px solid #F36565',color:'#F36565'}}"></app-magic-button>
+        <app-magic-button (click)="saveField()"
+          [element]="{label:'SAVE',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
+      </div>
 
     </div>
   </div>
   <div class="magicToolbarFooter">
     <div class="exitButton" (click)="closeMagicMode()">
 
-      <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> EXIT
+      <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> Exit
     </div>
   </div>
 </div>

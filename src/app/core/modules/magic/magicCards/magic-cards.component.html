@@ -1,5 +1,6 @@
-<div class="magicCardsContainer" [draggable]="!element.disabled" (dragstart)="onDragStart($event, element)"
+<div class="magicCardsContainer" #cardContainer [draggable]="!element.disabled"
+  (dragstart)="onDragStart($event, element)" (dragend)="onDragEnd()"
   [ngClass]="[element.disabled?'disabled':'',element.label&&  element.label.length>0?'cardsWithLabel':''] ">
-  <mat-icon [svgIcon]="element.icon"></mat-icon>
+  <mat-icon class="magicCardsIcon" [svgIcon]="element.icon"></mat-icon>
   <label *ngIf="element.label&&  element.label.length>0" class="cardLabel">{{element.label}}</label>
 </div>

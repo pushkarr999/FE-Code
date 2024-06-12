@@ -1,0 +1,11 @@
+<div class="textareaContainer">
+
+  <label class="textAreaLabel" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
+    element.label
+    }}SARV<span *ngIf="
+        element.label && element.label.length > 0
+      ">:</span></label>
+  <mat-form-field class="textAreaFormField" appearance="outline">
+    <textarea matInput class="textArea" [placeholder]="element.label || ''">{{element.fValue}}</textarea>
+  </mat-form-field>
+</div>

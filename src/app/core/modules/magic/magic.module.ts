@@ -10,6 +10,7 @@ import { MagicDropdownComponent } from './magicDropdown/magic-dropdown.component
 import { MagicToggleComponent } from './magicToggle/magic-toggle.component';
 import { MagicCheckboxComponent } from './magicCheckbox/magic-checkbox.component';
 import { MagicButtonComponent } from './magicButton/magic-button.component';
+import { MagicTextareaComponent } from './magicTextarea/magic-textarea.component';
 
 @NgModule({
   declarations: [
@@ -21,6 +22,7 @@ import { MagicButtonComponent } from './magicButton/magic-button.component';
     MagicToggleComponent,
     MagicCheckboxComponent,
     MagicButtonComponent,
+    MagicTextareaComponent,
   ],
   imports: [CommonModule, MaterialModule],
   exports: [MagicNavbarComponent],

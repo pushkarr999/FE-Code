@@ -374,6 +374,12 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+      'search',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/search.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'exit',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/exit.svg' //svg resource
@@ -389,6 +395,18 @@ export class IconRegistryService {
       'save',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/save.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'magicSave',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicSave.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'magicDelete',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicDelete.svg' //svg resource
       )
     );
   }
