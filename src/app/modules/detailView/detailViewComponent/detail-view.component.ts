@@ -1,4 +1,3 @@
-
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -351,9 +350,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.backendService.read(data).subscribe(
       (result: any) => {
         this.isLoading = false;
-        this.fields = result.result.fields,
-          this.fieldViews = result.result.fieldView,
-          this.data = result.result.data;
+        this.fields = result.result.fields;
+        this.fieldViews = result.result.fieldView;
+        this.data = result.result.data;
         console.log('search result: ', result);
         // makeGridsterPolicy()
         // ! softCode this later
@@ -437,10 +436,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
         console.log('UPDATE API RESULTS ', result);
-console.log('UPDATE API RESULTS ', result);
-      const updatedData = flattenObj(result.data);
-      this.data = { ...this.data, ...updatedData };
-      this.makePolicy();
+        console.log('UPDATE API RESULTS ', result);
+        const updatedData = flattenObj(result.data);
+        this.data = { ...this.data, ...updatedData };
+        this.makePolicy();
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 2000,
           horizontalPosition: 'start',

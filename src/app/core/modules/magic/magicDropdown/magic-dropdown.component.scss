@@ -74,11 +74,11 @@
   color: #30d5c8 !important;
 }
 .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
-  background-color: #494949 !important;
+  // background-color: #494949 !important; // keep it
 }
 // .mat-mdc-option:focus.mdc-list-item,
 .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
-  background-color: #3b3b3b !important;
+  // background-color: #3b3b3b !important; // keep it
 }
 
 .mat-mdc-option.mdc-list-item--selected:not(
