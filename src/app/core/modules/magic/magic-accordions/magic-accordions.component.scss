@@ -20,3 +20,9 @@
 ::ng-deep .mat-expansion-indicator::after {
   color: var(--magic-toolbar-title-color) !important;
 }
+
+.fieldViewsTab {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

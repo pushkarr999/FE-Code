@@ -335,7 +335,7 @@ export class MagicNavbarComponent implements OnInit {
 
         this.toggleDisabledTabs(false);
         console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
-        this.selectTab(3, false);
+        this.selectTab(2, false);
       });
   }
   toggleDisabledTabs(disabled: boolean) {
