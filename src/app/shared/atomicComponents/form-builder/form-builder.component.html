@@ -5,13 +5,13 @@
   </div>
   <gridster #gridsterForm [ngClass]="
       !dontHandleSelect ? 'formBuilderGridster' : 'formbuilderFloatingWindow'
-    " [ngStyle]="{ 'background-color': bgColor }" [options]="activeGridtserOption">
+    " [ngStyle]="{ 'background-color': bgColor }" [options]="activeGridtserOption" >
     <ng-container *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
       <gridster-item *ngIf="
           item != undefined &&
           item['1240'] != undefined &&  item.isVisible &&
           item['1240'].layout != undefined
-        " (dblclick)="selectItem(item, $event)" [item]="item['1240'].layout" [id]="item['1240']._id">
+        " (dblclick)="selectItem(item, $event)" [item]="item['1240'].layout" [id]="item['1240']._id" (dragover)="changePosition($event, item)">
         <div style="height: 100%" [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
           <app-toggle [formControlName]="item.key" *ngIf="
               item.key &&
