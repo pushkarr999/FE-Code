@@ -345,7 +345,6 @@ export class UiBuilderComponent {
   //-----------------------------------------
 
   onEmptyCell(item: any, itemComponent: any) {
-    console.log('DROPPED item', item, itemComponent);
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );
@@ -410,6 +409,7 @@ export class UiBuilderComponent {
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
+
       if (this.gridsterPolicy[item].fieldviews_id != undefined) {
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {

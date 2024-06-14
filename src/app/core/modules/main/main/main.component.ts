@@ -1348,6 +1348,7 @@ export class MainComponent {
     var dragItem = document.querySelector('#item');
     var header = document.querySelector('#header');
     var container = document.querySelector('#mainContainer');
+
     var active = false;
     var currentX: any;
     var currentY: any;
@@ -1415,6 +1416,7 @@ export class MainComponent {
     this.commonService.setUserDetails(userDetails);
 
     this.makeFloatingWindow();
+    let breadcrumb;
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     this.commonService.setBreadcrumb(this.breadcrumb);
 
@@ -1429,6 +1431,7 @@ export class MainComponent {
         if (this.magicModeEnabled) {
           queryParams = { ...queryParams, magic: true };
         }
+
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {

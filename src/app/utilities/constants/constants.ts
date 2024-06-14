@@ -242,3 +242,4 @@ export const ELEMENT_TYPES: EnumInterface = {
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
 };
+
