@@ -29,6 +29,7 @@ export default interface FieldInterface {
   key?: string;
   value?: any;
   valRepresentation?: number;
+  isTable?: string;
   fType?: number; //DEPRECATED
   fValue?: any;
   elementType?: number;

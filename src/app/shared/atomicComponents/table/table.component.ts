@@ -50,8 +50,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
   defaultCols: number = 5;
   minCols: number = 5;
   totalCols: number = 58;
+  numberOfEvents: number = -1;
 
   callResize = false;
+  autoResizing = false;
+  columnReordering = false;
   lastColumn!: FieldInterface | undefined;
 
   @ViewChild('header') tableHeader!: GridsterComponent;
@@ -59,6 +62,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   hoverTimeout!: any;
   loading: boolean = false;
+  emptyTable: boolean = false;
   selectAllCheckBox: boolean = false;
   gridsterScrollContainer: HTMLElement | null = null;
   @Input() columnWidth!: number;
@@ -215,6 +219,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ) {}
 
   ngOnInit() {
+    // this.element.fValue = [];
+    if (
+      this.element.fValue == undefined ||
+      this.element.childs == undefined ||
+      (this.element.fValue != undefined && this.element.fValue.length == 0)
+    ) {
+      this.emptyTable = true;
+    } else {
+      this.emptyTable = false;
+    }
     this.cloneColumns = structuredClone(this.columns);
     this.lastColumn =
       this.columns![
@@ -231,45 +245,55 @@ export class TableComponent implements OnChanges, AfterViewInit {
         console.log('Changes on table', this.magicModeEnabled);
         if (this.magicModeEnabled) {
           if (
-            this.element.fValue == undefined &&
-            this.element.childs !== undefined
+            (this.element.fValue == undefined &&
+              this.element.childs !== undefined) ||
+            this.element.fValue.length == 0
           ) {
-            let objectKeys = Object.keys(this.element.childs);
             let fValue = [];
             for (let i = 0; i < 3; i++) {
-              let obj: any = {};
-              objectKeys.forEach((value: string) => {
-                if (
-                  this.columns !== undefined &&
-                  this.columns[value] !== undefined
-                ) {
-                  if (this.columns[value].key == 'check') {
-                    obj[value] = false;
-                  } else {
-                    obj[value] = '';
-                  }
-                }
-              });
+              let obj: any = { check: false };
               fValue.push(obj);
 
               this.element.fValue = fValue;
             }
           }
-
-          this.element.fValue.forEach((value: any, index: number) => {
-            this.element.fValue[index] = flattenObject2(value);
-            // !dangerous hardcode for checkbox in table
-            this.element.fValue[index]['check'] = false;
-          });
-          this.columnData = this.element.fValue;
-
-          // if (this.columnData['type'] == 'list')
-          // ! edit this for groupBy later
-          this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+        } else {
+          if (
+            this.element.childs !== undefined &&
+            this.element.fValue !== undefined
+          ) {
+            let objectKeys = Object.keys(this.element.fValue);
+            if (objectKeys.length == 1) {
+              this.element.fValue = [];
+              this.emptyTable = true;
+            }
+          }
         }
+        this.element.fValue.forEach((value: any, index: number) => {
+          this.element.fValue[index] = flattenObject2(value);
+          // !dangerous hardcode for checkbox in table
+          this.element.fValue[index]['check'] = false;
+        });
+        this.columnData = this.element.fValue;
+
+        // if (this.columnData['type'] == 'list')
+        // ! edit this for groupBy later
+        this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+        this.autoResize();
         this.lastColumn = undefined;
         this.setGridsterOptions();
       });
+
+    //used for auto resize on delete
+    this.commonService.getAutoResizeTable().subscribe((emit: string) => {
+      if (emit !== '') {
+        console.log('event to be emitted', emit);
+        if (this.element.childs !== undefined) {
+          delete this.element.childs[emit];
+          this.autoResize();
+        }
+      }
+    });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
     this.element.fValue.forEach((value: any, index: number) => {
@@ -295,13 +319,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   ngAfterViewInit() {
     // Find the scrollable container within the GridsterComponent
-    this.gridsterScrollContainer =
-      this.tableHeader.el.querySelector('.gridster') || this.tableHeader.el;
-
-    console.log(
-      'Could not find the gridster scroll container.',
-      this.gridsterScrollContainer
-    );
+    if (!this.emptyTable)
+      this.gridsterScrollContainer =
+        this.tableHeader.el.querySelector('.gridster') || this.tableHeader.el;
 
     // console.log("Last column before ", this.lastColumn)
     this.getLastColumn();
@@ -335,13 +355,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.onColumnChanged(itemComponent.el?.id, item);
       },
       itemResizeCallback: (item: any, itemComponent: any) => {
-        console.log('Item component ', itemComponent);
-        // console.log("Item resize condition ", this.callResize, " Id ", itemComponent.el?.id == this.lastColumn!["_id"])
+        // console.log('Item component ', itemComponent);
+        // console.log('Item resize condition ', this.callResize);
         if (
           this.callResize ||
           (this.lastColumn && itemComponent.el?.id == this.lastColumn['_id'])
-        )
-          this.onResizeChanged(itemComponent.el?.id, itemComponent);
+        ) {
+        }
+        this.onResizeChanged(itemComponent.el?.id, itemComponent);
       },
       gridType: GridType.HorizontalFixed,
       compactType: CompactType.CompactLeftAndUp,
@@ -354,7 +375,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       useTransformPositioning: true,
       mobileBreakpoint: 200,
       minCols: this.totalCols,
-      maxCols: 100,
+      maxCols: this.totalCols,
       minRows: 1,
       maxRows: 1,
       maxItemCols: this.totalCols,
@@ -381,9 +402,21 @@ export class TableComponent implements OnChanges, AfterViewInit {
       ignoreMarginInRow: false,
       draggable: {
         enabled: this.magicModeEnabled,
+        start: (item: any, itemComponent: any) => {
+          this.OnDragStart(item, itemComponent);
+        },
+        stop: (item: any, itemComponent: any) => {
+          this.OnDragStop(item, itemComponent);
+        },
       },
       resizable: {
         enabled: this.magicModeEnabled,
+        start: (item: any, itemComponent: any) => {
+          this.OnResizeStart(item, itemComponent);
+        },
+        stop: (item: any, itemComponent: any) => {
+          this.OnResizeStop();
+        },
         handles: {
           s: false,
           e: true,
@@ -395,13 +428,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
           nw: false,
         },
       },
-      swap: true,
+      swap: false,
+
       pushItems: true,
       disablePushOnDrag: false,
       disablePushOnResize: false,
+
       disableScrollVertical: true,
       disableScrollHorizontal: true,
       enableBoundaryControl: true,
+
       pushDirections: { north: true, east: true, south: true, west: true },
       pushResizeItems: false,
       displayGrid: DisplayGrid.Always,
@@ -492,12 +528,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.gridsterTableHeaderOptions.fixedColWidth = this.columnWidth;
     this.gridsterTableBodyOptions.fixedColWidth = this.columnWidth;
     this.setGridsterOptions();
-    console.log(
-      'This is the new table data',
-
-      this.magicModeEnabled
-    );
-    // this.autoResize();
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];
@@ -517,11 +547,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (this.element.childs !== undefined) {
           let childCols: any = this.element.childs[key]['1240'].layout?.cols;
           let childX: any = this.element.childs[key]['1240'].layout?.x;
-          if (childX > maxX) {
+          if (childX > maxX && this.element.childs[key].key !== 'check') {
             maxX = childX;
             maxIndex = index;
           }
-          if (childX < minX) {
+          if (childX < minX && this.element.childs[key].key !== 'check') {
             minX = childX;
             minIndex = index;
           }
@@ -530,76 +560,87 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
       });
     }
-    if (this.commonService.getMagicMode()) {
-      if (cols < this.totalCols) {
-        let distributeCols = Math.floor((this.totalCols - cols) / numCols);
-        let leftOverCols = (this.totalCols - cols) % numCols;
-        console.log(
-          'Number of columns in table',
-          this.totalCols - cols,
-          Math.floor((this.totalCols - cols) / numCols),
-          (this.totalCols - cols) % numCols
-        );
 
-        if (this.element.childs !== undefined) {
-          let childKeys = Object.keys(this.element.childs);
-          childKeys.forEach((key: string, index: number) => {
-            if (this.element.childs !== undefined) {
-              let screenSize = this.element.childs[key]['1240'];
-              screenSize.layout.cols = screenSize.layout.cols + distributeCols;
-              if (index != minIndex) {
-                screenSize.layout.x = screenSize.layout.x + distributeCols;
-              }
-              if (index != maxIndex) {
-                screenSize.layout.cols = screenSize.layout.cols + leftOverCols;
-              }
-              let apiInput: FieldInterface = {
-                '1240': screenSize,
-              };
+    console.log(
+      'Table auto-resize of table',
+      cols,
+      this.totalCols,
+      this.element.childs
+    );
 
-              //! ADD OTHER PROPERTIES HERE
-              if (this.element.childs[key].cta !== undefined) {
-                apiInput['cta'] = this.element.childs[key].cta;
-              }
-              if (this.element.childs[key].affected !== undefined) {
-                apiInput['affected'] = this.element.childs[key].affected;
-              }
-              const data = {
-                orgs_id: '00000002',
-                departments_id: '00000001',
-                users_id: '00000001',
-                roles_id: '00000001',
-                data: {
-                  view: apiInput,
-                },
-                source: 'fieldviews',
-                query: [
-                  ['_id', 'in', [this.element.childs[key].fieldviews_id]],
-                ],
-              };
-              console.log('This is the data', data);
-              this.loading = true;
-              this.backendService.updateAPI(data).subscribe(
-                (result: any) => {
-                  console.log('result of auto resize', this.tableHeader.el);
-                  this.loading = false;
-                  this.gridsterScrollContainer =
-                    this.tableHeader.el.querySelector('.gridster') ||
-                    this.tableHeader.el;
+    if (cols < this.totalCols) {
+      let distributeCols = Math.floor((this.totalCols - cols) / (numCols - 1));
+      let leftOverCols = (this.totalCols - cols) % (numCols - 1);
+      console.log('Number of columns in table', distributeCols, leftOverCols);
 
-                  if (!this.gridsterScrollContainer) {
-                    console.error(
-                      'Could not find the gridster scroll container.'
-                    );
-                  }
-                },
-                (err) => {
-                  console.log('search error: ', err);
-                }
-              );
+      if (this.element.childs !== undefined) {
+        let childKeys = Object.keys(this.element.childs);
+        childKeys.forEach((key: string, index: number) => {
+          if (
+            this.element.childs !== undefined &&
+            this.element.childs[key].key !== 'check'
+          ) {
+            let screenSize = this.element.childs[key]['1240'];
+            screenSize.layout.cols = screenSize.layout.cols + distributeCols;
+            if (index != minIndex) {
+              console.log('This is minIndex', this.element.childs[key]);
+              screenSize.layout.x = screenSize.layout.x + distributeCols;
             }
-          });
-        }
+            if (index == maxIndex) {
+              screenSize.layout.cols = screenSize.layout.cols + leftOverCols;
+            }
+            let apiInput: FieldInterface = {
+              '1240': screenSize,
+            };
+
+            //! ADD OTHER PROPERTIES HERE
+            if (this.element.childs[key].cta !== undefined) {
+              apiInput['cta'] = this.element.childs[key].cta;
+            }
+            if (this.element.childs[key].affected !== undefined) {
+              apiInput['affected'] = this.element.childs[key].affected;
+            }
+            const data = {
+              orgs_id: '00000002',
+              departments_id: '00000001',
+              users_id: '00000001',
+              roles_id: '00000001',
+              data: {
+                view: apiInput,
+              },
+              source: 'fieldviews',
+              query: [['_id', 'in', [this.element.childs[key].fieldviews_id]]],
+            };
+            console.log(
+              'This is the data',
+              data.data.view[1240].layout,
+              data.query[0][2]
+            );
+            this.loading = true;
+            this.backendService.updateAPI(data).subscribe(
+              (result: any) => {
+                this.loading = false;
+                this.gridsterScrollContainer =
+                  this.tableHeader.el.querySelector('.gridster') ||
+                  this.tableHeader.el;
+
+                if (!this.gridsterScrollContainer) {
+                  console.error(
+                    'Could not find the gridster scroll container.'
+                  );
+                }
+                this.autoResizing = true;
+              },
+              (err) => {
+                console.log('search error: ', err);
+              }
+            );
+            setTimeout(() => {
+              this.autoResizing = false;
+              this.setGridsterOptions();
+            }, 1000);
+          }
+        });
       }
     }
   }
@@ -899,6 +940,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     droppedView['fieldviews_id'] = fieldviews_id;
     droppedView['_id'] = fieldId;
+    droppedView['isTable'] = 'true';
     this.commonService.handleSelect({
       field: droppedView,
       action: 'create',
@@ -1021,6 +1063,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log('Element is clicked', this.magicModeEnabled);
 
     if (this.magicModeEnabled) {
+      element['isTable'] = 'true';
       this.commonService.handleSelect({ field: element, action: 'edit' });
     }
   }
@@ -1028,6 +1071,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
   onResizeChanged(item: any, element: any) {
     if (
       this.magicModeEnabled &&
+      !this.autoResizing &&
+      this.callResize &&
       this.columns !== undefined &&
       this.columns[item] !== undefined &&
       this.columns[item].key !== 'check'
@@ -1067,6 +1112,30 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
           console.log('field updated', fieldViewResult, this.columns);
+          //This is for autoResize, we calculate the number of events that might trigger
+          let events = 0;
+          if (this.element.childs !== undefined) {
+            let keys = Object.keys(this.element.childs);
+            keys.forEach((key: string) => {
+              if (
+                this.element.childs !== undefined &&
+                this.element.childs[key]['1240'].layout !== undefined
+              ) {
+                if (
+                  this.element.childs[key]['1240'].layout.x >
+                  fieldViewData.data.view['1240'].layout.x
+                ) {
+                  events++;
+                }
+              }
+            });
+          }
+          this.numberOfEvents = events;
+          if (events == 0) {
+            this.numberOfEvents = -1;
+            this.autoResize();
+          }
+          console.log('Number of events to execute', this.numberOfEvents);
           this.getLastColumn();
           console.log('field updated', fieldViewResult);
         },
@@ -1082,6 +1151,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.resizeTimeout = setTimeout(() => {
       if (
         this.magicModeEnabled &&
+        !this.autoResizing &&
         this.columns !== undefined &&
         this.cloneColumns !== undefined
       ) {
@@ -1119,7 +1189,19 @@ export class TableComponent implements OnChanges, AfterViewInit {
               console.log('fieldviewsDATA ', fieldViewData);
               this.backendService.updateAPI(fieldViewData).subscribe(
                 (fieldViewResult: any) => {
-                  console.log('field updated', fieldViewResult);
+                  console.log(
+                    'field updated',
+                    fieldViewResult,
+                    structuredClone(this.numberOfEvents)
+                  );
+                  if (this.numberOfEvents > 0) {
+                    this.numberOfEvents -= 1;
+                  }
+                  if (this.numberOfEvents == 0) {
+                    console.log('You can call autoResize now');
+                    this.numberOfEvents = -1;
+                    this.autoResize();
+                  }
                 },
                 (error: any) => {
                   console.log('error while updating', error);
@@ -1128,9 +1210,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
             }
           }
         }
-        this.callResize = true;
         this.cloneColumns = structuredClone(this.columns);
         this.getLastColumn();
+
         console.log('Updated and new copy', this.cloneColumns, this.columns);
       }
     }, 20);
@@ -1148,23 +1230,133 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   selectedItem(element: FieldInterface) {
-    console.log('Table selected', element);
+    console.log('This is the element', element, this.selectedKey);
+    if (this.element.childs !== undefined && this.selectedKey !== '') {
+      let keys = Object.keys(this.element.childs);
+      keys.forEach((child: string) => {
+        if (
+          this.element.childs !== undefined &&
+          this.element.childs[child] !== undefined
+        ) {
+          if (this.element.childs[child].key !== element.key) {
+            const column = document.getElementById(child || '');
+            const columnBody = document.getElementById(child + 'data');
+            if (column !== null && columnBody !== null) {
+              this.renderer.setStyle(column, 'border', 'none');
+              this.renderer.setStyle(columnBody, 'border', 'none');
+            }
+          }
+        }
+      });
+    }
 
-    if (element.key !== undefined && this.selectedKey == '') {
-      const column = document.getElementById(element.key);
-      const columnBody = document.getElementById(element.key + 'data');
-      this.renderer.setStyle(column, 'border-left', '1px solid #326EE9');
-      this.renderer.setStyle(column, 'border-top', '1px solid #326EE9');
-      this.renderer.setStyle(column, 'border-right', '1px solid #326EE9');
-      this.renderer.setStyle(columnBody, 'border-left', '1px solid #326EE9');
-      this.renderer.setStyle(columnBody, 'border-bottom', '1px solid #326EE9');
-      this.renderer.setStyle(columnBody, 'border-right', '1px solid #326EE9');
-      this.selectedKey = element.key;
-    } else if (element.key !== undefined && this.selectedKey != '') {
-      const column = document.getElementById(element.key);
-      const columnBody = document.getElementById(element.key + 'data');
+    if (this.element.key !== undefined) {
+      const column = document.getElementById(this.element.key);
+      if (column !== null) this.renderer.setStyle(column, 'border', 'none');
+    }
+
+    if (element.key !== undefined) {
+      if (element.key == this.selectedKey) {
+        const column = document.getElementById(element.key);
+        if (column !== null) this.renderer.setStyle(column, 'border', 'none');
+        const columnBody = document.getElementById(element.key + 'data');
+        if (columnBody !== null)
+          this.renderer.setStyle(columnBody, 'border', 'none');
+        this.selectedKey = '';
+      } else {
+        const column = document.getElementById(element.key);
+        const columnBody = document.getElementById(element.key + 'data');
+        this.renderer.setStyle(column, 'border-left', '1px solid #326EE9');
+        this.renderer.setStyle(column, 'border-top', '1px solid #326EE9');
+        this.renderer.setStyle(column, 'border-right', '1px solid #326EE9');
+        if (element.key == this.element.key)
+          this.renderer.setStyle(column, 'border-bottom', '1px solid #326EE9');
+        if (columnBody !== null) {
+          this.renderer.setStyle(
+            columnBody,
+            'border-left',
+            '1px solid #326EE9'
+          );
+          this.renderer.setStyle(
+            columnBody,
+            'border-bottom',
+            '1px solid #326EE9'
+          );
+          this.renderer.setStyle(
+            columnBody,
+            'border-right',
+            '1px solid #326EE9'
+          );
+        }
+        this.selectedKey = element.key;
+      }
+    }
+  }
+
+  openTableProperties(element: FieldInterface) {
+    if (this.magicModeEnabled) {
+      element['isTable'] = 'true';
+      this.commonService.handleSelect({ field: element, action: 'edit' });
+    }
+  }
+
+  OnResizeStart(item: any, itemComponent: any) {
+    console.log('Resize has started genuinely', item, itemComponent.el?.id);
+    this.callResize = true;
+  }
+
+  OnResizeStop() {
+    console.log('Resize has started genuinely');
+    // this.callResize = false;
+  }
+
+  OnDragStart(item: any, itemComponent: any) {
+    // console.log('Drag has started genuinely', item, itemComponent.el?.id);
+    let key = itemComponent.el?.id;
+    const column = document.getElementById(key);
+    this.columnReordering = true;
+    if (column) {
+      this.renderer.setStyle(column, 'z-index', '2');
+      this.renderer.setStyle(column, 'border', '1px solid #326EE9');
+    }
+  }
+
+  OnDragStop(item: any, itemComponent: any) {
+    // console.log('Drag has started genuinely', item, itemComponent.el?.id);
+    let key = itemComponent.el?.id;
+    this.columnReordering = false;
+    const column = document.getElementById(key);
+    if (column) {
+      this.renderer.setStyle(column, 'z-index', '1');
       this.renderer.setStyle(column, 'border', 'none');
-      this.renderer.setStyle(columnBody, 'border', 'none');
+    }
+  }
+
+  OnMouseOver(element: FieldInterface) {
+    clearTimeout(this.resizeTimeout);
+    this.resizeTimeout = setTimeout(() => {
+      if (
+        element.key !== undefined &&
+        this.selectedKey == '' &&
+        this.magicModeEnabled &&
+        !this.columnReordering
+      ) {
+        const column = document.getElementById(element.key);
+        if (column !== null)
+          this.renderer.setStyle(column, 'border-right', '1px solid #326EE9');
+      }
+    }, 50);
+  }
+
+  OnMouseLeave(element: FieldInterface) {
+    if (
+      element.key !== undefined &&
+      this.selectedKey == '' &&
+      this.magicModeEnabled &&
+      !this.columnReordering
+    ) {
+      const column = document.getElementById(element.key);
+      if (column !== null) this.renderer.setStyle(column, 'border', 'none');
     }
   }
 }
