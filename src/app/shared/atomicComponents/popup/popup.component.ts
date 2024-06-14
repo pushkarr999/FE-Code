@@ -6,7 +6,7 @@ import {
   ViewChild,
   ElementRef,
 } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import {
   DisplayGrid,
   GridType,
@@ -26,6 +26,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class PopupComponent implements OnInit, AfterViewInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public elementData: any,
+    public dialogRef: MatDialogRef<PopupComponent>,
     private commonService: CommonService
   ) {}
   noOfColumns: number = 30;
@@ -338,6 +339,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
     //   }
   }
+
   setHeaderOptions(colWidth: number) {
     this.headerAndFooterGridsterOptions = {
       gridType: GridType.Fixed,
@@ -452,7 +454,19 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
 
   save() {
-    console.log('value on save', structuredClone(this.currentInputValue));
+    console.log('>>>>>>>>', this.bodyPolicy);
+
+    this.dialogRef.close(this.bodyPolicy);
+
+    // console.log(
+    //   'value on save',
+    //   structuredClone(this.currentInputValue),
+    //   structuredClone(this.bodyPolicy),
+    //   structuredClone(this.elementData.toBeUpdated)
+    // );
+    // this.elementData['toBeUpdated'] = JSON.parse(
+    //   this.bodyPolicy['00000123']['fValue']
+    // );
   }
 
   callCta(item: FieldInterface) {

@@ -15,7 +15,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class MagicAccordionsComponent implements OnInit, OnChanges {
   @Input() label!: string;
   @Input() existingFieldList!: any[];
-  @Input() element!: FieldInterface;
+  @Input() element!: any;
 
   filteredList!: any[];
   searchText!: string;

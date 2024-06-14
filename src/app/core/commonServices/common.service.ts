@@ -27,6 +27,7 @@ export class CommonService {
   userDetails!: UserDetailInterface;
 
   private completeViewMap = new Subject<any>();
+  private codeUpdateListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{
@@ -45,6 +46,14 @@ export class CommonService {
 
   setCompleteViewMap(completeViewMap: any) {
     this.completeViewMap.next(completeViewMap);
+  }
+
+  getCodeUpdate() {
+    return;
+  }
+
+  setCodeUpdate(newCode: any) {
+    this.codeUpdateListener.next(newCode);
   }
 
   // This returns if edit mode is on in magic mode

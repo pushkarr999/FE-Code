@@ -48,6 +48,6 @@ export class CodeEditorComponent implements AfterViewInit {
   getEditorValue() {
     let editorValue = this.aceEditor.getValue();
     this.element.fValue = editorValue;
-    console.log('code value..', structuredClone(editorValue), this.element);
+    // console.log('code value..', structuredClone(editorValue), this.element);
   }
 }
