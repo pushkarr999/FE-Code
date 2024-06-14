@@ -1,4 +1,4 @@
-.textareaContainer {
+.magictextareaContainer {
   textarea {
     resize: none;
     border: none;
@@ -110,7 +110,7 @@
   }
 }
 
-.textareaContainer {
+.magictextareaContainer {
   display: flex;
   gap: 0.5rem;
   flex-direction: column;
@@ -130,23 +130,23 @@
     white-space: nowrap;
     overflow: hidden;
   }
+  .textAreaFormField:hover:not(.disabled) {
+    border: 1px solid var(--Brand-brand-turquoise, #30d5c8);
+  }
+  ::ng-deep
+    .mdc-text-field--no-label:not(.mdc-text-field--textarea)
+    .mat-mdc-form-field-input-control.mdc-text-field__input,
+  .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+    color: #fff !important;
+    font-size: 10px !important;
+    height: auto !important;
+  }
+  .textAreaIcon {
+    position: absolute;
+    right: 0.5rem;
+    top: 1.5rem;
+    width: 1rem;
+    cursor: pointer;
+  }
 }
 
-.textAreaFormField:hover:not(.disabled) {
-  border: 1px solid var(--Brand-brand-turquoise, #30d5c8);
-}
-::ng-deep
-  .mdc-text-field--no-label:not(.mdc-text-field--textarea)
-  .mat-mdc-form-field-input-control.mdc-text-field__input,
-.mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
-  color: #fff !important;
-  font-size: 10px !important;
-  height: auto !important;
-}
-.textAreaIcon {
-  position: absolute;
-  right: 0.5rem;
-  top: 1.5rem;
-  width: 1rem;
-  cursor: pointer;
-}

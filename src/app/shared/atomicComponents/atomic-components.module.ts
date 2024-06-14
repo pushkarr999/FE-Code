@@ -47,7 +47,7 @@ import { PopupComponent } from './popup/popup.component';
 import { ImageComponent } from './image/image.component';
 import { CardComponent } from './card/card.component';
 import { FloatingWindowComponent } from './floatingWindow/floating-window.component';
-import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directive';
+// import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directive';
 import { CodeEditorComponent } from './codeEditor/code-editor.component';
 
 @NgModule({
@@ -89,7 +89,7 @@ import { CodeEditorComponent } from './codeEditor/code-editor.component';
     ImageComponent,
     CardComponent,
     FloatingWindowComponent,
-    ToolTipRendererDirective,
+    // ToolTipRendererDirective,
     PopupComponent,
     CodeEditorComponent,
     CodeEditorComponent,
