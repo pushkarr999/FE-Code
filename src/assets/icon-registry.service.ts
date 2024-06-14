@@ -429,6 +429,11 @@ export class IconRegistryService {
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicSave.svg' //svg resource
       )
+    );this.iconRegistry.addSvgIcon(
+      'magicSave',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicSave.svg' //svg resource
+      )
     );
     this.iconRegistry.addSvgIcon(
       'magicDelete',

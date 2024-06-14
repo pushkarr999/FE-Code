@@ -9,8 +9,10 @@
   cursor: pointer;
   border-radius: 4px;
 }
-
-.buttonStyle:hover {
+.disabled {
+  cursor: not-allowed;
+}
+.buttonStyle:hover:not(.disabled) {
   background-color: var(--magic-button-hover-color);
 }
 
