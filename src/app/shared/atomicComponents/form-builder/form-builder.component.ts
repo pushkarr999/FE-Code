@@ -166,6 +166,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     },
     valRepresentation: 7,
   };
+
   subscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
@@ -383,10 +384,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.gridster.$options.api.resize();[]
         // this.setGridsterOptions();
       });
+
+    //this emits event for every value change for global save
+    this.fieldsFormArray.valueChanges.subscribe((value) => {
+      if (this.element.key !== undefined) {
+        const newValue = mergeArrayOfObjects(structuredClone(value));
+        const oldValue = mergeArrayOfObjects(this.oldValue);
+        const returnValue = getPartialEditValue(newValue, oldValue);
+        if (Object.keys(returnValue).length > 0)
+          this.commonService.pushGlobalSave(returnValue, this.element.key);
+      }
+    });
   }
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+    if (this.element !== undefined && this.element.key !== undefined)
+      this.commonService.deleteGlobalSave(this.element.key);
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -406,6 +420,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // this.calculate(window.innerWidth);
     this.setGridsterOptions();
     // // this.gridsterPolicy=ele
+    console.log('changes has been observed');
     this.addControls();
   }
   addControls() {
@@ -913,8 +928,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       !isNotPresent(item.fValue) &&
       Object.keys(item.fValue).length > 0 &&
       !editMode
-    )
+    ) {
       this.commonService.callCta(item);
+    }
     this.fieldsFormArray.markAllAsTouched();
   }
 }

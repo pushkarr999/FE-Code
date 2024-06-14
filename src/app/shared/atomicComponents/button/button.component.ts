@@ -79,8 +79,9 @@ export class ButtonComponent {
 
   callCta(item: FieldInterface) {
     const editMode = this.commonService.getEditMode();
-
+    console.log('Button is clicked', item, editMode);
     this.isMenuOpen = !this.isMenuOpen;
+
     if (
       editMode &&
       item.cta !== undefined &&
@@ -90,6 +91,7 @@ export class ButtonComponent {
     }
     if (!editMode) {
       if (!isNotPresent(item.cta)) {
+        console.log('Emitting CTA');
         this.commonService.callCta(item);
       }
       this.submitEmitter.emit();

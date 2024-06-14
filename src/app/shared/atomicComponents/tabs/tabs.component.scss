@@ -5,30 +5,29 @@
   box-shadow: var(--tabs-box-shadow);
 
   .tabsHeader {
-    height: 3.375rem;
+    height: 2.75rem;
     width: 100%;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid var(--tabs-header-border-color);
     overflow: hidden;
+    background-color: var(--tabs-header-background-color);
 
     .tabsTitle {
-      margin-left: 1rem;
-      width: 90%;
       height: 100%;
       display: flex;
       align-items: center;
       border-right: 1px solid var(--tabs-header-border-color);
       overflow-y: hidden;
       overflow-x: auto;
+      background-color: var(--tabs-header-background-color);
 
       .tab {
-        width: 11.25rem;
+        width: 11.25rem !important;
         min-width: 11.25rem;
         float: left;
-        height: 100%;
+        height: 100% !important;
 
-        display: flex;
+        display: flex !important;
         align-items: center;
         justify-content: center;
 
@@ -36,7 +35,10 @@
         font-weight: var(--tabs-header-font-weight);
         line-height: var(--tabs-header-line-height);
         color: var(--body-regular);
+        background-color: var(--tabs-header-background-color);
         cursor: pointer;
+
+        border-right: 1px solid #eaeaea;
       }
 
       .tab:hover {
@@ -48,14 +50,14 @@
       }
 
       .activeTab {
-        border-bottom: 4px solid var(--primary-color);
+        border-top: 4px solid var(--primary-color);
         border-radius: 4.66px;
         color: var(--primary-color);
+        background-color: var(--tabs-active-background-color);
       }
     }
 
     .tabsPagination {
-      width: 9.375rem;
       height: 100%;
       display: flex;
       align-items: center;
@@ -75,9 +77,6 @@
     cursor: pointer;
   }
 }
-
-
-
 
 ::-webkit-scrollbar {
   display: none;
@@ -177,4 +176,27 @@
 .containerClass {
   height: 90%;
   display: block;
+}
+
+.tabPreview {
+  background-color: var(--tabs-header-background-color);
+  width: 11.25rem;
+  height: 2.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  .previewText {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    justify-items: center;
+    font-size: var(--tabs-header-font-size);
+    font-weight: var(--tabs-header-font-weight);
+    line-height: var(--tabs-header-line-height);
+    color: var(--body-regular);
+    font-family: "Poppins";
+  }
 }
