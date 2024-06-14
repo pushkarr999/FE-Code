@@ -107,7 +107,7 @@ export class ContainerComponent {
 
     let keys: any = Object.keys(this.element);
     this.child = this.element['1240'].childs || {};
-    console.log("View Map ID in container ", this.viewMapId)
+    console.log('View Map ID in container ', this.viewMapId);
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -595,5 +595,11 @@ export class ContainerComponent {
         }
       );
     }
+  }
+
+  formDragOver(field: string) {
+    console.log('this is the child', this.child, field);
+    if (field !== undefined) this.child[field]['1240'].layout.rows += 1;
+    this.child = { ...this.child };
   }
 }

@@ -30,7 +30,7 @@ import ViewMapInterface, {
 })
 export class DetailViewComponent implements OnInit, OnDestroy {
   viewMap!: ViewMapInterface;
-  viewMapId: string = '00000008';
+  viewMapId: string = '00000002';
   resourceId!: string;
   collection!: string;
   isMagicModeEnabled!: boolean;
@@ -161,14 +161,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   pageListener!: Subscription;
   magicListener!: Subscription;
   ngOnInit(): void {
-    this.getViewMap('00000008');
+    this.getViewMap('00000002');
     this.pageListener = this.commonService
       .getPageListener()
       .subscribe((data) => {
         this.viewMap = this.commonService.getViewDetails().viewMap;
         this.viewMapId = this.commonService.getViewDetails().viewMapId;
         console.log('get page listener ', data);
-        this.getViewMap('00000008');
+        this.getViewMap('00000002');
       });
     this.subscription = this.commonService
       .getCtaListener()
@@ -433,7 +433,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       roles_id: '00000001',
       data: convertArrayToObject(item.fValue),
       source: this.collection,
-      viewMapId: '00000008',
+      viewMapId: '00000002',
       query: [['_id', 'in', [this.resourceId]]],
     };
     this.isBodyLoading = true;
@@ -469,6 +469,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
     );
   }
+
   globalSubmit(element: FieldInterface) {
     console.log(
       'Global Submit has been called',
@@ -494,7 +495,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       roles_id: '00000001',
       data: updateFields,
       source: this.collection,
-      viewMapId: '00000008',
+      viewMapId: '00000002',
       query: [['_id', 'in', [this.resourceId]]],
     };
 
