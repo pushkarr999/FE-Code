@@ -456,7 +456,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
   save() {
     console.log('>>>>>>>>', this.bodyPolicy);
 
-    this.dialogRef.close(this.bodyPolicy);
+    let newCode = this.bodyPolicy['00000123'].fValue;
+    console.log('....,.,', newCode);
+
+    this.commonService.setCodeUpdate(newCode);
+    // this.dialogRef.close(this.bodyPolicy);
 
     // console.log(
     //   'value on save',

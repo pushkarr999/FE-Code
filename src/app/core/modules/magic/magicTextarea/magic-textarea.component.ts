@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-magic-textarea',
@@ -11,15 +12,26 @@ import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.comp
 export class MagicTextareaComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private commonService: CommonService
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
   ngOnInit(): void {
     this.element.fValue = JSON.stringify(this.element.fValue);
-    this.dialogRef.afterClosed().subscribe((data) => {
-      console.log('after close..', data);
+
+    this.commonService.getCodeUpdate().subscribe((newCode: any) => {
+      // this.selectedElement['1240.theme'] = JSON.parse(newCode);
+      this.selectedElement['1240.theme'] = newCode;
+      console.log(
+        'inside magic text area',
+        typeof this.selectedElement['1240.theme'],
+        typeof JSON.parse(newCode)
+      );
     });
+    // this.dialogRef.afterClosed().subscribe((data) => {
+    //   console.log('after close..', data);
+    // });
   }
   codeModalPolicy = {
     '00000123': {
