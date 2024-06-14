@@ -51,7 +51,7 @@ export class CommonService {
   }
 
   getCodeUpdate() {
-    return;
+    return this.codeUpdateListener.asObservable();
   }
 
   setCodeUpdate(newCode: any) {
