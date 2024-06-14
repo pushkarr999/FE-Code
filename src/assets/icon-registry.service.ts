@@ -26,6 +26,12 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+      'fullscreen',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fullscreen.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'plus',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/plus.svg' //svg resource

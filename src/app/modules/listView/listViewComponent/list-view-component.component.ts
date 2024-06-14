@@ -610,6 +610,8 @@ export class ListViewComponent implements OnInit {
         this.viewMapId = result.result.data._id;
         this.sourceCollection = result.result.data.source;
 
+        this.commonService.setCompleteViewMap(result.result.data);
+
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
         //remember source of the viewMap
         let passObj = {

@@ -9,9 +9,13 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class MagicTextboxComponent {
   @Input() element!: FieldInterface;
   @Output() change = new EventEmitter<any>();
+  @Output() input = new EventEmitter<any>();
   inputChanges(event: Event) {
-    console.log('INPUT CHNAGED', event);
+    console.log('INPUT CHANGED', event);
     this.change.emit(event);
   }
-  valueChanges(event: Event) {}
+  valueChanges(event: Event) {
+    console.log('EVENT CHANGED', event);
+    this.input.emit(event);
+  }
 }

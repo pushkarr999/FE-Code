@@ -7,6 +7,7 @@ import { VALUE_TYPE_ENUM } from 'src/app/utilities/constants/constants';
 import { flattenObj } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import magictabInterface from 'src/app/utilities/interfaces/magictab.interface';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
   selector: 'app-magic-navbar',
@@ -17,6 +18,8 @@ export class MagicNavbarComponent implements OnInit {
   isLoading: boolean = false;
   activeTabIndex: number = 0;
   selectedElement!: FieldInterface;
+  completeViewMap!: any;
+  currentViewMapName: any;
   tabs: Array<magictabInterface> = [
     {
       icon: 'selectedMagicAdd',
@@ -193,14 +196,14 @@ export class MagicNavbarComponent implements OnInit {
   viewMapTabProperties: FieldInterface[] = [
     {
       key: 'label',
-      label: 'Label',
+      label: 'Show Hidden Elements',
       valRepresentation: 6,
       fValue: 'false',
       canEdit: true,
     },
     {
       key: 'name',
-      fValue: 'viewMap name here',
+      fValue: 'viewName',
       label: 'Name',
       valRepresentation: 11,
       canEdit: true,
@@ -208,52 +211,52 @@ export class MagicNavbarComponent implements OnInit {
     {
       key: 'type',
       fValue: 'pineapple',
-      label: 'Fruits',
+      label: 'Types',
       valRepresentation: 20,
       canEdit: true,
       valueOptions: [
         {
-          key: 'fruit1',
-          label: 'guava',
+          key: 'type1',
+          label: 'ILM',
           canEdit: false,
         },
         {
-          key: 'fruit2',
-          label: 'grapes',
+          key: 'type2',
+          label: 'RTU',
           canEdit: false,
         },
         {
-          key: 'fruit3',
+          key: 'type3',
           label: 'pineapple',
           canEdit: false,
         },
         {
-          key: 'fruit1',
-          label: 'guava',
+          key: 'type1',
+          label: 'ILM',
           canEdit: false,
         },
         {
-          key: 'fruit2',
-          label: 'grapes',
+          key: 'type2',
+          label: 'RTU',
           canEdit: false,
         },
         {
-          key: 'fruit3',
+          key: 'type3',
           label: 'pineapple',
           canEdit: false,
         },
         {
-          key: 'fruit1',
-          label: 'guava',
+          key: 'type1',
+          label: 'ILM',
           canEdit: false,
         },
         {
-          key: 'fruit2',
-          label: 'grapes',
+          key: 'type2',
+          label: 'RTU',
           canEdit: false,
         },
         {
-          key: 'fruit3',
+          key: 'type3',
           label: 'pineapple',
           canEdit: false,
         },
@@ -289,6 +292,18 @@ export class MagicNavbarComponent implements OnInit {
     console.log('FIELD VALUE ', this.fieldsTabProperties);
   }
   ngOnInit() {
+    this.commonService
+      .getCompleteViewMap()
+      .subscribe((completeViewMap: any) => {
+        this.completeViewMap = completeViewMap;
+
+        this.viewMapTabProperties.forEach((field) => {
+          if (field.key == 'name') {
+            field.fValue = completeViewMap.name;
+          }
+        });
+      });
+
     this.getExistingFields();
     this.commonService
       .getSelectListener()
@@ -405,6 +420,51 @@ export class MagicNavbarComponent implements OnInit {
       },
       (err) => {
         console.log('getExistingFields error: ', err);
+      }
+    );
+  }
+
+  viewNameChange(event: any) {
+    this.currentViewMapName = event.target.value;
+  }
+
+  saveViewMap() {
+    const viewMapData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: this.currentViewMapName,
+      },
+      source: 'viewmaps',
+      query: [['_id', 'in', [this.completeViewMap._id]]],
+    };
+    console.log('save clicked in viewMap tab', viewMapData);
+    this.backendService.updateAPI(viewMapData).subscribe(
+      (result) => {
+        console.log('!! response from updateAPI', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (error) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
       }
     );
   }

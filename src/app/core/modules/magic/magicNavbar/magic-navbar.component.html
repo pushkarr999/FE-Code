@@ -35,9 +35,14 @@
     <div *ngIf="activeTabIndex==1" class="viewMapTabArea">
       <ng-container *ngFor="let item of viewMapTabProperties">
         <app-magic-checkbox *ngIf="item.valRepresentation == 6" [element]="item"></app-magic-checkbox>
-        <app-magic-textbox *ngIf="item.valRepresentation == 11" [element]="item"></app-magic-textbox>
+        <app-magic-textbox *ngIf="item.valRepresentation == 11" [element]="item"
+          (input)="viewNameChange($event)"></app-magic-textbox>
         <app-magic-dropdown *ngIf="item.valRepresentation == 20" [element]="item"></app-magic-dropdown>
       </ng-container>
+      <div class="buttonDiv">
+        <app-magic-button (click)="saveViewMap()"
+          [element]="{label:'SAVE',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
+      </div>
     </div>
     <div *ngIf="activeTabIndex==2">
       <app-magic-accordions [label]="'TV'" *ngIf="!isLoading" [element]="selectedElement"></app-magic-accordions>

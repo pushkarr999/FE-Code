@@ -12,7 +12,6 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 @Injectable({
   providedIn: 'root',
 })
-
 export class CommonService {
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
@@ -28,6 +27,8 @@ export class CommonService {
   globalSaveForms: { [key: string]: any } = {};
   userDetails!: UserDetailInterface;
 
+  private completeViewMap = new Subject<any>();
+  private codeUpdateListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{
@@ -40,6 +41,22 @@ export class CommonService {
   private selectListener = new Subject<FloatingWindowInterface>();
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
+
+  getCompleteViewMap() {
+    return this.completeViewMap.asObservable();
+  }
+
+  setCompleteViewMap(completeViewMap: any) {
+    this.completeViewMap.next(completeViewMap);
+  }
+
+  getCodeUpdate() {
+    return;
+  }
+
+  setCodeUpdate(newCode: any) {
+    this.codeUpdateListener.next(newCode);
+  }
 
   // This returns if edit mode is on in magic mode
   getEditMode() {
@@ -166,7 +183,6 @@ export class CommonService {
   getGridsterListener() {
     return this.gridsterListener.asObservable();
   }
-
 
   getPageListener() {
     return this.pageListener.asObservable();

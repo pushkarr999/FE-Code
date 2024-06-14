@@ -13,8 +13,8 @@
     </div>
     <div class="fieldViewsTab" *ngIf="element">
       <app-magic-checkbox [element]="{label:'Hide',canEdit:true}"></app-magic-checkbox>
-      <app-magic-textarea
-        [element]="{label:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}"></app-magic-textarea>
+      <app-magic-textarea [selectedElement]="element"
+        [element]="{key:'1240.theme', label:'Change theme',fIcon:'fullscreen', fValue: element['1240.theme']}"></app-magic-textarea>
     </div>
   </mat-expansion-panel>
 
