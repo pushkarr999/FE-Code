@@ -6,9 +6,15 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   FIELDVIEW_PROPERTIES,
+  TYPE_ENUM,
   VALUE_TYPE_ENUM,
 } from 'src/app/utilities/constants/constants';
-import { flattenObj, unflattenObject } from 'src/app/utilities/helpers';
+import {
+  flattenObj,
+  isNotPresent,
+  removeFromViewMap,
+  unflattenObject,
+} from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import magictabInterface from 'src/app/utilities/interfaces/magictab.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -307,7 +313,7 @@ export class MagicNavbarComponent implements OnInit {
       key: 'label',
       label: 'Show Hidden Elements',
       valRepresentation: 6,
-      fValue: 'false',
+      fValue: false,
       canEdit: true,
     },
     {
@@ -404,9 +410,10 @@ export class MagicNavbarComponent implements OnInit {
   ngOnInit() {
     this.activeTabIndex = 0;
     console.log('current route ', this.router.url);
- this.commonService
+    this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
+        console.log('COMPLETE VIEWMAP', completeViewMap);
         this.completeViewMap = completeViewMap;
 
         this.viewMapTabProperties.forEach((field) => {
@@ -431,7 +438,9 @@ export class MagicNavbarComponent implements OnInit {
       });
     }
 
+    // setTimeout(() => {
     this.getExistingFields();
+    // }, 5000);
     this.commonService
       .getSelectListener()
       .subscribe((element: { field: FieldInterface; action: string }) => {
@@ -530,7 +539,7 @@ export class MagicNavbarComponent implements OnInit {
           fieldListTable: {
             label: 1,
             key: 1,
-            valueType: 1,
+            type: 1,
           },
         },
         query: [
@@ -554,10 +563,14 @@ export class MagicNavbarComponent implements OnInit {
       (result: any) => {
         console.log('getExistingFields success', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
-          console.log('EXISTING field', field);
+          console.log(
+            'EXISTING field',
+            field.type,
+            TYPE_ENUM[field.type as number]
+          );
           this.existingFieldList.push({
             ...field,
-            icon: VALUE_TYPE_ENUM[field.valueType as number],
+            icon: TYPE_ENUM[field.type as number],
             action: 'existingField',
             field_id: field['_id'],
             // key: field['_id'],
@@ -572,7 +585,7 @@ export class MagicNavbarComponent implements OnInit {
     );
   }
 
-viewNameChange(event: any) {
+  viewNameChange(event: any) {
     this.currentViewMapName = event.target.value;
   }
 
@@ -641,8 +654,10 @@ viewNameChange(event: any) {
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldResult: any) => {
         console.log('!! response from updateAPI', fieldResult);
+        if (isNotPresent(this.selectedElement.isTable))
+          this.commonService.changePage(0);
 
-        this.commonService.changePage(0);
+        this.autoResizeTable(this.selectedElement.fieldviews_id || '');
         // this.notifyMain();
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -659,7 +674,9 @@ viewNameChange(event: any) {
       }
     );
   }
-
+  autoResizeTable(id: string) {
+    this.commonService.setAutoResizeTable(id);
+  }
   deleteFieldView() {
     const fieldViewToBeDeleted = {
       orgs_id: '00000002',
@@ -677,72 +694,88 @@ viewNameChange(event: any) {
       (result) => {
         console.log('!! response from delete', result);
         let removedFieldViewId = false;
-
+        this.commonService.changePage(0);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Deleted Successfully',
+          },
+        });
+        // this.completeViewMap = this.commonService.getCompleteViewMap();
+        console.log(' this.completeViewMap ', this.completeViewMap);
         // this.getViewMap();
-        // if (this.viewMap != undefined) {
-        //   removedFieldViewId = removeFromViewMap(
-        //     this.viewMap['body'],
-        //     fieldViewId
-        //   );
-        //   if (this.viewMap['header'] && !removedFieldViewId) {
-        //     removedFieldViewId = removeFromViewMap(
-        //       this.viewMap['header'],
-        //       fieldViewId
-        //     );
-        //   }
-        //   if (this.viewMap['footer'] && !removedFieldViewId) {
-        //     removedFieldViewId = removeFromViewMap(
-        //       this.viewMap['footer'],
-        //       fieldViewId
-        //     );
-        //   }
-        // }
+        if (this.completeViewMap != undefined) {
+          removedFieldViewId = removeFromViewMap(
+            this.completeViewMap.view['body'],
+            this.selectedElement.fieldviews_id
+          );
+          if (this.completeViewMap.view['header'] && !removedFieldViewId) {
+            removedFieldViewId = removeFromViewMap(
+              this.completeViewMap.view['header'],
+              this.selectedElement.fieldviews_id
+            );
+          }
+          if (this.completeViewMap.view['footer'] && !removedFieldViewId) {
+            removedFieldViewId = removeFromViewMap(
+              this.completeViewMap.view['footer'],
+              this.selectedElement.fieldviews_id
+            );
+          }
+        }
 
-        // if (removedFieldViewId) {
-        //   this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+        if (removedFieldViewId) {
+          this.commonService.setViewDetails(
+            this.completeViewMap.view,
+            this.completeViewMap._id
+          );
 
-        //   const viewMapToBeUpdated = {
-        //     orgs_id: '00000002',
-        //     departments_id: '00000001',
-        //     users_id: '00000001',
-        //     roles_id: '00000001',
-        //     data: {
-        //       view: this.viewMap,
-        //     },
-        //     source: 'viewmaps',
-        //     // "viewMapId": "00000001",
-        //     query: [['_id', 'in', [this.viewMapId]]],
-        //   };
-        //   // update viewMap
-        //   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
-        //     (result) => {
-        //       console.log('!! response from updateAPI', result);
-        //       this.commonService.changePage(0);
-        //       // this.notifyMain();
-        //       this.snackBar.openFromComponent(ToasterComponent, {
-        //         duration: 5000,
-        //         horizontalPosition: 'start',
-        //         verticalPosition: 'bottom',
-        //         data: {
-        //           isSuccess: true,
-        //           title: result.message,
-        //         },
-        //       });
-        //     },
-        //     (error: any) => {
-        //       console.log('!! error from updateAPI', error);
-        //       this.snackBar.openFromComponent(ToasterComponent, {
-        //         duration: 5000,
-        //         horizontalPosition: 'start',
-        //         verticalPosition: 'bottom',
-        //         data: {
-        //           isError: true,
-        //           title: error.error.message,
-        //         },
-        //       });
-        //     }
-        //   );
-        // }
+          const viewMapToBeUpdated = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            data: {
+              view: this.completeViewMap.view,
+            },
+            source: 'viewmaps',
+            // "viewMapId": "00000001",
+            query: [['_id', 'in', [this.completeViewMap._id]]],
+          };
+          console.log('UPDATED VIEWMAP payload: ', viewMapToBeUpdated);
+          // update viewMap
+          this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+            (result) => {
+              console.log('!! response from updateAPI', result);
+              this.commonService.changePage(0);
+              // this.notifyMain();
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isSuccess: true,
+                  title: result.message,
+                },
+              });
+              this.selectTab(0, false);
+            },
+            (error: any) => {
+              console.log('!! error from updateAPI', error);
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: error.error.message,
+                },
+              });
+            }
+          );
+        }
       },
       (error: any) => {
         console.log('!! error from delete', error);

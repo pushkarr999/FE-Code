@@ -39,7 +39,7 @@ export class MagicTextareaComponent implements OnInit {
         layout: {
           x: 0,
           y: 0,
-          rows: 50,
+          rows: 40,
           cols: 30,
         },
         theme: {},
@@ -168,6 +168,9 @@ export class MagicTextareaComponent implements OnInit {
     },
   };
   openModal() {
+    if (this.element.fValue == undefined) {
+      this.element.fValue = '{}';
+    }
     console.log(
       'openModal for theme',
       structuredClone(this.element),

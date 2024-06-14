@@ -9,6 +9,7 @@ import {
   OnChanges,
   SimpleChanges,
   HostListener,
+  Renderer2,
 } from '@angular/core';
 
 import {
@@ -64,7 +65,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
-  selectedItem: any; // which item is selected in magic mode while editing
+  selectedItem: string = ''; // which item is selected in magic mode while editing
   magicModeEnabled: boolean = false; // whether magic mode is enabled
   @Input() gridsterOptions!: GridsterConfig; // options needed for gridster
   activeGridtserOption!: GridsterConfig;
@@ -173,7 +174,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   fieldsFormArray!: FormArray<any>; //
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
-  tempGridsterPolicy = this.gridsterPolicy
+  tempGridsterPolicy = this.gridsterPolicy;
 
   setGridsterOptions() {
     // sets the gridster options
@@ -359,7 +360,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     private formBuilder: FormBuilder, // angular form builder used to create form.,
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit(): void {
@@ -385,8 +387,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.gridster.$options.api.resize();[]
         // this.setGridsterOptions();
       });
-    this["tempGridsterPolicy"] = structuredClone(this.gridsterPolicy)
-    this.getMaxY()
+    this['tempGridsterPolicy'] = structuredClone(this.gridsterPolicy);
+    this.getMaxY();
 
     //this emits event for every value change for global save
     this.fieldsFormArray.valueChanges.subscribe((value) => {
@@ -695,7 +697,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   view: this.viewMap,
     // };
 
-    console.log("View Map ID ", this.viewMapId)
+    console.log('View Map ID ', this.viewMapId);
 
     const data = {
       orgs_id: '00000002',
@@ -721,8 +723,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (result: any) => {
         console.log('!! response from updateAPI', result);
         this.commonService.setViewDetails(result.data.view, result.data._id);
-        this.updateForm()
-        this.updateFormElement()
+        this.updateForm();
+        this.updateFormElement();
         if (this.gridsterPolicy !== undefined) {
           this.gridsterPolicy[id] = newField;
           this.gridsterPolicy = structuredClone(this.gridsterPolicy);
@@ -733,9 +735,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridsterPolicy = structuredClone(this.gridsterPolicy);
           this.addControls();
         }
-        console.log("Gridster Policy after update ", this.gridsterPolicy)
-        console.log("Element after update ", this.element)
-        this.tempGridsterPolicy = structuredClone(this.gridsterPolicy)
+        console.log('Gridster Policy after update ', this.gridsterPolicy);
+        console.log('Element after update ', this.element);
+        this.tempGridsterPolicy = structuredClone(this.gridsterPolicy);
         let floatingWindow = structuredClone(newField);
         floatingWindow['fieldviews_id'] = fieldView._id;
         console.log('floatinwdiwnwow fuekd ', floatingWindow, newField);
@@ -773,21 +775,35 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // ! ---------------------------
   }
 
-  updateForm(){
-    for(let gridP in this.gridsterPolicy){
-      if(this.gridsterPolicy[gridP]["1240"].layout.y != this.tempGridsterPolicy[gridP]["1240"].layout.y){
-        this.onPositionChanged(gridP)
+  updateForm() {
+    for (let gridP in this.gridsterPolicy) {
+      if (
+        this.gridsterPolicy[gridP]['1240'].layout.y !=
+        this.tempGridsterPolicy[gridP]['1240'].layout.y
+      ) {
+        this.onPositionChanged(gridP);
       }
     }
   }
 
-  updateFormElement(){
+  updateFormElement() {
     const fieldViewData = {
       orgs_id: '00000002',
       departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      data: { view: { "1240":  {valRepresentation: this.element["1240"].valRepresentation, canEdit: this.element["1240"].canEdit, layout: {...this.element["1240"].layout, rows: this.element["1240"].layout.rows + 2}}} },
+      data: {
+        view: {
+          '1240': {
+            valRepresentation: this.element['1240'].valRepresentation,
+            canEdit: this.element['1240'].canEdit,
+            layout: {
+              ...this.element['1240'].layout,
+              rows: this.element['1240'].layout.rows + 2,
+            },
+          },
+        },
+      },
       source: 'fieldviews',
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.element.fieldviews_id]]],
@@ -795,7 +811,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
         console.log('!! response from updateAPI form element', fieldViewResult);
-        this.element["1240"].layout = {...this.element["1240"].layout, rows: this.element["1240"].layout.rows + 2}
+        this.element['1240'].layout = {
+          ...this.element['1240'].layout,
+          rows: this.element['1240'].layout.rows + 2,
+        };
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
@@ -808,8 +827,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // Toggle the selected state of the item
 
     event.stopPropagation();
-    if (this.magicModeEnabled && !this.dontHandleSelect) {
+    if (
+      this.magicModeEnabled &&
+      !this.dontHandleSelect &&
+      this.selectedItem == ''
+    ) {
+      console.log('Selected form', item);
       this.commonService.handleSelect({ field: item, action: 'edit' });
+      const column = document.getElementById(item.key);
+      this.renderer.setStyle(column, 'border', '1px solid #326EE9');
+      this.selectedItem = item.key;
+    } else {
+      const column = document.getElementById(item.key);
+      this.renderer.setStyle(column, 'border', 'none');
+      this.selectedItem = '';
     }
   }
 
@@ -984,36 +1015,59 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.fieldsFormArray.markAllAsTouched();
   }
 
-  changePosition($event: Event, item: FieldInterface){
-    console.log("Form event ", $event)
-    console.log("Form item ", structuredClone(item))
-    console.log("Form gridster policy ", this.gridsterPolicy)
+  changePosition($event: Event, item: FieldInterface) {
+    console.log('Form event ', $event);
+    console.log('Form item ', structuredClone(item));
+    console.log('Form gridster policy ', this.gridsterPolicy);
 
-    for(let gridP in this.tempGridsterPolicy){
-      if(this.gridsterPolicy[gridP]["1240"].layout.y >= item["1240"].layout.y){
-        
-        this.gridsterPolicy[gridP]["1240"].layout = {...this.tempGridsterPolicy[gridP]["1240"].layout, y: this.tempGridsterPolicy[gridP]["1240"].layout.y + 2}
-        console.log("ID ", gridP , " Gridster policy ", {... this.tempGridsterPolicy[gridP]["1240"].layout, y: this.tempGridsterPolicy[gridP]["1240"].layout.y + 2})
-      }else if(this.gridsterPolicy[gridP]["1240"].layout.y != this.tempGridsterPolicy[gridP]["1240"].layout.y){
-        this.gridsterPolicy[gridP]["1240"].layout = this.tempGridsterPolicy[gridP]["1240"].layout
-        console.log("else ID ", gridP , " Gridster policy ", this.gridsterPolicy[gridP]['1240'].layout)
+    for (let gridP in this.tempGridsterPolicy) {
+      if (
+        this.gridsterPolicy[gridP]['1240'].layout.y >= item['1240'].layout.y
+      ) {
+        this.gridsterPolicy[gridP]['1240'].layout = {
+          ...this.tempGridsterPolicy[gridP]['1240'].layout,
+          y: this.tempGridsterPolicy[gridP]['1240'].layout.y + 2,
+        };
+        console.log('ID ', gridP, ' Gridster policy ', {
+          ...this.tempGridsterPolicy[gridP]['1240'].layout,
+          y: this.tempGridsterPolicy[gridP]['1240'].layout.y + 2,
+        });
+      } else if (
+        this.gridsterPolicy[gridP]['1240'].layout.y !=
+        this.tempGridsterPolicy[gridP]['1240'].layout.y
+      ) {
+        this.gridsterPolicy[gridP]['1240'].layout =
+          this.tempGridsterPolicy[gridP]['1240'].layout;
+        console.log(
+          'else ID ',
+          gridP,
+          ' Gridster policy ',
+          this.gridsterPolicy[gridP]['1240'].layout
+        );
       }
       // else{
       //   this.gridsterPolicy[gridP]["1240"].layout = {...this.gridsterPolicy[gridP]["1240"].layout, y:this.gridsterPolicy[gridP]["1240"].layout.y - 1}
       // }
     }
-    console.log("Temp gridster policy ", this.tempGridsterPolicy)
+    console.log('Temp gridster policy ', this.tempGridsterPolicy);
   }
 
-  getMaxY(){
-    let y = 0
-    let row = 0
-    for(let gridP in this.gridsterPolicy){
-      if(this.gridsterPolicy[gridP]["1240"].layout.y > y){
-        y = this.gridsterPolicy[gridP]["1240"].layout.y
-        row += this.gridsterPolicy[gridP]["1240"].layout.rows
+  getMaxY() {
+    let y = 0;
+    let row = 0;
+    for (let gridP in this.gridsterPolicy) {
+      if (this.gridsterPolicy[gridP]['1240'].layout.y > y) {
+        y = this.gridsterPolicy[gridP]['1240'].layout.y;
+        row += this.gridsterPolicy[gridP]['1240'].layout.rows;
       }
     }
-    console.log("Element ID ", this.element._id, "Value of Y ", y, " Value of rows ", row)
+    console.log(
+      'Element ID ',
+      this.element._id,
+      'Value of Y ',
+      y,
+      ' Value of rows ',
+      row
+    );
   }
 }

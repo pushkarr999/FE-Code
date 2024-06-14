@@ -1,4 +1,3 @@
-
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -161,7 +160,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   pageListener!: Subscription;
   magicListener!: Subscription;
   ngOnInit(): void {
-    this.getViewMap('00000002');
+    setTimeout(() => {
+      this.getViewMap('00000002');
+    }, 2000);
     this.pageListener = this.commonService
       .getPageListener()
       .subscribe((data) => {
@@ -315,6 +316,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
         this.viewMap = structuredClone(result.result.data.view);
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+        this.commonService.setCompleteViewMap(result.result.data);
 
         const [
           fieldKeys,

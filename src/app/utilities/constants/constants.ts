@@ -39,8 +39,20 @@ export const VALUE_TYPE_ENUM: EnumInterface = {
   1: 'integer',
   2: 'float',
   3: 'string',
-  4: 'array',
-  5: 'object',
+};
+export const TYPE_ENUM: EnumInterface = {
+  0: 'boolean',
+  1: 'integer',
+  2: 'float',
+  3: 'string',
+  4: 'selection',
+  5: 'datetime',
+  6: 'one2many',
+  7: 'many2one',
+  8: 'many2many',
+  9: 'link',
+  10: 'self field',
+  11: 'integer',
 };
 
 export const valTypeData: { [key: number]: any } = {
@@ -246,4 +258,3 @@ export const ELEMENT_TYPES: EnumInterface = {
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
 };
-

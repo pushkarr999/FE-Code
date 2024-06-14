@@ -1416,7 +1416,6 @@ export class MainComponent {
     this.commonService.setUserDetails(userDetails);
 
     this.makeFloatingWindow();
-    let breadcrumb;
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     this.commonService.setBreadcrumb(this.breadcrumb);
 
