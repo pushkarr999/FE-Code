@@ -60,6 +60,7 @@ export class TabsComponent implements AfterViewInit {
   nextDisabled: boolean = false;
   resizeTimeout!: ReturnType<typeof setTimeout>;
   noOfTabs: number = 0;
+  callUpdateTabApi: boolean = false;
   @Input() magicModeEnabled: boolean = false;
 
   addIcon!: FieldInterface;
@@ -228,10 +229,9 @@ export class TabsComponent implements AfterViewInit {
     //set Tab Index or get if re-init
     this.magicModeEnabled = this.commonService.getMagicMode();
 
-    // this.arrangeTabs();
-
     this.cloneTabs = structuredClone(this.element.childs);
     this.tabs = this.element.childs;
+    this.arrangeTabs();
     this.lastTab();
     let tabIndexes = this.commonService.getTabIndexes();
     if (tabIndexes[this.element.key] > this.lastTabIndex) {
@@ -423,18 +423,28 @@ export class TabsComponent implements AfterViewInit {
     this.lastTabValue = childObject[childObjArray[this.lastTabIndex]];
   }
 
+  sortOrder = (a: any, b: any): number => {
+    if (this.tabs !== undefined) {
+      console.log('This is sort', a, b, this.tabs);
+      return this.tabs[a.key]['1240'].layout.x >
+        this.tabs[b.key]['1240'].layout.x
+        ? 1
+        : -1;
+    } else return 0;
+  };
+
   arrangeTabs() {
     this.tabChilds = Object.keys(structuredClone(this.element.childs));
-    this.tabChilds = this.tabChilds.sort((a: string, b: string) => {
-      if (
-        this.element.childs[a]['1240'].layout.x <
-        this.element.childs[b]['1240'].layout.x
-      ) {
-        return -1;
-      } else {
-        return 1;
-      }
-    });
+    // this.tabs = this.tabs.sort((a: string, b: string) => {
+    //   if (
+    //     this.element.childs[a]['1240'].layout.x <
+    //     this.element.childs[b]['1240'].layout.x
+    //   ) {
+    //     return -1;
+    //   } else {
+    //     return 1;
+    //   }
+    // });
   }
 
   ngAfterViewInit() {
@@ -556,6 +566,13 @@ export class TabsComponent implements AfterViewInit {
       ignoreMarginInRow: false,
       draggable: {
         enabled: this.magicModeEnabled,
+        delayStart: 100,
+        start: (item: any, itemComponent: any) => {
+          this.OnDragStart(item, itemComponent);
+        },
+        stop: (item: any, itemComponent: any) => {
+          this.OnDragStop(item, itemComponent);
+        },
       },
       resizable: {
         enabled: false,
@@ -874,15 +891,9 @@ export class TabsComponent implements AfterViewInit {
                 x:
                   this.lastTabValue['1240'].layout.x + 1 ||
                   this.lastTabValue.layout.x + 1,
-                y:
-                  this.lastTabValue['1240'].layout.y + 1 ||
-                  this.lastTabValue.layout.y + 1,
-                rows:
-                  this.lastTabValue['1240'].layout.rows + 1 ||
-                  this.lastTabValue.layout.rows + 1,
-                cols:
-                  this.lastTabValue['1240'].layout.cols + 1 ||
-                  this.lastTabValue.layout.cols + 1,
+                y: 0,
+                rows: 1,
+                cols: 1,
               }
             : {
                 x: 0,
@@ -980,11 +991,14 @@ export class TabsComponent implements AfterViewInit {
         this.gridsterPolicy[id] = newField;
         this.gridsterPolicy = structuredClone(this.gridsterPolicy);
         let floatingWindow = structuredClone(newField);
+        console.log('Floating Window', this.fieldViewData, this.fieldData);
         this.element.childs[id] = {
+          '1240': this.fieldViewData[0].view['1240'],
           label: this.fieldData[0].label,
           cta:
             this.fieldViewData[0]['1240']?.cta || this.fieldViewData[0]['cta'],
         };
+        this.cloneTabs = structuredClone(this.element.childs);
         this.lastTab();
         this.tabIndex = 0;
         this.changeTab(newField, this.lastTabIndex, false);
@@ -1043,7 +1057,7 @@ export class TabsComponent implements AfterViewInit {
   onTabChanged(item: any, element: any) {
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
-      if (this.magicModeEnabled) {
+      if (this.magicModeEnabled && this.callUpdateTabApi) {
         console.log('Tab Changed Happened', item);
         let keys = Object.keys(this.tabs);
         for (let child of keys) {
@@ -1096,5 +1110,18 @@ export class TabsComponent implements AfterViewInit {
       }
     }, 20);
     console.log('Item changed', item, element);
+  }
+
+  OnDragStart(item: any, itemComponent: any) {
+    clearTimeout(this.resizeTimeout);
+    this.resizeTimeout = setTimeout(() => {
+      console.log('Drag has started genuinely', item, itemComponent.el?.id);
+      this.callUpdateTabApi = true;
+    }, 200);
+  }
+
+  OnDragStop(item: any, itemComponent: any) {
+    // console.log('Drag has started genuinely', item, itemComponent.el?.id);
+    this.callUpdateTabApi = false;
   }
 }
