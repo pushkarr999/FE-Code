@@ -174,7 +174,7 @@ export class MagicTextareaComponent implements OnInit {
       structuredClone(this.selectedElement)
     );
 
-    this.dialogRef = this.dialog.open(PopupComponent, {
+    this.dialog.open(PopupComponent, {
       height: '55rem', // 55rem
       width: '35rem', // 35rem
       data: {

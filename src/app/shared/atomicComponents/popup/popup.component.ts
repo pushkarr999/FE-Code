@@ -13,6 +13,7 @@ import {
   CompactType,
   GridsterConfig,
 } from 'angular-gridster2';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
@@ -27,7 +28,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
-    private commonService: CommonService
+    private commonService: CommonService,
+    private backendService: BackendService
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -453,24 +455,63 @@ export class PopupComponent implements OnInit, AfterViewInit {
     };
   }
 
-  save() {
+  action() {
+    console.log('footer policy ..', this.footerPolicy);
+
     console.log('>>>>>>>>', this.bodyPolicy);
 
-    let newCode = this.bodyPolicy['00000123'].fValue;
-    console.log('....,.,', newCode);
+    if (this.elementData.elementType == 6) {
+      let newCode = this.bodyPolicy['00000123'].fValue;
+      console.log('updated code', newCode);
 
-    this.commonService.setCodeUpdate(newCode);
-    // this.dialogRef.close(this.bodyPolicy);
+      this.commonService.setCodeUpdate(newCode);
+    } else if (this.elementData.elementType == 7) {
+      console.log('delete modal opened');
 
-    // console.log(
-    //   'value on save',
-    //   structuredClone(this.currentInputValue),
-    //   structuredClone(this.bodyPolicy),
-    //   structuredClone(this.elementData.toBeUpdated)
-    // );
-    // this.elementData['toBeUpdated'] = JSON.parse(
-    //   this.bodyPolicy['00000123']['fValue']
-    // );
+      const fieldViewToBeDeleted = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000011',
+        collection: 'fields',
+        query: [
+          ['_id', 'in', [this.elementData.selectedElement._id]],
+          // more array can be added
+        ],
+      };
+
+      // delete fieldviews
+      //   this.backendService.delete(fieldViewToBeDeleted).subscribe(
+      //     (result) => {
+      //       console.log('!! response from delete', result);
+      //       this.activeTabIndex = 0;
+      //       this.selectTab(this.activeTabIndex, false);
+      //       this.commonService.changePage(0);
+      //       let removedFieldViewId = false;
+      //       this.snackBar.openFromComponent(ToasterComponent, {
+      //         duration: 5000,
+      //         horizontalPosition: 'start',
+      //         verticalPosition: 'bottom',
+      //         data: {
+      //           isSuccess: true,
+      //           title: 'Deleted Successfully',
+      //         },
+      //       });
+      //     },
+      //     (error: any) => {
+      //       console.log('!! error from delete', error);
+      //       this.snackBar.openFromComponent(ToasterComponent, {
+      //         duration: 5000,
+      //         horizontalPosition: 'start',
+      //         verticalPosition: 'bottom',
+      //         data: {
+      //           isError: true,
+      //           title: error.error.message,
+      //         },
+      //       });
+      //     }
+      //   );
+    }
   }
 
   callCta(item: FieldInterface) {
