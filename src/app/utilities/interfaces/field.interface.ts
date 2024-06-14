@@ -81,7 +81,7 @@ export default interface FieldInterface {
   dbOperations?: Array<number>;
   dbOperator?: number;
   sourceCollection?: number;
-  theme?: object; // check afterward
+  theme?: any; // check afterward
 
   // !change this later
   1240?: any;
@@ -102,4 +102,3 @@ export default interface FieldInterface {
   data?: any;
   skipValidation?: boolean; // if true remove restriction or validation from component
 }
-    

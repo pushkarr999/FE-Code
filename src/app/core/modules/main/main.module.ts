@@ -13,8 +13,7 @@ import { ToolTipRendererDirective } from 'src/app/shared/directives/tooltip-rend
 import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-
-
+import { MagicModule } from '../magic/magic.module';
 
 @NgModule({
   declarations: [NavbarComponent, MainComponent],
@@ -25,6 +24,7 @@ import { RouterModule } from '@angular/router';
     MaterialModule,
     DirectivesModule,
     AtomicComponentsModule,
+    MagicModule,
     RouterModule,
   ],
   exports: [AtomicComponentsModule],

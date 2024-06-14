@@ -193,6 +193,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.magicListener = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
+        console.log('Got to magic mode', element);
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
         setTimeout(() => {

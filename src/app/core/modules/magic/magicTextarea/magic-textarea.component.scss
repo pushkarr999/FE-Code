@@ -1,0 +1,122 @@
+textarea {
+  resize: none;
+  border: none;
+  outline: none;
+  padding-right: 1rem;
+  font-size: var(--textarea-font-size) !important;
+  line-height: var(--textarea-line-height) !important;
+  font-weight: var(--textarea-font-weight) !important;
+  height: 90% !important;
+}
+
+.textAreaFormField {
+  height: 3.5rem !important;
+  position: relative;
+  background-color: #535456;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  flex-shrink: 0;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  background: white;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #97a1b6;
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar:horizontal {
+  /* Set the height of the scrollbar thumb */
+  height: 6px; /* Adjust this value as needed */
+}
+
+.textAreaFormField {
+  ::ng-deep.mdc-text-field--outlined {
+    --mdc-outlined-text-field-focus-outline-color: var(
+      --textbox-border-active-color
+    );
+    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    --mdc-outlined-text-field-hover-outline-color: var(
+      --textbox-border-hover-color
+    );
+    --mdc-outlined-text-field-disabled-outline-color: var(
+      --textbox-border-disabled-color
+    );
+    padding-right: 6px !important;
+    padding-left: 12px !important;
+    padding-top: 6px !important;
+    width: 100% !important;
+  }
+
+  ::ng-deep .mat-form-field-appearance-outline.mat-form-field-disabled,
+  ::ng-deep .mat-form-field-outline {
+    opacity: 0;
+  }
+
+  ::ng-deep .mat-mdc-form-field-flex {
+    height: inherit !important;
+  }
+
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding: 0 !important;
+    height: inherit !important;
+  }
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: inherit;
+  }
+
+  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+    // background-color: var(--textbox-background-hover-color);
+  }
+
+  ::ng-deep .mdc-notched-outline {
+    height: 100% !important;
+  }
+}
+
+.textareaContainer {
+  display: flex;
+  gap: 0.5rem;
+  flex-direction: column;
+  .textAreaLabel {
+    //styleName: text-body-regular;
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 15.6px;
+    text-align: left;
+    color: var(--magic-texarea-color);
+    white-space: nowrap;
+    width: 23ch;
+    max-width: 23ch;
+    min-width: 23ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+
+.textAreaFormField:hover:not(.disabled) {
+  border: 1px solid var(--Brand-brand-turquoise, #30d5c8);
+}
+::ng-deep
+  .mdc-text-field--no-label:not(.mdc-text-field--textarea)
+  .mat-mdc-form-field-input-control.mdc-text-field__input,
+.mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+  color: #fff !important;
+  font-size: 10px !important;
+  height: auto !important;
+}
+.textAreaIcon {
+  position: absolute;
+  right: 0.5rem;
+  top: 1.5rem;
+  width: 1rem;
+}

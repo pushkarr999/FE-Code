@@ -1,0 +1,69 @@
+<div class="magicToolbar">
+  <div class="magicTabs">
+    <div class="tab" [ngClass]="[tab.active?'activeTab':'',tab.disabled?'disabled':''] "
+      *ngFor=" let tab of tabs;let index=index" (click)=" selectTab(index,tab.disabled)">
+      <mat-icon class="tabIcon" *ngIf=" tab.icon!=undefined " [svgIcon]="tab.icon"></mat-icon>
+    </div>
+    <div>
+
+    </div>
+
+
+
+  </div>
+  <div class="magicToolbarContent">
+    <div *ngIf="activeTabIndex==0">
+      <div class="componentArea">
+
+        <div class="title">Component</div>
+        <div class="componentsCards">
+          <app-magic-cards [element]="item" *ngFor="let item of componentList"></app-magic-cards>
+        </div>
+      </div>
+      <div class="fieldArea">
+        <div class="title">New Field</div>
+        <div class="componentsCards">
+          <app-magic-cards [element]="item" *ngFor="let item of newFieldList"></app-magic-cards>
+        </div>
+      </div>
+      <div class="existingfieldArea">
+        <!-- <div class="title">Existing Fields</div> -->
+        <app-magic-accordions [label]="'Existing Fields'" *ngIf="!isLoading"
+          [existingFieldList]="existingFieldList"></app-magic-accordions>
+      </div>
+    </div>
+    <div *ngIf="activeTabIndex==1" class="viewMapTabArea">
+      <ng-container *ngFor="let item of viewMapTabProperties">
+        <app-magic-checkbox *ngIf="item.valRepresentation == 6" [element]="item"></app-magic-checkbox>
+        <app-magic-textbox *ngIf="item.valRepresentation == 11" [element]="item"></app-magic-textbox>
+        <app-magic-dropdown *ngIf="item.valRepresentation == 20" [element]="item"></app-magic-dropdown>
+      </ng-container>
+    </div>
+    <div *ngIf="activeTabIndex==2">
+      <app-magic-accordions [label]="'TV'" *ngIf="!isLoading" [element]="selectedElement"></app-magic-accordions>
+    </div>
+    <div *ngIf="activeTabIndex==3" class="fieldsTab">
+      <ng-container *ngFor="let item of fieldsTabProperties">
+
+        <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11"></app-magic-textbox>
+        <app-magic-toggle style="margin-right:1.75rem" [element]="item"
+          *ngIf="item.valRepresentation==19"></app-magic-toggle>
+      </ng-container>
+
+      <div class="buttonDiv">
+
+        <app-magic-button (click)="deleteField()"
+          [element]="{label:'Delete' ,fIcon:'magicDelete',canEdit:true,theme:{border:'1px solid #F36565',color:'#F36565'}}"></app-magic-button>
+        <app-magic-button (click)="saveField()"
+          [element]="{label:'SAVE',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
+      </div>
+
+    </div>
+  </div>
+  <div class="magicToolbarFooter">
+    <div class="exitButton" (click)="closeMagicMode()">
+
+      <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> Exit
+    </div>
+  </div>
+</div>

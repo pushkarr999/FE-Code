@@ -13,6 +13,9 @@ import {
   CompactType,
   GridsterConfig,
 } from 'angular-gridster2';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -21,55 +24,78 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./popup.component.scss'],
 })
 export class PopupComponent implements OnInit, AfterViewInit {
-  constructor(@Inject(MAT_DIALOG_DATA) public elementData: any) {}
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public elementData: any,
+    private commonService: CommonService
+  ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
   headerFooterRowHeight: number = 40;
+
+  inputValue = this.elementData.theme;
+  currentInputValue = structuredClone(this.inputValue);
+  title = this.elementData.key;
+  buttonLabel = this.elementData.buttonLabel;
+
   @ViewChild('popupContainer') popupContainer!: ElementRef;
-  bodyPolicy: { [key: string]: FieldInterface } = {
-    TEXT2: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      skipValidation: true,
-      layout: {
-        x: 0,
-        y: 0,
-        rows: 2,
-        cols: 11,
-      },
-      label: 'Enter a name for this query:',
-      key: 'Text123',
-      theme: {
-        display: 'flex',
-        'align-items': 'center',
-
-        height: '100%',
+  bodyPolicy: { [key: string]: any } = this.elementData.modalPolicy;
+  headerPolicy: { [key: string]: any } = {
+    layout: {
+      x: 0,
+      y: 0,
+      rows: 20,
+      cols: 20,
+    },
+    theme: {},
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
       },
     },
-  };
-  headerPolicy: { [key: string]: FieldInterface } = {
-    TEXT2: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 0,
-        y: 0,
-        rows: 1,
-        cols: 2,
-      },
-      label: 'Text',
-      key: 'Text123',
-      theme: {
-        display: 'flex',
-        'align-items': 'center',
-        height: '100%',
+    valRepresentation: 28,
+    fIcon: 'edit theme',
+    label: this.title,
+    cta: {
+      click: {
+        type: 1,
+        detail: {
+          url: '',
+          view: '',
+          data: {
+            params: {
+              collection: '',
+            },
+          },
+        },
       },
     },
-
+    visibility: 1,
+    canEdit: false,
+    key: 'devicesSidebarLink',
+    _id: '00000303',
+    fieldviews_id: '00001303',
+    stroke: false,
+    // TEXT2: {
+    //   valRepresentation: 0,
+    //   visible: {
+    //     isVisible: true,
+    //   },
+    //   layout: {
+    //     x: 0,
+    //     y: 0,
+    //     rows: 1,
+    //     cols: 2,
+    //   },
+    //   label: 'Text',
+    //   key: 'Text123',
+    //   theme: {
+    //     display: 'flex',
+    //     'align-items': 'center',
+    //     height: '100%',
+    //   },
+    // },
     // "close": {
     //   valRepresentation: 7,
     //   isVisible: {
@@ -85,26 +111,44 @@ export class PopupComponent implements OnInit, AfterViewInit {
     //   key: 'close'
     //    }
   };
-  footerPolicy: { [key: string]: FieldInterface } = {
-    TEXT2: {
-      valRepresentation: 2,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 26,
-        y: 0,
-        rows: 1,
-        cols: 2,
-      },
-      label: 'Text',
-      key: 'Text123',
-      theme: {
-        display: 'flex',
-        'align-items': 'center',
-        height: '100%',
+  footerPolicy: { [key: string]: any } = {
+    layout: {
+      x: 0,
+      y: 4,
+      rows: 2,
+      cols: 1,
+    },
+    theme: this.elementData.buttonStyle,
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
       },
     },
+    valRepresentation: 2,
+    fIcon: this.buttonLabel,
+    label: this.buttonLabel,
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: '',
+          view: '',
+        },
+      },
+    },
+    visibility: 1,
+    canEdit: false,
+    key: 'reportsSidebarLink',
+    _id: '00000302',
+    fieldviews_id: '00001302',
+    stroke: false,
   };
 
   headerAndFooterGridsterOptions: GridsterConfig = {
@@ -215,8 +259,67 @@ export class PopupComponent implements OnInit, AfterViewInit {
     disableWarnings: false,
     scrollToNewItems: false,
   };
+  // bodyGridsterOptions: GridsterConfig = {// copied from navbar
+  //   gridType: GridType.VerticalFixed,
+  //   compactType: CompactType.None,
+  //   margin: 0,
+  //   outerMargin: true,
+  //   outerMarginTop: null,
+  //   outerMarginRight: null,
+  //   outerMarginBottom: null,
+  //   outerMarginLeft: null,
+  //   useTransformPositioning: true,
+  //   mobileBreakpoint: 2,
+  //   minCols: 1,
+  //   maxCols: 1,
+  //   minRows: 1,
+  //   maxRows: 300,
+  //   maxItemCols: 1,
+  //   minItemCols: 1,
+  //   maxItemRows: 100,
+  //   minItemRows: 1,
+  //   maxItemArea: 500,
+  //   minItemArea: 1,
+  //   defaultItemCols: 1,
+  //   defaultItemRows: 1,
+  //   fixedRowHeight: 16,
+  //   fixedColWidth: 60,
+  //   keepFixedHeightInMobile: false,
+  //   keepFixedWidthInMobile: false,
+  //   scrollSensitivity: 10,
+  //   scrollSpeed: 20,
+  //   enableEmptyCellClick: false,
+  //   enableEmptyCellContextMenu: true,
+  //   enableEmptyCellDrop: false,
+  //   enableEmptyCellDrag: false,
+  //   emptyCellDragMaxCols: 50,
+  //   emptyCellDragMaxRows: 50,
+  //   ignoreMarginInRow: false,
+  //   draggable: {
+  //     enabled: false,
+  //   },
+  //   resizable: {
+  //     enabled: false,
+  //   },
+  //   swap: true,
+  //   pushItems: true,
+  //   disablePushOnDrag: false,
+  //   disablePushOnResize: false,
+  //   pushDirections: { north: true, east: true, south: true, west: true },
+  //   pushResizeItems: false,
+  //   displayGrid: DisplayGrid.Always,
+  //   disableWindowResize: false,
+  //   disableWarnings: false,
+  //   scrollToNewItems: false,
+  // };
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    console.log(
+      'element data in pop up component',
+      this.elementData,
+      this.inputValue
+    );
+  }
   ngAfterViewInit(): void {
     setTimeout(() => {
       const screenWidth = this.popupContainer?.nativeElement?.offsetWidth;
@@ -330,10 +433,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
       emptyCellDragMaxRows: 50,
       ignoreMarginInRow: false,
       draggable: {
-        enabled: true,
+        enabled: false,
       },
       resizable: {
-        enabled: true,
+        enabled: false,
       },
       swap: true,
       pushItems: true,
@@ -346,5 +449,20 @@ export class PopupComponent implements OnInit, AfterViewInit {
       disableWarnings: false,
       scrollToNewItems: false,
     };
+  }
+
+  save() {
+    console.log('value on save', structuredClone(this.currentInputValue));
+  }
+
+  callCta(item: FieldInterface) {
+    const editMode = this.commonService.getEditMode();
+    if (item['cta'] && item?.cta['click']) {
+      this.commonService.callCta(item);
+    }
+
+    if (!isNotPresent(item.cta) && !editMode) {
+      this.commonService.callCta(item);
+    }
   }
 }

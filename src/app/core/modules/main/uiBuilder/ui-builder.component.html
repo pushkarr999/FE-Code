@@ -6,13 +6,14 @@
         ! valRepresentation - TEXT
       -->
 
-      <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (click)="callCta(item.value['1240'])" (dblclick)="selectItem(item.value['1240'])" *ngIf="
+      <gridster-item [ngStyle]="item.value['1240'].theme" [id]="item.key" class="gridsterItem"
+        [item]="item.value['1240'].layout" (click)="callCta(item.value['1240'])"
+        (dblclick)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
-item.value['1240'].valRepresentation !== undefined &&
+          item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
           item.value['1240'].visible.isVisible &&
-          
+
           item.value.isVisible &&
 
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
@@ -195,16 +196,9 @@ item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible.isVisible &&
           item.value.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
-        "
-      >
-        <app-tabs
-          [bgColor]="bgColor"
-          [element]="item.value['1240']"
-          [magicModeEnabled]="magicModeEnabled"
-          [viewMap]="viewMap"
-          [viewMapId]="viewMapId"
-          [gridKey]="item.value.key || ''"
-        ></app-tabs>
+        ">
+        <app-tabs [bgColor]="bgColor" [element]="item.value['1240']" [magicModeEnabled]="magicModeEnabled"
+          [viewMap]="viewMap" [viewMapId]="viewMapId" [gridKey]="item.value.key || ''"></app-tabs>
       </gridster-item>
 
       <!--
@@ -377,6 +371,23 @@ item.value['1240'].valRepresentation !== undefined &&
         <app-container [element]="item.value" [viewMap]="viewMap" [viewMapId]="viewMapId"
           [gridKey]="item.value.key || ''" [gridsterOptions]="containerOptions"></app-container>
       </gridster-item>
+
+      <!--
+        ! valRepresentation - CODE_EDITOR
+      -->
+      <gridster-item [ngStyle]="{ 'background-color': '#484C50' }" [id]="item.key" class="gridsterItem fillContent"
+        [item]="item.value['1240'].layout" *ngIf="
+          item.value['1240'].layout !== undefined &&
+          item.value['1240'].valRepresentation !== undefined &&
+          item.value['1240'].visible !== undefined &&
+          item.value['1240'].visible.isVisible &&
+          item.value.isVisible &&
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+            'CODE_EDITOR'
+        ">
+        <app-code-editor [element]="item.value" [inputValue]="inputValue"></app-code-editor>
+      </gridster-item>
+
     </ng-container>
   </div>
 </gridster>

@@ -55,6 +55,7 @@ export class UiBuilderComponent {
   gridsterActiveOptions!: GridsterConfig;
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
+  @Input() inputValue!: any;
 
   isMagic: boolean = false;
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
@@ -344,6 +345,7 @@ export class UiBuilderComponent {
   //-----------------------------------------
 
   onEmptyCell(item: any, itemComponent: any) {
+    console.log('DROPPED item', item, itemComponent);
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );
@@ -351,8 +353,8 @@ export class UiBuilderComponent {
     const keysInPolicy = Object.keys(this.gridsterPolicy);
 
     console.log('Action is', action, droppedElement);
-    if (action === 'create' && droppedElement['1240'].data !== undefined) {
-      droppedElement = droppedElement['1240'];
+    if (action === 'create' && droppedElement.data !== undefined) {
+      // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
 
@@ -408,7 +410,6 @@ export class UiBuilderComponent {
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
       };
-
       if (this.gridsterPolicy[item].fieldviews_id != undefined) {
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
