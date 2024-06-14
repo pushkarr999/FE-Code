@@ -3,6 +3,7 @@
   flex-direction: column;
   height: 100%;
   background-color: var(--magic-toolbar-background-color);
+  position: relative;
   .magicTabs {
     display: flex;
     width: 100%;
@@ -86,7 +87,10 @@
     .buttonDiv {
       display: flex;
       justify-content: space-between;
-      margin-right: 1.5rem;
+      left: 1.5rem;
+      position: absolute;
+      bottom: 4rem;
+      width: calc(100% - 3rem);
     }
   }
   .magicToolbarFooter {

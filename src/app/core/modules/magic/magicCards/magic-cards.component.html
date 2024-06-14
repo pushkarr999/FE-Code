@@ -1,4 +1,4 @@
-<div class="magicCardsContainer" #cardContainer [draggable]="!element.disabled"
+<div class="magicCardsContainer" #cardContainer [draggable]="!element.disabled" [customToolTip]="element.help"
   (dragstart)="onDragStart($event, element)" (dragend)="onDragEnd()"
   [ngClass]="[element.disabled?'disabled':'',element.label&&  element.label.length>0?'cardsWithLabel':''] ">
   <mat-icon class="magicCardsIcon" [svgIcon]="element.icon"></mat-icon>

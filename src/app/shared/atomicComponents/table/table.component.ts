@@ -733,21 +733,21 @@ export class TableComponent implements OnChanges, AfterViewInit {
     // };
 
     if (this.addLeft) {
-      droppedElement['1240']['layout'].x = child['1240'].layout.x;
+      droppedElement['layout'].x = child['1240'].layout.x;
     } else {
-      droppedElement['1240']['layout'].x =
+      droppedElement['layout'].x =
         child['1240'].layout.x + child['1240'].layout.cols - 1;
     }
-    droppedElement['1240']['layout'].y = 0;
-    droppedElement['1240']['layout'].rows = 1;
-    droppedElement['1240']['layout'].cols = this.defaultCols;
+    droppedElement['layout'].y = 0;
+    droppedElement['layout'].rows = 1;
+    droppedElement['layout'].cols = this.defaultCols;
 
     console.log('Dropped ELement In Table', structuredClone(droppedElement));
 
     if (droppedElement['action'] == 'existingField') {
       this.createFieldViews(itemComponent, droppedElement);
     } else if (droppedElement['action'] == 'create') {
-      droppedElement = droppedElement['1240'];
+      // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
 

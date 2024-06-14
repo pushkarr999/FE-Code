@@ -455,6 +455,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.isBodyLoading = false;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 2000,
           horizontalPosition: 'start',
@@ -467,7 +468,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
     );
   }
-
   globalSubmit(element: FieldInterface) {
     console.log(
       'Global Submit has been called',

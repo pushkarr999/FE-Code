@@ -171,6 +171,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
+
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   tempGridsterPolicy = this.gridsterPolicy
 
@@ -320,8 +321,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     else return [];
   }
   onPositionChanged(item: string) {
-    console.log("Item in position changed ", item)
-    console.log("Gridster in position changed ", this.gridsterPolicy)
     if (this.magicModeEnabled && !this.dontHandleSelect) {
       let fields: FieldInterface = {};
       let fieldViews: FieldInterface = {};
@@ -367,7 +366,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.magicModeEnabled = this.commonService.getMagicMode();
     this.calculate(window.innerWidth);
     this.setGridsterOptions();
-    console.log("Gridster on init ", this.gridsterPolicy)
     // this.gridsterPolicy=ele
     this.addControls();
     this.subscription = this.commonService
@@ -425,7 +423,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // this.calculate(window.innerWidth);
     this.setGridsterOptions();
     // // this.gridsterPolicy=ele
-    console.log('changes has been observed');
     this.addControls();
   }
   addControls() {
@@ -459,17 +456,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   onLayoutChange(item: any, itemComponent: any) {}
 
   onEmptyCellForm(item: any, itemComponent: any) {
-    console.log("Itemcomponent in empty cell ", itemComponent)
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );
     console.log('gridsterPolicy on Add ', this.gridsterPolicy, droppedElement);
-    const keysInPolicy = Object.keys(this.gridsterPolicy);
+    const keysInPolicy = Object.keys(this.gridsterPolicy || {});
 
     let action = droppedElement['action'];
 
-    if (action === 'create' && droppedElement['1240'].data !== undefined) {
-      droppedElement = droppedElement['1240'];
+    console.log('existing fieldview to be created ', itemComponent);
+    if (action === 'create' && droppedElement.data !== undefined) {
+      // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
 
@@ -482,12 +479,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
-      !keysInPolicy.includes(droppedElement['1240'].key)
+      !keysInPolicy.includes(droppedElement.key)
     ) {
-      droppedElement['1240']['layout'].x = itemComponent.x;
-      droppedElement['1240']['layout'].y = itemComponent.y;
-      droppedElement['1240']['layout'].cols = 1;
-      droppedElement['1240']['layout'].rows = 1;
+      if (droppedElement['layout'] == undefined) {
+        droppedElement = { ...droppedElement, layout: {} };
+      }
+      droppedElement['layout'].x = 0;
+      droppedElement['layout'].y = itemComponent.y;
+      droppedElement['layout'].cols = 1;
+      droppedElement['layout'].rows = 1;
 
       this.createExistingFieldViews(itemComponent, droppedElement);
     } else {
@@ -550,15 +550,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   // This creates field views on drag and drop of existing fields
   createExistingFieldViews(itemComponent: any, item: any) {
-    let fieldId: string = item['1240'].key;
-    let fieldKey: string = item['1240'].field_key;
+    let fieldId: string = item.key;
+    let fieldKey: string = item.field_key;
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
       valRepresentation: 0,
-      label: item['1240'].label,
+      label: item.label,
       '1240': {
-        layout: item['1240'].layout,
+        valRepresentation: 0,
+
+        layout: item.layout,
         theme: {
           'font-size': '12px !important',
           'font-weight': '400',
@@ -574,7 +576,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       roles_id: '00000001',
       data: {
         name: fieldId,
-        fields_id: fieldId,
+        fields_id: item._id,
         view: fieldViews,
       },
       source: 'fieldviews',
@@ -582,15 +584,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('!! response from write', result);
+        console.log('!! response from write', result, item);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
-          key: fieldKey,
+          key: item.key,
           fieldviews_id: result.savedData._id,
         };
 
         let fieldObj = {
-          _id: fieldId,
+          _id: item.field_id,
+          field_id: item.field_id,
         };
 
         this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
@@ -706,6 +709,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId]]],
     };
+    let newField = { ...field, ...fieldView.view };
+    newField = insertFieldViewsIntoScreenSize(newField);
+    // ! SEVERE SCREEN SIZE HARDCODE
+    if (isNotPresent(newField['1240'].visible)) {
+      newField['1240'].visible = {
+        isVisible: true,
+      };
+    }
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('!! response from updateAPI', result);
@@ -727,10 +738,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.tempGridsterPolicy = structuredClone(this.gridsterPolicy)
         let floatingWindow = structuredClone(newField);
         floatingWindow['fieldviews_id'] = fieldView._id;
+        console.log('floatinwdiwnwow fuekd ', floatingWindow, newField);
+        window.dispatchEvent(new Event('resize'));
+
         this.commonService.handleSelect({
           field: floatingWindow,
           action: 'create', // can be existingField
         });
+        this.commonService.changePage(0);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -755,14 +770,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     );
 
-    let newField = { ...field, ...fieldView.view };
-    newField = insertFieldViewsIntoScreenSize(newField);
-    // ! SEVERE SCREEN SIZE HARDCODE
-    if (isNotPresent(newField['1240'].visible)) {
-      newField['1240'].visible = {
-        isVisible: true,
-      };
-    }
     // ! ---------------------------
   }
 
@@ -844,7 +851,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   addFormGroup(item: any) {
     //> returns formGroup object to be added to the form.
     let returnGroup: any;
-    item = item['1240'];
+    // item = item['1240'];
     switch (item.valueType) {
       case 0:
         returnGroup = this.formBuilder.group({
