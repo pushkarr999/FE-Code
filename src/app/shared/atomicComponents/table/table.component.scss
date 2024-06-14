@@ -98,7 +98,10 @@ td {
 //   transform: translate(-50%, -50%);
 //   padding: 10px;
 // }
-
+.emptyPage {
+  height: 100%;
+  width: 100%;
+}
 .table-header {
   z-index: 100 !important;
   height: 2rem !important;
@@ -109,6 +112,10 @@ td {
   display: flex;
   align-content: center;
   flex-wrap: wrap;
+
+  .width-100 {
+    width: 100%;
+  }
 }
 
 .tableList {
@@ -160,9 +167,11 @@ td {
 }
 
 .gridsterScroll {
-  overflow-y: auto;
-  overflow-x: scroll;
+  overflow: scroll;
   background-color: white;
+  height: calc(100% - 32px);
+  scrollbar-gutter: stable;
+  width: calc(100% + 6px);
 }
 
 .gridsterScrollHeader {
@@ -182,4 +191,26 @@ td {
 
 .columnHeight {
   height: auto !important;
+}
+
+.listView {
+  display: flex;
+  height: 100%;
+}
+
+.listViewListNormal {
+  display: block;
+  width: 100%;
+}
+
+.listViewListMagic {
+  display: block;
+  width: 97%;
+}
+
+.listViewSelect {
+  width: 16px;
+  margin-top: 0.25rem;
+  margin-left: 0.75rem;
+  cursor: pointer;
 }

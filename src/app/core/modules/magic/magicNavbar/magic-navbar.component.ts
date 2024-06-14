@@ -1,12 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { VALUE_TYPE_ENUM } from 'src/app/utilities/constants/constants';
-import { flattenObj } from 'src/app/utilities/helpers';
+import {
+  FIELDVIEW_PROPERTIES,
+  VALUE_TYPE_ENUM,
+} from 'src/app/utilities/constants/constants';
+import { flattenObj, unflattenObject } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import magictabInterface from 'src/app/utilities/interfaces/magictab.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -57,21 +61,55 @@ export class MagicNavbarComponent implements OnInit {
   componentList: any = [
     {
       icon: 'form',
+      help: 'form',
+      data: [
+        {
+          type: 3,
+          dbConfig: {
+            source: 'devices',
+            index: false,
+            dbType: 0,
+          },
+        },
+        {
+          // !SCREEN SIZE HARDCODED
+
+          isVisible: true,
+          '1240': {
+            valRepresentation: 27,
+            visible: {
+              isVisible: true,
+            },
+            visibility: 3,
+            layout: {
+              rows: 5,
+              cols: 1,
+            },
+            key: 'Text123',
+          },
+        },
+      ],
     },
     {
       icon: 'tab',
-      disabled: true,
+      help: 'tab',
+      defaultDisabled: true,
     },
     {
       icon: 'table',
+      defaultDisabled: true,
+      help: 'table',
     },
     {
       icon: 'accordion',
+      help: 'accordion',
+      defaultDisabled: true,
     },
   ];
   newFieldList: any = [
     {
       icon: 'integer',
+      help: 'integer',
       data: [
         {
           type: 1,
@@ -103,30 +141,101 @@ export class MagicNavbarComponent implements OnInit {
     },
     {
       icon: 'float',
+      help: 'float',
+      data: [
+        {
+          type: 2,
+          dbConfig: {
+            source: 'devices',
+            index: false,
+            dbType: 0,
+          },
+        },
+        {
+          // !SCREEN SIZE HARDCODED
+
+          isVisible: true,
+          '1240': {
+            valRepresentation: 11,
+            label: 'Search',
+            visible: {
+              isVisible: true,
+            },
+            visibility: 3,
+            layout: {
+              rows: 5,
+              cols: 10,
+            },
+            key: 'Text123',
+          },
+        },
+      ],
     },
     {
       icon: 'string',
+      help: 'string',
+      data: [
+        {
+          type: 3,
+          dbConfig: {
+            source: 'devices',
+            index: false,
+            dbType: 0,
+          },
+        },
+        {
+          // !SCREEN SIZE HARDCODED
+
+          isVisible: true,
+          '1240': {
+            valRepresentation: 0,
+            label: 'Search',
+            visible: {
+              isVisible: true,
+            },
+            layout: {
+              rows: 5,
+              cols: 10,
+            },
+            key: 'Text123',
+          },
+        },
+      ],
     },
     {
       icon: 'boolean',
+      defaultDisabled: true,
+      help: 'boolean',
     },
     {
       icon: 'datetime',
+      defaultDisabled: true,
+      help: 'datetime',
     },
     {
       icon: 'selection',
+      defaultDisabled: true,
+      help: 'selection',
     },
     {
       icon: 'one2many',
+      defaultDisabled: true,
+      help: 'one2many',
     },
     {
       icon: 'many2one',
+      defaultDisabled: true,
+      help: 'many2one',
     },
     {
       icon: 'many2many',
+      defaultDisabled: true,
+      help: 'many2many',
     },
     {
       icon: 'link',
+      defaultDisabled: true,
+      help: 'link',
     },
   ];
   existingFieldList: any = [
@@ -432,7 +541,8 @@ export class MagicNavbarComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private router: Router
   ) {}
   selectTab(index: number, isDisabled: boolean | undefined): void {
     if (!isDisabled) {
@@ -458,6 +568,8 @@ export class MagicNavbarComponent implements OnInit {
     console.log('FIELD VALUE ', this.fieldsTabProperties);
   }
   ngOnInit() {
+    this.activeTabIndex = 0;
+    console.log('current route ', this.router.url);
     this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
@@ -469,12 +581,31 @@ export class MagicNavbarComponent implements OnInit {
           }
         });
       });
+    if (this.router.url.includes('list')) {
+      this.componentList.forEach((component: any) => {
+        component.disabled = true;
+      });
+      this.newFieldList.forEach((component: any) => {
+        component.disabled = true;
+      });
+    } else {
+      this.componentList.forEach((component: any) => {
+        if (component.defaultDisabled) component.disabled = true;
+      });
+      this.newFieldList.forEach((component: any) => {
+        if (component.defaultDisabled) component.disabled = true;
+      });
+    }
 
     this.getExistingFields();
     this.commonService
       .getSelectListener()
       .subscribe((element: { field: FieldInterface; action: string }) => {
+        console.log('selectedElement ', element);
         this.selectedElement = element.field;
+        if (this.selectedElement['field_id']) {
+          this.selectedElement._id = this.selectedElement['field_id'];
+        }
         const input = {
           orgs_id: '00000002',
           departments_id: '00000001',
@@ -487,8 +618,11 @@ export class MagicNavbarComponent implements OnInit {
           },
           collection: 'fields',
         };
+        console.log('selectedElement ', input);
+
         this.isLoading = true;
         this.backendService.read(input).subscribe((data: any) => {
+          console.log('!! Read for selected element', data);
           const editingFieldView = {
             ...flattenObj(data.result.fieldView[0].view),
             fieldviews_id: structuredClone(data.result.fieldView[0]._id),
@@ -510,13 +644,22 @@ export class MagicNavbarComponent implements OnInit {
             ) {
               field.fValue = (this.selectedElement as any)[field.key];
             }
+            if (
+              field.key != undefined &&
+              field.key == 'key' &&
+              element.action == 'create'
+            ) {
+              field.canEdit = true;
+            } else if (field.key != undefined && field.key == 'key') {
+              field.canEdit = false;
+            }
           });
           this.isLoading = false;
         });
 
         this.toggleDisabledTabs(false);
         console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
-        this.selectTab(2, false);
+        this.selectTab(3, false);
       });
   }
   toggleDisabledTabs(disabled: boolean) {
@@ -558,6 +701,7 @@ export class MagicNavbarComponent implements OnInit {
         },
         query: [
           ['fieldListTable', 'skip', 0],
+          // ['fieldListTable', 'limit', 2],
           // ["name","groupList",""]
         ],
         fieldViews: [
@@ -580,6 +724,10 @@ export class MagicNavbarComponent implements OnInit {
           this.existingFieldList.push({
             ...field,
             icon: VALUE_TYPE_ENUM[field.valueType as number],
+            action: 'existingField',
+            field_id: field['_id'],
+            // key: field['_id'],
+            // help: VALUE_TYPE_ENUM[field.valueType as number],
           });
         });
         this.isLoading = false;
@@ -595,6 +743,7 @@ export class MagicNavbarComponent implements OnInit {
   }
 
   saveViewMap() {
+    console.log('save clicked in viewMap tab', this.completeViewMap);
     const viewMapData = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -606,7 +755,6 @@ export class MagicNavbarComponent implements OnInit {
       source: 'viewmaps',
       query: [['_id', 'in', [this.completeViewMap._id]]],
     };
-    console.log('save clicked in viewMap tab', viewMapData);
     this.backendService.updateAPI(viewMapData).subscribe(
       (result) => {
         console.log('!! response from updateAPI', result);
@@ -622,6 +770,148 @@ export class MagicNavbarComponent implements OnInit {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+      }
+    );
+  }
+  saveFieldView() {
+    let fieldviews: any = {};
+    console.log('FIELDVIEWS: ', this.selectedElement);
+    const selectedElementKeys = Object.keys(this.selectedElement);
+    selectedElementKeys.forEach((key) => {
+      if (FIELDVIEW_PROPERTIES.includes(key)) {
+        fieldviews[key] = (this.selectedElement as any)[key];
+      }
+    });
+    fieldviews = unflattenObject(fieldviews);
+    console.log('FIELDVIEWS: ', fieldviews);
+
+    const fieldViewData: any = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: { view: fieldviews },
+      source: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.selectedElement.fieldviews_id]]],
+    };
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldResult: any) => {
+        console.log('!! response from updateAPI', fieldResult);
+
+        this.commonService.changePage(0);
+        // this.notifyMain();
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Saved Successfully',
+          },
+        });
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+      }
+    );
+  }
+
+  deleteFieldView() {
+    const fieldViewToBeDeleted = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000011',
+      collection: 'fieldviews',
+      query: [
+        ['_id', 'in', [this.selectedElement.fieldviews_id]],
+        // more array can be added
+      ],
+    };
+
+    this.backendService.delete(fieldViewToBeDeleted).subscribe(
+      (result) => {
+        console.log('!! response from delete', result);
+        let removedFieldViewId = false;
+
+        // this.getViewMap();
+        // if (this.viewMap != undefined) {
+        //   removedFieldViewId = removeFromViewMap(
+        //     this.viewMap['body'],
+        //     fieldViewId
+        //   );
+        //   if (this.viewMap['header'] && !removedFieldViewId) {
+        //     removedFieldViewId = removeFromViewMap(
+        //       this.viewMap['header'],
+        //       fieldViewId
+        //     );
+        //   }
+        //   if (this.viewMap['footer'] && !removedFieldViewId) {
+        //     removedFieldViewId = removeFromViewMap(
+        //       this.viewMap['footer'],
+        //       fieldViewId
+        //     );
+        //   }
+        // }
+
+        // if (removedFieldViewId) {
+        //   this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+
+        //   const viewMapToBeUpdated = {
+        //     orgs_id: '00000002',
+        //     departments_id: '00000001',
+        //     users_id: '00000001',
+        //     roles_id: '00000001',
+        //     data: {
+        //       view: this.viewMap,
+        //     },
+        //     source: 'viewmaps',
+        //     // "viewMapId": "00000001",
+        //     query: [['_id', 'in', [this.viewMapId]]],
+        //   };
+        //   // update viewMap
+        //   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+        //     (result) => {
+        //       console.log('!! response from updateAPI', result);
+        //       this.commonService.changePage(0);
+        //       // this.notifyMain();
+        //       this.snackBar.openFromComponent(ToasterComponent, {
+        //         duration: 5000,
+        //         horizontalPosition: 'start',
+        //         verticalPosition: 'bottom',
+        //         data: {
+        //           isSuccess: true,
+        //           title: result.message,
+        //         },
+        //       });
+        //     },
+        //     (error: any) => {
+        //       console.log('!! error from updateAPI', error);
+        //       this.snackBar.openFromComponent(ToasterComponent, {
+        //         duration: 5000,
+        //         horizontalPosition: 'start',
+        //         verticalPosition: 'bottom',
+        //         data: {
+        //           isError: true,
+        //           title: error.error.message,
+        //         },
+        //       });
+        //     }
+        //   );
+        // }
+      },
+      (error: any) => {
+        console.log('!! error from delete', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -655,6 +945,15 @@ export class MagicNavbarComponent implements OnInit {
         console.log('!! response from updateAPI', fieldResult);
 
         this.commonService.changePage(0);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Saved Successfully',
+          },
+        });
         // this.notifyMain();
       },
       (error: any) => {

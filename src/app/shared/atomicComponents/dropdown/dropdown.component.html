@@ -1,27 +1,52 @@
 <div class="dropdownContainer">
-  <label class="dropdownLabel" *ngIf="element.visibility!=3" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
-    element.label
-    }}<span *ngIf="
+  <label
+    class="dropdownLabel"
+    *ngIf="element.visibility != 3"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    >{{ element.label
+    }}<span
+      *ngIf="
         element.label && element.label.length > 0 && element.visibility != 3
-      ">:</span></label>
-  <mat-form-field *ngIf="element.visibility!=2" appearance="outline" class="dropDownInputField"
-    [ngClass]="{ disabled: !element.canEdit }">
+      "
+      >:</span
+    ></label
+  >
+  <mat-form-field
+    *ngIf="element.visibility != 2"
+    appearance="outline"
+    class="dropDownInputField"
+    [ngClass]="{ disabled: !element.canEdit }"
+  >
     <div class="dropdown">
-      <mat-select #dropdown [disabled]="!element.canEdit" [(ngModel)]="element.fValue"
-        (openedChange)="(dropdown.toggle)" (selectionChange)="callDropDownCta($event, element)"
-        [placeholder]="'Placeholder'">
-        <mat-option *ngIf="element?.data?.length == 0 && !isLoading" value="null" class="matOptions">
-          <mat-icon svgIcon="loader"></mat-icon> </mat-option>
-        <div *ngFor="let data of element.data">
+      <mat-select
+        #dropdown
+        [disabled]="!element.canEdit"
+        [(ngModel)]="element.fValue"
+        (openedChange)="(dropdown.toggle)"
+        (selectionChange)="callDropDownCta($event, element)"
+        [placeholder]="element.fLabel"
+      >
+        <mat-option
+          *ngIf="element?.valueOptions?.length == 0 && !isLoading"
+          value="null"
+          class="matOptions"
+        >
+          <mat-icon svgIcon="loader"></mat-icon>
+        </mat-option>
+        <div *ngFor="let data of element.valueOptions">
           <mat-option [value]="data.key" *ngIf="data.label != ''">{{
             data.label
-            }}</mat-option>
+          }}</mat-option>
         </div>
       </mat-select>
-      <mat-icon class="dropdownIcon" [ngClass]="{
+      <mat-icon
+        class="dropdownIcon"
+        [ngClass]="{
           dropDownOpen: !dropdown.panelOpen,
           dropDownClose: dropdown.panelOpen
-        }" [svgIcon]="'down'"></mat-icon>
+        }"
+        [svgIcon]="'down'"
+      ></mat-icon>
     </div>
   </mat-form-field>
 </div>

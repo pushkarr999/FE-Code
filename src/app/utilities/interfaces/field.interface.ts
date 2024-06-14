@@ -6,6 +6,7 @@ export default interface FieldInterface {
   clickable?: boolean;
   fieldviews_id?: string;
   _id?: string;
+  field_id?: string;
   info?: string;
   isEditor?: boolean;
   role?: string;
@@ -29,6 +30,7 @@ export default interface FieldInterface {
   key?: string;
   value?: any;
   valRepresentation?: number;
+  isTable?: string;
   fType?: number; //DEPRECATED
   fValue?: any;
   elementType?: number;

@@ -57,7 +57,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() gridKey!: number | string; // what is parent of formBuilder component
   @Input() element!: FieldInterface;
   @Input() viewMap!: ViewMapInterface;
-  @Input() viewMapId: string = '00000002';
+  @Input() viewMapId: string = '00000008';
   @Input() dontHandleSelect: boolean = false;
   @ViewChild('gridsterForm') gridster!: GridsterComponent;
   oldValue: any;
@@ -166,12 +166,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     },
     valRepresentation: 7,
   };
+
   subscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
+  tempGridsterPolicy = this.gridsterPolicy
 
   setGridsterOptions() {
     // sets the gridster options
@@ -383,10 +385,25 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.gridster.$options.api.resize();[]
         // this.setGridsterOptions();
       });
+    this["tempGridsterPolicy"] = structuredClone(this.gridsterPolicy)
+    this.getMaxY()
+
+    //this emits event for every value change for global save
+    this.fieldsFormArray.valueChanges.subscribe((value) => {
+      if (this.element.key !== undefined) {
+        const newValue = mergeArrayOfObjects(structuredClone(value));
+        const oldValue = mergeArrayOfObjects(this.oldValue);
+        const returnValue = getPartialEditValue(newValue, oldValue);
+        if (Object.keys(returnValue).length > 0)
+          this.commonService.pushGlobalSave(returnValue, this.element.key);
+      }
+    });
   }
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+    if (this.element !== undefined && this.element.key !== undefined)
+      this.commonService.deleteGlobalSave(this.element.key);
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -443,12 +460,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item.dataTransfer.getData('application/json')
     );
     console.log('gridsterPolicy on Add ', this.gridsterPolicy, droppedElement);
-    const keysInPolicy = Object.keys(this.gridsterPolicy);
+    const keysInPolicy = Object.keys(this.gridsterPolicy || {});
 
     let action = droppedElement['action'];
 
-    if (action === 'create' && droppedElement['1240'].data !== undefined) {
-      droppedElement = droppedElement['1240'];
+    console.log('existing fieldview to be created ', itemComponent);
+    if (action === 'create' && droppedElement.data !== undefined) {
+      // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
 
@@ -456,17 +474,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].x = itemComponent.x;
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = 1;
-      fieldViews['1240']['layout'].rows = 1;
+      fieldViews['1240']['layout'].rows = 2;
       fieldViews['1240']['canEdit'] = true;
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
-      !keysInPolicy.includes(droppedElement['1240'].key)
+      !keysInPolicy.includes(droppedElement.key)
     ) {
-      droppedElement['1240']['layout'].x = itemComponent.x;
-      droppedElement['1240']['layout'].y = itemComponent.y;
-      droppedElement['1240']['layout'].cols = 1;
-      droppedElement['1240']['layout'].rows = 1;
+      if (droppedElement['layout'] == undefined) {
+        droppedElement = { ...droppedElement, layout: {} };
+      }
+      droppedElement['layout'].x = 0;
+      droppedElement['layout'].y = itemComponent.y;
+      droppedElement['layout'].cols = 1;
+      droppedElement['layout'].rows = 1;
 
       this.createExistingFieldViews(itemComponent, droppedElement);
     } else {
@@ -529,15 +550,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   // This creates field views on drag and drop of existing fields
   createExistingFieldViews(itemComponent: any, item: any) {
-    let fieldId: string = item['1240'].key;
-    let fieldKey: string = item['1240'].field_key;
+    let fieldId: string = item.key;
+    let fieldKey: string = item.field_key;
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
       valRepresentation: 0,
-      label: item['1240'].label,
+      label: item.label,
       '1240': {
-        layout: item['1240'].layout,
+        valRepresentation: 0,
+
+        layout: item.layout,
         theme: {
           'font-size': '12px !important',
           'font-weight': '400',
@@ -553,7 +576,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       roles_id: '00000001',
       data: {
         name: fieldId,
-        fields_id: fieldId,
+        fields_id: item._id,
         view: fieldViews,
       },
       source: 'fieldviews',
@@ -561,15 +584,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('!! response from write', result);
+        console.log('!! response from write', result, item);
         let fieldviews_id = result.savedData._id;
         let viewMapObj: any = {
-          key: fieldKey,
+          key: item.key,
           fieldviews_id: result.savedData._id,
         };
 
         let fieldObj = {
-          _id: fieldId,
+          _id: item.field_id,
+          field_id: item.field_id,
         };
 
         this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
@@ -671,6 +695,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   view: this.viewMap,
     // };
 
+    console.log("View Map ID ", this.viewMapId)
+
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -683,10 +709,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId]]],
     };
+    let newField = { ...field, ...fieldView.view };
+    newField = insertFieldViewsIntoScreenSize(newField);
+    // ! SEVERE SCREEN SIZE HARDCODE
+    if (isNotPresent(newField['1240'].visible)) {
+      newField['1240'].visible = {
+        isVisible: true,
+      };
+    }
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('!! response from updateAPI', result);
         this.commonService.setViewDetails(result.data.view, result.data._id);
+        this.updateForm()
+        this.updateFormElement()
         if (this.gridsterPolicy !== undefined) {
           this.gridsterPolicy[id] = newField;
           this.gridsterPolicy = structuredClone(this.gridsterPolicy);
@@ -697,12 +733,19 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridsterPolicy = structuredClone(this.gridsterPolicy);
           this.addControls();
         }
+        console.log("Gridster Policy after update ", this.gridsterPolicy)
+        console.log("Element after update ", this.element)
+        this.tempGridsterPolicy = structuredClone(this.gridsterPolicy)
         let floatingWindow = structuredClone(newField);
         floatingWindow['fieldviews_id'] = fieldView._id;
+        console.log('floatinwdiwnwow fuekd ', floatingWindow, newField);
+        window.dispatchEvent(new Event('resize'));
+
         this.commonService.handleSelect({
           field: floatingWindow,
           action: 'create', // can be existingField
         });
+        this.commonService.changePage(0);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -727,15 +770,37 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     );
 
-    let newField = { ...field, ...fieldView.view };
-    newField = insertFieldViewsIntoScreenSize(newField);
-    // ! SEVERE SCREEN SIZE HARDCODE
-    if (isNotPresent(newField['1240'].visible)) {
-      newField['1240'].visible = {
-        isVisible: true,
-      };
-    }
     // ! ---------------------------
+  }
+
+  updateForm(){
+    for(let gridP in this.gridsterPolicy){
+      if(this.gridsterPolicy[gridP]["1240"].layout.y != this.tempGridsterPolicy[gridP]["1240"].layout.y){
+        this.onPositionChanged(gridP)
+      }
+    }
+  }
+
+  updateFormElement(){
+    const fieldViewData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: { view: { "1240":  {valRepresentation: this.element["1240"].valRepresentation, canEdit: this.element["1240"].canEdit, layout: {...this.element["1240"].layout, rows: this.element["1240"].layout.rows + 2}}} },
+      source: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.element.fieldviews_id]]],
+    };
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI form element', fieldViewResult);
+        this.element["1240"].layout = {...this.element["1240"].layout, rows: this.element["1240"].layout.rows + 2}
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+      }
+    );
   }
 
   selectItem(item: any, event: any): void {
@@ -786,7 +851,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   addFormGroup(item: any) {
     //> returns formGroup object to be added to the form.
     let returnGroup: any;
-    item = item['1240'];
+    // item = item['1240'];
     switch (item.valueType) {
       case 0:
         returnGroup = this.formBuilder.group({
@@ -913,8 +978,42 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       !isNotPresent(item.fValue) &&
       Object.keys(item.fValue).length > 0 &&
       !editMode
-    )
+    ) {
       this.commonService.callCta(item);
+    }
     this.fieldsFormArray.markAllAsTouched();
+  }
+
+  changePosition($event: Event, item: FieldInterface){
+    console.log("Form event ", $event)
+    console.log("Form item ", structuredClone(item))
+    console.log("Form gridster policy ", this.gridsterPolicy)
+
+    for(let gridP in this.tempGridsterPolicy){
+      if(this.gridsterPolicy[gridP]["1240"].layout.y >= item["1240"].layout.y){
+        
+        this.gridsterPolicy[gridP]["1240"].layout = {...this.tempGridsterPolicy[gridP]["1240"].layout, y: this.tempGridsterPolicy[gridP]["1240"].layout.y + 2}
+        console.log("ID ", gridP , " Gridster policy ", {... this.tempGridsterPolicy[gridP]["1240"].layout, y: this.tempGridsterPolicy[gridP]["1240"].layout.y + 2})
+      }else if(this.gridsterPolicy[gridP]["1240"].layout.y != this.tempGridsterPolicy[gridP]["1240"].layout.y){
+        this.gridsterPolicy[gridP]["1240"].layout = this.tempGridsterPolicy[gridP]["1240"].layout
+        console.log("else ID ", gridP , " Gridster policy ", this.gridsterPolicy[gridP]['1240'].layout)
+      }
+      // else{
+      //   this.gridsterPolicy[gridP]["1240"].layout = {...this.gridsterPolicy[gridP]["1240"].layout, y:this.gridsterPolicy[gridP]["1240"].layout.y - 1}
+      // }
+    }
+    console.log("Temp gridster policy ", this.tempGridsterPolicy)
+  }
+
+  getMaxY(){
+    let y = 0
+    let row = 0
+    for(let gridP in this.gridsterPolicy){
+      if(this.gridsterPolicy[gridP]["1240"].layout.y > y){
+        y = this.gridsterPolicy[gridP]["1240"].layout.y
+        row += this.gridsterPolicy[gridP]["1240"].layout.rows
+      }
+    }
+    console.log("Element ID ", this.element._id, "Value of Y ", y, " Value of rows ", row)
   }
 }

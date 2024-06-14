@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { FormArray } from '@angular/forms';
 import { GridsterConfig } from 'angular-gridster2';
 import { Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
@@ -11,6 +12,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 @Injectable({
   providedIn: 'root',
 })
+
 export class CommonService {
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
@@ -23,7 +25,7 @@ export class CommonService {
   magicMode: boolean = false;
   editMode: boolean = false;
   currentUrl: any;
-
+  globalSaveForms: { [key: string]: any } = {};
   userDetails!: UserDetailInterface;
 
   private completeViewMap = new Subject<any>();
@@ -39,6 +41,7 @@ export class CommonService {
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface>();
   private breadCrumbMargin = new Subject<number>();
+  private autoResizeEmitter = new Subject<string>();
 
   getCompleteViewMap() {
     return this.completeViewMap.asObservable();
@@ -146,6 +149,14 @@ export class CommonService {
     this.breadCrumbMargin.next(margin);
   }
 
+  getAutoResizeTable() {
+    return this.autoResizeEmitter.asObservable();
+  }
+
+  setAutoResizeTable(id: string) {
+    this.autoResizeEmitter.next(id);
+  }
+
   setMagicModeToggle(element: { [key: string]: string | boolean }) {
     this.magicMode = element['isMagicEnabled'] as boolean;
     this.magicModeToggleListener.next(element);
@@ -174,6 +185,7 @@ export class CommonService {
     return this.gridsterListener.asObservable();
   }
 
+
   getPageListener() {
     return this.pageListener.asObservable();
   }
@@ -197,5 +209,22 @@ export class CommonService {
   getViewDetails() {
     let viewMapDetails = { viewMap: this.viewMap, viewMapId: this.viewMapId };
     return viewMapDetails;
+  }
+
+  pushGlobalSave(form: any, key: string) {
+    this.globalSaveForms[key] = form;
+  }
+
+  getGlobalSave() {
+    return this.globalSaveForms;
+  }
+
+  deleteGlobalSave(key: string) {
+    if (!isNotPresent(this.globalSaveForms[key]))
+      delete this.globalSaveForms[key];
+  }
+
+  clearGlobalSave() {
+    this.globalSaveForms = {};
   }
 }

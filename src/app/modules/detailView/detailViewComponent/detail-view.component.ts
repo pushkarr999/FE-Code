@@ -29,7 +29,7 @@ import ViewMapInterface, {
 })
 export class DetailViewComponent implements OnInit, OnDestroy {
   viewMap!: ViewMapInterface;
-  viewMapId: string = '00000002';
+  viewMapId: string = '00000008';
   resourceId!: string;
   collection!: string;
   isMagicModeEnabled!: boolean;
@@ -160,14 +160,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   pageListener!: Subscription;
   magicListener!: Subscription;
   ngOnInit(): void {
-    this.getViewMap('00000002');
+    this.getViewMap('00000008');
     this.pageListener = this.commonService
       .getPageListener()
       .subscribe((data) => {
         this.viewMap = this.commonService.getViewDetails().viewMap;
         this.viewMapId = this.commonService.getViewDetails().viewMapId;
         console.log('get page listener ', data);
-        this.getViewMap('00000002');
+        this.getViewMap('00000008');
       });
     this.subscription = this.commonService
       .getCtaListener()
@@ -272,6 +272,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         switch (functionName) {
           case 'updateAPI':
             this.updateAPI(element);
+            break;
+          case 'globalSubmit':
+            this.globalSubmit(element);
             break;
         }
       }
@@ -429,7 +432,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       roles_id: '00000001',
       data: convertArrayToObject(item.fValue),
       source: this.collection,
-      viewMapId: '00000002',
+      viewMapId: '00000008',
       query: [['_id', 'in', [this.resourceId]]],
     };
     this.isBodyLoading = true;
@@ -440,6 +443,70 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         const updatedData = flattenObj(result.data);
         this.data = { ...this.data, ...updatedData };
         this.makePolicy();
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (error) => {
+        console.log('!! error from updateAPI', error);
+        this.isBodyLoading = false;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'An error occurred',
+          },
+        });
+      }
+    );
+  }
+  globalSubmit(element: FieldInterface) {
+    console.log(
+      'Global Submit has been called',
+      this.commonService.getGlobalSave(),
+      this.resourceId
+    );
+
+    let updateFields = {};
+
+    let formValues = this.commonService.getGlobalSave();
+    let keys = Object.keys(formValues);
+
+    if (keys.length > 0) {
+      for (let key of keys) {
+        updateFields = { ...updateFields, ...formValues[key] };
+      }
+    }
+
+    const updateData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: updateFields,
+      source: this.collection,
+      viewMapId: '00000008',
+      query: [['_id', 'in', [this.resourceId]]],
+    };
+
+    console.log('updated data in global save', updateData);
+    this.isBodyLoading = true;
+    this.backendService.updateAPI(updateData).subscribe(
+      (result: any) => {
+        console.log('UPDATE API RESULTS ', result);
+        console.log('UPDATE API RESULTS ', result);
+        const updatedData = flattenObj(result.data);
+        this.data = { ...this.data, ...updatedData };
+        this.makePolicy();
+        this.commonService.clearGlobalSave();
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 2000,
           horizontalPosition: 'start',

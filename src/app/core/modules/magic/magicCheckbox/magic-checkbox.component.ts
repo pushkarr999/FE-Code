@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -6,11 +6,13 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './magic-checkbox.component.html',
   styleUrls: ['./magic-checkbox.component.scss'],
 })
-export class MagicCheckboxComponent {
+export class MagicCheckboxComponent implements OnInit {
   @Input() element!: FieldInterface;
+  @Input() selectedElement!: FieldInterface;
 
   toggleCheckbox(event: any, key: string | undefined): void {
     if (this.element.canEdit) {
+      console.log("Element in checkbox ", this.element)
       // this.element.fValue = !this.element.fValue;
       const index = this.element.fValue?.indexOf(key);
 
@@ -23,6 +25,7 @@ export class MagicCheckboxComponent {
       this.onChange(this.element.fValue);
     }
   }
+  ngOnInit(): void {}
 
   writeValue(input: any) {
     this.element.fValue = input;

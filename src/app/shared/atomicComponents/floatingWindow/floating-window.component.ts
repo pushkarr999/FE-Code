@@ -13,6 +13,7 @@ import {
   combineData,
   flattenObj,
   getRecursiveFvalue,
+  isNotPresent,
   removeFromViewMap,
   unflattenObject,
   updateKeyInViewMap,
@@ -3364,9 +3365,11 @@ export class FloatingWindowComponent implements OnInit {
           // update viewMap
           this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
             (result) => {
-              console.log('!! response from updateAPI', result);
-              this.commonService.changePage(0);
+              console.log('!! response from updateAPI', result, this.element);
+              if (isNotPresent(this.element.field.isTable))
+                this.commonService.changePage(0);
               this.notifyMain();
+              this.autoResizeTable(fieldViewId || '');
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -3414,5 +3417,9 @@ export class FloatingWindowComponent implements OnInit {
 
   notifyMain() {
     this.closeWindowEmitter.emit();
+  }
+
+  autoResizeTable(id: string) {
+    this.commonService.setAutoResizeTable(id);
   }
 }

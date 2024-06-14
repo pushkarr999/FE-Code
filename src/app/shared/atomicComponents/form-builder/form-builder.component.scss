@@ -5,9 +5,6 @@
 .expansionClass {
   height: 15rem;
 }
-.jjk {
-  height: 15rem;
-}
 
 .formBuilderGridster {
   width: calc(100% - 2rem);
@@ -44,4 +41,9 @@
   font-weight: 600;
   line-height: 14.06px;
   color: #212529;
+}
+
+.formIcons {
+  display: flex;
+  gap: 1rem;
 }

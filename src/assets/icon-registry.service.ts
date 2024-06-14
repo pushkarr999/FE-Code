@@ -403,7 +403,33 @@ export class IconRegistryService {
         '../assets/images/save.svg' //svg resource
       )
     );
+
     this.iconRegistry.addSvgIcon(
+      'select',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/select.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'noData',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/noData.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'refresh',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/refresh.svg' //svg resource
+      )
+    )
+    this.iconRegistry.addSvgIcon(
+      'magicSave',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicSave.svg' //svg resource
+      )
+    );this.iconRegistry.addSvgIcon(
       'magicSave',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicSave.svg' //svg resource

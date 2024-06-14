@@ -663,6 +663,7 @@ export class NavbarComponent implements AfterViewInit {
       )
       .join('&');
   }
+
   ngAfterViewInit() {
     this.setHeaderOptions();
     this.setFooterOptions();

@@ -12,6 +12,7 @@ export class MagicCardsComponent {
     disabled: boolean;
     data: any;
     label: string;
+    help?: string;
   };
 
   @ViewChild('cardContainer') cardContainer!: ElementRef;

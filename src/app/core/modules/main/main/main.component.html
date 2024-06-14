@@ -27,12 +27,12 @@
       <div class="navBarContainer">
         <!-- calling navbar -->
         <app-navbar *ngIf="!magicModeEnabled" class="navbar" [policy]="navbarPolicy"></app-navbar>
-        <app-magic-navbar></app-magic-navbar>
+        <app-magic-navbar *ngIf="magicModeEnabled"></app-magic-navbar>
       </div>
       <div class="bodyContainer">
         <!-- calling main view -->
-        <button (click)="openModal()">OPEN CODE MODAL</button>
-        <button (click)="openAlertModal()">OPEN ALERT MODAL</button>
+        <!-- <button (click)="openModal()">OPEN CODE MODAL</button>
+        <button (click)="openAlertModal()">OPEN ALERT MODAL</button> -->
 
         <!-- <app-popup></app-popup> -->
         <router-outlet></router-outlet>

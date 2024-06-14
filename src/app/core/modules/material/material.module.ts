@@ -12,6 +12,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import {
   OwlDateTimeModule,
   OwlNativeDateTimeModule,
@@ -51,6 +52,7 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
     FormsModule,
     ReactiveFormsModule,
     MatDialogModule,
+    DragDropModule,
   ],
   exports: [
     MatTooltipModule,
@@ -75,6 +77,7 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
     FormsModule,
     ReactiveFormsModule,
     MatDialogModule,
+    DragDropModule,
   ],
   providers: [
     {

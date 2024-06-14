@@ -81,6 +81,7 @@ export class ButtonComponent {
     const editMode = this.commonService.getEditMode();
 
     this.isMenuOpen = !this.isMenuOpen;
+
     if (
       editMode &&
       item.cta !== undefined &&

@@ -1,167 +1,202 @@
 <!-- ! i have removed *ngIf="columnData['type'] === 'list'" to only show list view now -->
-<gridster
-  *ngIf="!loading"
-  class="gridsterScrollHeader"
-  [options]="gridsterTableHeaderOptions"
-  (click)="($event.stopPropagation)"
-  #header
+<div
+  class="listView"
+  *ngIf="magicModeEnabled || (!magicModeEnabled && !emptyTable)"
 >
-  <div *ngFor="let column of columns | keyvalue">
-    <ng-container *ngIf="column.value">
-      <gridster-item
-        [id]="column.key"
-        *ngIf="
-          column.value['1240'].layout !== undefined &&
-          column.value.isVisible &&
-          column.value['1240'].valRepresentation !== undefined
-        "
-        [item]="column.value['1240'].layout"
-        class="columnHeight"
-        (dragover)="hoverFunction($event, column)"
-        (dragleave)="onDragLeave($event, column)"
-        (click)="selectedItem(column)"
-      >
-        <!-- Make column headers -->
-        <div
-          (dblclick)="handleSelect(column.value, $event)"
-          class="tableHeader tableHeaderCell"
-          *ngIf="printHeader && column.value['1240'].valRepresentation !== 6"
-        >
-          <div [customStyle]="element" class="tableHeaderText">
-            {{ column.value["1240"].label }}
-          </div>
-        </div>
-
-        <div
-          class="tableHeader tableHeaderCell"
-          *ngIf="printHeader && column.value['1240'].valRepresentation === 6"
-        >
-          <div
-            [customStyle]="element"
-            class="tableHeaderText"
-            (click)="callCta(column.value['1240'], [], -1)"
+  <div
+    [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
+    [id]="element.key"
+  >
+    <gridster
+      *ngIf="!loading"
+      class="gridsterScrollHeader"
+      [options]="gridsterTableHeaderOptions"
+      (click)="($event.stopPropagation)"
+      #header
+    >
+      <div *ngFor="let column of columns | keyvalue">
+        <ng-container *ngIf="column.value">
+          <gridster-item
+            [id]="column.key"
+            *ngIf="
+              column.value['1240'].layout !== undefined &&
+              column.value.isVisible &&
+              column.value['1240'].valRepresentation !== undefined
+            "
+            [item]="column.value['1240'].layout"
+            class="columnHeight"
+            (dragover)="hoverFunction($event, column)"
+            (dragleave)="onDragLeave($event, column)"
+            (click)="selectedItem(column)"
+            (mouseover)="OnMouseOver(column)"
+            (mouseleave)="OnMouseLeave(column)"
           >
-            <input
-              [disabled]="!column.value.canEdit"
-              class="checkBoxInput"
-              type="checkbox"
-              [id]="column.value.key"
-              [(ngModel)]="selectAllCheckBox"
-            />
-          </div>
-        </div>
-      </gridster-item>
-    </ng-container>
-  </div>
-</gridster>
-
-<gridster
-  *ngIf="!loading"
-  class="gridsterScroll"
-  [options]="gridsterTableBodyOptions"
-  (click)="($event.stopPropagation)"
-  (scroll)="onScroll($event)"
-  #body
->
-  <div *ngFor="let column of columns | keyvalue">
-    <ng-container *ngIf="column.value">
-      <gridster-item
-        [id]="column.key + 'data'"
-        *ngIf="
-          column.value['1240'].layout !== undefined &&
-          column.value['1240'].valRepresentation !== undefined
-        "
-        [item]="{
-          x: column.value['1240'].layout.x,
-          y: column.value['1240'].layout.y,
-          cols: column.value['1240'].layout.cols,
-          rows: 1
-        }"
-        class="columnHeight"
-        (dragover)="hoverFunction($event, column)"
-        (click)="selectedItem(column)"
-        (dragleave)="onDragLeave($event, column)"
-      >
-        <!-- Actual Rows -->
-        <ng-container>
-          <div
-            *ngFor="let row of dataSource?.data; let j = index"
-            class="tableRow bgColors"
-            [ngClass]="{ hoveredRow: hoveredRowIndex === j }"
-            (mouseover)="hoveredRowIndex = j"
-            (mouseout)="hoveredRowIndex = null"
-          >
+            <!-- Make column headers -->
             <div
-              [ngClass]="{
-                check: column.value['1240'].valRepresentation == 12,
-                checkBoxTable: column.value['1240'].valRepresentation == 7
-              }"
+              (dblclick)="handleSelect(column.value, $event)"
+              class="tableHeader tableHeaderCell"
+              *ngIf="
+                printHeader && column.value['1240'].valRepresentation !== 6
+              "
             >
-              <span
-                [ngClass]="
-                  column.value.clickable && !column.value.disabled
-                    ? 'clickable'
-                    : ''
-                "
-                class="tableData"
+              <div [customStyle]="element" class="tableHeaderText">
+                {{ column.value["1240"].label }}
+              </div>
+            </div>
+
+            <div
+              class="tableHeader tableHeaderCell"
+              *ngIf="
+                printHeader && column.value['1240'].valRepresentation === 6
+              "
+            >
+              <div
+                [customStyle]="element"
+                class="tableHeaderText"
+                (click)="callCta(column.value['1240'], [], -1)"
+              >
+                <input
+                  [disabled]="!column.value.canEdit"
+                  class="checkBoxInput"
+                  type="checkbox"
+                  [(ngModel)]="selectAllCheckBox"
+                />
+              </div>
+            </div>
+          </gridster-item>
+        </ng-container>
+      </div>
+    </gridster>
+
+    <gridster
+      *ngIf="!loading"
+      class="gridsterScroll"
+      [options]="gridsterTableBodyOptions"
+      (click)="($event.stopPropagation)"
+      (scroll)="onScroll($event)"
+      #body
+    >
+      <div *ngFor="let column of columns | keyvalue">
+        <ng-container *ngIf="column.value">
+          <gridster-item
+            [id]="column.key + 'data'"
+            *ngIf="
+              column.value['1240'].layout !== undefined &&
+              column.value['1240'].valRepresentation !== undefined
+            "
+            [item]="{
+              x: column.value['1240'].layout.x,
+              y: column.value['1240'].layout.y,
+              cols: column.value['1240'].layout.cols,
+              rows: 1
+            }"
+            class="columnHeight"
+            (dragover)="hoverFunction($event, column)"
+            (click)="selectedItem(column)"
+            (dragleave)="onDragLeave($event, column)"
+          >
+            <!-- Actual Rows -->
+            <ng-container>
+              <div
+                *ngFor="let row of dataSource?.data; let j = index"
+                class="tableRow bgColors"
+                [ngClass]="{ hoveredRow: hoveredRowIndex === j }"
+                (mouseover)="hoveredRowIndex = j"
+                (mouseout)="hoveredRowIndex = null"
               >
                 <div
-                  *ngIf="column.value['1240'] !== undefined"
-                  class="textRepresentation"
-                  style="padding-left: 10px !important; padding: 5px"
-                  (click)="callCta(column.value['1240'], row, j)"
+                  class="width-100"
+                  [ngClass]="{
+                    check: column.value['1240'].valRepresentation == 12,
+                    checkBoxTable: column.value['1240'].valRepresentation == 7
+                  }"
                 >
-                  <ng-container
-                    *ngIf="
-                      column.value.key !== undefined &&
-                      column.value['1240'].valRepresentation !== undefined &&
-                      VAL_REPRESENTATION[
-                        column.value['1240'].valRepresentation
-                      ] === 'TEXT'
+                  <span
+                    [ngClass]="
+                      column.value.clickable && !column.value.disabled
+                        ? 'clickable'
+                        : ''
                     "
+                    class="tableData"
                   >
-                    <div [customStyle]="column.value['1240']">
-                      {{ row[column.value.key] }}
+                    <div
+                      *ngIf="column.value['1240'] !== undefined"
+                      class="textRepresentation"
+                      style="padding-left: 10px !important; padding: 5px"
+                      (click)="callCta(column.value['1240'], row, j)"
+                    >
+                      <ng-container
+                        *ngIf="
+                          column.value.key !== undefined &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'TEXT'
+                        "
+                      >
+                        <div [customStyle]="column.value['1240']">
+                          {{ row[column.value.key] }}
+                        </div>
+                      </ng-container>
+
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'BUTTON'
+                        "
+                      >
+                        <app-button
+                          [element]="column.value['1240']"
+                        ></app-button>
+                      </div>
+
+                      <div
+                        *ngIf="
+                          column.value.key !== undefined &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'CHECKBOX'
+                        "
+                      >
+                        <input
+                          [disabled]="!column.value.canEdit"
+                          class="checkBoxInput"
+                          type="checkbox"
+                          [(ngModel)]="row[column.value.key]"
+                        />
+                      </div>
                     </div>
-                  </ng-container>
-
-                  <div
-                    *ngIf="
-                      column.value['1240'].valRepresentation !== undefined &&
-                      VAL_REPRESENTATION[
-                        column.value['1240'].valRepresentation
-                      ] === 'BUTTON'
-                    "
-                  >
-                    <app-button [element]="column.value['1240']"></app-button>
-                  </div>
-
-                  <div
-                    *ngIf="
-                      column.value.key !== undefined &&
-                      column.value['1240'].valRepresentation !== undefined &&
-                      VAL_REPRESENTATION[
-                        column.value['1240'].valRepresentation
-                      ] === 'CHECKBOX'
-                    "
-                  >
-                    <input
-                      [disabled]="!column.value.canEdit"
-                      class="checkBoxInput"
-                      type="checkbox"
-                      [id]="column.value.key"
-                      [(ngModel)]="row[column.value.key]"
-                    />
-                  </div>
+                  </span>
                 </div>
-              </span>
-            </div>
-          </div>
+              </div>
+            </ng-container>
+          </gridster-item>
         </ng-container>
-      </gridster-item>
-    </ng-container>
+      </div>
+    </gridster>
   </div>
-</gridster>
+
+  <div *ngIf="magicModeEnabled">
+    <mat-icon
+      class="listViewSelect"
+      (dblclick)="openTableProperties(element)"
+      (click)="selectedItem(element)"
+      [svgIcon]="'select'"
+    ></mat-icon>
+  </div>
+</div>
+
+<mat-icon
+  *ngIf="emptyTable && !magicModeEnabled"
+  [svgIcon]="'noData'"
+  class="emptyPage"
+></mat-icon>
 
 <div *ngIf="columnData['type'] === 'group'" class="tableHeight">
   <gridster
