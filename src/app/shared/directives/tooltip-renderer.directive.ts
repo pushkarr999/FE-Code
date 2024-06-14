@@ -44,7 +44,7 @@ export class ToolTipRendererDirective {
    * Init life cycle event handler
    */
   ngOnInit() {
-    if (!this.showToolTip) {
+    if (!this.showToolTip && this.text == undefined) {
       return;
     }
     const positionStrategy = this._overlayPositionBuilder

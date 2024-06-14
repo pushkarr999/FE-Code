@@ -281,8 +281,8 @@ export class ContainerComponent {
     const keysInPolicy = Object.keys(this.child);
     let action = droppedElement['action'];
 
-    if (action === 'create' && droppedElement['1240'].data !== undefined) {
-      droppedElement = droppedElement['1240'];
+    if (action === 'create' && droppedElement.data !== undefined) {
+      // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
 
@@ -524,6 +524,8 @@ export class ContainerComponent {
           field: floatingWindow,
           action: 'create',
         });
+        // this.commonService.changePage(0);
+        window.dispatchEvent(new Event('resize'));
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

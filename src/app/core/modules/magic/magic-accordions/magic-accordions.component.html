@@ -1,20 +1,50 @@
-<mat-accordion>
+<mat-accordion *ngIf="existingFieldList && existingFieldList.length>0">
   <mat-expansion-panel>
     <mat-expansion-panel-header>
       <mat-panel-title>
         {{label}}
       </mat-panel-title>
     </mat-expansion-panel-header>
-    <div class="existingfieldCards" *ngIf="existingFieldList && existingFieldList.length>0">
+    <div class="existingfieldCards">
 
       <app-magic-textbox style="margin-bottom: 0.5rem;" [element]="searchField"
         (change)="onChange($event)"></app-magic-textbox>
       <app-magic-cards style="flex-grow: 2;" [element]="item" *ngFor="let item of filteredList"></app-magic-cards>
     </div>
-    <div class="fieldViewsTab" *ngIf="element">
-      <app-magic-checkbox [element]="{label:'Hide',canEdit:true}"></app-magic-checkbox>
-      <app-magic-textarea [selectedElement]="element"
-        [element]="{key:'1240.theme', label:'Change theme',fIcon:'fullscreen', fValue: element['1240.theme']}"></app-magic-textarea>
+  </mat-expansion-panel>
+
+</mat-accordion>
+
+
+<mat-accordion *ngIf="element">
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        TV
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <div class="fieldViewsTab">
+      <app-magic-checkbox [selectedElement]="element"
+        [element]="{label:'Hide',canEdit:true,key:'1440.isVisible', fValue:element['1440.isVisible']}"></app-magic-checkbox>
+      <app-magic-textarea
+        [element]="{label:'Change theme',fIcon:'fullscreen',fValue:element['1440.theme']}"></app-magic-textarea>
+      <!-- [element]="{label:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
+    </div>
+  </mat-expansion-panel>
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        Desktop
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <div class="fieldViewsTab">
+      <app-magic-checkbox [selectedElement]="element"
+        [element]="{label:'Hide',canEdit:true,key:'1240.isVisible',fValue:element['1240.isVisible']}"></app-magic-checkbox>
+      <app-magic-textarea
+        [element]="{label:'Change theme',fIcon:'fullscreen',fValue:element['1240.theme']}"></app-magic-textarea>
+      <!-- [element]="{label:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
     </div>
   </mat-expansion-panel>
 

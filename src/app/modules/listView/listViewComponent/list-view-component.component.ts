@@ -752,7 +752,7 @@ export class ListViewComponent implements OnInit {
       users_id: '00000001',
       roles_id: '00000001',
       data: fields,
-      viewMapId: '00000001',
+      viewMapId: '00000007',
       source: 'fields',
     };
 
