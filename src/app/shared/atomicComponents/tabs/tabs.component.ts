@@ -4,6 +4,7 @@ import {
   ElementRef,
   HostListener,
   Input,
+  Renderer2,
   ViewChild,
 } from '@angular/core';
 import {
@@ -68,6 +69,7 @@ export class TabsComponent implements AfterViewInit {
   backArrow!: FieldInterface;
   hamburger!: FieldInterface;
   selectIcon!: FieldInterface;
+  tabSelected: string = '';
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
 
@@ -218,7 +220,8 @@ export class TabsComponent implements AfterViewInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private renderer: Renderer2
   ) {}
 
   getObjectKeys(obj: FieldInterface): string[] {
@@ -808,7 +811,6 @@ export class TabsComponent implements AfterViewInit {
   }
 
   addNewTab() {
-    
     // for(let addTAndC of this.addTabAndContainer){
     this.addFieldsForNewTab(this.addTabAndContainer[this.tabIndex]);
     // }
@@ -828,7 +830,6 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs++;
     this.nextDisabled = false;
-
   }
 
   addFieldsForNewTab(type: string) {
@@ -1123,5 +1124,22 @@ export class TabsComponent implements AfterViewInit {
   OnDragStop(item: any, itemComponent: any) {
     // console.log('Drag has started genuinely', item, itemComponent.el?.id);
     this.callUpdateTabApi = false;
+  }
+
+  tabSelect() {
+    if (this.magicModeEnabled && this.tabSelected == '') {
+      let newField = {
+        field: this.element,
+        action: 'edit',
+      };
+      const element = document.getElementById(this.element.key);
+      this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+      this.tabSelected = this.element.key;
+      this.commonService.handleSelect(newField);
+    } else if (this.magicModeEnabled && this.tabSelected !== '') {
+      const element = document.getElementById(this.element.key);
+      this.renderer.setStyle(element, 'border', 'none');
+      this.tabSelected = '';
+    }
   }
 }

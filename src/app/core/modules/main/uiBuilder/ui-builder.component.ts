@@ -345,6 +345,7 @@ export class UiBuilderComponent {
   //-----------------------------------------
 
   onEmptyCell(item: any, itemComponent: any) {
+    console.log('DROPPED item', item, itemComponent);
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );

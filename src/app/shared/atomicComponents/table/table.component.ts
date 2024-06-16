@@ -319,9 +319,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   ngAfterViewInit() {
     // Find the scrollable container within the GridsterComponent
-    if (!this.emptyTable)
+    if (!this.emptyTable && this.tableHeader != undefined) {
       this.gridsterScrollContainer =
         this.tableHeader.el.querySelector('.gridster') || this.tableHeader.el;
+    }
 
     // console.log("Last column before ", this.lastColumn)
     this.getLastColumn();
@@ -620,9 +621,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.backendService.updateAPI(data).subscribe(
               (result: any) => {
                 this.loading = false;
-                this.gridsterScrollContainer =
-                  this.tableHeader.el.querySelector('.gridster') ||
-                  this.tableHeader.el;
+                if (this.tableHeader != undefined) {
+                  this.gridsterScrollContainer =
+                    this.tableHeader.el.querySelector('.gridster') ||
+                    this.tableHeader.el;
+                }
 
                 if (!this.gridsterScrollContainer) {
                   console.error(
@@ -724,7 +727,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
       });
     }
-
+    droppedElement['layout'] = {
+      x: 0,
+      y: 0,
+      cols: 1,
+      rows: 2,
+    };
+    console.log('child ', child);
     //! PUSH ALL PROPERTIES IN FIELD_VIEW
     // let apiChild = {
     //   theme: child['1240'].theme,
@@ -768,15 +777,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   //This is for existing fields
   createFieldViews(itemComponent: any, item: any) {
-    let fieldId: string = item['1240'].key;
-    let fieldKey: string = item['1240'].field_key;
+    console.log('CREATING FIELD VIEWS', item);
+    let fieldId: string = item._id;
+    let fieldKey: string = item.key;
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
       valRepresentation: 0,
-      label: item['1240'].label,
+      label: item.label,
       '1240': {
-        layout: item['1240'].layout,
+        layout: item.layout,
         theme: {
           'font-size': '12px !important',
           'font-weight': '400',
@@ -823,6 +833,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     fieldviews_id: string,
     fieldViews: any
   ) {
+    console.log('updateViewMap ', fieldId, fieldKey, fieldviews_id, fieldViews);
     //handle a case in if where the obj goes inside child
     let insertObj = {
       fieldviews_id: fieldviews_id,
@@ -1269,6 +1280,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.renderer.setStyle(column, 'border-left', '1px solid #326EE9');
         this.renderer.setStyle(column, 'border-top', '1px solid #326EE9');
         this.renderer.setStyle(column, 'border-right', '1px solid #326EE9');
+        this.commonService.handleSelect({
+          field: element.value,
+          action: 'edit',
+        });
         if (element.key == this.element.key)
           this.renderer.setStyle(column, 'border-bottom', '1px solid #326EE9');
         if (columnBody !== null) {
