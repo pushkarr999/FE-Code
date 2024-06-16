@@ -1054,7 +1054,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   dropFunction(event: any) {
-    event.preventDefault();
+    // event.preventDefault();
     console.log('This is a drop function');
   }
 
