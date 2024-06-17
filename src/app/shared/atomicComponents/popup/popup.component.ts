@@ -39,6 +39,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   currentInputValue = structuredClone(this.inputValue);
   title = this.elementData.key;
   buttonLabel = this.elementData.buttonLabel;
+  buttonIcon = this.elementData.buttonIcon;
 
   @ViewChild('popupContainer') popupContainer!: ElementRef;
   bodyPolicy: { [key: string]: any } = this.elementData.modalPolicy;
@@ -137,7 +138,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       },
     },
     valRepresentation: 2,
-    fIcon: this.buttonLabel,
+    fIcon: this.buttonIcon,
     label: this.buttonLabel,
     cta: {
       click: {
@@ -459,24 +460,28 @@ export class PopupComponent implements OnInit, AfterViewInit {
     console.log('>>>>>>>>', this.bodyPolicy);
 
     if (this.elementData.elementType == 6) {
+      // save
       let newCode = this.bodyPolicy['00000123'].fValue;
       console.log('updated code', newCode);
 
+      // this.commonService.setCodeUpdate(JSON.stringify(newCode));
       this.commonService.setCodeUpdate(newCode);
     } else if (this.elementData.elementType == 7) {
+      // delete
+      this.dialogRef.close(this.elementData.type);
       console.log('delete modal opened');
 
-      const fieldViewToBeDeleted = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000011',
-        collection: 'fields',
-        query: [
-          ['_id', 'in', [this.elementData.selectedElement._id]],
-          // more array can be added
-        ],
-      };
+      // const fieldViewToBeDeleted = {
+      //   orgs_id: '00000002',
+      //   departments_id: '00000001',
+      //   users_id: '00000001',
+      //   roles_id: '00000011',
+      //   collection: 'fields',
+      //   query: [
+      //     ['_id', 'in', [this.elementData.selectedElement._id]],
+      //     // more array can be added
+      //   ],
+      // };
 
       // delete fieldviews
       //   this.backendService.delete(fieldViewToBeDeleted).subscribe(
