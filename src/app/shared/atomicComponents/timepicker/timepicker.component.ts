@@ -1,4 +1,3 @@
-
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -8,8 +7,6 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './timepicker.component.html',
   styleUrls: ['./timepicker.component.scss'],
 })
-
-
 export class TimepickerComponent {
   @Input() element!: FieldInterface;
 
@@ -169,13 +166,13 @@ export class TimepickerComponent {
 
     // Only allow 'A', 'M', 'P'
     if (!/^[AMP]+$/.test(key.toUpperCase())) {
-      event.preventDefault();
+      // event.preventDefault();
       return;
     }
 
     // Only allow 'AM' or 'PM'
     if (value !== 'AM' && value !== 'PM') {
-      event.preventDefault();
+      // event.preventDefault();
       return;
     }
   }
@@ -206,8 +203,4 @@ export class TimepickerComponent {
       }
     }
   }
-  
-  
-  
-  
 }

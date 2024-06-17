@@ -1405,7 +1405,7 @@ export class MainComponent {
 
     function drag(e: any) {
       if (active) {
-        e.preventDefault();
+        // e.preventDefault();
 
         if (e.type === 'touchmove') {
           currentX = e.touches[0].clientX - initialX;
