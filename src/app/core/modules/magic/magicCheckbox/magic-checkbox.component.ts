@@ -11,6 +11,10 @@ export class MagicCheckboxComponent implements OnInit {
   @Input() selectedElement!: FieldInterface;
 
   toggleCheckbox(event: any, key: string | undefined): void {
+    console.log('ELEMENT : ', this.selectedElement, this.element);
+    (this.selectedElement as any)[this.element.key as string] =
+      this.element.fValue;
+    this.onChange(this.element.fValue);
     if (this.element.canEdit) {
       // this.element.fValue = !this.element.fValue;
       const index = this.element.fValue.indexOf(key);

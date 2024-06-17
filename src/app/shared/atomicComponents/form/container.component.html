@@ -44,8 +44,9 @@
 
         <gridster-item
           [id]="column.key"
-          class="gridsterItem"
+          class="gridsterItem gridsterForm"
           [item]="column.value['1240'].layout"
+          (dragover)="formDragOver(column.key)"
           *ngIf="
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&

@@ -44,6 +44,7 @@ export class ToolTipRendererDirective {
    * Init life cycle event handler
    */
   ngOnInit() {
+    console.log('CUSTOM TOOLTIP ', this.text);
     if (!this.showToolTip && this.text == undefined) {
       return;
     }
@@ -59,7 +60,8 @@ export class ToolTipRendererDirective {
         },
       ]);
 
-    this._overlayRef = this._overlay.create({ positionStrategy });
+    if (this.text != undefined)
+      this._overlayRef = this._overlay.create({ positionStrategy });
   }
 
   /**
