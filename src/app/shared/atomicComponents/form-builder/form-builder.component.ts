@@ -57,7 +57,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() gridKey!: number | string; // what is parent of formBuilder component
   @Input() element!: FieldInterface;
   @Input() viewMap!: ViewMapInterface;
-  @Input() viewMapId: string = '00000008';
+  @Input() viewMapId: string = '00000002';
   @Input() dontHandleSelect: boolean = false;
   @ViewChild('gridsterForm') gridster!: GridsterComponent;
   oldValue: any;
@@ -300,6 +300,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       disableWindowResize: false,
       disableWarnings: false,
       scrollToNewItems: false,
+      addEmptyRowsCount: 1
     };
   }
 

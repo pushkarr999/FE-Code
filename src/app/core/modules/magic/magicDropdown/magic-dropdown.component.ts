@@ -8,7 +8,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class MagicDropdownComponent {
   @Input() element!: FieldInterface;
-  ngOnInit() {
-    this.element['isMultiSelect'] = true;
+
+  getTypeByModule(event: boolean){
+    console.log("Open changed event ", event)
   }
+
 }

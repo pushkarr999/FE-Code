@@ -137,7 +137,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       },
     },
     valRepresentation: 2,
-    fIcon: this.buttonLabel,
+    fIcon: 'magicDelete',
     label: this.buttonLabel,
     cta: {
       click: {
@@ -465,17 +465,18 @@ export class PopupComponent implements OnInit, AfterViewInit {
       this.commonService.setCodeUpdate(newCode);
     } else if (this.elementData.elementType == 7) {
       console.log('delete modal opened');
+      this.dialogRef.close('delete')
 
-      const fieldViewToBeDeleted = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000011',
-        collection: 'fields',
-        query: [
-          ['_id', 'in', [this.elementData.selectedElement._id]],
-          // more array can be added
-        ],
+      // const fieldViewToBeDeleted = {
+      //   orgs_id: '00000002',
+      //   departments_id: '00000001',
+      //   users_id: '00000001',
+      //   roles_id: '00000011',
+      //   collection: 'fields',
+      //   query: [
+      //     ['_id', 'in', [this.elementData.selectedElement._id]],
+      //     // more array can be added
+      //   ],
       };
 
       // delete fieldviews
@@ -509,7 +510,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
       //       });
       //     }
       //   );
-    }
   }
 
   close() {
