@@ -25,6 +25,7 @@ export class CommonService {
   editMode: boolean = false;
   currentUrl: any;
   globalSaveForms: { [key: string]: any } = {};
+
   userDetails!: UserDetailInterface;
 
   private completeViewMap = new Subject<any>();

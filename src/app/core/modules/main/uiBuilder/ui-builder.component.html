@@ -8,7 +8,7 @@
 
       <gridster-item [ngStyle]="item.value['1240'].theme" [id]="item.key" class="gridsterItem"
         [item]="item.value['1240'].layout" (click)="callCta(item.value['1240'])"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -24,7 +24,7 @@
         ! valRepresentation - DIVIDER
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -38,7 +38,7 @@
         ! valRepresentation - BUTTON
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -67,7 +67,7 @@
         ! valRepresentation - CHIPS
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -82,7 +82,7 @@
         ! valRepresentation - ICON
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -97,7 +97,7 @@
         ! valRepresentation - IMAGE
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -112,7 +112,7 @@
         ! valRepresentation - TOGGLE CHIP
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -128,7 +128,7 @@
         ! valRepresentation - FILTER
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -149,7 +149,7 @@
           item.value['1240'].visible.isVisible &&
           item.value.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXTBOX'
-        " (click)="callCta(item.value['1240'])" (dblclick)="selectItem(item.value['1240'])">
+        " (click)="callCta(item.value['1240'])" (click)="selectItem(item.value['1240'])">
         <app-textbox [element]="item.value['1240']"></app-textbox>
       </gridster-item>
 
@@ -157,7 +157,7 @@
         ! valRepresentation - TEXTAREA
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -173,7 +173,7 @@
         ! valRepresentation - ACCORDION
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -189,7 +189,7 @@
         ! valRepresentation - TABS
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -205,7 +205,7 @@
         ! valRepresentation - DATE_PICKER
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -221,7 +221,7 @@
         ! valRepresentation - TIME_PICKER
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -237,7 +237,7 @@
         ! valRepresentation - DATE_TIME_PICKER
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -253,7 +253,7 @@
         ! valRepresentation - CHECKBOX
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -269,7 +269,7 @@
         ! valRepresentation - TOGGLE
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (click)="callCta(item.value['1240'])" (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="callCta(item.value['1240'])" (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -284,7 +284,7 @@
         ! valRepresentation - DROPDOWN
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -300,7 +300,7 @@
         ! valRepresentation - COLOR_PICKER
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -316,7 +316,7 @@
         ! valRepresentation - PAGINATOR
       -->
       <gridster-item [id]="item.key" class="gridsterItem" [item]="item.value['1240'].layout"
-        (dblclick)="selectItem(item.value['1240'])" *ngIf="
+        (click)="selectItem(item.value['1240'])" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&

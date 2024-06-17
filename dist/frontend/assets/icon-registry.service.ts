@@ -26,6 +26,12 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+      'fullscreen',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fullscreen.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'plus',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/plus.svg' //svg resource
@@ -116,7 +122,12 @@ export class IconRegistryService {
         '../assets/images/modalcross.svg' //svg resource
       )
     );
-
+    this.iconRegistry.addSvgIcon(
+      'delete',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/delete.svg' //svg resource
+      )
+    );
     this.iconRegistry.addSvgIcon(
       'downArrow',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -237,9 +248,102 @@ export class IconRegistryService {
     );
 
     this.iconRegistry.addSvgIcon(
+      'magicAdd',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicAdd.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'selectedMagicAdd',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/selectedMagicAdd.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'viewMap',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/viewMap.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'selectedViewMap',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/selectedViewMap.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'disabledViewMap',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/disabledViewMap.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'selectedFieldView',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/selectedFieldView.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'disabledFieldView',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/disabledFieldView.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'table',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/table.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'tab',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/tab.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'fields',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fields.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'disabledFields',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/disabledFields.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'selectedFields',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/selectedFields.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'fieldView',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fieldView.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'form',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/form.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'link',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/link.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'accordion',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/accordion.svg' //svg resource
       )
     );
 
@@ -263,11 +367,78 @@ export class IconRegistryService {
         '../assets/images/selection.svg' //svg resource
       )
     );
-
+    this.iconRegistry.addSvgIcon(
+      'many2many',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/many2many.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'many2one',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/many2one.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'search',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/search.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'exit',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/exit.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'one2many',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/one2many.svg' //svg resource
+      )
+    );
     this.iconRegistry.addSvgIcon(
       'save',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/save.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'select',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/select.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'noData',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/noData.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'refresh',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/refresh.svg' //svg resource
+      )
+    )
+    this.iconRegistry.addSvgIcon(
+      'magicSave',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicSave.svg' //svg resource
+      )
+    );this.iconRegistry.addSvgIcon(
+      'magicSave',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicSave.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'magicDelete',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicDelete.svg' //svg resource
       )
     );
   }
