@@ -142,11 +142,16 @@
     height: auto !important;
   }
   .textAreaIcon {
-    position: absolute;
-    right: 0.5rem;
-    top: 1.5rem;
+    // position: absolute;
+    // right: 0.5rem;
+    // top: 1.5rem;
+    // width: 1rem;
+    // cursor: pointer;
+
+    position: relative;
+    left: 13rem;
+    top: -2rem;
     width: 1rem;
     cursor: pointer;
   }
 }
-

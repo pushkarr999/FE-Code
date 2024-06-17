@@ -26,6 +26,7 @@ export class MagicNavbarComponent implements OnInit {
   selectedElement!: FieldInterface;
   completeViewMap!: any;
   currentViewMapName: any;
+  isListPage: boolean = this.router.url.includes('list');
   tabs: Array<magictabInterface> = [
     {
       icon: 'selectedMagicAdd',
@@ -309,7 +310,7 @@ export class MagicNavbarComponent implements OnInit {
       key: 'label',
       label: 'Show Hidden Elements',
       valRepresentation: 6,
-      fValue: 'false',
+      fValue: false,
       canEdit: true,
     },
     {
@@ -325,6 +326,7 @@ export class MagicNavbarComponent implements OnInit {
       label: 'Types',
       valRepresentation: 20,
       canEdit: true,
+      isVisible: !this.isListPage,
       valueOptions: [
         {
           key: 'type1',
@@ -574,14 +576,22 @@ export class MagicNavbarComponent implements OnInit {
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
         this.completeViewMap = completeViewMap;
+        console.log(
+          'inside setcompleteviewmap',
+          structuredClone(this.completeViewMap),
+          structuredClone(completeViewMap)
+        );
 
         this.viewMapTabProperties.forEach((field) => {
+          console.log('>>>', field);
+
           if (field.key == 'name') {
             field.fValue = completeViewMap.name;
           }
         });
       });
     if (this.router.url.includes('list')) {
+      this.isListPage = true;
       this.componentList.forEach((component: any) => {
         component.disabled = true;
       });
@@ -589,12 +599,42 @@ export class MagicNavbarComponent implements OnInit {
         component.disabled = true;
       });
     } else {
+      this.isListPage = false;
       this.componentList.forEach((component: any) => {
         if (component.defaultDisabled) component.disabled = true;
       });
       this.newFieldList.forEach((component: any) => {
         if (component.defaultDisabled) component.disabled = true;
       });
+
+      // getting device types
+
+      //   const data = {
+      //     "orgs_id": "00000002",
+      //     "departments_id": "00000001",
+      //     "users_id": "00000001",
+      //     "roles_id": "00000001",
+      //     "fields": {
+      //         "devicetypes_id" : {
+      //             "_id" : 1,
+      //             "devicetypes_id" : 1,
+      //             "query" : [
+      //                 ["devicetypes_id", "groupList", ""]
+      //             ]
+      //         },
+      //         "query": [
+      //             []
+      //         ]
+      //     },
+      //     "fieldViews": ["00000101","00000102","00000103","00000106","00000107","00000114","00000118","00000119","00000120","00000121","00000122","00000123","00000124","00000125","00000126","00000127","00000128","00000129","00000130","00000131","00001029","00001030","00001031","00001032","00001033","00001034", "00001040", "00001067"],
+      //     "collection": "devices"
+      // };
+
+      //   this.backendService.read(data).subscribe(
+      //     (result:any)=>{
+
+      //     }
+      //   )
     }
 
     this.getExistingFields();
@@ -720,7 +760,7 @@ export class MagicNavbarComponent implements OnInit {
       (result: any) => {
         console.log('getExistingFields success', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
-          console.log('EXISTING field', field);
+          // console.log('EXISTING field', field);
           this.existingFieldList.push({
             ...field,
             icon: VALUE_TYPE_ENUM[field.valueType as number],
@@ -827,102 +867,127 @@ export class MagicNavbarComponent implements OnInit {
   }
 
   deleteFieldView() {
-    const fieldViewToBeDeleted = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000011',
-      collection: 'fieldviews',
-      query: [
-        ['_id', 'in', [this.selectedElement.fieldviews_id]],
-        // more array can be added
-      ],
-    };
+    this.dialog.open(PopupComponent, {
+      height: '12rem', // 55rem
+      width: '35rem', // 35rem
+      data: {
+        key: 'Delete FieldView',
+        theme: {
+          color: 'red',
+          height: '2rem',
+        },
+        selectedElement: this.selectedElement,
+        elementType: 7,
+        buttonLabel: 'delete',
+        buttonStyle: {
+          'background-color': '#282B2E !important',
+          width: '5rem !important',
+          height: '2rem !important',
+          color: '#F36565',
 
-    this.backendService.delete(fieldViewToBeDeleted).subscribe(
-      (result) => {
-        console.log('!! response from delete', result);
-        let removedFieldViewId = false;
-
-        // this.getViewMap();
-        // if (this.viewMap != undefined) {
-        //   removedFieldViewId = removeFromViewMap(
-        //     this.viewMap['body'],
-        //     fieldViewId
-        //   );
-        //   if (this.viewMap['header'] && !removedFieldViewId) {
-        //     removedFieldViewId = removeFromViewMap(
-        //       this.viewMap['header'],
-        //       fieldViewId
-        //     );
-        //   }
-        //   if (this.viewMap['footer'] && !removedFieldViewId) {
-        //     removedFieldViewId = removeFromViewMap(
-        //       this.viewMap['footer'],
-        //       fieldViewId
-        //     );
-        //   }
-        // }
-
-        // if (removedFieldViewId) {
-        //   this.commonService.setViewDetails(this.viewMap, this.viewMapId);
-
-        //   const viewMapToBeUpdated = {
-        //     orgs_id: '00000002',
-        //     departments_id: '00000001',
-        //     users_id: '00000001',
-        //     roles_id: '00000001',
-        //     data: {
-        //       view: this.viewMap,
-        //     },
-        //     source: 'viewmaps',
-        //     // "viewMapId": "00000001",
-        //     query: [['_id', 'in', [this.viewMapId]]],
-        //   };
-        //   // update viewMap
-        //   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
-        //     (result) => {
-        //       console.log('!! response from updateAPI', result);
-        //       this.commonService.changePage(0);
-        //       // this.notifyMain();
-        //       this.snackBar.openFromComponent(ToasterComponent, {
-        //         duration: 5000,
-        //         horizontalPosition: 'start',
-        //         verticalPosition: 'bottom',
-        //         data: {
-        //           isSuccess: true,
-        //           title: result.message,
-        //         },
-        //       });
-        //     },
-        //     (error: any) => {
-        //       console.log('!! error from updateAPI', error);
-        //       this.snackBar.openFromComponent(ToasterComponent, {
-        //         duration: 5000,
-        //         horizontalPosition: 'start',
-        //         verticalPosition: 'bottom',
-        //         data: {
-        //           isError: true,
-        //           title: error.error.message,
-        //         },
-        //       });
-        //     }
-        //   );
-        // }
+          position: 'absolute',
+          right: '0.75rem',
+        },
+        modalPolicy: this.alertModalPolicy,
       },
-      (error: any) => {
-        console.log('!! error from delete', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
-      }
-    );
+    });
+
+    // const fieldViewToBeDeleted = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000011',
+    //   collection: 'fieldviews',
+    //   query: [
+    //     ['_id', 'in', [this.selectedElement.fieldviews_id]],
+    //     // more array can be added
+    //   ],
+    // };
+
+    // this.backendService.delete(fieldViewToBeDeleted).subscribe(
+    //   (result) => {
+    //     console.log('!! response from delete', result);
+    //     let removedFieldViewId = false;
+
+    //     // this.getViewMap();
+    //     // if (this.viewMap != undefined) {
+    //     //   removedFieldViewId = removeFromViewMap(
+    //     //     this.viewMap['body'],
+    //     //     fieldViewId
+    //     //   );
+    //     //   if (this.viewMap['header'] && !removedFieldViewId) {
+    //     //     removedFieldViewId = removeFromViewMap(
+    //     //       this.viewMap['header'],
+    //     //       fieldViewId
+    //     //     );
+    //     //   }
+    //     //   if (this.viewMap['footer'] && !removedFieldViewId) {
+    //     //     removedFieldViewId = removeFromViewMap(
+    //     //       this.viewMap['footer'],
+    //     //       fieldViewId
+    //     //     );
+    //     //   }
+    //     // }
+
+    //     // if (removedFieldViewId) {
+    //     //   this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+
+    //     //   const viewMapToBeUpdated = {
+    //     //     orgs_id: '00000002',
+    //     //     departments_id: '00000001',
+    //     //     users_id: '00000001',
+    //     //     roles_id: '00000001',
+    //     //     data: {
+    //     //       view: this.viewMap,
+    //     //     },
+    //     //     source: 'viewmaps',
+    //     //     // "viewMapId": "00000001",
+    //     //     query: [['_id', 'in', [this.viewMapId]]],
+    //     //   };
+    //     //   // update viewMap
+    //     //   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+    //     //     (result) => {
+    //     //       console.log('!! response from updateAPI', result);
+    //     //       this.commonService.changePage(0);
+    //     //       // this.notifyMain();
+    //     //       this.snackBar.openFromComponent(ToasterComponent, {
+    //     //         duration: 5000,
+    //     //         horizontalPosition: 'start',
+    //     //         verticalPosition: 'bottom',
+    //     //         data: {
+    //     //           isSuccess: true,
+    //     //           title: result.message,
+    //     //         },
+    //     //       });
+    //     //     },
+    //     //     (error: any) => {
+    //     //       console.log('!! error from updateAPI', error);
+    //     //       this.snackBar.openFromComponent(ToasterComponent, {
+    //     //         duration: 5000,
+    //     //         horizontalPosition: 'start',
+    //     //         verticalPosition: 'bottom',
+    //     //         data: {
+    //     //           isError: true,
+    //     //           title: error.error.message,
+    //     //         },
+    //     //       });
+    //     //     }
+    //     //   );
+    //     // }
+    //   },
+    //   (error: any) => {
+    //     console.log('!! error from delete', error);
+    //     this.snackBar.openFromComponent(ToasterComponent, {
+    //       duration: 5000,
+    //       horizontalPosition: 'start',
+    //       verticalPosition: 'bottom',
+    //       data: {
+    //         isError: true,
+    //         title: error.error.message,
+    //       },
+    //     });
+    //   }
+    // );
   }
 
   saveField() {
@@ -961,12 +1026,13 @@ export class MagicNavbarComponent implements OnInit {
       }
     );
   }
+
   deleteField() {
     this.dialog.open(PopupComponent, {
       height: '12rem', // 55rem
       width: '35rem', // 35rem
       data: {
-        key: 'edit theme',
+        key: 'Delete Field',
         theme: {
           color: 'red',
           height: '2rem',

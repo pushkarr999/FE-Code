@@ -42,8 +42,8 @@
     <div class="fieldViewsTab">
       <app-magic-checkbox [selectedElement]="element"
         [element]="{label:'Hide',canEdit:true,key:'1240.isVisible',fValue:element['1240.isVisible']}"></app-magic-checkbox>
-      <app-magic-textarea
-        [element]="{label:'Change theme',fIcon:'fullscreen',fValue:element['1240.theme']}"></app-magic-textarea>
+      <app-magic-textarea [element]="{label:'Change theme',fIcon:'fullscreen',fValue:element['1240.theme']}"
+        [selectedElement]="element"></app-magic-textarea>
       <!-- [element]="{label:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
     </div>
   </mat-expansion-panel>

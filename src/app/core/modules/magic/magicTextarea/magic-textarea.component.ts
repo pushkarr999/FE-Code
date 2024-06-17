@@ -21,17 +21,11 @@ export class MagicTextareaComponent implements OnInit {
     this.element.fValue = JSON.stringify(this.element.fValue);
 
     this.commonService.getCodeUpdate().subscribe((newCode: any) => {
+      console.log('selected element', this.selectedElement['1240.theme']);
+
       // this.selectedElement['1240.theme'] = JSON.parse(newCode);
       this.selectedElement['1240.theme'] = newCode;
-      console.log(
-        'inside magic text area',
-        typeof this.selectedElement['1240.theme'],
-        typeof JSON.parse(newCode)
-      );
     });
-    // this.dialogRef.afterClosed().subscribe((data) => {
-    //   console.log('after close..', data);
-    // });
   }
   codeModalPolicy = {
     '00000123': {

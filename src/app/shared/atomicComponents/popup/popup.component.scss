@@ -3,9 +3,9 @@
   flex-direction: column;
   height: 100%;
   .popupHeader {
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
+    // display: flex;
+    // width: 100%;
+    // justify-content: space-between;
     background-color: #282b2e;
     height: 2.5rem;
     // border-bottom: 1px solid var(--Colors-Outlines-divider, #eaf1f8);
@@ -23,5 +23,16 @@
 }
 
 .modalCross {
-  color: red($color: #000000);
+  cursor: pointer;
+  height: 1rem;
+  width: 1rem;
+}
+
+.headerContainer {
+  // padding-top: 12px;
+  // padding-bottom: 18px;
+  // padding-right: 24px;
+  // padding-left: 24px;
+  display: flex;
+  justify-content: space-between;
 }

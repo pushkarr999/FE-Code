@@ -40,12 +40,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     this.searchText = (event?.target?.value).toLowerCase();
     console.log('FILTERING EXISTING FIELDS', event);
     const tempList = this.filteredList.filter((field) => {
-      console.log(
-        'FILTERING EXISTING FIELDS ',
-        field.label.toLowerCase(),
-        this.searchText.toLowerCase(),
-        field.label.toLowerCase().includes(this.searchText.toLowerCase())
-      );
+      // console.log(
+      //   'FILTERING EXISTING FIELDS ',
+      //   field.label.toLowerCase(),
+      //   this.searchText.toLowerCase(),
+      //   field.label.toLowerCase().includes(this.searchText.toLowerCase())
+      // );
       return field.label.toLowerCase().includes(this.searchText.toLowerCase());
     });
     this.filteredList = tempList;

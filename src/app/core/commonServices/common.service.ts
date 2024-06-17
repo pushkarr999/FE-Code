@@ -12,7 +12,6 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 @Injectable({
   providedIn: 'root',
 })
-
 export class CommonService {
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
@@ -184,7 +183,6 @@ export class CommonService {
   getGridsterListener() {
     return this.gridsterListener.asObservable();
   }
-
 
   getPageListener() {
     return this.pageListener.asObservable();

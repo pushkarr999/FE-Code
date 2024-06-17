@@ -1356,13 +1356,31 @@ export class MainComponent {
     var xOffset = 0;
     var yOffset = 0;
 
-    container?.addEventListener('touchstart', dragStart, false);
-    container?.addEventListener('touchend', dragEnd, false);
-    container?.addEventListener('touchmove', drag, false);
+    container?.addEventListener('touchstart', dragStart, {
+      passive: false,
+      capture: true,
+    });
+    container?.addEventListener('touchend', dragEnd, {
+      passive: false,
+      capture: true,
+    });
+    container?.addEventListener('touchmove', drag, {
+      passive: false,
+      capture: true,
+    });
 
-    container?.addEventListener('mousedown', dragStart, false);
-    container?.addEventListener('mouseup', dragEnd, false);
-    container?.addEventListener('mousemove', drag, false);
+    container?.addEventListener('mousedown', dragStart, {
+      passive: false,
+      capture: true,
+    });
+    container?.addEventListener('mouseup', dragEnd, {
+      passive: false,
+      capture: true,
+    });
+    container?.addEventListener('mousemove', drag, {
+      passive: false,
+      capture: true,
+    });
 
     function dragStart(e: any) {
       if (e.type === 'touchstart') {

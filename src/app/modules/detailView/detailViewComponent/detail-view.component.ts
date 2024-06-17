@@ -312,6 +312,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
         // this.tableData = [];
 
+        this.commonService.setCompleteViewMap(result.result.data);
+
         this.viewMap = structuredClone(result.result.data.view);
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
 

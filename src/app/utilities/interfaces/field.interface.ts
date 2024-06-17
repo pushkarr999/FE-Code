@@ -12,6 +12,7 @@ export default interface FieldInterface {
   role?: string;
   access?: any;
   accessControl?: boolean;
+  isMultiSelect?: boolean;
   disabled?: boolean;
   maxSelect?: number;
   event?: string;

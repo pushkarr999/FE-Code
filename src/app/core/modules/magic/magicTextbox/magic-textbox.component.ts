@@ -10,6 +10,11 @@ export class MagicTextboxComponent {
   @Input() element!: FieldInterface;
   @Output() change = new EventEmitter<any>();
   @Output() input = new EventEmitter<any>();
+
+  ngOnInit() {
+    console.log('>>>', structuredClone(this.element));
+  }
+
   inputChanges(event: Event) {
     console.log('INPUT CHANGED', event);
     this.change.emit(event);

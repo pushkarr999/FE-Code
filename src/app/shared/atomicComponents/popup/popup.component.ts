@@ -49,7 +49,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
       rows: 20,
       cols: 20,
     },
-    theme: {},
+    theme: {
+      color: 'red',
+    },
     visible: {
       isVisible: true,
       condition: {
@@ -317,11 +319,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   // };
 
   ngOnInit(): void {
-    console.log(
-      'element data in pop up component',
-      this.elementData,
-      this.inputValue
-    );
+    console.log('element data in pop up component', this.headerPolicy);
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -512,6 +510,12 @@ export class PopupComponent implements OnInit, AfterViewInit {
       //     }
       //   );
     }
+  }
+
+  close() {
+    console.log('close called..');
+
+    this.dialogRef.close();
   }
 
   callCta(item: FieldInterface) {
