@@ -605,7 +605,7 @@ export class ListViewComponent implements OnInit {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
-        console.log('!! response from read', result);
+        console.log('!! response from read viewmap in list view', result);
         this.isLoading = false;
         // this.tableData = [];
         this.viewMap = result.result.data.view;

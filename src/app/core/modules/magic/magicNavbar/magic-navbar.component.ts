@@ -321,7 +321,8 @@ export class MagicNavbarComponent implements OnInit {
     },
     {
       key: 'name',
-      fValue: 'viewName',
+      // fValue: this.completeViewMap?.name,
+      fValue: 'hard coded name',
       label: 'Name',
       valRepresentation: 11,
       canEdit: true,
@@ -394,13 +395,15 @@ export class MagicNavbarComponent implements OnInit {
         },
         theme: {
           'background-color': '#373a3d',
+          // 'background-color': 'red',
           'font-family': 'poppins',
-          color: 'white !important',
+          color: '#E3E6E8 !important',
           'font-weight': '500',
           'font-size': '0.75rem !important',
           'line-height': '0.975rem',
           'padding-left': '1rem',
           'padding-top': '1rem',
+          // display: 'flex !important',
         },
         elementType: 7,
         visible: {
@@ -412,7 +415,7 @@ export class MagicNavbarComponent implements OnInit {
         },
         valRepresentation: 0,
         fIcon: 'devices',
-        label: 'Devices',
+        label: `Are you sure you want to delete this field?`,
         cta: {
           click: {
             type: 1,
@@ -583,17 +586,16 @@ export class MagicNavbarComponent implements OnInit {
     this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
-        console.log('COMPLETE VIEWMAP', completeViewMap);
+        console.log('!! response from read viewMap in ');
+        console.log('COMPLETE VIEW_MAP', completeViewMap);
         this.completeViewMap = completeViewMap;
         console.log(
-          'inside setcompleteviewmap',
+          'inside setCompleteViewMap',
           structuredClone(this.completeViewMap),
           structuredClone(completeViewMap)
         );
 
         this.viewMapTabProperties.forEach((field) => {
-          console.log('>>>', field);
-
           if (field.key == 'name') {
             field.fValue = completeViewMap.name;
           }
@@ -615,6 +617,33 @@ export class MagicNavbarComponent implements OnInit {
       this.newFieldList.forEach((component: any) => {
         if (component.defaultDisabled) component.disabled = true;
       });
+
+      // // get device types
+      //   const data = {
+      //     "orgs_id": "00000002",
+      //     "departments_id": "00000001",
+      //     "users_id": "00000001",
+      //     "roles_id": "00000001",
+      //     "fields": {
+      //         "devicetypes_id" : {
+      //             "_id" : 1,
+      //             "devicetypes_id" : 1,
+      //             "query" : [
+      //                 ["devicetypes_id", "groupList", ""]
+      //             ]
+      //         },
+      //         "query": [
+      //             []
+      //         ]
+      //     },
+      //     "fieldViews": [],
+      //     "collection": "devices"
+      // };
+
+      // this.backendService.read(data).subscribe((result:any)=>{
+      //   console.log("!! response from read", result);
+
+      // })
     }
 
     // setTimeout(() => {
@@ -857,7 +886,7 @@ export class MagicNavbarComponent implements OnInit {
       height: '15rem', // 55rem
       width: '28rem', // 35rem
       data: {
-        key: 'Delete FieldView',
+        key: 'Delete Field View',
         theme: {
           color: 'red',
           height: '2rem',
@@ -883,120 +912,120 @@ export class MagicNavbarComponent implements OnInit {
     deleteFieldViewAlert.afterClosed().subscribe((data: any) => {
       console.log('modal closed...', data);
       if (data == 'deleteFieldView') {
+        const fieldViewToBeDeleted = {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+          users_id: '00000001',
+          roles_id: '00000011',
+          collection: 'fieldviews',
+          query: [
+            ['_id', 'in', [this.selectedElement.fieldviews_id]],
+            // more array can be added
+          ],
+        };
+
+        this.backendService.delete(fieldViewToBeDeleted).subscribe(
+          (result) => {
+            console.log('!! response from delete', result);
+            let removedFieldViewId = false;
+            this.commonService.changePage(0);
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: true,
+                title: 'Deleted Successfully',
+              },
+            });
+            // this.completeViewMap = this.commonService.getCompleteViewMap();
+            console.log(' this.completeViewMap ', this.completeViewMap);
+            // this.getViewMap();
+            if (this.completeViewMap != undefined) {
+              removedFieldViewId = removeFromViewMap(
+                this.completeViewMap.view['body'],
+                this.selectedElement.fieldviews_id
+              );
+              if (this.completeViewMap.view['header'] && !removedFieldViewId) {
+                removedFieldViewId = removeFromViewMap(
+                  this.completeViewMap.view['header'],
+                  this.selectedElement.fieldviews_id
+                );
+              }
+              if (this.completeViewMap.view['footer'] && !removedFieldViewId) {
+                removedFieldViewId = removeFromViewMap(
+                  this.completeViewMap.view['footer'],
+                  this.selectedElement.fieldviews_id
+                );
+              }
+            }
+
+            if (removedFieldViewId) {
+              this.commonService.setViewDetails(
+                this.completeViewMap.view,
+                this.completeViewMap._id
+              );
+
+              const viewMapToBeUpdated = {
+                orgs_id: '00000002',
+                departments_id: '00000001',
+                users_id: '00000001',
+                roles_id: '00000001',
+                data: {
+                  view: this.completeViewMap.view,
+                },
+                source: 'viewmaps',
+                // "viewMapId": "00000001",
+                query: [['_id', 'in', [this.completeViewMap._id]]],
+              };
+              console.log('UPDATED VIEWMAP payload: ', viewMapToBeUpdated);
+              // update viewMap
+              this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+                (result) => {
+                  console.log('!! response from updateAPI', result);
+                  this.commonService.changePage(0);
+                  // this.notifyMain();
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                      isSuccess: true,
+                      title: result.message,
+                    },
+                  });
+                  this.selectTab(0, false);
+                },
+                (error: any) => {
+                  console.log('!! error from updateAPI', error);
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                      isError: true,
+                      title: error.error.message,
+                    },
+                  });
+                }
+              );
+            }
+          },
+          (error: any) => {
+            console.log('!! error from delete', error);
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: error.error.message,
+              },
+            });
+          }
+        );
       }
     });
-    const fieldViewToBeDeleted = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000011',
-      collection: 'fieldviews',
-      query: [
-        ['_id', 'in', [this.selectedElement.fieldviews_id]],
-        // more array can be added
-      ],
-    };
-
-    this.backendService.delete(fieldViewToBeDeleted).subscribe(
-      (result) => {
-        console.log('!! response from delete', result);
-        let removedFieldViewId = false;
-        this.commonService.changePage(0);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Deleted Successfully',
-          },
-        });
-        // this.completeViewMap = this.commonService.getCompleteViewMap();
-        console.log(' this.completeViewMap ', this.completeViewMap);
-        // this.getViewMap();
-        if (this.completeViewMap != undefined) {
-          removedFieldViewId = removeFromViewMap(
-            this.completeViewMap.view['body'],
-            this.selectedElement.fieldviews_id
-          );
-          if (this.completeViewMap.view['header'] && !removedFieldViewId) {
-            removedFieldViewId = removeFromViewMap(
-              this.completeViewMap.view['header'],
-              this.selectedElement.fieldviews_id
-            );
-          }
-          if (this.completeViewMap.view['footer'] && !removedFieldViewId) {
-            removedFieldViewId = removeFromViewMap(
-              this.completeViewMap.view['footer'],
-              this.selectedElement.fieldviews_id
-            );
-          }
-        }
-
-        if (removedFieldViewId) {
-          this.commonService.setViewDetails(
-            this.completeViewMap.view,
-            this.completeViewMap._id
-          );
-
-          const viewMapToBeUpdated = {
-            orgs_id: '00000002',
-            departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
-            data: {
-              view: this.completeViewMap.view,
-            },
-            source: 'viewmaps',
-            // "viewMapId": "00000001",
-            query: [['_id', 'in', [this.completeViewMap._id]]],
-          };
-          console.log('UPDATED VIEWMAP payload: ', viewMapToBeUpdated);
-          // update viewMap
-          this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
-            (result) => {
-              console.log('!! response from updateAPI', result);
-              this.commonService.changePage(0);
-              // this.notifyMain();
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isSuccess: true,
-                  title: result.message,
-                },
-              });
-              this.selectTab(0, false);
-            },
-            (error: any) => {
-              console.log('!! error from updateAPI', error);
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isError: true,
-                  title: error.error.message,
-                },
-              });
-            }
-          );
-        }
-      },
-      (error: any) => {
-        console.log('!! error from delete', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
-      }
-    );
   }
 
   saveField() {

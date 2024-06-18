@@ -309,16 +309,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
-        console.log('!! response from read', result);
+        console.log('!! response from read viewmap in detail view', result);
         this.isLoading = false;
 
         // this.tableData = [];
 
         this.commonService.setCompleteViewMap(result.result.data);
-
         this.viewMap = structuredClone(result.result.data.view);
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
-        this.commonService.setCompleteViewMap(result.result.data);
 
         const [
           fieldKeys,

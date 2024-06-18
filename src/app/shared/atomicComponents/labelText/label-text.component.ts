@@ -13,6 +13,13 @@ export class LabelTextComponent implements OnInit {
     if (
       this.item.label &&
       this.item.label.length > 25 &&
+      !this.item.skipValidation &&
+      this.item.elementType == 7
+    ) {
+      this.item.label = this.item.label.substring(0, 157) + '...';
+    } else if (
+      this.item.label &&
+      this.item.label.length > 25 &&
       !this.item.skipValidation
     ) {
       this.item.label = this.item.label.substring(0, 22) + '...';

@@ -33,7 +33,7 @@ export class MagicTextareaComponent implements OnInit {
         layout: {
           x: 0,
           y: 0,
-          rows: 40,
+          rows: 50,
           cols: 30,
         },
         theme: {},
