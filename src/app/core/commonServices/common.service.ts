@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormArray } from '@angular/forms';
 import { GridsterConfig } from 'angular-gridster2';
-import { Subject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -34,7 +34,7 @@ export class CommonService {
 
   userDetails!: UserDetailInterface;
 
-  private completeViewMap = new Subject<any>();
+  private completeViewMap = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
