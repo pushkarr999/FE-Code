@@ -469,52 +469,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
     } else if (this.elementData.elementType == 7) {
       // delete
       this.dialogRef.close(this.elementData.type);
-      console.log('delete modal opened');
-      this.dialogRef.close('delete')
-
-      // const fieldViewToBeDeleted = {
-      //   orgs_id: '00000002',
-      //   departments_id: '00000001',
-      //   users_id: '00000001',
-      //   roles_id: '00000011',
-      //   collection: 'fields',
-      //   query: [
-      //     ['_id', 'in', [this.elementData.selectedElement._id]],
-      //     // more array can be added
-      //   ],
-      // };
-
-      // delete fieldviews
-      //   this.backendService.delete(fieldViewToBeDeleted).subscribe(
-      //     (result) => {
-      //       console.log('!! response from delete', result);
-      //       this.activeTabIndex = 0;
-      //       this.selectTab(this.activeTabIndex, false);
-      //       this.commonService.changePage(0);
-      //       let removedFieldViewId = false;
-      //       this.snackBar.openFromComponent(ToasterComponent, {
-      //         duration: 5000,
-      //         horizontalPosition: 'start',
-      //         verticalPosition: 'bottom',
-      //         data: {
-      //           isSuccess: true,
-      //           title: 'Deleted Successfully',
-      //         },
-      //       });
-      //     },
-      //     (error: any) => {
-      //       console.log('!! error from delete', error);
-      //       this.snackBar.openFromComponent(ToasterComponent, {
-      //         duration: 5000,
-      //         horizontalPosition: 'start',
-      //         verticalPosition: 'bottom',
-      //         data: {
-      //           isError: true,
-      //           title: error.error.message,
-      //         },
-      //       });
-      //     }
-      //   );
     }
   }
 

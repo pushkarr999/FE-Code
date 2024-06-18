@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
@@ -27,13 +28,15 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   templateUrl: './magic-navbar.component.html',
   styleUrls: ['./magic-navbar.component.scss'],
 })
-export class MagicNavbarComponent implements OnInit {
+export class MagicNavbarComponent implements OnInit, OnDestroy {
   isLoading: boolean = false;
   activeTabIndex: number = 0;
   selectedElement!: FieldInterface;
   completeViewMap!: any;
   currentViewMapName: any;
   isListPage: boolean = this.router.url.includes('list');
+  deleteFieldViewSubscription!: Subscription
+  deleteFieldSubscription!:Subscription
   tabs: Array<magictabInterface> = [
     {
       icon: 'selectedMagicAdd',
@@ -925,7 +928,7 @@ export class MagicNavbarComponent implements OnInit {
       },
     });
 
-    deleteFieldViewAlert.afterClosed().subscribe((data: any) => {
+    this.deleteFieldViewSubscription = deleteFieldViewAlert.afterClosed().subscribe((data: any) => {
       console.log('modal closed...', data);
       if (data == 'deleteFieldView') {
         const fieldViewToBeDeleted = {
@@ -1159,7 +1162,7 @@ export class MagicNavbarComponent implements OnInit {
       },
     });
 
-    deleteFieldAlert.afterClosed().subscribe((data: any) => {
+    this.deleteFieldSubscription = deleteFieldAlert.afterClosed().subscribe((data: any) => {
       console.log('element data inside magic nav', data);
 
       if (data == 'deleteField') {
@@ -1208,5 +1211,10 @@ export class MagicNavbarComponent implements OnInit {
         );
       }
     });
+  }
+
+  ngOnDestroy(): void {
+      if(this.deleteFieldViewSubscription) this.deleteFieldViewSubscription.unsubscribe()
+      if(this.deleteFieldSubscription) this.deleteFieldSubscription.unsubscribe()
   }
 }
