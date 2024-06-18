@@ -2333,7 +2333,8 @@ export class MainComponent {
           height: '2rem',
         },
         elementType: 6,
-        buttonLabel: 'save',
+        buttonLabel: 'Save',
+        buttonIcon: 'save',
         buttonStyle: {
           'background-color': '#282B2E !important',
           height: '2rem !important',
@@ -2350,8 +2351,8 @@ export class MainComponent {
 
   openAlertModal() {
     this.dialog.open(PopupComponent, {
-      height: '12rem', // 55rem
-      width: '35rem', // 35rem
+      height: '15rem', // 55rem
+      width: '28rem', // 35rem
       data: {
         key: 'edit theme',
         theme: {
@@ -2359,7 +2360,8 @@ export class MainComponent {
           height: '2rem',
         },
         elementType: 7,
-        buttonLabel: 'delete',
+        buttonLabel: 'Delete',
+        buttonIcon: 'delete',
         buttonStyle: {
           'background-color': '#282B2E !important',
           width: '5rem !important',
@@ -2367,7 +2369,7 @@ export class MainComponent {
           color: '#F36565',
 
           position: 'absolute',
-          right: '0.75rem',
+          right: '1.5rem',
         },
         modalPolicy: this.alertModalPolicy,
       },

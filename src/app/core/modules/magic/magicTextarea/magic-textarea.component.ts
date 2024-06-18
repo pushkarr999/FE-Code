@@ -24,7 +24,7 @@ export class MagicTextareaComponent implements OnInit {
       console.log('selected element', this.selectedElement['1240.theme']);
 
       // this.selectedElement['1240.theme'] = JSON.parse(newCode);
-      this.selectedElement['1240.theme'] = newCode;
+      this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
     });
   }
   codeModalPolicy = {
@@ -175,9 +175,11 @@ export class MagicTextareaComponent implements OnInit {
       height: '55rem', // 55rem
       width: '35rem', // 35rem
       data: {
-        buttonLabel: 'save',
+        buttonLabel: 'Save',
+        buttonIcon: 'save',
         key: this.element.label,
         theme: JSON.parse(this.element.fValue),
+        // theme: this.element.fValue,
         elementType: 6,
         buttonStyle: {
           'background-color': '#282B2E !important',
@@ -186,7 +188,7 @@ export class MagicTextareaComponent implements OnInit {
           color: '#30D5C8',
 
           position: 'absolute',
-          right: '0.75rem',
+          right: '1.5rem',
         },
         modalPolicy: this.codeModalPolicy,
         // toBeUpdated: this.selectedElement['1240.theme'],

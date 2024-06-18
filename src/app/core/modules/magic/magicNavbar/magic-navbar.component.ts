@@ -389,16 +389,18 @@ export class MagicNavbarComponent implements OnInit {
         layout: {
           x: 0,
           y: 0,
-          rows: 7,
+          rows: 10,
           cols: 30,
         },
         theme: {
-          'background-color': '#484C50',
+          'background-color': '#373a3d',
           'font-family': 'poppins',
           color: 'white !important',
           'font-weight': '500',
           'font-size': '0.75rem !important',
           'line-height': '0.975rem',
+          'padding-left': '1rem',
+          'padding-top': '1rem',
         },
         elementType: 7,
         visible: {
@@ -614,35 +616,6 @@ export class MagicNavbarComponent implements OnInit {
       this.newFieldList.forEach((component: any) => {
         if (component.defaultDisabled) component.disabled = true;
       });
-
-      // getting device types
-
-      //   const data = {
-      //     "orgs_id": "00000002",
-      //     "departments_id": "00000001",
-      //     "users_id": "00000001",
-      //     "roles_id": "00000001",
-      //     "fields": {
-      //         "devicetypes_id" : {
-      //             "_id" : 1,
-      //             "devicetypes_id" : 1,
-      //             "query" : [
-      //                 ["devicetypes_id", "groupList", ""]
-      //             ]
-      //         },
-      //         "query": [
-      //             []
-      //         ]
-      //     },
-      //     "fieldViews": ["00000101","00000102","00000103","00000106","00000107","00000114","00000118","00000119","00000120","00000121","00000122","00000123","00000124","00000125","00000126","00000127","00000128","00000129","00000130","00000131","00001029","00001030","00001031","00001032","00001033","00001034", "00001040", "00001067"],
-      //     "collection": "devices"
-      // };
-
-      //   this.backendService.read(data).subscribe(
-      //     (result:any)=>{
-
-      //     }
-      //   )
     }
 
     // setTimeout(() => {
@@ -770,11 +743,7 @@ export class MagicNavbarComponent implements OnInit {
       (result: any) => {
         console.log('getExistingFields success', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
-          console.log(
-            'EXISTING field',
-            field.type,
-            TYPE_ENUM[field.type as number]
-          );
+          // console.log('EXISTING field', field);
           this.existingFieldList.push({
             ...field,
             icon: TYPE_ENUM[field.type as number],
@@ -885,6 +854,38 @@ export class MagicNavbarComponent implements OnInit {
     this.commonService.setAutoResizeTable(id);
   }
   deleteFieldView() {
+    const deleteFieldViewAlert = this.dialog.open(PopupComponent, {
+      height: '15rem', // 55rem
+      width: '28rem', // 35rem
+      data: {
+        key: 'Delete FieldView',
+        theme: {
+          color: 'red',
+          height: '2rem',
+        },
+        selectedElement: this.selectedElement,
+        elementType: 7,
+        buttonLabel: 'Delete',
+        buttonIcon: 'delete',
+        buttonStyle: {
+          'background-color': '#282B2E !important',
+          width: '5rem !important',
+          height: '2rem !important',
+          color: '#F36565',
+
+          position: 'absolute',
+          right: '1.5rem',
+        },
+        type: 'deleteFieldView',
+        modalPolicy: this.alertModalPolicy,
+      },
+    });
+
+    deleteFieldViewAlert.afterClosed().subscribe((data: any) => {
+      console.log('modal closed...', data);
+      if (data == 'deleteFieldView') {
+      }
+    });
     const fieldViewToBeDeleted = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -993,11 +994,10 @@ export class MagicNavbarComponent implements OnInit {
           data: {
             isError: true,
             title: error.error.message,
-          }
-        })
+          },
+        });
       }
-    )
-
+    );
   }
 
   saveField() {
@@ -1038,9 +1038,9 @@ export class MagicNavbarComponent implements OnInit {
   }
 
   deleteField() {
-    this.dialog.open(PopupComponent, {
-      height: '12rem', // 55rem
-      width: '35rem', // 35rem
+    const deleteFieldAlert = this.dialog.open(PopupComponent, {
+      height: '15rem', // 55rem
+      width: '28rem', // 35rem
       data: {
         key: 'Delete Field',
         theme: {
@@ -1049,7 +1049,8 @@ export class MagicNavbarComponent implements OnInit {
         },
         selectedElement: this.selectedElement,
         elementType: 7,
-        buttonLabel: 'delete',
+        buttonLabel: 'Delete',
+        buttonIcon: 'delete',
         buttonStyle: {
           'background-color': '#282B2E !important',
           width: '5rem !important',
@@ -1057,54 +1058,61 @@ export class MagicNavbarComponent implements OnInit {
           color: '#F36565',
 
           position: 'absolute',
-          right: '0.75rem',
+          right: '1.5rem',
         },
+        type: 'deleteField',
         modalPolicy: this.alertModalPolicy,
       },
     });
 
-    // const fieldViewToBeDeleted = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000011',
-    //   collection: 'fields',
-    //   query: [
-    //     ['_id', 'in', [this.selectedElement._id]],
-    //     // more array can be added
-    //   ],
-    // };
+    deleteFieldAlert.afterClosed().subscribe((data: any) => {
+      console.log('element data inside magic nav', data);
 
-    // // delete fieldviews
-    // this.backendService.delete(fieldViewToBeDeleted).subscribe(
-    //   (result) => {
-    //     console.log('!! response from delete', result);
-    //     this.activeTabIndex = 0;
-    //     this.selectTab(this.activeTabIndex, false);
-    //     this.commonService.changePage(0);
-    //     let removedFieldViewId = false;
-    //     this.snackBar.openFromComponent(ToasterComponent, {
-    //       duration: 5000,
-    //       horizontalPosition: 'start',
-    //       verticalPosition: 'bottom',
-    //       data: {
-    //         isSuccess: true,
-    //         title: 'Deleted Successfully',
-    //       },
-    //     });
-    //   },
-    //   (error: any) => {
-    //     console.log('!! error from delete', error);
-    //     this.snackBar.openFromComponent(ToasterComponent, {
-    //       duration: 5000,
-    //       horizontalPosition: 'start',
-    //       verticalPosition: 'bottom',
-    //       data: {
-    //         isError: true,
-    //         title: error.error.message,
-    //       },
-    //     });
-    //   }
-    // );
+      if (data == 'deleteField') {
+        const fieldViewToBeDeleted = {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+          users_id: '00000001',
+          roles_id: '00000011',
+          collection: 'fields',
+          query: [
+            ['_id', 'in', [this.selectedElement._id]],
+            // more array can be added
+          ],
+        };
+
+        // delete fieldviews
+        this.backendService.delete(fieldViewToBeDeleted).subscribe(
+          (result) => {
+            console.log('!! response from delete', result);
+            this.activeTabIndex = 0;
+            this.selectTab(this.activeTabIndex, false);
+            this.commonService.changePage(0);
+            let removedFieldViewId = false;
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: true,
+                title: 'Deleted Successfully',
+              },
+            });
+          },
+          (error: any) => {
+            console.log('!! error from delete', error);
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: error.error.message,
+              },
+            });
+          }
+        );
+      }
+    });
   }
 }

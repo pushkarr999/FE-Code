@@ -39,6 +39,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   currentInputValue = structuredClone(this.inputValue);
   title = this.elementData.key;
   buttonLabel = this.elementData.buttonLabel;
+  buttonIcon = this.elementData.buttonIcon;
 
   @ViewChild('popupContainer') popupContainer!: ElementRef;
   bodyPolicy: { [key: string]: any } = this.elementData.modalPolicy;
@@ -137,7 +138,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       },
     },
     valRepresentation: 2,
-    fIcon: 'magicDelete',
+    fIcon: this.buttonIcon,
     label: this.buttonLabel,
     cta: {
       click: {
@@ -459,11 +460,15 @@ export class PopupComponent implements OnInit, AfterViewInit {
     console.log('>>>>>>>>', this.bodyPolicy);
 
     if (this.elementData.elementType == 6) {
+      // save
       let newCode = this.bodyPolicy['00000123'].fValue;
       console.log('updated code', newCode);
 
+      // this.commonService.setCodeUpdate(JSON.stringify(newCode));
       this.commonService.setCodeUpdate(newCode);
     } else if (this.elementData.elementType == 7) {
+      // delete
+      this.dialogRef.close(this.elementData.type);
       console.log('delete modal opened');
       this.dialogRef.close('delete')
 
@@ -477,7 +482,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       //     ['_id', 'in', [this.elementData.selectedElement._id]],
       //     // more array can be added
       //   ],
-      };
+      // };
 
       // delete fieldviews
       //   this.backendService.delete(fieldViewToBeDeleted).subscribe(
@@ -510,6 +515,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       //       });
       //     }
       //   );
+    }
   }
 
   close() {
