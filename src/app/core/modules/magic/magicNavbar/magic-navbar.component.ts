@@ -445,65 +445,71 @@ export class MagicNavbarComponent implements OnInit {
     this.commonService
       .getSelectListener()
       .subscribe((element: { field: FieldInterface; action: string }) => {
-        console.log('selectedElement ', element);
-        this.selectedElement = element.field;
-        if (this.selectedElement['field_id']) {
-          this.selectedElement._id = this.selectedElement['field_id'];
-        }
-        const input = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000001',
-          resource_id: [this.selectedElement._id],
-          fields: {
-            projection: {},
-            fieldViews: [this.selectedElement.fieldviews_id],
-          },
-          collection: 'fields',
-        };
-        console.log('selectedElement ', input);
+        console.log('GETSELECT LISTENer ', element);
 
-        this.isLoading = true;
-        this.backendService.read(input).subscribe((data: any) => {
-          console.log('!! Read for selected element', data);
-          const editingFieldView = {
-            ...flattenObj(data.result.fieldView[0].view),
-            fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+        if (element.action == 'deselect') {
+          this.selectTab(0, false);
+        } else {
+          console.log('selectedElement ', element);
+          this.selectedElement = element.field;
+          if (this.selectedElement['field_id']) {
+            this.selectedElement._id = this.selectedElement['field_id'];
+          }
+          const input = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            resource_id: [this.selectedElement._id],
+            fields: {
+              projection: {},
+              fieldViews: [this.selectedElement.fieldviews_id],
+            },
+            collection: 'fields',
           };
-          const editingField = flattenObj(data.result.data);
-          this.selectedElement = {
-            ...editingFieldView,
-            ...editingField,
-            fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-          };
-          console.log('SELECTEDELEMENT', this.selectedElement);
+          console.log('selectedElement ', input);
 
-          const selectedKeys = Object.keys(this.selectedElement);
+          this.isLoading = true;
+          this.backendService.read(input).subscribe((data: any) => {
+            console.log('!! Read for selected element', data);
+            const editingFieldView = {
+              ...flattenObj(data.result.fieldView[0].view),
+              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            };
+            const editingField = flattenObj(data.result.data);
+            this.selectedElement = {
+              ...editingFieldView,
+              ...editingField,
+              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            };
+            console.log('SELECTEDELEMENT', this.selectedElement);
 
-          this.fieldsTabProperties.forEach((field: FieldInterface) => {
-            if (
-              field.key != undefined &&
-              selectedKeys.includes(field.key as string)
-            ) {
-              field.fValue = (this.selectedElement as any)[field.key];
-            }
-            if (
-              field.key != undefined &&
-              field.key == 'key' &&
-              element.action == 'create'
-            ) {
-              field.canEdit = true;
-            } else if (field.key != undefined && field.key == 'key') {
-              field.canEdit = false;
-            }
+            const selectedKeys = Object.keys(this.selectedElement);
+
+            this.fieldsTabProperties.forEach((field: FieldInterface) => {
+              if (
+                field.key != undefined &&
+                selectedKeys.includes(field.key as string)
+              ) {
+                field.fValue = (this.selectedElement as any)[field.key];
+              }
+              if (
+                field.key != undefined &&
+                field.key == 'key' &&
+                element.action == 'create'
+              ) {
+                field.canEdit = true;
+              } else if (field.key != undefined && field.key == 'key') {
+                field.canEdit = false;
+              }
+            });
+            this.isLoading = false;
           });
-          this.isLoading = false;
-        });
 
-        this.toggleDisabledTabs(false);
-        console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
-        this.selectTab(3, false);
+          this.toggleDisabledTabs(false);
+          console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
+          this.selectTab(3, false);
+        }
       });
   }
   toggleDisabledTabs(disabled: boolean) {

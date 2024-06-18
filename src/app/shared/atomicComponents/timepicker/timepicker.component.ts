@@ -169,13 +169,13 @@ export class TimepickerComponent {
 
     // Only allow 'A', 'M', 'P'
     if (!/^[AMP]+$/.test(key.toUpperCase())) {
-      event.preventDefault();
+      // event.preventDefault();
       return;
     }
 
     // Only allow 'AM' or 'PM'
     if (value !== 'AM' && value !== 'PM') {
-      event.preventDefault();
+      // event.preventDefault();
       return;
     }
   }

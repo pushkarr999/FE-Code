@@ -49,6 +49,7 @@ import { CardComponent } from './card/card.component';
 import { FloatingWindowComponent } from './floatingWindow/floating-window.component';
 // import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directive';
 import { CodeEditorComponent } from './codeEditor/code-editor.component';
+import { DebounceClickDirective } from '../directives/debounceClick.directive';
 
 @NgModule({
   declarations: [
@@ -115,6 +116,7 @@ import { CodeEditorComponent } from './codeEditor/code-editor.component';
     TableComponent,
     LabelTextComponent,
     CustomStyleDirectives,
+    DebounceClickDirective,
     BreadcrumbComponent,
     ChipsComponent,
     IconComponent,
