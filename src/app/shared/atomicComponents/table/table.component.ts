@@ -1266,7 +1266,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.key !== undefined
       ) {
         this.currentTarget = dropzone;
-        const element = document.getElementById(column.key);
+        const element = document.getElementById(column.key + 'data+column');
 
         // Typecast event to MouseEvent to access clientX
         var mouseEvent = event as MouseEvent;
@@ -1299,7 +1299,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   onDragLeave(event: Event, column: FieldInterface) {
     const dropzone = event.currentTarget as HTMLElement;
     if (column.key !== undefined) {
-      const element = document.getElementById(column.key);
+      const element = document.getElementById(column.key + 'data+column');
       this.renderer.setStyle(element, 'border', 'none');
     }
     dropzone.style.border = 'none';
@@ -1589,7 +1589,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   OnDragStart(item: any, itemComponent: any) {
     // console.log('Drag has started genuinely', item, itemComponent.el?.id);
     let key = itemComponent.el?.id;
-    const column = document.getElementById(key);
+    const column = document.getElementById(key + 'column');
     this.columnReordering = true;
     if (column) {
       this.renderer.setStyle(column, 'z-index', '2');
@@ -1601,7 +1601,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     // console.log('Drag has started genuinely', item, itemComponent.el?.id);
     let key = itemComponent.el?.id;
     this.columnReordering = false;
-    const column = document.getElementById(key);
+    const column = document.getElementById(key + 'column');
     if (column) {
       this.renderer.setStyle(column, 'z-index', '1');
       this.renderer.setStyle(column, 'border', 'none');
@@ -1617,7 +1617,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.magicModeEnabled &&
         !this.columnReordering
       ) {
-        const column = document.getElementById(element.key);
+        const column = document.getElementById(element.key + 'column');
         if (column !== null)
           this.renderer.setStyle(column, 'border-right', '1px solid #326EE9');
       }
@@ -1631,7 +1631,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.magicModeEnabled &&
       !this.columnReordering
     ) {
-      const column = document.getElementById(element.key);
+      const column = document.getElementById(element.key + 'column');
       if (column !== null) this.renderer.setStyle(column, 'border', 'none');
     }
   }
