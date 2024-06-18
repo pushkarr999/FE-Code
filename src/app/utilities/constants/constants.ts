@@ -51,7 +51,7 @@ export const TYPE_ENUM: EnumInterface = {
   7: 'many2one',
   8: 'many2many',
   9: 'link',
-  10: 'self field',
+  // 10: 'self field',
   11: 'integer',
 };
 

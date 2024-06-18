@@ -618,6 +618,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               data.query[0][2]
             );
             this.loading = true;
+            console.log('AUTO REIZE $FIELDVIEW ', data);
             this.backendService.updateAPI(data).subscribe(
               (result: any) => {
                 this.loading = false;
@@ -699,6 +700,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   onEmptyCell(item: any, itemComponent: any) {
+    console.log('CHILDS BEFORE DROP ', structuredClone(this.element.childs));
     let droppedElement = JSON.parse(
       item.dataTransfer.getData('application/json')
     );
@@ -745,8 +747,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       droppedElement['layout'].x = child['1240'].layout.x;
     } else {
       droppedElement['layout'].x =
-        child['1240'].layout.x + child['1240'].layout.cols - 1;
+        child['1240'].layout.x + child['1240'].layout.cols;
     }
+    console.log('DROPPED ELEMENT ', droppedElement);
     droppedElement['layout'].y = 0;
     droppedElement['layout'].rows = 1;
     droppedElement['layout'].cols = this.defaultCols;
@@ -954,7 +957,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     droppedView['isTable'] = 'true';
     this.commonService.handleSelect({
       field: droppedView,
-      action: 'create',
+      action: 'existingField',
+      // action: 'create',
     });
   }
 
@@ -997,7 +1001,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       },
       source: 'fieldviews',
     };
-
+    console.log('$FIELDVIEW createNew ', data);
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('result of fieldViews', result);
@@ -1119,6 +1123,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         'fieldviewsDATA Resized ',
         fieldViewData.data.view['1240'].layout
       );
+      console.log('$FIELDVIEW onresize ', fieldViewData);
 
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
@@ -1171,7 +1176,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
         for (let child of keys) {
           let clone = this.cloneColumns[child];
           let og = this.columns[child];
-          if (clone['1240'].layout.x != og['1240'].layout.x) {
+          if (
+            clone['1240'].layout.x != og['1240'].layout.x &&
+            og['1240'].key != 'check'
+          ) {
             console.log('There is a change in', og);
             if (this.magicModeEnabled) {
               let fields: FieldInterface = {};
@@ -1197,6 +1205,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 // "viewMapId": "00000001",
                 query: [['_id', 'in', [og.fieldviews_id]]],
               };
+              console.log('$FIELDVIEW onCOlumnCHanged ', fieldViewData);
               console.log('fieldviewsDATA ', fieldViewData);
               this.backendService.updateAPI(fieldViewData).subscribe(
                 (fieldViewResult: any) => {

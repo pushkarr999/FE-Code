@@ -14,6 +14,7 @@ import {
   isNotPresent,
   removeFromViewMap,
   unflattenObject,
+  updateKeyInViewMap,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import magictabInterface from 'src/app/utilities/interfaces/magictab.interface';
@@ -563,19 +564,23 @@ export class MagicNavbarComponent implements OnInit {
       (result: any) => {
         console.log('getExistingFields success', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
-          console.log(
-            'EXISTING field',
-            field.type,
-            TYPE_ENUM[field.type as number]
-          );
-          this.existingFieldList.push({
+          const existingField = {
             ...field,
-            icon: TYPE_ENUM[field.type as number],
+            icon: TYPE_ENUM[field.type as number] || 'string',
             action: 'existingField',
             field_id: field['_id'],
             // key: field['_id'],
             // help: VALUE_TYPE_ENUM[field.valueType as number],
-          });
+          };
+
+          console.log(
+            'EXISTING field',
+            field.type,
+            TYPE_ENUM[field.type as number],
+            TYPE_ENUM[field.type as number] || 'string',
+            existingField
+          );
+          this.existingFieldList.push(existingField);
         });
         this.isLoading = false;
       },
@@ -807,20 +812,70 @@ export class MagicNavbarComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.selectedElement._id]]],
     };
+    console.log('SAVE FIELD ', this.selectedElement, fields);
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
         console.log('!! response from updateAPI', fieldResult);
 
-        this.commonService.changePage(0);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Saved Successfully',
-          },
-        });
+        if (fields.key != this.selectedElement.key) {
+          let shouldStop = updateKeyInViewMap(
+            this.completeViewMap.view['body'],
+            this.selectedElement._id,
+            this.selectedElement.fieldviews_id,
+            fields.key
+          );
+          if (!shouldStop) {
+            shouldStop = updateKeyInViewMap(
+              this.completeViewMap.view['header'],
+              this.selectedElement._id,
+              this.selectedElement.fieldviews_id,
+              fields.key
+            );
+            if (!shouldStop) {
+              shouldStop = updateKeyInViewMap(
+                this.completeViewMap.view['footer'],
+                this.selectedElement._id,
+                this.selectedElement.fieldviews_id,
+                fields.key
+              );
+            }
+          }
+          const viewMapData = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            data: {
+              view: this.completeViewMap.view,
+            },
+            source: 'viewmaps',
+            // "viewMapId": "00000001",
+            query: [['_id', 'in', [this.completeViewMap._id]]],
+          };
+          this.backendService.updateAPI(viewMapData).subscribe(
+            (result) => {
+              console.log('!! response from updateAPI', result);
+
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isSuccess: true,
+                  title: 'Saved Successfully',
+                },
+              });
+              this.fieldsTabProperties[1].canEdit = false;
+              this.commonService.changePage(0);
+            },
+            (error) => {
+              console.log('!! error from updateAPI', error);
+            }
+          );
+        } else {
+          this.commonService.changePage(0);
+        }
+
         // this.notifyMain();
       },
       (error: any) => {

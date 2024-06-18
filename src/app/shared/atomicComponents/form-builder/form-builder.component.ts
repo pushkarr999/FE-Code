@@ -322,7 +322,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     else return [];
   }
   onPositionChanged(item: string) {
-    if (this.magicModeEnabled && !this.dontHandleSelect) {
+    if (
+      this.magicModeEnabled &&
+      !this.dontHandleSelect &&
+      this.gridsterPolicy[item] != undefined
+    ) {
       let fields: FieldInterface = {};
       let fieldViews: FieldInterface = {};
       let extra = {};
@@ -598,7 +602,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           field_id: item.field_id,
         };
 
-        this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
+        this.insertInViewMap(
+          viewMapObj,
+          fieldObj,
+          result.savedData,
+          'existingField'
+        );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -677,7 +686,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   // This updates viewMap on drag and drop of new fields
-  insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
+  insertInViewMap(
+    obj: any,
+    field: FieldInterface,
+    fieldView: FieldInterface,
+    action: string = 'create'
+  ) {
     let id: string = field._id || '';
     if (id !== '') {
       if (this.gridKey == 'header') {
@@ -745,7 +759,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
         this.commonService.handleSelect({
           field: floatingWindow,
-          action: 'create', // can be existingField
+          action: action, // can be existingField
         });
         this.commonService.changePage(0);
         this.snackBar.openFromComponent(ToasterComponent, {
