@@ -25,7 +25,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     fIcon: 'search',
   };
   ngOnInit(): void {
-    console.log('ACCORDION ELEMENT ', this.element);
+    console.log('ACCORDION ELEMENT ', structuredClone(this.element));
 
     this.filteredList = structuredClone(this.existingFieldList);
   }

@@ -11,4 +11,8 @@ export class MagicDropdownComponent {
   ngOnInit() {
     this.element['isMultiSelect'] = false;
   }
+
+  changeViewType() {
+    console.log('viewType changed..');
+  }
 }

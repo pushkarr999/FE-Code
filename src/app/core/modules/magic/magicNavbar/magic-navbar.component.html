@@ -41,6 +41,8 @@
           [element]="item"></app-magic-dropdown>
       </ng-container>
       <div class="buttonDiv">
+        <app-magic-button (click)="deleteViewMap()"
+          [element]="{label:'Delete' ,fIcon:'magicDelete',disabled:true,canEdit:true,theme:{border:'1px solid #F36565',color:'#F36565'}}"></app-magic-button>
         <app-magic-button (click)="saveViewMap()"
           [element]="{label:'SAVE',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
       </div>

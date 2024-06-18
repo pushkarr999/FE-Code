@@ -329,7 +329,7 @@ export class MagicNavbarComponent implements OnInit {
     },
     {
       key: 'type',
-      fValue: 'pineapple',
+      fValue: 'hard coded type',
       label: 'Types',
       valRepresentation: 20,
       canEdit: true,
@@ -340,46 +340,46 @@ export class MagicNavbarComponent implements OnInit {
           label: 'ILM',
           canEdit: false,
         },
-        {
-          key: 'type2',
-          label: 'RTU',
-          canEdit: false,
-        },
-        {
-          key: 'type3',
-          label: 'pineapple',
-          canEdit: false,
-        },
-        {
-          key: 'type1',
-          label: 'ILM',
-          canEdit: false,
-        },
-        {
-          key: 'type2',
-          label: 'RTU',
-          canEdit: false,
-        },
-        {
-          key: 'type3',
-          label: 'pineapple',
-          canEdit: false,
-        },
-        {
-          key: 'type1',
-          label: 'ILM',
-          canEdit: false,
-        },
-        {
-          key: 'type2',
-          label: 'RTU',
-          canEdit: false,
-        },
-        {
-          key: 'type3',
-          label: 'pineapple',
-          canEdit: false,
-        },
+        // {
+        //   key: 'type2',
+        //   label: 'RTU',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type3',
+        //   label: 'pineapple',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type1',
+        //   label: 'ILM',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type2',
+        //   label: 'RTU',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type3',
+        //   label: 'pineapple',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type1',
+        //   label: 'ILM',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type2',
+        //   label: 'RTU',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type3',
+        //   label: 'pineapple',
+        //   canEdit: false,
+        // },
       ],
     },
   ];
@@ -586,7 +586,6 @@ export class MagicNavbarComponent implements OnInit {
     this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
-        console.log('!! response from read viewMap in ');
         console.log('COMPLETE VIEW_MAP', completeViewMap);
         this.completeViewMap = completeViewMap;
         console.log(
@@ -598,6 +597,8 @@ export class MagicNavbarComponent implements OnInit {
         this.viewMapTabProperties.forEach((field) => {
           if (field.key == 'name') {
             field.fValue = completeViewMap.name;
+          } else if (field.key == 'type') {
+            field.fValue = completeViewMap.type;
           }
         });
       });
@@ -618,32 +619,41 @@ export class MagicNavbarComponent implements OnInit {
         if (component.defaultDisabled) component.disabled = true;
       });
 
-      // // get device types
-      //   const data = {
-      //     "orgs_id": "00000002",
-      //     "departments_id": "00000001",
-      //     "users_id": "00000001",
-      //     "roles_id": "00000001",
-      //     "fields": {
-      //         "devicetypes_id" : {
-      //             "_id" : 1,
-      //             "devicetypes_id" : 1,
-      //             "query" : [
-      //                 ["devicetypes_id", "groupList", ""]
-      //             ]
-      //         },
-      //         "query": [
-      //             []
-      //         ]
-      //     },
-      //     "fieldViews": [],
-      //     "collection": "devices"
-      // };
+      console.log('selected element in detail view..', this.selectedElement);
 
-      // this.backendService.read(data).subscribe((result:any)=>{
-      //   console.log("!! response from read", result);
+      // get device types
+      const data = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        fields: {
+          projection: {
+            devicetypes_id: {
+              _id: 1,
+              devicetypes_id: 1,
+            },
+          },
+          query: [['devicetypes_id', 'groupList', '']],
+          fieldViews: ['00001708'], // fieldviewId of the ui element
+          conditionSource: ['getSource', 'eq', 0],
+        },
+        collection: 'devices',
+      };
 
-      // })
+      this.backendService.read(data).subscribe((result: any) => {
+        console.log('!! response from read', result);
+
+        const valueOptions = this.createDeviceTypeObjects(result.result.data);
+
+        console.log('value option array', valueOptions);
+
+        this.viewMapTabProperties.forEach((field) => {
+          if (field.key == 'type') {
+            field.valueOptions = valueOptions;
+          }
+        });
+      });
     }
 
     // setTimeout(() => {
@@ -734,6 +744,15 @@ export class MagicNavbarComponent implements OnInit {
         },
       },
     });
+  }
+
+  createDeviceTypeObjects(data: any) {
+    const result = data.devicetypes_id.map((item: any, index: any) => ({
+      key: item._id,
+      label: item.devicetypes_id,
+      // deviceTypeId: item._id,
+    }));
+    return result;
   }
 
   getExistingFields() {
@@ -835,15 +854,27 @@ export class MagicNavbarComponent implements OnInit {
   }
   saveFieldView() {
     let fieldviews: any = {};
+
     console.log('FIELDVIEWS: ', this.selectedElement);
+
     const selectedElementKeys = Object.keys(this.selectedElement);
+
     selectedElementKeys.forEach((key) => {
       if (FIELDVIEW_PROPERTIES.includes(key)) {
         fieldviews[key] = (this.selectedElement as any)[key];
       }
     });
+
     fieldviews = unflattenObject(fieldviews);
-    console.log('FIELDVIEWS: ', fieldviews);
+
+    fieldviews['1240'].theme = JSON.parse(fieldviews['1240'].theme);
+
+    console.log(
+      'FIELDVIEWS: ',
+      fieldviews['1240'].theme,
+      typeof fieldviews['1240'].theme
+      // fieldviews['1240'].theme.includes(`"\"`)
+    );
 
     const fieldViewData: any = {
       orgs_id: '00000002',
@@ -855,31 +886,34 @@ export class MagicNavbarComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.selectedElement.fieldviews_id]]],
     };
-    this.backendService.updateAPI(fieldViewData).subscribe(
-      (fieldResult: any) => {
-        console.log('!! response from updateAPI', fieldResult);
-        if (isNotPresent(this.selectedElement.isTable))
-          this.commonService.changePage(0);
+    // this.backendService.updateAPI(fieldViewData).subscribe(
+    //   (fieldResult: any) => {
+    //     console.log('!! response from updateAPI', fieldResult);
+    //     if (isNotPresent(this.selectedElement.isTable))
+    //       this.commonService.changePage(0);
 
-        this.autoResizeTable(this.selectedElement.fieldviews_id || '');
-        // this.notifyMain();
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Saved Successfully',
-          },
-        });
-      },
-      (error: any) => {
-        console.log('!! error from updateAPI', error);
-      }
-    );
+    //     this.autoResizeTable(this.selectedElement.fieldviews_id || '');
+    //     // this.notifyMain();
+    //     this.snackBar.openFromComponent(ToasterComponent, {
+    //       duration: 5000,
+    //       horizontalPosition: 'start',
+    //       verticalPosition: 'bottom',
+    //       data: {
+    //         isSuccess: true,
+    //         title: 'Saved Successfully',
+    //       },
+    //     });
+    //   },
+    //   (error: any) => {
+    //     console.log('!! error from updateAPI', error);
+    //   }
+    // );
   }
   autoResizeTable(id: string) {
     this.commonService.setAutoResizeTable(id);
+  }
+  deleteViewMap() {
+    console.log('delete viewMap clicked');
   }
   deleteFieldView() {
     const deleteFieldViewAlert = this.dialog.open(PopupComponent, {

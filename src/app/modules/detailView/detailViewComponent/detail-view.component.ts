@@ -344,6 +344,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       users_id: '00000001',
       roles_id: '00000001',
       fields: {
+        // projection: { ...projection, dTypeId: 1 },
         projection: projection,
         query: query,
         fieldViews: fieldviews_id,
