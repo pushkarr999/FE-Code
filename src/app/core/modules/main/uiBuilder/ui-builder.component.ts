@@ -470,7 +470,7 @@ export class UiBuilderComponent {
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
-      !keysInPolicy.includes(droppedElement['1240'].key)
+      !keysInPolicy.includes(droppedElement['1240']._id)
     ) {
       droppedElement['1240']['layout'].x = itemComponent.x;
       droppedElement['1240']['layout'].y = itemComponent.y;

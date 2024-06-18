@@ -1,4 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -8,8 +9,13 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class MagicDropdownComponent {
   @Input() element!: FieldInterface;
+  @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
   ngOnInit() {
     this.element['isMultiSelect'] = false;
+  }
+  selectionChange(event: MatSelectChange) {
+    console.log('selection change ', event, this.selectEmitter);
+    this.selectEmitter.emit(event);
   }
 
 }

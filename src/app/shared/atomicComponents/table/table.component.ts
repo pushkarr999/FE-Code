@@ -54,7 +54,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   addLeft!: boolean;
   defaultCols: number = 5;
   minCols: number = 5;
-  totalCols: number = 58;
+  totalCols: number = 56;
   numberOfEvents: number = -1;
 
   callResize = false;
@@ -996,7 +996,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.createFields(fields, fieldViews);
     } else if (
       droppedElement['action'] == 'existingField' &&
-      !keysInPolicy.includes(droppedElement.key)
+      !keysInPolicy.includes(droppedElement._id)
     ) {
       this.createFieldViews(itemComponent, droppedElement);
     } else {

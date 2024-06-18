@@ -335,6 +335,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (error) => {
         console.log('!! error from read', error);
         this.isLoading = true;
+        this.isBodyLoading = false;
       }
     );
   }
@@ -396,6 +397,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       },
       (error) => {
         console.log('!! error from read', error);
+        this.isBodyLoading = false;
         this.isLoading = true;
       }
     );

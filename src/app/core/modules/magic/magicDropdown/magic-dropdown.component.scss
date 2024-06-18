@@ -101,3 +101,18 @@
   stroke: #6c757d;
   width: 0.5rem;
 }
+
+.magicDropdownContainer {
+  ::ng-deep
+    .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined)
+    .mat-mdc-form-field-infix {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 1rem;
+  }
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+}

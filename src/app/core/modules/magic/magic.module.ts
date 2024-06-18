@@ -13,6 +13,7 @@ import { MagicButtonComponent } from './magicButton/magic-button.component';
 import { MagicTextareaComponent } from './magicTextarea/magic-textarea.component';
 import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 import { FormsModule } from '@angular/forms';
+import { MagicNavigationComponent } from './magicNavigation/magic-navigation.component';
 
 @NgModule({
   declarations: [
@@ -25,8 +26,9 @@ import { FormsModule } from '@angular/forms';
     MagicCheckboxComponent,
     MagicButtonComponent,
     MagicTextareaComponent,
+    MagicNavigationComponent,
   ],
-  imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
-  exports: [MagicNavbarComponent],
+  imports: [CommonModule, MaterialModule, DirectivesModule,FormsModule],
+  exports: [MagicNavbarComponent, MagicNavigationComponent],
 })
 export class MagicModule {}

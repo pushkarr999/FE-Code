@@ -31,7 +31,7 @@ export class CommonService {
     key: '',
     grid: '',
   };
-
+  navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   userDetails!: UserDetailInterface;
 
   private completeViewMap = new BehaviorSubject<any>('');
@@ -49,6 +49,9 @@ export class CommonService {
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
+  private navbarPolicyListener = new BehaviorSubject<{
+    [key: string]: { [key: string]: FieldInterface };
+  }>({});
 
   getCompleteViewMap() {
     return this.completeViewMap.asObservable();
@@ -56,6 +59,23 @@ export class CommonService {
 
   setCompleteViewMap(completeViewMap: any) {
     this.completeViewMap.next(completeViewMap);
+  }
+
+  setNavbarPolicy(navbarPolicy: {
+    [key: string]: { [key: string]: FieldInterface };
+  }) {
+    console.log('$NAVBAR: ', navbarPolicy);
+
+    this.navbarPolicy = navbarPolicy;
+    this.navbarPolicyListener.next(navbarPolicy);
+  }
+  getNavbarPolicy(): {
+    [key: string]: { [key: string]: FieldInterface };
+  } {
+    return this.navbarPolicy;
+  }
+  getNavbarPolicyListener() {
+    return this.navbarPolicyListener.asObservable();
   }
 
   getSelectedElement() {

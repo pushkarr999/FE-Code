@@ -14,6 +14,25 @@
 .bodyContainer {
   width: 83.33%;
   background-color: white;
+  .magicTopNavBav {
+    height: 13%;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-x: hidden;
+    overflow-y: hidden;
+    box-shadow: 0px 2px 4px 0px #0000001f;
+    position: relative;
+    z-index: 1;
+    .magicHeader {
+      background-color: var(--magic-tabs-background-color);
+    }
+    .magicNavigation {
+      background-color: var(--magic-toolbar-background-color);
+      height: 100%;
+    }
+  }
 }
 .backdropClass {
   background-color: transparent;

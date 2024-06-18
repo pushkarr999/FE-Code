@@ -1,5 +1,5 @@
 <div class="listViewComponent">
-  <div class="headerListView">
+  <div class="headerListView" *ngIf="!isMagicModeEnabled">
     <app-breadcrumb></app-breadcrumb>
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder [bgColor]="'#fff'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['header']"

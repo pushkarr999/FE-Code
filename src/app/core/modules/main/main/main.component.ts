@@ -2206,6 +2206,7 @@ export class MainComponent {
           result.result.fieldView,
           {}
         );
+        this.commonService.setNavbarPolicy(this.navbarPolicy);
         this.route.queryParams.subscribe((params) => {
           if (params['magic'] != undefined) {
             this.magicModeEnabled = params['magic'];

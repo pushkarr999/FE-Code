@@ -170,7 +170,9 @@ td {
   overflow: scroll;
   background-color: white;
   height: calc(100% - 32px);
-  scrollbar-gutter: stable;
+  // scrollbar-gutter: stable;
+  scrollbar-gutter: stable both-edges;
+
   width: calc(100% + 6px);
 }
 

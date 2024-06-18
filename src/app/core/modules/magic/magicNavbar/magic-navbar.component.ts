@@ -594,11 +594,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
         console.log('!! response from read viewMap in ');
         console.log('COMPLETE VIEW_MAP', completeViewMap);
         this.completeViewMap = completeViewMap;
-        console.log(
-          'inside setCompleteViewMap',
-          structuredClone(this.completeViewMap),
-          structuredClone(completeViewMap)
-        );
 
         this.viewMapTabProperties.forEach((field) => {
           if (field.key == 'name') {
@@ -622,33 +617,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
       this.newFieldList.forEach((component: any) => {
         if (component.defaultDisabled) component.disabled = true;
       });
-
-      // // get device types
-      //   const data = {
-      //     "orgs_id": "00000002",
-      //     "departments_id": "00000001",
-      //     "users_id": "00000001",
-      //     "roles_id": "00000001",
-      //     "fields": {
-      //         "devicetypes_id" : {
-      //             "_id" : 1,
-      //             "devicetypes_id" : 1,
-      //             "query" : [
-      //                 ["devicetypes_id", "groupList", ""]
-      //             ]
-      //         },
-      //         "query": [
-      //             []
-      //         ]
-      //     },
-      //     "fieldViews": [],
-      //     "collection": "devices"
-      // };
-
-      // this.backendService.read(data).subscribe((result:any)=>{
-      //   console.log("!! response from read", result);
-
-      // })
     }
 
     // setTimeout(() => {
@@ -825,6 +793,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
       source: 'viewmaps',
       query: [['_id', 'in', [this.completeViewMap._id]]],
     };
+    console.log('save clicked in viewMap tab', viewMapData);
     this.backendService.updateAPI(viewMapData).subscribe(
       (result) => {
         console.log('!! response from updateAPI', result);

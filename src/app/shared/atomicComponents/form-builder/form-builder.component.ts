@@ -576,7 +576,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
-      !keysInPolicy.includes(droppedElement.key)
+      !keysInPolicy.includes(droppedElement._id)
     ) {
       if (droppedElement['layout'] == undefined) {
         droppedElement = { ...droppedElement, layout: {} };

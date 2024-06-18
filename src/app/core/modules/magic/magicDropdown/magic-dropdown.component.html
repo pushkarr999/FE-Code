@@ -1,12 +1,13 @@
-<div class="dropdownContainer">
-  <label class="magicDropdownLabel" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
+<div class="magicDropdownContainer">
+  <label class="magicDropdownLabel" *ngIf="element.label && element.label.length>0"
+    [ngClass]="{ 'disabled-label': !element.canEdit }">{{
     element.label
-    }}<span class='magicDropdownLabel'>:</span></label>
+    }}<span class='magicDropdownLabel' *ngIf="element.label && element.label.length>0">:</span></label>
   <mat-form-field appearance="outline" class="dropDownInputField"
     [ngClass]="{ disabled: !element.canEdit, maxWidth: element.visibility != 3 }">
     <div class="dropdown">
       <mat-select class="matSelect" #dropdown [disabled]="!element.canEdit" [(ngModel)]="element.fValue"
-        (openedChange)="(dropdown.toggle)" [placeholder]="'placeholder'">
+        (selectionChange)="selectionChange($event)" (openedChange)="(dropdown.toggle)" [placeholder]="'placeholder'">
         <!-- <mat-option *ngIf="element?.valueOptions?.length == 0 " value="null" class="matOptions">
           <mat-icon svgIcon="loader"></mat-icon>
         </mat-option> -->
