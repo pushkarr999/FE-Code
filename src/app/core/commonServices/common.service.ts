@@ -6,6 +6,8 @@ import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
+import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
+import SelectedItem from 'src/app/utilities/interfaces/gridType.interface';
 import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
@@ -25,6 +27,10 @@ export class CommonService {
   editMode: boolean = false;
   currentUrl: any;
   globalSaveForms: { [key: string]: any } = {};
+  selectedElement: GridTypeInterface = {
+    key: '',
+    grid: '',
+  };
 
   userDetails!: UserDetailInterface;
 
@@ -42,6 +48,7 @@ export class CommonService {
   private selectListener = new Subject<FloatingWindowInterface>();
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
+  private magicModeSelectedElement = new Subject<GridTypeInterface>();
 
   getCompleteViewMap() {
     return this.completeViewMap.asObservable();
@@ -49,6 +56,22 @@ export class CommonService {
 
   setCompleteViewMap(completeViewMap: any) {
     this.completeViewMap.next(completeViewMap);
+  }
+
+  getSelectedElement() {
+    return this.magicModeSelectedElement.asObservable();
+  }
+
+  setSelectedElement(elementKey: GridTypeInterface) {
+    this.magicModeSelectedElement.next(elementKey);
+  }
+
+  getSelectedElementKey() {
+    return this.selectedElement;
+  }
+
+  setSelectedElementKey(key: GridTypeInterface) {
+    this.selectedElement = key;
   }
 
   getCodeUpdate() {

@@ -22,6 +22,11 @@
     border-left: 1px solid var(--magic-cards-border-color);
     margin-left: 0.75rem;
     padding-left: 0.75rem;
+
+    max-width: 100%;
+    overflow: hidden;
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
   }
   .magicCardsIcon {
     width: 1rem;

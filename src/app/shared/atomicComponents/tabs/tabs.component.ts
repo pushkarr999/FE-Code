@@ -36,6 +36,9 @@ import ViewMapInterface, {
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
+import { GRID_TYPES } from 'src/app/utilities/constants/constants';
+import { Subscription } from 'rxjs';
+import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 
 @Component({
   selector: 'app-tabs',
@@ -210,6 +213,7 @@ export class TabsComponent implements AfterViewInit {
   fieldViewData: Array<any> = [];
   addTabAndContainer = ['tab', 'container'];
   addFieldInViewMap: any = {};
+  selectedSubscription!: Subscription;
   tabIndex: number = 0;
   tabChilds: any;
   cloneTabs: any;
@@ -411,11 +415,133 @@ export class TabsComponent implements AfterViewInit {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
       });
+
+    //This listener is for editing field and fieldView of selected element
+    this.selectedSubscription = this.commonService
+      .getSelectedElement()
+      .subscribe((elementKey: GridTypeInterface) => {
+        const preSelectedElement = this.commonService.getSelectedElementKey();
+        console.log(
+          'Selected Element',
+          elementKey,
+          preSelectedElement,
+          this.tabs
+        );
+
+        if (
+          this.magicModeEnabled &&
+          elementKey.grid == GRID_TYPES[3] &&
+          this.tabs[elementKey.key] !== undefined
+        ) {
+          console.log('Inside first if');
+          this.commonService.handleSelect({
+            field: this.tabs[elementKey.key],
+            action: 'edit',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey(elementKey);
+          }, 100);
+        }
+
+        if (
+          preSelectedElement.grid == GRID_TYPES[3] &&
+          preSelectedElement.grid == elementKey.grid &&
+          preSelectedElement.key == elementKey.key &&
+          this.tabs[elementKey.key] !== undefined
+        ) {
+          this.commonService.handleSelect({
+            field: this.tabs[elementKey.key],
+            action: 'deselect',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+            });
+          }, 100);
+        }
+
+        //This is the conditions for entire tab select
+        if (
+          this.magicModeEnabled &&
+          elementKey.grid == GRID_TYPES[5] &&
+          this.element !== undefined
+        ) {
+          console.log('Inside first if');
+          this.commonService.handleSelect({
+            field: this.element,
+            action: 'edit',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey(elementKey);
+          }, 100);
+          const element = document.getElementById(elementKey.key + 'tabs');
+          if (element !== undefined)
+            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+        }
+
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[5] &&
+          elementKey.grid !== GRID_TYPES[5] &&
+          this.element !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'tabs'
+          );
+          console.log('Inside third if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+        // console.log('Before third if', preSelectedElement, this.gridsterPolicy);
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[5] &&
+          preSelectedElement.key !== elementKey.key &&
+          this.element !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'tabs'
+          );
+          console.log('Inside third if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+
+        //This condition de-selects selected element when selected element if clicked
+        if (
+          preSelectedElement.grid == GRID_TYPES[5] &&
+          preSelectedElement.grid == elementKey.grid &&
+          preSelectedElement.key == elementKey.key &&
+          this.element !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'tabs'
+          );
+          this.commonService.handleSelect({
+            field: this.element,
+            action: 'deselect',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+            });
+          }, 100);
+          console.log('Inside fourth if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+      });
     console.log('Last tab value ', this.lastTabValue);
   }
 
   ngOnChanges() {
     this.setGridsterOptions();
+  }
+
+  ngOnDestroy() {
+    this.selectedSubscription.unsubscribe();
   }
 
   lastTab() {
@@ -811,6 +937,7 @@ export class TabsComponent implements AfterViewInit {
   }
 
   addNewTab() {
+    
     // for(let addTAndC of this.addTabAndContainer){
     this.addFieldsForNewTab(this.addTabAndContainer[this.tabIndex]);
     // }
@@ -830,6 +957,7 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs++;
     this.nextDisabled = false;
+
   }
 
   addFieldsForNewTab(type: string) {
@@ -1043,11 +1171,27 @@ export class TabsComponent implements AfterViewInit {
     // );
   }
 
-  selectItem(item: any, event: Event) {
+  selectItem(item: any, event: any): void {
+    console.log('Calling Set');
     event.stopPropagation();
     if (this.magicModeEnabled) {
-      console.log('Handle select open floating window ', item);
-      this.commonService.handleSelect({ field: item, action: 'edit' });
+      if (item !== undefined)
+        this.commonService.setSelectedElement({
+          key: item,
+          grid: GRID_TYPES[3],
+        });
+    }
+  }
+
+  selectItemTab(item: any, event: any): void {
+    console.log('Calling Set');
+    event.stopPropagation();
+    if (this.magicModeEnabled) {
+      if (item !== undefined)
+        this.commonService.setSelectedElement({
+          key: item,
+          grid: GRID_TYPES[5],
+        });
     }
   }
 

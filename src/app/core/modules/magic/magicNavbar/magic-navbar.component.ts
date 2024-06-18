@@ -16,6 +16,7 @@ import {
   isNotPresent,
   removeFromViewMap,
   unflattenObject,
+  updateKeyInViewMap,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import magictabInterface from 'src/app/utilities/interfaces/magictab.interface';
@@ -624,65 +625,71 @@ export class MagicNavbarComponent implements OnInit {
     this.commonService
       .getSelectListener()
       .subscribe((element: { field: FieldInterface; action: string }) => {
-        console.log('selectedElement ', element);
-        this.selectedElement = element.field;
-        if (this.selectedElement['field_id']) {
-          this.selectedElement._id = this.selectedElement['field_id'];
-        }
-        const input = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000001',
-          resource_id: [this.selectedElement._id],
-          fields: {
-            projection: {},
-            fieldViews: [this.selectedElement.fieldviews_id],
-          },
-          collection: 'fields',
-        };
-        console.log('selectedElement ', input);
+        console.log('GETSELECT LISTENer ', element);
 
-        this.isLoading = true;
-        this.backendService.read(input).subscribe((data: any) => {
-          console.log('!! Read for selected element', data);
-          const editingFieldView = {
-            ...flattenObj(data.result.fieldView[0].view),
-            fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+        if (element.action == 'deselect') {
+          this.selectTab(0, false);
+        } else {
+          console.log('selectedElement ', element);
+          this.selectedElement = element.field;
+          if (this.selectedElement['field_id']) {
+            this.selectedElement._id = this.selectedElement['field_id'];
+          }
+          const input = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            resource_id: [this.selectedElement._id],
+            fields: {
+              projection: {},
+              fieldViews: [this.selectedElement.fieldviews_id],
+            },
+            collection: 'fields',
           };
-          const editingField = flattenObj(data.result.data);
-          this.selectedElement = {
-            ...editingFieldView,
-            ...editingField,
-            fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-          };
-          console.log('SELECTEDELEMENT', this.selectedElement);
+          console.log('selectedElement ', input);
 
-          const selectedKeys = Object.keys(this.selectedElement);
+          this.isLoading = true;
+          this.backendService.read(input).subscribe((data: any) => {
+            console.log('!! Read for selected element', data);
+            const editingFieldView = {
+              ...flattenObj(data.result.fieldView[0].view),
+              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            };
+            const editingField = flattenObj(data.result.data);
+            this.selectedElement = {
+              ...editingFieldView,
+              ...editingField,
+              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            };
+            console.log('SELECTEDELEMENT', this.selectedElement);
 
-          this.fieldsTabProperties.forEach((field: FieldInterface) => {
-            if (
-              field.key != undefined &&
-              selectedKeys.includes(field.key as string)
-            ) {
-              field.fValue = (this.selectedElement as any)[field.key];
-            }
-            if (
-              field.key != undefined &&
-              field.key == 'key' &&
-              element.action == 'create'
-            ) {
-              field.canEdit = true;
-            } else if (field.key != undefined && field.key == 'key') {
-              field.canEdit = false;
-            }
+            const selectedKeys = Object.keys(this.selectedElement);
+
+            this.fieldsTabProperties.forEach((field: FieldInterface) => {
+              if (
+                field.key != undefined &&
+                selectedKeys.includes(field.key as string)
+              ) {
+                field.fValue = (this.selectedElement as any)[field.key];
+              }
+              if (
+                field.key != undefined &&
+                field.key == 'key' &&
+                element.action == 'create'
+              ) {
+                field.canEdit = true;
+              } else if (field.key != undefined && field.key == 'key') {
+                field.canEdit = false;
+              }
+            });
+            this.isLoading = false;
           });
-          this.isLoading = false;
-        });
 
-        this.toggleDisabledTabs(false);
-        console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
-        this.selectTab(3, false);
+          this.toggleDisabledTabs(false);
+          console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
+          this.selectTab(3, false);
+        }
       });
   }
   toggleDisabledTabs(disabled: boolean) {
@@ -743,15 +750,23 @@ export class MagicNavbarComponent implements OnInit {
       (result: any) => {
         console.log('getExistingFields success', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
-          // console.log('EXISTING field', field);
-          this.existingFieldList.push({
+          const existingField = {
             ...field,
-            icon: TYPE_ENUM[field.type as number],
+            icon: TYPE_ENUM[field.type as number] || 'string',
             action: 'existingField',
             field_id: field['_id'],
             // key: field['_id'],
             // help: VALUE_TYPE_ENUM[field.valueType as number],
-          });
+          };
+
+          console.log(
+            'EXISTING field',
+            field.type,
+            TYPE_ENUM[field.type as number],
+            TYPE_ENUM[field.type as number] || 'string',
+            existingField
+          );
+          this.existingFieldList.push(existingField);
         });
         this.isLoading = false;
       },
@@ -1015,20 +1030,70 @@ export class MagicNavbarComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.selectedElement._id]]],
     };
+    console.log('SAVE FIELD ', this.selectedElement, fields);
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
         console.log('!! response from updateAPI', fieldResult);
 
-        this.commonService.changePage(0);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Saved Successfully',
-          },
-        });
+        if (fields.key != this.selectedElement.key) {
+          let shouldStop = updateKeyInViewMap(
+            this.completeViewMap.view['body'],
+            this.selectedElement._id,
+            this.selectedElement.fieldviews_id,
+            fields.key
+          );
+          if (!shouldStop) {
+            shouldStop = updateKeyInViewMap(
+              this.completeViewMap.view['header'],
+              this.selectedElement._id,
+              this.selectedElement.fieldviews_id,
+              fields.key
+            );
+            if (!shouldStop) {
+              shouldStop = updateKeyInViewMap(
+                this.completeViewMap.view['footer'],
+                this.selectedElement._id,
+                this.selectedElement.fieldviews_id,
+                fields.key
+              );
+            }
+          }
+          const viewMapData = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            data: {
+              view: this.completeViewMap.view,
+            },
+            source: 'viewmaps',
+            // "viewMapId": "00000001",
+            query: [['_id', 'in', [this.completeViewMap._id]]],
+          };
+          this.backendService.updateAPI(viewMapData).subscribe(
+            (result) => {
+              console.log('!! response from updateAPI', result);
+
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isSuccess: true,
+                  title: 'Saved Successfully',
+                },
+              });
+              this.fieldsTabProperties[1].canEdit = false;
+              this.commonService.changePage(0);
+            },
+            (error) => {
+              console.log('!! error from updateAPI', error);
+            }
+          );
+        } else {
+          this.commonService.changePage(0);
+        }
+
         // this.notifyMain();
       },
       (error: any) => {
