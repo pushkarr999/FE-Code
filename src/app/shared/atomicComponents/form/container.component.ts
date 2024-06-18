@@ -6,7 +6,13 @@ import {
   isNotPresent,
   unflattenObject,
 } from './../../../utilities/helpers';
-import { Component, HostListener, Input, ViewChild } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  Input,
+  Renderer2,
+  ViewChild,
+} from '@angular/core';
 import {
   CompactType,
   DisplayGrid,
@@ -15,13 +21,18 @@ import {
   GridsterConfig,
 } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  GRID_TYPES,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import EnumInterface from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-container',
@@ -40,6 +51,7 @@ export class ContainerComponent {
   @Input() gridKey!: string;
 
   activeGridsterOptions!: GridsterConfig;
+  selectedSubscription!: Subscription;
 
   formOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
@@ -98,7 +110,8 @@ export class ContainerComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private renderer: Renderer2
   ) {}
   ngOnInit() {
     // if (this.element.childs !== undefined)
@@ -121,12 +134,100 @@ export class ContainerComponent {
     this.magicModeEnabled = this.commonService.getMagicMode();
     this.setGridsterOptions();
     console.log('This is element in container', this.child);
+    //This listener is for editing field and fieldView of selected element
+    this.selectedSubscription = this.commonService
+      .getSelectedElement()
+      .subscribe((elementKey: GridTypeInterface) => {
+        const preSelectedElement = this.commonService.getSelectedElementKey();
+        console.log(
+          'Selected Element',
+          elementKey,
+          preSelectedElement,
+          this.child
+        );
+
+        if (
+          this.magicModeEnabled &&
+          elementKey.grid == GRID_TYPES[4] &&
+          this.child[elementKey.key] !== undefined
+        ) {
+          console.log('Inside first if');
+          this.commonService.handleSelect({
+            field: this.child[elementKey.key],
+            action: 'edit',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey(elementKey);
+          }, 100);
+          const element = document.getElementById(elementKey.key + 'container');
+          if (element !== undefined)
+            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+        }
+
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[4] &&
+          elementKey.grid !== GRID_TYPES[4] &&
+          this.child[preSelectedElement.key] !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'container'
+          );
+          console.log('Inside third if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+        // console.log('Before third if', preSelectedElement, this.gridsterPolicy);
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[4] &&
+          preSelectedElement.key !== elementKey.key &&
+          this.child[preSelectedElement.key] !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'container'
+          );
+          console.log('Inside third if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+
+        //This condition de-selects selected element when selected element if clicked
+        if (
+          preSelectedElement.grid == GRID_TYPES[4] &&
+          preSelectedElement.grid == elementKey.grid &&
+          preSelectedElement.key == elementKey.key &&
+          this.child[preSelectedElement.key] !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'container'
+          );
+          this.commonService.handleSelect({
+            field: this.child[preSelectedElement.key],
+            action: 'deselect',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+            });
+          }, 100);
+          console.log('Inside fourth if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+      });
   }
 
   ngOnChanges() {
     console.log('changes in container');
     this.setGridsterOptions();
   }
+
+  ngOnDestroy() {
+    this.selectedSubscription.unsubscribe();
+  }
+
   setGridsterOptions() {
     this.formOptions = {
       gridType: GridType.VerticalFixed,
@@ -601,5 +702,17 @@ export class ContainerComponent {
     console.log('this is the child', this.child, field);
     if (field !== undefined) this.child[field]['1240'].layout.rows += 1;
     this.child = { ...this.child };
+  }
+
+  selectItem(item: any, event: any): void {
+    console.log('Calling Set');
+    event.stopPropagation();
+    if (this.magicModeEnabled) {
+      if (item !== undefined)
+        this.commonService.setSelectedElement({
+          key: item,
+          grid: GRID_TYPES[4],
+        });
+    }
   }
 }

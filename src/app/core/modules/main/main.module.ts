@@ -14,6 +14,7 @@ import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { MagicModule } from '../magic/magic.module';
+import { DebounceClickDirective } from 'src/app/shared/directives/debounceClick.directive';
 
 @NgModule({
   declarations: [NavbarComponent, MainComponent],

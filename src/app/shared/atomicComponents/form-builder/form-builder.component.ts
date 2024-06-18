@@ -30,7 +30,10 @@ import {
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  GRID_TYPES,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import {
   convertArrayToObject,
   flattenObj,
@@ -46,6 +49,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 
 @Component({
   selector: 'app-form-builder',
@@ -169,6 +173,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   };
 
   subscription!: Subscription;
+  selectedSubscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
@@ -400,10 +405,95 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.commonService.pushGlobalSave(returnValue, this.element.key);
       }
     });
+
+    //This listener is for editing field and fieldView of selected element
+    this.selectedSubscription = this.commonService
+      .getSelectedElement()
+      .subscribe((elementKey: GridTypeInterface) => {
+        const preSelectedElement = this.commonService.getSelectedElementKey();
+        console.log(
+          'Selected Element',
+          elementKey,
+          preSelectedElement,
+          this.gridsterPolicy
+        );
+
+        if (
+          this.magicModeEnabled &&
+          elementKey.grid == GRID_TYPES[1] &&
+          this.gridsterPolicy[elementKey.key] !== undefined
+        ) {
+          console.log('Inside first if');
+          this.commonService.handleSelect({
+            field: this.gridsterPolicy[elementKey.key],
+            action: 'edit',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey(elementKey);
+          }, 100);
+          const element = document.getElementById(elementKey.key + 'form');
+          if (element !== undefined)
+            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+        }
+
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[1] &&
+          elementKey.grid !== GRID_TYPES[1] &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'form'
+          );
+          console.log('Inside third if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+        // console.log('Before third if', preSelectedElement, this.gridsterPolicy);
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[1] &&
+          preSelectedElement.key !== elementKey.key &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'form'
+          );
+          console.log('Inside third if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+
+        //This condition de-selects selected element when selected element if clicked
+        if (
+          preSelectedElement.grid == GRID_TYPES[1] &&
+          preSelectedElement.grid == elementKey.grid &&
+          preSelectedElement.key == elementKey.key &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'form'
+          );
+          this.commonService.handleSelect({
+            field: this.gridsterPolicy[preSelectedElement.key],
+            action: 'deselect',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+            });
+          }, 100);
+          console.log('Inside fourth if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+      });
   }
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+    this.selectedSubscription.unsubscribe();
     if (this.element !== undefined && this.element.key !== undefined)
       this.commonService.deleteGlobalSave(this.element.key);
   }
@@ -826,21 +916,30 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // function called when clicked on element in magic mode.
     // Toggle the selected state of the item
 
+    // event.stopPropagation();
+    // if (
+    //   this.magicModeEnabled &&
+    //   !this.dontHandleSelect &&
+    //   this.selectedItem == ''
+    // ) {
+    //   console.log('Selected form', item);
+    //   this.commonService.handleSelect({ field: item, action: 'edit' });
+    //   const column = document.getElementById(item.key);
+    //   this.renderer.setStyle(column, 'border', '1px solid #326EE9');
+    //   this.selectedItem = item.key;
+    // } else {
+    //   const column = document.getElementById(item.key);
+    //   this.renderer.setStyle(column, 'border', 'none');
+    //   this.selectedItem = '';
+    // }
+    console.log('Calling Set');
     event.stopPropagation();
-    if (
-      this.magicModeEnabled &&
-      !this.dontHandleSelect &&
-      this.selectedItem == ''
-    ) {
-      console.log('Selected form', item);
-      this.commonService.handleSelect({ field: item, action: 'edit' });
-      const column = document.getElementById(item.key);
-      this.renderer.setStyle(column, 'border', '1px solid #326EE9');
-      this.selectedItem = item.key;
-    } else {
-      const column = document.getElementById(item.key);
-      this.renderer.setStyle(column, 'border', 'none');
-      this.selectedItem = '';
+    if (this.magicModeEnabled) {
+      if (item !== undefined)
+        this.commonService.setSelectedElement({
+          key: item,
+          grid: GRID_TYPES[1],
+        });
     }
   }
 

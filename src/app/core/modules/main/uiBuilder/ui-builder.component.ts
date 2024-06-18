@@ -13,10 +13,14 @@ import {
   HostListener,
   Input,
   Output,
+  Renderer2,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  GRID_TYPES,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import EnumInterface from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
@@ -34,6 +38,8 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-ui-builder',
@@ -60,11 +66,12 @@ export class UiBuilderComponent {
   isMagic: boolean = false;
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
+  selectedSubscription!: Subscription;
   numberOfCols: number = 60;
-  selectedItem!: FieldInterface | null;
   resizeTimeout!: ReturnType<typeof setTimeout>;
   viewId!: number;
   screenSize: string = '1240';
+  selectedElement: string = '';
   containerOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
     compactType: CompactType.CompactLeft,
@@ -133,7 +140,8 @@ export class UiBuilderComponent {
     private commonService: CommonService,
     private router: Router,
     private backendService: BackendService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private renderer: Renderer2
   ) {}
 
   field: FieldInterface = {
@@ -157,10 +165,101 @@ export class UiBuilderComponent {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
       });
+
+    //This listener is for editing field and fieldView of selected element
+    this.selectedSubscription = this.commonService
+      .getSelectedElement()
+      .subscribe((elementKey: GridTypeInterface) => {
+        const preSelectedElement = this.commonService.getSelectedElementKey();
+        // console.log('This is selected element', elementKey);
+        console.log(
+          'Selected Element',
+          elementKey,
+          preSelectedElement,
+          this.gridsterPolicy
+        );
+        if (
+          this.magicModeEnabled &&
+          elementKey.grid == GRID_TYPES[0] &&
+          this.gridsterPolicy[elementKey.key] !== undefined
+        ) {
+          console.log('Inside first if');
+          this.commonService.handleSelect({
+            field: this.gridsterPolicy[elementKey.key],
+            action: 'edit',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey(elementKey);
+          }, 100);
+          const element = document.getElementById(elementKey.key + 'ui');
+          if (element !== undefined)
+            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+        }
+
+        //This condition de-selects the element of different gridKey and select is in another
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[0] &&
+          elementKey.grid !== GRID_TYPES[0] &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'ui'
+          );
+          console.log('Inside third if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+
+        //This condition de-selects of the same grid
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[0] &&
+          preSelectedElement.key !== elementKey.key &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'ui'
+          );
+
+          console.log('Inside third if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+
+        //This condition de-selects selected element when selected element if clicked
+        if (
+          preSelectedElement.grid == GRID_TYPES[0] &&
+          preSelectedElement.grid == elementKey.grid &&
+          preSelectedElement.key == elementKey.key &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'ui'
+          );
+          this.commonService.handleSelect({
+            field: this.gridsterPolicy[elementKey.key],
+            action: 'deselect',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+            });
+          }, 100);
+          console.log('Inside fourth if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+      });
   }
 
   ngAfterViewInit(): void {
     this.calculateColumnWidth();
+  }
+
+  ngOnDestroy() {
+    this.selectedSubscription.unsubscribe();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -329,9 +428,15 @@ export class UiBuilderComponent {
     }
   }
 
-  selectItem(item: FieldInterface) {
+  selectItem(item: string, event: any) {
+    event.stopPropagation();
+
     if (this.magicModeEnabled) {
-      this.commonService.handleSelect({ field: item, action: 'edit' });
+      if (item !== undefined)
+        this.commonService.setSelectedElement({
+          key: item,
+          grid: GRID_TYPES[0],
+        });
     }
   }
 

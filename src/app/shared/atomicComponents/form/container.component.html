@@ -7,9 +7,10 @@
     <div *ngFor="let column of child | keyvalue">
       <ng-container *ngIf="column.value">
         <gridster-item
-          [id]="column.key"
+          [id]="column.key + 'container'"
           class="gridsterItem"
           [item]="column.value['1240'].layout"
+          (click)="selectItem(column.key, $event)"
           *ngIf="
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
@@ -24,10 +25,11 @@
         </gridster-item>
 
         <gridster-item
-          [id]="column.key"
+          [id]="column.key + 'container'"
           class="gridsterItem"
           [item]="column.value['1240'].layout"
           draggable="true"
+          (click)="selectItem(column.key, $event)"
           (dragstart)="onDragStart($event, column.value)"
           *ngIf="
             column.value['1240'].layout !== undefined &&
@@ -43,9 +45,10 @@
         </gridster-item>
 
         <gridster-item
-          [id]="column.key"
+          [id]="column.key + 'container'"
           class="gridsterItem gridsterForm"
           [item]="column.value['1240'].layout"
+          (click)="selectItem(column.key, $event)"
           (dragover)="formDragOver(column.key)"
           *ngIf="
             column.value['1240'].layout !== undefined &&
@@ -68,8 +71,9 @@
         </gridster-item>
 
         <gridster-item
-          [id]="column.key"
+          [id]="column.key + 'container'"
           class="gridsterItem"
+          (click)="selectItem(column.key, $event)"
           [item]="column.value['1240'].layout"
           *ngIf="
             column.value['1240'].layout !== undefined &&
