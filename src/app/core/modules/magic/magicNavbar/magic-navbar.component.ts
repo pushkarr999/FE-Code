@@ -871,7 +871,7 @@ export class MagicNavbarComponent implements OnInit {
 
     console.log(
       'FIELDVIEWS: ',
-      fieldviews['1240'].theme,
+      structuredClone(fieldviews['1240'].theme),
       typeof fieldviews['1240'].theme
       // fieldviews['1240'].theme.includes(`"\"`)
     );
@@ -886,28 +886,28 @@ export class MagicNavbarComponent implements OnInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.selectedElement.fieldviews_id]]],
     };
-    // this.backendService.updateAPI(fieldViewData).subscribe(
-    //   (fieldResult: any) => {
-    //     console.log('!! response from updateAPI', fieldResult);
-    //     if (isNotPresent(this.selectedElement.isTable))
-    //       this.commonService.changePage(0);
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldResult: any) => {
+        console.log('!! response from updateAPI', fieldResult);
+        if (isNotPresent(this.selectedElement.isTable))
+          this.commonService.changePage(0);
 
-    //     this.autoResizeTable(this.selectedElement.fieldviews_id || '');
-    //     // this.notifyMain();
-    //     this.snackBar.openFromComponent(ToasterComponent, {
-    //       duration: 5000,
-    //       horizontalPosition: 'start',
-    //       verticalPosition: 'bottom',
-    //       data: {
-    //         isSuccess: true,
-    //         title: 'Saved Successfully',
-    //       },
-    //     });
-    //   },
-    //   (error: any) => {
-    //     console.log('!! error from updateAPI', error);
-    //   }
-    // );
+        this.autoResizeTable(this.selectedElement.fieldviews_id || '');
+        // this.notifyMain();
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: 'Saved Successfully',
+          },
+        });
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+      }
+    );
   }
   autoResizeTable(id: string) {
     this.commonService.setAutoResizeTable(id);
