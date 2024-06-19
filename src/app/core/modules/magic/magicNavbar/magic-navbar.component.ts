@@ -333,7 +333,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
     },
     {
       key: 'type',
-      fValue: 'pineapple',
+      fValue: 'hard coded type',
       label: 'Types',
       valRepresentation: 20,
       canEdit: true,
@@ -344,46 +344,46 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
           label: 'ILM',
           canEdit: false,
         },
-        {
-          key: 'type2',
-          label: 'RTU',
-          canEdit: false,
-        },
-        {
-          key: 'type3',
-          label: 'pineapple',
-          canEdit: false,
-        },
-        {
-          key: 'type1',
-          label: 'ILM',
-          canEdit: false,
-        },
-        {
-          key: 'type2',
-          label: 'RTU',
-          canEdit: false,
-        },
-        {
-          key: 'type3',
-          label: 'pineapple',
-          canEdit: false,
-        },
-        {
-          key: 'type1',
-          label: 'ILM',
-          canEdit: false,
-        },
-        {
-          key: 'type2',
-          label: 'RTU',
-          canEdit: false,
-        },
-        {
-          key: 'type3',
-          label: 'pineapple',
-          canEdit: false,
-        },
+        // {
+        //   key: 'type2',
+        //   label: 'RTU',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type3',
+        //   label: 'pineapple',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type1',
+        //   label: 'ILM',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type2',
+        //   label: 'RTU',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type3',
+        //   label: 'pineapple',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type1',
+        //   label: 'ILM',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type2',
+        //   label: 'RTU',
+        //   canEdit: false,
+        // },
+        // {
+        //   key: 'type3',
+        //   label: 'pineapple',
+        //   canEdit: false,
+        // },
       ],
     },
   ];
@@ -591,13 +591,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
     this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
-        console.log('!! response from read viewMap in ');
         console.log('COMPLETE VIEW_MAP', completeViewMap);
         this.completeViewMap = completeViewMap;
 
         this.viewMapTabProperties.forEach((field) => {
           if (field.key == 'name') {
             field.fValue = completeViewMap.name;
+          } else if (field.key == 'type') {
+            field.fValue = completeViewMap.type;
           }
         });
       });
@@ -725,6 +726,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
     });
   }
 
+  createDeviceTypeObjects(data: any) {
+    const result = data.devicetypes_id.map((item: any, index: any) => ({
+      key: item._id,
+      label: item.devicetypes_id,
+      // deviceTypeId: item._id,
+    }));
+    return result;
+  }
+
   getExistingFields() {
     const data = {
       orgs_id: '00000002',
@@ -833,15 +843,27 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
   }
   saveFieldView() {
     let fieldviews: any = {};
+
     console.log('FIELDVIEWS: ', this.selectedElement);
+
     const selectedElementKeys = Object.keys(this.selectedElement);
+
     selectedElementKeys.forEach((key) => {
       if (FIELDVIEW_PROPERTIES.includes(key)) {
         fieldviews[key] = (this.selectedElement as any)[key];
       }
     });
+
     fieldviews = unflattenObject(fieldviews);
-    console.log('FIELDVIEWS: ', fieldviews);
+
+    fieldviews['1240'].theme = JSON.parse(fieldviews['1240'].theme);
+
+    console.log(
+      'FIELDVIEWS: ',
+      structuredClone(fieldviews['1240'].theme),
+      typeof fieldviews['1240'].theme
+      // fieldviews['1240'].theme.includes(`"\"`)
+    );
 
     const fieldViewData: any = {
       orgs_id: '00000002',
@@ -878,6 +900,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
   }
   autoResizeTable(id: string) {
     this.commonService.setAutoResizeTable(id);
+  }
+  deleteViewMap() {
+    console.log('delete viewMap clicked');
   }
   deleteFieldView() {
     const deleteFieldViewAlert = this.dialog.open(PopupComponent, {

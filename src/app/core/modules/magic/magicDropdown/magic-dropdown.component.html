@@ -7,7 +7,8 @@
     [ngClass]="{ disabled: !element.canEdit, maxWidth: element.visibility != 3 }">
     <div class="dropdown">
       <mat-select class="matSelect" #dropdown [disabled]="!element.canEdit" [(ngModel)]="element.fValue"
-        (selectionChange)="selectionChange($event)" (openedChange)="(dropdown.toggle)" [placeholder]="'placeholder'">
+        (selectionChange)="selectionChange($event)" (openedChange)="(dropdown.toggle)" [placeholder]="'placeholder'"
+        (valueChange)="changeViewType()">
         <!-- <mat-option *ngIf="element?.valueOptions?.length == 0 " value="null" class="matOptions">
           <mat-icon svgIcon="loader"></mat-icon>
         </mat-option> -->

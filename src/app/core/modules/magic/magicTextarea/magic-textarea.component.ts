@@ -19,16 +19,31 @@ export class MagicTextareaComponent implements OnInit {
   @Input() selectedElement!: any;
   ngOnInit(): void {
     this.element.fValue = JSON.stringify(this.element.fValue);
+    console.log(
+      'inside textarea..',
+      structuredClone(this.element),
+      structuredClone(this.selectedElement)
+    );
 
     this.commonService.getCodeUpdate().subscribe((newCode: any) => {
-      console.log('selected element', this.selectedElement['1240.theme']);
-
       // this.selectedElement['1240.theme'] = JSON.parse(newCode);
-      if (this.selectedElement && this.selectedElement['1240.theme'] && newCode)
-        this.selectedElement['1240.theme'] = newCode.replaceAll(
-          /[\s\r\n]+/g,
-          ''
-        );
+      // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
+
+      if (
+        (newCode != undefined && newCode.includes('\n')) ||
+        newCode.includes(' ')
+      ) {
+        newCode = newCode.replace(/\n/g, '');
+
+        newCode = this.removeSpacesOutsideQuotes(newCode);
+      }
+
+      this.selectedElement['1240.theme'] = newCode;
+      console.log(
+        'selected element',
+        structuredClone(newCode),
+        newCode.includes('\n')
+      );
     });
   }
   codeModalPolicy = {
@@ -165,6 +180,20 @@ export class MagicTextareaComponent implements OnInit {
       isVisible: true,
     },
   };
+  removeSpacesOutsideQuotes(inputString: any) {
+    let insideQuotes = false;
+    let result = inputString.replace(
+      /\s*(("[^"]*")|('[^']*'))\s*|\s+/g,
+      function (match: any, p1: any, p2: any) {
+        if (p1 || p2) {
+          insideQuotes = !insideQuotes;
+          return match.trim();
+        }
+        return insideQuotes ? match : '';
+      }
+    );
+    return result;
+  }
   openModal() {
     if (this.element.fValue == undefined) {
       this.element.fValue = '{}';

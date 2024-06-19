@@ -37,6 +37,7 @@ export default interface FieldInterface {
   elementType?: number;
   isVisible?: any;
   valueOptions?: Array<{
+    // deviceTypeId?: any;
     key: string;
     label?: string;
     fValue?: any;
@@ -104,4 +105,3 @@ export default interface FieldInterface {
   data?: any;
   skipValidation?: boolean; // if true remove restriction or validation from component
 }
-    
