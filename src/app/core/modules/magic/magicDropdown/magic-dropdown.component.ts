@@ -21,4 +21,5 @@ export class MagicDropdownComponent {
     console.log('selection change ', event, this.selectEmitter);
     this.selectEmitter.emit(event);
   }
+
 }

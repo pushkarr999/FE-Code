@@ -26,6 +26,8 @@ export class MagicTextareaComponent implements OnInit {
     );
 
     this.commonService.getCodeUpdate().subscribe((newCode: any) => {
+      console.log('selected element', this.selectedElement['1240.theme']);
+
       // this.selectedElement['1240.theme'] = JSON.parse(newCode);
       // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
 

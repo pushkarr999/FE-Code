@@ -591,6 +591,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
     this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
+        console.log('!! response from read viewMap in ');
         console.log('COMPLETE VIEW_MAP', completeViewMap);
         this.completeViewMap = completeViewMap;
 
