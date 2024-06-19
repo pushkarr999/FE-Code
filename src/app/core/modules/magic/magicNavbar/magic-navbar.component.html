@@ -34,7 +34,8 @@
     </div>
     <div *ngIf="activeTabIndex==1" class="viewMapTabArea">
       <ng-container *ngFor="let item of viewMapTabProperties">
-        <app-magic-checkbox *ngIf="item.valRepresentation == 6" [element]="item"></app-magic-checkbox>
+        <app-magic-checkbox (emitClick)="toggleHiddenElements($event)" *ngIf="item.valRepresentation == 6"
+          [element]="item"></app-magic-checkbox>
         <app-magic-textbox *ngIf="item.valRepresentation == 11" [element]="item"
           (input)="viewNameChange($event)"></app-magic-textbox>
         <app-magic-dropdown *ngIf="item.valRepresentation == 20 && item.isVisible == true"

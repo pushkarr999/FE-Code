@@ -67,6 +67,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @ViewChild('gridsterForm') gridster!: GridsterComponent;
   oldValue: any;
 
+  showHiddenElements: boolean = false;
+
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
   selectedItem: string = ''; // which item is selected in magic mode while editing
@@ -306,7 +308,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       disableWindowResize: false,
       disableWarnings: false,
       scrollToNewItems: false,
-      addEmptyRowsCount: 1
+      addEmptyRowsCount: 1,
     };
   }
 
@@ -380,6 +382,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.setGridsterOptions();
     // this.gridsterPolicy=ele
     this.addControls();
+    this.commonService
+      .getHiddenELementListener()
+      .subscribe((state: boolean) => {
+        this.showHiddenElements = state;
+      });
     this.subscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
@@ -417,12 +424,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
         console.log(
-          'Selected Element',
+          '$Selected Element',
           elementKey,
           preSelectedElement,
-          this.gridsterPolicy
+          this.gridsterPolicy,
+          this.gridsterPolicy[elementKey.key],
+          this.element.label
         );
 
+        console.log(
+          'SELECTED ELEMENT in this grid ',
+          elementKey.grid == GRID_TYPES[1],
+          elementKey.grid,
+          GRID_TYPES[1],
+          this.gridsterPolicy[elementKey.key]
+        );
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[1] &&
@@ -947,7 +963,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   this.renderer.setStyle(column, 'border', 'none');
     //   this.selectedItem = '';
     // }
-    console.log('Calling Set');
+    console.log('Calling Set', item);
     event.stopPropagation();
     if (this.magicModeEnabled) {
       if (item !== undefined)

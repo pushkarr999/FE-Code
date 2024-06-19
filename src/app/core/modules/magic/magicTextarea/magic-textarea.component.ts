@@ -24,7 +24,11 @@ export class MagicTextareaComponent implements OnInit {
       console.log('selected element', this.selectedElement['1240.theme']);
 
       // this.selectedElement['1240.theme'] = JSON.parse(newCode);
-      this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
+      if (this.selectedElement && this.selectedElement['1240.theme'] && newCode)
+        this.selectedElement['1240.theme'] = newCode.replaceAll(
+          /[\s\r\n]+/g,
+          ''
+        );
     });
   }
   codeModalPolicy = {

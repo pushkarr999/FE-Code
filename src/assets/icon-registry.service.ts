@@ -403,6 +403,18 @@ export class IconRegistryService {
         '../assets/images/save.svg' //svg resource
       )
     );
+    this.iconRegistry.addSvgIcon(
+      'listview',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/listview.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'detailview',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/detailview.svg' //svg resource
+      )
+    );
 
     this.iconRegistry.addSvgIcon(
       'select',
@@ -423,13 +435,14 @@ export class IconRegistryService {
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/refresh.svg' //svg resource
       )
-    )
+    );
     this.iconRegistry.addSvgIcon(
       'magicSave',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicSave.svg' //svg resource
       )
-    );this.iconRegistry.addSvgIcon(
+    );
+    this.iconRegistry.addSvgIcon(
       'magicSave',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicSave.svg' //svg resource

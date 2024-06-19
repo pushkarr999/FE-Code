@@ -62,6 +62,13 @@ export class MagicNavigationComponent implements OnInit {
       this.selectedCollection = params['collection'];
       this.navigationType.fValue = this.selectedCollection;
     });
+
+    if (this.router.url.includes('list')) {
+      this.activeViewIndex = 0;
+    } else {
+      this.activeViewIndex = 1;
+    }
+
     this.commonService
       .getNavbarPolicyListener()
       .subscribe(

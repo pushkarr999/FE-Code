@@ -3,55 +3,32 @@
     <p class="formTitleNew">{{ element.label }}</p>
 
     <div class="formIcons">
-      <mat-icon
-        [svgIcon]="'save'"
-        [customStyle]="formTheme"
-        (click)="onSubmit(formSubmit)"
-      ></mat-icon>
+      <mat-icon [svgIcon]="'save'" [customStyle]="formTheme" (click)="onSubmit(formSubmit)"></mat-icon>
       <mat-icon [svgIcon]="'refresh'" [customStyle]="formTheme"></mat-icon>
     </div>
   </div>
-  <gridster
-    #gridsterForm
-    [ngClass]="
+  <gridster #gridsterForm [ngClass]="
       !dontHandleSelect ? 'formBuilderGridster' : 'formbuilderFloatingWindow'
-    "
-    [ngStyle]="{ 'background-color': bgColor }"
-    [options]="activeGridtserOption"
-  >
-    <ng-container
-      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
-    >
-      <gridster-item
-        *ngIf="
+    " [ngStyle]="{ 'background-color': bgColor }" [options]="activeGridtserOption">
+    <ng-container *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
+      <gridster-item *ngIf="
           item != undefined &&
           item['1240'] != undefined &&
           item.isVisible &&
           item['1240'].layout != undefined
-        "
-        (click)="selectItem(item._id, $event)"
-        [item]="item['1240'].layout"
-        [id]="item._id + 'form'"
-        (dragover)="changePosition($event, item)"
-      >
-        <div
-          style="height: 100%"
-          [formGroup]="$any(fieldsFormArray.controls[i])"
-          class="form-group-controls"
-        >
-          <app-toggle
-            [formControlName]="item.key"
-            *ngIf="
+
+          &&( item['1240'].isVisible || showHiddenElements)
+        " (click)="selectItem(item._id, $event)" [item]="item['1240'].layout" [id]="item._id + 'form'"
+        (dragover)="changePosition($event, item)">
+
+        <div style="height: 100%" [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
+          <app-toggle [formControlName]="item.key" *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
-            "
-            [element]="item"
-          ></app-toggle>
-          <app-divider
-            class="centerVertically"
-            *ngIf="
+            " [element]="item"></app-toggle>
+          <app-divider class="centerVertically" *ngIf="
               item['1240'].key &&
               item['1240'].valRepresentation &&
               item.isVisible &&

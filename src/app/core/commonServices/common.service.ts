@@ -49,12 +49,20 @@ export class CommonService {
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
+  private showHiddenELementListener = new BehaviorSubject<boolean>(false);
   private navbarPolicyListener = new BehaviorSubject<{
     [key: string]: { [key: string]: FieldInterface };
   }>({});
 
   getCompleteViewMap() {
     return this.completeViewMap.asObservable();
+  }
+
+  setHiddenElements(state: boolean) {
+    this.showHiddenELementListener.next(state);
+  }
+  getHiddenELementListener() {
+    return this.showHiddenELementListener.asObservable();
   }
 
   setCompleteViewMap(completeViewMap: any) {

@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -35,8 +35,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
   completeViewMap!: any;
   currentViewMapName: any;
   isListPage: boolean = this.router.url.includes('list');
-  deleteFieldViewSubscription!: Subscription
-  deleteFieldSubscription!:Subscription
+  deleteFieldViewSubscription!: Subscription;
+  deleteFieldSubscription!: Subscription;
   tabs: Array<magictabInterface> = [
     {
       icon: 'selectedMagicAdd',
@@ -601,23 +601,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
           }
         });
       });
-    if (this.router.url.includes('list')) {
-      this.isListPage = true;
-      this.componentList.forEach((component: any) => {
-        component.disabled = true;
-      });
-      this.newFieldList.forEach((component: any) => {
-        component.disabled = true;
-      });
-    } else {
-      this.isListPage = false;
-      this.componentList.forEach((component: any) => {
-        if (component.defaultDisabled) component.disabled = true;
-      });
-      this.newFieldList.forEach((component: any) => {
-        if (component.defaultDisabled) component.disabled = true;
-      });
-    }
+
+    this.disbaleFieldsBasedonUrl(this.router.url);
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        console.log('ROUTE CHANGED', event, event.url);
+        this.disbaleFieldsBasedonUrl(event.url);
+      }
+    });
 
     // setTimeout(() => {
     this.getExistingFields();
@@ -691,6 +682,25 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
           this.selectTab(3, false);
         }
       });
+  }
+  disbaleFieldsBasedonUrl(url: string): void {
+    if (url.includes('list')) {
+      this.isListPage = true;
+      this.componentList.forEach((component: any) => {
+        component.disabled = true;
+      });
+      this.newFieldList.forEach((component: any) => {
+        component.disabled = true;
+      });
+    } else {
+      this.isListPage = false;
+      this.componentList.forEach((component: any) => {
+        if (component.defaultDisabled) component.disabled = true;
+      });
+      this.newFieldList.forEach((component: any) => {
+        if (component.defaultDisabled) component.disabled = true;
+      });
+    }
   }
   toggleDisabledTabs(disabled: boolean) {
     this.tabs.forEach((tab: magictabInterface) => {
@@ -897,123 +907,131 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
       },
     });
 
-    this.deleteFieldViewSubscription = deleteFieldViewAlert.afterClosed().subscribe((data: any) => {
-      console.log('modal closed...', data);
-      if (data == 'deleteFieldView') {
-        const fieldViewToBeDeleted = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000011',
-          collection: 'fieldviews',
-          query: [
-            ['_id', 'in', [this.selectedElement.fieldviews_id]],
-            // more array can be added
-          ],
-        };
+    this.deleteFieldViewSubscription = deleteFieldViewAlert
+      .afterClosed()
+      .subscribe((data: any) => {
+        console.log('modal closed...', data);
+        if (data == 'deleteFieldView') {
+          const fieldViewToBeDeleted = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000011',
+            collection: 'fieldviews',
+            query: [
+              ['_id', 'in', [this.selectedElement.fieldviews_id]],
+              // more array can be added
+            ],
+          };
 
-        this.backendService.delete(fieldViewToBeDeleted).subscribe(
-          (result) => {
-            console.log('!! response from delete', result);
-            let removedFieldViewId = false;
-            this.commonService.changePage(0);
-            this.snackBar.openFromComponent(ToasterComponent, {
-              duration: 5000,
-              horizontalPosition: 'start',
-              verticalPosition: 'bottom',
-              data: {
-                isSuccess: true,
-                title: 'Deleted Successfully',
-              },
-            });
-            // this.completeViewMap = this.commonService.getCompleteViewMap();
-            console.log(' this.completeViewMap ', this.completeViewMap);
-            // this.getViewMap();
-            if (this.completeViewMap != undefined) {
-              removedFieldViewId = removeFromViewMap(
-                this.completeViewMap.view['body'],
-                this.selectedElement.fieldviews_id
-              );
-              if (this.completeViewMap.view['header'] && !removedFieldViewId) {
-                removedFieldViewId = removeFromViewMap(
-                  this.completeViewMap.view['header'],
-                  this.selectedElement.fieldviews_id
-                );
-              }
-              if (this.completeViewMap.view['footer'] && !removedFieldViewId) {
-                removedFieldViewId = removeFromViewMap(
-                  this.completeViewMap.view['footer'],
-                  this.selectedElement.fieldviews_id
-                );
-              }
-            }
-
-            if (removedFieldViewId) {
-              this.commonService.setViewDetails(
-                this.completeViewMap.view,
-                this.completeViewMap._id
-              );
-
-              const viewMapToBeUpdated = {
-                orgs_id: '00000002',
-                departments_id: '00000001',
-                users_id: '00000001',
-                roles_id: '00000001',
+          this.backendService.delete(fieldViewToBeDeleted).subscribe(
+            (result) => {
+              console.log('!! response from delete', result);
+              let removedFieldViewId = false;
+              this.commonService.changePage(0);
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
                 data: {
-                  view: this.completeViewMap.view,
+                  isSuccess: true,
+                  title: 'Deleted Successfully',
                 },
-                source: 'viewmaps',
-                // "viewMapId": "00000001",
-                query: [['_id', 'in', [this.completeViewMap._id]]],
-              };
-              console.log('UPDATED VIEWMAP payload: ', viewMapToBeUpdated);
-              // update viewMap
-              this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
-                (result) => {
-                  console.log('!! response from updateAPI', result);
-                  this.commonService.changePage(0);
-                  // this.notifyMain();
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isSuccess: true,
-                      title: result.message,
-                    },
-                  });
-                  this.selectTab(0, false);
-                },
-                (error: any) => {
-                  console.log('!! error from updateAPI', error);
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isError: true,
-                      title: error.error.message,
-                    },
-                  });
+              });
+              // this.completeViewMap = this.commonService.getCompleteViewMap();
+              console.log(' this.completeViewMap ', this.completeViewMap);
+              // this.getViewMap();
+              if (this.completeViewMap != undefined) {
+                removedFieldViewId = removeFromViewMap(
+                  this.completeViewMap.view['body'],
+                  this.selectedElement.fieldviews_id
+                );
+                if (
+                  this.completeViewMap.view['header'] &&
+                  !removedFieldViewId
+                ) {
+                  removedFieldViewId = removeFromViewMap(
+                    this.completeViewMap.view['header'],
+                    this.selectedElement.fieldviews_id
+                  );
                 }
-              );
+                if (
+                  this.completeViewMap.view['footer'] &&
+                  !removedFieldViewId
+                ) {
+                  removedFieldViewId = removeFromViewMap(
+                    this.completeViewMap.view['footer'],
+                    this.selectedElement.fieldviews_id
+                  );
+                }
+              }
+
+              if (removedFieldViewId) {
+                this.commonService.setViewDetails(
+                  this.completeViewMap.view,
+                  this.completeViewMap._id
+                );
+
+                const viewMapToBeUpdated = {
+                  orgs_id: '00000002',
+                  departments_id: '00000001',
+                  users_id: '00000001',
+                  roles_id: '00000001',
+                  data: {
+                    view: this.completeViewMap.view,
+                  },
+                  source: 'viewmaps',
+                  // "viewMapId": "00000001",
+                  query: [['_id', 'in', [this.completeViewMap._id]]],
+                };
+                console.log('UPDATED VIEWMAP payload: ', viewMapToBeUpdated);
+                // update viewMap
+                this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+                  (result) => {
+                    console.log('!! response from updateAPI', result);
+                    this.commonService.changePage(0);
+                    // this.notifyMain();
+                    this.snackBar.openFromComponent(ToasterComponent, {
+                      duration: 5000,
+                      horizontalPosition: 'start',
+                      verticalPosition: 'bottom',
+                      data: {
+                        isSuccess: true,
+                        title: result.message,
+                      },
+                    });
+                    this.selectTab(0, false);
+                  },
+                  (error: any) => {
+                    console.log('!! error from updateAPI', error);
+                    this.snackBar.openFromComponent(ToasterComponent, {
+                      duration: 5000,
+                      horizontalPosition: 'start',
+                      verticalPosition: 'bottom',
+                      data: {
+                        isError: true,
+                        title: error.error.message,
+                      },
+                    });
+                  }
+                );
+              }
+            },
+            (error: any) => {
+              console.log('!! error from delete', error);
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: error.error.message,
+                },
+              });
             }
-          },
-          (error: any) => {
-            console.log('!! error from delete', error);
-            this.snackBar.openFromComponent(ToasterComponent, {
-              duration: 5000,
-              horizontalPosition: 'start',
-              verticalPosition: 'bottom',
-              data: {
-                isError: true,
-                title: error.error.message,
-              },
-            });
-          }
-        );
-      }
-    });
+          );
+        }
+      });
   }
 
   saveField() {
@@ -1131,59 +1149,68 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
       },
     });
 
-    this.deleteFieldSubscription = deleteFieldAlert.afterClosed().subscribe((data: any) => {
-      console.log('element data inside magic nav', data);
+    this.deleteFieldSubscription = deleteFieldAlert
+      .afterClosed()
+      .subscribe((data: any) => {
+        console.log('element data inside magic nav', data);
 
-      if (data == 'deleteField') {
-        const fieldViewToBeDeleted = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000011',
-          collection: 'fields',
-          query: [
-            ['_id', 'in', [this.selectedElement._id]],
-            // more array can be added
-          ],
-        };
+        if (data == 'deleteField') {
+          const fieldViewToBeDeleted = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000011',
+            collection: 'fields',
+            query: [
+              ['_id', 'in', [this.selectedElement._id]],
+              // more array can be added
+            ],
+          };
 
-        // delete fieldviews
-        this.backendService.delete(fieldViewToBeDeleted).subscribe(
-          (result) => {
-            console.log('!! response from delete', result);
-            this.activeTabIndex = 0;
-            this.selectTab(this.activeTabIndex, false);
-            this.commonService.changePage(0);
-            let removedFieldViewId = false;
-            this.snackBar.openFromComponent(ToasterComponent, {
-              duration: 5000,
-              horizontalPosition: 'start',
-              verticalPosition: 'bottom',
-              data: {
-                isSuccess: true,
-                title: 'Deleted Successfully',
-              },
-            });
-          },
-          (error: any) => {
-            console.log('!! error from delete', error);
-            this.snackBar.openFromComponent(ToasterComponent, {
-              duration: 5000,
-              horizontalPosition: 'start',
-              verticalPosition: 'bottom',
-              data: {
-                isError: true,
-                title: error.error.message,
-              },
-            });
-          }
-        );
-      }
-    });
+          // delete fieldviews
+          this.backendService.delete(fieldViewToBeDeleted).subscribe(
+            (result) => {
+              console.log('!! response from delete', result);
+              this.activeTabIndex = 0;
+              this.selectTab(this.activeTabIndex, false);
+              this.commonService.changePage(0);
+              let removedFieldViewId = false;
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isSuccess: true,
+                  title: 'Deleted Successfully',
+                },
+              });
+            },
+            (error: any) => {
+              console.log('!! error from delete', error);
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: error.error.message,
+                },
+              });
+            }
+          );
+        }
+      });
+  }
+
+  toggleHiddenElements(event: any) {
+    console.log('$togglesHiddenElements ', event);
+    this.commonService.setHiddenElements(event);
   }
 
   ngOnDestroy(): void {
-      if(this.deleteFieldViewSubscription) this.deleteFieldViewSubscription.unsubscribe()
-      if(this.deleteFieldSubscription) this.deleteFieldSubscription.unsubscribe()
+    if (this.deleteFieldViewSubscription)
+      this.deleteFieldViewSubscription.unsubscribe();
+    if (this.deleteFieldSubscription)
+      this.deleteFieldSubscription.unsubscribe();
   }
 }
