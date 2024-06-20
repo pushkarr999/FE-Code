@@ -25,6 +25,20 @@ export class IconRegistryService {
         '../assets/images/frontArrow.svg' //svg resource
       )
     );
+
+    this.iconRegistry.addSvgIcon(
+      'visibilityOff',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/backArrow.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'visibilityOn',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/backArrow.svg' //svg resource
+      )
+    );
     this.iconRegistry.addSvgIcon(
       'fullscreen',
       this.sanitizer.bypassSecurityTrustResourceUrl(

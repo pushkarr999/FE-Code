@@ -14,6 +14,7 @@ import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { MagicModule } from '../magic/magic.module';
+import { AuthModule } from '../auth/auth.module';
 
 @NgModule({
   declarations: [NavbarComponent, MainComponent],
@@ -26,8 +27,8 @@ import { MagicModule } from '../magic/magic.module';
     AtomicComponentsModule,
     MagicModule,
     RouterModule,
+    // AuthModule,
   ],
   exports: [AtomicComponentsModule],
 })
-
 export class MainModule {}

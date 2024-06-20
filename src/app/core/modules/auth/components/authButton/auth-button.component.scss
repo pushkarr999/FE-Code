@@ -1,0 +1,20 @@
+.buttonStyle {
+  height: 2rem;
+  width: 100%;
+  padding: 0px;
+  background-color: #326ee9;
+}
+
+.labelButton {
+  color: white;
+  margin: 0;
+  height: 1rem;
+}
+.buttonStyle {
+  ::ng-deep .mat-mdc-button .mat-mdc-focus-indicator,
+  .mat-mdc-unelevated-button .mat-mdc-focus-indicator,
+  .mat-mdc-raised-button .mat-mdc-focus-indicator,
+  .mat-mdc-outlined-button .mat-mdc-focus-indicator {
+    background-color: #326ee9 !important;
+  }
+}

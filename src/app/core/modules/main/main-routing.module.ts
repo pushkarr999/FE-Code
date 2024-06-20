@@ -22,6 +22,7 @@ const routes: Routes = [
             (m) => m.DetailViewModule
           ),
       },
+
       {
         path: 'loader',
         component: LoaderComponent,

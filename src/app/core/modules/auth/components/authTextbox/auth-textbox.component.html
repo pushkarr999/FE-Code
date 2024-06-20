@@ -1,0 +1,27 @@
+<div class="authTextboxContainer" *ngIf="element.pattern==undefined">
+  <label class="authTexboxLabel" *ngIf="element.label && element.label.length>0"
+    [ngClass]="{ 'disabled-label': !element.canEdit }">{{
+    element.label
+    }}<span *ngIf="element.label && element.label.length>0" class='authTexboxLabel'>:</span></label>
+  <mat-form-field class="textBox small" appearance="outline">
+    <input (change)="valueChanges($event)" [(ngModel)]="element.fValue" matInput [disabled]="!element.canEdit"
+      [placeholder]=" element.placeholder || ''" />
+    <mat-icon *ngIf="element.type == 'password'" matSuffix [svgIcon]="hide? 'visibilityOff':'visibilityOn'"
+      (click)="hide = !hide"></mat-icon>
+    <mat-error class="matError">{{element.error}}</mat-error>
+
+    <!-- <mat-icon [svgIcon]="element.fIcon" style="width: 1rem "></mat-icon> -->
+  </mat-form-field>
+</div>
+<div class="authTextboxContainer" *ngIf="element.pattern!=undefined">
+  <label class="authTexboxLabel" *ngIf="element.label && element.label.length>0"
+    [ngClass]="{ 'disabled-label': !element.canEdit }">{{
+    element.label
+    }}<span *ngIf="element.label && element.label.length>0" class='authTexboxLabel'>:</span></label>
+  <mat-form-field class="textBox small" appearance="outline">
+    <input (change)="valueChanges($event)" matInput [formControl]="textboxFormField"
+      [placeholder]=" element.placeholder || ''" />
+    <mat-error class="matError">{{element.error}}</mat-error>
+
+  </mat-form-field>
+</div>

@@ -31,6 +31,12 @@ export class CommonService {
     key: '',
     grid: '',
   };
+
+  dbConfigDetails!: any;
+  accessToken!: string;
+  refreshToken!: string;
+  authDetail!: any;
+
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   userDetails!: UserDetailInterface;
 
@@ -65,10 +71,53 @@ export class CommonService {
     return this.showHiddenELementListener.asObservable();
   }
 
+  setToken(accessToken: string, refreshToken: string, rememberMe: boolean) {
+    if (accessToken != undefined) {
+      this.accessToken = accessToken;
+    }
+    if (refreshToken != undefined) {
+      this.refreshToken = refreshToken;
+    }
+    // const rememberMe = localStorage.getItem('rememberMe');
+    if (rememberMe) {
+      console.log(
+        'SETTING IN LOCALSTORAGE TOKEN ',
+        rememberMe,
+        typeof rememberMe
+      );
+      localStorage.setItem('accessToken', accessToken);
+      localStorage.setItem('refreshToken', refreshToken);
+      localStorage.setItem('rememberMe', rememberMe as any);
+    } else {
+      sessionStorage.setItem('accessToken', accessToken);
+      sessionStorage.setItem('refreshToken', refreshToken);
+    }
+  }
+
+  setAuthDetail(Detail: any) {
+    this.authDetail = Detail;
+  }
+  getAuthDetail() {
+    return this.authDetail;
+  }
+
+  getAccessToken() {
+    return this.accessToken;
+  }
+  getRefreshToken() {
+    return this.refreshToken;
+  }
+
   setCompleteViewMap(completeViewMap: any) {
     this.completeViewMap.next(completeViewMap);
   }
 
+  setDbConfigDetails(configDetails: any) {
+    this.dbConfigDetails = configDetails;
+  }
+  getDbConfigDetails() {
+    return this.dbConfigDetails;
+  }
   setNavbarPolicy(navbarPolicy: {
     [key: string]: { [key: string]: FieldInterface };
   }) {

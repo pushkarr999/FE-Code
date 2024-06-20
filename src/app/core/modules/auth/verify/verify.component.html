@@ -1,0 +1,8 @@
+<div class="verifyContainer">
+
+  <div class="header"> {{title}}</div>
+  <div class="subtitle">We have sent a link in your mail. Open it so we can verify you. </div>
+  <div class="expiry">Link will expire after 15 mins </div>
+  <div class="resend">Resend link in 00:{{resendTimeInString}} </div>
+  <app-auth-button [element]="resendButton" (click)="resendMail()"></app-auth-button>
+</div>

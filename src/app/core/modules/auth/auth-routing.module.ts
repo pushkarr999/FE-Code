@@ -1,0 +1,43 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { LoginComponent } from './login/login.component';
+import { AuthComponent } from './auth/auth.component';
+import { SignInWithLinkComponent } from './signInWithLink/sign-in-with-link.component';
+import { ChangePasswordComponent } from './change-password/change-password.component';
+import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
+import { VerifyComponent } from './verify/verify.component';
+
+const routes: Routes = [
+  {
+    path: '',
+    component: AuthComponent,
+    children: [
+      {
+        path: 'login',
+        component: LoginComponent,
+      },
+      {
+        path: 'signInWithLink',
+        component: SignInWithLinkComponent,
+      },
+      {
+        path: 'changePassword',
+        component: ChangePasswordComponent,
+      },
+      {
+        path: 'forgotPassword',
+        component: ForgotPasswordComponent,
+      },
+      {
+        path: 'verify',
+        component: VerifyComponent,
+      },
+    ],
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
+})
+export class AuthRoutingModule {}

@@ -1,0 +1,12 @@
+<div class="signInWithLinkContainer">
+
+  <!-- <img src="src/assets/images/EazyIotLogo.svg" /> -->
+  <div (click)="goBack()">BACK</div>
+
+  <h3>Sign in with mail</h3>
+  <p>We will send a link on your email to verify you. Please enter your email.</p>
+  <app-auth-textbox (change)="onValueChanged($event,emailElement)" [element]="emailElement"></app-auth-textbox>
+  <!-- <mat-error *ngIf="isEmailInvalid" class="matError">Invalid Email Format</mat-error> -->
+
+  <app-auth-button (click)="signInWithLink(emailElement, isEmailInvalid)">Send link</app-auth-button>
+</div>

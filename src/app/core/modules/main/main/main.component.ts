@@ -2543,7 +2543,13 @@ export class MainComponent {
     };
     this.commonService.setMagicModeToggle(passObject);
   }
-
+  logout() {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+    sessionStorage.removeItem('accessToken');
+    sessionStorage.removeItem('refreshToken');
+    this.router.navigate(['/login']);
+  }
   createDynamicCard(
     policy: { [key: string]: FieldInterface },
     resultData: Array<{ [key: string]: string }>,

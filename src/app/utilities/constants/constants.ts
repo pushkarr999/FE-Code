@@ -1,6 +1,9 @@
 import EnumInterface from '../interfaces/common.interface';
 
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
+export const ONE_SECS_IN_MS = 1000;
+export const EMAIL_PATTERN =
+  '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 
 export const VAL_REPRESENTATION: EnumInterface = {
   0: 'TEXT',
@@ -269,4 +272,3 @@ export const ELEMENT_TYPES: EnumInterface = {
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
 };
-

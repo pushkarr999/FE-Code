@@ -7,6 +7,11 @@ const routes: Routes = [
     loadChildren: () =>
       import('./core/modules/main/main.module').then((m) => m.MainModule),
   },
+  {
+    path: '',
+    loadChildren: () =>
+      import('./core/modules/auth/auth.module').then((m) => m.AuthModule),
+  },
 ];
 
 @NgModule({

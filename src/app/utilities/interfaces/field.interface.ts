@@ -15,6 +15,8 @@ export default interface FieldInterface {
   isMultiSelect?: boolean;
   disabled?: boolean;
   maxSelect?: number;
+  pattern?: string;
+  error?: string;
   event?: string;
   onHover?: boolean;
   department?: string;
@@ -105,4 +107,3 @@ export default interface FieldInterface {
   data?: any;
   skipValidation?: boolean; // if true remove restriction or validation from component
 }
-    

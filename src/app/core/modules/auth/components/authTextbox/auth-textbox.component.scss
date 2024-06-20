@@ -1,0 +1,119 @@
+.authTextboxContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.authTextboxContainer {
+  .authTexboxLabel {
+    // position: fixed;
+    font-size: 0.75rem;
+    // margin-right: 4px;
+    white-space: nowrap;
+    width: 23ch;
+    max-width: 23ch;
+    min-width: 23ch;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    color: #212529;
+  }
+  .textBox {
+    // width: 100%;
+    // height: 2rem;
+  }
+  //   .maxWidth {
+  //     max-width: 12.5rem;
+  //   }
+
+  .textBox {
+    input {
+      width: 97%;
+      height: 1rem !important; // line-height of input text not the input box
+      border-width: 1px !important;
+      border-color: #adb5bd m !important;
+      border-radius: 4px;
+    }
+
+    // ::ng-deep .mdc-text-field--outlined {
+    //   --mdc-outlined-text-field-focus-outline-color: #30d5c8;
+    //   --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    //   --mdc-outlined-text-field-hover-outline-color: #30d5c8;
+    //   --mdc-outlined-text-field-disabled-outline-color: var(
+    //     --textbox-border-disabled-color
+    //   );
+    //   background-color: var(--auth-textbox-background-color);
+    // }
+    // ::ng-deep .mat-mdc-form-field-flex {
+    //   height: inherit !important;
+    // }
+
+    // ::ng-deep
+    //   .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    //   .mat-mdc-form-field-infix {
+    //   padding: 0 !important;
+    //   height: inherit !important;
+    // }
+
+    // ::ng-deep .mat-mdc-text-field-wrapper {
+    //   height: inherit;
+    // }
+
+    // ::ng-deep .mdc-text-field--focused {
+    //   background-color: #181a1c;
+    // }
+
+    // ::ng-deep .mdc-notched-outline {
+    //   height: 100% !important;
+    // }
+  }
+
+  //   .textBox {
+  //     ::ng-deep
+  //       .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+  //       .mat-mdc-form-field-infix {
+  //       padding-top: 11px;
+  //       padding-bottom: 0px;
+  //       font-size: var(--textbox-font-size) !important;
+  //       display: flex;
+  //       gap: 0.5rem;
+  //       // align-items: center;
+  //     }
+  //   }
+  //   ::ng-deep .mdc-text-field--outlined .mdc-text-field__input {
+  //     color: #adb5bd !important;
+  //   }
+  //   ::ng-deep ::placeholder {
+  //     color: #adb5bd !important;
+  //     opacity: 1; /* Firefox */
+  //   }
+
+  //   ::ng-deep.mdc-text-field--no-label:not(.mdc-text-field--textarea)
+  //     .mat-mdc-form-field-input-control.mdc-text-field__input,
+  //   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+  //     margin-top: 5px;
+  //   }
+}
+
+// ::ng-deep
+//   .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined)
+//   .mat-mdc-form-field-infix {
+//   padding-bottom: 0px !important;
+//   padding-top: 0px !important;
+// }
+::ng-deep .mat-mdc-form-field-infix {
+  min-height: 2rem !important;
+}
+
+// ::ng-deep .mdc-text-field--outlined {
+//   --mdc-outlined-text-field-focus-outline-color: #30d5c8;
+//   --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+//   --mdc-outlined-text-field-hover-outline-color: #30d5c8;
+//   --mdc-outlined-text-field-disabled-outline-color: var(
+//     --textbox-border-disabled-color
+//   );
+//   background-color: var(--auth-textbox-background-color);
+// }
+
+::ng-deep .mdc-text-field {
+  padding: 0px !important;
+}

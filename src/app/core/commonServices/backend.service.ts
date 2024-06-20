@@ -58,4 +58,63 @@ export class BackendService {
       message: string;
     }>(backendUrl + 'delete', data, { headers });
   }
+
+  getToken(data: any): Observable<any> {
+    console.log('GET TOKEN', data);
+    // const accessToken = getObj('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.get<{
+      message: string;
+    }>(
+      'http://192.168.1.35:3002/api/' +
+        'auth/getToken?' +
+        'token=' +
+        data.token +
+        '&type=' +
+        data.type +
+        '&orgs_id=' +
+        data.orgs_id +
+        '&departments_id=' +
+        data.departments_id,
+      {
+        headers,
+        observe: 'response',
+      }
+    );
+  }
+
+  login(data: any): Observable<any> {
+    // const accessToken = getObj('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>('http://192.168.1.35:3002/api/' + 'auth/login', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  sendLink(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>('http://192.168.1.35:3002/api/' + 'auth/sendlink', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  changePassword(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>('http://192.168.1.35:3002/api/' + 'auth/forgotpassword', data, {
+      headers,
+      observe: 'response',
+    });
+  }
 }

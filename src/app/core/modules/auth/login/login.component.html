@@ -1,0 +1,18 @@
+<div class="loginContainer">
+
+  <!-- <img src="src/assets/images/EazyIotLogo.svg" /> -->
+
+  <app-auth-textbox [element]="emailElement"></app-auth-textbox>
+  <mat-error *ngIf="isEmailInvalid" class="matError">Invalid Email Format</mat-error>
+  <app-auth-textbox [element]="passwordElement"></app-auth-textbox>
+  <div class="rememberAndForgot">
+    <app-auth-checkbox class="remeberMe" [element]="rememberMeElement"></app-auth-checkbox>
+    <div class="forgotPasswordLink" (click)="navigate('/forgotPassword')">Forgot Password?</div>
+  </div>
+  <div class="signInButton">
+
+    <app-auth-button (click)="callLoginApi()" [element]="{label:'Sign in',canEdit:true}"></app-auth-button>
+  </div>
+  <app-auth-button class="signInWithLink" (click)="navigate('signInWithLink')"
+    [element]="{label:'Sign in with mail',canEdit:true}"></app-auth-button>
+</div>

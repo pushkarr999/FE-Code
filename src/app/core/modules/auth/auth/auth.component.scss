@@ -1,0 +1,26 @@
+.authContainer {
+  // width: 100vw;
+  height: 100vh;
+  display: flex;
+  background: linear-gradient(144deg, #326ee9 10.57%, #30d5c8 83.95%);
+  .bannerContainer {
+    width: 75%;
+    .bannerImg {
+      width: 100%;
+      aspect-ratio: 16/9;
+      // width: 100vw;
+    }
+  }
+  .authCard {
+    width: 25%;
+    background-color: white;
+
+    border-radius: 16px 0px 0px 16px;
+    .EazyIoTLogo {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding-top: 10%;
+    }
+  }
+}

@@ -1,0 +1,148 @@
+import { Component, OnInit } from '@angular/core';
+import { Validators } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss'],
+})
+export class LoginComponent implements OnInit {
+  emailElement: FieldInterface = {
+    label: 'Email',
+    fValue: 'omkar.prajapati@utopiatech.in',
+    canEdit: true,
+    pattern: EMAIL_PATTERN,
+    error: 'Invalid Email Format',
+  };
+  passwordElement: FieldInterface = {
+    label: 'Password',
+    fValue: '123456789',
+    canEdit: true,
+  };
+  rememberMeElement: FieldInterface = {
+    label: 'Remember me',
+    canEdit: true,
+    fValue: true,
+  };
+  isEmailInvalid: boolean = false;
+  constructor(
+    private backendService: BackendService,
+    private snackbar: MatSnackBar,
+    private router: Router,
+    private commonService: CommonService
+  ) {}
+  ngOnInit(): void {
+    // this.callLoginApi();
+  }
+  onValueChanged(event: any, element: FieldInterface) {
+    console.log('Email changed ', event.target.value);
+    // const regex = (event.target.value as string).match(EMAIL_PATTERN);
+    // console.log('Email changed ', Validators.pattern());
+  }
+
+  navigate(link: string) {
+    this.router.navigateByUrl(link);
+  }
+
+  callLoginApi() {
+    const loginApiInput = {
+      email: this.emailElement.fValue,
+      password: this.passwordElement.fValue,
+    };
+    console.log('loginApi', loginApiInput);
+    if (
+      loginApiInput.email != undefined &&
+      loginApiInput.password != undefined &&
+      loginApiInput.email.length > 0 &&
+      loginApiInput.password.length > 0
+    ) {
+      this.backendService.login(loginApiInput).subscribe(
+        (response: any) => {
+          console.log('response ', response);
+          // this.router
+          //   .navigateByUrl('/loader', { skipLocationChange: true })
+          //   .then(() => {
+          //     this.router.navigateByUrl('list?collection=devices');
+          //   });
+          this.getToken(
+            response.headers.get('emailLogin'),
+            'emailLogin',
+            response.body.result.orgs[0].orgs_id,
+            response.body.result.orgs[0].departments_id
+          );
+          this.snackbar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isSuccess: true,
+              title: 'Login Success',
+            },
+          });
+        },
+        (err) => {
+          this.snackbar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: 'Something went wrong',
+            },
+          });
+        }
+      );
+    }
+  }
+
+  getToken(
+    token: string,
+    type: string,
+    orgs_id: string,
+    departments_id: string
+  ) {
+    const tokenData = {
+      token: token,
+      type: type,
+      orgs_id: orgs_id,
+      departments_id: departments_id,
+    };
+    this.backendService.getToken(tokenData).subscribe(
+      (getTokenResult: any) => {
+        console.log('!! getTokenResult', getTokenResult);
+        console.log('!! rememberMe', this.rememberMeElement.fValue);
+        const accessToken = getTokenResult.headers.get('access-token');
+        const refreshToken = getTokenResult.headers.get('refresh-token');
+        this.commonService.setToken(
+          accessToken,
+          refreshToken,
+          this.rememberMeElement.fValue
+        );
+
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigateByUrl('list?collection=devices');
+          });
+      },
+      (error: any) => {
+        this.snackbar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Error while generating token',
+          },
+        });
+      }
+    );
+  }
+}
