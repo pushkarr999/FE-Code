@@ -1,51 +1,61 @@
-.buttonStyle {
-  height: 2rem;
-  width: 100%;
-  padding: 0px;
-  background-color: #326ee9 !important;
-  font-family: "Poppins";
-  font-weight: 500;
-  font-size: 0.75rem;
-  line-height: 0.975rem;
-  align-items: center;
-}
-.buttonStyle:hover:not(.disabled) {
-  background-color: #295dc7 !important;
-}
+.buttonParent {
+  .buttonStyle {
+    height: 2rem;
+    width: 100%;
+    padding: 0px;
+    background-color: #326ee9 !important;
+    font-family: "Poppins";
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 0.975rem;
+    align-items: center;
+  }
+  .buttonStyle:hover:not(.disabled) {
+    background-color: #295dc7 !important;
+  }
 
-.buttonStyle:active:not(.disabled) {
-  background-color: #21499a !important;
-}
+  .buttonStyle:active:not(.disabled) {
+    background-color: #21499a !important;
+  }
 
-.buttonStyleFlat {
-  height: 2rem;
-  width: 100%;
-  padding: 0px;
-  background-color: #ffffff !important;
-  font-family: "Poppins";
-  font-weight: 500;
-  font-size: 0.75rem;
-  line-height: 0.975rem;
-  align-items: center;
-  border-color: #326ee9 !important;
-}
+  .buttonStyleFlat {
+    height: 2rem;
+    width: 100%;
+    padding: 0px;
+    background-color: #ffffff !important;
+    font-family: "Poppins";
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 0.975rem;
+    align-items: center;
+    border: 1px solid #326ee9;
+  }
 
-.labelButton {
-  color: white;
-  margin: 0;
-  height: 1rem;
-}
+  .buttonStyleFlat:hover:not(.disabled) {
+    background-color: #f8f9fa !important;
+  }
 
-.labelButton {
-  color: #326ee9;
-  margin: 0;
-  height: 1rem;
+  .buttonStyleFlat:active:not(.disabled) {
+    background-color: #e9ecef !important;
+  }
+
+  .labelButton {
+    color: white;
+    margin: 0;
+    height: 1rem;
+  }
+
+  .labelButtonFlat {
+    color: #326ee9;
+    margin: 0;
+    height: 1rem;
+  }
+  // .buttonStyle {
+  //   ::ng-deep .mat-mdc-button .mat-mdc-focus-indicator,
+  //   .mat-mdc-unelevated-button .mat-mdc-focus-indicator,
+  //   .mat-mdc-raised-button .mat-mdc-focus-indicator,
+  //   .mat-mdc-outlined-button .mat-mdc-focus-indicator {
+  //     background-color: #326ee9 !important;
+  //   }
+  // }
 }
-// .buttonStyle {
-//   ::ng-deep .mat-mdc-button .mat-mdc-focus-indicator,
-//   .mat-mdc-unelevated-button .mat-mdc-focus-indicator,
-//   .mat-mdc-raised-button .mat-mdc-focus-indicator,
-//   .mat-mdc-outlined-button .mat-mdc-focus-indicator {
-//     background-color: #326ee9 !important;
-//   }
-// }
