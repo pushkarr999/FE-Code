@@ -15,7 +15,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class LoginComponent implements OnInit {
   emailElement: FieldInterface = {
-    label: 'Email',
+    label: 'E-mail',
     fValue: 'omkar.prajapati@utopiatech.in',
     canEdit: true,
     pattern: EMAIL_PATTERN,

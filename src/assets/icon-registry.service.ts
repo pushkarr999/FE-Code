@@ -29,14 +29,14 @@ export class IconRegistryService {
     this.iconRegistry.addSvgIcon(
       'visibilityOff',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/backArrow.svg' //svg resource
+        '../assets/images/hide.svg' //svg resource
       )
     );
 
     this.iconRegistry.addSvgIcon(
       'visibilityOn',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/backArrow.svg' //svg resource
+        '../assets/images/show.svg' //svg resource
       )
     );
     this.iconRegistry.addSvgIcon(

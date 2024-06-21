@@ -41,6 +41,7 @@ export class CommonService {
   userDetails!: UserDetailInterface;
 
   private completeViewMap = new BehaviorSubject<any>('');
+  private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
@@ -69,6 +70,14 @@ export class CommonService {
   }
   getHiddenELementListener() {
     return this.showHiddenELementListener.asObservable();
+  }
+
+  setPassError(error: any) {
+    this.passwordError.next(error);
+  }
+
+  getPassError() {
+    return this.passwordError.asObservable();
   }
 
   setToken(accessToken: string, refreshToken: string, rememberMe: boolean) {

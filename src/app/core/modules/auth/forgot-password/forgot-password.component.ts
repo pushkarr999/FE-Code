@@ -20,7 +20,7 @@ export class ForgotPasswordComponent {
   ) {}
 
   emailElement: FieldInterface = {
-    label: 'Email',
+    label: 'E-mail',
     fValue: 'omkar.prajapati@utopiatech.sin',
     canEdit: true,
   };

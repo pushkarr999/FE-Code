@@ -21,7 +21,7 @@ export class SignInWithLinkComponent {
   ) {}
 
   emailElement: FieldInterface = {
-    label: 'Email',
+    label: 'E-mail',
     fValue: 'kenny@yopmail.com',
     placeholder: 'Enter email',
     canEdit: true,
@@ -37,6 +37,13 @@ export class SignInWithLinkComponent {
   goBack() {
     this.router.navigate(['/login']);
   }
+
+  gotStatus(status: any) {
+    status === 'INVALID'
+      ? (this.isEmailInvalid = true)
+      : (this.isEmailInvalid = false);
+  }
+
   signInWithLink(emailElement: FieldInterface, isEmailInvalid: boolean) {
     if (isEmailInvalid != true) {
       // call send link api

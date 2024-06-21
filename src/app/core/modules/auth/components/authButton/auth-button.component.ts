@@ -7,10 +7,14 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./auth-button.component.scss'],
 })
 export class AuthButtonComponent {
-  @Input() element: FieldInterface = {
+  @Input() element: any = {
     label: 'Submit',
     canEdit: true,
   };
+
+  ngOnInit() {
+    console.log('asdfghjkl', structuredClone(this.element));
+  }
 
   btnClicked(element: FieldInterface) {}
 }

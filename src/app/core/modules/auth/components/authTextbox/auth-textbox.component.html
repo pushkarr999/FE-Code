@@ -5,7 +5,7 @@
     }}<span *ngIf="element.label && element.label.length>0" class='authTexboxLabel'>:</span></label>
   <mat-form-field class="textBox small" appearance="outline">
     <input (change)="valueChanges($event)" [(ngModel)]="element.fValue" matInput [disabled]="!element.canEdit"
-      [placeholder]=" element.placeholder || ''" />
+      [placeholder]=" element.placeholder || 'placeholder'" [type]="hide?'password':'text'" />
     <mat-icon *ngIf="element.type == 'password'" matSuffix [svgIcon]="hide? 'visibilityOff':'visibilityOn'"
       (click)="hide = !hide"></mat-icon>
     <mat-error class="matError">{{element.error}}</mat-error>
@@ -20,7 +20,7 @@
     }}<span *ngIf="element.label && element.label.length>0" class='authTexboxLabel'>:</span></label>
   <mat-form-field class="textBox small" appearance="outline">
     <input (change)="valueChanges($event)" matInput [formControl]="textboxFormField"
-      [placeholder]=" element.placeholder || ''" />
+      [placeholder]=" element.placeholder || 'placeholder'" />
     <mat-error class="matError">{{element.error}}</mat-error>
 
   </mat-form-field>

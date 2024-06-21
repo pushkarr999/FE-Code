@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
+import { Subject } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -13,9 +16,12 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ChangePasswordComponent implements OnInit {
   constructor(
     private backendService: BackendService,
+    private commonService: CommonService,
     private snackBar: MatSnackBar,
     private router: Router
   ) {}
+
+  // setError = new Subject<any>();
 
   newPassword: any = {
     label: 'Enter new password',
@@ -76,6 +82,11 @@ export class ChangePasswordComponent implements OnInit {
           this.router.navigateByUrl('/login');
         },
         (error) => {
+          if (error.status == 400 && error.statusText == 'Bad Request') {
+            // this.setError.next(error);
+            this.commonService.setPassError(error);
+          }
+
           console.log('!! error from change password', error);
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,

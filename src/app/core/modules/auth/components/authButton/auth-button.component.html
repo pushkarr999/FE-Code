@@ -1,6 +1,7 @@
-<button class="buttonStyle" mat-flat-button (click)="btnClicked(element)" [disabled]='!element.canEdit' color="primary">
+<button [ngClass]="[element.type == 'flat'?'buttonStyleFlat':'buttonStyle']" mat-flat-button
+  (click)="btnClicked(element)" [disabled]='!element.canEdit' color="primary">
   <!-- <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon> -->
-  <p *ngIf="element.label !== undefined" class="labelButton">
+  <p *ngIf="element.label !== undefined" [ngClass]="[element.type == 'flat'?'labelButtonFlat':'labelButton']">
     {{ element.label }}
   </p>
 </button>
