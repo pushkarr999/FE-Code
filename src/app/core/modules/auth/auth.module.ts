@@ -16,6 +16,8 @@ import { ForgotPasswordComponent } from './forgot-password/forgot-password.compo
 import { AuthCheckboxComponent } from './components/authCheckbox/auth-checkbox.component';
 import { VerifyComponent } from './verify/verify.component';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthCardsComponent } from './components/auth-cards/auth-cards.component';
+import { ChooseOrgComponent } from './choose-org/choose-org.component';
 
 @NgModule({
   declarations: [
@@ -28,6 +30,8 @@ import { MatButtonModule } from '@angular/material/button';
     ForgotPasswordComponent,
     AuthCheckboxComponent,
     VerifyComponent,
+    AuthCardsComponent,
+    ChooseOrgComponent,
   ],
   imports: [
     CommonModule,

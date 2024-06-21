@@ -4,7 +4,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
-import { ONE_SECS_IN_MS } from 'src/app/utilities/constants/constants';
+import {
+  LINK_EXPIRY_TIME,
+  ONE_SECS_IN_MS,
+} from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -15,11 +18,13 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class VerifyComponent implements OnInit {
   verifyType!: string;
   verifyToken!: string;
+  linkExpired: boolean = false;
 
   title = 'Verifying email';
   resendTimeInString: string = '15';
   resendTime: number = 15;
   resendInterval!: ReturnType<typeof setInterval>;
+  LinkExpiryTimeout!: ReturnType<typeof setTimeout>;
   resendButton: FieldInterface = {
     label: 'Resend mail',
     canEdit: false,
@@ -53,7 +58,7 @@ export class VerifyComponent implements OnInit {
       }
     });
     this.startResendTimer();
-
+    this.startExpiryTimer();
     document.addEventListener('beforeunload', (event) => {
       event.preventDefault();
       console.log('reload');
@@ -66,6 +71,14 @@ export class VerifyComponent implements OnInit {
     this.resendInterval = setInterval(() => {
       this.decreaseResendTime();
     }, ONE_SECS_IN_MS);
+  }
+  startExpiryTimer() {
+    // this.linkExpired = false;
+    clearTimeout(this.LinkExpiryTimeout);
+    this.LinkExpiryTimeout = setTimeout(() => {
+      this.linkExpired = true;
+      this.resendButton.canEdit = false;
+    }, LINK_EXPIRY_TIME);
   }
 
   decreaseResendTime() {
@@ -81,7 +94,23 @@ export class VerifyComponent implements OnInit {
     // this.resendTime = this.resendTime > 0 ? this.resendTime : 0;
   }
 
-  callVerifyToken(token: string, type: string) {}
+  callVerifyToken(token: string, type: string) {
+    const data = {
+      token: token,
+      type: type,
+    };
+    this.backendService.verifyLink(data).subscribe((result: any) => {
+      let link = 'list?collection=devices';
+      if (type == 'forgot') {
+        link = 'changePassword';
+      }
+      this.router
+        .navigateByUrl('/loader', { skipLocationChange: true })
+        .then(() => {
+          this.router.navigateByUrl(link);
+        });
+    });
+  }
   resendMail() {
     const data = this.commonService.getAuthDetail();
 
@@ -90,6 +119,7 @@ export class VerifyComponent implements OnInit {
         console.log('!! response from sendLink', result);
         this.resendButton.canEdit = false;
         this.startResendTimer();
+        this.startExpiryTimer();
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

@@ -71,12 +71,21 @@ export class LoginComponent implements OnInit {
           //   .then(() => {
           //     this.router.navigateByUrl('list?collection=devices');
           //   });
-          this.getToken(
-            response.headers.get('emailLogin'),
-            'emailLogin',
-            response.body.result.orgs[0].orgs_id,
-            response.body.result.orgs[0].departments_id
-          );
+          const orgs = response.body.result.orgs;
+          if (orgs.length == 1) {
+            this.getToken(
+              response.headers.get('emailLogin'),
+              'emailLogin',
+              orgs[0].orgs_id,
+              orgs[0].departments_id
+            );
+          } else {
+            this.commonService.setLoginToken(
+              response.headers.get('emailLogin')
+            );
+            this.commonService.setOrgList(orgs);
+            this.router.navigateByUrl('chooseOrg');
+          }
           this.snackbar.openFromComponent(ToasterComponent, {
             duration: 5000,
             horizontalPosition: 'start',

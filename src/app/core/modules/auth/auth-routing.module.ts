@@ -6,6 +6,7 @@ import { SignInWithLinkComponent } from './signInWithLink/sign-in-with-link.comp
 import { ChangePasswordComponent } from './change-password/change-password.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { VerifyComponent } from './verify/verify.component';
+import { ChooseOrgComponent } from './choose-org/choose-org.component';
 
 const routes: Routes = [
   {
@@ -24,6 +25,7 @@ const routes: Routes = [
         path: 'changePassword',
         component: ChangePasswordComponent,
       },
+
       {
         path: 'forgotPassword',
         component: ForgotPasswordComponent,
@@ -33,6 +35,10 @@ const routes: Routes = [
         component: VerifyComponent,
       },
     ],
+  },
+  {
+    path: 'chooseOrg',
+    component: ChooseOrgComponent,
   },
 ];
 

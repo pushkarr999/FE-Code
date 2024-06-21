@@ -1,0 +1,10 @@
+<div class="authCardsContainer">
+  <div class="authCards" *ngFor="let card of elementList" (click)="clickCard(card)">
+    <div class="icon" [ngStyle]="{'background-color':card.bgColor}">
+      <mat-icon [svgIcon]="card.icon"></mat-icon>
+    </div>
+    <div class="title">
+      {{card.title}}
+    </div>
+  </div>
+</div>

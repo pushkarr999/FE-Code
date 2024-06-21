@@ -1,0 +1,201 @@
+import { Component, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+
+@Component({
+  selector: 'app-choose-org',
+  templateUrl: './choose-org.component.html',
+  styleUrls: ['./choose-org.component.scss'],
+})
+export class ChooseOrgComponent implements OnInit {
+  orgList: Array<any> = [
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+    {
+      title: 'Org 1',
+      icon: 'delete',
+    },
+    {
+      title: 'Org 2',
+      icon: 'magicAdd',
+    },
+  ];
+  filteredOrgList: Array<any> = [];
+  searchOrgElement = { label: 'Search Org', fValue: '', canEdit: true };
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService,
+    private snackBar: MatSnackBar,
+    private router: Router
+  ) {}
+  searchOrg() {
+    console.log('searchOrgElement ', this.searchOrgElement);
+    const filtered = this.orgList.filter((org) => {
+      return org.title
+        .toLowerCase()
+        .includes(this.searchOrgElement.fValue.toLowerCase());
+    });
+    this.filteredOrgList = filtered;
+  }
+  ngOnInit(): void {
+    const orgs = this.commonService.getOrgList();
+    console.log('ORGLIST', orgs);
+    this.orgList = [];
+    orgs.forEach((org) => {
+      const indexOf = this.orgList.findIndex(
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id
+      );
+      if (indexOf == -1) {
+        this.orgList.push({
+          title: org.orgs_name,
+          orgs_id: org.orgs_id,
+          departments_id: org.departments_id,
+          icon: 'magicAdd',
+        });
+      }
+    });
+
+    this.filteredOrgList = this.orgList || [];
+  }
+  chooseOrg(org: any) {
+    console.log('CHOOSE ORG: ', org);
+    const token = this.commonService.getLoginToken();
+    this.getToken(token, 'emailLogin', org.orgs_id, org.departments_id);
+  }
+  getToken(
+    token: string,
+    type: string,
+    orgs_id: string,
+    departments_id: string
+  ) {
+    const tokenData = {
+      token: token,
+      type: type,
+      orgs_id: orgs_id,
+      departments_id: departments_id,
+    };
+    this.backendService.getToken(tokenData).subscribe(
+      (getTokenResult: any) => {
+        console.log('!! getTokenResult', getTokenResult);
+        // console.log('!! rememberMe', this.rememberMeElement.fValue);
+        const accessToken = getTokenResult.headers.get('access-token');
+        const refreshToken = getTokenResult.headers.get('refresh-token');
+        this.commonService.setToken(accessToken, refreshToken, true);
+
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigateByUrl('list?collection=devices');
+          });
+      },
+      (error: any) => {
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Error while generating token',
+          },
+        });
+      }
+    );
+  }
+}

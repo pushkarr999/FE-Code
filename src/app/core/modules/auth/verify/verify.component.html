@@ -2,7 +2,8 @@
 
   <div class="header"> {{title}}</div>
   <div class="subtitle">We have sent a link in your mail. Open it so we can verify you. </div>
-  <div class="expiry">Link will expire after 15 mins </div>
-  <div class="resend">Resend link in 00:{{resendTimeInString}} </div>
+  <div class="expiry" *ngIf="!linkExpired">Link will expire after 15 mins </div>
+  <div class="expired" *ngIf="linkExpired">Link has expired</div>
+  <div class="resend" [ngClass]="resendTime==0?'hide':'show'">Resend link in 00:{{resendTimeInString}} </div>
   <app-auth-button [element]="resendButton" (click)="resendMail()"></app-auth-button>
 </div>

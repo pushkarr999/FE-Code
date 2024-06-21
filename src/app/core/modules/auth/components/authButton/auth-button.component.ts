@@ -13,7 +13,7 @@ export class AuthButtonComponent {
   };
 
   ngOnInit() {
-    console.log('asdfghjkl', structuredClone(this.element));
+    console.log('element in auth button', structuredClone(this.element));
   }
 
   btnClicked(element: FieldInterface) {}

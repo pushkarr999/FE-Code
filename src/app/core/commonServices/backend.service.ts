@@ -84,6 +84,27 @@ export class BackendService {
     );
   }
 
+  verifyLink(data: any): Observable<any> {
+    console.log('verifyLink', data);
+    // const accessToken = getObj('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.get<{
+      message: string;
+    }>(
+      'http://192.168.1.45:3002/api/' +
+        'auth/verifylink?' +
+        'token=' +
+        data.token +
+        '&type=' +
+        data.type,
+      {
+        headers,
+        observe: 'response',
+      }
+    );
+  }
+
   login(data: any): Observable<any> {
     // const accessToken = getObj('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();

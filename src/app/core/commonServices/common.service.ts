@@ -36,6 +36,8 @@ export class CommonService {
   accessToken!: string;
   refreshToken!: string;
   authDetail!: any;
+  orgList!: any[];
+  loginToken!: string;
 
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   userDetails!: UserDetailInterface;
@@ -79,7 +81,20 @@ export class CommonService {
   getPassError() {
     return this.passwordError.asObservable();
   }
+ setLoginToken(token: string) {
+    this.loginToken = token;
+  }
 
+  getLoginToken() {
+    return this.loginToken;
+  }
+  setOrgList(orgList: any[]) {
+    this.orgList = orgList;
+  }
+
+  getOrgList() {
+    return this.orgList;
+  }
   setToken(accessToken: string, refreshToken: string, rememberMe: boolean) {
     if (accessToken != undefined) {
       this.accessToken = accessToken;
@@ -98,6 +113,8 @@ export class CommonService {
       localStorage.setItem('refreshToken', refreshToken);
       localStorage.setItem('rememberMe', rememberMe as any);
     } else {
+      localStorage.setItem('rememberMe', rememberMe as any);
+
       sessionStorage.setItem('accessToken', accessToken);
       sessionStorage.setItem('refreshToken', refreshToken);
     }

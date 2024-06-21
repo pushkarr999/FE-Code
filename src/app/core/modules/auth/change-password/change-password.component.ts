@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-import { Subject } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
@@ -20,8 +19,6 @@ export class ChangePasswordComponent implements OnInit {
     private snackBar: MatSnackBar,
     private router: Router
   ) {}
-
-  // setError = new Subject<any>();
 
   newPassword: any = {
     label: 'Enter new password',
