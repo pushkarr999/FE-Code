@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -19,10 +20,12 @@ export class ForgotPasswordComponent {
     private commonService: CommonService
   ) {}
 
-  emailElement: FieldInterface = {
+  emailElement: any = {
     label: 'E-mail',
-    fValue: 'omkar.prajapati@utopiatech.sin',
+    fValue: 'kenny@yopmail.com',
     canEdit: true,
+    pattern: EMAIL_PATTERN,
+    error: 'Invalid Email Format',
   };
 
   isEmailInvalid: boolean = false;

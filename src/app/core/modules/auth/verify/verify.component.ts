@@ -19,7 +19,7 @@ export class VerifyComponent implements OnInit {
   verifyType!: string;
   verifyToken!: string;
   linkExpired: boolean = false;
-
+  hasVerificationFailed: boolean = false;
   title = 'Verifying email';
   resendTimeInString: string = '15';
   resendTime: number = 15;
@@ -99,17 +99,28 @@ export class VerifyComponent implements OnInit {
       token: token,
       type: type,
     };
-    this.backendService.verifyLink(data).subscribe((result: any) => {
-      let link = 'list?collection=devices';
-      if (type == 'forgot') {
-        link = 'changePassword';
-      }
-      this.router
-        .navigateByUrl('/loader', { skipLocationChange: true })
-        .then(() => {
-          this.router.navigateByUrl(link);
+    this.backendService.verifyLink(data).subscribe(
+      (result: any) => {
+        console.log('RESULT', result);
+        this.commonService.setLoginToken(result.headers.get('Linklogin'));
+        this.commonService.setAuthDetail({
+          email: result.body.result.email,
+          type: 'forgot',
         });
-    });
+        let link = 'list?collection=devices';
+        if (type == 'forgot') {
+          link = 'changePassword';
+        }
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigateByUrl(link);
+          });
+      },
+      (error: any) => {
+        this.hasVerificationFailed = true;
+      }
+    );
   }
   resendMail() {
     const data = this.commonService.getAuthDetail();
@@ -144,5 +155,8 @@ export class VerifyComponent implements OnInit {
         });
       }
     );
+  }
+  navigate(url: string) {
+    this.router.navigate([url]);
   }
 }

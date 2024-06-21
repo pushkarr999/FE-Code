@@ -92,7 +92,7 @@ export class BackendService {
     return this.http.get<{
       message: string;
     }>(
-      'http://192.168.1.45:3002/api/' +
+      backendUrl +
         'auth/verifylink?' +
         'token=' +
         data.token +
@@ -133,7 +133,7 @@ export class BackendService {
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'auth/forgotPassword', data, {
+    }>(backendUrl + 'auth/forgotpassword', data, {
       headers,
       observe: 'response',
     });

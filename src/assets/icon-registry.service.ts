@@ -412,6 +412,12 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+      'authCross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/authCross.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'save',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/save.svg' //svg resource

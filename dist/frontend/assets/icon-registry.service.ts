@@ -25,6 +25,20 @@ export class IconRegistryService {
         '../assets/images/frontArrow.svg' //svg resource
       )
     );
+
+    this.iconRegistry.addSvgIcon(
+      'visibilityOff',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/hide.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'visibilityOn',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/show.svg' //svg resource
+      )
+    );
     this.iconRegistry.addSvgIcon(
       'fullscreen',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -398,9 +412,27 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+      'authCross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/authCross.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'save',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/save.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'listview',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/listview.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'detailview',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/detailview.svg' //svg resource
       )
     );
 
@@ -423,13 +455,14 @@ export class IconRegistryService {
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/refresh.svg' //svg resource
       )
-    )
+    );
     this.iconRegistry.addSvgIcon(
       'magicSave',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicSave.svg' //svg resource
       )
-    );this.iconRegistry.addSvgIcon(
+    );
+    this.iconRegistry.addSvgIcon(
       'magicSave',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicSave.svg' //svg resource

@@ -7,6 +7,7 @@ import { ChangePasswordComponent } from './change-password/change-password.compo
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { VerifyComponent } from './verify/verify.component';
 import { ChooseOrgComponent } from './choose-org/choose-org.component';
+import { AuthGuard } from './auth-guard';
 
 const routes: Routes = [
   {
@@ -33,11 +34,13 @@ const routes: Routes = [
       {
         path: 'verify',
         component: VerifyComponent,
+        // canActivate: [AuthGuard],
       },
     ],
   },
   {
     path: 'chooseOrg',
+    canActivate: [AuthGuard],
     component: ChooseOrgComponent,
   },
 ];

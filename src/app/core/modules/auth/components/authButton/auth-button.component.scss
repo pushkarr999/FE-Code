@@ -1,9 +1,12 @@
 .buttonParent {
+  .disabled {
+    background-color: #86a5e5 !important;
+  }
   .buttonStyle {
     height: 2rem;
     width: 100%;
     padding: 0px;
-    background-color: #326ee9 !important;
+    background-color: #326ee9;
     font-family: "Poppins";
     font-weight: 500;
     font-size: 0.75rem;

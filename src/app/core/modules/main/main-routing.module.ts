@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MainComponent } from './main/main.component';
 import { LoaderComponent } from 'src/app/shared/atomicComponents/loader/loader.component';
+import { AuthGuard } from '../auth/auth-guard';
 
 const routes: Routes = [
   {
@@ -9,6 +10,7 @@ const routes: Routes = [
     component: MainComponent,
     children: [
       {
+        canActivate: [AuthGuard],
         path: 'list',
         loadChildren: () =>
           import('../../../modules/listView/list-view.module').then(
@@ -16,6 +18,7 @@ const routes: Routes = [
           ),
       },
       {
+        canActivate: [AuthGuard],
         path: 'detail',
         loadChildren: () =>
           import('../../../modules/detailView/detail-view.module').then(

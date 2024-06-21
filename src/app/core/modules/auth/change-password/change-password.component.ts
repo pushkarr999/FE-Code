@@ -55,13 +55,13 @@ export class ChangePasswordComponent implements OnInit {
 
   resetPassword(newPassword: FieldInterface, confirmPassword: FieldInterface) {
     if (this.arePasswordsDifferent !== true) {
+      const authData = this.commonService.getAuthDetail();
       const data = {
         password: newPassword.fValue,
         confirmPassword: confirmPassword.fValue,
-        token:
-          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imtlbm55QHlvcG1haWwuY29tIiwidHlwZSI6ImZvcmdvdCIsImlhdCI6MTcxODg4MTc1MiwiZXhwIjoxNzE4OTY4MTUyLCJhdWQiOiJ3d3cuZWF6eWlvdC5pbiIsImlzcyI6InV0b3BpYVRlY2giLCJzdWIiOiJrZW5ueUB5b3BtYWlsLmNvbSJ9.TqaeMAS4fyhuS__S8dp2uEOlMV82oRvRuHoDie4tC7E',
-        email: 'kenny@yopmail.com',
-        type: 'forgot',
+        token: this.commonService.getLoginToken(),
+        email: authData.email,
+        type: authData.type,
       };
       this.backendService.changePassword(data).subscribe(
         (result) => {
