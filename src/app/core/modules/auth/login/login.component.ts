@@ -21,12 +21,13 @@ export class LoginComponent implements OnInit {
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
   };
-  passwordElement: FieldInterface = {
+  passwordElement: any = {
     label: 'Password',
     fValue: '123456789',
     canEdit: true,
+    type: 'password',
   };
-  rememberMeElement: FieldInterface = {
+  rememberMeElement: any = {
     label: 'Remember me',
     canEdit: true,
     fValue: true,
