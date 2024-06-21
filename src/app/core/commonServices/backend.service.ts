@@ -67,7 +67,7 @@ export class BackendService {
     return this.http.get<{
       message: string;
     }>(
-      'http://192.168.1.35:3002/api/' +
+      backendUrl +
         'auth/getToken?' +
         'token=' +
         data.token +
@@ -90,7 +90,7 @@ export class BackendService {
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.35:3002/api/' + 'auth/login', data, {
+    }>(backendUrl + 'auth/login', data, {
       headers,
       observe: 'response',
     });
@@ -101,7 +101,7 @@ export class BackendService {
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.35:3002/api/' + 'auth/sendlink', data, {
+    }>(backendUrl + 'auth/sendlink', data, {
       headers,
       observe: 'response',
     });
@@ -112,7 +112,7 @@ export class BackendService {
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.35:3002/api/' + 'auth/forgotpassword', data, {
+    }>(backendUrl + 'auth/forgotPassword', data, {
       headers,
       observe: 'response',
     });
