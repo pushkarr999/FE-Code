@@ -1,5 +1,5 @@
 <div class="authTextboxContainer" *ngIf="element.pattern==undefined">
-  <label class="authTexboxLabel" *ngIf="element.label && element.label.length>0"
+  <label class="authTextBoxLabel" *ngIf="element.label && element.label.length>0"
     [ngClass]="{ 'disabled-label': !element.canEdit }">{{
     element.label
     }}<span *ngIf="element.label && element.label.length>0" class='authTextBoxLabel'>:</span></label>
@@ -16,10 +16,10 @@
   </mat-form-field>
 </div>
 <div class="authTextboxContainer" *ngIf="element.pattern!=undefined">
-  <label class="authTexboxLabel" *ngIf="element.label && element.label.length>0"
+  <label class="authTextBoxLabel" *ngIf="element.label && element.label.length>0"
     [ngClass]="{ 'disabled-label': !element.canEdit }">{{
     element.label
-    }}<span *ngIf="element.label && element.label.length>0" class='authTexboxLabel'>:</span></label>
+    }}<span *ngIf="element.label && element.label.length>0" class='authTextBoxLabel'>:</span></label>
   <mat-form-field class="textBox small" appearance="outline">
     <input (change)="valueChanges($event)" matInput [formControl]="textboxFormField"
       [placeholder]=" element.placeholder || 'placeholder'" [(ngModel)]="element.fValue" />

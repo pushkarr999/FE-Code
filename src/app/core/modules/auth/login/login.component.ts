@@ -36,6 +36,7 @@ export class LoginComponent implements OnInit {
     fValue: false,
   };
   isEmailInvalid: boolean = false;
+  isLoading: boolean = false;
   constructor(
     private backendService: BackendService,
     private snackbar: MatSnackBar,
@@ -68,8 +69,10 @@ export class LoginComponent implements OnInit {
       loginApiInput.email.length > 0 &&
       loginApiInput.password.length > 0
     ) {
+      this.isLoading = true;
       this.backendService.login(loginApiInput).subscribe(
         (response: any) => {
+          this.isLoading = false;
           console.log('response ', response);
           // this.router
           //   .navigateByUrl('/loader', { skipLocationChange: true })
@@ -103,6 +106,7 @@ export class LoginComponent implements OnInit {
           });
         },
         (error) => {
+          this.isLoading = false;
           this.snackbar.openFromComponent(ToasterComponent, {
             duration: 5000,
             horizontalPosition: 'start',

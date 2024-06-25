@@ -4,14 +4,17 @@
   <!-- <div (click)="goBack()">BACK</div> -->
   <!-- <mat-icon class="authBackArrow" (click)="goBack()" [svgIcon]="'authBackArrow'"></mat-icon> -->
 
-  <h4>Sign in with mail</h4>
-  <p>We will send a link on your email to verify you. Please enter your email.</p>
+  <div class="textContainer">
+
+    <p class="header">Sign in with mail</p>
+    <p class="description">We will send a link on your email to verify you. Please enter your email.</p>
+  </div>
   <div class="actionBox">
     <app-auth-textbox (fieldStatus)="gotStatus($event)" (change)="onValueChanged($event,emailElement)"
       [element]="emailElement"></app-auth-textbox>
     <!-- <mat-error *ngIf="isEmailInvalid" class="matError">Invalid Email Format</mat-error> -->
 
-    <app-auth-button [element]="{label:'Send link',canEdit:true}"
+    <app-auth-button [isLoading]="isLoading" [element]="{label:'Send link',canEdit:true}"
       (click)="signInWithLink(emailElement, isEmailInvalid)"></app-auth-button>
   </div>
 </div>

@@ -30,6 +30,7 @@ export class ForgotPasswordComponent {
   };
 
   isEmailInvalid: boolean = false;
+  isLoading: boolean = false;
 
   ngOnInit(): void {
     // this.callLoginApi();
@@ -39,6 +40,8 @@ export class ForgotPasswordComponent {
   }
   sendVerificationMail(emailElement: FieldInterface, isEmailInvalid: boolean) {
     if (isEmailInvalid != true) {
+      this.isLoading = true;
+
       // call send link api
 
       const data = {
@@ -48,6 +51,7 @@ export class ForgotPasswordComponent {
       console.log('inside forgot password', emailElement, isEmailInvalid, data);
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
+          this.isLoading = false;
           console.log('!! response from sendLink', result);
           this.commonService.setAuthDetail(data);
           this.snackBar.openFromComponent(ToasterComponent, {
@@ -62,6 +66,7 @@ export class ForgotPasswordComponent {
           this.router.navigateByUrl('/verify');
         },
         (error: any) => {
+          this.isLoading = false;
           console.log('!! error from sendLink', error);
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,

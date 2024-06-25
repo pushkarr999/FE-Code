@@ -30,6 +30,7 @@ export class SignInWithLinkComponent {
   };
 
   isEmailInvalid: boolean = false;
+  isLoading: boolean = false;
 
   ngOnInit(): void {
     // this.callLoginApi();
@@ -46,6 +47,8 @@ export class SignInWithLinkComponent {
 
   signInWithLink(emailElement: FieldInterface, isEmailInvalid: boolean) {
     if (isEmailInvalid != true) {
+      this.isLoading = true;
+
       // call send link api
 
       const data = {
@@ -60,6 +63,7 @@ export class SignInWithLinkComponent {
       );
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
+          this.isLoading = false;
           console.log('!! response from sendLink', result);
           this.commonService.setAuthDetail(data);
           this.snackBar.openFromComponent(ToasterComponent, {
@@ -74,6 +78,7 @@ export class SignInWithLinkComponent {
           this.router.navigateByUrl('/verify');
         },
         (error: any) => {
+          this.isLoading = false;
           console.log('!! error from sendLink', error);
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
