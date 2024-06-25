@@ -1,5 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { NavigationEnd, NavigationStart, Router } from '@angular/router';
+import {
+  NavigationEnd,
+  NavigationStart,
+  Router,
+  RoutesRecognized,
+} from '@angular/router';
+import { filter, pairwise } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
@@ -8,9 +14,25 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
   styleUrls: ['./auth.component.scss'],
 })
 export class AuthComponent implements OnInit {
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(private commonService: CommonService, private router: Router) {
+    this.currentUrl = this.router.url;
+    router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.previousUrl = this.currentUrl;
+        this.currentUrl = event.url;
+
+        console.log(
+          'previous and current route...',
+          this.previousUrl,
+          this.currentUrl
+        );
+      }
+    });
+  }
 
   enableBack: boolean = false;
+  currentUrl: string;
+  previousUrl!: string;
 
   ngOnInit(): void {
     this.commonService.setDbConfigDetails({
@@ -40,7 +62,8 @@ export class AuthComponent implements OnInit {
       this.router.url.includes('signInWithLink') == true ||
       this.router.url.includes('verify') == true
     ) {
-      this.router.navigate(['/login']);
+      // this.router.navigate(['/login']);
+      this.router.navigate([this.previousUrl]);
     }
   }
 }
