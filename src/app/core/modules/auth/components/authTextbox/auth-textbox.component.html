@@ -8,6 +8,8 @@
       [placeholder]=" element.placeholder || 'placeholder'" [type]="hide?'password':'text'" />
     <mat-icon class="passwordVisibility" *ngIf="element.type == 'password'" matSuffix
       [svgIcon]="hide? 'visibilityOff':'visibilityOn'" (click)="hide = !hide"></mat-icon>
+    <mat-icon matPrefix class="passwordVisibility" *ngIf="element.prefixIcon" matSuffix [svgIcon]="element.prefixIcon"
+      (click)="hide = !hide"></mat-icon>
     <mat-error class="matError">{{element.error}}</mat-error>
 
     <!-- <mat-icon [svgIcon]="element.fIcon" style="width: 1rem "></mat-icon> -->

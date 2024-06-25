@@ -3,8 +3,10 @@
   <!-- <img src="src/assets/images/EazyIotLogo.svg" /> -->
 
   <app-auth-textbox [element]="emailElement"></app-auth-textbox>
-  <mat-error *ngIf="isEmailInvalid" class="matError">Invalid Email Format</mat-error>
+  <!-- <mat-error *ngIf="isEmailInvalid" class="matError">Invalid Email Format</mat-error> -->
   <app-auth-textbox [element]="passwordElement"></app-auth-textbox>
+  <mat-error *ngIf="passwordElement.fValue.length==0 && formSubmitted" class="matError">Password can’t be
+    empty.</mat-error>
   <div class="rememberAndForgot">
     <app-auth-checkbox class="remeberMe" [element]="rememberMeElement"></app-auth-checkbox>
     <div class="forgotPasswordLink" (click)="navigate('/forgotPassword')">Forgot Password?</div>

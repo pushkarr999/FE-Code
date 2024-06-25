@@ -46,6 +46,11 @@ export class AuthTextboxComponent {
         structuredClone(this.element)
       );
     });
+    if (this.element.type == 'password') {
+      this.hide = true;
+    } else {
+      this.hide = false;
+    }
     console.log('>>>', structuredClone(this.element));
     if (this.element.pattern) {
       this.textboxFormField = new FormControl(

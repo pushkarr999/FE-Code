@@ -6,7 +6,10 @@
     <app-auth-textbox style="width: 200px;display: block;" (input)="searchOrg()"
       [element]="searchOrgElement"></app-auth-textbox>
   </div>
-  <app-auth-cards (emitClick)="chooseOrg($event)" *ngIf="filteredOrgList.length>0"
-    [elementList]="filteredOrgList"></app-auth-cards>
+  <div class="orgCards">
+
+    <app-auth-cards (emitClick)="chooseOrg($event)" *ngIf="filteredOrgList.length>0"
+      [elementList]="filteredOrgList"></app-auth-cards>
+  </div>
   <div *ngIf="filteredOrgList.length==0">No orgs found</div>
 </div>

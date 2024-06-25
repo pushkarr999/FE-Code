@@ -1428,6 +1428,7 @@ export class MainComponent {
   }
   ngOnInit() {
     console.log('main component init', this.router);
+
     const userDetails: UserDetailInterface = {
       roleId: '00000002',
     };

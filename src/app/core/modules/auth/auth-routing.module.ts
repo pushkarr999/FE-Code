@@ -16,25 +16,29 @@ const routes: Routes = [
     children: [
       {
         path: 'login',
+        canActivate: [AuthGuard],
         component: LoginComponent,
       },
       {
         path: 'signInWithLink',
+        canActivate: [AuthGuard],
         component: SignInWithLinkComponent,
       },
       {
         path: 'changePassword',
         component: ChangePasswordComponent,
+        canActivate: [AuthGuard],
       },
 
       {
         path: 'forgotPassword',
+        canActivate: [AuthGuard],
         component: ForgotPasswordComponent,
       },
       {
         path: 'verify',
         component: VerifyComponent,
-        // canActivate: [AuthGuard],
+        canActivate: [AuthGuard],
       },
     ],
   },
