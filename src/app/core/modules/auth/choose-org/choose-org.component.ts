@@ -118,7 +118,12 @@ export class ChooseOrgComponent implements OnInit {
     },
   ];
   filteredOrgList: Array<any> = [];
-  searchOrgElement = { label: 'Search Org', fValue: '', canEdit: true };
+  searchOrgElement = {
+    placeholder: 'Search',
+    fValue: '',
+    canEdit: true,
+    prefixIcon: 'search',
+  };
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -157,7 +162,10 @@ export class ChooseOrgComponent implements OnInit {
   chooseOrg(org: any) {
     console.log('CHOOSE ORG: ', org);
     const token = this.commonService.getLoginToken();
-    this.getToken(token, 'emailLogin', org.orgs_id, org.departments_id);
+    const type = this.commonService.getLoginTokenType();
+    console.log('CHOOSE ORG: ', token, type);
+
+    this.getToken(token, type, org.orgs_id, org.departments_id);
   }
   getToken(
     token: string,
@@ -177,7 +185,11 @@ export class ChooseOrgComponent implements OnInit {
         // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
-        this.commonService.setToken(accessToken, refreshToken, true);
+        let rememberMe = this.commonService.getRememberMe();
+        if (rememberMe == undefined) {
+          rememberMe = true;
+        }
+        this.commonService.setToken(accessToken, refreshToken, rememberMe);
 
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })

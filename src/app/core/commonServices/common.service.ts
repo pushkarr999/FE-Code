@@ -38,7 +38,8 @@ export class CommonService {
   authDetail!: any;
   orgList!: any[];
   loginToken!: string;
-
+  loginTokenType!: string;
+  rememberMe!: boolean;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   userDetails!: UserDetailInterface;
 
@@ -81,12 +82,16 @@ export class CommonService {
   getPassError() {
     return this.passwordError.asObservable();
   }
-  setLoginToken(token: string) {
+  setLoginToken(token: string, type: string = 'emailLogin') {
     this.loginToken = token;
+    this.loginTokenType = type;
   }
 
   getLoginToken() {
     return this.loginToken;
+  }
+  getLoginTokenType() {
+    return this.loginTokenType;
   }
   setOrgList(orgList: any[]) {
     this.orgList = orgList;
@@ -94,6 +99,14 @@ export class CommonService {
 
   getOrgList() {
     return this.orgList;
+  }
+  setRememberMe(rememberMe: boolean) {
+    this.rememberMe = rememberMe;
+    localStorage.setItem('rememberMe', rememberMe as any);
+    console.log('REMEMBER ME', this.rememberMe);
+  }
+  getRememberMe() {
+    return this.rememberMe;
   }
   setToken(accessToken: string, refreshToken: string, rememberMe: boolean) {
     if (accessToken != undefined) {

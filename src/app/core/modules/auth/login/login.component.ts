@@ -14,6 +14,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
+  formSubmitted = false;
   emailElement: FieldInterface = {
     label: 'E-mail',
     placeholder: 'user@domain.com',
@@ -28,6 +29,8 @@ export class LoginComponent implements OnInit {
     fValue: '',
     canEdit: true,
     type: 'password',
+    // pattern: '^$',
+    error: 'Password can’t be empty',
   };
   rememberMeElement: any = {
     label: 'Remember me',
@@ -60,6 +63,7 @@ export class LoginComponent implements OnInit {
       email: this.emailElement.fValue,
       password: this.passwordElement.fValue,
     };
+    this.formSubmitted = true;
     console.log('loginApi', loginApiInput);
     if (
       loginApiInput.email != undefined &&
@@ -89,6 +93,7 @@ export class LoginComponent implements OnInit {
             this.commonService.setLoginToken(
               response.headers.get('emailLogin')
             );
+            this.commonService.setRememberMe(this.rememberMeElement.fValue);
             this.commonService.setOrgList(orgs);
             this.router.navigateByUrl('chooseOrg');
           }

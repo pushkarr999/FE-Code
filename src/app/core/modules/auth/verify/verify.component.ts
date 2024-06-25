@@ -110,6 +110,29 @@ export class VerifyComponent implements OnInit {
         let link = 'list?collection=devices';
         if (type == 'forgot') {
           link = 'changePassword';
+          this.router
+            .navigateByUrl('/loader', { skipLocationChange: true })
+            .then(() => {
+              this.router.navigateByUrl(link);
+            });
+        } else {
+          const orgs = result.body.result.orgs;
+
+          if (orgs.length == 1) {
+            this.getToken(
+              result.headers.get('linkLogin'),
+              'linkLogin',
+              orgs[0].orgs_id,
+              orgs[0].departments_id
+            );
+          } else {
+            this.commonService.setLoginToken(
+              result.headers.get('linkLogin'),
+              'linkLogin'
+            );
+            this.commonService.setOrgList(orgs);
+            this.router.navigateByUrl('chooseOrg');
+          }
         }
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
@@ -157,6 +180,50 @@ export class VerifyComponent implements OnInit {
         }
       );
     }
+  }
+  // navigate(url: string) {
+  //   this.router.navigate([url]);
+  // }
+
+  getToken(
+    token: string,
+    type: string,
+    orgs_id: string,
+    departments_id: string
+  ) {
+    const tokenData = {
+      token: token,
+      type: type,
+      orgs_id: orgs_id,
+      departments_id: departments_id,
+    };
+    this.backendService.getToken(tokenData).subscribe(
+      (getTokenResult: any) => {
+        console.log('!! getTokenResult', getTokenResult);
+        // console.log('!! rememberMe', this.rememberMeElement.fValue);
+        const accessToken = getTokenResult.headers.get('access-token');
+        const refreshToken = getTokenResult.headers.get('refresh-token');
+        this.commonService.setToken(accessToken, refreshToken, true);
+
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigateByUrl('list?collection=devices');
+          });
+      },
+      (error: any) => {
+        console.log('!! error from sendLink', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+      }
+    );
   }
   navigate(url: string) {
     this.router.navigate([url]);

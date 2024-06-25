@@ -21,21 +21,51 @@ export class AuthGuard implements CanActivate {
     | UrlTree
     | Observable<boolean | UrlTree>
     | Promise<boolean | UrlTree> {
+    const rememberMe = localStorage.getItem('rememberMe');
+    let token = this.commonService.getAccessToken();
     const url = state.url;
-    console.log('url ', url);
-    // if (url.includes('verify')) {
-    //   const authData = this.commonService.getAuthDetail();
-    //   if (
-    //     authData != undefined &&
-    //     authData.email != undefined &&
-    //     authData.type != undefined
-    //   ) {
-    //     return true;
-    //   } else {
-    //     this.router.navigate(['/login']);
-    //   }
-    // } else
-    if (url.includes('chooseOrg')) {
+    console.log('url ', url, rememberMe, typeof rememberMe);
+    if (rememberMe == 'true') {
+      console.log('localstorage ', rememberMe);
+      token = localStorage.getItem('accessToken') as string;
+    } else {
+      console.log('sessionStorage');
+
+      token = sessionStorage.getItem('accessToken') as string;
+    }
+    console.log('TOKEN IN auth guard: ', token, rememberMe);
+
+    const authUrls = [
+      '/login',
+      '/signInWithLink',
+      '/changePassword',
+      '/forgotPassword',
+      // '/verify',
+      // '/chooseOrg',
+    ];
+
+    if (authUrls.includes(url)) {
+      console.log('AUTH URL');
+      if (token != undefined) {
+        return false;
+      } else {
+        return true;
+      }
+    }
+
+    if (url.includes('verify') || url.includes('changePassword')) {
+      const authData = this.commonService.getAuthDetail();
+      if (
+        (authData != undefined &&
+          authData.email != undefined &&
+          authData.type != undefined) ||
+        (url.includes('token') && url.includes('type'))
+      ) {
+        return true;
+      } else {
+        this.router.navigate(['/login']);
+      }
+    } else if (url.includes('chooseOrg')) {
       const orgs = this.commonService.getOrgList();
       if (orgs != undefined && orgs.length > 0) {
         return true;
@@ -43,7 +73,7 @@ export class AuthGuard implements CanActivate {
         this.router.navigate(['/login']);
       }
     } else {
-      const token = this.commonService.getAccessToken();
+      console.log('ACCESS_TOKEN', token);
       if (token) {
         return true;
       } else {
