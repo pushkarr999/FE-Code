@@ -8,6 +8,9 @@
     width: 1rem;
     margin: 0px;
   }
+  input[type="checkbox"] {
+    border-color: #007bff; /* Example color: blue */
+  }
 
   .checkboxLabel {
     align-items: center;

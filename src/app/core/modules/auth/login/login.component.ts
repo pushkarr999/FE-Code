@@ -16,21 +16,23 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class LoginComponent implements OnInit {
   emailElement: FieldInterface = {
     label: 'E-mail',
-    fValue: 'omkar.prajapati@utopiatech.in',
+    placeholder: 'user@domain.com',
+    fValue: '',
     canEdit: true,
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
   };
   passwordElement: any = {
     label: 'Password',
-    fValue: '123456789',
+    placeholder: '*****',
+    fValue: '',
     canEdit: true,
     type: 'password',
   };
   rememberMeElement: any = {
     label: 'Remember me',
     canEdit: true,
-    fValue: true,
+    fValue: false,
   };
   isEmailInvalid: boolean = false;
   constructor(
@@ -93,18 +95,18 @@ export class LoginComponent implements OnInit {
             verticalPosition: 'bottom',
             data: {
               isSuccess: true,
-              title: 'Login Success',
+              title: response.body.message,
             },
           });
         },
-        (err) => {
+        (error) => {
           this.snackbar.openFromComponent(ToasterComponent, {
             duration: 5000,
             horizontalPosition: 'start',
             verticalPosition: 'bottom',
             data: {
               isError: true,
-              title: 'Something went wrong',
+              title: error.error.message,
             },
           });
         }
@@ -149,7 +151,7 @@ export class LoginComponent implements OnInit {
           verticalPosition: 'bottom',
           data: {
             isError: true,
-            title: 'Error while generating token',
+            title: error.error.message,
           },
         });
       }

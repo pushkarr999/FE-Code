@@ -2,7 +2,7 @@
   .disabled {
     background-color: #86a5e5 !important;
   }
-  .buttonStyle {
+  .blueButtonStyle {
     height: 2rem;
     width: 100%;
     padding: 0px;
@@ -13,15 +13,15 @@
     line-height: 0.975rem;
     align-items: center;
   }
-  .buttonStyle:hover:not(.disabled) {
+  .blueButtonStyle:hover:not(.disabled) {
     background-color: #295dc7 !important;
   }
 
-  .buttonStyle:active:not(.disabled) {
+  .blueButtonStyle:active:not(.disabled) {
     background-color: #21499a !important;
   }
 
-  .buttonStyleFlat {
+  .whiteButtonStyle {
     height: 2rem;
     width: 100%;
     padding: 0px;
@@ -34,11 +34,11 @@
     border: 1px solid #326ee9;
   }
 
-  .buttonStyleFlat:hover:not(.disabled) {
+  .whiteButtonStyle:hover:not(.disabled) {
     background-color: #f8f9fa !important;
   }
 
-  .buttonStyleFlat:active:not(.disabled) {
+  .whiteButtonStyle:active:not(.disabled) {
     background-color: #e9ecef !important;
   }
 
@@ -53,7 +53,7 @@
     margin: 0;
     height: 1rem;
   }
-  // .buttonStyle {
+  // .blueButtonStyle {
   //   ::ng-deep .mat-mdc-button .mat-mdc-focus-indicator,
   //   .mat-mdc-unelevated-button .mat-mdc-focus-indicator,
   //   .mat-mdc-raised-button .mat-mdc-focus-indicator,

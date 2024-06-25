@@ -13,6 +13,13 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
+      'authBackArrow',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/authBackArrow.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
       'backArrow',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/backArrow.svg' //svg resource

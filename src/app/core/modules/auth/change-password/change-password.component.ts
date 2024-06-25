@@ -21,15 +21,17 @@ export class ChangePasswordComponent implements OnInit {
   ) {}
 
   newPassword: any = {
-    label: 'Enter new password',
-    fValue: '123456789',
+    label: 'New password',
+    placeholder: '*****',
+    fValue: '',
     canEdit: true,
     type: 'password',
   };
 
   confirmPassword: any = {
     label: 'Confirm new password',
-    fValue: '123456789',
+    placeholder: '*****',
+    fValue: '',
     canEdit: true,
     type: 'password',
   };

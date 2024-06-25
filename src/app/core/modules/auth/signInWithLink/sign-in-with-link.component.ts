@@ -22,8 +22,8 @@ export class SignInWithLinkComponent {
 
   emailElement: FieldInterface = {
     label: 'E-mail',
-    fValue: 'kenny@yopmail.com',
-    placeholder: 'Enter email',
+    placeholder: 'user@domain.com',
+    fValue: '',
     canEdit: true,
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',

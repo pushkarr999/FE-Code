@@ -4,6 +4,7 @@
   display: flex;
   background: linear-gradient(144deg, #326ee9 10.57%, #30d5c8 83.95%);
   .bannerContainer {
+    // width: 75%;
     .bannerImg {
       width: 100%;
       aspect-ratio: 16/9;
@@ -15,12 +16,21 @@
     background-color: white;
 
     border-radius: 16px 0px 0px 16px;
+
+    .authBackArrow {
+      cursor: pointer;
+      margin: 1.5rem 0rem 1.5rem 1.5rem;
+    }
+
+    .backSpace {
+      height: 4.5rem;
+    }
     .EazyIoTLogo {
       display: flex;
       justify-content: center;
       width: 100%;
-      padding-top: 10%;
-      margin-bottom: 3rem;
+      // padding-top: 10%;
+      margin-bottom: 2.5rem;
     }
   }
 }
