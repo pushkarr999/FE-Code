@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
+
     loadChildren: () =>
       import('./core/modules/main/main.module').then((m) => m.MainModule),
   },

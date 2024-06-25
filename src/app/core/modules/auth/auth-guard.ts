@@ -23,11 +23,17 @@ export class AuthGuard implements CanActivate {
     | Promise<boolean | UrlTree> {
     const rememberMe = localStorage.getItem('rememberMe');
     let token = this.commonService.getAccessToken();
-    if (rememberMe != undefined && rememberMe) {
+    const url = state.url;
+    console.log('url ', url, rememberMe, typeof rememberMe);
+    if (rememberMe == 'true') {
+      console.log('localstorage ', rememberMe);
       token = localStorage.getItem('accessToken') as string;
     } else {
+      console.log('sessionStorage');
+
       token = sessionStorage.getItem('accessToken') as string;
     }
+    console.log('TOKEN IN auth guard: ', token, rememberMe);
 
     const authUrls = [
       '/login',
@@ -37,8 +43,7 @@ export class AuthGuard implements CanActivate {
       // '/verify',
       // '/chooseOrg',
     ];
-    const url = state.url;
-    console.log('url ', url);
+
     if (authUrls.includes(url)) {
       console.log('AUTH URL');
       if (token != undefined) {

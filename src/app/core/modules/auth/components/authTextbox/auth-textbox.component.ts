@@ -30,7 +30,7 @@ export class AuthTextboxComponent {
     placeholder: 'Placeholder',
   };
   // @Input() setError!: Observable<any>;
-  textboxFormField: any;
+  textboxFormField!: FormControl;
   passControl: any;
   hide: boolean = true;
   @Output() input = new EventEmitter<any>();
@@ -52,12 +52,12 @@ export class AuthTextboxComponent {
       this.hide = false;
     }
     console.log('>>>', structuredClone(this.element));
-    if (this.element.pattern) {
+    if (this.element.error) {
       this.textboxFormField = new FormControl(
         { value: this.element.fValue, disabled: !this.element.canEdit },
         [Validators.required, Validators.pattern(this.element.pattern)]
       );
-
+      this.textboxFormField.markAsDirty();
       // used to emit validity status to disable api calls if password pattern didn't match
       this.textboxFormField.statusChanges.subscribe((status: any) => {
         this.fieldStatus.emit(this.textboxFormField.status);

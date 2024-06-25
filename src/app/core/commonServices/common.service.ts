@@ -103,6 +103,7 @@ export class CommonService {
   setRememberMe(rememberMe: boolean) {
     this.rememberMe = rememberMe;
     localStorage.setItem('rememberMe', rememberMe as any);
+    console.log('REMEMBER ME', this.rememberMe);
   }
   getRememberMe() {
     return this.rememberMe;

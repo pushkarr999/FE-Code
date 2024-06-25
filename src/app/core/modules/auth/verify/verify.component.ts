@@ -175,9 +175,9 @@ export class VerifyComponent implements OnInit {
       );
     }
   }
-  navigate(url: string) {
-    this.router.navigate([url]);
-  }
+  // navigate(url: string) {
+  //   this.router.navigate([url]);
+  // }
 
   getToken(
     token: string,

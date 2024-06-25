@@ -29,6 +29,8 @@ export class LoginComponent implements OnInit {
     fValue: '',
     canEdit: true,
     type: 'password',
+    // pattern: '^$',
+    error: 'Password can’t be empty',
   };
   rememberMeElement: any = {
     label: 'Remember me',
