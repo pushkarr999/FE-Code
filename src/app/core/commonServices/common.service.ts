@@ -81,7 +81,7 @@ export class CommonService {
   getPassError() {
     return this.passwordError.asObservable();
   }
- setLoginToken(token: string) {
+  setLoginToken(token: string) {
     this.loginToken = token;
   }
 

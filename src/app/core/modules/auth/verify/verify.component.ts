@@ -125,36 +125,38 @@ export class VerifyComponent implements OnInit {
   resendMail() {
     const data = this.commonService.getAuthDetail();
 
-    this.backendService.sendLink(data).subscribe(
-      (result: any) => {
-        console.log('!! response from sendLink', result);
-        this.resendButton.canEdit = false;
-        this.startResendTimer();
-        this.startExpiryTimer();
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.body.message,
-          },
-        });
-        this.router.navigateByUrl('/verify');
-      },
-      (error: any) => {
-        console.log('!! error from sendLink', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
-      }
-    );
+    if (data.email && data.email != '' && data.type && data.type != '') {
+      this.backendService.sendLink(data).subscribe(
+        (result: any) => {
+          console.log('!! response from sendLink', result);
+          this.resendButton.canEdit = false;
+          this.startResendTimer();
+          this.startExpiryTimer();
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isSuccess: true,
+              title: result.body.message,
+            },
+          });
+          this.router.navigateByUrl('/verify');
+        },
+        (error: any) => {
+          console.log('!! error from sendLink', error);
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: error.error.message,
+            },
+          });
+        }
+      );
+    }
   }
   navigate(url: string) {
     this.router.navigate([url]);
