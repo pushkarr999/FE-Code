@@ -38,6 +38,7 @@ export class ChangePasswordComponent implements OnInit {
 
   isPasswordValid: boolean = true;
   arePasswordsDifferent: boolean = false;
+  isLoading: boolean = false;
 
   ngOnInit(): void {
     // this.callLoginApi();
@@ -56,7 +57,10 @@ export class ChangePasswordComponent implements OnInit {
   }
 
   resetPassword(newPassword: FieldInterface, confirmPassword: FieldInterface) {
-    if (this.arePasswordsDifferent !== true) {
+    if (this.arePasswordsDifferent !== true && newPassword.fValue != '') {
+      // console.log('password...', newPassword, confirmPassword, typeof newPassword.fValue);
+
+      this.isLoading = true;
       const authData = this.commonService.getAuthDetail();
       const data = {
         password: newPassword.fValue,
@@ -67,6 +71,7 @@ export class ChangePasswordComponent implements OnInit {
       };
       this.backendService.changePassword(data).subscribe(
         (result) => {
+          this.isLoading = false;
           console.log('change password result', result);
 
           this.snackBar.openFromComponent(ToasterComponent, {
@@ -81,6 +86,7 @@ export class ChangePasswordComponent implements OnInit {
           this.router.navigateByUrl('/login');
         },
         (error) => {
+          this.isLoading = false;
           if (error.status == 400 && error.statusText == 'Bad Request') {
             // this.setError.next(error);
             this.commonService.setPassError(error);
