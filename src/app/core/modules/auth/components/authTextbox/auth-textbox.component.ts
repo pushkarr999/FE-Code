@@ -1,5 +1,10 @@
 import { EventEmitter, Component, Input, Output } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormControl,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { Observable } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -29,6 +34,7 @@ export class AuthTextboxComponent {
     canEdit: true,
     placeholder: 'Placeholder',
   };
+  @Input() newPassword: string = '';
   // @Input() setError!: Observable<any>;
   textboxFormField!: FormControl;
   passControl: any;
@@ -52,18 +58,42 @@ export class AuthTextboxComponent {
       this.hide = false;
     }
     console.log('>>>', structuredClone(this.element));
-    if (this.element.error) {
+
+    if (this.element.error && this.element.passType == 'change') {
+      console.log('first........');
+      this.textboxFormField = new FormControl(
+        { value: this.element.fValue, disabled: !this.element.canEdit },
+        [Validators.required, this.equalValidator.bind(this)]
+      );
+      this.textboxFormField.statusChanges.subscribe((status: any) => {
+        this.element.status = status;
+        console.log('status..', status, this.newPassword);
+      });
+    } else if (this.element.error) {
       this.textboxFormField = new FormControl(
         { value: this.element.fValue, disabled: !this.element.canEdit },
         [Validators.required, Validators.pattern(this.element.pattern)]
       );
-      this.textboxFormField.markAsDirty();
-      // used to emit validity status to disable api calls if password pattern didn't match
+      // this.textboxFormField.markAsTouched()
+
       this.textboxFormField.statusChanges.subscribe((status: any) => {
-        this.fieldStatus.emit(this.textboxFormField.status);
-        console.log('status..', status);
+        this.element.status = status;
+        console.log('status..', status, this.newPassword);
       });
     }
+  }
+  // getErrors(control: any, errorKey: string) {
+  //   return control.controls[errorKey]?.errors?.customError;
+  // }
+
+  equalValidator(control: AbstractControl): ValidationErrors | null {
+    let valid = false;
+    valid = control.value === this.newPassword;
+    console.log('IS VALID ', valid);
+
+    return valid
+      ? null
+      : { customError: "Password doesn't match with new password" };
   }
 
   inputChanges(event: Event) {

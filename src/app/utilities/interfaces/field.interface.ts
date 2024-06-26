@@ -28,6 +28,7 @@ export default interface FieldInterface {
   desc?: string;
   label?: string;
   itemPerPage?: number;
+  status?: string;
   itemCount?: number;
   pageNumber?: number;
   key?: string;

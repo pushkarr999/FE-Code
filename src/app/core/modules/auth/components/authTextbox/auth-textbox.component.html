@@ -26,7 +26,10 @@
       [placeholder]=" element.placeholder || 'placeholder'" [(ngModel)]="element.fValue" />
     <mat-icon class="passwordVisibility" *ngIf="element.type == 'password'" matSuffix
       [svgIcon]="hide? 'visibilityOff':'visibilityOn'" (click)="hide = !hide"></mat-icon>
-    <mat-error class="matError">{{element.error}}</mat-error>
+    <mat-error *ngIf="textboxFormField.errors && !textboxFormField.errors['customError']"
+      class="matError">{{element.error}}</mat-error>
+    <mat-error *ngIf="textboxFormField.errors &&textboxFormField.errors['customError']">
+      {{textboxFormField.errors['customError']}}</mat-error>
 
   </mat-form-field>
 </div>

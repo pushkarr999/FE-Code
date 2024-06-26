@@ -22,6 +22,7 @@ export class LoginComponent implements OnInit {
     canEdit: true,
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
+    status: '',
   };
   passwordElement: any = {
     label: 'Password',
@@ -31,6 +32,7 @@ export class LoginComponent implements OnInit {
     type: 'password',
     // pattern: '^$',
     error: 'Password can’t be empty',
+    status: '',
   };
   rememberMeElement: any = {
     label: 'Remember me',
@@ -49,9 +51,14 @@ export class LoginComponent implements OnInit {
     // this.callLoginApi();
   }
   onValueChanged(event: any, element: FieldInterface) {
-    console.log('Email changed ', event.target.value);
+    console.log('check error..', event);
     // const regex = (event.target.value as string).match(EMAIL_PATTERN);
     // console.log('Email changed ', Validators.pattern());
+  }
+  gotStatus(status: any) {
+    status === 'INVALID'
+      ? (this.isEmailInvalid = true)
+      : (this.isEmailInvalid = false);
   }
 
   navigate(link: string) {
@@ -64,12 +71,15 @@ export class LoginComponent implements OnInit {
       password: this.passwordElement.fValue,
     };
     this.formSubmitted = true;
-    console.log('loginApi', loginApiInput);
+    console.log('loginApi', loginApiInput, this.isEmailInvalid);
     if (
       loginApiInput.email != undefined &&
       loginApiInput.password != undefined &&
       loginApiInput.email.length > 0 &&
-      loginApiInput.password.length > 0
+      loginApiInput.password.length > 0 &&
+      !this.isLoading &&
+      this.emailElement.status == 'VALID' &&
+      this.passwordElement.status == 'VALID'
     ) {
       this.isLoading = true;
       this.backendService.login(loginApiInput).subscribe(

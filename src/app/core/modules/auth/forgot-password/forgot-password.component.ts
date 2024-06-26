@@ -27,6 +27,7 @@ export class ForgotPasswordComponent {
     canEdit: true,
     pattern: EMAIL_PATTERN,
     error: 'Invalid Email Format',
+    status: '',
   };
 
   isEmailInvalid: boolean = false;
@@ -39,7 +40,7 @@ export class ForgotPasswordComponent {
     this.router.navigate(['/login']);
   }
   sendVerificationMail(emailElement: FieldInterface, isEmailInvalid: boolean) {
-    if (isEmailInvalid != true) {
+    if (this.emailElement.status == 'VALID' && !this.isLoading) {
       this.isLoading = true;
 
       // call send link api

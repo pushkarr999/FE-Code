@@ -181,6 +181,7 @@ export class ChooseOrgComponent implements OnInit {
     };
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
+        this.commonService.setOrgList([]);
         console.log('!! getTokenResult', getTokenResult);
         // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
