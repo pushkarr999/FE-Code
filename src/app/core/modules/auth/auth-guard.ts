@@ -38,7 +38,7 @@ export class AuthGuard implements CanActivate {
     const authUrls = [
       '/login',
       '/signInWithLink',
-      '/changePassword',
+      // '/changePassword',
       '/forgotPassword',
       // '/verify',
       // '/chooseOrg',
