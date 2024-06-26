@@ -44,6 +44,14 @@ export class AuthGuard implements CanActivate {
       // '/chooseOrg',
     ];
 
+    if (url == '/') {
+      if (token == undefined) {
+        this.router.navigate(['/login']);
+      } else {
+        this.router.navigateByUrl('list?collection=devices');
+      }
+    }
+
     if (authUrls.includes(url)) {
       console.log('AUTH URL');
       if (token != undefined) {
