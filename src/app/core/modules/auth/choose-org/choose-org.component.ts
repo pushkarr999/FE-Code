@@ -141,7 +141,7 @@ export class ChooseOrgComponent implements OnInit {
   }
   ngOnInit(): void {
     const orgs = this.commonService.getOrgList();
-    console.log('ORGLIST', orgs);
+    console.log('ORGLIST', structuredClone(orgs));
     this.orgList = [];
     orgs.forEach((org) => {
       const indexOf = this.orgList.findIndex(

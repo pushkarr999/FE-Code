@@ -81,20 +81,31 @@ export class LoginComponent implements OnInit {
           //   .then(() => {
           //     this.router.navigateByUrl('list?collection=devices');
           //   });
-          const orgs = response.body.result.orgs;
-          if (orgs.length == 1) {
+          const uniqueOrgList: any[] = [];
+          const orgs: any = response.body.result.orgs;
+          orgs.forEach((org: any) => {
+            const indexOf = uniqueOrgList.findIndex(
+              (savedOrg) => savedOrg.orgs_id == org.orgs_id
+            );
+            if (indexOf == -1) {
+              uniqueOrgList.push(org);
+            }
+          });
+          console.log('org ', structuredClone(orgs));
+          console.log('uniqueOrgList: ', uniqueOrgList);
+          if (uniqueOrgList.length == 1) {
             this.getToken(
               response.headers.get('emailLogin'),
               'emailLogin',
-              orgs[0].orgs_id,
-              orgs[0].departments_id
+              uniqueOrgList[0].orgs_id,
+              uniqueOrgList[0].departments_id
             );
           } else {
             this.commonService.setLoginToken(
               response.headers.get('emailLogin')
             );
             this.commonService.setRememberMe(this.rememberMeElement.fValue);
-            this.commonService.setOrgList(orgs);
+            this.commonService.setOrgList(uniqueOrgList);
             this.router.navigateByUrl('chooseOrg');
           }
           this.snackbar.openFromComponent(ToasterComponent, {
