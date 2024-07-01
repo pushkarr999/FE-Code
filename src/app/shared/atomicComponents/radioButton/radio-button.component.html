@@ -1,0 +1,34 @@
+<!-- 
+    visibility 1 >> ALL
+    visibility 2 >> !mainLabel
+    visibility 3 >> !optionsLabel
+-->
+
+
+
+<div class="radioContainer">
+
+    <div class="mainLabel">
+        <label class="Label" *ngIf="element.visibility != 2">{{
+            element.label
+            }}<span class="Label" *ngIf="
+        element.label && element.label.length > 0">:</span></label>
+
+    </div>
+    <div>
+        <!-- <div *ngFor="let option of element.valueOptions">
+            <input class="optionInput" (change)="valueChanged(element.fValue)" *ngIf="element.label" type="radio"
+                [id]="option.key" [name]="element.label" [value]="option.key" [(ngModel)]="element.fValue"
+                [disabled]="!option.canEdit || !element.canEdit" />
+
+            <label class="Label optionLabel" [for]="option.key" *ngIf="element.visibility != 3">{{ option.label
+                }}</label>
+        </div> -->
+        <!-- <mat-radio-group>
+        </mat-radio-group> -->
+        <mat-radio-group class="options" [(ngModel)]="element.fValue">
+            <mat-radio-button class="unitOption" [value]="option.key"
+                *ngFor="let option of element.valueOptions">{{element.visibility!=3?option.label:''}}</mat-radio-button>
+        </mat-radio-group>
+        {{element.fValue}}
+    </div>

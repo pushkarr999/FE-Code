@@ -9,7 +9,201 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./filter.component.scss'],
 })
 export class FilterComponent {
-  @Input() element!: FieldInterface;
+  @Input() element: FieldInterface = {
+    valRepresentation: 10,
+    isVisible: {
+      '1400': true,
+    },
+    layout: {
+      x: 41,
+      y: 1,
+      rows: 4,
+      cols: 15,
+    },
+    label: 'Filter',
+    key: 'FILTER123',
+    fIcon: 'filter',
+    canEdit: true,
+    fValue: [
+      {
+        key: 'Filter',
+        data: [],
+      },
+      {
+        key: 'GroupBy',
+        data: ['Group1', 'Group2'],
+      },
+      {
+        key: 'Query',
+        data: ['query1'],
+      },
+    ],
+    childs: {
+      Filter: {
+        label: 'Filter',
+        key: 'Filter',
+        valRepresentation: 6,
+        fValue: [],
+        childs: {
+          filter1: {
+            key: 'filter1',
+            label: 'Filter 1',
+          },
+          filter2: {
+            key: 'filter2',
+            label: 'Filter 2',
+          },
+          filter3: {
+            key: 'filter3',
+            label: 'Filter 3',
+          },
+          filter4: {
+            key: 'filter4',
+            label: 'Filter 1',
+          },
+          filter5: {
+            key: 'filter5',
+            label: 'Filter 2',
+          },
+        },
+      },
+      GroupBy: {
+        label: 'Group By',
+        key: 'GroupBy',
+        valRepresentation: 6,
+        fValue: [],
+        childs: {
+          Group1: {
+            key: 'Group1',
+            label: 'Group 1',
+          },
+          Group2: {
+            key: 'Group2',
+            label: 'Group 2',
+          },
+          Group3: {
+            key: 'Group3',
+            label: 'Group 3',
+          },
+          Group4: {
+            key: 'Group4',
+            label: 'Group 1',
+          },
+        },
+      },
+      Query: {
+        label: 'Query',
+        key: 'Query',
+        valRepresentation: 13,
+        fValue: ['query1'],
+        childs: {
+          query1: {
+            label: 'Query 1',
+            key: 'query1',
+            data: [
+              {
+                key: 'Filter',
+                data: [],
+              },
+              {
+                key: 'GroupBy',
+                data: [],
+              },
+              {
+                key: 'Query',
+                data: ['query1'],
+              },
+            ],
+            fValue: false,
+          },
+          query2: {
+            label: 'Query 2',
+            data: [
+              {
+                key: 'Filter',
+                data: [
+                  {
+                    key: 'filter1',
+                    label: 'Filter 1',
+                  },
+                  {
+                    key: 'toggleElement1234',
+                    fValue: '&',
+                    label: '&',
+                    data: ['&', '||', '!'],
+                  },
+                  {
+                    key: 'filter2',
+                    label: 'Filter 2',
+                  },
+                  {
+                    key: 'toggleElement2345',
+                    fValue: '&',
+                    label: '&',
+                    data: ['&', '||', '!'],
+                  },
+                  {
+                    key: 'filter3',
+                    label: 'Filter 3',
+                  },
+                ],
+              },
+              {
+                key: 'GroupBy',
+                data: [
+                  {
+                    key: 'Group1',
+                    label: 'Group 1',
+                  },
+                  {
+                    key: 'Group2',
+                    label: 'Group 2',
+                  },
+                ],
+              },
+              {
+                key: 'Query',
+                data: ['query2'],
+              },
+            ],
+            key: 'query2',
+            fValue: false,
+          },
+          query3: {
+            label: 'Query 3',
+            data: [
+              {
+                key: 'Filter',
+                data: [],
+              },
+              {
+                key: 'GroupBy',
+                data: [
+                  {
+                    key: 'Group1',
+                    label: 'Group 1',
+                  },
+                  {
+                    key: 'Group2',
+                    label: 'Group 2',
+                  },
+                ],
+              },
+              {
+                key: 'Query',
+                data: ['query3'],
+              },
+            ],
+            key: 'query3',
+            fValue: false,
+          },
+        },
+      },
+    },
+    theme: {
+      'background-color': 'blue',
+    },
+  };
   @ViewChild('filterMenu') filterMenu!: any;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   toggleElement = {
@@ -47,8 +241,13 @@ export class FilterComponent {
       VAL_REPRESENTATION[parent.valRepresentation] === 'CHECKBOX'
     ) {
       child.fValue = !child.fValue;
+
       if (child.fValue) {
-        if (parent.key == 'Filter' && parent.fValue.length > 0) {
+        // checked an unchecked checkbox
+        if (
+          (parent.key == 'Filter' || parent.key == 'GroupBy') &&
+          parent.fValue.length > 0
+        ) {
           this.toggleElement['key'] =
             'toggleChip' + Math.floor(1000 + Math.random() * 9000);
           parent.fValue.push(structuredClone(this.toggleElement));
@@ -59,9 +258,12 @@ export class FilterComponent {
           (obj: any) => obj.key === child.key
         );
 
-        if (parent.key == 'Filter' && index != 0) {
+        if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {
           parent.fValue.splice(index - 1, 2);
-        } else if (parent.key == 'Filter' && index == 0) {
+        } else if (
+          (parent.key == 'Filter' || parent.key == 'GroupBy') &&
+          index == 0
+        ) {
           parent.fValue.splice(index, 2);
         } else {
           parent.fValue.splice(index, 1);
@@ -120,16 +322,43 @@ export class FilterComponent {
     });
   }
 
-  removeChip(filter: any, fValue: any, index: number) {
-    const ind = fValue.findIndex((obj: any) => obj.key === filter.key);
+  // removeChip(filter: any, fValue: any, index: number) {
+  //   console.log('remove chip..', filter, fValue, index);
+
+  //   const ind = fValue.findIndex((obj: any) => obj.key === filter.key);
+  //   if (ind != 0) {
+  //     fValue.splice(index - 1, 2);
+  //   } else if (ind == 0) {
+  //     fValue.splice(index, 2);
+  //   }
+  //   // fValue = fValue.filter((obj:string)  => obj !== filter);
+  //   if (this.element.childs !== undefined) {
+  //     this.element.childs['Filter'].fValue = fValue;
+
+  //     //remove the check from filter section
+  //     if (this.element.childs['Filter'].childs !== undefined) {
+  //       for (let child in this.element.childs['Filter'].childs) {
+  //         if (this.element.childs['Filter'].childs[child].key == filter.key) {
+  //           this.element.childs['Filter'].childs[child].fValue = false;
+  //         }
+  //       }
+  //     }
+  //     this.element.fValue[0].data = fValue;
+  //   }
+  // }
+
+  removeChip(filter: any, abc: any, index: number) {
+    console.log('remove chip..', filter, abc.fValue, index);
+
+    const ind = abc.fValue.findIndex((obj: any) => obj.key === filter.key);
     if (ind != 0) {
-      fValue.splice(index - 1, 2);
+      abc.fValue.splice(index - 1, 2);
     } else if (ind == 0) {
-      fValue.splice(index, 2);
+      abc.fValue.splice(index, 2);
     }
     // fValue = fValue.filter((obj:string)  => obj !== filter);
     if (this.element.childs !== undefined) {
-      this.element.childs['Filter'].fValue = fValue;
+      this.element.childs['Filter'].fValue = abc.fValue;
 
       //remove the check from filter section
       if (this.element.childs['Filter'].childs !== undefined) {
@@ -139,7 +368,7 @@ export class FilterComponent {
           }
         }
       }
-      this.element.fValue[0].data = fValue;
+      this.element.fValue[0].data = abc.fValue;
     }
   }
 

@@ -36,6 +36,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   26: 'CONTAINER',
   27: 'FORM_BUILDER',
   28: 'CODE_EDITOR',
+  29: 'PASSWORD_TEXTBOX',
+  30: 'COPY_TEXTBOX',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {

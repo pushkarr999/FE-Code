@@ -1,0 +1,115 @@
+.radioContainer {
+  display: flex;
+  gap: 8rem;
+  .Label {
+    color: #6c757d;
+  }
+
+  .optionInput {
+    margin: 0px;
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+  .optionLabel {
+    padding-inline: 1.25rem;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    ::ng-deep .mdc-form-field > label {
+      cursor: pointer;
+      color: #6c757d;
+      font-weight: 400;
+      font-family: poppins;
+    }
+  }
+
+  // default
+  ::ng-deep .mdc-form-field .mdc-radio__outer-circle {
+    border-color: #adb5bd !important;
+  }
+
+  // hover
+  ::ng-deep .mdc-form-field:hover .mdc-radio__background {
+    background-color: #f8f9fa !important;
+    border-radius: 50%;
+  }
+  ::ng-deep .mdc-form-field:hover .mdc-radio__outer-circle {
+    border-color: #adb5bd !important;
+  }
+
+  // click
+  ::ng-deep .mdc-form-field:active .mdc-radio__background {
+    background-color: #e9ecef !important;
+    border-radius: 50%;
+  }
+
+  // default-disabled
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:disabled:not(:checked)
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #dee2e6 !important;
+    opacity: 100%;
+  }
+
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:disabled:not(:checked)
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #ffffff !important;
+    opacity: 100%;
+  }
+
+  // selected-disabled
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:disabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #86a5e5 !important;
+    opacity: 100%;
+  }
+
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:disabled:checked
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #86a5e5 !important;
+    opacity: 100%;
+  }
+
+  // selected
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #326ee9 !important;
+  }
+
+  ::ng-deep
+    .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #326ee9 !important;
+  }
+
+  ::ng-deep .mat-mdc-radio-button.mat-accent {
+    --mat-radio-checked-ripple-color: transparent !important;
+    --mat-radio-ripple-color: transparent;
+  }
+
+  //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+}

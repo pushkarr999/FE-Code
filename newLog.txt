@@ -1,0 +1,593 @@
+commit 30a76e21004e70528c4bf26ed9eb8e761e649d4c
+Merge: b66064b b5e7e98
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri Jun 7 10:37:20 2024 +0530
+
+    [MERGE] merged with satyam
+
+commit b66064b88c43a3d4176234e943fd9d21e399c4d1
+Merge: 512eada 9ef65b6
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Thu Jun 6 18:06:35 2024 +0530
+
+    [MERGE] Merged with sarvesh
+
+commit 512eada9f16e2c041297b266f76f9a3464329bdd
+Merge: 0ff6c7b fbe14fd
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Thu Jun 6 17:39:31 2024 +0530
+
+    [MERGE] merged code with viren
+
+commit 9ef65b69f4a1af11f47a8c0512ab045d130172ed
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Thu Jun 6 16:46:40 2024 +0530
+
+    [FEATURE} added accessControl, bug fixes
+
+commit b5e7e98324563aa18ddb046de530b75c5b36a7f6
+Author: satyam <satyam@gmail.com>
+Date:   Thu Jun 6 16:09:58 2024 +0530
+
+    icon do not listen first click, fixed
+
+commit 0ff6c7b91d4987e0717331279d458b819093cbbb
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Thu Jun 6 12:51:16 2024 +0530
+
+    [FEATURE] Table Odoo Design
+
+commit fbe14fde5c9473e8855d6a543232f7a51f4d6799
+Author: Virendra Wadher <wadher32@gmail.com>
+Date:   Wed Jun 5 12:24:22 2024 +0530
+
+    fix: tab delete issue
+
+commit 9bc0fde8605b81f476960d0b84bb714d67a2a859
+Author: satyam <satyam@gmail.com>
+Date:   Wed Jun 5 10:19:41 2024 +0530
+
+    added logs to all apis
+
+commit 169c484a7be16b2e313c45c47942c443db58b495
+Author: satyam <satyam@gmail.com>
+Date:   Tue Jun 4 17:43:54 2024 +0530
+
+    removed all logs
+
+commit ca58ff95381517aa6b6f0f728c436824c7c48e65
+Author: satyam <satyam@gmail.com>
+Date:   Tue Jun 4 15:59:14 2024 +0530
+
+    disable edit on existing fields
+
+commit af138eb72c5453174fbfbf24f9d70f2b2eaf77f5
+Author: Virendra Wadher <wadher32@gmail.com>
+Date:   Tue Jun 4 14:50:57 2024 +0530
+
+    fix: multiple fields and fieldviews at same time
+
+commit 057387e4079fe238c7e531d8c072cc0dd3441d1f
+Author: satyam <satyam@gmail.com>
+Date:   Tue Jun 4 10:33:12 2024 +0530
+
+    updating key in viewMap
+
+commit 712a015a106b363fdb00cccda021037d55c79ba9
+Author: Virendra Wadher <wadher32@gmail.com>
+Date:   Tue Jun 4 10:09:10 2024 +0530
+
+    add: container inside tab while adding tab
+
+commit 308fc016d7decdc260b5f6c3d00d5733d3fa8b69
+Merge: bc02c4c 661c5bd
+Author: satyam <satyam@gmail.com>
+Date:   Mon Jun 3 15:43:27 2024 +0530
+
+    pulled
+
+commit bc02c4c270110e6b0c6ff804a069732478c4dac2
+Author: satyam <satyam@gmail.com>
+Date:   Mon Jun 3 14:37:28 2024 +0530
+
+    commit to pull
+
+commit ed6f88f9a13e11ed4ea680154af06f24035586ed
+Merge: e186318 661c5bd
+Author: Virendra Wadher <wadher32@gmail.com>
+Date:   Mon Jun 3 10:09:42 2024 +0530
+
+    Merge branch 'pushkar' of ssh://gitlab.utopiatech.in:2224/eazyiot-2.0/frontend into dev-viren
+
+commit e186318921e3e292cb2dd586e81b49dcffe75d94
+Merge: 1270ab2 aedb000
+Author: Virendra Wadher <wadher32@gmail.com>
+Date:   Mon Jun 3 10:09:15 2024 +0530
+
+    fix: update api on magic mode
+
+commit 661c5bd9d080304afcc1a4927e0691efb8cda522
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 31 17:06:53 2024 +0530
+
+    [FEATURE] snackbar on update call
+
+commit e8b0343952385a533cc9213e744ce8d238b5f464
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 31 16:56:12 2024 +0530
+
+    [FIX] container drag drop fix
+
+commit 1270ab2c98eed1fd93987c32823ab4104a555b56
+Merge: bcdedb0 6aaea7f
+Author: Virendra Wadher <wadher32@gmail.com>
+Date:   Fri May 31 16:34:06 2024 +0530
+
+    merge pushkar branch
+
+commit aedb0001be813a74d6c9ac97df296ba1a855a939
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 31 16:32:53 2024 +0530
+
+    [UAT] ng build
+
+commit 9bb929b743694050a00e55a474b12b546b9f9c10
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 31 16:30:59 2024 +0530
+
+    [FIX] detail view form working
+
+commit e4b85d89c5911c411fdf404b618a794bf35f7db6
+Merge: eb90024 5de223e
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 31 12:07:56 2024 +0530
+
+    [MERGE] satyam merge
+
+commit eb90024475d7dad84197629cd6ef81fbc28e0c90
+Merge: 6aaea7f c5b28d3
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 31 11:27:13 2024 +0530
+
+    [MERGE] Merged from sarvesh
+
+commit c5b28d320e4c01aaa40bdbbd2b6c8a1a2b98b169
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Fri May 31 11:01:28 2024 +0530
+
+    [BUILD] added env replacing line in angular json;
+
+commit 6aaea7f1288a9b576c4bd75d8be0d0222b1cd025
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 31 11:01:10 2024 +0530
+
+    [FIX] auto-resize in form, container
+
+commit f4030afba6d8c811c76e229d5bade037d2c70e2c
+Author: manish <manishkumar.vishwakarma@utopiatech.in>
+Date:   Thu May 30 22:14:01 2024 +0530
+
+    [BUILD] pushing for uat
+
+commit f97274fd29e5a7e7e7634e7acd2d8ec80af0f790
+Author: manish <manishkumar.vishwakarma@utopiatech.in>
+Date:   Thu May 30 22:06:29 2024 +0530
+
+    [BUILD] pushing for uat
+
+commit a4a33f74b6ad8f19f63137f912d111c28a2a7fcf
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Thu May 30 18:39:57 2024 +0530
+
+    [FEATURE] frontend search in card, url queryParams
+
+commit 5de223e496caec81579fdc63832c1c052c548d7c
+Author: satyam <satyam@gmail.com>
+Date:   Thu May 30 18:15:11 2024 +0530
+
+    fixed some issues related to delete
+
+commit bf67ceb4731c928fc5b96701ab966f36d2238e9a
+Author: satyam <satyam@gmail.com>
+Date:   Thu May 30 18:14:04 2024 +0530
+
+    fixed some issues related to delete
+
+commit bcdedb0b0b2b64a9ab29a10f0f1c48d4f9c28e12
+Author: Virendra Wadher <wadher32@gmail.com>
+Date:   Wed May 29 19:21:51 2024 +0530
+
+    add: tab adding functionality
+
+commit 314acc07b784b3c51fa244e9cd84d1712b130ca8
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Wed May 29 17:54:51 2024 +0530
+
+    [FIX] backend url
+
+commit 2b62dc18d38c0582105903812c1f003ca002ab45
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Wed May 29 17:47:24 2024 +0530
+
+    [FIX] softcode navbar
+
+commit 96509ca0b6a53618a0dee26f17259d6d1e4dfaeb
+Merge: 45ecebd 1d8dcb4
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Wed May 29 17:42:15 2024 +0530
+
+    [MERGE] merge for UAT
+
+commit 45ecebd4513e63ba1d6d50e815e279030d2dee33
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Wed May 29 16:52:52 2024 +0530
+
+    [FIX] backend url
+
+commit 1d8dcb4d5cb5966fd7d6174735792436e65f737f
+Author: satyam <satyam@gmail.com>
+Date:   Wed May 29 16:49:41 2024 +0530
+
+    delete api
+
+commit 188f49b7b282ccc2a3485312e18414d8a3dd1870
+Merge: 33e0b0d 609ba96
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Wed May 29 16:29:03 2024 +0530
+
+    [MERGE] merged satyam and build
+
+commit 33e0b0d805ec089f9ba585ca78a7313e17d354c7
+Merge: 858380f 3a3d62f
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Wed May 29 15:16:44 2024 +0530
+
+    [MERGE] merged with sarvesh
+
+commit 609ba963eeed052b6d87fa2fcca0da562c1717d3
+Merge: 494abb3 858380f
+Author: satyam <satyam@gmail.com>
+Date:   Wed May 29 15:13:03 2024 +0530
+
+    delete api integrated
+
+commit 494abb39dd68222b5e6e1ef5db31796b3e3bd2bb
+Author: satyam <satyam@gmail.com>
+Date:   Wed May 29 14:49:39 2024 +0530
+
+    commit to pull
+
+commit 3a3d62f7b7dde91ba16fa1e780f5233bae088354
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Wed May 29 11:45:52 2024 +0530
+
+    [FEATURE] visibility added , hardcoded magic mode cards
+
+commit 858380fc6059f6ece02facc9fd9255f0754441cd
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Wed May 29 10:54:33 2024 +0530
+
+    [FIX] Breadcrumb alignment, update API fix, table fix
+
+commit 598d8b97342bc3e064392003f3a5ba963ae56da9
+Merge: af13048 deaa282
+Author: satyam <satyam@gmail.com>
+Date:   Tue May 28 11:30:30 2024 +0530
+
+    pullerd from pushkar
+
+commit 75ce571050e33eceeb044b63d7ac91e0f0079a9c
+Merge: 48564a3 deaa282
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Tue May 28 10:39:20 2024 +0530
+
+    [MERGE] merged with pushkar
+
+commit 48564a3f3079c1acc3293afae77b6d598fb0f3b4
+Merge: 6fd069f eb9dd3d
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Tue May 28 10:34:19 2024 +0530
+
+    [MERGE] merged with pushkar
+
+commit deaa2820284c626baf9f449d47391370b6f7f0a1
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Tue May 28 10:31:19 2024 +0530
+
+    [FEATURE] Table re-order and resize api call
+
+commit af13048a3bc922f52b88f27e0c23c269817b8606
+Merge: fa88d0b eb9dd3d
+Author: satyam <satyam@gmail.com>
+Date:   Tue May 28 09:59:36 2024 +0530
+
+    navbar active link colour
+
+commit fa88d0bad58db9736e98224c094ea37682fd32b4
+Author: satyam <satyam@gmail.com>
+Date:   Mon May 27 11:13:57 2024 +0530
+
+    commit to pull code
+
+commit eb9dd3da7c67891a98b1e1086d3a6c76474a19aa
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Sun May 26 19:26:22 2024 +0530
+
+    [FIX] Added location strategy
+
+commit bd32db4427b8d5c588a64a11aa1f276a590bfb31
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Sun May 26 19:18:13 2024 +0530
+
+    [FIX] Added location strategy
+
+commit f75c744a47f5fc93dbde6daf40b1ae58414d4e0a
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Sun May 26 19:15:52 2024 +0530
+
+    [FIX] removed dist from gitignore
+
+commit 3a858b4253799c3d524c9deeb37065b4ef8904dd
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Sun May 26 19:13:45 2024 +0530
+
+    [FIX] backend service url
+
+commit 644eedef3b01993188cd0c3e307c67af37a9b008
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Sun May 26 19:10:34 2024 +0530
+
+    [FIX] UAT Error fixes
+
+commit 6fd069f3a71741d655e4b4c3ddc3ce266b1aede8
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Fri May 24 17:14:46 2024 +0530
+
+    [FEATURE] added HashLocation strategy
+
+commit a4091b1c278b396c48ff45c861be46d6bad0f3a7
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Fri May 24 17:04:29 2024 +0530
+
+    [FIX] fixed backend url
+
+commit 69c7353ea7d0d995dc85c70ddf401df83df35cb6
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 24 16:06:39 2024 +0530
+
+    [FEATURE] Milestone 1 fixes added toasters, edit mode toggle, few more cards, valRep, dblclick select handle
+
+commit 43cd16fd8b27eb826e285fd4919c64766791b510
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Fri May 24 15:52:52 2024 +0530
+
+    [BUILD] push for uat
+
+commit 0bb2beb915a765b8d876316a75063f6e7f2fa402
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Fri May 24 15:51:46 2024 +0530
+
+    [BUILD] push for uat
+
+commit 688df3e2342f0d2ffb6c9a13365f26402df80534
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 24 09:31:40 2024 +0530
+
+    [FEATURE] pushing on UAT
+
+commit c25388e4c0921b937a09ac140bf0ee83bb784cc5
+Merge: 77d3450 c37e880
+Author: satyam <satyam@gmail.com>
+Date:   Thu May 23 17:57:50 2024 +0530
+
+    Merge branch 'pushkar' of ssh://gitlab.utopiatech.in:2224/eazyiot-2.0/frontend into temp-satyam
+
+commit 77d3450465622c531e9662a4468a9bd395752848
+Merge: 20928b7 b5089df
+Author: satyam <satyam@gmail.com>
+Date:   Thu May 23 17:57:41 2024 +0530
+
+    pulled from pushkar
+
+commit c37e880c2998101e00aad5891088c911acdefcc6
+Merge: b5089df 728df02
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Thu May 23 17:52:57 2024 +0530
+
+    [FEATURE] fixed flow and added form
+
+commit 20928b7ce6d4212dfe3229a8c56521a1f0462945
+Author: satyam <satyam@gmail.com>
+Date:   Thu May 23 16:26:37 2024 +0530
+
+     removed hardcoded navbarpolicy
+
+commit b5089dfef8ebef733d64e3096213f419a9315df9
+Merge: 4ed82bf 2e11416
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Thu May 23 11:56:03 2024 +0530
+
+    [MERGE] merged with satyam
+
+commit 728df024bee36ae8890d6c9bb1706205e28edf21
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Thu May 23 11:54:42 2024 +0530
+
+    [FEATURE] floating window done, container
+
+commit 2e1141645eea18ccf499ea8a259b33e4209734e5
+Author: satyam <satyam@gmail.com>
+Date:   Tue May 21 14:52:25 2024 +0530
+
+    adding loaders
+
+commit 4ed82bfd6fb7d25e5d61ef618385c7bbb24c46eb
+Merge: 2f6c878 b4bd0da
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Tue May 21 14:50:21 2024 +0530
+
+    [MERGE] Mereged with sarvesh
+
+commit b4bd0da63e0bff6b50623915d6e026797753a15c
+Merge: ae23af8 63c5138
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Tue May 21 13:22:03 2024 +0530
+
+    [FEATURE] detail view fixes
+
+commit ae23af885bd4edf5425bfec4518af29f6c3ffa74
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Tue May 21 13:20:31 2024 +0530
+
+    [FEATURE] detail view fixes
+
+commit 2f6c878a215c2da0dacaf471b83fda587ac64166
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Tue May 21 12:56:44 2024 +0530
+
+    [FEATURE] Milestone 1 code
+
+commit 63c5138cd84f97fa6231a4f2be455b191fa2e221
+Author: satyam <satyam@gmail.com>
+Date:   Sat May 18 21:25:44 2024 +0530
+
+    layout added
+
+commit d8b3b017b3e2f9ed318db8e7088e8a20302f3170
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Fri May 17 19:51:07 2024 +0530
+
+    [FEATURE] updated floating window
+
+commit b86071f98907dc8733dc11073b131d11003e5462
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 17 19:17:48 2024 +0530
+
+    [MERGE] merge fixes
+
+commit 49db0e3f8549101202e355938e61aaec17b96856
+Merge: b5bf712 50cdc81
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 17 18:36:14 2024 +0530
+
+    [MERGE] merged floating window with pushkar
+
+commit 50cdc81f0d863e8265064cb4a9980d4d83d5972a
+Merge: 895da8f 82c0225
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Fri May 17 16:46:24 2024 +0530
+
+    [FEATURE] added update field
+
+commit b5bf71208db8e9d99cc60d1ee515a864b3ea6164
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 17 16:37:45 2024 +0530
+
+    [FEATURE] added drag and drop for existing fields
+
+commit 895da8f7cb7a54f78b42b2f8d2517c4dbc4b4555
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Thu May 16 12:15:21 2024 +0530
+
+    [FEATURE] floating window added
+
+commit 82c0225292818f2f1ddc15441fe85a669470ae09
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Thu May 16 11:30:40 2024 +0530
+
+    [FEATURE] Integrted with backend, drag and drop
+
+commit 5416a7f7fa74e89398ad18860be76a64c0e9e123
+Merge: d1c4c6e a0db3aa
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 10 12:57:17 2024 +0530
+
+    [MERGE] Merge sarvesh and pushkar
+
+commit d1c4c6e0c804d1dca02c6fdab32ae90e6b372b1f
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 10 12:30:34 2024 +0530
+
+    [FEATURE] magic mode ui, floating window, card component
+
+commit a0db3aac5710f921950c3116516146ad0d152f16
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Fri May 10 12:15:41 2024 +0530
+
+    [FEATURE] list view hardcoded
+
+commit e67df1e2b4d8008ad8a09c444f53a1d7c2e2e4d1
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Tue May 7 19:03:35 2024 +0530
+
+    [FEATURE] starting magic mode
+
+commit c8093c785e47c6b13c477a95165c022c60bfb8ff
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Mon May 6 14:32:55 2024 +0530
+
+    [FEATURE] added all components, working on dialog
+
+commit 7ae967d193d510c9b0f9304b851c186b6ee4c50d
+Merge: a28ce4c a45bf0d
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 3 16:45:25 2024 +0530
+
+    [MERGE] Merged with sarvesh
+
+commit a28ce4ce3d7fe47a00adafc57ee04fd5207b21eb
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Fri May 3 15:36:57 2024 +0530
+
+    [FEATURE] completed other atomic components
+
+commit a45bf0d1a801de48e3dbaadbd371fb2e603a2300
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Fri May 3 14:50:14 2024 +0530
+
+    added form and container
+
+commit 4ee3b6d7fac6f1b3478e5c4a55fc95c1f7ef0097
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Mon Apr 29 16:51:40 2024 +0530
+
+    [MERGE] merge with satyam
+
+commit b38401081770febae10df9cf616226acf09ab4d7
+Merge: 7145570 c168f71
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Mon Apr 29 16:51:12 2024 +0530
+
+    [MERGE] merge with pushkar
+
+commit 7145570d6e1ec85789079bd864d0b9aa11b258e3
+Merge: 09aeb37 0e42674
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Mon Apr 29 15:01:27 2024 +0530
+
+    [MERGE] from pushkar branch
+
+commit 09aeb371d8c1ec5713f77b7a891d1aa933f63d34
+Merge: 69c6cc5 42c6c12
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Mon Apr 29 14:25:29 2024 +0530
+
+    [FEATURE] made menu
+
+commit 0e426741e970f57e5809bcdb6b158b66cc286906
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Mon Apr 29 14:24:52 2024 +0530
+
+    [FEATURE] added other atomic components
+
+commit 69c6cc583fb1d92e8ac74179c3887c5d2e292a78
+Author: Sarvesh K <sckargutkar@gmail.comgit config --global user.name Sarvesh>
+Date:   Thu Apr 25 15:04:35 2024 +0530
+
+    [FEATURE] css fixes, added dropdown tooltip
+
+commit 42c6c12180d2204bcb77f114533c1f6b2ab20137
+Author: Pushkar <pushkar.sutar@utopiatech.in>
+Date:   Thu Apr 25 13:08:54 2024 +0530
+
+    [FEATURE] css fixes, added filter,chips,toggle chips, button, icon

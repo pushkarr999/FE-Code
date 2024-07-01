@@ -15,6 +15,7 @@ export class ButtonComponent {
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
+  isLoading: boolean = false;
   gridsterOptions = {
     gridType: GridType.VerticalFixed,
     compactType: CompactType.None,
@@ -78,22 +79,28 @@ export class ButtonComponent {
   }
 
   callCta(item: FieldInterface) {
-    const editMode = this.commonService.getEditMode();
+    if (!this.isLoading) {
+      console.log('clicked..');
 
-    this.isMenuOpen = !this.isMenuOpen;
+      this.isLoading = !this.isLoading;
 
-    if (
-      editMode &&
-      item.cta !== undefined &&
-      item.cta['click'].detail.url == 'closeMagic'
-    ) {
-      this.commonService.callCta(item);
-    }
-    if (!editMode) {
-      if (!isNotPresent(item.cta)) {
+      const editMode = this.commonService.getEditMode();
+
+      this.isMenuOpen = !this.isMenuOpen;
+
+      if (
+        editMode &&
+        item.cta !== undefined &&
+        item.cta['click'].detail.url == 'closeMagic'
+      ) {
         this.commonService.callCta(item);
       }
-      this.submitEmitter.emit();
+      if (!editMode) {
+        if (!isNotPresent(item.cta)) {
+          this.commonService.callCta(item);
+        }
+        this.submitEmitter.emit();
+      }
     }
   }
   closeMenu() {

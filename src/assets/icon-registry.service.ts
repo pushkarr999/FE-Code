@@ -13,6 +13,13 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
+      'copy',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/copy.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
       'buttonLoader',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/buttonLoader.svg' //svg resource
@@ -425,10 +432,17 @@ export class IconRegistryService {
         '../assets/images/one2many.svg' //svg resource
       )
     );
+
     this.iconRegistry.addSvgIcon(
       'authCross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/authCross.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'chipCross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/chipCross.svg' //svg resource
       )
     );
     this.iconRegistry.addSvgIcon(
