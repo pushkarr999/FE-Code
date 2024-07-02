@@ -102,6 +102,10 @@ export class ButtonComponent {
         this.submitEmitter.emit();
       }
     }
+
+    setTimeout(() => {
+      this.isLoading = !this.isLoading;
+    }, 3000);
   }
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;
