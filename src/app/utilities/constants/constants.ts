@@ -1,0 +1,329 @@
+import { EnumInterface, DataInterface } from '../interfaces/common.interface';
+
+export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
+export const ONE_SECS_IN_MS = 1000;
+export const LINK_EXPIRY_TIME = 900000;
+export const EMAIL_PATTERN =
+  '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
+
+export const VAL_REPRESENTATION: EnumInterface = {
+  0: 'TEXT',
+  1: 'DIVIDER',
+  2: 'BUTTON',
+  3: 'TEXT_BOX',
+  4: 'TABLE',
+  5: 'BREADCRUMB',
+  6: 'CHECKBOX',
+  7: 'ICON',
+  8: 'CHIP',
+  9: 'TOGGLE_CHIP',
+  10: 'FILTER',
+  11: 'TEXTBOX',
+  12: 'TEXTAREA',
+  13: 'RADIO',
+  14: 'ACCORDION',
+  15: 'TABS',
+  16: 'DATE_PICKER',
+  17: 'TIME_PICKER',
+  18: 'DATE_TIME_PICKER',
+  19: 'TOGGLE',
+  20: 'DROPDOWN',
+  21: 'FORM_WRAPPER',
+  22: 'COLOR_PICKER',
+  23: 'IMAGE',
+  24: 'PAGINATOR',
+  25: 'CARD',
+  26: 'CONTAINER',
+  27: 'FORM_BUILDER',
+  28: 'CODE_EDITOR',
+  29: 'PASSWORD_TEXTBOX',
+  30: 'COPY_TEXTBOX',
+};
+
+export const VALUE_TYPE_ENUM: EnumInterface = {
+  0: 'boolean',
+  1: 'integer',
+  2: 'float',
+  3: 'string',
+};
+
+export const GRID_TYPES: EnumInterface = {
+  0: 'ui',
+  1: 'form',
+  2: 'table',
+  3: 'tab',
+  4: 'container',
+  5: 'tabs',
+  6: 'column',
+};
+
+export const TYPE_ENUM: EnumInterface = {
+  0: 'boolean',
+  1: 'integer',
+  2: 'float',
+  3: 'string',
+  4: 'selection',
+  5: 'datetime',
+  6: 'one2many',
+  7: 'many2one',
+  8: 'many2many',
+  9: 'link',
+  // 10: 'self field',
+  11: 'integer',
+};
+
+export const valTypeData: { [key: number]: any } = {
+  0: [
+    {
+      label: 'Check box',
+      key: 6,
+    },
+    {
+      label: 'Toggle',
+      key: 19,
+    },
+  ],
+  1: [
+    {
+      label: 'Textbox',
+      key: 11,
+    },
+    {
+      label: 'Text',
+      key: 0,
+    },
+  ],
+  2: [
+    {
+      label: 'Textbox',
+      key: 11,
+    },
+    {
+      label: 'Text',
+      key: 0,
+    },
+    {
+      label: 'Time',
+      key: 17,
+    },
+  ],
+  3: [
+    {
+      label: 'Textbox',
+      key: 11,
+    },
+    {
+      label: 'Text',
+      key: 0,
+    },
+    {
+      label: 'Chip',
+      key: 8,
+    },
+    {
+      label: 'Text Area',
+      key: 12,
+    },
+    {
+      label: 'Code Editor',
+      key: 28,
+    },
+  ],
+  4: [
+    {
+      label: 'Chip',
+      key: 9,
+    },
+    {
+      label: 'Dropdown',
+      key: 20,
+    },
+    {
+      label: 'Checkbox',
+      key: 6,
+    },
+  ],
+  5: [
+    {
+      label: 'Date',
+      key: 16,
+    },
+    {
+      label: 'Time',
+      key: 17,
+    },
+    {
+      label: 'Datetime',
+      key: 18,
+    },
+  ],
+};
+
+export const keysToInsertInsideScreen: string[] = [
+  'valRepresentation',
+  'label',
+  'cta',
+  'visible',
+  'visibility',
+  'itemCount',
+  'itemPerPage',
+  'pageNumber',
+  'childs',
+  'fValue',
+  'canEdit',
+  'key',
+  '_id',
+  'fieldviews_id',
+];
+
+export const screenSizes: string[] = ['1240'];
+
+export const FIELD_PROPERTIES = [
+  '_id',
+  'label',
+  'key',
+  'valueType',
+  'valueOptions',
+  'create.canStore',
+  'create.condition.dependentField',
+  'create.condition.expr',
+  'edit.isEditable',
+  'edit.condition.dependentField',
+  'edit.condition.expr',
+  'visible.isVisible',
+  'visible.condition.dependentField',
+  'visible.condition.expr',
+  'update.updateSource',
+  'update.sendToDevice',
+  'update.condition.dependentField',
+  'onDelete.type',
+  'onDelete.value',
+  'parsing.db2ui.parsing',
+  'parsing.ui2db.parsing',
+  'parsing.device2db.parsing',
+  'parsing.db2device.parsing',
+  'parsing.db2ui.dependentField',
+  'parsing.ui2db.dependentField',
+  'parsing.device2db.dependentField',
+  'parsing.db2device.dependentField',
+  'validation',
+  'query.userQuery',
+  'query.defaultQuery',
+  'realTimeUpdate',
+  'getSource',
+  'type',
+  'copyValue',
+  'help',
+  'relation.source',
+  'relation.localKey',
+  'relation.key',
+  'dbConfig.dbType',
+  'dbConfig.source',
+  'dbConfig.index',
+  'group',
+  'systemField',
+  'placeHolder',
+  'logChanges',
+  'accessControl',
+  'access.view',
+  'access.control',
+  'dependent',
+  'parentId',
+  'visibility',
+];
+
+export const FIELDVIEW_PROPERTIES = [
+  '900.theme',
+  '1240.theme',
+  '1440.theme',
+  '2000.theme',
+  '900.visible',
+  '1240.visible',
+  '1440.visible',
+  '2000.visible',
+  '900.isVisible',
+  '1240.isVisible',
+  '1440.isVisible',
+  '2000.isVisible',
+  '900.valRepresentation',
+  '1240.valRepresentation',
+  '1440.valRepresentation',
+  '2000.valRepresentation',
+  '900.layout',
+  '1240.layout',
+  '1440.layout',
+  '2000.layout',
+  '900.fValue',
+  '1240.fValue',
+  '1440.fValue',
+  '2000.fValue',
+  '900.fIcon',
+  '1240.fIcon',
+  '1440.fIcon',
+  '2000.fIcon',
+  '1240.canEdit',
+
+  '1240',
+  'cta',
+  'affected',
+  'elementType',
+  '_id',
+];
+export const ELEMENT_TYPES: EnumInterface = {
+  2: 'TABS_WITHOUT_PAGINATION',
+  5: 'INFO_CARDS',
+  6: 'CODE_MODAL',
+  7: 'ALERT_MODAL',
+};
+
+export const NEW_FIELDS_DATA: DataInterface = {
+  0: [
+    {
+      type: 1,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 11,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 2,
+          cols: 5,
+        },
+      },
+    },
+  ],
+};
+
+export const NEW_COMPONENT_DATA: DataInterface = {
+  0: [
+    {
+      type: 3,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 27,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
+};

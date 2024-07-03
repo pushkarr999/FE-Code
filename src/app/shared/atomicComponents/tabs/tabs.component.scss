@@ -1,0 +1,203 @@
+.tabsContainer {
+  height: 100%;
+  width: 100%;
+
+  box-shadow: var(--tabs-box-shadow);
+
+  .tabsHeader {
+    height: 2.75rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--tabs-header-background-color);
+
+    .tabsTitle {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid var(--tabs-header-border-color);
+      overflow-y: hidden;
+      overflow-x: auto;
+      background-color: var(--tabs-header-background-color);
+
+      .tab {
+        width: 11.25rem !important;
+        min-width: 11.25rem;
+        float: left;
+        height: 100% !important;
+
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        font-size: var(--tabs-header-font-size);
+        font-weight: var(--tabs-header-font-weight);
+        line-height: var(--tabs-header-line-height);
+        color: var(--body-regular);
+        background-color: var(--tabs-header-background-color);
+        cursor: pointer;
+
+        border-right: 1px solid #eaeaea;
+      }
+
+      .tab:hover {
+        background-color: var(--tabs-header-hover-color);
+      }
+
+      .tab:active {
+        background-color: var(--tabs-header-click-color);
+      }
+
+      .activeTab {
+        border-top: 4px solid var(--primary-color);
+        border-radius: 4.66px;
+        color: var(--primary-color);
+        background-color: var(--tabs-active-background-color);
+      }
+    }
+
+    .tabsPagination {
+      height: 100%;
+      display: flex;
+      align-items: center;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: var(--tabs-header-font-size);
+      font-weight: var(--tabs-header-font-weight);
+      line-height: var(--tabs-header-line-height);
+      color: var(--body-regular);
+    }
+  }
+
+  .iconStyle {
+    cursor: pointer;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.disabled {
+  stroke: var(--tabs-pagination-disabled-stroke);
+}
+
+.activeTabHamburger {
+  color: var(--primary-color) !important;
+}
+
+::ng-deep.hamburgerMenu {
+  width: 12.5rem !important; //calculate this dynamically
+  height: auto !important;
+  max-height: 15rem !important;
+  display: block !important;
+  overflow-x: hidden;
+}
+
+::ng-deep .mat-elevation-z8,
+.mat-mdc-elevation-specific.mat-elevation-z8 {
+  box-shadow: 0px 0px 4px 0px #00000040 !important;
+}
+
+.hamburgerOptions {
+  display: block !important;
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+  cursor: pointer;
+
+  font-size: var(--tabs-header-font-size);
+  font-weight: var(--tabs-header-font-weight);
+  line-height: var(--tabs-header-line-height);
+  color: var(--body-regular);
+}
+
+.hamburgerOptions:hover {
+  background-color: var(--tabs-header-hover-color);
+}
+
+.hamburgerOptions:active {
+  background-color: var(--tabs-header-click-color);
+}
+
+.magicModeTabsHeader {
+  height: 2.5rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--tabs-header-border-color);
+  overflow: hidden;
+  z-index: 1000000000;
+  position: relative;
+  box-shadow: 0px 1px 4px 0px #00000018;
+  .magicModeTab {
+    margin-left: 1rem;
+    width: 90%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    overflow-y: hidden;
+    overflow-x: auto;
+
+    .tab {
+      flex: 1;
+      float: left;
+      height: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: var(--tabs-header-font-size);
+      font-weight: var(--tabs-header-font-weight);
+      line-height: var(--tabs-header-line-height);
+      color: var(--body-regular);
+      cursor: pointer;
+    }
+
+    .tab:hover {
+      background-color: var(--tabs-header-hover-color);
+    }
+
+    .tab:active {
+      background-color: var(--tabs-header-click-color);
+    }
+
+    .activeTab {
+      border-bottom: 4px solid var(--primary-color);
+      border-radius: 4.66px;
+      color: var(--primary-color);
+    }
+  }
+}
+
+.containerClass {
+  height: 90%;
+  display: block;
+}
+
+.tabPreview {
+  background-color: var(--tabs-header-background-color);
+  width: 11.25rem;
+  height: 2.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  .previewText {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    justify-items: center;
+    font-size: var(--tabs-header-font-size);
+    font-weight: var(--tabs-header-font-weight);
+    line-height: var(--tabs-header-line-height);
+    color: var(--body-regular);
+    font-family: "Poppins";
+  }
+}

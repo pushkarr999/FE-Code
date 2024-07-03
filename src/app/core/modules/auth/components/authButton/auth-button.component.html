@@ -1,0 +1,15 @@
+<div class="buttonParent">
+  <button
+    [ngClass]="[element.type == 'flat'?element.canEdit?'whiteButtonStyle':' whiteButtonStyle disabled':element.canEdit?'blueButtonStyle':' blueButtonStyle disabled']"
+    mat-flat-button (click)="btnClicked(element)" [disabled]='!element.canEdit' color="primary">
+    <!-- <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon> -->
+
+    <mat-icon *ngIf="isLoading" class="iconStyle buttonLoader" mat-icon-button [svgIcon]="'buttonLoader'"></mat-icon>
+
+    <p *ngIf="element.label !== undefined && !isLoading"
+      [ngClass]="[element.type == 'flat'?'labelButtonFlat':'labelButton']">
+      {{ element.label }}
+    </p>
+
+  </button>
+</div>

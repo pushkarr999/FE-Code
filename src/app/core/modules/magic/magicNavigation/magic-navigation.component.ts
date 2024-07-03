@@ -1,0 +1,129 @@
+import { Component, OnInit } from '@angular/core';
+import { MatSelectChange } from '@angular/material/select';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {EnumInterface} from 'src/app/utilities/interfaces/common.interface';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+@Component({
+  selector: 'app-magic-navigation',
+  templateUrl: './magic-navigation.component.html',
+  styleUrls: ['./magic-navigation.component.scss'],
+})
+export class MagicNavigationComponent implements OnInit {
+  activeViewIndex: number = 0;
+  navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
+  views: any = [
+    {
+      icon: 'listview',
+      label: 'List View',
+      url: 'list',
+    },
+    {
+      icon: 'detailview',
+      label: 'Detail View',
+      url: 'detail',
+    },
+  ];
+  selectedCollection: string = 'devices';
+  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
+  navigationType: FieldInterface = {
+    key: 'type',
+    fValue: 'pineapple',
+    // label: 'Types',
+    // valRepresentation: 20,
+    canEdit: true,
+    valueOptions: [
+      {
+        key: 'type1',
+        label: 'ILM',
+        canEdit: false,
+      },
+      {
+        key: 'type2',
+        label: 'RTU',
+        canEdit: false,
+      },
+    ],
+  };
+
+  constructor(
+    private router: Router,
+    private commonService: CommonService,
+    private activeRoute: ActivatedRoute
+  ) {}
+
+  ngOnInit(): void {
+    this.navbarPolicy = this.commonService.getNavbarPolicy();
+    this.populateNavigationType(this.navbarPolicy['body']);
+    this.activeRoute.queryParams.subscribe((params) => {
+      console.log('$  params:', params);
+      this.selectedCollection = params['collection'];
+      this.navigationType.fValue = this.selectedCollection;
+    });
+
+    if (this.router.url.includes('list')) {
+      this.activeViewIndex = 0;
+    } else {
+      this.activeViewIndex = 1;
+    }
+
+    this.commonService
+      .getNavbarPolicyListener()
+      .subscribe(
+        (nav: { [key: string]: { [key: string]: FieldInterface } }) => {
+          console.log('$NAVBAR: ', nav);
+          if (typeof nav == 'object' && Object.keys(nav).length > 0)
+            this.navbarPolicy = nav;
+          this.populateNavigationType(nav['body']);
+        }
+      );
+  }
+  selectView(index: number, url: string) {
+    // if (index === this.activeViewIndex) return;
+    this.activeViewIndex = index;
+    let queryParams = {
+      collection: this.selectedCollection,
+      magic: true,
+    };
+    this.router
+      .navigateByUrl('/loader', { skipLocationChange: true })
+      .then(() => {
+        this.router.navigate([url], { queryParams });
+      });
+  }
+  collectionChanged(event: Event) {
+    console.log('event ', event);
+    this.selectedCollection = (event as any).value;
+    this.selectView(0, 'list');
+  }
+  populateNavigationType(navBar: { [key: string]: FieldInterface }) {
+    if (typeof navBar == 'object' && Object.keys(navBar).length > 0) {
+      const Keys = Object.keys(navBar);
+      console.log('$NAVBAR: ', Keys);
+      this.navigationType.valueOptions = [];
+      Keys.forEach((key) => {
+        // {
+        //   key: 'type1',
+        //   label: 'ILM',
+        //   canEdit: false,
+        // },
+        console.log('$NAVBAR:  ', navBar[key]);
+        const newType: any = {
+          key: navBar[key][1240].key,
+          label: navBar[key][1240].label as string,
+          cta: navBar[key][1240].cta as string,
+        };
+        this.navigationType.valueOptions?.push(newType);
+        if (
+          VAL_REPRESENTATION[navBar[key][1240].valRepresentation] == 'ACCORDION'
+        ) {
+          this.populateNavigationType(
+            navBar[key].childs as { [key: string]: FieldInterface }
+          );
+        }
+      });
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<div class="magictextareaContainer">
+
+  <label class="textAreaLabel" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
+    element.label
+    }}<span class="textAreaLabel" *ngIf="
+        element.label && element.label.length > 0
+      ">:</span></label>
+  <mat-form-field class="textAreaFormField" appearance="outline" [ngClass]="{ 'disabled': !element.canEdit }">
+    <textarea [disabled]="!element.canEdit" [rows]="2" matInput class="textArea"
+      [placeholder]="element.placeholder || ''">{{element.fValue}}</textarea>
+  </mat-form-field>
+  <mat-icon class="textAreaIcon" *ngIf="element.fIcon" [svgIcon]="element.fIcon" (click)="openModal()"></mat-icon>
+</div>

@@ -1,0 +1,36 @@
+import { Component, Input } from '@angular/core';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+@Component({
+  selector: 'app-radio-button',
+  templateUrl: './radio-button.component.html',
+  styleUrls: ['./radio-button.component.scss'],
+})
+export class RadioButtonComponent {
+  @Input() element: FieldInterface = {
+    label: 'mainLabel',
+    canEdit: true,
+    fValue: '',
+    valueOptions: [
+      { key: 'Label1', canEdit: true, label: 'Label 1' },
+      { key: 'Label2', canEdit: true, label: 'Label 2' },
+    ],
+    visibility: 1,
+  };
+
+  valueChanged(event: any): void {
+    console.log('radio..', event);
+
+    this.onChange(event);
+    // this.element.fValue = value;
+  }
+  writeValue(input: any) {
+    this.element.fValue = input;
+  }
+
+  onChange = (input: any) => {};
+
+  registerOnChange(onChange: any) {
+    this.onChange = onChange;
+  }
+}

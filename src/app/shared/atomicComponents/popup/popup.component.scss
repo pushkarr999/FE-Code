@@ -1,0 +1,41 @@
+.popupContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  .popupHeader {
+    // display: flex;
+    // width: 100%;
+    // justify-content: space-between;
+    background-color: #282b2e;
+    height: 2.5rem;
+    // border-bottom: 1px solid var(--Colors-Outlines-divider, #eaf1f8);
+  }
+  .popupBody {
+    flex-grow: 2;
+  }
+
+  .popupFooter {
+    height: 2.5rem;
+    background-color: #282b2e;
+
+    // border-top: 1px solid var(--Colors-Outlines-divider, #eaf1f8);
+  }
+}
+
+.modalCross {
+  cursor: pointer;
+  width: 0.5rem;
+}
+
+.headerContainer {
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 1rem;
+  font-family: poppins;
+}
+
+.footerContainer {
+  padding-top: 3px;
+}

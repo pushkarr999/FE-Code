@@ -1,0 +1,19 @@
+.cursorClass {
+  cursor: pointer;
+}
+
+.heightClass {
+  height: 200px;
+  display: block;
+}
+
+//this is for mat menu
+::ng-deep .mat-mdc-menu-content {
+  padding: 0 !important;
+  box-shadow: none;
+}
+
+::ng-deep .mat-elevation-z8,
+.mat-mdc-elevation-specific.mat-elevation-z8 {
+  box-shadow: 0px 0px 4px 0px #00000040 !important;
+}

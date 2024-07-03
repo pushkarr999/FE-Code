@@ -1,0 +1,118 @@
+.magicDropdownLabel {
+  font-size: 0.75rem;
+  margin-right: 4px;
+  white-space: nowrap;
+  width: 23ch;
+  max-width: 23ch;
+  min-width: 23ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--magic-toolbar-title-color);
+}
+
+.dropdownContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.dropdown {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.dropDownInputField {
+  ::ng-deep .mat-mdc-select-min-line,
+  .mat-mdc-select-placeholder,
+  .mat-mdc-select-value {
+    color: #adb5bd !important;
+  }
+
+  ::ng-deep .mdc-text-field--focused {
+    background-color: #181a1c !important;
+  }
+
+  ::ng-deep .mdc-text-field--outlined {
+    --mdc-outlined-text-field-focus-outline-color: #30d5c8;
+    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    --mdc-outlined-text-field-hover-outline-color: #30d5c8;
+    --mdc-outlined-text-field-disabled-outline-color: var(
+      --textbox-border-disabled-color
+    );
+    background-color: var(--magic-textbox-background-color);
+  }
+
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding: 0 !important;
+  }
+
+  ::ng-deep .mdc-notched-outline {
+    height: 100% !important;
+  }
+
+  //   ::ng-deep .mat-mdc-select-panel { // search in material.scss
+  //     max-height: 10rem !important;
+  //   }
+  //   ::ng-deep div.mat-mdc-select-panel {
+  //     background-color: #535456 !important;
+  //   }
+}
+
+// .dropdown {
+//   #mat-select-0-panel {
+//     background-color: #535456 !important;
+//   }
+// }
+
+.maxWidth {
+  max-width: 12.5rem;
+}
+
+.matOption {
+  color: #30d5c8 !important;
+}
+.mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+  // background-color: #494949 !important; // keep it
+}
+// .mat-mdc-option:focus.mdc-list-item,
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  // background-color: #3b3b3b !important; // keep it
+}
+
+.mat-mdc-option.mdc-list-item--selected:not(
+    .mdc-list-item--disabled
+  ).mdc-list-item__primary-text {
+  color: #30d5c8 !important;
+}
+
+#mat-option-2 > span {
+  color: #30d5c8 !important;
+}
+
+.dropDownOpen {
+  transform: rotate(180deg);
+}
+.dropDownClose {
+  transform: rotate(0deg);
+}
+.dropdownIcon {
+  stroke: #6c757d;
+  width: 0.5rem;
+}
+
+.magicDropdownContainer {
+  ::ng-deep
+    .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined)
+    .mat-mdc-form-field-infix {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 1rem;
+  }
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+}

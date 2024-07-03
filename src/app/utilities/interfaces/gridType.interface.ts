@@ -1,0 +1,4 @@
+export default interface GridTypeInterface {
+  key: string;
+  grid: string;
+}

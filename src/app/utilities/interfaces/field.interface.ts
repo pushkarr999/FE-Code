@@ -1,0 +1,113 @@
+export default interface FieldInterface {
+  gridKey?: string;
+  type?: number;
+  action?: string;
+  stroke?: boolean;
+  clickable?: boolean;
+  fieldviews_id?: string;
+  _id?: string;
+  field_id?: string;
+  info?: string;
+  isEditor?: boolean;
+  role?: string;
+  access?: any;
+  accessControl?: boolean;
+  isMultiSelect?: boolean;
+  disabled?: boolean;
+  maxSelect?: number;
+  pattern?: string;
+  error?: string;
+  event?: string;
+  onHover?: boolean;
+  department?: string;
+  keyType?: number;
+  visibility?: number;
+  place?: number;
+  fId?: number;
+  fPos?: number;
+  desc?: string;
+  label?: string;
+  itemPerPage?: number;
+  status?: string;
+  itemCount?: number;
+  pageNumber?: number;
+  key?: string;
+  value?: any;
+  valRepresentation?: number;
+  isTable?: string;
+  fType?: number; //DEPRECATED
+  fValue?: any;
+  elementType?: number;
+  isVisible?: any;
+  isLoading?: boolean;
+  valueOptions?: Array<{
+    // deviceTypeId?: any;
+    key: string;
+    label?: string;
+    fValue?: any;
+    canEdit: boolean;
+  }>;
+  placeholder?: string;
+  sId?: string;
+  dashId?: string;
+  sTime?: number;
+  eTime?: number;
+  isRequired?: boolean;
+  canEdit?: boolean;
+  hwConfig?: boolean;
+  parsing?: string;
+  condition?: string;
+  updatedBy?: number;
+  updatedOn?: number;
+  defaultValue?: string | number | boolean;
+  pId?: string;
+  pFid?: string;
+  valueType?: number;
+  visible?: any;
+  fIcon?: string;
+  rekey?: string;
+  unit?: string;
+  layout?: {
+    x: number;
+    y: number;
+    rows: number;
+    cols: number;
+    minItemCols?: number;
+    dragEnabled?: boolean;
+    resizeEnabled?: boolean;
+  };
+  edit?: {
+    condition?: {
+      dependentField?: string[];
+      expr?: string;
+    };
+    isEditable?: boolean;
+  };
+  childs?: { [key: string]: FieldInterface };
+  privilege?: boolean;
+  dbOperations?: Array<number>;
+  dbOperator?: number;
+  sourceCollection?: number;
+  theme?: any; // check afterward
+
+  // !change this later
+  1240?: any;
+  view?: FieldInterface;
+  affected?: any;
+  cta?: {
+    [key: string]: {
+      affected?: any;
+      type: number; // 0- func 1-routing
+      detail: {
+        data?: any;
+        url?: string;
+        view?: string;
+        // addData: any;
+      };
+    };
+  }; // check afterward
+  data?: any;
+  skipValidation?: boolean; // if true remove restriction or validation from component
+  canBeCopied?: boolean;
+}
+    

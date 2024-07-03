@@ -1,0 +1,23 @@
+.checkbox-container {
+  display: flex;
+  flex-direction: row;
+  cursor: pointer;
+  align-items: center;
+}
+.checkboxInput {
+  height: 1rem;
+  width: 1rem;
+  margin: 0px;
+}
+
+.checkboxLabel {
+  align-items: center;
+
+  margin-left: 1rem;
+  color: #d6d8d9;
+  font-family: Poppins;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.6px;
+  text-align: left;
+}

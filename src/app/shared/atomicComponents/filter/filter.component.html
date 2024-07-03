@@ -1,0 +1,92 @@
+<mat-form-field class="filterBox" appearance="outline">
+  <div class="filterDiv">
+    <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->
+    <input matInput [placeholder]="element.label || ''" [disabled]="!element.canEdit">
+    <mat-icon class="filterIconMenu" *ngIf="element.fIcon !== undefined"
+      [svgIcon]="element.fValue !== undefined? 'filter' : 'backArrow'" (click)="showFilterMenu()"
+      [matMenuTriggerFor]="menu"></mat-icon>
+
+    <!-- <div #filterMenu class="dropdown-content">
+            <div class="filterElements" *ngFor="let child of element.childs | keyvalue">
+                <div class="sections">
+                    {{child.value.label}}
+                </div>
+            </div>
+        </div> -->
+
+  </div>
+</mat-form-field>
+
+<mat-menu class="customMenu" #menu="matMenu" xPosition="before">
+  <div class="filterContainer" (click)="stopPropagation($event)">
+    <div class="filterBody">
+      <div class="forLoop" *ngFor="let child of element.childs | keyvalue">
+        <ng-container *ngIf="child.value">
+          <div class="sections">
+            <div class="filterLabel">
+              {{child.value.label}}
+            </div>
+            <div *ngIf="child.value.childs !== undefined" class="filterFields">
+              <div *ngFor="let field of child.value.childs | keyvalue">
+                <div class="fieldGroup"
+                  *ngIf="child.value.valRepresentation !== undefined && VAL_REPRESENTATION[child.value.valRepresentation ] === 'CHECKBOX'">
+                  <input type="checkbox" [id]="child.value.label" [name]="child.value.label"
+                    (click)="selectedElement(child.value,field.value)" [checked]="field.value.fValue">
+                  <label class="fontClass" [for]="child.value.label">{{field.value.label}}</label><br>
+                </div>
+
+                <div class="fieldGroup"
+                  *ngIf="child.value.valRepresentation !== undefined && VAL_REPRESENTATION[child.value.valRepresentation ] === 'RADIO'">
+                  <input type="radio" [id]="child.value.label" [name]="child.value.label" [checked]="field.value.fValue"
+                    (click)="selectedElement(child.value,field.value)">
+                  <label class="fontClass" [for]="child.value.label">{{field.value.label}}</label><br>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+    <div *ngIf="element.childs !== undefined" class="filterChips">
+      <div class="chipsSection">
+
+        <div *ngFor="let children of element.childs | keyvalue">
+
+          <div class="displayFlex" *ngIf="children.value.key === 'Filter'">
+            <div *ngFor="let filter of children.value.fValue; let i = index">
+              <!--selected element will always be at even position while operator chips will be at odd positions-->
+              <div class="custom-chip" *ngIf="i % 2 == 0">
+                <p>{{filter.label}}</p>
+                <mat-icon class="iconStyle cancelArrow" mat-icon-button svgIcon="chipCross"
+                  (click)="removeChip(filter,children.value, i)"></mat-icon>
+              </div>
+              <div class="custom-chip-toggle" (click)="toggleChip(filter)" *ngIf="i % 2 != 0">
+                <div class="operator">
+                  <p>{{filter.label}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="displayFlex" *ngIf="children.value.key === 'GroupBy'">
+            <div *ngFor="let group of children.value.fValue; let i = index">
+              <div class="custom-chip" *ngIf="i % 2 == 0">
+                <p>{{group.label}}</p>
+                <mat-icon class="iconStyle cancelArrow" mat-icon-button svgIcon="chipCross"
+                  (click)="removeChip(group,children.value, i)"></mat-icon>
+              </div>
+              <div class="custom-chip-toggle" (click)="toggleChip(group)" *ngIf="i % 2 != 0">
+                <div class="operator">
+                  <p>{{group.label}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="filterFooter">
+
+    </div>
+  </div>
+</mat-menu>

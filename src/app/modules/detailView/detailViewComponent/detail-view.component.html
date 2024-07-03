@@ -1,0 +1,42 @@
+<app-breadcrumb *ngIf="!isMagicModeEnabled"></app-breadcrumb>
+<div class="detailViewComponent">
+  <div class="headerdetailView" *ngIf="!isMagicModeEnabled">
+    <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
+    <app-ui-builder
+      [bgColor]="'#fff'"
+      [gridsterOptions]="headerGridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['header']"
+      [gridKey]="'header'"
+      [viewMap]="viewMap"
+      [viewMapId]="viewMapId"
+      [totalColumns]="12"
+    ></app-ui-builder>
+  </div>
+
+  <div class="bodydetailView">
+    <div class="overlayLoader" *ngIf="isBodyLoading">
+
+      <app-loader class="loader"></app-loader>
+    </div>
+    <app-ui-builder
+      [bgColor]="'#F9FAFA'"
+      [gridsterOptions]="gridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['body']"
+      *ngIf="!isBodyLoading"
+      [gridKey]="'body'"
+      [viewMap]="viewMap"
+      [viewMapId]="viewMapId + 'header'"
+      [totalColumns]="12"
+    ></app-ui-builder>
+  </div>
+  <div class="footerdetailView">
+    <app-ui-builder
+      [bgColor]="'#fff'"
+      [gridsterOptions]="headerGridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['footer']"
+      [viewMap]="viewMap"
+      [viewMapId]="viewMapId + 'body'"
+      [gridKey]="'footer'"
+    ></app-ui-builder>
+  </div>
+</div>

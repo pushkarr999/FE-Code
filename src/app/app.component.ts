@@ -1,10 +1,40 @@
+import { NavigationEnd, NavigationStart, Router } from '@angular/router';
+import { IconRegistryService } from './../assets/icon-registry.service';
 import { Component } from '@angular/core';
+import { CommonService } from './core/commonServices/common.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  title = 'frontend';
+  title = 'EazyIoT';
+  // subscription: Subscription;
+  constructor(
+    private iconRegistryService: IconRegistryService,
+    private commonService: CommonService,
+    private router: Router
+  ) {
+    // localStorage.setItem('breadcrumb', '');
+    // this.subscription =router.events.subscribe((event)=>{
+    //   if(event instanceof NavigationStart){
+    //     const str = localStorage.getItem('lastElement');
+    //     if(str != null){
+    //     }
+    //   }
+    // })
+  }
+  ngOnInit() {
+    this.iconRegistryService.registerIconsFromSVG();
+
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        const currentUrl = event.urlAfterRedirects;
+        this.commonService.currentUrl = currentUrl;
+      }
+    });
+  }
 }
+
+

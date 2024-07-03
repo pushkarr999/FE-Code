@@ -1,0 +1,37 @@
+.loginContainer {
+  padding-inline: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  .matError {
+    position: relative;
+    top: -40px;
+    margin-bottom: -40px;
+    font-size: 0.75rem;
+  }
+
+  .rememberAndForgot {
+    display: flex;
+    justify-content: space-between;
+    // margin-block: 1.25rem;
+    .remeberMe {
+      input[type="checkbox"] {
+        outline-color: #adb5bd;
+      }
+      cursor: pointer;
+    }
+    .forgotPasswordLink {
+      //styleName: body-bold;
+      font-family: Poppins;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 15.6px;
+      text-align: left;
+      color: #326ee9;
+      cursor: pointer;
+    }
+  }
+  .signInButton {
+    // margin-bottom: 1.25rem;
+  }
+}

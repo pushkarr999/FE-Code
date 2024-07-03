@@ -1,0 +1,243 @@
+.table-list {
+  width: 100%;
+}
+
+table {
+  border-collapse: collapse;
+  overflow-y: scroll;
+  border: none; // Remove table border
+}
+th {
+  border: none; // Remove border from table header
+}
+
+tr:hover {
+  background-color: var(--table-row-hover) !important;
+}
+
+tr:active {
+  background-color: var(--table-row-active) !important;
+}
+
+th,
+td {
+  margin-left: 0rem !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  flex-shrink: 0;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  background: white;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #97a1b6;
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar:horizontal {
+  /* Set the height of the scrollbar thumb */
+  height: 6px; /* Adjust this value as needed */
+}
+/* Handle on hover */
+// ::-webkit-scrollbar-thumb:hover {
+//   background: #e4e4e4;
+// }
+
+.tableData {
+  color: var(--text-body-2-color);
+  font-size: 0.875rem;
+}
+
+.textRepresentation {
+  color: var(--text-body-2-color) !important;
+  font-size: 0.875rem;
+}
+
+.check {
+  border-spacing: 0.25rem;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+
+.checkBoxTable {
+  border-spacing: 0.25rem !important;
+  padding-left: 1rem !important;
+  padding-right: 0px !important;
+  min-width: 77px !important;
+  max-width: 77px !important;
+  padding-inline-start: 1rem;
+}
+
+.tableCheckbox {
+  margin-left: 1.2rem;
+  margin-top: 6px;
+}
+
+// .tableDropdown{
+//   margin-right: 1rem;
+// }
+
+.tableListContainer {
+  display: block;
+  overflow-y: auto;
+  overflow-x: auto; /* Enable horizontal scrolling */
+  max-width: 100%;
+  height: 100px;
+}
+
+// .pageLoader{
+//   height: 4rem;
+//   width:4rem;
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   padding: 10px;
+// }
+.emptyPage {
+  height: 100%;
+  width: 100%;
+}
+.table-header {
+  z-index: 100 !important;
+  height: 2rem !important;
+}
+
+.tableRow {
+  height: 32px;
+  display: flex;
+  align-content: center;
+  flex-wrap: wrap;
+
+  .width-100 {
+    width: 100%;
+  }
+}
+
+.tableList {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.tableHeader {
+  border-bottom: 1px solid var(--table-divider-color);
+}
+
+.tableHeaderCell {
+  height: 32px;
+  background-color: var(--table-header-color) !important ;
+  font-weight: bold;
+  display: flex;
+  align-content: center;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.tableHeaderText {
+  text-align: left;
+  padding-left: 10px;
+}
+
+.hoveredRow {
+  background-color: var(
+    --table-row-hover
+  ); /* Change the background color as desired */
+}
+
+.groupByHeader {
+  display: flex;
+}
+
+.tableHeight {
+  height: 100%;
+  // overflow: scroll;
+}
+
+.widthScroll {
+  overflow: revert !important;
+  height: 2rem;
+}
+
+.gridsterScroll {
+  overflow: scroll;
+  background-color: white;
+  height: calc(100% - 32px);
+  // scrollbar-gutter: stable;
+  scrollbar-gutter: stable both-edges;
+
+  width: calc(100% + 6px);
+}
+
+.gridsterScrollHeader {
+  overflow: hidden;
+  background-color: white;
+  height: 32px;
+}
+
+.gridsterScrollHeader::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 12px;
+}
+
+.checkBoxInput {
+  cursor: pointer;
+}
+
+.columnHeight {
+  height: auto !important;
+}
+
+.listView {
+  display: flex;
+  height: 100%;
+}
+
+.listViewListNormal {
+  display: block;
+  width: 100%;
+  overflow: auto;
+}
+
+.listViewListMagic {
+  display: block;
+  width: 97%;
+  overflow: auto;
+}
+
+.listViewSelect {
+  width: 16px;
+  margin-top: 0.25rem;
+  margin-left: 0.75rem;
+  cursor: pointer;
+}
+
+.tableBody {
+  height: 100%;
+}
+
+.grid-stack-content {
+  height: 100%;
+}
+
+.grid-stack {
+  height: 100% !important;
+  position: relative;
+}
+
+.disable-select {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard */
+}

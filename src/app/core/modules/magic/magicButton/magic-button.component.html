@@ -1,0 +1,7 @@
+<button [ngStyle]="element.theme" class="buttonStyle" [ngClass]="element.disabled ? 'disabled' : ''" mat-flat-button
+  [disabled]="element.disabled" color="primary">
+  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
+  <p *ngIf="element.label !== undefined" class="labelButton" [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'">
+    {{ element.label }}
+  </p>
+</button>

@@ -1,0 +1,835 @@
+import { CommonService } from '../core/commonServices/common.service';
+import { keysToInsertInsideScreen, screenSizes } from './constants/constants';
+import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
+import BreadcrumbInterface from './interfaces/breadcrumb.interface';
+import FieldInterface from './interfaces/field.interface';
+import ViewMapInterface, {
+  viewMapHelperInterface,
+} from './interfaces/viewMap.interface';
+
+export const isNotPresent = (data: any) => {
+  return data === null || data === undefined;
+};
+
+export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
+  const arr1 = [
+    breadcrumb[0],
+    { label: '...', url: '/dummy' },
+    ...breadcrumb.slice(-4),
+  ];
+
+  const arr2 = breadcrumb.slice(1, -4);
+
+  // this.visibleCrumbs = arr1;
+  // this.hiddenCrumbs = arr2;
+
+  return [arr1, arr2];
+};
+
+export const insertFieldViewsIntoScreenSize = (obj: any) => {
+  let keys: string[] = keysToInsertInsideScreen;
+
+  for (let key of keys) {
+    if (!isNotPresent(obj['1240'])) {
+      if (!isNotPresent(obj[key])) {
+        obj['1240'][key] = obj[key];
+      }
+    }
+  }
+
+  return obj;
+};
+
+export const makeGridsterPolicy = (
+  policy: { [key: string]: FieldInterface },
+  fields: FieldInterface[],
+  fieldViews: any,
+  data: any,
+  resourceCount?: number,
+  resourcePerPage?: number,
+  activePage?: number,
+  commonService?: CommonService
+) => {
+  for (let element in policy) {
+    const fieldIndex = fields.findIndex((field: FieldInterface) => {
+      return field.key == policy[element].key;
+    });
+    const fieldViewIndex = fieldViews.findIndex((fieldView: FieldInterface) => {
+      return fieldView._id == policy[element].fieldviews_id;
+    });
+    if (fieldViewIndex != -1) {
+      policy[element] = {
+        ...policy[element],
+        ...fieldViews[fieldViewIndex].view,
+      };
+    }
+    if (fieldIndex != -1) {
+      // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
+      if (
+        fields[fieldIndex].edit?.isEditable &&
+        fields[fieldIndex].edit != undefined &&
+        fields[fieldIndex].edit?.condition != undefined &&
+        fields[fieldIndex].edit?.condition?.expr != undefined &&
+        (fields[fieldIndex].edit?.condition?.expr as string).length > 0
+      ) {
+        evaluateEditCondtions(fields[fieldIndex], data);
+      } else {
+        fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
+      }
+      if (
+        fields[fieldIndex].visible?.isVisible &&
+        fields[fieldIndex].visible != undefined &&
+        fields[fieldIndex].visible?.condition != undefined &&
+        fields[fieldIndex].visible?.condition?.expr != undefined &&
+        (fields[fieldIndex].visible?.condition?.expr as string).length > 0
+      ) {
+        evaluateVisibleCondtions(fields[fieldIndex], data);
+      } else {
+        fields[fieldIndex].isVisible = fields[fieldIndex].visible?.isVisible;
+      }
+      if (fields[fieldIndex].accessControl) {
+        const roleId = commonService?.getUserDetails().roleId;
+        if (roleId != undefined) {
+          const isVisible = fields[fieldIndex].access?.view?.includes(roleId);
+          const canEdit = fields[fieldIndex].access?.control?.includes(roleId);
+
+          fields[fieldIndex].isVisible = isVisible;
+          fields[fieldIndex].canEdit = canEdit;
+          console.log(
+            'ISVisible',
+            structuredClone(fields[fieldIndex]._id),
+            structuredClone(fields[fieldIndex].label),
+            isVisible,
+            // canEdit,
+            roleId
+          );
+        }
+      }
+      policy[element] = {
+        ...policy[element],
+        ...fields[fieldIndex],
+      };
+    }
+    if (policy[element].key && data[policy[element].key || '']) {
+      policy[element].fValue = data[policy[element].key || ''];
+    }
+    if (
+      policy[element] != undefined &&
+      policy[element]['1240'] !== undefined &&
+      policy[element]['1240'].valRepresentation == 24
+    ) {
+      policy[element].itemCount = resourceCount;
+      policy[element].itemPerPage = resourcePerPage;
+      policy[element].pageNumber = activePage;
+    }
+    policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
+    if (policy[element].childs) {
+      makeGridsterPolicy(
+        policy[element].childs || {},
+        fields,
+        fieldViews,
+        data,
+        resourceCount,
+        resourceCount,
+        activePage,
+        commonService
+      );
+    }
+  }
+  return policy;
+};
+
+export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
+  console.log('EVALUATING CONDITION', field, data);
+  if (field.edit !== undefined && field.edit.condition !== undefined) {
+    const newData = getFilteredData(
+      data,
+      field.edit.condition.dependentField as string[],
+      field.key as string
+    );
+    const functionExpression = evaluateFunction(
+      field.edit.condition.expr,
+      newData
+    );
+    console.log('EVALUATING edit CONDITION', functionExpression);
+
+    field.canEdit = field?.edit?.isEditable && functionExpression;
+  }
+  return field;
+};
+export const getFilteredData = (
+  data: any,
+  fields: string[],
+  fieldKey: string
+) => {
+  data = structuredClone(data);
+  const newData: any = {};
+  // for (let key in data) {
+  //   if (fields.includes(key) || key == fieldKey) {
+  //     newData[key] = data[key];
+  //   }
+  // }
+  return newData;
+};
+
+export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
+  if (field.visible !== undefined && field.visible.condition !== undefined) {
+    console.log('EVALUATING visible CONDITION', field, data);
+    const newData = getFilteredData(
+      data,
+      field.visible.condition.dependentField as string[],
+      field.key as string
+    );
+    const functionExpression = evaluateFunction(
+      field.visible.condition.expr,
+      newData
+    );
+    console.log('EVALUATING visible CONDITION', functionExpression);
+
+    field.isVisible = field?.edit?.isEditable && functionExpression;
+  }
+  return field;
+};
+
+export function evaluateFunction(func: any, data: any) {
+  try {
+    // console.log('evaluating function in helper ', func, data);
+    // const newData =  new Function(`return ${func}`)()(data);
+    return true;
+  } catch {
+    return data;
+  }
+}
+
+export const combineData = (policy: any, data: any) => {
+  for (let element in policy) {
+    if (
+      policy[element] !== undefined &&
+      policy[element].key !== undefined &&
+      data[policy[element].key] !== undefined
+    ) {
+      policy[element].fValue = data[policy[element].key];
+    }
+
+    if (
+      policy[element] !== undefined &&
+      policy[element].childs !== undefined &&
+      policy[element].childs
+    ) {
+      combineData(policy[element].childs || {}, data);
+    }
+    if (policy[element] !== undefined && policy[element][1240]) {
+      combineData(policy[element] || {}, data);
+    }
+  }
+  return policy;
+};
+export const returnResult = () => {
+  return {
+    fields: [
+      {
+        key: 'Text123',
+        isVisible: {
+          '1400': true,
+        },
+
+        label: 'Device',
+      },
+      {
+        isVisible: {
+          '1400': true,
+        },
+        visibility: 1,
+        fValue: '',
+        label: 'Textbox',
+        key: 'TEXTBOX123',
+        placeholder: 'Search',
+      },
+      {
+        isVisible: {
+          '1400': true,
+        },
+        fValue: 'plus',
+        key: 'ICON1',
+      },
+      {
+        isVisible: {
+          '1400': true,
+        },
+        fValue: 'archive',
+        key: 'ICON2',
+      },
+      {
+        isVisible: {
+          '1400': true,
+        },
+        // itemCount: this.resourceCount,
+        // itemPerPage: this.resourcePerPage,
+        // pageNumber: this.activePage,
+        key: 'page',
+      },
+      {
+        isVisible: {
+          '1400': true,
+        },
+        label: 'Hii',
+        key: 'TABLE123',
+      },
+      {
+        label: 'DEVICE ID',
+
+        key: 'sId',
+      },
+      {
+        key: 'name',
+        label: 'DEVICE NAME',
+      },
+    ],
+    fieldViews: [
+      {
+        _id: '0001',
+
+        valRepresentation: 0,
+        layout: {
+          x: 1,
+          y: 0,
+          rows: 2,
+          cols: 8,
+        },
+      },
+      {
+        _id: '0002',
+
+        theme: {
+          'background-color': 'blue',
+        },
+        valRepresentation: 11,
+        fIcon: 'filter',
+        layout: {
+          x: 39,
+          y: 0,
+          rows: 2,
+          cols: 20,
+        },
+      },
+      {
+        _id: '0003',
+
+        valRepresentation: 7,
+        layout: {
+          x: 1,
+          y: 2,
+          rows: 2,
+          cols: 1,
+        },
+        theme: {
+          scale: 1,
+          width: '16px',
+        },
+      },
+      {
+        _id: '0004',
+
+        valRepresentation: 7,
+        layout: {
+          x: 2,
+          y: 2,
+          rows: 2,
+          cols: 2,
+        },
+        theme: {
+          scale: 1,
+          width: '16px',
+          'padding-left': '0.75rem',
+        },
+      },
+
+      {
+        _id: '0005',
+
+        valRepresentation: 24,
+        layout: {
+          x: 52,
+          y: 2,
+          rows: 2,
+          cols: 7,
+        },
+      },
+      {
+        _id: '0006',
+
+        valRepresentation: 4,
+        layout: {
+          x: 0,
+          y: 5,
+          rows: 1,
+          cols: 60,
+        },
+        theme: {
+          'background-color': 'blue',
+        },
+      },
+      {
+        _id: '0007',
+
+        layout: {
+          x: 0,
+          y: 0,
+          rows: 1,
+          cols: 20,
+        },
+        valRepresentation: 0,
+      },
+      {
+        _id: '0008',
+
+        valRepresentation: 0,
+        layout: {
+          x: 21,
+          y: 0,
+          rows: 1,
+          cols: 40,
+        },
+      },
+    ],
+    data: {
+      TABLE123: {
+        type: 'list',
+        data: [
+          { sId: '001', name: 'DEVICE 1' },
+          { sId: '002', name: 'DEVICE 2' },
+          { sId: '003', name: 'DEVICE 3' },
+          { sId: '004', name: 'DEVICE 4' },
+          { sId: '005', name: 'DEVICE 5' },
+          { sId: '006', name: 'DEVICE 6' },
+        ],
+      },
+    },
+  };
+};
+
+export const flattenObj = (ob: any, parentKey = '', flattened = {}) => {
+  // The object which contains the
+  // final result
+  let result: any = {};
+  // loop through the object "ob"
+  for (const i in ob) {
+    // We check the type of the i using
+    // typeof() function and recursively
+    // call the function again
+    if (
+      ob[i] != undefined &&
+      typeof ob[i] === 'object' &&
+      i != 'theme' &&
+      i != 'layout' &&
+      i !== 'cta' &&
+      i !== 'affected' &&
+      !Array.isArray(ob[i])
+    ) {
+      const temp = flattenObj(ob[i]);
+      for (const j in temp) {
+        // Store temp in result
+        result[i + '.' + j] = temp[j];
+      }
+    }
+
+    // Else store ob[i] in result directly
+    else {
+      result[i] = ob[i];
+    }
+  }
+  return result;
+};
+export const unflattenObject = (data: any) => {
+  let result = {};
+  for (let i in data) {
+    let keys = i.split('.');
+    keys.reduce((acc: any, value, index) => {
+      return (
+        acc[value] ||
+        (acc[value] = isNaN(Number(keys[index + 1]))
+          ? keys.length - 1 === index
+            ? data[i]
+            : {}
+          : [])
+      );
+    }, result);
+  }
+  return result;
+};
+export const getRecursiveFvalue = (
+  policy: any,
+  fields: any,
+  fieldViews: any,
+  extra: any
+) => {
+  for (let field in policy) {
+    if (
+      policy[field] !== undefined &&
+      policy[field].key !== undefined &&
+      FIELD_PROPERTIES.includes(policy[field].key)
+    ) {
+      fields[policy[field].key] = policy[field].fValue;
+    } else if (
+      // policy[field].hasOwnProperty('fValue') &&
+      policy[field] !== undefined &&
+      policy[field].key !== undefined &&
+      FIELDVIEW_PROPERTIES.includes(policy[field].key)
+    ) {
+      fieldViews[policy[field].key] = policy[field].fValue;
+    } else if (policy[field] !== undefined) {
+      extra[policy[field].key] = policy[field].fValue;
+    }
+
+    if (policy[field] !== undefined && policy[field].hasOwnProperty('childs')) {
+      getRecursiveFvalue(policy[field].childs, fields, fieldViews, extra);
+    }
+    if (policy[field] !== undefined && policy[field].hasOwnProperty('1240')) {
+      getRecursiveFvalue(policy[field], fields, fieldViews, extra);
+    }
+  }
+};
+export const getBifurcatedDataFromField = (
+  mergedField: any,
+  fields: any,
+  fieldViews: any,
+  extra: any
+) => {
+  for (let field in mergedField) {
+    if (FIELD_PROPERTIES.includes(field)) {
+      fields[field] = mergedField[field];
+    } else if (FIELDVIEW_PROPERTIES.includes(field)) {
+      fieldViews[field] = mergedField[field];
+    } else {
+      extra[field] = mergedField[field];
+    }
+  }
+};
+
+export const getKeysFromObject = (
+  mapObject: { [key: string]: viewMapHelperInterface } | undefined, //figure out how to get rid of this undefined (this comes because childs is optional)
+  keys: any,
+  fieldviews: string[],
+  tableElementKey?: string,
+  tableKeys?: string[],
+  tableViewIds?: string[],
+  tableProjection?: any
+) => {
+  if (mapObject !== undefined) {
+    for (let obj in mapObject) {
+      //this block of if is used for tables, it pushes key normally if not a table but if its a child inside table it pushes with a dot
+      if (isNotPresent(mapObject[obj].elementType)) {
+        if (tableElementKey === '' && tableElementKey !== undefined) {
+          // keys.push(mapObject[obj].key);
+          keys[mapObject[obj].key] = 1;
+        } else {
+          tableViewIds?.push(mapObject[obj].fieldviews_id);
+          if (
+            tableElementKey !== undefined &&
+            isNotPresent(keys[tableElementKey])
+          ) {
+            keys[tableElementKey] = {};
+          }
+
+          if (tableElementKey !== undefined)
+            keys[tableElementKey][mapObject[obj].key] = 1;
+          // keys.push(tableElementKey + '.' + mapObject[obj].key);
+        }
+      }
+      fieldviews.push(mapObject[obj].fieldviews_id);
+      if (
+        !isNotPresent(mapObject[obj].childs) &&
+        mapObject[obj].childs !== undefined
+      ) {
+        if (!isNotPresent(mapObject[obj].elementType)) {
+          if (mapObject[obj].elementType == 0) {
+            tableViewIds?.push(mapObject[obj].fieldviews_id);
+            tableKeys?.push(mapObject[obj].key);
+            getKeysFromObject(
+              mapObject[obj].childs,
+              keys,
+              fieldviews,
+              mapObject[obj].key,
+              tableKeys,
+              tableViewIds
+            );
+          } else {
+            keys[mapObject[obj].key] = 1;
+            getKeysFromObject(
+              mapObject[obj].childs,
+              keys,
+              fieldviews,
+              '',
+              tableKeys,
+              tableViewIds
+            );
+          }
+        } else {
+          getKeysFromObject(
+            mapObject[obj].childs,
+            keys,
+            fieldviews,
+            '',
+            tableKeys,
+            tableViewIds
+          );
+        }
+      }
+    }
+  }
+};
+
+export const getKeysFromViewMap = (
+  viewMap: ViewMapInterface,
+  keys: any,
+  fieldviews: string[],
+  tableKeys?: string[],
+  tableViewIds?: string[],
+  tableProjection?: any
+) => {
+  if (!isNotPresent(viewMap['header'])) {
+    let header: { [key: string]: viewMapHelperInterface } = viewMap['header'];
+    getKeysFromObject(
+      header,
+      keys,
+      fieldviews,
+      '',
+      tableKeys,
+      tableViewIds,
+      tableProjection
+    );
+  }
+  if (!isNotPresent(viewMap['body'])) {
+    let body: { [key: string]: viewMapHelperInterface } = viewMap['body'];
+    getKeysFromObject(
+      body,
+      keys,
+      fieldviews,
+      '',
+      tableKeys,
+      tableViewIds,
+      tableProjection
+    );
+  }
+  if (!isNotPresent(viewMap['footer'])) {
+    let footer: { [key: string]: viewMapHelperInterface } = viewMap['footer'];
+    getKeysFromObject(
+      footer,
+      keys,
+      fieldviews,
+      '',
+      tableKeys,
+      tableViewIds,
+      tableProjection
+    );
+  }
+  return [keys, fieldviews, tableKeys, tableViewIds];
+};
+
+export const getProjectionFromKeys = (keys: string[]) => {
+  let projection: any = {};
+  if (keys.length > 0) {
+    for (let key of keys) {
+      if (key.includes('.')) {
+        let tableKeys = key.split('.');
+        if (isNotPresent(projection[tableKeys[0]])) {
+          projection[tableKeys[0]] = {};
+        }
+
+        // !change this logic later
+        if (tableKeys.length == 3) {
+          projection[tableKeys[0]][tableKeys[1] + '.' + tableKeys[2]] = 1;
+        } else {
+          projection[tableKeys[0]][tableKeys[1]] = 1;
+        }
+      } else projection[key] = 1;
+    }
+  }
+
+  return projection;
+};
+export const flattenObject2 = (obj: any, prefix: string = ''): any => {
+  return Object.keys(obj).reduce((acc: any, key: string) => {
+    const propName = prefix ? `${prefix}.${key}` : key;
+    if (typeof obj[key] === 'object' && obj[key] !== null) {
+      const flattened = flattenObject2(obj[key], propName);
+      return { ...acc, ...flattened };
+    } else {
+      return { ...acc, [propName]: obj[key] };
+    }
+  }, {});
+};
+export const convertArrayToObject = (array: any[]) => {
+  // Initialize an empty object to store the merged key-value pairs
+  let result: any = {};
+
+  if (Array.isArray(array)) {
+    // Iterate through each object in the array
+    array.forEach((obj) => {
+      // Merge the key-value pairs of the current object into the result object
+      Object.keys(obj).forEach((key) => {
+        result[key] = obj[key];
+      });
+    });
+  } else {
+    result = array;
+  }
+  // Return the merged object
+  return result;
+};
+
+export const insertIntoViewMap = (
+  viewMap: { [key: string]: viewMapHelperInterface } | undefined,
+  gridKey: string | number,
+  obj: any,
+  id: string
+) => {
+  if (viewMap !== undefined) {
+    let keys = Object.keys(viewMap);
+    for (let key of keys) {
+      if (viewMap[key].key == gridKey) {
+        if (viewMap[key].childs !== undefined) {
+          let childs: any = viewMap[key].childs;
+          childs[id] = obj;
+        } else {
+          viewMap[key]['childs'] = {};
+          let childs: any = viewMap[key].childs;
+          childs[id] = obj;
+        }
+      }
+      if (!isNotPresent(viewMap[key].childs)) {
+        insertIntoViewMap(viewMap[key].childs, gridKey, obj, id);
+      }
+    }
+  }
+};
+
+// export const removeFromViewMap = (
+//   viewMap: { [key: string]: any } | undefined,
+//   fieldViewId: string | undefined
+// ): boolean => {
+//   let removedFieldViewId = false;
+
+//   for (const fid in viewMap) {
+//     if (viewMap.hasOwnProperty(fid)) {
+//       if (viewMap[fid] && viewMap[fid].fieldviews_id == fieldViewId) {
+//         delete viewMap[fid];
+//         removedFieldViewId = true;
+//         return removedFieldViewId;
+//       } else if (viewMap[fid].hasOwnProperty('childs')) {
+//         removedFieldViewId = removeFromViewMap(
+//           viewMap[fid].childs,
+//           fieldViewId
+//         );
+//       }
+//     }
+//   }
+
+//   return removedFieldViewId;
+// };
+
+export const removeFromViewMap = (
+  viewMap: { [key: string]: any } | undefined,
+  fieldViewId: string | undefined
+): boolean => {
+  let removedFieldViewId = false;
+
+  for (const fid in viewMap) {
+    if (viewMap.hasOwnProperty(fid)) {
+      if (viewMap[fid] && viewMap[fid].fieldviews_id == fieldViewId) {
+        delete viewMap[fid];
+        removedFieldViewId = true;
+        // No return here, to continue checking other elements in the loop
+      } else if (viewMap[fid].hasOwnProperty('childs')) {
+        // Update removedFieldViewId based on the recursive call
+        removedFieldViewId =
+          removeFromViewMap(viewMap[fid].childs, fieldViewId) ||
+          removedFieldViewId; // Use logical OR to preserve 'true' value
+      }
+    }
+  }
+
+  return removedFieldViewId;
+};
+
+export function getPartialEditValue(
+  formFields: any,
+  validationValue: any,
+  returnValue: any = {}
+) {
+  for (let key in formFields) {
+    // Check if the key exists in the second object
+    if (validationValue.hasOwnProperty(key)) {
+      // If the values for the matching key are different, store in the third object
+      if (formFields[key] != validationValue[key]) {
+        returnValue[key] = formFields[key];
+      }
+    }
+  }
+  return returnValue;
+}
+export const areObjectsEqual = (obj1: any, obj2: any) => {
+  const keys1 = Object.keys(obj1);
+  const keys2 = Object.keys(obj2);
+
+  if (keys1.length !== keys2.length) {
+    return false;
+  }
+
+  for (const key of keys1) {
+    if (obj1[key] !== obj2[key]) {
+      return false;
+    }
+  }
+
+  return true;
+};
+
+export function mergeArrayOfObjects(arr: any) {
+  return arr.reduce((result: any, obj: any) => {
+    const key = Object.keys(obj)[0]; // Get the key of the object
+    result[key] = obj[key]; // Assign the key-value pair to the result object
+    return result;
+  }, {});
+}
+
+export function updateKeyInViewMap(
+  viewMap: any,
+  fieldId: any,
+  fieldViewId: any,
+  newKey: any
+): boolean {
+  let shouldStop = false;
+  for (const key in viewMap) {
+    if (key == fieldId && viewMap[key].fieldviews_id == fieldViewId) {
+      viewMap[key].key = newKey;
+      shouldStop = true;
+    }
+    if (viewMap[key].hasOwnProperty('childs') == true) {
+      shouldStop = updateKeyInViewMap(
+        viewMap[key].childs,
+        fieldId,
+        fieldViewId,
+        newKey
+      );
+    }
+  }
+  return shouldStop;
+}
+
+export function newGETFormat(
+  projection: any,
+  tableQuery: any,
+  tableKey: string,
+  query: any
+): any {
+  console.log('This is the projection', projection);
+  let projectionKeys = Object.keys(projection);
+  projectionKeys.forEach((key: string) => {
+    if (key == tableKey) {
+      projection[key]['query'] = tableQuery;
+    }
+  });
+  projection['query'] = query;
+  return projection;
+}

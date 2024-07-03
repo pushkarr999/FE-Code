@@ -1,0 +1,145 @@
+.magicToolbar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--magic-toolbar-background-color);
+  position: relative;
+  .magicTabs {
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    .tab {
+      width: 100%;
+      // border: 1px solid red;
+      height: 40px;
+      background-color: var(--magic-tabs-background-color, #282b2e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      border-right: 1px solid var(--magic-tabs-border-color);
+    }
+    .disabled {
+      cursor: not-allowed;
+    }
+    .tabIcon {
+      // height: 1rem;
+      width: 1rem;
+    }
+
+    .tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      // transform: translateX(-100);
+      top: 38px;
+      width: 0%;
+      height: 2px;
+      margin-inline: 0.75rem;
+      background-color: var(--magic-tabs-selected-color);
+    }
+    .tab.activeTab::after {
+      width: calc(100% - 1.5rem);
+    }
+    .icon {
+      stroke: var(--magic-tabs-icon-stroke);
+      fill: var(--magic-tabs-icon-stroke);
+    }
+    .selectedIcon {
+      stroke: var(--magic-tabs-selected-color);
+      fill: var(--magic-tabs-selected-color);
+    }
+  }
+  .magicToolbarContent {
+    flex-grow: 2;
+    overflow-y: auto;
+    scrollbar-gutter: stable both-edges;
+    // .existingfieldArea,
+    .componentArea,
+    .fieldArea {
+      padding-inline-start: 1rem;
+      padding-block: 1.5rem;
+      .title {
+        font-family: "Poppins";
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-align: left;
+        color: var(--magic-toolbar-title-color);
+        margin-bottom: 1rem;
+      }
+      .componentsCards {
+        display: flex !important;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+    }
+    .fieldArea {
+      border-block: 1px solid #4f5358;
+    }
+    .fieldsTab {
+      padding-inline-start: 1rem;
+      padding-block: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .buttonDiv {
+      display: flex;
+      justify-content: space-between;
+      left: 1.5rem;
+      position: absolute;
+      bottom: 4rem;
+      width: calc(100% - 3rem);
+    }
+  }
+  .magicToolbarFooter {
+    background-color: var(--magic-tabs-background-color);
+    height: 40px !important;
+    min-height: 40px !important;
+    // width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding-inline: 2rem;
+    .exitButton {
+      color: var(--magic-toolbar-title-color);
+      display: flex;
+      gap: 0.25rem !important;
+      align-items: center;
+      cursor: pointer;
+
+      //styleName: text-body-regular;
+      font-family: Poppins;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 15.6px;
+      .exitIcon {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+  }
+}
+
+.viewMapTabArea {
+  padding-inline-start: 1rem;
+  padding-block: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.componentsCards {
+  display: flex !important;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+@keyframes slide {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}

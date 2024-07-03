@@ -1,0 +1,889 @@
+import { Component, Input, OnInit, SimpleChange } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+import {
+  CompactType,
+  DisplayGrid,
+  GridType,
+  GridsterConfig,
+} from 'angular-gridster2';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+
+import {
+  getKeysFromViewMap,
+  getProjectionFromKeys,
+  makeGridsterPolicy,
+  newGETFormat,
+} from 'src/app/utilities/helpers';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+
+@Component({
+  selector: 'app-list-view-component',
+  templateUrl: './list-view-component.component.html',
+  styleUrls: ['./list-view-component.component.scss'],
+})
+export class ListViewComponent implements OnInit {
+  tableData: { [key: string]: any } = {};
+  resourceCount: number = 150;
+  resourcePerPage: number = 50;
+  activePage: number = 1;
+  isMagicModeEnabled: boolean = false;
+  sourceCollection: string = '';
+  isLoading: Boolean = true;
+
+  tableKeys: string[] = [];
+  fieldViewIds: string[] = [];
+  fieldProjection: any = {};
+
+  listViewData: { [key: string]: any } = {
+    type: 'list',
+    data: [{ sId: '001', name: 'DEVICE 1' }],
+  };
+
+  groupByData: { [key: string]: any } = {
+    type: 'group',
+    groupId: 0,
+    data: [
+      {
+        key: 'Fruit',
+        value: 'Apple',
+        label: 'Apple',
+        childs: {
+          type: 'group',
+          groupId: 1,
+          data: [
+            {
+              key: 'Location',
+              value: 'Mumbai',
+              label: 'Mumbai',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Apple',
+                    Location: 'Mumbai',
+                    COLUMN3: 'R1C3',
+                    COLUMN4: 'R1C4',
+                  },
+                  {
+                    Fruit: 'Apple',
+                    Location: 'Mumbai',
+                    COLUMN3: 'R2C3',
+                    COLUMN4: 'R2C4',
+                  },
+                ],
+              },
+            },
+            {
+              key: 'Location',
+              value: 'Delhi',
+              label: 'Delhi',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Apple',
+                    Location: 'Delhi',
+                    COLUMN3: 'R3C3',
+                    COLUMN4: 'R3C4',
+                  },
+                  {
+                    Fruit: 'Apple',
+                    Location: 'Delhi',
+                    COLUMN3: 'R4C3',
+                    COLUMN4: 'R4C4',
+                  },
+                ],
+              },
+            },
+            {
+              key: 'Others',
+              value: 'Others',
+              label: 'Others',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Apple',
+                    Location: '',
+                    COLUMN3: 'R5C3',
+                    COLUMN4: 'R5C4',
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      {
+        key: 'Fruit',
+        value: 'Mango',
+        label: 'Mango',
+        childs: {
+          type: 'group',
+          groupId: 1,
+          data: [
+            {
+              key: 'Location',
+              value: 'Mumbai',
+              label: 'Mumbai',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Mango',
+                    Location: 'Mumbai',
+                    COLUMN3: 'R6C3',
+                    COLUMN4: 'R6C4',
+                  },
+                ],
+              },
+            },
+            {
+              key: 'Location',
+              value: 'Delhi',
+              label: 'Delhi',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Mango',
+                    Location: 'Delhi',
+                    COLUMN3: 'R7C3',
+                    COLUMN4: 'R7C4',
+                  },
+                  {
+                    Fruit: 'Mango',
+                    Location: 'Delhi',
+                    COLUMN3: 'R8C3',
+                    COLUMN4: 'R8C4',
+                  },
+                ],
+              },
+            },
+            {
+              key: 'Others',
+              value: 'Others',
+              label: 'Others',
+              childs: {
+                type: 'list',
+                data: [
+                  {
+                    Fruit: 'Mango',
+                    Location: '',
+                    COLUMN3: 'R9C3',
+                    COLUMN4: 'R9C4',
+                  },
+                  {
+                    Fruit: 'Mango',
+                    Location: '',
+                    COLUMN3: 'R10C3',
+                    COLUMN4: 'R10C4',
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      // {
+      //   key: 'Fruit',
+      //   value: 'Banana',
+      //   label: 'Banana',
+      //   type: 'group',
+      //   childs:[
+      //     {
+      //       key: 'Location',
+      //       value: 'Mumbai',
+      //       label: 'Mumbai',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R11C3", "COLUMN4": "R11C4" },
+      //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R12C3", "COLUMN4": "R12C4" },
+      //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R13C3", "COLUMN4": "R13C4" },
+      //       ]
+      //     },
+      //     {
+      //       key: 'Location',
+      //       value: 'Delhi',
+      //       label: 'Delhi',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R14C3", "COLUMN4": "R14C4" },
+      //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R15C3", "COLUMN4": "R15C4" },
+      //       ]
+      //     },
+
+      //   ]
+      // },
+      // {
+      //   key: 'Fruit',
+      //   value: 'Orange',
+      //   label: 'Orange',
+      //   type: 'group',
+      //   childs:[
+      //     {
+      //       key: 'Location',
+      //       value: 'Mumbai',
+      //       label: 'Mumbai',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R16C3", "COLUMN4": "R16C4" },
+      //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R17C3", "COLUMN4": "R17C4" },
+      //       ]
+      //     },
+      //     {
+      //       key: 'Location',
+      //       value: 'Delhi',
+      //       label: 'Delhi',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Orange", "Location": "Delhi", "COLUMN3": "R18C3", "COLUMN4": "R18C4" },
+      //       ]
+      //     },
+      //     {
+      //       key: 'Others',
+      //       value: 'Others',
+      //       label: 'Others',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R19C3", "COLUMN4": "R19C4" },
+      //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R20C3", "COLUMN4": "R20C4" },
+      //       ]
+      //     },
+      //   ]
+      // },
+      // {
+      //   key: 'Fruit',
+      //   value: 'Grapes',
+      //   label: 'Grapes',
+      //   type: 'group',
+      //   childs:[
+      //     {
+      //       key: 'Location',
+      //       value: 'Mumbai',
+      //       label: 'Mumbai',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R21C3", "COLUMN4": "R21C4" },
+      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R22C3", "COLUMN4": "R22C4" },
+      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R23C3", "COLUMN4": "R23C4" },
+      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R24C3", "COLUMN4": "R24C4" },
+      //       ]
+      //     },
+      //     {
+      //       key: 'Others',
+      //       value: 'Others',
+      //       label: 'Others',
+      //       type: 'group',
+      //       childs: [
+      //         { "Fruit": "Grapes", "Location": "", "COLUMN3": "R25C3", "COLUMN4": "R25C4" }
+      //       ]
+      //     },
+      //   ]
+      // },
+    ],
+  };
+
+  groupBy: Array<FieldInterface> = [];
+
+  gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
+    header: {},
+    body: {},
+  };
+
+  gridsterOptions: GridsterConfig = {
+    gridType: GridType.VerticalFixed,
+    compactType: CompactType.None,
+    margin: 0,
+    outerMargin: true,
+    outerMarginTop: null,
+    outerMarginRight: null,
+    outerMarginBottom: null,
+    outerMarginLeft: null,
+    useTransformPositioning: true,
+    mobileBreakpoint: 2,
+    minCols: 60,
+    maxCols: 60,
+    minRows: 1,
+    maxRows: 100,
+    maxItemCols: 60,
+    minItemCols: 1,
+    maxItemRows: 100,
+    minItemRows: 1,
+    maxItemArea: 50000,
+    minItemArea: 1,
+    defaultItemCols: 1,
+    defaultItemRows: 1,
+    fixedRowHeight: 16,
+    keepFixedHeightInMobile: false,
+    keepFixedWidthInMobile: false,
+    scrollSensitivity: 10,
+    scrollSpeed: 20,
+    enableEmptyCellClick: false,
+    enableOccupiedCellDrop: false,
+    enableEmptyCellContextMenu: true,
+    enableEmptyCellDrop: false,
+    enableEmptyCellDrag: false,
+    emptyCellDragMaxCols: 50,
+    emptyCellDragMaxRows: 50,
+    ignoreMarginInRow: false,
+    draggable: {
+      enabled: false,
+    },
+    resizable: {
+      enabled: false,
+    },
+    swap: true,
+    pushItems: true,
+    disablePushOnDrag: false,
+    disablePushOnResize: false,
+    pushDirections: { north: true, east: true, south: true, west: true },
+    pushResizeItems: false,
+    displayGrid: DisplayGrid.OnDragAndResize,
+    disableWindowResize: false,
+    disableWarnings: false,
+    scrollToNewItems: false,
+  };
+
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService,
+    private snackBar: MatSnackBar,
+    private activatedRoute: ActivatedRoute,
+    private route: Router
+  ) {}
+  collection!: string;
+  viewMap!: ViewMapInterface;
+  viewMapId: string = '';
+
+  fields: FieldInterface[] = [
+    //   {
+    //     key: 'Text123',
+    //     isVisible: {
+    //       '1400': true,
+    //     },
+    //     label: 'Device',
+    //   },
+    //   {
+    //     isVisible: {
+    //       '1400': true,
+    //     },
+    //     visibility: 1,
+    //     fValue: '',
+    //     label: 'Textbox',
+    //     key: 'TEXTBOX123',
+    //   },
+    //   {
+    //     isVisible: {
+    //       '1400': true,
+    //     },
+    //     fValue: 'devices',
+    //     key: 'ICON1',
+    //   },
+    //   {
+    //     isVisible: {
+    //       '1400': true,
+    //     },
+    //     fValue: 'dashboard',
+    //     key: 'ICON2',
+    //   },
+    //   {
+    //     isVisible: {
+    //       '1400': true,
+    //     },
+    //     itemCount: this.resourceCount,
+    //     itemPerPage: this.resourcePerPage,
+    //     pageNumber: this.activePage,
+    //     key: 'page',
+    //   },
+    //   {
+    //     isVisible: {
+    //       '1400': true,
+    //     },
+    //     label: 'Hii',
+    //     key: 'TABLE123',
+    //   },
+    //   {
+    //     label: 'DEVICE ID',
+    //     key: 'sId',
+    //   },
+    //   {
+    //     key: 'name',
+    //     label: 'DEVICE NAME',
+    //   },
+  ];
+  fieldViews: FieldInterface[] = [];
+
+  ngOnInit() {
+    // this.collection = this.route;
+
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
+    // this.resourceId = this.route.url.split('/').at(-1) as string;
+
+    this.commonService
+      .getMagicModeToggle()
+      .subscribe((element: { [key: string]: string | boolean }) => {
+        if (typeof element['isMagicEnabled'] == 'boolean')
+          this.isMagicModeEnabled = element['isMagicEnabled'];
+        setTimeout(() => {
+          this.gridsterOptions = {
+            gridType: GridType.VerticalFixed,
+            compactType: CompactType.None,
+            margin: 0,
+            outerMargin: true,
+            outerMarginTop: null,
+            outerMarginRight: null,
+            outerMarginBottom: null,
+            outerMarginLeft: null,
+            useTransformPositioning: true,
+            mobileBreakpoint: 2,
+            minCols: 60,
+            maxCols: 60,
+            minRows: 1,
+            maxRows: 100,
+            maxItemCols: 60,
+            minItemCols: 1,
+            maxItemRows: 100,
+            minItemRows: 1,
+            maxItemArea: 50000,
+            minItemArea: 1,
+            defaultItemCols: 1,
+            defaultItemRows: 1,
+            fixedRowHeight: 16,
+            keepFixedHeightInMobile: false,
+            keepFixedWidthInMobile: false,
+            scrollSensitivity: 10,
+            scrollSpeed: 20,
+            enableEmptyCellClick: true,
+            enableOccupiedCellDrop: false,
+            enableEmptyCellContextMenu: true,
+            enableEmptyCellDrop: false,
+            enableEmptyCellDrag: false,
+            emptyCellDragMaxCols: 50,
+            emptyCellDragMaxRows: 50,
+            ignoreMarginInRow: false,
+            draggable: {
+              enabled: this.isMagicModeEnabled,
+            },
+            resizable: {
+              enabled: this.isMagicModeEnabled,
+            },
+            swap: true,
+            pushItems: true,
+            disablePushOnDrag: false,
+            disablePushOnResize: false,
+            pushDirections: {
+              north: true,
+              east: true,
+              south: true,
+              west: true,
+            },
+            pushResizeItems: false,
+            displayGrid: DisplayGrid.OnDragAndResize,
+            disableWindowResize: false,
+            disableWarnings: false,
+            scrollToNewItems: false,
+          };
+        }, 500);
+      });
+
+    // this.setGridsterPolicy();
+
+    this.commonService.getPageListener().subscribe((page: number) => {
+      this.viewMap = this.commonService.getViewDetails().viewMap;
+      this.viewMapId = this.commonService.getViewDetails().viewMapId;
+      const [fieldKeys, fieldViewID, tableKeys, tableViewIDs, tableProjection] =
+        getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+
+      let query: any = [];
+      let projection = fieldKeys;
+      let fieldviews_id: string[] = fieldViewID || [];
+
+      this.tableKeys = tableKeys || [];
+      this.fieldViewIds = fieldViewID || [];
+      this.commonService.setFieldViewsId(fieldViewID);
+      this.commonService.setFieldProjection(projection);
+      this.fieldProjection = projection;
+      this.activePage += page;
+
+      let projectionTemp = this.commonService.getFieldProjection();
+      let tableQuery = [
+        [
+          this.tableKeys[0],
+          'skip',
+          this.resourcePerPage * (this.activePage - 1),
+        ],
+        [this.tableKeys[0], 'limit', this.resourcePerPage],
+      ];
+
+      let newFieldFormat = newGETFormat(
+        projectionTemp,
+        tableQuery,
+        this.tableKeys[0],
+        []
+      );
+
+      const data = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        fields: {
+          projection: this.commonService.getFieldProjection(),
+          query: [
+            [
+              this.tableKeys[0],
+              'skip',
+              this.resourcePerPage * (this.activePage - 1),
+            ],
+            [this.tableKeys[0], 'limit', this.resourcePerPage],
+          ],
+          fieldViews: this.commonService.getFieldViewsId(),
+        },
+        collection: this.collection,
+      };
+
+      // const data = {
+      //   orgs_id: '00000002',
+      //   departments_id: '00000001',
+      //   users_id: '00000001',
+      //   roles_id: '00000001',
+      //   fields: newFieldFormat,
+      //   fieldViews: this.commonService.getFieldViewsId(),
+      //   collection: this.collection,
+      // };
+      this.isLoading = true;
+      this.backendService.read(data).subscribe(
+        (result: any) => {
+          console.log('!! response from read', result);
+          this.isLoading = false;
+          this.gridsterPolicy['header'] = structuredClone(
+            this.viewMap.header
+          ) as any;
+          makeGridsterPolicy(
+            this.gridsterPolicy['header'],
+            result.result.fields,
+            result.result.fieldView,
+            result.result.data,
+            this.resourceCount,
+            this.resourcePerPage,
+            this.activePage
+          );
+
+          this.gridsterPolicy['body'] = structuredClone(
+            this.viewMap.body
+          ) as any;
+          makeGridsterPolicy(
+            this.gridsterPolicy['body'],
+            result.result.fields,
+            result.result.fieldView,
+            result.result.data
+          );
+        },
+        (error) => {
+          console.log('!! error from read', error);
+        }
+      );
+    });
+
+    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
+      if (element.cta) {
+        if (element.cta['click']?.type == 0) {
+          this.ctaFunctionCaller(element);
+        }
+      }
+    });
+
+    //! HERE VIEW_MAP ID IS HARDCODED
+    setTimeout(() => {
+      if (this.collection == 'fields') {
+        this.getViewMap('00000005');
+      } else this.getViewMap('00000001');
+    }, 2000);
+  }
+
+  ngOnChanges(changes: SimpleChange) {}
+
+  //This function is responsible to get the view_map onInit
+  getViewMap(_id: string) {
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     query: [],
+    //   },
+    //   fieldViews: [],
+    //   collection: 'viewmaps',
+    // };
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      resource_id: [_id],
+      fields: {
+        projection: {},
+        query: [],
+        fieldViews: [],
+      },
+      collection: 'viewmaps',
+    };
+
+    this.isLoading = true;
+    this.backendService.read(data).subscribe(
+      (result: any) => {
+        console.log('!! response from read', result);
+        this.isLoading = false;
+        // this.tableData = [];
+        this.viewMap = result.result.data.view;
+        this.viewMapId = result.result.data._id;
+        this.sourceCollection = result.result.data.source;
+
+        this.commonService.setCompleteViewMap(result.result.data);
+
+        this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+        //remember source of the viewMap
+        let passObj = {
+          isMagicEnabled: this.isMagicModeEnabled,
+          source: this.sourceCollection,
+        };
+        this.commonService.setMagicModeToggle(passObj);
+
+        const [
+          fieldKeys,
+          fieldViewIDs,
+          tableKeys,
+          tableViewIDs,
+          tableProjection,
+        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+
+        let query: any = [];
+        let projection = fieldKeys;
+        let fieldviews_id: string[] = fieldViewIDs || [];
+
+        this.tableKeys = tableKeys || [];
+        this.fieldViewIds = fieldViewIDs || [];
+        this.commonService.setFieldViewsId(fieldViewIDs);
+        this.commonService.setFieldProjection(projection);
+        this.fieldProjection = projection;
+
+        if (tableKeys !== undefined && tableKeys.length > 0) {
+          query = [
+            [tableKeys[0], 'skip', this.activePage - 1],
+            [tableKeys[0], 'limit', this.resourcePerPage],
+          ];
+        }
+
+        this.getViewData(query, projection, fieldviews_id); //! PLEASE ADD QUERY OBJECT AGAIn
+      },
+      (error) => {
+        console.log('!! error from read', error);
+      }
+    );
+  }
+
+  getViewData(query: any, projection: any, fieldviews_id: string[]) {
+    let projectionTemp = projection;
+
+    let newFieldFormat = newGETFormat(
+      projectionTemp,
+      query,
+      this.tableKeys[0],
+      [[]]
+    );
+
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: newFieldFormat,
+    //   fieldViews: fieldviews_id,
+    //   collection: this.collection,
+    // };
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: {
+        projection: projection,
+        query: query,
+        fieldViews: fieldviews_id,
+      },
+      collection: this.collection,
+    };
+
+    this.isLoading = true;
+    this.backendService.read(data).subscribe(
+      (result: any) => {
+        console.log('!! response from read', result);
+        this.isLoading = !true;
+        // makeGridsterPolicy()
+
+        // makeGridsterPolicy()
+        // ! softCode this later
+        if (result.result.data['deviceCount']) {
+          this.resourceCount = result.result.data['deviceCount'];
+        } else {
+          this.resourceCount = result.result.data['fieldsCount'];
+        }
+        this.gridsterPolicy['header'] = structuredClone(
+          this.viewMap.header
+        ) as any;
+        makeGridsterPolicy(
+          this.gridsterPolicy['header'],
+          result.result.fields,
+          result.result.fieldView,
+          result.result.data,
+          this.resourceCount, //pass deviceCount here
+          this.resourcePerPage, //pass items per page hardcode 50
+          this.activePage //always first page is 1 while init
+        );
+
+        this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
+        makeGridsterPolicy(
+          this.gridsterPolicy['body'],
+          result.result.fields,
+          result.result.fieldView,
+          result.result.data
+        );
+      },
+      (error) => {
+        console.log('!! error from read', error);
+      }
+    );
+  }
+
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+
+        switch (functionName) {
+          case 'getData':
+            this.getData(element);
+            break;
+        }
+      }
+    }
+  }
+
+  getData(element: FieldInterface) {
+    this.tableData = structuredClone(this.groupByData);
+  }
+
+  // onEmptyCell(item: any, itemComponent: any) {
+  //   let droppedElement = JSON.parse(
+  //     item.dataTransfer.getData('application/json')
+  //   );
+
+  //   if (droppedElement.data !== undefined) {
+  //     let fieldViews = droppedElement.data[1];
+  //     let fields = droppedElement.data[0];
+
+  //     // !SCREEN SIZE HARDCODED
+  //     fieldViews['1240']['layout'].x = itemComponent.x;
+  //     fieldViews['1240']['layout'].y = itemComponent.y;
+
+  //     this.createFields(fields, fieldViews);
+
+  //     this.gridsterPolicy['header']['ABC'] = fieldViews;
+  //   }
+  // }
+
+  createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: fields,
+      viewMapId: '00000001',
+      source: 'fields',
+    };
+
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('!! response from write', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+        this.createFieldViews(fieldViews, result.savedData);
+      },
+      (error) => {
+        console.log('!! error from write', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+      }
+    );
+  }
+
+  createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
+    const data = {
+      orgs_id: '00000001',
+      departments_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        name: field._id,
+        fields_id: field._id,
+        view: fieldViews,
+      },
+      source: 'fieldviews',
+    };
+
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('!! response from write', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (error) => {
+        console.log('!! error from write', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+      }
+    );
+  }
+}

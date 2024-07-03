@@ -1,0 +1,35 @@
+.cardContainer {
+  width: 97%;
+  height: 97%;
+  border: 1px solid var(--text-body-5-color);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.infoCardContainer {
+  width: 97%;
+  height: 4.5rem;
+  border: 1px solid var(--text-body-5-color);
+  background-color: white;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  .cardIcon {
+    // stroke: #6c757d;
+    // width: 1rem;
+  }
+  .cardTitle {
+    font-size: 0.75rem;
+    line-height: 0.975rem;
+    color: var(--body-regular);
+    margin-right: 4px;
+    white-space: nowrap;
+    // width: 80%;
+    max-width: 80%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,44 @@
+import { AfterViewInit, Component, Input } from '@angular/core';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+@Component({
+  selector: 'app-paginator',
+  templateUrl: './paginator.component.html',
+  styleUrls: ['./paginator.component.scss'],
+})
+export class PaginatorComponent implements AfterViewInit {
+  @Input() element!: FieldInterface;
+  itemPerPage: number = 10;
+  itemCount: number = 20;
+  pageNumber: number = 2;
+
+  startItemNo!: number;
+  endItemNo!: number;
+
+  constructor(private commonService: CommonService) {}
+
+  ngOnInit() {
+    this.itemPerPage = this.element.itemPerPage || 0;
+    this.itemCount = this.element.itemCount || 0;
+    this.pageNumber = this.element.pageNumber || 0;
+    this.startItemNo = this.itemPerPage * (this.pageNumber - 1) + 1;
+    this.endItemNo = this.itemPerPage * this.pageNumber;
+    if (this.endItemNo > this.itemCount) {
+      this.endItemNo = this.itemCount;
+    }
+  }
+
+  ngAfterViewInit() {}
+
+  goNextPage(shouldNotNavigate: boolean) {
+    if (!shouldNotNavigate) {
+      this.commonService.changePage(1);
+    }
+  }
+  goPreviousPage(shouldNotNavigate: boolean) {
+    if (!shouldNotNavigate) {
+      this.commonService.changePage(-1);
+    }
+  }
+}

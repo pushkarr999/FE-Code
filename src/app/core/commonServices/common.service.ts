@@ -1,0 +1,411 @@
+import { Injectable } from '@angular/core';
+import { FormArray } from '@angular/forms';
+import { GridsterConfig } from 'angular-gridster2';
+import { GridHTMLElement } from 'gridstack';
+import { BehaviorSubject, Subject } from 'rxjs';
+import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
+import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
+import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
+import SelectedItem from 'src/app/utilities/interfaces/gridType.interface';
+import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class CommonService {
+  viewMap!: ViewMapInterface;
+  viewMapId: string = '';
+  breadcrumb!: BreadcrumbInterface[];
+  visibleCrumb!: BreadcrumbInterface[];
+  hiddenCrumb!: BreadcrumbInterface[];
+  tabIndexes: { [key: string]: number } = {};
+  fieldViewIds: string[] = [];
+  fieldProjection: any = {};
+  magicMode: boolean = false;
+  editMode: boolean = false;
+  currentUrl: any;
+  globalSaveForms: { [key: string]: any } = {};
+  selectedElement: GridTypeInterface = {
+    key: '',
+    grid: '',
+  };
+
+  dbConfigDetails!: any;
+  accessToken!: string;
+  refreshToken!: string;
+  authDetail!: any;
+  orgList!: any[];
+  loginToken!: string;
+  loginTokenType!: string;
+  rememberMe!: boolean;
+  navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
+  userDetails!: UserDetailInterface;
+
+  private completeViewMap = new BehaviorSubject<any>('');
+  private passwordError = new BehaviorSubject<any>('');
+  private codeUpdateListener = new Subject<any>();
+  private ctaListener = new Subject<FieldInterface>();
+  private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
+  private magicModeToggleListener = new Subject<{
+    [key: string]: string | boolean;
+  }>();
+  private magicModeAction = new Subject<any>();
+  private pageListener = new Subject<number>();
+
+  private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
+  private selectListener = new Subject<FloatingWindowInterface>();
+  private breadCrumbMargin = new Subject<number>();
+  private autoResizeEmitter = new Subject<string>();
+  private magicModeSelectedElement = new Subject<GridTypeInterface>();
+  private containerDragOver = new Subject<string>();
+  private handleFormDrop = new Subject<string>();
+  private widgetDragStart = new Subject<{
+    event: Event;
+    element: GridHTMLElement;
+  }>();
+  private widgetDeleted = new Subject<any>();
+  private widgetDragStop = new Subject<{
+    event: Event;
+    element: GridHTMLElement;
+  }>();
+  private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private navbarPolicyListener = new BehaviorSubject<{
+    [key: string]: { [key: string]: FieldInterface };
+  }>({});
+
+  getWidgetDeleted() {
+    return this.widgetDeleted.asObservable();
+  }
+  getCompleteViewMap() {
+    return this.completeViewMap.asObservable();
+  }
+
+  setWidgetDeleted(element: any) {
+    this.widgetDeleted.next(element);
+  }
+  setHiddenElements(state: boolean) {
+    this.showHiddenELementListener.next(state);
+  }
+
+  getWidgetDragStop() {
+    return this.widgetDragStop.asObservable();
+  }
+  getHiddenELementListener() {
+    return this.showHiddenELementListener.asObservable();
+  }
+
+  setWidgetDragStop(event: Event, el: GridHTMLElement) {
+    this.widgetDragStop.next({ event: event, element: el });
+  }
+  setPassError(error: any) {
+    this.passwordError.next(error);
+  }
+
+  getWidgetDragStart() {
+    return this.widgetDragStart.asObservable();
+  }
+  getPassError() {
+    return this.passwordError.asObservable();
+  }
+
+  setWidgetDragStart(event: Event, el: GridHTMLElement) {
+    this.widgetDragStart.next({ event: event, element: el });
+  }
+  setLoginToken(token: string, type: string = 'emailLogin') {
+    this.loginToken = token;
+    this.loginTokenType = type;
+  }
+
+  getHandleFormDrop() {
+    return this.handleFormDrop.asObservable();
+  }
+  getLoginToken() {
+    return this.loginToken;
+  }
+  getLoginTokenType() {
+    return this.loginTokenType;
+  }
+  setOrgList(orgList: any[]) {
+    this.orgList = orgList;
+  }
+
+  setHandleFormDrop(formKey: string) {
+    this.handleFormDrop.next(formKey);
+  }
+  getOrgList() {
+    return this.orgList;
+  }
+  setRememberMe(rememberMe: boolean) {
+    this.rememberMe = rememberMe;
+    localStorage.setItem('rememberMe', rememberMe as any);
+    console.log('REMEMBER ME', this.rememberMe);
+  }
+  getRememberMe() {
+    return this.rememberMe;
+  }
+  setToken(accessToken: string, refreshToken: string, rememberMe: boolean) {
+    if (accessToken != undefined) {
+      this.accessToken = accessToken;
+    }
+    if (refreshToken != undefined) {
+      this.refreshToken = refreshToken;
+    }
+    // const rememberMe = localStorage.getItem('rememberMe');
+    if (rememberMe) {
+      console.log(
+        'SETTING IN LOCALSTORAGE TOKEN ',
+        rememberMe,
+        typeof rememberMe
+      );
+      localStorage.setItem('accessToken', accessToken);
+      localStorage.setItem('refreshToken', refreshToken);
+      localStorage.setItem('rememberMe', rememberMe as any);
+    } else {
+      localStorage.setItem('rememberMe', rememberMe as any);
+      sessionStorage.setItem('accessToken', accessToken);
+      sessionStorage.setItem('refreshToken', refreshToken);
+    }
+  }
+
+  getContainerDragOver() {
+    return this.containerDragOver.asObservable();
+  }
+
+  setContainerDragOver(key: string) {
+    this.containerDragOver.next(key);
+  }
+  setAuthDetail(Detail: any) {
+    this.authDetail = Detail;
+  }
+  getAuthDetail() {
+    return this.authDetail;
+  }
+  getAccessToken() {
+    return this.accessToken;
+  }
+  getRefreshToken() {
+    return this.refreshToken;
+  }
+
+  setCompleteViewMap(completeViewMap: any) {
+    this.completeViewMap.next(completeViewMap);
+  }
+
+  setDbConfigDetails(configDetails: any) {
+    this.dbConfigDetails = configDetails;
+  }
+  getDbConfigDetails() {
+    return this.dbConfigDetails;
+  }
+  setNavbarPolicy(navbarPolicy: {
+    [key: string]: { [key: string]: FieldInterface };
+  }) {
+    console.log('$NAVBAR: ', navbarPolicy);
+
+    this.navbarPolicy = navbarPolicy;
+    this.navbarPolicyListener.next(navbarPolicy);
+  }
+  getNavbarPolicy(): {
+    [key: string]: { [key: string]: FieldInterface };
+  } {
+    return this.navbarPolicy;
+  }
+  getNavbarPolicyListener() {
+    return this.navbarPolicyListener.asObservable();
+  }
+
+  getSelectedElement() {
+    return this.magicModeSelectedElement.asObservable();
+  }
+
+  setSelectedElement(elementKey: GridTypeInterface) {
+    this.magicModeSelectedElement.next(elementKey);
+  }
+
+  getSelectedElementKey() {
+    return this.selectedElement;
+  }
+
+  setSelectedElementKey(key: GridTypeInterface) {
+    this.selectedElement = key;
+  }
+
+  getCodeUpdate() {
+    return this.codeUpdateListener.asObservable();
+  }
+
+  setCodeUpdate(newCode: any) {
+    this.codeUpdateListener.next(newCode);
+  }
+
+  // This returns if edit mode is on in magic mode
+  getEditMode() {
+    return this.editMode;
+  }
+
+  setEditMode(mode: boolean) {
+    this.editMode = mode;
+  }
+
+  getFieldViewsId() {
+    return this.fieldViewIds;
+  }
+
+  setFieldViewsId(fieldViewIds: string[]) {
+    this.fieldViewIds = fieldViewIds;
+  }
+
+  getFieldProjection() {
+    return this.fieldProjection;
+  }
+
+  setFieldProjection(projection: any) {
+    this.fieldProjection = projection;
+  }
+
+  getTabIndexes() {
+    return this.tabIndexes;
+  }
+
+  setTabIndexes(key: string, index: number) {
+    this.tabIndexes[key] = index;
+  }
+
+  setUserDetails(details: UserDetailInterface) {
+    this.userDetails = details;
+  }
+  getUserDetails() {
+    return this.userDetails;
+  }
+
+  callCta(element: FieldInterface) {
+    this.ctaListener.next(element);
+  }
+
+  getBreadcrumbListener() {
+    return this.breadcrumbListener.asObservable();
+  }
+
+  setBreadcrumb(breadcrumb: BreadcrumbInterface[]) {
+    // if(breadcrumb.length > 1 && breadcrumb[0].label === 'toBeRemoved'){
+    //     this.breadcrumb = breadcrumb.slice(1);
+    // }
+    this.breadcrumb = breadcrumb;
+    this.visibleCrumb = this.breadcrumb;
+    if (breadcrumb.length > 6) {
+      const someArray = modifyBreadcrumb(this.breadcrumb);
+      this.visibleCrumb = someArray[0];
+      this.hiddenCrumb = someArray[1];
+    }
+
+    try {
+      console.log('got some solution..', structuredClone(this.breadcrumb));
+      if (this.breadcrumb.length > 0) {
+        localStorage.setItem(
+          'lastElement',
+          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
+        );
+      }
+    } catch (error) {
+      console.log('got an error..');
+    }
+
+    // const str = localStorage.getItem('lastElement');
+    // console.log("get string from local", str);
+
+    this.breadcrumbListener.next(this.breadcrumb);
+  }
+
+  getCtaListener() {
+    return this.ctaListener.asObservable();
+  }
+
+  getBreadCrumbMarginListener() {
+    return this.breadCrumbMargin.asObservable();
+  }
+
+  setBreadCrumbMargin(margin: number) {
+    this.breadCrumbMargin.next(margin);
+  }
+
+  getAutoResizeTable() {
+    return this.autoResizeEmitter.asObservable();
+  }
+
+  setAutoResizeTable(id: string) {
+    this.autoResizeEmitter.next(id);
+  }
+
+  setMagicModeToggle(element: { [key: string]: string | boolean }) {
+    this.magicMode = element['isMagicEnabled'] as boolean;
+    this.magicModeToggleListener.next(element);
+  }
+
+  getMagicModeToggle() {
+    return this.magicModeToggleListener.asObservable();
+  }
+  getMagicMode() {
+    return this.magicMode;
+  }
+
+  setMagicModeAction(element: any) {
+    this.magicModeAction.next(element);
+  }
+
+  getMagicModeAction() {
+    return this.magicModeAction.asObservable();
+  }
+
+  emitGridster(gridsterPolicy: GridsterConfig) {
+    this.gridsterListener.next(gridsterPolicy);
+  }
+
+  getGridsterListener() {
+    return this.gridsterListener.asObservable();
+  }
+
+  getPageListener() {
+    return this.pageListener.asObservable();
+  }
+  changePage(page: number) {
+    console.log('PAGE chnage event called in cs');
+    this.pageListener.next(page);
+  }
+
+  getSelectListener() {
+    return this.selectListener.asObservable(); //
+  }
+  handleSelect(field: FloatingWindowInterface) {
+    this.selectListener.next(field);
+  }
+
+  setViewDetails(viewMap: ViewMapInterface, viewMapId: string) {
+    this.viewMap = viewMap;
+    this.viewMapId = viewMapId;
+  }
+
+  getViewDetails() {
+    let viewMapDetails = { viewMap: this.viewMap, viewMapId: this.viewMapId };
+    return viewMapDetails;
+  }
+
+  pushGlobalSave(form: any, key: string) {
+    this.globalSaveForms[key] = form;
+  }
+
+  getGlobalSave() {
+    return this.globalSaveForms;
+  }
+
+  deleteGlobalSave(key: string) {
+    if (!isNotPresent(this.globalSaveForms[key]))
+      delete this.globalSaveForms[key];
+  }
+
+  clearGlobalSave() {
+    this.globalSaveForms = {};
+  }
+}

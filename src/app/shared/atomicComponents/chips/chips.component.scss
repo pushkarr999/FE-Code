@@ -1,0 +1,22 @@
+
+.iconStyle {
+    justify-content: center;
+    align-content: center;
+    flex-wrap: wrap;
+    display: flex;
+    height: 100%;
+}
+
+.custom-chip {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--chip-border-color);
+    border-radius: 1rem;
+    background-color: var(--chip-background-color);
+    height: 100% !important;
+    overflow: hidden;
+    font-size: var(--chip-font-size);
+    font-weight: var(--chip-font-weight);
+    line-height: var(--chip-line-height);
+}
+

@@ -1,0 +1,154 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ColorPickerComponent } from './colorPicker/color-picker.component';
+import { LabelTextComponent } from './labelText/label-text.component';
+import { MainModule } from 'src/app/core/modules/main/main.module';
+import { CustomStyleDirectives } from '../directives/custom-style.directive';
+import { MatFormField, MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
+
+import { MaterialModule } from 'src/app/core/modules/material/material.module';
+import { FormsModule } from '@angular/forms';
+import { DividerComponent } from './divider/divider.component';
+import { DirectivesModule } from '../directives/directives.module';
+import { ButtonComponent } from './button/button.component';
+import { TableComponent } from './table/table.component';
+import { GridsterModule } from 'angular-gridster2';
+import { TableGroupByComponent } from './tableGroupBy/table-group-by.component';
+import { ChipsComponent } from './chips/chips.component';
+import { PaginatorComponent } from './paginator/paginator.component';
+import { IconComponent } from './icon/icon.component';
+import { ToggleChipComponent } from './toggleChip/toggle-chip.component';
+
+import { ColorPickerModule } from 'ngx-color-picker';
+import { CheckboxComponent } from './checkbox/checkbox.component';
+import { ToggleComponent } from './toggle/toggle.component';
+import { ToasterComponent } from './toaster/toaster.component';
+import { CustomTooltipComponent } from './customTooltip/custom-tooltip.component';
+import { LoaderComponent } from './loader/loader.component';
+import { DropdownComponent } from './dropdown/dropdown.component';
+import { FilterComponent } from './filter/filter.component';
+import { TextboxComponent } from './textbox/textbox.component';
+import { TextareaComponent } from './textarea/textarea.component';
+import { PopupMenuComponent } from './popupMenu/popup-menu.component';
+import { ContainerComponent } from './form/container.component';
+import { FormBuilderComponent } from './form-builder/form-builder.component';
+import { AccordionComponent } from './accordion/accordion.component';
+import { FormWrapperComponent } from './container/form-wrapper.component';
+import { TabsComponent } from './tabs/tabs.component';
+import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-builder.component';
+import { DatePickerComponent } from './datePicker/date-picker.component';
+import { TimepickerComponent } from './timepicker/timepicker.component';
+import { DateTimePickerComponent } from './dateTimePicker/date-time-picker.component';
+import { PopupComponent } from './popup/popup.component';
+import { ImageComponent } from './image/image.component';
+import { CardComponent } from './card/card.component';
+import { FloatingWindowComponent } from './floatingWindow/floating-window.component';
+// import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directive';
+import { CodeEditorComponent } from './codeEditor/code-editor.component';
+import { DebounceClickDirective } from '../directives/debounceClick.directive';
+import { ClipboardModule } from '@angular/cdk/clipboard';
+import { RadioButtonComponent } from './radioButton/radio-button.component';
+
+@NgModule({
+  declarations: [
+    ColorPickerComponent,
+    DividerComponent,
+    ButtonComponent,
+
+    TableComponent,
+    UiBuilderComponent,
+    BreadcrumbComponent,
+    LabelTextComponent,
+    TableGroupByComponent,
+    ChipsComponent,
+    PaginatorComponent,
+    IconComponent,
+    ToggleChipComponent,
+    CheckboxComponent,
+    ToggleComponent,
+    FilterComponent,
+    TextboxComponent,
+    TextareaComponent,
+    AccordionComponent,
+    TabsComponent,
+    DatePickerComponent,
+    TimepickerComponent,
+    DateTimePickerComponent,
+    ToasterComponent,
+    CustomTooltipComponent,
+    LoaderComponent,
+    DropdownComponent,
+    TabsComponent,
+    PopupMenuComponent,
+    UiBuilderComponent,
+    ContainerComponent,
+    FormBuilderComponent,
+    FormWrapperComponent,
+    PopupComponent,
+    ImageComponent,
+    CardComponent,
+    FloatingWindowComponent,
+    // ToolTipRendererDirective,
+    PopupComponent,
+    CodeEditorComponent,
+    CodeEditorComponent,
+    RadioButtonComponent,
+  ],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    FormsModule,
+    DirectivesModule,
+    GridsterModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    RouterModule,
+    ColorPickerModule,
+    ClipboardModule,
+  ],
+  exports: [
+    ColorPickerComponent,
+    UiBuilderComponent,
+    DividerComponent,
+    ButtonComponent,
+    TableComponent,
+    LabelTextComponent,
+    CustomStyleDirectives,
+    DebounceClickDirective,
+    BreadcrumbComponent,
+    ChipsComponent,
+    IconComponent,
+    ToggleChipComponent,
+    CheckboxComponent,
+    ToggleComponent,
+    TextboxComponent,
+    TextareaComponent,
+    FilterComponent,
+    AccordionComponent,
+    TabsComponent,
+    DatePickerComponent,
+    CheckboxComponent,
+    ToggleComponent,
+    ToasterComponent,
+    CustomTooltipComponent,
+    LoaderComponent,
+    DropdownComponent,
+    TabsComponent,
+    PopupMenuComponent,
+    UiBuilderComponent,
+    ContainerComponent,
+    FormBuilderComponent,
+    FormWrapperComponent,
+    FloatingWindowComponent,
+    PopupComponent,
+    CodeEditorComponent,
+    RadioButtonComponent,
+  ],
+})
+export class AtomicComponentsModule {}

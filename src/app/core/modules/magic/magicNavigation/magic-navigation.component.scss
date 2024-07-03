@@ -1,0 +1,33 @@
+.magicNavigationContainer {
+  display: flex;
+  gap: 1.875rem;
+  height: 100%;
+  padding-inline: 1rem;
+  align-items: center;
+
+  .naviagtionType {
+  }
+  .viewSwitcher {
+    display: flex;
+    gap: 0.5rem;
+    .view {
+      cursor: pointer;
+      border: 1px solid var(--magic-cards-border-color);
+      // padding: 0.5rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      display: flex;
+      justify-content: center;
+
+      align-items: center;
+      border-radius: 0.25rem;
+      .icon {
+        width: 0.875rem;
+      }
+    }
+    .active {
+      border-color: var(--magic-tabs-selected-color);
+      background-color: var(--magic-view-active-color);
+    }
+  }
+}

@@ -1,0 +1,38 @@
+.labelContainer {
+  .label,
+  .labelValue {
+    // position: fixed;
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    width: 23ch;
+    max-width: 23ch;
+    min-width: 23ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .copyContainer {
+    position: relative;
+    top: 0.5rem;
+    .copyIcon {
+      width: 0.7rem;
+      cursor: pointer;
+    }
+  }
+
+  .message {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    width: 160ch;
+    max-width: 160ch;
+    min-width: 160ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
