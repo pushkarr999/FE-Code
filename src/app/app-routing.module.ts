@@ -5,13 +5,13 @@ import { AuthGuard } from './core/modules/auth/auth-guard';
 const routes: Routes = [
   {
     path: '',
-    // canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     loadChildren: () =>
       import('./core/modules/auth/auth.module').then((m) => m.AuthModule),
   },
   {
     path: '',
-    // canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     loadChildren: () =>
       import('./core/modules/main/main.module').then((m) => m.MainModule),
   },

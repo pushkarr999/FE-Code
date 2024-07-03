@@ -10,7 +10,7 @@ const routes: Routes = [
     component: MainComponent,
     children: [
       {
-        // canActivate: [AuthGuard],
+        canActivate: [AuthGuard],
         path: 'list',
         loadChildren: () =>
           import('../../../modules/listView/list-view.module').then(
@@ -18,7 +18,7 @@ const routes: Routes = [
           ),
       },
       {
-        // canActivate: [AuthGuard],
+        canActivate: [AuthGuard],
         path: 'detail',
         loadChildren: () =>
           import('../../../modules/detailView/detail-view.module').then(
