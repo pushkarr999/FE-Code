@@ -14,6 +14,7 @@ import { MagicTextareaComponent } from './magicTextarea/magic-textarea.component
 import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 import { FormsModule } from '@angular/forms';
 import { MagicNavigationComponent } from './magicNavigation/magic-navigation.component';
+import { GridstackModule } from 'gridstack/dist/angular';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,13 @@ import { MagicNavigationComponent } from './magicNavigation/magic-navigation.com
     MagicTextareaComponent,
     MagicNavigationComponent,
   ],
-  imports: [CommonModule, MaterialModule, DirectivesModule,FormsModule],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    DirectivesModule,
+    FormsModule,
+    GridstackModule,
+  ],
   exports: [MagicNavbarComponent, MagicNavigationComponent],
 })
 export class MagicModule {}

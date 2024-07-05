@@ -8,9 +8,14 @@ import {
 } from './../../../utilities/helpers';
 import {
   Component,
+  ElementRef,
+  EventEmitter,
   HostListener,
   Input,
+  NgZone,
+  Output,
   Renderer2,
+  SimpleChanges,
   ViewChild,
 } from '@angular/core';
 import {
@@ -23,16 +28,19 @@ import {
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   GRID_TYPES,
+  NEW_COMPONENT_DATA,
+  NEW_FIELDS_DATA,
   VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
-import EnumInterface from 'src/app/utilities/interfaces/common.interface';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
-import { Subscription } from 'rxjs';
+import { Subscription, debounceTime, fromEvent } from 'rxjs';
+import { GridStack, GridStackNode, GridStackOptions } from 'gridstack';
 
 @Component({
   selector: 'app-container',
@@ -52,6 +60,31 @@ export class ContainerComponent {
 
   activeGridsterOptions!: GridsterConfig;
   selectedSubscription!: Subscription;
+  formDropSubscription!: Subscription;
+
+  containerGridster: any;
+  listeningGridEvents: boolean = false;
+
+  @Input() totalColumns: number = 2;
+  grid!: GridStack;
+  rowOptions: GridStackOptions = {
+    animate: false,
+    handle: '.drag',
+    disableDrag: true,
+    disableResize: true,
+    cellHeight: 24,
+
+    float: true,
+    minRow: 10,
+    acceptWidgets: true,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+    resizable: {
+      handles: 'e, se, s, sw, w',
+    },
+  };
 
   formOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
@@ -121,6 +154,13 @@ export class ContainerComponent {
     let keys: any = Object.keys(this.element);
     this.child = this.element['1240'].childs || {};
     console.log('View Map ID in container ', this.viewMapId);
+
+    this.formDropSubscription = this.commonService
+      .getHandleFormDrop()
+      .subscribe((formKey: string) => {
+        this.updateContainerOnFormDrop(formKey);
+      });
+    this.magicModeEnabled = this.commonService.getMagicMode();
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -130,9 +170,14 @@ export class ContainerComponent {
         // this.gridster.$options.api.resize();
 
         // this.setGridsterOptions();
+        if (this.magicModeEnabled) {
+          this.gridstackEventListeners();
+        } else {
+          this.gridstackBlockEventListeners;
+        }
       });
     this.magicModeEnabled = this.commonService.getMagicMode();
-    this.setGridsterOptions();
+    // this.setGridsterOptions();
     console.log('This is element in container', this.child);
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
@@ -219,188 +264,413 @@ export class ContainerComponent {
       });
   }
 
-  ngOnChanges() {
+  ngOnChanges(changes: SimpleChanges) {
     console.log('changes in container');
-    this.setGridsterOptions();
+    if (changes['element'] && this.child) {
+      console.log('A change has happened', changes);
+      setTimeout(() => {
+        this.initializeGridStack();
+      }, 100);
+    }
   }
 
   ngOnDestroy() {
     this.selectedSubscription.unsubscribe();
   }
 
-  setGridsterOptions() {
-    this.formOptions = {
-      gridType: GridType.VerticalFixed,
-      compactType: CompactType.None,
-      margin: 0,
-      outerMargin: true,
-      outerMarginTop: null,
-      outerMarginRight: null,
-      outerMarginBottom: null,
-      outerMarginLeft: null,
-      useTransformPositioning: true,
-      mobileBreakpoint: 2,
-      minCols: 1,
-      maxCols: 1,
-      minRows: 1,
-      maxRows: 10000,
-      maxItemCols: 1,
-      minItemCols: 1,
-      maxItemRows: 100,
-      minItemRows: 1,
-      maxItemArea: 50000,
-      minItemArea: 1,
-      defaultItemCols: 1,
-      defaultItemRows: 1,
-      fixedColWidth: 20,
-      fixedRowHeight: 16,
-      keepFixedHeightInMobile: false,
-      keepFixedWidthInMobile: false,
-      scrollSensitivity: 10,
-      scrollSpeed: 20,
-      enableEmptyCellClick: false,
-      enableOccupiedCellDrop: true,
-      enableEmptyCellContextMenu: true,
-      enableEmptyCellDrop: true,
-      enableEmptyCellDrag: false,
-      emptyCellDragMaxCols: 50,
-      emptyCellDragMaxRows: 50,
-      ignoreMarginInRow: false,
+  setGridStackOptions() {
+    this.rowOptions = {
+      animate: false,
+      // sizeToContent: true,
+      handle: '.drag',
+      disableDrag: true,
+      disableResize: true,
+      cellHeight: 24,
+      float: true,
+      minRow: 10,
+      acceptWidgets: true,
       draggable: {
-        enabled: true,
+        handle: '.drag',
+        scroll: true,
       },
       resizable: {
-        enabled: true,
+        handles: 'e, se, s, sw, w',
       },
-      swap: true,
-      pushItems: true,
-      disablePushOnDrag: false,
-      disablePushOnResize: false,
-      pushDirections: { north: true, east: true, south: true, west: true },
-      pushResizeItems: false,
-      displayGrid: DisplayGrid.Always,
-      disableWindowResize: false,
-      disableWarnings: false,
-      scrollToNewItems: false,
     };
-    this.formOptions = structuredClone(this.formOptions);
-    this.activeGridsterOptions = {
-      emptyCellDropCallback: (item: any, itemComponent: any) => {
-        this.onEmptyCellContainer(item, itemComponent);
-      },
-      itemChangeCallback: (item: any, itemComponent: any) => {
-        this.onPositionChangedContainer(itemComponent.el?.id);
-      },
-      gridType: this.gridsterOptions.gridType,
-      compactType: CompactType.None,
-      margin: 0,
-      outerMargin: true,
-      outerMarginTop: null,
-      outerMarginRight: null,
-      outerMarginBottom: null,
-      outerMarginLeft: null,
-      useTransformPositioning: true,
-      mobileBreakpoint: 1,
-      minCols: this.element['1240'].fValue,
-      maxCols: this.element['1240'].fValue,
-      minRows: 1,
-      maxRows: 1000,
-      maxItemCols: this.element['1240'].fValue,
-      minItemCols: 1,
-      maxItemRows: 100,
-      minItemRows: 1,
-      maxItemArea: 50000,
-      minItemArea: 1,
-      defaultItemCols: 1,
-      defaultItemRows: 1,
-      fixedColWidth: 100,
-      fixedRowHeight: 16,
-      keepFixedHeightInMobile: false,
-      keepFixedWidthInMobile: false,
-      scrollSensitivity: 10,
-      scrollSpeed: 20,
-      enableEmptyCellClick: false,
-      enableEmptyCellContextMenu: true,
-      enableEmptyCellDrop: true,
-      enableOccupiedCellDrop: true,
-      enableEmptyCellDrag: false,
-      emptyCellDragMaxCols: 50,
-      emptyCellDragMaxRows: 50,
-      ignoreMarginInRow: false,
-      draggable: {
-        enabled:
-          this.magicModeEnabled && this.element['1240'].elementType !== 7,
-      },
-      resizable: {
-        enabled:
-          this.magicModeEnabled && this.element['1240'].elementType !== 7,
-        handles: {
-          s: true,
-          e: true,
-          n: false,
-          w: false,
-          se: false,
-          ne: false,
-          sw: false,
-          nw: false,
+  }
+
+  ngAfterViewInit() {
+    setTimeout(() => {
+      console.log('Init gridstack');
+
+      // this.initializeGridStack();
+    }, 100);
+  }
+
+  private initializeGridStack(): void {
+    let element = document.getElementById(this.element.key);
+
+    console.log('This is the gridstack', element);
+
+    if (element) {
+      if (this.grid) {
+        this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      }
+      this.rowOptions = {
+        animate: false,
+        handle: '.drag',
+        disableDrag: true,
+        disableResize: true,
+        cellHeight: 24,
+
+        float: true,
+        minRow: 10,
+        acceptWidgets: true,
+        draggable: {
+          handle: '.drag',
+          scroll: true,
         },
-      },
-      swap: true,
-      pushItems: true,
-      disablePushOnDrag: false,
-      disablePushOnResize: false,
-      pushDirections: { north: true, east: true, south: true, west: true },
-      pushResizeItems: false,
-      displayGrid: DisplayGrid.Always,
-      disableWindowResize: false,
-      disableWarnings: false,
-      scrollToNewItems: false,
+        resizable: {
+          handles: 'e, se, s, sw, w',
+        },
+      };
+      this.grid = GridStack.init(this.rowOptions, element);
+      this.grid.column(2, 'none');
+      // this.renderer.setStyle(
+      //   element,
+      //   'background-size',
+      //   `100px 62px, calc(${
+      //     100 / (this.grid.getColumn() as number)
+      //   }% + 0px) 100px, 20px 20px, 20px 20px`
+      // );
+      console.log('Initializing gridstack', this.grid);
+      // if (this.magicModeEnabled && !this.listeningGridEvents) {
+      //   setTimeout(() => {
+      this.gridstackEventListeners();
+      //   }, 1000);
+      // }
+      // this.applyCustomColumnStyles(60);
+    }
+  }
+
+  gridstackBlockEventListeners() {
+    if (!this.magicModeEnabled && this.grid) {
+      console.log('Blocking events');
+      this.listeningGridEvents = false;
+      this.grid.setStatic(true);
+    }
+  }
+
+  gridstackEventListeners() {
+    if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
+      console.log('Listening to events in container', this.grid);
+
+      this.listeningGridEvents = true;
+      this.grid.setStatic(false);
+
+      this.grid.opts.disableDrag = false;
+      this.grid.movable('.grid-stack-item', true);
+
+      this.grid.on('change', (event: Event, items: GridStackNode[]) => {
+        let changedItems: any = {};
+        items.forEach((item: any) => {
+          console.log('This is change', item);
+          let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
+          let contentElement = item.el?.querySelector('.grid-stack-content');
+          let id: string = contentElement
+            ? contentElement.id.substring(0, 8)
+            : '';
+          changedItems[id] = node;
+        });
+        this.containerFieldChanged(changedItems);
+        console.log('Changed Items', changedItems);
+      });
+
+      this.grid.on(
+        'dropped',
+        (
+          event: Event,
+          previousWidget: GridStackNode,
+          newWidget: GridStackNode
+        ) => {
+          this.commonService.setWidgetDropped(previousWidget.el);
+          console.log('Listening to events in container dropped');
+          let contentElement = previousWidget.el?.querySelector(
+            '.grid-stack-content'
+          );
+          let id: string = contentElement ? contentElement.id : '';
+          let dropId = previousWidget.el?.id;
+
+          let data = [];
+          if (dropId == 'components') {
+            data = NEW_COMPONENT_DATA[id];
+          } else if (dropId == 'newFields') {
+            data = NEW_FIELDS_DATA[id];
+          }
+          let itemComponent = {
+            x: newWidget.x,
+            y: newWidget.y,
+            cols: newWidget.w,
+            rows: newWidget.h,
+          };
+
+          let item = {
+            data: data,
+            action: 'create',
+          };
+
+          if (data.length > 0) this.onEmptyCellContainer(item, itemComponent);
+          console.log('Added widget in dropped grid:', newWidget);
+        }
+      );
+    }
+  }
+  totalFormUpdates = 0;
+  //This function updates the x manually of all forms beneath dropped form
+  updateContainerOnFormDrop(formKey: string) {
+    let droppedFormLayout = this.child[formKey][1240].layout;
+    let droppedFormX = droppedFormLayout.x;
+    let droppedFormY = droppedFormLayout.y;
+
+    let childKeys = Object.keys(this.child);
+
+    childKeys.forEach((childKey: string) => {
+      let childFormLayout = this.child[childKey][1240].layout;
+      let childFormX = childFormLayout.x;
+      let childFormY = childFormLayout.y;
+
+      if (droppedFormX == childFormX && childFormY > droppedFormY) {
+        this.totalFormUpdates++;
+      }
+    });
+
+    if (this.totalFormUpdates == 0) {
+      this.updateDroppedFormHeight(formKey);
+    }
+
+    childKeys.forEach((childKey: string) => {
+      let childFormLayout = this.child[childKey][1240].layout;
+      let childFormX = childFormLayout.x;
+      let childFormY = childFormLayout.y;
+
+      if (droppedFormX == childFormX && childFormY > droppedFormY) {
+        let fields: FieldInterface = {};
+        let fieldViews: FieldInterface = {};
+        let extra = {};
+        getBifurcatedDataFromField(
+          flattenObj(this.child[childKey]),
+          fields,
+          fieldViews,
+          extra
+        );
+        fieldViews = unflattenObject(fieldViews);
+        fieldViews[1240].layout.y += 2;
+        const fieldViewData = {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+          users_id: '00000001',
+          roles_id: '00000001',
+          data: { view: { ...fieldViews } },
+          source: 'fieldviews',
+          // "viewMapId": "00000001",
+          query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
+        };
+        console.log('Update this form', fieldViewData);
+        this.callUpdateFieldViewAPI(fieldViewData, formKey);
+      }
+    });
+  }
+
+  //This function increases the height of the form on which new element is dropped
+  updateDroppedFormHeight(formKey: string) {
+    let fields: FieldInterface = {};
+    let fieldViews: FieldInterface = {};
+    let extra = {};
+    getBifurcatedDataFromField(
+      flattenObj(this.child[formKey]),
+      fields,
+      fieldViews,
+      extra
+    );
+    fieldViews = unflattenObject(fieldViews);
+    fieldViews[1240].layout.rows += 2;
+    const fieldViewData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: { view: { ...fieldViews } },
+      source: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.child[formKey].fieldviews_id]]],
     };
+
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI', fieldViewResult);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: fieldViewResult.message,
+          },
+        });
+        this.commonService.changePage(0);
+        console.log(
+          'fieldView updated',
+          fieldViewResult,
+          this.totalFormUpdates
+        );
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('error while updating', error);
+      }
+    );
   }
 
-  // ---handles resize events to resize gridster of magic mode nav
-  resizeTimeout!: ReturnType<typeof setTimeout>;
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
-    clearTimeout(this.resizeTimeout);
-    this.resizeTimeout = setTimeout(() => {
-      this.setGridsterOptions();
-    }, 2000);
+  //This functions calls update API for fieldViews
+  callUpdateFieldViewAPI(data: any, formKey: string) {
+    this.backendService.updateAPI(data).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI', fieldViewResult);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: fieldViewResult.message,
+          },
+        });
+        this.totalFormUpdates--;
+        console.log(
+          'fieldView updated',
+          fieldViewResult,
+          this.totalFormUpdates
+        );
+        if (this.totalFormUpdates == 0) {
+          this.updateDroppedFormHeight(formKey);
+        }
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('error while updating', error);
+      }
+    );
   }
 
-  onDragStart(event: any, item: FieldInterface) {
-    if (item['action'] == undefined) item['action'] = 'create';
-    // item['gridKey'] = this.gridKey;
-    event?.dataTransfer.setData('application/json', JSON.stringify(item));
-    event.dataTransfer.dropEffect = 'move';
+  containerFieldChanged(changedItem: any) {
+    let changedKeys = Object.keys(changedItem);
+    changedKeys.forEach((key: string) => {
+      if (this.child[key] !== undefined) {
+        let fields: FieldInterface = {};
+        let fieldViews: FieldInterface = {};
+        let extra = {};
+        getBifurcatedDataFromField(
+          flattenObj(this.child[key]),
+          fields,
+          fieldViews,
+          extra
+        );
+        fieldViews = unflattenObject(fieldViews);
+
+        if (fieldViews['1240'].layout !== undefined) {
+          fieldViews['1240'].layout.x = changedItem[key].x;
+          fieldViews['1240'].layout.y = changedItem[key].y;
+          fieldViews['1240'].layout.rows = changedItem[key].h;
+          fieldViews['1240'].layout.cols = changedItem[key].w;
+        }
+
+        if (this.child[key].fieldviews_id != undefined) {
+          const fieldViewData = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            data: { view: { ...fieldViews } },
+            source: 'fieldviews',
+            // "viewMapId": "00000001",
+            query: [['_id', 'in', [this.child[key].fieldviews_id]]],
+          };
+
+          this.backendService.updateAPI(fieldViewData).subscribe(
+            (fieldViewResult: any) => {
+              console.log('!! response from updateAPI', fieldViewResult);
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isSuccess: true,
+                  title: fieldViewResult.message,
+                },
+              });
+              console.log('field updated', fieldViewResult);
+            },
+            (error: any) => {
+              console.log('!! error from updateAPI', error);
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: error.error.message,
+                },
+              });
+              console.log('error while updating', error);
+            }
+          );
+        }
+        console.log('This is the changed fieldview', fieldViews);
+      }
+    });
   }
 
   onEmptyCellContainer(item: any, itemComponent: any) {
-    let droppedElement = JSON.parse(
-      item.dataTransfer.getData('application/json')
-    );
     const keysInPolicy = Object.keys(this.child);
-    let action = droppedElement['action'];
+    let action = item['action'];
 
-    if (action === 'create' && droppedElement.data !== undefined) {
-      // droppedElement = droppedElement['1240'];
-      let fieldViews = droppedElement.data[1];
-      let fields = droppedElement.data[0];
+    if (action === 'create' && item.data !== undefined) {
+      // item = item['1240'];
+      let fieldViews = item.data[1];
+      let fields = item.data[0];
 
       // !SCREEN SIZE HARDCODED
       fieldViews['1240']['layout'].x = itemComponent.x;
       fieldViews['1240']['layout'].y = itemComponent.y;
-      fieldViews['1240']['layout'].cols = 1;
-      fieldViews['1240']['layout'].rows = 10;
+      fieldViews['1240']['layout'].cols = itemComponent.cols;
+      fieldViews['1240']['layout'].rows = 4;
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
-      !keysInPolicy.includes(droppedElement['1240']._id)
+      !keysInPolicy.includes(item['1240'].key)
     ) {
-      droppedElement['1240']['layout'].x = itemComponent.x;
-      droppedElement['1240']['layout'].y = itemComponent.y;
+      item['1240']['layout'].x = itemComponent.x;
+      item['1240']['layout'].y = itemComponent.y;
 
-      this.createExistingFieldViews(itemComponent, droppedElement);
+      this.createExistingFieldViews(itemComponent, item);
     } else {
       this.throwError('Cannot add same field twice');
     }
@@ -424,7 +694,7 @@ export class ContainerComponent {
       users_id: '00000001',
       roles_id: '00000001',
       data: fields,
-      viewMapId: this.viewMapId,
+      viewMapId: this.viewMapId.substring(0, 8),
       source: 'fields',
     };
 
@@ -611,7 +881,7 @@ export class ContainerComponent {
       },
       source: 'viewmaps',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.viewMapId]]],
+      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
@@ -625,8 +895,8 @@ export class ContainerComponent {
           field: floatingWindow,
           action: 'create',
         });
-        // this.commonService.changePage(0);
-        window.dispatchEvent(new Event('resize'));
+        this.commonService.changePage(0);
+        // window.dispatchEvent(new Event('resize'));
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

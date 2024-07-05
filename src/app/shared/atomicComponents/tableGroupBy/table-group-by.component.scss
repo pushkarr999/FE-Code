@@ -1,47 +1,47 @@
 .zIndex {
-    z-index: 100;
-    position: relative;
+  z-index: 100;
+  position: relative;
 }
 
 .alignGroup {
-    display: flex;
-    align-content: center;
-    height: 3.25rem;
-    flex-wrap: wrap;
-    margin-left: 0.625rem;
+  display: flex;
+  align-content: center;
+  height: 3.25rem;
+  flex-wrap: wrap;
+  margin-left: 0.625rem;
 }
 
 .groupTableHeight {
-    display: block;
+  display: block;
 }
 
-.mat-expansion-panel:not([class*=mat-elevation-z]) {
-    box-shadow: none;
+.mat-expansion-panel:not([class*="mat-elevation-z"]) {
+  box-shadow: none;
 }
 
 .groupByHeader {
-    height: 3.25rem !important;
-    border-bottom: 1px solid var(--table-border-color);
+  height: 3.25rem !important;
+  border-bottom: 1px solid var(--table-border-color);
 }
 
 .expansionPanelBody {
-    padding-bottom: 0;
+  padding-bottom: 0;
 }
 
 ::ng-deep {
-    mat-expansion-panel {
-        .mat-expansion-panel-body {
-            padding-bottom: 0;
-            overflow: revert;
-            padding-inline: 0;
-        }
+  mat-expansion-panel {
+    .mat-expansion-panel-body {
+      padding-bottom: 0;
+      overflow: revert;
+      padding-inline: 0;
     }
+  }
 }
 
 .expansionPanel {
-    overflow: revert;
+  overflow: revert;
 }
 
 .paginator {
-    margin-left: 15rem;
+  margin-left: 15rem;
 }

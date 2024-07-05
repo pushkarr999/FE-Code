@@ -28,6 +28,7 @@ export default interface FieldInterface {
   desc?: string;
   label?: string;
   itemPerPage?: number;
+  status?: string;
   itemCount?: number;
   pageNumber?: number;
   key?: string;
@@ -38,6 +39,7 @@ export default interface FieldInterface {
   fValue?: any;
   elementType?: number;
   isVisible?: any;
+  isLoading?: boolean;
   valueOptions?: Array<{
     // deviceTypeId?: any;
     key: string;
@@ -106,4 +108,5 @@ export default interface FieldInterface {
   }; // check afterward
   data?: any;
   skipValidation?: boolean; // if true remove restriction or validation from component
+  canBeCopied?: boolean;
 }

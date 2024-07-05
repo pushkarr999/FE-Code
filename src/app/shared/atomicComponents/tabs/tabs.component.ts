@@ -39,6 +39,8 @@ import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindow
 import { GRID_TYPES } from 'src/app/utilities/constants/constants';
 import { Subscription } from 'rxjs';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
+import { KeyValue } from '@angular/common';
+import { GridStack, GridStackNode, GridStackOptions } from 'gridstack';
 
 @Component({
   selector: 'app-tabs',
@@ -48,6 +50,7 @@ import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 export class TabsComponent implements AfterViewInit {
   @Input() element!: any;
   @Input() activeTabIndex: number = 0;
+  activeTabKey: string = '';
   tabs!: { [key: string]: FieldInterface };
   @Input() bgColor!: string;
   @Input() viewMap!: ViewMapInterface;
@@ -76,131 +79,6 @@ export class TabsComponent implements AfterViewInit {
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
 
-  gridsterOptions: GridsterConfig = {
-    gridType: GridType.VerticalFixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: 24,
-    maxCols: 24,
-    minRows: 1,
-    maxRows: 10000,
-    maxItemCols: 60,
-    minItemCols: 1,
-    maxItemRows: 10000,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 16,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: true,
-    },
-    resizable: {
-      enabled: true,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.Always,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
-
-  gridsterTabOptions: GridsterConfig = {
-    gridType: GridType.HorizontalFixed,
-    compactType: CompactType.CompactLeftAndUp,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 200,
-    minCols: 0,
-    maxCols: 100,
-    minRows: 1,
-    maxRows: 1,
-    maxItemCols: 4,
-    minItemCols: 1,
-    maxItemRows: 1,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 40,
-    fixedColWidth: 180,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: true,
-    },
-    resizable: {
-      enabled: false,
-      handles: {
-        s: false,
-        e: true,
-        n: false,
-        w: false,
-        se: false,
-        ne: false,
-        sw: false,
-        nw: false,
-      },
-    },
-    swap: true,
-
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-
-    disableScrollVertical: true,
-    disableScrollHorizontal: true,
-    enableBoundaryControl: true,
-
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.Always,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
-
   lastTabValue!: any;
   lastTabIndex: number = 0;
   commonApiData = {
@@ -216,6 +94,7 @@ export class TabsComponent implements AfterViewInit {
   selectedSubscription!: Subscription;
   tabIndex: number = 0;
   tabChilds: any;
+  reOrderTabs: boolean = true;
   cloneTabs: any;
 
   @ViewChild('scrollableTabHeader') scrollableTabHeader!: ElementRef;
@@ -232,134 +111,36 @@ export class TabsComponent implements AfterViewInit {
     return Object.keys(obj);
   }
 
+  // Custom compare function for sorting
+  compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
+    return a.value[1240].layout.x - b.value[1240].layout.x;
+  }
+
   ngOnInit() {
     //set Tab Index or get if re-init
     this.magicModeEnabled = this.commonService.getMagicMode();
 
     this.cloneTabs = structuredClone(this.element.childs);
+
     this.tabs = this.element.childs;
+
     this.arrangeTabs();
     this.lastTab();
+
     let tabIndexes = this.commonService.getTabIndexes();
     if (tabIndexes[this.element.key] > this.lastTabIndex) {
       this.commonService.setTabIndexes(this.element.key, this.lastTabIndex);
     }
     console.log('TAB INIT CALLED', tabIndexes);
     if (isNotPresent(tabIndexes[this.element.key])) {
+      this.activeTabKey = Object.keys(this.element.childs)[0];
       this.commonService.setTabIndexes(this.element.key, 0);
     } else {
       this.activeTabIndex = tabIndexes[this.element.key];
+      let keys = Object.keys(this.element.childs);
+      this.activeTabKey = keys[0];
     }
 
-    if (this.element.elementType == 3) {
-      this.gridsterOptions = {
-        gridType: GridType.VerticalFixed,
-        compactType: CompactType.None,
-        margin: 0,
-        outerMargin: true,
-        outerMarginTop: null,
-        outerMarginRight: null,
-        outerMarginBottom: null,
-        outerMarginLeft: null,
-        useTransformPositioning: true,
-        mobileBreakpoint: 2,
-        minCols: this.element.layout.cols,
-        maxCols: this.element.layout.cols,
-        minRows: 1,
-        maxRows: 10000,
-        maxItemCols: 60,
-        minItemCols: 1,
-        maxItemRows: 100,
-        minItemRows: 1,
-        maxItemArea: 50000,
-        minItemArea: 1,
-        defaultItemCols: 1,
-        defaultItemRows: 1,
-        fixedRowHeight: 16,
-        keepFixedHeightInMobile: false,
-        keepFixedWidthInMobile: false,
-        scrollSensitivity: 10,
-        scrollSpeed: 20,
-        enableEmptyCellClick: false,
-        enableOccupiedCellDrop: true,
-        enableEmptyCellContextMenu: true,
-        enableEmptyCellDrop: true,
-        enableEmptyCellDrag: false,
-        emptyCellDragMaxCols: 50,
-        emptyCellDragMaxRows: 50,
-        ignoreMarginInRow: false,
-        draggable: {
-          enabled: false,
-        },
-        resizable: {
-          enabled: false,
-        },
-        swap: true,
-        pushItems: true,
-        disablePushOnDrag: false,
-        disablePushOnResize: false,
-        pushDirections: { north: true, east: true, south: true, west: true },
-        pushResizeItems: false,
-        displayGrid: DisplayGrid.Always,
-        disableWindowResize: false,
-        disableWarnings: false,
-        scrollToNewItems: false,
-      };
-    } else {
-      this.gridsterOptions = {
-        gridType: GridType.VerticalFixed,
-        compactType: CompactType.None,
-        margin: 0,
-        outerMargin: true,
-        outerMarginTop: null,
-        outerMarginRight: null,
-        outerMarginBottom: null,
-        outerMarginLeft: null,
-        useTransformPositioning: true,
-        mobileBreakpoint: 2,
-        minCols: 13,
-        maxCols: 13,
-        minRows: 1,
-        maxRows: 10000,
-        maxItemCols: 60,
-        minItemCols: 1,
-        maxItemRows: 100,
-        minItemRows: 1,
-        maxItemArea: 50000,
-        minItemArea: 1,
-        defaultItemCols: 1,
-        defaultItemRows: 1,
-        fixedRowHeight: 16,
-        keepFixedHeightInMobile: false,
-        keepFixedWidthInMobile: false,
-        scrollSensitivity: 10,
-        scrollSpeed: 20,
-        enableEmptyCellClick: false,
-        enableOccupiedCellDrop: true,
-        enableEmptyCellContextMenu: true,
-        enableEmptyCellDrop: true,
-        enableEmptyCellDrag: false,
-        emptyCellDragMaxCols: 50,
-        emptyCellDragMaxRows: 50,
-        ignoreMarginInRow: false,
-        draggable: {
-          enabled: false,
-        },
-        resizable: {
-          enabled: false,
-        },
-        swap: true,
-        pushItems: true,
-        disablePushOnDrag: false,
-        disablePushOnResize: false,
-        pushDirections: { north: true, east: true, south: true, west: true },
-        pushResizeItems: false,
-        displayGrid: DisplayGrid.Always,
-        disableWindowResize: false,
-        disableWarnings: false,
-        scrollToNewItems: false,
-      };
-    }
     //-----------------------define all the icons necessary for paginator
     this.addIcon = {
       key: 'addIcon' + this.element.key,
@@ -411,7 +192,6 @@ export class TabsComponent implements AfterViewInit {
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        this.setGridsterOptions();
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
       });
@@ -536,9 +316,7 @@ export class TabsComponent implements AfterViewInit {
     console.log('Last tab value ', this.lastTabValue);
   }
 
-  ngOnChanges() {
-    this.setGridsterOptions();
-  }
+  ngOnChanges() {}
 
   ngOnDestroy() {
     this.selectedSubscription.unsubscribe();
@@ -547,7 +325,11 @@ export class TabsComponent implements AfterViewInit {
   lastTab() {
     console.log('Elements in last tab ', this.element);
     const childObject = this.element['childs'];
-    const childObjArray = Object.keys(childObject);
+    const childObjArray = Object.keys(childObject).sort((a, b) => {
+      const valueA = this.element.childs[a][1240].layout.x;
+      const valueB = this.element.childs[b][1240].layout.x;
+      return valueA - valueB;
+    });
     this.lastTabIndex = childObjArray.length - 1;
     this.lastTabValue = childObject[childObjArray[this.lastTabIndex]];
   }
@@ -590,267 +372,7 @@ export class TabsComponent implements AfterViewInit {
         this.noOfTabs += 1;
       }
       this.checkPagination();
-
-      //different gridsterOptions for magic mode tab (used in sidenav as toolbox)
-      if (this.magicModeEnabled && this.element.elementType !== 3) {
-        this.gridsterOptions = {
-          gridType: GridType.VerticalFixed,
-          compactType: CompactType.None,
-          margin: 0,
-          outerMargin: true,
-          outerMarginTop: null,
-          outerMarginRight: null,
-          outerMarginBottom: null,
-          outerMarginLeft: null,
-          useTransformPositioning: true,
-          mobileBreakpoint: 2,
-          minCols: 13,
-          maxCols: 13,
-          minRows: 1,
-          maxRows: 10000,
-          maxItemCols: 60,
-          minItemCols: 1,
-          maxItemRows: 100,
-          minItemRows: 1,
-          maxItemArea: 50000,
-          minItemArea: 1,
-          defaultItemCols: 1,
-          defaultItemRows: 1,
-          fixedRowHeight: 16,
-          keepFixedHeightInMobile: false,
-          keepFixedWidthInMobile: false,
-          scrollSensitivity: 10,
-          scrollSpeed: 20,
-          enableEmptyCellClick: false,
-          enableOccupiedCellDrop: true,
-          enableEmptyCellContextMenu: true,
-          enableEmptyCellDrop: true,
-          enableEmptyCellDrag: false,
-          emptyCellDragMaxCols: 50,
-          emptyCellDragMaxRows: 50,
-          ignoreMarginInRow: false,
-          draggable: {
-            enabled: false,
-          },
-          resizable: {
-            enabled: false,
-          },
-          swap: true,
-          pushItems: true,
-          disablePushOnDrag: false,
-          disablePushOnResize: false,
-          pushDirections: { north: true, east: true, south: true, west: true },
-          pushResizeItems: false,
-          displayGrid: DisplayGrid.Always,
-          disableWindowResize: false,
-          disableWarnings: false,
-          scrollToNewItems: false,
-        };
-      }
     }, 20);
-
-    this.setGridsterOptions();
-  }
-
-  setGridsterOptions() {
-    this.gridsterTabOptions = {
-      itemChangeCallback: (item: any, itemComponent: any) => {
-        this.onTabChanged(itemComponent.el?.id, item);
-      },
-      gridType: GridType.HorizontalFixed,
-      compactType: CompactType.CompactLeftAndUp,
-      margin: 0,
-      outerMargin: true,
-      outerMarginTop: null,
-      outerMarginRight: null,
-      outerMarginBottom: null,
-      outerMarginLeft: null,
-      useTransformPositioning: true,
-      mobileBreakpoint: 200,
-      minCols: 0,
-      maxCols: 4,
-      minRows: 1,
-      maxRows: 1,
-      maxItemCols: 4,
-      minItemCols: 1,
-      maxItemRows: 1,
-      minItemRows: 1,
-      maxItemArea: 50000,
-      minItemArea: 1,
-      defaultItemCols: 1,
-      defaultItemRows: 1,
-      fixedRowHeight: 40,
-      fixedColWidth: 180,
-      keepFixedHeightInMobile: false,
-      keepFixedWidthInMobile: false,
-      scrollSensitivity: 10,
-      scrollSpeed: 20,
-      enableEmptyCellClick: false,
-      enableEmptyCellContextMenu: true,
-      enableEmptyCellDrop: true,
-      enableOccupiedCellDrop: true,
-      enableEmptyCellDrag: false,
-      emptyCellDragMaxCols: 50,
-      emptyCellDragMaxRows: 50,
-      ignoreMarginInRow: false,
-      draggable: {
-        enabled: this.magicModeEnabled,
-        delayStart: 100,
-        start: (item: any, itemComponent: any) => {
-          this.OnDragStart(item, itemComponent);
-        },
-        stop: (item: any, itemComponent: any) => {
-          this.OnDragStop(item, itemComponent);
-        },
-      },
-      resizable: {
-        enabled: false,
-        handles: {
-          s: false,
-          e: true,
-          n: false,
-          w: false,
-          se: false,
-          ne: false,
-          sw: false,
-          nw: false,
-        },
-      },
-      swap: true,
-
-      pushItems: true,
-      disablePushOnDrag: false,
-      disablePushOnResize: false,
-
-      disableScrollVertical: true,
-      disableScrollHorizontal: true,
-      enableBoundaryControl: true,
-
-      pushDirections: { north: true, east: true, south: true, west: true },
-      pushResizeItems: false,
-      displayGrid: DisplayGrid.Always,
-      disableWindowResize: false,
-      disableWarnings: false,
-      scrollToNewItems: false,
-    };
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    clearTimeout(this.resizeTimeout);
-    this.resizeTimeout = setTimeout(() => {
-      this.checkPagination();
-      if (this.magicModeEnabled && this.element.elementType !== 3) {
-        this.gridsterOptions = {
-          gridType: GridType.VerticalFixed,
-          compactType: CompactType.None,
-          margin: 0,
-          outerMargin: true,
-          outerMarginTop: null,
-          outerMarginRight: null,
-          outerMarginBottom: null,
-          outerMarginLeft: null,
-          useTransformPositioning: true,
-          mobileBreakpoint: 2,
-          minCols: 13,
-          maxCols: 13,
-          minRows: 1,
-          maxRows: 10000,
-          maxItemCols: 60,
-          minItemCols: 1,
-          maxItemRows: 100,
-          minItemRows: 1,
-          maxItemArea: 50000,
-          minItemArea: 1,
-          defaultItemCols: 1,
-          defaultItemRows: 1,
-          fixedRowHeight: 16,
-          keepFixedHeightInMobile: false,
-          keepFixedWidthInMobile: false,
-          scrollSensitivity: 10,
-          scrollSpeed: 20,
-          enableEmptyCellClick: false,
-          enableOccupiedCellDrop: true,
-          enableEmptyCellContextMenu: true,
-          enableEmptyCellDrop: true,
-          enableEmptyCellDrag: false,
-          emptyCellDragMaxCols: 50,
-          emptyCellDragMaxRows: 50,
-          ignoreMarginInRow: false,
-          draggable: {
-            enabled: false,
-          },
-          resizable: {
-            enabled: false,
-          },
-          swap: true,
-          pushItems: true,
-          disablePushOnDrag: false,
-          disablePushOnResize: false,
-          pushDirections: { north: true, east: true, south: true, west: true },
-          pushResizeItems: false,
-          displayGrid: DisplayGrid.Always,
-          disableWindowResize: false,
-          disableWarnings: false,
-          scrollToNewItems: false,
-        };
-      } else {
-        this.gridsterOptions = {
-          gridType: GridType.VerticalFixed,
-          compactType: CompactType.None,
-          margin: 0,
-          outerMargin: true,
-          outerMarginTop: null,
-          outerMarginRight: null,
-          outerMarginBottom: null,
-          outerMarginLeft: null,
-          useTransformPositioning: true,
-          mobileBreakpoint: 2,
-          minCols: this.element.layout.cols,
-          maxCols: this.element.layout.cols,
-          minRows: 1,
-          maxRows: 10000,
-          maxItemCols: 60,
-          minItemCols: 1,
-          maxItemRows: 100,
-          minItemRows: 1,
-          maxItemArea: 50000,
-          minItemArea: 1,
-          defaultItemCols: 1,
-          defaultItemRows: 1,
-          fixedRowHeight: 16,
-          keepFixedHeightInMobile: false,
-          keepFixedWidthInMobile: false,
-          scrollSensitivity: 10,
-          scrollSpeed: 20,
-          enableEmptyCellClick: false,
-          enableOccupiedCellDrop: true,
-          enableEmptyCellContextMenu: true,
-          enableEmptyCellDrop: true,
-          enableEmptyCellDrag: false,
-          emptyCellDragMaxCols: 50,
-          emptyCellDragMaxRows: 50,
-          ignoreMarginInRow: false,
-          draggable: {
-            enabled: false,
-          },
-          resizable: {
-            enabled: false,
-          },
-          swap: true,
-          pushItems: true,
-          disablePushOnDrag: false,
-          disablePushOnResize: false,
-          pushDirections: { north: true, east: true, south: true, west: true },
-          pushResizeItems: false,
-          displayGrid: DisplayGrid.Always,
-          disableWindowResize: false,
-          disableWarnings: false,
-          scrollToNewItems: false,
-        };
-      }
-      this.gridsterOptions = structuredClone(this.gridsterOptions);
-    }, 500);
   }
 
   checkPagination() {
@@ -892,22 +414,35 @@ export class TabsComponent implements AfterViewInit {
       this.checkPagination();
     }
     this.activeTabIndex = index;
+    this.activeTabKey = tab._id || '';
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
   }
 
   changeTab(tab: any, index: number, cta = true) {
+    console.log('Tab has been changed');
+
     this.activeTabIndex = index;
+    this.activeTabKey = tab._id;
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
     if (cta) this.commonService.callCta(tab);
   }
 
   changeTabPolicy() {
-    let objectKeys = Object.keys(this.element.childs);
+    //we sort so that keys are in the order in which tabs appear
+    let objectKeys = Object.keys(this.element.childs).sort((a, b) => {
+      const valueA = this.element.childs[a][1240].layout.x;
+      const valueB = this.element.childs[b][1240].layout.x;
+      return valueA - valueB;
+    });
     let key = objectKeys[this.activeTabIndex];
     this.gridsterPolicy = this.element.childs[key].childs || {};
-    console.log('New Child Policy', structuredClone(this.gridsterPolicy));
+    console.log(
+      'New Child Policy',
+      structuredClone(this.gridsterPolicy),
+      this.activeTabIndex
+    );
   }
 
   paginationPrevious() {
@@ -937,7 +472,6 @@ export class TabsComponent implements AfterViewInit {
   }
 
   addNewTab() {
-    
     // for(let addTAndC of this.addTabAndContainer){
     this.addFieldsForNewTab(this.addTabAndContainer[this.tabIndex]);
     // }
@@ -957,7 +491,6 @@ export class TabsComponent implements AfterViewInit {
 
     this.totalTabs++;
     this.nextDisabled = false;
-
   }
 
   addFieldsForNewTab(type: string) {
@@ -971,7 +504,7 @@ export class TabsComponent implements AfterViewInit {
           dbType: 0,
         },
       },
-      viewMapId: this.viewMapId,
+      viewMapId: this.viewMapId.substring(0, 8),
       source: 'fields',
     };
     this.backendService.write(apiData).subscribe(
@@ -1161,14 +694,6 @@ export class TabsComponent implements AfterViewInit {
       };
     }
     // ! ---------------------------
-
-    // console.log(
-    //   'Updated Policy',
-    //   this.gridsterPolicy,
-    //   field,
-    //   fieldView,
-    //   newField
-    // );
   }
 
   selectItem(item: any, event: any): void {
@@ -1284,6 +809,140 @@ export class TabsComponent implements AfterViewInit {
       const element = document.getElementById(this.element.key);
       this.renderer.setStyle(element, 'border', 'none');
       this.tabSelected = '';
+    }
+  }
+
+  grid!: GridStack;
+
+  opened() {
+    setTimeout(() => {
+      let element = document.getElementById('hamburger');
+
+      if (element) {
+        console.log('This is the gridstack', element);
+        if (this.grid) {
+          this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+        }
+        let rowOptions: GridStackOptions = {
+          animate: false,
+          handle: '.drag',
+          disableDrag: false,
+          disableResize: true,
+          cellHeight: 20,
+          margin: 0,
+          minRow: Object.keys(this.element.childs).length,
+          maxRow: Object.keys(this.element.childs).length,
+          float: true,
+          acceptWidgets: false,
+          draggable: {
+            handle: '.drag',
+            scroll: true,
+          },
+          resizable: {
+            handles: 'e, se, s, sw, w',
+          },
+        };
+        this.grid = GridStack.init(rowOptions, element);
+
+        this.grid.on('change', (event: Event, items: GridStackNode[]) => {
+          items.forEach((item: any) => {
+            console.log('This is change', item);
+            this.reorderTab(item);
+          });
+        });
+      }
+    }, 100);
+  }
+
+  reorderTab(item: GridStackNode) {
+    if (this.magicModeEnabled) {
+      console.log('This is the input', item);
+
+      let key = item.id || '';
+
+      if (key !== '') {
+        let fields: FieldInterface = {};
+        let fieldViews: FieldInterface = {};
+        let extra = {};
+        getBifurcatedDataFromField(
+          flattenObj(this.element.childs[key]),
+          fields,
+          fieldViews,
+          extra
+        );
+
+        fieldViews = unflattenObject(fieldViews);
+
+        if (fieldViews['1240'].layout !== undefined) {
+          fieldViews['1240'].layout.x = item.y;
+        }
+
+        const fieldViewData = {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+          users_id: '00000001',
+          roles_id: '00000001',
+          data: { view: { ...fieldViews } },
+          source: 'fieldviews',
+          // "viewMapId": "00000001",
+          query: [['_id', 'in', [this.element.childs[key].fieldviews_id]]],
+        };
+
+        if (this.element.childs[key].fieldviews_id != undefined) {
+          this.backendService.updateAPI(fieldViewData).subscribe(
+            (fieldViewResult: any) => {
+              console.log('!! response from updateAPI', fieldViewResult);
+              this.tabs = structuredClone(this.element.childs);
+
+              let keys = Object.keys(this.element.childs).sort((a, b) => {
+                const valueA = this.element.childs[a][1240].layout.x;
+                const valueB = this.element.childs[b][1240].layout.x;
+                return valueA - valueB;
+              });
+
+              this.activeTabIndex = keys.findIndex(
+                (temp) => temp == this.activeTabKey
+              );
+
+              console.log(
+                'This is the active tab index',
+                this.activeTabKey,
+                this.activeTabIndex
+              );
+
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isSuccess: true,
+                  title: fieldViewResult.message,
+                },
+              });
+              console.log('field updated', fieldViewResult);
+            },
+            (error: any) => {
+              console.log('!! error from updateAPI', error);
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: error.error.message,
+                },
+              });
+              console.log('error while updating', error);
+            }
+          );
+        }
+      }
+    }
+  }
+
+  close() {
+    if (this.grid) {
+      this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
     }
   }
 }

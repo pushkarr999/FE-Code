@@ -2,7 +2,6 @@ import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { IconRegistryService } from './../assets/icon-registry.service';
 import { Component } from '@angular/core';
 import { CommonService } from './core/commonServices/common.service';
-import { Subscribable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -37,5 +36,3 @@ export class AppComponent {
     });
   }
 }
-
-

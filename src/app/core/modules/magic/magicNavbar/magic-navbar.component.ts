@@ -1,8 +1,15 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import {
+  GridItemHTMLElement,
+  GridStack,
+  GridStackNode,
+  GridStackOptions,
+  GridStackWidget,
+} from 'gridstack';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
@@ -28,15 +35,34 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   templateUrl: './magic-navbar.component.html',
   styleUrls: ['./magic-navbar.component.scss'],
 })
-export class MagicNavbarComponent implements OnInit, OnDestroy {
+export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isLoading: boolean = false;
   activeTabIndex: number = 0;
   selectedElement!: FieldInterface;
   completeViewMap!: any;
   currentViewMapName: any;
+  draggedItem: any;
   isListPage: boolean = this.router.url.includes('list');
   deleteFieldViewSubscription!: Subscription;
   deleteFieldSubscription!: Subscription;
+  gridComponents!: GridStack;
+  gridNewFields!: GridStack;
+  rowOptions: GridStackOptions = {
+    animate: false,
+    handle: '.drag',
+    disableDrag: false,
+    disableResize: true,
+    cellHeight: 40,
+    margin: 0,
+    float: true,
+    minRow: 1,
+    maxRow: 0,
+    acceptWidgets: false,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+  };
   tabs: Array<magictabInterface> = [
     {
       icon: 'selectedMagicAdd',
@@ -263,8 +289,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
           },
         },
         {
-          // !SCREEN SIZE HARDCODED
-
           isVisible: true,
           '1240': {
             valRepresentation: 11,
@@ -554,6 +578,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
     },
   };
 
+  componentRow: GridStackWidget[] = [];
+
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -604,6 +630,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
         });
       });
 
+    this.commonService.getWidgetDropped().subscribe((draggedItem: any) => {
+      // draggedItem.setAttribute('gs-y', '1');
+      console.log('Widget Adding', draggedItem);
+      const id = draggedItem.id;
+      // Create the new div element
+      draggedItem.setAttribute('gs-x', this.draggedItem.x);
+      draggedItem.setAttribute('gs-y', this.draggedItem.y);
+      draggedItem.setAttribute('gs-w', this.draggedItem.w);
+      draggedItem.setAttribute('gs-h', this.draggedItem.h);
+
+      if (id == 'components') {
+        // Append the new div to gridNewFields
+        this.gridComponents.el.appendChild(draggedItem);
+
+        // Make the new div a widget
+        this.gridComponents.makeWidget(draggedItem);
+      } else if (id == 'newFields') {
+        // Append the new div to gridNewFields
+        this.gridNewFields.el.appendChild(draggedItem);
+
+        // Make the new div a widget
+        this.gridNewFields.makeWidget(draggedItem);
+      }
+    });
+
     this.disbaleFieldsBasedonUrl(this.router.url);
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -628,6 +679,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
           if (this.selectedElement['field_id']) {
             this.selectedElement._id = this.selectedElement['field_id'];
           }
+
+          //! OLD INPUT
           const input = {
             orgs_id: '00000002',
             departments_id: '00000001',
@@ -640,6 +693,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
             },
             collection: 'fields',
           };
+
+          //! NEW INPUT
+          // const input = {
+          //   orgs_id: '00000002',
+          //   departments_id: '00000001',
+          //   users_id: '00000001',
+          //   roles_id: '00000001',
+          //   resource_id: [this.selectedElement._id],
+          //   fields: {
+          //     query: [[]],
+          //   },
+          //   fieldViews: [this.selectedElement.fieldviews_id],
+          //   collection: 'fields',
+          // };
           console.log('selectedElement ', input);
 
           this.isLoading = true;
@@ -737,6 +804,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
   }
 
   getExistingFields() {
+    //! OLD INPUT
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -765,11 +833,29 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
       },
       collection: 'fields',
     };
+
+    //! NEW INPUT
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: {
+    //     fieldListTable: {
+    //       label: 1,
+    //       key: 1,
+    //       type: 1,
+    //       query: [['fieldListTable', 'skip', 0]],
+    //     },
+    //     query: [[]],
+    //   },
+    //   fieldViews: ['00000125', '00000124', '00000123', '00000211'],
+    //   collection: 'fields',
+    // };
     this.isLoading = true;
     this.existingFieldList = [];
     this.backendService.read(data).subscribe(
       (result: any) => {
-        console.log('getExistingFields success', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
@@ -780,13 +866,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
             // help: VALUE_TYPE_ENUM[field.valueType as number],
           };
 
-          console.log(
-            'EXISTING field',
-            field.type,
-            TYPE_ENUM[field.type as number],
-            TYPE_ENUM[field.type as number] || 'string',
-            existingField
-          );
           this.existingFieldList.push(existingField);
         });
         this.isLoading = false;
@@ -802,7 +881,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
   }
 
   saveViewMap() {
-    console.log('save clicked in viewMap tab', this.completeViewMap);
     const viewMapData = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -842,19 +920,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
       }
     );
   }
+
   saveFieldView() {
     let fieldviews: any = {};
-
     console.log('FIELDVIEWS: ', this.selectedElement);
-
     const selectedElementKeys = Object.keys(this.selectedElement);
-
     selectedElementKeys.forEach((key) => {
       if (FIELDVIEW_PROPERTIES.includes(key)) {
         fieldviews[key] = (this.selectedElement as any)[key];
       }
     });
-
     fieldviews = unflattenObject(fieldviews);
 
     fieldviews['1240'].theme = JSON.parse(fieldviews['1240'].theme);
@@ -1174,7 +1249,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
         modalPolicy: this.alertModalPolicy,
       },
     });
-
     this.deleteFieldSubscription = deleteFieldAlert
       .afterClosed()
       .subscribe((data: any) => {
@@ -1228,9 +1302,117 @@ export class MagicNavbarComponent implements OnInit, OnDestroy {
       });
   }
 
+  private initializeGridStack(): void {
+    const components = document.getElementById('gridComponents');
+    const newFields = document.getElementById('gridNewFields');
+    if (components) {
+      if (this.gridComponents) {
+        this.gridComponents.destroy();
+      }
+
+      this.gridComponents = GridStack.init(this.rowOptions, components);
+
+      this.gridComponents.column(12);
+      this.gridComponents.on(
+        'change',
+        (event: Event, items: GridStackNode[]) => {
+          items.forEach((item: any) => {
+            console.log('This is change', item);
+          });
+        }
+      );
+
+      this.gridComponents.on(
+        'dragstart',
+        (event: Event, el: GridItemHTMLElement) => {
+          let node: GridStackNode = el.gridstackNode || {};
+          this.draggedItem = {
+            x: node.x,
+            y: node.y,
+            w: node.w,
+            h: node.h,
+          };
+          if (this.router.url.includes('list?')) {
+            node.w = 5;
+          }
+          if (this.router.url.includes('detail?')) {
+            node.w = 1;
+          }
+
+          this.commonService.setWidgetDragStart(event, el);
+        }
+      );
+
+      this.gridComponents.on(
+        'dragstop',
+        (event: Event, el: GridItemHTMLElement) => {
+          this.commonService.setWidgetDragStop(event, el);
+        }
+      );
+    }
+    if (newFields) {
+      if (this.gridNewFields) {
+        this.gridNewFields.destroy();
+      }
+
+      this.gridNewFields = GridStack.init(this.rowOptions, newFields);
+
+      this.gridNewFields.column(12);
+      this.gridNewFields.on(
+        'change',
+        (event: Event, items: GridStackNode[]) => {
+          items.forEach((item: any) => {
+            console.log('This is change', item);
+          });
+        }
+      );
+
+      this.gridNewFields.on(
+        'dragstart',
+        (event: Event, el: GridItemHTMLElement) => {
+          // Clone the dragged item
+          // const clonedItem = el.cloneNode(true);
+
+          // Replace the original item with the clone
+          // setTimeout(() => {
+          //   if (el.parentNode) el.parentNode.replaceChild(clonedItem, el);
+          // }, 100);
+
+          let node: GridStackNode = el.gridstackNode || {};
+          this.draggedItem = {
+            x: node.x,
+            y: node.y,
+            w: node.w,
+            h: node.h,
+          };
+          if (this.router.url.includes('list?')) {
+            node.w = 5;
+          }
+          if (this.router.url.includes('detail?')) {
+            node.w = 1;
+          }
+
+          this.commonService.setWidgetDragStart(event, el);
+        }
+      );
+
+      this.gridNewFields.on(
+        'dragstop',
+        (event: Event, el: GridItemHTMLElement) => {
+          this.commonService.setWidgetDragStop(event, el);
+        }
+      );
+    }
+  }
   toggleHiddenElements(event: any) {
     console.log('$togglesHiddenElements ', event);
     this.commonService.setHiddenElements(event);
+  }
+
+  ngAfterViewInit() {
+    setTimeout(() => {
+      this.initializeGridStack();
+    }, 100);
   }
 
   ngOnDestroy(): void {

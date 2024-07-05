@@ -26,6 +26,7 @@ export class ChangePasswordComponent implements OnInit {
     fValue: '',
     canEdit: true,
     type: 'password',
+    error: 'Password can’t be empty',
   };
 
   confirmPassword: any = {
@@ -34,6 +35,8 @@ export class ChangePasswordComponent implements OnInit {
     fValue: '',
     canEdit: true,
     type: 'password',
+    error: 'Password can’t be empty',
+    passType: 'change',
   };
 
   isPasswordValid: boolean = true;
@@ -57,7 +60,11 @@ export class ChangePasswordComponent implements OnInit {
   }
 
   resetPassword(newPassword: FieldInterface, confirmPassword: FieldInterface) {
-    if (this.arePasswordsDifferent !== true && newPassword.fValue != '') {
+    if (
+      this.arePasswordsDifferent !== true &&
+      newPassword.fValue != '' &&
+      !this.isLoading
+    ) {
       // console.log('password...', newPassword, confirmPassword, typeof newPassword.fValue);
 
       this.isLoading = true;

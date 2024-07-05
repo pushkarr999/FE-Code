@@ -1,4 +1,4 @@
-<form class="formBuilder" [id]="element.key">
+<form class="formBuilder">
   <div *ngIf="element !== undefined" class="formHeaderHC">
     <p class="formTitleNew">{{ element.label }}</p>
 
@@ -7,20 +7,19 @@
       <mat-icon [svgIcon]="'refresh'" [customStyle]="formTheme"></mat-icon>
     </div>
   </div>
-  <gridster #gridsterForm [ngClass]="
+
+  <div #gridsterForm [ngClass]="
       !dontHandleSelect ? 'formBuilderGridster' : 'formbuilderFloatingWindow'
-    " [ngStyle]="{ 'background-color': bgColor }" [options]="activeGridtserOption">
-    <ng-container *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
-      <gridster-item *ngIf="
+    " [id]="element.key" class="grid-stack editable" [ngStyle]="{ 'background-color': bgColor }">
+    <div class="grid-stack-item centerItem" [attr.gs-x]="item['1240'].layout.x" [attr.gs-y]="item['1240'].layout.y"
+      [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="item['1240'].layout.rows"
+      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
+      <div class="grid-stack-content" *ngIf="
           item != undefined &&
           item['1240'] != undefined &&
           item.isVisible &&
           item['1240'].layout != undefined
-
-          &&( item['1240'].isVisible || showHiddenElements)
-        " (click)="selectItem(item._id, $event)" [item]="item['1240'].layout" [id]="item._id + 'form'"
-        (dragover)="changePosition($event, item)">
-
+        " (click)="selectItem(item._id, $event)" [id]="item._id + 'form'">
         <div style="height: 100%" [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
           <app-toggle [formControlName]="item.key" *ngIf="
               item.key &&
@@ -33,119 +32,78 @@
               item['1240'].valRepresentation &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'
-            "
-            [element]="item"
-          ></app-divider>
-          <app-textarea
-            [formControlName]="item['1240'].key"
-            *ngIf="
+            " [element]="item"></app-divider>
+          <app-textarea [formControlName]="item['1240'].key" *ngIf="
               item['1240'].key !== undefined &&
               item['1240'].valRepresentation !== undefined &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] === 'TEXTAREA'
-            "
-            [element]="item['1240']"
-          ></app-textarea>
-          <app-dropdown
-            [formControlName]="item['1240'].key"
-            [element]="item"
-            *ngIf="
+            " [element]="item['1240']"></app-textarea>
+          <app-dropdown [formControlName]="item['1240'].key" [element]="item" *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
-            "
-          ></app-dropdown>
-          <app-checkbox
-            [formControlName]="item.key"
-            *ngIf="
+            "></app-dropdown>
+          <app-checkbox [formControlName]="item.key" *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
-            "
-          ></app-checkbox>
-          <app-textbox
-            [element]="item"
-            [formControlName]="item.key"
-            *ngIf="
+            "></app-checkbox>
+          <app-textbox [element]="item" [formControlName]="item.key" *ngIf="
               item.key &&
               item.isVisible &&
               item['1240'].valRepresentation &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
-            "
-          ></app-textbox>
+            "></app-textbox>
 
-          <app-label-text
-            *ngIf="
+          <app-label-text *ngIf="
               item.key != undefined &&
               item['1240'].valRepresentation != undefined &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
-            "
-            [item]="item['1240']"
-          ></app-label-text>
+            " [item]="item['1240']"></app-label-text>
 
-          <app-icon
-            *ngIf="
+          <app-icon *ngIf="
               item.key != undefined &&
               item['1240'].valRepresentation != undefined &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
-            "
-            [element]="item['1240']"
-          ></app-icon>
+            " [element]="item['1240']"></app-icon>
 
-          <app-form-wrapper
-            [element]="item"
-            [formControlName]="item['1240'].key"
-            [bgColor]="'white'"
-            *ngIf="
+          <app-form-wrapper [element]="item" [formControlName]="item['1240'].key" [bgColor]="'white'" *ngIf="
               item['1240'].key != undefined &&
               item['1240'].valRepresentation != undefined &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                 'FORM_WRAPPER'
-            "
-          >
+            ">
           </app-form-wrapper>
 
-          <app-button
-            [element]="item"
-            [formControlName]="item.key"
-            (submitEmitter)="onSubmit(item)"
-            *ngIf="
+          <app-button [element]="item" [formControlName]="item.key" (submitEmitter)="onSubmit(item)" *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'
-            "
-          ></app-button>
+            "></app-button>
 
-          <app-date-time-picker
-            [element]="item"
-            *ngIf="
+          <app-date-time-picker [element]="item" *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                 'DATE_TIME_PICKER'
-            "
-          ></app-date-time-picker>
+            "></app-date-time-picker>
 
-          <app-container
-            [element]="item"
-            [viewMapId]="viewMapId"
-            [gridsterOptions]="containerOptions"
-            *ngIf="
+          <app-container [element]="item" [viewMapId]="viewMapId" *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
               item.isVisible &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CONTAINER'
-            "
-          ></app-container>
+            "></app-container>
         </div>
-      </gridster-item>
-    </ng-container>
-  </gridster>
+      </div>
+    </div>
+  </div>
 </form>

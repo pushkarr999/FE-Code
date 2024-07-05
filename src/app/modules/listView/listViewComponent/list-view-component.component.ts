@@ -16,6 +16,7 @@ import {
   getKeysFromViewMap,
   getProjectionFromKeys,
   makeGridsterPolicy,
+  newGETFormat,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -325,9 +326,9 @@ export class ListViewComponent implements OnInit {
     scrollSensitivity: 10,
     scrollSpeed: 20,
     enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
+    enableOccupiedCellDrop: false,
     enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
+    enableEmptyCellDrop: false,
     enableEmptyCellDrag: false,
     emptyCellDragMaxCols: 50,
     emptyCellDragMaxRows: 50,
@@ -421,7 +422,9 @@ export class ListViewComponent implements OnInit {
 
   ngOnInit() {
     // this.collection = this.route;
-
+    if (this.route.url.includes('magic=true')) {
+      this.isMagicModeEnabled = true;
+    }
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -464,9 +467,9 @@ export class ListViewComponent implements OnInit {
             scrollSensitivity: 10,
             scrollSpeed: 20,
             enableEmptyCellClick: true,
-            enableOccupiedCellDrop: true,
+            enableOccupiedCellDrop: false,
             enableEmptyCellContextMenu: true,
-            enableEmptyCellDrop: true,
+            enableEmptyCellDrop: false,
             enableEmptyCellDrag: false,
             emptyCellDragMaxCols: 50,
             emptyCellDragMaxRows: 50,
@@ -514,6 +517,24 @@ export class ListViewComponent implements OnInit {
       this.commonService.setFieldProjection(projection);
       this.fieldProjection = projection;
       this.activePage += page;
+
+      let projectionTemp = this.commonService.getFieldProjection();
+      let tableQuery = [
+        [
+          this.tableKeys[0],
+          'skip',
+          this.resourcePerPage * (this.activePage - 1),
+        ],
+        [this.tableKeys[0], 'limit', this.resourcePerPage],
+      ];
+
+      let newFieldFormat = newGETFormat(
+        projectionTemp,
+        tableQuery,
+        this.tableKeys[0],
+        []
+      );
+
       const data = {
         orgs_id: '00000002',
         departments_id: '00000001',
@@ -534,6 +555,15 @@ export class ListViewComponent implements OnInit {
         collection: this.collection,
       };
 
+      // const data = {
+      //   orgs_id: '00000002',
+      //   departments_id: '00000001',
+      //   users_id: '00000001',
+      //   roles_id: '00000001',
+      //   fields: newFieldFormat,
+      //   fieldViews: this.commonService.getFieldViewsId(),
+      //   collection: this.collection,
+      // };
       this.isLoading = true;
       this.backendService.read(data).subscribe(
         (result: any) => {
@@ -588,6 +618,18 @@ export class ListViewComponent implements OnInit {
 
   //This function is responsible to get the view_map onInit
   getViewMap(_id: string) {
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     query: [],
+    //   },
+    //   fieldViews: [],
+    //   collection: 'viewmaps',
+    // };
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -605,7 +647,7 @@ export class ListViewComponent implements OnInit {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
-        console.log('!! response from read viewmap in list view', result);
+        console.log('!! response from read', result);
         this.isLoading = false;
         // this.tableData = [];
         this.viewMap = result.result.data.view;
@@ -656,6 +698,24 @@ export class ListViewComponent implements OnInit {
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
+    let projectionTemp = projection;
+
+    let newFieldFormat = newGETFormat(
+      projectionTemp,
+      query,
+      this.tableKeys[0],
+      [[]]
+    );
+
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: newFieldFormat,
+    //   fieldViews: fieldviews_id,
+    //   collection: this.collection,
+    // };
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -679,9 +739,9 @@ export class ListViewComponent implements OnInit {
         // makeGridsterPolicy()
         // ! softCode this later
         if (result.result.data['deviceCount']) {
-          this.resourceCount = result.result.data['deviceCount'][0].deviceCount;
+          this.resourceCount = result.result.data['deviceCount'];
         } else {
-          this.resourceCount = result.result.data['fieldsCount'][0].fieldsCount;
+          this.resourceCount = result.result.data['fieldsCount'];
         }
         this.gridsterPolicy['header'] = structuredClone(
           this.viewMap.header

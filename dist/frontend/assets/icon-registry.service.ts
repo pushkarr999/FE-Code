@@ -13,6 +13,16 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
+<<<<<<< HEAD
+=======
+      'copy',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/copy.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+>>>>>>> dc10369e619b2f1c7648ec08596eab86a3aaf334
       'buttonLoader',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/buttonLoader.svg' //svg resource
@@ -425,6 +435,10 @@ export class IconRegistryService {
         '../assets/images/one2many.svg' //svg resource
       )
     );
+<<<<<<< HEAD
+=======
+
+>>>>>>> dc10369e619b2f1c7648ec08596eab86a3aaf334
     this.iconRegistry.addSvgIcon(
       'authCross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -432,6 +446,15 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+<<<<<<< HEAD
+=======
+      'chipCross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/chipCross.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+>>>>>>> dc10369e619b2f1c7648ec08596eab86a3aaf334
       'save',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/save.svg' //svg resource

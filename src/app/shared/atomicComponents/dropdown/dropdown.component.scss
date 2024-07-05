@@ -34,7 +34,6 @@
 
   justify-content: space-between;
   width: 100%;
-
 }
 .dropDownInputField {
   ::ng-deep
@@ -58,4 +57,32 @@
   --mdc-outlined-text-field-disabled-outline-color: var(
     --textbox-border-disabled-color
   );
+}
+
+.iconStyle {
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  display: flex;
+  height: 1rem;
+  width: 1rem;
+}
+
+.buttonLoader {
+  margin: 0 auto;
+  width: 30px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px
+      no-repeat,
+    conic-gradient(#0000 30%, #326ee9);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
+  animation: l13 1s infinite linear;
+}
+
+@keyframes l13 {
+  100% {
+    transform: rotate(1turn);
+  }
 }

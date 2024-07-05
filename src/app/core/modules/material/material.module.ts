@@ -24,6 +24,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatRippleModule } from '@angular/material/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatRadioGroup, MatRadioModule } from '@angular/material/radio';
 
 @NgModule({
   declarations: [],
@@ -39,6 +40,7 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
     MatTableModule,
     FormsModule,
     RouterModule,
+    MatRadioModule,
 
     MatChipsModule,
     MatDatepickerModule,
@@ -64,6 +66,7 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
     MatDividerModule,
     MatTableModule,
     FormsModule,
+    MatRadioModule,
 
     MatChipsModule,
     MatDatepickerModule,

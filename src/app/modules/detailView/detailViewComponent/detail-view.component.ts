@@ -1,4 +1,3 @@
-
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -33,7 +32,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   viewMapId: string = '00000002';
   resourceId!: string;
   collection!: string;
-  isMagicModeEnabled!: boolean;
+  isMagicModeEnabled: boolean = false;
   isBodyLoading!: boolean;
   fields!: FieldInterface[];
   fieldViews!: FieldInterface[];
@@ -44,118 +43,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     body: {},
     footer: {},
   };
-  headerGridsterOptions: GridsterConfig = {
-    // emptyCellDropCallback: (item: any, itemComponent: any) => {
-    //   this.onEmptyCell(item, itemComponent);
-    // },
-    gridType: GridType.VerticalFixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: 60,
-    maxCols: 60,
-    minRows: 1,
-    maxRows: 100,
-    maxItemCols: 60,
-    minItemCols: 1,
-    maxItemRows: 100,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 16,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: false,
-    },
-    resizable: {
-      enabled: false,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.OnDragAndResize,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
-  gridsterOptions: GridsterConfig = {
-    // emptyCellDropCallback: (item: any, itemComponent: any) => {
-    //   this.onEmptyCell(item, itemComponent);
-    // },
-    gridType: GridType.VerticalFixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: 60,
-    maxCols: 60,
-    minRows: 1,
-    maxRows: 100,
-    maxItemCols: 60,
-    minItemCols: 1,
-    maxItemRows: 100,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 16,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: false,
-    },
-    resizable: {
-      enabled: false,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.OnDragAndResize,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
   isLoading: Boolean = true;
   subscription!: Subscription;
   pageListener!: Subscription;
@@ -164,6 +51,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       this.getViewMap('00000002');
     }, 2000);
+
+    if (this.route.url.includes('magic=true')) {
+      this.isMagicModeEnabled = true;
+    }
+
     this.pageListener = this.commonService
       .getPageListener()
       .subscribe((data) => {
@@ -198,66 +90,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         console.log('Got to magic mode', element);
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
-        setTimeout(() => {
-          this.headerGridsterOptions = {
-            gridType: GridType.VerticalFixed,
-            compactType: CompactType.None,
-            margin: 0,
-            outerMargin: true,
-            outerMarginTop: null,
-            outerMarginRight: null,
-            outerMarginBottom: null,
-            outerMarginLeft: null,
-            useTransformPositioning: true,
-            mobileBreakpoint: 2,
-            minCols: 60,
-            maxCols: 60,
-            minRows: 1,
-            maxRows: 100,
-            maxItemCols: 60,
-            minItemCols: 1,
-            maxItemRows: 100,
-            minItemRows: 1,
-            maxItemArea: 50000,
-            minItemArea: 1,
-            defaultItemCols: 1,
-            defaultItemRows: 1,
-            fixedRowHeight: 16,
-            keepFixedHeightInMobile: false,
-            keepFixedWidthInMobile: false,
-            scrollSensitivity: 10,
-            scrollSpeed: 20,
-            enableEmptyCellClick: true,
-            enableOccupiedCellDrop: true,
-            enableEmptyCellContextMenu: true,
-            enableEmptyCellDrop: true,
-            enableEmptyCellDrag: false,
-            emptyCellDragMaxCols: 50,
-            emptyCellDragMaxRows: 50,
-            ignoreMarginInRow: false,
-            draggable: {
-              enabled: this.isMagicModeEnabled,
-            },
-            resizable: {
-              enabled: this.isMagicModeEnabled,
-            },
-            swap: true,
-            pushItems: true,
-            disablePushOnDrag: false,
-            disablePushOnResize: false,
-            pushDirections: {
-              north: true,
-              east: true,
-              south: true,
-              west: true,
-            },
-            pushResizeItems: false,
-            displayGrid: DisplayGrid.OnDragAndResize,
-            disableWindowResize: false,
-            disableWarnings: false,
-            scrollToNewItems: false,
-          };
-        }, 500);
       });
   }
 
@@ -306,11 +138,24 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       collection: 'viewmaps',
     };
 
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     query: [[]],
+    //   },
+    //   fieldViews: [],
+    //   collection: 'viewmaps',
+    // };
+
     this.isLoading = true;
     this.isBodyLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
-        console.log('!! response from read viewmap in detail view', result);
+        console.log('!! response from read', result);
         this.isLoading = false;
 
         // this.tableData = [];
@@ -355,6 +200,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       collection: this.collection,
     };
 
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: projection,
+    //   fieldViews: fieldviews_id,
+    //   conditionSource: ['getSource', 'eq', 0],
+    //   collection: this.collection,
+    // };
+
+    // data['fields']['query'] = query;
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
