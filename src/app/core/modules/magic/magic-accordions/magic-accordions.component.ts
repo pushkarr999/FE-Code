@@ -43,7 +43,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     margin: 0,
     float: true,
     minRow: 1,
-    maxRow: 0,
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
@@ -106,7 +105,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
       this.gridExistingFields = GridStack.init(this.rowOptions, existingFields);
 
-      this.gridExistingFields.column(1);
+      this.gridExistingFields.column(12);
       this.gridExistingFields.on(
         'change',
         (event: Event, items: GridStackNode[]) => {

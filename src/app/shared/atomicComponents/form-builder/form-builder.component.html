@@ -27,6 +27,7 @@
       [attr.gs-y]="item['1240'].layout.y"
       [attr.gs-w]="item['1240'].layout.cols"
       [attr.gs-h]="item['1240'].layout.rows"
+      [attr.gs-id]="item.fieldviews_id"
       *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
     >
       <div

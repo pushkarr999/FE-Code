@@ -49,18 +49,21 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   gridNewFields!: GridStack;
   rowOptions: GridStackOptions = {
     animate: false,
-    handle: '.drag',
+
     disableDrag: false,
     disableResize: true,
     cellHeight: 40,
     margin: 0,
     float: true,
     minRow: 1,
-    maxRow: 0,
+
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
       scroll: true,
+    },
+    resizable: {
+      handles: '', // Disable all resize handles
     },
   };
   tabs: Array<magictabInterface> = [
@@ -588,6 +591,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     private dialog: MatDialog,
     public dialogRef: MatDialogRef<PopupComponent>
   ) {}
+
   selectTab(index: number, isDisabled: boolean | undefined): void {
     if (!isDisabled) {
       this.activeTabIndex = index;
@@ -983,6 +987,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   deleteViewMap() {
     console.log('delete viewMap clicked');
   }
+
   deleteFieldView() {
     const deleteFieldViewAlert = this.dialog.open(PopupComponent, {
       height: '15rem', // 55rem
@@ -1028,118 +1033,126 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             ],
           };
 
-          this.backendService.delete(fieldViewToBeDeleted).subscribe(
-            (result) => {
-              console.log('!! response from delete', result);
-              let removedFieldViewId = false;
-              this.commonService.changePage(0);
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isSuccess: true,
-                  title: 'Deleted Successfully',
-                },
-              });
-              // this.completeViewMap = this.commonService.getCompleteViewMap();
-              console.log(' this.completeViewMap ', this.completeViewMap);
-              // this.getViewMap();
-              if (this.completeViewMap != undefined) {
-                removedFieldViewId = removeFromViewMap(
-                  this.completeViewMap.view['body'],
-                  this.selectedElement.fieldviews_id
-                );
-                if (
-                  this.completeViewMap.view['header'] &&
-                  !removedFieldViewId
-                ) {
-                  removedFieldViewId = removeFromViewMap(
-                    this.completeViewMap.view['header'],
-                    this.selectedElement.fieldviews_id
-                  );
-                }
-                if (
-                  this.completeViewMap.view['footer'] &&
-                  !removedFieldViewId
-                ) {
-                  removedFieldViewId = removeFromViewMap(
-                    this.completeViewMap.view['footer'],
-                    this.selectedElement.fieldviews_id
-                  );
-                }
-              }
+          console.log('Want to delete this', this.selectedElement);
+          this.commonService.setWidgetDeleted(this.selectedElement);
+          // this.backendService.delete(fieldViewToBeDeleted).subscribe(
+          //   (result) => {
+          //     console.log('!! response from delete', result);
+          //     let removedFieldViewId = false;
+          //     this.commonService.changePage(0);
+          //     this.snackBar.openFromComponent(ToasterComponent, {
+          //       duration: 5000,
+          //       horizontalPosition: 'start',
+          //       verticalPosition: 'bottom',
+          //       data: {
+          //         isSuccess: true,
+          //         title: 'Deleted Successfully',
+          //       },
+          //     });
+          //     // this.completeViewMap = this.commonService.getCompleteViewMap();
+          //     console.log(' this.completeViewMap ', this.completeViewMap);
+          //     // this.getViewMap();
+          //     if (this.completeViewMap != undefined) {
+          //       removedFieldViewId = removeFromViewMap(
+          //         this.completeViewMap.view['body'],
+          //         this.selectedElement.fieldviews_id
+          //       );
+          //       if (
+          //         this.completeViewMap.view['header'] &&
+          //         !removedFieldViewId
+          //       ) {
+          //         removedFieldViewId = removeFromViewMap(
+          //           this.completeViewMap.view['header'],
+          //           this.selectedElement.fieldviews_id
+          //         );
+          //       }
+          //       if (
+          //         this.completeViewMap.view['footer'] &&
+          //         !removedFieldViewId
+          //       ) {
+          //         removedFieldViewId = removeFromViewMap(
+          //           this.completeViewMap.view['footer'],
+          //           this.selectedElement.fieldviews_id
+          //         );
+          //       }
+          //     }
 
-              if (removedFieldViewId) {
-                this.commonService.setViewDetails(
-                  this.completeViewMap.view,
-                  this.completeViewMap._id
-                );
+          //     if (removedFieldViewId) {
+          //       this.commonService.setViewDetails(
+          //         this.completeViewMap.view,
+          //         this.completeViewMap._id
+          //       );
 
-                const viewMapToBeUpdated = {
-                  orgs_id: '00000002',
-                  departments_id: '00000001',
-                  users_id: '00000001',
-                  roles_id: '00000001',
-                  data: {
-                    view: this.completeViewMap.view,
-                  },
-                  source: 'viewmaps',
-                  // "viewMapId": "00000001",
-                  query: [['_id', 'in', [this.completeViewMap._id]]],
-                };
-                console.log('UPDATED VIEWMAP payload: ', viewMapToBeUpdated);
-                // update viewMap
-                this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
-                  (result) => {
-                    console.log('!! response from updateAPI', result);
-                    this.commonService.changePage(0);
-                    // this.notifyMain();
-                    this.snackBar.openFromComponent(ToasterComponent, {
-                      duration: 5000,
-                      horizontalPosition: 'start',
-                      verticalPosition: 'bottom',
-                      data: {
-                        isSuccess: true,
-                        title: result.message,
-                      },
-                    });
-                    this.selectTab(0, false);
-                  },
-                  (error: any) => {
-                    console.log('!! error from updateAPI', error);
-                    this.snackBar.openFromComponent(ToasterComponent, {
-                      duration: 5000,
-                      horizontalPosition: 'start',
-                      verticalPosition: 'bottom',
-                      data: {
-                        isError: true,
-                        title: error.error.message,
-                      },
-                    });
-                  }
-                );
-              }
-            },
-            (error: any) => {
-              console.log('!! error from delete', error);
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isError: true,
-                  title: error.error.message,
-                },
-              });
-            }
-          );
+          //       const viewMapToBeUpdated = {
+          //         orgs_id: '00000002',
+          //         departments_id: '00000001',
+          //         users_id: '00000001',
+          //         roles_id: '00000001',
+          //         data: {
+          //           view: this.completeViewMap.view,
+          //         },
+          //         source: 'viewmaps',
+          //         // "viewMapId": "00000001",
+          //         query: [['_id', 'in', [this.completeViewMap._id]]],
+          //       };
+          //       console.log('UPDATED VIEWMAP payload: ', viewMapToBeUpdated);
+          //       // update viewMap
+          //       this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+          //         (result) => {
+          //           console.log('!! response from updateAPI', result);
+          //           this.commonService.changePage(0);
+          //           // this.notifyMain();
+          //           this.snackBar.openFromComponent(ToasterComponent, {
+          //             duration: 5000,
+          //             horizontalPosition: 'start',
+          //             verticalPosition: 'bottom',
+          //             data: {
+          //               isSuccess: true,
+          //               title: result.message,
+          //             },
+          //           });
+          //           this.selectTab(0, false);
+          //         },
+          //         (error: any) => {
+          //           console.log('!! error from updateAPI', error);
+          //           this.snackBar.openFromComponent(ToasterComponent, {
+          //             duration: 5000,
+          //             horizontalPosition: 'start',
+          //             verticalPosition: 'bottom',
+          //             data: {
+          //               isError: true,
+          //               title: error.error.message,
+          //             },
+          //           });
+          //         }
+          //       );
+          //     }
+          //   },
+          //   (error: any) => {
+          //     console.log('!! error from delete', error);
+          //     this.snackBar.openFromComponent(ToasterComponent, {
+          //       duration: 5000,
+          //       horizontalPosition: 'start',
+          //       verticalPosition: 'bottom',
+          //       data: {
+          //         isError: true,
+          //         title: error.error.message,
+          //       },
+          //     });
+          //   }
+          // );
         }
       });
   }
 
   saveField() {
     const fields: any = {};
+    console.log(
+      'Field Tab Properties',
+      this.fieldsTabProperties,
+      this.completeViewMap
+    );
+
     this.fieldsTabProperties.forEach((field) => {
       if (field.key != undefined) fields[field.key] = field.fValue;
     });
@@ -1159,6 +1172,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         console.log('!! response from updateAPI', fieldResult);
 
         if (fields.key != this.selectedElement.key) {
+          console.log(
+            'Field Tab Properties key changed',
+            fields.key,
+            this.completeViewMap
+          );
+
           let shouldStop = updateKeyInViewMap(
             this.completeViewMap.view['body'],
             this.selectedElement._id,
@@ -1314,6 +1333,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
 
       this.gridComponents = GridStack.init(this.rowOptions, components);
+      console.log('These are gridstack', this.gridComponents);
 
       this.gridComponents.column(12);
       this.gridComponents.on(

@@ -92,6 +92,7 @@ export class TabsComponent implements AfterViewInit {
   addTabAndContainer = ['tab', 'container'];
   addFieldInViewMap: any = {};
   selectedSubscription!: Subscription;
+  magicToggleSubscription!: Subscription;
   tabIndex: number = 0;
   tabChilds: any;
   reOrderTabs: boolean = true;
@@ -189,7 +190,7 @@ export class TabsComponent implements AfterViewInit {
     // }
 
     this.changeTabPolicy();
-    this.commonService
+    this.magicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
@@ -320,6 +321,7 @@ export class TabsComponent implements AfterViewInit {
 
   ngOnDestroy() {
     this.selectedSubscription.unsubscribe();
+    this.magicToggleSubscription.unsubscribe();
   }
 
   lastTab() {

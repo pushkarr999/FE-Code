@@ -21,6 +21,7 @@ import {
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-list-view-component',
@@ -39,6 +40,11 @@ export class ListViewComponent implements OnInit {
   tableKeys: string[] = [];
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
+
+  activatedRouteSubscription!: Subscription;
+  magicModeToggleSubscription!: Subscription;
+  paginatorSubscription!: Subscription;
+  ctaSubscription!: Subscription;
 
   listViewData: { [key: string]: any } = {
     type: 'list',
@@ -425,186 +431,137 @@ export class ListViewComponent implements OnInit {
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
     }
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params['collection'] != undefined) {
-        this.collection = params['collection'];
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
       }
-    });
+    );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
-    this.commonService
+    this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
-        setTimeout(() => {
-          this.gridsterOptions = {
-            gridType: GridType.VerticalFixed,
-            compactType: CompactType.None,
-            margin: 0,
-            outerMargin: true,
-            outerMarginTop: null,
-            outerMarginRight: null,
-            outerMarginBottom: null,
-            outerMarginLeft: null,
-            useTransformPositioning: true,
-            mobileBreakpoint: 2,
-            minCols: 60,
-            maxCols: 60,
-            minRows: 1,
-            maxRows: 100,
-            maxItemCols: 60,
-            minItemCols: 1,
-            maxItemRows: 100,
-            minItemRows: 1,
-            maxItemArea: 50000,
-            minItemArea: 1,
-            defaultItemCols: 1,
-            defaultItemRows: 1,
-            fixedRowHeight: 16,
-            keepFixedHeightInMobile: false,
-            keepFixedWidthInMobile: false,
-            scrollSensitivity: 10,
-            scrollSpeed: 20,
-            enableEmptyCellClick: true,
-            enableOccupiedCellDrop: false,
-            enableEmptyCellContextMenu: true,
-            enableEmptyCellDrop: false,
-            enableEmptyCellDrag: false,
-            emptyCellDragMaxCols: 50,
-            emptyCellDragMaxRows: 50,
-            ignoreMarginInRow: false,
-            draggable: {
-              enabled: this.isMagicModeEnabled,
-            },
-            resizable: {
-              enabled: this.isMagicModeEnabled,
-            },
-            swap: true,
-            pushItems: true,
-            disablePushOnDrag: false,
-            disablePushOnResize: false,
-            pushDirections: {
-              north: true,
-              east: true,
-              south: true,
-              west: true,
-            },
-            pushResizeItems: false,
-            displayGrid: DisplayGrid.OnDragAndResize,
-            disableWindowResize: false,
-            disableWarnings: false,
-            scrollToNewItems: false,
-          };
-        }, 500);
       });
 
     // this.setGridsterPolicy();
 
-    this.commonService.getPageListener().subscribe((page: number) => {
-      this.viewMap = this.commonService.getViewDetails().viewMap;
-      this.viewMapId = this.commonService.getViewDetails().viewMapId;
-      const [fieldKeys, fieldViewID, tableKeys, tableViewIDs, tableProjection] =
-        getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+    this.paginatorSubscription = this.commonService
+      .getPageListener()
+      .subscribe((page: number) => {
+        this.viewMap = this.commonService.getViewDetails().viewMap;
+        this.viewMapId = this.commonService.getViewDetails().viewMapId;
+        const [
+          fieldKeys,
+          fieldViewID,
+          tableKeys,
+          tableViewIDs,
+          tableProjection,
+        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-      let query: any = [];
-      let projection = fieldKeys;
-      let fieldviews_id: string[] = fieldViewID || [];
+        let query: any = [];
+        let projection = fieldKeys;
+        let fieldviews_id: string[] = fieldViewID || [];
 
-      this.tableKeys = tableKeys || [];
-      this.fieldViewIds = fieldViewID || [];
-      this.commonService.setFieldViewsId(fieldViewID);
-      this.commonService.setFieldProjection(projection);
-      this.fieldProjection = projection;
-      this.activePage += page;
+        this.tableKeys = tableKeys || [];
+        this.fieldViewIds = fieldViewID || [];
+        this.commonService.setFieldViewsId(fieldViewID);
+        this.commonService.setFieldProjection(projection);
+        this.fieldProjection = projection;
+        this.activePage += page;
 
-      let projectionTemp = this.commonService.getFieldProjection();
-      let tableQuery = [
-        [
-          this.tableKeys[0],
-          'skip',
-          this.resourcePerPage * (this.activePage - 1),
-        ],
-        [this.tableKeys[0], 'limit', this.resourcePerPage],
-      ];
-
-      let newFieldFormat = newGETFormat(
-        projectionTemp,
-        tableQuery,
-        this.tableKeys[0],
-        []
-      );
-
-      const data = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000001',
-        fields: {
-          projection: this.commonService.getFieldProjection(),
-          query: [
-            [
-              this.tableKeys[0],
-              'skip',
-              this.resourcePerPage * (this.activePage - 1),
-            ],
-            [this.tableKeys[0], 'limit', this.resourcePerPage],
+        let projectionTemp = this.commonService.getFieldProjection();
+        let tableQuery = [
+          [
+            this.tableKeys[0],
+            'skip',
+            this.resourcePerPage * (this.activePage - 1),
           ],
-          fieldViews: this.commonService.getFieldViewsId(),
-        },
-        collection: this.collection,
-      };
+          [this.tableKeys[0], 'limit', this.resourcePerPage],
+        ];
 
-      // const data = {
-      //   orgs_id: '00000002',
-      //   departments_id: '00000001',
-      //   users_id: '00000001',
-      //   roles_id: '00000001',
-      //   fields: newFieldFormat,
-      //   fieldViews: this.commonService.getFieldViewsId(),
-      //   collection: this.collection,
-      // };
-      this.isLoading = true;
-      this.backendService.read(data).subscribe(
-        (result: any) => {
-          console.log('!! response from read', result);
-          this.isLoading = false;
-          this.gridsterPolicy['header'] = structuredClone(
-            this.viewMap.header
-          ) as any;
-          makeGridsterPolicy(
-            this.gridsterPolicy['header'],
-            result.result.fields,
-            result.result.fieldView,
-            result.result.data,
-            this.resourceCount,
-            this.resourcePerPage,
-            this.activePage
-          );
+        let newFieldFormat = newGETFormat(
+          projectionTemp,
+          tableQuery,
+          this.tableKeys[0],
+          []
+        );
 
-          this.gridsterPolicy['body'] = structuredClone(
-            this.viewMap.body
-          ) as any;
-          makeGridsterPolicy(
-            this.gridsterPolicy['body'],
-            result.result.fields,
-            result.result.fieldView,
-            result.result.data
-          );
-        },
-        (error) => {
-          console.log('!! error from read', error);
+        const data = {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+          users_id: '00000001',
+          roles_id: '00000001',
+          fields: {
+            projection: this.commonService.getFieldProjection(),
+            query: [
+              [
+                this.tableKeys[0],
+                'skip',
+                this.resourcePerPage * (this.activePage - 1),
+              ],
+              [this.tableKeys[0], 'limit', this.resourcePerPage],
+            ],
+            fieldViews: this.commonService.getFieldViewsId(),
+          },
+          collection: this.collection,
+        };
+
+        // const data = {
+        //   orgs_id: '00000002',
+        //   departments_id: '00000001',
+        //   users_id: '00000001',
+        //   roles_id: '00000001',
+        //   fields: newFieldFormat,
+        //   fieldViews: this.commonService.getFieldViewsId(),
+        //   collection: this.collection,
+        // };
+        this.isLoading = true;
+        this.backendService.read(data).subscribe(
+          (result: any) => {
+            console.log('!! response from read', result);
+            this.isLoading = false;
+            this.gridsterPolicy['header'] = structuredClone(
+              this.viewMap.header
+            ) as any;
+            makeGridsterPolicy(
+              this.gridsterPolicy['header'],
+              result.result.fields,
+              result.result.fieldView,
+              result.result.data,
+              this.resourceCount,
+              this.resourcePerPage,
+              this.activePage
+            );
+
+            this.gridsterPolicy['body'] = structuredClone(
+              this.viewMap.body
+            ) as any;
+            makeGridsterPolicy(
+              this.gridsterPolicy['body'],
+              result.result.fields,
+              result.result.fieldView,
+              result.result.data
+            );
+          },
+          (error) => {
+            console.log('!! error from read', error);
+          }
+        );
+      });
+
+    this.ctaSubscription = this.commonService
+      .getCtaListener()
+      .subscribe((element: FieldInterface) => {
+        if (element.cta) {
+          if (element.cta['click']?.type == 0) {
+            this.ctaFunctionCaller(element);
+          }
         }
-      );
-    });
-
-    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
-      if (element.cta) {
-        if (element.cta['click']?.type == 0) {
-          this.ctaFunctionCaller(element);
-        }
-      }
-    });
+      });
 
     //! HERE VIEW_MAP ID IS HARDCODED
     setTimeout(() => {
@@ -615,6 +572,13 @@ export class ListViewComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChange) {}
+
+  ngOnDestroy() {
+    this.activatedRouteSubscription.unsubscribe();
+    this.magicModeToggleSubscription.unsubscribe();
+    this.paginatorSubscription.unsubscribe();
+    this.ctaSubscription.unsubscribe();
+  }
 
   //This function is responsible to get the view_map onInit
   getViewMap(_id: string) {
