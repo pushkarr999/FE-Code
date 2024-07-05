@@ -132,6 +132,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   listeningGridEvents: boolean = false;
   grid!: GridStack;
   rowOptions: GridStackOptions = {
+    animate: false,
     handle: '.drag',
     disableDrag: false,
     disableResize: false,
@@ -186,6 +187,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         );
 
         this.rowOptions = {
+          animate: false,
           column: this.totalColumnsInTable,
           handle: '.drag',
           staticGrid: true,
@@ -307,6 +309,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           previousWidget: GridStackNode,
           newWidget: GridStackNode
         ) => {
+          this.commonService.setWidgetDropped(previousWidget.el);
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );
@@ -314,10 +317,30 @@ export class TableComponent implements OnChanges, AfterViewInit {
           let dropId = previousWidget.el?.id;
 
           let data = [];
+          let item: any = {};
           if (dropId == 'components') {
             data = NEW_COMPONENT_DATA[id];
+            item = {
+              data: data,
+              action: 'create',
+            };
           } else if (dropId == 'newFields') {
             data = NEW_FIELDS_DATA[id];
+            item = {
+              data: data,
+              action: 'create',
+            };
+          } else if (dropId == 'existingField') {
+            let label = previousWidget.el?.getAttribute('label');
+            let key = previousWidget.el?.getAttribute('key');
+            let id = previousWidget.el?.getAttribute('field_id');
+            item = {
+              label,
+              action: 'existingFields',
+              key,
+              _id: id,
+              field_id: id,
+            };
           }
           let itemComponent = {
             x: newWidget.x,
@@ -326,12 +349,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             rows: newWidget.h,
           };
 
-          let item = {
-            data: data,
-            action: 'create',
-          };
-
-          if (data.length > 0) {
+          if (data.length > 0 || item.key !== undefined) {
             this.onEmptyCellTable(item, itemComponent);
             this.fieldDropped = true;
           }
@@ -460,17 +478,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
           ((this.totalColumnsInTable + 5) * width) / this.viewPortColumns
         );
         this.renderer.setStyle(elementTable, 'width', `${widthScroll}px`);
-
-        this.renderer.setStyle(
-          elementTable,
-          'background-size',
-          `100px 62px, calc(${
-            100 / (this.totalColumnsInTable + 5)
-          }% + 0px) 100px, 20px 20px, 20px 20px`
-        );
       }
       this.grid.column(this.totalColumnsInTable + 5, 'none');
       this.grid.compact();
+      console.log('Drag start of sidebar', this.totalColumnsInTable);
     });
 
     this.commonService
@@ -484,18 +495,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
             (this.totalColumnsInTable * width) / this.viewPortColumns
           );
           this.renderer.setStyle(element, 'width', `${widthScroll}px`);
-
-          this.renderer.setStyle(
-            element,
-            'background-size',
-            `100px 62px, calc(${
-              100 / this.totalColumnsInTable
-            }% + 0px) 100px, 20px 20px, 20px 20px`
-          );
         }
         this.grid.column(this.totalColumnsInTable, 'none');
         this.grid.compact();
-        console.log('Drag start of sidebar', this.totalColumnsInTable);
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
@@ -725,7 +727,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     }
 
     setTimeout(() => {
-      this.initializeGridStack();
+      // this.initializeGridStack();
     }, 100);
     // console.log("Last column before ", this.lastColumn)
     this.getLastColumn();
@@ -1437,13 +1439,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       this.createFields(fields, fieldViews);
     } else if (
-      action === 'existingField' &&
-      !keysInPolicy.includes(droppedElement['1240'].key)
+      action === 'existingFields' &&
+      !keysInPolicy.includes(item._id)
     ) {
-      droppedElement['1240']['layout'].x = itemComponent.x;
-      droppedElement['1240']['layout'].y = itemComponent.y;
+      droppedElement['layout'] = {};
+      droppedElement['layout'].x = itemComponent.x;
+      droppedElement['layout'].y = itemComponent.y;
+      droppedElement['layout'].rows = 1;
+      droppedElement['layout'].cols = 5;
 
-      // this.createExistingFieldViews(itemComponent, droppedElement);
+      this.createFieldViews(itemComponent, droppedElement);
     } else {
       this.throwError('Cannot add same field twice');
     }

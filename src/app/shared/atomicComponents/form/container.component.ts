@@ -68,6 +68,7 @@ export class ContainerComponent {
   @Input() totalColumns: number = 2;
   grid!: GridStack;
   rowOptions: GridStackOptions = {
+    animate: false,
     handle: '.drag',
     disableDrag: true,
     disableResize: true,
@@ -280,6 +281,7 @@ export class ContainerComponent {
 
   setGridStackOptions() {
     this.rowOptions = {
+      animate: false,
       // sizeToContent: true,
       handle: '.drag',
       disableDrag: true,
@@ -302,7 +304,7 @@ export class ContainerComponent {
     setTimeout(() => {
       console.log('Init gridstack');
 
-      this.initializeGridStack();
+      // this.initializeGridStack();
     }, 100);
   }
 
@@ -316,6 +318,7 @@ export class ContainerComponent {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
       this.rowOptions = {
+        animate: false,
         handle: '.drag',
         disableDrag: true,
         disableResize: true,
@@ -342,9 +345,11 @@ export class ContainerComponent {
       //   }% + 0px) 100px, 20px 20px, 20px 20px`
       // );
       console.log('Initializing gridstack', this.grid);
-      if (this.magicModeEnabled && !this.listeningGridEvents) {
-        this.gridstackEventListeners();
-      }
+      // if (this.magicModeEnabled && !this.listeningGridEvents) {
+      //   setTimeout(() => {
+      this.gridstackEventListeners();
+      //   }, 1000);
+      // }
       // this.applyCustomColumnStyles(60);
     }
   }
@@ -359,7 +364,7 @@ export class ContainerComponent {
 
   gridstackEventListeners() {
     if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
-      console.log('Listening to events in container');
+      console.log('Listening to events in container', this.grid);
 
       this.listeningGridEvents = true;
       this.grid.setStatic(false);
@@ -389,6 +394,8 @@ export class ContainerComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode
         ) => {
+          this.commonService.setWidgetDropped(previousWidget.el);
+          console.log('Listening to events in container dropped');
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );

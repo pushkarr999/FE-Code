@@ -272,6 +272,7 @@ export class UiBuilderComponent {
   grid!: GridStack;
   listeningGridEvents: boolean = false;
   rowOptions: GridStackOptions = {
+    animate: false,
     handle: '.drag',
     disableDrag: true,
     disableResize: true,
@@ -330,7 +331,7 @@ export class UiBuilderComponent {
   gridstackEventListeners() {
     if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
       this.listeningGridEvents = true;
-      this.grid.setStatic(false);
+      // this.grid.setStatic(false);
 
       // this.grid.opts.disableDrag = false;
       // this.grid.movable('.grid-stack-item', true);
@@ -372,6 +373,7 @@ export class UiBuilderComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode
         ) => {
+          this.commonService.setWidgetDropped(previousWidget.el);
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );
@@ -407,7 +409,7 @@ export class UiBuilderComponent {
   setGridStackOptions() {
     this.rowOptions = {
       handle: '.drag',
-
+      animate: false,
       disableDrag: true,
       disableResize: true,
       cellHeight: 16,
@@ -432,7 +434,7 @@ export class UiBuilderComponent {
       this.viewMapId = Math.random().toString();
     }
 
-    this.initializeGridStack();
+    // this.initializeGridStack();
     // this.applyCustomColumnStyles(60);
   }
 

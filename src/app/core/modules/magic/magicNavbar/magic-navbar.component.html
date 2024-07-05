@@ -1,8 +1,19 @@
 <div class="magicToolbar">
   <div class="magicTabs">
-    <div class="tab" [ngClass]="[tab.active?'activeTab':'',tab.disabled?'disabled':''] "
-      *ngFor=" let tab of tabs;let index=index" (click)=" selectTab(index,tab.disabled)">
-      <mat-icon class="tabIcon" *ngIf=" tab.icon!=undefined " [svgIcon]="tab.icon"></mat-icon>
+    <div
+      class="tab"
+      [ngClass]="[
+        tab.active ? 'activeTab' : '',
+        tab.disabled ? 'disabled' : ''
+      ]"
+      *ngFor="let tab of tabs; let index = index"
+      (click)="selectTab(index, tab.disabled)"
+    >
+      <mat-icon
+        class="tabIcon"
+        *ngIf="tab.icon != undefined"
+        [svgIcon]="tab.icon"
+      ></mat-icon>
     </div>
     <div></div>
   </div>
@@ -28,6 +39,7 @@
           </div>
         </div>
       </div>
+
       <div class="grid-stack editable fieldArea" id="gridNewFields" #fieldsTab>
         <div class="title">New Field</div>
         <div
@@ -45,6 +57,7 @@
           </div>
         </div>
       </div>
+
       <div class="existingfieldArea">
         <!-- <div class="title">Existing Fields</div> -->
         <app-magic-accordions
@@ -54,6 +67,7 @@
         ></app-magic-accordions>
       </div>
     </div>
+
     <div *ngIf="activeTabIndex == 1" class="viewMapTabArea">
       <ng-container *ngFor="let item of viewMapTabProperties">
         <app-magic-checkbox
@@ -77,6 +91,7 @@
         ></app-magic-button>
       </div>
     </div>
+
     <div *ngIf="activeTabIndex == 2">
       <app-magic-accordions
         [label]="'TV'"
@@ -100,6 +115,7 @@
         ></app-magic-button>
       </div>
     </div>
+
     <div *ngIf="activeTabIndex == 3" class="fieldsTab">
       <ng-container *ngFor="let item of fieldsTabProperties">
         <app-magic-textbox
@@ -129,12 +145,10 @@
           [element]="{label:'SAVE',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"
         ></app-magic-button>
       </div>
-
     </div>
   </div>
   <div class="magicToolbarFooter">
     <div class="exitButton" (click)="closeMagicMode()">
-
       <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> Exit
     </div>
   </div>

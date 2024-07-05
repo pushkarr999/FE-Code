@@ -824,6 +824,7 @@ export class TabsComponent implements AfterViewInit {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
         }
         let rowOptions: GridStackOptions = {
+          animate: false,
           handle: '.drag',
           disableDrag: false,
           disableResize: true,

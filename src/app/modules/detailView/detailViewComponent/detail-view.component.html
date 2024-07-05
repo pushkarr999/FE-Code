@@ -4,7 +4,6 @@
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder
       [bgColor]="'#fff'"
-      [gridsterOptions]="headerGridsterOptions"
       [gridsterPolicy]="gridsterPolicy['header']"
       [gridKey]="'header'"
       [viewMap]="viewMap"
@@ -15,12 +14,10 @@
 
   <div class="bodydetailView">
     <div class="overlayLoader" *ngIf="isBodyLoading">
-
       <app-loader class="loader"></app-loader>
     </div>
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
-      [gridsterOptions]="gridsterOptions"
       [gridsterPolicy]="gridsterPolicy['body']"
       *ngIf="!isBodyLoading"
       [gridKey]="'body'"
@@ -32,7 +29,6 @@
   <div class="footerdetailView">
     <app-ui-builder
       [bgColor]="'#fff'"
-      [gridsterOptions]="headerGridsterOptions"
       [gridsterPolicy]="gridsterPolicy['footer']"
       [viewMap]="viewMap"
       [viewMapId]="viewMapId + 'body'"

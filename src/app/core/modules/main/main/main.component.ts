@@ -1440,9 +1440,12 @@ export class MainComponent {
     this.commonService.setBreadcrumb(this.breadcrumb);
 
     if (this.router.url.includes('magic=true')) {
-      this.commonService.setMagicModeToggle({
-        isMagicEnabled: true,
-      });
+      console.log('URL has Magic');
+      setTimeout(() => {
+        this.commonService.setMagicModeToggle({
+          isMagicEnabled: true,
+        });
+      }, 100);
     }
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {

@@ -1,53 +1,97 @@
-<mat-accordion *ngIf="existingFieldList && existingFieldList.length>0">
+<mat-accordion *ngIf="existingFieldList && existingFieldList.length > 0">
   <mat-expansion-panel>
     <mat-expansion-panel-header>
       <mat-panel-title>
-        {{label}}
+        {{ label }}
       </mat-panel-title>
     </mat-expansion-panel-header>
     <div class="existingfieldCards">
+      <app-magic-textbox
+        style="margin-bottom: 0.5rem"
+        [element]="searchField"
+        (change)="onChange($event)"
+      ></app-magic-textbox>
 
-      <app-magic-textbox style="margin-bottom: 0.5rem;" [element]="searchField"
-        (change)="onChange($event)"></app-magic-textbox>
-      <app-magic-cards style="flex-grow: 2;" [element]="item" *ngFor="let item of filteredList"></app-magic-cards>
+      <div class="grid-stack editable" id="gridExistingFields">
+        <div
+          id="existingField"
+          class="grid-stack-item"
+          *ngFor="let item of filteredList; index as i"
+          [attr.gs-x]="0"
+          [attr.gs-y]="i"
+          [attr.gs-w]="1"
+          [attr.gs-h]="1"
+          [attr.gs-no-resize]="false"
+        >
+          <div class="grid-stack-content" [id]="item._id">
+            <app-magic-cards
+              style="flex-grow: 2"
+              [element]="item"
+            ></app-magic-cards>
+          </div>
+        </div>
+      </div>
     </div>
   </mat-expansion-panel>
-
 </mat-accordion>
-
 
 <mat-accordion *ngIf="element">
   <mat-expansion-panel>
     <mat-expansion-panel-header>
-      <mat-panel-title>
-        TV
-      </mat-panel-title>
+      <mat-panel-title> TV </mat-panel-title>
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <app-magic-checkbox [selectedElement]="element"
-        [element]="{label:'Hide',canEdit:true,key:'1440.isVisible', fValue:element['1440.isVisible']}"></app-magic-checkbox>
+      <app-magic-checkbox
+        [selectedElement]="element"
+        [element]="{
+          label: 'Hide',
+          canEdit: true,
+          key: '1440.isVisible',
+          fValue: element['1440.isVisible']
+        }"
+      ></app-magic-checkbox>
       <app-magic-textarea
-        [element]="{label:'Change theme',fIcon:'fullscreen',fValue:element['1440.theme']}"></app-magic-textarea>
+        [element]="{
+          label: 'Change theme',
+          fIcon: 'fullscreen',
+          fValue: element['1440.theme']
+        }"
+      ></app-magic-textarea>
       <!-- [element]="{label:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
     </div>
   </mat-expansion-panel>
   <mat-expansion-panel>
     <mat-expansion-panel-header>
-      <mat-panel-title>
-        Desktop
-      </mat-panel-title>
+      <mat-panel-title> Desktop </mat-panel-title>
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <app-magic-checkbox [selectedElement]="element"
-        [element]="{label:'Hide',canEdit:true,key:'1240.isVisible',fValue:element['1240.isVisible']}"></app-magic-checkbox>
+      <app-magic-checkbox
+        [selectedElement]="element"
+        [element]="{
+          label: 'Hide',
+          canEdit: true,
+          key: '1240.isVisible',
+          fValue: element['1240.isVisible']
+        }"
+      ></app-magic-checkbox>
       <app-magic-textarea
-        [element]="{label:'Change theme',fIcon:'fullscreen',fValue:element['1240.theme']}"></app-magic-textarea>
-      <app-magic-textarea [element]="{label:'Change theme',fIcon:'fullscreen',fValue:element['1240.theme']}"
-        [selectedElement]="element"></app-magic-textarea>
+        [element]="{
+          label: 'Change theme',
+          fIcon: 'fullscreen',
+          fValue: element['1240.theme']
+        }"
+      ></app-magic-textarea>
+      <app-magic-textarea
+        [element]="{
+          label: 'Change theme',
+          fIcon: 'fullscreen',
+          fValue: element['1240.theme']
+        }"
+        [selectedElement]="element"
+      ></app-magic-textarea>
       <!-- [element]="{label:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
     </div>
   </mat-expansion-panel>
-
 </mat-accordion>

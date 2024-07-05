@@ -67,6 +67,7 @@ export class CommonService {
     element: GridHTMLElement;
   }>();
   private widgetDeleted = new Subject<any>();
+  private widgetDropped = new Subject<any>();
   private widgetDragStop = new Subject<{
     event: Event;
     element: GridHTMLElement;
@@ -76,11 +77,18 @@ export class CommonService {
     [key: string]: { [key: string]: FieldInterface };
   }>({});
 
+  getWidgetDropped() {
+    return this.widgetDropped.asObservable();
+  }
   getWidgetDeleted() {
     return this.widgetDeleted.asObservable();
   }
   getCompleteViewMap() {
     return this.completeViewMap.asObservable();
+  }
+
+  setWidgetDropped(element: any) {
+    this.widgetDropped.next(element);
   }
 
   setWidgetDeleted(element: any) {

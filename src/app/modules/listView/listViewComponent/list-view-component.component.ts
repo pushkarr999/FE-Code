@@ -422,7 +422,9 @@ export class ListViewComponent implements OnInit {
 
   ngOnInit() {
     // this.collection = this.route;
-
+    if (this.route.url.includes('magic=true')) {
+      this.isMagicModeEnabled = true;
+    }
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];

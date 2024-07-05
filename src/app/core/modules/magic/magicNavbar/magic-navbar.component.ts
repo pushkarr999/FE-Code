@@ -41,12 +41,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   selectedElement!: FieldInterface;
   completeViewMap!: any;
   currentViewMapName: any;
+  draggedItem: any;
   isListPage: boolean = this.router.url.includes('list');
   deleteFieldViewSubscription!: Subscription;
   deleteFieldSubscription!: Subscription;
   gridComponents!: GridStack;
   gridNewFields!: GridStack;
   rowOptions: GridStackOptions = {
+    animate: false,
     handle: '.drag',
     disableDrag: false,
     disableResize: true,
@@ -59,9 +61,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     draggable: {
       handle: '.drag',
       scroll: true,
-    },
-    resizable: {
-      handles: 'e, se, s, sw, w',
     },
   };
   tabs: Array<magictabInterface> = [
@@ -290,8 +289,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           },
         },
         {
-          // !SCREEN SIZE HARDCODED
-
           isVisible: true,
           '1240': {
             valRepresentation: 11,
@@ -617,7 +614,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   ngOnInit() {
     this.activeTabIndex = 0;
     console.log('current route ', this.router.url);
-    this.getComponentRow();
+
     this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
@@ -633,6 +630,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           }
         });
       });
+
+    this.commonService.getWidgetDropped().subscribe((draggedItem: any) => {
+      // draggedItem.setAttribute('gs-y', '1');
+      console.log('Widget Adding', draggedItem);
+      const id = draggedItem.id;
+      // Create the new div element
+      draggedItem.setAttribute('gs-x', this.draggedItem.x);
+      draggedItem.setAttribute('gs-y', this.draggedItem.y);
+      draggedItem.setAttribute('gs-w', this.draggedItem.w);
+      draggedItem.setAttribute('gs-h', this.draggedItem.h);
+
+      if (id == 'components') {
+        // Append the new div to gridNewFields
+        this.gridComponents.el.appendChild(draggedItem);
+
+        // Make the new div a widget
+        this.gridComponents.makeWidget(draggedItem);
+      } else if (id == 'newFields') {
+        // Append the new div to gridNewFields
+        this.gridNewFields.el.appendChild(draggedItem);
+
+        // Make the new div a widget
+        this.gridNewFields.makeWidget(draggedItem);
+      }
+    });
 
     this.disbaleFieldsBasedonUrl(this.router.url);
     this.router.events.subscribe((event) => {
@@ -760,21 +782,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     console.log('toggleDISABLED TAB ', this.tabs);
   }
 
-  getComponentRow() {
-    // const list = []
-    this.componentRow = [];
-    for (let i = 0; i < this.componentList.length; i++) {
-      this.componentRow.push({
-        x: (i % 4) * 3 + 1,
-        y: ((i - (i % 4)) / 4) * 2 + 1,
-        w: 1,
-        h: 1,
-      });
-    }
-    // console.log("Get component row ", list)
-    // return list
-  }
-
   closeMagicMode() {
     this.commonService.callCta({
       cta: {
@@ -851,7 +858,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.existingFieldList = [];
     this.backendService.read(data).subscribe(
       (result: any) => {
-        console.log('getExistingFields success', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
@@ -862,13 +868,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             // help: VALUE_TYPE_ENUM[field.valueType as number],
           };
 
-          console.log(
-            'EXISTING field',
-            field.type,
-            TYPE_ENUM[field.type as number],
-            TYPE_ENUM[field.type as number] || 'string',
-            existingField
-          );
           this.existingFieldList.push(existingField);
         });
         this.isLoading = false;
@@ -1225,6 +1224,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     );
   }
+
   deleteField() {
     const deleteFieldAlert = this.dialog.open(PopupComponent, {
       height: '15rem', // 55rem
@@ -1329,12 +1329,19 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         'dragstart',
         (event: Event, el: GridItemHTMLElement) => {
           let node: GridStackNode = el.gridstackNode || {};
+          this.draggedItem = {
+            x: node.x,
+            y: node.y,
+            w: node.w,
+            h: node.h,
+          };
           if (this.router.url.includes('list?')) {
             node.w = 5;
           }
           if (this.router.url.includes('detail?')) {
             node.w = 1;
           }
+
           this.commonService.setWidgetDragStart(event, el);
         }
       );
@@ -1366,13 +1373,28 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.gridNewFields.on(
         'dragstart',
         (event: Event, el: GridItemHTMLElement) => {
+          // Clone the dragged item
+          // const clonedItem = el.cloneNode(true);
+
+          // Replace the original item with the clone
+          // setTimeout(() => {
+          //   if (el.parentNode) el.parentNode.replaceChild(clonedItem, el);
+          // }, 100);
+
           let node: GridStackNode = el.gridstackNode || {};
+          this.draggedItem = {
+            x: node.x,
+            y: node.y,
+            w: node.w,
+            h: node.h,
+          };
           if (this.router.url.includes('list?')) {
             node.w = 5;
           }
           if (this.router.url.includes('detail?')) {
             node.w = 1;
           }
+
           this.commonService.setWidgetDragStart(event, el);
         }
       );
