@@ -82,7 +82,7 @@ export class ContainerComponent {
     disableResize: true,
     cellHeight: 24,
 
-    float: true,
+    float: false,
     minRow: 10,
     acceptWidgets: true,
     draggable: {
@@ -182,8 +182,9 @@ export class ContainerComponent {
           this.magicModeEnabled = element['isMagicEnabled'];
         // this.gridster.gridRenderer.updateGridster();
         // this.gridster.$options.api.resize();
-
         // this.setGridsterOptions();
+        console.log('Magic Mode has been toggled');
+
         if (this.magicModeEnabled) {
           this.gridstackEventListeners();
         } else {
@@ -430,7 +431,7 @@ export class ContainerComponent {
       disableDrag: true,
       disableResize: true,
       cellHeight: 24,
-      float: true,
+      float: false,
       minRow: 10,
       acceptWidgets: true,
       draggable: {
