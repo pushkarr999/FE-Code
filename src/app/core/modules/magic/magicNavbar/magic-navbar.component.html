@@ -64,6 +64,8 @@
         <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11"></app-magic-textbox>
         <app-magic-toggle style="margin-right:1.75rem" [element]="item"
           *ngIf="item.valRepresentation==19"></app-magic-toggle>
+        <app-magic-textarea *ngIf="item.valRepresentation==12" [isExpression]="true" [selectedElement]="selectedElement"
+          [element]="item"></app-magic-textarea>
       </ng-container>
 
       <div class="buttonDiv">

@@ -1,0 +1,38 @@
+.expressionBuilderContainer {
+  background-color: #373a3d;
+  height: 100%;
+  width: 100%;
+  .expressionsBuilder {
+    .expression {
+      display: flex;
+    }
+    .matIcon {
+      cursor: pointer;
+    }
+    .childExpression {
+      margin-left: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  .header,
+  .footer {
+    background-color: #282b2e;
+    height: 2.5rem;
+  }
+}
+
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: #373a3d !important;
+}
+
+.addNew {
+  font-family: Poppins;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.6px;
+  text-align: left;
+  color: #30d5c8;
+  display: flex;
+  align-items: center;
+}

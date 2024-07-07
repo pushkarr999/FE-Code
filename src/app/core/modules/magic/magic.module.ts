@@ -14,6 +14,8 @@ import { MagicTextareaComponent } from './magicTextarea/magic-textarea.component
 import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 import { FormsModule } from '@angular/forms';
 import { MagicNavigationComponent } from './magicNavigation/magic-navigation.component';
+import { MagicExpressionBuilderComponent } from './magic-expression-builder/magic-expression-builder.component';
+import { ExpressionComponent } from './expression/expression.component';
 
 @NgModule({
   declarations: [
@@ -27,8 +29,14 @@ import { MagicNavigationComponent } from './magicNavigation/magic-navigation.com
     MagicButtonComponent,
     MagicTextareaComponent,
     MagicNavigationComponent,
+    MagicExpressionBuilderComponent,
+    ExpressionComponent,
   ],
-  imports: [CommonModule, MaterialModule, DirectivesModule,FormsModule],
-  exports: [MagicNavbarComponent, MagicNavigationComponent],
+  imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
+  exports: [
+    MagicNavbarComponent,
+    MagicNavigationComponent,
+    MagicExpressionBuilderComponent,
+  ],
 })
 export class MagicModule {}

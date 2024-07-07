@@ -816,3 +816,155 @@ export function updateKeyInViewMap(
   }
   return shouldStop;
 }
+
+type Operator = 'and' | 'or';
+type Comparison = 'eq' | 'neq' | 'gt' | 'lt' | 'gte' | 'lte';
+
+interface Expression {
+  operator: Operator | Comparison;
+  field?: string;
+  value?: any;
+  expression?: Expression[];
+}
+
+export function parseInfixToJSON(infix: string): Expression {
+  const tokens = tokenize(infix);
+  console.log('tokens ', tokens);
+  return parseExpression(tokens);
+}
+
+function tokenize(infix: string): string[] {
+  return (
+    infix.match(
+      /\(|\)|[\w.]+|==|!=|>|<|>=|<=|and|or|"[^"]*"|True|False|\d+/g
+    ) || []
+  );
+}
+
+function parseExpression(tokens: string[]): Expression {
+  const stack: Expression[] = [];
+  let currentExpr: Expression = { operator: 'and', expression: [] };
+
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+
+    if (token === '(') {
+      stack.push(currentExpr);
+      currentExpr = { operator: 'and', expression: [] };
+    } else if (token === ')') {
+      const expr = currentExpr;
+      currentExpr = stack.pop()!;
+      currentExpr.expression!.push(expr);
+    } else if (token === 'and' || token === 'or') {
+      currentExpr.operator = token;
+    } else {
+      const comparison = parseComparison(tokens.slice(i));
+      i += 2; // Skip the operator and value tokens
+      currentExpr.expression!.push(comparison);
+    }
+  }
+
+  return simplifyExpression(currentExpr);
+}
+
+function parseComparison(tokens: string[]): Expression {
+  const [field, op, value] = tokens;
+  return {
+    field,
+    operator: convertOperator(op),
+    value: convertValue(value),
+  };
+}
+
+function convertOperator(op: string): Comparison {
+  switch (op) {
+    case '==':
+      return 'eq';
+    case '!=':
+      return 'neq';
+    case '>':
+      return 'gt';
+    case '<':
+      return 'lt';
+    case '>=':
+      return 'gte';
+    case '<=':
+      return 'lte';
+    default:
+      throw new Error(`Unknown operator: ${op}`);
+  }
+}
+
+function convertValue(value: string): any {
+  if (value === 'True') return true;
+  if (value === 'False') return false;
+  if (value.startsWith('"') && value.endsWith('"')) return value.slice(1, -1);
+  if (!isNaN(Number(value))) return Number(value);
+  return value;
+}
+
+function simplifyExpression(expr: Expression): Expression {
+  if (expr.expression) {
+    expr.expression = expr.expression.map(simplifyExpression);
+    if (expr.expression.length === 1) {
+      return expr.expression[0];
+    }
+  }
+  return expr;
+}
+export function jsonToInfix(json: any) {
+  function buildInfix(expression: any) {
+    if (expression.field) {
+      // Base case: single condition
+      return `${expression.field} ${
+        expression.operator === 'eq' ? '==' : expression.operator
+      } ${
+        typeof expression.value === 'string'
+          ? `"${expression.value}"`
+          : expression.value
+      }`;
+    } else if (expression.operator) {
+      // Recursive case: handle nested expressions
+      const subExpressions = expression.expression.map(buildInfix);
+      const operator = expression.operator === 'and' ? 'and' : 'or';
+      return `(${subExpressions.join(` ${operator} `)})`;
+    }
+    return '';
+  }
+
+  // Remove outer parentheses for the top-level expression
+  const infix = buildInfix(json);
+  return infix.startsWith('(') && infix.endsWith(')')
+    ? infix.slice(1, -1)
+    : infix;
+}
+export function flattenExpression(expr: Expression): Expression {
+  if (!expr.expression) {
+    return expr;
+  }
+
+  let flattenedExpressions: Expression[] = [];
+
+  for (let subExpr of expr.expression) {
+    const flattenedSubExpr = flattenExpression(subExpr);
+
+    if (
+      flattenedSubExpr.operator === expr.operator &&
+      (expr.operator === 'and' || expr.operator === 'or')
+    ) {
+      // If the sub-expression has the same operator as the parent,
+      // add its expressions to the parent's level
+      flattenedExpressions = flattenedExpressions.concat(
+        flattenedSubExpr.expression || [flattenedSubExpr]
+      );
+    } else {
+      // Otherwise, add the sub-expression as is
+      flattenedExpressions.push(flattenedSubExpr);
+    }
+  }
+
+  return {
+    ...expr,
+    expression: flattenedExpressions,
+  };
+}

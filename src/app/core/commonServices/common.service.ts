@@ -60,6 +60,8 @@ export class CommonService {
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
   private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private toggledExpressionBuilderOperatorSubscription =
+    new BehaviorSubject<boolean>(false);
   private navbarPolicyListener = new BehaviorSubject<{
     [key: string]: { [key: string]: FieldInterface };
   }>({});
@@ -364,5 +366,12 @@ export class CommonService {
 
   clearGlobalSave() {
     this.globalSaveForms = {};
+  }
+
+  setToggleinExpressionBuilder() {
+    this.toggledExpressionBuilderOperatorSubscription.next(true);
+  }
+  getToggledExpressionBuilderOperatorSubscription() {
+    return this.toggledExpressionBuilderOperatorSubscription.asObservable();
   }
 }

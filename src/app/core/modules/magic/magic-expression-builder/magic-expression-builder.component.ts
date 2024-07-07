@@ -1,0 +1,286 @@
+import { Component, Inject, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { TYPE_ENUM } from 'src/app/utilities/constants/constants';
+import {
+  parseInfixToJSON,
+  jsonToInfix,
+  flattenExpression,
+} from 'src/app/utilities/helpers';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+@Component({
+  selector: 'app-magic-expression-builder',
+  templateUrl: './magic-expression-builder.component.html',
+  styleUrls: ['./magic-expression-builder.component.scss'],
+})
+export class MagicExpressionBuilderComponent implements OnInit {
+  isLoading: boolean = false;
+  existingFieldList: any[] = [];
+  // expression: any = ['deviceListTable', 'limit', 1];
+  // expression: any = [
+  //   'and',
+  //   ['activity', 'eq', 1],
+  //   ['location', 'gte', 'mumbai'],
+  // ];
+  // expression: any = [
+  //   'and',
+  //   ['state', 'eq', 1],
+  //   ['or', ['activity', 'eq', 1], ['location', 'gte', 'mumbai']],
+  // ];
+
+  // [
+  //   [
+  //     'and',
+  //     ['state', 'eq', 1],
+  //     [
+  //       'or',
+  //       ['activity', 'eq', 1],
+  //       ['and', ['location', 'gte', 'mumbai'], ['location', 'gte', 'mumbai2']],
+  //     ],
+  //   ]
+  // ]
+
+  // expression: any = [
+  //   'and',
+  //   ['state', 'eq', 1],
+  //   [
+  //     'or',
+  //     ['activity', 'eq', 1],
+  //     ['and', ['location', 'gte', 'mumbai'], ['location', 'gte', 'mumbai2']],
+  //   ],
+  // ];
+  expression: any =
+    '_id == 1 and fields.desc == True and ( country_id == 001 or phone_sanitized == "" or ( email == "" and lang == "en_IN" ) or type == "contact" )';
+  expressionBuilderArray: any = {
+    // operator: 'and',
+    // expression: [
+    //   { field: '_id', operator: 'eq', value: 1 },
+    //   { field: 'is_blacklisted', operator: 'eq', value: true },
+    //   {
+    //     operator: 'or',
+    //     expression: [
+    //       { field: 'country_id', operator: 'eq', value: '001' },
+    //       { field: 'phone_sanitized', operator: 'eq', value: '' },
+    //       {
+    //         operator: 'or',
+    //         expression: [
+    //           { field: 'email', operator: 'eq', value: '' },
+    //           { field: 'lang', operator: 'eq', value: 'en_IN' },
+    //         ],
+    //       },
+    //       { field: 'type', operator: 'eq', value: 'contact' },
+    //     ],
+    //   },
+    // ],
+  };
+
+  // expression: any = ['or', ['activity', 'eq', 1], ['location', 'eq', 'mumbai']];
+
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService,
+    public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
+    @Inject(MAT_DIALOG_DATA) public elementData: any
+  ) {}
+
+  ngOnInit(): void {
+    console.log('elementData ', this.elementData);
+    // this.expressionBuilderArray = transformExpression(this.expression);
+    this.getExistingFields();
+    this.commonService
+      .getToggledExpressionBuilderOperatorSubscription()
+      .subscribe((data: boolean) => {
+        console.log('EXPRESSionBUILDERARRay ', data);
+
+        if (data) {
+          const tempExpression = jsonToInfix(this.expressionBuilderArray);
+          console.log(
+            'toggleed  ',
+            this.expressionBuilderArray,
+            tempExpression
+          );
+          this.expressionBuilderArray = parseInfixToJSON(tempExpression);
+          this.expressionBuilderArray = flattenExpression(
+            this.expressionBuilderArray
+          );
+          console.log('EXPRESSionBUILDERARRay ', this.expressionBuilderArray);
+        }
+      });
+    // this.expression = this.expression.replaceAll(/\s/g, '');
+    this.expressionBuilderArray = parseInfixToJSON(this.expression);
+    console.log(
+      'transformExpression(this.expression) ',
+      this.expressionBuilderArray,
+      this.expression
+    );
+
+    // console.log(
+    //   'reverese  transformExpression(this.expression) ',
+    //   transformBuilderToExpression(this.expressionBuilderArray)
+    // );
+    console.log(
+      'reverese      convertJSONToPrefix(this.expression) '
+      // convertJSONToPrefix(this.expressionBuilderArray)
+    );
+
+    console.log('EXPRESSionBUILDERARRay ', this.expressionBuilderArray);
+  }
+
+  // returnField(field: FieldInterface, fValue: string) {
+  //   return { ...field, fValue: fValue };
+  // }
+  // addExpression(index: number) {
+  //   const newExpression = ['', '', ''];
+  //   this.expressionBuilderArray = [
+  //     ...this.expressionBuilderArray.slice(0, index + 1),
+  //     newExpression,
+  //     ...this.expressionBuilderArray.slice(index + 1),
+  //   ];
+  // }
+  // deleteExpression(index: number): void {
+  //   // this.expressionBuilderArray =
+  //   this.expressionBuilderArray.splice(index, 1);
+  // }
+  // addChildExpression(parentIndex: any, childIndex: any) {
+  //   console.log('adding child expression');
+  //   const newExpression = ['', '', ''];
+  //   this.expressionBuilderArray[parentIndex][0].childs = [
+  //     ...this.expressionBuilderArray[parentIndex][0].childs.slice(
+  //       0,
+  //       childIndex + 1
+  //     ),
+  //     newExpression,
+  //     ...this.expressionBuilderArray[parentIndex][0].childs.slice(
+  //       childIndex + 1
+  //     ),
+  //   ];
+  //   console.log(
+  //     'adding child expression ',
+  //     this.expressionBuilderArray[parentIndex]
+  //   );
+  // }
+  // deleteChildExpression(parentIndex: any, childIndex: any) {
+  //   this.expressionBuilderArray[parentIndex][0]['childs'].splice(childIndex, 1);
+  // }
+
+  saveExpression(): void {
+    console.log('EXPRESSION ', this.expressionBuilderArray);
+    //> this.expression=this.elementData['query.userQuery']
+    this.expression = jsonToInfix(this.expressionBuilderArray);
+    console.log(' saveExpression ', this.expression, this.elementData);
+    this.elementData['query.userQuery'] = this.expression;
+    this.commonService.setCodeUpdate(this.expression);
+    this.dialogRef.close();
+    // console.log(
+    //   '  transformBuilderToExpression(this.expressionBuilderArray) ',
+    //   transformBuilderToExpression(this.expressionBuilderArray)
+    // );
+  }
+  expressionChange(expression: any) {
+    console.log('setting expression ', expression);
+    this.expressionBuilderArray = expression;
+  }
+  checkIfExpressionPresent() {
+    return Object.keys(this.expressionBuilderArray).length > 0;
+  }
+  addNewRule() {
+    const expressionBuilderKeys = Object.keys(this.expressionBuilderArray);
+    console.log(
+      'expressionBuilder ',
+      this.expressionBuilderArray,
+      expressionBuilderKeys
+    );
+    if (
+      this.expressionBuilderArray.expression != undefined &&
+      expressionBuilderKeys.length > 0
+    ) {
+      this.expressionBuilderArray.expression.push({
+        field: '',
+        operator: '',
+        value: '',
+      });
+    } else if (this.expressionBuilderArray.expression == undefined) {
+      const expression = {
+        operator: 'and',
+        expression: [
+          this.expressionBuilderArray,
+          {
+            field: '',
+            operator: '',
+            value: '',
+          },
+        ],
+      };
+      this.expressionBuilderArray = expression;
+    } else {
+      this.expressionBuilderArray = {
+        field: '',
+        operator: '',
+        value: '',
+      };
+    }
+    // this.expressionBuilderArray
+  }
+  getExistingFields() {
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: {
+        projection: {
+          fieldListTable: {
+            label: 1,
+            key: 1,
+            type: 1,
+          },
+        },
+        query: [
+          ['fieldListTable', 'skip', 0],
+          // ['fieldListTable', 'limit', 2],
+          // ["name","groupList",""]
+        ],
+        fieldViews: [
+          '00000125',
+          '00000124',
+          '00000123',
+          '00000130',
+          '00000211',
+        ],
+      },
+      collection: 'fields',
+    };
+    this.isLoading = true;
+    this.existingFieldList = [];
+    this.backendService.read(data).subscribe(
+      (result: any) => {
+        console.log('getExistingFields success', result);
+        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
+          const existingField = {
+            ...field,
+            icon: TYPE_ENUM[field.type as number] || 'string',
+            action: 'existingField',
+            field_id: field['_id'],
+            // key: field['_id'],
+            // help: VALUE_TYPE_ENUM[field.valueType as number],
+          };
+
+          // console.log(
+          //   'EXISTING field',
+          //   field.type,
+          //   TYPE_ENUM[field.type as number],
+          //   TYPE_ENUM[field.type as number] || 'string',
+          //   existingField
+          // );
+          this.existingFieldList.push(existingField);
+        });
+        this.isLoading = false;
+      },
+      (err: any) => {
+        console.log('getExistingFields error: ', err);
+      }
+    );
+  }
+}

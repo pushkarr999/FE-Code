@@ -13,6 +13,10 @@ export default interface FieldInterface {
   access?: any;
   accessControl?: boolean;
   isMultiSelect?: boolean;
+  query?: {
+    userQuery?: string[];
+    defaultQuery?: string[];
+  };
   disabled?: boolean;
   maxSelect?: number;
   pattern?: string;

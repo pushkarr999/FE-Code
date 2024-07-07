@@ -1,0 +1,55 @@
+.expression {
+  display: flex;
+}
+.custom-chip-toggle {
+  display: flex;
+  align-items: center;
+
+  user-select: none;
+
+  border: 1px solid var(--chip-border-color);
+  border-radius: 1rem;
+  padding: 0rem 0.75rem;
+  background-color: var(--chip-background-color);
+  height: 1.5rem;
+  overflow: hidden;
+  width: max-content;
+  font-size: var(--chip-font-size);
+  font-weight: var(--chip-font-weight);
+  line-height: var(--chip-line-height);
+  margin-right: 0.25rem;
+  cursor: pointer;
+  p {
+    display: contents;
+    font-family: Poppins;
+    font-size: 12.16px;
+    font-weight: 400;
+    // line-height: 15.8px;
+    // text-align: left;
+    color: #6c757d;
+  }
+}
+
+.childExpression {
+  margin-left: 2rem;
+}
+.matIcon {
+  cursor: pointer;
+}
+
+.expressionContainer {
+  background-color: #373a3d;
+  // height: 100%;
+  // width: 100%;
+
+  padding: 1.5rem;
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    height: 24px !important;
+    min-height: 24px !important;
+  }
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+}

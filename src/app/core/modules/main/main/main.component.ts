@@ -39,6 +39,8 @@ import {
   makeGridsterPolicy,
 } from 'src/app/utilities/helpers';
 import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
+
+import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -1428,7 +1430,7 @@ export class MainComponent {
   }
   ngOnInit() {
     console.log('main component init', this.router);
-
+    // this.openExpressionBuilder();
     const userDetails: UserDetailInterface = {
       roleId: '00000002',
     };
@@ -2348,6 +2350,13 @@ export class MainComponent {
         },
         modalPolicy: this.codeModalPolicy,
       },
+    });
+  }
+  openExpressionBuilder() {
+    this.dialog.open(MagicExpressionBuilderComponent, {
+      height: '80vh', // 55rem
+      width: '55rem', // 35rem
+      data: {},
     });
   }
 

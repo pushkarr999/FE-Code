@@ -1,7 +1,6 @@
 <!-- this is the main screen div -->
 <app-loader class="loader" *ngIf="isLoading == true"></app-loader>
 <div *ngIf="isLoading != true" id="mainContainer" class="magicModeContainer">
-  <button (click)="logout()">Logout</button>
   <!-- <div id="item" *ngIf="false">
     <div class="header">
       <div id="header">Edit Properties</div>
@@ -45,6 +44,7 @@
           </div>
         </div>
         <router-outlet></router-outlet>
+
       </div>
     </div>
   </div>

@@ -103,6 +103,9 @@
 }
 
 .magicDropdownContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   ::ng-deep
     .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined)
     .mat-mdc-form-field-infix {

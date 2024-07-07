@@ -37,7 +37,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'update', data, { headers });
+    }>(backendUrl + 'update2', data, { headers });
   }
 
   updateAPI(data: any): Observable<any> {
@@ -47,7 +47,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'update', data, { headers });
+    }>(backendUrl + 'update2', data, { headers });
   }
 
   delete(data: any): Observable<any> {
