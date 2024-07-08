@@ -15,7 +15,7 @@ export class MagicTextboxComponent {
     this.change.emit(event);
   }
   valueChanges(event: Event) {
-    console.log('EVENT CHANGED', event);
+    console.log('EVENT CHANGED', event, this.input);
     this.input.emit(event);
   }
 }

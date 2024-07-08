@@ -6,22 +6,13 @@
 @import url("app/utilities/constants/constants.scss");
 
 @import "@danielmoncada/angular-datetime-picker/assets/style/picker.min.css";
-<<<<<<< HEAD
-=======
 @import "../node_modules/gridstack/dist/gridstack.css";
 @import "../node_modules/gridstack/dist/gridstack-extra.css";
->>>>>>> dc10369e619b2f1c7648ec08596eab86a3aaf334
 
 .mat-mdc-standard-chip .mdc-evolution-chip__action--primary {
   padding: 0 !important;
 }
 
-<<<<<<< HEAD
-body{
-  margin: 0;
-}
-
-=======
 body {
   margin: 0;
 }
@@ -36,7 +27,6 @@ body {
   }
 }
 
->>>>>>> dc10369e619b2f1c7648ec08596eab86a3aaf334
 @font-face {
   font-family: "Volkorn";
   src: url("./assets/images/Vollkorn/Vollkorn-VariableFont_wght.ttf");

@@ -337,6 +337,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 19,
       canEdit: true,
     },
+    {
+      key: 'query.userQuery',
+      fValue: true,
+      label: 'Expression',
+      placeholder: 'Add Condition',
+      valRepresentation: 12,
+      canEdit: false,
+      fIcon: 'fullscreen',
+    },
   ];
 
   viewMapTabProperties: FieldInterface[] = [
@@ -722,6 +731,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               ...editingField,
               fieldviews_id: structuredClone(data.result.fieldView[0]._id),
             };
+
             console.log('SELECTEDELEMENT', this.selectedElement);
 
             const selectedKeys = Object.keys(this.selectedElement);
@@ -748,6 +758,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
           this.toggleDisabledTabs(false);
           console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
+          // this.fieldsTabProperties[4].fValue =
+          // this.selectedElement?.query?.userQuery;
+          // this.fieldsTabProperties[4].fValue =
+          //   '_id == 1 and fields.desc == True and ( country_id == 001 or phone_sanitized == "" or ( email == "" and lang == "en_IN" ) or type == "contact" )';
           this.selectTab(3, false);
         }
       });

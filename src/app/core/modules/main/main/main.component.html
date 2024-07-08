@@ -1,7 +1,21 @@
 <!-- this is the main screen div -->
 <app-loader class="loader" *ngIf="isLoading == true"></app-loader>
 <div *ngIf="isLoading != true" id="mainContainer" class="magicModeContainer">
-  <div class="magicModeFlexBox" [ngStyle]="{ height: '100vh' }">
+  <!-- <div id="item" *ngIf="false">
+    <div class="header">
+      <div id="header">Edit Properties</div>
+      <mat-icon class="windowCross" (click)="toggleWindow()" [svgIcon]="'modalcross'"></mat-icon>
+    </div>
+
+    <app-floating-window (closeWindowEmitter)="getNotification()" [element]="selectedElement"></app-floating-window>
+  </div> -->
+  <!-- this is the top nav of magic mode -->
+  <!-- <div class="magicModeTopNav" *ngIf="false" #topNav>
+    <app-ui-builder [gridsterOptions]="magicModeTopNavGridsterOptions" [gridsterPolicy]="magicModePolicy['header']"
+      [bgColor]="'white'" [gridKey]="'topNav'"></app-ui-builder>
+  </div> -->
+
+  <div class="magicModeFlexBox" [ngStyle]="{ height:  '100vh' }">
     <!-- this is the side nav of magic mode -->
     <!-- <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
       <app-ui-builder [gridsterOptions]="magicModeSideNavGridsterOptions" [magicModeEnabled]="magicModeEnabled"
@@ -30,6 +44,7 @@
           </div>
         </div>
         <router-outlet></router-outlet>
+
       </div>
     </div>
   </div>

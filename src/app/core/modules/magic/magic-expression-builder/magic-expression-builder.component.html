@@ -1,0 +1,19 @@
+<div class="expressionBuilderContainer">
+  <div class="header">
+    <div class="title">
+
+      Expression Builder
+    </div>
+    <div class="closeModal"><mat-icon svgIcon="modalCross"></mat-icon> </div>
+  </div>
+
+  <app-expression *ngIf="checkIfExpressionPresent() && !isLoading" [expression]="expressionBuilderArray"
+    [existingFields]="existingFieldList" (expressionChanged)="expressionChange($event)"></app-expression>
+  <div class="addNew" style="cursor: pointer ;" (click)="addNewRule()"><mat-icon
+      [svgIcon]="'selectedMagicAdd'"></mat-icon> Add
+    new rule</div>
+  <div class="footer">
+
+    <div class="matIcon" (click)="saveExpression()" style="color: red;cursor: pointer;">SAVE </div>
+  </div>
+</div>
