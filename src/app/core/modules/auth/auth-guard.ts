@@ -26,7 +26,7 @@ export class AuthGuard implements CanActivate {
     const url = state.url;
     console.log('url ', url, rememberMe, typeof rememberMe);
     if (rememberMe == 'true') {
-      console.log('localstorage ', rememberMe);
+      console.log('localStorage ', rememberMe);
       token = localStorage.getItem('accessToken') as string;
     } else {
       console.log('sessionStorage');
@@ -38,7 +38,7 @@ export class AuthGuard implements CanActivate {
     const authUrls = [
       '/login',
       '/signInWithLink',
-      '/changePassword',
+      // '/changePassword',
       '/forgotPassword',
       // '/verify',
       // '/chooseOrg',

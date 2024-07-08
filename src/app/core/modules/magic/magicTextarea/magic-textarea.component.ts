@@ -29,15 +29,8 @@ export class MagicTextareaComponent implements OnInit {
 
   ngOnInit(): void {
     this.element.fValue = JSON.stringify(this.element.fValue);
-    console.log(
-      'inside textarea..',
-      structuredClone(this.element),
-      structuredClone(this.selectedElement)
-    );
 
     this.commonService.getCodeUpdate().subscribe((newCode: any) => {
-      console.log('selected element', this.selectedElement['1240.theme']);
-
       // this.selectedElement['1240.theme'] = JSON.parse(newCode);
       // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
       if (this.isExpression) {

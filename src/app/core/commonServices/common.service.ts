@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormArray } from '@angular/forms';
 import { GridsterConfig } from 'angular-gridster2';
+import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
@@ -59,6 +60,18 @@ export class CommonService {
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
+  private containerDragOver = new Subject<string>();
+  private handleFormDrop = new Subject<string>();
+  private widgetDragStart = new Subject<{
+    event: Event;
+    element: GridHTMLElement;
+  }>();
+  private widgetDeleted = new Subject<any>();
+  private widgetDropped = new Subject<any>();
+  private widgetDragStop = new Subject<{
+    event: Event;
+    element: GridHTMLElement;
+  }>();
   private showHiddenELementListener = new BehaviorSubject<boolean>(false);
   private toggledExpressionBuilderOperatorSubscription =
     new BehaviorSubject<boolean>(false);
@@ -66,29 +79,59 @@ export class CommonService {
     [key: string]: { [key: string]: FieldInterface };
   }>({});
 
+  getWidgetDropped() {
+    return this.widgetDropped.asObservable();
+  }
+  getWidgetDeleted() {
+    return this.widgetDeleted.asObservable();
+  }
   getCompleteViewMap() {
     return this.completeViewMap.asObservable();
   }
 
+  setWidgetDropped(element: any) {
+    this.widgetDropped.next(element);
+  }
+
+  setWidgetDeleted(element: any) {
+    this.widgetDeleted.next(element);
+  }
   setHiddenElements(state: boolean) {
     this.showHiddenELementListener.next(state);
+  }
+
+  getWidgetDragStop() {
+    return this.widgetDragStop.asObservable();
   }
   getHiddenELementListener() {
     return this.showHiddenELementListener.asObservable();
   }
 
+  setWidgetDragStop(event: Event, el: GridHTMLElement) {
+    this.widgetDragStop.next({ event: event, element: el });
+  }
   setPassError(error: any) {
     this.passwordError.next(error);
   }
 
+  getWidgetDragStart() {
+    return this.widgetDragStart.asObservable();
+  }
   getPassError() {
     return this.passwordError.asObservable();
+  }
+
+  setWidgetDragStart(event: Event, el: GridHTMLElement) {
+    this.widgetDragStart.next({ event: event, element: el });
   }
   setLoginToken(token: string, type: string = 'emailLogin') {
     this.loginToken = token;
     this.loginTokenType = type;
   }
 
+  getHandleFormDrop() {
+    return this.handleFormDrop.asObservable();
+  }
   getLoginToken() {
     return this.loginToken;
   }
@@ -99,6 +142,9 @@ export class CommonService {
     this.orgList = orgList;
   }
 
+  setHandleFormDrop(formKey: string) {
+    this.handleFormDrop.next(formKey);
+  }
   getOrgList() {
     return this.orgList;
   }
@@ -129,19 +175,24 @@ export class CommonService {
       localStorage.setItem('rememberMe', rememberMe as any);
     } else {
       localStorage.setItem('rememberMe', rememberMe as any);
-
       sessionStorage.setItem('accessToken', accessToken);
       sessionStorage.setItem('refreshToken', refreshToken);
     }
   }
 
+  getContainerDragOver() {
+    return this.containerDragOver.asObservable();
+  }
+
+  setContainerDragOver(key: string) {
+    this.containerDragOver.next(key);
+  }
   setAuthDetail(Detail: any) {
     this.authDetail = Detail;
   }
   getAuthDetail() {
     return this.authDetail;
   }
-
   getAccessToken() {
     return this.accessToken;
   }

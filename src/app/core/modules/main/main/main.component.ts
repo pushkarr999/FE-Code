@@ -37,6 +37,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import {
   getKeysFromViewMap,
   makeGridsterPolicy,
+  newGETFormat,
 } from 'src/app/utilities/helpers';
 import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
 
@@ -1440,6 +1441,15 @@ export class MainComponent {
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     this.commonService.setBreadcrumb(this.breadcrumb);
 
+    if (this.router.url.includes('magic=true')) {
+      console.log('URL has Magic');
+      setTimeout(() => {
+        this.commonService.setMagicModeToggle({
+          isMagicEnabled: true,
+        });
+      }, 100);
+    }
+
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       const editMode = this.commonService.getEditMode();
       if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
@@ -2117,6 +2127,7 @@ export class MainComponent {
   }
 
   getViewMap(_id: string) {
+    //! OLD INPUT
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -2130,6 +2141,19 @@ export class MainComponent {
       },
       collection: 'viewmaps',
     };
+
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     query: [[]],
+    //   },
+    //   fieldViews: [],
+    //   collection: 'viewmaps',
+    // };
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
@@ -2164,6 +2188,8 @@ export class MainComponent {
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
+    let newFieldFormat = newGETFormat(projection, [], '', query);
+
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -2176,6 +2202,17 @@ export class MainComponent {
       },
       collection: 'fields',
     };
+
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: newFieldFormat,
+    //   fieldViews: fieldviews_id,
+    //   collection: 'fields',
+    // };
+
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
@@ -2337,8 +2374,7 @@ export class MainComponent {
           height: '2rem',
         },
         elementType: 6,
-        buttonLabel: 'Save',
-        buttonIcon: 'save',
+        buttonLabel: 'save',
         buttonStyle: {
           'background-color': '#282B2E !important',
           height: '2rem !important',
@@ -2362,8 +2398,8 @@ export class MainComponent {
 
   openAlertModal() {
     this.dialog.open(PopupComponent, {
-      height: '15rem', // 55rem
-      width: '28rem', // 35rem
+      height: '12rem', // 55rem
+      width: '35rem', // 35rem
       data: {
         key: 'edit theme',
         theme: {
@@ -2371,8 +2407,7 @@ export class MainComponent {
           height: '2rem',
         },
         elementType: 7,
-        buttonLabel: 'Delete',
-        buttonIcon: 'delete',
+        buttonLabel: 'delete',
         buttonStyle: {
           'background-color': '#282B2E !important',
           width: '5rem !important',
@@ -2380,7 +2415,7 @@ export class MainComponent {
           color: '#F36565',
 
           position: 'absolute',
-          right: '1.5rem',
+          right: '0.75rem',
         },
         modalPolicy: this.alertModalPolicy,
       },
@@ -2408,6 +2443,27 @@ export class MainComponent {
       },
       collection: 'fields',
     };
+
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: {
+    //     projection: {
+    //       fieldListTable: {
+    //         label: 1,
+    //         key: 1,
+    //       },
+    //     },
+    //     query: [
+    //       ['fieldListTable', 'skip', 0],
+    //       // ["name","groupList",""]
+    //     ],
+    //     fieldViews: ['00000125', '00000124', '00000123', '00000130'],
+    //   },
+    //   collection: 'fields',
+    // };
 
     this.backendService.read(data).subscribe(
       (result: any) => {
@@ -2459,6 +2515,9 @@ export class MainComponent {
         const functionName: string = element.cta['click'].detail?.url;
 
         switch (functionName) {
+          case 'logout':
+            this.logout();
+            break;
           case 'openMagic':
             this.openMagicMode();
             break;
@@ -2500,59 +2559,62 @@ export class MainComponent {
       element.fValue
     );
   }
+
   openMagicMode() {
-    this.isLoading = true;
-    // this.magicModeEnabled = true; // not needed
-    window.dispatchEvent(new Event('resize'));
-    let passObject = {
-      isMagicEnabled: true,
-    };
+    if (!this.magicModeEnabled) {
+      console.log('Setting into magic mode');
 
-    // this.location.go('magic' + this.router.url);
+      this.isLoading = true;
+      // this.magicModeEnabled = true; // not needed
 
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: {
-        magic: true,
-      },
-      queryParamsHandling: 'merge',
-      // preserve the existing query params in the route
-      skipLocationChange: false,
-      // do not trigger navigation
-    });
+      let passObject = {
+        isMagicEnabled: true,
+      };
 
-    this.editMode = true;
-    this.commonService.setEditMode(true);
-    this.commonService.setMagicModeToggle(passObject);
+      // this.location.go('magic' + this.router.url);
 
-    setTimeout(() => {
-      this.setTopNavOptions();
-      this.setSideNavOptions();
-    }, 100);
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: {
+          magic: true,
+        },
+        queryParamsHandling: 'merge',
+        // preserve the existing query params in the route
+        skipLocationChange: false,
+        // do not trigger navigation
+      });
+
+      this.editMode = true;
+      this.commonService.setEditMode(true);
+      this.commonService.setMagicModeToggle(passObject);
+    }
   }
 
   closeMagicMode() {
-    let url = this.router.url;
-    window.dispatchEvent(new Event('resize'));
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: {
-        magic: null,
-      },
-      queryParamsHandling: 'merge',
-      // preserve the existing query params in the route
-      skipLocationChange: false,
-      // do not trigger navigation
-    });
-    this.isLoading = true;
-    this.editMode = false;
-    this.commonService.setEditMode(false);
-    // this.magicModeEnabled = false; // not needed
-    let passObject = {
-      isMagicEnabled: false,
-    };
-    this.commonService.setMagicModeToggle(passObject);
+    if (this.magicModeEnabled) {
+      let url = this.router.url;
+      window.dispatchEvent(new Event('resize'));
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: {
+          magic: null,
+        },
+        queryParamsHandling: 'merge',
+        // preserve the existing query params in the route
+        skipLocationChange: false,
+        // do not trigger navigation
+      });
+      this.isLoading = true;
+      this.editMode = false;
+      this.commonService.setEditMode(false);
+      // this.magicModeEnabled = false; // not needed
+      let passObject = {
+        isMagicEnabled: false,
+      };
+      this.commonService.setMagicModeToggle(passObject);
+    }
   }
+
   logout() {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');

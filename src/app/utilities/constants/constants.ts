@@ -1,4 +1,4 @@
-import EnumInterface from '../interfaces/common.interface';
+import { EnumInterface, DataInterface } from '../interfaces/common.interface';
 
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
@@ -36,6 +36,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   26: 'CONTAINER',
   27: 'FORM_BUILDER',
   28: 'CODE_EDITOR',
+  29: 'PASSWORD_TEXTBOX',
+  30: 'COPY_TEXTBOX',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -272,4 +274,56 @@ export const ELEMENT_TYPES: EnumInterface = {
   5: 'INFO_CARDS',
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
+};
+
+export const NEW_FIELDS_DATA: DataInterface = {
+  0: [
+    {
+      type: 1,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 11,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 2,
+          cols: 5,
+        },
+      },
+    },
+  ],
+};
+
+export const NEW_COMPONENT_DATA: DataInterface = {
+  0: [
+    {
+      type: 3,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 27,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
 };

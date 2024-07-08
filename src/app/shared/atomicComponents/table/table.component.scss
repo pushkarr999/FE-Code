@@ -135,6 +135,9 @@ td {
   display: flex;
   align-content: center;
   flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .clickable {
@@ -203,11 +206,13 @@ td {
 .listViewListNormal {
   display: block;
   width: 100%;
+  overflow: auto;
 }
 
 .listViewListMagic {
   display: block;
   width: 97%;
+  overflow: auto;
 }
 
 .listViewSelect {
@@ -215,4 +220,24 @@ td {
   margin-top: 0.25rem;
   margin-left: 0.75rem;
   cursor: pointer;
+}
+
+.tableBody {
+  height: 100%;
+}
+
+.grid-stack-content {
+  height: 100%;
+}
+
+.grid-stack {
+  height: 100% !important;
+  position: relative;
+}
+
+.disable-select {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard */
 }

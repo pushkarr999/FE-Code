@@ -11,9 +11,10 @@ export class BackendService {
   constructor(private http: HttpClient) {}
 
   read(data: any): Observable<any> {
-    // const accessToken = getObj('accessToken') as string;
+    const accessToken = sessionStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
+    headers = headers.append('token', accessToken);
 
     return this.http.post<{
       message: string;
@@ -21,7 +22,7 @@ export class BackendService {
   }
 
   write(data: any): Observable<any> {
-    // const accessToken = getObj('accessToken') as string;
+    const accessToken = sessionStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
 
@@ -31,7 +32,7 @@ export class BackendService {
   }
 
   update(data: any): Observable<any> {
-    // const accessToken = getObj('accessToken') as string;
+    const accessToken = sessionStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
 
@@ -41,17 +42,17 @@ export class BackendService {
   }
 
   updateAPI(data: any): Observable<any> {
-    // const accessToken = getObj('accessToken') as string;
+    const accessToken = sessionStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
 
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'update2', data, { headers });
+    }>(backendUrl + 'update', data, { headers });
   }
 
   delete(data: any): Observable<any> {
-    // const accessToken = getObj('accessToken') as string;
+    const accessToken = sessionStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{

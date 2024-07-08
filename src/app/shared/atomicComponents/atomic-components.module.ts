@@ -50,6 +50,8 @@ import { FloatingWindowComponent } from './floatingWindow/floating-window.compon
 // import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directive';
 import { CodeEditorComponent } from './codeEditor/code-editor.component';
 import { DebounceClickDirective } from '../directives/debounceClick.directive';
+import { ClipboardModule } from '@angular/cdk/clipboard';
+import { RadioButtonComponent } from './radioButton/radio-button.component';
 
 @NgModule({
   declarations: [
@@ -94,6 +96,7 @@ import { DebounceClickDirective } from '../directives/debounceClick.directive';
     PopupComponent,
     CodeEditorComponent,
     CodeEditorComponent,
+    RadioButtonComponent,
   ],
   imports: [
     CommonModule,
@@ -107,6 +110,7 @@ import { DebounceClickDirective } from '../directives/debounceClick.directive';
     MatIconModule,
     RouterModule,
     ColorPickerModule,
+    ClipboardModule,
   ],
   exports: [
     ColorPickerComponent,
@@ -144,6 +148,7 @@ import { DebounceClickDirective } from '../directives/debounceClick.directive';
     FloatingWindowComponent,
     PopupComponent,
     CodeEditorComponent,
+    RadioButtonComponent,
   ],
 })
 export class AtomicComponentsModule {}

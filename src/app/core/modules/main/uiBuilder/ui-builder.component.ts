@@ -19,9 +19,11 @@ import {
 } from '@angular/core';
 import {
   GRID_TYPES,
+  NEW_COMPONENT_DATA,
+  NEW_FIELDS_DATA,
   VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
-import EnumInterface from 'src/app/utilities/interfaces/common.interface';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
   CompactType,
@@ -40,6 +42,12 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import { MatSnackBar } from '@angular/material/snack-bar';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 import { Subscription } from 'rxjs';
+import {
+  GridItemHTMLElement,
+  GridStack,
+  GridStackNode,
+  GridStackOptions,
+} from 'gridstack';
 
 @Component({
   selector: 'app-ui-builder',
@@ -52,13 +60,13 @@ export class UiBuilderComponent {
    */
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
+  @Input() totalColumns: number = 1;
   @Input() gridKey: string = '';
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   @Input() gridsterOptions!: GridsterConfig;
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId!: string;
-  gridsterActiveOptions!: GridsterConfig;
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
   @Input() inputValue!: any;
@@ -72,69 +80,69 @@ export class UiBuilderComponent {
   viewId!: number;
   screenSize: string = '1240';
   selectedElement: string = '';
-  containerOptions: GridsterConfig = {
-    gridType: GridType.VerticalFixed,
-    compactType: CompactType.CompactLeft,
-    margin: 32,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 200,
-    minCols: 2,
-    maxCols: 2,
-    minRows: 1,
-    maxRows: 1000,
-    maxItemCols: 2,
-    minItemCols: 1,
-    maxItemRows: 100,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 16,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: false,
-    },
-    resizable: {
-      enabled: false,
-      handles: {
-        s: false,
-        e: true,
-        n: false,
-        w: false,
-        se: false,
-        ne: false,
-        sw: false,
-        nw: false,
-      },
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.Always,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
+  // containerOptions: GridsterConfig = {
+  //   gridType: GridType.VerticalFixed,
+  //   compactType: CompactType.CompactLeft,
+  //   margin: 32,
+  //   outerMargin: true,
+  //   outerMarginTop: null,
+  //   outerMarginRight: null,
+  //   outerMarginBottom: null,
+  //   outerMarginLeft: null,
+  //   useTransformPositioning: true,
+  //   mobileBreakpoint: 200,
+  //   minCols: 2,
+  //   maxCols: 2,
+  //   minRows: 1,
+  //   maxRows: 1000,
+  //   maxItemCols: 2,
+  //   minItemCols: 1,
+  //   maxItemRows: 100,
+  //   minItemRows: 1,
+  //   maxItemArea: 50000,
+  //   minItemArea: 1,
+  //   defaultItemCols: 1,
+  //   defaultItemRows: 1,
+  //   fixedRowHeight: 16,
+  //   keepFixedHeightInMobile: false,
+  //   keepFixedWidthInMobile: false,
+  //   scrollSensitivity: 10,
+  //   scrollSpeed: 20,
+  //   enableEmptyCellClick: false,
+  //   enableEmptyCellContextMenu: true,
+  //   enableEmptyCellDrop: true,
+  //   enableOccupiedCellDrop: true,
+  //   enableEmptyCellDrag: false,
+  //   emptyCellDragMaxCols: 50,
+  //   emptyCellDragMaxRows: 50,
+  //   ignoreMarginInRow: false,
+  //   draggable: {
+  //     enabled: false,
+  //   },
+  //   resizable: {
+  //     enabled: false,
+  //     handles: {
+  //       s: false,
+  //       e: true,
+  //       n: false,
+  //       w: false,
+  //       se: false,
+  //       ne: false,
+  //       sw: false,
+  //       nw: false,
+  //     },
+  //   },
+  //   swap: true,
+  //   pushItems: true,
+  //   disablePushOnDrag: false,
+  //   disablePushOnResize: false,
+  //   pushDirections: { north: true, east: true, south: true, west: true },
+  //   pushResizeItems: false,
+  //   displayGrid: DisplayGrid.Always,
+  //   disableWindowResize: false,
+  //   disableWarnings: false,
+  //   scrollToNewItems: false,
+  // };
 
   constructor(
     private commonService: CommonService,
@@ -152,6 +160,7 @@ export class UiBuilderComponent {
   breadcrumb!: BreadcrumbInterface[];
 
   ngOnInit(): void {
+    this.setGridStackOptions();
     this.viewId = Math.floor(1000 + Math.random() * 9000);
     const str = localStorage.getItem('breadcrumb');
 
@@ -162,8 +171,14 @@ export class UiBuilderComponent {
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        if (typeof element['isMagicEnabled'] == 'boolean')
+        if (typeof element['isMagicEnabled'] == 'boolean') {
           this.magicModeEnabled = element['isMagicEnabled'];
+          if (this.magicModeEnabled) {
+            this.gridstackEventListeners();
+          } else {
+            this.gridstackBlockEventListeners();
+          }
+        }
       });
 
     //This listener is for editing field and fieldView of selected element
@@ -254,165 +269,198 @@ export class UiBuilderComponent {
       });
   }
 
+  grid!: GridStack;
+  listeningGridEvents: boolean = false;
+  rowOptions: GridStackOptions = {
+    animate: false,
+    handle: '.drag',
+    disableDrag: true,
+    disableResize: true,
+    cellHeight: 16,
+    margin: 0,
+    float: true,
+    minRow: 10,
+    acceptWidgets: false,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+    resizable: {
+      handles: 'e, se, s, sw, w',
+    },
+  };
+
+  @ViewChild('gridster', { static: true }) gridsterElement!: ElementRef;
+
+  private initializeGridStack(): void {
+    let element = document.getElementById(this.viewMapId);
+
+    console.log('This is the gridstack', element);
+
+    if (element) {
+      if (this.grid) {
+        this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      }
+      console.log('Initialising gridstack', this.totalColumns);
+
+      this.grid = GridStack.init(this.rowOptions, element);
+      this.grid.column(this.totalColumns, 'none');
+      // this.renderer.setStyle(
+      //   element,
+      //   'background-size',
+      //   `100px 62px, calc(${
+      //     100 / (this.grid.getColumn() as number)
+      //   }% + 0px) 100px, 20px 20px, 20px 20px`
+      // );
+      if (this.magicModeEnabled && !this.listeningGridEvents) {
+        this.gridstackEventListeners();
+      }
+      // this.applyCustomColumnStyles(60);
+    }
+  }
+
+  gridstackBlockEventListeners() {
+    if (!this.magicModeEnabled && this.grid) {
+      console.log('Blocking events');
+
+      this.listeningGridEvents = false;
+      this.grid.setStatic(true);
+    }
+  }
+
+  gridstackEventListeners() {
+    if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
+      this.listeningGridEvents = true;
+      // this.grid.setStatic(false);
+
+      // this.grid.opts.disableDrag = false;
+      // this.grid.movable('.grid-stack-item', true);
+
+      // this.grid.opts.disableResize = false;
+      // this.grid.resizable('.grid-stack-item', true);
+
+      this.grid.on('change', (event: Event, items: GridStackNode[]) => {
+        items.forEach((item: any) => {
+          console.log('This is change', item);
+        });
+      });
+
+      this.grid.on('resizestop', (event: Event, el: GridItemHTMLElement) => {
+        if (el !== null) {
+          // let width = parseInt(el.getAttribute('gs-w')) || 0;
+          // or all values...
+          let node: GridStackNode = el.gridstackNode || {}; // {x, y, width, height, id, ....}
+          let contentElement = el?.querySelector('.grid-stack-content');
+          let id: string = contentElement
+            ? contentElement.id.substring(0, 8)
+            : '';
+          this.gridsterPolicy[id][1240]['layout'] = {
+            x: node.x,
+            y: node.y,
+            cols: node.w,
+            rows: node.h,
+          };
+
+          this.onPositionChanged(id);
+          console.log('Item is resized', node);
+        }
+      });
+
+      this.grid.on(
+        'dropped',
+        (
+          event: Event,
+          previousWidget: GridStackNode,
+          newWidget: GridStackNode
+        ) => {
+          this.commonService.setWidgetDropped(previousWidget.el);
+          let contentElement = previousWidget.el?.querySelector(
+            '.grid-stack-content'
+          );
+          let id: string = contentElement ? contentElement.id : '';
+          let dropId = previousWidget.el?.id;
+
+          let data = [];
+          if (dropId == 'components') {
+            data = NEW_COMPONENT_DATA[id];
+          } else if (dropId == 'newFields') {
+            data = NEW_FIELDS_DATA[id];
+          }
+          let itemComponent = {
+            x: newWidget.x,
+            y: newWidget.y,
+            cols: newWidget.w,
+            rows: newWidget.h,
+          };
+
+          let item = {
+            data: data,
+            action: 'create',
+          };
+
+          if (data.length > 0) this.onEmptyCell(item, itemComponent);
+          console.log('Removed widget that was dragged out of grid:', id);
+          console.log('Added widget in dropped grid:', previousWidget.el?.id);
+        }
+      );
+    }
+  }
+
+  setGridStackOptions() {
+    this.rowOptions = {
+      handle: '.drag',
+      animate: false,
+      disableDrag: true,
+      disableResize: true,
+      cellHeight: 16,
+      margin: 0,
+      float: false,
+      minRow: 10,
+      acceptWidgets: false,
+      draggable: {
+        handle: '.drag',
+        scroll: true,
+      },
+      resizable: {
+        handles: 'e, se, s, sw, w',
+      },
+    };
+  }
+
   ngAfterViewInit(): void {
-    this.calculateColumnWidth();
+    // this.calculateColumnWidth();
+    console.log('Init is called');
+    if (this.viewMapId == undefined) {
+      this.viewMapId = Math.random().toString();
+    }
+
+    // this.initializeGridStack();
+    // this.applyCustomColumnStyles(60);
   }
 
   ngOnDestroy() {
     this.selectedSubscription.unsubscribe();
+    if (this.grid) {
+      this.grid.destroy(false);
+    }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.setGridsterOptions();
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
-    clearTimeout(this.resizeTimeout);
-    this.resizeTimeout = setTimeout(() => {
-      // this.windowWidth = window.innerWidth;
-      this.setGridsterOptions();
-      this.calculateColumnWidth();
-    }, 500);
-  }
-
-  setGridsterOptions() {
-    this.containerOptions = {
-      gridType: GridType.VerticalFixed,
-      compactType: CompactType.CompactLeft,
-      margin: 32,
-      outerMargin: true,
-      outerMarginTop: null,
-      outerMarginRight: null,
-      outerMarginBottom: null,
-      outerMarginLeft: null,
-      useTransformPositioning: true,
-      mobileBreakpoint: 200,
-      minCols: 2,
-      maxCols: 2,
-      minRows: 1,
-      maxRows: 1000,
-      maxItemCols: 2,
-      minItemCols: 1,
-      maxItemRows: 100,
-      minItemRows: 1,
-      maxItemArea: 50000,
-      minItemArea: 1,
-      defaultItemCols: 1,
-      defaultItemRows: 1,
-      fixedRowHeight: 16,
-      keepFixedHeightInMobile: false,
-      keepFixedWidthInMobile: false,
-      scrollSensitivity: 10,
-      scrollSpeed: 20,
-      enableEmptyCellClick: false,
-      enableEmptyCellContextMenu: true,
-      enableEmptyCellDrop: true,
-      enableOccupiedCellDrop: true,
-      enableEmptyCellDrag: false,
-      emptyCellDragMaxCols: 50,
-      emptyCellDragMaxRows: 50,
-      ignoreMarginInRow: false,
-      draggable: {
-        enabled: false,
-      },
-      resizable: {
-        enabled: false,
-        handles: {
-          s: false,
-          e: true,
-          n: false,
-          w: false,
-          se: false,
-          ne: false,
-          sw: false,
-          nw: false,
-        },
-      },
-      swap: true,
-      pushItems: true,
-      disablePushOnDrag: false,
-      disablePushOnResize: false,
-      pushDirections: { north: true, east: true, south: true, west: true },
-      pushResizeItems: false,
-      displayGrid: DisplayGrid.Always,
-      disableWindowResize: false,
-      disableWarnings: false,
-      scrollToNewItems: false,
-    };
-    this.containerOptions = structuredClone(this.containerOptions);
-    this.gridsterActiveOptions = {
-      emptyCellDropCallback: (item: any, itemComponent: any) => {
-        this.onEmptyCell(item, itemComponent);
-      },
-      itemChangeCallback: (item: any, itemComponent: any) => {
-        this.onPositionChanged(itemComponent.el?.id);
-      },
-      gridType: this.gridsterOptions.gridType,
-      compactType: CompactType.None,
-      margin: 0,
-      outerMargin: true,
-      outerMarginTop: null,
-      outerMarginRight: null,
-      outerMarginBottom: null,
-      outerMarginLeft: null,
-      useTransformPositioning: true,
-      mobileBreakpoint: this.gridsterOptions.mobileBreakpoint,
-      minCols: this.gridsterOptions.minCols,
-      maxCols: this.gridsterOptions.maxCols,
-      minRows: this.gridsterOptions.minRows,
-      maxRows: this.gridsterOptions.maxRows,
-      maxItemCols: this.gridsterOptions.maxItemCols,
-      minItemCols: this.gridsterOptions.minItemCols,
-      maxItemRows: 100,
-      minItemRows: 1,
-      maxItemArea: 50000,
-      minItemArea: 1,
-      defaultItemCols: 1,
-      defaultItemRows: 1,
-      fixedRowHeight: this.gridsterOptions.fixedRowHeight,
-      fixedColWidth: this.gridsterOptions.fixedColWidth,
-      keepFixedHeightInMobile: false,
-      keepFixedWidthInMobile: false,
-      scrollSensitivity: 10,
-      scrollSpeed: 20,
-      enableEmptyCellClick: false,
-      enableOccupiedCellDrop: true,
-      enableEmptyCellContextMenu: true,
-      enableEmptyCellDrop: true,
-      enableEmptyCellDrag: false,
-      emptyCellDragMaxCols: 50,
-      emptyCellDragMaxRows: 50,
-      ignoreMarginInRow: false,
-      draggable: {
-        enabled: this.gridsterOptions.draggable?.enabled,
-      },
-      resizable: {
-        enabled: this.gridsterOptions.resizable?.enabled,
-      },
-      swap: true,
-      pushItems: true,
-      disablePushOnDrag: false,
-      disablePushOnResize: false,
-      pushDirections: { north: true, east: true, south: true, west: true },
-      pushResizeItems: false,
-      displayGrid: DisplayGrid.OnDragAndResize,
-      disableWindowResize: false,
-      disableWarnings: false,
-      scrollToNewItems: false,
-    };
-  }
-
-  calculateColumnWidth() {
-    if (this.gridsterComponent) {
-      const gridsterWidth = this.gridsterComponent.el.clientWidth;
-      this.columnWidth = gridsterWidth / this.numberOfCols;
-      // this.setGridsterOptions();
-      if (this.gridKey == 'header') {
-        this.commonService.setBreadCrumbMargin(this.columnWidth * 1);
-      }
+    console.log(
+      'A change has happened',
+      changes['gridsterPolicy'],
+      this.gridsterElement
+    );
+    if (changes['gridsterPolicy'] && this.gridsterPolicy) {
+      console.log('A change has happened', changes);
+      setTimeout(() => {
+        this.initializeGridStack();
+      }, 100);
     }
+    // this.setGridsterOptions();
+    this.setGridStackOptions();
   }
+
   callCta(item: FieldInterface) {
     const editMode = this.commonService.getEditMode();
     if (
@@ -451,9 +499,7 @@ export class UiBuilderComponent {
 
   onEmptyCell(item: any, itemComponent: any) {
     console.log('DROPPED item', item, itemComponent);
-    let droppedElement = JSON.parse(
-      item.dataTransfer.getData('application/json')
-    );
+    let droppedElement = item;
     let action = droppedElement['action'];
     const keysInPolicy = Object.keys(this.gridsterPolicy);
 
@@ -470,7 +516,7 @@ export class UiBuilderComponent {
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
-      !keysInPolicy.includes(droppedElement['1240']._id)
+      !keysInPolicy.includes(droppedElement['1240'].key)
     ) {
       droppedElement['1240']['layout'].x = itemComponent.x;
       droppedElement['1240']['layout'].y = itemComponent.y;
@@ -491,6 +537,8 @@ export class UiBuilderComponent {
       },
     });
   }
+
+  //calls API on change of position
   onPositionChanged(item: string) {
     if (this.magicModeEnabled) {
       let fields: FieldInterface = {};
@@ -558,7 +606,7 @@ export class UiBuilderComponent {
 
       roles_id: '00000001',
       data: fields,
-      viewMapId: this.viewMapId,
+      viewMapId: this.viewMapId.substring(0, 8),
       source: 'fields',
     };
 
@@ -746,7 +794,7 @@ export class UiBuilderComponent {
       },
       source: 'viewmaps',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.viewMapId]]],
+      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {

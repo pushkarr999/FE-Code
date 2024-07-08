@@ -817,6 +817,22 @@ export function updateKeyInViewMap(
   return shouldStop;
 }
 
+export function newGETFormat(
+  projection: any,
+  tableQuery: any,
+  tableKey: string,
+  query: any
+): any {
+  console.log('This is the projection', projection);
+  let projectionKeys = Object.keys(projection);
+  projectionKeys.forEach((key: string) => {
+    if (key == tableKey) {
+      projection[key]['query'] = tableQuery;
+    }
+  });
+  projection['query'] = query;
+  return projection;
+}
 type Operator = 'and' | 'or';
 type Comparison = 'eq' | 'neq' | 'gt' | 'lt' | 'gte' | 'lte';
 

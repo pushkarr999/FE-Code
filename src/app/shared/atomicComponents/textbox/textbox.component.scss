@@ -68,4 +68,15 @@
     padding-bottom: 0px;
     font-size: var(--textbox-font-size) !important;
   }
+  input {
+    color: #6c757d;
+  }
+  input::placeholder {
+    color: #adb5bd;
+  }
+
+  .iconInTextBox {
+    cursor: pointer;
+    width: 1rem;
+  }
 }

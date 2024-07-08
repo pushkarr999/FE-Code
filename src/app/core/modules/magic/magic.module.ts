@@ -14,6 +14,7 @@ import { MagicTextareaComponent } from './magicTextarea/magic-textarea.component
 import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 import { FormsModule } from '@angular/forms';
 import { MagicNavigationComponent } from './magicNavigation/magic-navigation.component';
+import { GridstackModule } from 'gridstack/dist/angular';
 import { MagicExpressionBuilderComponent } from './magic-expression-builder/magic-expression-builder.component';
 import { ExpressionComponent } from './expression/expression.component';
 
@@ -32,11 +33,19 @@ import { ExpressionComponent } from './expression/expression.component';
     MagicExpressionBuilderComponent,
     ExpressionComponent,
   ],
-  imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
-  exports: [
-    MagicNavbarComponent,
-    MagicNavigationComponent,
-    MagicExpressionBuilderComponent,
+  // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
+  // exports: [
+  //   MagicNavbarComponent,
+  //   MagicNavigationComponent,
+  //   MagicExpressionBuilderComponent,
+  // ],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    DirectivesModule,
+    FormsModule,
+    GridstackModule,
   ],
+  exports: [MagicNavbarComponent, MagicNavigationComponent],
 })
 export class MagicModule {}

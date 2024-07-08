@@ -302,9 +302,9 @@ export class NavbarComponent implements AfterViewInit {
           key: 'report',
           layout: {
             x: 0,
-            y: 4,
-            rows: 2,
-            cols: 1,
+            y: 6,
+            rows: 7,
+            cols: 12,
           },
           visible: {
             isVisible: true,
@@ -342,9 +342,9 @@ export class NavbarComponent implements AfterViewInit {
           key: 'device',
           layout: {
             x: 0,
-            y: 7,
-            rows: 2,
-            cols: 1,
+            y: 18,
+            rows: 5,
+            cols: 12,
           },
           privilege: true,
           visible: {
@@ -382,9 +382,9 @@ export class NavbarComponent implements AfterViewInit {
           key: 'workflow',
           layout: {
             x: 0,
-            y: 13,
-            rows: 2,
-            cols: 1,
+            y: 23,
+            rows: 5,
+            cols: 12,
           },
           visible: {
             isVisible: true,
@@ -416,9 +416,9 @@ export class NavbarComponent implements AfterViewInit {
           key: 'dashboard',
           layout: {
             x: 0,
-            y: 1,
-            rows: 2,
-            cols: 1,
+            y: 32,
+            rows: 6,
+            cols: 12,
           },
           visible: {
             isVisible: true,

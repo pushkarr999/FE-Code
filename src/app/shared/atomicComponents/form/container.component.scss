@@ -32,3 +32,12 @@
 .gridsterForm {
   padding-inline: 1rem;
 }
+
+.grid-stack-item {
+  margin: 1rem;
+}
+
+.fillElement {
+  height: calc(100%);
+  width: calc(100% - 2rem);
+}

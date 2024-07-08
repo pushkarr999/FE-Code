@@ -23,6 +23,7 @@ export class VerifyComponent implements OnInit {
   title = 'Verifying email';
   resendTimeInString: string = '15';
   resendTime: number = 15;
+  isLoading: boolean = false;
   resendInterval!: ReturnType<typeof setInterval>;
   LinkExpiryTimeout!: ReturnType<typeof setTimeout>;
   resendButton: FieldInterface = {
@@ -134,6 +135,11 @@ export class VerifyComponent implements OnInit {
             this.router.navigateByUrl('chooseOrg');
           }
         }
+        this.router
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigateByUrl(link);
+          });
       },
       (error: any) => {
         this.hasVerificationFailed = true;
@@ -142,9 +148,17 @@ export class VerifyComponent implements OnInit {
   }
   resendMail() {
     const data = this.commonService.getAuthDetail();
-    if (this.resendTime == 0) {
+
+    if (
+      data.email &&
+      data.email != '' &&
+      data.type &&
+      data.type != '' &&
+      !this.isLoading
+    ) {
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
+          this.isLoading = false;
           console.log('!! response from sendLink', result);
           this.resendButton.canEdit = false;
           this.startResendTimer();
@@ -161,6 +175,7 @@ export class VerifyComponent implements OnInit {
           this.router.navigateByUrl('/verify');
         },
         (error: any) => {
+          this.isLoading = false;
           console.log('!! error from sendLink', error);
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,

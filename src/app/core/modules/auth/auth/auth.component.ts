@@ -59,10 +59,10 @@ export class AuthComponent implements OnInit {
   goBack() {
     if (
       this.router.url.includes('forgotPassword') == true ||
-      this.router.url.includes('signInWithLink') == true ||
-      this.router.url.includes('verify') == true
+      this.router.url.includes('signInWithLink') == true
     ) {
-      // this.router.navigate(['/login']);
+      this.router.navigate(['/login']);
+    } else if (this.router.url.includes('verify') == true) {
       this.router.navigate([this.previousUrl]);
     }
   }

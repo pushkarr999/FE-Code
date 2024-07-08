@@ -95,6 +95,7 @@
   height: auto !important;
   max-height: 15rem !important;
   display: block !important;
+  overflow-x: hidden;
 }
 
 ::ng-deep .mat-elevation-z8,

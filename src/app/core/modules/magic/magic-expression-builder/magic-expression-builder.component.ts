@@ -177,7 +177,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     console.log(' saveExpression ', this.expression, this.elementData);
     this.elementData['query.userQuery'] = this.expression;
     this.commonService.setCodeUpdate(this.expression);
-    this.dialogRef.close();
+    // this.dialogRef.close();
     // console.log(
     //   '  transformBuilderToExpression(this.expressionBuilderArray) ',
     //   transformBuilderToExpression(this.expressionBuilderArray)

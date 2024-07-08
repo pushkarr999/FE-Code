@@ -44,6 +44,13 @@
     font-weight: 400;
     font-family: poppins;
     line-height: 0.975rem;
+
+    ::ng-deep .mdc-text-field--outlined {
+      --mdc-outlined-text-field-outline-color: #adb5bd;
+      --mdc-outlined-text-field-hover-outline-color: #adb5bd;
+      --mdc-outlined-text-field-focus-outline-color: #326ee9;
+      // --mdc-outlined-text-field-disabled-outline-color: blue;
+    }
   }
   //   .maxWidth {
   //     max-width: 12.5rem;
@@ -91,9 +98,14 @@
       // border-color: #adb5bd !important;
       border-radius: 4px;
       margin-block: 0px;
-      color: #6c757d;
+      color: #6c757d; // color of input text, not placeholder
+      // background-color: red !important;
     }
-    input:hover {
+    input::placeholder {
+      color: #adb5bd !important;
+    }
+    input:focus {
+      // hover focus active
       // background-color: red !important;
       // border-radius: 9px !important
       // border: 1px solid red !important;
