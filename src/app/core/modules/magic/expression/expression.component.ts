@@ -128,9 +128,9 @@ export class ExpressionComponent implements OnInit {
         expression: [
           this.expression,
           {
-            field: '',
-            operator: '',
-            value: '',
+            field: '_id',
+            operator: 'gte',
+            value: '0000001',
           },
         ],
       };
@@ -232,14 +232,14 @@ export class ExpressionComponent implements OnInit {
       operator: operator,
       expression: [
         {
-          field: '',
-          operator: '',
-          value: '',
+          field: '_id',
+          operator: 'gte',
+          value: '0000001',
         },
         {
-          field: '',
-          operator: '',
-          value: '',
+          field: 'name',
+          operator: 'gte',
+          value: '0000001',
         },
       ],
     };

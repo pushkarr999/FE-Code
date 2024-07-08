@@ -4,16 +4,20 @@
 
       Expression Builder
     </div>
-    <div class="closeModal"><mat-icon svgIcon="modalCross"></mat-icon> </div>
+    <div class="closeModal"><mat-icon style="height: 1rem;" svgIcon="modalcross"></mat-icon> </div>
   </div>
+  <div class="  expressionBuilder">
 
-  <app-expression *ngIf="checkIfExpressionPresent() && !isLoading" [expression]="expressionBuilderArray"
-    [existingFields]="existingFieldList" (expressionChanged)="expressionChange($event)"></app-expression>
-  <div class="addNew" style="cursor: pointer ;" (click)="addNewRule()"><mat-icon
-      [svgIcon]="'selectedMagicAdd'"></mat-icon> Add
-    new rule</div>
+    <app-expression *ngIf="checkIfExpressionPresent() && !isLoading" [expression]="expressionBuilderArray"
+      [existingFields]="existingFieldList" (expressionChanged)="expressionChange($event)"></app-expression>
+    <div class="addNew" style="cursor: pointer ;" *ngIf="!isLoading" (click)="addNewRule()"><mat-icon
+        [svgIcon]="'selectedMagicAdd'"></mat-icon> Add
+      new rule</div>
+    <div class="loader" *ngIf="isLoading"></div>
+  </div>
   <div class="footer">
 
-    <div class="matIcon" (click)="saveExpression()" style="color: red;cursor: pointer;">SAVE </div>
+    <div class="matIcon" (click)="saveExpression()" class="saveExpression"><mat-icon [svgIcon]="'magicSave'"
+        style="width: 1rem;"></mat-icon> Save </div>
   </div>
 </div>

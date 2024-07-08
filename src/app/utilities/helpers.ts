@@ -878,17 +878,17 @@ function parseComparison(tokens: string[]): Expression {
 
 function convertOperator(op: string): Comparison {
   switch (op) {
-    case '==':
+    case 'eq':
       return 'eq';
     case '!=':
       return 'neq';
-    case '>':
+    case 'gt':
       return 'gt';
-    case '<':
+    case 'lt':
       return 'lt';
-    case '>=':
+    case 'gte':
       return 'gte';
-    case '<=':
+    case 'lte':
       return 'lte';
     default:
       throw new Error(`Unknown operator: ${op}`);

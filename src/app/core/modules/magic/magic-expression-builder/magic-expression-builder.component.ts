@@ -51,8 +51,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
   //     ['and', ['location', 'gte', 'mumbai'], ['location', 'gte', 'mumbai2']],
   //   ],
   // ];
-  expression: any =
-    '_id == 1 and fields.desc == True and ( country_id == 001 or phone_sanitized == "" or ( email == "" and lang == "en_IN" ) or type == "contact" )';
+  // expression: any =
+  //   '_id == 1 and fields.desc == True and ( country_id == 001 or phone_sanitized == "" or ( email == "" and lang == "en_IN" ) or type == "contact" )';
+  // expression: any = '_id eq 1 ';
+  expression =
+    'deviceCount eq "or" and fields.desc eq 1 and (deviceDefault eq 1 or deviceListTable eq ")" or (devicetypes_id gte "12" and key eq "ee") or _id eq "") and name eq ""';
   expressionBuilderArray: any = {
     // operator: 'and',
     // expression: [
@@ -109,6 +112,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
         }
       });
     // this.expression = this.expression.replaceAll(/\s/g, '');
+    // this.expression = this.elementData['query.userQuery'];
+
     this.expressionBuilderArray = parseInfixToJSON(this.expression);
     console.log(
       'transformExpression(this.expression) ',
@@ -197,28 +202,31 @@ export class MagicExpressionBuilderComponent implements OnInit {
       expressionBuilderKeys.length > 0
     ) {
       this.expressionBuilderArray.expression.push({
-        field: '',
-        operator: '',
-        value: '',
+        field: '_id',
+        operator: 'gte',
+        value: '0000001',
       });
-    } else if (this.expressionBuilderArray.expression == undefined) {
+    } else if (
+      this.expressionBuilderArray != undefined &&
+      this.expressionBuilderArray.hasOwnProperty('field')
+    ) {
       const expression = {
         operator: 'and',
         expression: [
           this.expressionBuilderArray,
           {
-            field: '',
-            operator: '',
-            value: '',
+            field: '_id',
+            operator: 'gte',
+            value: '0000001',
           },
         ],
       };
       this.expressionBuilderArray = expression;
     } else {
       this.expressionBuilderArray = {
-        field: '',
-        operator: '',
-        value: '',
+        field: '_id',
+        operator: 'gte',
+        value: '0000001',
       };
     }
     // this.expressionBuilderArray

@@ -17,12 +17,15 @@
         [element]="returnField(operatorElement,item.operator)"></app-magic-dropdown>
       <app-magic-textbox *ngIf="item.expression==undefined" (input)="changeValue($event,item,'value')"
         [element]="returnField(valueElement,item.value)"></app-magic-textbox>
-      <mat-icon *ngIf="item.expression==undefined" class="matIcon" [svgIcon]="'magicAdd'"
-        (click)="addExpression(index)"></mat-icon>
-      <mat-icon *ngIf="item.expression==undefined" class="matIcon" [svgIcon]="'magicSave'"
-        (click)="addChildExpression(index)"></mat-icon>
-      <mat-icon *ngIf="item.expression==undefined" class="matIcon" [svgIcon]="'magicDelete'"
-        (click)="deleteExpression(index)"></mat-icon>
+      <div class="expressionIcon">
+
+        <mat-icon *ngIf="item.expression==undefined" class="matIcon" [svgIcon]="'expressionAdd'"
+          (click)="addExpression(index)"></mat-icon>
+        <mat-icon *ngIf="item.expression==undefined" class="matIcon childExpressionAdd "
+          [svgIcon]="'childExpressionAdd'" (click)="addChildExpression(index)"></mat-icon>
+        <mat-icon *ngIf="item.expression==undefined" class="matIcon" [svgIcon]="'magicDelete'"
+          (click)="deleteExpression(index)"></mat-icon>
+      </div>
       <div *ngIf="item.expression!=undefined" class="childExpression">
         <app-expression (expressionChanged)="childExpressionChanged($event,index)" [expression]="item"
           [isParent]="false" [existingFields]="existingFields"></app-expression>
@@ -41,9 +44,19 @@
         [element]="returnField(operatorElement,expression.operator)"></app-magic-dropdown>
       <app-magic-textbox *ngIf="expression.expression==undefined" (input)="changeValue($event,expression,'value')"
         [element]="returnField(valueElement,expression.value)"></app-magic-textbox>
-      <mat-icon class="matIcon" [svgIcon]="'magicAdd'" (click)="addExpression(-1)"></mat-icon>
-      <mat-icon class="matIcon" [svgIcon]="'magicSave'" (click)="addChildExpression(-1)"></mat-icon>
-      <mat-icon class="matIcon" [svgIcon]="'magicDelete'" (click)="deleteExpression(-1)"></mat-icon>
+      <div class="expressionIcon">
+        <mat-icon class="matIcon" [svgIcon]="'expressionAdd'" (click)="addExpression(-1)"></mat-icon>
+        <mat-icon class="matIcon" [svgIcon]="'childExpressionAdd'" (click)="addChildExpression(-1)"></mat-icon>
+        <mat-icon class="matIcon" [svgIcon]="'magicDelete'" (click)="deleteExpression(-1)"></mat-icon>
+
+        <!--
+
+        <mat-icon (click)="addExpression(-1)" class="matIcon" [svgIcon]="'expressionAdd'"></mat-icon>
+        <mat-icon (click)="addChildExpression(-1)" class="matIcon childExpressionAdd " [svgIcon]="'childExpressionAdd'"
+          (></mat-icon>
+        <mat-icon class="matIcon" [svgIcon]="'magicDelete'" (click)="deleteExpression(-1)"></mat-icon>
+      -->
+      </div>
     </div>
 
   </div>
