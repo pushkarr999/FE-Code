@@ -39,12 +39,14 @@
         (click)="addNewTab()"
         [element]="addIcon"
       ></app-icon>
-      <app-icon
-        [matMenuTriggerFor]="hamburgerMenu"
+      <mat-icon
+        [svgIcon]="hamburger.fValue"
         class="iconStyle"
         (menuOpened)="opened()"
-        [element]="hamburger"
-      ></app-icon>
+        [customStyle]="hamburger"
+        [matMenuTriggerFor]="hamburgerMenu"
+        [ngClass]="hamburger.childs !== undefined ? 'cursorClass' : ''"
+      ></mat-icon>
     </div>
   </div>
   <app-ui-builder
@@ -105,7 +107,7 @@
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
   <div class="hamburgerOptions grid-stack editable" id="hamburger">
     <div
-      class="grid-stack-item"
+      class="grid-stack-item hamLabel"
       [attr.gs-x]="0"
       [attr.gs-y]="element.childs[tab.key]['1240'].layout.x"
       [attr.gs-w]="12"
@@ -114,11 +116,18 @@
       *ngFor="let tab of tabs | keyvalue : compareFn; let i = index"
     >
       <div
-        class="grid-stack-content"
+        class="grid-stack-content grid-content"
         gs-autoPosition="false"
         (click)="changeTab(element.childs[tab.key], i)"
+        [ngStyle]="{ color: i == activeTabIndex ? '#326EE9' : '#6C757D' }"
       >
         {{ element.childs[tab.key].label }}
+        <mat-icon
+          *ngIf="magicModeEnabled"
+          class="dragIcon"
+          [svgIcon]="'move'"
+          [customStyle]="moveIcon"
+        ></mat-icon>
       </div>
     </div>
   </div>

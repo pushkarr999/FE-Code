@@ -28,6 +28,7 @@ import {
 } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  CONTAINER_FIELDS,
   GRID_TYPES,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
@@ -68,10 +69,16 @@ export class ContainerComponent {
   selectedSubscription!: Subscription;
   formDropSubscription!: Subscription;
   widgetDeleteSubscription!: Subscription;
+  widgetDragStartSubscription!: Subscription;
+  widgetDragStopSubscription!: Subscription;
   formDeleteSubscription!: Subscription;
 
   containerGridster: any;
   listeningGridEvents: boolean = false;
+  // Store a reference to the dynamically created style element
+  dynamicallyAddedStyle!: any;
+  previousStateOfGrid: any;
+  containerFieldChangeDueToIncorrectDrop: boolean = false;
 
   @Input() totalColumns: number = 2;
   grid!: GridStack;
@@ -180,9 +187,7 @@ export class ContainerComponent {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-        // this.gridster.gridRenderer.updateGridster();
-        // this.gridster.$options.api.resize();
-        // this.setGridsterOptions();
+
         console.log('Magic Mode has been toggled');
 
         if (this.magicModeEnabled) {
@@ -404,6 +409,62 @@ export class ContainerComponent {
           }
         });
       });
+
+    this.widgetDragStartSubscription = this.commonService
+      .getWidgetDragStart()
+      .subscribe((obj: any) => {
+        let contentElement = obj.element.querySelector('.grid-stack-content');
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
+        console.log('Applying styles now', id, obj.element.id);
+        const newClassName = 'grid-stack-placeholder';
+        let newClassStyles = '';
+        if (
+          CONTAINER_FIELDS[obj.element.id].includes(id) ||
+          CONTAINER_FIELDS[obj.element.id] == true
+        ) {
+          // Define a new CSS class
+          newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+        } else {
+          this.containerFieldChangeDueToIncorrectDrop = true;
+          newClassStyles = `
+          background: #F5E7E7;
+          border: none;
+
+        `;
+        }
+        // Create a <style> element and append it to the grid.el
+        const styleElement = this.renderer.createElement('style');
+        styleElement.innerHTML = `.formContainer > .${newClassName} { ${newClassStyles} }`;
+        this.renderer.appendChild(this.grid.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+
+        this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
+          x: item.getAttribute('gs-x'),
+          y: item.getAttribute('gs-y'),
+          h: item.getAttribute('gs-h'),
+          w: item.getAttribute('gs-2'),
+          el: item,
+        }));
+      });
+
+    this.widgetDragStopSubscription = this.commonService
+      .getWidgetDragStop()
+      .subscribe((obj: any) => {
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.containerFieldChangeDueToIncorrectDrop = false;
+          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          this.dynamicallyAddedStyle = null; // Reset reference
+        }
+      });
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -469,7 +530,7 @@ export class ContainerComponent {
         cellHeight: 24,
 
         float: false,
-        minRow: 10,
+
         acceptWidgets: true,
         draggable: {
           handle: '.drag',
@@ -527,7 +588,8 @@ export class ContainerComponent {
             : '';
           changedItems[id] = node;
         });
-        this.containerFieldChanged(changedItems);
+        if (!this.containerFieldChangeDueToIncorrectDrop)
+          this.containerFieldChanged(changedItems);
         console.log('Changed Items', changedItems);
       });
 
@@ -538,34 +600,59 @@ export class ContainerComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode
         ) => {
-          this.commonService.setWidgetDropped(previousWidget.el);
           console.log('Listening to events in container dropped');
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );
           let id: string = contentElement ? contentElement.id : '';
-          let dropId = previousWidget.el?.id;
+          let dropId = previousWidget.el?.id || '';
+          if (
+            CONTAINER_FIELDS[dropId][id] ||
+            CONTAINER_FIELDS[dropId] == true
+          ) {
+            this.commonService.setWidgetDropped(previousWidget.el);
+            let data = [];
+            if (dropId == 'components') {
+              data = NEW_COMPONENT_DATA[id];
+            } else if (dropId == 'newFields') {
+              data = NEW_FIELDS_DATA[id];
+            }
+            let itemComponent = {
+              x: newWidget.x,
+              y: newWidget.y,
+              cols: newWidget.w,
+              rows: newWidget.h,
+            };
 
-          let data = [];
-          if (dropId == 'components') {
-            data = NEW_COMPONENT_DATA[id];
-          } else if (dropId == 'newFields') {
-            data = NEW_FIELDS_DATA[id];
+            let item = {
+              data: data,
+              action: 'create',
+            };
+
+            if (data.length > 0) this.onEmptyCellContainer(item, itemComponent);
+            console.log('Added widget in dropped grid:', newWidget);
+          } else {
+            console.log(
+              'Ineligible item dropped onto grid; reverting...',
+              this.previousStateOfGrid
+            );
+            if (newWidget.el) {
+              // this.grid.removeAll();
+              this.grid.removeWidget(newWidget.el);
+              // Re-add items from previous state
+              this.previousStateOfGrid.forEach((item: any) => {
+                console.log('Update is trying', item);
+
+                this.grid.update(item.el, {
+                  x: +item.x,
+                  y: +item.y,
+                  h: +item.h,
+                  w: +item.w || 1,
+                });
+              });
+              this.commonService.setWidgetDropped(previousWidget.el);
+            }
           }
-          let itemComponent = {
-            x: newWidget.x,
-            y: newWidget.y,
-            cols: newWidget.w,
-            rows: newWidget.h,
-          };
-
-          let item = {
-            data: data,
-            action: 'create',
-          };
-
-          if (data.length > 0) this.onEmptyCellContainer(item, itemComponent);
-          console.log('Added widget in dropped grid:', newWidget);
         }
       );
     }

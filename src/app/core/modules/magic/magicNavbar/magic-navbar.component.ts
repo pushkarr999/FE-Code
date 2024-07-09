@@ -648,13 +648,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       if (id == 'components') {
         // Append the new div to gridNewFields
         this.gridComponents.el.appendChild(draggedItem);
-
+        console.log('Widget Adding', draggedItem);
         // Make the new div a widget
         this.gridComponents.makeWidget(draggedItem);
       } else if (id == 'newFields') {
         // Append the new div to gridNewFields
         this.gridNewFields.el.appendChild(draggedItem);
-
+        console.log('Widget Adding', draggedItem);
         // Make the new div a widget
         this.gridNewFields.makeWidget(draggedItem);
       }

@@ -1464,7 +1464,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       droppedElement['layout'].rows = 1;
       droppedElement['layout'].cols = 5;
 
-      this.createFieldViews(itemComponent, droppedElement);
+      this.createFieldViews(itemComponent, droppedElement, 'existingField');
     } else {
       this.throwError('Cannot add same field twice');
     }
@@ -1544,7 +1544,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       itemComponent['action'] == 'existingField' &&
       !keysInPolicy.includes(itemComponent.key)
     ) {
-      this.createFieldViews(itemComponent, itemComponent);
+      this.createFieldViews(itemComponent, itemComponent, 'existingField');
     } else {
       this.throwError('Cannot add same field twice');
     }
@@ -1562,7 +1562,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   //This is for existing fields
-  createFieldViews(itemComponent: any, item: any) {
+  createFieldViews(itemComponent: any, item: any, action: string) {
     console.log('CREATING FIELD VIEWS', item);
     let fieldId: string = item._id;
     let fieldKey: string = item.key;
@@ -1610,7 +1610,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         floatingWindow['fieldviews_id'] = result.savedData._id;
         this.commonService.handleSelect({
           field: floatingWindow,
-          action: 'create', // can be existingField
+          action: action, // can be existingField
         });
         this.updateViewMap(fieldId, fieldKey, fieldviews_id, fieldViews);
       },

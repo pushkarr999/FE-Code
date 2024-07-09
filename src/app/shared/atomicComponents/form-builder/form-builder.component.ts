@@ -12,6 +12,7 @@ import {
   Renderer2,
   ElementRef,
   NgZone,
+  ViewEncapsulation,
 } from '@angular/core';
 
 import {
@@ -26,6 +27,7 @@ import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  FORM_FIELDS,
   GRID_TYPES,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
@@ -53,6 +55,7 @@ import {
   GridStackElement,
   GridStackNode,
   GridStackOptions,
+  GridStackWidget,
 } from 'gridstack';
 
 @Component({
@@ -75,6 +78,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   listeningGridEvents: boolean = false;
   totalChangeEventsAfterFormFieldDelete: number = 0;
   formFieldChangeDueToDelete: boolean = false;
+  formFieldChangeDueToIncorrectDrop: boolean = false;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
@@ -120,9 +124,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   selectedSubscription!: Subscription;
   widgetDeleteSubscription!: Subscription;
+  widgetDragStartSubscription!: Subscription;
+  widgetDragStopSubscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
+
+  // Store a reference to the dynamically created style element
+  dynamicallyAddedStyle!: any;
+  previousStateOfGrid: any;
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   tempGridsterPolicy = this.gridsterPolicy;
@@ -243,6 +253,58 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     });
 
+    this.widgetDragStartSubscription = this.commonService
+      .getWidgetDragStart()
+      .subscribe((obj: any) => {
+        let contentElement = obj.element.querySelector('.grid-stack-content');
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
+        console.log('Applying styles now', id, obj.element.id);
+        const newClassName = 'grid-stack-placeholder';
+        let newClassStyles = '';
+        if (
+          FORM_FIELDS[obj.element.id].includes(id) ||
+          FORM_FIELDS[obj.element.id] == true
+        ) {
+          // Define a new CSS class
+          newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+        } else {
+          this.formFieldChangeDueToIncorrectDrop = true;
+          newClassStyles = `
+          background: #F5E7E7;
+          border: none;
+        `;
+        }
+        // Create a <style> element and append it to the grid.el
+        const styleElement = this.renderer.createElement('style');
+        styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
+        this.renderer.appendChild(this.grid.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+
+        this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
+          x: item.getAttribute('gs-x'),
+          y: item.getAttribute('gs-y'),
+          el: item,
+        }));
+      });
+
+    this.widgetDragStopSubscription = this.commonService
+      .getWidgetDragStop()
+      .subscribe((obj: any) => {
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.formFieldChangeDueToIncorrectDrop = false;
+          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          this.dynamicallyAddedStyle = null; // Reset reference
+        }
+      });
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
       .getSelectedElement()
@@ -470,6 +532,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+    this.widgetDragStartSubscription.unsubscribe();
+    this.widgetDragStopSubscription.unsubscribe();
     this.widgetDeleteSubscription.unsubscribe();
     this.selectedSubscription.unsubscribe();
     if (this.element !== undefined && this.element.key !== undefined)
@@ -543,6 +607,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
 
         this.grid = GridStack.init(this.rowOptions, element);
+
         this.grid.column(1, 'none');
         this.renderer.setStyle(
           element,
@@ -580,6 +645,43 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.grid.opts.disableDrag = false;
       this.grid.movable('.grid-stack-item', true);
 
+      // Function to apply inline styles to the placeholder using Renderer2
+      const applyPlaceholderStyles = () => {
+        const placeholder = document.querySelector('.grid-stack-placeholder');
+        if (placeholder) {
+          this.renderer.setStyle(
+            placeholder,
+            'background-color',
+            'rgba(0, 123, 255, 0.25)'
+          ); // Light blue background
+          this.renderer.setStyle(
+            placeholder,
+            'border',
+            '2px dashed rgba(0, 123, 255, 0.5)'
+          ); // Dashed border
+
+          const placeholderContent = placeholder.querySelector(
+            '.placeholder-content'
+          );
+          if (placeholderContent) {
+            this.renderer.setStyle(placeholderContent, 'display', 'flex');
+            this.renderer.setStyle(placeholderContent, 'align-items', 'center');
+            this.renderer.setStyle(
+              placeholderContent,
+              'justify-content',
+              'center'
+            );
+            this.renderer.setStyle(
+              placeholderContent,
+              'color',
+              'rgba(0, 123, 255, 0.75)'
+            ); // Blue text color
+            this.renderer.setStyle(placeholderContent, 'font-size', '14px');
+            this.renderer.setStyle(placeholderContent, 'font-weight', 'bold');
+          }
+        }
+      };
+
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         items.forEach((item: GridStackNode) => {
@@ -597,7 +699,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.totalChangeEventsAfterFormFieldDelete =
             Object.keys(changedItems).length;
         }
-        this.formFieldChanged(changedItems);
+        if (!this.formFieldChangeDueToIncorrectDrop) {
+          this.formFieldChanged(changedItems);
+        }
       });
 
       this.grid.on(
@@ -609,53 +713,99 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         ) => {
           console.log('This is dropped', previousWidget.el);
 
-          this.commonService.setWidgetDropped(previousWidget.el);
-
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );
           let id: string = contentElement ? contentElement.id : '';
-          let dropId = previousWidget.el?.id;
+          let dropId = previousWidget.el?.id || '';
 
-          let data = [];
-          let item: any = {};
-          if (dropId == 'components') {
-            data = NEW_COMPONENT_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
+          if (FORM_FIELDS[dropId][id] || FORM_FIELDS[dropId] == true) {
+            let data = [];
+            this.commonService.setWidgetDropped(previousWidget.el);
+            let item: any = {};
+            if (dropId == 'components') {
+              data = NEW_COMPONENT_DATA[id];
+              item = {
+                data: data,
+                action: 'create',
+              };
+            } else if (dropId == 'newFields') {
+              data = NEW_FIELDS_DATA[id];
+              item = {
+                data: data,
+                action: 'create',
+              };
+            } else if (dropId == 'existingField') {
+              let label = previousWidget.el?.getAttribute('label');
+              let key = previousWidget.el?.getAttribute('key');
+              let id = previousWidget.el?.getAttribute('field_id');
+              item = {
+                label,
+                action: 'existingFields',
+                key,
+                _id: id,
+                field_id: id,
+              };
+            }
+
+            let layout = {
+              x: newWidget.x,
+              y: newWidget.y,
+              cols: newWidget.w,
+              rows: newWidget.h,
             };
-          } else if (dropId == 'newFields') {
-            data = NEW_FIELDS_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
-            };
-          } else if (dropId == 'existingField') {
-            let label = previousWidget.el?.getAttribute('label');
-            let key = previousWidget.el?.getAttribute('key');
-            let id = previousWidget.el?.getAttribute('field_id');
-            item = {
-              label,
-              action: 'existingFields',
-              key,
-              _id: id,
-              field_id: id,
-            };
+
+            if (data.length > 0 || item.key != undefined)
+              this.onEmptyCellForm(item, layout);
+            this.setGridStackOptions();
+          } else {
+            console.log('Ineligible item dropped onto grid; reverting...');
+            if (newWidget.el) {
+              this.grid.removeAll();
+
+              // Re-add items from previous state
+              this.previousStateOfGrid.forEach((item: any) => {
+                this.grid.addWidget(item.el, { x: item.x, y: item.y });
+              });
+              this.commonService.setWidgetDropped(previousWidget.el);
+              // let newWidgetY = newWidget.y || 1;
+              // gridNodes.forEach((node: GridItemHTMLElement, index) => {
+              //   console.log('These are grid items', node.getAttribute('gs-y'));
+              //   let currentY: any = node.getAttribute('gs-y');
+              //   if (currentY == null) {
+              //     currentY = '1';
+              //   }
+              //   currentY = parseInt(currentY);
+              //   if (newWidgetY < currentY) {
+              //     this.grid.update(node, {
+              //       y: currentY - 1,
+              //     });
+              //   }
+              // });
+            }
           }
-
-          let layout = {
-            x: newWidget.x,
-            y: newWidget.y,
-            cols: newWidget.w,
-            rows: newWidget.h,
-          };
-
-          if (data.length > 0 || item.key != undefined)
-            this.onEmptyCellForm(item, layout);
-          this.setGridStackOptions();
         }
       );
+
+      // Apply styles initially and whenever a drag event occurs
+      // this.grid.on('dragstart', () => {
+      //   console.log('Applying styles now dragstart');
+      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
+      // });
+      // this.grid.on('drag', () => {
+      //   console.log('Applying styles now drag');
+      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
+      // });
+      // this.grid.on('dragstop', () => {
+      //   console.log('Applying styles now dragstop');
+      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
+      // });
+
+      // // Optional: re-run the update function whenever new items are added to the grid
+      // this.grid.on('added', () => {
+      //   console.log('Applying styles now added');
+      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
+      // });
     }
   }
   addControls() {

@@ -77,6 +77,7 @@ export class TabsComponent implements AfterViewInit {
   @Input() magicModeEnabled: boolean = false;
 
   addIcon!: FieldInterface;
+  moveIcon!: FieldInterface;
   frontArrow!: FieldInterface;
   backArrow!: FieldInterface;
   hamburger!: FieldInterface;
@@ -141,15 +142,31 @@ export class TabsComponent implements AfterViewInit {
     }
     console.log('TAB INIT CALLED', tabIndexes);
     if (isNotPresent(tabIndexes[this.element.key])) {
-      this.activeTabKey = Object.keys(this.element.childs)[0];
+      this.activeTabKey = Object.keys(this.element.childs).sort((a, b) => {
+        const valueA = this.element.childs[a][1240].layout.x;
+        const valueB = this.element.childs[b][1240].layout.x;
+        return valueA - valueB;
+      })[0];
       this.commonService.setTabIndexes(this.element.key, 0);
     } else {
       this.activeTabIndex = tabIndexes[this.element.key];
-      let keys = Object.keys(this.element.childs);
+      let keys = Object.keys(this.element.childs).sort((a, b) => {
+        const valueA = this.element.childs[a][1240].layout.x;
+        const valueB = this.element.childs[b][1240].layout.x;
+        return valueA - valueB;
+      });
       this.activeTabKey = keys[0];
     }
 
     //-----------------------define all the icons necessary for paginator
+    this.moveIcon = {
+      key: 'moveIcon' + this.element.key,
+      fValue: 'move',
+      theme: {
+        height: '16px',
+      },
+    };
+
     this.addIcon = {
       key: 'addIcon' + this.element.key,
       fValue: 'addIcon',
@@ -1020,19 +1037,20 @@ export class TabsComponent implements AfterViewInit {
         if (this.grid) {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
         }
+
         let rowOptions: GridStackOptions = {
           animate: false,
           handle: '.drag',
           disableDrag: false,
           disableResize: true,
-          cellHeight: 20,
+          cellHeight: 32,
           margin: 0,
           minRow: Object.keys(this.element.childs).length,
           maxRow: Object.keys(this.element.childs).length,
           float: true,
           acceptWidgets: false,
           draggable: {
-            handle: '.drag',
+            handle: '.dragIcon',
             scroll: true,
           },
           resizable: {
@@ -1041,6 +1059,9 @@ export class TabsComponent implements AfterViewInit {
         };
         this.grid = GridStack.init(rowOptions, element);
 
+        if (!this.magicModeEnabled) {
+          this.grid.disable();
+        }
         this.grid.on('change', (event: Event, items: GridStackNode[]) => {
           items.forEach((item: any) => {
             console.log('This is change', item);

@@ -38,3 +38,8 @@
   height: calc(100% - 1rem);
   width: calc(100% - 2rem);
 }
+
+::ng-deep .grid-stack-placeholder > .placeholder-content {
+  background-color: transparent;
+  border: 0px !important;
+}
