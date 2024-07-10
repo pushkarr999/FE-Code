@@ -14,15 +14,27 @@
       <app-magic-dropdown (selectEmitter)="changeValue($event,item,'field')" *ngIf="item.expression==undefined"
         [element]="returnField(fieldELement,item.field)"></app-magic-dropdown>
       <app-magic-dropdown (selectEmitter)="changeValue($event,item,'operator')" *ngIf="item.expression==undefined"
-        [element]="returnField(operatorElement,item.operator)"></app-magic-dropdown>
-      <app-magic-textbox *ngIf="item.expression==undefined" (input)="changeValue($event,item,'value')"
-        [element]="returnField(valueElement,item.value)"></app-magic-textbox>
-      <div class="expressionIcon">
+        [element]="returnField(operatorElement,item.operator,[],item.type)"></app-magic-dropdown>
+      <app-magic-textbox *ngIf="item.expression==undefined && item.valRepresentation==11"
+        (input)="changeValue($event,item,'value')"
+        [element]="returnField(valueElement,item.value,[],item.type)"></app-magic-textbox>
+      <app-magic-dropdown (selectEmitter)="changeValue($event,item,'value') "
+        *ngIf=" item.expression==undefined && item.valRepresentation==20 && (item.type==0 || item.type==4|| item.type==9) "
+        [element]="returnField(booleanElement,item.value,item.valueOptions)"></app-magic-dropdown>
+      <app-magic-dropdown (selectEmitter)="changeValue($event,item,'value') "
+        *ngIf=" item.expression==undefined && item.valRepresentation==20 && (item.type==6 || item.type==7|| item.type==8)"
+        (click)="getValueOptionsFromApi(item)"
+        [element]="returnField(booleanElement,item.value,item.valueOptions)"></app-magic-dropdown>
+      <app-date-picker [element]="returnField(valueElement,item.value,item.valueOptions)"
+        (onChange)="changeValue($event,item,'value')"
+        *ngIf=" item.expression==undefined && item.valRepresentation==18"></app-date-picker>
+
+      <div class="expressionIcon" *ngIf="item.expression==undefined">
 
         <mat-icon *ngIf="item.expression==undefined" class="matIcon" [svgIcon]="'expressionAdd'"
-          (click)="addExpression(index)"></mat-icon>
+          (click)="addExpression(index,item)"></mat-icon>
         <mat-icon *ngIf="item.expression==undefined" class="matIcon childExpressionAdd "
-          [svgIcon]="'childExpressionAdd'" (click)="addChildExpression(index)"></mat-icon>
+          [svgIcon]="'childExpressionAdd'" (click)="addChildExpression(index,item)"></mat-icon>
         <mat-icon *ngIf="item.expression==undefined" class="matIcon" [svgIcon]="'magicDelete'"
           (click)="deleteExpression(index)"></mat-icon>
       </div>
@@ -33,20 +45,36 @@
     </div>
 
     <div class="expression" *ngIf="expression.expression==undefined && checkIfExpressionPresent()">
-      <div style="color:rgb(26, 153, 153)">
 
-      </div>
+
       <app-magic-dropdown (selectEmitter)="changeValue($event,expression,'field')"
         *ngIf="expression.expression==undefined"
         [element]="returnField(fieldELement,expression.field)"></app-magic-dropdown>
       <app-magic-dropdown (selectEmitter)="changeValue($event,expression,'operator')"
         *ngIf="expression.expression==undefined"
         [element]="returnField(operatorElement,expression.operator)"></app-magic-dropdown>
-      <app-magic-textbox *ngIf="expression.expression==undefined" (input)="changeValue($event,expression,'value')"
-        [element]="returnField(valueElement,expression.value)"></app-magic-textbox>
+      <!-- <app-magic-textbox *ngIf="expression.expression==undefined" (input)="changeValue($event,expression,'value')"
+        [element]="returnField(valueElement,expression.value)"></app-magic-textbox> -->
+
+      <app-magic-textbox *ngIf=" expression.valRepresentation==11" (input)="changeValue($event,expression,'value')"
+        [element]="returnField(valueElement,expression.value,[],expression.type)"></app-magic-textbox>
+      <app-magic-dropdown (selectEmitter)="changeValue($event,expression,'value') "
+        *ngIf="  expression.valRepresentation==20 && (expression.type==0 || expression.type==4|| expression.type==9) "
+        [element]="returnField(booleanElement,expression.value,expression.valueOptions)"></app-magic-dropdown>
+      <app-magic-dropdown (selectEmitter)="changeValue($event,expression,'value') "
+        *ngIf="  expression.valRepresentation==20 && (expression.type==6 || expression.type==7|| expression.type==8)"
+        (click)="getValueOptionsFromApi(expression)"
+        [element]="returnField(booleanElement,expression.value,expression.valueOptions)"></app-magic-dropdown>
+      <app-date-picker [element]="returnField(valueElement,expression.value,expression.valueOptions)"
+        (onChange)="changeValue($event,expression,'value')"
+        *ngIf="  expression.valRepresentation==18"></app-date-picker>
+
+
+
       <div class="expressionIcon">
-        <mat-icon class="matIcon" [svgIcon]="'expressionAdd'" (click)="addExpression(-1)"></mat-icon>
-        <mat-icon class="matIcon" [svgIcon]="'childExpressionAdd'" (click)="addChildExpression(-1)"></mat-icon>
+        <mat-icon class="matIcon" [svgIcon]="'expressionAdd'" (click)="addExpression(-1,expression)"></mat-icon>
+        <mat-icon class="matIcon childExpressionAdd" [svgIcon]="'childExpressionAdd'"
+          (click)="addChildExpression(-1,expression)"></mat-icon>
         <mat-icon class="matIcon" [svgIcon]="'magicDelete'" (click)="deleteExpression(-1)"></mat-icon>
 
         <!--

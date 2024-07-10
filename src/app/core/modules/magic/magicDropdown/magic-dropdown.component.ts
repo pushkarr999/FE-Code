@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 import { MatSelectChange } from '@angular/material/select';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -7,11 +14,20 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './magic-dropdown.component.html',
   styleUrls: ['./magic-dropdown.component.scss'],
 })
-export class MagicDropdownComponent {
+export class MagicDropdownComponent implements OnChanges {
   @Input() element!: FieldInterface;
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
   ngOnInit() {
     this.element['isMultiSelect'] = false;
+    if (this.element.fValue) {
+      // ! need for this is in expression builder
+      // this.selectEmitter.emit({
+      //   value: this.element.fValue,
+      // });
+    }
+  }
+  ngOnChanges(changes: SimpleChanges): void {
+    // console.log('dropdown element changed ', this.element);
   }
 
   changeViewType() {

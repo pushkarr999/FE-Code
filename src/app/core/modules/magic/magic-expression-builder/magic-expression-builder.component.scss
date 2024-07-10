@@ -29,6 +29,13 @@
     align-items: center;
     .title {
       color: #e3e6e8;
+      font-family: Poppins;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+    }
+    .closeModal {
+      cursor: pointer;
     }
   }
   .footer {
@@ -55,7 +62,7 @@
   color: #30d5c8;
   display: flex;
   align-items: center;
-  margin-right: 1.5rem;
+  margin-left: 1.5rem;
   margin-bottom: 1.5rem;
   mat-icon {
     height: 0.875rem;
@@ -76,6 +83,7 @@
       no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
+  mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
   animation: l13 1s infinite linear;
 }
 @keyframes l13 {

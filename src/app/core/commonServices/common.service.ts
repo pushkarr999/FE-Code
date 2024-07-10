@@ -175,6 +175,7 @@ export class CommonService {
       localStorage.setItem('rememberMe', rememberMe as any);
     } else {
       localStorage.setItem('rememberMe', rememberMe as any);
+
       sessionStorage.setItem('accessToken', accessToken);
       sessionStorage.setItem('refreshToken', refreshToken);
     }
@@ -193,6 +194,7 @@ export class CommonService {
   getAuthDetail() {
     return this.authDetail;
   }
+
   getAccessToken() {
     return this.accessToken;
   }

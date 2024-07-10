@@ -7,6 +7,7 @@ export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 
 export const VAL_REPRESENTATION: EnumInterface = {
+  //! If changing any value then also change EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION
   0: 'TEXT',
   1: 'DIVIDER',
   2: 'BUTTON',
@@ -57,7 +58,22 @@ export const GRID_TYPES: EnumInterface = {
   6: 'column',
 };
 
-export const TYPE_ENUM: EnumInterface = {
+export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
+  0: '20',
+  1: '11',
+  2: '11',
+  3: '11',
+  4: '20',
+  5: '18',
+  6: '20',
+  7: '20',
+  8: '20',
+  9: '20',
+  // 10: 'self field',
+  11: '11',
+};
+
+export const TYPE_ENUM_ICON: EnumInterface = {
   0: 'boolean',
   1: 'integer',
   2: 'float',
@@ -71,6 +87,21 @@ export const TYPE_ENUM: EnumInterface = {
   // 10: 'self field',
   11: 'integer',
 };
+
+// 0 - boolean
+// 1 - Integer
+// 2 - float
+// 3 - string
+// 4 - selection
+// 5 - Date and time
+// 6 - one2many
+// 7 - many2one
+// 8 - many2many
+// 9 - related field
+// 10 - self field
+// 11 - count
+// 12 - collection
+// 13 - searchField
 
 export const valTypeData: { [key: number]: any } = {
   0: [
@@ -208,6 +239,8 @@ export const FIELD_PROPERTIES = [
   'parsing.db2device.dependentField',
   'validation',
   'query.userQuery',
+  'expr.user',
+  'expr.default',
   'query.defaultQuery',
   'realTimeUpdate',
   'getSource',
