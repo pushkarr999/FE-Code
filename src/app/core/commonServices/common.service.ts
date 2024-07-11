@@ -1,3 +1,4 @@
+import { viewMapHelperInterface } from './../../utilities/interfaces/viewMap.interface';
 import { Injectable } from '@angular/core';
 import { FormArray } from '@angular/forms';
 import { GridsterConfig } from 'angular-gridster2';
@@ -62,6 +63,7 @@ export class CommonService {
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
   private containerDragOver = new Subject<string>();
   private handleFormDrop = new Subject<string>();
+  private handleFormDelete = new Subject<string>();
   private widgetDragStart = new Subject<{
     event: Event;
     element: GridHTMLElement;
@@ -129,6 +131,10 @@ export class CommonService {
     this.loginTokenType = type;
   }
 
+  getHandleFormDelete() {
+    return this.handleFormDelete.asObservable();
+  }
+
   getHandleFormDrop() {
     return this.handleFormDrop.asObservable();
   }
@@ -142,6 +148,9 @@ export class CommonService {
     this.orgList = orgList;
   }
 
+  setHandleFormDelete(formKey: string) {
+    this.handleFormDelete.next(formKey);
+  }
   setHandleFormDrop(formKey: string) {
     this.handleFormDrop.next(formKey);
   }
@@ -201,6 +210,8 @@ export class CommonService {
   }
 
   setCompleteViewMap(completeViewMap: any) {
+    this.viewMap = completeViewMap.view;
+    this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
   }
 

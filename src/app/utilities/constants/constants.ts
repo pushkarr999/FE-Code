@@ -270,6 +270,7 @@ export const FIELDVIEW_PROPERTIES = [
   '_id',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
+  0: 'TABLE',
   2: 'TABS_WITHOUT_PAGINATION',
   5: 'INFO_CARDS',
   6: 'CODE_MODAL',
@@ -294,8 +295,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
           isVisible: true,
         },
         layout: {
-          rows: 2,
-          cols: 5,
+          rows: 1,
+          cols: 1,
         },
       },
     },
@@ -326,4 +327,16 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+};
+
+export const FORM_FIELDS: DataInterface = {
+  newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+  components: [],
+  existingField: true,
+};
+
+export const CONTAINER_FIELDS: DataInterface = {
+  newFields: [],
+  components: ['0'],
+  existingField: false,
 };

@@ -10,9 +10,9 @@
 
   <div #gridsterForm [ngClass]="
       !dontHandleSelect ? 'formBuilderGridster' : 'formbuilderFloatingWindow'
-    " [id]="element.key" class="grid-stack editable" [ngStyle]="{ 'background-color': bgColor }">
+    " [id]="element.key" class="grid-stack formClass" [ngStyle]="{ 'background-color': bgColor }">
     <div class="grid-stack-item centerItem" [attr.gs-x]="item['1240'].layout.x" [attr.gs-y]="item['1240'].layout.y"
-      [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="item['1240'].layout.rows"
+      [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="item['1240'].layout.rows" [attr.gs-id]="item.fieldviews_id"
       *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
       <div class="grid-stack-content" *ngIf="
           item != undefined &&

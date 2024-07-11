@@ -11,7 +11,7 @@
       <div class="grid-stack-item" (click)="selectItem(column.key, $event)" *ngFor="let column of columns | keyvalue"
         [attr.gs-x]="column.value['1240'].layout.x" [attr.gs-y]="column.value['1240'].layout.y"
         [attr.gs-w]="column.value['1240'].layout.cols" [attr.gs-h]="column.value['1240'].layout.rows"
-        [attr.gs-id]="column.key">
+        [attr.gs-id]="column.value.fieldviews_id">
         <ng-container *ngIf="column.value">
           <div [id]="column.key + 'column'" *ngIf="
               column.value['1240'].layout !== undefined &&

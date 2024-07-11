@@ -501,5 +501,12 @@ export class IconRegistryService {
         '../assets/images/magicDelete.svg' //svg resource
       )
     );
+
+    this.iconRegistry.addSvgIcon(
+      'move',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/move.svg' //svg resource
+      )
+    );
   }
 }
