@@ -80,9 +80,11 @@ export class ContainerComponent {
   dynamicallyAddedStyle!: any;
   previousStateOfGrid: any;
   containerFieldChangeDueToIncorrectDrop: boolean = false;
+  containerFieldChangeDueMagicModeToggle: boolean = false;
 
   @Input() totalColumns: number = 2;
   grid!: GridStack;
+  containerWidgets!: GridItemHTMLElement[];
   rowOptions: GridStackOptions = {
     animate: false,
     handle: '.drag',
@@ -188,7 +190,7 @@ export class ContainerComponent {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-
+        this.updateGridItems();
         console.log('Magic Mode has been toggled');
 
         if (this.magicModeEnabled) {
@@ -566,6 +568,8 @@ export class ContainerComponent {
       };
       this.grid = GridStack.init(this.rowOptions, element);
       this.grid.column(2, 'none');
+
+      this.containerWidgets = this.grid.getGridItems();
       this.gridInitialized = true;
       // this.renderer.setStyle(
       //   element,
@@ -578,6 +582,8 @@ export class ContainerComponent {
       // if (this.magicModeEnabled && !this.listeningGridEvents) {
       //   setTimeout(() => {
       this.gridstackEventListeners();
+
+      if (!this.magicModeEnabled) this.updateGridItems();
       //   }, 1000);
       // }
       // this.applyCustomColumnStyles(60);
@@ -613,9 +619,19 @@ export class ContainerComponent {
             : '';
           changedItems[id] = node;
         });
-        if (!this.containerFieldChangeDueToIncorrectDrop)
+        if (
+          !this.containerFieldChangeDueToIncorrectDrop &&
+          !this.containerFieldChangeDueMagicModeToggle
+        )
           this.containerFieldChanged(changedItems);
-        console.log('Changed Items', changedItems);
+        console.log(
+          'Changed Items',
+          changedItems,
+          this.containerFieldChangeDueMagicModeToggle
+        );
+        setTimeout(() => {
+          this.containerFieldChangeDueMagicModeToggle = false;
+        }, 100);
       });
 
       this.grid.on(
@@ -680,6 +696,51 @@ export class ContainerComponent {
           }
         }
       );
+    }
+  }
+
+  updateGridItems() {
+    //this if will be satisfied only if we toggle and not when we refresh
+    if (this.magicModeEnabled) {
+      this.containerFieldChangeDueMagicModeToggle = true;
+      this.grid.batchUpdate(true);
+      this.containerWidgets.forEach((widget: GridItemHTMLElement) => {
+        let x = widget.getAttribute('gs-x');
+        let y: any = widget.getAttribute('gs-y');
+        if (y !== null) {
+          y = parseInt(y);
+        }
+        let h: any = widget.getAttribute('gs-h');
+        if (h !== null) {
+          h = parseInt(h);
+        }
+        console.log('Changed Items', widget, x, y);
+        if (y == '0') {
+          this.grid.update(widget, { h: h + 2 });
+        } else {
+          this.grid.update(widget, { h: h + 2, y: y + 2 });
+        }
+      });
+      this.grid.batchUpdate(false);
+    } else {
+      this.containerFieldChangeDueMagicModeToggle = true;
+      this.containerWidgets.forEach((widget: GridItemHTMLElement) => {
+        let x = widget.getAttribute('gs-x');
+        let y: any = widget.getAttribute('gs-y');
+        if (y !== null) {
+          y = parseInt(y);
+        }
+        let h: any = widget.getAttribute('gs-h');
+        if (h !== null) {
+          h = parseInt(h);
+        }
+        console.log('Changed Items', widget, x, y);
+        if (y == '0') {
+          this.grid.update(widget, { h: h - 2 });
+        } else {
+          this.grid.update(widget, { h: h - 2, y: y - 2 });
+        }
+      });
     }
   }
   totalFormUpdates = 0;

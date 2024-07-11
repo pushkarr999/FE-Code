@@ -702,43 +702,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.grid.opts.disableDrag = false;
       this.grid.movable('.grid-stack-item', true);
 
-      // Function to apply inline styles to the placeholder using Renderer2
-      const applyPlaceholderStyles = () => {
-        const placeholder = document.querySelector('.grid-stack-placeholder');
-        if (placeholder) {
-          this.renderer.setStyle(
-            placeholder,
-            'background-color',
-            'rgba(0, 123, 255, 0.25)'
-          ); // Light blue background
-          this.renderer.setStyle(
-            placeholder,
-            'border',
-            '2px dashed rgba(0, 123, 255, 0.5)'
-          ); // Dashed border
-
-          const placeholderContent = placeholder.querySelector(
-            '.placeholder-content'
-          );
-          if (placeholderContent) {
-            this.renderer.setStyle(placeholderContent, 'display', 'flex');
-            this.renderer.setStyle(placeholderContent, 'align-items', 'center');
-            this.renderer.setStyle(
-              placeholderContent,
-              'justify-content',
-              'center'
-            );
-            this.renderer.setStyle(
-              placeholderContent,
-              'color',
-              'rgba(0, 123, 255, 0.75)'
-            ); // Blue text color
-            this.renderer.setStyle(placeholderContent, 'font-size', '14px');
-            this.renderer.setStyle(placeholderContent, 'font-weight', 'bold');
-          }
-        }
-      };
-
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         items.forEach((item: GridStackNode) => {
