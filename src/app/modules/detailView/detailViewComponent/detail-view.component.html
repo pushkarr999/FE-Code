@@ -8,6 +8,7 @@
 
   <div class="bodydetailView">
     <div class="overlayLoader" *ngIf="isBodyLoading">
+
       <app-loader class="loader"></app-loader>
     </div>
     <app-ui-builder [bgColor]="'#F9FAFA'" [gridsterPolicy]="gridsterPolicy['body']" *ngIf="!isBodyLoading"

@@ -439,7 +439,7 @@ export class UiBuilderComponent {
   }
 
   ngOnDestroy() {
-    this.selectedSubscription.unsubscribe();
+    this.selectedSubscription?.unsubscribe();
     if (this.grid) {
       this.grid.destroy(false);
     }

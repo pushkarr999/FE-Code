@@ -30,7 +30,6 @@ export class MagicNavigationComponent implements OnInit {
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   navigationType: FieldInterface = {
     key: 'type',
-    fValue: 'pineapple',
     // label: 'Types',
     // valRepresentation: 20,
     canEdit: true,

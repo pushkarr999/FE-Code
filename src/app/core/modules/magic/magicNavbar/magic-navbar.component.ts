@@ -16,7 +16,7 @@ import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.comp
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   FIELDVIEW_PROPERTIES,
-  TYPE_ENUM,
+  TYPE_ENUM_ICON,
   VALUE_TYPE_ENUM,
 } from 'src/app/utilities/constants/constants';
 import {
@@ -341,8 +341,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       canEdit: true,
     },
     {
-      key: 'query.userQuery',
-      fValue: true,
+      key: 'expr.user',
+      fValue: '',
       label: 'Expression',
       placeholder: 'Add Condition',
       valRepresentation: 12,
@@ -741,6 +741,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             const selectedKeys = Object.keys(this.selectedElement);
 
             this.fieldsTabProperties.forEach((field: FieldInterface) => {
+              field.fValue = '';
               if (
                 field.key != undefined &&
                 selectedKeys.includes(field.key as string)
@@ -877,7 +878,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
-            icon: TYPE_ENUM[field.type as number] || 'string',
+            icon: TYPE_ENUM_ICON[field.type as number] || 'string',
             action: 'existingField',
             field_id: field['_id'],
             // key: field['_id'],
@@ -1282,6 +1283,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         modalPolicy: this.alertModalPolicy,
       },
     });
+
     this.deleteFieldSubscription = deleteFieldAlert
       .afterClosed()
       .subscribe((data: any) => {

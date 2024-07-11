@@ -846,7 +846,9 @@ interface Expression {
 export function parseInfixToJSON(infix: string): Expression {
   const tokens = tokenize(infix);
   console.log('tokens ', tokens);
-  return parseExpression(tokens);
+  const expresion = parseExpression(tokens);
+  console.log('expresion ', expresion);
+  return expresion;
 }
 
 function tokenize(infix: string): string[] {
@@ -875,6 +877,7 @@ function parseExpression(tokens: string[]): Expression {
       currentExpr.operator = token;
     } else {
       const comparison = parseComparison(tokens.slice(i));
+      console.log('current expression ', comparison);
       i += 2; // Skip the operator and value tokens
       currentExpr.expression!.push(comparison);
     }
@@ -885,6 +888,7 @@ function parseExpression(tokens: string[]): Expression {
 
 function parseComparison(tokens: string[]): Expression {
   const [field, op, value] = tokens;
+  console.log('tokens:', tokens, field, op, value);
   return {
     field,
     operator: convertOperator(op),
@@ -894,7 +898,7 @@ function parseComparison(tokens: string[]): Expression {
 
 function convertOperator(op: string): Comparison {
   switch (op) {
-    case '==':
+    case 'eq':
       return 'eq';
     case '!=':
       return 'neq';
@@ -912,29 +916,34 @@ function convertOperator(op: string): Comparison {
 }
 
 function convertValue(value: string): any {
-  if (value === 'True') return true;
-  if (value === 'False') return false;
+  if (value === 'true') return true;
+  if (value === 'false') return false;
   if (value.startsWith('"') && value.endsWith('"')) return value.slice(1, -1);
   if (!isNaN(Number(value))) return Number(value);
+
   return value;
 }
 
 function simplifyExpression(expr: Expression): Expression {
+  console.log('simple expression ', structuredClone(expr));
+
   if (expr.expression) {
     expr.expression = expr.expression.map(simplifyExpression);
     if (expr.expression.length === 1) {
       return expr.expression[0];
     }
   }
+  console.log('simple expression  return', structuredClone(expr));
   return expr;
 }
 export function jsonToInfix(json: any) {
   function buildInfix(expression: any) {
-    if (expression.field) {
+    console.log('buildInfix', expression);
+
+    if (expression.hasOwnProperty('field')) {
+      console.log('buildInfix inside', expression);
       // Base case: single condition
-      return `${expression.field} ${
-        expression.operator === 'eq' ? '==' : expression.operator
-      } ${
+      return `${expression.field} ${expression.operator} ${
         typeof expression.value === 'string'
           ? `"${expression.value}"`
           : expression.value

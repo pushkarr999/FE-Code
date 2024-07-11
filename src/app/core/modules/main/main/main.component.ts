@@ -2444,27 +2444,6 @@ export class MainComponent {
       collection: 'fields',
     };
 
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: {
-    //     projection: {
-    //       fieldListTable: {
-    //         label: 1,
-    //         key: 1,
-    //       },
-    //     },
-    //     query: [
-    //       ['fieldListTable', 'skip', 0],
-    //       // ["name","groupList",""]
-    //     ],
-    //     fieldViews: ['00000125', '00000124', '00000123', '00000130'],
-    //   },
-    //   collection: 'fields',
-    // };
-
     this.backendService.read(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
