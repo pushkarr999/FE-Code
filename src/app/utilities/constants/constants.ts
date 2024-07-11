@@ -340,3 +340,212 @@ export const CONTAINER_FIELDS: DataInterface = {
   components: ['0'],
   existingField: false,
 };
+
+export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
+  list: [[], [], []],
+  detail: [
+    ['0', '1', '2'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+    [],
+  ],
+  search: [[], ['10'], []],
+  navbar: [['3'], ['11']],
+};
+
+export const COMPONENT_LIST: any = [
+  {
+    icon: 'form',
+    help: 'form',
+    id: 0,
+    data: [
+      {
+        type: 3,
+        dbConfig: {
+          source: 'devices',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          valRepresentation: 27,
+          visible: {
+            isVisible: true,
+          },
+          visibility: 3,
+          layout: {
+            rows: 5,
+            cols: 1,
+          },
+          key: 'Text123',
+        },
+      },
+    ],
+  },
+  {
+    icon: 'tab',
+    id: 1,
+    help: 'tab',
+    defaultDisabled: true,
+  },
+  {
+    icon: 'table',
+    id: 2,
+    defaultDisabled: true,
+    help: 'table',
+  },
+  {
+    icon: 'accordion',
+    id: 3,
+    help: 'accordion',
+    defaultDisabled: true,
+  },
+];
+
+export const NEW_FIELD_LIST: any = [
+  {
+    icon: 'integer',
+    help: 'integer',
+    id: 0,
+    data: [
+      {
+        type: 1,
+        dbConfig: {
+          source: 'devices',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          valRepresentation: 11,
+          label: 'Search',
+          visible: {
+            isVisible: true,
+          },
+          visibility: 3,
+          layout: {
+            rows: 5,
+            cols: 10,
+          },
+          key: 'Text123',
+        },
+      },
+    ],
+  },
+  {
+    icon: 'float',
+    help: 'float',
+    id: 1,
+    data: [
+      {
+        type: 2,
+        dbConfig: {
+          source: 'devices',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          valRepresentation: 11,
+          label: 'Search',
+          visible: {
+            isVisible: true,
+          },
+          visibility: 3,
+          layout: {
+            rows: 5,
+            cols: 10,
+          },
+          key: 'Text123',
+        },
+      },
+    ],
+  },
+  {
+    icon: 'string',
+    help: 'string',
+    id: 2,
+    data: [
+      {
+        type: 3,
+        dbConfig: {
+          source: 'devices',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          valRepresentation: 0,
+          label: 'Search',
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            rows: 5,
+            cols: 10,
+          },
+          key: 'Text123',
+        },
+      },
+    ],
+  },
+  {
+    icon: 'boolean',
+    id: 3,
+    defaultDisabled: true,
+    help: 'boolean',
+  },
+  {
+    icon: 'datetime',
+    id: 4,
+    defaultDisabled: true,
+    help: 'datetime',
+  },
+  {
+    id: 5,
+    icon: 'selection',
+    defaultDisabled: true,
+    help: 'selection',
+  },
+  {
+    id: 6,
+    icon: 'one2many',
+    defaultDisabled: true,
+    help: 'one2many',
+  },
+  {
+    id: 7,
+    icon: 'many2one',
+    defaultDisabled: true,
+    help: 'many2one',
+  },
+  {
+    id: 8,
+    icon: 'many2many',
+    defaultDisabled: true,
+    help: 'many2many',
+  },
+  {
+    id: 9,
+    icon: 'link',
+    defaultDisabled: true,
+    help: 'link',
+  },
+];
+
+export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
