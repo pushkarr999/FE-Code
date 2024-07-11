@@ -12,6 +12,7 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
+import { Subscribable, Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -24,6 +25,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   @Input() label!: string;
   @Input() existingFieldList!: any[];
   @Input() element!: any;
+  widgetDroppedSubscription!: Subscription;
+  draggedItem: any;
 
   filteredList!: any[];
   searchText!: string;
@@ -35,6 +38,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
   gridExistingFields!: GridStack;
   rowOptions: GridStackOptions = {
+    staticGrid: false,
     animate: false,
     handle: '.drag',
     disableDrag: false,
@@ -56,6 +60,25 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
 
     this.filteredList = structuredClone(this.existingFieldList);
+
+    this.widgetDroppedSubscription = this.commonService
+      .getWidgetDropped()
+      .subscribe((draggedItem: any) => {
+        // draggedItem.setAttribute('gs-y', '1');
+        console.log('Widget Adding', draggedItem);
+        const id = draggedItem.id;
+        // Create the new div element
+        draggedItem.setAttribute('gs-x', 0);
+        draggedItem.setAttribute('gs-y', this.draggedItem.y);
+        draggedItem.setAttribute('gs-w', 12);
+        draggedItem.setAttribute('gs-h', 1);
+
+        // Append the new div to gridNewFields
+        this.gridExistingFields.el.appendChild(draggedItem);
+        console.log('Widget Adding', draggedItem);
+        // Make the new div a widget
+        this.gridExistingFields.makeWidget(draggedItem);
+      });
   }
 
   ngAfterViewInit() {
@@ -69,8 +92,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     this.filteredList = structuredClone(this.existingFieldList);
   }
 
-  initGrid() {
-    this.initializeGridStack();
+  ngOnDestroy() {
+    if (this.gridExistingFields) {
+      this.gridExistingFields.destroy(false);
+    }
   }
 
   destroyGrid() {
@@ -79,21 +104,38 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     }
   }
 
+  hashmap: any;
   onChange(event: any) {
-    this.filteredList = structuredClone(this.existingFieldList);
+    // this.gridExistingFields.removeAll(false);
+    // this.gridExistingFields.destroy(true);
 
     this.searchText = (event?.target?.value).toLowerCase();
     console.log('FILTERING EXISTING FIELDS', event);
-    const tempList = this.filteredList.filter((field) => {
-      // console.log(
-      //   'FILTERING EXISTING FIELDS ',
-      //   field.label.toLowerCase(),
-      //   this.searchText.toLowerCase(),
-      //   field.label.toLowerCase().includes(this.searchText.toLowerCase())
-      // );
+    const tempList = this.existingFieldList.filter((field) => {
       return field.label.toLowerCase().includes(this.searchText.toLowerCase());
     });
-    this.filteredList = tempList;
+
+    let hashmapResult = tempList.reduce((acc, item) => {
+      acc[item._id] = item;
+      return acc;
+    }, {} as { [key: string]: any });
+
+    this.gridExistingFields.batchUpdate(true);
+    tempList.forEach((item: any, index) => {
+      let el = this.hashmap[item._id];
+      this.gridExistingFields.update(el, { x: 0, y: index, w: 12, h: 1 });
+      el.style.visibility = 'visible';
+    });
+
+    for (let map in this.hashmap) {
+      if (!hashmapResult[map]) {
+        this.hashmap[map].style.visibility = 'hidden';
+      }
+    }
+    this.gridExistingFields.batchUpdate(false);
+    console.log('These are the results', this.hashmap, tempList);
+
+    // this.filteredList = tempList;
   }
 
   private initializeGridStack(): void {
@@ -106,6 +148,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       this.gridExistingFields = GridStack.init(this.rowOptions, existingFields);
 
       this.gridExistingFields.column(12);
+
+      let previousState = this.gridExistingFields.getGridItems();
+
+      this.hashmap = previousState.reduce((acc, item) => {
+        let contentElement = item.querySelector('.grid-stack-content');
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
+        acc[id] = item;
+        return acc;
+      }, {} as { [key: string]: any });
       this.gridExistingFields.on(
         'change',
         (event: Event, items: GridStackNode[]) => {
@@ -119,6 +172,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         'dragstart',
         (event: Event, el: GridItemHTMLElement) => {
           let node: GridStackNode = el.gridstackNode || {};
+          this.draggedItem = {
+            x: node.x,
+            y: node.y,
+            w: node.w,
+            h: node.h,
+          };
 
           let contentElement = el?.querySelector('.grid-stack-content');
           let id: string = contentElement
@@ -143,6 +202,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       this.gridExistingFields.on(
         'dragstop',
         (event: Event, el: GridItemHTMLElement) => {
+          this.gridExistingFields.update(el, {
+            w: 12,
+            x: 0,
+            y: this.draggedItem.y,
+            h: 1,
+          });
           this.commonService.setWidgetDragStop(event, el);
         }
       );

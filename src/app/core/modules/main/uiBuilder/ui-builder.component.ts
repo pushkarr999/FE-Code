@@ -75,74 +75,13 @@ export class UiBuilderComponent {
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
   selectedSubscription!: Subscription;
+  magicModeToggleSubscription!: Subscription;
   numberOfCols: number = 60;
   resizeTimeout!: ReturnType<typeof setTimeout>;
   viewId!: number;
   screenSize: string = '1240';
   selectedElement: string = '';
-  // containerOptions: GridsterConfig = {
-  //   gridType: GridType.VerticalFixed,
-  //   compactType: CompactType.CompactLeft,
-  //   margin: 32,
-  //   outerMargin: true,
-  //   outerMarginTop: null,
-  //   outerMarginRight: null,
-  //   outerMarginBottom: null,
-  //   outerMarginLeft: null,
-  //   useTransformPositioning: true,
-  //   mobileBreakpoint: 200,
-  //   minCols: 2,
-  //   maxCols: 2,
-  //   minRows: 1,
-  //   maxRows: 1000,
-  //   maxItemCols: 2,
-  //   minItemCols: 1,
-  //   maxItemRows: 100,
-  //   minItemRows: 1,
-  //   maxItemArea: 50000,
-  //   minItemArea: 1,
-  //   defaultItemCols: 1,
-  //   defaultItemRows: 1,
-  //   fixedRowHeight: 16,
-  //   keepFixedHeightInMobile: false,
-  //   keepFixedWidthInMobile: false,
-  //   scrollSensitivity: 10,
-  //   scrollSpeed: 20,
-  //   enableEmptyCellClick: false,
-  //   enableEmptyCellContextMenu: true,
-  //   enableEmptyCellDrop: true,
-  //   enableOccupiedCellDrop: true,
-  //   enableEmptyCellDrag: false,
-  //   emptyCellDragMaxCols: 50,
-  //   emptyCellDragMaxRows: 50,
-  //   ignoreMarginInRow: false,
-  //   draggable: {
-  //     enabled: false,
-  //   },
-  //   resizable: {
-  //     enabled: false,
-  //     handles: {
-  //       s: false,
-  //       e: true,
-  //       n: false,
-  //       w: false,
-  //       se: false,
-  //       ne: false,
-  //       sw: false,
-  //       nw: false,
-  //     },
-  //   },
-  //   swap: true,
-  //   pushItems: true,
-  //   disablePushOnDrag: false,
-  //   disablePushOnResize: false,
-  //   pushDirections: { north: true, east: true, south: true, west: true },
-  //   pushResizeItems: false,
-  //   displayGrid: DisplayGrid.Always,
-  //   disableWindowResize: false,
-  //   disableWarnings: false,
-  //   scrollToNewItems: false,
-  // };
+  gridInitialized: boolean = false;
 
   constructor(
     private commonService: CommonService,
@@ -168,7 +107,11 @@ export class UiBuilderComponent {
       this.breadcrumb = JSON.parse(str);
     }
 
-    this.commonService
+    if (this.router.url.includes('magic=true')) {
+      this.magicModeEnabled = true;
+    }
+
+    this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean') {
@@ -272,22 +215,16 @@ export class UiBuilderComponent {
   grid!: GridStack;
   listeningGridEvents: boolean = false;
   rowOptions: GridStackOptions = {
-    animate: false,
-    handle: '.drag',
+    staticGrid: true,
     disableDrag: true,
     disableResize: true,
+    animate: false,
+    handle: '.drag',
     cellHeight: 16,
     margin: 0,
     float: true,
     minRow: 10,
     acceptWidgets: false,
-    draggable: {
-      handle: '.drag',
-      scroll: true,
-    },
-    resizable: {
-      handles: 'e, se, s, sw, w',
-    },
   };
 
   @ViewChild('gridster', { static: true }) gridsterElement!: ElementRef;
@@ -305,6 +242,7 @@ export class UiBuilderComponent {
 
       this.grid = GridStack.init(this.rowOptions, element);
       this.grid.column(this.totalColumns, 'none');
+      this.gridInitialized = true;
       // this.renderer.setStyle(
       //   element,
       //   'background-size',
@@ -312,9 +250,9 @@ export class UiBuilderComponent {
       //     100 / (this.grid.getColumn() as number)
       //   }% + 0px) 100px, 20px 20px, 20px 20px`
       // );
-      if (this.magicModeEnabled && !this.listeningGridEvents) {
-        this.gridstackEventListeners();
-      }
+
+      this.gridstackEventListeners();
+
       // this.applyCustomColumnStyles(60);
     }
   }
@@ -322,17 +260,21 @@ export class UiBuilderComponent {
   gridstackBlockEventListeners() {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
-
-      this.listeningGridEvents = false;
       this.grid.setStatic(true);
+      this.listeningGridEvents = false;
     }
   }
 
   gridstackEventListeners() {
+    console.log('This is init', this.grid.el);
+
     if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
       this.listeningGridEvents = true;
-      // this.grid.setStatic(false);
 
+      this.grid.setStatic(false);
+
+      this.grid.opts.disableDrag = false;
+      this.grid.movable('.grid-stack-item', true);
       // this.grid.opts.disableDrag = false;
       // this.grid.movable('.grid-stack-item', true);
 
@@ -408,22 +350,16 @@ export class UiBuilderComponent {
 
   setGridStackOptions() {
     this.rowOptions = {
-      handle: '.drag',
-      animate: false,
+      staticGrid: true,
       disableDrag: true,
       disableResize: true,
+      handle: '.drag',
+      animate: false,
       cellHeight: 16,
       margin: 0,
       float: false,
       minRow: 10,
       acceptWidgets: false,
-      draggable: {
-        handle: '.drag',
-        scroll: true,
-      },
-      resizable: {
-        handles: 'e, se, s, sw, w',
-      },
     };
   }
 
@@ -439,7 +375,8 @@ export class UiBuilderComponent {
   }
 
   ngOnDestroy() {
-    this.selectedSubscription?.unsubscribe();
+    this.selectedSubscription.unsubscribe();
+    this.magicModeToggleSubscription.unsubscribe();
     if (this.grid) {
       this.grid.destroy(false);
     }

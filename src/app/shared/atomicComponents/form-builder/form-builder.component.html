@@ -1,4 +1,4 @@
-<form class="formBuilder">
+<form class="formBuilder" [id]="element.key + 'form'">
   <div *ngIf="element !== undefined" class="formHeaderHC">
     <p class="formTitleNew">{{ element.label }}</p>
 
@@ -10,7 +10,10 @@
 
   <div #gridsterForm [ngClass]="
       !dontHandleSelect ? 'formBuilderGridster' : 'formbuilderFloatingWindow'
-    " [id]="element.key" class="grid-stack formClass" [ngStyle]="{ 'background-color': bgColor }">
+    " [id]="element.key" class="grid-stack formClass" [ngStyle]="{
+      'background-color': bgColor,
+      visibility: gridInitialized ? 'visible' : 'hidden'
+    }">
     <div class="grid-stack-item centerItem" [attr.gs-x]="item['1240'].layout.x" [attr.gs-y]="item['1240'].layout.y"
       [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="item['1240'].layout.rows" [attr.gs-id]="item.fieldviews_id"
       *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">

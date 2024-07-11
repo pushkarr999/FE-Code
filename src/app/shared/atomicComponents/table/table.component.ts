@@ -129,6 +129,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   timeoutId: any;
   conditionMet: boolean = false;
   changedItems: any = {};
+  gridInitialized: boolean = false;
 
   tableFieldDragStop: boolean = false;
   tableFieldResizeStop: boolean = false;
@@ -223,6 +224,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         // setTimeout(() => {
         // this.grid.column(totalColumnsInTable, 'none');
         // }, 1000);
+        this.gridInitialized = true;
         console.log('This is the gridstack', widthScroll);
 
         this.renderer.setStyle(element, 'width', `${widthScroll}px`);
@@ -408,6 +410,33 @@ export class TableComponent implements OnChanges, AfterViewInit {
             }
           }
         } else {
+          //remove borders if any
+          let preSelectedElement = this.commonService.getSelectedElementKey();
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[2] &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + 'table'
+            );
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
+
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[6] &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + 'column'
+            );
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
           this.gridstackBlockEventListeners();
           if (
             this.element.childs !== undefined &&
@@ -531,7 +560,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
         console.log(
-          'Selected Element',
+          'Selected Element in table',
           elementKey,
           preSelectedElement,
           this.columns
@@ -552,32 +581,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(elementKey.key + 'column');
-          const elementBody = document.getElementById(
-            elementKey.key + 'data+column'
-          );
+
           if (element !== undefined) {
-            this.renderer.setStyle(element, 'border-top', '1px solid #326EE9');
-            this.renderer.setStyle(
-              element,
-              'border-right',
-              '1px solid #326EE9'
-            );
-            this.renderer.setStyle(element, 'border-left', '1px solid #326EE9');
-            this.renderer.setStyle(
-              elementBody,
-              'border-bottom',
-              '1px solid #326EE9'
-            );
-            this.renderer.setStyle(
-              elementBody,
-              'border-left',
-              '1px solid #326EE9'
-            );
-            this.renderer.setStyle(
-              elementBody,
-              'border-right',
-              '1px solid #326EE9'
-            );
+            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
           }
         }
 
@@ -591,15 +597,20 @@ export class TableComponent implements OnChanges, AfterViewInit {
           const element = document.getElementById(
             preSelectedElement.key + 'column'
           );
-          const elementBody = document.getElementById(
-            preSelectedElement.key + 'data+column'
-          );
+
           console.log('Inside third if', element);
           if (element !== undefined && element !== null) {
             this.renderer.setStyle(element, 'border', 'none');
-            this.renderer.setStyle(elementBody, 'border', 'none');
           }
         }
+        console.log(
+          'Table condition column',
+          preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[6] &&
+            preSelectedElement.key !== elementKey.key &&
+            this.columns !== undefined &&
+            this.columns[preSelectedElement.key] !== undefined
+        );
 
         if (
           preSelectedElement.key !== '' &&
@@ -611,13 +622,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
           const element = document.getElementById(
             preSelectedElement.key + 'column'
           );
-          const elementBody = document.getElementById(
-            preSelectedElement.key + 'data+column'
-          );
+
           console.log('Inside third if', element);
           if (element !== undefined && element !== null) {
             this.renderer.setStyle(element, 'border', 'none');
-            this.renderer.setStyle(elementBody, 'border', 'none');
           }
         }
 
@@ -632,9 +640,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           const element = document.getElementById(
             preSelectedElement.key + 'column'
           );
-          const elementBody = document.getElementById(
-            preSelectedElement.key + 'data+column'
-          );
+
           this.commonService.handleSelect({
             field: this.columns[preSelectedElement.key],
             action: 'deselect',
@@ -648,7 +654,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
           console.log('Inside fourth if', element);
           if (element !== undefined && element !== null) {
             this.renderer.setStyle(element, 'border', 'none');
-            this.renderer.setStyle(elementBody, 'border', 'none');
           }
         }
 
@@ -734,15 +739,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.autoResizeSubscription.unsubscribe();
     this.widgetDeletedSubscription.unsubscribe();
     this.magicModeToggleSubscription.unsubscribe();
+    if (this.grid) {
+      this.grid.destroy(false);
+    }
   }
 
   ngAfterViewInit() {
-    // Find the scrollable container within the GridsterComponent
-    if (!this.emptyTable && this.tableHeader != undefined) {
-      this.gridsterScrollContainer =
-        this.tableHeader.el.querySelector('header') || this.tableHeader.el;
-    }
-
     setTimeout(() => {
       // this.initializeGridStack();
     }, 100);

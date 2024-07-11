@@ -7,7 +7,7 @@
     </mat-expansion-panel-header>
     <div class="existingfieldCards">
       <app-magic-textbox style="margin-bottom: 0.5rem" [element]="searchField"
-        (change)="onChange($event)"></app-magic-textbox>
+        (enterPress)="onChange($event)"></app-magic-textbox>
 
       <div class="grid-stack editable" id="gridExistingFields">
         <div id="existingField" class="grid-stack-item" *ngFor="let item of filteredList; index as i" [attr.gs-x]="0"

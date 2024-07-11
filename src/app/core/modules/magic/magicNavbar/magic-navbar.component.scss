@@ -161,3 +161,7 @@
 ::ng-deep .mat-expansion-indicator::after {
   color: var(--magic-toolbar-title-color) !important;
 }
+::ng-deep .grid-stack-placeholder > .placeholder-content {
+  background-color: transparent;
+  border: 0px !important;
+}

@@ -73,7 +73,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() dontHandleSelect: boolean = false;
   @ViewChild('gridsterForm') gridster!: GridsterComponent;
   oldValue: any;
-
+  gridInitialized: boolean = false;
   showHiddenElements: boolean = false;
   listeningGridEvents: boolean = false;
   totalChangeEventsAfterFormFieldDelete: number = 0;
@@ -125,6 +125,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   widgetDeleteSubscription!: Subscription;
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
+  magicModeToggleSubscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
@@ -211,9 +212,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     private snackBar: MatSnackBar,
     private renderer: Renderer2
   ) {}
+  private observer!: MutationObserver;
+  private debounceTimeout: any;
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
+
     // this.gridsterPolicy=ele
     this.addControls();
     this.setGridStackOptions();
@@ -226,7 +230,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         }
       });
-    this.commonService
+    this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
@@ -237,6 +241,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridstackEventListeners();
         } else {
           this.gridstackBlockEventListeners();
+          //remove borders if any
+          let preSelectedElement = this.commonService.getSelectedElementKey();
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[1] &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + 'form'
+            );
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
         }
       });
     this['tempGridsterPolicy'] = structuredClone(this.gridsterPolicy);
@@ -262,10 +280,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
+
         if (
           FORM_FIELDS[obj.element.id].includes(id) ||
           FORM_FIELDS[obj.element.id] == true
         ) {
+          // Observe changes in the child elements of the host element
+          let element = document.getElementById(this.element.key || '');
+          if (element) {
+            this.observer.observe(element, {
+              childList: true,
+              subtree: false,
+              attributes: true,
+              attributeFilter: ['class'],
+            });
+          }
+
           // Define a new CSS class
           newClassStyles = `
             background: #E7F5E9;
@@ -295,6 +325,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
+        if (this.observer) {
+          this.observer.disconnect();
+        }
+        // Clear the debounce timeout
+        if (this.debounceTimeout) {
+          clearTimeout(this.debounceTimeout);
+        }
         if (
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
@@ -535,6 +572,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.widgetDragStopSubscription.unsubscribe();
     this.widgetDeleteSubscription.unsubscribe();
     this.selectedSubscription.unsubscribe();
+    this.magicModeToggleSubscription.unsubscribe();
+    if (this.grid) {
+      this.grid.destroy(false);
+    }
     if (this.element !== undefined && this.element.key !== undefined)
       this.commonService.deleteGlobalSave(this.element.key);
   }
@@ -567,6 +608,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngAfterViewInit() {
     // this.initializeGridStack();
+    let formElement = document.getElementById(this.element.key + 'form');
+    // Create a MutationObserver to watch for changes in child elements
+    this.observer = new MutationObserver(() => {
+      if (formElement) {
+        const children = formElement.querySelectorAll(
+          '.grid-stack-placeholder'
+        );
+        if (children.length > 0) {
+          this.renderer.setStyle(formElement, 'border', '1px solid red');
+        } else {
+          this.renderer.removeStyle(formElement, 'border');
+        }
+      }
+    });
   }
 
   setGridStackOptions() {
@@ -608,6 +663,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.grid = GridStack.init(this.rowOptions, element);
 
         this.grid.column(1, 'none');
+
+        this.gridInitialized = true;
         this.renderer.setStyle(
           element,
           'background-size',

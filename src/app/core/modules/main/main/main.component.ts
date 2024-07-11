@@ -1452,7 +1452,12 @@ export class MainComponent {
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       const editMode = this.commonService.getEditMode();
-      if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
+      if (
+        element.cta &&
+        element?.cta['click']?.type === 1 &&
+        !this.magicModeEnabled &&
+        !editMode
+      ) {
         const url: string = element?.cta['click']?.detail?.view as string;
         //  +
         // '/' +

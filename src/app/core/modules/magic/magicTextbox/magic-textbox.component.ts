@@ -10,6 +10,7 @@ export class MagicTextboxComponent {
   @Input() element!: FieldInterface;
   @Output() change = new EventEmitter<any>();
   @Output() input = new EventEmitter<any>();
+  @Output() enterPress = new EventEmitter<any>();
   inputChanges(event: Event) {
     console.log('INPUT CHANGED', event);
     this.change.emit(event);
@@ -24,5 +25,10 @@ export class MagicTextboxComponent {
     }
 
     this.input.emit(event);
+  }
+  onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Enter') {
+      this.enterPress.emit(event);
+    }
   }
 }
