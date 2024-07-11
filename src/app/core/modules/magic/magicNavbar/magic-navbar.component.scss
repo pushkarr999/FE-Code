@@ -143,3 +143,8 @@
     left: 100%;
   }
 }
+
+::ng-deep .grid-stack-placeholder > .placeholder-content {
+  background-color: transparent;
+  border: 0px !important;
+}

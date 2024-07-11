@@ -27,12 +27,13 @@
       class="tabsPagination"
       [ngStyle]="{ width: magicModeEnabled ? '10%' : '5%' }"
     >
-      <app-icon
+      <mat-icon
         *ngIf="magicModeEnabled"
         class="iconStyle"
-        [element]="selectIcon"
-        (click)="selectItemTab(element._id, $event)"
-      ></app-icon>
+        [svgIcon]="'select'"
+        (click)="selectItemTab(element, $event)"
+        [customStyle]="selectIcon"
+      ></mat-icon>
       <app-icon
         *ngIf="magicModeEnabled"
         class="iconStyle"

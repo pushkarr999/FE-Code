@@ -1,25 +1,15 @@
-<div #gridsterContainer class="grid-stack formContainer" [id]="element.key">
+<div
+  #gridsterContainer
+  class="grid-stack formContainer"
+  [id]="element.key"
+  [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }"
+>
   <div
     class="grid-stack-item"
-    [ngStyle]="{
-      height: magicModeEnabled
-        ? column.value['1240'].layout.rows * 24 + 'px'
-        : (column.value['1240'].layout.rows - 2) * 24 + 'px'
-    }"
     [attr.gs-x]="column.value['1240'].layout.x"
-    [attr.gs-y]="
-      magicModeEnabled
-        ? column.value['1240'].layout.y
-        : column.value['1240'].layout.y - 2 < 0
-        ? column.value['1240'].layout.y
-        : column.value['1240'].layout.y - 2
-    "
+    [attr.gs-y]="column.value['1240'].layout.y"
     [attr.gs-w]="column.value['1240'].layout.cols"
-    [attr.gs-h]="
-      magicModeEnabled
-        ? column.value['1240'].layout.rows
-        : column.value['1240'].layout.rows - 2
-    "
+    [attr.gs-h]="column.value['1240'].layout.rows"
     [attr.gs-id]="column.value.fieldviews_id"
     *ngFor="let column of child | keyvalue"
   >

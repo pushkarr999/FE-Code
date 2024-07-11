@@ -219,6 +219,22 @@ export class TabsComponent implements AfterViewInit {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
+        if (!this.magicModeEnabled) {
+          //remove borders if any
+          let preSelectedElement = this.commonService.getSelectedElementKey();
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[5] &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + 'tabs'
+            );
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
+        }
       });
 
     //This listener is for editing field and fieldView of selected element
@@ -464,6 +480,9 @@ export class TabsComponent implements AfterViewInit {
   ngOnDestroy() {
     this.selectedSubscription.unsubscribe();
     this.magicToggleSubscription.unsubscribe();
+    if (this.grid) {
+      this.grid.destroy(false);
+    }
   }
 
   updateCorrespondingPositionOfTabs(element: any) {
@@ -1029,47 +1048,45 @@ export class TabsComponent implements AfterViewInit {
   grid!: GridStack;
 
   opened() {
-    setTimeout(() => {
-      let element = document.getElementById('hamburger');
+    let element = document.getElementById('hamburger');
 
-      if (element) {
-        console.log('This is the gridstack', element);
-        if (this.grid) {
-          this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
-        }
-
-        let rowOptions: GridStackOptions = {
-          animate: false,
-          handle: '.drag',
-          disableDrag: false,
-          disableResize: true,
-          cellHeight: 32,
-          margin: 0,
-          minRow: Object.keys(this.element.childs).length,
-          maxRow: Object.keys(this.element.childs).length,
-          float: true,
-          acceptWidgets: false,
-          draggable: {
-            handle: '.dragIcon',
-            scroll: true,
-          },
-          resizable: {
-            handles: 'e, se, s, sw, w',
-          },
-        };
-        this.grid = GridStack.init(rowOptions, element);
-
-        if (!this.magicModeEnabled) {
-          this.grid.disable();
-        }
-        this.grid.on('change', (event: Event, items: GridStackNode[]) => {
-          items.forEach((item: any) => {
-            console.log('This is change', item);
-            this.reorderTab(item);
-          });
-        });
+    if (element) {
+      console.log('This is the gridstack', this.grid);
+      if (this.grid) {
+        this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
-    }, 100);
+
+      let rowOptions: GridStackOptions = {
+        animate: false,
+        handle: '.drag',
+        disableDrag: false,
+        disableResize: true,
+        cellHeight: 32,
+        margin: 0,
+        minRow: Object.keys(this.element.childs).length,
+        maxRow: Object.keys(this.element.childs).length,
+        float: true,
+        acceptWidgets: false,
+        draggable: {
+          handle: '.dragIcon',
+          scroll: true,
+        },
+        resizable: {
+          handles: 'e, se, s, sw, w',
+        },
+      };
+      this.grid = GridStack.init(rowOptions, element);
+      console.log('This is the gridstack', this.grid);
+      if (!this.magicModeEnabled) {
+        this.grid.disable();
+      }
+      this.grid.on('change', (event: Event, items: GridStackNode[]) => {
+        items.forEach((item: any) => {
+          console.log('This is change', item);
+          this.reorderTab(item);
+        });
+      });
+    }
   }
 
   reorderTab(item: GridStackNode) {
@@ -1160,7 +1177,9 @@ export class TabsComponent implements AfterViewInit {
 
   close() {
     if (this.grid) {
-      this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      setTimeout(() => {
+        this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      }, 200);
     }
   }
 }

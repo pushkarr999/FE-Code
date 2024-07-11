@@ -1,9 +1,12 @@
 <div
-  class="grid-stack editable"
+  class="grid-stack grid-stack-stack"
   *ngIf="gridsterPolicy"
   [id]="viewMapId"
   #gridster
-  [ngStyle]="{ 'background-color': bgColor }"
+  [ngStyle]="{
+    'background-color': bgColor,
+    visibility: gridInitialized ? 'visible' : 'hidden'
+  }"
 >
   <div
     class="grid-stack-item"

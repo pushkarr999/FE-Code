@@ -64,7 +64,7 @@ export class ContainerComponent {
   @Input() gridsterOptions!: GridsterConfig;
   @Input() viewMapId!: string;
   @Input() gridKey!: string;
-
+  gridInitialized: boolean = false;
   activeGridsterOptions!: GridsterConfig;
   selectedSubscription!: Subscription;
   formDropSubscription!: Subscription;
@@ -72,6 +72,7 @@ export class ContainerComponent {
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
   formDeleteSubscription!: Subscription;
+  magicModeToggleSubscription!: Subscription;
 
   containerGridster: any;
   listeningGridEvents: boolean = false;
@@ -88,7 +89,7 @@ export class ContainerComponent {
     disableDrag: true,
     disableResize: true,
     cellHeight: 24,
-
+    staticGrid: true,
     float: false,
     minRow: 10,
     acceptWidgets: true,
@@ -182,7 +183,7 @@ export class ContainerComponent {
         this.updateContainerOnFormDelete(formKey);
       });
     this.magicModeEnabled = this.commonService.getMagicMode();
-    this.commonService
+    this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
@@ -193,7 +194,21 @@ export class ContainerComponent {
         if (this.magicModeEnabled) {
           this.gridstackEventListeners();
         } else {
-          this.gridstackBlockEventListeners;
+          this.gridstackBlockEventListeners();
+          //remove borders if any
+          let preSelectedElement = this.commonService.getSelectedElementKey();
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[4] &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + 'container'
+            );
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
         }
       });
     this.magicModeEnabled = this.commonService.getMagicMode();
@@ -482,6 +497,13 @@ export class ContainerComponent {
     this.formDeleteSubscription.unsubscribe();
     this.widgetDeleteSubscription.unsubscribe();
     this.formDropSubscription.unsubscribe();
+    this.magicModeToggleSubscription.unsubscribe();
+
+    if (this.grid) {
+      console.log('Blocking events destroying grids');
+
+      this.grid.destroy(false);
+    }
   }
 
   setGridStackOptions() {
@@ -489,6 +511,7 @@ export class ContainerComponent {
       animate: false,
       // sizeToContent: true,
       handle: '.drag',
+      staticGrid: true,
       disableDrag: true,
       disableResize: true,
       cellHeight: 24,
@@ -525,6 +548,7 @@ export class ContainerComponent {
       this.rowOptions = {
         animate: false,
         handle: '.drag',
+        staticGrid: true,
         disableDrag: true,
         disableResize: true,
         cellHeight: 24,
@@ -542,6 +566,7 @@ export class ContainerComponent {
       };
       this.grid = GridStack.init(this.rowOptions, element);
       this.grid.column(2, 'none');
+      this.gridInitialized = true;
       // this.renderer.setStyle(
       //   element,
       //   'background-size',

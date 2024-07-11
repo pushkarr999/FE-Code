@@ -17,16 +17,6 @@ body {
   margin: 0;
 }
 
-.grid-stack-item {
-  &.ui-resizable-autohide > .ui-resizable-handle {
-    display: none;
-  }
-
-  &.ui-resizable-autohide:hover > .ui-resizable-handle {
-    display: block;
-  }
-}
-
 @font-face {
   font-family: "Volkorn";
   src: url("./assets/images/Vollkorn/Vollkorn-VariableFont_wght.ttf");

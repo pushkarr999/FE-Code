@@ -5,6 +5,7 @@
     (magicModeEnabled || (!magicModeEnabled && !emptyTable)) &&
     element._id !== undefined
   "
+  [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }"
 >
   <div
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
@@ -14,10 +15,10 @@
       [id]="element._id + 'table'"
       class="grid-stack editable"
       onMouseDown="event.stopPropagation();"
-      (click)="($event.stopPropagation)"
-      [ngStyle]="
-        magicModeEnabled ? { cursor: 'pointer' } : { cursor: 'default' }
-      "
+      click="event.stopPropagation();"
+      [ngStyle]="{
+        cursor: magicModeEnabled ? 'pointer' : 'default'
+      }"
       #header
     >
       <div
