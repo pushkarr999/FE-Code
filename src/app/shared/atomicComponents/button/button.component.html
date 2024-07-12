@@ -20,6 +20,6 @@
 <mat-menu #menu="matMenu" style="height: 200px" (close)="closeMenu()">
   <!-- changes have occurred -->
 
-  <app-ui-builder *ngIf="element.childs != undefined && isMenuOpen" style="height: 100px"
-    [gridsterOptions]="gridsterOptions" class="heightClass" [gridsterPolicy]="element.childs"></app-ui-builder>
+  <app-ui-builder *ngIf="element.childs != undefined && isMenuOpen" style="height: 100px" class="heightClass"
+    [gridsterPolicy]="element.childs"></app-ui-builder>
 </mat-menu>
