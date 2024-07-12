@@ -9,40 +9,12 @@
       </div>
     </div>
 
-<<<<<<< HEAD
     <div class="tabsPagination" [ngStyle]="{ width: magicModeEnabled ? '10%' : '5%' }">
-      <app-icon *ngIf="magicModeEnabled" class="iconStyle" [element]="selectIcon"
-        (click)="selectItemTab(element._id, $event)"></app-icon>
+      <mat-icon *ngIf="magicModeEnabled" class="iconStyle" [svgIcon]="'select'" (click)="selectItemTab(element, $event)"
+        [customStyle]="selectIcon"></mat-icon>
       <app-icon *ngIf="magicModeEnabled" class="iconStyle" (click)="addNewTab()" [element]="addIcon"></app-icon>
       <mat-icon [svgIcon]="hamburger.fValue" class="iconStyle" (menuOpened)="opened()" [customStyle]="hamburger"
         [matMenuTriggerFor]="hamburgerMenu" [ngClass]="hamburger.childs !== undefined ? 'cursorClass' : ''"></mat-icon>
-=======
-    <div
-      class="tabsPagination"
-      [ngStyle]="{ width: magicModeEnabled ? '10%' : '5%' }"
-    >
-      <mat-icon
-        *ngIf="magicModeEnabled"
-        class="iconStyle"
-        [svgIcon]="'select'"
-        (click)="selectItemTab(element, $event)"
-        [customStyle]="selectIcon"
-      ></mat-icon>
-      <app-icon
-        *ngIf="magicModeEnabled"
-        class="iconStyle"
-        (click)="addNewTab()"
-        [element]="addIcon"
-      ></app-icon>
-      <mat-icon
-        [svgIcon]="hamburger.fValue"
-        class="iconStyle"
-        (menuOpened)="opened()"
-        [customStyle]="hamburger"
-        [matMenuTriggerFor]="hamburgerMenu"
-        [ngClass]="hamburger.childs !== undefined ? 'cursorClass' : ''"
-      ></mat-icon>
->>>>>>> 89c740a7935471476aa3d60aefbdd6f45553dffc
     </div>
   </div>
   <app-ui-builder [bgColor]="'white'" [gridsterPolicy]="gridsterPolicy" [viewMap]="viewMap"

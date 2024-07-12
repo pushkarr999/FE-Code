@@ -62,22 +62,22 @@ export class ExpressionComponent implements OnInit {
       {
         key: 'gt',
         label: 'Greater than',
-        types: [1, 3],
+        types: [1, 2],
       },
       {
         key: 'lt',
         label: 'Lower than',
-        types: [1, 3],
+        types: [1, 2],
       },
       {
         key: 'gte',
         label: 'Greater than Equal to',
-        types: [1, 3],
+        types: [1, 2],
       },
       {
         key: 'lte',
         label: 'Lower than Equal to',
-        types: [1, 3],
+        types: [1, 2],
       },
     ],
   };
@@ -262,6 +262,7 @@ export class ExpressionComponent implements OnInit {
   }
 
   addExpression(index: number, item: any) {
+    item = structuredClone(item);
     if (index == -1) {
       const expression = {
         operator: 'and',
@@ -351,7 +352,7 @@ export class ExpressionComponent implements OnInit {
     }
     const childExpression = {
       operator: operator,
-      expression: [item, item],
+      expression: [structuredClone(item), structuredClone(item)],
     };
     if (this.expression.expression == undefined) {
       const tempExpression = { operator: 'and', expression: [this.expression] };
