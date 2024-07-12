@@ -527,8 +527,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         console.log('Widget Adding', draggedItem);
         const id = draggedItem.id;
         // Create the new div element
-        draggedItem.setAttribute('gs-x', this.draggedItem.x);
-        draggedItem.setAttribute('gs-y', this.draggedItem.y);
+        draggedItem.setAttribute('gs-x', structuredClone(this.draggedItem.x));
+        draggedItem.setAttribute('gs-y', structuredClone(this.draggedItem.y));
         draggedItem.setAttribute('gs-w', 1);
         draggedItem.setAttribute('gs-h', 1);
 
