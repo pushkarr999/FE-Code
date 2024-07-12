@@ -440,8 +440,9 @@ export class ContainerComponent {
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
         if (
-          CONTAINER_FIELDS[obj.element.id].includes(id) ||
-          CONTAINER_FIELDS[obj.element.id] == true
+          CONTAINER_FIELDS[obj.element.id] == true ||
+          (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
+            CONTAINER_FIELDS[obj.element.id].includes(id))
         ) {
           // Define a new CSS class
           newClassStyles = `

@@ -283,8 +283,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let newClassStyles = '';
 
         if (
-          FORM_FIELDS[obj.element.id].includes(id) ||
-          FORM_FIELDS[obj.element.id] == true
+          FORM_FIELDS[obj.element.id] == true ||
+          FORM_FIELDS[obj.element.id].includes(id)
         ) {
           // Observe changes in the child elements of the host element
           let element = document.getElementById(this.element.key || '');
