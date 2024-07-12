@@ -460,6 +460,9 @@ export class ContainerComponent {
         // Create a <style> element and append it to the grid.el
         const styleElement = this.renderer.createElement('style');
         styleElement.innerHTML = `.formContainer > .${newClassName} { ${newClassStyles} }`;
+
+        console.log('This is the grid', this.grid.el);
+
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
@@ -468,7 +471,7 @@ export class ContainerComponent {
           x: item.getAttribute('gs-x'),
           y: item.getAttribute('gs-y'),
           h: item.getAttribute('gs-h'),
-          w: item.getAttribute('gs-2'),
+          w: item.getAttribute('gs-w'),
           el: item,
         }));
       });
@@ -503,6 +506,8 @@ export class ContainerComponent {
     this.widgetDeleteSubscription.unsubscribe();
     this.formDropSubscription.unsubscribe();
     this.magicModeToggleSubscription.unsubscribe();
+    this.widgetDragStartSubscription.unsubscribe();
+    this.widgetDragStopSubscription.unsubscribe();
 
     if (this.grid) {
       console.log('Blocking events destroying grids');
@@ -557,7 +562,7 @@ export class ContainerComponent {
         disableDrag: true,
         disableResize: true,
         cellHeight: 24,
-
+        minRow: 6,
         float: false,
 
         acceptWidgets: true,
