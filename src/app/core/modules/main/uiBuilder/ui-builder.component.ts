@@ -139,6 +139,8 @@ export class UiBuilderComponent {
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[0] &&
+          preSelectedElement.key !== elementKey.key &&
+          preSelectedElement.grid !== elementKey.grid &&
           this.gridsterPolicy[elementKey.key] !== undefined
         ) {
           console.log('Inside first if');

@@ -231,6 +231,8 @@ export class ContainerComponent {
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[4] &&
+          preSelectedElement.key !== elementKey.key &&
+          preSelectedElement.grid !== elementKey.grid &&
           this.child[elementKey.key] !== undefined
         ) {
           console.log('Inside first if');

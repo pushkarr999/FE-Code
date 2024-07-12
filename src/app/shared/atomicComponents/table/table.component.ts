@@ -569,6 +569,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.magicModeEnabled &&
           this.columns !== undefined &&
           elementKey.grid == GRID_TYPES[6] &&
+          preSelectedElement.key !== elementKey.key &&
+          preSelectedElement.grid !== elementKey.grid &&
           this.columns[elementKey.key] !== undefined
         ) {
           console.log('Inside first if');
