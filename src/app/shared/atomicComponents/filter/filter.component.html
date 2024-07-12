@@ -72,3 +72,5 @@
     </div>
   </ng-container>
 </mat-menu>
+<app-filter-content [policyUpdate]="policyUpdate.asObservable()" [filterPolicy]="filterPolicy"
+  *ngIf="isMagicModeEnabled"></app-filter-content>

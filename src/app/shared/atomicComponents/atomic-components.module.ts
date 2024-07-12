@@ -52,6 +52,7 @@ import { CodeEditorComponent } from './codeEditor/code-editor.component';
 import { DebounceClickDirective } from '../directives/debounceClick.directive';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { RadioButtonComponent } from './radioButton/radio-button.component';
+import { FilterContentComponent } from './filterContent/filter-content.component';
 
 @NgModule({
   declarations: [
@@ -97,6 +98,7 @@ import { RadioButtonComponent } from './radioButton/radio-button.component';
     CodeEditorComponent,
     CodeEditorComponent,
     RadioButtonComponent,
+    FilterContentComponent,
   ],
   imports: [
     CommonModule,
@@ -149,6 +151,7 @@ import { RadioButtonComponent } from './radioButton/radio-button.component';
     PopupComponent,
     CodeEditorComponent,
     RadioButtonComponent,
+    FilterContentComponent,
   ],
 })
 export class AtomicComponentsModule {}

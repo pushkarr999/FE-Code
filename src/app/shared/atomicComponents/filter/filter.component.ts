@@ -8,6 +8,7 @@ import {
   GridStackOptions,
 } from 'gridstack';
 import { GridstackComponent } from 'gridstack/dist/angular';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import {
@@ -228,6 +229,9 @@ export class FilterComponent {
     },
   };
   @Input() isMagicModeEnabled: boolean = false;
+
+  policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
+
   viewMap!: ViewMapInterface;
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
@@ -257,21 +261,22 @@ export class FilterComponent {
 
   ngOnInit() {
     console.log('on init', structuredClone(this.element));
-    setTimeout(() => {
-      this.getViewMap('00000009');
-      if (this.isMagicModeEnabled) {
-        this.filterIcon.openMenu();
-      }
-      this.updateOverlayZIndex();
-    }, 500);
+    //! Do not remove this
+    // setTimeout(() => {
+    this.getViewMap('00000009');
+    // if (this.isMagicModeEnabled) {
+    //   this.filterIcon.openMenu();
+    // }
+    // this.updateOverlayZIndex();
+    // }, 500);
   }
   ngOnChanges() {
     console.log('on changes');
   }
   ngAfterViewInit() {
     console.log('after view init');
-    if (this.isMagicModeEnabled) {
-    }
+    // if (this.isMagicModeEnabled) {
+    // }
   }
 
   setGridStackOptions() {
@@ -522,6 +527,8 @@ export class FilterComponent {
           {}
         );
 
+        this.policyUpdate.next(this.filterPolicy);
+
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
         // this.route.queryParams.subscribe((params) => {
@@ -540,11 +547,11 @@ export class FilterComponent {
       }
     );
   }
-  showFilterMenu() {
-    console.log('...showFilterMenu');
+  // showFilterMenu() {
+  //   console.log('...showFilterMenu');
 
-    this.getViewMap('00000009');
-  }
+  //   this.getViewMap('00000009');
+  // }
   menuOpened() {
     console.log('... menu opened');
     this.setGridStackOptions();
