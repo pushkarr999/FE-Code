@@ -31,7 +31,7 @@
         *ngIf="magicModeEnabled"
         class="iconStyle"
         [svgIcon]="'select'"
-        (click)="selectItemTab(element, $event)"
+        (click)="selectItemTab(element._id, $event)"
         [customStyle]="selectIcon"
       ></mat-icon>
       <app-icon
@@ -54,6 +54,7 @@
     [bgColor]="'white'"
     [gridsterPolicy]="gridsterPolicy"
     [viewMap]="viewMap"
+    [gridKey]="element._id"
     [viewMapId]="viewMapId + 'tabs'"
     [totalColumns]="12"
   ></app-ui-builder>

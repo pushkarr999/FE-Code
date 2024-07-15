@@ -140,7 +140,7 @@ export class UiBuilderComponent {
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[0] &&
           preSelectedElement.key !== elementKey.key &&
-          preSelectedElement.grid !== elementKey.grid &&
+          elementKey.gridKey == this.gridKey &&
           this.gridsterPolicy[elementKey.key] !== undefined
         ) {
           console.log('Inside first if');
@@ -151,9 +151,11 @@ export class UiBuilderComponent {
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
-          const element = document.getElementById(elementKey.key + 'ui');
+          const element = document.getElementById(
+            elementKey.key + this.gridKey + 'ui'
+          );
           if (element !== undefined)
-            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
 
         //This condition de-selects the element of different gridKey and select is in another
@@ -164,7 +166,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -179,7 +181,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui'
           );
 
           console.log('Inside third if', element);
@@ -195,7 +197,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui'
           );
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
@@ -205,6 +207,7 @@ export class UiBuilderComponent {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
+              gridKey: '',
             });
           }, 100);
           console.log('Inside fourth if', element);
@@ -423,6 +426,7 @@ export class UiBuilderComponent {
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[0],
+          gridKey: this.gridKey,
         });
     }
   }

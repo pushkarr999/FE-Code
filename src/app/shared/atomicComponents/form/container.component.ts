@@ -64,6 +64,7 @@ export class ContainerComponent {
   @Input() gridsterOptions!: GridsterConfig;
   @Input() viewMapId!: string;
   @Input() gridKey!: string;
+  @Input() gridFieldKey!: string;
   gridInitialized: boolean = false;
   activeGridsterOptions!: GridsterConfig;
   selectedSubscription!: Subscription;
@@ -205,7 +206,7 @@ export class ContainerComponent {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + 'container'
+              preSelectedElement.key + this.gridKey + 'container'
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -232,7 +233,7 @@ export class ContainerComponent {
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[4] &&
           preSelectedElement.key !== elementKey.key &&
-          preSelectedElement.grid !== elementKey.grid &&
+          elementKey.gridKey == this.gridKey &&
           this.child[elementKey.key] !== undefined
         ) {
           console.log('Inside first if');
@@ -243,9 +244,11 @@ export class ContainerComponent {
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
-          const element = document.getElementById(elementKey.key + 'container');
+          const element = document.getElementById(
+            elementKey.key + this.gridKey + 'container'
+          );
           if (element !== undefined)
-            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
 
         if (
@@ -255,7 +258,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'container'
+            preSelectedElement.key + this.gridKey + 'container'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -269,7 +272,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'container'
+            preSelectedElement.key + this.gridKey + 'container'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -284,7 +287,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'container'
+            preSelectedElement.key + this.gridKey + 'container'
           );
           this.commonService.handleSelect({
             field: this.child[preSelectedElement.key],
@@ -294,6 +297,7 @@ export class ContainerComponent {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
+              gridKey: '',
             });
           }, 100);
           console.log('Inside fourth if', element);
@@ -1345,7 +1349,7 @@ export class ContainerComponent {
       }
     }
 
-    insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
+    insertIntoViewMap(this.viewMap['body'], this.gridFieldKey, obj, id);
     //handle a case in if where the obj goes inside child
     // const data = {
     //   _id: '00000001',
@@ -1464,6 +1468,7 @@ export class ContainerComponent {
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[4],
+          gridKey: this.gridKey,
         });
     }
   }

@@ -8,11 +8,12 @@
   [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }"
 >
   <div
+    [id]="element._id + gridKey + 'tableBorder'"
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
   >
     <div
       *ngIf="!loading"
-      [id]="element._id + 'table'"
+      [id]="element._id + gridKey + 'table'"
       class="grid-stack editable"
       onMouseDown="event.stopPropagation();"
       click="event.stopPropagation();"
@@ -33,7 +34,7 @@
       >
         <ng-container *ngIf="column.value">
           <div
-            [id]="column.key + 'column'"
+            [id]="column.key + gridKey + 'column'"
             *ngIf="
               column.value['1240'].layout !== undefined &&
               column.value.isVisible &&

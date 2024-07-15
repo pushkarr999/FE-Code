@@ -18,7 +18,7 @@
   >
     <ng-container *ngIf="item.value && item.value['1240']">
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -34,7 +34,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -50,7 +50,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -69,7 +69,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content tableHeight"
         [ngClass]="!magicModeEnabled ? 'disable-select' : ''"
@@ -90,12 +90,13 @@
           [columnWidth]="columnWidth"
           [printHeader]="true"
           [viewMap]="viewMap"
+          [gridKey]="item.key"
           [viewMapId]="viewMapId"
         ></app-table>
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -112,7 +113,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -129,7 +130,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -149,7 +150,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -170,7 +171,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -190,7 +191,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -209,7 +210,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -227,7 +228,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -247,7 +248,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -265,12 +266,13 @@
           [magicModeEnabled]="magicModeEnabled"
           [viewMap]="viewMap"
           [viewMapId]="viewMapId"
-          [gridKey]="item.value.key || ''"
+          [gridKey]="item.key"
+          [gridFieldKey]="item.value.key || ''"
         ></app-tabs>
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -288,7 +290,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -306,7 +308,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -326,7 +328,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -343,7 +345,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -359,7 +361,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -376,7 +378,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -397,7 +399,7 @@
         ! valRepresentation - PAGINATOR
       -->
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -414,7 +416,7 @@
       </div>
 
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -437,7 +439,7 @@
         ! valRepresentation - CONTAINER
       -->
       <div
-        [id]="item.key + 'ui'"
+        [id]="item.key + gridKey + 'ui'"
         gs-autoPosition="false"
         class="grid-stack-content"
         *ngIf="
@@ -453,7 +455,8 @@
           [element]="item.value"
           [viewMap]="viewMap"
           [viewMapId]="viewMapId"
-          [gridKey]="item.value.key || ''"
+          [gridKey]="item.key"
+          [gridFieldKey]="item.value.key || ''"
         ></app-container>
       </div>
     </ng-container>

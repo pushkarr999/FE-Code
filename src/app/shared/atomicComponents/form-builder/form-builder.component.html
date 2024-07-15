@@ -42,7 +42,7 @@
           item['1240'].layout != undefined
         "
         (click)="selectItem(item._id, $event)"
-        [id]="item._id + 'form'"
+        [id]="item._id + gridKey + 'form'"
       >
         <div
           style="height: 100%"
@@ -168,6 +168,7 @@
 
           <app-container
             [element]="item"
+            [gridKey]="item._id"
             [viewMapId]="viewMapId"
             *ngIf="
               item.key &&

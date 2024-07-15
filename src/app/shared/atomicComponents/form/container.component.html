@@ -15,7 +15,7 @@
   >
     <ng-container *ngIf="column.value">
       <div
-        [id]="column.key + 'container'"
+        [id]="column.key + gridKey + 'container'"
         class="grid-stack-content fillElement"
         (click)="selectItem(column.key, $event)"
         *ngIf="
@@ -31,7 +31,8 @@
         <app-form-builder
           [id]="column.key"
           [element]="column.value"
-          [gridKey]="column.value.key || ''"
+          [gridKey]="column.key"
+          [gridFieldKey]="column.value.key || ''"
           [viewMap]="viewMap"
           [viewMapId]="viewMapId + 'container'"
           [gridsterPolicy]="column.value['1240'].childs || {}"

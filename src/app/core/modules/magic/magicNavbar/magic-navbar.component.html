@@ -23,17 +23,24 @@
         [ngStyle]="{
           display: componentList.length > 0 ? 'block' : 'none'
         }"
+        class="title"
+      >
+        Component
+      </div>
+      <div
+        [ngStyle]="{
+          display: componentList.length > 0 ? 'block' : 'none'
+        }"
         class="grid-stack editable componentArea"
         #componentTab
         id="gridComponents"
       >
-        <div class="title">Component</div>
         <div
           id="components"
           *ngFor="let item of allComponentList; index as i"
           class="grid-stack-item componentsCards"
-          [attr.gs-x]="(i % 4) * 3 + 1"
-          [attr.gs-y]="((i - (i % 4)) / 4) * 2 + 1"
+          [attr.gs-x]="(i % 4) * 3"
+          [attr.gs-y]="((i - (i % 4)) / 4) * 2"
           [attr.gs-w]="1"
           [attr.gs-h]="1"
         >
@@ -47,17 +54,24 @@
         [ngStyle]="{
           display: newFieldList.length > 0 ? 'block' : 'none'
         }"
+        class="title"
+      >
+        New Field
+      </div>
+      <div
+        [ngStyle]="{
+          display: newFieldList.length > 0 ? 'block' : 'none'
+        }"
         class="grid-stack editable fieldArea"
         id="gridNewFields"
         #fieldsTab
       >
-        <div class="title">New Field</div>
         <div
           id="newFields"
           *ngFor="let item of allNewFields; index as i"
           class="grid-stack-item componentsCards"
-          [attr.gs-x]="(i % 4) * 3 + 1"
-          [attr.gs-y]="((i - (i % 4)) / 4) * 2 + 1"
+          [attr.gs-x]="(i % 4) * 3"
+          [attr.gs-y]="((i - (i % 4)) / 4) * 2"
           [attr.gs-w]="1"
           [attr.gs-h]="1"
         >

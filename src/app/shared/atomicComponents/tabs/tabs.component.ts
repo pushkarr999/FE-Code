@@ -64,6 +64,7 @@ export class TabsComponent implements AfterViewInit {
   activeTab!: FieldInterface;
   @Input() isMagic: boolean = false;
   @Input() gridKey!: string;
+  @Input() gridFieldKey!: string;
 
   visibleTabStart: number = 0;
   visibleTabEnd: number = 0;
@@ -278,6 +279,7 @@ export class TabsComponent implements AfterViewInit {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
+              gridKey: '',
             });
           }, 100);
         }
@@ -288,17 +290,21 @@ export class TabsComponent implements AfterViewInit {
           elementKey.grid == GRID_TYPES[5] &&
           this.element !== undefined
         ) {
-          console.log('Inside first if');
+          console.log('Inside first if', elementKey, this.element._id);
           this.commonService.handleSelect({
             field: this.element,
             action: 'edit',
           });
           setTimeout(() => {
-            this.commonService.setSelectedElementKey(elementKey);
+            this.commonService.setSelectedElementKey({
+              key: this.element._id,
+              grid: GRID_TYPES[5],
+              gridKey: this.gridKey,
+            });
           }, 100);
           const element = document.getElementById(elementKey.key + 'tabs');
           if (element !== undefined)
-            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+            this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
         }
 
         if (
@@ -329,6 +335,8 @@ export class TabsComponent implements AfterViewInit {
             this.renderer.setStyle(element, 'border', 'none');
         }
 
+        console.log('Unselect Key', preSelectedElement, elementKey);
+
         //This condition de-selects selected element when selected element if clicked
         if (
           preSelectedElement.grid == GRID_TYPES[5] &&
@@ -347,6 +355,7 @@ export class TabsComponent implements AfterViewInit {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
+              gridKey: '',
             });
           }, 100);
           console.log('Inside fourth if', element);
@@ -859,7 +868,7 @@ export class TabsComponent implements AfterViewInit {
     console.log('Obj in insert in view Map ', structuredClone(obj));
     console.log('ViewMap inserted', structuredClone(this.viewMap));
     console.log('Grid key in tab ', this.gridKey);
-    insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
+    insertIntoViewMap(this.viewMap['body'], this.gridFieldKey, obj, id);
     console.log('ViewMap After insert into ', structuredClone(this.viewMap));
     //handle a case in if where the obj goes inside child
     // const data = {
@@ -937,6 +946,7 @@ export class TabsComponent implements AfterViewInit {
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[3],
+          gridKey: this.gridKey,
         });
     }
   }
@@ -949,6 +959,7 @@ export class TabsComponent implements AfterViewInit {
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[5],
+          gridKey: this.gridKey,
         });
     }
   }

@@ -32,6 +32,7 @@ export class CommonService {
   selectedElement: GridTypeInterface = {
     key: '',
     grid: '',
+    gridKey: '',
   };
 
   dbConfigDetails!: any;

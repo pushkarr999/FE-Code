@@ -123,6 +123,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   newFieldList: any = [];
   componentList: any = [];
+  previousWidgetNewFields: GridItemHTMLElement[] = [];
   allNewFields: any = NEW_FIELD_LIST;
   allComponentList: any = COMPONENT_LIST;
 
@@ -515,11 +516,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       .getWidgetDropped()
       .subscribe((draggedItem: any) => {
         // draggedItem.setAttribute('gs-y', '1');
-        console.log('Widget Adding', draggedItem);
+        // console.log('Widget Adding', draggedItem, this.draggedItem);
         const id = draggedItem.id;
-        // Create the new div element
-        draggedItem.setAttribute('gs-x', structuredClone(this.draggedItem.x));
-        draggedItem.setAttribute('gs-y', structuredClone(this.draggedItem.y));
+        // // Create the new div element
+        draggedItem.setAttribute('gs-x', this.draggedItem.x);
+        draggedItem.setAttribute('gs-y', this.draggedItem.y);
         draggedItem.setAttribute('gs-w', 1);
         draggedItem.setAttribute('gs-h', 1);
 
@@ -663,8 +664,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
       if (hashmapComponents[id]) {
         this.gridComponents.update(item, {
-          y: ((i - (i % 4)) / 4) * 2 + 1,
-          x: (i % 4) * 3 + 1,
+          y: ((i - (i % 4)) / 4) * 2,
+          x: (i % 4) * 3,
         });
         i++;
         item.style.visibility = 'visible';
@@ -681,8 +682,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
       if (hashmapNewField[id]) {
         this.gridNewFields.update(item, {
-          y: ((i - (i % 4)) / 4) * 2 + 1,
-          x: (i % 4) * 3 + 1,
+          y: ((i - (i % 4)) / 4) * 2,
+          x: (i % 4) * 3,
         });
         i++;
         item.style.visibility = 'visible';

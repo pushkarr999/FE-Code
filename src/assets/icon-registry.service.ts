@@ -288,6 +288,14 @@ export class IconRegistryService {
         '../assets/images/magicAdd.svg' //svg resource
       )
     );
+
+    this.iconRegistry.addSvgIcon(
+      'magicHeader',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magic.svg' //svg resource
+      )
+    );
+
     this.iconRegistry.addSvgIcon(
       'selectedMagicAdd',
       this.sanitizer.bypassSecurityTrustResourceUrl(
