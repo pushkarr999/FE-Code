@@ -53,6 +53,7 @@ import { DebounceClickDirective } from '../directives/debounceClick.directive';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { RadioButtonComponent } from './radioButton/radio-button.component';
 import { FilterContentComponent } from './filterContent/filter-content.component';
+import { CustomCheckBoxComponent } from './customCheckBox/custom-check-box.component';
 
 @NgModule({
   declarations: [
@@ -99,6 +100,7 @@ import { FilterContentComponent } from './filterContent/filter-content.component
     CodeEditorComponent,
     RadioButtonComponent,
     FilterContentComponent,
+    CustomCheckBoxComponent,
   ],
   imports: [
     CommonModule,

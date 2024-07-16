@@ -233,8 +233,17 @@ export class FilterComponent {
   policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
 
   viewMap!: ViewMapInterface;
+  completeViewMap!: any;
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
+  dataPack: any = {
+    completeViewMap: {},
+    filterPolicy: {
+      header: {},
+      body: {},
+      footer: {},
+    },
+  };
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
 
   toggleElement = {
@@ -443,6 +452,7 @@ export class FilterComponent {
 
         console.log('!! response from read', result);
 
+        this.completeViewMap = result.result.data;
         this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
 
@@ -527,7 +537,9 @@ export class FilterComponent {
           {}
         );
 
-        this.policyUpdate.next(this.filterPolicy);
+        this.dataPack.completeViewMap = this.completeViewMap;
+        this.dataPack.filterPolicy = this.filterPolicy;
+        this.policyUpdate.next(this.dataPack);
 
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);

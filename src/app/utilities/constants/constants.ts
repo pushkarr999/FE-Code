@@ -38,6 +38,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   28: 'CODE_EDITOR',
   29: 'PASSWORD_TEXTBOX',
   30: 'COPY_TEXTBOX',
+  31: 'CUSTOM_CHECKBOX',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -279,7 +280,7 @@ export const ELEMENT_TYPES: EnumInterface = {
 export const NEW_FIELDS_DATA: DataInterface = {
   0: [
     {
-      type: 1,
+      type: 0,
       dbConfig: {
         source: 'devices',
         index: false,
@@ -289,13 +290,40 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 11,
+        valRepresentation: 6,
         visible: {
           isVisible: true,
         },
         layout: {
           rows: 2,
           cols: 5,
+        },
+      },
+    },
+  ],
+};
+
+export const NEW_FILTER_DATA: DataInterface = {
+  0: [
+    {
+      type: 1,
+      label: 'Filter',
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 31,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
         },
       },
     },
@@ -320,7 +348,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
           isVisible: true,
         },
         layout: {
-          rows: 5,
+          rows: 1,
           cols: 1,
         },
       },
