@@ -63,7 +63,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     margin: 0,
     float: true,
     minRow: 1,
-    maxRow: 2,
+    maxRow: 1,
 
     acceptWidgets: false,
     draggable: {
@@ -515,27 +515,40 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.widgetDroppedSubscription = this.commonService
       .getWidgetDropped()
       .subscribe((draggedItem: any) => {
-        // draggedItem.setAttribute('gs-y', '1');
-        // console.log('Widget Adding', draggedItem, this.draggedItem);
+        // Create a new element for the widget
+        const widgetElement = document.createElement('div');
+        widgetElement.classList.add('grid-stack-item');
+        widgetElement.classList.add('componentsCards');
+        let contentElement = draggedItem.querySelector('.grid-stack-content');
+
+        if (contentElement) {
+          const contentWrapper = document.createElement('div');
+          contentWrapper.classList.add('grid-stack-item-content');
+          contentWrapper.classList.add('fillParent');
+          widgetElement.appendChild(contentElement.cloneNode(true));
+        }
+
+        // Assign the gridstack attributes to the element
+        widgetElement.setAttribute('gs-w', '1');
+        widgetElement.setAttribute('gs-h', '1');
+        widgetElement.setAttribute('gs-x', this.draggedItem.y);
+        widgetElement.setAttribute('gs-y', this.draggedItem.y);
+
         const id = draggedItem.id;
         // // Create the new div element
-        draggedItem.setAttribute('gs-x', this.draggedItem.x);
-        draggedItem.setAttribute('gs-y', this.draggedItem.y);
-        draggedItem.setAttribute('gs-w', 1);
-        draggedItem.setAttribute('gs-h', 1);
 
         if (id == 'components') {
           // Append the new div to gridNewFields
-          this.gridComponents.el.appendChild(draggedItem);
-          console.log('Widget Adding', draggedItem);
-          // Make the new div a widget
-          this.gridComponents.makeWidget(draggedItem);
+          // Add the new element to the grid
+          widgetElement.id = 'components';
+          this.gridComponents.el.appendChild(widgetElement);
+          this.gridComponents.makeWidget(widgetElement);
         } else if (id == 'newFields') {
           // Append the new div to gridNewFields
-          this.gridNewFields.el.appendChild(draggedItem);
-          console.log('Widget Adding', draggedItem);
-          // Make the new div a widget
-          this.gridNewFields.makeWidget(draggedItem);
+          // Add the new element to the grid
+          widgetElement.id = 'newFields';
+          this.gridNewFields.el.appendChild(widgetElement);
+          this.gridNewFields.makeWidget(widgetElement);
         }
       });
 
@@ -788,10 +801,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             label: 1,
             key: 1,
             type: 1,
+            'dbConfig.source': 1,
           },
         },
         query: [
           ['fieldListTable', 'skip', 0],
+          ['dbConfig.source', 'eq', 'devices'],
           // ['fieldListTable', 'limit', 2],
           // ["name","groupList",""]
         ],
@@ -801,6 +816,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           '00000123',
           '00000130',
           '00000211',
+          '00000212',
         ],
       },
       collection: 'fields',

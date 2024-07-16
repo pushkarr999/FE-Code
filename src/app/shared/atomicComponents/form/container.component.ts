@@ -95,7 +95,10 @@ export class ContainerComponent {
     staticGrid: true,
     float: false,
     minRow: 10,
-    acceptWidgets: true,
+    acceptWidgets: function (el) {
+      let id = el.getAttribute('id') || '0';
+      return id == 'newFields' || id == 'components' || id == 'existingField';
+    },
     draggable: {
       handle: '.drag',
       scroll: true,
@@ -183,6 +186,8 @@ export class ContainerComponent {
     this.formDeleteSubscription = this.commonService
       .getHandleFormDelete()
       .subscribe((formKey: string) => {
+        console.log('This is total form updates after delete', this.element);
+
         this.updateContainerOnFormDelete(formKey);
       });
     this.magicModeEnabled = this.commonService.getMagicMode();
@@ -531,7 +536,10 @@ export class ContainerComponent {
       cellHeight: 24,
       float: false,
       minRow: 10,
-      acceptWidgets: true,
+      acceptWidgets: function (el) {
+        let id = el.getAttribute('id') || '0';
+        return id == 'newFields' || id == 'components' || id == 'existingField';
+      },
       draggable: {
         handle: '.drag',
         scroll: true,
@@ -569,7 +577,12 @@ export class ContainerComponent {
         minRow: 6,
         float: false,
 
-        acceptWidgets: true,
+        acceptWidgets: function (el) {
+          let id = el.getAttribute('id') || '0';
+          return (
+            id == 'newFields' || id == 'components' || id == 'existingField'
+          );
+        },
         draggable: {
           handle: '.drag',
           scroll: true,
@@ -829,6 +842,11 @@ export class ContainerComponent {
         this.totalFormUpdatesAfterDelete++;
       }
     });
+
+    console.log(
+      'This is total form updates after delete',
+      this.totalFormUpdatesAfterDelete
+    );
 
     if (this.totalFormUpdatesAfterDelete == 0) {
       this.updateDroppedFormHeightAfterDelete(formKey);

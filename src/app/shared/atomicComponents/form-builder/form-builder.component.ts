@@ -153,7 +153,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     float: true,
     minRow: 2,
     maxRow: 2,
-    acceptWidgets: true,
+    acceptWidgets: function (el) {
+      let id = el.getAttribute('id') || '0';
+      return id == 'newFields' || id == 'components' || id == 'existingField';
+    },
     draggable: {
       handle: '.drag',
       scroll: true,
@@ -288,9 +291,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           FORM_FIELDS[obj.element.id].includes(id)
         ) {
           // Observe changes in the child elements of the host element
-          let element = document.getElementById(
-            this.element.key + 'form' || ''
-          );
+          let element = document.getElementById(this.element.key || '');
           if (element) {
             this.observer.observe(element, {
               childList: true,
@@ -619,6 +620,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // this.initializeGridStack();
     let formElement = document.getElementById(this.element.key + 'form');
     // Create a MutationObserver to watch for changes in child elements
+
     this.observer = new MutationObserver(() => {
       if (formElement) {
         const children = formElement.querySelectorAll(
@@ -646,7 +648,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       minRow: policyKeys.length + 1,
       maxRow: policyKeys.length + 1,
       float: false,
-      acceptWidgets: true,
+      acceptWidgets: function (el) {
+        let id = el.getAttribute('id') || '0';
+        return id == 'newFields' || id == 'components' || id == 'existingField';
+      },
       draggable: {
         handle: '.drag',
         scroll: true,
@@ -742,6 +747,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           console.log('This is dropped', previousWidget.el);
           this.commonService.setWidgetDropped(previousWidget.el);
 
+          console.log('All grid items', this.grid.save());
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );
@@ -795,21 +801,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               this.previousStateOfGrid.forEach((item: any) => {
                 this.grid.addWidget(item.el, { x: item.x, y: item.y });
               });
-              // this.commonService.setWidgetDropped(previousWidget.el);
-              // let newWidgetY = newWidget.y || 1;
-              // gridNodes.forEach((node: GridItemHTMLElement, index) => {
-              //   console.log('These are grid items', node.getAttribute('gs-y'));
-              //   let currentY: any = node.getAttribute('gs-y');
-              //   if (currentY == null) {
-              //     currentY = '1';
-              //   }
-              //   currentY = parseInt(currentY);
-              //   if (newWidgetY < currentY) {
-              //     this.grid.update(node, {
-              //       y: currentY - 1,
-              //     });
-              //   }
-              // });
+              this.commonService.setWidgetDropped(previousWidget.el);
             }
           }
         }
@@ -916,8 +908,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   this.formFieldChangeDueToDelete = false;
                   if (this.element._id) {
                     this.commonService.setHandleFormDelete(this.element._id);
+                    console.log('Change form now');
                   }
-                  console.log('Change form now');
                 }
               }
               console.log('field updated', fieldViewResult);
