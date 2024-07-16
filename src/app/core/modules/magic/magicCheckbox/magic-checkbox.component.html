@@ -21,8 +21,8 @@
  -->
 
 <div class="checkbox-container">
-  <input [disabled]="!element.canEdit" class="checkboxInput" [(ngModel)]="element.fValue" type="checkbox"
-    [id]="element.key" (change)="toggleCheckbox($event, element.key)" />
-  <label [for]="element.key" class="checkboxLabel" [ngClass]="!element.canEdit ? 'disabled' : ''">{{ element.label
-    }}</label>
+    <input [disabled]="!element.canEdit" class="checkboxInput" [(ngModel)]="element.fValue" type="checkbox"
+        [id]="element.key" (change)="toggleCheckbox($event, element.key)" />
+    <label [for]="element.key" class="checkboxLabel" [ngClass]="!element.canEdit ? 'disabled' : ''">{{ element.label
+        }}</label>
 </div>

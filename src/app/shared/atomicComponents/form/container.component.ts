@@ -4,6 +4,7 @@ import {
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
+  removeFromViewMap,
   unflattenObject,
 } from './../../../utilities/helpers';
 import {
@@ -27,6 +28,7 @@ import {
 } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  CONTAINER_FIELDS,
   GRID_TYPES,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
@@ -40,7 +42,12 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 import { Subscription, debounceTime, fromEvent } from 'rxjs';
-import { GridStack, GridStackNode, GridStackOptions } from 'gridstack';
+import {
+  GridItemHTMLElement,
+  GridStack,
+  GridStackNode,
+  GridStackOptions,
+} from 'gridstack';
 
 @Component({
   selector: 'app-container',
@@ -57,23 +64,33 @@ export class ContainerComponent {
   @Input() gridsterOptions!: GridsterConfig;
   @Input() viewMapId!: string;
   @Input() gridKey!: string;
-
+  gridInitialized: boolean = false;
   activeGridsterOptions!: GridsterConfig;
   selectedSubscription!: Subscription;
   formDropSubscription!: Subscription;
+  widgetDeleteSubscription!: Subscription;
+  widgetDragStartSubscription!: Subscription;
+  widgetDragStopSubscription!: Subscription;
+  formDeleteSubscription!: Subscription;
+  magicModeToggleSubscription!: Subscription;
 
   containerGridster: any;
   listeningGridEvents: boolean = false;
+  // Store a reference to the dynamically created style element
+  dynamicallyAddedStyle!: any;
+  previousStateOfGrid: any;
+  containerFieldChangeDueToIncorrectDrop: boolean = false;
 
   @Input() totalColumns: number = 2;
   grid!: GridStack;
   rowOptions: GridStackOptions = {
+    animate: false,
     handle: '.drag',
-    disableDrag: true,
-    disableResize: true,
+    disableDrag: false,
+    disableResize: false,
     cellHeight: 24,
-
-    float: true,
+    staticGrid: true,
+    float: false,
     minRow: 10,
     acceptWidgets: true,
     draggable: {
@@ -145,7 +162,6 @@ export class ContainerComponent {
     private snackBar: MatSnackBar,
     private renderer: Renderer2
   ) {}
-
   ngOnInit() {
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
@@ -160,20 +176,38 @@ export class ContainerComponent {
       .subscribe((formKey: string) => {
         this.updateContainerOnFormDrop(formKey);
       });
+    this.formDeleteSubscription = this.commonService
+      .getHandleFormDelete()
+      .subscribe((formKey: string) => {
+        this.updateContainerOnFormDelete(formKey);
+      });
     this.magicModeEnabled = this.commonService.getMagicMode();
-    this.commonService
+    this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-        // this.gridster.gridRenderer.updateGridster();
-        // this.gridster.$options.api.resize();
 
-        // this.setGridsterOptions();
+        console.log('Magic Mode has been toggled');
+
         if (this.magicModeEnabled) {
           this.gridstackEventListeners();
         } else {
-          this.gridstackBlockEventListeners;
+          this.gridstackBlockEventListeners();
+          //remove borders if any
+          let preSelectedElement = this.commonService.getSelectedElementKey();
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[4] &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + 'container'
+            );
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
         }
       });
     this.magicModeEnabled = this.commonService.getMagicMode();
@@ -262,6 +296,189 @@ export class ContainerComponent {
             this.renderer.setStyle(element, 'border', 'none');
         }
       });
+
+    this.widgetDeleteSubscription = this.commonService
+      .getWidgetDeleted()
+      .subscribe((element: any) => {
+        let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
+
+        widgets.forEach((widget: any) => {
+          console.log(
+            'This is deleted',
+            widget,
+
+            element.fieldviews_id
+          );
+          console.log('This is the node', widget.gridstackNode.id);
+
+          if (widget.gridstackNode.id == element.fieldviews_id) {
+            console.log('This is matched fieldview', widget);
+
+            const fieldViewToBeDeleted = {
+              orgs_id: '00000002',
+              departments_id: '00000001',
+              users_id: '00000001',
+              roles_id: '00000011',
+              collection: 'fieldviews',
+              query: [
+                ['_id', 'in', [element.fieldviews_id]],
+                // more array can be added
+              ],
+            };
+
+            this.backendService.delete(fieldViewToBeDeleted).subscribe(
+              (result) => {
+                console.log('!! response from delete', result);
+                let removedFieldViewId = false;
+
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isSuccess: true,
+                    title: 'Deleted Successfully',
+                  },
+                });
+                // this.completeViewMap = this.commonService.getCompleteViewMap();
+                console.log(' this.completeViewMap ', this.viewMap);
+                // this.getViewMap();
+                if (this.viewMap != undefined) {
+                  removedFieldViewId = removeFromViewMap(
+                    this.viewMap['body'],
+                    element.fieldviews_id
+                  );
+                  if (this.viewMap['header'] && !removedFieldViewId) {
+                    removedFieldViewId = removeFromViewMap(
+                      this.viewMap['header'],
+                      element.fieldviews_id
+                    );
+                  }
+                  if (this.viewMap['footer'] && !removedFieldViewId) {
+                    removedFieldViewId = removeFromViewMap(
+                      this.viewMap['footer'],
+                      element.fieldviews_id
+                    );
+                  }
+                }
+
+                if (removedFieldViewId) {
+                  const viewMapToBeUpdated = {
+                    orgs_id: '00000002',
+                    departments_id: '00000001',
+                    users_id: '00000001',
+                    roles_id: '00000001',
+                    data: {
+                      view: this.viewMap,
+                    },
+                    source: 'viewmaps',
+                    // "viewMapId": "00000001",
+                    query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+                  };
+                  // update viewMap
+                  this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+                    (result) => {
+                      console.log('!! response from updateAPI', result);
+                      this.grid.removeWidget(widget);
+                      this.commonService.setCompleteViewMap(result.data);
+                      // this.notifyMain();
+                      this.snackBar.openFromComponent(ToasterComponent, {
+                        duration: 5000,
+                        horizontalPosition: 'start',
+                        verticalPosition: 'bottom',
+                        data: {
+                          isSuccess: true,
+                          title: result.message,
+                        },
+                      });
+                    },
+                    (error: any) => {
+                      console.log('!! error from updateAPI', error);
+                      this.snackBar.openFromComponent(ToasterComponent, {
+                        duration: 5000,
+                        horizontalPosition: 'start',
+                        verticalPosition: 'bottom',
+                        data: {
+                          isError: true,
+                          title: error.error.message,
+                        },
+                      });
+                    }
+                  );
+                }
+              },
+              (error: any) => {
+                console.log('!! error from delete', error);
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isError: true,
+                    title: error.error.message,
+                  },
+                });
+              }
+            );
+          }
+        });
+      });
+
+    this.widgetDragStartSubscription = this.commonService
+      .getWidgetDragStart()
+      .subscribe((obj: any) => {
+        let contentElement = obj.element.querySelector('.grid-stack-content');
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
+        console.log('Applying styles now', id, obj.element.id);
+        const newClassName = 'grid-stack-placeholder';
+        let newClassStyles = '';
+        if (
+          CONTAINER_FIELDS[obj.element.id].includes(id) ||
+          CONTAINER_FIELDS[obj.element.id] == true
+        ) {
+          // Define a new CSS class
+          newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+        } else {
+          this.containerFieldChangeDueToIncorrectDrop = true;
+          newClassStyles = `
+          background: #F5E7E7;
+          border: none;
+
+        `;
+        }
+        // Create a <style> element and append it to the grid.el
+        const styleElement = this.renderer.createElement('style');
+        styleElement.innerHTML = `.formContainer > .${newClassName} { ${newClassStyles} }`;
+        this.renderer.appendChild(this.grid.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+
+        this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
+          x: item.getAttribute('gs-x'),
+          y: item.getAttribute('gs-y'),
+          h: item.getAttribute('gs-h'),
+          w: item.getAttribute('gs-2'),
+          el: item,
+        }));
+      });
+
+    this.widgetDragStopSubscription = this.commonService
+      .getWidgetDragStop()
+      .subscribe((obj: any) => {
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.containerFieldChangeDueToIncorrectDrop = false;
+          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          this.dynamicallyAddedStyle = null; // Reset reference
+        }
+      });
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -276,16 +493,28 @@ export class ContainerComponent {
 
   ngOnDestroy() {
     this.selectedSubscription.unsubscribe();
+    this.formDeleteSubscription.unsubscribe();
+    this.widgetDeleteSubscription.unsubscribe();
+    this.formDropSubscription.unsubscribe();
+    this.magicModeToggleSubscription.unsubscribe();
+
+    if (this.grid) {
+      console.log('Blocking events destroying grids');
+
+      this.grid.destroy(false);
+    }
   }
 
   setGridStackOptions() {
     this.rowOptions = {
+      animate: false,
       // sizeToContent: true,
       handle: '.drag',
+      staticGrid: true,
       disableDrag: true,
       disableResize: true,
       cellHeight: 24,
-      float: true,
+      float: false,
       minRow: 10,
       acceptWidgets: true,
       draggable: {
@@ -302,7 +531,7 @@ export class ContainerComponent {
     setTimeout(() => {
       console.log('Init gridstack');
 
-      this.initializeGridStack();
+      // this.initializeGridStack();
     }, 100);
   }
 
@@ -316,13 +545,15 @@ export class ContainerComponent {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
       this.rowOptions = {
+        animate: false,
         handle: '.drag',
+        staticGrid: true,
         disableDrag: true,
         disableResize: true,
         cellHeight: 24,
 
-        float: true,
-        minRow: 10,
+        float: false,
+
         acceptWidgets: true,
         draggable: {
           handle: '.drag',
@@ -334,6 +565,7 @@ export class ContainerComponent {
       };
       this.grid = GridStack.init(this.rowOptions, element);
       this.grid.column(2, 'none');
+      this.gridInitialized = true;
       // this.renderer.setStyle(
       //   element,
       //   'background-size',
@@ -342,9 +574,11 @@ export class ContainerComponent {
       //   }% + 0px) 100px, 20px 20px, 20px 20px`
       // );
       console.log('Initializing gridstack', this.grid);
-      if (this.magicModeEnabled && !this.listeningGridEvents) {
-        this.gridstackEventListeners();
-      }
+      // if (this.magicModeEnabled && !this.listeningGridEvents) {
+      //   setTimeout(() => {
+      this.gridstackEventListeners();
+      //   }, 1000);
+      // }
       // this.applyCustomColumnStyles(60);
     }
   }
@@ -359,7 +593,7 @@ export class ContainerComponent {
 
   gridstackEventListeners() {
     if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
-      console.log('Listening to events in container');
+      console.log('Listening to events in container', this.grid);
 
       this.listeningGridEvents = true;
       this.grid.setStatic(false);
@@ -378,7 +612,8 @@ export class ContainerComponent {
             : '';
           changedItems[id] = node;
         });
-        this.containerFieldChanged(changedItems);
+        if (!this.containerFieldChangeDueToIncorrectDrop)
+          this.containerFieldChanged(changedItems);
         console.log('Changed Items', changedItems);
       });
 
@@ -389,32 +624,59 @@ export class ContainerComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode
         ) => {
+          console.log('Listening to events in container dropped');
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );
           let id: string = contentElement ? contentElement.id : '';
-          let dropId = previousWidget.el?.id;
+          let dropId = previousWidget.el?.id || '';
+          if (
+            CONTAINER_FIELDS[dropId][id] ||
+            CONTAINER_FIELDS[dropId] == true
+          ) {
+            this.commonService.setWidgetDropped(previousWidget.el);
+            let data = [];
+            if (dropId == 'components') {
+              data = NEW_COMPONENT_DATA[id];
+            } else if (dropId == 'newFields') {
+              data = NEW_FIELDS_DATA[id];
+            }
+            let itemComponent = {
+              x: newWidget.x,
+              y: newWidget.y,
+              cols: newWidget.w,
+              rows: newWidget.h,
+            };
 
-          let data = [];
-          if (dropId == 'components') {
-            data = NEW_COMPONENT_DATA[id];
-          } else if (dropId == 'newFields') {
-            data = NEW_FIELDS_DATA[id];
+            let item = {
+              data: data,
+              action: 'create',
+            };
+
+            if (data.length > 0) this.onEmptyCellContainer(item, itemComponent);
+            console.log('Added widget in dropped grid:', newWidget);
+          } else {
+            console.log(
+              'Ineligible item dropped onto grid; reverting...',
+              this.previousStateOfGrid
+            );
+            if (newWidget.el) {
+              // this.grid.removeAll();
+              this.grid.removeWidget(newWidget.el);
+              // Re-add items from previous state
+              this.previousStateOfGrid.forEach((item: any) => {
+                console.log('Update is trying', item);
+
+                this.grid.update(item.el, {
+                  x: +item.x,
+                  y: +item.y,
+                  h: +item.h,
+                  w: +item.w || 1,
+                });
+              });
+              this.commonService.setWidgetDropped(previousWidget.el);
+            }
           }
-          let itemComponent = {
-            x: newWidget.x,
-            y: newWidget.y,
-            cols: newWidget.w,
-            rows: newWidget.h,
-          };
-
-          let item = {
-            data: data,
-            action: 'create',
-          };
-
-          if (data.length > 0) this.onEmptyCellContainer(item, itemComponent);
-          console.log('Added widget in dropped grid:', newWidget);
         }
       );
     }
@@ -475,6 +737,62 @@ export class ContainerComponent {
     });
   }
 
+  totalFormUpdatesAfterDelete = 0;
+  //This function updates the x manually of all forms beneath dropped form
+  updateContainerOnFormDelete(formKey: string) {
+    let droppedFormLayout = this.child[formKey][1240].layout;
+    let droppedFormX = droppedFormLayout.x;
+    let droppedFormY = droppedFormLayout.y;
+
+    let childKeys = Object.keys(this.child);
+
+    childKeys.forEach((childKey: string) => {
+      let childFormLayout = this.child[childKey][1240].layout;
+      let childFormX = childFormLayout.x;
+      let childFormY = childFormLayout.y;
+
+      if (droppedFormX == childFormX && childFormY > droppedFormY) {
+        this.totalFormUpdatesAfterDelete++;
+      }
+    });
+
+    if (this.totalFormUpdatesAfterDelete == 0) {
+      this.updateDroppedFormHeightAfterDelete(formKey);
+    }
+
+    childKeys.forEach((childKey: string) => {
+      let childFormLayout = this.child[childKey][1240].layout;
+      let childFormX = childFormLayout.x;
+      let childFormY = childFormLayout.y;
+
+      if (droppedFormX == childFormX && childFormY > droppedFormY) {
+        let fields: FieldInterface = {};
+        let fieldViews: FieldInterface = {};
+        let extra = {};
+        getBifurcatedDataFromField(
+          flattenObj(this.child[childKey]),
+          fields,
+          fieldViews,
+          extra
+        );
+        fieldViews = unflattenObject(fieldViews);
+        fieldViews[1240].layout.y -= 2;
+        const fieldViewData = {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+          users_id: '00000001',
+          roles_id: '00000001',
+          data: { view: { ...fieldViews } },
+          source: 'fieldviews',
+          // "viewMapId": "00000001",
+          query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
+        };
+        console.log('Update this form', fieldViewData);
+        this.callUpdateFieldViewAPIAfterDelete(fieldViewData, formKey);
+      }
+    });
+  }
+
   //This function increases the height of the form on which new element is dropped
   updateDroppedFormHeight(formKey: string) {
     let fields: FieldInterface = {};
@@ -488,6 +806,65 @@ export class ContainerComponent {
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows += 2;
+    const fieldViewData = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: { view: { ...fieldViews } },
+      source: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.child[formKey].fieldviews_id]]],
+    };
+
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI', fieldViewResult);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: fieldViewResult.message,
+          },
+        });
+        this.commonService.changePage(0);
+        console.log(
+          'fieldView updated',
+          fieldViewResult,
+          this.totalFormUpdates
+        );
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('error while updating', error);
+      }
+    );
+  }
+
+  //This function increases the height of the form on which new element is deleted
+  updateDroppedFormHeightAfterDelete(formKey: string) {
+    let fields: FieldInterface = {};
+    let fieldViews: FieldInterface = {};
+    let extra = {};
+    getBifurcatedDataFromField(
+      flattenObj(this.child[formKey]),
+      fields,
+      fieldViews,
+      extra
+    );
+    fieldViews = unflattenObject(fieldViews);
+    fieldViews[1240].layout.rows -= 2;
     const fieldViewData = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -556,6 +933,46 @@ export class ContainerComponent {
         );
         if (this.totalFormUpdates == 0) {
           this.updateDroppedFormHeight(formKey);
+        }
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('error while updating', error);
+      }
+    );
+  }
+
+  //This functions calls update API for fieldViews after delete
+  callUpdateFieldViewAPIAfterDelete(data: any, formKey: string) {
+    this.backendService.updateAPI(data).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI', fieldViewResult);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: fieldViewResult.message,
+          },
+        });
+        this.totalFormUpdatesAfterDelete--;
+        console.log(
+          'fieldView updated',
+          fieldViewResult,
+          this.totalFormUpdatesAfterDelete
+        );
+        if (this.totalFormUpdatesAfterDelete == 0) {
+          this.updateDroppedFormHeightAfterDelete(formKey);
         }
       },
       (error: any) => {
@@ -880,6 +1297,7 @@ export class ContainerComponent {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('!! response from updateAPI', result);
+        this.commonService.setCompleteViewMap(result.data);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         this.child[id] = newField;
         this.child = structuredClone(this.child);

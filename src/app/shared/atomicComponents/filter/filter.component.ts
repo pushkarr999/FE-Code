@@ -1,6 +1,6 @@
 import { Component, Input, ViewChild } from '@angular/core';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
-import {EnumInterface} from 'src/app/utilities/interfaces/common.interface';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({

@@ -27,6 +27,7 @@ import {
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
+  removeFromViewMap,
   unflattenObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -40,7 +41,12 @@ import { GRID_TYPES } from 'src/app/utilities/constants/constants';
 import { Subscription } from 'rxjs';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 import { KeyValue } from '@angular/common';
-import { GridStack, GridStackNode, GridStackOptions } from 'gridstack';
+import {
+  GridItemHTMLElement,
+  GridStack,
+  GridStackNode,
+  GridStackOptions,
+} from 'gridstack';
 
 @Component({
   selector: 'app-tabs',
@@ -71,6 +77,7 @@ export class TabsComponent implements AfterViewInit {
   @Input() magicModeEnabled: boolean = false;
 
   addIcon!: FieldInterface;
+  moveIcon!: FieldInterface;
   frontArrow!: FieldInterface;
   backArrow!: FieldInterface;
   hamburger!: FieldInterface;
@@ -92,6 +99,8 @@ export class TabsComponent implements AfterViewInit {
   addTabAndContainer = ['tab', 'container'];
   addFieldInViewMap: any = {};
   selectedSubscription!: Subscription;
+  magicToggleSubscription!: Subscription;
+  widgetDeleteSubscription!: Subscription;
   tabIndex: number = 0;
   tabChilds: any;
   reOrderTabs: boolean = true;
@@ -133,15 +142,31 @@ export class TabsComponent implements AfterViewInit {
     }
     console.log('TAB INIT CALLED', tabIndexes);
     if (isNotPresent(tabIndexes[this.element.key])) {
-      this.activeTabKey = Object.keys(this.element.childs)[0];
+      this.activeTabKey = Object.keys(this.element.childs).sort((a, b) => {
+        const valueA = this.element.childs[a][1240].layout.x;
+        const valueB = this.element.childs[b][1240].layout.x;
+        return valueA - valueB;
+      })[0];
       this.commonService.setTabIndexes(this.element.key, 0);
     } else {
       this.activeTabIndex = tabIndexes[this.element.key];
-      let keys = Object.keys(this.element.childs);
+      let keys = Object.keys(this.element.childs).sort((a, b) => {
+        const valueA = this.element.childs[a][1240].layout.x;
+        const valueB = this.element.childs[b][1240].layout.x;
+        return valueA - valueB;
+      });
       this.activeTabKey = keys[0];
     }
 
     //-----------------------define all the icons necessary for paginator
+    this.moveIcon = {
+      key: 'moveIcon' + this.element.key,
+      fValue: 'move',
+      theme: {
+        height: '16px',
+      },
+    };
+
     this.addIcon = {
       key: 'addIcon' + this.element.key,
       fValue: 'addIcon',
@@ -189,11 +214,27 @@ export class TabsComponent implements AfterViewInit {
     // }
 
     this.changeTabPolicy();
-    this.commonService
+    this.magicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
+        if (!this.magicModeEnabled) {
+          //remove borders if any
+          let preSelectedElement = this.commonService.getSelectedElementKey();
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[5] &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + 'tabs'
+            );
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
+        }
       });
 
     //This listener is for editing field and fieldView of selected element
@@ -313,6 +354,124 @@ export class TabsComponent implements AfterViewInit {
             this.renderer.setStyle(element, 'border', 'none');
         }
       });
+
+    this.widgetDeleteSubscription = this.commonService
+      .getWidgetDeleted()
+      .subscribe((element: any) => {
+        let tabKeys = Object.keys(this.tabs);
+        tabKeys.forEach((key: any) => {
+          if (this.tabs[key].fieldviews_id == element.fieldviews_id) {
+            console.log('This is matched fieldview', this.tabs[key]);
+
+            const fieldViewToBeDeleted = {
+              orgs_id: '00000002',
+              departments_id: '00000001',
+              users_id: '00000001',
+              roles_id: '00000011',
+              collection: 'fieldviews',
+              query: [
+                ['_id', 'in', [element.fieldviews_id]],
+                // more array can be added
+              ],
+            };
+
+            this.backendService.delete(fieldViewToBeDeleted).subscribe(
+              (result) => {
+                console.log('!! response from delete', result);
+                let removedFieldViewId = false;
+
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isSuccess: true,
+                    title: 'Deleted Successfully',
+                  },
+                });
+                // this.completeViewMap = this.commonService.getCompleteViewMap();
+                console.log(' this.completeViewMap ', this.viewMap);
+                // this.getViewMap();
+                if (this.viewMap != undefined) {
+                  removedFieldViewId = removeFromViewMap(
+                    this.viewMap['body'],
+                    element.fieldviews_id
+                  );
+                  if (this.viewMap['header'] && !removedFieldViewId) {
+                    removedFieldViewId = removeFromViewMap(
+                      this.viewMap['header'],
+                      element.fieldviews_id
+                    );
+                  }
+                  if (this.viewMap['footer'] && !removedFieldViewId) {
+                    removedFieldViewId = removeFromViewMap(
+                      this.viewMap['footer'],
+                      element.fieldviews_id
+                    );
+                  }
+                }
+
+                if (removedFieldViewId) {
+                  const viewMapToBeUpdated = {
+                    orgs_id: '00000002',
+                    departments_id: '00000001',
+                    users_id: '00000001',
+                    roles_id: '00000001',
+                    data: {
+                      view: this.viewMap,
+                    },
+                    source: 'viewmaps',
+                    // "viewMapId": "00000001",
+                    query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+                  };
+                  // update viewMap
+                  this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+                    (result) => {
+                      console.log('!! response from updateAPI', result);
+                      this.commonService.setCompleteViewMap(result.data);
+                      // this.notifyMain();
+                      this.updateCorrespondingPositionOfTabs(element);
+                      this.snackBar.openFromComponent(ToasterComponent, {
+                        duration: 5000,
+                        horizontalPosition: 'start',
+                        verticalPosition: 'bottom',
+                        data: {
+                          isSuccess: true,
+                          title: result.message,
+                        },
+                      });
+                    },
+                    (error: any) => {
+                      console.log('!! error from updateAPI', error);
+                      this.snackBar.openFromComponent(ToasterComponent, {
+                        duration: 5000,
+                        horizontalPosition: 'start',
+                        verticalPosition: 'bottom',
+                        data: {
+                          isError: true,
+                          title: error.error.message,
+                        },
+                      });
+                    }
+                  );
+                }
+              },
+              (error: any) => {
+                console.log('!! error from delete', error);
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isError: true,
+                    title: error.error.message,
+                  },
+                });
+              }
+            );
+          }
+        });
+      });
     console.log('Last tab value ', this.lastTabValue);
   }
 
@@ -320,8 +479,81 @@ export class TabsComponent implements AfterViewInit {
 
   ngOnDestroy() {
     this.selectedSubscription.unsubscribe();
+    this.magicToggleSubscription.unsubscribe();
+    if (this.grid) {
+      this.grid.destroy(false);
+    }
   }
 
+  updateCorrespondingPositionOfTabs(element: any) {
+    const childObjArray = Object.keys(this.tabs).sort((a, b) => {
+      const valueA = this.element.childs[a][1240].layout.x;
+      const valueB = this.element.childs[b][1240].layout.x;
+      return valueA - valueB;
+    });
+
+    let index = childObjArray.indexOf(element._id);
+
+    if (index == childObjArray.length - 1) {
+      this.commonService.changePage(0);
+    }
+
+    for (let i = index + 1; i < childObjArray.length; i++) {
+      let fields: FieldInterface = {};
+      let fieldViews: FieldInterface = {};
+      let extra = {};
+      getBifurcatedDataFromField(
+        flattenObj(this.tabs[childObjArray[i]]),
+        fields,
+        fieldViews,
+        extra
+      );
+      fieldViews = unflattenObject(fieldViews);
+      fieldViews[1240].layout.x -= 1;
+      const fieldViewData = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        data: { view: { ...fieldViews } },
+        source: 'fieldviews',
+        // "viewMapId": "00000001",
+        query: [['_id', 'in', [this.tabs[childObjArray[i]].fieldviews_id]]],
+      };
+
+      this.backendService.updateAPI(fieldViewData).subscribe(
+        (fieldViewResult: any) => {
+          console.log('!! response from updateAPI', fieldViewResult);
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isSuccess: true,
+              title: fieldViewResult.message,
+            },
+          });
+
+          if (i == childObjArray.length - 1) {
+            this.commonService.changePage(0);
+          }
+        },
+        (error: any) => {
+          console.log('!! error from updateAPI', error);
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: error.error.message,
+            },
+          });
+          console.log('error while updating', error);
+        }
+      );
+    }
+  }
   lastTab() {
     console.log('Elements in last tab ', this.element);
     const childObject = this.element['childs'];
@@ -664,6 +896,7 @@ export class TabsComponent implements AfterViewInit {
         this.lastTab();
         this.tabIndex = 0;
         this.changeTab(newField, this.lastTabIndex, false);
+        this.commonService.changePage(0);
         floatingWindow['fieldviews_id'] = this.fieldViewData[0]._id;
         console.log('Sending data to floating window ', floatingWindow);
         this.commonService.handleSelect({
@@ -815,42 +1048,47 @@ export class TabsComponent implements AfterViewInit {
   grid!: GridStack;
 
   opened() {
-    setTimeout(() => {
-      let element = document.getElementById('hamburger');
+    let element = document.getElementById('hamburger');
 
-      if (element) {
-        console.log('This is the gridstack', element);
-        if (this.grid) {
-          this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
-        }
-        let rowOptions: GridStackOptions = {
-          handle: '.drag',
-          disableDrag: false,
-          disableResize: true,
-          cellHeight: 20,
-          margin: 0,
-          minRow: Object.keys(this.element.childs).length,
-          maxRow: Object.keys(this.element.childs).length,
-          float: true,
-          acceptWidgets: false,
-          draggable: {
-            handle: '.drag',
-            scroll: true,
-          },
-          resizable: {
-            handles: 'e, se, s, sw, w',
-          },
-        };
-        this.grid = GridStack.init(rowOptions, element);
-
-        this.grid.on('change', (event: Event, items: GridStackNode[]) => {
-          items.forEach((item: any) => {
-            console.log('This is change', item);
-            this.reorderTab(item);
-          });
-        });
+    if (element) {
+      console.log('This is the gridstack', this.grid);
+      if (this.grid) {
+        this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
-    }, 100);
+
+      let rowOptions: GridStackOptions = {
+        animate: false,
+        handle: '.drag',
+        disableDrag: false,
+        disableResize: true,
+        cellHeight: 32,
+        margin: 0,
+        minRow: Object.keys(this.element.childs).length,
+        maxRow: Object.keys(this.element.childs).length,
+        float: true,
+        acceptWidgets: false,
+        draggable: {
+          handle: '.dragIcon',
+          scroll: true,
+        },
+        resizable: {
+          handles: 'e, se, s, sw, w',
+        },
+      };
+      this.grid = GridStack.init(rowOptions, element);
+      console.log('This is the gridstack', this.grid);
+      if (!this.magicModeEnabled) {
+        this.grid.disable();
+      }
+      this.grid.on('change', (event: Event, items: GridStackNode[]) => {
+        items.forEach((item: any) => {
+          console.log('This is change', item);
+          this.reorderTab(item);
+        });
+      });
+    }
+     
+    
   }
 
   reorderTab(item: GridStackNode) {
@@ -941,7 +1179,9 @@ export class TabsComponent implements AfterViewInit {
 
   close() {
     if (this.grid) {
-      this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      setTimeout(() => {
+        this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      }, 200);
     }
   }
 }

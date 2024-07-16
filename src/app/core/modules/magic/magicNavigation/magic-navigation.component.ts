@@ -3,7 +3,7 @@ import { MatSelectChange } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
-import {EnumInterface} from 'src/app/utilities/interfaces/common.interface';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -25,12 +25,16 @@ export class MagicNavigationComponent implements OnInit {
       label: 'Detail View',
       url: 'detail',
     },
+    {
+      icon: 'detailview',
+      label: 'Navbar',
+      url: 'navbar',
+    }
   ];
   selectedCollection: string = 'devices';
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   navigationType: FieldInterface = {
     key: 'type',
-    fValue: 'pineapple',
     // label: 'Types',
     // valRepresentation: 20,
     canEdit: true,

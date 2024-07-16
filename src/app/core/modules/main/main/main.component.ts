@@ -40,6 +40,8 @@ import {
   newGETFormat,
 } from 'src/app/utilities/helpers';
 import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
+
+import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -1429,7 +1431,7 @@ export class MainComponent {
   }
   ngOnInit() {
     console.log('main component init', this.router);
-
+    // this.openExpressionBuilder();
     const userDetails: UserDetailInterface = {
       roleId: '00000002',
     };
@@ -1440,14 +1442,22 @@ export class MainComponent {
     this.commonService.setBreadcrumb(this.breadcrumb);
 
     if (this.router.url.includes('magic=true')) {
-      this.commonService.setMagicModeToggle({
-        isMagicEnabled: true,
-      });
+      console.log('URL has Magic');
+      setTimeout(() => {
+        this.commonService.setMagicModeToggle({
+          isMagicEnabled: true,
+        });
+      }, 100);
     }
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       const editMode = this.commonService.getEditMode();
-      if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
+      if (
+        element.cta &&
+        element?.cta['click']?.type === 1 &&
+        !this.magicModeEnabled &&
+        !editMode
+      ) {
         const url: string = element?.cta['click']?.detail?.view as string;
         //  +
         // '/' +
@@ -2158,6 +2168,7 @@ export class MainComponent {
 
         this.viewMap = result.result.data.view;
         this.sourceCollection = result.result.data.source;
+        this.commonService.setNavbarViewMap(structuredClone(result.result.data));
 
         const [
           fieldKeys,
@@ -2383,6 +2394,13 @@ export class MainComponent {
       },
     });
   }
+  openExpressionBuilder() {
+    this.dialog.open(MagicExpressionBuilderComponent, {
+      height: '80vh', // 55rem
+      width: '55rem', // 35rem
+      data: {},
+    });
+  }
 
   openAlertModal() {
     this.dialog.open(PopupComponent, {
@@ -2431,27 +2449,6 @@ export class MainComponent {
       },
       collection: 'fields',
     };
-
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: {
-    //     projection: {
-    //       fieldListTable: {
-    //         label: 1,
-    //         key: 1,
-    //       },
-    //     },
-    //     query: [
-    //       ['fieldListTable', 'skip', 0],
-    //       // ["name","groupList",""]
-    //     ],
-    //     fieldViews: ['00000125', '00000124', '00000123', '00000130'],
-    //   },
-    //   collection: 'fields',
-    // };
 
     this.backendService.read(data).subscribe(
       (result: any) => {

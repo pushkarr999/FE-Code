@@ -1,7 +1,8 @@
 .formContainer {
-  width: 100%;
+  width: calc(100% - 2rem);
   height: 100%;
   display: flex;
+  margin: 1rem;
 
   // gap: 1rem;
   .formColumn {
@@ -34,13 +35,11 @@
 }
 
 .fillElement {
-  height: 100%;
-  width: 100%;
+  height: calc(100% - 1rem);
+  width: calc(100% - 2rem);
 }
 
-.disable-select {
-  -webkit-user-select: none; /* Safari */
-  -moz-user-select: none; /* Firefox */
-  -ms-user-select: none; /* Internet Explorer/Edge */
-  user-select: none; /* Standard */
+::ng-deep .grid-stack-placeholder > .placeholder-content {
+  background-color: transparent;
+  border: 0px !important;
 }

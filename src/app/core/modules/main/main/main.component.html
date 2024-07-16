@@ -1,63 +1,10 @@
 <!-- this is the main screen div -->
 <app-loader class="loader" *ngIf="isLoading == true"></app-loader>
 <div *ngIf="isLoading != true" id="mainContainer" class="magicModeContainer">
-  <!-- <button (click)="logout()">Logout</button> -->
-  <!-- <div class="playGround" style="height: 15rem; border: 1px solid black">
-    playGround -->
 
-  <!-- <app-filter class="search"></app-filter> -->
-
-  <!-- <app-label-text [item]="{label:'label', canBeCopied:true, visibility:4, fValue: 'Value'}">
-    </app-label-text>
-
-    <app-textbox
-      [element]="{label:'textBoxLabel', placeholder: 'placeholder', fValue:'123456789', valRepresentation:29, canEdit: true, fIcon:'search'}">
-    </app-textbox>
-
-    <app-textbox
-      [element]="{label:'textBoxLabel', placeholder: 'placeholder', fValue:'someText', valRepresentation:30, canEdit: true, fIcon:'search'}">
-    </app-textbox>
-
-    <app-radio-button></app-radio-button>
-
-    <app-dropdown [element]="{
-      label: 'mainLabel',
-      canEdit: true,
-      fValue: '',
-      valueOptions: [
-        
-      ],
-      visibility: 1,
-    }"></app-dropdown>
-
-
-
-
-
-    <app-button [element]="{label:'button', canEdit:true, fValue:'button1', theme:{border: '1px solid #326EE9 !important',
-    color: '#326EE9',}}"></app-button>
-
-  </div> -->
-  <!-- <div id="item" *ngIf="false">
-    <div class="header">
-      <div id="header">Edit Properties</div>
-      <mat-icon class="windowCross" (click)="toggleWindow()" [svgIcon]="'modalcross'"></mat-icon>
-    </div>
-
-    <app-floating-window (closeWindowEmitter)="getNotification()" [element]="selectedElement"></app-floating-window>
-  </div> -->
-  <!-- this is the top nav of magic mode -->
-  <!-- <div class="magicModeTopNav" *ngIf="false" #topNav>
-    <app-ui-builder [gridsterOptions]="magicModeTopNavGridsterOptions" [gridsterPolicy]="magicModePolicy['header']"
-      [bgColor]="'white'" [gridKey]="'topNav'"></app-ui-builder>
-  </div> -->
 
   <div class="magicModeFlexBox" [ngStyle]="{ height: '100vh' }">
     <!-- this is the side nav of magic mode -->
-    <!-- <div class="magicModeSideNav" *ngIf="magicModeEnabled" #sideNav>
-      <app-ui-builder [gridsterOptions]="magicModeSideNavGridsterOptions" [magicModeEnabled]="magicModeEnabled"
-        [gridsterPolicy]="magicModePolicy['body']" [bgColor]="'#fbfcfd'" [gridKey]="'sideNav'"></app-ui-builder>
-    </div> -->
     <!-- this is the user mode -->
     <!-- [ngClass]="magicModeEnabled ? 'magicModeCanvas' : 'mainContainer'" -->
     <div class="mainContainer">
@@ -72,8 +19,6 @@
       </div>
       <div class="bodyContainer">
         <!-- calling main view -->
-        <!-- <button (click)="openModal()">OPEN CODE MODAL</button>
-        <button (click)="openAlertModal()">OPEN ALERT MODAL</button> -->
 
         <!-- <app-popup></app-popup> -->
         <div *ngIf="magicModeEnabled" class="magicTopNavBav">
@@ -88,7 +33,28 @@
             <app-magic-navigation></app-magic-navigation>
           </div>
         </div>
-        <router-outlet></router-outlet>
+        <!-- <div *ngIf="!magicModeEnabled"  
+        >
+          
+          <app-navbar class="navbar"
+          [policy]="navbarPolicy"
+          [viewMap]="viewMap"
+          [navBarPolicy]="navbarPolicy"
+          style="width:20%;
+          position: absolute;
+          margin-left: 35%;
+          margin-top: 2rem;
+          height: 40rem;
+          border-color: black;
+          border-style: solid;
+          border-radius: 10px;
+          padding: 5px;"
+          ></app-navbar>
+        </div> -->
+      
+        <router-outlet > </router-outlet>
+         
+        
       </div>
     </div>
   </div>

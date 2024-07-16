@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { MainComponent } from './main/main.component';
 import { LoaderComponent } from 'src/app/shared/atomicComponents/loader/loader.component';
 import { AuthGuard } from '../auth/auth-guard';
+import { NavbarComponent } from './navbar/navbar.component';
 
 const routes: Routes = [
   {
@@ -25,7 +26,15 @@ const routes: Routes = [
             (m) => m.DetailViewModule
           ),
       },
-
+      {
+        canActivate: [AuthGuard],
+        path: 'navbar',
+        loadChildren: () =>
+          import('../../../modules/navbar/navbar.module').then(
+            (m) => m.NavbarModule
+          ),
+        // component:NavbarComponent
+      },
       {
         path: 'loader',
         component: LoaderComponent,

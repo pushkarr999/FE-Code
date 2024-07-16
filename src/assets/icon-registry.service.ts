@@ -34,6 +34,18 @@ export class IconRegistryService {
     );
 
     this.iconRegistry.addSvgIcon(
+      'expressionAdd',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/expressionAdd.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'childExpressionAdd',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/childExpressionAdd.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'backArrow',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/backArrow.svg' //svg resource
@@ -500,6 +512,13 @@ export class IconRegistryService {
       'magicDelete',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicDelete.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'move',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/move.svg' //svg resource
       )
     );
   }

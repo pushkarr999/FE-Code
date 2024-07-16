@@ -1,3 +1,4 @@
+import { viewMapHelperInterface } from './../../utilities/interfaces/viewMap.interface';
 import { Injectable } from '@angular/core';
 import { FormArray } from '@angular/forms';
 import { GridsterConfig } from 'angular-gridster2';
@@ -62,25 +63,37 @@ export class CommonService {
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
   private containerDragOver = new Subject<string>();
   private handleFormDrop = new Subject<string>();
+  private handleFormDelete = new Subject<string>();
   private widgetDragStart = new Subject<{
     event: Event;
     element: GridHTMLElement;
   }>();
   private widgetDeleted = new Subject<any>();
+  private widgetDropped = new Subject<any>();
   private widgetDragStop = new Subject<{
     event: Event;
     element: GridHTMLElement;
   }>();
   private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private   navbarViewMapListener=new BehaviorSubject<any>('');
+  private toggledExpressionBuilderOperatorSubscription =
+    new BehaviorSubject<boolean>(false);
   private navbarPolicyListener = new BehaviorSubject<{
     [key: string]: { [key: string]: FieldInterface };
   }>({});
 
+  getWidgetDropped() {
+    return this.widgetDropped.asObservable();
+  }
   getWidgetDeleted() {
     return this.widgetDeleted.asObservable();
   }
   getCompleteViewMap() {
     return this.completeViewMap.asObservable();
+  }
+
+  setWidgetDropped(element: any) {
+    this.widgetDropped.next(element);
   }
 
   setWidgetDeleted(element: any) {
@@ -119,6 +132,10 @@ export class CommonService {
     this.loginTokenType = type;
   }
 
+  getHandleFormDelete() {
+    return this.handleFormDelete.asObservable();
+  }
+
   getHandleFormDrop() {
     return this.handleFormDrop.asObservable();
   }
@@ -132,6 +149,9 @@ export class CommonService {
     this.orgList = orgList;
   }
 
+  setHandleFormDelete(formKey: string) {
+    this.handleFormDelete.next(formKey);
+  }
   setHandleFormDrop(formKey: string) {
     this.handleFormDrop.next(formKey);
   }
@@ -165,6 +185,7 @@ export class CommonService {
       localStorage.setItem('rememberMe', rememberMe as any);
     } else {
       localStorage.setItem('rememberMe', rememberMe as any);
+
       sessionStorage.setItem('accessToken', accessToken);
       sessionStorage.setItem('refreshToken', refreshToken);
     }
@@ -183,14 +204,24 @@ export class CommonService {
   getAuthDetail() {
     return this.authDetail;
   }
+
   getAccessToken() {
     return this.accessToken;
   }
   getRefreshToken() {
     return this.refreshToken;
   }
+  setNavbarViewMap(viewMap:any){
+    return this.navbarViewMapListener.next(viewMap);
+
+  }
+  getNavbarViewMapSubscription() {
+     return this.navbarViewMapListener.asObservable();
+  }
 
   setCompleteViewMap(completeViewMap: any) {
+    this.viewMap = completeViewMap.view;
+    this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
   }
 
@@ -407,5 +438,12 @@ export class CommonService {
 
   clearGlobalSave() {
     this.globalSaveForms = {};
+  }
+
+  setToggleinExpressionBuilder() {
+    this.toggledExpressionBuilderOperatorSubscription.next(true);
+  }
+  getToggledExpressionBuilderOperatorSubscription() {
+    return this.toggledExpressionBuilderOperatorSubscription.asObservable();
   }
 }

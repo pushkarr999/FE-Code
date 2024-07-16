@@ -1,11 +1,10 @@
 <div class="magictextboxContainer">
-  <label class="magicTexboxLabel" *ngIf="element.label && element.label.length>0"
-    [ngClass]="{ 'disabled-label': !element.canEdit }">{{
-    element.label
-    }}<span *ngIf="element.label && element.label.length>0" class='magicTexboxLabel'>:</span></label>
+  <label class="magicTexboxLabel" *ngIf="element.label && element.label.length > 0"
+    [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
+    }}<span *ngIf="element.label && element.label.length > 0" class="magicTexboxLabel">:</span></label>
   <mat-form-field [ngClass]="{ maxWidth: element.visibility != 3 }" class="textBox small" appearance="outline">
-    <mat-icon *ngIf="element.fIcon" [svgIcon]="element.fIcon" style="width: 1rem "></mat-icon>
-    <input maxlength="25" (change)="valueChanges($event)" (input)="inputChanges($event)" [(ngModel)]="element.fValue"
-      matInput [disabled]="!element.canEdit" [placeholder]=" element.placeholder || ''" />
+    <mat-icon *ngIf="element.fIcon" [svgIcon]="element.fIcon" style="width: 1rem"></mat-icon>
+    <input maxlength="25" (keydown)="onKeyDown($event)" [(ngModel)]="element.fValue" matInput
+      [disabled]="!element.canEdit" [placeholder]="element.placeholder || ''" />
   </mat-form-field>
 </div>

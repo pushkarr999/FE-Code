@@ -8,7 +8,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { AuthGuard } from './core/modules/auth/auth-guard';
-import { GridstackModule } from 'gridstack/dist/angular'
+import { GridstackModule } from 'gridstack/dist/angular';
 
 @NgModule({
   declarations: [AppComponent],
@@ -18,7 +18,7 @@ import { GridstackModule } from 'gridstack/dist/angular'
     AppRoutingModule,
     BrowserAnimationsModule,
     HttpClientModule,
-    GridstackModule
+    GridstackModule,
   ],
   providers: [
     { provide: LocationStrategy, useClass: HashLocationStrategy },

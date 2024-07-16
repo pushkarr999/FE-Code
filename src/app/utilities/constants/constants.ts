@@ -7,6 +7,7 @@ export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 
 export const VAL_REPRESENTATION: EnumInterface = {
+  //! If changing any value then also change EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION
   0: 'TEXT',
   1: 'DIVIDER',
   2: 'BUTTON',
@@ -57,7 +58,22 @@ export const GRID_TYPES: EnumInterface = {
   6: 'column',
 };
 
-export const TYPE_ENUM: EnumInterface = {
+export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
+  0: '20',
+  1: '11',
+  2: '11',
+  3: '11',
+  4: '20',
+  5: '18',
+  6: '20',
+  7: '20',
+  8: '20',
+  9: '20',
+  // 10: 'self field',
+  11: '11',
+};
+
+export const TYPE_ENUM_ICON: EnumInterface = {
   0: 'boolean',
   1: 'integer',
   2: 'float',
@@ -208,6 +224,8 @@ export const FIELD_PROPERTIES = [
   'parsing.db2device.dependentField',
   'validation',
   'query.userQuery',
+  'expr.user',
+  'expr.default',
   'query.defaultQuery',
   'realTimeUpdate',
   'getSource',
@@ -270,6 +288,7 @@ export const FIELDVIEW_PROPERTIES = [
   '_id',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
+  0: 'TABLE',
   2: 'TABS_WITHOUT_PAGINATION',
   5: 'INFO_CARDS',
   6: 'CODE_MODAL',
@@ -281,7 +300,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       type: 1,
       dbConfig: {
-        source: 'devices',
+        source: 'fields',
         index: false,
         dbType: 0,
       },
@@ -294,8 +313,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
           isVisible: true,
         },
         layout: {
-          rows: 2,
-          cols: 5,
+          rows: 1,
+          cols: 1,
         },
       },
     },
@@ -326,4 +345,39 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+  3:[
+    {
+      type: 3,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 14,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
+};
+
+export const FORM_FIELDS: DataInterface = {
+  newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+  components: [],
+  existingField: true,
+};
+
+export const CONTAINER_FIELDS: DataInterface = {
+  newFields: [],
+  components: ['0'],
+  existingField: false,
 };
