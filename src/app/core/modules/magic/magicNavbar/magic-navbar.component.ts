@@ -53,6 +53,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   deleteFieldSubscription!: Subscription;
   gridComponents!: GridStack;
   gridNewFields!: GridStack;
+  magicNavLoader: boolean = false;
 
   rowOptionsComponents: GridStackOptions = {
     animate: false,
@@ -610,7 +611,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           console.log('selectedElement ', input);
 
           this.isLoading = true;
+          this.magicNavLoader = true;
           this.backendService.read(input).subscribe((data: any) => {
+            this.magicNavLoader = false;
             console.log('!! Read for selected element', data);
             const editingFieldView = {
               ...flattenObj(data.result.fieldView[0].view),
@@ -717,7 +720,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     if (match && match[1]) {
       let view = match[1];
       let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
-      this.magicNavExistingFieldsQuery = navbarComponents[view][2];
+      this.magicNavExistingFieldsQuery = navbarComponents[2];
       console.log('THESE ARE THE FILTERED LIST', navbarComponents);
 
       // Map indices to values in the original list
@@ -844,9 +847,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     //   collection: 'fields',
     // };
     this.isLoading = true;
+    this.magicNavLoader = true;
     this.existingFieldList = [];
     this.backendService.read(data).subscribe(
       (result: any) => {
+        this.magicNavLoader = false;
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,

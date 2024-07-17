@@ -91,7 +91,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     theme: {
       scale: 1,
       width: '16px',
-      cursor: 'pointer',
     },
   };
 
@@ -1422,32 +1421,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   // function called when form is submitted
   onSubmit(item: FieldInterface) {
-    item = structuredClone(item);
-    const editMode = this.commonService.getEditMode();
-    const newValue = mergeArrayOfObjects(
-      structuredClone(this.fieldsFormArray.value)
-    );
-    const oldValue = mergeArrayOfObjects(this.oldValue);
-    const returnValue = getPartialEditValue(newValue, oldValue);
+    if (!this.magicModeEnabled) {
+      item = structuredClone(item);
+      const editMode = this.commonService.getEditMode();
+      const newValue = mergeArrayOfObjects(
+        structuredClone(this.fieldsFormArray.value)
+      );
+      const oldValue = mergeArrayOfObjects(this.oldValue);
+      const returnValue = getPartialEditValue(newValue, oldValue);
 
-    item.fValue = returnValue;
+      item.fValue = returnValue;
 
-    //! HARDCODE CHANGE AFTERWARDS
-    item.cta = {
-      click: {
-        type: 0,
-        detail: {
-          url: 'updateAPI',
+      //! HARDCODE CHANGE AFTERWARDS
+      item.cta = {
+        click: {
+          type: 0,
+          detail: {
+            url: 'updateAPI',
+          },
         },
-      },
-    };
-    if (
-      !isNotPresent(item.fValue) &&
-      Object.keys(item.fValue).length > 0 &&
-      !editMode
-    ) {
-      this.commonService.callCta(item);
+      };
+      if (
+        !isNotPresent(item.fValue) &&
+        Object.keys(item.fValue).length > 0 &&
+        !editMode
+      ) {
+        this.commonService.callCta(item);
+      }
+      this.fieldsFormArray.markAllAsTouched();
     }
-    this.fieldsFormArray.markAllAsTouched();
   }
 }

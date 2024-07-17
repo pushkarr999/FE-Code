@@ -4,11 +4,16 @@
 
     <div class="formIcons">
       <mat-icon
+        [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
         [svgIcon]="'save'"
         [customStyle]="formTheme"
         (click)="onSubmit(formSubmit)"
       ></mat-icon>
-      <mat-icon [svgIcon]="'refresh'" [customStyle]="formTheme"></mat-icon>
+      <mat-icon
+        [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        [svgIcon]="'refresh'"
+        [customStyle]="formTheme"
+      ></mat-icon>
     </div>
   </div>
 
