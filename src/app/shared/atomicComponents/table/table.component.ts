@@ -95,6 +95,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() columnData!: { [key: string]: any };
   @Input() printHeader!: boolean;
   @Input() element!: FieldInterface;
+  @Input() gridKey!: string;
   resizeClone!: FieldInterface;
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
@@ -156,7 +157,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
   };
 
   private initializeGridStack(): void {
-    let element = document.getElementById(this.element._id + 'table');
+    let element = document.getElementById(
+      this.element._id + this.gridKey + 'table'
+    );
     // const grid_stack_element = (
     //   this.el as unknown as HTMLElement
     // ).querySelector(`#${this.element._id}table`);
@@ -418,12 +421,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + 'table'
+              preSelectedElement.key + this.gridKey + 'table'
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
               this.renderer.setStyle(element, 'border', 'none');
           }
+
+          console.log('This is preselected', preSelectedElement);
 
           if (
             preSelectedElement.key !== '' &&
@@ -431,7 +436,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + 'column'
+              preSelectedElement.key + this.gridKey + 'column'
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -510,7 +515,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
-        let elementTable = document.getElementById(this.element._id + 'table');
+        let elementTable = document.getElementById(
+          this.element._id + this.gridKey + 'table'
+        );
         if (elementTable) {
           //Minus 6 because the vertical scroll is of that width
           this.originalWidthBeforeStart = elementTable.offsetWidth;
@@ -528,7 +535,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe(({ event: Event, element: GridHTMLElement }) => {
-        let element = document.getElementById(this.element._id + 'table');
+        let element = document.getElementById(
+          this.element._id + this.gridKey + 'table'
+        );
         if (element) {
           //Minus 6 because the vertical scroll is of that width
           let width = this.originalWidthBeforeStart;
@@ -570,8 +579,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.magicModeEnabled &&
           this.columns !== undefined &&
           elementKey.grid == GRID_TYPES[6] &&
+          elementKey.gridKey == this.gridKey &&
           preSelectedElement.key !== elementKey.key &&
-          preSelectedElement.grid !== elementKey.grid &&
           this.columns[elementKey.key] !== undefined
         ) {
           console.log('Inside first if');
@@ -582,10 +591,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
-          const element = document.getElementById(elementKey.key + 'column');
+          const element = document.getElementById(
+            elementKey.key + this.gridKey + 'column'
+          );
 
           if (element !== undefined) {
-            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
           }
         }
 
@@ -597,7 +608,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.columns[elementKey.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'column'
+            preSelectedElement.key + this.gridKey + 'column'
           );
 
           console.log('Inside third if', element);
@@ -622,7 +633,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.columns[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'column'
+            preSelectedElement.key + this.gridKey + 'column'
           );
 
           console.log('Inside third if', element);
@@ -640,7 +651,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.columns[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'column'
+            preSelectedElement.key + this.gridKey + 'column'
           );
 
           this.commonService.handleSelect({
@@ -651,6 +662,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
+              gridKey: '',
             });
           }, 100);
           console.log('Inside fourth if', element);
@@ -674,9 +686,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
-          const element = document.getElementById(elementKey.key + 'table');
+          const element = document.getElementById(
+            elementKey.key + this.gridKey + 'tableBorder'
+          );
           if (element !== undefined)
-            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+            this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
         }
 
         if (
@@ -686,7 +700,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'table'
+            preSelectedElement.key + this.gridKey + 'tableBorder'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -700,7 +714,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'table'
+            preSelectedElement.key + this.gridKey + 'tableBorder'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -715,7 +729,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'table'
+            preSelectedElement.key + this.gridKey + 'tableBorder'
           );
           this.commonService.handleSelect({
             field: this.element,
@@ -725,6 +739,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
+              gridKey: '',
             });
           }, 100);
           console.log('Inside fourth if', element);
@@ -937,7 +952,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     const magicModeEnabled = this.commonService.getMagicMode();
     const editMode = this.commonService.getEditMode();
 
-    if (!editMode) {
+    if (!editMode && !magicModeEnabled) {
       console.log('Table Clicked', column, row);
       let cta = column.cta;
 
@@ -1804,7 +1819,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   OnDragStart(item: any, itemComponent: any) {
     // console.log('Drag has started genuinely', item, itemComponent.el?.id);
     let key = itemComponent.el?.id;
-    const column = document.getElementById(key + 'column');
+    const column = document.getElementById(key + this.gridKey + 'column');
     this.columnReordering = true;
     if (column) {
       this.renderer.setStyle(column, 'z-index', '2');
@@ -1816,7 +1831,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     // console.log('Drag has started genuinely', item, itemComponent.el?.id);
     let key = itemComponent.el?.id;
     this.columnReordering = false;
-    const column = document.getElementById(key + 'column');
+    const column = document.getElementById(key + this.gridKey + 'column');
     if (column) {
       this.renderer.setStyle(column, 'z-index', '1');
       this.renderer.setStyle(column, 'border', 'none');
@@ -1938,6 +1953,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[6],
+          gridKey: this.gridKey,
         });
     }
   }
@@ -1950,6 +1966,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[2],
+          gridKey: this.gridKey,
         });
     }
   }

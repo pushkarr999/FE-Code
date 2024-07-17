@@ -6,7 +6,7 @@
     [attr.gs-y]="item.value['1240'].layout.y" [attr.gs-w]="item.value['1240'].layout.cols"
     [attr.gs-h]="item.value['1240'].layout.rows">
     <ng-container *ngIf="item.value && item.value['1240']">
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -17,7 +17,7 @@
         <app-label-text [item]="item.value['1240']"></app-label-text>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -28,7 +28,7 @@
         <app-button [element]="item.value['1240']"></app-button>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -39,7 +39,7 @@
         <app-divider class="centerVertically" [element]="item.value['1240']"></app-divider>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content tableHeight"
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content tableHeight"
         [ngClass]="!magicModeEnabled ? 'disable-select' : ''" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
@@ -50,10 +50,11 @@
         ">
         <!-- {{ item.value["1240"].layout.y }} -->
         <app-table [element]="item.value['1240']" [columnData]="tableData" [columns]="item.value['1240'].childs"
-          [columnWidth]="columnWidth" [printHeader]="true" [viewMap]="viewMap" [viewMapId]="viewMapId"></app-table>
+          [columnWidth]="columnWidth" [printHeader]="true" [viewMap]="viewMap" [gridKey]="item.key"
+          [viewMapId]="viewMapId"></app-table>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -65,7 +66,7 @@
         <app-chips class="chips" [element]="item.value['1240']"></app-chips>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -77,7 +78,7 @@
         <app-icon [element]="item.value['1240']"></app-icon>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -89,7 +90,7 @@
         <app-image class="fillContent" [element]="item.value['1240']"></app-image>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -102,7 +103,7 @@
         <app-toggle-chip class="chips" [element]="item.value['1240']"></app-toggle-chip>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -114,7 +115,7 @@
         <app-filter class="filterHeight" [element]="item.value['1240']"></app-filter>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -126,7 +127,7 @@
         <app-textbox [element]="item.value['1240']"></app-textbox>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -139,7 +140,7 @@
         <app-textarea [element]="item.value['1240']"></app-textarea>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -151,7 +152,7 @@
         <app-accordion [element]="item.value['1240']" [gridsterPolicy]="gridsterPolicy"></app-accordion>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -160,10 +161,11 @@
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
         ">
         <app-tabs [bgColor]="bgColor" [element]="item.value['1240']" [magicModeEnabled]="magicModeEnabled"
-          [viewMap]="viewMap" [viewMapId]="viewMapId" [gridKey]="item.value.key || ''"></app-tabs>
+          [viewMap]="viewMap" [viewMapId]="viewMapId" [gridKey]="item.key"
+          [gridFieldKey]="item.value.key || ''"></app-tabs>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -176,7 +178,7 @@
         <app-date-picker [element]="item.value['1240']"></app-date-picker>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -189,7 +191,7 @@
         <app-timepicker [element]="item.value['1240']"></app-timepicker>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -202,7 +204,7 @@
         <app-date-time-picker [element]="item.value['1240']"></app-date-time-picker>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -214,7 +216,7 @@
         <app-checkbox [element]="item.value['1240']"></app-checkbox>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -225,7 +227,7 @@
         <app-toggle [element]="item.value['1240']"></app-toggle>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -237,7 +239,7 @@
         <app-dropdown [element]="item.value['1240']"></app-dropdown>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -253,7 +255,7 @@
       <!--
         ! valRepresentation - PAGINATOR
       -->
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -265,7 +267,7 @@
         <app-paginator [element]="item.value['1240']"></app-paginator>
       </div>
 
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -280,7 +282,7 @@
       <!--
         ! valRepresentation - CONTAINER
       -->
-      <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+      <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -288,8 +290,8 @@
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
             'CONTAINER'
         ">
-        <app-container [element]="item.value" [viewMap]="viewMap" [viewMapId]="viewMapId"
-          [gridKey]="item.value.key || ''"></app-container>
+        <app-container [element]="item.value" [viewMap]="viewMap" [viewMapId]="viewMapId" [gridKey]="item.key"
+          [gridFieldKey]="item.value.key || ''"></app-container>
       </div>
     </ng-container>
   </div>

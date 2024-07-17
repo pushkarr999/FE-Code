@@ -43,7 +43,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     handle: '.drag',
     disableDrag: false,
     disableResize: true,
-    cellHeight: 40,
+    cellHeight: 60,
     margin: 0,
     float: true,
     minRow: 1,

@@ -22,7 +22,7 @@
           item['1240'] != undefined &&
           item.isVisible &&
           item['1240'].layout != undefined
-        " (click)="selectItem(item._id, $event)" [id]="item._id + 'form'">
+        " (click)="selectItem(item._id, $event)" [id]="item._id + gridKey + 'form'">
         <div style="height: 100%" [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
           <app-toggle [formControlName]="item.key" *ngIf="
               item.key &&
@@ -99,7 +99,7 @@
                 'DATE_TIME_PICKER'
             "></app-date-time-picker>
 
-          <app-container [element]="item" [viewMapId]="viewMapId" *ngIf="
+          <app-container [element]="item" [gridKey]="item._id" [viewMapId]="viewMapId" *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
               item.isVisible &&
