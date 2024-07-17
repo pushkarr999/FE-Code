@@ -13,6 +13,7 @@ import {
   GridStackOptions,
 } from 'gridstack';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { VIEW_MAP_TYPE } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -24,6 +25,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   @Input() label!: string;
   @Input() existingFieldList!: any[];
   @Input() element!: any;
+  @Input() selectedViews!: any;
 
   filteredList!: any[];
   searchText!: string;
@@ -32,7 +34,44 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     canEdit: true,
     fIcon: 'search',
   };
+  defaultViewDropdown1440: any = {
+    label: 'Default View',
+    key: '1440.defaultView',
+    valueOptions: [],
+    canEdit: true,
+    disabled: false,
+  };
 
+  defaultViewDropdown1240: any = {
+    label: 'Default View',
+    key: '1240.defaultView',
+    valueOptions: [],
+    canEdit: true,
+    disabled: false,
+  };
+  defaultViewDropdown900: any = {
+    label: 'Default View',
+    key: '1240.defaultView',
+    valueOptions: [],
+    canEdit: true,
+    disabled: false,
+  };
+
+  defaultViewDropdown600: any = {
+    label: 'Default View',
+    key: '1240.defaultView',
+    valueOptions: [],
+    canEdit: true,
+    disabled: false,
+  };
+
+  defaultViewDropdown500: any = {
+    label: 'Default View',
+    key: '1240.defaultView',
+    valueOptions: [],
+    canEdit: true,
+    disabled: false,
+  };
   gridExistingFields!: GridStack;
   rowOptions: GridStackOptions = {
     animate: false,
@@ -66,7 +105,28 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(' ACCORDION ON CHANGE ', this.existingFieldList);
+    console.log(' ACCORDION ON CHANGE ', this.selectedViews);
+    let views = VIEW_MAP_TYPE;
+    const defaultViewOption: any[] = [];
+    this.selectedViews?.forEach((view: any) => {
+      defaultViewOption.push({
+        key: view,
+        label: views[view],
+      });
+    });
+    if (this.element) {
+      (this.defaultViewDropdown1440.fValue = this.element['1440.defaultView']),
+        (this.defaultViewDropdown1240.fValue =
+          this.element['1240.defaultView']),
+        (this.defaultViewDropdown900.fValue = this.element['900.defaultView']),
+        (this.defaultViewDropdown600.fValue = this.element['600.defaultView']),
+        (this.defaultViewDropdown500.fValue = this.element['500.defaultView']),
+        (this.defaultViewDropdown1440.valueOptions = defaultViewOption);
+      this.defaultViewDropdown1240.valueOptions = defaultViewOption;
+      this.defaultViewDropdown900.valueOptions = defaultViewOption;
+      this.defaultViewDropdown600.valueOptions = defaultViewOption;
+      this.defaultViewDropdown500.valueOptions = defaultViewOption;
+    }
     this.filteredList = structuredClone(this.existingFieldList);
   }
 
@@ -95,6 +155,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       return field.label.toLowerCase().includes(this.searchText.toLowerCase());
     });
     this.filteredList = tempList;
+  }
+  setProperty(value: any, key: string) {
+    console.log('visible', value, key);
+    this.element[key] = value;
   }
 
   private initializeGridStack(): void {

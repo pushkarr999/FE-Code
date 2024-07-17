@@ -43,6 +43,7 @@ export class CommonService {
   rememberMe!: boolean;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   userDetails!: UserDetailInterface;
+  navigationKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
@@ -73,12 +74,29 @@ export class CommonService {
     element: GridHTMLElement;
   }>();
   private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private navigationKeyListener = new BehaviorSubject<string>('');
   private toggledExpressionBuilderOperatorSubscription =
     new BehaviorSubject<boolean>(false);
   private navbarPolicyListener = new BehaviorSubject<{
     [key: string]: { [key: string]: FieldInterface };
   }>({});
 
+  private triggerGetViewMap = new BehaviorSubject<any>([]);
+  private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
+
+  getTriggerGetViewMap() {
+    return this.triggerGetViewMap.asObservable();
+  }
+  setTriggerGetViewMap(data: any) {
+    this.triggerGetViewMap.next(data);
+  }
+
+  getCommonViewMapSubscription() {
+    return this.setCommonViewMapSubscription.asObservable();
+  }
+  setCommonViewMap(data: any, id?: string) {
+    this.setCommonViewMapSubscription.next({ isCommon: data, id: id });
+  }
   getWidgetDropped() {
     return this.widgetDropped.asObservable();
   }
@@ -100,6 +118,12 @@ export class CommonService {
     this.showHiddenELementListener.next(state);
   }
 
+  setNavigationKey(key: string) {
+    this.navigationKey = key;
+  }
+  getNavigationKey() {
+    return this.navigationKey;
+  }
   getWidgetDragStop() {
     return this.widgetDragStop.asObservable();
   }

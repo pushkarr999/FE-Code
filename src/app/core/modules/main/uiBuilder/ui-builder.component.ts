@@ -58,6 +58,7 @@ export class UiBuilderComponent {
   /**
    * This component provides a rule engine that takes merged policy as an input and outputs the UI.
    */
+  @Input() autoHeight: boolean = false;
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   @Input() totalColumns: number = 1;

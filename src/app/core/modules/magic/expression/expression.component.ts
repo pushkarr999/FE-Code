@@ -62,22 +62,22 @@ export class ExpressionComponent implements OnInit {
       {
         key: 'gt',
         label: 'Greater than',
-        types: [1, 3],
+        types: [1, 2],
       },
       {
         key: 'lt',
         label: 'Lower than',
-        types: [1, 3],
+        types: [1, 2],
       },
       {
         key: 'gte',
         label: 'Greater than Equal to',
-        types: [1, 3],
+        types: [1, 2],
       },
       {
         key: 'lte',
         label: 'Lower than Equal to',
-        types: [1, 3],
+        types: [1, 2],
       },
     ],
   };
