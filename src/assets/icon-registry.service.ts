@@ -164,6 +164,18 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+      'magicSearch',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicSearch.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'magicMenu',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicMenu.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'modalcross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/modalcross.svg' //svg resource

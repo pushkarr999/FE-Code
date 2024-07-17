@@ -6,6 +6,12 @@ export const LINK_EXPIRY_TIME = 900000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 
+export const VIEW_MAP_TYPE: EnumInterface = {
+  0: 'NAVBAR',
+  1: 'LIST',
+  2: 'DETAIL',
+  3: 'SEARCH',
+};
 export const VAL_REPRESENTATION: EnumInterface = {
   //! If changing any value then also change EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION
   0: 'TEXT',
@@ -270,6 +276,12 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.theme',
   '1440.theme',
   '2000.theme',
+  '1440.defaultView',
+  '1240.defaultView',
+  '900.defaultView',
+  '600.defaultView',
+  '500.defaultView',
+
   '900.visible',
   '1240.visible',
   '1440.visible',
@@ -278,6 +290,8 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.isVisible',
   '1440.isVisible',
   '2000.isVisible',
+  '500.isVisible',
+  '600.isVisible',
   '900.valRepresentation',
   '1240.valRepresentation',
   '1440.valRepresentation',
@@ -301,6 +315,7 @@ export const FIELDVIEW_PROPERTIES = [
   'affected',
   'elementType',
   '_id',
+  'allowedView',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -308,6 +323,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   5: 'INFO_CARDS',
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
+  8: 'DROPDOWN_WITH_MULTISELECT',
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {

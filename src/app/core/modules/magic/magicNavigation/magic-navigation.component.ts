@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatSelectChange } from '@angular/material/select';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
@@ -24,6 +24,16 @@ export class MagicNavigationComponent implements OnInit {
       icon: 'detailview',
       label: 'Detail View',
       url: 'detail',
+    },
+    {
+      icon: 'magicSearch',
+      label: 'Search View',
+      url: 'search',
+    },
+    {
+      icon: 'magicMenu',
+      label: 'Nav View',
+      url: 'navbar',
     },
   ];
   selectedCollection: string = 'devices';
@@ -54,22 +64,43 @@ export class MagicNavigationComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.navbarPolicy = this.commonService.getNavbarPolicy();
-    console.log('This is the navbar', this.navbarPolicy);
+    this.commonService.getNavbarPolicyListener().subscribe((nav) => {
+      this.navbarPolicy = nav;
+      console.log('NAVBAR IN COMMONSERVICE ', this.navbarPolicy);
 
-    this.populateNavigationType(this.navbarPolicy['body']);
+      this.populateNavigationType(this.navbarPolicy['body']);
+    });
     this.activeRoute.queryParams.subscribe((params) => {
       console.log('$  params:', params);
       this.selectedCollection = params['collection'];
-      this.navigationType.fValue = this.selectedCollection;
+      this.navigationType.fValue = params['key'];
     });
-
+    //this.router;
+    console.log('route selected ', this.router.url);
     if (this.router.url.includes('list')) {
       this.activeViewIndex = 0;
-    } else {
+    } else if (this.router.url.includes('detail')) {
       this.activeViewIndex = 1;
+    } else if (this.router.url.includes('search')) {
+      this.activeViewIndex = 2;
+    } else {
+      this.activeViewIndex = 3;
     }
 
+    this.router.events.subscribe((val) => {
+      // see also
+      if (val instanceof NavigationEnd) {
+        if (this.router.url.includes('list')) {
+          this.activeViewIndex = 0;
+        } else if (this.router.url.includes('detail')) {
+          this.activeViewIndex = 1;
+        } else if (this.router.url.includes('search')) {
+          this.activeViewIndex = 2;
+        } else {
+          this.activeViewIndex = 3;
+        }
+      }
+    });
     this.commonService
       .getNavbarPolicyListener()
       .subscribe(
@@ -82,11 +113,13 @@ export class MagicNavigationComponent implements OnInit {
       );
   }
   selectView(index: number, url: string) {
-    // if (index === this.activeViewIndex) return;
+    if (index === this.activeViewIndex) return;
+    console.log('navigationType ', this.navigationType);
     this.activeViewIndex = index;
     let queryParams = {
       collection: this.selectedCollection,
       magic: true,
+      key: this.navigationType.fValue,
     };
     this.router
       .navigateByUrl('/loader', { skipLocationChange: true })
@@ -96,7 +129,7 @@ export class MagicNavigationComponent implements OnInit {
   }
   collectionChanged(event: Event) {
     console.log('event ', event);
-    this.selectedCollection = (event as any).value;
+    // this.selectedCollection = (event as any).value;
     this.selectView(0, 'list');
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {

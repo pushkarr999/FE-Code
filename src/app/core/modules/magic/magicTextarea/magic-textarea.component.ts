@@ -36,7 +36,7 @@ export class MagicTextareaComponent implements OnInit {
       if (this.isExpression) {
         console.log('setting expression ', this.selectedElement, newCode);
         this.selectedElement['expr.user'] = newCode;
-        this.element.fValue = newCode;
+        this.element.fValue = JSON.stringify(newCode);
       } else {
         if (
           (newCode != undefined && newCode.includes('\n')) ||
@@ -46,6 +46,8 @@ export class MagicTextareaComponent implements OnInit {
 
           newCode = this.removeSpacesOutsideQuotes(newCode);
         }
+        this.element.fValue = newCode;
+        this.selectedElement = { ...this.selectedElement, '1240.theme': {} };
         this.selectedElement['1240.theme'] = newCode;
         console.log(
           'selected element',

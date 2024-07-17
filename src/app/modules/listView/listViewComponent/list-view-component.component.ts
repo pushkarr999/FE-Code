@@ -365,6 +365,7 @@ export class ListViewComponent implements OnInit {
     private route: Router
   ) {}
   collection!: string;
+  viewMapKey!: string;
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
 
@@ -435,6 +436,11 @@ export class ListViewComponent implements OnInit {
       (params) => {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
+          this.viewMapKey = params['key'];
+          this.commonService.setNavigationKey(this.viewMapKey);
+        }
+        if (params['key'] == undefined) {
+          this.route.navigateByUrl('noPageFoun');
         }
       }
     );
@@ -564,11 +570,11 @@ export class ListViewComponent implements OnInit {
       });
 
     //! HERE VIEW_MAP ID IS HARDCODED
-    setTimeout(() => {
-      if (this.collection == 'fields') {
-        this.getViewMap('00000005');
-      } else this.getViewMap('00000001');
-    }, 2000);
+    // setTimeout(() => {
+    //   if (this.collection == 'fields') {
+    this.getViewMap('00000005');
+    //   } else this.getViewMap('00000001');
+    // }, 2000);
   }
 
   ngOnChanges(changes: SimpleChange) {}
@@ -594,31 +600,40 @@ export class ListViewComponent implements OnInit {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     projection: {},
+    //     query: [],
+    //     fieldViews: [],
+    //   },
+    //   collection: 'viewmaps',
+    // };
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      resource_id: [_id],
-      fields: {
-        projection: {},
-        query: [],
-        fieldViews: [],
-      },
-      collection: 'viewmaps',
+      actionType: 1,
+      key: this.viewMapKey,
+      source: this.collection,
+      viewType: 1,
     };
 
     this.isLoading = true;
-    this.backendService.read(data).subscribe(
+    this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
         this.isLoading = false;
         // this.tableData = [];
-        this.viewMap = result.result.data.view;
-        this.viewMapId = result.result.data._id;
-        this.sourceCollection = result.result.data.source;
+        this.viewMap = result.data[0].view;
+        this.viewMapId = result.data[0]._id;
+        this.sourceCollection = result.data[0].source;
 
-        this.commonService.setCompleteViewMap(result.result.data);
+        this.commonService.setCompleteViewMap(result.data[0]);
 
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
         //remember source of the viewMap

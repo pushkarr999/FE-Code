@@ -31,6 +31,12 @@
     width: 100%;
     height: 1.5rem;
   }
+  .maxWidth {
+    max-width: 12.5rem;
+  }
+  .disabled {
+    cursor: not-allowed;
+  }
 
   .textBox {
     ::ng-deep .mdc-text-field--outlined {

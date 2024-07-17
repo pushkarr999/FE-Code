@@ -51,10 +51,11 @@
 
     <div *ngIf="activeTabIndex == 1" class="viewMapTabArea">
       <ng-container *ngFor="let item of viewMapTabProperties">
-        <app-magic-checkbox *ngIf="item.valRepresentation == 6" [element]="item"></app-magic-checkbox>
-        <app-magic-textbox *ngIf="item.valRepresentation == 11" [element]="item"
+        <app-magic-checkbox *ngIf="item.valRepresentation == 6 && item.isVisible" [element]="item"></app-magic-checkbox>
+        <app-magic-textbox *ngIf="item.valRepresentation == 11 && item.isVisible" [element]="item"
           (input)="viewNameChange($event)"></app-magic-textbox>
-        <app-magic-dropdown *ngIf="item.valRepresentation == 20" [element]="item"></app-magic-dropdown>
+        <app-magic-dropdown *ngIf="item.valRepresentation == 20 && item.isVisible" (selectEmitter)="changeType($event)"
+          [element]="item"></app-magic-dropdown>
       </ng-container>
       <div class="buttonDiv">
         <app-magic-button (click)="saveViewMap()"
@@ -63,7 +64,21 @@
     </div>
 
     <div *ngIf="activeTabIndex == 2">
-      <app-magic-accordions [label]="'TV'" *ngIf="!isLoading" [element]="selectedElement"></app-magic-accordions>
+      <ng-container *ngFor="let item of fieldsViewProperties">
+        <app-magic-textbox [element]="item" *ngIf="item.valRepresentation == 11"></app-magic-textbox>
+        <app-magic-toggle style="margin-right: 1.75rem" [element]="item"
+          *ngIf="item.valRepresentation == 19"></app-magic-toggle>
+        <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11"></app-magic-textbox>
+        <app-magic-toggle style="margin-right:1.75rem" [element]="item"
+          *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
+        <app-magic-textarea *ngIf="item.valRepresentation==12" [isExpression]="true" [selectedElement]="selectedElement"
+          [element]="item"></app-magic-textarea>
+        <app-magic-dropdown *ngIf="item.valRepresentation == 20" [element]="item"></app-magic-dropdown>
+        <app-magic-checkbox *ngIf="item.valRepresentation == 6" [element]="item"
+          (emitClick)="setSelectedElementProperty($event, item.key )"></app-magic-checkbox>
+      </ng-container>
+      <app-magic-accordions [selectedViews]="selectedElement['allowedView']" [label]="'TV'" *ngIf="!isLoading"
+        [element]="selectedElement"></app-magic-accordions>
       <div class="buttonDiv">
         <app-magic-button (click)="deleteFieldView()" [element]="{
             label: 'Delete',
@@ -87,14 +102,16 @@
           *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
         <app-magic-textarea *ngIf="item.valRepresentation==12" [isExpression]="true" [selectedElement]="selectedElement"
           [element]="item"></app-magic-textarea>
+        <app-magic-dropdown *ngIf="item.valRepresentation == 20" [element]="item"></app-magic-dropdown>
+
       </ng-container>
 
       <div class="buttonDiv">
         <app-magic-button (click)="deleteField()" [element]="{
             label: 'Delete',
             fIcon: 'magicDelete',
-            disabled: true,
-            canEdit: false,
+            disabled: false,
+            canEdit: true,
             theme: { border: '1px solid #F36565', color: '#F36565' }
           }"></app-magic-button>
         <app-magic-button (click)="saveField()"

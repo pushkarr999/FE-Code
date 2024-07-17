@@ -1127,8 +1127,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let fieldKey: string = field.key || '';
 
     const data = {
-      orgs_id: '00000001',
-      departments_id: '00000002',
+      orgs_id: '00000002',
+      departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
       data: {
