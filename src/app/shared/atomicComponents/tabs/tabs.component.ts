@@ -368,9 +368,16 @@ export class TabsComponent implements AfterViewInit {
       .getWidgetDeleted()
       .subscribe((element: any) => {
         let tabKeys = Object.keys(this.tabs);
+        console.log('This is matched fieldview Reached Here', tabKeys);
+
         tabKeys.forEach((key: any) => {
           if (this.tabs[key].fieldviews_id == element.fieldviews_id) {
-            console.log('This is matched fieldview', this.tabs[key]);
+            console.log(
+              'This is matched fieldview',
+              this.tabs[key],
+              tabKeys,
+              element
+            );
 
             const fieldViewToBeDeleted = {
               orgs_id: '00000002',
@@ -487,8 +494,17 @@ export class TabsComponent implements AfterViewInit {
   ngOnChanges() {}
 
   ngOnDestroy() {
-    this.selectedSubscription.unsubscribe();
-    this.magicToggleSubscription.unsubscribe();
+    if (this.selectedSubscription) {
+      this.selectedSubscription.unsubscribe();
+    }
+
+    if (this.magicToggleSubscription) {
+      this.magicToggleSubscription.unsubscribe();
+    }
+
+    if (this.widgetDeleteSubscription) {
+      this.widgetDeleteSubscription.unsubscribe();
+    }
     if (this.grid) {
       this.grid.destroy(false);
     }

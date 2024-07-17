@@ -280,7 +280,7 @@ export const ELEMENT_TYPES: EnumInterface = {
 export const NEW_FIELDS_DATA: DataInterface = {
   0: [
     {
-      type: 1,
+      type: 12,
       dbConfig: {
         source: 'devices',
         index: false,
@@ -342,11 +342,11 @@ export const CONTAINER_FIELDS: DataInterface = {
 };
 
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], [], []],
+  list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
     ['0', '1', '2'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
-    [],
+    [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['10'], []],
   navbar: [['3'], ['11']],
