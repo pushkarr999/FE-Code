@@ -64,9 +64,12 @@ export class MagicNavigationComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.navbarPolicy = this.commonService.getNavbarPolicy();
-    console.log('NAVBAR IN COMMONSERVICE ', this.navbarPolicy);
-    this.populateNavigationType(this.navbarPolicy['body']);
+    this.commonService.getNavbarPolicyListener().subscribe((nav) => {
+      this.navbarPolicy = nav;
+      console.log('NAVBAR IN COMMONSERVICE ', this.navbarPolicy);
+
+      this.populateNavigationType(this.navbarPolicy['body']);
+    });
     this.activeRoute.queryParams.subscribe((params) => {
       console.log('$  params:', params);
       this.selectedCollection = params['collection'];

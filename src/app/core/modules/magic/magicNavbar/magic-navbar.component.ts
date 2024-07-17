@@ -740,8 +740,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
-        // this.viewMapKey = params['key'];
-        // this.commonService.setNavigationKey(this.viewMapKey);
+        // this.viewMapKey =
+        this.commonService.setNavigationKey(params['key']);
       }
     });
 
@@ -760,6 +760,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.activeTabIndex = 0;
         this.isListPage = this.router.url.includes('list');
         this.selectTab(this.activeTabIndex, false);
+
+        const viewMapTabsVisible = [
+          !this.isListPage,
+          true,
+          this.isListPage,
+          this.isListPage,
+          true,
+        ];
+        this.viewMapTabProperties.forEach((value, index) => {
+          value.isVisible = viewMapTabsVisible[index];
+        });
       }
     });
     this.commonService
@@ -811,8 +822,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     });
 
-   // setTimeout(() => {
-      this.getRoles();
+    // setTimeout(() => {
+    this.getRoles();
     //}, 5000);
     this.getExistingFields();
     this.commonService
