@@ -375,14 +375,14 @@ export const CONTAINER_FIELDS: DataInterface = {
 };
 
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], [], []],
+  list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
     ['0', '1', '2'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
-    [],
+    [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['10'], []],
-  navbar: [['3'], ['11']],
+  navbar: [['3'], ['0']],
 };
 
 export const COMPONENT_LIST: any = [

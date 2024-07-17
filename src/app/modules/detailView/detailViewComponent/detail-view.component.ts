@@ -95,9 +95,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.subscription.unsubscribe();
-    this.pageListener.unsubscribe();
-    this.magicListener.unsubscribe();
+    if (this.subscription) this.subscription.unsubscribe();
+
+    if (this.pageListener) this.pageListener.unsubscribe();
+
+    if (this.magicListener) this.magicListener.unsubscribe();
   }
 
   ctaFunctionCaller(element: FieldInterface) {

@@ -576,12 +576,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   ngOnDestroy() {
-    this.subscription.unsubscribe();
-    this.widgetDragStartSubscription.unsubscribe();
-    this.widgetDragStopSubscription.unsubscribe();
-    this.widgetDeleteSubscription.unsubscribe();
-    this.selectedSubscription.unsubscribe();
-    this.magicModeToggleSubscription.unsubscribe();
+    if (this.subscription) this.subscription.unsubscribe();
+
+    if (this.widgetDragStartSubscription)
+      this.widgetDragStartSubscription.unsubscribe();
+
+    if (this.widgetDragStopSubscription)
+      this.widgetDragStopSubscription.unsubscribe();
+
+    if (this.widgetDeleteSubscription)
+      this.widgetDeleteSubscription.unsubscribe();
+
+    if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
+
+    if (this.magicModeToggleSubscription)
+      this.magicModeToggleSubscription.unsubscribe();
+
     if (this.grid) {
       this.grid.destroy(false);
     }
