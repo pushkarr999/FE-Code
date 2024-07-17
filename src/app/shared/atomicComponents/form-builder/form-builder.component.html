@@ -10,21 +10,42 @@
 
   <div #gridsterForm [ngClass]="
       !dontHandleSelect ? 'formBuilderGridster' : 'formbuilderFloatingWindow'
-    " [id]="element.key" class="grid-stack formClass" [ngStyle]="{
+    "
+    [id]="element.key"
+    class="grid-stack formClass"
+    [ngStyle]="{
       'background-color': bgColor,
       visibility: gridInitialized ? 'visible' : 'hidden'
-    }">
-    <div class="grid-stack-item centerItem" [attr.gs-x]="item['1240'].layout.x" [attr.gs-y]="item['1240'].layout.y"
-      [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="item['1240'].layout.rows" [attr.gs-id]="item.fieldviews_id"
-      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
-      <div class="grid-stack-content" *ngIf="
+    }"
+  >
+    <div
+      class="grid-stack-item centerItem"
+      [attr.gs-x]="item['1240'].layout.x"
+      [attr.gs-y]="item['1240'].layout.y"
+      [attr.gs-w]="item['1240'].layout.cols"
+      [attr.gs-h]="item['1240'].layout.rows"
+      [attr.gs-id]="item.fieldviews_id"
+      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
+    >
+      <div
+        class="grid-stack-content"
+        *ngIf="
           item != undefined &&
           item['1240'] != undefined &&
           item.isVisible &&
           item['1240'].layout != undefined
-        " (click)="selectItem(item._id, $event)" [id]="item._id + 'form'">
-        <div style="height: 100%" [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls">
-          <app-toggle [formControlName]="item.key" *ngIf="
+        "
+        (click)="selectItem(item._id, $event)"
+        [id]="item._id + gridKey + 'form'"
+      >
+        <div
+          style="height: 100%"
+          [formGroup]="$any(fieldsFormArray.controls[i])"
+          class="form-group-controls"
+        >
+          <app-toggle
+            [formControlName]="item.key"
+            *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
               item.isVisible &&
@@ -99,7 +120,11 @@
                 'DATE_TIME_PICKER'
             "></app-date-time-picker>
 
-          <app-container [element]="item" [viewMapId]="viewMapId" *ngIf="
+          <app-container
+            [element]="item"
+            [gridKey]="item._id"
+            [viewMapId]="viewMapId"
+            *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
               item.isVisible &&

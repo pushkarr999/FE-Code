@@ -43,6 +43,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     body: {},
     footer: {},
   };
+
   isLoading: Boolean = true;
   subscription!: Subscription;
   pageListener!: Subscription;

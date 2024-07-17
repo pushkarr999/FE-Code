@@ -241,3 +241,9 @@ td {
   -ms-user-select: none; /* Internet Explorer/Edge */
   user-select: none; /* Standard */
 }
+
+.ellipsisClass {
+  text-wrap: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

@@ -9,6 +9,7 @@
     element.label && element.label.length > 0 ? 'cardsWithLabel' : ''
   ]">
   <mat-icon class="magicCardsIcon" [svgIcon]="element.icon"></mat-icon>
+
   <label *ngIf="element.label && element.label.length > 0" class="cardLabel">{{
     element.label
     }}</label>

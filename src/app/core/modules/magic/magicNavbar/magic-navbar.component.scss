@@ -1,4 +1,23 @@
 .magicToolbar {
+  ::-webkit-scrollbar {
+    width: 6px;
+    flex-shrink: 0;
+  }
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #373a3d;
+  }
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #4c4d50;
+    border-radius: 12px;
+  }
+
+  ::-webkit-scrollbar:horizontal {
+    /* Set the height of the scrollbar thumb */
+    height: 6px; /* Adjust this value as needed */
+  }
+
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -54,31 +73,29 @@
   .magicToolbarContent {
     flex-grow: 2;
     overflow-y: auto;
-    scrollbar-gutter: stable both-edges;
     // .existingfieldArea,
+    .title {
+      font-family: "Poppins";
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-align: left;
+      padding: 1rem;
+      color: var(--magic-toolbar-title-color);
+      border-top: 1px solid #4f5358;
+    }
     .componentArea,
     .fieldArea {
-      padding-inline-start: 1rem;
-      padding-block: 1.5rem;
-      .title {
-        font-family: "Poppins";
-        font-size: 0.75rem;
-        font-weight: 500;
-        text-align: left;
-        color: var(--magic-toolbar-title-color);
-        margin-bottom: 1rem;
-      }
+      padding-block: 1rem;
+      margin-inline: 1rem;
+
       .componentsCards {
         display: flex !important;
         gap: 1rem;
         flex-wrap: wrap;
       }
     }
-    .fieldArea {
-      border-block: 1px solid #4f5358;
-    }
+
     .fieldsTab {
-      padding-inline-start: 1rem;
       padding-block: 1.5rem;
       display: flex;
       flex-direction: column;
@@ -144,24 +161,16 @@
   }
 }
 
-.mat-accordion .mat-expansion-panel {
-  box-shadow: none;
-  background-color: #373a3d;
-}
-.mat-expansion-panel-header-title,
-.mat-expansion-panel-header-description {
-  color: var(--magic-toolbar-title-color);
-  //styleName: text-body-bold;
-  font-family: Poppins;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 15.6px;
-  text-align: left;
-}
-::ng-deep .mat-expansion-indicator::after {
-  color: var(--magic-toolbar-title-color) !important;
-}
 ::ng-deep .grid-stack-placeholder > .placeholder-content {
   background-color: transparent;
   border: 0px !important;
+}
+
+.existingfieldArea {
+  border-top: 1px solid #4f5358;
+}
+
+.fillParent {
+  width: 100%;
+  height: 100%;
 }

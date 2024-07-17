@@ -8,6 +8,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+
   .cardLabel {
     height: 2.5rem;
     align-content: center;
@@ -27,6 +28,9 @@
     overflow: hidden;
     text-wrap: nowrap;
     text-overflow: ellipsis;
+
+    display: flex;
+    align-items: center;
   }
   .magicCardsIcon {
     width: 1rem;

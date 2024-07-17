@@ -66,7 +66,8 @@ import {
 export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() bgColor: string = 'transparent'; // background color of gridster
   @Input() isMagic: boolean = true; // whether magic mode is enabled or not
-  @Input() gridKey!: number | string; // what is parent of formBuilder component
+  @Input() gridKey!: string; // what is parent of formBuilder component
+  @Input() gridFieldKey!: string;
   @Input() element!: FieldInterface;
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId: string = '00000002';
@@ -151,7 +152,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     float: true,
     minRow: 2,
     maxRow: 2,
-    acceptWidgets: true,
+    acceptWidgets: function (el) {
+      let id = el.getAttribute('id') || '0';
+      return id == 'newFields' || id == 'components' || id == 'existingField';
+    },
     draggable: {
       handle: '.drag',
       scroll: true,
@@ -249,7 +253,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + 'form'
+              preSelectedElement.key + this.gridKey + 'form'
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -282,8 +286,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let newClassStyles = '';
 
         if (
-          FORM_FIELDS[obj.element.id].includes(id) ||
-          FORM_FIELDS[obj.element.id] == true
+          FORM_FIELDS[obj.element.id] == true ||
+          FORM_FIELDS[obj.element.id].includes(id)
         ) {
           // Observe changes in the child elements of the host element
           let element = document.getElementById(this.element.key || '');
@@ -356,6 +360,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[1] &&
+          preSelectedElement.key !== elementKey.key &&
+          elementKey.gridKey == this.gridKey &&
           this.gridsterPolicy[elementKey.key] !== undefined
         ) {
           console.log('Inside first if');
@@ -366,9 +372,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
-          const element = document.getElementById(elementKey.key + 'form');
+          const element = document.getElementById(
+            elementKey.key + this.gridKey + 'form'
+          );
           if (element !== undefined)
-            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
 
         if (
@@ -378,7 +386,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'form'
+            preSelectedElement.key + this.gridKey + 'form'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -392,7 +400,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'form'
+            preSelectedElement.key + this.gridKey + 'form'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -407,7 +415,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'form'
+            preSelectedElement.key + this.gridKey + 'form'
           );
           this.commonService.handleSelect({
             field: this.gridsterPolicy[preSelectedElement.key],
@@ -417,6 +425,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
+              gridKey: '',
             });
           }, 100);
           console.log('Inside fourth if', element);
@@ -610,6 +619,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // this.initializeGridStack();
     let formElement = document.getElementById(this.element.key + 'form');
     // Create a MutationObserver to watch for changes in child elements
+
     this.observer = new MutationObserver(() => {
       if (formElement) {
         const children = formElement.querySelectorAll(
@@ -637,7 +647,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       minRow: policyKeys.length + 1,
       maxRow: policyKeys.length + 1,
       float: false,
-      acceptWidgets: true,
+      acceptWidgets: function (el) {
+        let id = el.getAttribute('id') || '0';
+        return id == 'newFields' || id == 'components' || id == 'existingField';
+      },
       draggable: {
         handle: '.drag',
         scroll: true,
@@ -731,7 +744,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode
         ) => {
           console.log('This is dropped', previousWidget.el);
+          this.commonService.setWidgetDropped(previousWidget.el);
 
+          console.log('All grid items', this.grid.save());
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );
@@ -740,7 +755,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
           if (FORM_FIELDS[dropId][id] || FORM_FIELDS[dropId] == true) {
             let data = [];
-            this.commonService.setWidgetDropped(previousWidget.el);
             let item: any = {};
             if (dropId == 'components') {
               data = NEW_COMPONENT_DATA[id];
@@ -787,20 +801,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 this.grid.addWidget(item.el, { x: item.x, y: item.y });
               });
               this.commonService.setWidgetDropped(previousWidget.el);
-              // let newWidgetY = newWidget.y || 1;
-              // gridNodes.forEach((node: GridItemHTMLElement, index) => {
-              //   console.log('These are grid items', node.getAttribute('gs-y'));
-              //   let currentY: any = node.getAttribute('gs-y');
-              //   if (currentY == null) {
-              //     currentY = '1';
-              //   }
-              //   currentY = parseInt(currentY);
-              //   if (newWidgetY < currentY) {
-              //     this.grid.update(node, {
-              //       y: currentY - 1,
-              //     });
-              //   }
-              // });
             }
           }
         }
@@ -887,8 +887,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   this.formFieldChangeDueToDelete = false;
                   if (this.element._id) {
                     this.commonService.setHandleFormDelete(this.element._id);
+                    console.log('Change form now');
                   }
-                  console.log('Change form now');
                 }
               }
               console.log('field updated', fieldViewResult);
@@ -1153,7 +1153,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     }
 
-    insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
+    insertIntoViewMap(this.viewMap['body'], this.gridFieldKey, obj, id);
 
     //handle a case in if where the obj goes inside child
     // const data = {
@@ -1247,6 +1247,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[1],
+          gridKey: this.gridKey,
         });
     }
   }

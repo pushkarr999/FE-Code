@@ -64,6 +64,7 @@ export class ContainerComponent {
   @Input() gridsterOptions!: GridsterConfig;
   @Input() viewMapId!: string;
   @Input() gridKey!: string;
+  @Input() gridFieldKey!: string;
   gridInitialized: boolean = false;
   activeGridsterOptions!: GridsterConfig;
   selectedSubscription!: Subscription;
@@ -80,9 +81,11 @@ export class ContainerComponent {
   dynamicallyAddedStyle!: any;
   previousStateOfGrid: any;
   containerFieldChangeDueToIncorrectDrop: boolean = false;
+  containerFieldChangeDueMagicModeToggle: boolean = false;
 
   @Input() totalColumns: number = 2;
   grid!: GridStack;
+  containerWidgets!: GridItemHTMLElement[];
   rowOptions: GridStackOptions = {
     animate: false,
     handle: '.drag',
@@ -92,7 +95,10 @@ export class ContainerComponent {
     staticGrid: true,
     float: false,
     minRow: 10,
-    acceptWidgets: true,
+    acceptWidgets: function (el) {
+      let id = el.getAttribute('id') || '0';
+      return id == 'newFields' || id == 'components' || id == 'existingField';
+    },
     draggable: {
       handle: '.drag',
       scroll: true,
@@ -179,6 +185,8 @@ export class ContainerComponent {
     this.formDeleteSubscription = this.commonService
       .getHandleFormDelete()
       .subscribe((formKey: string) => {
+        console.log('This is total form updates after delete', this.element);
+
         this.updateContainerOnFormDelete(formKey);
       });
     this.magicModeEnabled = this.commonService.getMagicMode();
@@ -187,7 +195,7 @@ export class ContainerComponent {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-
+        this.updateGridItems();
         console.log('Magic Mode has been toggled');
 
         if (this.magicModeEnabled) {
@@ -202,7 +210,7 @@ export class ContainerComponent {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + 'container'
+              preSelectedElement.key + this.gridKey + 'container'
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -228,6 +236,8 @@ export class ContainerComponent {
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[4] &&
+          preSelectedElement.key !== elementKey.key &&
+          elementKey.gridKey == this.gridKey &&
           this.child[elementKey.key] !== undefined
         ) {
           console.log('Inside first if');
@@ -238,9 +248,11 @@ export class ContainerComponent {
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
-          const element = document.getElementById(elementKey.key + 'container');
+          const element = document.getElementById(
+            elementKey.key + this.gridKey + 'container'
+          );
           if (element !== undefined)
-            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
 
         if (
@@ -250,7 +262,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'container'
+            preSelectedElement.key + this.gridKey + 'container'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -264,7 +276,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'container'
+            preSelectedElement.key + this.gridKey + 'container'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -279,7 +291,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'container'
+            preSelectedElement.key + this.gridKey + 'container'
           );
           this.commonService.handleSelect({
             field: this.child[preSelectedElement.key],
@@ -289,6 +301,7 @@ export class ContainerComponent {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
+              gridKey: '',
             });
           }, 100);
           console.log('Inside fourth if', element);
@@ -435,8 +448,9 @@ export class ContainerComponent {
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
         if (
-          CONTAINER_FIELDS[obj.element.id].includes(id) ||
-          CONTAINER_FIELDS[obj.element.id] == true
+          CONTAINER_FIELDS[obj.element.id] == true ||
+          (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
+            CONTAINER_FIELDS[obj.element.id].includes(id))
         ) {
           // Define a new CSS class
           newClassStyles = `
@@ -454,6 +468,9 @@ export class ContainerComponent {
         // Create a <style> element and append it to the grid.el
         const styleElement = this.renderer.createElement('style');
         styleElement.innerHTML = `.formContainer > .${newClassName} { ${newClassStyles} }`;
+
+        console.log('This is the grid', this.grid.el);
+
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
@@ -462,7 +479,7 @@ export class ContainerComponent {
           x: item.getAttribute('gs-x'),
           y: item.getAttribute('gs-y'),
           h: item.getAttribute('gs-h'),
-          w: item.getAttribute('gs-2'),
+          w: item.getAttribute('gs-w'),
           el: item,
         }));
       });
@@ -497,6 +514,8 @@ export class ContainerComponent {
     this.widgetDeleteSubscription.unsubscribe();
     this.formDropSubscription.unsubscribe();
     this.magicModeToggleSubscription.unsubscribe();
+    this.widgetDragStartSubscription.unsubscribe();
+    this.widgetDragStopSubscription.unsubscribe();
 
     if (this.grid) {
       console.log('Blocking events destroying grids');
@@ -516,7 +535,10 @@ export class ContainerComponent {
       cellHeight: 24,
       float: false,
       minRow: 10,
-      acceptWidgets: true,
+      acceptWidgets: function (el) {
+        let id = el.getAttribute('id') || '0';
+        return id == 'newFields' || id == 'components' || id == 'existingField';
+      },
       draggable: {
         handle: '.drag',
         scroll: true,
@@ -551,10 +573,15 @@ export class ContainerComponent {
         disableDrag: true,
         disableResize: true,
         cellHeight: 24,
-
+        minRow: 6,
         float: false,
 
-        acceptWidgets: true,
+        acceptWidgets: function (el) {
+          let id = el.getAttribute('id') || '0';
+          return (
+            id == 'newFields' || id == 'components' || id == 'existingField'
+          );
+        },
         draggable: {
           handle: '.drag',
           scroll: true,
@@ -565,6 +592,8 @@ export class ContainerComponent {
       };
       this.grid = GridStack.init(this.rowOptions, element);
       this.grid.column(2, 'none');
+
+      this.containerWidgets = this.grid.getGridItems();
       this.gridInitialized = true;
       // this.renderer.setStyle(
       //   element,
@@ -577,6 +606,8 @@ export class ContainerComponent {
       // if (this.magicModeEnabled && !this.listeningGridEvents) {
       //   setTimeout(() => {
       this.gridstackEventListeners();
+
+      if (!this.magicModeEnabled) this.updateGridItems();
       //   }, 1000);
       // }
       // this.applyCustomColumnStyles(60);
@@ -612,9 +643,19 @@ export class ContainerComponent {
             : '';
           changedItems[id] = node;
         });
-        if (!this.containerFieldChangeDueToIncorrectDrop)
+        if (
+          !this.containerFieldChangeDueToIncorrectDrop &&
+          !this.containerFieldChangeDueMagicModeToggle
+        )
           this.containerFieldChanged(changedItems);
-        console.log('Changed Items', changedItems);
+        console.log(
+          'Changed Items',
+          changedItems,
+          this.containerFieldChangeDueMagicModeToggle
+        );
+        setTimeout(() => {
+          this.containerFieldChangeDueMagicModeToggle = false;
+        }, 100);
       });
 
       this.grid.on(
@@ -679,6 +720,51 @@ export class ContainerComponent {
           }
         }
       );
+    }
+  }
+
+  updateGridItems() {
+    //this if will be satisfied only if we toggle and not when we refresh
+    if (this.magicModeEnabled) {
+      this.containerFieldChangeDueMagicModeToggle = true;
+      this.grid.batchUpdate(true);
+      this.containerWidgets.forEach((widget: GridItemHTMLElement) => {
+        let x = widget.getAttribute('gs-x');
+        let y: any = widget.getAttribute('gs-y');
+        if (y !== null) {
+          y = parseInt(y);
+        }
+        let h: any = widget.getAttribute('gs-h');
+        if (h !== null) {
+          h = parseInt(h);
+        }
+        console.log('Changed Items', widget, x, y);
+        if (y == '0') {
+          this.grid.update(widget, { h: h + 2 });
+        } else {
+          this.grid.update(widget, { h: h + 2, y: y + 2 });
+        }
+      });
+      this.grid.batchUpdate(false);
+    } else {
+      this.containerFieldChangeDueMagicModeToggle = true;
+      this.containerWidgets.forEach((widget: GridItemHTMLElement) => {
+        let x = widget.getAttribute('gs-x');
+        let y: any = widget.getAttribute('gs-y');
+        if (y !== null) {
+          y = parseInt(y);
+        }
+        let h: any = widget.getAttribute('gs-h');
+        if (h !== null) {
+          h = parseInt(h);
+        }
+        console.log('Changed Items', widget, x, y);
+        if (y == '0') {
+          this.grid.update(widget, { h: h - 2 });
+        } else {
+          this.grid.update(widget, { h: h - 2, y: y - 2 });
+        }
+      });
     }
   }
   totalFormUpdates = 0;
@@ -755,6 +841,11 @@ export class ContainerComponent {
         this.totalFormUpdatesAfterDelete++;
       }
     });
+
+    console.log(
+      'This is total form updates after delete',
+      this.totalFormUpdatesAfterDelete
+    );
 
     if (this.totalFormUpdatesAfterDelete == 0) {
       this.updateDroppedFormHeightAfterDelete(formKey);
@@ -1275,7 +1366,7 @@ export class ContainerComponent {
       }
     }
 
-    insertIntoViewMap(this.viewMap['body'], this.gridKey, obj, id);
+    insertIntoViewMap(this.viewMap['body'], this.gridFieldKey, obj, id);
     //handle a case in if where the obj goes inside child
     // const data = {
     //   _id: '00000001',
@@ -1394,6 +1485,7 @@ export class ContainerComponent {
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[4],
+          gridKey: this.gridKey,
         });
     }
   }

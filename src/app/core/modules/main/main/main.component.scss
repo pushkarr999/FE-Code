@@ -26,11 +26,18 @@
     position: relative;
     z-index: 1;
     .magicHeader {
+      height: 50%;
       background-color: var(--magic-tabs-background-color);
+    }
+    .iconHeader {
+      height: 65%;
+      width: 55%;
+      margin-left: 1rem;
+      margin-top: 0.1rem;
     }
     .magicNavigation {
       background-color: var(--magic-toolbar-background-color);
-      height: 100%;
+      height: 50%;
     }
   }
 }

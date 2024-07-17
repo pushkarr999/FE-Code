@@ -2,18 +2,38 @@
 <div class="listView" *ngIf="
     (magicModeEnabled || (!magicModeEnabled && !emptyTable)) &&
     element._id !== undefined
-  " [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }">
-  <div [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'">
-    <div *ngIf="!loading" [id]="element._id + 'table'" class="grid-stack editable"
-      onMouseDown="event.stopPropagation();" click="event.stopPropagation();" [ngStyle]="{
+  "
+  [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }"
+>
+  <div
+    [id]="element._id + gridKey + 'tableBorder'"
+    [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
+  >
+    <div
+      *ngIf="!loading"
+      [id]="element._id + gridKey + 'table'"
+      class="grid-stack editable"
+      onMouseDown="event.stopPropagation();"
+      click="event.stopPropagation();"
+      [ngStyle]="{
         cursor: magicModeEnabled ? 'pointer' : 'default'
-      }" #header>
-      <div class="grid-stack-item" (click)="selectItem(column.key, $event)" *ngFor="let column of columns | keyvalue"
-        [attr.gs-x]="column.value['1240'].layout.x" [attr.gs-y]="column.value['1240'].layout.y"
-        [attr.gs-w]="column.value['1240'].layout.cols" [attr.gs-h]="column.value['1240'].layout.rows"
-        [attr.gs-id]="column.value.fieldviews_id">
+      }"
+      #header
+    >
+      <div
+        class="grid-stack-item"
+        (click)="selectItem(column.key, $event)"
+        *ngFor="let column of columns | keyvalue"
+        [attr.gs-x]="column.value['1240'].layout.x"
+        [attr.gs-y]="column.value['1240'].layout.y"
+        [attr.gs-w]="column.value['1240'].layout.cols"
+        [attr.gs-h]="column.value['1240'].layout.rows"
+        [attr.gs-id]="column.value.fieldviews_id"
+      >
         <ng-container *ngIf="column.value">
-          <div [id]="column.key + 'column'" *ngIf="
+          <div
+            [id]="column.key + gridKey + 'column'"
+            *ngIf="
               column.value['1240'].layout !== undefined &&
               column.value.isVisible &&
               column.value['1240'].valRepresentation !== undefined
@@ -59,8 +79,12 @@
                           VAL_REPRESENTATION[
                             column.value['1240'].valRepresentation
                           ] === 'TEXT'
-                        ">
-                        <div [customStyle]="column.value['1240']">
+                        "
+                      >
+                        <div
+                          [customStyle]="column.value['1240']"
+                          class="ellipsisClass"
+                        >
                           {{ row[column.value.key] }}
                         </div>
                       </ng-container>

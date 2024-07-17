@@ -151,6 +151,8 @@ export class UiBuilderComponent {
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[0] &&
+          preSelectedElement.key !== elementKey.key &&
+          elementKey.gridKey == this.gridKey &&
           this.gridsterPolicy[elementKey.key] !== undefined
         ) {
           console.log('Inside first if');
@@ -161,9 +163,11 @@ export class UiBuilderComponent {
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
-          const element = document.getElementById(elementKey.key + 'ui');
+          const element = document.getElementById(
+            elementKey.key + this.gridKey + 'ui'
+          );
           if (element !== undefined)
-            this.renderer.setStyle(element, 'border', '1px solid #326EE9');
+            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
 
         //This condition de-selects the element of different gridKey and select is in another
@@ -174,7 +178,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -189,7 +193,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui'
           );
 
           console.log('Inside third if', element);
@@ -205,7 +209,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui'
           );
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
@@ -215,6 +219,7 @@ export class UiBuilderComponent {
             this.commonService.setSelectedElementKey({
               key: '',
               grid: '',
+              gridKey: '',
             });
           }, 100);
           console.log('Inside fourth if', element);
@@ -234,16 +239,9 @@ export class UiBuilderComponent {
     handle: '.drag',
     cellHeight: 16,
     margin: 0,
-    float: false,
-    minRow: 12,
-    acceptWidgets: true,
-    draggable: {
-      handle: '.drag',
-      scroll: true,
-    },
-    resizable: {
-      handles: 'e, se, s, sw, w',
-    },
+    float: true,
+    minRow: 10,
+    acceptWidgets: false,
   };
 
   @ViewChild('gridster', { static: true }) gridsterElement!: ElementRef;
@@ -269,11 +267,9 @@ export class UiBuilderComponent {
       //     100 / (this.grid.getColumn() as number)
       //   }% + 0px) 100px, 20px 20px, 20px 20px`
       // );
-      console.log("Gridstack init ", this.grid, " magicmode ", this.magicModeEnabled, " listening events ", this.listeningGridEvents)
 
-        console.log("Condition after init true")
-        this.gridstackEventListeners();
-      
+      this.gridstackEventListeners();
+
       // this.applyCustomColumnStyles(60);
     }
   }
@@ -287,8 +283,7 @@ export class UiBuilderComponent {
   }
 
   gridstackEventListeners() {
-    console.log("Listening grid stack events",this.magicModeEnabled,this.grid,this.listeningGridEvents)
-    console.log('This is init', this.magicModeEnabled && this.grid && !this.listeningGridEvents);
+    console.log('This is init', this.grid.el);
 
     if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
       console.log("Condition true", this.grid)
@@ -637,10 +632,11 @@ console.log("dropped id ",id ,dropId);
 
   setGridStackOptions() {
     this.rowOptions = {
+      staticGrid: true,
+      disableDrag: true,
+      disableResize: true,
       handle: '.drag',
-
-      disableDrag: false,
-      disableResize: false,
+      animate: false,
       cellHeight: 16,
       margin: 0,
       float: false,
@@ -714,6 +710,7 @@ console.log("dropped id ",id ,dropId);
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[0],
+          gridKey: this.gridKey,
         });
     }
   }
