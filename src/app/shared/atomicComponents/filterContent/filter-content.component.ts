@@ -239,7 +239,7 @@ export class FilterContentComponent implements OnChanges {
       }
 
       // this.setGridStackOptions();
-      console.log('body options', structuredClone(this.bodyOptions));
+      console.log('body options', structuredClone(this.bodyOptions), structuredClone(this.filterPolicy));
 
       this.bodyGrid = GridStack.init(this.bodyOptions, body);
 
@@ -531,11 +531,14 @@ export class FilterContentComponent implements OnChanges {
 
     //> footer
     const footer = document.getElementById('footerGridMM');
+    
     if (footer) {
       if (this.footerGrid) {
         this.footerGrid.destroy();
       }
       // this.setGridStackOptions();
+      console.log("before footer grid init", structuredClone(this.footerOptions), structuredClone(this.filterPolicy['footer']));
+      
       this.footerGrid = GridStack.init(this.footerOptions, footer);
 
       this.footerGrid.column(12, 'none');
