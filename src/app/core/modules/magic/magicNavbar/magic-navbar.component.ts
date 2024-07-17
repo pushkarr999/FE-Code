@@ -806,6 +806,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         component.disabled = true;
       });
     } else {
+      
       this.isListPage = false;
       this.componentList.forEach((component: any) => {
         if (component.defaultDisabled) component.disabled = true;
