@@ -509,13 +509,23 @@ export class ContainerComponent {
   }
 
   ngOnDestroy() {
-    this.selectedSubscription.unsubscribe();
-    this.formDeleteSubscription.unsubscribe();
-    this.widgetDeleteSubscription.unsubscribe();
-    this.formDropSubscription.unsubscribe();
-    this.magicModeToggleSubscription.unsubscribe();
-    this.widgetDragStartSubscription.unsubscribe();
-    this.widgetDragStopSubscription.unsubscribe();
+    if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
+
+    if (this.formDeleteSubscription) this.formDeleteSubscription.unsubscribe();
+
+    if (this.widgetDeleteSubscription)
+      this.widgetDeleteSubscription.unsubscribe();
+
+    if (this.formDropSubscription) this.formDropSubscription.unsubscribe();
+
+    if (this.magicModeToggleSubscription)
+      this.magicModeToggleSubscription.unsubscribe();
+
+    if (this.widgetDragStartSubscription)
+      this.widgetDragStartSubscription.unsubscribe();
+
+    if (this.widgetDragStopSubscription)
+      this.widgetDragStopSubscription.unsubscribe();
 
     if (this.grid) {
       console.log('Blocking events destroying grids');

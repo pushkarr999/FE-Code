@@ -50,6 +50,7 @@ import {
   GridStackWidget,
 } from 'gridstack';
 import { REMOVE_STYLES_ON_COMPONENT_DESTROY } from '@angular/platform-browser';
+import { NgStyle } from '@angular/common';
 
 @Component({
   selector: 'app-ui-builder',

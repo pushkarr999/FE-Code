@@ -126,6 +126,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   previousWidgetNewFields: GridItemHTMLElement[] = [];
   allNewFields: any = NEW_FIELD_LIST;
   allComponentList: any = COMPONENT_LIST;
+  magicNavExistingFieldsQuery: any = [];
 
   existingFieldList: any = [
     {
@@ -489,6 +490,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       let view = match[1];
 
       let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
+      this.magicNavExistingFieldsQuery = navbarComponents[2];
       console.log('THESE ARE THE FILTERED LIST', navbarComponents);
 
       // Map indices to values in the original list
@@ -732,6 +734,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     if (match && match[1]) {
       let view = match[1];
       let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
+      this.magicNavExistingFieldsQuery = navbarComponents[2];
       console.log('THESE ARE THE FILTERED LIST', navbarComponents);
 
       // Map indices to values in the original list
@@ -741,11 +744,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.newFieldList = navbarComponents[1].map(
         (index: string) => NEW_FIELD_LIST[parseInt(index, 10)]
       );
-
+      
       if (navbarComponents.length < 2) {
         this.existingFieldList = [];
       }
     }
+    this.getExistingFields()
     this.loadNavGrid();
     console.log(
       'These are grid items updated',
@@ -825,8 +829,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         query: [
           ['fieldListTable', 'skip', 0],
           ['dbConfig.source', 'eq', 'devices'],
-          // ['fieldListTable', 'limit', 2],
-          // ["name","groupList",""]
+          ['type', 'in', this.magicNavExistingFieldsQuery],
         ],
         fieldViews: [
           '00000125',
@@ -1436,9 +1439,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngOnDestroy(): void {
-    this.ctaListenerSubscription.unsubscribe();
-    this.getCompleteViewMapSubscription.unsubscribe();
-    this.widgetDroppedSubscription.unsubscribe();
+    if (this.ctaListenerSubscription)
+      this.ctaListenerSubscription.unsubscribe();
+
+    if (this.getCompleteViewMapSubscription)
+      this.getCompleteViewMapSubscription.unsubscribe();
+
+    if (this.widgetDroppedSubscription)
+      this.widgetDroppedSubscription.unsubscribe();
 
     if (this.gridComponents) {
       this.gridComponents.destroy(false);
