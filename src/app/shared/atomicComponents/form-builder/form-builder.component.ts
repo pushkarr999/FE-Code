@@ -145,8 +145,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     staticGrid: true,
     sizeToContent: true,
     handle: '.drag',
-    disableDrag: true,
-    disableResize: true,
+    disableDrag: false,
+    disableResize: false,
     cellHeight: 48,
     margin: 0,
     float: true,
@@ -650,8 +650,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       animate: false,
       handle: '.drag',
       staticGrid: true,
-      disableDrag: true,
-      disableResize: true,
+      disableDrag: false,
+      disableResize: false,
       cellHeight: 48,
       margin: 0,
       minRow: policyKeys.length + 1,
@@ -815,26 +815,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         }
       );
-
-      // Apply styles initially and whenever a drag event occurs
-      // this.grid.on('dragstart', () => {
-      //   console.log('Applying styles now dragstart');
-      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
-      // });
-      // this.grid.on('drag', () => {
-      //   console.log('Applying styles now drag');
-      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
-      // });
-      // this.grid.on('dragstop', () => {
-      //   console.log('Applying styles now dragstop');
-      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
-      // });
-
-      // // Optional: re-run the update function whenever new items are added to the grid
-      // this.grid.on('added', () => {
-      //   console.log('Applying styles now added');
-      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
-      // });
     }
   }
   addControls() {
@@ -977,14 +957,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       this.createExistingFieldViews(itemComponent, item);
     } else {
-      console.log(
-        'These are present now',
-        keysInPolicy,
-        item._id,
-        item,
-        structuredClone(this.gridsterPolicy)
-      );
-
       this.throwError('Cannot add same field twice');
     }
   }

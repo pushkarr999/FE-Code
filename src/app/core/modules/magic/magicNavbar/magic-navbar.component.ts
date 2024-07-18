@@ -150,6 +150,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           },
         },
         {
+          // !SCREEN SIZE HARDCODED
+
           isVisible: true,
           '1240': {
             valRepresentation: 11,
@@ -1405,12 +1407,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         console.log('!! response from updateAPI', fieldResult);
 
         if (fields.key != this.selectedElement.key) {
-          console.log(
-            'Field Tab Properties key changed',
-            fields.key,
-            this.completeViewMap
-          );
-
           let shouldStop = updateKeyInViewMap(
             this.completeViewMap.view['body'],
             this.selectedElement._id,
@@ -1626,7 +1622,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
       this.newFieldGrid = this.gridNewFields.getGridItems();
       let gridItems = this.gridNewFields.getGridItems();
-
       gridItems.forEach((item: GridItemHTMLElement) => {
         console.log('These are the options', item);
         this.gridNewFields.update(item, { noResize: true });
@@ -1677,8 +1672,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngAfterViewInit() {
     setTimeout(() => {
-      console.log('These are the options');
-
       this.initializeGridStack();
     }, 50);
   }

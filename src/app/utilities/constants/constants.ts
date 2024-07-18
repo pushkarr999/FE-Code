@@ -331,7 +331,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       type: 1,
       dbConfig: {
-        source: 'devices',
+        source: 'fields',
         index: false,
         dbType: 0,
       },
@@ -376,6 +376,29 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+  3:[
+    {
+      type: 3,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 14,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
 };
 
 export const FORM_FIELDS: DataInterface = {
@@ -389,6 +412,7 @@ export const CONTAINER_FIELDS: DataInterface = {
   components: ['0'],
   existingField: false,
 };
+
 
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],

@@ -16,6 +16,7 @@ import {
 import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { Router } from '@angular/router';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
   selector: 'app-navbar',
@@ -120,7 +121,7 @@ export class NavbarComponent implements AfterViewInit {
     scrollSpeed: 20,
     enableEmptyCellClick: false,
     enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: false,
+    enableEmptyCellDrop: true,
     enableEmptyCellDrag: false,
     emptyCellDragMaxCols: 50,
     emptyCellDragMaxRows: 50,
@@ -198,7 +199,8 @@ export class NavbarComponent implements AfterViewInit {
   };
 
   // @Input() policy: any;
-
+  @Input() navBarPolicy!: ViewMapInterface
+  @Input() viewMap!: ViewMapInterface
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {
       ICON1: {
@@ -218,6 +220,7 @@ export class NavbarComponent implements AfterViewInit {
           theme: {
             width: '50%',
             'margin-left': '0.5rem',
+            
           },
         },
       },
@@ -544,29 +547,48 @@ export class NavbarComponent implements AfterViewInit {
       },
     },
   };
-
+  magicMode:boolean=false;
   ngOnInit() {
+    console.log("navbar policy in navbar ",this.navBarPolicy)
+    if(this.router.url.includes('magic')){
+      this.magicMode = true;
+      console.log("magicMode value",this.magicMode)
+    }
     this.commonService
       .getGridsterListener()
       .subscribe((gridsterPolicy: any) => {
+          
         for (let child in this.policy['body']) {
+          // console.log("getGRidster Listener ",gridsterPolicy);
           if (this.policy['body'][child] !== undefined) {
+          // console.log("getGRidster Listener ",gridsterPolicy);
+
             if (this.policy['body'][child][1240].layout !== undefined) {
+              // console.log("getGRidster Listener ",gridsterPolicy);
+
               let layout = this.policy['body'][child][1240].layout;
+              
               if (layout !== undefined) {
+                
                 let currentY: number = layout.y;
                 let elementY: number = gridsterPolicy.y;
-
+                
                 if (currentY !== undefined && elementY !== undefined) {
                   if (currentY > elementY) {
+                    console.log("before setRows ",this.policy['body'][child].key,structuredClone( this.policy['body'][child][1240].layout));
+
                     if (gridsterPolicy.action == 'pull')
                       currentY = currentY - (gridsterPolicy.rows - 2);
                     if (gridsterPolicy.action == 'push')
                       currentY = currentY + (gridsterPolicy.rows - 2);
+                    // console.log("getGRidster Listener ",currentY);
                     this.policy['body'][child][1240].layout = {
                       ...layout,
                       y: currentY,
-                    };
+                    };  
+                    console.log("after setRows",this.policy['body'][child].key,structuredClone( this.policy['body'][child][1240].layout));
+                    
+                    // this.policy['body'] =structuredClone(this.policy['body'])
                   }
                 }
               }
@@ -663,6 +685,7 @@ export class NavbarComponent implements AfterViewInit {
       )
       .join('&');
   }
+  
 
   ngAfterViewInit() {
     this.setHeaderOptions();

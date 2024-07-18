@@ -21,16 +21,39 @@
       <app-icon class="openIcon" [element]="expansionPanelIcon"></app-icon>
     </mat-panel-title>
   </mat-expansion-panel-header>
-
-  <div class="forLoop" *ngFor="let child of element.childs | keyvalue">
-    <ng-container *ngIf="child.value">
-      <p
-        class="childTitles"
-        (click)="callCta(child.value)"
-        [ngClass]="child.value.stroke ? 'strokeClass' : 'iconRegular'"
-      >
-        {{ child.value.label }}
-      </p>
-    </ng-container>
-  </div>
+  <ng-container 
+    *ngIf="element.childs != undefined"
+    >
+    <app-ui-builder [gridsterPolicy]="element.childs"></app-ui-builder>
+  </ng-container>
+  <p class="spacer"></p>
+  <label for=""> </label>
+    <label for="">Dummy Label</label>
+  <!-- <div class="grid-stack">
+    <div class="grid-stack-item forLoop" *ngFor="let child of element.childs | keyvalue" [attr.gs-x]="child.value['1240'].layout.x"
+    [attr.gs-y]="child.value['1240'].layout.y" [attr.gs-w]="child.value['1240'].layout.cols"
+    [attr.gs-h]="child.value['1240'].layout.rows">
+    {{child.value}}
+      <ng-container>
+        hi {{child.value['1240'].layout}}
+        <div [id]="child.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+          child.value['1240'].layout !== undefined &&
+          child.value['1240'].valRepresentation !== undefined &&
+          child.value['1240'].visible !== undefined &&
+          child.value['1240'].visible.isVisible &&
+          child.value.isVisible &&
+          VAL_REPRESENTATION[child.value['1240'].valRepresentation] === 'BUTTON'
+        ">
+        <app-button [element]="child.value['1240']"></app-button>
+      </div>
+        <p
+          class="childTitles"
+          (click)="callCta(child.value)"
+          [ngClass]="child.value.stroke ? 'strokeClass' : 'iconRegular'"
+        >
+          {{ child.value.label }}
+        </p>
+      </ng-container>
+    </div>
+  </div>  -->
 </mat-expansion-panel>

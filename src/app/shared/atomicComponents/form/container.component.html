@@ -16,7 +16,7 @@
             'FORM_BUILDER'
         ">
           <app-form-builder [id]="column.key" [element]="column.value" [gridKey]="column.value.key || ''"
-            [viewMap]="viewMap" [viewMapId]="viewMapId + 'container'"
+            [gridFieldKey]="column.value.key || ''" [viewMap]="viewMap" [viewMapId]="viewMapId + 'container'"
             [gridsterPolicy]="column.value['1240'].childs || {}"></app-form-builder>
         </div>
       </ng-container>

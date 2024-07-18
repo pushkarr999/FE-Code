@@ -200,8 +200,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           column: this.totalColumnsInTable,
           handle: '.drag',
           staticGrid: true,
-          disableDrag: true,
-          disableResize: true,
+          disableDrag: false,
+          disableResize: false,
           cellHeight: height + 'px',
           margin: 0,
           float: true,
@@ -427,8 +427,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
             if (element !== undefined && element !== null)
               this.renderer.setStyle(element, 'border', 'none');
           }
-
-          console.log('This is preselected', preSelectedElement);
 
           if (
             preSelectedElement.key !== '' &&

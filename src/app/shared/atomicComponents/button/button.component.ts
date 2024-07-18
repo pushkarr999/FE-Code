@@ -15,11 +15,19 @@ export class ButtonComponent {
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
+  isMagicMode: boolean = false;
   isLoading: boolean = false;
 
   constructor(private commonService: CommonService, private router: Router) {}
 
   ngOnInit() {
+    if(this.router.url.includes('magic')){
+      this.isMagicMode = true;
+    }
+    if(this.isMagicMode){
+      event?.preventDefault();
+      event?.stopImmediatePropagation(); 
+    }
     if (this.element) {
       console.log('element passed to app-button', this.element);
     }

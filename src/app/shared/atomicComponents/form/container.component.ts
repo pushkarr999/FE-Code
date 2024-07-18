@@ -89,8 +89,8 @@ export class ContainerComponent {
   rowOptions: GridStackOptions = {
     animate: false,
     handle: '.drag',
-    disableDrag: true,
-    disableResize: true,
+    disableDrag: false,
+    disableResize: false,
     cellHeight: 24,
     staticGrid: true,
     float: false,

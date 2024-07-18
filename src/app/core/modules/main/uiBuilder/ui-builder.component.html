@@ -1,6 +1,6 @@
 <div class=" grid-stack editable overlayHidden " [ngClass]="[ autoHeight?'':'fullHeight' ]" *ngIf="gridsterPolicy"
   [id]="viewMapId" #gridster
-  [ngStyle]="{ 'background-color': bgColor', 'visibility: gridInitialized ? 'visible' : 'hidden' }">
+  [ngStyle]="{ 'background-color': bgColor, visibility: gridInitialized ? 'visible' : 'hidden' }">
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div class="grid-stack-item" *ngIf="item && item.value && item.value['1240'] "
       [attr.gs-x]="item.value['1240'].layout.x" [attr.gs-y]="item.value['1240'].layout.y"
@@ -293,22 +293,22 @@
           <app-container [element]="item.value" [viewMap]="viewMap" [viewMapId]="viewMapId" [gridKey]="item.key"
             [gridFieldKey]="item.value.key || ''"></app-container>
         </div>
+
+        <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+          item.value['1240'].layout !== undefined &&
+          item.value['1240'].valRepresentation !== undefined &&
+          item.value['1240'].visible !== undefined &&
+          item.value['1240'].visible.isVisible &&
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+            'CODE_EDITOR'
+        ">
+          <app-code-editor [element]="item.value" [inputValue]="inputValue"></app-code-editor>
+        </div>
       </ng-container>
     </div>
 
-    <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
-      item.value['1240'].layout !== undefined &&
-      item.value['1240'].valRepresentation !== undefined &&
-      item.value['1240'].visible !== undefined &&
-      item.value['1240'].visible.isVisible &&
-      VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-        'CODE_EDITOR'
-    ">
-      <app-code-editor [element]="item.value" [inputValue]="inputValue"></app-code-editor>
-    </div>
   </ng-container>
 </div>
-</ng-container>
 <!-- <div
     class="grid-stack-item"
     *ngFor="let item of [0, 1, 2, 3, 4, 5]"
@@ -319,4 +319,3 @@
   >
     <div class="grid-stack-content">{{ item * 5 }}</div>
   </div> -->
-</div>

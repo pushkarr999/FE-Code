@@ -65,7 +65,6 @@ export class BackendService {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
-
     return this.http.post<{
       message: string;
     }>(backendUrl + 'update', data, { headers });

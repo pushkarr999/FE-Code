@@ -717,10 +717,12 @@ export class ListViewComponent implements OnInit {
 
         // makeGridsterPolicy()
         // ! softCode this later
-        if (result.result.data['deviceCount']) {
-          this.resourceCount = result.result.data['deviceCount'];
-        } else {
-          this.resourceCount = result.result.data['fieldsCount'];
+        if(result.result.data){
+          if (result.result.data['deviceCount']) {
+            this.resourceCount = result.result.data['deviceCount'];
+          } else {
+            this.resourceCount = result.result.data['fieldsCount'];
+          }
         }
         this.gridsterPolicy['header'] = structuredClone(
           this.viewMap.header
@@ -742,6 +744,7 @@ export class ListViewComponent implements OnInit {
           result.result.fieldView,
           result.result.data
         );
+        console.log("Gridster policy in list view ", this.gridsterPolicy)
       },
       (error) => {
         console.log('!! error from read', error);

@@ -78,6 +78,7 @@ export class CommonService {
   }>();
   private showHiddenELementListener = new BehaviorSubject<boolean>(false);
   private navigationKeyListener = new BehaviorSubject<string>('');
+  private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
     new BehaviorSubject<boolean>(false);
   private navbarPolicyListener = new BehaviorSubject<{
@@ -234,6 +235,12 @@ export class CommonService {
   }
   getRefreshToken() {
     return this.refreshToken;
+  }
+  setNavbarViewMap(viewMap: any) {
+    return this.navbarViewMapListener.next(viewMap);
+  }
+  getNavbarViewMapSubscription() {
+    return this.navbarViewMapListener.asObservable();
   }
 
   setCompleteViewMap(completeViewMap: any) {

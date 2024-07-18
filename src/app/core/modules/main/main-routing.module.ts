@@ -39,9 +39,10 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         path: 'navbar',
         loadChildren: () =>
-          import('../../../modules/listView/list-view.module').then(
-            (m) => m.ListViewModule
+          import('../../../modules/navbar/navbar.module').then(
+            (m) => m.NavbarModule
           ),
+        // component:NavbarComponent
       },
 
       {
