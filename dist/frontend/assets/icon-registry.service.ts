@@ -13,6 +13,47 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
+      'edit',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/circum_edit.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'redModalCross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/remove.svg' //svg resource
+      )
+    );
+    
+    this.iconRegistry.addSvgIcon(
+      'modalBack',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/modalBack.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'rightArrow',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/rightArrow.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'dragItem',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/design_move.svg' //svg resource
+      )
+    );
+    
+    this.iconRegistry.addSvgIcon(
+      'valOptionDelete',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/valOptionDelete.svg' //svg resource
+      )
+    );
+
+    this.iconRegistry.addSvgIcon(
       'copy',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/copy.svg' //svg resource
@@ -25,6 +66,12 @@ export class IconRegistryService {
         '../assets/images/buttonLoader.svg' //svg resource
       )
     );
+    this.iconRegistry.addSvgIcon(
+      'tickMark',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/check_icon.svg'
+      )
+    )
 
     this.iconRegistry.addSvgIcon(
       'authBackArrow',
@@ -161,6 +208,18 @@ export class IconRegistryService {
       'warn',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/icon-warning.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'magicSearch',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicSearch.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'magicMenu',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicMenu.svg' //svg resource
       )
     );
     this.iconRegistry.addSvgIcon(
@@ -452,7 +511,6 @@ export class IconRegistryService {
         '../assets/images/one2many.svg' //svg resource
       )
     );
-
     this.iconRegistry.addSvgIcon(
       'authCross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
