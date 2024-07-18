@@ -18,7 +18,13 @@ export class IconRegistryService {
         '../assets/images/circum_edit.svg' //svg resource
       )
     );
-
+    this.iconRegistry.addSvgIcon(
+      'redModalCross',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/remove.svg' //svg resource
+      )
+    );
+    
     this.iconRegistry.addSvgIcon(
       'modalBack',
       this.sanitizer.bypassSecurityTrustResourceUrl(

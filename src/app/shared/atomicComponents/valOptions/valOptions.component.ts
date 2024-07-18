@@ -19,6 +19,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 import {
   CdkDragDrop,
@@ -28,6 +29,7 @@ import {
   CdkDragHandle,
   moveItemInArray,
 } from '@angular/cdk/drag-drop';
+import { ToasterComponent } from '../toaster/toaster.component';
 
 
 
@@ -39,6 +41,7 @@ import {
 export class ValOptionsComponent implements OnInit, AfterViewInit {
   // elementData: any = {}
   constructor(
+    private snackBar: MatSnackBar,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
     private commonService: CommonService,
@@ -70,6 +73,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   editMode: boolean = false;
   editCount = 0;
   currentEditLabel:any=[];
+  isInvalidInput: boolean = false;
+  invalidLabel: boolean = false;
+  invalidEditLabel: boolean = false;
+  invalidEditKey: boolean = false;
 
 
   getViewMap(_id: string) {
@@ -531,7 +538,23 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     this.editMode=false
     this.editCount=0
     localStorage.setItem('labels', JSON.stringify(this.labels));
+    if(this.labels.length>0)
     this.dialogRef.close({labels: this.labels, action: this.elementData});
+    else{
+    this.isInvalidInput = this.label.trim() === ''&& this.labels.length==0;
+    console.log("Modal cant be empty!!");
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 511000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        isError: true,
+        title: 'Empty Label',
+        message: 'You need to enter a label in the field or else it cannot be added in the selection.',
+        source: 'valOptions'
+      },
+    });
+  }
 
     console.log('>>>>>>>>', this.bodyPolicy);
 
@@ -560,13 +583,52 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       const index = this.labels.findIndex((e) => e.id === label.id);
       console.log('hello'+this.labels[index].label)
       let excludingSelf = this.labels.filter(item => item.key !== label.key)
-      if(!excludingSelf.some(item => item.label.toLowerCase() === this.labelEdit.toLowerCase())&&!excludingSelf.some(item => item.key.toLowerCase() === this.keyEdit.toLowerCase())){console.log("dupicate no there")
-      this.labels[index] = {...label ,label:this.labelEdit, key: this.keyEdit, edit: false} 
-      // edit logic
-      console.log(label)
-      this.editCount=0;
-      this.editMode = false;
-      label.edit = false
+
+      if(excludingSelf.some(item => item.label.toLowerCase() === this.labelEdit.toLowerCase())||excludingSelf.some(item => item.key.toLowerCase() === this.labelEdit.toLowerCase())){
+
+        this.invalidEditLabel= true
+        this.invalidEditKey= false
+        console.log('duplcate edit label, editlabel flag: ', this.invalidEditLabel)
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Name already exists',
+            message: 'This name is already used by a option. Try giving the option a different name.',
+            source: 'valOptions'
+          },
+        });
+
+      }
+      else if(excludingSelf.some(item => item.key.toLowerCase() === this.keyEdit.toLowerCase())||excludingSelf.some(item => item.label.toLowerCase() === this.keyEdit.toLowerCase()))
+      {
+        console.log("duplicate edit key")
+        this.invalidEditKey=true;
+        this.invalidEditLabel=false;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Key already exists',
+            message: 'This key is already used by a option. Try giving the option a different key.',
+            source: 'valOptions'
+          },
+        });
+      }
+      else{
+        console.log("no duplicates found")
+        this.invalidEditLabel=false;
+        this.invalidEditKey=false;
+        this.labels[index] = {...label ,label:this.labelEdit, key: this.keyEdit, edit: false} 
+        // edit logic
+        console.log(label)
+        this.editCount=0;
+        this.editMode = false;
+        label.edit = false
       }
     }
     if (this.label.trim() !== '') {
@@ -576,10 +638,28 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //   }
       // }
       
-      if(!this.labels.some(item => item.label.toLowerCase() === this.label.toLowerCase())&&!this.labels.some(item => item.key.toLowerCase() === this.label.toLowerCase())){
+      if(this.labels.some(item => item.label.toLowerCase() === this.label.toLowerCase())||this.labels.some(item => item.key.toLowerCase() === this.label.toLowerCase())){
+      console.log("duplicate inputlabel")
+      this.invalidLabel= true;
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Name already exists',
+          message: 'This name is already used by a option. Try giving the option a different name.',
+          source: 'valOptions'
+        },
+      });
+      }
+      else{
+      console.log('no duplicate labels or keys found while adding new label')
       const newLabel = { id: this.labels.length + 1, label:this.label, key: this.label, edit: false };
       this.labels.push(newLabel);
       this.label = ''; // Clear input field after adding label
+      this.isInvalidInput= false;
+      this.invalidLabel= false;
       setTimeout(() => this.scrollToBottom(), 0);
       }
     }
