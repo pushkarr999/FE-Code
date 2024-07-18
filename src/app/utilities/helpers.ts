@@ -35,8 +35,7 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
         obj['1240'][key] = obj[key];
       }
     }
-  }
-
+  }  
   return obj;
 };
 

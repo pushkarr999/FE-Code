@@ -10,6 +10,7 @@ import {
 import { GridstackComponent } from 'gridstack/dist/angular';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import {
   getKeysFromViewMap,
@@ -29,6 +30,7 @@ export class FilterComponent {
   constructor(
     private backendService: BackendService,
     private renderer: Renderer2,
+    private commonService: CommonService,
     @Inject(DOCUMENT) private document: Document
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
@@ -271,21 +273,19 @@ export class FilterComponent {
   ngOnInit() {
     console.log('on init', structuredClone(this.element));
     //! Do not remove this
-    // setTimeout(() => {
     this.getViewMap('00000009');
-    // if (this.isMagicModeEnabled) {
-    //   this.filterIcon.openMenu();
-    // }
-    // this.updateOverlayZIndex();
-    // }, 500);
+    this.commonService.getPageListener().subscribe((page:number)=>{
+
+      // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
+      
+        this.getViewMap('00000009');
+    })
   }
   ngOnChanges() {
     console.log('on changes');
   }
   ngAfterViewInit() {
     console.log('after view init');
-    // if (this.isMagicModeEnabled) {
-    // }
   }
 
   setGridStackOptions() {
