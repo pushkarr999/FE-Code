@@ -113,6 +113,10 @@ export class FilterContentComponent implements OnChanges {
         }
       }
     );
+    this.commonService.getPageListener().subscribe((page:number)=>{
+      console.log("page listener", structuredClone(this.filterPolicy), structuredClone(this.viewMap));
+      
+    })
   }
 
   ngOnDestroy() {
@@ -552,6 +556,7 @@ export class FilterContentComponent implements OnChanges {
     }
     console.log('initialized..', this.bodyGrid);
   }
+  
   //
   onEmptyCellSection(item: any, itemComponent: any) {
     const keysInPolicy = Object.keys(structuredClone(this.filterPolicy) || {});

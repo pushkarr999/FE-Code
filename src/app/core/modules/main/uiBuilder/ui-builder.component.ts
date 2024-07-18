@@ -1267,6 +1267,12 @@ export class UiBuilderComponent {
         //   fieldViews,
         //   field
         // );
+
+        console.log(
+          'before insertInViewMapTemp',
+          structuredClone(this.viewMap),
+          structuredClone(this.viewMapId)
+        );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1394,6 +1400,13 @@ export class UiBuilderComponent {
     fieldViews: any,
     field: any
   ) {
+    console.log(
+      'input data for insert in view map temp..',
+      structuredClone(field),
+      structuredClone(fieldViews),
+      structuredClone(fieldviews_id)
+    );
+
     let id: string = fieldId || '';
     let insertObj = {
       fieldviews_id: fieldviews_id,
@@ -1436,7 +1449,7 @@ export class UiBuilderComponent {
 
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        // this.commonService.changePage(0);
+        this.commonService.changePage(0);
         console.log('!! response from updateAPI....', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1468,14 +1481,20 @@ export class UiBuilderComponent {
       ...fieldViews.view,
       fieldviews_id: fieldViews._id,
     };
+    console.log('newField..', structuredClone(newField));
     newField = insertFieldViewsIntoScreenSize(newField);
-    console.log('New field in ui builder ', newField);
+    console.log(
+      'New field in ui builder ',
+      structuredClone(newField),
+      insertFieldViewsIntoScreenSize(newField)
+    );
     // ! SEVERE SCREEN SIZE HARDCODE
     if (isNotPresent(newField['1240'].visible)) {
       newField['1240'].visible = {
         isVisible: true,
       };
     }
+    console.log('New field in ui builder ', structuredClone(newField));
     // ! ---------------------------
 
     this.gridsterPolicy[id] = newField;

@@ -293,21 +293,18 @@ export class FilterComponent {
     );
     console.log('on init', structuredClone(this.element));
     //! Do not remove this
-    // setTimeout(() => {
-    // this.getViewMap('00000009');
-    // if (this.isMagicModeEnabled) {
-    //   this.filterIcon.openMenu();
-    // }
-    // this.updateOverlayZIndex();
-    // }, 500);
+    this.getViewMap('00000009');
+    this.commonService.getPageListener().subscribe((page: number) => {
+      // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
+
+      this.getViewMap('00000009');
+    });
   }
   ngOnChanges() {
     console.log('on changes');
   }
   ngAfterViewInit() {
     console.log('after view init');
-    // if (this.isMagicModeEnabled) {
-    // }
   }
 
   setGridStackOptions() {
