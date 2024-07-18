@@ -53,6 +53,8 @@ import { DebounceClickDirective } from '../directives/debounceClick.directive';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { RadioButtonComponent } from './radioButton/radio-button.component';
 import { NoPageFoundComponent } from './no-page-found/no-page-found.component';
+import { FilterContentComponent } from './filterContent/filter-content.component';
+import { CustomCheckBoxComponent } from './customCheckBox/custom-check-box.component';
 
 @NgModule({
   declarations: [
@@ -99,6 +101,8 @@ import { NoPageFoundComponent } from './no-page-found/no-page-found.component';
     CodeEditorComponent,
     RadioButtonComponent,
     NoPageFoundComponent,
+    FilterContentComponent,
+    CustomCheckBoxComponent,
   ],
   imports: [
     CommonModule,
@@ -151,6 +155,7 @@ import { NoPageFoundComponent } from './no-page-found/no-page-found.component';
     PopupComponent,
     CodeEditorComponent,
     RadioButtonComponent,
+    FilterContentComponent,
   ],
 })
 export class AtomicComponentsModule {}

@@ -1,6 +1,7 @@
 .filterBox {
-  width: 100%;
-  height: 100%;
+  width: 75%;
+  // height: 100%;
+  height: 2rem;
   font-size: var(--textbox-font-size) !important;
   line-height: var(--textbox-line-height) !important;
   font-weight: var(--textbox-font-weight) !important;
@@ -24,6 +25,7 @@
 
 .filterDiv {
   display: flex;
+  width: 15rem;
   height: 2rem;
   align-items: center;
   width: 100%;
@@ -82,6 +84,7 @@
 //this is for mat menu
 ::ng-deep .mat-mdc-menu-content {
   padding: 0 !important;
+  width: 100%;
   box-shadow: none;
 }
 
@@ -267,3 +270,30 @@
   cursor: pointer;
   height: 0.5rem;
 }
+
+//> Gridstack
+
+.menu-header {
+  height: 5rem;
+  .headerItems {
+  }
+}
+.menu-body {
+  height: 17.875rem;
+  .bodyItems {
+    // border-right: 1px solid black;
+  }
+}
+.menu-footer {
+  height: 12.125rem;
+  .footerItems {
+  }
+}
+
+.bodyContainer {
+  display: flex;
+  flex-direction: row;
+}
+// ::ng-deep .cdk-overlay-container {
+//   z-index: 0 !important;
+// }
