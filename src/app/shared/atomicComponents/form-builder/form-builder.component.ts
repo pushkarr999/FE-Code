@@ -57,6 +57,8 @@ import {
   GridStackOptions,
   GridStackWidget,
 } from 'gridstack';
+import { ValOptionsComponent } from '../valOptions/valOptions.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-form-builder',
@@ -210,6 +212,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
   }
   constructor(
+    private dialog: MatDialog,
     private formBuilder: FormBuilder, // angular form builder used to create form.,
     private commonService: CommonService,
     private backendService: BackendService,
@@ -799,7 +802,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             };
 
             if (data.length > 0 || item.key != undefined)
-              this.onEmptyCellForm(item, layout);
+              this.onEmptyCellForm(item, layout, id);
             this.setGridStackOptions();
           } else {
             console.log('Ineligible item dropped onto grid; reverting...');
@@ -923,7 +926,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
   }
 
-  onEmptyCellForm(item: any, itemComponent: any) {
+
+
+
+  openDialog(fields: FieldInterface, fieldViews:FieldInterface, action: string): void {
+    const dialogRef = this.dialog.open(ValOptionsComponent,{
+      height: '620px',
+      width: '320px',
+      data:{action}
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      // this.createFields(fields, fieldViews);
+      console.log(result.action.action,"bro this is the action for modal")
+
+      if(result.action.action == 'create'){
+      console.log(result.action,"bro this is the action for modal")
+      const valOptions = result.labels.map((r: {id: number, label: string, key: string, edit: boolean}) => ({label: r.label, key: r.key}))
+      console.log("Fields ", fields, "fieldViews", fieldViews)
+      console.log(valOptions,'The valoptions dialog was closed');
+      fields = {...fields, valueOptions: valOptions}
+      this.createFields(fields, fieldViews)
+      }
+    });
+  }
+
+
+
+  onEmptyCellForm(item: any, itemComponent: any, id: string) {
     const keysInPolicy = Object.keys(
       structuredClone(this.gridsterPolicy) || {}
     );
@@ -942,7 +972,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
+      console.log(item,'thisisitemman');
+      if(id == '5')
+      this.openDialog(fields, fieldViews, item.action)
+      else{
       this.createFields(fields, fieldViews);
+      }
+
+
+
+      
     } else if (
       action === 'existingFields' &&
       !keysInPolicy.includes(item._id)

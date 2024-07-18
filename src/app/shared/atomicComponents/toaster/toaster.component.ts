@@ -29,6 +29,14 @@ export class ToasterComponent implements OnInit {
       this.snackBarRef.dismiss();
     }
   }
+
+  getCloseIcon(){
+    let icon = 'ModalCross'
+    if(this.data.source == 'valOptions'){
+      icon = 'redModalCross'
+    }
+    return icon
+  }
   getIcon() {
     let icon = 'tick';
     if (this.data.isError) {

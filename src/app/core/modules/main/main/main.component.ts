@@ -40,8 +40,8 @@ import {
   newGETFormat,
 } from 'src/app/utilities/helpers';
 import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
-
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
+
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
