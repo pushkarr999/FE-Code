@@ -37,9 +37,9 @@ import {
   styleUrls: ['./valOptions.component.scss'],
 })
 export class ValOptionsComponent implements OnInit, AfterViewInit {
-  elementData: any = {}
+  // elementData: any = {}
   constructor(
-    // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
+    @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
     private commonService: CommonService,
     private backendService: BackendService
@@ -531,7 +531,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     this.editMode=false
     this.editCount=0
     localStorage.setItem('labels', JSON.stringify(this.labels));
-    this.dialogRef.close(this.labels);
+    this.dialogRef.close({labels: this.labels, action: this.elementData});
 
     console.log('>>>>>>>>', this.bodyPolicy);
 

@@ -235,7 +235,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     console.log('yeyeye');
   }
 
-  showSubModel(key: string, label: string, relation: string, dbConfig: string ,oneLabel:any) {
+  showSubModel(label: string, key: string, relation: string, dbConfig: string ,oneLabel:any) {
     console.log(oneLabel)
     this.currentTitle = label;
     this.breadcrumb.push({ label: label, key: key });
@@ -247,8 +247,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     this.getExistingFields(relation)
 
     console.log('flitered array after:', this.filteredLabels,'labels', this.labels);
-    console.log(this.entityArrays)
-    console.log(this.breadcrumb)
+    console.log(this.entityArrays,' array pages')
+    console.log(this.breadcrumb,' breadcrumb')
   }
 
   goBack(){

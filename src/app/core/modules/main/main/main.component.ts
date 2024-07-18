@@ -97,6 +97,7 @@ export class MainComponent {
     const dialogRef = this.dialog.open(ValOptionsComponent,{
       height: '620px',
       width: '320px',
+      data: {}
     });
 
     dialogRef.afterClosed().subscribe(result => {

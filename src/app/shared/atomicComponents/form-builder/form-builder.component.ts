@@ -950,19 +950,25 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
 
 
-  openDialog(fields: FieldInterface, fieldViews:FieldInterface): void {
+  openDialog(fields: FieldInterface, fieldViews:FieldInterface, action: string): void {
     const dialogRef = this.dialog.open(ValOptionsComponent,{
       height: '620px',
       width: '320px',
+      data:{action}
     });
 
     dialogRef.afterClosed().subscribe(result => {
       // this.createFields(fields, fieldViews);
-      const valOptions = result.map((r: {id: number, label: string, key: string, edit: boolean}) => ({label: r.label, key: r.key}))
+      console.log(result.action.action,"bro this is the action for modal")
+
+      if(result.action.action == 'create'){
+      console.log(result.action,"bro this is the action for modal")
+      const valOptions = result.labels.map((r: {id: number, label: string, key: string, edit: boolean}) => ({label: r.label, key: r.key}))
       console.log("Fields ", fields, "fieldViews", fieldViews)
       console.log(valOptions,'The valoptions dialog was closed');
       fields = {...fields, valueOptions: valOptions}
       this.createFields(fields, fieldViews)
+      }
     });
   }
 
@@ -989,7 +995,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['canEdit'] = true;
       console.log(item,'thisisitemman');
       if(id == '5')
-      this.openDialog(fields, fieldViews)
+      this.openDialog(fields, fieldViews, item.action)
       else{
       this.createFields(fields, fieldViews);
       }
