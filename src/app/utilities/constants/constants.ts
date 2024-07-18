@@ -301,6 +301,30 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
+  5: [
+    {
+      type: 1,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 20,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+
 };
 
 export const NEW_COMPONENT_DATA: DataInterface = {

@@ -109,5 +109,11 @@ export default interface FieldInterface {
   data?: any;
   skipValidation?: boolean; // if true remove restriction or validation from component
   canBeCopied?: boolean;
+  dbConfig?: {
+    source: string;
+  }
+  relation?: {
+    source: string;
+  }
 }
     

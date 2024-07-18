@@ -40,6 +40,21 @@ import {
   newGETFormat,
 } from 'src/app/utilities/helpers';
 import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
+
+
+import {
+  MAT_DIALOG_DATA,
+  MatDialogActions,
+  MatDialogClose,
+  MatDialogContent,
+  MatDialogRef,
+  MatDialogTitle,
+} from '@angular/material/dialog';
+import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
+import { RelatedModalComponent } from 'src/app/shared/atomicComponents/relatedModal/relatedModal.component';
+import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component';
+
+
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -72,6 +87,54 @@ export class MainComponent {
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
   existingFields!: Array<{ [key: string]: string }>;
+
+
+
+
+
+  // jacob
+  openValOptionsDialog(): void {
+    const dialogRef = this.dialog.open(ValOptionsComponent,{
+      height: '620px',
+      width: '320px',
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log(result,'The valoptions dialog was closed');
+      
+    });
+  }
+
+
+  openNavDialog(): void {
+    const dialogRef = this.dialog.open(NavBarModalComponent,{
+      height: '620px',
+      width: '320px',
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log(result,'The NavBar dialog was closed');
+      
+    });
+  }
+
+  openRelatedDialog(): void {
+    const dialogRef = this.dialog.open(RelatedModalComponent,{
+      height: '539px',
+      width: '320px',
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log(result,'The RelatedModal dialog was closed');
+      
+    });
+  }
+
+
+
+
+
+
 
   magicModePolicy: any = {
     header: {

@@ -15,6 +15,7 @@ export class AppComponent {
   magicModeEnabled: boolean = false;
   // subscription: Subscription;
   constructor(
+    // public dialog: MatDialog,
     private iconRegistryService: IconRegistryService,
     private commonService: CommonService,
     private router: Router
