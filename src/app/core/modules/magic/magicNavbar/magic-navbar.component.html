@@ -44,7 +44,7 @@
 
       <div class="existingfieldArea">
         <!-- <div class="title">Existing Fields</div> -->
-        <app-magic-accordions [label]="'Existing Fields'" *ngIf="!isLoading"
+        <app-magic-accordions [label]="'Existing Fields'" *ngIf="!isLoading && existingFieldList.length>0"
           [existingFieldList]="existingFieldList"></app-magic-accordions>
       </div>
     </div>

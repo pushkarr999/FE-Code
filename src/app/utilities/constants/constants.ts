@@ -332,7 +332,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       type: 0,
       dbConfig: {
-        source: 'devices',
+        source: 'fields',
         index: false,
         dbType: 0,
       },
@@ -340,7 +340,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 6,
+        valRepresentation: 11,
         visible: {
           isVisible: true,
         },
@@ -374,7 +374,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-14: [
+  14: [
     {
       type: 1,
       dbConfig: {
@@ -423,7 +423,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
-  3:[
+  3: [
     {
       type: 3,
       dbConfig: {

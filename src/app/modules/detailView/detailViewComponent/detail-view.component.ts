@@ -63,6 +63,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   subscription!: Subscription;
   pageListener!: Subscription;
   magicListener!: Subscription;
+  viewMapType!: string;
   ngOnInit(): void {
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
@@ -78,8 +79,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.viewMap = this.commonService.getViewDetails().viewMap;
         this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        console.log('get page listener ', data);
-        this.getViewMap();
+        console.log('get page listener ', data, this.viewMapType);
+        this.getViewMap(this.viewMapType);
       });
     this.subscription = this.commonService
       .getCtaListener()
@@ -97,6 +98,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isGenericSelected = data.isCommon;
       }
       if (data.hasOwnProperty('id') && data.id != undefined) {
+        this.viewMapType = data.id;
         this.getViewMap(data.id);
       }
     });
@@ -210,7 +212,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       viewType: 2,
       resourceId: this.resourceId,
     };
-    console.log('getVIEWMAP ', type);
+    console.log('getVIEWMAP ', type, ' data ', data);
     if (type != undefined && type.length > 0) {
       data['actionType'] = 3;
       data['type'] = type;
@@ -229,6 +231,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         result.data.forEach((data: any) => {
           if (data.type !== '00000000') {
             completeViewMap = data;
+            this.viewMapType = data.type;
           } else {
             // setTimeout(() => {
             // }, 10000);
@@ -341,50 +344,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
       this.getViewData(query, projection, fieldviews_id, true);
     }
-    return;
-    this.backendService.getViewMap(data).subscribe(
-      (result: any) => {
-        console.log('!! response from read ofgenericViewMap', result, data);
-        this.isLoading = false;
-        let completeViewMap!: any;
-        // = result.data[0];
-        result.data.forEach((data: any) => {
-          // if (data.type !== '00000000') {
-          completeViewMap = data;
-          // }
-        });
-        // this.tableData = [];
-        // // ! change because type specific viewMap will not be on first position always
-
-        if (completeViewMap != undefined) {
-          this.genericViewMapId = completeViewMap._id;
-          this.commonService.setCompleteViewMap(completeViewMap);
-          this.genericViewMap = structuredClone(completeViewMap.view);
-          this.commonService.setViewDetails(
-            this.genericViewMap,
-            this.genericViewMapId
-          );
-
-          const [
-            fieldKeys,
-            fieldViewIDs,
-            tableKeys,
-            tableViewIDs,
-            tableProjection,
-          ] = getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {});
-          let query: any = [['_id', 'eq', this.resourceId]];
-          let projection = fieldKeys;
-          let fieldviews_id: string[] = fieldViewIDs || [];
-
-          this.getViewData(query, projection, fieldviews_id, true);
-        }
-      },
-      (error) => {
-        console.log('!! error from read', error);
-        this.isLoading = true;
-        this.isBodyLoading = false;
-      }
-    );
   }
   getViewData(
     query: any,
@@ -435,13 +394,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (isGeneric) {
           this.genericFields = result.result.fields;
           this.genericFieldViews = result.result.fieldView;
-          this.genericdata = result.result.data;
+          this.genericdata = result.result.data || {};
         } else {
           this.fields = result.result.fields;
           this.fieldViews = result.result.fieldView;
-          this.data = result.result.data;
+          this.data = result.result.data || {};
         }
-        console.log('search result: ', result);
+        console.log('search result: ', result, 'viewMap ', this.viewMap);
         // makeGridsterPolicy()
         // ! softCode this later
         if (isGeneric) {

@@ -717,7 +717,7 @@ export class ListViewComponent implements OnInit {
 
         // makeGridsterPolicy()
         // ! softCode this later
-        if(result.result.data){
+        if (result.result.data) {
           if (result.result.data['deviceCount']) {
             this.resourceCount = result.result.data['deviceCount'];
           } else {
@@ -744,7 +744,10 @@ export class ListViewComponent implements OnInit {
           result.result.fieldView,
           result.result.data
         );
-        console.log("Gridster policy in list view ", this.gridsterPolicy)
+        console.log(
+          'Gridster policy in list view ',
+          structuredClone(this.gridsterPolicy)
+        );
       },
       (error) => {
         console.log('!! error from read', error);

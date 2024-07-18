@@ -110,7 +110,7 @@ export const makeGridsterPolicy = (
         ...fields[fieldIndex],
       };
     }
-    if (policy[element].key && data[policy[element].key || '']) {
+    if (policy[element].key && data && data[policy[element].key || '']) {
       policy[element].fValue = data[policy[element].key || ''];
     }
     if (

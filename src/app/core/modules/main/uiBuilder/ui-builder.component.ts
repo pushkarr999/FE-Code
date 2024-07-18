@@ -240,7 +240,7 @@ export class UiBuilderComponent {
     animate: false,
     handle: '.drag',
     disableDrag: false,
-    disableResize: false,
+    disableResize: true,
     cellHeight: 16,
     margin: 0,
     float: true,
@@ -250,9 +250,9 @@ export class UiBuilderComponent {
       handle: '.drag',
       scroll: true,
     },
-    resizable: {
-      handles: 'e, se, s, sw, w',
-    },
+    // resizable: {
+    //   handles: 'e, se, s, sw, w',
+    // },
   };
 
   @ViewChild('gridster', { static: true }) gridsterElement!: ElementRef;
@@ -294,7 +294,7 @@ export class UiBuilderComponent {
   }
 
   gridstackEventListeners() {
-    console.log('This is init', this.grid.el);
+    // console.log('This is init', this.grid.el);
 
     if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
       console.log('Condition true', this.grid);
@@ -660,7 +660,7 @@ export class UiBuilderComponent {
       handle: '.drag',
       animate: false,
       disableDrag: false,
-      disableResize: false,
+      disableResize: true,
       cellHeight: 16,
       margin: 0,
       float: false,
@@ -670,9 +670,9 @@ export class UiBuilderComponent {
         handle: '.drag',
         scroll: true,
       },
-      resizable: {
-        handles: 'e, se, s, sw, w',
-      },
+      // resizable: {
+      //   handles: 'e, se, s, sw, w',
+      // },
     };
   }
 
@@ -701,15 +701,11 @@ export class UiBuilderComponent {
       changes['gridsterPolicy'],
       this.gridsterElement
     );
-    if (
-      changes['gridsterPolicy'] &&
-      this.gridsterPolicy &&
-      !this.listeningGridEvents
-    ) {
+    if (changes['gridsterPolicy'] && this.gridsterPolicy) {
       console.log('A change has happened', changes);
       setTimeout(() => {
         this.initializeGridStack();
-      }, 900);
+      }, 100);
     }
     // this.setGridsterOptions();
     this.setGridStackOptions();
@@ -1002,15 +998,15 @@ export class UiBuilderComponent {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
         };
-	//Use by shubham while adding navbar model
-        //this.insertInViewMap(viewMapObj, field, result.savedData);
-        this.insertInViewMapTemp(
-          fieldId,
-          fieldKey,
-          viewMapObj.fieldviews_id,
-          fieldViews,
-          field
-        );
+        //Use by shubham while adding navbar model
+        this.insertInViewMap(viewMapObj, field, result.savedData);
+        // this.insertInViewMapTemp(
+        //   fieldId,
+        //   fieldKey,
+        //   viewMapObj.fieldviews_id,
+        //   fieldViews,
+        //   field
+        // );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

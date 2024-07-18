@@ -97,7 +97,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
-
     this.filteredList = structuredClone(this.existingFieldList);
 
     this.widgetDroppedSubscription = this.commonService
@@ -114,7 +113,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           draggedItem.setAttribute('gs-h', 1);
 
           // Append the new div to gridNewFields
-          this.gridExistingFields.el.appendChild(draggedItem);
+          if (this.gridExistingFields.el != undefined)
+            this.gridExistingFields.el.appendChild(draggedItem);
           console.log('Widget Adding', draggedItem);
           // Make the new div a widget
           this.gridExistingFields.makeWidget(draggedItem);

@@ -142,7 +142,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     animate: false,
     handle: '.drag',
     disableDrag: false,
-    disableResize: false,
+    disableResize: true,
     cellHeight: '2000px',
     margin: 0,
     float: true,
@@ -151,9 +151,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       handle: '.drag',
       scroll: true,
     },
-    resizable: {
-      handles: 'e, se, s, sw, w',
-    },
+    // resizable: {
+    //   handles: 'e, se, s, sw, w',
+    // },
   };
 
   private initializeGridStack(): void {
@@ -201,7 +201,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           handle: '.drag',
           staticGrid: true,
           disableDrag: false,
-          disableResize: false,
+          disableResize: true,
           cellHeight: height + 'px',
           margin: 0,
           float: true,
@@ -217,9 +217,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
             handle: '.drag',
             scroll: true,
           },
-          resizable: {
-            handles: 'e, se, s, sw, w',
-          },
+          // resizable: {
+          //   handles: 'e, se, s, sw, w',
+          // },
         };
 
         this.grid = GridStack.init(this.rowOptions, element);
@@ -760,12 +760,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    setTimeout(() => {
-      // this.initializeGridStack();
-    }, 100);
     // console.log("Last column before ", this.lastColumn)
-    this.getLastColumn();
-
+    // this.getLastColumn();
     // console.log("Last column after ", this.lastColumn)
   }
 
@@ -793,7 +789,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes on table', this.magicModeEnabled);
-    this.setGridsterOptions();
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];

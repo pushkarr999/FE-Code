@@ -272,7 +272,7 @@ export class FilterComponent {
     console.log('on init', structuredClone(this.element));
     //! Do not remove this
     // setTimeout(() => {
-    this.getViewMap('00000009');
+    // this.getViewMap('00000009');
     // if (this.isMagicModeEnabled) {
     //   this.filterIcon.openMenu();
     // }
@@ -692,7 +692,7 @@ export class FilterComponent {
           }
         }
       }
-      this.element.fValue[0].data = abc.fValue;
+      this.element.fValue[0].data = section.fValue;
     }
   }
 

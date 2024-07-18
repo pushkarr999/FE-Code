@@ -16,7 +16,6 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
-  NEW_FILTER_DATA,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -295,7 +294,7 @@ export class FilterContentComponent implements OnChanges {
               action: 'create',
             };
           } else if (dropId == 'newFields') {
-            data = NEW_FILTER_DATA[id];
+            data = NEW_FIELDS_DATA[id];
             item = {
               data: data,
               action: 'create',
@@ -360,7 +359,7 @@ export class FilterContentComponent implements OnChanges {
               action: 'create',
             };
           } else if (dropId == 'newFields') {
-            data = NEW_FILTER_DATA[id];
+            data = NEW_FIELDS_DATA[id];
             item = {
               data: data,
               action: 'create',
@@ -425,7 +424,7 @@ export class FilterContentComponent implements OnChanges {
               action: 'create',
             };
           } else if (dropId == 'newFields') {
-            data = NEW_FILTER_DATA[id];
+            data = NEW_FIELDS_DATA[id];
             item = {
               data: data,
               action: 'create',

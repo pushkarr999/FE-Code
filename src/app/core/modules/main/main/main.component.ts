@@ -2207,7 +2207,7 @@ export class MainComponent {
         this.sourceCollection = result.data[0].source;
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
-        // this.commonService.setNavbarViewMap(structuredClone(result.result.data));
+        this.commonService.setNavbarViewMap(structuredClone(result.data[0]));
 
         const [
           fieldKeys,

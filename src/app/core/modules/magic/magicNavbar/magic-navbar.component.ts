@@ -691,7 +691,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         // Assign the gridstack attributes to the element
         widgetElement.setAttribute('gs-w', '1');
         widgetElement.setAttribute('gs-h', '1');
-        widgetElement.setAttribute('gs-x', this.draggedItem.y);
+        widgetElement.setAttribute('gs-x', this.draggedItem.x);
         widgetElement.setAttribute('gs-y', this.draggedItem.y);
 
         const id = draggedItem.id;
@@ -861,40 +861,45 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     }, {} as { [key: string]: any });
 
     let i = 0;
-    this.componentGrid.forEach((item: GridItemHTMLElement) => {
-      let contentElement = item.querySelector('.grid-stack-content');
-      let id = '';
-      if (contentElement !== null) id = contentElement.id;
+    console.log('Component grid ', this.componentGrid);
+    if (!!this.componentGrid) {
+      this.componentGrid.forEach((item: GridItemHTMLElement) => {
+        let contentElement = item.querySelector('.grid-stack-content');
+        let id = '';
+        if (contentElement !== null) id = contentElement.id;
 
-      if (hashmapComponents[id]) {
-        this.gridComponents.update(item, {
-          y: ((i - (i % 4)) / 4) * 2,
-          x: (i % 4) * 3,
-        });
-        i++;
-        item.style.visibility = 'visible';
-      } else {
-        item.style.visibility = 'hidden';
-      }
-      console.log('These are grid', id, hashmapNewField, hashmapComponents);
-    });
+        if (hashmapComponents[id]) {
+          this.gridComponents.update(item, {
+            y: ((i - (i % 4)) / 4) * 2,
+            x: (i % 4) * 3,
+          });
+          i++;
+          item.style.visibility = 'visible';
+        } else {
+          item.style.visibility = 'hidden';
+        }
+        console.log('These are grid', id, hashmapNewField, hashmapComponents);
+      });
+    }
     i = 0;
-    this.newFieldGrid.forEach((item: GridItemHTMLElement) => {
-      let contentElement = item.querySelector('.grid-stack-content');
-      let id = '';
-      if (contentElement !== null) id = contentElement.id;
+    if (!!this.newFieldGrid) {
+      this.newFieldGrid.forEach((item: GridItemHTMLElement) => {
+        let contentElement = item.querySelector('.grid-stack-content');
+        let id = '';
+        if (contentElement !== null) id = contentElement.id;
 
-      if (hashmapNewField[id]) {
-        this.gridNewFields.update(item, {
-          y: ((i - (i % 4)) / 4) * 2,
-          x: (i % 4) * 3,
-        });
-        i++;
-        item.style.visibility = 'visible';
-      } else {
-        item.style.visibility = 'hidden';
-      }
-    });
+        if (hashmapNewField[id]) {
+          this.gridNewFields.update(item, {
+            y: ((i - (i % 4)) / 4) * 2,
+            x: (i % 4) * 3,
+          });
+          i++;
+          item.style.visibility = 'visible';
+        } else {
+          item.style.visibility = 'hidden';
+        }
+      });
+    }
   }
 
   changeNavGrid(url: string): void {
@@ -905,28 +910,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     }
     if (match && match[1]) {
       let view = match[1];
-      let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
-      this.magicNavExistingFieldsQuery = navbarComponents[2];
-      console.log('THESE ARE THE FILTERED LIST', navbarComponents);
+      console.log('View in magic-navbar ', view);
+      if (view.indexOf('loader') == -1) {
+        let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
+        this.magicNavExistingFieldsQuery = navbarComponents[2];
+        console.log('THESE ARE THE FILTERED LIST', navbarComponents);
 
-      // Map indices to values in the original list
-      this.componentList = navbarComponents[0].map(
-        (index: string) => COMPONENT_LIST[parseInt(index, 10)]
-      );
-      this.newFieldList = navbarComponents[1].map(
-        (index: string) => NEW_FIELD_LIST[parseInt(index, 10)]
-      );
+        // Map indices to values in the original list
+        this.componentList = navbarComponents[0].map(
+          (index: string) => COMPONENT_LIST[parseInt(index, 10)]
+        );
+        this.newFieldList = navbarComponents[1].map(
+          (index: string) => NEW_FIELD_LIST[parseInt(index, 10)]
+        );
 
-      if (navbarComponents.length < 2) {
-        this.existingFieldList = [];
+        if (navbarComponents.length < 2) {
+          this.existingFieldList = [];
+        }
       }
     }
-
+    this.getExistingFields();
     this.loadNavGrid();
-    console.log(
-      'These are grid items updated',
-      this.gridComponents.getGridItems()
-    );
+    // console.log(
+    //   'These are grid items updated',
+    //   this.gridComponents.getGridItems()
+    // );
   }
 
   getRoles() {
