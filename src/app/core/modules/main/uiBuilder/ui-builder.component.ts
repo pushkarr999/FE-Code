@@ -170,6 +170,7 @@ export class UiBuilderComponent {
     if (str != null) {
       this.breadcrumb = JSON.parse(str);
     }
+    this.magicModeEnabled=this.commonService.getMagicMode();
 
     this.commonService
       .getMagicModeToggle()
@@ -332,6 +333,8 @@ export class UiBuilderComponent {
   }
 
   gridstackEventListeners() {
+    console.log("asdfghjkl", this.magicModeEnabled , this.grid , !this.listeningGridEvents);
+    
     if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
       this.listeningGridEvents = true;
       // this.grid.setStatic(false);
@@ -376,6 +379,8 @@ export class UiBuilderComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode
         ) => {
+          console.log("...inside ui builder", structuredClone(this.gridsterPolicy), this.gridKey, previousWidget, newWidget);
+          
           this.commonService.setWidgetDropped(previousWidget.el);
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
@@ -458,7 +463,7 @@ export class UiBuilderComponent {
       console.log('A change has happened', changes);
       setTimeout(() => {
         this.initializeGridStack();
-      }, 100);
+      }, 900);
     }
     // this.setGridsterOptions();
     this.setGridStackOptions();
@@ -813,7 +818,7 @@ export class UiBuilderComponent {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('!! response from updateAPI', result);
+        console.log('!! response from updateAPI..', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -907,9 +912,13 @@ export class UiBuilderComponent {
       // "viewMapId": "00000001",
       query: [['_id', 'in', ['00000009']]],
     };
+
+    console.log("before update", structuredClone(this.viewMap), structuredClone(this.viewMapId));
+    
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('!! response from updateAPI', result);
+        // this.commonService.changePage(0);
+        console.log('!! response from updateAPI....', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

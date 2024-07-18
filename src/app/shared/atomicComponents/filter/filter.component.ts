@@ -472,8 +472,8 @@ export class FilterComponent {
         this.fieldProjection = projection;
 
         // setTimeout(() => {
-          
-          this.getViewData(query, projection, fieldviews_id);
+
+        this.getViewData(query, projection, fieldviews_id);
         // }, 5000);
       },
       (error) => {
@@ -482,9 +482,13 @@ export class FilterComponent {
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
+    console.log(
+      'getviewdata...',
+      structuredClone(projection),
+      fieldviews_id,
+      query
+    );
 
-    console.log("getviewdata...", structuredClone(projection), fieldviews_id, query);
-    
     let newFieldFormat = newGETFormat(projection, [], '', query);
 
     const data = {

@@ -25,6 +25,14 @@ const routes: Routes = [
             (m) => m.DetailViewModule
           ),
       },
+      {
+        canActivate: [AuthGuard],
+        path: 'search',
+        loadChildren: () =>
+          import('../../../modules/searchView/search-view.module').then(
+            (m) => m.SearchViewModule
+          ),
+      },
 
       {
         path: 'loader',

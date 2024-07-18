@@ -1,1 +1,6 @@
-<p>custom-check-box works!</p>
+<div class="checkboxContainer">
+    <input type="checkbox" [id]="element.key" [name]="element.label" [checked]="element.fValue"
+        (change)="selectedElement()">
+    <label class="fontClass" [for]="element.label">{{element.label}}</label>
+    <mat-icon class="deleteIcon" (click)="deleteClicked()" [svgIcon]="'delete'"></mat-icon>
+</div>

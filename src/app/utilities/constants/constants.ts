@@ -307,7 +307,6 @@ export const NEW_FILTER_DATA: DataInterface = {
   0: [
     {
       type: 1,
-      label: 'Filter',
       dbConfig: {
         source: 'devices',
         index: false,
