@@ -332,7 +332,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       type: 0,
       dbConfig: {
-        source: 'fields',
+        source: 'devices',
         index: false,
         dbType: 0,
       },
@@ -420,7 +420,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-
 };
 
 export const NEW_COMPONENT_DATA: DataInterface = {
