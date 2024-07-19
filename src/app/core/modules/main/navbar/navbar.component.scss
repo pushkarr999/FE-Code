@@ -8,11 +8,20 @@
   z-index: 1000;
   position: relative;
 }
+.magicNavContainer{
+  height: 80%;
+  width: 20%;
+  position: absolute;
+  left:50%;
+  top: 17%;
+}
 
 .body {
   height: 74.2%;
 }
-
+.magicBody{
+  height: 100%;
+}
 .footer {
   height: 17.2%;
   box-shadow: 0px -1px 4px 0px #00000029;

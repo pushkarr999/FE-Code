@@ -369,7 +369,11 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     },
   ],
 };
-
+export const NAVBAR_FIELDS: DataInterface = {
+  newFields: ['0'],
+  components: ['1'],
+  existingField: true,
+};
 export const FORM_FIELDS: DataInterface = {
   newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
   components: [],
@@ -391,7 +395,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['10'], []],
-  navbar: [['3'], ['0'],[12]],
+  navbar: [['3'], ['0','1'],[12]],
 };
 
 export const COMPONENT_LIST: any = [

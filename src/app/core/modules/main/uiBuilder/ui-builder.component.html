@@ -1,5 +1,5 @@
 <div
-  class="grid-stack grid-stack-stack"
+  class="grid-stack grid-stack-stack uiBuilder"
   *ngIf="gridsterPolicy"
   [id]="viewMapId"
   #gridster
@@ -15,7 +15,10 @@
     [attr.gs-y]="item.value['1240'].layout.y"
     [attr.gs-w]="item.value['1240'].layout.cols"
     [attr.gs-h]="item.value['1240'].layout.rows"
-  >
+    [attr.gs-id]="item.value.fieldviews_id"
+  >       
+   <!-- {{ item.value["1240"].layout.y }} -->
+
     <ng-container *ngIf="item.value && item.value['1240']">
       <div
         [id]="item.key + gridKey + 'ui'"

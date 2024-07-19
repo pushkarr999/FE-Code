@@ -2577,28 +2577,52 @@ export class MainComponent {
 
   closeMagicMode() {
     if (this.magicModeEnabled) {
-      let url = this.router.url;
+      // Parse the current URL into an UrlTree object
+      let urlTree = this.router.parseUrl(this.router.url);
+  
+      // Check if 'navbar' is in the URL segments and replace it with 'list'
+      if (urlTree.root.children['primary'].segments.some(segment => segment.path === 'navbar')) {
+        urlTree.root.children['primary'].segments.forEach(segment => {
+          if (segment.path === 'navbar') {
+            segment.path = 'list';
+          }
+        });
+  
+        // Remove the 'magic=true' query parameter
+        if (urlTree.queryParams['magic'] === 'true') {
+          delete urlTree.queryParams['magic'];
+        }
+  
+        // Update the URL and reload the page
+        this.router.navigateByUrl(urlTree.toString(), { skipLocationChange: false });
+      } else {
+        // If 'navbar' is not in the URL, proceed with the existing logic
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {
+            magic: null,
+          },
+          queryParamsHandling: 'merge', // preserve the existing query params in the route
+          skipLocationChange: false, // do not trigger navigation
+        });
+      }
+  
+      // Dispatch a resize event
       window.dispatchEvent(new Event('resize'));
-      this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: {
-          magic: null,
-        },
-        queryParamsHandling: 'merge',
-        // preserve the existing query params in the route
-        skipLocationChange: false,
-        // do not trigger navigation
-      });
+  
+      // Update component state
       this.isLoading = true;
       this.editMode = false;
       this.commonService.setEditMode(false);
-      // this.magicModeEnabled = false; // not needed
+  
+      // Update magic mode state
       let passObject = {
         isMagicEnabled: false,
       };
       this.commonService.setMagicModeToggle(passObject);
     }
   }
+  
 
   logout() {
     localStorage.removeItem('accessToken');
