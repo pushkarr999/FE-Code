@@ -43,7 +43,7 @@ export class SearchViewComponent {
       });
 
     this.commonService.getPageListener().subscribe((page: number) => {
-      this.isMagicModeEnabled = false; 
+      // this.isMagicModeEnabled = false; 
       // setTimeout(() => {
       //   this.isMagicModeEnabled = true;
       // }, 200);

@@ -104,7 +104,7 @@ export class ContainerComponent {
       scroll: true,
     },
     //resizable: {
-     // handles: 'e, se, s, sw, w',
+    // handles: 'e, se, s, sw, w',
     //},
   };
 
@@ -554,7 +554,7 @@ export class ContainerComponent {
         scroll: true,
       },
       //resizable: {
-       // handles: 'e, se, s, sw, w',
+      // handles: 'e, se, s, sw, w',
       //},
     };
   }
@@ -597,7 +597,7 @@ export class ContainerComponent {
           scroll: true,
         },
         //resizable: {
-         // handles: 'e, se, s, sw, w',
+        // handles: 'e, se, s, sw, w',
         //},
       };
       this.grid = GridStack.init(this.rowOptions, element);

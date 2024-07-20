@@ -307,6 +307,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       placeholder: 'Select Role',
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
     },
+    {
+      key: 'access.view',
+      fValue: 'access.view',
+      label: 'Roles with view access:',
+      valRepresentation: 20,
+      canEdit: true,
+      elementType: 8,
+      placeholder: 'Select Role',
+    },
+    {
+      key: 'access.control',
+      fValue: 'access.view',
+      label: 'Roles with control access:',
+      valRepresentation: 20,
+      canEdit: true,
+      elementType: 8,
+      placeholder: 'Select Role',
+    },
   ];
 
   viewMapTabProperties: FieldInterface[] = [
@@ -351,12 +369,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         {
           key: '1',
           label: 'Ascending ',
-          canEdit: false
+          canEdit: false,
         },
         {
           key: '-1',
           label: 'Descending ',
-          canEdit: false
+          canEdit: false,
         },
       ],
     },
@@ -1031,9 +1049,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.newFieldList = navbarComponents[1].map(
           (index: string) => NEW_FIELD_LIST[parseInt(index, 10)]
         );
-        console.log("NEWFIELDLIST", this.newFieldList);
-        
-        
+        console.log('NEWFIELDLIST', this.newFieldList);
+
         if (navbarComponents.length < 2) {
           this.existingFieldList = [];
         }

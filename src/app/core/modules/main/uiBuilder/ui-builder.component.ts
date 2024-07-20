@@ -1450,6 +1450,8 @@ export class UiBuilderComponent {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         this.commonService.changePage(0);
+        // this.commonService.changePage(0);
+        this.commonService.setUpdate(this.viewMap);
         console.log('!! response from updateAPI....', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1489,7 +1491,7 @@ export class UiBuilderComponent {
       insertFieldViewsIntoScreenSize(newField)
     );
     // ! SEVERE SCREEN SIZE HARDCODE
-    if (isNotPresent(newField['1240'].visible)) {
+    if (newField['1240'] && isNotPresent(newField['1240'].visible)) {
       newField['1240'].visible = {
         isVisible: true,
       };

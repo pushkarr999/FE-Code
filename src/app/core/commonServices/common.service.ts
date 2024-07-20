@@ -57,6 +57,7 @@ export class CommonService {
   }>();
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
+  private updateListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface>();
@@ -76,7 +77,7 @@ export class CommonService {
     event: Event;
     element: GridHTMLElement;
   }>();
-  private showHiddenELementListener = new BehaviorSubject<any>(undefined);
+  private showHiddenELementListener = new BehaviorSubject<boolean>(false);
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -102,6 +103,13 @@ export class CommonService {
     this.tableColumns = columns;
     console.log('columns in commonService: ', this.tableColumns);
     this.tableColumnsListener.next(columns);
+  }
+
+  setUpdate(element: any) {
+    this.updateListener.next(element);
+  }
+  getUpdateListener() {
+    return this.updateListener.asObservable();
   }
 
   getTriggerGetViewMap() {

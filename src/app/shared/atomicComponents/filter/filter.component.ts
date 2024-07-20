@@ -1,5 +1,12 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, Input, Renderer2, ViewChild } from '@angular/core';
+import {
+  Component,
+  Inject,
+  Input,
+  Renderer2,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -274,6 +281,7 @@ export class FilterComponent {
   bodyOptions!: GridStackOptions;
   unitOptions!: GridStackOptions;
   footerOptions!: GridStackOptions;
+  updateSubscription!: Subscription;
 
   activatedRouteSubscription!: Subscription;
 
@@ -299,9 +307,24 @@ export class FilterComponent {
 
       this.getViewMap('00000009');
     });
+
+    this.updateSubscription = this.commonService
+      .getUpdateListener()
+      .subscribe((data: any) => {
+        console.log('updateListener', structuredClone(data));
+
+        this.getViewMap('00000009');
+      });
   }
-  ngOnChanges() {
-    console.log('on changes');
+  ngOnDestroy() {
+    this.updateSubscription && this.updateSubscription.unsubscribe();
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    console.log(
+      'on changes',
+      structuredClone(this.filterPolicy),
+      structuredClone(this.viewMap)
+    );
   }
   ngAfterViewInit() {
     console.log('after view init');
@@ -575,9 +598,12 @@ export class FilterComponent {
           {}
         );
 
-        this.dataPack.completeViewMap = this.completeViewMap;
-        this.dataPack.filterPolicy = this.filterPolicy;
-        this.policyUpdate.next(this.dataPack);
+        // this.dataPack.completeViewMap = this.completeViewMap;
+        // this.dataPack.filterPolicy = this.filterPolicy;
+        // this.policyUpdate.next(this.dataPack);
+
+        this.filterPolicy = { ...this.filterPolicy };
+        this.completeViewMap = { ...this.completeViewMap };
 
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);

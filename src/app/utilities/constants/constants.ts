@@ -334,7 +334,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       type: 0,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
-        source: 'devices',
+        source: 'fields',
         index: false,
         dbType: 0,
         primaryKey: '_id',
@@ -439,110 +439,16 @@ export const NEW_FIELDS_DATA: DataInterface = {
   5: [
     {
       type: 1,
-      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'devices',
         index: false,
         dbType: 0,
-        primaryKey: '_id',
       },
     },
     {
       isVisible: true,
       '1240': {
         valRepresentation: 20,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
-  6: [
-    {
-      type: 6,
-      dbConfig: {
-        source: 'devices',
-        index: false,
-        dbType: 0,
-      },
-    },
-    {
-      isVisible: true,
-      '1240': {
-        valRepresentation: 20, // not sure change later(jacob)
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
-  7: [
-    {
-      type: 7,
-      dbConfig: {
-        source: 'devices',
-        index: false,
-        dbType: 0,
-      },
-    },
-    {
-      isVisible: true,
-      '1240': {
-        valRepresentation: 20, // not sure change later(jacob)
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
-  8: [
-    {
-      type: 8,
-      dbConfig: {
-        source: 'devices',
-        index: false,
-        dbType: 0,
-      },
-    },
-    {
-      isVisible: true,
-      '1240': {
-        valRepresentation: 20, // not sure change later(jacob)
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
-  9: [
-    {
-      type: 9,
-      dbConfig: {
-        source: 'devices',
-        index: false,
-        dbType: 0,
-      },
-    },
-    {
-      isVisible: true,
-      '1240': {
-        valRepresentation: 20, // not sure change later(jacob)
         visible: {
           isVisible: true,
         },
