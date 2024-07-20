@@ -95,7 +95,7 @@
   height: auto !important;
   max-height: 15rem !important;
   display: block !important;
-  overflow-x: hidden;
+  overflow: hidden !important;
 }
 
 ::ng-deep .mat-elevation-z8,
@@ -106,7 +106,8 @@
 .hamburgerOptions {
   display: block !important;
   padding-inline: 1rem;
-  padding-block: 0.5rem;
+  padding-block: 0.1rem;
+  overflow: hidden;
   cursor: pointer;
 
   font-size: var(--tabs-header-font-size);
@@ -115,12 +116,25 @@
   color: var(--body-regular);
 }
 
-.hamburgerOptions:hover {
+.grid-content {
+  width: calc(100% - 2rem);
+  display: flex;
+  height: 100%;
+  justify-content: space-between;
+  padding-inline: 1rem;
+  align-items: center;
+}
+
+.hamLabel:hover {
   background-color: var(--tabs-header-hover-color);
 }
 
-.hamburgerOptions:active {
+.hamLabel:active {
   background-color: var(--tabs-header-click-color);
+}
+
+.dragIcon {
+  cursor: move;
 }
 
 .magicModeTabsHeader {

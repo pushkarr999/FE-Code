@@ -16,7 +16,6 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
-  NEW_FILTER_DATA,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -41,9 +40,12 @@ export class FilterContentComponent implements OnChanges {
   ) {}
   @Input() isMagicModeEnabled: boolean = false;
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
-  @Input() policyUpdate!: Observable<void>;
-  private policyUpdateSubscription!: Subscription;
+  @Input() completeViewMap!: any;
+  // @Input() policyUpdate!: Observable<void>;
+  // private policyUpdateSubscription!: Subscription;
   // @ViewChildren('gridStack') gridStackElements!: QueryList<ElementRef>;
+  
+  viewMap!: ViewMapInterface;
 
   headerGrid!: GridStack;
   bodyGrid!: GridStack;
@@ -90,46 +92,52 @@ export class FilterContentComponent implements OnChanges {
     },
   };
 
-  completeViewMap!: any;
-  viewMap!: ViewMapInterface;
+  // completeViewMap!: any;
+  // viewMap!: ViewMapInterface;
 
   ngOnInit() {
     console.log(
       '...on init inside filter content',
       structuredClone(this.filterPolicy)
     );
-    this.policyUpdateSubscription = this.policyUpdate.subscribe(
-      (dataPack: any) => {
-        console.log('data pack', dataPack);
+    // this.policyUpdateSubscription = this.policyUpdate.subscribe(
+    //   (dataPack: any) => {
+    //     console.log('data pack', dataPack);
 
-        const filterPolicy = dataPack?.filterPolicy;
-        this.completeViewMap = dataPack?.completeViewMap;
-        this.viewMap = dataPack?.completeViewMap?.view;
+    //     const filterPolicy = dataPack?.filterPolicy;
+    //     this.completeViewMap = dataPack?.completeViewMap;
+    //     this.viewMap = dataPack?.completeViewMap?.view;
 
-        if (Object.keys(this.filterPolicy['body']).length > 0) {
-          this.setGridStackOptions();
-          setTimeout(() => {
-            this.initializeGridStack();
-          }, 100);
-        }
-      }
-    );
-    this.commonService.getPageListener().subscribe((page:number)=>{
-      console.log("page listener", structuredClone(this.filterPolicy), structuredClone(this.viewMap));
-      
-    })
+    //     if (Object.keys(this.filterPolicy['body']).length > 0) {
+    //       this.setGridStackOptions();
+    //       setTimeout(() => {
+    //         this.initializeGridStack();
+    //       }, 100);
+    //     }
+    //   }
+    // );
   }
 
   ngOnDestroy() {
-    this.policyUpdateSubscription.unsubscribe();
+    // this.policyUpdateSubscription.unsubscribe();
   }
 
-  ngOnChanges(changes: SimpleChanges) {}
+  ngOnChanges(changes: SimpleChanges) {
+    this.viewMap = this.completeViewMap?.view
+    console.log("These are the changes",structuredClone(this.filterPolicy), structuredClone(this.viewMap));
+    if (Object.keys(this.filterPolicy['body']).length > 0) {
+            this.setGridStackOptions();
+            setTimeout(() => {
+              this.initializeGridStack();
+            }, 100);
+          }
+  }
   ngAfterViewInit() {
     console.log(
       '...after view init inside filter content',
       structuredClone(this.filterPolicy)
     );
+    
   }
 
   setGridStackOptions() {
@@ -227,7 +235,7 @@ export class FilterContentComponent implements OnChanges {
     const header = document.getElementById('headerGridMM');
     if (header) {
       if (this.headerGrid) {
-        this.headerGrid.destroy();
+        // this.headerGrid.destroy();
       }
       // this.setGridStackOptions();
 
@@ -235,11 +243,13 @@ export class FilterContentComponent implements OnChanges {
 
       this.headerGrid.column(12, 'none');
     }
+    console.log("init header grid", this.headerGrid);
+    
     //> body
     const body = document.getElementById('bodyGridMM');
     if (body) {
       if (this.bodyGrid) {
-        this.bodyGrid.destroy();
+        // this.bodyGrid.destroy();
       }
 
       // this.setGridStackOptions();
@@ -266,6 +276,7 @@ export class FilterContentComponent implements OnChanges {
         structuredClone(sections),
         structuredClone(filterBody)
       );
+      console.log("init body grid", this.bodyGrid);
 
       //>FilterGrid
       const filterElement = document.getElementById(sections[0] + 'MM');
@@ -299,7 +310,7 @@ export class FilterContentComponent implements OnChanges {
               action: 'create',
             };
           } else if (dropId == 'newFields') {
-            data = NEW_FILTER_DATA[id];
+            data = NEW_FIELDS_DATA[id];
             item = {
               data: data,
               action: 'create',
@@ -364,7 +375,7 @@ export class FilterContentComponent implements OnChanges {
               action: 'create',
             };
           } else if (dropId == 'newFields') {
-            data = NEW_FILTER_DATA[id];
+            data = NEW_FIELDS_DATA[id];
             item = {
               data: data,
               action: 'create',
@@ -429,7 +440,7 @@ export class FilterContentComponent implements OnChanges {
               action: 'create',
             };
           } else if (dropId == 'newFields') {
-            data = NEW_FILTER_DATA[id];
+            data = NEW_FIELDS_DATA[id];
             item = {
               data: data,
               action: 'create',
@@ -542,7 +553,7 @@ export class FilterContentComponent implements OnChanges {
 
     if (footer) {
       if (this.footerGrid) {
-        this.footerGrid.destroy();
+        // this.footerGrid.destroy();
       }
       // this.setGridStackOptions();
       console.log(
@@ -555,6 +566,7 @@ export class FilterContentComponent implements OnChanges {
 
       this.footerGrid.column(12, 'none');
     }
+    console.log("init footer grid", this.footerGrid);
     console.log('initialized..', this.bodyGrid);
   }
   

@@ -1,3 +1,4 @@
+import { viewMapHelperInterface } from './../../utilities/interfaces/viewMap.interface';
 import { Injectable } from '@angular/core';
 import { FormArray } from '@angular/forms';
 import { GridsterConfig } from 'angular-gridster2';
@@ -31,6 +32,7 @@ export class CommonService {
   selectedElement: GridTypeInterface = {
     key: '',
     grid: '',
+    gridKey: '',
   };
 
   dbConfigDetails!: any;
@@ -43,6 +45,7 @@ export class CommonService {
   rememberMe!: boolean;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   userDetails!: UserDetailInterface;
+  navigationKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
@@ -54,6 +57,7 @@ export class CommonService {
   }>();
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
+  private updateListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface>();
@@ -62,6 +66,7 @@ export class CommonService {
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
   private containerDragOver = new Subject<string>();
   private handleFormDrop = new Subject<string>();
+  private handleFormDelete = new Subject<string>();
   private widgetDragStart = new Subject<{
     event: Event;
     element: GridHTMLElement;
@@ -73,12 +78,38 @@ export class CommonService {
     element: GridHTMLElement;
   }>();
   private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private navigationKeyListener = new BehaviorSubject<string>('');
+  private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
     new BehaviorSubject<boolean>(false);
   private navbarPolicyListener = new BehaviorSubject<{
     [key: string]: { [key: string]: FieldInterface };
   }>({});
 
+
+  setUpdate(element:any){
+    this.updateListener.next(element)
+  }
+  getUpdateListener(){
+    return this.updateListener.asObservable();
+  }
+
+  private triggerGetViewMap = new BehaviorSubject<any>([]);
+  private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
+
+  getTriggerGetViewMap() {
+    return this.triggerGetViewMap.asObservable();
+  }
+  setTriggerGetViewMap(data: any) {
+    this.triggerGetViewMap.next(data);
+  }
+
+  getCommonViewMapSubscription() {
+    return this.setCommonViewMapSubscription.asObservable();
+  }
+  setCommonViewMap(data: any, id?: string) {
+    this.setCommonViewMapSubscription.next({ isCommon: data, id: id });
+  }
   getWidgetDropped() {
     return this.widgetDropped.asObservable();
   }
@@ -100,6 +131,12 @@ export class CommonService {
     this.showHiddenELementListener.next(state);
   }
 
+  setNavigationKey(key: string) {
+    this.navigationKey = key;
+  }
+  getNavigationKey() {
+    return this.navigationKey;
+  }
   getWidgetDragStop() {
     return this.widgetDragStop.asObservable();
   }
@@ -129,6 +166,10 @@ export class CommonService {
     this.loginTokenType = type;
   }
 
+  getHandleFormDelete() {
+    return this.handleFormDelete.asObservable();
+  }
+
   getHandleFormDrop() {
     return this.handleFormDrop.asObservable();
   }
@@ -142,6 +183,9 @@ export class CommonService {
     this.orgList = orgList;
   }
 
+  setHandleFormDelete(formKey: string) {
+    this.handleFormDelete.next(formKey);
+  }
   setHandleFormDrop(formKey: string) {
     this.handleFormDrop.next(formKey);
   }
@@ -175,6 +219,7 @@ export class CommonService {
       localStorage.setItem('rememberMe', rememberMe as any);
     } else {
       localStorage.setItem('rememberMe', rememberMe as any);
+
       sessionStorage.setItem('accessToken', accessToken);
       sessionStorage.setItem('refreshToken', refreshToken);
     }
@@ -193,14 +238,23 @@ export class CommonService {
   getAuthDetail() {
     return this.authDetail;
   }
+
   getAccessToken() {
     return this.accessToken;
   }
   getRefreshToken() {
     return this.refreshToken;
   }
+  setNavbarViewMap(viewMap: any) {
+    return this.navbarViewMapListener.next(viewMap);
+  }
+  getNavbarViewMapSubscription() {
+    return this.navbarViewMapListener.asObservable();
+  }
 
   setCompleteViewMap(completeViewMap: any) {
+    this.viewMap = completeViewMap.view;
+    this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
   }
 

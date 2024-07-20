@@ -40,8 +40,8 @@ import {
   newGETFormat,
 } from 'src/app/utilities/helpers';
 import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
-
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
+
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -1452,14 +1452,44 @@ export class MainComponent {
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       const editMode = this.commonService.getEditMode();
-      if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
+      if (
+        element.cta &&
+        element?.cta['click']?.type === 1 &&
+        !this.magicModeEnabled &&
+        !editMode
+      ) {
         const url: string = element?.cta['click']?.detail?.view as string;
         //  +
         // '/' +
         // element?.cta['click']?.detail?.url;
         let queryParams: any = element?.cta['click']?.detail?.data?.params;
+        console.log(
+          'elementINCTA LISTENER: ',
+          element,
+          url.includes('list'),
+          url
+        );
         if (this.magicModeEnabled) {
           queryParams = { ...queryParams, magic: true };
+        }
+        if (url.includes('list')) {
+          console.log('urlInCtaListener ', element.key);
+          queryParams = {
+            ...queryParams,
+            key: element.key,
+          };
+          this.commonService.setNavigationKey(element.key as string);
+        } else {
+          console.log(
+            'urlInCtaListener ',
+            element,
+            this.commonService.getNavigationKey()
+          );
+
+          queryParams = {
+            ...queryParams,
+            key: this.commonService.getNavigationKey(),
+          };
         }
 
         this.router
@@ -2128,19 +2158,19 @@ export class MainComponent {
 
   getViewMap(_id: string) {
     //! OLD INPUT
-    const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      resource_id: [_id],
-      fields: {
-        projection: {},
-        query: [],
-        fieldViews: [],
-      },
-      collection: 'viewmaps',
-    };
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     projection: {},
+    //     query: [],
+    //     fieldViews: [],
+    //   },
+    //   collection: 'viewmaps',
+    // };
 
     // const data = {
     //   orgs_id: '00000002',
@@ -2154,15 +2184,30 @@ export class MainComponent {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
+
+    const data = {
+      orgs_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      actionType: 3,
+      source: 'viewmaps',
+      // resourceId: '00000001',
+      viewType: 0,
+    };
     this.isLoading = true;
-    this.backendService.read(data).subscribe(
+    this.backendService.getViewMap(data).subscribe(
       (result: any) => {
+        this.isLoading = false;
+
         console.log('!! response from read', result);
 
         this.isLoading = false;
 
-        this.viewMap = result.result.data.view;
-        this.sourceCollection = result.result.data.source;
+        this.viewMap = result.data[0].view;
+        this.sourceCollection = result.data[0].source;
+        // this.viewMap = result.result.data.view;
+        // this.sourceCollection = result.result.data.source;
+        this.commonService.setNavbarViewMap(structuredClone(result.data[0]));
 
         const [
           fieldKeys,
@@ -2181,10 +2226,40 @@ export class MainComponent {
 
         this.getViewData(query, projection, fieldviews_id);
       },
-      (error) => {
-        console.log('!! error from read', error);
+      (err) => {
+        console.log('!! error from getViewMap', err);
       }
     );
+    // this.backendService.read(data).subscribe(
+    //   (result: any) => {
+    //     console.log('!! response from read', result);
+
+    //     this.isLoading = false;
+
+    //     this.viewMap = result.result.data.view;
+    //     this.sourceCollection = result.result.data.source;
+
+    //     const [
+    //       fieldKeys,
+    //       fieldViewIDs,
+    //       tableKeys,
+    //       tableViewIDs,
+    //       tableProjection,
+    //     ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+
+    //     let query: any = [[]];
+    //     let projection = fieldKeys;
+    //     let fieldviews_id: string[] = fieldViewIDs || [];
+
+    //     this.fieldViewIds = fieldViewIDs || [];
+    //     this.fieldProjection = projection;
+
+    //     this.getViewData(query, projection, fieldviews_id);
+    //   },
+    //   (error) => {
+    //     console.log('!! error from read', error);
+    //   }
+    // );
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
@@ -2443,27 +2518,6 @@ export class MainComponent {
       },
       collection: 'fields',
     };
-
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: {
-    //     projection: {
-    //       fieldListTable: {
-    //         label: 1,
-    //         key: 1,
-    //       },
-    //     },
-    //     query: [
-    //       ['fieldListTable', 'skip', 0],
-    //       // ["name","groupList",""]
-    //     ],
-    //     fieldViews: ['00000125', '00000124', '00000123', '00000130'],
-    //   },
-    //   collection: 'fields',
-    // };
 
     this.backendService.read(data).subscribe(
       (result: any) => {

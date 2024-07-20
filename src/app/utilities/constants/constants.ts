@@ -6,7 +6,14 @@ export const LINK_EXPIRY_TIME = 900000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 
+export const VIEW_MAP_TYPE: EnumInterface = {
+  0: 'NAVBAR',
+  1: 'LIST',
+  2: 'DETAIL',
+  3: 'SEARCH',
+};
 export const VAL_REPRESENTATION: EnumInterface = {
+  //! If changing any value then also change EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION
   0: 'TEXT',
   1: 'DIVIDER',
   2: 'BUTTON',
@@ -58,7 +65,22 @@ export const GRID_TYPES: EnumInterface = {
   6: 'column',
 };
 
-export const TYPE_ENUM: EnumInterface = {
+export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
+  0: '20',
+  1: '11',
+  2: '11',
+  3: '11',
+  4: '20',
+  5: '18',
+  6: '20',
+  7: '20',
+  8: '20',
+  9: '20',
+  // 10: 'self field',
+  11: '11',
+};
+
+export const TYPE_ENUM_ICON: EnumInterface = {
   0: 'boolean',
   1: 'integer',
   2: 'float',
@@ -72,6 +94,21 @@ export const TYPE_ENUM: EnumInterface = {
   // 10: 'self field',
   11: 'integer',
 };
+
+// 0 - boolean
+// 1 - Integer
+// 2 - float
+// 3 - string
+// 4 - selection
+// 5 - Date and time
+// 6 - one2many
+// 7 - many2one
+// 8 - many2many
+// 9 - related field
+// 10 - self field
+// 11 - count
+// 12 - collection
+// 13 - searchField
 
 export const valTypeData: { [key: number]: any } = {
   0: [
@@ -209,6 +246,8 @@ export const FIELD_PROPERTIES = [
   'parsing.db2device.dependentField',
   'validation',
   'query.userQuery',
+  'expr.user',
+  'expr.default',
   'query.defaultQuery',
   'realTimeUpdate',
   'getSource',
@@ -238,6 +277,12 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.theme',
   '1440.theme',
   '2000.theme',
+  '1440.defaultView',
+  '1240.defaultView',
+  '900.defaultView',
+  '600.defaultView',
+  '500.defaultView',
+
   '900.visible',
   '1240.visible',
   '1440.visible',
@@ -246,6 +291,8 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.isVisible',
   '1440.isVisible',
   '2000.isVisible',
+  '500.isVisible',
+  '600.isVisible',
   '900.valRepresentation',
   '1240.valRepresentation',
   '1440.valRepresentation',
@@ -269,12 +316,15 @@ export const FIELDVIEW_PROPERTIES = [
   'affected',
   'elementType',
   '_id',
+  'allowedView',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
+  0: 'TABLE',
   2: 'TABS_WITHOUT_PAGINATION',
   5: 'INFO_CARDS',
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
+  8: 'DROPDOWN_WITH_MULTISELECT',
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
@@ -282,7 +332,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       type: 0,
       dbConfig: {
-        source: 'devices',
+        source: 'fields',
         index: false,
         dbType: 0,
       },
@@ -290,7 +340,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 6,
+        valRepresentation: 11,
         visible: {
           isVisible: true,
         },
@@ -301,10 +351,30 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-};
-
-export const NEW_FILTER_DATA: DataInterface = {
-  0: [
+  13: [
+    {
+      type: 1,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 11,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  1: [
     {
       type: 1,
       dbConfig: {
@@ -327,6 +397,30 @@ export const NEW_FILTER_DATA: DataInterface = {
       },
     },
   ],
+  5: [
+    {
+      type: 1,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 20,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+
 };
 
 export const NEW_COMPONENT_DATA: DataInterface = {
@@ -347,10 +441,254 @@ export const NEW_COMPONENT_DATA: DataInterface = {
           isVisible: true,
         },
         layout: {
-          rows: 1,
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  3: [
+    {
+      type: 3,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 14,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 5,
           cols: 1,
         },
       },
     },
   ],
 };
+
+export const FORM_FIELDS: DataInterface = {
+  newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+  components: [],
+  existingField: true,
+};
+
+export const CONTAINER_FIELDS: DataInterface = {
+  newFields: [],
+  components: ['0'],
+  existingField: false,
+};
+
+export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
+  list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
+  detail: [
+    ['0', '1', '2'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+    [0, 1, 3, 4, 5, 6, 7, 8, 9],
+  ],
+  search: [[], ['10'], [7,0,5]],
+  navbar: [['3'], ['0']],
+};
+
+export const COMPONENT_LIST: any = [
+  {
+    icon: 'form',
+    help: 'form',
+    id: 0,
+    data: [
+      {
+        type: 3,
+        dbConfig: {
+          source: 'devices',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          valRepresentation: 27,
+          visible: {
+            isVisible: true,
+          },
+          visibility: 3,
+          layout: {
+            rows: 5,
+            cols: 1,
+          },
+          key: 'Text123',
+        },
+      },
+    ],
+  },
+  {
+    icon: 'tab',
+    id: 1,
+    help: 'tab',
+    defaultDisabled: true,
+  },
+  {
+    icon: 'table',
+    id: 2,
+    defaultDisabled: true,
+    help: 'table',
+  },
+  {
+    icon: 'accordion',
+    id: 3,
+    help: 'accordion',
+    defaultDisabled: true,
+  },
+];
+
+export const NEW_FIELD_LIST: any = [
+  {
+    icon: 'integer',
+    help: 'integer',
+    id: 0,
+    data: [
+      {
+        type: 1,
+        dbConfig: {
+          source: 'devices',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          valRepresentation: 11,
+          label: 'Search',
+          visible: {
+            isVisible: true,
+          },
+          visibility: 3,
+          layout: {
+            rows: 5,
+            cols: 10,
+          },
+          key: 'Text123',
+        },
+      },
+    ],
+  },
+  {
+    icon: 'float',
+    help: 'float',
+    id: 1,
+    data: [
+      {
+        type: 2,
+        dbConfig: {
+          source: 'devices',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          valRepresentation: 11,
+          label: 'Search',
+          visible: {
+            isVisible: true,
+          },
+          visibility: 3,
+          layout: {
+            rows: 5,
+            cols: 10,
+          },
+          key: 'Text123',
+        },
+      },
+    ],
+  },
+  {
+    icon: 'string',
+    help: 'string',
+    id: 2,
+    data: [
+      {
+        type: 3,
+        dbConfig: {
+          source: 'devices',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          valRepresentation: 0,
+          label: 'Search',
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            rows: 5,
+            cols: 10,
+          },
+          key: 'Text123',
+        },
+      },
+    ],
+  },
+  {
+    icon: 'boolean',
+    id: 3,
+    defaultDisabled: true,
+    help: 'boolean',
+  },
+  {
+    icon: 'datetime',
+    id: 4,
+    defaultDisabled: true,
+    help: 'datetime',
+  },
+  {
+    id: 5,
+    icon: 'selection',
+    defaultDisabled: true,
+    help: 'selection',
+  },
+  {
+    id: 6,
+    icon: 'one2many',
+    defaultDisabled: true,
+    help: 'one2many',
+  },
+  {
+    id: 7,
+    icon: 'many2one',
+    defaultDisabled: true,
+    help: 'many2one',
+  },
+  {
+    id: 8,
+    icon: 'many2many',
+    defaultDisabled: true,
+    help: 'many2many',
+  },
+  {
+    id: 9,
+    icon: 'link',
+    defaultDisabled: true,
+    help: 'link',
+  },
+];
+
+export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];

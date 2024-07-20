@@ -1,5 +1,6 @@
 export default interface FieldInterface {
   gridKey?: string;
+  allowedView?: string[];
   type?: number;
   action?: string;
   stroke?: boolean;
@@ -49,7 +50,7 @@ export default interface FieldInterface {
     key: string;
     label?: string;
     fValue?: any;
-    canEdit: boolean;
+    canEdit?: boolean;
   }>;
   placeholder?: string;
   sId?: string;
@@ -113,4 +114,10 @@ export default interface FieldInterface {
   data?: any;
   skipValidation?: boolean; // if true remove restriction or validation from component
   canBeCopied?: boolean;
+  dbConfig?: {
+    source: string;
+  }
+  relation?: {
+    source: string;
+  }
 }

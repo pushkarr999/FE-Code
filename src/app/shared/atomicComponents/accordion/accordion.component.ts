@@ -1,7 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ViewChild } from '@angular/core';
 import { GridsterConfig } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -13,6 +15,7 @@ export class AccordionComponent {
   @Input() element!: FieldInterface;
   @Input() gridsterPolicy!: { [key: string]: FieldInterface };
   appIcon: FieldInterface = {};
+  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION
   expansionPanelIcon: FieldInterface = {
     fValue: 'downArrow',
     key: 'expansionPanel',

@@ -19,6 +19,23 @@ export class MagicCheckboxComponent implements OnInit {
     this.onChange(this.element.fValue);
   }
 
+  toggleArrayCheckbox(event: any, key: string) {
+    console.log('toggleArrayCheckbox ', event, key);
+    if (this.element.fValue == undefined) {
+      this.element.fValue = [];
+    }
+    const index = this.element.fValue.findIndex((value: string) => {
+      return value == key;
+    });
+    if (index == -1) {
+      this.element.fValue.push(key);
+    } else {
+      this.element.fValue.splice(index, 1);
+    }
+    this.emitClick.emit(this.element.fValue);
+    this.onChange(this.element.fValue);
+    console.log('toggle toggle', this.element);
+  }
   ngOnInit(): void {
     console.log('Element in checkbox ', this.element);
   }

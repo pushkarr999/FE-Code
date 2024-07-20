@@ -1,7 +1,8 @@
 .formContainer {
-  width: 100%;
+  width: calc(100% - 2rem);
   height: 100%;
   display: flex;
+  margin: 1rem;
 
   // gap: 1rem;
   .formColumn {
@@ -33,11 +34,12 @@
   padding-inline: 1rem;
 }
 
-.grid-stack-item {
-  margin: 1rem;
+.fillElement {
+  height: calc(100% - 1rem);
+  width: calc(100% - 2rem);
 }
 
-.fillElement {
-  height: calc(100%);
-  width: calc(100% - 2rem);
+::ng-deep .grid-stack-placeholder > .placeholder-content {
+  background-color: transparent;
+  border: 0px !important;
 }

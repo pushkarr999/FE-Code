@@ -1,0 +1,98 @@
+<div #popupContainer class="popupContainer">
+  <div class="popupHeader">
+    <div class="headerContainer">
+      <mat-icon
+        svgIcon="modalBack"
+        (click)="goBack()"
+        *ngIf="breadcrumb.length >= 2"
+      ></mat-icon>
+      <div class="titleContainer">
+        <div
+          class="breadcrumbIcon"
+          (click)="dropDown()"
+          *ngIf="breadcrumb.length >= 2"
+        >
+          <span class="popup-title">...></span>
+        </div>
+        <div
+          *ngIf="showDropdown && breadcrumb.length >= 2"
+          class="items-container"
+        >
+          <div class="items-list">
+            <div
+              *ngFor="let item of breadcrumb; let i = index"
+              class="item"
+              [ngClass]="{ editing: breadcrumb.length - 1 == i }"
+            >
+              {{ item.label }}
+            </div>
+          </div>
+        </div>
+        <div class="popup-title">{{ currentTitle }}</div>
+      </div>
+      <mat-icon
+        class="headerCross"
+        svgIcon="modalcross"
+        (click)="close()"
+      ></mat-icon>
+    </div>
+  </div>
+
+  <div class="popupBody" #scrollMe>
+    <!-- display -->
+    <div class="searchBorder" *ngIf="1">
+      <div class="inputContainer">
+        <mat-icon class="searchIcon" svgIcon="search"></mat-icon>
+        <input
+          type="text"
+          placeholder="Search"
+          class="searchBar"
+          #searchInput
+          (input)="applyFilter(searchInput.value)"
+        />
+      </div>
+    </div>
+    <div class="displayModel">
+    <div *ngFor="let oneLabel of filteredLabels; let i = index">
+      <div class="labelContainer" [class.no-icon]="{type: oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8}">
+        <div
+          class="popupLabels"
+          (click)="selectModel(oneLabel._id)"
+          [ngClass]="{ editing: oneLabel.selected }"
+        >
+          <div class="labelText">{{ oneLabel.label }}</div>
+        </div>
+        <div
+          class="relationalButton"
+          (click)="
+            showSubModel(
+              oneLabel.label,
+              oneLabel.key,
+              oneLabel['relation.source'],
+              oneLabel['dbConfig.source'],
+              oneLabel
+            )
+          "
+          *ngIf="oneLabel.type == 6 || oneLabel.type == 7 || oneLabel.type == 8"
+          [ngClass]="{type: oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8}"
+        >
+          <mat-icon
+            class="modalCross"
+            style="width: 1rem; height: 1rem"
+            svgIcon="rightArrow"
+          ></mat-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="popupFooter">
+    <div class="footerContainer">
+      <div *ngIf="1" class="icon-text" (click)="action()">
+        <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
+        <span class="save">Save</span>
+      </div>
+    </div>
+  </div>
+</div>

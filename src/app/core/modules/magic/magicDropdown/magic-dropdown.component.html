@@ -8,15 +8,20 @@
     <div class="dropdown">
       <mat-select class="matSelect" #dropdown [disabled]="!element.canEdit" [(ngModel)]="element.fValue"
         (selectionChange)="selectionChange($event)" (openedChange)="(dropdown.toggle)" [placeholder]="'placeholder'"
-        (valueChange)="changeViewType()">
+        [multiple]="element.elementType==8" (valueChange)="changeViewType()">
         <!-- <mat-option *ngIf="element?.valueOptions?.length == 0 " value="null" class="matOptions">
           <mat-icon svgIcon="loader"></mat-icon>
         </mat-option> -->
-        <div class="optionDiv" *ngFor="let data of element.valueOptions">
-          <mat-option class="matOption" [value]="data.key" *ngIf="data.label != ''">{{
-            data.label
-            }}</mat-option>
-        </div>
+        <ng-container *ngIf="!element.isLoading">
+          <div class="optionDiv" *ngFor="let data of element.valueOptions">
+            <mat-option class="matOption" [value]="data.key" *ngIf="data.label != ''">{{
+              data.label
+              }}</mat-option>
+          </div>
+        </ng-container>
+        <mat-option class="matOption" [value]="" *ngIf="element.isLoading">
+          <div class="loader"></div>
+        </mat-option>
       </mat-select>
       <mat-icon class="dropdownIcon" [ngClass]="{
             dropDownOpen: !dropdown.panelOpen,

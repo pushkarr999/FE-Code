@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, Input, Renderer2, ViewChild } from '@angular/core';
+import { Component, Inject, Input, Renderer2, SimpleChanges, ViewChild } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import {
   GridItemHTMLElement,
@@ -8,7 +8,7 @@ import {
   GridStackOptions,
 } from 'gridstack';
 import { GridstackComponent } from 'gridstack/dist/angular';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
@@ -269,20 +269,26 @@ export class FilterComponent {
   bodyOptions!: GridStackOptions;
   unitOptions!: GridStackOptions;
   footerOptions!: GridStackOptions;
+  updateSubscription!: Subscription
 
   ngOnInit() {
     console.log('on init', structuredClone(this.element));
     //! Do not remove this
     this.getViewMap('00000009');
-    this.commonService.getPageListener().subscribe((page:number)=>{
 
-      // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
+
+    this.updateSubscription = this.commonService.getUpdateListener().subscribe((data:any)=>{
+
+      console.log("updateListener", structuredClone(data));
       
         this.getViewMap('00000009');
     })
   }
-  ngOnChanges() {
-    console.log('on changes');
+  ngOnDestroy(){
+    this.updateSubscription && this.updateSubscription.unsubscribe()
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    console.log('on changes', structuredClone(this.filterPolicy), structuredClone(this.viewMap));
   }
   ngAfterViewInit() {
     console.log('after view init');
@@ -547,9 +553,12 @@ export class FilterComponent {
           {}
         );
 
-        this.dataPack.completeViewMap = this.completeViewMap;
-        this.dataPack.filterPolicy = this.filterPolicy;
-        this.policyUpdate.next(this.dataPack);
+        // this.dataPack.completeViewMap = this.completeViewMap;
+        // this.dataPack.filterPolicy = this.filterPolicy;
+        // this.policyUpdate.next(this.dataPack);
+
+        this.filterPolicy = {...this.filterPolicy}
+        this.completeViewMap = {...this.completeViewMap}
 
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
@@ -671,18 +680,18 @@ export class FilterComponent {
     });
   }
 
-  removeChip(filter: any, abc: any, index: number) {
-    console.log('remove chip..', filter, abc.fValue, index);
+  removeChip(filter: any, section: any, index: number) {
+    console.log('remove chip..', filter, section.fValue, index);
 
-    const ind = abc.fValue.findIndex((obj: any) => obj.key === filter.key);
+    const ind = section.fValue.findIndex((obj: any) => obj.key === filter.key);
     if (ind != 0) {
-      abc.fValue.splice(index - 1, 2);
+      section.fValue.splice(index - 1, 2);
     } else if (ind == 0) {
-      abc.fValue.splice(index, 2);
+      section.fValue.splice(index, 2);
     }
     // fValue = fValue.filter((obj:string)  => obj !== filter);
     if (this.element.childs !== undefined) {
-      this.element.childs['Filter'].fValue = abc.fValue;
+      this.element.childs['Filter'].fValue = section.fValue;
 
       //remove the check from filter section
       if (this.element.childs['Filter'].childs !== undefined) {
@@ -692,7 +701,7 @@ export class FilterComponent {
           }
         }
       }
-      this.element.fValue[0].data = abc.fValue;
+      this.element.fValue[0].data = section.fValue;
     }
   }
 

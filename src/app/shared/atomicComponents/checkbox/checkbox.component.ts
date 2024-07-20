@@ -19,8 +19,6 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() rowValue!: any;
 
   ngOnInit(): void {
-    console.log('check box init element', structuredClone(this.element));
-
     this.element = structuredClone(this.element);
     if (this.rowValue !== undefined) {
       if (this.element.valueOptions !== undefined)

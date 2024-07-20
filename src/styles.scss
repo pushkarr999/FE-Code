@@ -6,11 +6,10 @@
 @import url("app/utilities/constants/constants.scss");
 
 @import "@danielmoncada/angular-datetime-picker/assets/style/picker.min.css";
-// @import "../node_modules/gridstack/dist/gridstack.css";
-// @import "../node_modules/gridstack/dist/gridstack-extra.css";
 @import "../src/assets/styles/gridstack.scss";
 @import "../src/assets/styles/gridstack-extra.scss";
-// @import "../src/assets/styles/gridstack-extra.min.scss";
+// @import "../node_modules/gridstack/dist/gridstack.css";
+// @import "../node_modules/gridstack/dist/gridstack-extra.css";
 
 .mat-mdc-standard-chip .mdc-evolution-chip__action--primary {
   padding: 0 !important;
@@ -18,16 +17,6 @@
 
 body {
   margin: 0;
-}
-
-.grid-stack-item {
-  &.ui-resizable-autohide > .ui-resizable-handle {
-    display: none;
-  }
-
-  &.ui-resizable-autohide:hover > .ui-resizable-handle {
-    display: block;
-  }
 }
 
 @font-face {

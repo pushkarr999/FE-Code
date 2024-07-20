@@ -22,7 +22,7 @@ export class MagicTextareaComponent implements OnInit {
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80vh', // 55rem
-      width: '55rem', // 35rem
+      width: '80vw', // 35rem
       data: { element: this.selectedElement },
     });
   }
@@ -35,8 +35,8 @@ export class MagicTextareaComponent implements OnInit {
       // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
       if (this.isExpression) {
         console.log('setting expression ', this.selectedElement, newCode);
-        this.selectedElement['query.userQuery'] = newCode;
-        this.element.fValue = newCode;
+        this.selectedElement['expr.user'] = newCode;
+        this.element.fValue = JSON.stringify(newCode);
       } else {
         if (
           (newCode != undefined && newCode.includes('\n')) ||
@@ -46,6 +46,8 @@ export class MagicTextareaComponent implements OnInit {
 
           newCode = this.removeSpacesOutsideQuotes(newCode);
         }
+        this.element.fValue = newCode;
+        this.selectedElement = { ...this.selectedElement, '1240.theme': {} };
         this.selectedElement['1240.theme'] = newCode;
         console.log(
           'selected element',

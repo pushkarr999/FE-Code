@@ -1,3 +1,4 @@
+
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -30,39 +31,56 @@ import ViewMapInterface, {
 export class DetailViewComponent implements OnInit, OnDestroy {
   viewMap!: ViewMapInterface;
   viewMapId: string = '00000002';
+  genericViewMap!: ViewMapInterface;
+  genericViewMapId: string = '00000002';
+
+  isGenericSelected: boolean = true;
   resourceId!: string;
+  viewMapKey!: string;
   collection!: string;
   isMagicModeEnabled: boolean = false;
   isBodyLoading!: boolean;
+  noViewMapFound: boolean = false;
   fields!: FieldInterface[];
   fieldViews!: FieldInterface[];
   data: any;
 
+  genericFields!: FieldInterface[];
+  genericFieldViews!: FieldInterface[];
+  genericdata: any;
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {},
     body: {},
     footer: {},
   };
+  genericGridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } =
+    {
+      header: {},
+      body: {},
+      footer: {},
+    };
   isLoading: Boolean = true;
   subscription!: Subscription;
   pageListener!: Subscription;
   magicListener!: Subscription;
+  viewMapType!: string;
   ngOnInit(): void {
-    setTimeout(() => {
-      this.getViewMap('00000002');
-    }, 2000);
-
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
     }
+    setTimeout(() => {
+      if (!this.isMagicModeEnabled) {
+        this.getViewMap();
+      }
+    }, 2000);
 
     this.pageListener = this.commonService
       .getPageListener()
       .subscribe((data) => {
         this.viewMap = this.commonService.getViewDetails().viewMap;
         this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        console.log('get page listener ', data);
-        this.getViewMap('00000002');
+        console.log('get page listener ', data, this.viewMapType);
+        this.getViewMap(this.viewMapType);
       });
     this.subscription = this.commonService
       .getCtaListener()
@@ -74,13 +92,45 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
       });
 
+    this.commonService.getCommonViewMapSubscription().subscribe((data: any) => {
+      console.log('calling viewMapSubscription ', data);
+      if (data.hasOwnProperty('isCommon')) {
+        this.isGenericSelected = data.isCommon;
+      }
+      if (data.hasOwnProperty('id') && data.id != undefined) {
+        this.viewMapType = data.id;
+        this.getViewMap(data.id);
+      }
+    });
+
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['resourceId'] != undefined) {
         this.resourceId = params['resourceId'];
+      } else if (params['magic'] != 'true') {
+        console.log(
+          'route parameter ',
+          params,
+          params['magic'],
+          typeof params['magic'],
+          this.route.url
+        );
+        const url = this.route.url.replace('detail', 'list');
+        this.route.navigateByUrl(url);
       }
+
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
+      }
+      this.commonService.setNavigationKey(params['key']);
+    });
+    this.commonService.getTriggerGetViewMap().subscribe((data: any) => {
+      console.log('trgigger getViewMap', data);
+      if (data.length > 0 && this.resourceId == undefined) {
+        this.getViewMap(data[0]._id, true);
+        if (data[1] !== undefined) {
+          this.getViewMap(data[1]._id);
+        }
       }
     });
 
@@ -88,15 +138,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         console.log('Got to magic mode', element);
-        if (typeof element['isMagicEnabled'] == 'boolean')
+        if (typeof element['isMagicEnabled'] == 'boolean') {
           this.isMagicModeEnabled = element['isMagicEnabled'];
+        }
       });
   }
 
   ngOnDestroy() {
-    this.subscription.unsubscribe();
-    this.pageListener.unsubscribe();
-    this.magicListener.unsubscribe();
+    if (this.subscription) this.subscription.unsubscribe();
+
+    if (this.pageListener) this.pageListener.unsubscribe();
+
+    if (this.magicListener) this.magicListener.unsubscribe();
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -123,20 +176,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     private snackBar: MatSnackBar
   ) {}
 
-  getViewMap(_id: string) {
-    const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      resource_id: [_id],
-      fields: {
-        projection: {},
-        query: [],
-        fieldViews: [],
-      },
-      collection: 'viewmaps',
-    };
+  getViewMap(type?: string, isGeneric?: boolean) {
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     projection: {},
+    //     query: [],
+    //     fieldViews: [],
+    //   },
+    //   collection: 'viewmaps',
+    // };
 
     // const data = {
     //   orgs_id: '00000002',
@@ -150,41 +203,155 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
-
+    const data: any = {
+      orgs_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      actionType: 2,
+      source: this.collection,
+      viewType: 2,
+      resourceId: this.resourceId,
+    };
+    console.log('getVIEWMAP ', type, ' data ', data);
+    if (type != undefined && type.length > 0) {
+      data['actionType'] = 3;
+      data['type'] = type;
+    }
+    console.log('isMagicModeEnabled ', this.isMagicModeEnabled);
     this.isLoading = true;
     this.isBodyLoading = true;
-    this.backendService.read(data).subscribe(
+    this.noViewMapFound = false;
+
+    this.backendService.getViewMap(data).subscribe(
       (result: any) => {
-        console.log('!! response from read', result);
+        console.log('!! response from getViewMap', result);
         this.isLoading = false;
-
+        let completeViewMap!: any;
+        // = result.data[0];
+        result.data.forEach((data: any) => {
+          if (data.type !== '00000000') {
+            completeViewMap = data;
+            this.viewMapType = data.type;
+          } else {
+            // setTimeout(() => {
+            // }, 10000);
+            // completeViewMap = data;
+            //   completeViewMap = data;
+            // } else {
+            this.getGenericViewMap(data);
+          }
+        });
         // this.tableData = [];
+        // // ! change because type specific viewMap will not be on first position always
 
-        this.commonService.setCompleteViewMap(result.result.data);
-        this.viewMap = structuredClone(result.result.data.view);
-        this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+        if (completeViewMap != undefined) {
+          this.commonService.setCompleteViewMap(completeViewMap);
+          this.viewMap = structuredClone(completeViewMap.view);
+          this.commonService.setViewDetails(this.viewMap, this.viewMapId);
 
-        const [
-          fieldKeys,
-          fieldViewIDs,
-          tableKeys,
-          tableViewIDs,
-          tableProjection,
-        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-        let query: any = [['_id', 'eq', this.resourceId]];
-        let projection = fieldKeys;
-        let fieldviews_id: string[] = fieldViewIDs || [];
+          const [
+            fieldKeys,
+            fieldViewIDs,
+            tableKeys,
+            tableViewIDs,
+            tableProjection,
+          ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+          let query: any = [['_id', 'eq', this.resourceId]];
+          let projection = fieldKeys;
+          let fieldviews_id: string[] = fieldViewIDs || [];
 
-        this.getViewData(query, projection, fieldviews_id);
+          this.getViewData(query, projection, fieldviews_id);
+        }
       },
       (error) => {
         console.log('!! error from read', error);
-        this.isLoading = true;
+        this.isLoading = false;
         this.isBodyLoading = false;
+        this.noViewMapFound = true;
       }
     );
   }
-  getViewData(query: any, projection: any, fieldviews_id: string[]) {
+  getGenericViewMap(type?: string) {
+    console.log('$getting generic view map', type);
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     projection: {},
+    //     query: [],
+    //     fieldViews: [],
+    //   },
+    //   collection: 'viewmaps',
+    // };
+
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     query: [[]],
+    //   },
+    //   fieldViews: [],
+    //   collection: 'viewmaps',
+    // };
+    const data: any = {
+      orgs_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      actionType: 2,
+      source: this.collection,
+      viewType: 2,
+      resourceId: this.resourceId,
+    };
+    // if (type != undefined && type.length > 0) {
+    //   data['actionType'] = 3;
+    //   data['type'] = type;
+    // }
+    // console.log('isMagicModeEnabled ', this.isMagicModeEnabled);
+    // this.isLoading = true;
+    // this.isBodyLoading = true;
+
+    let completeViewMap: any = type;
+    // = result.data[0];
+
+    // this.tableData = [];
+    // // ! change because type specific viewMap will not be on first position always
+
+    if (completeViewMap != undefined) {
+      this.genericViewMapId = completeViewMap._id;
+      this.commonService.setCompleteViewMap(completeViewMap);
+      this.genericViewMap = structuredClone(completeViewMap.view);
+      this.commonService.setViewDetails(
+        this.genericViewMap,
+        this.genericViewMapId
+      );
+
+      const [
+        fieldKeys,
+        fieldViewIDs,
+        tableKeys,
+        tableViewIDs,
+        tableProjection,
+      ] = getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {});
+      let query: any = [['_id', 'eq', this.resourceId]];
+      let projection = fieldKeys;
+      let fieldviews_id: string[] = fieldViewIDs || [];
+
+      this.getViewData(query, projection, fieldviews_id, true);
+    }
+  }
+  getViewData(
+    query: any,
+    projection: any,
+    fieldviews_id: string[],
+    isGeneric?: boolean
+  ) {
+    console.log('$getting generic view map', isGeneric);
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -215,31 +382,62 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     this.backendService.read(data).subscribe(
       (result: any) => {
+        console.log(
+          '!! result of getViewData()',
+          this.genericViewMap,
+          this.viewMap,
+          isGeneric,
+          result,
+          data
+        );
         this.isLoading = false;
-        this.fields = result.result.fields;
-        this.fieldViews = result.result.fieldView;
-        this.data = result.result.data;
-        console.log('search result: ', result);
+        if (isGeneric) {
+          this.genericFields = result.result.fields;
+          this.genericFieldViews = result.result.fieldView;
+          this.genericdata = result.result.data || {};
+        } else {
+          this.fields = result.result.fields;
+          this.fieldViews = result.result.fieldView;
+          this.data = result.result.data || {};
+        }
+        console.log('search result: ', result, 'viewMap ', this.viewMap);
         // makeGridsterPolicy()
         // ! softCode this later
-        this.gridsterPolicy['header'] = structuredClone(
-          this.viewMap.header
-        ) as any;
+        if (isGeneric) {
+          this.genericGridsterPolicy['header'] = structuredClone(
+            this.genericViewMap.header
+          ) as any;
+        } else {
+          this.gridsterPolicy['header'] = structuredClone(
+            this.viewMap.header
+          ) as any;
+        }
         makeGridsterPolicy(
-          this.gridsterPolicy['header'],
+          isGeneric
+            ? this.genericGridsterPolicy['header']
+            : this.gridsterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
           result.result.data
         );
-
-        this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
+        if (isGeneric) {
+          this.genericGridsterPolicy['body'] = structuredClone(
+            this.viewMap.body
+          ) as any;
+        } else {
+          this.gridsterPolicy['body'] = structuredClone(
+            this.viewMap.body
+          ) as any;
+        }
         makeGridsterPolicy(
-          this.gridsterPolicy['body'],
+          isGeneric
+            ? this.genericGridsterPolicy['body']
+            : this.gridsterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
           result.result.data
         );
-        console.log('New gridster', structuredClone(this.gridsterPolicy));
+        // console.log('New gridster', structuredClone(this.gridsterPolicy));
         this.gridsterPolicy['footer'] = structuredClone(this.viewMap['footer']);
         makeGridsterPolicy(
           this.gridsterPolicy['footer'],
@@ -251,7 +449,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           'New gridster after footer',
           structuredClone(this.gridsterPolicy)
         );
-        this.makePolicy();
+        if (isGeneric) {
+          this.makeGenericPolicy();
+        } else this.makePolicy();
       },
       (error) => {
         console.log('!! error from read', error);
@@ -275,17 +475,55 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
 
     this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
-    makeGridsterPolicy(
+    console.log(
+      '$making grdimensional policy ',
       this.gridsterPolicy['body'],
       this.fields,
-      this.fieldViews,
-      this.data,
+      this.fieldViews
+    );
+    if (this.gridsterPolicy['body'])
+      makeGridsterPolicy(
+        this.gridsterPolicy['body'],
+        this.fields,
+        this.fieldViews,
+        this.data,
+        0,
+        0,
+        0,
+        this.commonService
+      );
+    console.log('New gridster', structuredClone(this.gridsterPolicy));
+    this.isBodyLoading = false;
+  }
+  makeGenericPolicy() {
+    this.genericGridsterPolicy['header'] = structuredClone(
+      this.genericViewMap.header
+    ) as any;
+    makeGridsterPolicy(
+      this.genericGridsterPolicy['header'],
+      this.genericFields,
+      this.genericFieldViews,
+      this.genericdata,
       0,
       0,
       0,
       this.commonService
     );
-    console.log('New gridster', structuredClone(this.gridsterPolicy));
+
+    this.genericGridsterPolicy['body'] = structuredClone(
+      this.genericViewMap.body
+    ) as any;
+    makeGridsterPolicy(
+      this.genericGridsterPolicy['body'],
+      this.genericFields,
+      this.genericFieldViews,
+      this.genericdata,
+      0,
+      0,
+      0,
+      this.commonService
+    );
+    console.log('New gridster', structuredClone(this.genericGridsterPolicy));
     this.isBodyLoading = false;
   }
   updateAPI(item: FieldInterface) {

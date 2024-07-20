@@ -2,7 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { TYPE_ENUM } from 'src/app/utilities/constants/constants';
+import { TYPE_ENUM_ICON } from 'src/app/utilities/constants/constants';
 import {
   parseInfixToJSON,
   jsonToInfix,
@@ -51,8 +51,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
   //     ['and', ['location', 'gte', 'mumbai'], ['location', 'gte', 'mumbai2']],
   //   ],
   // ];
-  expression: any =
-    '_id == 1 and fields.desc == True and ( country_id == 001 or phone_sanitized == "" or ( email == "" and lang == "en_IN" ) or type == "contact" )';
+  // expression: any =
+  //   '_id == 1 and fields.desc == True and ( country_id == 001 or phone_sanitized == "" or ( email == "" and lang == "en_IN" ) or type == "contact" )';
+  // expression: any = '_id eq 1 ';
+  expression =
+    "deviceCount eq '11' and deviceCount eq 1 and (devicetypes_id eq 1 or (devicetypes_id gte '12' and key eq 'ee') )";
   expressionBuilderArray: any = {
     // operator: 'and',
     // expression: [
@@ -95,6 +98,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
         console.log('EXPRESSionBUILDERARRay ', data);
 
         if (data) {
+          this.isLoading = true;
+          setTimeout(() => {
+            this.isLoading = false;
+          }, 500);
           const tempExpression = jsonToInfix(this.expressionBuilderArray);
           console.log(
             'toggleed  ',
@@ -102,30 +109,25 @@ export class MagicExpressionBuilderComponent implements OnInit {
             tempExpression
           );
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
+          console.log(
+            'toggleed ',
+            structuredClone(this.expressionBuilderArray)
+          );
           this.expressionBuilderArray = flattenExpression(
             this.expressionBuilderArray
           );
-          console.log('EXPRESSionBUILDERARRay ', this.expressionBuilderArray);
+          const tempExpressionBuilder = structuredClone(
+            this.expressionBuilderArray
+          );
+          this.expressionBuilderArray = [];
+
+          this.expressionBuilderArray = structuredClone(tempExpressionBuilder);
+          console.log(
+            'toggleed ',
+            structuredClone(this.expressionBuilderArray)
+          );
         }
       });
-    // this.expression = this.expression.replaceAll(/\s/g, '');
-    this.expressionBuilderArray = parseInfixToJSON(this.expression);
-    console.log(
-      'transformExpression(this.expression) ',
-      this.expressionBuilderArray,
-      this.expression
-    );
-
-    // console.log(
-    //   'reverese  transformExpression(this.expression) ',
-    //   transformBuilderToExpression(this.expressionBuilderArray)
-    // );
-    console.log(
-      'reverese      convertJSONToPrefix(this.expression) '
-      // convertJSONToPrefix(this.expressionBuilderArray)
-    );
-
-    console.log('EXPRESSionBUILDERARRay ', this.expressionBuilderArray);
   }
 
   // returnField(field: FieldInterface, fValue: string) {
@@ -165,14 +167,17 @@ export class MagicExpressionBuilderComponent implements OnInit {
   //   this.expressionBuilderArray[parentIndex][0]['childs'].splice(childIndex, 1);
   // }
 
+  closeModal() {
+    this.dialogRef.close();
+  }
   saveExpression(): void {
     console.log('EXPRESSION ', this.expressionBuilderArray);
     //> this.expression=this.elementData['query.userQuery']
     this.expression = jsonToInfix(this.expressionBuilderArray);
     console.log(' saveExpression ', this.expression, this.elementData);
-    this.elementData['query.userQuery'] = this.expression;
+    this.elementData.element['expr.user'] = this.expression;
     this.commonService.setCodeUpdate(this.expression);
-    // this.dialogRef.close();
+    this.dialogRef.close();
     // console.log(
     //   '  transformBuilderToExpression(this.expressionBuilderArray) ',
     //   transformBuilderToExpression(this.expressionBuilderArray)
@@ -197,28 +202,34 @@ export class MagicExpressionBuilderComponent implements OnInit {
       expressionBuilderKeys.length > 0
     ) {
       this.expressionBuilderArray.expression.push({
-        field: '',
-        operator: '',
-        value: '',
+        field: '_id',
+        operator: 'gte',
+        value: '0000001',
+        valRepresentation: 11,
       });
-    } else if (this.expressionBuilderArray.expression == undefined) {
+    } else if (
+      this.expressionBuilderArray != undefined &&
+      this.expressionBuilderArray.hasOwnProperty('field')
+    ) {
       const expression = {
         operator: 'and',
         expression: [
           this.expressionBuilderArray,
           {
-            field: '',
-            operator: '',
-            value: '',
+            field: '_id',
+            operator: 'eq',
+            value: '0000001',
+            valRepresentation: 11,
           },
         ],
       };
       this.expressionBuilderArray = expression;
     } else {
       this.expressionBuilderArray = {
-        field: '',
-        operator: '',
-        value: '',
+        field: '_id',
+        operator: 'eq',
+        value: '0000001',
+        valRepresentation: 11,
       };
     }
     // this.expressionBuilderArray
@@ -235,12 +246,15 @@ export class MagicExpressionBuilderComponent implements OnInit {
             label: 1,
             key: 1,
             type: 1,
+            valueOptions: 1,
+            'dbConfig.source': 1,
           },
         },
         query: [
-          ['fieldListTable', 'skip', 0],
-          // ['fieldListTable', 'limit', 2],
+          ['fieldListTable', 'skip', 0], // 338 for valOption Field
+          // ['fieldListTable', 'limit', 5], // 5 for valOption Field
           // ["name","groupList",""]
+          ['dbConfig.source', 'eq', 'devices'], //!CHECK
         ],
         fieldViews: [
           '00000125',
@@ -248,6 +262,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
           '00000123',
           '00000130',
           '00000211',
+          '00001726',
+          '00001730',
         ],
       },
       collection: 'fields',
@@ -260,23 +276,36 @@ export class MagicExpressionBuilderComponent implements OnInit {
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
-            icon: TYPE_ENUM[field.type as number] || 'string',
+            icon: TYPE_ENUM_ICON[field.type as number] || 'string',
             action: 'existingField',
             field_id: field['_id'],
             // key: field['_id'],
             // help: VALUE_TYPE_ENUM[field.valueType as number],
           };
 
-          // console.log(
-          //   'EXISTING field',
-          //   field.type,
-          //   TYPE_ENUM[field.type as number],
-          //   TYPE_ENUM[field.type as number] || 'string',
-          //   existingField
-          // );
           this.existingFieldList.push(existingField);
         });
         this.isLoading = false;
+        // this.expression = this.expression.replaceAll(/\s/g, '');
+        this.expression = this.elementData.element['expr.user'];
+        console.log('expression', this.expression, this.elementData);
+        this.expressionBuilderArray = parseInfixToJSON(this.expression);
+        console.log(
+          'transformExpression(this.expression) ',
+          this.expressionBuilderArray,
+          this.expression
+        );
+
+        // console.log(
+        //   'reverese  transformExpression(this.expression) ',
+        //   transformBuilderToExpression(this.expressionBuilderArray)
+        // );
+        console.log(
+          'reverese      convertJSONToPrefix(this.expression) '
+          // convertJSONToPrefix(this.expressionBuilderArray)
+        );
+
+        console.log('EXPRESSionBUILDERARRay ', this.expressionBuilderArray);
       },
       (err: any) => {
         console.log('getExistingFields error: ', err);
