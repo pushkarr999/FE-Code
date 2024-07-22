@@ -50,6 +50,7 @@ export class CommonService {
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
+  private filterMenuListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{
@@ -92,6 +93,13 @@ export class CommonService {
   }
   getUpdateListener(){
     return this.updateListener.asObservable();
+  }
+
+  setFilterMenuOpen(){
+    this.filterMenuListener.next('');
+  }
+  getFilterMenuOpenListener(){
+    return this.filterMenuListener.asObservable();
   }
 
   private triggerGetViewMap = new BehaviorSubject<any>([]);
@@ -159,6 +167,7 @@ export class CommonService {
   }
 
   setWidgetDragStart(event: Event, el: GridHTMLElement) {
+    
     this.widgetDragStart.next({ event: event, element: el });
   }
   setLoginToken(token: string, type: string = 'emailLogin') {

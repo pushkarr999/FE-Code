@@ -1637,6 +1637,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.gridNewFields.on(
         'dragstart',
         (event: Event, el: GridItemHTMLElement) => {
+          console.log("navbar drag start", event, el);
+          
           let node: GridStackNode = el.gridstackNode || {};
           this.draggedItem = {
             x: structuredClone(node.x),
