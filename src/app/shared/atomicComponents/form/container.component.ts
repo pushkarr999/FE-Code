@@ -90,7 +90,7 @@ export class ContainerComponent {
     animate: false,
     handle: '.drag',
     disableDrag: false,
-    disableResize: false,
+    disableResize: true,
     cellHeight: 24,
     staticGrid: true,
     float: false,
@@ -103,9 +103,9 @@ export class ContainerComponent {
       handle: '.drag',
       scroll: true,
     },
-    resizable: {
-      handles: 'e, se, s, sw, w',
-    },
+    //resizable: {
+     // handles: 'e, se, s, sw, w',
+    //},
   };
 
   formOptions: GridsterConfig = {
@@ -553,9 +553,9 @@ export class ContainerComponent {
         handle: '.drag',
         scroll: true,
       },
-      resizable: {
-        handles: 'e, se, s, sw, w',
-      },
+      //resizable: {
+       // handles: 'e, se, s, sw, w',
+      //},
     };
   }
 
@@ -596,9 +596,9 @@ export class ContainerComponent {
           handle: '.drag',
           scroll: true,
         },
-        resizable: {
-          handles: 'e, se, s, sw, w',
-        },
+        //resizable: {
+         // handles: 'e, se, s, sw, w',
+        //},
       };
       this.grid = GridStack.init(this.rowOptions, element);
       this.grid.column(2, 'none');

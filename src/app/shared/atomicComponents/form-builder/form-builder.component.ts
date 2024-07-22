@@ -148,7 +148,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     sizeToContent: true,
     handle: '.drag',
     disableDrag: false,
-    disableResize: false,
+    disableResize: true,
     cellHeight: 48,
     margin: 0,
     float: true,
@@ -162,9 +162,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       handle: '.drag',
       scroll: true,
     },
-    resizable: {
-      handles: 'e, se, s, sw, w',
-    },
+    // resizable: {
+    //   handles: 'e, se, s, sw, w',
+    // },
   };
 
   getObjectValues(obj: FieldInterface): any[] {
@@ -654,7 +654,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       handle: '.drag',
       staticGrid: true,
       disableDrag: false,
-      disableResize: false,
+      disableResize: true,
       cellHeight: 48,
       margin: 0,
       minRow: policyKeys.length + 1,
@@ -668,9 +668,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         handle: '.drag',
         scroll: true,
       },
-      resizable: {
-        handles: 'e, se, s, sw, w',
-      },
+      // resizable: {
+      //   handles: 'e, se, s, sw, w',
+      // },
     };
     // this.initializeGridStack();
   }
@@ -926,32 +926,36 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
   }
 
-
-
-
-  openDialog(fields: FieldInterface, fieldViews:FieldInterface, action: string): void {
-    const dialogRef = this.dialog.open(ValOptionsComponent,{
+  openDialog(
+    fields: FieldInterface,
+    fieldViews: FieldInterface,
+    action: string
+  ): void {
+    const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '620px',
       width: '320px',
-      data:{action}
+      data: { action },
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       // this.createFields(fields, fieldViews);
-      console.log(result.action.action,"bro this is the action for modal")
+      console.log(result.action.action, 'bro this is the action for modal');
 
-      if(result.action.action == 'create'){
-      console.log(result.action,"bro this is the action for modal")
-      const valOptions = result.labels.map((r: {id: number, label: string, key: string, edit: boolean}) => ({label: r.label, key: r.key}))
-      console.log("Fields ", fields, "fieldViews", fieldViews)
-      console.log(valOptions,'The valoptions dialog was closed');
-      fields = {...fields, valueOptions: valOptions}
-      this.createFields(fields, fieldViews)
+      if (result.action.action == 'create') {
+        console.log(result.action, 'bro this is the action for modal');
+        const valOptions = result.labels.map(
+          (r: { id: number; label: string; key: string; edit: boolean }) => ({
+            label: r.label,
+            key: r.key,
+          })
+        );
+        console.log('Fields ', fields, 'fieldViews', fieldViews);
+        console.log(valOptions, 'The valoptions dialog was closed');
+        fields = { ...fields, valueOptions: valOptions };
+        this.createFields(fields, fieldViews);
       }
     });
   }
-
-
 
   onEmptyCellForm(item: any, itemComponent: any, id: string) {
     const keysInPolicy = Object.keys(
@@ -972,16 +976,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
-      console.log(item,'thisisitemman');
-      if(id == '5')
-      this.openDialog(fields, fieldViews, item.action)
-      else{
-      this.createFields(fields, fieldViews);
+      console.log(item, 'thisisitemman');
+      if (id == '5') this.openDialog(fields, fieldViews, item.action);
+      else {
+        this.createFields(fields, fieldViews);
       }
-
-
-
-      
     } else if (
       action === 'existingFields' &&
       !keysInPolicy.includes(item._id)
