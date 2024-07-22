@@ -220,7 +220,6 @@ export class NavbarComponent implements AfterViewInit {
           theme: {
             width: '50%',
             'margin-left': '0.5rem',
-            
           },
         },
       },
@@ -551,7 +550,7 @@ export class NavbarComponent implements AfterViewInit {
   ngOnInit() {
     console.log(
       'navbar policy in navbar ',
-      this.navBarPolicy,
+      this.policy,
       'viewMap ',
       this.viewMap
     );

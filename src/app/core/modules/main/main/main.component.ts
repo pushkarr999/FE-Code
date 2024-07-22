@@ -38,8 +38,10 @@ import {
   getKeysFromViewMap,
   makeGridsterPolicy,
   newGETFormat,
+  unflattenObject,
 } from 'src/app/utilities/helpers';
 import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
+
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 
 @Component({
@@ -2217,7 +2219,7 @@ export class MainComponent {
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-        let query: any = [[]];
+        let query: any = '';
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
 
@@ -2263,33 +2265,48 @@ export class MainComponent {
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
-    let newFieldFormat = newGETFormat(projection, [], '', query);
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
 
-    const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      fields: {
-        projection: projection,
-        query: query,
-        fieldViews: fieldviews_id,
-      },
-      collection: 'fields',
-    };
-
+    console.log('projection', projection);
+    const objectKeys = Object.keys(projection);
+    let navbarQuery = '';
+    objectKeys.forEach((key) => {
+      navbarQuery = navbarQuery + `'${key}',`;
+    });
     // const data = {
     //   orgs_id: '00000002',
-    //   departments_id: '00000001',
     //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: newFieldFormat,
+    //   roles_id: '00000002',
+    //   // fields: {
+    //   //   projection: projection,
+    //   //   query: query,
+    //   // },
     //   fieldViews: fieldviews_id,
+    //   fields: {
+    //     xyz: {
+    //       _id: 1,
+    //       label: 1,
+    //       key: 1,
+    //       'visible.isVisible': 1,
+    //       'dbConfig.source': 1,
+    //       query: `key in [${navbarQuery}]`,
+    //     },
+    //   },
     //   collection: 'fields',
     // };
 
+    const data = {
+      orgs_id: '00000002',
+      // departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: newFieldFormat,
+      fieldViews: fieldviews_id,
+      collection: 'navbars',
+    };
+
     this.isLoading = true;
-    this.backendService.read(data).subscribe(
+    this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
         this.isLoading = false;
@@ -2297,6 +2314,7 @@ export class MainComponent {
         this.navbarPolicy['header'] = structuredClone(
           this.viewMap.header
         ) as any;
+
         makeGridsterPolicy(
           this.navbarPolicy['header'],
           result.result.fields,
@@ -2498,6 +2516,8 @@ export class MainComponent {
   }
 
   getExistingFields() {
+    //!DEPRECATED
+    return;
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',

@@ -11,8 +11,8 @@
 
       <div class="grid-stack editable" id="gridExistingFields">
         <ng-container *ngFor="let item of filteredList; index as i">
-          <div id="existingField" class="grid-stack-item" *ngIf="item && item.value && item.value['1240'] "
-            [attr.gs-x]="0" [attr.gs-y]="i" [attr.gs-w]="1" [attr.gs-h]="1" [attr.gs-no-resize]="false">
+          <div id="existingField" class="grid-stack-item" [attr.gs-x]="0" [attr.gs-y]="i" [attr.gs-w]="12"
+            [attr.gs-h]="1" [attr.gs-no-resize]="false">
             <div class="grid-stack-content" [id]="item._id">
               <app-magic-cards style="flex-grow: 2" [element]="item"></app-magic-cards>
             </div>

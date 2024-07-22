@@ -1,3 +1,5 @@
+<!-- {{showHiddenElements}} -->
+
 <div class=" grid-stack editable overlayHidden " [ngClass]="[ autoHeight?'':'fullHeight' ]" *ngIf="gridsterPolicy"
   [id]="viewMapId" #gridster
   [ngStyle]="{ 'background-color': bgColor, visibility: gridInitialized ? 'visible' : 'hidden' }">
@@ -6,14 +8,15 @@
       [attr.gs-x]="item.value['1240'].layout.x" [attr.gs-y]="item.value['1240'].layout.y"
       [attr.gs-w]="item.value['1240'].layout.cols" [attr.gs-h]="item.value['1240'].layout.rows">
       <ng-container *ngIf="item.value && item.value['1240']">
-        <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+        <div [id]="item.key +  gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content " [ngClass]="[!item.value['1240'].visible !== undefined &&
+          !item.value['1240'].visible.isVisible && showHiddenElements?'hiddenElement':'']" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
-          item.value['1240'].visible !== undefined &&
-          item.value['1240'].visible.isVisible &&
+          ((item.value['1240'].visible !== undefined &&
+          item.value['1240'].visible.isVisible ) || showHiddenElements) &&
           item.value.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
-        ">
+        " (click)="print(item)">
           <app-label-text [item]="item.value['1240']"></app-label-text>
         </div>
 
@@ -215,6 +218,7 @@
         ">
           <app-checkbox [element]="item.value['1240']"></app-checkbox>
         </div>
+
         <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
@@ -330,3 +334,4 @@
   >
     <div class="grid-stack-content">{{ item * 5 }}</div>
   </div> -->
+<!-- </div> -->

@@ -247,3 +247,24 @@ td {
   text-overflow: ellipsis;
   overflow: hidden;
 }
+.hiddenElement {
+  border: 1px solid #e6e6e6;
+  // background-color: #e6e6e6;
+  background: repeating-linear-gradient(
+    45deg,
+    #e6e6e6,
+    #e6e6e6 10px,
+    #f7f8f9 10px,
+    #f7f8f9 20px
+  );
+}
+.hiddenHeader {
+  border-color: #eaf1f8 !important;
+  background: repeating-linear-gradient(
+    45deg,
+    #eaf1f8,
+    #eaf1f8 10px,
+    #e5ecf6 10px,
+    #e5ecf6 20px
+  );
+}

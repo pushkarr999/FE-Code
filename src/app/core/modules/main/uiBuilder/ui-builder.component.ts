@@ -94,6 +94,7 @@ export class UiBuilderComponent {
   screenSize: string = '1240';
   changedItems: any = {};
   selectedElement: string = '';
+  showHiddenElements: boolean = true;
   gridInitialized: boolean = false;
 
   constructor(
@@ -111,13 +112,20 @@ export class UiBuilderComponent {
 
   breadcrumb!: BreadcrumbInterface[];
 
+  print(item: any) {
+    console.log('item:', item);
+  }
   ngOnInit(): void {
     console.log('Gridster policy from ui builder', this.gridsterPolicy);
 
     this.setGridStackOptions();
     this.viewId = Math.floor(1000 + Math.random() * 9000);
     const str = localStorage.getItem('breadcrumb');
-
+    this.commonService
+      .getHiddenELementListener()
+      .subscribe((hidden: boolean) => {
+        this.showHiddenElements = true;
+      });
     if (str != null) {
       this.breadcrumb = JSON.parse(str);
     }

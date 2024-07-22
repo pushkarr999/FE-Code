@@ -35,7 +35,7 @@ export class ButtonComponent {
 
   callCta(item: FieldInterface) {
     if (!this.isLoading) {
-      console.log('clicked..');
+      console.log('clicked..', item);
 
       this.isLoading = !this.isLoading;
 

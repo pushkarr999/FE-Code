@@ -30,6 +30,17 @@ export class BackendService {
       message: string;
     }>(backendUrl + 'newread', data, { headers });
   }
+  readv4(data: any): Observable<any> {
+    console.log('readv4', data);
+    // const accessToken = localStorage.getItem('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    // headers = headers.append('token', accessToken);
+
+    return this.http.post<{
+      message: string;
+    }>('http://localhost:3001/api/' + 'read', data, { headers });
+  }
   getViewMap(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
@@ -38,7 +49,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'getViewmap', data, { headers });
+    }>('http://localhost:3002/api/' + 'getViewmap', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -48,7 +59,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'write', data, { headers });
+    }>('http://localhost:3001/api/' + 'create', data, { headers });
   }
 
   update(data: any): Observable<any> {
@@ -58,16 +69,17 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'update', data, { headers });
+    }>('http://localhost:3001/api/' + 'update', data, { headers });
   }
 
   updateAPI(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
+
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'update', data, { headers });
+    }>('http://localhost:3001/api/' + 'update', data, { headers });
   }
 
   delete(data: any): Observable<any> {
