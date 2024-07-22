@@ -100,6 +100,14 @@ export class FilterContentComponent implements OnChanges {
       '...on init inside filter content',
       structuredClone(this.filterPolicy)
     );
+    this.commonService.getFilterMenuOpenListener().subscribe(()=>{
+      console.log("menu opened", structuredClone(this.filterPolicy));
+      setTimeout(() => {
+        
+        this.initializeGridStack();
+      }, 10000);
+      
+    })
     // this.policyUpdateSubscription = this.policyUpdate.subscribe(
     //   (dataPack: any) => {
     //     console.log('data pack', dataPack);
@@ -128,6 +136,7 @@ export class FilterContentComponent implements OnChanges {
     if (Object.keys(this.filterPolicy['body']).length > 0) {
             this.setGridStackOptions();
             setTimeout(() => {
+              console.log("before grid init", structuredClone(this.filterPolicy));
               this.initializeGridStack();
             }, 100);
           }
@@ -227,7 +236,7 @@ export class FilterContentComponent implements OnChanges {
 
   private initializeGridStack(): void {
     console.log(
-      '...initializing in filter component',
+      '...initializing gridstack',
       structuredClone(this.filterPolicy)
     );
 
@@ -278,201 +287,201 @@ export class FilterContentComponent implements OnChanges {
       );
       console.log("init body grid", this.bodyGrid);
 
-      //>FilterGrid
-      const filterElement = document.getElementById(sections[0] + 'MM');
-      if (filterElement != null) {
-        if (this.filterGrid) {
-          this.filterGrid.destroy();
-        }
-        this.filterGrid = GridStack.init(this.unitOptions, filterElement);
-        this.filterGrid.column(1, 'none');
+      // //>FilterGrid
+      // const filterElement = document.getElementById(sections[0] + 'MM');
+      // if (filterElement != null) {
+      //   if (this.filterGrid) {
+      //     this.filterGrid.destroy();
+      //   }
+      //   this.filterGrid = GridStack.init(this.unitOptions, filterElement);
+      //   this.filterGrid.column(1, 'none');
 
-        this.filterGrid.on('dropped', (event, previousWidget, newWidget) => {
-          if (newWidget && newWidget.el) {
-            console.log('data on drop', previousWidget, newWidget);
-          }
+      //   this.filterGrid.on('dropped', (event, previousWidget, newWidget) => {
+      //     if (newWidget && newWidget.el) {
+      //       console.log('data on drop', previousWidget, newWidget);
+      //     }
 
-          //
-          // this.commonService.setWidgetDropped(previousWidget.el);
+      //     //
+      //     // this.commonService.setWidgetDropped(previousWidget.el);
 
-          let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content'
-          );
-          let id: string = contentElement ? contentElement.id : '';
-          let dropId = previousWidget.el?.id;
+      //     let contentElement = previousWidget.el?.querySelector(
+      //       '.grid-stack-content'
+      //     );
+      //     let id: string = contentElement ? contentElement.id : '';
+      //     let dropId = previousWidget.el?.id;
 
-          let data = [];
-          let item: any = {};
-          if (dropId == 'components') {
-            data = NEW_COMPONENT_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
-            };
-          } else if (dropId == 'newFields') {
-            data = NEW_FIELDS_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
-            };
-          } else if (dropId == 'existingField') {
-            let label = previousWidget.el?.getAttribute('label');
-            let key = previousWidget.el?.getAttribute('key');
-            let id = previousWidget.el?.getAttribute('field_id');
-            item = {
-              label,
-              action: 'existingFields',
-              key,
-              _id: id,
-              field_id: id,
-            };
-          }
+      //     let data = [];
+      //     let item: any = {};
+      //     if (dropId == 'components') {
+      //       data = NEW_COMPONENT_DATA[id];
+      //       item = {
+      //         data: data,
+      //         action: 'create',
+      //       };
+      //     } else if (dropId == 'newFields') {
+      //       data = NEW_FIELDS_DATA[id];
+      //       item = {
+      //         data: data,
+      //         action: 'create',
+      //       };
+      //     } else if (dropId == 'existingField') {
+      //       let label = previousWidget.el?.getAttribute('label');
+      //       let key = previousWidget.el?.getAttribute('key');
+      //       let id = previousWidget.el?.getAttribute('field_id');
+      //       item = {
+      //         label,
+      //         action: 'existingFields',
+      //         key,
+      //         _id: id,
+      //         field_id: id,
+      //       };
+      //     }
 
-          let layout = {
-            x: newWidget.x,
-            y: newWidget.y,
-            cols: newWidget.w,
-            rows: newWidget.h,
-          };
+      //     let layout = {
+      //       x: newWidget.x,
+      //       y: newWidget.y,
+      //       cols: newWidget.w,
+      //       rows: newWidget.h,
+      //     };
 
-          console.log('info after drop', item, layout);
+      //     console.log('info after drop', item, layout);
 
-          if (data.length > 0 || item.key != undefined)
-            this.onEmptyCellSection(item, layout);
+      //     if (data.length > 0 || item.key != undefined)
+      //       this.onEmptyCellSection(item, layout);
 
-          //
-        });
-      }
-      //>GroupByGrid
-      const groupByElement = document.getElementById(sections[1] + 'MM');
-      if (groupByElement != null) {
-        if (this.groupByGrid) {
-          this.groupByGrid.destroy();
-        }
-        this.groupByGrid = GridStack.init(this.unitOptions, groupByElement);
-        this.groupByGrid.column(1, 'none');
+      //     //
+      //   });
+      // }
+      // //>GroupByGrid
+      // const groupByElement = document.getElementById(sections[1] + 'MM');
+      // if (groupByElement != null) {
+      //   if (this.groupByGrid) {
+      //     this.groupByGrid.destroy();
+      //   }
+      //   this.groupByGrid = GridStack.init(this.unitOptions, groupByElement);
+      //   this.groupByGrid.column(1, 'none');
 
-        this.groupByGrid.on('dropped', (event, previousWidget, newWidget) => {
-          if (newWidget && newWidget.el) {
-            console.log('data on drop', previousWidget, newWidget);
-          }
+      //   this.groupByGrid.on('dropped', (event, previousWidget, newWidget) => {
+      //     if (newWidget && newWidget.el) {
+      //       console.log('data on drop', previousWidget, newWidget);
+      //     }
 
-          //
-          // this.commonService.setWidgetDropped(previousWidget.el);
+      //     //
+      //     // this.commonService.setWidgetDropped(previousWidget.el);
 
-          let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content'
-          );
-          let id: string = contentElement ? contentElement.id : '';
-          let dropId = previousWidget.el?.id;
+      //     let contentElement = previousWidget.el?.querySelector(
+      //       '.grid-stack-content'
+      //     );
+      //     let id: string = contentElement ? contentElement.id : '';
+      //     let dropId = previousWidget.el?.id;
 
-          let data = [];
-          let item: any = {};
-          if (dropId == 'components') {
-            data = NEW_COMPONENT_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
-            };
-          } else if (dropId == 'newFields') {
-            data = NEW_FIELDS_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
-            };
-          } else if (dropId == 'existingField') {
-            let label = previousWidget.el?.getAttribute('label');
-            let key = previousWidget.el?.getAttribute('key');
-            let id = previousWidget.el?.getAttribute('field_id');
-            item = {
-              label,
-              action: 'existingFields',
-              key,
-              _id: id,
-              field_id: id,
-            };
-          }
+      //     let data = [];
+      //     let item: any = {};
+      //     if (dropId == 'components') {
+      //       data = NEW_COMPONENT_DATA[id];
+      //       item = {
+      //         data: data,
+      //         action: 'create',
+      //       };
+      //     } else if (dropId == 'newFields') {
+      //       data = NEW_FIELDS_DATA[id];
+      //       item = {
+      //         data: data,
+      //         action: 'create',
+      //       };
+      //     } else if (dropId == 'existingField') {
+      //       let label = previousWidget.el?.getAttribute('label');
+      //       let key = previousWidget.el?.getAttribute('key');
+      //       let id = previousWidget.el?.getAttribute('field_id');
+      //       item = {
+      //         label,
+      //         action: 'existingFields',
+      //         key,
+      //         _id: id,
+      //         field_id: id,
+      //       };
+      //     }
 
-          let layout = {
-            x: newWidget.x,
-            y: newWidget.y,
-            cols: newWidget.w,
-            rows: newWidget.h,
-          };
+      //     let layout = {
+      //       x: newWidget.x,
+      //       y: newWidget.y,
+      //       cols: newWidget.w,
+      //       rows: newWidget.h,
+      //     };
 
-          console.log('info after drop', item, layout);
+      //     console.log('info after drop', item, layout);
 
-          if (data.length > 0 || item.key != undefined)
-            this.onEmptyCellSection(item, layout);
+      //     if (data.length > 0 || item.key != undefined)
+      //       this.onEmptyCellSection(item, layout);
 
-          //
-        });
-      }
-      //>FilterGrid
-      const savedElement = document.getElementById(sections[1] + 'MM');
-      if (savedElement != null) {
-        if (this.savedGrid) {
-          this.savedGrid.destroy();
-        }
-        this.savedGrid = GridStack.init(this.unitOptions, savedElement);
-        this.savedGrid.column(1, 'none');
+      //     //
+      //   });
+      // }
+      // //>FilterGrid
+      // const savedElement = document.getElementById(sections[1] + 'MM');
+      // if (savedElement != null) {
+      //   if (this.savedGrid) {
+      //     this.savedGrid.destroy();
+      //   }
+      //   this.savedGrid = GridStack.init(this.unitOptions, savedElement);
+      //   this.savedGrid.column(1, 'none');
 
-        this.savedGrid.on('dropped', (event, previousWidget, newWidget) => {
-          if (newWidget && newWidget.el) {
-            console.log('data on drop', previousWidget, newWidget);
-          }
+      //   this.savedGrid.on('dropped', (event, previousWidget, newWidget) => {
+      //     if (newWidget && newWidget.el) {
+      //       console.log('data on drop', previousWidget, newWidget);
+      //     }
 
-          //
-          // this.commonService.setWidgetDropped(previousWidget.el);
+      //     //
+      //     // this.commonService.setWidgetDropped(previousWidget.el);
 
-          let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content'
-          );
-          let id: string = contentElement ? contentElement.id : '';
-          let dropId = previousWidget.el?.id;
+      //     let contentElement = previousWidget.el?.querySelector(
+      //       '.grid-stack-content'
+      //     );
+      //     let id: string = contentElement ? contentElement.id : '';
+      //     let dropId = previousWidget.el?.id;
 
-          let data = [];
-          let item: any = {};
-          if (dropId == 'components') {
-            data = NEW_COMPONENT_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
-            };
-          } else if (dropId == 'newFields') {
-            data = NEW_FIELDS_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
-            };
-          } else if (dropId == 'existingField') {
-            let label = previousWidget.el?.getAttribute('label');
-            let key = previousWidget.el?.getAttribute('key');
-            let id = previousWidget.el?.getAttribute('field_id');
-            item = {
-              label,
-              action: 'existingFields',
-              key,
-              _id: id,
-              field_id: id,
-            };
-          }
+      //     let data = [];
+      //     let item: any = {};
+      //     if (dropId == 'components') {
+      //       data = NEW_COMPONENT_DATA[id];
+      //       item = {
+      //         data: data,
+      //         action: 'create',
+      //       };
+      //     } else if (dropId == 'newFields') {
+      //       data = NEW_FIELDS_DATA[id];
+      //       item = {
+      //         data: data,
+      //         action: 'create',
+      //       };
+      //     } else if (dropId == 'existingField') {
+      //       let label = previousWidget.el?.getAttribute('label');
+      //       let key = previousWidget.el?.getAttribute('key');
+      //       let id = previousWidget.el?.getAttribute('field_id');
+      //       item = {
+      //         label,
+      //         action: 'existingFields',
+      //         key,
+      //         _id: id,
+      //         field_id: id,
+      //       };
+      //     }
 
-          let layout = {
-            x: newWidget.x,
-            y: newWidget.y,
-            cols: newWidget.w,
-            rows: newWidget.h,
-          };
+      //     let layout = {
+      //       x: newWidget.x,
+      //       y: newWidget.y,
+      //       cols: newWidget.w,
+      //       rows: newWidget.h,
+      //     };
 
-          console.log('info after drop', item, layout);
+      //     console.log('info after drop', item, layout);
 
-          if (data.length > 0 || item.key != undefined)
-            this.onEmptyCellSection(item, layout);
+      //     if (data.length > 0 || item.key != undefined)
+      //       this.onEmptyCellSection(item, layout);
 
-          //
-        });
-      }
+      //     //
+      //   });
+      // }
 
       // sections.forEach((section: any, i: any) => {
       //   let currentGrid!: GridStack;

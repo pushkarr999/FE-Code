@@ -50,6 +50,7 @@ export class CommonService {
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
+  private filterMenuListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{
@@ -85,6 +86,13 @@ export class CommonService {
   private navbarPolicyListener = new BehaviorSubject<{
     [key: string]: { [key: string]: FieldInterface };
   }>({});
+
+  setFilterMenuOpen() {
+    this.filterMenuListener.next('');
+  }
+  getFilterMenuOpenListener() {
+    return this.filterMenuListener.asObservable();
+  }
 
   private triggerGetViewMap = new BehaviorSubject<any>([]);
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);

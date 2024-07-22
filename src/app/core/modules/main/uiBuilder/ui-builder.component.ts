@@ -93,6 +93,7 @@ export class UiBuilderComponent {
   widgetDragStartSubscription!: Subscription;
   widgetDeleteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
+  dragStartSubscription!: Subscription;
   numberOfCols: number = 60;
   uiFieldDragStop: boolean = false;
   uiFieldResizeStop: boolean = false;
@@ -132,6 +133,7 @@ export class UiBuilderComponent {
     console.log('item:', item);
   }
   ngOnInit(): void {
+    console.log("...inside init");
     console.log('Gridster policy from ui builder', this.gridsterPolicy);
 
     this.setGridStackOptions();
@@ -439,6 +441,55 @@ export class UiBuilderComponent {
             this.renderer.setStyle(element, 'border', 'none');
         }
       });
+
+      this.dragStartSubscription = this.commonService
+      .getWidgetDragStart()
+      .subscribe((obj: any) => {
+        
+        let contentElement = obj.element.querySelector('.grid-stack-content');
+        let id: string = contentElement? contentElement.id.substring(0, 8): '';
+        // console.log('Applying styles now', id, obj.element.id);
+        // const newClassName = 'grid-stack-placeholder';
+        // let newClassStyles = '';
+        // if (
+        //   CONTAINER_FIELDS[obj.element.id] == true ||
+        //   (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
+        //     CONTAINER_FIELDS[obj.element.id].includes(id))
+        // ) {
+        //   // Define a new CSS class
+        //   newClassStyles = `
+        //     background: #E7F5E9;
+        //     border: none;
+        //   `;
+        // } else {
+        //   this.containerFieldChangeDueToIncorrectDrop = true;
+        //   newClassStyles = `
+        //   background: #F5E7E7;
+        //   border: none;
+
+        // `;
+        // }
+        // // Create a <style> element and append it to the grid.el
+        // const styleElement = this.renderer.createElement('style');
+        // styleElement.innerHTML = `.formContainer > .${newClassName} { ${newClassStyles} }`;
+
+        // console.log('This is the grid', this.grid.el);
+
+        // this.renderer.appendChild(this.grid.el, styleElement);
+
+        // this.dynamicallyAddedStyle = styleElement;
+
+        // this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
+        //   x: item.getAttribute('gs-x'),
+        //   y: item.getAttribute('gs-y'),
+        //   h: item.getAttribute('gs-h'),
+        //   w: item.getAttribute('gs-w'),
+        //   el: item,
+        // }));
+
+        console.log("dragstart", contentElement, id);
+      })
+
   }
 
   grid!: GridStack;
@@ -922,12 +973,16 @@ export class UiBuilderComponent {
   ngOnDestroy() {
     this.selectedSubscription.unsubscribe();
     this.magicModeToggleSubscription.unsubscribe();
+    // this.dragStartSubscription.unsubscribe();
     if (this.grid) {
       this.grid.destroy(false);
     }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+
+    console.log("...inside change");
+    
     console.log(
       'A change has happened',
       changes['gridsterPolicy'],
