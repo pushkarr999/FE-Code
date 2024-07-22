@@ -199,8 +199,8 @@ export class NavbarComponent implements AfterViewInit {
   };
 
   // @Input() policy: any;
-  @Input() navBarPolicy!: ViewMapInterface
-  @Input() viewMap!: ViewMapInterface
+  @Input() navBarPolicy!: ViewMapInterface;
+  @Input() viewMap!: ViewMapInterface;
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {
       ICON1: {
@@ -547,35 +547,42 @@ export class NavbarComponent implements AfterViewInit {
       },
     },
   };
-  magicMode:boolean=false;
+  magicMode: boolean = false;
   ngOnInit() {
-    console.log("navbar policy in navbar ",this.navBarPolicy)
-    if(this.router.url.includes('magic')){
+    console.log(
+      'navbar policy in navbar ',
+      this.navBarPolicy,
+      'viewMap ',
+      this.viewMap
+    );
+    if (this.router.url.includes('magic')) {
       this.magicMode = true;
-      console.log("magicMode value",this.magicMode)
+      console.log('magicMode value', this.magicMode);
     }
     this.commonService
       .getGridsterListener()
       .subscribe((gridsterPolicy: any) => {
-          
         for (let child in this.policy['body']) {
           // console.log("getGRidster Listener ",gridsterPolicy);
           if (this.policy['body'][child] !== undefined) {
-          // console.log("getGRidster Listener ",gridsterPolicy);
+            // console.log("getGRidster Listener ",gridsterPolicy);
 
             if (this.policy['body'][child][1240].layout !== undefined) {
               // console.log("getGRidster Listener ",gridsterPolicy);
 
               let layout = this.policy['body'][child][1240].layout;
-              
+
               if (layout !== undefined) {
-                
                 let currentY: number = layout.y;
                 let elementY: number = gridsterPolicy.y;
-                
+
                 if (currentY !== undefined && elementY !== undefined) {
                   if (currentY > elementY) {
-                    console.log("before setRows ",this.policy['body'][child].key,structuredClone( this.policy['body'][child][1240].layout));
+                    console.log(
+                      'before setRows ',
+                      this.policy['body'][child].key,
+                      structuredClone(this.policy['body'][child][1240].layout)
+                    );
 
                     if (gridsterPolicy.action == 'pull')
                       currentY = currentY - (gridsterPolicy.rows - 2);
@@ -585,9 +592,13 @@ export class NavbarComponent implements AfterViewInit {
                     this.policy['body'][child][1240].layout = {
                       ...layout,
                       y: currentY,
-                    };  
-                    console.log("after setRows",this.policy['body'][child].key,structuredClone( this.policy['body'][child][1240].layout));
-                    
+                    };
+                    console.log(
+                      'after setRows',
+                      this.policy['body'][child].key,
+                      structuredClone(this.policy['body'][child][1240].layout)
+                    );
+
                     // this.policy['body'] =structuredClone(this.policy['body'])
                   }
                 }
@@ -685,7 +696,6 @@ export class NavbarComponent implements AfterViewInit {
       )
       .join('&');
   }
-  
 
   ngAfterViewInit() {
     this.setHeaderOptions();

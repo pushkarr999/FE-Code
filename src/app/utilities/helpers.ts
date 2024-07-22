@@ -42,8 +42,8 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
 
 export const makeGridsterPolicy = (
   policy: { [key: string]: FieldInterface },
-  fields: FieldInterface[],
-  fieldViews: any,
+  fields: FieldInterface[] = [],
+  fieldViews: any = [],
   data: any,
   resourceCount?: number,
   resourcePerPage?: number,
@@ -110,7 +110,7 @@ export const makeGridsterPolicy = (
         ...fields[fieldIndex],
       };
     }
-    if (policy[element].key && data[policy[element].key || '']) {
+    if (policy[element].key && data && data[policy[element].key || '']) {
       policy[element].fValue = data[policy[element].key || ''];
     }
     if (
@@ -422,7 +422,8 @@ export const flattenObj = (ob: any, parentKey = '', flattened = {}) => {
       typeof ob[i] === 'object' &&
       i != 'theme' &&
       i != 'layout' &&
-      i !== 'cta' &&
+      i != '1240.layout' &&
+      // i !== 'cta' && // !CHECK PLEASE
       i !== 'affected' &&
       !Array.isArray(ob[i])
     ) {

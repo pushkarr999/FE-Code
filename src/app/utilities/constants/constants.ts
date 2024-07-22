@@ -6,6 +6,12 @@ export const LINK_EXPIRY_TIME = 900000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
 
+export const VIEW_MAP_TYPE: EnumInterface = {
+  0: 'NAVBAR',
+  1: 'LIST',
+  2: 'DETAIL',
+  3: 'SEARCH',
+};
 export const VAL_REPRESENTATION: EnumInterface = {
   //! If changing any value then also change EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION
   0: 'TEXT',
@@ -39,6 +45,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   28: 'CODE_EDITOR',
   29: 'PASSWORD_TEXTBOX',
   30: 'COPY_TEXTBOX',
+  31: 'CUSTOM_CHECKBOX',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -87,6 +94,21 @@ export const TYPE_ENUM_ICON: EnumInterface = {
   // 10: 'self field',
   11: 'integer',
 };
+
+// 0 - boolean
+// 1 - Integer
+// 2 - float
+// 3 - string
+// 4 - selection
+// 5 - Date and time
+// 6 - one2many
+// 7 - many2one
+// 8 - many2many
+// 9 - related field
+// 10 - self field
+// 11 - count
+// 12 - collection
+// 13 - searchField
 
 export const valTypeData: { [key: number]: any } = {
   0: [
@@ -255,6 +277,12 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.theme',
   '1440.theme',
   '2000.theme',
+  '1440.defaultView',
+  '1240.defaultView',
+  '900.defaultView',
+  '600.defaultView',
+  '500.defaultView',
+
   '900.visible',
   '1240.visible',
   '1440.visible',
@@ -263,6 +291,8 @@ export const FIELDVIEW_PROPERTIES = [
   '1240.isVisible',
   '1440.isVisible',
   '2000.isVisible',
+  '500.isVisible',
+  '600.isVisible',
   '900.valRepresentation',
   '1240.valRepresentation',
   '1440.valRepresentation',
@@ -286,6 +316,7 @@ export const FIELDVIEW_PROPERTIES = [
   'affected',
   'elementType',
   '_id',
+  'allowedView',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -293,10 +324,66 @@ export const ELEMENT_TYPES: EnumInterface = {
   5: 'INFO_CARDS',
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
+  8: 'DROPDOWN_WITH_MULTISELECT',
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
   0: [
+    {
+      type: 0,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 11,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 2,
+          cols: 5,
+        },
+      },
+    },
+  ],
+  12: [
+    {
+      type: 1,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        fIcon: 'devices',
+        valRepresentation: 2,
+        visible: {
+          isVisible: true,
+        },
+        "theme" : {
+                "color" : "var(--body-regular)",
+                "display" : "flex !important",
+                "align-items" : "center !important",
+                "justify-content" : "flex-start !important",
+                "padding-left" : "0.5rem",
+                "gap" : "0.5rem"
+            },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  13: [
     {
       type: 1,
       dbConfig: {
@@ -319,6 +406,53 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
+  14: [
+    {
+      type: 1,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 31,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  5: [
+    {
+      type: 1,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 20,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+
 };
 
 export const NEW_COMPONENT_DATA: DataInterface = {
@@ -345,7 +479,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
-  3:[
+  3: [
     {
       type: 3,
       dbConfig: {
@@ -370,7 +504,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   ],
 };
 export const NAVBAR_FIELDS: DataInterface = {
-  newFields: ['0'],
+  newFields: ['0','12'],
   components: ['1'],
   existingField: true,
 };
@@ -386,7 +520,7 @@ export const CONTAINER_FIELDS: DataInterface = {
   existingField: false,
 };
 
-
+//! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
@@ -395,7 +529,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['10'], []],
-  navbar: [['3'], ['0','1'],[12]],
+  navbar: [['3'], ['0','12'],[12]],
 };
 
 export const COMPONENT_LIST: any = [
@@ -591,6 +725,53 @@ export const NEW_FIELD_LIST: any = [
     icon: 'link',
     defaultDisabled: true,
     help: 'link',
+  },
+  {
+    id: 10,
+    icon: 'link',
+    defaultDisabled: true,
+    help: 'Self Field',
+  },
+  {
+    id: 11,
+    icon: 'link',
+    defaultDisabled: true,
+    help: 'Count',
+  },
+  
+  {
+    icon: 'model',
+    help: 'Model',
+    defaultDisabled: true,
+    id: 12,
+    data: [
+      {
+        type: 12,
+        dbConfig: {
+          source: 'fields',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          fIcon:'integer',
+          valRepresentation: 2,
+          label: 'Search',
+          visible: {
+            isVisible: true,
+          },
+          visibility: 3,
+          layout: {
+            rows: 1,
+            cols: 1,
+          },
+        },
+      },
+    ],
   },
 ];
 

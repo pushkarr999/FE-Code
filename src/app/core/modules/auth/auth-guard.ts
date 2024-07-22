@@ -48,7 +48,9 @@ export class AuthGuard implements CanActivate {
       if (token == undefined) {
         this.router.navigate(['/login']);
       } else {
-        this.router.navigateByUrl('list?collection=devices');
+        this.router.navigateByUrl(
+          'list?collection=devices&key=devicesSidebarLink'
+        );
       }
     }
 
@@ -63,7 +65,6 @@ export class AuthGuard implements CanActivate {
 
     if (url.includes('verify') || url.includes('changePassword')) {
       const authData = this.commonService.getAuthDetail();
-
       if (
         (authData != undefined &&
           authData.email != undefined &&

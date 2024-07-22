@@ -9,41 +9,16 @@
       </div>
     </div>
 
-    <div
-      class="tabsPagination"
-      [ngStyle]="{ width: magicModeEnabled ? '10%' : '5%' }"
-    >
-      <mat-icon
-        *ngIf="magicModeEnabled"
-        class="iconStyle"
-        [svgIcon]="'select'"
-        (click)="selectItemTab(element._id, $event)"
-        [customStyle]="selectIcon"
-      ></mat-icon>
-      <app-icon
-        *ngIf="magicModeEnabled"
-        class="iconStyle"
-        (click)="addNewTab()"
-        [element]="addIcon"
-      ></app-icon>
-      <mat-icon
-        [svgIcon]="hamburger.fValue"
-        class="iconStyle"
-        (menuOpened)="opened()"
-        [customStyle]="hamburger"
-        [matMenuTriggerFor]="hamburgerMenu"
-        [ngClass]="hamburger.childs !== undefined ? 'cursorClass' : ''"
-      ></mat-icon>
+    <div class="tabsPagination" [ngStyle]="{ width: magicModeEnabled ? '10%' : '5%' }">
+      <mat-icon *ngIf="magicModeEnabled" class="iconStyle" [svgIcon]="'select'"
+        (click)="selectItemTab(element._id, $event)" [customStyle]="selectIcon"></mat-icon>
+      <app-icon *ngIf="magicModeEnabled" class="iconStyle" (click)="addNewTab()" [element]="addIcon"></app-icon>
+      <mat-icon [svgIcon]="hamburger.fValue" class="iconStyle" (menuOpened)="opened()" [customStyle]="hamburger"
+        [matMenuTriggerFor]="hamburgerMenu" [ngClass]="hamburger.childs !== undefined ? 'cursorClass' : ''"></mat-icon>
     </div>
   </div>
-  <app-ui-builder
-    [bgColor]="'white'"
-    [gridsterPolicy]="gridsterPolicy"
-    [viewMap]="viewMap"
-    [gridKey]="element._id"
-    [viewMapId]="viewMapId + 'tabs'"
-    [totalColumns]="12"
-  ></app-ui-builder>
+  <app-ui-builder [bgColor]="'white'" [gridsterPolicy]="gridsterPolicy" [viewMap]="viewMap" [gridKey]="element._id"
+    [viewMapId]="viewMapId + 'tabs'" [totalColumns]="12"></app-ui-builder>
 </div>
 
 <!-- <div class="tabsContainer" *ngIf="magicModeEnabled && element.elementType != 2" [customStyle]="element">
@@ -76,30 +51,17 @@
 
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
   <div class="hamburgerOptions grid-stack editable" id="hamburger">
-    <div
-      class="grid-stack-item hamLabel"
-      [attr.gs-x]="0"
-      [attr.gs-y]="element.childs[tab.key]['1240'].layout.x"
-      [attr.gs-w]="12"
-      [attr.gs-h]="1"
-      [attr.gs-id]="tab.key"
-      *ngFor="let tab of tabs | keyvalue : compareFn; let i = index"
-    >
-      <div
-        class="grid-stack-content grid-content"
-        gs-autoPosition="false"
-        (click)="changeTab(element.childs[tab.key], i)"
-        [ngStyle]="{ color: i == activeTabIndex ? '#326EE9' : '#6C757D' }"
-      >
-        {{ element.childs[tab.key].label }}
-        <mat-icon
-          *ngIf="magicModeEnabled"
-          class="dragIcon"
-          [svgIcon]="'move'"
-          [customStyle]="moveIcon"
-        ></mat-icon>
+    <ng-container *ngFor="let tab of tabs | keyvalue : compareFn; let i = index">
+      <div class="grid-stack-item hamLabel" *ngIf="tab && tab.value && tab.value['1240'] " [attr.gs-x]="0"
+        [attr.gs-y]="element.childs[tab.key]['1240'].layout.x" [attr.gs-w]="12" [attr.gs-h]="1" [attr.gs-id]="tab.key">
+        <div class="grid-stack-content grid-content " gs-autoPosition="false"
+          (click)="changeTab(element.childs[tab.key], i)"
+          [ngStyle]="{ color: i == activeTabIndex ? '#326EE9' : '#6C757D' }">
+          {{ element.childs[tab.key].label }}
+          <mat-icon *ngIf="magicModeEnabled" class="dragIcon" [svgIcon]="'move'" [customStyle]="moveIcon"></mat-icon>
+        </div>
       </div>
-    </div>
+    </ng-container>
   </div>
 </mat-menu>
 

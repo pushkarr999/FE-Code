@@ -52,8 +52,12 @@ import {
   GridStackOptions,
   GridStackWidget,
 } from 'gridstack';
+import { RelatedModalComponent } from 'src/app/shared/atomicComponents/relatedModal/relatedModal.component';
 import { REMOVE_STYLES_ON_COMPONENT_DESTROY } from '@angular/platform-browser';
+import { GridstackComponent } from 'gridstack/dist/angular';
 import { NgStyle } from '@angular/common';
+import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-ui-builder',
@@ -64,6 +68,7 @@ export class UiBuilderComponent {
   /**
    * This component provides a rule engine that takes merged policy as an input and outputs the UI.
    */
+  @Input() autoHeight: boolean = false;
 
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   @Input() totalColumns: number = 1;
@@ -78,7 +83,8 @@ export class UiBuilderComponent {
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
   @Input() inputValue!: any;
-  @Input() columns!: { [key: string]:FieldInterface } | undefined;
+  @Input() columns!: { [key: string]: FieldInterface } | undefined;
+  @Input() unitOptions!: GridStackOptions;
 
   isMagic: boolean = false;
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
@@ -91,26 +97,27 @@ export class UiBuilderComponent {
   uiFieldDragStop: boolean = false;
   uiFieldResizeStop: boolean = false;
   uiFieldDelete: boolean = false;
-  totalUpdateCallsAfterDrop:number=0;
-  totalCols:number=60;
-  uiFieldChangeDueToDelete:boolean =false;
-  uiFieldChangeDueToIncorrectDrop: boolean =false;
+  totalUpdateCallsAfterDrop: number = 0;
+  totalCols: number = 60;
 
   resizeTimeout!: ReturnType<typeof setTimeout>;
   viewId!: number;
   screenSize: string = '1240';
-  changedItems:any={};
+  changedItems: any = {};
   selectedElement: string = '';
   gridInitialized: boolean = false;
   dynamicallyAddedStyle!:any;
   previousStateOfGrid:any;
+  uiFieldChangeDueToIncorrectDrop!: boolean;
+  uiFieldChangeDueToDelete!: boolean;
 
   constructor(
     private commonService: CommonService,
     private router: Router,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private dialog:MatDialog
   ) {}
 
   field: FieldInterface = {
@@ -121,8 +128,8 @@ export class UiBuilderComponent {
   breadcrumb!: BreadcrumbInterface[];
 
   ngOnInit(): void {
-    console.log("Gridster policy from ui builder",this.gridsterPolicy)
-    
+    console.log('Gridster policy from ui builder', this.gridsterPolicy);
+
     this.setGridStackOptions();
     this.viewId = Math.floor(1000 + Math.random() * 9000);
     const str = localStorage.getItem('breadcrumb');
@@ -130,12 +137,13 @@ export class UiBuilderComponent {
     if (str != null) {
       this.breadcrumb = JSON.parse(str);
     }
+    this.magicModeEnabled = this.commonService.getMagicMode();
 
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
     }
     this.widgetDragStartSubscription = this.commonService
-      .getWidgetDragStart()
+      .getWidgetDragStart() 
       .subscribe((obj: any) => {
         let contentElement = obj.element.querySelector('.grid-stack-content');
         let id: string = contentElement
@@ -179,13 +187,14 @@ export class UiBuilderComponent {
       });
       this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
-      .subscribe((element: any) => {
-        console.log("ELEMENTTTT ",element);
+      .subscribe((element: any) => {if(this.grid.opts){
+
+        console.log("ELEMENTTTT ",element,this.grid,this.gridsterPolicy);
         let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
         
 
         widgets.forEach((widget: any) => {
-          console.log(
+          console.log(   
             'This is deleted',
             widget,
 
@@ -317,7 +326,8 @@ export class UiBuilderComponent {
             );
           }
         });
-      });  
+      
+      }});  
 
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
@@ -429,15 +439,22 @@ export class UiBuilderComponent {
   listeningGridEvents: boolean = false;
   rowOptions: GridStackOptions = {
     staticGrid: true,
-    disableDrag: true,
-    disableResize: true,
     animate: false,
     handle: '.drag',
-    cellHeight: 16,
+    disableDrag: false,
+    disableResize: true,
+    cellHeight: 48,
     margin: 0,
     float: true,
     minRow: 10,
-    acceptWidgets: false,
+    acceptWidgets: true,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+    // resizable: {
+    //   handles: 'e, se, s, sw, w',
+    // },
   };
 
   @ViewChild('gridster', { static: true }) gridsterElement!: ElementRef;
@@ -479,10 +496,10 @@ export class UiBuilderComponent {
   }
 
   gridstackEventListeners() {
-    console.log('This is init', this.grid.el);
+    // console.log('This is init', this.grid.el);
 
     if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
-      console.log("Condition true", this.grid)
+      console.log('Condition true', this.grid);
       this.listeningGridEvents = true;
 
       this.grid.setStatic(false);
@@ -496,12 +513,14 @@ export class UiBuilderComponent {
       // this.grid.resizable('.grid-stack-item', true);
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
-        let changedItems:any={}
+        let changedItems: any = {};
         items.forEach((item: GridStackNode) => {
           console.log('This is change', item);
-          let node: GridStackNode=item.el?.gridstackNode || {};
+          let node: GridStackNode = item.el?.gridstackNode || {};
           let contentElement = item.el?.querySelector('.grid-stack-content');
-          let id: string = contentElement ? contentElement.id.substring(0,8):'';
+          let id: string = contentElement
+            ? contentElement.id.substring(0, 8)
+            : '';
           changedItems[id] = node;
         });
         this.changedItems = { ...this.changedItems,...changedItems};
@@ -530,7 +549,7 @@ export class UiBuilderComponent {
 
           this.onPositionChanged(id);
           console.log('Item is resized', node);
-          this.uiFieldResizeStop=true;
+          this.uiFieldResizeStop = true;
         }
       });
 
@@ -541,39 +560,52 @@ export class UiBuilderComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode
         ) => {
-          // this.commonService.setWidgetDropped(previousWidget.el);
+          console.log(
+            '...inside ui builder',
+            structuredClone(this.gridsterPolicy),
+            this.gridKey,
+            previousWidget,
+            newWidget
+          );
+
+          this.commonService.setWidgetDropped(previousWidget.el);
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id||'';
 console.log("dropped id ",id ,dropId);
-if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
+
+        //! DO THIS ACCORDING TO VIEW
+        if (NAVBAR_FIELDS[dropId].includes(id) || NAVBAR_FIELDS[dropId] == true) {
+          console.log("Inside if",id);
+          
           let data = [];
-          let item:any = {};
+          let item: any = {};
           if (dropId == 'components') {
             data = NEW_COMPONENT_DATA[id];
-              item = {
+            item = {
               data: data,
               action: 'create',
             };
           } else if (dropId == 'newFields') {
             data = NEW_FIELDS_DATA[id];
-              item = {
+            item = {
               data: data,
               action: 'create',
             };
-
-          }else if (dropId == 'existingField'){
+            console.log("Data in newfields",structuredClone(data));
+            
+          } else if (dropId == 'existingField') {
             let label = previousWidget.el?.getAttribute('label');
             let key = previousWidget.el?.getAttribute('key');
             let id = previousWidget.el?.getAttribute('field_id');
-            item={
+            item = {
               label,
-              action:'existingFields',
+              action: 'existingFields',
               key,
-              _id:id,
-              field_id:id,
+              _id: id,
+              field_id: id,
             };
           }
           let itemComponent = {
@@ -587,11 +619,13 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
           //   data: data,
           //   action: 'create',
           // };
+          console.log("ITEMCOMPONENT",itemComponent);
           
-          if (data.length > 0 || item.key!==undefined) {this.onEmptyCell(item, itemComponent);
+          
+          if (data.length > 0 || item.key!==undefined) {this.onEmptyCell(item, itemComponent,id,dropId);
           }
           this.setGridStackOptions();
-          }
+        }
           else{
             if (newWidget.el) {
               this.grid.removeAll();
@@ -609,16 +643,17 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
         }
       );
       this.grid.on('drag', (event) => {
-        console.log("Getting drag event ", event)
+        console.log('Getting drag event ', event);
       });
       this.grid.on('dragstop', (event) => {
-        this.uiFieldDragStop=true;
-    })
+        this.uiFieldDragStop = true;
+      });
     }
   }
   uiFieldAutoResized(changedItems: any) {
-    let gridNodes:GridStackWidget[] | GridStackOptions=this.grid.save() as GridStackWidget[];;
-    console.log("Grid Items from uiFieldAutoResized");
+    let gridNodes: GridStackWidget[] | GridStackOptions =
+      this.grid.save() as GridStackWidget[];
+    console.log('Grid Items from uiFieldAutoResized');
     let cols = 0;
     let numCols = 0;
     let nodeLayout: any = [];
@@ -629,6 +664,8 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
       nodeLayout[index] = structuredClone(node);
       cols += childCols;
       numCols++;
+      console.log("SOmethiNGGG",cols,numCols);
+      
     });
 
     console.log('These are the results', cols, this.totalCols, numCols);
@@ -799,22 +836,21 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
         }
       });
     }
-    
   }
   uiChanged(changedItems: any) {
     let changedKeys = Object.keys(changedItems);
-    changedKeys.forEach((key:string) =>{
-      if(this.gridsterPolicy[key]!=undefined){
-        let fields: FieldInterface={};
-        let fieldViews:FieldInterface={};
-        let extra={};
+    changedKeys.forEach((key: string) => {
+      if (this.gridsterPolicy[key] != undefined) {
+        let fields: FieldInterface = {};
+        let fieldViews: FieldInterface = {};
+        let extra = {};
         getBifurcatedDataFromField(
           flattenObj(this.gridsterPolicy[key]),
           fields,
           fieldViews,
           extra
         );
-        fieldViews=unflattenObject(fieldViews);
+        fieldViews = unflattenObject(fieldViews);
         if (fieldViews['1240'].layout !== undefined) {
           fieldViews['1240'].layout.x = changedItems[key].x;
           fieldViews['1240'].layout.y = changedItems[key].y;
@@ -832,24 +868,24 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
           };
-          this.backendService.updateAPI(fieldViewData).subscribe(
-            (fieldViewResult:any)=>{
-              console.log('!!response from updateApi',fieldViewResult);
-            }
-          )
+          this.backendService
+            .updateAPI(fieldViewData)
+            .subscribe((fieldViewResult: any) => {
+              console.log('!!response from updateApi', fieldViewResult);
+            });
         }
       }
-    })
+    });
   }
 
   setGridStackOptions() {
     this.rowOptions = {
       staticGrid: true,
-      disableDrag: true,
-      disableResize: true,
       handle: '.drag',
       animate: false,
-      cellHeight: 16,
+      disableDrag: false,
+      disableResize: true,
+      cellHeight: 48,
       margin: 0,
       float: false,
       minRow: 10,
@@ -858,9 +894,9 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
         handle: '.drag',
         scroll: true,
       },
-      resizable: {
-        handles: 'e, se, s, sw, w',
-      },
+      // resizable: {
+      //   handles: 'e, se, s, sw, w',
+      // },
     };
   }
 
@@ -889,7 +925,7 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
       changes['gridsterPolicy'],
       this.gridsterElement
     );
-    if (changes['gridsterPolicy'] && this.gridsterPolicy && !this.listeningGridEvents) {
+    if (changes['gridsterPolicy'] && this.gridsterPolicy) {
       console.log('A change has happened', changes);
       setTimeout(() => {
         this.initializeGridStack();
@@ -916,6 +952,7 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
 
   selectItem(item: string, event: any) {
     event.stopPropagation();
+    
 
     if (this.magicModeEnabled) {
       if (item !== undefined)
@@ -936,7 +973,7 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
   }
   //-----------------------------------------
 
-  onEmptyCell(item: any, itemComponent: any) {
+  onEmptyCell(item: any, itemComponent: any,id:any,dropId:any) {
     console.log('DROPPED item', item, itemComponent);
     let droppedElement = item;
     let action = droppedElement['action'];
@@ -947,12 +984,26 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
       // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
+    
 
       // !SCREEN SIZE HARDCODED
       fieldViews['1240']['layout'].x = itemComponent.x;
       fieldViews['1240']['layout'].y = itemComponent.y;
+      fieldViews['1240']['layout'].rows = itemComponent.rows;
+      fieldViews['1240']['layout'].cols = itemComponent.cols;
+      if(id=='12'){
+        this.openNavDialog(fields,fieldViews,dropId)
+      }
+      console.log(
+        '...input for creating fields',
+        droppedElement.data,
+        structuredClone(fields),
+        structuredClone(fieldViews)
+      );
+      if(id=='0' || id=='3'){
+        this.createFields(fields, fieldViews);
+      }
 
-      this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
       !keysInPolicy.includes(droppedElement['1240'].key)
@@ -965,7 +1016,20 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
       this.throwError('Cannot add same field twice');
     }
   }
-
+  openNavDialog(fields: FieldInterface, fieldViews: FieldInterface,dropId:any) {
+    const dialogRef=this.dialog.open(NavBarModalComponent,{
+      height:'620px',
+      width:'320px',
+      data:{dropId}
+    })
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed', result);
+      if(result){
+        this.createFields(fields, fieldViews);
+      }
+      this.commonService.changePage(0);
+    });
+  }
   throwError(message: string) {
     this.snackBar.openFromComponent(ToasterComponent, {
       duration: 5000,
@@ -1007,7 +1071,10 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
       if (this.gridsterPolicy[item].fieldviews_id != undefined) {
         this.backendService.updateAPI(fieldViewData).subscribe(
           (fieldViewResult: any) => {
-            console.log('!! response from updateAPI on position change', fieldViewResult);
+            console.log(
+              '!! response from updateAPI on position change',
+              fieldViewResult
+            );
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
               horizontalPosition: 'start',
@@ -1049,8 +1116,7 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
       viewMapId: this.viewMapId.substring(0, 8),
       source: 'fields',
     };
-    console.log("Create fields API called");
-    
+    console.log('Create fields API called');
 
     this.backendService.write(data).subscribe(
       (result: any) => {
@@ -1064,6 +1130,8 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
             title: result.message,
           },
         });
+        console.log("FIELDVIEW IN CREATEFIELDVIEW", fieldViews);
+        
         this.createFieldViews(fieldViews, result.savedData);
       },
       (error) => {
@@ -1179,8 +1247,15 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
           key: fieldKey,
           fieldviews_id: result.savedData._id,
         };
-
+        //Use by shubham while adding navbar model
         this.insertInViewMap(viewMapObj, field, result.savedData);
+        // this.insertInViewMapTemp(
+        //   fieldId,
+        //   fieldKey,
+        //   viewMapObj.fieldviews_id,
+        //   fieldViews,
+        //   field
+        // );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1217,11 +1292,12 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
         this.viewMap.body[id] = obj;
       } else if (this.gridKey == 'footer') {
         this.viewMap.footer[id] = obj;
-      }else if(this.gridKey == 'navBarBody'){
-        this.viewMap.body[id] = obj
+      } else if (this.gridKey == 'navBarBody') {
+        this.viewMap.body[id] = obj;
       }
     }
 
+    //! FOR ACCORDION COPY INSERTINTOVIEW FROM FORM
     //handle a case in if where the obj goes inside child
     // const data = {
     //   _id: '00000001',
@@ -1246,7 +1322,7 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
 
         this.listeningGridEvents = false;
         this.initializeGridStack();
-
+        this.commonService.changePage(0);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1278,6 +1354,111 @@ if (NAVBAR_FIELDS[dropId][id] || NAVBAR_FIELDS[dropId] == true) {
       fieldviews_id: fieldView._id,
     };
     newField = insertFieldViewsIntoScreenSize(newField);
+    // ! SEVERE SCREEN SIZE HARDCODE
+    if (isNotPresent(newField['1240'].visible)) {
+      newField['1240'].visible = {
+        isVisible: true,
+      };
+    }
+    // ! ---------------------------
+
+    this.gridsterPolicy[id] = newField;
+    this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+    console.log('FIELD FOR HANDLESELECT ', newField, newField['1240']);
+
+    const handleSelectField = {
+      ...structuredClone(newField),
+      ...newField['1240'],
+    };
+    this.commonService.handleSelect({
+      field: handleSelectField,
+      action: 'create',
+    });
+  }
+
+  insertInViewMapTemp(
+    fieldId: string,
+    fieldKey: string,
+    fieldviews_id: string,
+    fieldViews: any,
+    field: any
+  ) {
+    let id: string = fieldId || '';
+    let insertObj = {
+      fieldviews_id: fieldviews_id,
+      key: fieldKey,
+    };
+    console.log('This is gridkey ', this.gridKey);
+    //! DANGEROUS HARDCODED FOR LIST VIEW TABLE
+    let bodyKeys = Object.keys(this.viewMap.body);
+    if (
+      this.viewMap.body[this.gridKey].childs !== undefined &&
+      fieldId !== undefined
+    ) {
+      let child: any = this.viewMap.body[this.gridKey].childs;
+      child[fieldId] = insertObj;
+    }
+    //handle a case in if where the obj goes inside child
+    // const data = {
+    //   _id: '00000001',
+    //   view: this.viewMap,
+    // };
+
+    const data = {
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      data: {
+        view: this.viewMap,
+      },
+      source: 'viewmaps',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', ['00000009']]],
+    };
+
+    console.log(
+      'before update',
+      structuredClone(this.viewMap),
+      structuredClone(this.viewMapId)
+    );
+
+    this.backendService.updateAPI(data).subscribe(
+      (result: any) => {
+        // this.commonService.changePage(0);
+        console.log('!! response from updateAPI....', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+      },
+      (error) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
+      }
+    );
+
+    let newField = {
+      ...field,
+      ...fieldViews.view,
+      fieldviews_id: fieldViews._id,
+    };
+    newField = insertFieldViewsIntoScreenSize(newField);
+    console.log('New field in ui builder ', newField);
     // ! SEVERE SCREEN SIZE HARDCODE
     if (isNotPresent(newField['1240'].visible)) {
       newField['1240'].visible = {

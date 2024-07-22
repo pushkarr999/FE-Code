@@ -10,6 +10,7 @@
   .viewSwitcher {
     display: flex;
     gap: 0.5rem;
+    width: 100%;
     .view {
       cursor: pointer;
       border: 1px solid var(--magic-cards-border-color);
@@ -24,6 +25,9 @@
       .icon {
         width: 0.875rem;
       }
+    }
+    .view:last-child {
+      margin-left: auto;
     }
     .active {
       border-color: var(--magic-tabs-selected-color);

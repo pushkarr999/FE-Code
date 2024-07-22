@@ -1112,8 +1112,6 @@ export class TabsComponent implements AfterViewInit {
         });
       });
     }
-     
-    
   }
 
   reorderTab(item: GridStackNode) {

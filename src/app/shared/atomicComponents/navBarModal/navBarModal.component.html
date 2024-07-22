@@ -1,0 +1,113 @@
+<div #popupContainer class="popupContainer">
+  <div class="popupHeader">
+    <div class="headerContainer">
+      <span class="popup-title">Select Model Type</span>
+      <mat-icon
+        class="headerCross"
+        svgIcon="modalcross"
+        (click)="close()"
+      ></mat-icon>
+    </div>
+  </div>
+
+  <div class="popupBody" #scrollMe>
+    <!-- select model -->
+    <div *ngIf="currentMode == 1" class="selectModelType">
+      <button class="modelButton" (click)="newModel()">New Model</button>
+      <button class="modelButton" (click)="displayModel()">
+        Exisiting Model
+      </button>
+    </div>
+    <!-- add model -->
+    <div *ngIf="currentMode == 2" class="addModel">
+      <div class="inputItem">
+        <label class="modelLabel">Name:</label>
+        <input
+          type="text"
+          [(ngModel)]="inputLabel"
+          (ngModelChange)="transformLabel()"
+          placeholder="Enter Label"
+        />
+      </div>
+      <div class="inputItem" style="pointer-events: none">
+        <label class="modelLabel">Key:</label>
+        <input
+          type="text"
+          [value]="transformedKey"
+          readonly
+          placeholder="Key"
+        />
+      </div>
+      <div class="inputItem">
+        <label class="modelLabel">Type:</label>
+        <select
+          id="type"
+          name="type"
+          #selectedOption
+          (change)="onOptionSelected(selectedOption.value, 'type')"
+        >
+          <option class="modelLabel" selected value="no">No</option>
+          <option class="modelLabel" value="yes">Yes</option>
+        </select>
+      </div>
+      <div class="inputItem">
+        <label class="modelLabel">Database Type:</label>
+        <select
+          id="databaseType"
+          name="databaseType"
+          #selectedOption
+          (change)="onOptionSelected(selectedOption.value, 'database')"
+        >
+          <option class="modelLabel" selected value="application">
+            Application
+          </option>
+          <option class="modelLabel" value="timeSeries">Time Series</option>
+        </select>
+        <div class="inputItem">
+          <label class="modelLabel">Foreign Key:</label>
+          <select
+            id="foreignKey"
+            name="foreignKey"
+            #selectedOption
+            (change)="onOptionSelected(selectedOption.value, 'foreignKey')"
+          >
+            <option class="modelLabel" selected value="_id">_id</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <!-- display -->
+    <div class="searchBorder" *ngIf="currentMode == 3">
+      <div class="inputContainer">
+        <mat-icon class="searchIcon" svgIcon="search"></mat-icon>
+        <input
+          type="text"
+          placeholder="Search"
+          class="searchBar"
+          #searchInput
+          (input)="applyFilter(searchInput.value)"
+        />
+      </div>
+    </div>
+    <div *ngIf="currentMode == 3" class="displayModel">
+      <div *ngFor="let oneLabel of filteredLabels; let i = index">
+        <div
+          class="popupLabels"
+          (click)="selectModel(oneLabel.id)"
+          [ngClass]="{ editing: oneLabel.selected }"
+        >
+          <div class="labelText">{{ oneLabel.label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="popupFooter">
+    <div class="footerContainer">
+      <div *ngIf="currentMode !== 1" class="icon-text" (click)="action()">
+        <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
+        <span class="save">Save</span>
+      </div>
+    </div>
+  </div>
+</div>

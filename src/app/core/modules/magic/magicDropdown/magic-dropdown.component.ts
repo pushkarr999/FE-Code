@@ -18,16 +18,24 @@ export class MagicDropdownComponent implements OnChanges {
   @Input() element!: FieldInterface;
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
   ngOnInit() {
-    this.element['isMultiSelect'] = false;
+    if (this.element.elementType == 8) {
+      this.element['isMultiSelect'] = true;
+    } else {
+      this.element['isMultiSelect'] = false;
+    }
     if (this.element.fValue) {
       // ! need for this is in expression builder
       // this.selectEmitter.emit({
       //   value: this.element.fValue,
       // });
     }
+    console.log('property property  ', structuredClone(this.element));
   }
   ngOnChanges(changes: SimpleChanges): void {
-    // console.log('dropdown element changed ', this.element);
+    // console.log(
+    //   'dropdown element changed  property property ',
+    //   structuredClone(this.element)
+    // );
   }
 
   changeViewType() {
@@ -37,5 +45,4 @@ export class MagicDropdownComponent implements OnChanges {
     console.log('selection change ', event, this.selectEmitter);
     this.selectEmitter.emit(event);
   }
-
 }
