@@ -2590,6 +2590,7 @@ export class MainComponent {
     if (this.magicModeEnabled) {
       let url = this.router.url;
       window.dispatchEvent(new Event('resize'));
+
       this.router.navigate([], {
         relativeTo: this.route,
         queryParams: {

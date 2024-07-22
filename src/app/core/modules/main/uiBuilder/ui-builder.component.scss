@@ -60,3 +60,7 @@
 .grid-stack {
   height: 100% !important;
 }
+
+::ng-deep .grid-stack > .grid-stack-item{
+  min-width: 0 !important;
+}

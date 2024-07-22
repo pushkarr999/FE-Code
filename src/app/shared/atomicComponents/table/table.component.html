@@ -11,10 +11,11 @@
     [id]="element._id + gridKey + 'tableBorder'"
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
   >
+    <div class="emptyColumn"></div>
     <div
       *ngIf="!loading"
       [id]="element._id + gridKey + 'table'"
-      class="grid-stack editable"
+      class="grid-stack editable tableClass"
       onMouseDown="event.stopPropagation();"
       click="event.stopPropagation();"
       [ngStyle]="{

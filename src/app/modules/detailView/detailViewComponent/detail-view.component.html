@@ -1,38 +1,88 @@
-<app-breadcrumb *ngIf="!isMagicModeEnabled"></app-breadcrumb>
-<div class="detailViewComponent">
-  <div class="headerdetailView" *ngIf="!isMagicModeEnabled">
-    <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
-    <app-ui-builder
-      [bgColor]="'#fff'"
-      [gridsterPolicy]="gridsterPolicy['header']"
-      [gridKey]="'header'"
-      [viewMap]="viewMap"
-      [viewMapId]="viewMapId"
-      [totalColumns]="12"
-    ></app-ui-builder>
+<button (click)="runFunction()"></button>
+<div class="container-fluid">
+  <h1>column() grid demo (fix cellHeight)</h1>
+  <div><span>Number of Columns:</span> <span id="column-text">12</span></div>
+  <div>
+    <label>Choose re-layout:</label>
+    <select onchange="setLayout(this.value)">
+      <option value="list">list</option>
+      <option value="compact">compact</option>
+      <option value="moveScale">move + scale</option>
+      <option value="move">move</option>
+      <option value="scale">scale</option>
+      <option value="none">none</option>
+      <option value="custom">custom</option>
+    </select>
   </div>
-
-  <div class="bodydetailView">
-    <div class="overlayLoader" *ngIf="isBodyLoading">
-      <app-loader class="loader"></app-loader>
+  <div>
+    load:
+    <a onClick="grid.removeAll().load(list)" class="btn btn-primary" href="#"
+      >list</a
+    >
+    <a onClick="grid.removeAll().load(test1)" class="btn btn-primary" href="#"
+      >case 1</a
+    >
+    <a onClick="random()" class="btn btn-primary" href="#">random</a>
+    <a onClick="addWidget()" class="btn btn-primary" href="#">Add Widget</a>
+    column:
+    <a onClick="column(1)" class="btn btn-primary" href="#">1</a>
+    <a onClick="column(2)" class="btn btn-primary" href="#">2</a>
+    <a onClick="column(3)" class="btn btn-primary" href="#">3</a>
+    <a onClick="column(4)" class="btn btn-primary" href="#">4</a>
+    <a onClick="column(6)" class="btn btn-primary" href="#">6</a>
+    <a onClick="column(8)" class="btn btn-primary" href="#">8</a>
+    <a onClick="column(10)" class="btn btn-primary" href="#">10</a>
+    <a onClick="column(12)" class="btn btn-primary" href="#">12</a>
+  </div>
+  <br />
+  <!-- <div
+    cdkDropList
+    cdkDropListOrientation="horizontal"
+    class="example-list"
+    (cdkDropListDropped)="drop($event)"
+  >
+    <div cdkDrag *ngFor="let test of test1">
+      <div>{{ test.x }}</div>
     </div>
-    <app-ui-builder
-      [bgColor]="'#F9FAFA'"
-      [gridsterPolicy]="gridsterPolicy['body']"
-      *ngIf="!isBodyLoading"
-      [gridKey]="'body'"
-      [viewMap]="viewMap"
-      [viewMapId]="viewMapId + 'header'"
-      [totalColumns]="12"
-    ></app-ui-builder>
+  </div> -->
+
+  <div>
+    <div
+      class="grid-stack"
+      id="tableGridOne"
+      style="background-color: aquamarine"
+    >
+      <div
+        class="grid-stack-item"
+        style="background-color: blue"
+        *ngFor="let test of test2"
+        [attr.gs-x]="test.x"
+        [attr.gs-y]="test.y"
+        [attr.gs-w]="1"
+        [attr.gs-h]="1"
+      >
+        <div class="grid-stack-content">hi</div>
+      </div>
+    </div>
   </div>
-  <div class="footerdetailView">
-    <app-ui-builder
-      [bgColor]="'#fff'"
-      [gridsterPolicy]="gridsterPolicy['footer']"
-      [viewMap]="viewMap"
-      [viewMapId]="viewMapId + 'body'"
-      [gridKey]="'footer'"
-    ></app-ui-builder>
+  <br />
+  <div>
+    <div
+      class="grid-stack"
+      id="tableGridTwo"
+      style="background-color: blanchedalmond"
+    >
+      <div
+        class="grid-stack-item"
+        style="background-color: blue"
+        *ngFor="let test of test1"
+        [attr.gs-x]="test.x"
+        [attr.gs-y]="test.y"
+        [attr.gs-w]="1"
+        [attr.gs-h]="1"
+      >
+        <div class="grid-stack-content">hi</div>
+      </div>
+    </div>
   </div>
 </div>

@@ -73,3 +73,7 @@
   background-color: transparent;
   border: 0px !important;
 }
+
+::ng-deep .grid-stack > .grid-stack-item{
+  min-width: 0 !important;
+}

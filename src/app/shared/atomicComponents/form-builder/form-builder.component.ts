@@ -22,7 +22,6 @@ import {
   FormControl,
   ValidationErrors,
 } from '@angular/forms';
-import { CompactType, DisplayGrid, GridsterComponent } from 'angular-gridster2';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -72,7 +71,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId: string = '00000002';
   @Input() dontHandleSelect: boolean = false;
-  @ViewChild('gridsterForm') gridster!: GridsterComponent;
+
   oldValue: any;
   gridInitialized: boolean = false;
   showHiddenElements: boolean = false;
@@ -221,6 +220,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
+    console.log('Received this element', this.element);
 
     // this.gridsterPolicy=ele
     this.addControls();
@@ -242,7 +242,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.gridster.$options.api.resize();[]
         // this.setGridsterOptions();
         if (this.magicModeEnabled) {
-          this.gridstackEventListeners();
+          // this.gridstackEventListeners();
         } else {
           this.gridstackBlockEventListeners();
           //remove borders if any
@@ -447,7 +447,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             element.fieldviews_id
           );
           console.log('This is the node', widget.gridstackNode.id);
-
           if (widget.gridstackNode.id == element.fieldviews_id) {
             console.log('This is matched fieldview', widget);
             this.formFieldChangeDueToDelete = true;
@@ -649,14 +648,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.rowOptions = {
       animate: false,
       handle: '.drag',
-      staticGrid: true,
-      disableDrag: true,
-      disableResize: true,
+      staticGrid: false,
+      disableDrag: false,
+      disableResize: false,
       cellHeight: 48,
       margin: 0,
       minRow: policyKeys.length + 1,
-      maxRow: policyKeys.length + 1,
-      float: false,
+      float: true,
       acceptWidgets: function (el) {
         let id = el.getAttribute('id') || '0';
         return id == 'newFields' || id == 'components' || id == 'existingField';
@@ -699,7 +697,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
         // if (this.magicModeEnabled && !this.listeningGridEvents) {
         //   setTimeout(() => {
-        this.gridstackEventListeners();
+        // this.gridstackEventListeners();
         // }, 1500);
         // }
         // this.applyCustomColumnStyles(60);
@@ -754,7 +752,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode
         ) => {
           console.log('This is dropped', previousWidget.el);
-          this.commonService.setWidgetDropped(previousWidget.el);
 
           console.log('All grid items', this.grid.save());
           let contentElement = previousWidget.el?.querySelector(
@@ -764,6 +761,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let dropId = previousWidget.el?.id || '';
 
           if (FORM_FIELDS[dropId][id] || FORM_FIELDS[dropId] == true) {
+            this.commonService.setWidgetDropped(previousWidget.el);
             let data = [];
             let item: any = {};
             if (dropId == 'components') {

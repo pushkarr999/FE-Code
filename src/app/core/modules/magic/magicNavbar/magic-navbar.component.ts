@@ -534,7 +534,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         // Assign the gridstack attributes to the element
         widgetElement.setAttribute('gs-w', '1');
         widgetElement.setAttribute('gs-h', '1');
-        widgetElement.setAttribute('gs-x', this.draggedItem.y);
+        widgetElement.setAttribute('gs-x', this.draggedItem.x);
         widgetElement.setAttribute('gs-y', this.draggedItem.y);
 
         const id = draggedItem.id;
@@ -1344,7 +1344,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           console.log('This is the dragged item', this.draggedItem);
 
           if (this.router.url.includes('list?')) {
-            node.w = 5;
+            node.w = 1;
           }
           if (this.router.url.includes('detail?')) {
             node.w = 1;
@@ -1399,7 +1399,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           };
 
           if (this.router.url.includes('list?')) {
-            node.w = 5;
+            node.w = 1;
           }
           if (this.router.url.includes('detail?')) {
             node.w = 1;

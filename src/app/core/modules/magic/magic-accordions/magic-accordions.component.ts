@@ -191,7 +191,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           el.setAttribute('field_id', id);
           el.setAttribute('key', field.key);
           if (this.router.url.includes('list?')) {
-            node.w = 5;
+            node.w = 1;
           }
           if (this.router.url.includes('detail?')) {
             node.w = 1;
