@@ -114,7 +114,7 @@ export class UiBuilderComponent {
   breadcrumb!: BreadcrumbInterface[];
 
   ngOnInit(): void {
-    console.log("...inside init");
+    console.log('...inside init');
     console.log('Gridster policy from ui builder', this.gridsterPolicy);
 
     this.setGridStackOptions();
@@ -235,12 +235,13 @@ export class UiBuilderComponent {
         }
       });
 
-      this.dragStartSubscription = this.commonService
+    this.dragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
-        
         let contentElement = obj.element.querySelector('.grid-stack-content');
-        let id: string = contentElement? contentElement.id.substring(0, 8): '';
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
         // console.log('Applying styles now', id, obj.element.id);
         // const newClassName = 'grid-stack-placeholder';
         // let newClassStyles = '';
@@ -280,9 +281,8 @@ export class UiBuilderComponent {
         //   el: item,
         // }));
 
-        console.log("dragstart", contentElement, id);
-      })
-
+        console.log('dragstart', contentElement, id);
+      });
   }
 
   grid!: GridStack;
@@ -426,9 +426,7 @@ export class UiBuilderComponent {
           let data = [];
           let item: any = {};
 
-
           // console.log("inside on dropped", dropId, id, structuredClone(contentElement));
-          
 
           if (dropId == 'components') {
             data = NEW_COMPONENT_DATA[id];
@@ -467,20 +465,22 @@ export class UiBuilderComponent {
           // };
 
           if (data.length > 0 || item.key !== undefined) {
+            console.log('onemptycell called');
 
-            console.log("onemptycell called");
-            
             this.onEmptyCell(item, itemComponent);
             setTimeout(() => {
-              
-              console.log("apis done", structuredClone(this.gridsterPolicy), this.newField);
-              if(this.gridsterPolicy[this.newField]){
-                console.log("passed...");
-                
+              console.log(
+                'apis done',
+                structuredClone(this.gridsterPolicy),
+                this.newField
+              );
+              if (this.gridsterPolicy[this.newField]) {
+                console.log('passed...');
+
                 this.commonService.handleSelect({
-                  field:this.gridsterPolicy[this.newField] as any,
-                  action: 'edit'
-                })
+                  field: this.gridsterPolicy[this.newField] as any,
+                  action: 'edit',
+                });
               }
             }, 1000);
           }
@@ -769,9 +769,8 @@ export class UiBuilderComponent {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+    console.log('...inside change');
 
-    console.log("...inside change");
-    
     console.log(
       'A change has happened',
       changes['gridsterPolicy'],
@@ -847,7 +846,6 @@ export class UiBuilderComponent {
       );
 
       this.createFields(fields, fieldViews);
-
     } else if (
       action === 'existingField' &&
       !keysInPolicy.includes(droppedElement['1240'].key)
@@ -936,6 +934,12 @@ export class UiBuilderComponent {
 
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    console.log(
+      'creating new fields',
+      structuredClone(fields),
+      structuredClone(fieldViews)
+    );
+
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -951,7 +955,7 @@ export class UiBuilderComponent {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
-        this.newField = result.savedData._id
+        this.newField = result.savedData._id;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1077,11 +1081,15 @@ export class UiBuilderComponent {
           fieldviews_id: result.savedData._id,
         };
 
-        console.log("input for insert in viewmap", structuredClone(viewMapObj), structuredClone(field), structuredClone(result.savedData));
-        
+        console.log(
+          'input for insert in viewmap',
+          structuredClone(viewMapObj),
+          structuredClone(field),
+          structuredClone(result.savedData)
+        );
+
         //Use by shubham while adding navbar model
         // this.insertInViewMap(viewMapObj, field, result.savedData);
-
 
         this.insertInViewMapTemp(
           fieldId,
@@ -1090,7 +1098,7 @@ export class UiBuilderComponent {
           fieldViews,
           field
         );
-        
+
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1150,7 +1158,6 @@ export class UiBuilderComponent {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
-
 
     // this.backendService.updateAPI(data).subscribe(
     //   (result: any) => {
@@ -1219,9 +1226,13 @@ export class UiBuilderComponent {
     fieldViews: any,
     field: any
   ) {
+    console.log(
+      'input data for insert in view map temp..',
+      structuredClone(field),
+      structuredClone(fieldViews),
+      structuredClone(fieldviews_id)
+    );
 
-    console.log("input data for insert in view map temp..", structuredClone(field), structuredClone(fieldViews), structuredClone(fieldviews_id));
-    
     let id: string = fieldId || '';
     let insertObj = {
       fieldviews_id: fieldviews_id,
@@ -1256,13 +1267,17 @@ export class UiBuilderComponent {
       query: [['_id', 'in', ['00000009']]],
     };
 
-    console.log("after insertInViewMapTemp", structuredClone(this.viewMap), structuredClone(this.viewMapId));
-    
+    console.log(
+      'after insertInViewMapTemp',
+      structuredClone(this.viewMap),
+      structuredClone(this.viewMapId)
+    );
+
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-          // this.commonService.changePage(0);
-          this.commonService.setUpdate(this.viewMap)
-          
+        // this.commonService.changePage(0);
+        this.commonService.setUpdate(this.viewMap);
+
         console.log('!! response from updateAPI....', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1294,9 +1309,13 @@ export class UiBuilderComponent {
       ...fieldViews.view,
       fieldviews_id: fieldViews._id,
     };
-    console.log("newField..", structuredClone(newField), )
+    console.log('newField..', structuredClone(newField));
     newField = insertFieldViewsIntoScreenSize(newField);
-    console.log('New field in ui builder ', structuredClone(newField), insertFieldViewsIntoScreenSize(newField));
+    console.log(
+      'New field in ui builder ',
+      structuredClone(newField),
+      insertFieldViewsIntoScreenSize(newField)
+    );
     // ! SEVERE SCREEN SIZE HARDCODE
     if (newField['1240'] && isNotPresent(newField['1240'].visible)) {
       newField['1240'].visible = {
@@ -1315,8 +1334,7 @@ export class UiBuilderComponent {
       ...newField['1240'],
     };
 
-  console.log("FIELD FOR HANDLESELECT", handleSelectField);
-  
+    console.log('FIELD FOR HANDLESELECT', handleSelectField);
 
     this.commonService.handleSelect({
       field: handleSelectField,

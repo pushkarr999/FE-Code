@@ -51,6 +51,7 @@ export class CommonService {
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
   private filterMenuListener = new Subject<any>();
+  private checkBoxListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{
@@ -61,7 +62,9 @@ export class CommonService {
   private updateListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
-  private selectListener = new BehaviorSubject<FloatingWindowInterface | any>('');
+  private selectListener = new BehaviorSubject<FloatingWindowInterface | any>(
+    ''
+  );
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
@@ -87,23 +90,29 @@ export class CommonService {
     [key: string]: { [key: string]: FieldInterface };
   }>({});
 
-
-  setUpdate(element:any){
-    this.updateListener.next(element)
+  setUpdate(element: any) {
+    this.updateListener.next(element);
   }
-  getUpdateListener(){
+  getUpdateListener() {
     return this.updateListener.asObservable();
   }
 
-  setFilterMenuOpen(){
+  setFilterMenuOpen() {
     this.filterMenuListener.next('');
   }
-  getFilterMenuOpenListener(){
+  getFilterMenuOpenListener() {
     return this.filterMenuListener.asObservable();
   }
 
   private triggerGetViewMap = new BehaviorSubject<any>([]);
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
+
+  updateCheckBoxListener(data: any) {
+    this.checkBoxListener.next(data);
+  }
+  getCheckBoxListener() {
+    return this.checkBoxListener.asObservable();
+  }
 
   getTriggerGetViewMap() {
     return this.triggerGetViewMap.asObservable();
@@ -167,7 +176,6 @@ export class CommonService {
   }
 
   setWidgetDragStart(event: Event, el: GridHTMLElement) {
-    
     this.widgetDragStart.next({ event: event, element: el });
   }
   setLoginToken(token: string, type: string = 'emailLogin') {
@@ -451,7 +459,7 @@ export class CommonService {
   getSelectListener() {
     return this.selectListener.asObservable(); //
   }
-  handleSelect(field: FloatingWindowInterface) {    
+  handleSelect(field: FloatingWindowInterface) {
     this.selectListener.next(field);
   }
 
