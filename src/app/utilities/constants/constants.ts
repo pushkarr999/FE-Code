@@ -354,7 +354,33 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  12: [
+  1: [
+    // filter
+    {
+      type: 1,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+      visibility: 1,
+      value: 'state eq 0',
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 31,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  13: [
     {
       type: 1,
       dbConfig: {
@@ -386,7 +412,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  13: [
+  12: [
     {
       type: 1,
       // key: 'FORM1' + Math.random() * 10000000,

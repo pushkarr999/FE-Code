@@ -112,6 +112,7 @@ export class UiBuilderComponent {
   previousStateOfGrid: any;
   uiFieldChangeDueToIncorrectDrop!: boolean;
   uiFieldChangeDueToDelete!: boolean;
+  newField!: string;
 
   constructor(
     private commonService: CommonService,
@@ -133,7 +134,7 @@ export class UiBuilderComponent {
     console.log('item:', item);
   }
   ngOnInit(): void {
-    console.log("...inside init");
+    console.log('...inside init');
     console.log('Gridster policy from ui builder', this.gridsterPolicy);
 
     this.setGridStackOptions();
@@ -442,12 +443,13 @@ export class UiBuilderComponent {
         }
       });
 
-      this.dragStartSubscription = this.commonService
+    this.dragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
-        
         let contentElement = obj.element.querySelector('.grid-stack-content');
-        let id: string = contentElement? contentElement.id.substring(0, 8): '';
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
         // console.log('Applying styles now', id, obj.element.id);
         // const newClassName = 'grid-stack-placeholder';
         // let newClassStyles = '';
@@ -487,9 +489,8 @@ export class UiBuilderComponent {
         //   el: item,
         // }));
 
-        console.log("dragstart", contentElement, id);
-      })
-
+        console.log('dragstart', contentElement, id);
+      });
   }
 
   grid!: GridStack;
@@ -693,6 +694,66 @@ export class UiBuilderComponent {
               });
               this.commonService.setWidgetDropped(previousWidget.el);
             }
+            let data = [];
+            let item: any = {};
+            if (dropId == 'components') {
+              data = NEW_COMPONENT_DATA[id];
+              item = {
+                data: data,
+                action: 'create',
+              };
+            } else if (dropId == 'newFields') {
+              data = NEW_FIELDS_DATA[id];
+              item = {
+                data: data,
+                action: 'create',
+              };
+              console.log('Data in newfields', structuredClone(data));
+            } else if (dropId == 'existingField') {
+              let label = previousWidget.el?.getAttribute('label');
+              let key = previousWidget.el?.getAttribute('key');
+              let id = previousWidget.el?.getAttribute('field_id');
+              item = {
+                label,
+                action: 'existingFields',
+                key,
+                _id: id,
+                field_id: id,
+              };
+            }
+            let itemComponent = {
+              x: newWidget.x,
+              y: newWidget.y,
+              cols: newWidget.w,
+              rows: newWidget.h,
+            };
+
+            // let item = {
+            //   data: data,
+            //   action: 'create',
+            // };
+            console.log('ITEMCOMPONENT', itemComponent);
+
+            if (data.length > 0 || item.key !== undefined) {
+              this.onEmptyCell(item, itemComponent, id, dropId);
+            }
+            console.log('onemptycell called');
+
+            setTimeout(() => {
+              console.log(
+                'apis done',
+                structuredClone(this.gridsterPolicy),
+                this.newField
+              );
+              if (this.gridsterPolicy[this.newField]) {
+                console.log('passed...');
+
+                this.commonService.handleSelect({
+                  field: this.gridsterPolicy[this.newField] as any,
+                  action: 'edit',
+                });
+              }
+            }, 1000);
           }
           console.log(
             'Removed widget that was dragged out of grid:',
@@ -980,9 +1041,8 @@ export class UiBuilderComponent {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+    console.log('...inside change');
 
-    console.log("...inside change");
-    
     console.log(
       'A change has happened',
       changes['gridsterPolicy'],
@@ -1186,6 +1246,7 @@ export class UiBuilderComponent {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
+        this.newField = result.savedData._id;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1328,6 +1389,7 @@ export class UiBuilderComponent {
           structuredClone(this.viewMap),
           structuredClone(this.viewMapId)
         );
+
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1562,6 +1624,9 @@ export class UiBuilderComponent {
       ...structuredClone(newField),
       ...newField['1240'],
     };
+
+    console.log('FIELD FOR HANDLESELECT', handleSelectField);
+
     this.commonService.handleSelect({
       field: handleSelectField,
       action: 'create',

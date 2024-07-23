@@ -61,7 +61,7 @@ export class CommonService {
   private updateListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
-  private selectListener = new Subject<FloatingWindowInterface>();
+  private selectListener = new BehaviorSubject<FloatingWindowInterface | any>('');
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
@@ -465,7 +465,7 @@ export class CommonService {
   getSelectListener() {
     return this.selectListener.asObservable(); //
   }
-  handleSelect(field: FloatingWindowInterface) {
+  handleSelect(field: FloatingWindowInterface) {    
     this.selectListener.next(field);
   }
 

@@ -228,7 +228,7 @@
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
             'CUSTOM_CHECKBOX'
         ">
-          <app-custom-check-box [element]="item.value['1240']">{{item.key}}</app-custom-check-box>
+          <app-custom-check-box [completeElement]="item.value" [element]="item.value['1240']">{{item.key}}</app-custom-check-box>
         </div>
 
         <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="

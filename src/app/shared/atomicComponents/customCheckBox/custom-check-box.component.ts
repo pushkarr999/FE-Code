@@ -8,9 +8,15 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class CustomCheckBoxComponent {
   @Input() element!: FieldInterface;
+  @Input() completeElement!: FieldInterface;
   ngOnInit() {
-    console.log('custom checkbox init...', structuredClone(this.element));
+    this.completeElement.fValue = false
+    console.log('custom checkbox init...', structuredClone(this.element), structuredClone(this.completeElement));
   }
-  selectedElement() {}
+  selectedElement() {
+    console.log("checked...", structuredClone(this.element), structuredClone(this.completeElement));
+
+    
+  }
   deleteClicked() {}
 }
