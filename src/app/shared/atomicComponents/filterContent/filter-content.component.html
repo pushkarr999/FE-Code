@@ -21,6 +21,7 @@
                     </div>
                 </div> -->
                 <ng-container *ngIf="section.value && section.value.childs">
+                    
                     <app-ui-builder [gridsterPolicy]="section.value.childs" [viewMap]="viewMap" [gridKey]="section.key"
                         [unitOptions]="i==2?optionsForSaved:optionsForFilterAndGroupBy"></app-ui-builder>
                 </ng-container>
@@ -38,11 +39,12 @@
                 <div *ngIf="ele.value['1240'].valRepresentation === 7" class="icon">
                     <mat-icon [svgIcon]="ele.value['1240'].fValue"></mat-icon>
                 </div>
-                <app-button *ngIf="ele.value['1240'].valRepresentation === 2"
+                <app-button (click)="buttonClicked(ele.value)" *ngIf="ele.value['1240'].valRepresentation === 2"
                     [element]="ele.value['1240']"></app-button>
 
 
                 <!-- <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div> -->
             </div>
         </div>
+    </div>
     </div>

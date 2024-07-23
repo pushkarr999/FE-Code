@@ -351,6 +351,31 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
+  1: [// filter
+    {
+      type: 1,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+      visibility:1,
+      value:"state eq 0"
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 31,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
   13: [
     {
       type: 1,
@@ -374,29 +399,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  1: [
-    {
-      type: 1,
-      dbConfig: {
-        source: 'devices',
-        index: false,
-        dbType: 0,
-      },
-    },
-    {
-      isVisible: true,
-      '1240': {
-        valRepresentation: 31,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
+  
   5: [
     {
       type: 1,

@@ -1,6 +1,6 @@
 <div class="checkboxContainer">
-    <input type="checkbox" [id]="element.key" [name]="element.label" [checked]="element.fValue"
+    <input type="checkbox" [id]="completeElement.key" [name]="completeElement.label" 
         (change)="selectedElement()">
-    <label class="fontClass" [for]="element.label">{{element.label}}</label>
-    <mat-icon class="deleteIcon" (click)="deleteClicked()" [svgIcon]="'delete'"></mat-icon>
+    <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label>
+    <mat-icon *ngIf="completeElement.visibility == 0" class="deleteIcon" (click)="deleteClicked()" [svgIcon]="'delete'"></mat-icon>
 </div>

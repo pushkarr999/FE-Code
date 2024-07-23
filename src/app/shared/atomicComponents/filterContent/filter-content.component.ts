@@ -92,6 +92,33 @@ export class FilterContentComponent implements OnChanges {
     },
   };
 
+  saveFilterButton={
+    "valRepresentation" : 2,
+    "label" : "Save Current Filter",
+    "visible" : {
+    "isVisible" : true
+    },
+    "layout" : {
+    "x" : 0,
+    "y" : 34,
+    "rows" : 10,
+    "cols" : 4
+    }
+    }
+    applyFilterButton={
+      "valRepresentation" : 2,
+      "label" : "Apply Filter",
+      "visible" : {
+      "isVisible" : true
+      },
+      "layout" : {
+      "x" : 8,
+      "y" : 34,
+      "rows" : 10,
+      "cols" : 4
+      }
+      }
+
   // completeViewMap!: any;
   // viewMap!: ViewMapInterface;
 
@@ -102,10 +129,9 @@ export class FilterContentComponent implements OnChanges {
     );
     this.commonService.getFilterMenuOpenListener().subscribe(()=>{
       console.log("menu opened", structuredClone(this.filterPolicy));
-      setTimeout(() => {
-        
+      // setTimeout(() => {
         this.initializeGridStack();
-      }, 10000);
+      // },100);
       
     })
     // this.policyUpdateSubscription = this.policyUpdate.subscribe(
@@ -577,6 +603,17 @@ export class FilterContentComponent implements OnChanges {
     }
     console.log("init footer grid", this.footerGrid);
     console.log('initialized..', this.bodyGrid);
+  }
+
+  buttonClicked(element:any){
+
+    if(element.key == 'applyFilter'){
+      console.log("apply filter clicked", structuredClone(this.filterPolicy));
+      
+    }else if(element.key == 'saveCurrentFilter'){
+      console.log("save filter clicked", structuredClone(this.filterPolicy));
+    }
+    
   }
   
   //

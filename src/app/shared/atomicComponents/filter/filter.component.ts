@@ -231,6 +231,7 @@ export class FilterComponent {
     },
   };
   @Input() isMagicModeEnabled: boolean = false;
+  testFlag:boolean = false;
 
   policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
 
@@ -584,6 +585,7 @@ export class FilterComponent {
   //   this.getViewMap('00000009');
   // }
   menuOpened() {
+    this.testFlag = true;
     console.log('... menu opened');
     this.commonService.setFilterMenuOpen();
     // this.commonService

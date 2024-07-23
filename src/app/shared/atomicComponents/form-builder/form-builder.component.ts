@@ -351,7 +351,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
       .getSelectedElement()
-      .subscribe((elementKey: GridTypeInterface) => {
+      .subscribe((elementKey: GridTypeInterface) => {        
         const preSelectedElement = this.commonService.getSelectedElementKey();
         console.log(
           'Selected Element',

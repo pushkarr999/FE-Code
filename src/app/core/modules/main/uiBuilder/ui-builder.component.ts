@@ -96,6 +96,7 @@ export class UiBuilderComponent {
   changedItems: any = {};
   selectedElement: string = '';
   gridInitialized: boolean = false;
+  newField!: string;
 
   constructor(
     private commonService: CommonService,
@@ -470,6 +471,18 @@ export class UiBuilderComponent {
             console.log("onemptycell called");
             
             this.onEmptyCell(item, itemComponent);
+            setTimeout(() => {
+              
+              console.log("apis done", structuredClone(this.gridsterPolicy), this.newField);
+              if(this.gridsterPolicy[this.newField]){
+                console.log("passed...");
+                
+                this.commonService.handleSelect({
+                  field:this.gridsterPolicy[this.newField] as any,
+                  action: 'edit'
+                })
+              }
+            }, 1000);
           }
           console.log(
             'Removed widget that was dragged out of grid:',
@@ -834,6 +847,7 @@ export class UiBuilderComponent {
       );
 
       this.createFields(fields, fieldViews);
+
     } else if (
       action === 'existingField' &&
       !keysInPolicy.includes(droppedElement['1240'].key)
@@ -937,6 +951,7 @@ export class UiBuilderComponent {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
+        this.newField = result.savedData._id
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1075,6 +1090,7 @@ export class UiBuilderComponent {
           fieldViews,
           field
         );
+        
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1246,6 +1262,7 @@ export class UiBuilderComponent {
       (result: any) => {
           // this.commonService.changePage(0);
           this.commonService.setUpdate(this.viewMap)
+          
         console.log('!! response from updateAPI....', result);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1297,6 +1314,10 @@ export class UiBuilderComponent {
       ...structuredClone(newField),
       ...newField['1240'],
     };
+
+  console.log("FIELD FOR HANDLESELECT", handleSelectField);
+  
+
     this.commonService.handleSelect({
       field: handleSelectField,
       action: 'create',
