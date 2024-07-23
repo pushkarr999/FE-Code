@@ -471,7 +471,7 @@ export class FilterComponent {
       orgs_id: '00000002',
       users_id: '00000001',
       roles_id: '00000001',
-      actionType: 1,
+      actionType: 3,
       key: this.viewMapKey,
       source: this.collection,
       viewType: 3,

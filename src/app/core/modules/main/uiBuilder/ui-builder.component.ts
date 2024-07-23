@@ -644,11 +644,11 @@ export class UiBuilderComponent {
         if (this.gridsterPolicy[key].fieldviews_id != undefined) {
           const fieldViewData = {
             orgs_id: '00000002',
-            departments_id: '00000001',
+            // departments_id: '00000001',
             users_id: '00000001',
             roles_id: '00000001',
             data: { view: { ...fieldViews } },
-            source: 'fieldviews',
+            collection: 'fieldviews',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
           };
@@ -869,13 +869,14 @@ export class UiBuilderComponent {
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
 
       roles_id: '00000001',
-      data: fields,
+      data: [fields],
       viewMapId: this.viewMapId.substring(0, 8),
-      source: 'fields',
+      collection: 'fields',
+      action: 1,
     };
     console.log('Create fields API called');
 
@@ -891,7 +892,7 @@ export class UiBuilderComponent {
             title: result.message,
           },
         });
-        this.createFieldViews(fieldViews, result.savedData);
+        this.createFieldViews(fieldViews, result.data[0].data);
       },
       (error) => {
         console.log('!! error from write', error);
@@ -929,7 +930,7 @@ export class UiBuilderComponent {
     };
 
     const data = {
-      orgs_id: '00000001',
+      orgs_id: '00000002',
       departments_id: '00000002',
       users_id: '00000001',
       roles_id: '00000001',
@@ -987,16 +988,19 @@ export class UiBuilderComponent {
     let fieldKey: string = field.key || '';
 
     const data = {
-      orgs_id: '00000001',
-      departments_id: '00000002',
+      orgs_id: '00000002',
+      // departments_id: '00000002',
       users_id: '00000001',
       roles_id: '00000001',
-      data: {
-        name: fieldId,
-        fields_id: fieldId,
-        view: fieldViews,
-      },
-      source: 'fieldviews',
+      action: 1,
+      data: [
+        {
+          name: fieldId,
+          fields_id: fieldId,
+          view: fieldViews,
+        },
+      ],
+      collection: 'fieldviews',
     };
 
     this.backendService.write(data).subscribe(
@@ -1004,10 +1008,10 @@ export class UiBuilderComponent {
         console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
         //Use by shubham while adding navbar model
-        this.insertInViewMap(viewMapObj, field, result.savedData);
+        this.insertInViewMap(viewMapObj, field, result.data[0].data);
         // this.insertInViewMapTemp(
         //   fieldId,
         //   fieldKey,
@@ -1064,13 +1068,13 @@ export class UiBuilderComponent {
 
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
       data: {
         view: structuredClone(this.viewMap),
       },
-      source: 'viewmaps',
+      collection: 'viewmaps',
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };

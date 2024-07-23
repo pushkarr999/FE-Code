@@ -795,7 +795,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.ctaListenerSubscription = this.commonService
       .getSelectListener()
       .subscribe((element: { field: FieldInterface; action: string }) => {
-        console.log('GETSELECT LISTENer ', element);
+        console.log('GETSELECT LISTENer ', structuredClone(element));
 
         if (element.action == 'deselect') {
           this.selectTab(0, false);
@@ -1198,7 +1198,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
+        console.log('!! readv4 of existing field list ', result);
+        result.result.data.fieldListTable?.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
             icon: TYPE_ENUM_ICON[field.type as number] || 'string',
