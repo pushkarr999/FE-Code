@@ -224,7 +224,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
-
+    console.log("Gridster policy ", this.gridsterPolicy)
     // this.gridsterPolicy=ele
     this.addControls();
     this.setGridStackOptions();
@@ -766,7 +766,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
 
-          if (FORM_FIELDS[dropId][id] || FORM_FIELDS[dropId] == true) {
+          if (FORM_FIELDS[dropId].includes(id) || FORM_FIELDS[dropId] == true) {
             let data = [];
             let item: any = {};
             if (dropId == 'components') {

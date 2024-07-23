@@ -351,6 +351,38 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
+  12: [
+    {
+      type: 1,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        fIcon: 'devices',
+        valRepresentation: 2,
+        visible: {
+          isVisible: true,
+        },
+        "theme" : {
+                "color" : "var(--body-regular)",
+                "display" : "flex !important",
+                "align-items" : "center !important",
+                "justify-content" : "flex-start !important",
+                "padding-left" : "0.5rem",
+                "gap" : "0.5rem"
+            },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
   13: [
     {
       type: 1,
@@ -470,7 +502,11 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     },
   ],
 };
-
+export const NAVBAR_FIELDS: DataInterface = {
+  newFields: ['0','12'],
+  components: ['1'],
+  existingField: true,
+};
 export const FORM_FIELDS: DataInterface = {
   newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
   components: [],
@@ -483,6 +519,7 @@ export const CONTAINER_FIELDS: DataInterface = {
   existingField: false,
 };
 
+//! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
@@ -491,7 +528,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['10'], []],
-  navbar: [['3'], ['0']],
+  navbar: [['3'], ['0','12'],[12]],
 };
 
 export const COMPONENT_LIST: any = [
@@ -687,6 +724,53 @@ export const NEW_FIELD_LIST: any = [
     icon: 'link',
     defaultDisabled: true,
     help: 'link',
+  },
+  {
+    id: 10,
+    icon: 'link',
+    defaultDisabled: true,
+    help: 'Self Field',
+  },
+  {
+    id: 11,
+    icon: 'link',
+    defaultDisabled: true,
+    help: 'Count',
+  },
+  
+  {
+    icon: 'model',
+    help: 'Model',
+    defaultDisabled: true,
+    id: 12,
+    data: [
+      {
+        type: 12,
+        dbConfig: {
+          source: 'fields',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          fIcon:'integer',
+          valRepresentation: 2,
+          label: 'Search',
+          visible: {
+            isVisible: true,
+          },
+          visibility: 3,
+          layout: {
+            rows: 1,
+            cols: 1,
+          },
+        },
+      },
+    ],
   },
 ];
 

@@ -308,10 +308,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         {
           key: '1',
           label: 'Ascending ',
+          canEdit: false
         },
         {
           key: '-1',
           label: 'Descending ',
+          canEdit: false
         },
       ],
     },
@@ -610,6 +612,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.newFieldList = navbarComponents[1].map(
         (index: string) => NEW_FIELD_LIST[parseInt(index, 10)]
       );
+
+      console.log('THESE ARE THE FILTERED LIST', this.newFieldList);
 
       if (navbarComponents.length < 2) {
         this.existingFieldList = [];
@@ -923,14 +927,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.newFieldList = navbarComponents[1].map(
           (index: string) => NEW_FIELD_LIST[parseInt(index, 10)]
         );
-
+        console.log("NEWFIELDLIST", this.newFieldList);
+        
+        
         if (navbarComponents.length < 2) {
           this.existingFieldList = [];
         }
-      }
+    }console.log("NEWFIELDLIST", this.newFieldList);
+      
     }
     this.getExistingFields();
-    this.loadNavGrid();
+    // this.loadNavGrid();
     // console.log(
     //   'These are grid items updated',
     //   this.gridComponents.getGridItems()
@@ -1597,7 +1604,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           if (this.router.url.includes('detail?')) {
             node.w = 1;
           }
-
+          if (this.router.url.includes('navbar?')) {
+            console.log("I am inside if of navbar");
+            
+            node.h = 1;
+          }
+          
           this.commonService.setWidgetDragStart(event, el);
         }
       );
@@ -1650,6 +1662,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           }
           if (this.router.url.includes('detail?')) {
             node.w = 1;
+          }
+          if (this.router.url.includes('navbar?')) {
+            console.log("I am inside if of navbar",this.router.url);
+            
+            node.h = 1;
           }
 
           this.commonService.setWidgetDragStart(event, el);

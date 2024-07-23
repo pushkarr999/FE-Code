@@ -1,10 +1,10 @@
-<div class=" grid-stack editable overlayHidden " [ngClass]="[ autoHeight?'':'fullHeight' ]" *ngIf="gridsterPolicy"
+<div class=" grid-stack editable overlayHidden uiBuilder" [ngClass]="[ autoHeight?'':'fullHeight' ]" *ngIf="gridsterPolicy"
   [id]="viewMapId" #gridster
   [ngStyle]="{ 'background-color': bgColor, visibility: gridInitialized ? 'visible' : 'hidden' }">
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div class="grid-stack-item" *ngIf="item && item.value && item.value['1240'] "
       [attr.gs-x]="item.value['1240'].layout.x" [attr.gs-y]="item.value['1240'].layout.y"
-      [attr.gs-w]="item.value['1240'].layout.cols" [attr.gs-h]="item.value['1240'].layout.rows">
+      [attr.gs-w]="item.value['1240'].layout.cols" [attr.gs-h]="item.value['1240'].layout.rows" [attr.gs-id]="item.value.fieldviews_id">
       <ng-container *ngIf="item.value && item.value['1240']">
         <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
@@ -12,8 +12,8 @@
           item.value['1240'].visible !== undefined &&
           item.value['1240'].visible.isVisible &&
           item.value.isVisible &&
-          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
-        ">
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT' 
+        " (click)="selectItem(item.key, $event)">
           <app-label-text [item]="item.value['1240']"></app-label-text>
         </div>
 
@@ -22,8 +22,8 @@
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
           item.value['1240'].visible.isVisible &&
-          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'BUTTON'
-        ">
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'BUTTON'" (click)="selectItem(item.key, $event)"
+        >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-button [element]="item.value['1240']"></app-button>
         </div>
@@ -148,7 +148,7 @@
           item.value.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
             'ACCORDION'
-        ">
+        " (click)="selectItem(item.key, $event)">
           <app-accordion [element]="item.value['1240']" [gridsterPolicy]="gridsterPolicy"></app-accordion>
         </div>
 
@@ -224,7 +224,7 @@
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
             'CUSTOM_CHECKBOX'
         ">
-          <app-custom-check-box [element]="item.value['1240']">{{item.key}}</app-custom-check-box>
+          <!-- <app-custom-check-box [element]="item.value['1240']">{{item.key}}</app-custom-check-box> -->
         </div>
 
         <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="

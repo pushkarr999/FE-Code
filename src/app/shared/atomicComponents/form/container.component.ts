@@ -682,7 +682,7 @@ export class ContainerComponent {
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
           if (
-            CONTAINER_FIELDS[dropId][id] ||
+            CONTAINER_FIELDS[dropId].includes(id) ||
             CONTAINER_FIELDS[dropId] == true
           ) {
             this.commonService.setWidgetDropped(previousWidget.el);

@@ -24,16 +24,12 @@ export class ButtonComponent {
     if(this.router.url.includes('magic')){
       this.isMagicMode = true;
     }
-    if(this.isMagicMode){
-      event?.preventDefault();
-      event?.stopImmediatePropagation(); 
-    }
     if (this.element) {
       console.log('element passed to app-button', this.element);
     }
   }
 
-  callCta(item: FieldInterface) {
+  callCta(item: FieldInterface, event: Event) {
     if (!this.isLoading) {
       console.log('clicked..');
 
