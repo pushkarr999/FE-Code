@@ -40,6 +40,18 @@ export class BackendService {
       message: string;
     }>(backendUrl + 'getViewmap', data, { headers });
   }
+  
+  createSchema(data: any): Observable<any> {
+    // const accessToken = localStorage.getItem('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+
+    return this.http.post<{
+      message: string;
+    }>(  'http://localhost:3006/api/' + 'createSchema', data, { headers });
+  }
+
+
 
   write(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;

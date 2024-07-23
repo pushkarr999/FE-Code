@@ -106,8 +106,8 @@ export class UiBuilderComponent {
   changedItems: any = {};
   selectedElement: string = '';
   gridInitialized: boolean = false;
-  dynamicallyAddedStyle!:any;
-  previousStateOfGrid:any;
+  dynamicallyAddedStyle!: any;
+  previousStateOfGrid: any;
   uiFieldChangeDueToIncorrectDrop!: boolean;
   uiFieldChangeDueToDelete!: boolean;
 
@@ -117,7 +117,7 @@ export class UiBuilderComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
-    private dialog:MatDialog
+    private dialog: MatDialog
   ) {}
 
   field: FieldInterface = {
@@ -185,149 +185,148 @@ export class UiBuilderComponent {
           el: item,
         }));
       });
-      this.widgetDeleteSubscription = this.commonService
+    this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
-      .subscribe((element: any) => {if(this.grid.opts){
+      .subscribe((element: any) => {
+        if (this.grid.opts) {
+          console.log('ELEMENTTTT ', element, this.grid, this.gridsterPolicy);
+          let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
 
-        console.log("ELEMENTTTT ",element,this.grid,this.gridsterPolicy);
-        let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
-        
+          widgets.forEach((widget: any) => {
+            console.log(
+              'This is deleted',
+              widget,
 
-        widgets.forEach((widget: any) => {
-          console.log(   
-            'This is deleted',
-            widget,
-
-            element.fieldviews_id
-          );
-          console.log('This is the node', widget.gridstackNode);
-
-          if (widget.gridstackNode.id == element.fieldviews_id) {
-            console.log('This is matched fieldview', widget);
-            this.uiFieldChangeDueToDelete = true;
-
-            //handle a case where there are no change events
-            let objectKeys = Object.keys(this.gridsterPolicy).sort((a, b) => {
-              const valueA = this.gridsterPolicy[a][1240].layout.y;
-              const valueB = this.gridsterPolicy[b][1240].layout.y;
-              return valueA - valueB;
-            });
-
-            const fieldViewToBeDeleted = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000011',
-              collection: 'fieldviews',
-              query: [
-                ['_id', 'in', [element.fieldviews_id]],
-                // more array can be added
-              ],
-            };
-            this.backendService.delete(fieldViewToBeDeleted).subscribe(
-              (result) => {
-                console.log('!! response from delete', result);
-                let removedFieldViewId = false;
-
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isSuccess: true,
-                    title: 'Deleted Successfully',
-                  },
-                });
-                // this.completeViewMap = this.commonService.getCompleteViewMap();
-                console.log(' this.completeViewMap ', this.viewMap);
-                // this.getViewMap();
-                if (this.viewMap != undefined) {
-                  removedFieldViewId = removeFromViewMap(
-                    this.viewMap['body'],
-                    element.fieldviews_id
-                  );
-                  if (this.viewMap['header'] && !removedFieldViewId) {
-                    removedFieldViewId = removeFromViewMap(
-                      this.viewMap['header'],
-                      element.fieldviews_id
-                    );
-                  }
-                  if (this.viewMap['footer'] && !removedFieldViewId) {
-                    removedFieldViewId = removeFromViewMap(
-                      this.viewMap['footer'],
-                      element.fieldviews_id
-                    );
-                  }
-                }
-
-                if (removedFieldViewId) {
-                  const viewMapToBeUpdated = {
-                    orgs_id: '00000002',
-                    departments_id: '00000001',
-                    users_id: '00000001',
-                    roles_id: '00000001',
-                    data: {
-                      view: this.viewMap,
-                    },
-                    source: 'viewmaps',
-                    // "viewMapId": "00000001",
-                    query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
-                  };
-                  // update viewMap
-                  this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
-                    (result) => {
-                      console.log('!! response from updateAPI', result);
-                      this.commonService.setCompleteViewMap(result.data);
-                      this.grid.removeWidget(widget);
-                      if (element._id == objectKeys[objectKeys.length - 1]) {
-                        if (this.element._id)
-                          this.commonService.setHandleFormDelete(
-                            this.element._id
-                          );
-                      }
-                      // this.notifyMain();
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isSuccess: true,
-                          title: result.message,
-                        },
-                      });
-                    },
-                    (error: any) => {
-                      console.log('!! error from updateAPI', error);
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isError: true,
-                          title: error.error.message,
-                        },
-                      });
-                    }
-                  );
-                }
-              },
-              (error: any) => {
-                console.log('!! error from delete', error);
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isError: true,
-                    title: error.error.message,
-                  },
-                });
-              }
+              element.fieldviews_id
             );
-          }
-        });
-      
-      }});  
+            console.log('This is the node', widget.gridstackNode);
+
+            if (widget.gridstackNode.id == element.fieldviews_id) {
+              console.log('This is matched fieldview', widget);
+              this.uiFieldChangeDueToDelete = true;
+
+              //handle a case where there are no change events
+              let objectKeys = Object.keys(this.gridsterPolicy).sort((a, b) => {
+                const valueA = this.gridsterPolicy[a][1240].layout.y;
+                const valueB = this.gridsterPolicy[b][1240].layout.y;
+                return valueA - valueB;
+              });
+
+              const fieldViewToBeDeleted = {
+                orgs_id: '00000002',
+                departments_id: '00000001',
+                users_id: '00000001',
+                roles_id: '00000011',
+                collection: 'fieldviews',
+                query: [
+                  ['_id', 'in', [element.fieldviews_id]],
+                  // more array can be added
+                ],
+              };
+              this.backendService.delete(fieldViewToBeDeleted).subscribe(
+                (result) => {
+                  console.log('!! response from delete', result);
+                  let removedFieldViewId = false;
+
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                      isSuccess: true,
+                      title: 'Deleted Successfully',
+                    },
+                  });
+                  // this.completeViewMap = this.commonService.getCompleteViewMap();
+                  console.log(' this.completeViewMap ', this.viewMap);
+                  // this.getViewMap();
+                  if (this.viewMap != undefined) {
+                    removedFieldViewId = removeFromViewMap(
+                      this.viewMap['body'],
+                      element.fieldviews_id
+                    );
+                    if (this.viewMap['header'] && !removedFieldViewId) {
+                      removedFieldViewId = removeFromViewMap(
+                        this.viewMap['header'],
+                        element.fieldviews_id
+                      );
+                    }
+                    if (this.viewMap['footer'] && !removedFieldViewId) {
+                      removedFieldViewId = removeFromViewMap(
+                        this.viewMap['footer'],
+                        element.fieldviews_id
+                      );
+                    }
+                  }
+
+                  if (removedFieldViewId) {
+                    const viewMapToBeUpdated = {
+                      orgs_id: '00000002',
+                      departments_id: '00000001',
+                      users_id: '00000001',
+                      roles_id: '00000001',
+                      data: {
+                        view: this.viewMap,
+                      },
+                      source: 'viewmaps',
+                      // "viewMapId": "00000001",
+                      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+                    };
+                    // update viewMap
+                    this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+                      (result) => {
+                        console.log('!! response from updateAPI', result);
+                        this.commonService.setCompleteViewMap(result.data);
+                        this.grid.removeWidget(widget);
+                        if (element._id == objectKeys[objectKeys.length - 1]) {
+                          if (this.element._id)
+                            this.commonService.setHandleFormDelete(
+                              this.element._id
+                            );
+                        }
+                        // this.notifyMain();
+                        this.snackBar.openFromComponent(ToasterComponent, {
+                          duration: 5000,
+                          horizontalPosition: 'start',
+                          verticalPosition: 'bottom',
+                          data: {
+                            isSuccess: true,
+                            title: result.message,
+                          },
+                        });
+                      },
+                      (error: any) => {
+                        console.log('!! error from updateAPI', error);
+                        this.snackBar.openFromComponent(ToasterComponent, {
+                          duration: 5000,
+                          horizontalPosition: 'start',
+                          verticalPosition: 'bottom',
+                          data: {
+                            isError: true,
+                            title: error.error.message,
+                          },
+                        });
+                      }
+                    );
+                  }
+                },
+                (error: any) => {
+                  console.log('!! error from delete', error);
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                      isError: true,
+                      title: error.error.message,
+                    },
+                  });
+                }
+              );
+            }
+          });
+        }
+      });
 
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
@@ -523,12 +522,11 @@ export class UiBuilderComponent {
             : '';
           changedItems[id] = node;
         });
-        this.changedItems = { ...this.changedItems,...changedItems};
-        console.log('Changed items in UiBuilder',changedItems);
-        if(!this.uiFieldChangeDueToIncorrectDrop){
+        this.changedItems = { ...this.changedItems, ...changedItems };
+        console.log('Changed items in UiBuilder', changedItems);
+        if (!this.uiFieldChangeDueToIncorrectDrop) {
           this.uiChanged(changedItems);
         }
- 
       });
 
       this.grid.on('resizestop', (event: Event, el: GridItemHTMLElement) => {
@@ -573,60 +571,61 @@ export class UiBuilderComponent {
             '.grid-stack-content'
           );
           let id: string = contentElement ? contentElement.id : '';
-          let dropId = previousWidget.el?.id||'';
-console.log("dropped id ",id ,dropId);
+          let dropId = previousWidget.el?.id || '';
+          console.log('dropped id ', id, dropId);
 
-        //! DO THIS ACCORDING TO VIEW
-        if (NAVBAR_FIELDS[dropId].includes(id) || NAVBAR_FIELDS[dropId] == true) {
-          console.log("Inside if",id);
-          
-          let data = [];
-          let item: any = {};
-          if (dropId == 'components') {
-            data = NEW_COMPONENT_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
-            };
-          } else if (dropId == 'newFields') {
-            data = NEW_FIELDS_DATA[id];
-            item = {
-              data: data,
-              action: 'create',
-            };
-            console.log("Data in newfields",structuredClone(data));
-            
-          } else if (dropId == 'existingField') {
-            let label = previousWidget.el?.getAttribute('label');
-            let key = previousWidget.el?.getAttribute('key');
-            let id = previousWidget.el?.getAttribute('field_id');
-            item = {
-              label,
-              action: 'existingFields',
-              key,
-              _id: id,
-              field_id: id,
-            };
-          }
-          let itemComponent = {
-            x: newWidget.x,
-            y: newWidget.y,
-            cols: newWidget.w,
-            rows: newWidget.h,
-          };
+          //! DO THIS ACCORDING TO VIEW
+          if (
+            NAVBAR_FIELDS[dropId].includes(id) ||
+            NAVBAR_FIELDS[dropId] == true
+          ) {
+            console.log('Inside if', id);
 
-          // let item = {
-          //   data: data,
-          //   action: 'create',
-          // };
-          console.log("ITEMCOMPONENT",itemComponent);
-          
-          
-          if (data.length > 0 || item.key!==undefined) {this.onEmptyCell(item, itemComponent,id,dropId);
-          }
-          this.setGridStackOptions();
-        }
-          else{
+            let data = [];
+            let item: any = {};
+            if (dropId == 'components') {
+              data = NEW_COMPONENT_DATA[id];
+              item = {
+                data: data,
+                action: 'create',
+              };
+            } else if (dropId == 'newFields') {
+              data = NEW_FIELDS_DATA[id];
+              item = {
+                data: data,
+                action: 'create',
+              };
+              console.log('Data in newfields', structuredClone(data));
+            } else if (dropId == 'existingField') {
+              let label = previousWidget.el?.getAttribute('label');
+              let key = previousWidget.el?.getAttribute('key');
+              let id = previousWidget.el?.getAttribute('field_id');
+              item = {
+                label,
+                action: 'existingFields',
+                key,
+                _id: id,
+                field_id: id,
+              };
+            }
+            let itemComponent = {
+              x: newWidget.x,
+              y: newWidget.y,
+              cols: newWidget.w,
+              rows: newWidget.h,
+            };
+
+            // let item = {
+            //   data: data,
+            //   action: 'create',
+            // };
+            console.log('ITEMCOMPONENT', itemComponent);
+
+            if (data.length > 0 || item.key !== undefined) {
+              this.onEmptyCell(item, itemComponent, id, dropId);
+            }
+            this.setGridStackOptions();
+          } else {
             if (newWidget.el) {
               this.grid.removeAll();
 
@@ -636,9 +635,12 @@ console.log("dropped id ",id ,dropId);
               });
               this.commonService.setWidgetDropped(previousWidget.el);
             }
-          
-          }          
-          console.log('Removed widget that was dragged out of grid:', id,dropId);
+          }
+          console.log(
+            'Removed widget that was dragged out of grid:',
+            id,
+            dropId
+          );
           console.log('Added widget in dropped grid:', previousWidget.el?.id);
         }
       );
@@ -664,8 +666,7 @@ console.log("dropped id ",id ,dropId);
       nodeLayout[index] = structuredClone(node);
       cols += childCols;
       numCols++;
-      console.log("SOmethiNGGG",cols,numCols);
-      
+      console.log('SOmethiNGGG', cols, numCols);
     });
 
     console.log('These are the results', cols, this.totalCols, numCols);
@@ -973,7 +974,7 @@ console.log("dropped id ",id ,dropId);
   }
   //-----------------------------------------
 
-  onEmptyCell(item: any, itemComponent: any,id:any,dropId:any) {
+  onEmptyCell(item: any, itemComponent: any, id: any, dropId: any) {
     console.log('DROPPED item', item, itemComponent);
     let droppedElement = item;
     let action = droppedElement['action'];
@@ -984,15 +985,14 @@ console.log("dropped id ",id ,dropId);
       // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
-    
 
       // !SCREEN SIZE HARDCODED
       fieldViews['1240']['layout'].x = itemComponent.x;
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
-      if(id=='12'){
-        this.openNavDialog(fields,fieldViews,dropId)
+      if (id == '12') {
+        this.openNavDialog(fields, fieldViews, dropId);
       }
       console.log(
         '...input for creating fields',
@@ -1000,10 +1000,9 @@ console.log("dropped id ",id ,dropId);
         structuredClone(fields),
         structuredClone(fieldViews)
       );
-      if(id=='0' || id=='3'){
+      if (id == '0' || id == '3') {
         this.createFields(fields, fieldViews);
       }
-
     } else if (
       action === 'existingField' &&
       !keysInPolicy.includes(droppedElement['1240'].key)
@@ -1016,16 +1015,36 @@ console.log("dropped id ",id ,dropId);
       this.throwError('Cannot add same field twice');
     }
   }
-  openNavDialog(fields: FieldInterface, fieldViews: FieldInterface,dropId:any) {
-    const dialogRef=this.dialog.open(NavBarModalComponent,{
-      height:'620px',
-      width:'320px',
-      data:{dropId}
-    })
-    dialogRef.afterClosed().subscribe(result => {
+  openNavDialog(
+    fields: FieldInterface,
+    fieldViews: FieldInterface,
+    dropId: any
+  ) {
+    const dialogRef = this.dialog.open(NavBarModalComponent, {
+      height: '620px',
+      width: '320px',
+      data: { dropId },
+    });
+    dialogRef.afterClosed().subscribe((result) => {
       console.log('The dialog was closed', result);
-      if(result){
-        this.createFields(fields, fieldViews);
+      
+      if (result) {
+        let typeVar=result.type=='yes'? true:false;
+        let dbTypeVar=result.type=='yes'? 1:0;
+        
+        const data={
+          orgs_id: "00000002",
+          users_id: "00000002",
+          roles_id: "00000001",
+          name:result.label,
+          key:result.key,
+          dbType:dbTypeVar,
+          collectionType:typeVar,
+          primaryKey:result.foreignKey,
+          // viewMapId: this.viewMapId.substring(0, 8),
+        }
+        this.createSchema(data,fieldViews)
+        // this.createFields(fields, fieldViews);
       }
       this.commonService.changePage(0);
     });
@@ -1130,8 +1149,8 @@ console.log("dropped id ",id ,dropId);
             title: result.message,
           },
         });
-        console.log("FIELDVIEW IN CREATEFIELDVIEW", fieldViews);
-        
+        console.log('FIELDVIEW IN CREATEFIELDVIEW', fieldViews);
+
         this.createFieldViews(fieldViews, result.savedData);
       },
       (error) => {
@@ -1150,6 +1169,55 @@ console.log("dropped id ",id ,dropId);
     );
   }
 
+  createSchema(data: any, fieldViews: any) {
+
+    // const data = {
+    //   orgs_id: '00000002',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   name: '',
+    //   key: '',
+    //   primaryKey: '',
+    //   dbType: '',
+    //   collctionType: '',
+
+    //   // viewMapId: this.viewMapId.substring(0, 8),
+    // };
+    console.log('Create Schema API called');
+
+    this.backendService.createSchema(data).subscribe(
+      (result: any) => {
+        console.log('!! response from write', result);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: result.message,
+          },
+        });
+        // let fields_id=result.result.modal[0]._id;
+        // fieldViews={...fieldViews,fields_id: fields_id}
+        console.log('FIELDVIEW IN CREATEFIELDVIEW', fieldViews);
+
+        this.createFieldViews(fieldViews, result.result.modal[0]);
+      },
+      (error) => {
+        console.log('!! error from write', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('search error: ', error);
+      }
+    );
+  }
   // This creates field views on drag and drop of existing fields
   createExistingFieldViews(itemComponent: any, item: any) {
     let fieldId: string = item['1240'].key;
