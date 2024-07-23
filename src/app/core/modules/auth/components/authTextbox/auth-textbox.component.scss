@@ -146,3 +146,21 @@
 // ::ng-deep .mat-mdc-form-field-flex {
 //   border-color: red !important;
 // }
+::ng-deep .mat-mdc-form-field-flex:hover {
+  background-color: #f8f9fa !important;
+  // border-width: 1px !important;
+  // border-color: #adb5bd !important;
+  // border-radius: 4px;
+}
+
+// ::ng-deep .mdc-notched-outline__leading {
+//   border-color: red;
+// }
+
+// ::ng-deep .mdc-notched-outline > * {
+//   border-color: green !important;
+// }
+
+:host ::ng-deep .mat-mdc-form-field-error-wrapper {
+  padding: 0 !important;
+}

@@ -97,6 +97,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
+
     this.filteredList = structuredClone(this.existingFieldList);
 
     this.widgetDroppedSubscription = this.commonService
@@ -259,6 +260,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           }
           if (this.router.url.includes('detail?')) {
             node.w = 1;
+          }
+          if (this.router.url.includes('navbar?')) {
+            console.log('I am inside if of navbar', this.router.url);
+
+            node.h = 3;
           }
 
           this.commonService.setWidgetDragStart(event, el);

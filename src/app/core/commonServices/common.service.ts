@@ -76,7 +76,7 @@ export class CommonService {
     event: Event;
     element: GridHTMLElement;
   }>();
-  private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private showHiddenELementListener = new BehaviorSubject<any>(undefined);
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -87,6 +87,22 @@ export class CommonService {
 
   private triggerGetViewMap = new BehaviorSubject<any>([]);
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
+
+  tableColumns!: {
+    key: string;
+    label: string;
+  }[];
+  private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
+    this.tableColumns
+  );
+  getTableColumnsListener() {
+    return this.tableColumnsListener.asObservable();
+  }
+  setTableColums(columns: typeof this.tableColumns) {
+    this.tableColumns = columns;
+    console.log('columns in commonService: ', this.tableColumns);
+    this.tableColumnsListener.next(columns);
+  }
 
   getTriggerGetViewMap() {
     return this.triggerGetViewMap.asObservable();

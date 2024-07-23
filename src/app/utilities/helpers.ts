@@ -822,13 +822,17 @@ export function newGETFormat(
   projection: any,
   tableQuery: any,
   tableKey: string,
-  query: any
+  query: any,
+  tableSkip: string,
+  tableLimit: string
 ): any {
   console.log('This is the projection', projection);
   let projectionKeys = Object.keys(projection);
   projectionKeys.forEach((key: string) => {
     if (key == tableKey) {
       projection[key]['query'] = tableQuery;
+      projection[key]['skip'] = tableSkip;
+      projection[key]['limit'] = tableLimit;
     }
   });
   projection['query'] = query;

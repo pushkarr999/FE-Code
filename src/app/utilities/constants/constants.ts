@@ -17,7 +17,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   0: 'TEXT',
   1: 'DIVIDER',
   2: 'BUTTON',
-  3: 'TEXT_BOX',
+  // 3: 'TEXT_BOX',
   4: 'TABLE',
   5: 'BREADCRUMB',
   6: 'CHECKBOX',
@@ -202,6 +202,7 @@ export const keysToInsertInsideScreen: string[] = [
   'label',
   'cta',
   'visible',
+  'visible.isVisible',
   'visibility',
   'itemCount',
   'itemPerPage',
@@ -331,10 +332,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
   0: [
     {
       type: 0,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'devices',
         index: false,
         dbType: 0,
+        primaryKey: '_id',
       },
     },
     {
@@ -386,10 +389,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
   13: [
     {
       type: 1,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'fields',
         index: false,
         dbType: 0,
+        primaryKey: '_id',
       },
     },
     {
@@ -409,10 +414,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
   14: [
     {
       type: 1,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'fields',
         index: false,
         dbType: 0,
+        primaryKey: '_id',
       },
     },
     {
@@ -432,10 +439,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
   5: [
     {
       type: 1,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'devices',
         index: false,
         dbType: 0,
+        primaryKey: '_id',
       },
     },
     {
@@ -458,9 +467,11 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   0: [
     {
       type: 3,
+      // key: 'FORM1' + Math.random() * 10000000, //! REMOVE THIS LINE WHEN BACKEND IS FIXED
       dbConfig: {
         source: 'devices',
         index: false,
+        primaryKey: '_id',
         dbType: 0,
       },
     },
@@ -481,9 +492,11 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   3: [
     {
       type: 3,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'fields',
         index: false,
+        primaryKey: '_id',
         dbType: 0,
       },
     },

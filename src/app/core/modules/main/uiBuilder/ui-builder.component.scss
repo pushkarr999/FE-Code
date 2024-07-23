@@ -79,3 +79,15 @@
   // padding: 20px;
   // text-align: center;
 }
+
+.hiddenElement {
+  border: 1px solid #e6e6e6;
+  // background-color: #e6e6e6;
+  background: repeating-linear-gradient(
+    45deg,
+    #e6e6e6,
+    #e6e6e6 10px,
+    #f7f8f9 10px,
+    #f7f8f9 20px
+  );
+}
