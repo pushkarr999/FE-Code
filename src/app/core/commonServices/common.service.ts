@@ -51,6 +51,7 @@ export class CommonService {
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
   private filterMenuListener = new Subject<any>();
+  private checkBoxListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{
@@ -61,7 +62,9 @@ export class CommonService {
   private updateListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
-  private selectListener = new BehaviorSubject<FloatingWindowInterface | any>('');
+  private selectListener = new BehaviorSubject<FloatingWindowInterface | any>(
+    ''
+  );
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
@@ -118,6 +121,12 @@ export class CommonService {
   }
   getUpdateListener() {
     return this.updateListener.asObservable();
+  }
+  updateCheckBoxListener(data: any) {
+    this.checkBoxListener.next(data);
+  }
+  getCheckBoxListener() {
+    return this.checkBoxListener.asObservable();
   }
 
   getTriggerGetViewMap() {
@@ -465,7 +474,7 @@ export class CommonService {
   getSelectListener() {
     return this.selectListener.asObservable(); //
   }
-  handleSelect(field: FloatingWindowInterface) {    
+  handleSelect(field: FloatingWindowInterface) {
     this.selectListener.next(field);
   }
 

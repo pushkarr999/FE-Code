@@ -1230,6 +1230,12 @@ export class UiBuilderComponent {
 
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    console.log(
+      'creating new fields',
+      structuredClone(fields),
+      structuredClone(fieldViews)
+    );
+
     const data = {
       orgs_id: '00000002',
       // departments_id: '00000001',

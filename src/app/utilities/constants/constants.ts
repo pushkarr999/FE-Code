@@ -357,14 +357,41 @@ export const NEW_FIELDS_DATA: DataInterface = {
   1: [
     // filter
     {
-      type: 1,
+      type: 14,
       dbConfig: {
         source: 'devices',
         index: false,
         dbType: 0,
       },
       visibility: 1,
-      value: 'state eq 0',
+      expr: {
+        user: 'state eq 0',
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 31,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  2: [
+    // saved queries
+    {
+      type: 13,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+      visibility: 0,
     },
     {
       isVisible: true,
@@ -564,8 +591,8 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
-  search: [[], ['10'], []],
-  navbar: [['3'], ['0', '12'], [12]],
+  search: [[], ['10'], [0, 5, 7, 4]],
+  navbar: [['3'], ['0']],
 };
 
 export const COMPONENT_LIST: any = [

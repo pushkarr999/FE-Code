@@ -307,18 +307,23 @@
 .footerItems {
   border: 1px solid rgb(195, 193, 193);
   display: flex;
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 }
-.headerItems{
+.headerItems {
   border-bottom: 1px solid rgb(195, 193, 193);
   border-right: 1px solid rgb(195, 193, 193);
 
   display: flex;
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 }
 
-.sections{
+.sections {
   border: 1px solid rgb(195, 193, 193);
+}
+
+.chipsContainer {
+  display: flex;
+  flex-direction: row;
 }

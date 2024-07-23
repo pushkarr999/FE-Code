@@ -14,6 +14,7 @@ import { Observable, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  ADD_SIDEBAR_PER_VIEW,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
 } from 'src/app/utilities/constants/constants';
@@ -44,7 +45,7 @@ export class FilterContentComponent implements OnChanges {
   // @Input() policyUpdate!: Observable<void>;
   // private policyUpdateSubscription!: Subscription;
   // @ViewChildren('gridStack') gridStackElements!: QueryList<ElementRef>;
-  
+
   viewMap!: ViewMapInterface;
 
   headerGrid!: GridStack;
@@ -92,32 +93,41 @@ export class FilterContentComponent implements OnChanges {
     },
   };
 
-  saveFilterButton={
-    "valRepresentation" : 2,
-    "label" : "Save Current Filter",
-    "visible" : {
-    "isVisible" : true
+  saveFilterButton = {
+    valRepresentation: 2,
+    label: 'Save Current Filter',
+    visible: {
+      isVisible: true,
     },
-    "layout" : {
-    "x" : 0,
-    "y" : 34,
-    "rows" : 10,
-    "cols" : 4
-    }
-    }
-    applyFilterButton={
-      "valRepresentation" : 2,
-      "label" : "Apply Filter",
-      "visible" : {
-      "isVisible" : true
-      },
-      "layout" : {
-      "x" : 8,
-      "y" : 34,
-      "rows" : 10,
-      "cols" : 4
-      }
-      }
+    layout: {
+      x: 0,
+      y: 34,
+      rows: 10,
+      cols: 4,
+    },
+  };
+  applyFilterButton = {
+    valRepresentation: 2,
+    label: 'Apply Filter',
+    visible: {
+      isVisible: true,
+    },
+    layout: {
+      x: 8,
+      y: 34,
+      rows: 10,
+      cols: 4,
+    },
+  };
+
+  filterChips: any[] = [];
+  groupByChips: any[] = [];
+  toggleElement = {
+    key: 'toggleElement',
+    fValue: '&',
+    label: '&',
+    data: ['&', '||', '!'],
+  };
 
   // completeViewMap!: any;
   // viewMap!: ViewMapInterface;
@@ -127,13 +137,18 @@ export class FilterContentComponent implements OnChanges {
       '...on init inside filter content',
       structuredClone(this.filterPolicy)
     );
-    this.commonService.getFilterMenuOpenListener().subscribe(()=>{
-      console.log("menu opened", structuredClone(this.filterPolicy));
+    this.commonService.getFilterMenuOpenListener().subscribe(() => {
+      console.log('menu opened', structuredClone(this.filterPolicy));
       // setTimeout(() => {
-        this.initializeGridStack();
+      this.initializeGridStack();
       // },100);
-      
-    })
+    });
+
+    this.commonService.getCheckBoxListener().subscribe((data: any) => {
+      console.log('check box clicked', structuredClone(data));
+      this.checkBoxClicked(data);
+    });
+
     // this.policyUpdateSubscription = this.policyUpdate.subscribe(
     //   (dataPack: any) => {
     //     console.log('data pack', dataPack);
@@ -157,22 +172,25 @@ export class FilterContentComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    this.viewMap = this.completeViewMap?.view
-    console.log("These are the changes",structuredClone(this.filterPolicy), structuredClone(this.viewMap));
+    this.viewMap = this.completeViewMap?.view;
+    console.log(
+      'These are the changes',
+      structuredClone(this.filterPolicy),
+      structuredClone(this.viewMap)
+    );
     if (Object.keys(this.filterPolicy['body']).length > 0) {
-            this.setGridStackOptions();
-            setTimeout(() => {
-              console.log("before grid init", structuredClone(this.filterPolicy));
-              this.initializeGridStack();
-            }, 100);
-          }
+      this.setGridStackOptions();
+      setTimeout(() => {
+        console.log('before grid init', structuredClone(this.filterPolicy));
+        this.initializeGridStack();
+      }, 100);
+    }
   }
   ngAfterViewInit() {
     console.log(
       '...after view init inside filter content',
       structuredClone(this.filterPolicy)
     );
-    
   }
 
   setGridStackOptions() {
@@ -278,8 +296,8 @@ export class FilterContentComponent implements OnChanges {
 
       this.headerGrid.column(12, 'none');
     }
-    console.log("init header grid", this.headerGrid);
-    
+    console.log('init header grid', this.headerGrid);
+
     //> body
     const body = document.getElementById('bodyGridMM');
     if (body) {
@@ -311,7 +329,7 @@ export class FilterContentComponent implements OnChanges {
         structuredClone(sections),
         structuredClone(filterBody)
       );
-      console.log("init body grid", this.bodyGrid);
+      console.log('init body grid', this.bodyGrid);
 
       // //>FilterGrid
       // const filterElement = document.getElementById(sections[0] + 'MM');
@@ -601,21 +619,131 @@ export class FilterContentComponent implements OnChanges {
 
       this.footerGrid.column(12, 'none');
     }
-    console.log("init footer grid", this.footerGrid);
+    console.log('init footer grid', this.footerGrid);
     console.log('initialized..', this.bodyGrid);
   }
 
-  buttonClicked(element:any){
-
-    if(element.key == 'applyFilter'){
-      console.log("apply filter clicked", structuredClone(this.filterPolicy));
-      
-    }else if(element.key == 'saveCurrentFilter'){
-      console.log("save filter clicked", structuredClone(this.filterPolicy));
+  checkBoxClicked(data: any): void {
+    // getting section, filter or groupBy
+    let parent: any;
+    if (data.type == 14) {
+      parent = this.filterChips;
+    } else if (ADD_SIDEBAR_PER_VIEW['search'][2].includes(data.type)) {
+      parent = this.groupByChips;
     }
-    
+
+    console.log('sectionnnnnnnnnnnnnnnn', data);
+
+    if (data.fValue == true) {
+      //> checked
+      if (this.filterChips.length > 0 && data.type == 14) {
+        this.toggleElement['key'] =
+          'toggleChip' + Math.floor(1000 + Math.random() * 9000);
+        parent.push(structuredClone(this.toggleElement));
+      }
+      parent.push(data);
+    } else if (data.fValue == false) {
+      //> unchecked
+      const index = this.filterChips.findIndex(
+        (obj: any) => obj.key === data.key
+      );
+
+      console.log('unchecked index', index);
+
+      if (index != 0 && data.type == 14) {
+        parent.splice(index - 1, 2);
+      } else if (index == 0 && data.type == 14) {
+        parent.splice(index, 2);
+      } else {
+        parent.splice(index, 1);
+      }
+    }
   }
-  
+
+  buttonClicked(element: any) {
+    const mapping: any = {
+      '&': 'AND',
+      '||': 'OR',
+      '!': 'NOT',
+    };
+    let output: any = [];
+
+    if (element.key == 'applyFilter') {
+      console.log(
+        'apply filter clicked',
+        structuredClone(this.filterChips),
+        structuredClone(this.groupByChips)
+      );
+
+      this.filterChips.forEach((chip: any, i: number) => {
+        if (i % 2 == 0) {
+          if (chip.value) {
+            output.push(chip.value);
+          }
+        } else if (i % 2 === 1) {
+          output.push(mapping[chip.fValue]);
+        }
+      });
+      this.groupByChips.forEach((chip) => {
+        if (chip.key) {
+          output.push('groupBy ' + chip.key);
+        }
+      });
+    } else if (element.key == 'saveCurrentFilter') {
+      console.log('save filter clicked', structuredClone(this.filterPolicy));
+
+      this.filterChips.forEach((chip: any, i: number) => {
+        if (i % 2 == 0) {
+          if (chip.key) {
+            output.push(chip.key);
+          }
+        } else if (i % 2 === 1) {
+          output.push(mapping[chip.fValue]);
+        }
+      });
+      this.groupByChips.forEach((chip) => {
+        if (chip.key) {
+          output.push(chip.key);
+        }
+      });
+
+      let field = NEW_FIELDS_DATA['2'][0];
+      let fieldViews = NEW_FIELDS_DATA['2'][1];
+
+      let y;
+      let body = this.filterPolicy['body'];
+      for (const key in body) {
+        if (body[key].key == 'saved') {
+          let childs = body[key].childs;
+          if (childs) {
+            y = Object.keys(childs).length;
+          }
+        }
+      }
+
+      field = { ...field, value: output };
+
+      fieldViews['1240'].layout['x'] = 0;
+      fieldViews['1240'].layout['y'] = y;
+
+      console.log(
+        'on save: ',
+        structuredClone(field),
+        structuredClone(fieldViews),
+        structuredClone(this.filterPolicy)
+      );
+
+      this.createFields(field, fieldViews);
+    }
+    console.log('output: ', output);
+  }
+
+  toggleChip(element: FieldInterface) {
+    element.fValue = structuredClone(element.data.pop());
+    element.label = element.fValue;
+    element.data.unshift(structuredClone(element.fValue));
+  }
+
   //
   onEmptyCellSection(item: any, itemComponent: any) {
     const keysInPolicy = Object.keys(structuredClone(this.filterPolicy) || {});
@@ -872,52 +1000,57 @@ export class FilterContentComponent implements OnChanges {
       structuredClone(action)
     );
     let id: string = field._id || '';
-    this.viewMap.body[id] = obj;
-    console.log(
-      'before view map update',
-      structuredClone(obj),
-      structuredClone(this.viewMap)
-    );
+    let savedChilds;
+    if (this.viewMap.body['00001603'].childs) {
+      savedChilds = this.viewMap.body['00001603'].childs;
+      savedChilds[id] = obj;
 
-    const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      data: {
-        view: this.viewMap,
-      },
-      source: 'viewmaps',
-      // "viewMapId": "00000001",
-      query: [['_id', 'in', ['00000009']]],
-    };
+      console.log(
+        'before view map update',
+        structuredClone(obj),
+        structuredClone(this.viewMap)
+      );
 
-    this.backendService.updateAPI(data).subscribe(
-      (result: any) => {
-        console.log('!! response from updateAPI', result);
-        this.setGridStackOptions();
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
-      },
-      (error) => {
-        console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
-      }
-    );
+      const data = {
+        orgs_id: '00000002',
+        departments_id: '00000001',
+        users_id: '00000001',
+        roles_id: '00000001',
+        data: {
+          view: this.viewMap,
+        },
+        source: 'viewmaps',
+        // "viewMapId": "00000001",
+        query: [['_id', 'in', ['00000009']]],
+      };
+
+      this.backendService.updateAPI(data).subscribe(
+        (result: any) => {
+          console.log('!! response from updateAPI', result);
+          this.setGridStackOptions();
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isSuccess: true,
+              title: result.message,
+            },
+          });
+        },
+        (error) => {
+          console.log('!! error from updateAPI', error);
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: error.error.message,
+            },
+          });
+        }
+      );
+    }
   }
 }
