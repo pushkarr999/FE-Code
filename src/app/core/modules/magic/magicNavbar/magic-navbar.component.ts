@@ -185,7 +185,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 11,
       // fValue: 'xyz',
       canEdit: true,
-      visibleType: [12, 15],
+      visibleType: [12, 105],
     },
     {
       key: 'allowedView',

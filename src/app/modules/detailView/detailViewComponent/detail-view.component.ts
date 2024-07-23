@@ -367,7 +367,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       //   fieldViews: fieldviews_id,
       //   conditionSource: ['getSource', 'eq', 0],
       // },
-      fields: newFieldFormat,
+      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}'` },
       fieldViews: fieldviews_id,
 
       collection: this.collection,
