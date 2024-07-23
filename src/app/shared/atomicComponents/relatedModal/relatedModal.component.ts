@@ -49,10 +49,10 @@ interface ModelsArray {
   styleUrls: ['./relatedModal.component.scss'],
 })
 export class RelatedModalComponent implements OnInit, AfterViewInit {
-  elementData: any = {};
+  // elementData: any = {};
   constructor(
     private cdr: ChangeDetectorRef,
-    // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
+    @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<RelatedModalComponent>,
     private commonService: CommonService,
     private backendService: BackendService
@@ -64,6 +64,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   currentSelectedId: number = 0;
   selectCount: number = 0;
   isLoading: boolean = false;
+  query : any =[];
   
 
   breadcrumb: { label: string; key: string }[] = [{label: "Related Field", key: "Related Field"}];
@@ -100,10 +101,42 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   
 
   filteredLabels !: any [] ;
+  butId!:string
 
   ngOnInit(): void {
-
-
+    console.log(this.elementData,'aaaaaaaaaa')
+    let id=this.elementData.buttonId;
+    this.butId=id;
+    let subquery : Array<string | number> = [];
+    if(id=='6'){
+      subquery = ["fieldListTable","skip",0]
+      this.query.push(subquery)
+      subquery = ["relation.source","eq","devicetypes"]
+      this.query.push(subquery)
+      subquery = ["type","eq",7]
+      this.query.push(subquery)
+    }
+    if(id=='7'){
+    subquery = ["fieldListTable","skip",0]
+    this.query.push(subquery)
+    subquery = ["type","eq",12]
+    this.query.push(subquery)
+    }
+    if(id=='8'){
+      subquery = ["fieldListTable","skip",0]
+      this.query.push(subquery)
+      subquery = ["type","eq",12]
+      this.query.push(subquery)
+    }
+    if(id=='9'){
+      subquery = ["fieldListTable","skip",0]
+      this.query.push(subquery)
+      subquery = ["dbConfig.source","eq","devices"]
+      this.query.push(subquery)
+      subquery = ["type","eq",7]
+      this.query.push(subquery)
+    }
+    console.log("related modal opened, button id:",id,'qurey',this.query);
     this.getExistingFields();
   }
   ngAfterViewInit(): void {}
@@ -126,19 +159,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
               "relation.source": 1
           }
       },
-      "query": [
-          [
-              "fieldListTable",
-              "skip",
-              0
-          ],
-          [
-              "dbConfig.source",
-              "eq",
-              source
-          ],
-          ['fieldListTable', 'limit', 50],
-      ],
+      "query": this.query,
+      
       "fieldViews": [
           "00000125",
           "00000124",
@@ -221,13 +243,14 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   selectModel(id: number) {
     this.selectCount++;
     let index = this.filteredLabels.findIndex(label => label._id == id) 
-    console.log(this.filteredLabels,"selectModel");
+    // console.log(this.filteredLabels[index],"selectModel");
     if (this.selectCount > 1) {
       this.filteredLabels[this.currentSelectedId].selected = false;
       this.selectCount--;
     }
     this.filteredLabels[index].selected = true;
     this.currentSelectedId = index;
+    console.log('currentSelected: ' ,this.filteredLabels[index])
   }
 
   dropDown() {
@@ -244,6 +267,11 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     this.labels=[]
     this.filteredLabels = []
     // console.log('Display array before:', this.filteredLabels);
+    if(this.butId == "9"){
+      this.query = []
+      this.query.push(["fieldListTable","skip",0])
+      this.query.push(["dbConfig.source","eq",`${relation}`])
+    }
     this.getExistingFields(relation)
 
     console.log('flitered array after:', this.filteredLabels,'labels', this.labels);
@@ -282,7 +310,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   }
 
   action() {
-    this.dialogRef.close(); //pass data here
+    // console.log('breadcrumbkey',this.breadcrumb[this.breadcrumb.length -1].key)
+    this.dialogRef.close({object: this.filteredLabels[this.currentSelectedId],breadcrumb: this.breadcrumb, buttonId: this.butId}); //pass data here
   }
 
   close() {

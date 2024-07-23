@@ -638,8 +638,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //   }
       // }
       
-      if(this.labels.some(item => item.label.toLowerCase() === this.label.toLowerCase())||this.labels.some(item => item.key.toLowerCase() === this.label.toLowerCase())){
-      console.log("duplicate inputlabel")
+      if(this.labels.some(item => item.label.toLowerCase() === this.label.toLowerCase())){
+      console.log("duplicate inputlabel matching label")
       this.invalidLabel= true;
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 5000,
@@ -653,6 +653,21 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         },
       });
       }
+      else if(this.labels.some(item => item.key.toLowerCase() === this.label.toLowerCase())){
+      console.log("duplicate inputlabel matching key")
+      this.invalidLabel= true;
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Key already exists',
+          message: 'This key is already used by a option. Try giving the option a different key.',
+          source: 'valOptions'
+          },
+        });
+        }
       else{
       console.log('no duplicate labels or keys found while adding new label')
       const newLabel = { id: this.labels.length + 1, label:this.label, key: this.label, edit: false };
