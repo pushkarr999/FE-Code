@@ -225,6 +225,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
+
     // this.gridsterPolicy=ele
     this.addControls();
     this.setGridStackOptions();

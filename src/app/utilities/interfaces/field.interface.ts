@@ -118,8 +118,8 @@ export default interface FieldInterface {
   visibleType?: number[];
   dbConfig?: {
     source: string;
-  }
+  };
   relation?: {
     source: string;
-  }
+  };
 }

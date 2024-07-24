@@ -7,18 +7,9 @@
 
 <div class="magicCardsContainer" #cardContainer [ngClass]="[
     element.label && element.label.length > 0 ? 'cardsWithLabel' : ''
-  ]"
->
-  <mat-icon
-    class="magicCardsIcon"
-    [svgIcon]="element.icon"
-    [customToolTip]="element.help"
-  ></mat-icon>
+  ]">
+  <mat-icon class="magicCardsIcon" [svgIcon]="element.icon" [customToolTip]="element.help"></mat-icon>
 
-  <label
-    *ngIf="element.label && element.label.length > 0"
-    class="cardLabel"
-    [customToolTip]="element.label"
-    >{{ element.label }}</label
-  >
+  <label *ngIf="element.label && element.label.length > 0" class="cardLabel" [customToolTip]="element.label">{{
+    element.label }}</label>
 </div>
