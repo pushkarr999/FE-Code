@@ -76,6 +76,7 @@ export class BackendService {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
+
     return this.http.post<{
       message: string;
     }>('http://localhost:3001/api/' + 'update', data, { headers });
@@ -142,7 +143,7 @@ export class BackendService {
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'auth/login', data, {
+    }>('http://localhost:3001/api/' + 'auth/login', data, {
       headers,
       observe: 'response',
     });

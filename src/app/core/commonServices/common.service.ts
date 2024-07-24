@@ -5,6 +5,7 @@ import { GridsterConfig } from 'angular-gridster2';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
+import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
@@ -46,6 +47,11 @@ export class CommonService {
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   userDetails!: UserDetailInterface;
   navigationKey!: string;
+
+  // selectedOrgId!: string;
+  // userId!: string;
+  // roleId!: string;
+  userCredentials!: UserCredentials;
 
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
@@ -95,6 +101,29 @@ export class CommonService {
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
     this.tableColumns
   );
+
+  setUserCredentials(userCredentials: UserCredentials) {
+    this.userCredentials = userCredentials;
+
+    const orgId = userCredentials.orgId;
+    const userId = userCredentials.userId;
+    const roleId = userCredentials.roleId;
+    localStorage.setItem('userId', userId as string);
+    localStorage.setItem('orgId', orgId as string);
+    localStorage.setItem('roleId', roleId as string);
+  }
+  getUserCredentials() {
+    const orgId = localStorage.getItem('orgId') as string;
+    const userId = localStorage.getItem('userId') as string;
+    const roleId = localStorage.getItem('roleId') as string;
+    this.userCredentials = {
+      orgId,
+      userId,
+      roleId,
+    };
+    return this.userCredentials;
+  }
+
   getTableColumnsListener() {
     return this.tableColumnsListener.asObservable();
   }

@@ -1,0 +1,5 @@
+export default interface UserCredentials {
+  orgId?: string;
+  userId?: string;
+  roleId?: string;
+}

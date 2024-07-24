@@ -671,8 +671,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         (index: string) => NEW_FIELD_LIST[parseInt(index, 10)]
       );
 
-      console.log('THESE ARE THE FILTERED LIST', this.newFieldList);
-
       if (navbarComponents.length < 2) {
         this.existingFieldList = [];
       }
@@ -859,7 +857,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               fieldviews_id: structuredClone(data.result.fieldView[0]._id),
             };
             const editingField = flattenObj(data.result.data);
-            editingFieldView = flattenObj(editingFieldView);
+            // editingFieldView = flattenObj(editingFieldView);
             this.selectedElement = {
               ...editingFieldView,
               ...editingField,
