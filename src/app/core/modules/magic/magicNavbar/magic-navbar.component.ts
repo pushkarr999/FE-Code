@@ -1037,11 +1037,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         if (navbarComponents.length < 2) {
           this.existingFieldList = [];
         }
-    }console.log("NEWFIELDLIST", this.newFieldList);
-      
+      }
+      console.log('NEWFIELDLIST', this.newFieldList);
     }
     this.getExistingFields();
-    // this.loadNavGrid();
+    this.loadNavGrid();
     // console.log(
     //   'These are grid items updated',
     //   this.gridComponents.getGridItems()
@@ -1715,11 +1715,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             node.w = 1;
           }
           if (this.router.url.includes('navbar?')) {
-            console.log("I am inside if of navbar");
-            
+            console.log('I am inside if of navbar');
+
             node.h = 1;
           }
-          
+
           this.commonService.setWidgetDragStart(event, el);
         }
       );
@@ -1774,8 +1774,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             node.w = 1;
           }
           if (this.router.url.includes('navbar?')) {
-            console.log("I am inside if of navbar",this.router.url);
-            
+            console.log('I am inside if of navbar', this.router.url);
+
             node.h = 3;
           }
 

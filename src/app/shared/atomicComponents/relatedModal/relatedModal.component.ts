@@ -170,26 +170,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       },
       collection: 'fields',
     };
-
-    //! NEW INPUT
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: {
-    //     fieldListTable: {
-    //       label: 1,
-    //       key: 1,
-    //       type: 1,
-    //       query: '',
-    //       // [['fieldListTable', 'skip', 0]],
-    //     },
-    //     query: '',
-    //   },
-    //   fieldViews: ['00000125', '00000124', '00000123', '00000211'],
-    //   collection: 'fields',
-    // };
     this.isLoading = true;
     // this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
