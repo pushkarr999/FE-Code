@@ -334,7 +334,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       type: 0,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
-        source: 'devices',
+        source: 'fields',
         index: false,
         dbType: 0,
         primaryKey: '_id',
@@ -354,7 +354,60 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  12: [
+  1: [
+    // filter
+    {
+      type: 14,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+      visibility: 1,
+      expr: {
+        user: 'state eq 0',
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 20,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  2: [
+    // saved queries
+    {
+      type: 13,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+      visibility: 0,
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 31,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  13: [
     {
       type: 1,
       dbConfig: {
@@ -386,7 +439,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  13: [
+  12: [
     {
       type: 1,
       // key: 'FORM1' + Math.random() * 10000000,
@@ -439,12 +492,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   5: [
     {
       type: 1,
-      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'devices',
         index: false,
         dbType: 0,
-        primaryKey: '_id',
       },
     },
     {
@@ -455,17 +506,17 @@ export const NEW_FIELDS_DATA: DataInterface = {
           isVisible: true,
         },
         layout: {
-          rows: 1,
+          rows: 5,
           cols: 1,
         },
       },
     },
   ],
-  6: [
+  3: [
     {
-      type: 6,
+      type: 3,
       dbConfig: {
-        source: 'devices',
+        source: 'fields',
         index: false,
         dbType: 0,
       },
@@ -473,81 +524,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 20, // not sure change later(jacob)
+        valRepresentation: 14,
         visible: {
           isVisible: true,
         },
         layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
-  7: [
-    {
-      type: 7,
-      dbConfig: {
-        source: 'devices',
-        index: false,
-        dbType: 0,
-      },
-    },
-    {
-      isVisible: true,
-      '1240': {
-        valRepresentation: 20, // not sure change later(jacob)
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
-  8: [
-    {
-      type: 8,
-      dbConfig: {
-        source: 'devices',
-        index: false,
-        dbType: 0,
-      },
-    },
-    {
-      isVisible: true,
-      '1240': {
-        valRepresentation: 20, // not sure change later(jacob)
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
-  9: [
-    {
-      type: 9,
-      dbConfig: {
-        source: 'devices',
-        index: false,
-        dbType: 0,
-      },
-    },
-    {
-      isVisible: true,
-      '1240': {
-        valRepresentation: 20, // not sure change later(jacob)
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          rows: 1,
+          rows: 5,
           cols: 1,
         },
       },
@@ -632,8 +614,8 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
-  search: [[], ['10'], []],
-  navbar: [['3'], ['0', '12'], [12]],
+  search: [[], ['10'], [0, 5, 7, 4]],
+  navbar: [['3'], ['0']],
 };
 
 export const COMPONENT_LIST: any = [

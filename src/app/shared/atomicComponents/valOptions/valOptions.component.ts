@@ -60,7 +60,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     // { id:11, label: 'Option 11', key: 'key11', edit: false },
     // { id:12, label: 'Option 12', key: 'key12', edit: false },
   ];
-
   isBodyLoading!: boolean;
   isLoading: Boolean = true;
   @ViewChild('scrollMe') private scrollMe!: ElementRef;

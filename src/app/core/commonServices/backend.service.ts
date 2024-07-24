@@ -49,7 +49,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://localhost:3002/api/' + 'getViewmap', data, { headers });
+    }>(backendUrl + 'getViewmap', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -66,7 +66,6 @@ export class BackendService {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
-
     return this.http.post<{
       message: string;
     }>('http://localhost:3001/api/' + 'update', data, { headers });
@@ -78,7 +77,7 @@ export class BackendService {
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
-    }>('http://localhost:3001/api/' + 'update', data, { headers });
+    }>(backendUrl + 'update', data, { headers });
   }
 
   delete(data: any): Observable<any> {

@@ -50,6 +50,8 @@ export class CommonService {
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
+  private filterMenuListener = new Subject<any>();
+  private checkBoxListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{
@@ -57,9 +59,12 @@ export class CommonService {
   }>();
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
+  private updateListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
-  private selectListener = new Subject<FloatingWindowInterface>();
+  private selectListener = new BehaviorSubject<FloatingWindowInterface | any>(
+    ''
+  );
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
@@ -76,7 +81,7 @@ export class CommonService {
     event: Event;
     element: GridHTMLElement;
   }>();
-  private showHiddenELementListener = new BehaviorSubject<any>(undefined);
+  private showHiddenELementListener = new BehaviorSubject<boolean>(false);
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -84,6 +89,13 @@ export class CommonService {
   private navbarPolicyListener = new BehaviorSubject<{
     [key: string]: { [key: string]: FieldInterface };
   }>({});
+
+  setFilterMenuOpen() {
+    this.filterMenuListener.next('');
+  }
+  getFilterMenuOpenListener() {
+    return this.filterMenuListener.asObservable();
+  }
 
   private triggerGetViewMap = new BehaviorSubject<any>([]);
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
@@ -102,6 +114,19 @@ export class CommonService {
     this.tableColumns = columns;
     console.log('columns in commonService: ', this.tableColumns);
     this.tableColumnsListener.next(columns);
+  }
+
+  setUpdate(element: any) {
+    this.updateListener.next(element);
+  }
+  getUpdateListener() {
+    return this.updateListener.asObservable();
+  }
+  updateCheckBoxListener(data: any) {
+    this.checkBoxListener.next(data);
+  }
+  getCheckBoxListener() {
+    return this.checkBoxListener.asObservable();
   }
 
   getTriggerGetViewMap() {

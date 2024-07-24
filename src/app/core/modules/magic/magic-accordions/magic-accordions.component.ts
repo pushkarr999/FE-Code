@@ -97,7 +97,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
-
     this.filteredList = structuredClone(this.existingFieldList);
 
     this.widgetDroppedSubscription = this.commonService
