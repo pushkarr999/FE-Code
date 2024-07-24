@@ -8,11 +8,12 @@
       onMouseDown="event.stopPropagation();" (click)="($event.stopPropagation)" [ngStyle]="
         magicModeEnabled ? { cursor: 'pointer' } : { cursor: 'default' }
       " #header>
-      <ng-container *ngFor="let column of columns | keyvalue">
-        <div class="grid-stack-item" (click)="selectItem(column.key, $event)"
-          *ngIf="column && column.value && column.value['1240']" [attr.gs-x]="column.value['1240'].layout.x"
-          [attr.gs-y]="column.value['1240'].layout.y" [attr.gs-w]="column.value['1240'].layout.cols"
-          [attr.gs-h]="column.value['1240'].layout.rows" [attr.gs-id]="column.value.fieldviews_id">
+      <ng-container *ngFor="let column of columns | keyvalue;let index=index">
+        <div class="grid-stack-item " [ngClass]="[ showHiddenElements &&index==0?'hiddenElement':'']"
+          (click)="selectItem(column.key, $event)" *ngIf="column && column.value && column.value['1240'] "
+          [attr.gs-x]="column.value['1240'].layout.x" [attr.gs-y]="column.value['1240'].layout.y"
+          [attr.gs-w]="column.value['1240'].layout.cols" [attr.gs-h]="column.value['1240'].layout.rows"
+          [attr.gs-id]="column.value.fieldviews_id">
           <ng-container *ngIf="column.value">
             <div [id]="column.key + gridKey + 'column'" *ngIf="
               column.value['1240'].layout !== undefined &&
@@ -20,7 +21,8 @@
               column.value['1240'].valRepresentation !== undefined
             " class="grid-stack-content" [ngClass]="magicModeEnabled ? 'disable-select' : ''">
               <!-- Make column headers -->
-              <div class="tableHeader tableHeaderCell" *ngIf="
+              <div class="tableHeader tableHeaderCell"
+                [ngClass]="[showHiddenElements &&index==0?'hiddenElement hiddenHeader':'']" *ngIf="
                 printHeader && column.value['1240'].valRepresentation !== 6
               ">
                 <div [customStyle]="element" class="tableHeaderText">

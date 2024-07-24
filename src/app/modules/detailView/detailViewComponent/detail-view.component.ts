@@ -1,4 +1,3 @@
-
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -17,6 +16,7 @@ import {
   flattenObj,
   getKeysFromViewMap,
   makeGridsterPolicy,
+  newGETFormat,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -256,7 +256,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             tableViewIDs,
             tableProjection,
           ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-          let query: any = [['_id', 'eq', this.resourceId]];
+          let query: any = '';
+          //  [['_id', 'eq', this.resourceId]];
           let projection = fieldKeys;
           let fieldviews_id: string[] = fieldViewIDs || [];
 
@@ -338,7 +339,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         tableViewIDs,
         tableProjection,
       ] = getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {});
-      let query: any = [['_id', 'eq', this.resourceId]];
+      let query: any = '';
+      //  [['_id', 'eq', this.resourceId]];
       let projection = fieldKeys;
       let fieldviews_id: string[] = fieldViewIDs || [];
 
@@ -352,18 +354,22 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     isGeneric?: boolean
   ) {
     console.log('$getting generic view map', isGeneric);
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      fields: {
-        // projection: { ...projection, dTypeId: 1 },
-        projection: projection,
-        query: query,
-        fieldViews: fieldviews_id,
-        conditionSource: ['getSource', 'eq', 0],
-      },
+      // fields: {
+      //   // projection: { ...projection, dTypeId: 1 },
+      //   projection: projection,
+      //   query: query,
+      //   fieldViews: fieldviews_id,
+      //   conditionSource: ['getSource', 'eq', 0],
+      // },
+      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}'` },
+      fieldViews: fieldviews_id,
+
       collection: this.collection,
     };
 
@@ -380,7 +386,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     // data['fields']['query'] = query;
     this.isLoading = true;
-    this.backendService.read(data).subscribe(
+    this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log(
           '!! result of getViewData()',

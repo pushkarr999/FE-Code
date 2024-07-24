@@ -38,6 +38,7 @@ import {
   getKeysFromViewMap,
   makeGridsterPolicy,
   newGETFormat,
+  unflattenObject,
 } from 'src/app/utilities/helpers';
 import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
@@ -48,6 +49,7 @@ import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-bu
   styleUrls: ['./main.component.scss'],
 })
 export class MainComponent {
+  pageListener: any;
   constructor(
     private commonService: CommonService,
     private _overlay: Overlay,
@@ -1436,7 +1438,14 @@ export class MainComponent {
       roleId: '00000002',
     };
     this.commonService.setUserDetails(userDetails);
-
+    
+    this.pageListener = this.commonService
+      .getPageListener()
+      .subscribe((data) => {
+        
+        
+        this.getViewMap('00000004');
+      });
     this.makeFloatingWindow();
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     this.commonService.setBreadcrumb(this.breadcrumb);
@@ -2217,7 +2226,7 @@ export class MainComponent {
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-        let query: any = [[]];
+        let query: any = '';
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
 
@@ -2263,33 +2272,48 @@ export class MainComponent {
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
-    let newFieldFormat = newGETFormat(projection, [], '', query);
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
 
-    const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      fields: {
-        projection: projection,
-        query: query,
-        fieldViews: fieldviews_id,
-      },
-      collection: 'fields',
-    };
-
+    console.log('projection', projection);
+    const objectKeys = Object.keys(projection);
+    let navbarQuery = '';
+    objectKeys.forEach((key) => {
+      navbarQuery = navbarQuery + `'${key}',`;
+    });
     // const data = {
     //   orgs_id: '00000002',
-    //   departments_id: '00000001',
     //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: newFieldFormat,
+    //   roles_id: '00000002',
+    //   // fields: {
+    //   //   projection: projection,
+    //   //   query: query,
+    //   // },
     //   fieldViews: fieldviews_id,
+    //   fields: {
+    //     xyz: {
+    //       _id: 1,
+    //       label: 1,
+    //       key: 1,
+    //       'visible.isVisible': 1,
+    //       'dbConfig.source': 1,
+    //       query: `key in [${navbarQuery}]`,
+    //     },
+    //   },
     //   collection: 'fields',
     // };
 
+    const data = {
+      orgs_id: '00000002',
+      // departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: newFieldFormat,
+      fieldViews: fieldviews_id,
+      collection: 'navbars',
+    };
+
     this.isLoading = true;
-    this.backendService.read(data).subscribe(
+    this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
         this.isLoading = false;
@@ -2297,6 +2321,7 @@ export class MainComponent {
         this.navbarPolicy['header'] = structuredClone(
           this.viewMap.header
         ) as any;
+
         makeGridsterPolicy(
           this.navbarPolicy['header'],
           result.result.fields,
@@ -2498,6 +2523,8 @@ export class MainComponent {
   }
 
   getExistingFields() {
+    //!DEPRECATED
+    return;
     const data = {
       orgs_id: '00000002',
       departments_id: '00000001',
@@ -2646,28 +2673,52 @@ export class MainComponent {
 
   closeMagicMode() {
     if (this.magicModeEnabled) {
-      let url = this.router.url;
+      // Parse the current URL into an UrlTree object
+      let urlTree = this.router.parseUrl(this.router.url);
+  
+      // Check if 'navbar' is in the URL segments and replace it with 'list'
+      if (urlTree.root.children['primary'].segments.some(segment => segment.path === 'navbar')) {
+        urlTree.root.children['primary'].segments.forEach(segment => {
+          if (segment.path === 'navbar') {
+            segment.path = 'list';
+          }
+        });
+  
+        // Remove the 'magic=true' query parameter
+        if (urlTree.queryParams['magic'] === 'true') {
+          delete urlTree.queryParams['magic'];
+        }
+  
+        // Update the URL and reload the page
+        this.router.navigateByUrl(urlTree.toString(), { skipLocationChange: false });
+      } else {
+        // If 'navbar' is not in the URL, proceed with the existing logic
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {
+            magic: null,
+          },
+          queryParamsHandling: 'merge', // preserve the existing query params in the route
+          skipLocationChange: false, // do not trigger navigation
+        });
+      }
+  
+      // Dispatch a resize event
       window.dispatchEvent(new Event('resize'));
-      this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: {
-          magic: null,
-        },
-        queryParamsHandling: 'merge',
-        // preserve the existing query params in the route
-        skipLocationChange: false,
-        // do not trigger navigation
-      });
+  
+      // Update component state
       this.isLoading = true;
       this.editMode = false;
       this.commonService.setEditMode(false);
-      // this.magicModeEnabled = false; // not needed
+  
+      // Update magic mode state
       let passObject = {
         isMagicEnabled: false,
       };
       this.commonService.setMagicModeToggle(passObject);
     }
   }
+  
 
   logout() {
     localStorage.removeItem('accessToken');

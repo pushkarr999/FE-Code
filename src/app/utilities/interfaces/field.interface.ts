@@ -47,7 +47,7 @@ export default interface FieldInterface {
   isLoading?: boolean;
   valueOptions?: Array<{
     // deviceTypeId?: any;
-    key: string;
+    key: any;
     label?: string;
     fValue?: any;
     canEdit?: boolean;
@@ -114,10 +114,12 @@ export default interface FieldInterface {
   data?: any;
   skipValidation?: boolean; // if true remove restriction or validation from component
   canBeCopied?: boolean;
+  hidden?: boolean;
+  visibleType?: number[];
   dbConfig?: {
     source: string;
-  }
+  };
   relation?: {
     source: string;
-  }
+  };
 }

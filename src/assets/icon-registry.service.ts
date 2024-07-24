@@ -24,7 +24,6 @@ export class IconRegistryService {
         '../assets/images/remove.svg' //svg resource
       )
     );
-    
     this.iconRegistry.addSvgIcon(
       'modalBack',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -45,7 +44,13 @@ export class IconRegistryService {
         '../assets/images/design_move.svg' //svg resource
       )
     );
-    
+    this.iconRegistry.addSvgIcon(
+      'model',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/model.svg' //svg resource
+      )
+    );
+
     this.iconRegistry.addSvgIcon(
       'valOptionDelete',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -71,7 +76,7 @@ export class IconRegistryService {
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/check_icon.svg'
       )
-    )
+    );
 
     this.iconRegistry.addSvgIcon(
       'authBackArrow',

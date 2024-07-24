@@ -56,7 +56,7 @@ export const makeGridsterPolicy = (
     const fieldViewIndex = fieldViews.findIndex((fieldView: FieldInterface) => {
       return fieldView._id == policy[element].fieldviews_id;
     });
-    if (fieldViewIndex != -1) {
+    if (fieldViewIndex != -1 && fieldIndex != -1) {
       policy[element] = {
         ...policy[element],
         ...fieldViews[fieldViewIndex].view,
@@ -821,13 +821,17 @@ export function newGETFormat(
   projection: any,
   tableQuery: any,
   tableKey: string,
-  query: any
+  query: any,
+  tableSkip: string,
+  tableLimit: string
 ): any {
   console.log('This is the projection', projection);
   let projectionKeys = Object.keys(projection);
   projectionKeys.forEach((key: string) => {
     if (key == tableKey) {
       projection[key]['query'] = tableQuery;
+      projection[key]['skip'] = tableSkip;
+      projection[key]['limit'] = tableLimit;
     }
   });
   projection['query'] = query;

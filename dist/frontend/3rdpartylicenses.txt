@@ -69,7 +69,6 @@ MIT
 @danielmoncada/angular-datetime-picker
 MIT
 
-<<<<<<< HEAD
 ace-builds
 BSD-3-Clause
 Copyright (c) 2010, Ajax.org B.V.
@@ -98,8 +97,6 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-=======
->>>>>>> dc10369e619b2f1c7648ec08596eab86a3aaf334
 angular-gridster2
 MIT
 MIT License
@@ -125,8 +122,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-<<<<<<< HEAD
-=======
 gridstack
 MIT
 MIT License
@@ -154,7 +149,6 @@ SOFTWARE.
 
 gridstack-angular
 
->>>>>>> dc10369e619b2f1c7648ec08596eab86a3aaf334
 ngx-color-picker
 MIT
 

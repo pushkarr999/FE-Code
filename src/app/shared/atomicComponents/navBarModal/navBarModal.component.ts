@@ -45,7 +45,8 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NavBarModalComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   // editMode: boolean = false;
@@ -74,7 +75,13 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   ];
   filteredLabels = this.labels;
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    // console.log("DATAAAAA",this.data);
+    // if(this.data.dropId=='newFields'){
+    //   this.currentMode=2;
+    //   console.log("KUCH TOH AAYA",this.data.dropId,this.currentMode)
+    // }
+  }
   ngAfterViewInit(): void {}
 
   applyFilter(filterValue: string) {

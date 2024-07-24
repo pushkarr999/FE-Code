@@ -90,13 +90,6 @@ export class CommonService {
     [key: string]: { [key: string]: FieldInterface };
   }>({});
 
-  setUpdate(element: any) {
-    this.updateListener.next(element);
-  }
-  getUpdateListener() {
-    return this.updateListener.asObservable();
-  }
-
   setFilterMenuOpen() {
     this.filterMenuListener.next('');
   }
@@ -107,6 +100,28 @@ export class CommonService {
   private triggerGetViewMap = new BehaviorSubject<any>([]);
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
 
+  tableColumns!: {
+    key: string;
+    label: string;
+  }[];
+  private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
+    this.tableColumns
+  );
+  getTableColumnsListener() {
+    return this.tableColumnsListener.asObservable();
+  }
+  setTableColums(columns: typeof this.tableColumns) {
+    this.tableColumns = columns;
+    console.log('columns in commonService: ', this.tableColumns);
+    this.tableColumnsListener.next(columns);
+  }
+
+  setUpdate(element: any) {
+    this.updateListener.next(element);
+  }
+  getUpdateListener() {
+    return this.updateListener.asObservable();
+  }
   updateCheckBoxListener(data: any) {
     this.checkBoxListener.next(data);
   }
