@@ -355,6 +355,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     // filter
     {
       type: 14,
+      label: 'dummy filter',
       dbConfig: {
         source: 'devices',
         index: false,
@@ -521,7 +522,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
-  search: [[], ['10'], [0, 5, 7, 4]],
+  search: [[], ['10'], [0, 4, 7]],
   navbar: [['3'], ['0']],
 };
 

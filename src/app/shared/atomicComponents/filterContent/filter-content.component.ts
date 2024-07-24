@@ -24,6 +24,7 @@ import {
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
+  makeGridsterPolicy,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
@@ -45,6 +46,8 @@ export class FilterContentComponent implements OnChanges {
   // @Input() policyUpdate!: Observable<void>;
   // private policyUpdateSubscription!: Subscription;
   // @ViewChildren('gridStack') gridStackElements!: QueryList<ElementRef>;
+
+  hasFilterLimit: boolean = false;
 
   viewMap!: ViewMapInterface;
 
@@ -126,7 +129,7 @@ export class FilterContentComponent implements OnChanges {
     key: 'toggleElement',
     fValue: '&',
     label: '&',
-    data: ['&', '||', '!'],
+    data: ['&', '||'],
   };
 
   // completeViewMap!: any;
@@ -169,6 +172,7 @@ export class FilterContentComponent implements OnChanges {
 
   ngOnDestroy() {
     // this.policyUpdateSubscription.unsubscribe();
+    console.log('filter content is destroyed');
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -644,9 +648,7 @@ export class FilterContentComponent implements OnChanges {
       parent.push(data);
     } else if (data.fValue == false) {
       //> unchecked
-      const index = this.filterChips.findIndex(
-        (obj: any) => obj.key === data.key
-      );
+      const index = parent.findIndex((obj: any) => obj.key === data.key);
 
       console.log('unchecked index', index);
 
@@ -658,15 +660,20 @@ export class FilterContentComponent implements OnChanges {
         parent.splice(index, 1);
       }
     }
+    // if (this.filterChips.length > 8) {
+    //   this.hasFilterLimit = true;
+    // } else {
+    //   this.hasFilterLimit = false;
+    // }
   }
 
-  buttonClicked(element: any) {
+  buttonClicked(element: any, event: any) {
     const mapping: any = {
-      '&': 'AND',
-      '||': 'OR',
-      '!': 'NOT',
+      '&': 'and',
+      '||': 'or',
     };
-    let output: any = [];
+    let saveOutput: any = [];
+    let applyOutput: any = '';
 
     if (element.key == 'applyFilter') {
       console.log(
@@ -677,33 +684,38 @@ export class FilterContentComponent implements OnChanges {
 
       this.filterChips.forEach((chip: any, i: number) => {
         if (i % 2 == 0) {
-          if (chip.value) {
-            output.push(chip.value);
+          if (chip.expr.user) {
+            saveOutput.push(chip.expr.user);
           }
         } else if (i % 2 === 1) {
-          output.push(mapping[chip.fValue]);
+          saveOutput.push(mapping[chip.fValue]);
         }
       });
       this.groupByChips.forEach((chip) => {
         if (chip.key) {
-          output.push('groupBy ' + chip.key);
+          saveOutput.push('groupBy ' + chip.key);
         }
       });
+
+      applyOutput = saveOutput.join(' ');
+
+      console.log('output: ', saveOutput, applyOutput);
     } else if (element.key == 'saveCurrentFilter') {
+      event.stopPropagation();
       console.log('save filter clicked', structuredClone(this.filterPolicy));
 
       this.filterChips.forEach((chip: any, i: number) => {
         if (i % 2 == 0) {
           if (chip.key) {
-            output.push(chip.key);
+            saveOutput.push(chip.key);
           }
         } else if (i % 2 === 1) {
-          output.push(mapping[chip.fValue]);
+          saveOutput.push(mapping[chip.fValue]);
         }
       });
       this.groupByChips.forEach((chip) => {
         if (chip.key) {
-          output.push(chip.key);
+          saveOutput.push(chip.key);
         }
       });
 
@@ -715,27 +727,30 @@ export class FilterContentComponent implements OnChanges {
       for (const key in body) {
         if (body[key].key == 'saved') {
           let childs = body[key].childs;
-          if (childs) {
+          if (childs != undefined) {
             y = Object.keys(childs).length;
           }
         }
       }
 
-      field = { ...field, value: output };
+      console.log('output: ', saveOutput);
+
+      field = { ...field, value: saveOutput, label: 'Saved search' };
 
       fieldViews['1240'].layout['x'] = 0;
       fieldViews['1240'].layout['y'] = y;
 
-      console.log(
-        'on save: ',
-        structuredClone(field),
-        structuredClone(fieldViews),
-        structuredClone(this.filterPolicy)
-      );
+      console.log('on save: ', structuredClone(this.filterPolicy));
 
       this.createFields(field, fieldViews);
     }
-    console.log('output: ', output);
+  }
+
+  removeChip(container: any, child: any, i: number, event: any) {
+    event.stopPropagation();
+    console.log('remove chip clicked', container, child, i);
+    child.fValue = false;
+    this.commonService.updateCheckBoxListener(child);
   }
 
   toggleChip(element: FieldInterface) {

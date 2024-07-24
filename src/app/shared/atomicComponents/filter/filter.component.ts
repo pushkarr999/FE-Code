@@ -1,5 +1,12 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, Input, Renderer2, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  Component,
+  Inject,
+  Input,
+  Renderer2,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import {
   GridItemHTMLElement,
@@ -231,7 +238,7 @@ export class FilterComponent {
     },
   };
   @Input() isMagicModeEnabled: boolean = false;
-  testFlag:boolean = false;
+  testFlag: boolean = false;
 
   policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
 
@@ -270,26 +277,30 @@ export class FilterComponent {
   bodyOptions!: GridStackOptions;
   unitOptions!: GridStackOptions;
   footerOptions!: GridStackOptions;
-  updateSubscription!: Subscription
+  updateSubscription!: Subscription;
 
   ngOnInit() {
     console.log('on init', structuredClone(this.element));
     //! Do not remove this
     this.getViewMap('00000009');
 
+    this.updateSubscription = this.commonService
+      .getUpdateListener()
+      .subscribe((data: any) => {
+        console.log('updateListener', structuredClone(data));
 
-    this.updateSubscription = this.commonService.getUpdateListener().subscribe((data:any)=>{
-
-      console.log("updateListener", structuredClone(data));
-      
         this.getViewMap('00000009');
-    })
+      });
   }
-  ngOnDestroy(){
-    this.updateSubscription && this.updateSubscription.unsubscribe()
+  ngOnDestroy() {
+    this.updateSubscription && this.updateSubscription.unsubscribe();
   }
   ngOnChanges(changes: SimpleChanges) {
-    console.log('on changes', structuredClone(this.filterPolicy), structuredClone(this.viewMap));
+    console.log(
+      'on changes',
+      structuredClone(this.filterPolicy),
+      structuredClone(this.viewMap)
+    );
   }
   ngAfterViewInit() {
     console.log('after view init');
@@ -558,8 +569,8 @@ export class FilterComponent {
         // this.dataPack.filterPolicy = this.filterPolicy;
         // this.policyUpdate.next(this.dataPack);
 
-        this.filterPolicy = {...this.filterPolicy}
-        this.completeViewMap = {...this.completeViewMap}
+        this.filterPolicy = { ...this.filterPolicy };
+        this.completeViewMap = { ...this.completeViewMap };
 
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
@@ -591,6 +602,10 @@ export class FilterComponent {
     // this.commonService
     // this.setGridStackOptions();
     // this.initializeGridStack();
+  }
+  menuClosed() {
+    console.log('menu closed');
+    this.testFlag = false;
   }
   stopPropagation(event: Event) {
     event.stopPropagation();
@@ -715,9 +730,6 @@ export class FilterComponent {
     element.data.unshift(structuredClone(element.fValue));
   }
 }
-
-
-
 
 /*
 

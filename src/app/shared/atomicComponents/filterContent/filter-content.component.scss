@@ -220,15 +220,23 @@
   display: flex;
   align-items: center;
   border: 1px solid var(--chip-border-color);
+
+  padding-inline: 0.5rem;
   border-radius: 1rem;
   background-color: var(--chip-background-color);
   height: 1.25rem !important;
-  width: 6rem !important;
+  // width: 6rem !important;
   overflow: hidden;
   font-size: var(--chip-font-size);
   font-weight: var(--chip-font-weight);
   line-height: var(--chip-line-height);
   margin-right: 0.25rem;
+  .chipLabel {
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 25ch;
+  }
 }
 
 .displayFlex {
@@ -326,4 +334,5 @@
 .chipsContainer {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
 }
