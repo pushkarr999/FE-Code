@@ -60,7 +60,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     // { id:11, label: 'Option 11', key: 'key11', edit: false },
     // { id:12, label: 'Option 12', key: 'key12', edit: false },
   ];
-
   isBodyLoading!: boolean;
   isLoading: Boolean = true;
   @ViewChild('scrollMe') private scrollMe!: ElementRef;
@@ -658,12 +657,9 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       if (
         this.labels.some(
           (item) => item.label.toLowerCase() === this.label.toLowerCase()
-        ) ||
-        this.labels.some(
-          (item) => item.key.toLowerCase() === this.label.toLowerCase()
         )
       ) {
-        console.log('duplicate inputlabel');
+        console.log('duplicate inputlabel matching label');
         this.invalidLabel = true;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -674,6 +670,25 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             title: 'Name already exists',
             message:
               'This name is already used by a option. Try giving the option a different name.',
+            source: 'valOptions',
+          },
+        });
+      } else if (
+        this.labels.some(
+          (item) => item.key.toLowerCase() === this.label.toLowerCase()
+        )
+      ) {
+        console.log('duplicate inputlabel matching key');
+        this.invalidLabel = true;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Key already exists',
+            message:
+              'This key is already used by a option. Try giving the option a different key.',
             source: 'valOptions',
           },
         });

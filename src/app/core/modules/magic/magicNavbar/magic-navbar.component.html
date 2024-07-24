@@ -8,7 +8,10 @@
     </div>
     <div></div>
   </div>
-  <div class="magicToolbarContent">
+  <div
+    [ngStyle]="{ display: magicNavLoader ? 'none' : 'block' }"
+    class="magicToolbarContent"
+  >
     <div [ngStyle]="{ display: activeTabIndex != 0 ? 'none' : null }">
       <div [ngStyle]="{
           display: componentList.length > 0 ? 'block' : 'none'
@@ -121,6 +124,14 @@
 
     </div>
   </div>
+
+  <div
+    [ngStyle]="{ display: magicNavLoader ? 'block' : 'none' }"
+    class="loaderArea"
+  >
+    <div class="loader"></div>
+  </div>
+
   <div class="magicToolbarFooter">
     <div class="exitButton" (click)="closeMagicMode()">
 

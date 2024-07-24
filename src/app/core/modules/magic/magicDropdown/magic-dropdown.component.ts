@@ -45,5 +45,4 @@ export class MagicDropdownComponent implements OnChanges {
     console.log('selection change ', event, this.selectEmitter);
     this.selectEmitter.emit(event);
   }
-
 }

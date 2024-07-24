@@ -21,7 +21,7 @@ export class ButtonComponent {
   constructor(private commonService: CommonService, private router: Router) {}
 
   ngOnInit() {
-    if(this.router.url.includes('magic')){
+    if (this.router.url.includes('magic')) {
       this.isMagicMode = true;
     }
     if (this.element) {

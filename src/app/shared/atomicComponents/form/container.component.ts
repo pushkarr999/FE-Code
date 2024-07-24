@@ -104,7 +104,7 @@ export class ContainerComponent {
       scroll: true,
     },
     //resizable: {
-     // handles: 'e, se, s, sw, w',
+    // handles: 'e, se, s, sw, w',
     //},
   };
 
@@ -554,7 +554,7 @@ export class ContainerComponent {
         scroll: true,
       },
       //resizable: {
-       // handles: 'e, se, s, sw, w',
+      // handles: 'e, se, s, sw, w',
       //},
     };
   }
@@ -597,7 +597,7 @@ export class ContainerComponent {
           scroll: true,
         },
         //resizable: {
-         // handles: 'e, se, s, sw, w',
+        // handles: 'e, se, s, sw, w',
         //},
       };
       this.grid = GridStack.init(this.rowOptions, element);
@@ -1494,7 +1494,6 @@ export class ContainerComponent {
   }
 
   selectItem(item: any, event: any): void {
-    console.log('Calling Set');
     event.stopPropagation();
     if (this.magicModeEnabled) {
       if (item !== undefined)

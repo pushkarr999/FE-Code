@@ -35,8 +35,7 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
         obj['1240'][key] = obj[key];
       }
     }
-  }
-
+  }  
   return obj;
 };
 
@@ -57,7 +56,7 @@ export const makeGridsterPolicy = (
     const fieldViewIndex = fieldViews.findIndex((fieldView: FieldInterface) => {
       return fieldView._id == policy[element].fieldviews_id;
     });
-    if (fieldViewIndex != -1) {
+    if (fieldViewIndex != -1 && fieldIndex != -1) {
       policy[element] = {
         ...policy[element],
         ...fieldViews[fieldViewIndex].view,
