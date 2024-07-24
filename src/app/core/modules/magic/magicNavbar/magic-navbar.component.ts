@@ -61,6 +61,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     fValue?: any;
     canEdit?: boolean;
   }>;
+  magicNavLoader: boolean = false;
 
   rowOptionsComponents: GridStackOptions = {
     animate: false,
@@ -1218,6 +1219,93 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     //}, 5000);
     this.getExistingFields();
     // }, 5000);
+    this.ctaListenerSubscription = this.commonService
+      .getSelectListener()
+      .subscribe((element: { field: FieldInterface; action: string }) => {
+        console.log('GETSELECT LISTENer ', element);
+
+        if (element.action == 'deselect') {
+          this.selectTab(0, false);
+        } else {
+          console.log('selectedElement ', element);
+          this.selectedElement = element.field;
+          if (this.selectedElement['field_id']) {
+            this.selectedElement._id = this.selectedElement['field_id'];
+          }
+
+          //! OLD INPUT
+          const input = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            resource_id: [this.selectedElement._id],
+            fields: {
+              projection: {},
+              fieldViews: [this.selectedElement.fieldviews_id],
+            },
+            collection: 'fields',
+          };
+
+          //! NEW INPUT
+          // const input = {
+          //   orgs_id: '00000002',
+          //   departments_id: '00000001',
+          //   users_id: '00000001',
+          //   roles_id: '00000001',
+          //   resource_id: [this.selectedElement._id],
+          //   fields: {
+          //     query: [[]],
+          //   },
+          //   fieldViews: [this.selectedElement.fieldviews_id],
+          //   collection: 'fields',
+          // };
+          console.log('selectedElement ', input);
+
+          this.isLoading = true;
+          this.magicNavLoader = true;
+          this.backendService.read(input).subscribe((data: any) => {
+            this.magicNavLoader = false;
+            console.log('!! Read for selected element', data);
+            const editingFieldView = {
+              ...flattenObj(data.result.fieldView[0].view),
+              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            };
+            const editingField = flattenObj(data.result.data);
+            this.selectedElement = {
+              ...editingFieldView,
+              ...editingField,
+              fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+            };
+            console.log('SELECTEDELEMENT', this.selectedElement);
+
+            const selectedKeys = Object.keys(this.selectedElement);
+
+            this.fieldsTabProperties.forEach((field: FieldInterface) => {
+              if (
+                field.key != undefined &&
+                selectedKeys.includes(field.key as string)
+              ) {
+                field.fValue = (this.selectedElement as any)[field.key];
+              }
+              if (
+                field.key != undefined &&
+                field.key == 'key' &&
+                element.action == 'create'
+              ) {
+                field.canEdit = true;
+              } else if (field.key != undefined && field.key == 'key') {
+                field.canEdit = false;
+              }
+            });
+            this.isLoading = false;
+          });
+
+          this.toggleDisabledTabs(false);
+          console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
+          this.selectTab(3, false);
+        }
+      });
   }
 
   loadNavGrid() {
@@ -1471,11 +1559,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     //   collection: 'fields',
     // };
     this.isLoading = true;
+    this.magicNavLoader = true;
     this.existingFieldList = [];
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('!! readv4 of existing field list ', result);
-        result.result.data.fieldListTable?.forEach((field: FieldInterface) => {
+        this.magicNavLoader = false;
+        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
             icon: TYPE_ENUM_ICON[field.type as number] || 'string',
@@ -1978,7 +2067,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           console.log('This is the dragged item', this.draggedItem);
 
           if (this.router.url.includes('list?')) {
-            node.w = 5;
+            node.w = 1;
           }
           if (this.router.url.includes('detail?')) {
             node.w = 1;
@@ -2039,7 +2128,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           };
 
           if (this.router.url.includes('list?')) {
-            node.w = 5;
+            node.w = 1;
           }
           if (this.router.url.includes('detail?')) {
             node.w = 1;

@@ -22,7 +22,6 @@ import {
   FormControl,
   ValidationErrors,
 } from '@angular/forms';
-import { CompactType, DisplayGrid, GridsterComponent } from 'angular-gridster2';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -75,7 +74,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId: string = '00000002';
   @Input() dontHandleSelect: boolean = false;
-  @ViewChild('gridsterForm') gridster!: GridsterComponent;
   oldValue: any;
   gridInitialized: boolean = false;
   showHiddenElements: boolean = false;
@@ -94,7 +92,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     theme: {
       scale: 1,
       width: '16px',
-      cursor: 'pointer',
     },
   };
 
@@ -225,6 +222,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
+    console.log('Received this element', this.element);
 
     // this.gridsterPolicy=ele
     this.addControls();
@@ -246,7 +244,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.gridster.$options.api.resize();[]
         // this.setGridsterOptions();
         if (this.magicModeEnabled) {
-          this.gridstackEventListeners();
+          // this.gridstackEventListeners();
         } else {
           this.gridstackBlockEventListeners();
           //remove borders if any
@@ -451,7 +449,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             element.fieldviews_id
           );
           console.log('This is the node', widget.gridstackNode.id);
-
           if (widget.gridstackNode.id == element.fieldviews_id) {
             console.log('This is matched fieldview', widget);
             this.formFieldChangeDueToDelete = true;
@@ -659,8 +656,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       cellHeight: 48,
       margin: 0,
       minRow: policyKeys.length + 1,
-      maxRow: policyKeys.length + 1,
-      float: false,
+      float: true,
       acceptWidgets: function (el) {
         let id = el.getAttribute('id') || '0';
         return id == 'newFields' || id == 'components' || id == 'existingField';
@@ -703,7 +699,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
         // if (this.magicModeEnabled && !this.listeningGridEvents) {
         //   setTimeout(() => {
-        this.gridstackEventListeners();
+        // this.gridstackEventListeners();
         // }, 1500);
         // }
         // this.applyCustomColumnStyles(60);
@@ -758,7 +754,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode
         ) => {
           console.log('This is dropped', previousWidget.el);
-          this.commonService.setWidgetDropped(previousWidget.el);
 
           console.log('All grid items', this.grid.save());
           let contentElement = previousWidget.el?.querySelector(
@@ -767,7 +762,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
 
-          if (FORM_FIELDS[dropId].includes(id) || FORM_FIELDS[dropId] == true) {
+          if (FORM_FIELDS[dropId][id] || FORM_FIELDS[dropId] == true) {
+            this.commonService.setWidgetDropped(previousWidget.el);
             let data = [];
             let item: any = {};
             if (dropId == 'components') {
@@ -1513,32 +1509,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   // function called when form is submitted
   onSubmit(item: FieldInterface) {
-    item = structuredClone(item);
-    const editMode = this.commonService.getEditMode();
-    const newValue = mergeArrayOfObjects(
-      structuredClone(this.fieldsFormArray.value)
-    );
-    const oldValue = mergeArrayOfObjects(this.oldValue);
-    const returnValue = getPartialEditValue(newValue, oldValue);
+    if (!this.magicModeEnabled) {
+      item = structuredClone(item);
+      const editMode = this.commonService.getEditMode();
+      const newValue = mergeArrayOfObjects(
+        structuredClone(this.fieldsFormArray.value)
+      );
+      const oldValue = mergeArrayOfObjects(this.oldValue);
+      const returnValue = getPartialEditValue(newValue, oldValue);
 
-    item.fValue = returnValue;
+      item.fValue = returnValue;
 
-    //! HARDCODE CHANGE AFTERWARDS
-    item.cta = {
-      click: {
-        type: 0,
-        detail: {
-          url: 'updateAPI',
+      //! HARDCODE CHANGE AFTERWARDS
+      item.cta = {
+        click: {
+          type: 0,
+          detail: {
+            url: 'updateAPI',
+          },
         },
-      },
-    };
-    if (
-      !isNotPresent(item.fValue) &&
-      Object.keys(item.fValue).length > 0 &&
-      !editMode
-    ) {
-      this.commonService.callCta(item);
+      };
+      if (
+        !isNotPresent(item.fValue) &&
+        Object.keys(item.fValue).length > 0 &&
+        !editMode
+      ) {
+        this.commonService.callCta(item);
+      }
+      this.fieldsFormArray.markAllAsTouched();
     }
-    this.fieldsFormArray.markAllAsTouched();
   }
 }

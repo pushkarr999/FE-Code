@@ -1494,7 +1494,6 @@ export class ContainerComponent {
   }
 
   selectItem(item: any, event: any): void {
-    console.log('Calling Set');
     event.stopPropagation();
     if (this.magicModeEnabled) {
       if (item !== undefined)

@@ -652,7 +652,7 @@ export const CONTAINER_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
+  list: [[], ['0'], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
     ['0', '1', '2'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
