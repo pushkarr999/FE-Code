@@ -59,6 +59,7 @@ import {
 } from 'gridstack';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { MatDialog } from '@angular/material/dialog';
+import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 
 @Component({
   selector: 'app-form-builder',
@@ -224,7 +225,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
-    console.log("Gridster policy ", this.gridsterPolicy)
+    console.log('Gridster policy ', this.gridsterPolicy);
     // this.gridsterPolicy=ele
     this.addControls();
     this.setGridStackOptions();
@@ -926,7 +927,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
   }
 
-  openDialog(
+  openValOptionsDialog(
     fields: FieldInterface,
     fieldViews: FieldInterface,
     action: string
@@ -940,7 +941,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     dialogRef.afterClosed().subscribe((result) => {
       // this.createFields(fields, fieldViews);
       console.log(result.action.action, 'bro this is the action for modal');
-
       if (result.action.action == 'create') {
         console.log(result.action, 'bro this is the action for modal');
         const valOptions = result.labels.map(
@@ -954,6 +954,81 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         fields = { ...fields, valueOptions: valOptions };
         this.createFields(fields, fieldViews);
       }
+    });
+  }
+
+  openRelatedDialog(
+    fields: FieldInterface,
+    fieldViews: FieldInterface,
+    buttonId: string
+  ): void {
+    const dialogRef = this.dialog.open(RelatedModalComponent, {
+      height: '539px',
+      width: '320px',
+      data: { buttonId },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      console.log(
+        'helo',
+        result,
+        'The RelatedModal dialog was closed breadcrumb:',
+        result.breadcrumb
+      );
+      if (result.buttonId == '6') {
+        const relations = {
+          source: result.object['relation.source'],
+          queryKey: result.object.key,
+          projectionKey: 'name',
+          localKey: '_id',
+        };
+        fields = { ...fields, relation: relations };
+      } else if (result.buttonId == '7') {
+        const relations = {
+          source: result.object.key,
+          queryKey: '_id',
+          projectionKey: 'name',
+        };
+        fields = { ...fields, relation: relations };
+      } else if (result.buttonId == '8') {
+        const relations = {
+          source: result.object.key,
+          queryKey: '_id',
+          projectionKey: 'name',
+        };
+        fields = { ...fields, relation: relations };
+      }
+      // else if(result.buttonId == '9'){
+      //   const relations = {
+      //     source: result.object["relation.source"],
+      //     queryKey: result.object.key,
+      //     projectionKey: "name",
+      //     localKey: "_id"
+      //   }
+      //   fields = {...fields, relation: relations}
+      // }
+      else if (result.buttonId == '9') {
+        if (result.breadcrumb.length > 0 && result.object.type == '7') {
+          const relations = {
+            source: result.object['relation.source'],
+            projectionKey: 'name',
+            queryKey: '_id',
+          };
+          fields = { ...fields, relation: relations };
+        }
+        if (result.breadcrumb.length > 1 && result.object.type != '7') {
+          console.log('level 0 field updated ');
+          const relations = {
+            source: result.object['dbConfig.source'],
+            projectionKey: result.object.key,
+            queryKey: '_id',
+            localKey: result.breadcrumb[result.breadcrumb.length - 1].key,
+          };
+          fields = { ...fields, relation: relations };
+        }
+      }
+      console.log('helloooo', fields);
+      this.createFields(fields, fieldViews);
     });
   }
 
@@ -977,8 +1052,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
       console.log(item, 'thisisitemman');
-      if (id == '5') this.openDialog(fields, fieldViews, item.action);
-      else {
+      if (id == '5') this.openValOptionsDialog(fields, fieldViews, item.action);
+      else if (id == '6' || id == '7' || id == '8' || id == '9') {
+        this.openRelatedDialog(fields, fieldViews, id);
+      } else {
         this.createFields(fields, fieldViews);
       }
     } else if (

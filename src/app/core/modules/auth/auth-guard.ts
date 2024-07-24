@@ -65,6 +65,7 @@ export class AuthGuard implements CanActivate {
 
     if (url.includes('verify') || url.includes('changePassword')) {
       const authData = this.commonService.getAuthDetail();
+
       if (
         (authData != undefined &&
           authData.email != undefined &&
