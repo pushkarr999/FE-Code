@@ -243,7 +243,7 @@ export class FilterComponent {
     },
   };
   @Input() isMagicModeEnabled: boolean = false;
-  testFlag:boolean = false;
+  testFlag: boolean = false;
 
   policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
 
@@ -760,9 +760,6 @@ export class FilterComponent {
     element.data.unshift(structuredClone(element.fValue));
   }
 }
-
-
-
 
 /*
 

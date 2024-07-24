@@ -371,7 +371,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 31,
+        valRepresentation: 20,
         visible: {
           isVisible: true,
         },
@@ -506,7 +506,30 @@ export const NEW_FIELDS_DATA: DataInterface = {
           isVisible: true,
         },
         layout: {
-          rows: 1,
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  3: [
+    {
+      type: 3,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 14,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 5,
           cols: 1,
         },
       },
