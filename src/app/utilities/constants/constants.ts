@@ -334,7 +334,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       type: 0,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
-        source: 'fields',
+        source: 'devices',
         index: false,
         dbType: 0,
         primaryKey: '_id',
@@ -477,21 +477,31 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   14: [
     {
-      type: 1,
-      // key: 'FORM1' + Math.random() * 10000000,
+      type: 14,
       dbConfig: {
-        source: 'fields',
+        source: 'devices',
         index: false,
         dbType: 0,
-        primaryKey: '_id',
+      },
+      visibility: 1,
+      expr: {
+        user: 'state eq 0',
       },
     },
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 31,
+        valRepresentation: 20,
         visible: {
           isVisible: true,
+        },
+        theme: {
+          color: 'var(--body-regular)',
+          display: 'flex !important',
+          'align-items': 'center !important',
+          'justify-content': 'flex-start !important',
+          'padding-left': '0.5rem',
+          gap: '0.5rem',
         },
         layout: {
           rows: 1,
@@ -648,8 +658,8 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
-  search: [[], ['10'], [0, 5, 7, 4]],
-  navbar: [['3'], ['0']],
+  search: [[], ['14'], [0, 7, 4]],
+  navbar: [['3'], ['0', '12']],
 };
 
 export const COMPONENT_LIST: any = [

@@ -1243,7 +1243,7 @@ export class UiBuilderComponent {
 
       roles_id: '00000001',
       data: [fields],
-      viewMapId: this.viewMapId.substring(0, 8),
+      viewMapId: '00000009',
       collection: 'fields',
       action: 1,
     };
@@ -1252,7 +1252,7 @@ export class UiBuilderComponent {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
-        this.newField = result.savedData._id;
+        this.newField = result.data[0].data._id;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1381,14 +1381,14 @@ export class UiBuilderComponent {
           fieldviews_id: result.data[0].data._id,
         };
         //Use by shubham while adding navbar model
-        this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        // this.insertInViewMapTemp(
-        //   fieldId,
-        //   fieldKey,
-        //   viewMapObj.fieldviews_id,
-        //   fieldViews,
-        //   field
-        // );
+        // this.insertInViewMap(viewMapObj, field, result.data[0].data);
+        this.insertInViewMapTemp(
+          fieldId,
+          fieldKey,
+          viewMapObj.fieldviews_id,
+          fieldViews,
+          field
+        );
 
         console.log(
           'before insertInViewMapTemp',
@@ -1454,7 +1454,7 @@ export class UiBuilderComponent {
       },
       collection: 'viewmaps',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+      query: [['_id', 'in', ['00000009']]],
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
@@ -1559,7 +1559,7 @@ export class UiBuilderComponent {
       data: {
         view: this.viewMap,
       },
-      source: 'viewmaps',
+      collection: 'viewmaps',
       // "viewMapId": "00000001",
       query: [['_id', 'in', ['00000009']]],
     };

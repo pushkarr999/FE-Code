@@ -524,7 +524,6 @@ export class FilterComponent {
         this.fieldProjection = projection;
 
         // setTimeout(() => {
-
         this.getViewData(query, projection, fieldviews_id);
         // }, 5000);
       },
@@ -563,7 +562,7 @@ export class FilterComponent {
       roles_id: '00000001',
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
-      collection: 'fields',
+      collection: 'devices',
     };
 
     this.backendService.readv4(data).subscribe(
