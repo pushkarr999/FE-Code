@@ -375,6 +375,14 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visible: {
           isVisible: true,
         },
+        theme: {
+          color: 'var(--body-regular)',
+          display: 'flex !important',
+          'align-items': 'center !important',
+          'justify-content': 'flex-start !important',
+          'padding-left': '0.5rem',
+          gap: '0.5rem',
+        },
         layout: {
           rows: 1,
           cols: 1,
@@ -390,6 +398,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         source: 'devices',
         index: false,
         dbType: 0,
+        primaryKey: '_id',
       },
       visibility: 0,
     },
@@ -410,10 +419,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
   13: [
     {
       type: 1,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'fields',
         index: false,
         dbType: 0,
+        primaryKey: '_id',
       },
     },
     {
@@ -529,7 +540,30 @@ export const NEW_FIELDS_DATA: DataInterface = {
           isVisible: true,
         },
         layout: {
-          rows: 5,
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  9: [
+    {
+      type: 9,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 20, // not sure change later(jacob)
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
           cols: 1,
         },
       },

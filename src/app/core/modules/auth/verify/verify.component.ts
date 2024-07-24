@@ -217,9 +217,7 @@ export class VerifyComponent implements OnInit {
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
-            this.router.navigateByUrl(
-              'list?collection=devices&key=devicesSidebarLink'
-            );
+            this.router.navigateByUrl('list?collection=devices');
           });
       },
       (error: any) => {

@@ -329,7 +329,6 @@ export class FilterContentComponent implements OnChanges {
         structuredClone(sections),
         structuredClone(filterBody)
       );
-      console.log('init body grid', this.bodyGrid);
 
       // //>FilterGrid
       // const filterElement = document.getElementById(sections[0] + 'MM');
