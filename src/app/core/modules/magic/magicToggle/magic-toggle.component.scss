@@ -7,7 +7,7 @@
   align-items: center;
   font-size: 0.75rem;
   line-height: 0.975rem;
-  color: #6c757d;
+  color: #E3E6E8;
   margin-right: 4px;
   white-space: nowrap;
   width: 23ch;
@@ -23,6 +23,7 @@
   min-width: 44px;
   height: 24px;
   margin-left: 0.25rem;
+  margin-right: 0.75rem;
 }
 .toggleContainer {
   display: flex;
@@ -38,7 +39,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #aeb0b4;
+  background-color: #535456;
   border-radius: 34px;
   -webkit-transition: 0.4s;
   transition: 0.4s;
@@ -51,7 +52,7 @@
   width: 1rem;
   left: 6px;
   bottom: 4px;
-  background-color: #ffffff;
+  background-color: #373A3D;
   border-radius: 50%;
   -webkit-transition: 0.4s;
   transition: 0.4s;
@@ -60,14 +61,15 @@
 input:checked + .slider:before {
   background-color: #f8f9fa;
 }
-input:hover + .slider:before {
+input:hover  {
   background-color: #f8f9fa;
 }
 .checked {
   background-color: #30d5c8;
 }
-.checked :hover {
-  background-color: red;
+.checked:hover {
+  background-color: #29AEA4;
+  ;
 }
 
 input:focus + .slider {

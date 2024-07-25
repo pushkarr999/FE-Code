@@ -1,12 +1,12 @@
 <mat-accordion *ngIf="existingFieldList && existingFieldList.length > 0">
   <mat-expansion-panel>
-    <mat-expansion-panel-header style="padding: 0 24px 0 18px">
+    <mat-expansion-panel-header >
       <mat-panel-title>
         {{ label }}
       </mat-panel-title>
     </mat-expansion-panel-header>
     <div class="existingfieldCards">
-      <app-magic-textbox style="margin-bottom: 0.5rem" [element]="searchField"
+      <app-magic-textbox style="margin-bottom: 0.5rem; margin-left: 1rem;" [element]="searchField"
         (enterPress)="onChange($event)"></app-magic-textbox>
 
       <div class="grid-stack editable" id="gridExistingFields">

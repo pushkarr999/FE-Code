@@ -7,13 +7,28 @@
     font-size: var(--textarea-font-size) !important;
     line-height: var(--textarea-line-height) !important;
     font-weight: var(--textarea-font-weight) !important;
+    font-family: Poppins !important;
     height: 90% !important;
+  }
+  textarea::placeholder{
+    margin-top: 0.5rem    !important;
+    color: #ADB5BD !important;
+    font-size: 12px !important;
+    padding-left: 4px ;
+    font-family: Poppins !important;
+    font-weight: 400 !important;
+    line-height: 130% !important;
+
+
+
   }
 
   .textAreaFormField {
-    height: 3.5rem !important;
+    height: 2.25rem !important;
+    width: 12.5rem;
     position: relative;
     background-color: #535456;
+    border-radius: 4px;
   }
 
   ::-webkit-scrollbar {
@@ -37,16 +52,19 @@
 
   .textAreaFormField {
     ::ng-deep.mdc-text-field--outlined {
-      --mdc-outlined-text-field-focus-outline-color: var(
-        --textbox-border-active-color
-      );
-      --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+      --mdc-outlined-text-field-focus-outline-color:#535456;
+      //  var(
+      //   --textbox-border-active-color
+      // );
+      --mdc-outlined-text-field-outline-color:#535456;
+      // var(--textbox-border-color);
       --mdc-outlined-text-field-hover-outline-color: var(
         --textbox-border-hover-color
       );
-      --mdc-outlined-text-field-disabled-outline-color: var(
-        --textbox-border-disabled-color
-      );
+      --mdc-outlined-text-field-disabled-outline-color: #535456;
+      // var(
+      //   --textbox-border-disabled-color
+      // );
       padding-right: 6px !important;
       padding-left: 12px !important;
       padding-top: 6px !important;
@@ -91,13 +109,13 @@
     .mat-mdc-form-field-input-control.mdc-text-field__input,
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     color: #fff !important;
-    font-size: 10px !important;
-    height: 3rem !important; //
+    // font-size: 10px !important;
+    // height: 3rem !important; 
   }
   .textAreaIcon {
     position: relative;
-    left: 83%;
-    width: 1rem;
+    left: 84%;
+    width: 9px;
     cursor: pointer;
     top: -2rem;
   }
@@ -120,7 +138,7 @@
     font-family: Poppins;
     font-size: 12px;
     font-weight: 400;
-    line-height: 15.6px;
+    line-height: 130%;
     text-align: left;
     color: var(--magic-texarea-color);
     white-space: nowrap;
@@ -139,7 +157,7 @@
     .mat-mdc-form-field-input-control.mdc-text-field__input,
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     color: #fff !important;
-    font-size: 10px !important;
+    //font-size: 10px !important;
     height: auto !important;
   }
   // .textAreaIcon {

@@ -57,16 +57,21 @@
         <app-magic-dropdown *ngIf="item.valRepresentation == 20 && item.isVisible" (selectEmitter)="changeType($event)"
           [element]="item"></app-magic-dropdown>
       </ng-container>
+      <div class="advProperties">
+        <p class="advProperties"> Advanced Properties </p>
+      </div>
+      <div class="buttonContainer">
       <div class="buttonDiv">
         <app-magic-button (click)="saveViewMap()"
-          [element]="{label:'SAVE',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
+          [element]="{label:'Save',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
+      </div>
       </div>
     </div>
 
-    <div *ngIf="activeTabIndex == 2">
+    <div *ngIf="activeTabIndex == 2" class="fieldviewsTab">
       <ng-container *ngFor="let item of fieldsViewProperties">
-        <app-magic-textbox [element]="item" *ngIf="item.valRepresentation == 11"></app-magic-textbox>
-        <app-magic-toggle style="margin-right: 1.75rem" [element]="item"
+        <app-magic-textbox [element]="item" *ngIf="item.valRepresentation == 11" style="display: flex; padding: 0 0 0 16px;"></app-magic-textbox>
+        <app-magic-toggle style="margin-right: 1.75rem; padding-left: 1rem;  " [element]="item"
           *ngIf="item.valRepresentation == 19"></app-magic-toggle>
         <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11"></app-magic-textbox>
         <app-magic-toggle style="margin-right:1.75rem" [element]="item"
@@ -74,12 +79,16 @@
         <app-magic-textarea *ngIf="item.valRepresentation==12" [isExpression]="true" [selectedElement]="selectedElement"
           [element]="item"></app-magic-textarea>
         <app-magic-dropdown *ngIf="item.valRepresentation == 20" [element]="item"></app-magic-dropdown>
-        <app-magic-checkbox *ngIf="item.valRepresentation == 6" [element]="item"
+        <app-magic-checkbox *ngIf="item.valRepresentation == 6" [element]="item" style="padding-left: 1rem"
           (emitClick)="setSelectedElementProperty($event, item.key )"></app-magic-checkbox>
       </ng-container>
-      <app-magic-accordions [selectedViews]="selectedElement['allowedView']" [label]="'TV'" *ngIf="!isLoading"
+      <app-magic-accordions [selectedViews]="selectedElement['allowedView']" [label]="'TV'" *ngIf="!isLoading" style="border-bottom:1px solid #4F5358;"
         [element]="selectedElement"></app-magic-accordions>
-      <div class="buttonDiv">
+        <div class="advProperties">
+          <p class="advProperties"> Advanced Properties </p>
+        </div>
+      <div class="buttonContainer">
+        <div class="buttonDiv">
         <app-magic-button (click)="deleteFieldView()" [element]="{
             label: 'Delete',
             fIcon: 'magicDelete',
@@ -88,24 +97,29 @@
             theme: { border: '1px solid #F36565', color: '#F36565' }
           }"></app-magic-button>
         <app-magic-button (click)="saveFieldView()"
-          [element]="{label:'SAVE',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
+          [element]="{label:'Save',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
       </div>
+    </div>
     </div>
 
     <div *ngIf="activeTabIndex == 3" class="fieldsTab">
       <ng-container *ngFor="let item of fieldsTabProperties">
         <app-magic-textbox [element]="item" *ngIf="item.valRepresentation == 11"></app-magic-textbox>
-        <app-magic-toggle style="margin-right: 1.75rem" [element]="item"
+        <app-magic-toggle  [element]="item"
           *ngIf="item.valRepresentation == 19"></app-magic-toggle>
         <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11"></app-magic-textbox>
         <app-magic-toggle style="margin-right:1.75rem" [element]="item"
           *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
-        <app-magic-textarea *ngIf="item.valRepresentation==12" [isExpression]="true" [selectedElement]="selectedElement"
+        <app-magic-textarea *ngIf="item.valRepresentation==12" style ="height: 3.75rem;" [selectedElement]="selectedElement"
           [element]="item"></app-magic-textarea>
         <app-magic-dropdown *ngIf="item.valRepresentation == 20" [element]="item"></app-magic-dropdown>
+        
 
       </ng-container>
-
+      <div class="advProperties">
+        <p class="advProperties"> Advanced Properties </p>
+      </div>
+      <div class="buttonContainer">
       <div class="buttonDiv">
         <app-magic-button (click)="deleteField()" [element]="{
             label: 'Delete',
@@ -115,9 +129,9 @@
             theme: { border: '1px solid #F36565', color: '#F36565' }
           }"></app-magic-button>
         <app-magic-button (click)="saveField()"
-          [element]="{label:'SAVE',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
+          [element]="{label:'Save',fIcon:'magicSave',canEdit:true,theme:{border:'1px solid #30D5C8',color:'#30D5C8'}, }"></app-magic-button>
       </div>
-
+      </div>
     </div>
   </div>
   <div class="magicToolbarFooter">
