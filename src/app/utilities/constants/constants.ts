@@ -17,7 +17,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   0: 'TEXT',
   1: 'DIVIDER',
   2: 'BUTTON',
-  3: 'TEXT_BOX',
+  // 3: 'TEXT_BOX',
   4: 'TABLE',
   5: 'BREADCRUMB',
   6: 'CHECKBOX',
@@ -202,6 +202,7 @@ export const keysToInsertInsideScreen: string[] = [
   'label',
   'cta',
   'visible',
+  'visible.isVisible',
   'visibility',
   'itemCount',
   'itemPerPage',
@@ -331,10 +332,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
   0: [
     {
       type: 0,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
-        source: 'fields',
+        source: 'devices',
         index: false,
         dbType: 0,
+        primaryKey: '_id',
       },
     },
     {
@@ -351,13 +354,47 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  13: [
+  12: [
     {
       type: 1,
       dbConfig: {
         source: 'fields',
         index: false,
         dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        fIcon: 'devices',
+        valRepresentation: 2,
+        visible: {
+          isVisible: true,
+        },
+        theme: {
+          color: 'var(--body-regular)',
+          display: 'flex !important',
+          'align-items': 'center !important',
+          'justify-content': 'flex-start !important',
+          'padding-left': '0.5rem',
+          gap: '0.5rem',
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  13: [
+    {
+      type: 1,
+      // key: 'FORM1' + Math.random() * 10000000,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+        primaryKey: '_id',
       },
     },
     {
@@ -377,10 +414,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
   14: [
     {
       type: 1,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'fields',
         index: false,
         dbType: 0,
+        primaryKey: '_id',
       },
     },
     {
@@ -400,10 +439,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
   5: [
     {
       type: 1,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'devices',
         index: false,
         dbType: 0,
+        primaryKey: '_id',
       },
     },
     {
@@ -420,7 +461,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  6: [ 
+  6: [
     {
       type: 6,
       dbConfig: {
@@ -443,7 +484,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  7: [ 
+  7: [
     {
       type: 7,
       dbConfig: {
@@ -466,7 +507,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  8: [ 
+  8: [
     {
       type: 8,
       dbConfig: {
@@ -489,7 +530,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  9: [ 
+  9: [
     {
       type: 9,
       dbConfig: {
@@ -512,16 +553,17 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  
 };
 
 export const NEW_COMPONENT_DATA: DataInterface = {
   0: [
     {
       type: 3,
+      // key: 'FORM1' + Math.random() * 10000000, //! REMOVE THIS LINE WHEN BACKEND IS FIXED
       dbConfig: {
         source: 'devices',
         index: false,
+        primaryKey: '_id',
         dbType: 0,
       },
     },
@@ -542,9 +584,11 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   3: [
     {
       type: 3,
+      // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'fields',
         index: false,
+        primaryKey: '_id',
         dbType: 0,
       },
     },
@@ -563,7 +607,11 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     },
   ],
 };
-
+export const NAVBAR_FIELDS: DataInterface = {
+  newFields: ['0', '12'],
+  components: ['1'],
+  existingField: true,
+};
 export const FORM_FIELDS: DataInterface = {
   newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
   components: [],
@@ -576,6 +624,7 @@ export const CONTAINER_FIELDS: DataInterface = {
   existingField: false,
 };
 
+//! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
@@ -584,7 +633,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['10'], []],
-  navbar: [['3'], ['0']],
+  navbar: [['3'], ['0', '12'], [12]],
 };
 
 export const COMPONENT_LIST: any = [
@@ -780,6 +829,53 @@ export const NEW_FIELD_LIST: any = [
     icon: 'link',
     defaultDisabled: true,
     help: 'link',
+  },
+  {
+    id: 10,
+    icon: 'link',
+    defaultDisabled: true,
+    help: 'Self Field',
+  },
+  {
+    id: 11,
+    icon: 'link',
+    defaultDisabled: true,
+    help: 'Count',
+  },
+
+  {
+    icon: 'model',
+    help: 'Model',
+    defaultDisabled: true,
+    id: 12,
+    data: [
+      {
+        type: 12,
+        dbConfig: {
+          source: 'fields',
+          index: false,
+          dbType: 0,
+        },
+      },
+      {
+        // !SCREEN SIZE HARDCODED
+
+        isVisible: true,
+        '1240': {
+          fIcon: 'integer',
+          valRepresentation: 2,
+          label: 'Search',
+          visible: {
+            isVisible: true,
+          },
+          visibility: 3,
+          layout: {
+            rows: 1,
+            cols: 1,
+          },
+        },
+      },
+    ],
   },
 ];
 

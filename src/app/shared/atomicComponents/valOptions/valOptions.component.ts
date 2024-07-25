@@ -31,8 +31,6 @@ import {
 } from '@angular/cdk/drag-drop';
 import { ToasterComponent } from '../toaster/toaster.component';
 
-
-
 @Component({
   selector: 'app-popup',
   templateUrl: './valOptions.component.html',
@@ -48,7 +46,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     private backendService: BackendService
   ) {}
 
-  labels: { id: number, label: string, key: string ,edit: boolean}[] = [
+  labels: { id: number; label: string; key: string; edit: boolean }[] = [
     // { id:1, label: "Option 1", key:"hi", edit: false},
     // { id:2, label: "Option 2", key:"hi", edit: false},
     // { id:3, label: "Option 3", key:"hi", edit: false},
@@ -62,7 +60,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     // { id:11, label: 'Option 11', key: 'key11', edit: false },
     // { id:12, label: 'Option 12', key: 'key12', edit: false },
   ];
-  
+
   isBodyLoading!: boolean;
   isLoading: Boolean = true;
   @ViewChild('scrollMe') private scrollMe!: ElementRef;
@@ -72,68 +70,66 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   keyEdit: string = '';
   editMode: boolean = false;
   editCount = 0;
-  currentEditLabel:any=[];
+  currentEditLabel: any = [];
   isInvalidInput: boolean = false;
   invalidLabel: boolean = false;
   invalidEditLabel: boolean = false;
   invalidEditKey: boolean = false;
 
-
   getViewMap(_id: string) {
+    return;
     const data = {
-    orgs_id: '00000002',
-    departments_id: '00000001',
-    users_id: '00000001',
-    roles_id: '00000001',
-    resource_id: [_id],
-    fields: {
-    projection: {
-          _id: 1,
-          valueOptions: 1,
-          label: 1
-    },
-    query: ["_id","eq","00000003"],
-    fieldViews: [],
-    },
-    collection: 'devices',
+      orgs_id: '00000002',
+      departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      resource_id: [_id],
+      fields: {
+        // projection: {
+        _id: 1,
+        valueOptions: 1,
+        label: 1,
+        // },
+        query: '_id eq "00000003"',
+        //  ["_id","eq","00000003"],
+        fieldViews: [],
+      },
+      collection: 'devices',
     };
-    
-    
-    
+
     this.isLoading = true;
     this.isBodyLoading = true;
     this.backendService.read(data).subscribe(
-    (result: any) => {
-    console.log('!! response from read', result);
-    this.isLoading = false;
-    
-    // this.tableData = [];
-    
-    // this.commonService.setCompleteViewMap(result.result.data);
-    // this.viewMap = structuredClone(result.result.data.view);
-    // this.commonService.setViewDetails(this.viewMap, this.viewMapId);
-    
-    // const [
-    // fieldKeys,
-    // fieldViewIDs,
-    // tableKeys,
-    // tableViewIDs,
-    // tableProjection,
-    // ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-    // let query: any = [['_id', 'eq', this.resourceId]];
-    // let projection = fieldKeys;
-    // let fieldviews_id: string[] = fieldViewIDs || [];
-    
-    // this.getViewData(query, projection, fieldviews_id);
-    },
-    (error) => {
-    console.log('!! error from read', error);
-    this.isLoading = true;
-    this.isBodyLoading = false;
-    }
-    );
-    }
+      (result: any) => {
+        console.log('!! response from read', result);
+        this.isLoading = false;
 
+        // this.tableData = [];
+
+        // this.commonService.setCompleteViewMap(result.result.data);
+        // this.viewMap = structuredClone(result.result.data.view);
+        // this.commonService.setViewDetails(this.viewMap, this.viewMapId);
+
+        // const [
+        // fieldKeys,
+        // fieldViewIDs,
+        // tableKeys,
+        // tableViewIDs,
+        // tableProjection,
+        // ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+        // let query: any = [['_id', 'eq', this.resourceId]];
+        // let projection = fieldKeys;
+        // let fieldviews_id: string[] = fieldViewIDs || [];
+
+        // this.getViewData(query, projection, fieldviews_id);
+      },
+      (error) => {
+        console.log('!! error from read', error);
+        this.isLoading = true;
+        this.isBodyLoading = false;
+      }
+    );
+  }
 
   // readonly dialogRef = inject(MatDialogRef<PopupComponent>);
   // readonly data = inject<DialogData>(MAT_DIALOG_DATA);
@@ -141,9 +137,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   onNoClick(): void {
     this.dialogRef.close();
   }
-
-
-
 
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -534,27 +527,28 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   }
 
   action() {
-    this.currentEditLabel.edit=false
-    this.editMode=false
-    this.editCount=0
+    this.currentEditLabel.edit = false;
+    this.editMode = false;
+    this.editCount = 0;
     localStorage.setItem('labels', JSON.stringify(this.labels));
-    if(this.labels.length>0)
-    this.dialogRef.close({labels: this.labels, action: this.elementData});
-    else{
-    this.isInvalidInput = this.label.trim() === ''&& this.labels.length==0;
-    console.log("Modal cant be empty!!");
-    this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 511000,
-      horizontalPosition: 'start',
-      verticalPosition: 'bottom',
-      data: {
-        isError: true,
-        title: 'Empty Label',
-        message: 'You need to enter a label in the field or else it cannot be added in the selection.',
-        source: 'valOptions'
-      },
-    });
-  }
+    if (this.labels.length > 0)
+      this.dialogRef.close({ labels: this.labels, action: this.elementData });
+    else {
+      this.isInvalidInput = this.label.trim() === '' && this.labels.length == 0;
+      console.log('Modal cant be empty!!');
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 511000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Empty Label',
+          message:
+            'You need to enter a label in the field or else it cannot be added in the selection.',
+          source: 'valOptions',
+        },
+      });
+    }
 
     console.log('>>>>>>>>', this.bodyPolicy);
 
@@ -577,18 +571,31 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     // }
   }
 
-  addLabel(label:any) {
-    if (label!=null){
-      const newLabel = { id: this.labels.length + 1, label:this.label, key: this.label };
+  addLabel(label: any) {
+    if (label != null) {
+      const newLabel = {
+        id: this.labels.length + 1,
+        label: this.label,
+        key: this.label,
+      };
       const index = this.labels.findIndex((e) => e.id === label.id);
-      console.log('hello'+this.labels[index].label)
-      let excludingSelf = this.labels.filter(item => item.key !== label.key)
+      console.log('hello' + this.labels[index].label);
+      let excludingSelf = this.labels.filter((item) => item.key !== label.key);
 
-      if(excludingSelf.some(item => item.label.toLowerCase() === this.labelEdit.toLowerCase())||excludingSelf.some(item => item.key.toLowerCase() === this.labelEdit.toLowerCase())){
-
-        this.invalidEditLabel= true
-        this.invalidEditKey= false
-        console.log('duplcate edit label, editlabel flag: ', this.invalidEditLabel)
+      if (
+        excludingSelf.some(
+          (item) => item.label.toLowerCase() === this.labelEdit.toLowerCase()
+        ) ||
+        excludingSelf.some(
+          (item) => item.key.toLowerCase() === this.labelEdit.toLowerCase()
+        )
+      ) {
+        this.invalidEditLabel = true;
+        this.invalidEditKey = false;
+        console.log(
+          'duplcate edit label, editlabel flag: ',
+          this.invalidEditLabel
+        );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -596,17 +603,22 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           data: {
             isError: true,
             title: 'Name already exists',
-            message: 'This name is already used by a option. Try giving the option a different name.',
-            source: 'valOptions'
+            message:
+              'This name is already used by a option. Try giving the option a different name.',
+            source: 'valOptions',
           },
         });
-
-      }
-      else if(excludingSelf.some(item => item.key.toLowerCase() === this.keyEdit.toLowerCase())||excludingSelf.some(item => item.label.toLowerCase() === this.keyEdit.toLowerCase()))
-      {
-        console.log("duplicate edit key")
-        this.invalidEditKey=true;
-        this.invalidEditLabel=false;
+      } else if (
+        excludingSelf.some(
+          (item) => item.key.toLowerCase() === this.keyEdit.toLowerCase()
+        ) ||
+        excludingSelf.some(
+          (item) => item.label.toLowerCase() === this.keyEdit.toLowerCase()
+        )
+      ) {
+        console.log('duplicate edit key');
+        this.invalidEditKey = true;
+        this.invalidEditLabel = false;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -614,21 +626,26 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           data: {
             isError: true,
             title: 'Key already exists',
-            message: 'This key is already used by a option. Try giving the option a different key.',
-            source: 'valOptions'
+            message:
+              'This key is already used by a option. Try giving the option a different key.',
+            source: 'valOptions',
           },
         });
-      }
-      else{
-        console.log("no duplicates found")
-        this.invalidEditLabel=false;
-        this.invalidEditKey=false;
-        this.labels[index] = {...label ,label:this.labelEdit, key: this.keyEdit, edit: false} 
+      } else {
+        console.log('no duplicates found');
+        this.invalidEditLabel = false;
+        this.invalidEditKey = false;
+        this.labels[index] = {
+          ...label,
+          label: this.labelEdit,
+          key: this.keyEdit,
+          edit: false,
+        };
         // edit logic
-        console.log(label)
-        this.editCount=0;
+        console.log(label);
+        this.editCount = 0;
         this.editMode = false;
-        label.edit = false
+        label.edit = false;
       }
     }
     if (this.label.trim() !== '') {
@@ -637,120 +654,129 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //     console.log(item.label,this.label)
       //   }
       // }
-      
-      if(this.labels.some(item => item.label.toLowerCase() === this.label.toLowerCase())){
-      console.log("duplicate inputlabel matching label")
-      this.invalidLabel= true;
-      this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 5000,
-        horizontalPosition: 'start',
-        verticalPosition: 'bottom',
-        data: {
-          isError: true,
-          title: 'Name already exists',
-          message: 'This name is already used by a option. Try giving the option a different name.',
-          source: 'valOptions'
-        },
-      });
-      }
-      else if(this.labels.some(item => item.key.toLowerCase() === this.label.toLowerCase())){
-      console.log("duplicate inputlabel matching key")
-      this.invalidLabel= true;
-      this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 5000,
-        horizontalPosition: 'start',
-        verticalPosition: 'bottom',
-        data: {
-          isError: true,
-          title: 'Key already exists',
-          message: 'This key is already used by a option. Try giving the option a different key.',
-          source: 'valOptions'
+
+      if (
+        this.labels.some(
+          (item) => item.label.toLowerCase() === this.label.toLowerCase()
+        )
+      ) {
+        console.log('duplicate inputlabel matching label');
+        this.invalidLabel = true;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Name already exists',
+            message:
+              'This name is already used by a option. Try giving the option a different name.',
+            source: 'valOptions',
           },
         });
-        }
-      else{
-      console.log('no duplicate labels or keys found while adding new label')
-      const newLabel = { id: this.labels.length + 1, label:this.label, key: this.label, edit: false };
-      this.labels.push(newLabel);
-      this.label = ''; // Clear input field after adding label
-      this.isInvalidInput= false;
-      this.invalidLabel= false;
-      setTimeout(() => this.scrollToBottom(), 0);
+      } else if (
+        this.labels.some(
+          (item) => item.key.toLowerCase() === this.label.toLowerCase()
+        )
+      ) {
+        console.log('duplicate inputlabel matching key');
+        this.invalidLabel = true;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Key already exists',
+            message:
+              'This key is already used by a option. Try giving the option a different key.',
+            source: 'valOptions',
+          },
+        });
+      } else {
+        console.log('no duplicate labels or keys found while adding new label');
+        const newLabel = {
+          id: this.labels.length + 1,
+          label: this.label,
+          key: this.label,
+          edit: false,
+        };
+        this.labels.push(newLabel);
+        this.label = ''; // Clear input field after adding label
+        this.isInvalidInput = false;
+        this.invalidLabel = false;
+        setTimeout(() => this.scrollToBottom(), 0);
       }
     }
   }
 
-
-  
-
-  deleteLabel(id: number){
-    this.labels = this.labels.filter(label => label.id !== id); 
-
+  deleteLabel(id: number) {
+    this.labels = this.labels.filter((label) => label.id !== id);
   }
 
-  editLabel(label:any){
-    console.log(this.editCount)
-    this.label=''
-    this.currentEditLabel=label
+  editLabel(label: any) {
+    console.log(this.editCount);
+    this.label = '';
+    this.currentEditLabel = label;
     label.edit = true;
     this.editMode = true;
     this.editCount++;
-if(this.editCount>1){
-  this.labelEdit = label.label
-  this.keyEdit = label.key;
-  for (const item of this.labels) {
-    if (item.edit && item.id != label.id) {
-      item.edit=false;
+    if (this.editCount > 1) {
+      this.labelEdit = label.label;
+      this.keyEdit = label.key;
+      for (const item of this.labels) {
+        if (item.edit && item.id != label.id) {
+          item.edit = false;
+        }
+      }
+      label.edit = true;
+      this.editMode = true;
+      --this.editCount;
     }
-  }
-  label.edit = true;
-  this.editMode = true
-  --this.editCount
-}
-    if(this.editCount>1){
+    if (this.editCount > 1) {
       label.edit = false;
+    } else {
+      this.labelEdit = label.label;
+      this.keyEdit = label.key;
     }
-    else{
-    this.labelEdit = label.label
-    this.keyEdit = label.key;
-    }
-
-    
   }
 
-  drop(event: CdkDragDrop<{ id:number, label:string, key:string, edit:boolean}[]>) {
+  drop(
+    event: CdkDragDrop<
+      { id: number; label: string; key: string; edit: boolean }[]
+    >
+  ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }
 
   scrollToBottom() {
     try {
       // console.log(this.scrollMe.nativeElement.scrollTop,":top  height: ", this.scrollMe.nativeElement.scrollHeight)
-      this.scrollMe.nativeElement.scrollTop = this.scrollMe.nativeElement.scrollHeight;
+      this.scrollMe.nativeElement.scrollTop =
+        this.scrollMe.nativeElement.scrollHeight;
     } catch (err) {
       console.error('Error scrolling to bottom:', err);
     }
   }
-  clickInput(){
-    this.inputBar = true
-    this.currentEditLabel.edit=false
-    this.editMode=false
-    this.editCount=0
-    console.log('inputboxclicked!')
+  clickInput() {
+    this.inputBar = true;
+    this.currentEditLabel.edit = false;
+    this.editMode = false;
+    this.editCount = 0;
+    console.log('inputboxclicked!');
   }
-  
 
   close() {
     console.log('close called..');
     this.dialogRef.close();
   }
 
-  cancel(label:any){
-    if(label==null){
-      this.label=''
-    }
-    else{
-    label.edit=false;
-    this.editMode=false
+  cancel(label: any) {
+    if (label == null) {
+      this.label = '';
+    } else {
+      label.edit = false;
+      this.editMode = false;
     }
   }
 

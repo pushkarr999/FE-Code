@@ -45,6 +45,12 @@ export class IconRegistryService {
         '../assets/images/design_move.svg' //svg resource
       )
     );
+    this.iconRegistry.addSvgIcon(
+      'model',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/model.svg' //svg resource
+      )
+    );
     
     this.iconRegistry.addSvgIcon(
       'valOptionDelete',

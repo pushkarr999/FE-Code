@@ -235,42 +235,68 @@ export class MagicExpressionBuilderComponent implements OnInit {
     // this.expressionBuilderArray
   }
   getExistingFields() {
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: {
+    //     projection: {
+    //       fieldListTable: {
+    //         label: 1,
+    //         key: 1,
+    //         type: 1,
+    //         valueOptions: 1,
+    //         'dbConfig.source': 1,
+    //       },
+    //     },
+    //     query: [
+    //       ['fieldListTable', 'skip', 0], // 338 for valOption Field
+    //       // ['fieldListTable', 'limit', 5], // 5 for valOption Field
+    //       // ["name","groupList",""]
+    //       ['dbConfig.source', 'eq', 'devices'], //!CHECK
+    //     ],
+    //     fieldViews: [
+    //       '00000125',
+    //       '00000124',
+    //       '00000123',
+    //       '00000130',
+    //       '00000211',
+    //       '00001726',
+    //       '00001730',
+    //     ],
+    //   },
+    //   collection: 'fields',
+    // };
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
       fields: {
-        projection: {
-          fieldListTable: {
-            label: 1,
-            key: 1,
-            type: 1,
-            valueOptions: 1,
-            'dbConfig.source': 1,
-          },
+        fieldListTable: {
+          label: 1,
+          key: 1,
+          type: 1,
+          'dbConfig.source': 1,
+
+          query: ` dbConfig.source eq 'devices'`,
         },
-        query: [
-          ['fieldListTable', 'skip', 0], // 338 for valOption Field
-          // ['fieldListTable', 'limit', 5], // 5 for valOption Field
-          // ["name","groupList",""]
-          ['dbConfig.source', 'eq', 'devices'], //!CHECK
-        ],
-        fieldViews: [
-          '00000125',
-          '00000124',
-          '00000123',
-          '00000130',
-          '00000211',
-          '00001726',
-          '00001730',
-        ],
       },
+      fieldViews: [
+        // '00000125',
+        // '00000124',
+        // '00000123',
+        // '00000130',
+        // '00000211',
+        // '00000212',
+      ],
+      // },
       collection: 'fields',
     };
     this.isLoading = true;
     this.existingFieldList = [];
-    this.backendService.read(data).subscribe(
+    this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('getExistingFields success', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
