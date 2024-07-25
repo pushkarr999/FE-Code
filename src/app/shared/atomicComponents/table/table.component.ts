@@ -48,6 +48,7 @@ import {
   GridItemHTMLElement,
   GridStackWidget,
 } from 'gridstack';
+import { KeyValue } from '@angular/common';
 
 @Component({
   selector: 'app-table',
@@ -97,9 +98,22 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() element!: FieldInterface;
   @Input() gridKey!: string;
   resizeClone!: FieldInterface;
-  @Input() columns!: { [key: string]: FieldInterface } | undefined;
+  @Input() columns: { [key: string]: FieldInterface } = {};
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
+  checkKey: string = '00000122';
   resizeTimeout!: ReturnType<typeof setTimeout>;
+  hamburgerItems!: { [key: string]: FieldInterface };
+  hamburger = {
+    key: 'hamburger' + '123',
+    fValue: 'hamburger',
+  };
+  moveIcon = {
+    key: 'moveIcon' + '123',
+    fValue: 'move',
+    theme: {
+      height: '16px',
+    },
+  };
 
   //!EXP
   private mouseOverSubject = new Subject<{ event: MouseEvent; element: any }>();
@@ -117,8 +131,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
     private renderer: Renderer2
   ) {}
 
+  dynamicallyAddedStyle!: any;
   viewPortColumns: number = 60;
   totalColumnsInTable: number = 0;
+  cellWidth: number = 10;
+  maxColumnsInTable: number = 100;
   totalUpdateCallsAfterDrop: number = 0;
   droppedFieldKey: string = '';
   droppedFieldViewId: string = '';
@@ -130,14 +147,19 @@ export class TableComponent implements OnChanges, AfterViewInit {
   timeoutId: any;
   conditionMet: boolean = false;
   changedItems: any = {};
+  resizedItems: any = {};
   gridInitialized: boolean = false;
 
   tableFieldDragStop: boolean = false;
   tableFieldResizeStop: boolean = false;
   tableFieldDelete: boolean = false;
+  emptyColumnsInTable: number = 2;
 
+  previousStateOfGridHashMapForResize: any = [];
+  sortedPreviousStateOfGridHashMapForResize: any = [];
   listeningGridEvents: boolean = false;
   grid!: GridStack;
+  gridHam!: GridStack;
   rowOptions: GridStackOptions = {
     animate: false,
     handle: '.drag',
@@ -146,25 +168,29 @@ export class TableComponent implements OnChanges, AfterViewInit {
     cellHeight: '2000px',
     margin: 0,
     float: true,
-    acceptWidgets: false,
+    acceptWidgets: true,
     draggable: {
       handle: '.drag',
       scroll: true,
     },
     resizable: {
-      handles: 'e, se, s, sw, w',
+      handles: 'e',
     },
   };
 
-  private initializeGridStack(): void {
+  compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
+    return a.value[1240].layout.x - b.value[1240].layout.x;
+  }
+
+  private initializeGridStack(toggle?: boolean): void {
     let element = document.getElementById(
       this.element._id + this.gridKey + 'table'
     );
-    // const grid_stack_element = (
-    //   this.el as unknown as HTMLElement
-    // ).querySelector(`#${this.element._id}table`);
+    let emptySpace = document.getElementById('emptyTableSpace');
 
-    // console.log('This is the gridstack', grid_stack_element);
+    if (!this.magicModeEnabled && toggle) {
+      this.updateX(this.checkKey, -this.emptyColumnsInTable, 'magic');
+    }
 
     if (element) {
       if (this.grid) {
@@ -175,6 +201,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       //Minus 6 because the vertical scroll is of that width
       let width = element.offsetWidth - 6;
+
+      console.log('Table Width', width);
 
       this.totalColumnsInTable = 0;
       let columnKeys = Object.keys(this.columns || {});
@@ -190,25 +218,31 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (this.totalColumnsInTable < 60) {
           this.totalColumnsInTable = 60;
         }
-
+        // this.totalColumnsInTable = 100;
         let widthScroll = Math.ceil(
-          (this.totalColumnsInTable * width) / this.viewPortColumns
+          ((this.magicModeEnabled
+            ? this.maxColumnsInTable
+            : this.totalColumnsInTable) *
+            width) /
+            this.viewPortColumns
         );
 
         this.rowOptions = {
+          staticGrid: false,
           animate: false,
-          column: this.totalColumnsInTable,
+          column: this.magicModeEnabled
+            ? this.maxColumnsInTable
+            : this.totalColumnsInTable,
           handle: '.drag',
-          staticGrid: true,
           disableDrag: true,
-          disableResize: true,
+          disableResize: false,
           cellHeight: height + 'px',
           margin: 0,
           float: true,
           minRow: 1,
           maxRow: 1,
           columnOpts: {
-            columnMax: 200,
+            columnMax: 100,
             layout: 'none',
             breakpoints: [],
           },
@@ -218,108 +252,334 @@ export class TableComponent implements OnChanges, AfterViewInit {
             scroll: true,
           },
           resizable: {
-            handles: 'e, se, s, sw, w',
+            handles: 'e',
           },
         };
 
         this.grid = GridStack.init(this.rowOptions, element);
-        this.grid.compact();
-        // setTimeout(() => {
-        // this.grid.column(totalColumnsInTable, 'none');
-        // }, 1000);
         this.gridInitialized = true;
-        console.log('This is the gridstack', widthScroll);
+
+        //Calculate the width for empty space
+        if (this.magicModeEnabled) {
+          setTimeout(() => {
+            this.cellWidth = this.grid.cellWidth();
+            let totalOccupied =
+              this.totalColumnsInTable +
+              columnKeys.length * this.emptyColumnsInTable;
+            let emptySpaceInPixels =
+              this.maxColumnsInTable * this.cellWidth -
+              totalOccupied * this.cellWidth;
+            this.renderer.setStyle(
+              emptySpace,
+              'width',
+              `${emptySpaceInPixels}px`
+            );
+          }, 50);
+        } else {
+          this.renderer.setStyle(emptySpace, 'width', '0px');
+        }
+
+        //--------------------------
 
         this.renderer.setStyle(element, 'width', `${widthScroll}px`);
+        this.previousStateOfGridHashMapForResize = this.grid
+          .getGridItems()
+          .reduce((acc, item) => {
+            const gridItem = {
+              x: parseInt(item.getAttribute('gs-x') || '1'),
+              y: parseInt(item.getAttribute('gs-y') || '1'),
+              h: item.getAttribute('gs-h'),
+              id: item.getAttribute('gs-id'),
+              w: parseInt(item.getAttribute('gs-w') || '1'),
+              el: item,
+            };
+            if (gridItem.id) acc[gridItem.id] = gridItem;
+            return acc;
+          }, {} as { [key: string]: any });
+        this.sortedPreviousStateOfGridHashMapForResize = Object.keys(
+          this.previousStateOfGridHashMapForResize
+        ).sort((a, b) => {
+          const valueA = this.previousStateOfGridHashMapForResize[a].x;
+          const valueB = this.previousStateOfGridHashMapForResize[b].x;
+          return valueA - valueB;
+        });
 
-        this.renderer.setStyle(
-          element,
-          'background-size',
-          `100px 62px, calc(${
-            100 / this.totalColumnsInTable
-          }% + 0px) 100px, 20px 20px, 20px 20px`
-        );
-
-        if (this.magicModeEnabled && !this.listeningGridEvents) {
+        if (this.magicModeEnabled) {
           this.gridstackEventListeners();
+        } else {
+          this.gridstackBlockEventListeners();
         }
-        console.log('Table Gridstack', this.grid);
+
+        if (this.magicModeEnabled) {
+          this.updateX(this.checkKey, this.emptyColumnsInTable, 'magic');
+        }
+        console.log('Table Gridstack', this.grid, widthScroll);
       }
     }
+  }
+
+  updateX(id: string, stepSize: number, event: string) {
+    this.grid.batchUpdate(true);
+
+    let increaseBy = 1;
+    let resizeEventX = this.previousStateOfGridHashMapForResize[id].x;
+    let index = 1;
+
+    console.log('This is increase by', increaseBy * stepSize);
+
+    for (let item of this.sortedPreviousStateOfGridHashMapForResize) {
+      console.log('This is the keys', item);
+      let currentX = this.previousStateOfGridHashMapForResize[item].x;
+
+      if (currentX > resizeEventX) {
+        if (event == 'magic') {
+          this.grid.update(this.previousStateOfGridHashMapForResize[item].el, {
+            x: currentX + stepSize * index,
+          });
+          this.previousStateOfGridHashMapForResize[item].x =
+            currentX + stepSize * index;
+          index += 1;
+        } else {
+          this.grid.update(this.previousStateOfGridHashMapForResize[item].el, {
+            x: currentX + stepSize,
+          });
+          this.resizedItems[
+            this.previousStateOfGridHashMapForResize[item].id
+          ] = 1;
+          this.previousStateOfGridHashMapForResize[item].x =
+            currentX + stepSize;
+        }
+      }
+    }
+
+    console.log('Entered if', this.previousStateOfGridHashMapForResize);
+    if (event != 'magic') {
+      let emptySpace = document.getElementById('emptyTableSpace');
+      if (emptySpace) {
+        let width = emptySpace.offsetWidth;
+        width = width - stepSize * this.cellWidth;
+        if (width < 2 * this.cellWidth) width = 0;
+        this.renderer.setStyle(emptySpace, 'width', `${width}px`);
+      }
+    }
+    this.grid.batchUpdate(false);
+  }
+
+  //These are update API calls after resize
+  callUpdateAPI(resizedItems: any) {
+    let keys = Object.keys(resizedItems);
+    let lastColumnKey =
+      this.sortedPreviousStateOfGridHashMapForResize[
+        this.sortedPreviousStateOfGridHashMapForResize.length - 1
+      ];
+    let totalOccupiedColumnsAfterResize = 0;
+    let emptyColumnsInTableAfterResize = 0;
+
+    this.sortedPreviousStateOfGridHashMapForResize.forEach((key: string) => {
+      totalOccupiedColumnsAfterResize +=
+        this.previousStateOfGridHashMapForResize[key].w;
+    });
+
+    emptyColumnsInTableAfterResize =
+      this.viewPortColumns - totalOccupiedColumnsAfterResize;
+    if (emptyColumnsInTableAfterResize < 0) {
+      emptyColumnsInTableAfterResize = 0;
+    }
+
+    console.log(
+      'These are the keys for resize',
+      keys,
+      this.sortedPreviousStateOfGridHashMapForResize
+    );
+
+    keys.forEach((key: string, index) => {
+      let indexOfKey =
+        this.sortedPreviousStateOfGridHashMapForResize.indexOf(key);
+      let item = this.previousStateOfGridHashMapForResize[key];
+      let fieldview_id = item.id;
+      let contentElement = item.el.querySelector('.grid-stack-content');
+      let field_id: string = contentElement
+        ? contentElement.id.substring(0, 8)
+        : '';
+
+      if (this.columns !== undefined && this.columns[field_id] !== undefined) {
+        let fields: FieldInterface = {};
+        let fieldViews: FieldInterface = {};
+        let extra = {};
+        getBifurcatedDataFromField(
+          flattenObj(this.columns[field_id]),
+          fields,
+          fieldViews,
+          extra
+        );
+        fieldViews = unflattenObject(fieldViews);
+
+        if (fieldViews['1240'].layout !== undefined) {
+          fieldViews['1240'].layout.x =
+            item.x - this.emptyColumnsInTable * indexOfKey;
+          fieldViews['1240'].layout.y = item.y;
+          fieldViews['1240'].layout.rows = item.h || 1;
+          fieldViews['1240'].layout.cols = item.w || 1;
+        }
+
+        if (key == lastColumnKey) {
+          fieldViews['1240'].layout.cols += emptyColumnsInTableAfterResize;
+        }
+
+        if (this.columns[field_id].fieldviews_id != undefined) {
+          const fieldViewData = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            data: { view: { ...fieldViews } },
+            source: 'fieldviews',
+            // "viewMapId": "00000001",
+            query: [['_id', 'in', [this.columns[field_id].fieldviews_id]]],
+          };
+
+          console.log(
+            'This is the changed fieldview',
+            fieldViewData.data,
+            indexOfKey
+          );
+          this.backendService.updateAPI(fieldViewData).subscribe(
+            (fieldViewResult: any) => {
+              console.log('!! response from updateAPI', fieldViewResult);
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isSuccess: true,
+                  title: fieldViewResult.message,
+                },
+              });
+
+              //re-render when all api calls are completed
+              if (index == keys.length - 1) {
+                this.commonService.changePage(0);
+                this.commonService.handleSelect({
+                  field: {},
+                  action: 'deselect',
+                });
+              }
+
+              console.log('field updated', fieldViewResult);
+            },
+            (error: any) => {
+              console.log('!! error from updateAPI', error);
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: error.error.message,
+                },
+              });
+              console.log('error while updating', error);
+            }
+          );
+        }
+      }
+    });
   }
 
   gridstackBlockEventListeners() {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
       this.listeningGridEvents = false;
-      this.grid.setStatic(true);
+      this.grid.enableResize(false, true);
+      // this.grid.resizable('.grid-stack-item', false);a
+      // this.grid.disable(true);
     }
   }
 
   gridstackEventListeners() {
-    if (this.magicModeEnabled && this.grid) {
-      console.log('This is change static false');
-      this.listeningGridEvents = true;
-      this.grid.setStatic(false);
+    // if (this.magicModeEnabled && this.grid) {
+    console.log('This is change static false');
+    this.listeningGridEvents = true;
 
-      this.grid.opts.disableDrag = false;
-      this.grid.movable('.grid-stack-item', true);
+    // this.grid.disable(false);
+    this.grid.opts.disableResize = false;
+    this.grid.enableResize(true, true);
 
-      this.grid.opts.disableResize = false;
-      this.grid.resizable('.grid-stack-item', true);
+    this.grid.update(
+      this.previousStateOfGridHashMapForResize[this.checkKey].el,
+      {
+        noResize: true,
+      }
+    );
+    this.grid.on('dragstop', (event: Event, items: GridStackNode[]) => {
+      this.tableFieldDragStop = true;
+      console.log('Changed Items', event, items);
+    });
 
-      this.grid.on('change', (event: Event, items: GridStackNode[]) => {
-        let changedItems: any = {};
-        items.forEach((item: any) => {
-          console.log('This is change', item);
-          let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
-          let contentElement = item.el?.querySelector('.grid-stack-content');
-          let id: string = contentElement
-            ? contentElement.id.substring(0, 8)
-            : '';
-          changedItems[id] = node;
-        });
+    this.grid.on('resizestop', (event: Event, items: GridStackNode[]) => {
+      // this.gridInitialized = false;
+      this.tableFieldResizeStop = true;
+      this.callUpdateAPI(this.resizedItems);
 
-        this.changedItems = { ...this.changedItems, ...changedItems };
+      this.previousStateOfGridHashMapForResize = this.grid
+        .getGridItems()
+        .reduce((acc, item) => {
+          const gridItem = {
+            x: parseInt(item.getAttribute('gs-x') || '1'),
+            y: parseInt(item.getAttribute('gs-y') || '1'),
+            h: item.getAttribute('gs-h'),
+            id: item.getAttribute('gs-id'),
+            w: parseInt(item.getAttribute('gs-w') || '1'),
+            el: item,
+          };
+          if (gridItem.id) acc[gridItem.id] = gridItem;
+          return acc;
+        }, {} as { [key: string]: any });
 
-        if (this.tableFieldDragStop) {
-          console.log('Table Drop/Drag Happened');
-          this.totalUpdateCallsAfterDrop = Object.keys(changedItems).length;
-          this.tableFieldChanged(this.changedItems);
+      this.sortedPreviousStateOfGridHashMapForResize = Object.keys(
+        this.previousStateOfGridHashMapForResize
+      ).sort((a, b) => {
+        const valueA = this.previousStateOfGridHashMapForResize[a].x;
+        const valueB = this.previousStateOfGridHashMapForResize[b].x;
+        return valueA - valueB;
+      });
+
+      console.log('Changed Items', this.resizedItems);
+      this.resizedItems = {};
+    });
+
+    this.grid.on(
+      'dropped',
+      (
+        event: Event,
+        previousWidget: GridStackNode,
+        newWidget: GridStackNode
+      ) => {
+        let lastColumn =
+          this.previousStateOfGridHashMapForResize[
+            this.sortedPreviousStateOfGridHashMapForResize[
+              this.sortedPreviousStateOfGridHashMapForResize.length - 1
+            ]
+          ];
+        this.commonService.setWidgetDropped(previousWidget.el);
+        if (newWidget.el) {
+          this.grid.removeWidget(newWidget.el);
         }
-
-        if (this.tableFieldResizeStop) {
-          console.log('Table Resize Happened');
-          this.tableFieldResizeStop = false;
-          this.grid.compact();
-          this.tableFieldAutoResized(this.changedItems);
-        }
-
-        console.log('Changed Items', this.changedItems);
-      });
-
-      this.grid.on('dragstop', (event: Event, items: GridStackNode[]) => {
-        this.tableFieldDragStop = true;
-        console.log('Changed Items', event, items);
-      });
-
-      this.grid.on('resizestop', (event: Event, items: GridStackNode[]) => {
-        this.tableFieldResizeStop = true;
-        console.log('Changed Items', event, items);
-      });
-
-      this.grid.on('removed', (event: Event, items: GridStackNode[]) => {
-        console.log('This is deleted', event, items);
-      });
-
-      this.grid.on(
-        'dropped',
-        (
-          event: Event,
-          previousWidget: GridStackNode,
-          newWidget: GridStackNode
-        ) => {
-          this.commonService.setWidgetDropped(previousWidget.el);
+        if (
+          lastColumn.x + lastColumn.w >
+          this.maxColumnsInTable - this.defaultCols - this.emptyColumnsInTable
+        ) {
+          console.log('No Empty spaces in table available');
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: 'Table full, cannot drop',
+            },
+          });
+        } else {
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content'
           );
@@ -363,15 +623,80 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.onEmptyCellTable(item, itemComponent);
             this.fieldDropped = true;
           }
+
           console.log('Removed widget that was dragged out of grid:', id);
           console.log('Added widget in dropped grid:', previousWidget.el?.id);
         }
+      }
+    );
+
+    this.grid.on('resize', (event: Event, item: GridItemHTMLElement) => {
+      let node: GridStackNode = item.gridstackNode || {};
+      let newW = node.w;
+      console.log(
+        'Position of last column',
+        this.previousStateOfGridHashMapForResize,
+        this.previousStateOfGridHashMapForResize[
+          this.sortedPreviousStateOfGridHashMapForResize[
+            this.sortedPreviousStateOfGridHashMapForResize.length - 1
+          ]
+        ]
       );
-    }
+      let allowResize = true;
+
+      let lastColumn =
+        this.previousStateOfGridHashMapForResize[
+          this.sortedPreviousStateOfGridHashMapForResize[
+            this.sortedPreviousStateOfGridHashMapForResize.length - 1
+          ]
+        ];
+
+      let lastElementSpan = lastColumn.x + lastColumn.w;
+
+      if (lastElementSpan > this.maxColumnsInTable - this.emptyColumnsInTable) {
+        allowResize = false;
+      }
+
+      if (node.id && newW) {
+        this.resizedItems[
+          this.previousStateOfGridHashMapForResize[node.id].id
+        ] = 1;
+        let oldW = this.previousStateOfGridHashMapForResize[node.id].w;
+        this.previousStateOfGridHashMapForResize[node.id].w = newW;
+        let stepSize = newW - oldW;
+        if (stepSize > 0 && allowResize) {
+          this.updateX(node.id, stepSize, 'resize');
+        } else if (stepSize < 0) {
+          this.updateX(node.id, stepSize, 'resize');
+        } else {
+          this.previousStateOfGridHashMapForResize[node.id].w =
+            newW - this.emptyColumnsInTable;
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: 'Table full, cannot resize further',
+            },
+          });
+        }
+      }
+    });
+    // }
   }
 
   ngOnInit() {
     // this.element.fValue = [];
+    this.hamburgerItems = structuredClone(this.columns) || {};
+
+    Object.keys(this.hamburgerItems).forEach((item: any) => {
+      if (this.hamburgerItems[item].key == 'check') {
+        this.checkKey = item;
+      }
+    });
+    //softcode this key later
+    delete this.hamburgerItems[this.checkKey];
     if (
       this.element.fValue == undefined ||
       this.element.childs == undefined ||
@@ -390,6 +715,38 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.setGridsterOptions();
     this.magicModeEnabled = this.commonService.getMagicMode();
 
+    this.widgetDragStartSubscription = this.commonService
+      .getWidgetDragStart()
+      .subscribe((obj: any) => {
+        console.log('This is widget drag start');
+        this.grid.batchUpdate(true);
+
+        let gridItems: any = this.grid.getGridItems();
+        gridItems.forEach((item: GridItemHTMLElement) => {
+          this.grid.update(item, {
+            noMove: true,
+            locked: true,
+          });
+        });
+        this.grid.batchUpdate(false);
+        let contentElement = obj.element.querySelector('.grid-stack-content');
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
+        console.log('Applying styles now', id, obj.element.id);
+        const newClassName = 'grid-stack-placeholder';
+        let newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+
+        const styleElement = this.renderer.createElement('style');
+        styleElement.innerHTML = `.tableClass > .${newClassName} { ${newClassStyles} }`;
+        this.renderer.appendChild(this.grid.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+      });
+
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -397,7 +754,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.magicModeEnabled = element['isMagicEnabled'];
         console.log('Magic mode enabled', this.magicModeEnabled);
         if (this.magicModeEnabled) {
-          this.gridstackEventListeners();
+          // this.grid.column(this.maxColumnsInTable);
+
+          // setTimeout(() => {
+          //   this.updateX(this.checkKey, this.emptyColumnsInTable, 'magic');
+          // }, 100);
+          //! change this later
+          this.initializeGridStack();
+          // this.gridstackEventListeners();
           if (
             (this.element.fValue == undefined &&
               this.element.childs !== undefined) ||
@@ -413,7 +777,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         } else {
           //remove borders if any
+          // this.initializeGridStack(true);
+
+          //!THIS IS A TEMPORARY FIX
+          this.commonService.changePage(0);
+          this.gridInitialized = false;
+
           let preSelectedElement = this.commonService.getSelectedElementKey();
+
           if (
             preSelectedElement.key !== '' &&
             preSelectedElement.grid == GRID_TYPES[2] &&
@@ -441,7 +812,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
             if (element !== undefined && element !== null)
               this.renderer.setStyle(element, 'border', 'none');
           }
-          this.gridstackBlockEventListeners();
           if (
             this.element.childs !== undefined &&
             this.element.fValue !== undefined
@@ -511,42 +881,40 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
       });
 
-    this.widgetDragStartSubscription = this.commonService
-      .getWidgetDragStart()
-      .subscribe((obj: any) => {
-        let elementTable = document.getElementById(
-          this.element._id + this.gridKey + 'table'
-        );
-        if (elementTable) {
-          //Minus 6 because the vertical scroll is of that width
-          this.originalWidthBeforeStart = elementTable.offsetWidth;
-          let width = elementTable.offsetWidth - 6;
-          let widthScroll = Math.ceil(
-            ((this.totalColumnsInTable + 5) * width) / this.viewPortColumns
-          );
-          this.renderer.setStyle(elementTable, 'width', `${widthScroll}px`);
-        }
-        this.grid.column(this.totalColumnsInTable + 5, 'none');
-        this.grid.compact();
-        console.log('Drag start of sidebar', this.totalColumnsInTable);
-      });
-
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe(({ event: Event, element: GridHTMLElement }) => {
         let element = document.getElementById(
           this.element._id + this.gridKey + 'table'
         );
-        if (element) {
-          //Minus 6 because the vertical scroll is of that width
-          let width = this.originalWidthBeforeStart;
-          let widthScroll = Math.ceil(
-            (this.totalColumnsInTable * width) / this.viewPortColumns
-          );
-          this.renderer.setStyle(element, 'width', `${widthScroll}px`);
+        this.grid.batchUpdate(true);
+
+        let gridItems: any = this.grid.getGridItems();
+        gridItems.forEach((item: GridItemHTMLElement) => {
+          this.grid.update(item, {
+            noMove: false,
+            locked: false,
+          });
+        });
+        this.grid.batchUpdate(false);
+
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          // this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          // this.dynamicallyAddedStyle = null; // Reset reference
         }
-        this.grid.column(this.totalColumnsInTable, 'none');
-        this.grid.compact();
+        // if (element) {
+        //   //Minus 6 because the vertical scroll is of that width
+        //   let width = this.originalWidthBeforeStart;
+        //   let widthScroll = Math.ceil(
+        //     (this.totalColumnsInTable * width) / this.viewPortColumns
+        //   );
+        //   this.renderer.setStyle(element, 'width', `${widthScroll}px`);
+        // }
+        // this.grid.column(this.totalColumnsInTable, 'none');
+        // this.grid.compact();
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
@@ -798,10 +1166,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];
+      setTimeout(() => {
+        this.initializeGridStack();
+      }, 100);
     }
-    setTimeout(() => {
-      this.initializeGridStack();
-    }, 100);
   }
 
   //---handles resize events to resize table width
@@ -909,13 +1277,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
               source: 'fieldviews',
               query: [['_id', 'in', [this.columns[key].fieldviews_id]]],
             };
-            console.log(
-              'This is the data',
-              data.data.view[1240].layout,
-              data.query[0][2]
-            );
+
             this.loading = true;
-            console.log('AUTO REIZE $FIELDVIEW ', data);
+
             this.backendService.updateAPI(data).subscribe(
               (result: any) => {
                 this.loading = false;
@@ -1067,10 +1431,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
               console.log('!! response from updateAPI', result);
               this.commonService.setCompleteViewMap(result.data);
               this.grid.removeWidget(widget);
-              this.grid.compact();
+              // this.grid.compact();
               // this.commonService.changePage(0);
               // this.notifyMain();
-              this.tableFieldAutoResized(this.changedItems);
+              this.updateCorrespondingFieldViewAfterDelete(fieldViewId);
 
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
@@ -1112,193 +1476,193 @@ export class TableComponent implements OnChanges, AfterViewInit {
     );
   }
 
-  tableFieldAutoResized(changedItems: any) {
-    //grid.save returns the widgets in order of their position
-    let gridNodes: GridStackWidget[] | GridStackOptions =
-      this.grid.save() as GridStackWidget[];
-    console.log('These are grid items', gridNodes);
+  // tableFieldAutoResized(changedItems: any) {
+  //   //grid.save returns the widgets in order of their position
+  //   let gridNodes: GridStackWidget[] | GridStackOptions =
+  //     this.grid.save() as GridStackWidget[];
+  //   console.log('These are grid items', gridNodes);
 
-    let cols = 0;
-    let numCols = 0;
-    let nodeLayout: any = [];
+  //   let cols = 0;
+  //   let numCols = 0;
+  //   let nodeLayout: any = [];
 
-    gridNodes.forEach((node: GridStackWidget, index) => {
-      // console.log('These are grid items', node);
-      let childCols: any = structuredClone(node.w) || 1;
-      nodeLayout[index] = structuredClone(node);
-      cols += childCols;
-      numCols++;
-    });
+  //   gridNodes.forEach((node: GridStackWidget, index) => {
+  //     // console.log('These are grid items', node);
+  //     let childCols: any = structuredClone(node.w) || 1;
+  //     nodeLayout[index] = structuredClone(node);
+  //     cols += childCols;
+  //     numCols++;
+  //   });
 
-    console.log('These are the results', cols, this.totalCols, numCols);
+  //   console.log('These are the results', cols, this.totalCols, numCols);
 
-    if (cols < this.totalCols) {
-      let distributeCols = Math.floor((this.totalCols - cols) / (numCols - 1));
-      let leftOverCols = (this.totalCols - cols) % (numCols - 1);
-      console.log('Number of columns in table', distributeCols, leftOverCols);
-      gridNodes.forEach((node: GridStackWidget, index) => {
-        console.log('These are grid items', node);
+  //   if (cols < this.totalCols) {
+  //     let distributeCols = Math.floor((this.totalCols - cols) / (numCols - 1));
+  //     let leftOverCols = (this.totalCols - cols) % (numCols - 1);
+  //     console.log('Number of columns in table', distributeCols, leftOverCols);
+  //     gridNodes.forEach((node: GridStackWidget, index) => {
+  //       console.log('These are grid items', node);
 
-        if (index !== 0) {
-          nodeLayout[index].w = nodeLayout[index].w + distributeCols;
-          if (index > 1) {
-            nodeLayout[index].x = nodeLayout[index].x + distributeCols;
-          }
-          if (index == nodeLayout.length - 1) {
-            nodeLayout[index].w = nodeLayout[index].w + leftOverCols;
-          }
-        }
-      });
+  //       if (index !== 0) {
+  //         nodeLayout[index].w = nodeLayout[index].w + distributeCols;
+  //         if (index > 1) {
+  //           nodeLayout[index].x = nodeLayout[index].x + distributeCols;
+  //         }
+  //         if (index == nodeLayout.length - 1) {
+  //           nodeLayout[index].w = nodeLayout[index].w + leftOverCols;
+  //         }
+  //       }
+  //     });
 
-      console.log('Resized layout is', nodeLayout);
+  //     console.log('Resized layout is', nodeLayout);
 
-      nodeLayout.forEach((node: any, index: number) => {
-        if (this.columns !== undefined && this.columns[node.id] !== undefined) {
-          let fields: FieldInterface = {};
-          let fieldViews: FieldInterface = {};
-          let extra = {};
-          getBifurcatedDataFromField(
-            flattenObj(this.columns[node.id]),
-            fields,
-            fieldViews,
-            extra
-          );
-          fieldViews = unflattenObject(fieldViews);
+  //     nodeLayout.forEach((node: any, index: number) => {
+  //       if (this.columns !== undefined && this.columns[node.id] !== undefined) {
+  //         let fields: FieldInterface = {};
+  //         let fieldViews: FieldInterface = {};
+  //         let extra = {};
+  //         getBifurcatedDataFromField(
+  //           flattenObj(this.columns[node.id]),
+  //           fields,
+  //           fieldViews,
+  //           extra
+  //         );
+  //         fieldViews = unflattenObject(fieldViews);
 
-          if (fieldViews['1240'].layout !== undefined) {
-            fieldViews['1240'].layout.x = node.x;
-            fieldViews['1240'].layout.y = node.y;
-            fieldViews['1240'].layout.rows = node.h || 1;
-            fieldViews['1240'].layout.cols = node.w || 1;
-          }
+  //         if (fieldViews['1240'].layout !== undefined) {
+  //           fieldViews['1240'].layout.x = node.x;
+  //           fieldViews['1240'].layout.y = node.y;
+  //           fieldViews['1240'].layout.rows = node.h || 1;
+  //           fieldViews['1240'].layout.cols = node.w || 1;
+  //         }
 
-          if (this.columns[node.id].fieldviews_id != undefined) {
-            const fieldViewData = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
-              data: { view: { ...fieldViews } },
-              source: 'fieldviews',
-              // "viewMapId": "00000001",
-              query: [['_id', 'in', [this.columns[node.id].fieldviews_id]]],
-            };
+  //         if (this.columns[node.id].fieldviews_id != undefined) {
+  //           const fieldViewData = {
+  //             orgs_id: '00000002',
+  //             departments_id: '00000001',
+  //             users_id: '00000001',
+  //             roles_id: '00000001',
+  //             data: { view: { ...fieldViews } },
+  //             source: 'fieldviews',
+  //             // "viewMapId": "00000001",
+  //             query: [['_id', 'in', [this.columns[node.id].fieldviews_id]]],
+  //           };
 
-            console.log('Updating this field', fieldViewData);
+  //           console.log('Updating this field', fieldViewData);
 
-            if (this.columns[node.id].key !== 'check') {
-              this.backendService.updateAPI(fieldViewData).subscribe(
-                (fieldViewResult: any) => {
-                  console.log('!! response from updateAPI', fieldViewResult);
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isSuccess: true,
-                      title: fieldViewResult.message,
-                    },
-                  });
-                  if (index == nodeLayout.length - 1) {
-                    this.commonService.changePage(0);
-                    this.changedItems = [];
-                  }
-                  console.log('field updated', fieldViewResult);
-                },
-                (error: any) => {
-                  console.log('!! error from updateAPI', error);
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isError: true,
-                      title: error.error.message,
-                    },
-                  });
-                  console.log('error while updating', error);
-                }
-              );
-            }
-          }
-        }
-      });
-    } else {
-      let itemKeys = Object.keys(changedItems);
-      itemKeys.forEach((item: any, index: number) => {
-        console.log('This is the item', item, this.columns);
+  //           if (this.columns[node.id].key !== 'check') {
+  //             this.backendService.updateAPI(fieldViewData).subscribe(
+  //               (fieldViewResult: any) => {
+  //                 console.log('!! response from updateAPI', fieldViewResult);
+  //                 this.snackBar.openFromComponent(ToasterComponent, {
+  //                   duration: 5000,
+  //                   horizontalPosition: 'start',
+  //                   verticalPosition: 'bottom',
+  //                   data: {
+  //                     isSuccess: true,
+  //                     title: fieldViewResult.message,
+  //                   },
+  //                 });
+  //                 if (index == nodeLayout.length - 1) {
+  //                   this.commonService.changePage(0);
+  //                   this.changedItems = [];
+  //                 }
+  //                 console.log('field updated', fieldViewResult);
+  //               },
+  //               (error: any) => {
+  //                 console.log('!! error from updateAPI', error);
+  //                 this.snackBar.openFromComponent(ToasterComponent, {
+  //                   duration: 5000,
+  //                   horizontalPosition: 'start',
+  //                   verticalPosition: 'bottom',
+  //                   data: {
+  //                     isError: true,
+  //                     title: error.error.message,
+  //                   },
+  //                 });
+  //                 console.log('error while updating', error);
+  //               }
+  //             );
+  //           }
+  //         }
+  //       }
+  //     });
+  //   } else {
+  //     let itemKeys = Object.keys(changedItems);
+  //     itemKeys.forEach((item: any, index: number) => {
+  //       console.log('This is the item', item, this.columns);
 
-        if (this.columns !== undefined && this.columns[item] !== undefined) {
-          let fields: FieldInterface = {};
-          let fieldViews: FieldInterface = {};
-          let extra = {};
-          getBifurcatedDataFromField(
-            flattenObj(this.columns[item]),
-            fields,
-            fieldViews,
-            extra
-          );
-          fieldViews = unflattenObject(fieldViews);
+  //       if (this.columns !== undefined && this.columns[item] !== undefined) {
+  //         let fields: FieldInterface = {};
+  //         let fieldViews: FieldInterface = {};
+  //         let extra = {};
+  //         getBifurcatedDataFromField(
+  //           flattenObj(this.columns[item]),
+  //           fields,
+  //           fieldViews,
+  //           extra
+  //         );
+  //         fieldViews = unflattenObject(fieldViews);
 
-          if (fieldViews['1240'].layout !== undefined) {
-            fieldViews['1240'].layout.x = changedItems[item].x;
-            fieldViews['1240'].layout.y = changedItems[item].y;
-            fieldViews['1240'].layout.rows = changedItems[item].h || 1;
-            fieldViews['1240'].layout.cols = changedItems[item].w || 1;
-          }
+  //         if (fieldViews['1240'].layout !== undefined) {
+  //           fieldViews['1240'].layout.x = changedItems[item].x;
+  //           fieldViews['1240'].layout.y = changedItems[item].y;
+  //           fieldViews['1240'].layout.rows = changedItems[item].h || 1;
+  //           fieldViews['1240'].layout.cols = changedItems[item].w || 1;
+  //         }
 
-          if (this.columns[item].fieldviews_id != undefined) {
-            const fieldViewData = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
-              data: { view: { ...fieldViews } },
-              source: 'fieldviews',
-              // "viewMapId": "00000001",
-              query: [['_id', 'in', [this.columns[item].fieldviews_id]]],
-            };
+  //         if (this.columns[item].fieldviews_id != undefined) {
+  //           const fieldViewData = {
+  //             orgs_id: '00000002',
+  //             departments_id: '00000001',
+  //             users_id: '00000001',
+  //             roles_id: '00000001',
+  //             data: { view: { ...fieldViews } },
+  //             source: 'fieldviews',
+  //             // "viewMapId": "00000001",
+  //             query: [['_id', 'in', [this.columns[item].fieldviews_id]]],
+  //           };
 
-            console.log('Updating this field', fieldViewData);
-            if (this.columns[item].key !== 'check') {
-              this.backendService.updateAPI(fieldViewData).subscribe(
-                (fieldViewResult: any) => {
-                  console.log('!! response from updateAPI', fieldViewResult);
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isSuccess: true,
-                      title: fieldViewResult.message,
-                    },
-                  });
-                  if (index == itemKeys.length - 1) {
-                    this.commonService.changePage(0);
-                    this.changedItems = [];
-                  }
-                  console.log('field updated', fieldViewResult);
-                },
-                (error: any) => {
-                  console.log('!! error from updateAPI', error);
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isError: true,
-                      title: error.error.message,
-                    },
-                  });
-                  console.log('error while updating', error);
-                }
-              );
-            }
-          }
-        }
-      });
-    }
-  }
+  //           console.log('Updating this field', fieldViewData);
+  //           if (this.columns[item].key !== 'check') {
+  //             this.backendService.updateAPI(fieldViewData).subscribe(
+  //               (fieldViewResult: any) => {
+  //                 console.log('!! response from updateAPI', fieldViewResult);
+  //                 this.snackBar.openFromComponent(ToasterComponent, {
+  //                   duration: 5000,
+  //                   horizontalPosition: 'start',
+  //                   verticalPosition: 'bottom',
+  //                   data: {
+  //                     isSuccess: true,
+  //                     title: fieldViewResult.message,
+  //                   },
+  //                 });
+  //                 if (index == itemKeys.length - 1) {
+  //                   this.commonService.changePage(0);
+  //                   this.changedItems = [];
+  //                 }
+  //                 console.log('field updated', fieldViewResult);
+  //               },
+  //               (error: any) => {
+  //                 console.log('!! error from updateAPI', error);
+  //                 this.snackBar.openFromComponent(ToasterComponent, {
+  //                   duration: 5000,
+  //                   horizontalPosition: 'start',
+  //                   verticalPosition: 'bottom',
+  //                   data: {
+  //                     isError: true,
+  //                     title: error.error.message,
+  //                   },
+  //                 });
+  //                 console.log('error while updating', error);
+  //               }
+  //             );
+  //           }
+  //         }
+  //       }
+  //     });
+  //   }
+  // }
 
   // tableFieldChangedAfterDelete(changedItem: any) {
   //   let changedKeys = Object.keys(changedItem);
@@ -1460,14 +1824,39 @@ export class TableComponent implements OnChanges, AfterViewInit {
     let action = droppedElement['action'];
     const keysInPolicy = Object.keys(this.columns || {});
 
-    console.log('Action is', action, droppedElement);
+    let dropX = 0;
+
+    let keys = Object.keys(this.previousStateOfGridHashMapForResize).sort(
+      (a, b) => {
+        const valueA = this.previousStateOfGridHashMapForResize[a].x;
+        const valueB = this.previousStateOfGridHashMapForResize[b].x;
+        return valueA - valueB;
+      }
+    );
+
+    let index = 0;
+    for (let item of keys) {
+      console.log(
+        'Action is this',
+        this.previousStateOfGridHashMapForResize[item]
+      );
+      let currentX = this.previousStateOfGridHashMapForResize[item].x;
+      let currentW = this.previousStateOfGridHashMapForResize[item].w;
+      if (currentX > itemComponent.x) {
+        break;
+      }
+      dropX = currentX + currentW - index * this.emptyColumnsInTable;
+      index += 1;
+    }
+
+    console.log('Action is', action, droppedElement, dropX);
     if (action === 'create' && droppedElement.data !== undefined) {
       // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
       let fields = droppedElement.data[0];
 
       // !SCREEN SIZE HARDCODED
-      fieldViews['1240']['layout'].x = itemComponent.x;
+      fieldViews['1240']['layout'].x = dropX;
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].rows = 1;
       fieldViews['1240']['layout'].cols = 5;
@@ -1478,7 +1867,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       !keysInPolicy.includes(item._id)
     ) {
       droppedElement['layout'] = {};
-      droppedElement['layout'].x = itemComponent.x;
+      droppedElement['layout'].x = dropX;
       droppedElement['layout'].y = itemComponent.y;
       droppedElement['layout'].rows = 1;
       droppedElement['layout'].cols = 5;
@@ -1676,12 +2065,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        // this.updateCorrespondingFieldView(
-        //   fieldviews_id,
-        //   fieldKey,
-        //   fieldViews,
-        //   fieldId
-        // );
         this.commonService.setCompleteViewMap(result.data);
         let projection = this.commonService.getFieldProjection();
         let fieldView = this.commonService.getFieldViewsId();
@@ -1698,13 +2081,212 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.totalUpdateCallsAfterDrop
         );
 
-        this.tableFieldChanged(this.changedItems);
+        //When dropped after the last column
+        if (this.totalUpdateCallsAfterDrop == 0) {
+          this.commonService.changePage(0);
+        }
+        this.updateCorrespondingFieldView(fieldViews, fieldviews_id);
+        // this.tableFieldChanged(this.changedItems);
       },
       (err) => {
         console.log('search error: ', err);
       }
     );
     this.callResize = false;
+  }
+
+  updateCorrespondingFieldViewAfterDelete(fieldViewId: string) {
+    let deletedX = this.previousStateOfGridHashMapForResize[fieldViewId].x;
+
+    let totalUpdateCalls = 0;
+
+    for (let item in this.previousStateOfGridHashMapForResize) {
+      let currentX = this.previousStateOfGridHashMapForResize[item].x;
+
+      if (deletedX < currentX) {
+        totalUpdateCalls += 1;
+      }
+    }
+
+    if (totalUpdateCalls == 0) {
+      this.commonService.changePage(0);
+    }
+
+    for (let item in this.previousStateOfGridHashMapForResize) {
+      let currentX = this.previousStateOfGridHashMapForResize[item].x;
+      let fieldview_id = this.previousStateOfGridHashMapForResize[item].id;
+      let contentElement = this.previousStateOfGridHashMapForResize[
+        item
+      ].el.querySelector('.grid-stack-content');
+      let field_id: string = contentElement
+        ? contentElement.id.substring(0, 8)
+        : '';
+
+      if (deletedX < currentX && field_id !== '' && this.columns) {
+        if (this.columns[field_id] !== undefined) {
+          let fields: FieldInterface = {};
+          let fieldViews: FieldInterface = {};
+          let extra = {};
+          getBifurcatedDataFromField(
+            flattenObj(this.columns[field_id]),
+            fields,
+            fieldViews,
+            extra
+          );
+          fieldViews = unflattenObject(fieldViews);
+
+          if (fieldViews['1240'].layout !== undefined) {
+            fieldViews['1240'].layout.x =
+              fieldViews['1240'].layout.x - this.defaultCols;
+          }
+
+          if (this.columns[field_id].fieldviews_id != undefined) {
+            const fieldViewData = {
+              orgs_id: '00000002',
+              departments_id: '00000001',
+              users_id: '00000001',
+              roles_id: '00000001',
+              data: { view: { ...fieldViews } },
+              source: 'fieldviews',
+              query: [['_id', 'in', [this.columns[field_id].fieldviews_id]]],
+            };
+
+            console.log('This is going to update', fieldViewData);
+
+            this.backendService.updateAPI(fieldViewData).subscribe(
+              (fieldViewResult: any) => {
+                console.log('!! response from updateAPI', fieldViewResult);
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isSuccess: true,
+                    title: fieldViewResult.message,
+                  },
+                });
+
+                totalUpdateCalls -= 1;
+
+                if (totalUpdateCalls == 0) {
+                  this.commonService.changePage(0);
+                }
+                console.log('field updated', fieldViewResult);
+              },
+              (error: any) => {
+                console.log('!! error from updateAPI', error);
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isError: true,
+                    title: error.error.message,
+                  },
+                });
+                console.log('error while updating', error);
+              }
+            );
+          }
+          console.log('This is the changed fieldview', fieldViews);
+        }
+      }
+    }
+  }
+
+  updateCorrespondingFieldView(fieldViews: any, fieldviews_id: string) {
+    let droppedX = fieldViews['1240'].layout.x;
+
+    let totalUpdateCalls = 0;
+
+    for (let item in this.previousStateOfGridHashMapForResize) {
+      let currentX = this.previousStateOfGridHashMapForResize[item].x;
+
+      if (droppedX < currentX) {
+        totalUpdateCalls += 1;
+      }
+    }
+
+    for (let item in this.previousStateOfGridHashMapForResize) {
+      let currentX = this.previousStateOfGridHashMapForResize[item].x;
+      let fieldview_id = this.previousStateOfGridHashMapForResize[item].id;
+      let contentElement = this.previousStateOfGridHashMapForResize[
+        item
+      ].el.querySelector('.grid-stack-content');
+      let field_id: string = contentElement
+        ? contentElement.id.substring(0, 8)
+        : '';
+
+      if (droppedX < currentX && field_id !== '' && this.columns) {
+        if (this.columns[field_id] !== undefined) {
+          let fields: FieldInterface = {};
+          let fieldViews: FieldInterface = {};
+          let extra = {};
+          getBifurcatedDataFromField(
+            flattenObj(this.columns[field_id]),
+            fields,
+            fieldViews,
+            extra
+          );
+          fieldViews = unflattenObject(fieldViews);
+
+          if (fieldViews['1240'].layout !== undefined) {
+            fieldViews['1240'].layout.x =
+              fieldViews['1240'].layout.x + this.defaultCols;
+          }
+
+          if (this.columns[field_id].fieldviews_id != undefined) {
+            const fieldViewData = {
+              orgs_id: '00000002',
+              departments_id: '00000001',
+              users_id: '00000001',
+              roles_id: '00000001',
+              data: { view: { ...fieldViews } },
+              source: 'fieldviews',
+              query: [['_id', 'in', [this.columns[field_id].fieldviews_id]]],
+            };
+
+            console.log('This is going to update', fieldViewData);
+
+            this.backendService.updateAPI(fieldViewData).subscribe(
+              (fieldViewResult: any) => {
+                console.log('!! response from updateAPI', fieldViewResult);
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isSuccess: true,
+                    title: fieldViewResult.message,
+                  },
+                });
+
+                totalUpdateCalls -= 1;
+
+                if (totalUpdateCalls == 0) {
+                  this.commonService.changePage(0);
+                }
+                console.log('field updated', fieldViewResult);
+              },
+              (error: any) => {
+                console.log('!! error from updateAPI', error);
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isError: true,
+                    title: error.error.message,
+                  },
+                });
+                console.log('error while updating', error);
+              }
+            );
+          }
+          console.log('This is the changed fieldview', fieldViews);
+        }
+      }
+    }
   }
 
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
@@ -1975,6 +2557,151 @@ export class TableComponent implements OnChanges, AfterViewInit {
     if (this.columns !== undefined) {
       this.columns[key][1240].layout.cols =
         this.columns[key][1240].layout.cols - 2;
+    }
+  }
+
+  opened() {
+    let element = document.getElementById('hamburger');
+
+    if (element && this.hamburgerItems) {
+      console.log('This is the gridstack', this.grid);
+      if (this.gridHam) {
+        this.gridHam.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      }
+
+      let rowOptions: GridStackOptions = {
+        animate: false,
+        handle: '.drag',
+        disableDrag: false,
+        disableResize: true,
+        cellHeight: 32,
+        margin: 0,
+        minRow: Object.keys(this.hamburgerItems).length,
+        maxRow: Object.keys(this.hamburgerItems).length,
+        float: true,
+        acceptWidgets: false,
+        draggable: {
+          handle: '.dragIcon',
+          scroll: true,
+        },
+        resizable: {
+          handles: 'e, se, s, sw, w',
+        },
+      };
+      this.gridHam = GridStack.init(rowOptions, element);
+      console.log('This is the gridstack', this.grid);
+      this.gridHam.on('change', (event: Event, items: GridStackNode[]) => {
+        this.repositionColumns(items);
+      });
+    }
+  }
+
+  close() {
+    if (this.gridHam) {
+      setTimeout(() => {
+        this.gridHam.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      }, 200);
+    }
+  }
+
+  repositionColumns(item: GridStackNode[]) {
+    if (this.magicModeEnabled) {
+      let hamKeys = Object.keys(this.hamburgerItems).sort((a, b) => {
+        const valueA = this.hamburgerItems[a][1240].layout.x;
+        const valueB = this.hamburgerItems[b][1240].layout.x;
+        return valueA - valueB;
+      });
+
+      let changedKeys: any = item.sort((a, b) => {
+        const valueA = a.y || 0;
+        const valueB = b.y || 0;
+        return valueA - valueB;
+      });
+
+      let updatedFieldViewX: any = {};
+      updatedFieldViewX[changedKeys[0]['id']] =
+        this.hamburgerItems[hamKeys[changedKeys[0].y]]['1240'].layout.x;
+
+      changedKeys.forEach((key: any, i: number) => {
+        if (i !== 0) {
+          updatedFieldViewX[changedKeys[i]['id']] =
+            updatedFieldViewX[changedKeys[i - 1].id] +
+            this.hamburgerItems[changedKeys[i - 1].id]['1240'].layout.cols;
+        }
+      });
+      console.log(
+        'This is the input',
+        this.hamburgerItems,
+        hamKeys,
+        changedKeys,
+        updatedFieldViewX
+      );
+
+      changedKeys.forEach((key: any, i: number) => {
+        if (key !== '' && this.columns && key.id !== undefined) {
+          let fields: FieldInterface = {};
+          let fieldViews: FieldInterface = {};
+          let extra = {};
+          getBifurcatedDataFromField(
+            flattenObj(this.hamburgerItems[key.id]),
+            fields,
+            fieldViews,
+            extra
+          );
+
+          fieldViews = unflattenObject(fieldViews);
+          if (fieldViews['1240'].layout !== undefined) {
+            fieldViews['1240'].layout.x = updatedFieldViewX[key.id];
+          }
+
+          const fieldViewData = {
+            orgs_id: '00000002',
+            departments_id: '00000001',
+            users_id: '00000001',
+            roles_id: '00000001',
+            data: { view: { ...fieldViews } },
+            source: 'fieldviews',
+            // "viewMapId": "00000001",
+            query: [['_id', 'in', [this.hamburgerItems[key.id].fieldviews_id]]],
+          };
+
+          console.log('This is updated', fieldViewData);
+
+          if (this.hamburgerItems[key.id].fieldviews_id != undefined) {
+            this.backendService.updateAPI(fieldViewData).subscribe(
+              (fieldViewResult: any) => {
+                if (i == changedKeys.length - 1) {
+                  this.commonService.changePage(0);
+                }
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isSuccess: true,
+                    title: fieldViewResult.message,
+                  },
+                });
+
+                console.log('field updated', fieldViewResult);
+              },
+              (error: any) => {
+                console.log('!! error from updateAPI', error);
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isError: true,
+                    title: error.error.message,
+                  },
+                });
+                console.log('error while updating', error);
+              }
+            );
+          }
+        }
+      });
     }
   }
 }

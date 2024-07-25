@@ -11,10 +11,11 @@
     [id]="element._id + gridKey + 'tableBorder'"
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
   >
+    <div class="emptyColumn"></div>
     <div
       *ngIf="!loading"
       [id]="element._id + gridKey + 'table'"
-      class="grid-stack editable"
+      class="grid-stack editable tableClass"
       onMouseDown="event.stopPropagation();"
       click="event.stopPropagation();"
       [ngStyle]="{
@@ -23,9 +24,14 @@
       #header
     >
       <div
+        id="emptyTableSpace"
+        class="emptyTableSpace"
+        [ngStyle]="{ width: magicModeEnabled ? '' : '0px' }"
+      ></div>
+      <div
         class="grid-stack-item"
         (click)="selectItem(column.key, $event)"
-        *ngFor="let column of columns | keyvalue"
+        *ngFor="let column of columns | keyvalue : compareFn; let i = index"
         [attr.gs-x]="column.value['1240'].layout.x"
         [attr.gs-y]="column.value['1240'].layout.y"
         [attr.gs-w]="column.value['1240'].layout.cols"
@@ -165,14 +171,48 @@
   </div>
 
   <div *ngIf="magicModeEnabled">
-    <mat-icon
+    <!-- <mat-icon
       class="listViewSelect"
       (click)="openTableProperties(element)"
       (click)="selectItemTable(element._id, $event)"
       [svgIcon]="'select'"
+    ></mat-icon> -->
+    <mat-icon
+      [svgIcon]="hamburger.fValue"
+      class="listViewSelect"
+      (menuOpened)="opened()"
+      [customStyle]="hamburger"
+      [matMenuTriggerFor]="hamburgerMenu"
     ></mat-icon>
   </div>
 </div>
+
+<mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
+  <div class="hamburgerOptions grid-stack editable" id="hamburger">
+    <div
+      class="grid-stack-item"
+      *ngFor="
+        let column of hamburgerItems | keyvalue : compareFn;
+        let i = index
+      "
+      [attr.gs-x]="0"
+      [attr.gs-y]="i"
+      [attr.gs-w]="12"
+      [attr.gs-h]="1"
+      [attr.gs-id]="column.key"
+    >
+      <div class="grid-stack-content grid-content" gs-autoPosition="false">
+        {{ column.value["1240"].label }}
+        <mat-icon
+          *ngIf="magicModeEnabled"
+          class="dragIcon"
+          [svgIcon]="'move'"
+          [customStyle]="moveIcon"
+        ></mat-icon>
+      </div>
+    </div>
+  </div>
+</mat-menu>
 
 <mat-icon
   *ngIf="emptyTable && !magicModeEnabled"

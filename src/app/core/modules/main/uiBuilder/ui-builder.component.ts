@@ -279,7 +279,7 @@ export class UiBuilderComponent {
       this.grid.setStatic(false);
 
       this.grid.opts.disableDrag = false;
-      this.grid.movable('.grid-stack-item', true);
+      // this.grid.movable('.grid-stack-item', true);
       // this.grid.opts.disableDrag = false;
       // this.grid.movable('.grid-stack-item', true);
 

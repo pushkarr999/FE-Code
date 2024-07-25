@@ -7,6 +7,7 @@ import {
   GridType,
   GridsterConfig,
 } from 'angular-gridster2';
+import { GridItemHTMLElement, GridStack } from 'gridstack';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -48,6 +49,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   subscription!: Subscription;
   pageListener!: Subscription;
   magicListener!: Subscription;
+
   ngOnInit(): void {
     setTimeout(() => {
       this.getViewMap('00000002');
@@ -242,6 +244,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           result.result.fieldView,
           result.result.data
         );
+
         console.log('New gridster', structuredClone(this.gridsterPolicy));
         this.gridsterPolicy['footer'] = structuredClone(this.viewMap['footer']);
         makeGridsterPolicy(
