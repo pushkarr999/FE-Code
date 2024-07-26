@@ -30,12 +30,13 @@ export class ToasterComponent implements OnInit {
     }
   }
 
-  getCloseIcon(){
-    let icon = 'ModalCross'
-    if(this.data.source == 'valOptions'){
-      icon = 'redModalCross'
+  //! GIVE PROPER ICONS
+  getCloseIcon() {
+    let icon = 'modalcross';
+    if (this.data.source == 'valOptions') {
+      icon = 'modalcross';
     }
-    return icon
+    return icon;
   }
   getIcon() {
     let icon = 'tick';

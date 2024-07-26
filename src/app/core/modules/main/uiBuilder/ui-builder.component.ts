@@ -150,49 +150,51 @@ export class UiBuilderComponent {
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
-        let contentElement = obj.element.querySelector('.grid-stack-content');
-        let id: string = contentElement
-          ? contentElement.id.substring(0, 8)
-          : '';
-        console.log('Applying styles now', id, obj.element.id);
-        const newClassName = 'grid-stack-placeholder';
-        let newClassStyles = '';
+        if (this.grid && this.grid.el) {
+          let contentElement = obj.element.querySelector('.grid-stack-content');
+          let id: string = contentElement
+            ? contentElement.id.substring(0, 8)
+            : '';
+          console.log('Applying styles now', id, obj.element.id);
+          const newClassName = 'grid-stack-placeholder';
+          let newClassStyles = '';
 
-        if (
-          NAVBAR_FIELDS[obj.element.id] == true ||
-          NAVBAR_FIELDS[obj.element.id].includes(id)
-        ) {
-          // Observe changes in the child elements of the host element
+          if (
+            NAVBAR_FIELDS[obj.element.id] == true ||
+            NAVBAR_FIELDS[obj.element.id].includes(id)
+          ) {
+            // Observe changes in the child elements of the host element
 
-          // Define a new CSS class
-          newClassStyles = `
+            // Define a new CSS class
+            newClassStyles = `
             background: #E7F5E9;
             border: none;
           `;
-        } else {
-          this.uiFieldChangeDueToIncorrectDrop = true;
-          newClassStyles = `
+          } else {
+            this.uiFieldChangeDueToIncorrectDrop = true;
+            newClassStyles = `
           background: #F5E7E7;
           border: none;
         `;
+          }
+          // Create a <style> element and append it to the grid.el
+          const styleElement = this.renderer.createElement('style');
+          styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
+          this.renderer.appendChild(this.grid.el, styleElement);
+
+          this.dynamicallyAddedStyle = styleElement;
+
+          this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
+            x: item.getAttribute('gs-x'),
+            y: item.getAttribute('gs-y'),
+            el: item,
+          }));
         }
-        // Create a <style> element and append it to the grid.el
-        const styleElement = this.renderer.createElement('style');
-        styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
-        this.renderer.appendChild(this.grid.el, styleElement);
-
-        this.dynamicallyAddedStyle = styleElement;
-
-        this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
-          x: item.getAttribute('gs-x'),
-          y: item.getAttribute('gs-y'),
-          el: item,
-        }));
       });
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
       .subscribe((element: any) => {
-        if (this.grid.opts) {
+        if (this.grid && this.grid.opts) {
           console.log('ELEMENTTTT ', element, this.grid, this.gridsterPolicy);
           let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
 

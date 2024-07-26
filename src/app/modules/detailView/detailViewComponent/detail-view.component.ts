@@ -64,6 +64,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   subscription!: Subscription;
   pageListener!: Subscription;
   magicListener!: Subscription;
+  getTriggerGetViewMapSubscription!: Subscription;
+  commonViewMapSubscription!: Subscription;
+
   viewMapType!: string;
   ngOnInit(): void {
     if (this.route.url.includes('magic=true')) {
@@ -93,16 +96,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
       });
 
-    this.commonService.getCommonViewMapSubscription().subscribe((data: any) => {
-      console.log('calling viewMapSubscription ', data);
-      if (data.hasOwnProperty('isCommon')) {
-        this.isGenericSelected = data.isCommon;
-      }
-      if (data.hasOwnProperty('id') && data.id != undefined) {
-        this.viewMapType = data.id;
-        this.getViewMap(data.id);
-      }
-    });
+    this.commonViewMapSubscription = this.commonService
+      .getCommonViewMapSubscription()
+      .subscribe((data: any) => {
+        console.log('calling viewMapSubscription ', data);
+        if (data.hasOwnProperty('isCommon')) {
+          this.isGenericSelected = data.isCommon;
+        }
+        if (data.hasOwnProperty('id') && data.id != undefined) {
+          this.viewMapType = data.id;
+          this.getViewMap(data.id);
+        }
+      });
 
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRoute.queryParams.subscribe((params) => {
@@ -125,15 +130,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
       this.commonService.setNavigationKey(params['key']);
     });
-    this.commonService.getTriggerGetViewMap().subscribe((data: any) => {
-      console.log('trgigger getViewMap', data);
-      if (data.length > 0 && this.resourceId == undefined) {
-        this.getViewMap(data[0]._id, true);
-        if (data[1] !== undefined) {
-          this.getViewMap(data[1]._id);
+
+    this.getTriggerGetViewMapSubscription = this.commonService
+      .getTriggerGetViewMap()
+      .subscribe((data: any) => {
+        console.log('trgigger getViewMap', data);
+        if (data.length > 0 && this.resourceId == undefined) {
+          this.getViewMap(data[0]._id, true);
+          if (data[1] !== undefined) {
+            this.getViewMap(data[1]._id);
+          }
         }
-      }
-    });
+      });
 
     this.magicListener = this.commonService
       .getMagicModeToggle()
@@ -151,6 +159,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.pageListener) this.pageListener.unsubscribe();
 
     if (this.magicListener) this.magicListener.unsubscribe();
+
+    if (this.getTriggerGetViewMapSubscription)
+      this.getTriggerGetViewMapSubscription.unsubscribe();
+
+    if (this.commonViewMapSubscription)
+      this.commonViewMapSubscription.unsubscribe();
   }
 
   ctaFunctionCaller(element: FieldInterface) {

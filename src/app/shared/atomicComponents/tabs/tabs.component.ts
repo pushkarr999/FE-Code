@@ -91,7 +91,7 @@ export class TabsComponent implements AfterViewInit {
   lastTabIndex: number = 0;
   commonApiData = {
     orgs_id: '00000002',
-    departments_id: '00000001',
+    // departments_id: '00000001',
     users_id: '00000001',
     roles_id: '00000001',
   };
@@ -751,16 +751,18 @@ export class TabsComponent implements AfterViewInit {
   addFieldsForNewTab(type: string) {
     const apiData = {
       ...this.commonApiData,
-      data: {
-        type: 0,
-        dbConfig: {
-          source: 'devices',
-          index: false,
-          dbType: 0,
+      data: [
+        {
+          type: 0,
+          dbConfig: {
+            source: 'devices',
+            index: false,
+            dbType: 0,
+          },
         },
-      },
+      ],
       viewMapId: this.viewMapId.substring(0, 8),
-      source: 'fields',
+      collection: 'fields',
     };
     this.backendService.write(apiData).subscribe(
       (result: any) => {
@@ -775,8 +777,8 @@ export class TabsComponent implements AfterViewInit {
               title: 'Successfully created field',
             },
           });
-          console.log('Field saved data ', result.savedData);
-          this.fieldData.push(result.savedData);
+          console.log('Field saved data ', result.data[0].data);
+          this.fieldData.push(result.data[0].data);
           this.addFieldViewForNewTab(result.savedData, type);
         } else if ('error' in result) {
           this.snackBar.openFromComponent(ToasterComponent, {
