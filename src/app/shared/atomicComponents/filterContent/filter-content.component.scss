@@ -284,6 +284,12 @@
 
 //> Gridstack
 
+.grid-stack-item sections {
+  .grid-stack-content {
+    padding-top: 11rem !important;
+  }
+}
+
 .menu-header {
   height: 100%;
   width: 100%;
