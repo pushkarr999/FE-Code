@@ -16,6 +16,9 @@ export class CustomCheckBoxComponent {
   ) {}
   @Input() element!: FieldInterface;
   @Input() completeElement!: FieldInterface;
+  @Input() section!: any;
+
+  // sectionKey = this.section.key;
   ngOnInit() {
     this.completeElement.fValue = false;
     console.log(
@@ -33,10 +36,16 @@ export class CustomCheckBoxComponent {
       'custom checkbox init...',
       structuredClone(this.element),
       structuredClone(this.completeElement),
-      event
+      structuredClone(this.section)
     );
+    let obj = {
+      element: this.completeElement,
+      sectionKey: this.section.key,
+    };
 
-    this.commonService.updateCheckBoxListener(this.completeElement);
+    console.log('before updateCheckboxListener');
+
+    this.commonService.updateCheckBoxListener(obj);
     console.log(
       'checked...',
       structuredClone(this.element),

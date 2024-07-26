@@ -1291,8 +1291,8 @@ export class UiBuilderComponent {
       valRepresentation: 31,
       label: item['1240'].label,
       canEdit: item['1240'].canEdit,
-      visibility: 1,
       '1240': {
+        visibility: 1,
         layout: item['1240'].layout,
         theme: {
           'font-size': '12px !important',
@@ -1595,7 +1595,6 @@ export class UiBuilderComponent {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         this.commonService.changePage(0);
-        // this.commonService.changePage(0);
         this.commonService.setUpdate(this.viewMap);
         console.log('!! response from updateAPI....', result);
         this.snackBar.openFromComponent(ToasterComponent, {

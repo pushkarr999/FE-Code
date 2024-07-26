@@ -59,6 +59,8 @@ export class FilterContentComponent implements OnChanges {
   groupByGrid!: GridStack;
   savedGrid!: GridStack;
 
+  savedSelected: boolean = false;
+
   headerOptions!: GridStackOptions;
   bodyOptions!: GridStackOptions;
   unitOptions!: GridStackOptions;
@@ -147,9 +149,13 @@ export class FilterContentComponent implements OnChanges {
       }, 100);
     });
 
-    this.commonService.getCheckBoxListener().subscribe((data: any) => {
-      console.log('check box clicked', structuredClone(data));
-      this.checkBoxClicked(data);
+    this.commonService.getCheckBoxListener().subscribe((obj: any) => {
+      let data = obj.element;
+      let sectionKey = obj.section;
+
+      console.log('check box clicked', structuredClone(obj));
+
+      this.checkBoxClicked(data, sectionKey);
     });
 
     // this.policyUpdateSubscription = this.policyUpdate.subscribe(
@@ -628,10 +634,22 @@ export class FilterContentComponent implements OnChanges {
     console.log('initialized..', this.bodyGrid);
   }
 
-  checkBoxClicked(data: any, value: Array<string> | null = null): void {
+  checkBoxClicked(
+    data: any,
+    section: any = 'other',
+    value: Array<string> | null = null
+  ): void {
     // getting section, filter or groupBy
     let parent: any;
     console.log('Filter chips ', this.filterChips);
+
+    // if (this.savedSelected == true && data.type != 13 && section != 'other') {
+    //   this.clearSavedFilters();
+    // }
+    if (this.savedSelected == true) {
+      this.clearSavedFilters();
+    }
+
     if (data.type == 14) {
       parent = this.filterChips;
     } else if (
@@ -640,43 +658,31 @@ export class FilterContentComponent implements OnChanges {
     ) {
       parent = this.groupByChips;
     } else if (data.type == 13) {
-      // this.filterChips = [];
-      // this.groupByChips = [];
-      console.log(
-        'saved query checkbox clicked',
-        structuredClone(this.filterPolicy),
-        structuredClone(data)
-      );
+      this.clearAll();
+
+      // this.singleSelect(data);
 
       this.saved_value = data.value;
 
       let menuBody: any = this.filterPolicy['body'];
+
       let sections: any = Object.keys(menuBody);
 
+      // check filters and groupBy fields and add chips, according to value array
       if (menuBody && sections) {
         sections.forEach((section: any) => {
           if (menuBody[section].key !== 'saved') {
             let childIds = Object.keys(menuBody[section].childs);
             childIds.forEach((childId: any) => {
               let child = menuBody[section].childs[childId];
-              console.log('Child in forEach ', child);
-              console.log('Child in forEach value ', data.value);
-
               if (data.value.includes(child.key) == true) {
                 child.fValue = data.fValue;
                 this.checkBoxClicked(child, data.value);
-                console.log(
-                  'saved check',
-                  structuredClone(data.value),
-                  structuredClone(child)
-                );
-              } else {
-                child.fValue = false;
-                this.checkBoxClicked(child);
               }
             });
           }
         });
+        this.savedSelected = data.fValue;
       }
     }
 
@@ -716,21 +722,62 @@ export class FilterContentComponent implements OnChanges {
 
         console.log('unchecked index', index);
 
-        if (index != 0 && data.type == 14) {
-          parent.splice(index - 1, 2);
-        } else if (index == 0 && data.type == 14) {
-          parent.splice(index, 2);
-        } else {
-          parent.splice(index, 1);
+        if (index >= 0) {
+          if (index != 0 && data.type == 14) {
+            parent.splice(index - 1, 2);
+          } else if (index == 0 && data.type == 14) {
+            parent.splice(index, 2);
+          } else {
+            parent.splice(index, 1);
+          }
         }
       }
     }
+  }
 
-    // if (this.filterChips.length > 8) {
-    //   this.hasFilterLimit = true;
-    // } else {
-    //   this.hasFilterLimit = false;
-    // }
+  // isSavedSelected() {
+  //   let menuBody: any = this.filterPolicy['body'];
+  //   let sections: any = Object.keys(menuBody);
+
+  //   if (menuBody && sections) {
+  //     sections.forEach((section: any) => {
+  //       if (menuBody[section].key == 'saved') {
+  //         let childIds = Object.keys(menuBody[section].childs);
+  //         childIds.forEach((childId: any) => {
+  //           let child = menuBody[section].childs[childId];
+  //           if (child.fValue == true) {
+  //             this.savedSelected = true;
+  //           }
+  //         });
+  //       }
+  //     });
+  //   }
+  // }
+
+  singleSelect(data: any) {
+    let menuBody: any = this.filterPolicy['body'];
+    let sections: any = Object.keys(menuBody);
+
+    if (menuBody && sections) {
+      sections.forEach((section: any) => {
+        if (menuBody[section].key == 'saved') {
+          let childIds = Object.keys(menuBody[section].childs);
+          childIds.forEach((childId: any) => {
+            let child = menuBody[section].childs[childId];
+            if (child.key != data.key) {
+              child.fValue = false;
+              console.log(
+                'inside single select',
+                structuredClone(child),
+                structuredClone(data),
+                child.key != data.key
+              );
+            } else if (child.key == data.key) {
+            }
+          });
+        }
+      });
+    }
   }
 
   clearSavedFilters() {
@@ -758,6 +805,27 @@ export class FilterContentComponent implements OnChanges {
             //   child.fValue = false;
             //   this.checkBoxClicked(child);
             // }
+          });
+        }
+      });
+    }
+    this.savedSelected = false;
+  }
+
+  clearAll() {
+    this.filterChips = [];
+    this.groupByChips = [];
+
+    let menuBody: any = this.filterPolicy['body'];
+    let sections: any = Object.keys(menuBody);
+
+    if (menuBody && sections) {
+      sections.forEach((section: any) => {
+        if (menuBody[section].key != 'saved') {
+          let childIds = Object.keys(menuBody[section].childs);
+          childIds.forEach((childId: any) => {
+            let child = menuBody[section].childs[childId];
+            child.fValue = false;
           });
         }
       });
@@ -832,9 +900,14 @@ export class FilterContentComponent implements OnChanges {
 
       console.log('output: ', saveOutput);
 
-      field = { ...field, value: saveOutput, label: 'Saved search' };
+      field = {
+        ...field,
+        value: saveOutput,
+        label: 'Saved search' + Math.floor(1000 + Math.random() * 90),
+      };
       fieldViews['1240'].layout['x'] = 0;
       fieldViews['1240'].layout['y'] = y;
+      fieldViews['1240'].visibility = 0;
 
       console.log('on save: ', structuredClone(this.filterPolicy));
 
@@ -844,12 +917,14 @@ export class FilterContentComponent implements OnChanges {
 
   removeChip(container: any, child: any, i: number, event: any) {
     event.stopPropagation();
+    this.clearSavedFilters();
     console.log('remove chip clicked', container, child, i);
     child.fValue = false;
     this.checkBoxClicked(child);
   }
 
   toggleChip(element: FieldInterface) {
+    this.clearSavedFilters();
     element.fValue = structuredClone(
       element.data.filter((d: string) => d !== element.fValue)[0]
     );
@@ -1148,7 +1223,10 @@ export class FilterContentComponent implements OnChanges {
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
           console.log('!! response from updateAPI', result);
+
           this.setGridStackOptions();
+
+          this.commonService.setUpdate(this.viewMap);
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
             horizontalPosition: 'start',
