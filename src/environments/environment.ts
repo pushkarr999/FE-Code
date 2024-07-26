@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  backendUrl: 'http://localhost:3001/api/',
+  backendUrl: 'http://uat.eazyiot.in:3000/api/',
 };

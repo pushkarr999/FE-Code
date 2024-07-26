@@ -35,7 +35,7 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
         obj['1240'][key] = obj[key];
       }
     }
-  }  
+  }
   return obj;
 };
 
@@ -87,7 +87,7 @@ export const makeGridsterPolicy = (
         fields[fieldIndex].isVisible = fields[fieldIndex].visible?.isVisible;
       }
       if (fields[fieldIndex].accessControl) {
-        const roleId = commonService?.getUserDetails().roleId;
+        const roleId = commonService?.getUserCredentials().roleId;
         if (roleId != undefined) {
           const isVisible = fields[fieldIndex].access?.view?.includes(roleId);
           const canEdit = fields[fieldIndex].access?.control?.includes(roleId);

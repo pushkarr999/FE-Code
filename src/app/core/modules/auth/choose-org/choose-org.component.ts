@@ -177,11 +177,12 @@ export class ChooseOrgComponent implements OnInit {
       token: token,
       type: type,
       orgs_id: orgs_id,
-      departments_id: departments_id,
+      // departments_id: departments_id,
     };
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
         this.commonService.setOrgList([]);
+
         console.log('!! getTokenResult', getTokenResult);
         // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
@@ -191,6 +192,20 @@ export class ChooseOrgComponent implements OnInit {
           rememberMe = true;
         }
         this.commonService.setToken(accessToken, refreshToken, rememberMe);
+        if (
+          getTokenResult.body.result &&
+          getTokenResult.body.result.orgs?.length > 0
+        ) {
+          const orgId = getTokenResult.body.result.orgs[0].orgs_id;
+          const userId = getTokenResult.body.result._id;
+          const roleId = getTokenResult.body.result.orgs[0].roles_id;
+          const data = {
+            orgId: orgId,
+            userId: userId,
+            roleId: roleId,
+          };
+          this.commonService.setUserCredentials(data);
+        }
 
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })

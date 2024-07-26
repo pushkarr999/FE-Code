@@ -5,12 +5,12 @@ import { GridsterConfig } from 'angular-gridster2';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
+import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 import SelectedItem from 'src/app/utilities/interfaces/gridType.interface';
-import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Injectable({
@@ -44,8 +44,12 @@ export class CommonService {
   loginTokenType!: string;
   rememberMe!: boolean;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
-  userDetails!: UserDetailInterface;
   navigationKey!: string;
+
+  // selectedOrgId!: string;
+  // userId!: string;
+  // roleId!: string;
+  userCredentials!: UserCredentials;
 
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
@@ -62,7 +66,7 @@ export class CommonService {
   private updateListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
-  private selectListener = new Subject<FloatingWindowInterface>();
+  private selectListener = new Subject<FloatingWindowInterface | any>();
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
@@ -79,7 +83,7 @@ export class CommonService {
     event: Event;
     element: GridHTMLElement;
   }>();
-  private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private showHiddenELementListener = new BehaviorSubject<any>(undefined);
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -105,6 +109,38 @@ export class CommonService {
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
     this.tableColumns
   );
+
+  private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
+
+  setDatainMagicNavbar(key: string, value: string): void {
+    this.setDatainMagicNavbarlistener.next({ key, value });
+  }
+  getDatainMagicNavbar() {
+    return this.setDatainMagicNavbarlistener;
+  }
+
+  setUserCredentials(userCredentials: UserCredentials) {
+    this.userCredentials = userCredentials;
+
+    const orgId = userCredentials.orgId;
+    const userId = userCredentials.userId;
+    const roleId = userCredentials.roleId;
+    localStorage.setItem('userId', userId as string);
+    localStorage.setItem('orgId', orgId as string);
+    localStorage.setItem('roleId', roleId as string);
+  }
+  getUserCredentials() {
+    const orgId = localStorage.getItem('orgId') as string;
+    const userId = localStorage.getItem('userId') as string;
+    const roleId = localStorage.getItem('roleId') as string;
+    this.userCredentials = {
+      orgId,
+      userId,
+      roleId,
+    };
+    return this.userCredentials;
+  }
+
   getTableColumnsListener() {
     return this.tableColumnsListener.asObservable();
   }
@@ -368,12 +404,12 @@ export class CommonService {
     this.tabIndexes[key] = index;
   }
 
-  setUserDetails(details: UserDetailInterface) {
-    this.userDetails = details;
-  }
-  getUserDetails() {
-    return this.userDetails;
-  }
+  // setUserDetails(details: UserDetailInterface) {
+  //   this.userDetails = details;
+  // }
+  // getUserDetails() {
+  //   return this.userDetails;
+  // }
 
   callCta(element: FieldInterface) {
     this.ctaListener.next(element);

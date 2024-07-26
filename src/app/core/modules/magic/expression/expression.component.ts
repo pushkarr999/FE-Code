@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Subscription, groupBy } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
@@ -18,6 +20,8 @@ export class ExpressionComponent implements OnInit {
   @Input() expression!: any;
   @Output() expressionChanged: EventEmitter<any> = new EventEmitter<any>();
   @Input() isParent: boolean = true;
+  collection!: string;
+  activatedRouteSubscription!: Subscription;
   operator: FieldInterface = {
     label: 'And / &',
     data: [
@@ -101,12 +105,20 @@ export class ExpressionComponent implements OnInit {
   };
   constructor(
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
     this.fieldELement.valueOptions = this.existingFields;
     console.log('EXPRESSIONCOMPON ', this.expression);
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      }
+    );
     // if (!Array.isArray(this.expression[1])) {
     //   // this.showParentOperator = false;
     // } else
@@ -224,27 +236,30 @@ export class ExpressionComponent implements OnInit {
   getValueOptionsFromApi(value: any) {
     console.log('value', value);
     if (!value.apiCalled) {
+      const userCredentials = this.commonService.getUserCredentials();
       const apitInput = {
-        orgs_id: '00000002',
+        orgs_id: userCredentials.orgId,
         departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
         fields: {
           // projection: {
           [value.field]: {
             _id: 1,
             [value.field]: 1,
-            query: [[value.field, 'groupList', '']],
+            query: '',
+            groupList: `${value.field} groupList ''`,
+            //  [[value.field, 'groupList', '']],
           },
-          query: [[]],
+          query: '',
           // },
         },
         fieldViews: ['00002103'],
         // conditionSource: ['getSource', 'eq', 0],
-        collection: 'devices',
+        collection: this.collection,
       };
       value.isLoading = true;
-      this.backendService.readv2(apitInput).subscribe((result: any) => {
+      this.backendService.readv4(apitInput).subscribe((result: any) => {
         console.log('result', result);
         const valueOptions: { key: any; label: string }[] = [];
         result.result.data[value.field].forEach((option: any) => {

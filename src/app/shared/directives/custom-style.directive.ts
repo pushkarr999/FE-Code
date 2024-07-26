@@ -20,7 +20,8 @@ export class CustomStyleDirectives implements OnInit {
     // console.log("Custom Style received for", this.element)
     if (this.element) {
       //checks if element has theme object to construct css class
-      if (this.element.theme) {
+      const theme = this.element.theme || this.element['1240'].theme;
+      if (theme) {
         //generate 4 digit random number to attach with key to form a unique class name
         const randomNumber = Math.floor(1000 + Math.random() * 9000).toString();
         let key =
@@ -32,8 +33,8 @@ export class CustomStyleDirectives implements OnInit {
         let css: string = '.' + key + ' {';
 
         //iterate through theme and construct css class in string
-        for (let key in this.element.theme) {
-          css = css.concat('\n' + key + ' : ' + this.element.theme[key] + ';');
+        for (let key in theme) {
+          css = css.concat('\n' + key + ' : ' + theme[key] + ';');
         }
         css = css.concat('}');
         const style = this.renderer.createElement('style');

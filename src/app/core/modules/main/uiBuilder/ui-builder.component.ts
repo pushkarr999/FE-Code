@@ -37,7 +37,7 @@ import {
   GridsterComponent,
 } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -113,14 +113,15 @@ export class UiBuilderComponent {
   uiFieldChangeDueToIncorrectDrop!: boolean;
   uiFieldChangeDueToDelete!: boolean;
   newField!: string;
-
+  collection!: string;
   constructor(
     private commonService: CommonService,
     private router: Router,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   field: FieldInterface = {
@@ -131,6 +132,13 @@ export class UiBuilderComponent {
   breadcrumb!: BreadcrumbInterface[];
 
   ngOnInit(): void {
+    console.log('...inside init');
+    console.log('Gridster policy from ui builder', this.gridsterPolicy);
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
     this.setGridStackOptions();
     this.viewId = Math.floor(1000 + Math.random() * 9000);
     const str = localStorage.getItem('breadcrumb');
@@ -218,11 +226,12 @@ export class UiBuilderComponent {
                 return valueA - valueB;
               });
 
+              const userCredentials = this.commonService.getUserCredentials();
               const fieldViewToBeDeleted = {
-                orgs_id: '00000002',
+                orgs_id: userCredentials.orgId,
                 departments_id: '00000001',
-                users_id: '00000001',
-                roles_id: '00000011',
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
                 collection: 'fieldviews',
                 query: [
                   ['_id', 'in', [element.fieldviews_id]],
@@ -266,11 +275,13 @@ export class UiBuilderComponent {
                   }
 
                   if (removedFieldViewId) {
+                    const userCredentials =
+                      this.commonService.getUserCredentials();
                     const viewMapToBeUpdated = {
-                      orgs_id: '00000002',
-                      departments_id: '00000001',
-                      users_id: '00000001',
-                      roles_id: '00000001',
+                      orgs_id: userCredentials.orgId,
+                      // departments_id: '00000001',
+                      users_id: userCredentials.userId,
+                      roles_id: userCredentials.roleId,
                       data: {
                         view: this.viewMap,
                       },
@@ -639,12 +650,14 @@ export class UiBuilderComponent {
             let item: any = {};
             if (dropId == 'components') {
               data = NEW_COMPONENT_DATA[id];
+              data[0].dbConfig.source = this.collection;
               item = {
                 data: data,
                 action: 'create',
               };
             } else if (dropId == 'newFields') {
               data = NEW_FIELDS_DATA[id];
+              data[0].dbConfig.source = this.collection;
               item = {
                 data: data,
                 action: 'create',
@@ -693,12 +706,15 @@ export class UiBuilderComponent {
             let item: any = {};
             if (dropId == 'components') {
               data = NEW_COMPONENT_DATA[id];
+              data[0].dbConfig.source = this.collection;
+
               item = {
                 data: data,
                 action: 'create',
               };
             } else if (dropId == 'newFields') {
               data = NEW_FIELDS_DATA[id];
+              data[0].dbConfig.source = this.collection;
               item = {
                 data: data,
                 action: 'create',
@@ -826,11 +842,12 @@ export class UiBuilderComponent {
           }
 
           if (this.columns[node.id].fieldviews_id != undefined) {
+            const userCredentials = this.commonService.getUserCredentials();
             const fieldViewData = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               data: { view: { ...fieldViews } },
               source: 'fieldviews',
               // "viewMapId": "00000001",
@@ -901,11 +918,12 @@ export class UiBuilderComponent {
           }
 
           if (this.columns[item].fieldviews_id != undefined) {
+            const userCredentials = this.commonService.getUserCredentials();
             const fieldViewData = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               data: { view: { ...fieldViews } },
               source: 'fieldviews',
               // "viewMapId": "00000001",
@@ -973,11 +991,12 @@ export class UiBuilderComponent {
           fieldViews['1240'].layout.cols = changedItems[key].w;
         }
         if (this.gridsterPolicy[key].fieldviews_id != undefined) {
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
+            orgs_id: userCredentials.orgId,
             // departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
             collection: 'fieldviews',
             // "viewMapId": "00000001",
@@ -1176,11 +1195,12 @@ export class UiBuilderComponent {
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
+      const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
-        orgs_id: '00000002',
+        orgs_id: userCredentials.orgId,
         departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
         data: { view: { ...fieldViews } },
         source: 'fieldviews',
         // "viewMapId": "00000001",
@@ -1221,14 +1241,14 @@ export class UiBuilderComponent {
 
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: [fields],
-      viewMapId: '00000009',
+      viewMapId: this.viewMapId.substring(0, 8),
       collection: 'fields',
       action: 1,
     };
@@ -1283,12 +1303,12 @@ export class UiBuilderComponent {
         },
       },
     };
-
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: fieldId,
         fields_id: fieldId,
@@ -1342,11 +1362,12 @@ export class UiBuilderComponent {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      // departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       action: 1,
       data: [
         {
@@ -1429,17 +1450,18 @@ export class UiBuilderComponent {
     //   view: this.viewMap,
     // };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         view: structuredClone(this.viewMap),
       },
       collection: 'viewmaps',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', ['00000009']]],
+      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
@@ -1536,15 +1558,16 @@ export class UiBuilderComponent {
     //   view: this.viewMap,
     // };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         view: this.viewMap,
       },
-      collection: 'viewmaps',
+      source: 'viewmaps',
       // "viewMapId": "00000001",
       query: [['_id', 'in', ['00000009']]],
     };

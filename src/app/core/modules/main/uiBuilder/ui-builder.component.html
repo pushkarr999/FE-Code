@@ -16,7 +16,7 @@
           ((item.value['1240'].visible !== undefined &&
           item.value['1240'].visible.isVisible ) || showHiddenElements) &&
           item.value.isVisible &&
-          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT' 
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
         " (click)="selectItem(item.key, $event)">
           <app-label-text [item]="item.value['1240']"></app-label-text>
         </div>
@@ -219,6 +219,7 @@
         ">
           <app-checkbox [element]="item.value['1240']"></app-checkbox>
         </div>
+
         <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&

@@ -31,9 +31,9 @@ import ViewMapInterface, {
 })
 export class DetailViewComponent implements OnInit, OnDestroy {
   viewMap!: ViewMapInterface;
-  viewMapId: string = '00000002';
+  viewMapId: string = '';
   genericViewMap!: ViewMapInterface;
-  genericViewMapId: string = '00000002';
+  genericViewMapId: string = '';
 
   isGenericSelected: boolean = true;
   resourceId!: string;
@@ -218,10 +218,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
+    const userCredentials = this.commonService.getUserCredentials();
     const data: any = {
-      orgs_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       actionType: 2,
       source: this.collection,
       viewType: 2,
@@ -243,9 +245,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isLoading = false;
         let completeViewMap!: any;
         // = result.data[0];
-        result.data.forEach((data: any) => {
+        result.result.viewmaps.forEach((data: any) => {
           if (data.type !== '00000000') {
             completeViewMap = data;
+            this.viewMapId = data._id;
             this.viewMapType = data.type;
           } else {
             // setTimeout(() => {
@@ -315,10 +318,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
-    const data: any = {
-      orgs_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+    const userCredentials = this.commonService.getUserCredentials();
+    const data = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       actionType: 2,
       source: this.collection,
       viewType: 2,
@@ -370,11 +375,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   ) {
     console.log('$getting generic view map', isGeneric);
     let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       // fields: {
       //   // projection: { ...projection, dTypeId: 1 },
       //   projection: projection,
@@ -548,48 +554,51 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = false;
   }
   updateAPI(item: FieldInterface) {
-    const updateData = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      data: convertArrayToObject(item.fValue),
-      source: this.collection,
-      viewMapId: '00000002',
-      query: [['_id', 'in', [this.resourceId]]],
-    };
-    this.isBodyLoading = true;
-    this.backendService.updateAPI(updateData).subscribe(
-      (result: any) => {
-        console.log('UPDATE API RESULTS ', result);
-        console.log('UPDATE API RESULTS ', result);
-        const updatedData = flattenObj(result.data);
-        this.data = { ...this.data, ...updatedData };
-        this.makePolicy();
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 2000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
-      },
-      (error) => {
-        console.log('!! error from updateAPI', error);
-        this.isBodyLoading = false;
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 2000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'An error occurred',
-          },
-        });
-      }
-    );
+    console.log('commented because  deprecated');
+    return;
+    // const userCredentials = this.commonService.getUserCredentials();
+    // const updateData = {
+    //   orgs_id: userCredentials.orgId,
+    //   // departments_id: '00000001',
+    //   users_id: userCredentials.userId,
+    //   roles_id: userCredentials.roleId,
+    //   data: convertArrayToObject(item.fValue),
+    //   collection: this.collection,
+    //   viewMapId: '00000002',
+    //   query: [['_id', 'in', [this.resourceId]]],
+    // };
+    // this.isBodyLoading = true;
+    // this.backendService.updateAPI(updateData).subscribe(
+    //   (result: any) => {
+    //     console.log('UPDATE API RESULTS ', result);
+    //     console.log('UPDATE API RESULTS ', result);
+    //     const updatedData = flattenObj(result.data);
+    //     this.data = { ...this.data, ...updatedData };
+    //     this.makePolicy();
+    //     this.snackBar.openFromComponent(ToasterComponent, {
+    //       duration: 2000,
+    //       horizontalPosition: 'start',
+    //       verticalPosition: 'bottom',
+    //       data: {
+    //         isSuccess: true,
+    //         title: result.message,
+    //       },
+    //     });
+    //   },
+    //   (error) => {
+    //     console.log('!! error from updateAPI', error);
+    //     this.isBodyLoading = false;
+    //     this.snackBar.openFromComponent(ToasterComponent, {
+    //       duration: 2000,
+    //       horizontalPosition: 'start',
+    //       verticalPosition: 'bottom',
+    //       data: {
+    //         isError: true,
+    //         title: 'An error occurred',
+    //       },
+    //     });
+    //   }
+    // );
   }
 
   globalSubmit(element: FieldInterface) {
@@ -610,14 +619,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
     }
 
+    const userCredentials = this.commonService.getUserCredentials();
     const updateData = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: updateFields,
       source: this.collection,
-      viewMapId: '00000002',
+      viewMapId: this.viewMapId,
       query: [['_id', 'in', [this.resourceId]]],
     };
 

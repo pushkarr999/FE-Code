@@ -3127,37 +3127,37 @@ export class FloatingWindowComponent implements OnInit {
       collection: 'fields',
     };
     this.isLoading = true;
-    this.backendService.read(input).subscribe((data: any) => {
-      this.editingFieldView = {
-        ...flattenObj(data.result.fieldView[0].view),
-        fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-      };
-      this.editingField = flattenObj(data.result.data);
-      const combinedData = {
-        ...this.editingFieldView,
-        ...this.editingField,
-        fieldviews_id: structuredClone(data.result.fieldView[0]._id),
-      };
-      console.log(
-        'combinedData ',
-        structuredClone(data.result.fieldView[0]),
-        combinedData,
-        combinedData.valueType
-      );
-      combineData(this.gridsterPolicy, combinedData);
-      console.log('ADDING STRING FORM ', this.gridsterPolicy);
+    // this.backendService.read(input).subscribe((data: any) => {
+    //   this.editingFieldView = {
+    //     ...flattenObj(data.result.fieldView[0].view),
+    //     fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+    //   };
+    //   this.editingField = flattenObj(data.result.data);
+    //   const combinedData = {
+    //     ...this.editingFieldView,
+    //     ...this.editingField,
+    //     fieldviews_id: structuredClone(data.result.fieldView[0]._id),
+    //   };
+    //   console.log(
+    //     'combinedData ',
+    //     structuredClone(data.result.fieldView[0]),
+    //     combinedData,
+    //     combinedData.valueType
+    //   );
+    //   combineData(this.gridsterPolicy, combinedData);
+    //   console.log('ADDING STRING FORM ', this.gridsterPolicy);
 
-      //! DANGEROUS HARDCODE TO REPLACE VAL_REPRESENTATION
-      if (combinedData.type !== undefined) {
-        this.gridsterPolicy['TABS']['1240']['childs']['Tab2']['childs'][
-          'container'
-        ]['1240']['childs']['valRep']['1240']['data'] =
-          valTypeData[combinedData.type];
-      }
-      this.gridsterPolicy = structuredClone(this.gridsterPolicy);
-      console.log('ADDING STRING FORM ', this.gridsterPolicy);
-      this.isLoading = false;
-    });
+    //   //! DANGEROUS HARDCODE TO REPLACE VAL_REPRESENTATION
+    //   if (combinedData.type !== undefined) {
+    //     this.gridsterPolicy['TABS']['1240']['childs']['Tab2']['childs'][
+    //       'container'
+    //     ]['1240']['childs']['valRep']['1240']['data'] =
+    //       valTypeData[combinedData.type];
+    //   }
+    //   this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+    //   console.log('ADDING STRING FORM ', this.gridsterPolicy);
+    //   this.isLoading = false;
+    // });
     console.log('GRIDSTER POLICY SET ', this.gridsterPolicy);
   }
 
