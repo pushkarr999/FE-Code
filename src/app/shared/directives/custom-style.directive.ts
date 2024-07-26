@@ -20,7 +20,9 @@ export class CustomStyleDirectives implements OnInit {
     // console.log("Custom Style received for", this.element)
     if (this.element) {
       //checks if element has theme object to construct css class
-      const theme = this.element.theme || this.element['1240'].theme;
+      const theme =
+        this.element.theme ||
+        (this.element['1240'] ? this.element['1240'].theme : '');
       if (theme) {
         //generate 4 digit random number to attach with key to form a unique class name
         const randomNumber = Math.floor(1000 + Math.random() * 9000).toString();

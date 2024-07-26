@@ -437,7 +437,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
-            source: 'fieldviews',
+            collection: 'fieldviews',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.columns[field_id].fieldviews_id]]],
           };
@@ -1300,7 +1300,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               data: {
                 view: apiInput,
               },
-              source: 'fieldviews',
+              collection: 'fieldviews',
               query: [['_id', 'in', [this.columns[key].fieldviews_id]]],
             };
 
@@ -1448,7 +1448,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             data: {
               view: this.viewMap,
             },
-            source: 'viewmaps',
+            collection: 'viewmaps',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
           };
@@ -1793,7 +1793,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
-            source: 'fieldviews',
+            collection: 'fieldviews',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.columns[key].fieldviews_id]]],
           };
@@ -2029,7 +2029,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         fields_id: fieldId,
         view: fieldViews,
       },
-      source: 'fieldviews',
+      collection: 'fieldviews',
     };
 
     console.log('FIELD VIEW NEW', data);
@@ -2089,7 +2089,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       data: {
         view: this.viewMap,
       },
-      source: 'viewmaps',
+      collection: 'viewmaps',
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
@@ -2099,7 +2099,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
         let projection = this.commonService.getFieldProjection();
         let fieldView = this.commonService.getFieldViewsId();
 
-        projection['deviceListTable'][this.droppedFieldKey] = 1;
+        if (this.element.key)
+          projection[this.element.key][this.droppedFieldKey] = 1;
         fieldView.push(this.droppedFieldViewId);
         this.commonService.setFieldProjection(projection);
         this.commonService.setFieldViewsId(fieldView);
@@ -2178,7 +2179,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               users_id: userCredentials.userId,
               roles_id: userCredentials.roleId,
               data: { view: { ...fieldViews } },
-              source: 'fieldviews',
+              collection: 'fieldviews',
               query: [['_id', 'in', [this.columns[field_id].fieldviews_id]]],
             };
 
@@ -2274,7 +2275,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               users_id: userCredentials.userId,
               roles_id: userCredentials.roleId,
               data: { view: { ...fieldViews } },
-              source: 'fieldviews',
+              collection: 'fieldviews',
               query: [['_id', 'in', [this.columns[field_id].fieldviews_id]]],
             };
 
@@ -2328,16 +2329,17 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: fields,
+      data: [fields],
       viewMapId: this.viewMapId.substring(0, 8),
-      source: 'fields',
+      collection: 'fields',
+      action: 1,
     };
 
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('result of fields', result);
-        this.droppedFieldKey = result.savedData._id;
-        this.createNewFieldViews(fieldViews, result.savedData);
+        this.droppedFieldKey = result.data[0].data._id;
+        this.createNewFieldViews(fieldViews, result.data[0].data);
       },
       (err) => {
         console.log('search error: ', err);
@@ -2356,12 +2358,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        name: fieldId,
-        fields_id: fieldId,
-        view: fieldViews,
-      },
-      source: 'fieldviews',
+      data: [
+        {
+          name: fieldId,
+          fields_id: fieldId,
+          view: fieldViews,
+        },
+      ],
+      collection: 'fieldviews',
+      action: 1,
     };
     console.log('$FIELDVIEW createNew ', data);
     this.backendService.write(data).subscribe(
@@ -2369,18 +2374,23 @@ export class TableComponent implements OnChanges, AfterViewInit {
         console.log('result of fieldViews', result);
         let viewMapObj: any = {
           key: fieldKey,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
-        this.droppedFieldViewId = result.savedData._id;
-        let floatingWindow = { ...field, ...result.savedData };
+        this.droppedFieldViewId = result.data[0].data._id;
+        let floatingWindow = { ...field, ...result.data[0].data };
         floatingWindow['_id'] = fieldId;
         floatingWindow['field_id'] = fieldId;
-        floatingWindow['fieldviews_id'] = result.savedData._id;
+        floatingWindow['fieldviews_id'] = result.data[0].data._id;
         this.commonService.handleSelect({
           field: floatingWindow,
           action: 'create', // can be existingField
         });
-        this.updateViewMap(fieldId, fieldKey, result.savedData._id, fieldViews);
+        this.updateViewMap(
+          fieldId,
+          fieldKey,
+          result.data[0].data._id,
+          fieldViews
+        );
         // this.insertInViewMap(viewMapObj, field, result.savedData);
       },
       (err) => {
@@ -2690,11 +2700,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
           const fieldViewData = {
             orgs_id: '00000002',
-            departments_id: '00000001',
+            // departments_id: '00000001',
             users_id: '00000001',
             roles_id: '00000001',
             data: { view: { ...fieldViews } },
-            source: 'fieldviews',
+            collection: 'fieldviews',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.hamburgerItems[key.id].fieldviews_id]]],
           };

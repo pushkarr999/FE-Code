@@ -588,7 +588,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   verticalPosition: 'bottom',
                   data: {
                     isError: true,
-                    title: error.error.message,
+                    title: error?.error?.message || 'An Error Occurred',
                   },
                 });
               }

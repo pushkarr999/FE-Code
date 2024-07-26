@@ -273,7 +273,7 @@ export class CommonService {
     if (refreshToken != undefined) {
       this.refreshToken = refreshToken;
     }
-    // const rememberMe = localStorage.getItem('rememberMe');
+    localStorage.setItem('rememberMe', rememberMe as any);
     if (rememberMe) {
       console.log(
         'SETTING IN LOCALSTORAGE TOKEN ',
@@ -289,6 +289,24 @@ export class CommonService {
       sessionStorage.setItem('accessToken', accessToken);
       sessionStorage.setItem('refreshToken', refreshToken);
     }
+  }
+
+  getToken() {
+    const rememberMe = localStorage.getItem('rememberMe');
+    // const rememberMe = localStorage.getItem('rememberMe');
+    let accessToken, refreshToken;
+    console.log('ACCESS ', accessToken, refreshToken);
+
+    if (rememberMe) {
+      accessToken = localStorage.getItem('accessToken');
+      refreshToken = localStorage.getItem('refreshToken');
+    } else {
+      accessToken = sessionStorage.getItem('accessToken');
+      refreshToken = sessionStorage.getItem('refreshToken');
+    }
+    console.log('ACCESS ', accessToken, refreshToken);
+
+    return { accessToken, refreshToken };
   }
 
   getContainerDragOver() {
