@@ -1438,12 +1438,10 @@ export class MainComponent {
       roleId: '00000002',
     };
     this.commonService.setUserDetails(userDetails);
-    
+
     this.pageListener = this.commonService
       .getPageListener()
       .subscribe((data) => {
-        
-        
         this.getViewMap('00000004');
       });
     this.makeFloatingWindow();
@@ -2212,11 +2210,13 @@ export class MainComponent {
 
         this.isLoading = false;
 
-        this.viewMap = result.data[0].view;
-        this.sourceCollection = result.data[0].source;
+        this.viewMap = result.result.viewmaps[0].view;
+        this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
-        this.commonService.setNavbarViewMap(structuredClone(result.data[0]));
+        this.commonService.setNavbarViewMap(
+          structuredClone(result.result.viewmaps[0])
+        );
 
         const [
           fieldKeys,
@@ -2675,22 +2675,28 @@ export class MainComponent {
     if (this.magicModeEnabled) {
       // Parse the current URL into an UrlTree object
       let urlTree = this.router.parseUrl(this.router.url);
-  
+
       // Check if 'navbar' is in the URL segments and replace it with 'list'
-      if (urlTree.root.children['primary'].segments.some(segment => segment.path === 'navbar')) {
-        urlTree.root.children['primary'].segments.forEach(segment => {
+      if (
+        urlTree.root.children['primary'].segments.some(
+          (segment) => segment.path === 'navbar'
+        )
+      ) {
+        urlTree.root.children['primary'].segments.forEach((segment) => {
           if (segment.path === 'navbar') {
             segment.path = 'list';
           }
         });
-  
+
         // Remove the 'magic=true' query parameter
         if (urlTree.queryParams['magic'] === 'true') {
           delete urlTree.queryParams['magic'];
         }
-  
+
         // Update the URL and reload the page
-        this.router.navigateByUrl(urlTree.toString(), { skipLocationChange: false });
+        this.router.navigateByUrl(urlTree.toString(), {
+          skipLocationChange: false,
+        });
       } else {
         // If 'navbar' is not in the URL, proceed with the existing logic
         this.router.navigate([], {
@@ -2702,15 +2708,15 @@ export class MainComponent {
           skipLocationChange: false, // do not trigger navigation
         });
       }
-  
+
       // Dispatch a resize event
       window.dispatchEvent(new Event('resize'));
-  
+
       // Update component state
       this.isLoading = true;
       this.editMode = false;
       this.commonService.setEditMode(false);
-  
+
       // Update magic mode state
       let passObject = {
         isMagicEnabled: false,
@@ -2718,7 +2724,6 @@ export class MainComponent {
       this.commonService.setMagicModeToggle(passObject);
     }
   }
-  
 
   logout() {
     localStorage.removeItem('accessToken');

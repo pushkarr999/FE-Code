@@ -29,6 +29,13 @@ export class CustomCheckBoxComponent {
       this.completeElement.fValue = event.target.checked;
     }
 
+    console.log(
+      'custom checkbox init...',
+      structuredClone(this.element),
+      structuredClone(this.completeElement),
+      event
+    );
+
     this.commonService.updateCheckBoxListener(this.completeElement);
     console.log(
       'checked...',

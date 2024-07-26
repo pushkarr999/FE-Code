@@ -329,7 +329,7 @@ export const ELEMENT_TYPES: EnumInterface = {
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
-  0: [
+  1: [
     {
       type: 0,
       // key: 'FORM1' + Math.random() * 10000000,
@@ -354,7 +354,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  1: [
+  0: [
     // filter
     {
       type: 14,
@@ -364,15 +364,17 @@ export const NEW_FIELDS_DATA: DataInterface = {
         index: false,
         dbType: 0,
       },
-      visibility: 1,
+      // visibility: 1,
       expr: {
         user: 'state eq 0',
       },
     },
     {
       isVisible: true,
+
       '1240': {
-        valRepresentation: 20,
+        visibility: 1,
+        valRepresentation: 31,
         visible: {
           isVisible: true,
         },
@@ -392,7 +394,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         index: false,
         dbType: 0,
       },
-      visibility: 0,
+      // visibility: 0,
     },
     {
       isVisible: true,
@@ -615,7 +617,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
-  search: [[], ['10'], [0, 4, 7]],
+  search: [[], ['0'], [0, 4, 7]],
   navbar: [['3'], ['0']],
 };
 

@@ -1,7 +1,7 @@
 <!-- {{showHiddenElements}} -->
 
-<div class=" grid-stack editable overlayHidden " [ngClass]="[ autoHeight?'':'fullHeight' ]" *ngIf="gridsterPolicy"
-  [id]="viewMapId" #gridster
+<div class=" grid-stack editable overlayHidden uiBuilder" [ngClass]="[ autoHeight?'':'fullHeight' ]"
+  *ngIf="gridsterPolicy" [id]="element && element.key ? element.key : viewMapId" #gridster
   [ngStyle]="{ 'background-color': bgColor, visibility: gridInitialized ? 'visible' : 'hidden' }">
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div class="grid-stack-item" *ngIf="item && item.value && item.value['1240'] "
@@ -16,7 +16,7 @@
           ((item.value['1240'].visible !== undefined &&
           item.value['1240'].visible.isVisible ) || showHiddenElements) &&
           item.value.isVisible &&
-          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT' 
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
         " (click)="selectItem(item.key, $event)">
           <app-label-text [item]="item.value['1240']"></app-label-text>
         </div>

@@ -644,11 +644,11 @@ export class ListViewComponent implements OnInit {
         console.log('!! response from read', result);
         this.isLoading = false;
         // this.tableData = [];
-        this.viewMap = result.data[0].view;
-        this.viewMapId = result.data[0]._id;
-        this.sourceCollection = result.data[0].source;
+        this.viewMap = result.result.viewmaps[0].view;
+        this.viewMapId = result.result.viewmaps[0]._id;
+        this.sourceCollection = result.result.viewmaps[0].source;
 
-        this.commonService.setCompleteViewMap(result.data[0]);
+        this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
 
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
         //remember source of the viewMap

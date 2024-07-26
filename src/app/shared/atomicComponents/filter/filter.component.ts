@@ -300,9 +300,10 @@ export class FilterComponent {
         }
       }
     );
+
     console.log('on init', structuredClone(this.element));
     //! Do not remove this
-    this.getViewMap('00000009');
+    // this.getViewMap('00000009');
     this.commonService.getPageListener().subscribe((page: number) => {
       // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
 
@@ -504,8 +505,8 @@ export class FilterComponent {
 
         console.log('!! response from read', result);
 
-        this.completeViewMap = result.data[0];
-        this.viewMap = result.data[0].view;
+        this.completeViewMap = result.result.viewmaps[0];
+        this.viewMap = result.result.viewmaps[0].view;
         // this.sourceCollection = result.result.data.source;
 
         const [
@@ -524,9 +525,8 @@ export class FilterComponent {
         this.fieldProjection = projection;
 
         // setTimeout(() => {
-
         this.getViewData(query, projection, fieldviews_id);
-        // }, 5000);
+        // }, 2000);
       },
       (error) => {
         console.log('!! error from read', error);
@@ -563,7 +563,7 @@ export class FilterComponent {
       roles_id: '00000001',
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
-      collection: 'fields',
+      collection: 'devices',
     };
 
     this.backendService.readv4(data).subscribe(
@@ -633,6 +633,8 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     this.commonService.setFilterMenuOpen();
+    // this.filterIcon.openMenu();
+    // this.filterMenu.openMenu();
     // this.commonService
     // this.setGridStackOptions();
     // this.initializeGridStack();

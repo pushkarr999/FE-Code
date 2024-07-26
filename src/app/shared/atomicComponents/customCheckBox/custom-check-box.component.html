@@ -3,6 +3,6 @@
     [checked]='completeElement.fValue != undefined?completeElement.fValue : false' [name]="completeElement.label"
     (change)="selectedElement($event)">
   <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label>
-  <mat-icon *ngIf="completeElement.visibility == 0" class="deleteIcon" (click)="deleteClicked()"
+  <mat-icon *ngIf="element.visibility == 0" class="deleteIcon" (click)="deleteClicked()"
     [svgIcon]="'delete'"></mat-icon>
 </div>

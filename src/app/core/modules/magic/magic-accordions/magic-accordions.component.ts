@@ -250,7 +250,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             ? contentElement.id.substring(0, 8)
             : '';
 
+          console.log('Filterlist in accordion ', this.filteredList);
+          console.log('id of element', id);
+
           const field = this.filteredList.find((field: any) => field._id == id);
+          console.log('Magic accordion field ', field);
           el.setAttribute('label', field.label);
           el.setAttribute('field_id', id);
           el.setAttribute('key', field.key);

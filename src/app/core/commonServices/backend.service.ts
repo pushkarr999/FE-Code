@@ -49,7 +49,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.52:3002/api/' + 'getViewmap', data, { headers });
+    }>('http://uat.eazyiot.in:3000/api/' + 'getView', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -59,7 +59,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://localhost:3001/api/' + 'create', data, { headers });
+    }>(backendUrl + 'create', data, { headers });
   }
 
   update(data: any): Observable<any> {

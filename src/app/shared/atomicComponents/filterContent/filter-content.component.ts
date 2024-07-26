@@ -142,9 +142,9 @@ export class FilterContentComponent implements OnChanges {
     );
     this.commonService.getFilterMenuOpenListener().subscribe(() => {
       console.log('menu opened', structuredClone(this.filterPolicy));
-      // setTimeout(() => {
-      this.initializeGridStack();
-      // },100);
+      setTimeout(() => {
+        this.initializeGridStack();
+      }, 100);
     });
 
     this.commonService.getCheckBoxListener().subscribe((data: any) => {
@@ -282,6 +282,7 @@ export class FilterContentComponent implements OnChanges {
     };
   }
 
+  saved_value!: Array<string>;
   private initializeGridStack(): void {
     console.log(
       '...initializing gridstack',
@@ -627,44 +628,140 @@ export class FilterContentComponent implements OnChanges {
     console.log('initialized..', this.bodyGrid);
   }
 
-  checkBoxClicked(data: any): void {
+  checkBoxClicked(data: any, value: Array<string> | null = null): void {
     // getting section, filter or groupBy
     let parent: any;
+    console.log('Filter chips ', this.filterChips);
     if (data.type == 14) {
       parent = this.filterChips;
-    } else if (ADD_SIDEBAR_PER_VIEW['search'][2].includes(data.type)) {
+    } else if (
+      ADD_SIDEBAR_PER_VIEW['search'][2].includes(data.type) &&
+      data.type != 13
+    ) {
       parent = this.groupByChips;
+    } else if (data.type == 13) {
+      // this.filterChips = [];
+      // this.groupByChips = [];
+      console.log(
+        'saved query checkbox clicked',
+        structuredClone(this.filterPolicy),
+        structuredClone(data)
+      );
+
+      this.saved_value = data.value;
+
+      let menuBody: any = this.filterPolicy['body'];
+      let sections: any = Object.keys(menuBody);
+
+      if (menuBody && sections) {
+        sections.forEach((section: any) => {
+          if (menuBody[section].key !== 'saved') {
+            let childIds = Object.keys(menuBody[section].childs);
+            childIds.forEach((childId: any) => {
+              let child = menuBody[section].childs[childId];
+              console.log('Child in forEach ', child);
+              console.log('Child in forEach value ', data.value);
+
+              if (data.value.includes(child.key) == true) {
+                child.fValue = data.fValue;
+                this.checkBoxClicked(child, data.value);
+                console.log(
+                  'saved check',
+                  structuredClone(data.value),
+                  structuredClone(child)
+                );
+              } else {
+                child.fValue = false;
+                this.checkBoxClicked(child);
+              }
+            });
+          }
+        });
+      }
     }
 
-    console.log('sectionnnnnnnnnnnnnnnn', data);
+    console.log('sectionnnnnnnnnnnnnnnn', data, structuredClone(parent));
 
-    if (data.fValue == true) {
-      //> checked
-      if (this.filterChips.length > 0 && data.type == 14) {
-        this.toggleElement['key'] =
-          'toggleChip' + Math.floor(1000 + Math.random() * 9000);
-        parent.push(structuredClone(this.toggleElement));
-      }
-      parent.push(data);
-    } else if (data.fValue == false) {
-      //> unchecked
-      const index = parent.findIndex((obj: any) => obj.key === data.key);
+    if (parent != undefined && data.fValue !== undefined && data.type !== 13) {
+      if (data.fValue == true) {
+        //> checked
+        if (this.filterChips.length > 0 && data.type == 14) {
+          console.log('Value on manual check ', value);
+          if (value != undefined) {
+            const index = value.findIndex((v) => v === data.key);
+            const mapping: any = {
+              and: '&',
+              or: '||',
+            };
+            if (index > 0) {
+              const tempToggleElement = structuredClone(this.toggleElement);
+              tempToggleElement['fValue'] = mapping[value[index - 1]];
+              tempToggleElement['label'] = mapping[value[index - 1]];
+              tempToggleElement['key'] =
+                'toggleChip' + Math.floor(1000 + Math.random() * 9000);
+              parent.push(structuredClone(tempToggleElement));
+            }
+          } else {
+            this.toggleElement['key'] =
+              'toggleChip' + Math.floor(1000 + Math.random() * 9000);
+            console.log('Toggle element in else ', this.toggleElement);
+            parent.push(structuredClone(this.toggleElement));
+          }
+        }
+        parent.push(data);
+      } else if (data.fValue == false) {
+        //> unchecked
+        console.log('Parent in uncheck ', structuredClone(parent));
+        const index = parent.findIndex((obj: any) => obj.key === data.key);
 
-      console.log('unchecked index', index);
+        console.log('unchecked index', index);
 
-      if (index != 0 && data.type == 14) {
-        parent.splice(index - 1, 2);
-      } else if (index == 0 && data.type == 14) {
-        parent.splice(index, 2);
-      } else {
-        parent.splice(index, 1);
+        if (index != 0 && data.type == 14) {
+          parent.splice(index - 1, 2);
+        } else if (index == 0 && data.type == 14) {
+          parent.splice(index, 2);
+        } else {
+          parent.splice(index, 1);
+        }
       }
     }
+
     // if (this.filterChips.length > 8) {
     //   this.hasFilterLimit = true;
     // } else {
     //   this.hasFilterLimit = false;
     // }
+  }
+
+  clearSavedFilters() {
+    let menuBody: any = this.filterPolicy['body'];
+    let sections: any = Object.keys(menuBody);
+
+    if (menuBody && sections) {
+      sections.forEach((section: any) => {
+        if (menuBody[section].key == 'saved') {
+          let childIds = Object.keys(menuBody[section].childs);
+          childIds.forEach((childId: any) => {
+            let child = menuBody[section].childs[childId];
+            child.fValue = false;
+            // this.checkBoxClicked(child);
+
+            // if (data.value.includes(child.key) == true) {
+            //   child.fValue = data.fValue;
+            //   this.checkBoxClicked(child, data.value);
+            //   console.log(
+            //     'saved check',
+            //     structuredClone(data.value),
+            //     structuredClone(child)
+            //   );
+            // } else {
+            //   child.fValue = false;
+            //   this.checkBoxClicked(child);
+            // }
+          });
+        }
+      });
+    }
   }
 
   buttonClicked(element: any, event: any) {
@@ -736,7 +833,6 @@ export class FilterContentComponent implements OnChanges {
       console.log('output: ', saveOutput);
 
       field = { ...field, value: saveOutput, label: 'Saved search' };
-
       fieldViews['1240'].layout['x'] = 0;
       fieldViews['1240'].layout['y'] = y;
 
@@ -750,11 +846,13 @@ export class FilterContentComponent implements OnChanges {
     event.stopPropagation();
     console.log('remove chip clicked', container, child, i);
     child.fValue = false;
-    this.commonService.updateCheckBoxListener(child);
+    this.checkBoxClicked(child);
   }
 
   toggleChip(element: FieldInterface) {
-    element.fValue = structuredClone(element.data.pop());
+    element.fValue = structuredClone(
+      element.data.filter((d: string) => d !== element.fValue)[0]
+    );
     element.label = element.fValue;
     element.data.unshift(structuredClone(element.fValue));
   }
@@ -827,20 +925,25 @@ export class FilterContentComponent implements OnChanges {
   }
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    console.log('Field while creating fields ', fields);
+    console.log('Fieldview while creating fieldviews ', fieldViews);
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      data: fields,
-      // viewMapId: '00000009',
-      source: 'fields',
+      data: [fields],
+      viewMapId: this.completeViewMap._id,
+      collection: 'fields',
+      action: 1,
     };
 
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
-        this.createFieldViews(fieldViews, result.savedData);
+        if (result.data[0].status === 201) {
+          this.createFieldViews(fieldViews, result.data[0].data);
+        }
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -952,15 +1055,18 @@ export class FilterContentComponent implements OnChanges {
 
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000002',
+      // departments_id: '00000002',
       users_id: '00000001',
       roles_id: '00000001',
-      data: {
-        name: fieldId,
-        fields_id: fieldId,
-        view: fieldViews,
-      },
-      source: 'fieldviews',
+      action: 1,
+      data: [
+        {
+          name: fieldId,
+          fields_id: fieldId,
+          view: fieldViews,
+        },
+      ],
+      collection: 'fieldviews',
     };
 
     this.backendService.write(data).subscribe(
@@ -968,14 +1074,14 @@ export class FilterContentComponent implements OnChanges {
         console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
         console.log(
           '...input for insert in view map',
           structuredClone(viewMapObj)
         );
 
-        this.insertInViewMap(viewMapObj, field, result.savedData);
+        this.insertInViewMap(viewMapObj, field, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1028,15 +1134,15 @@ export class FilterContentComponent implements OnChanges {
 
       const data = {
         orgs_id: '00000002',
-        departments_id: '00000001',
+        // departments_id: '00000001',
         users_id: '00000001',
         roles_id: '00000001',
         data: {
           view: this.viewMap,
         },
-        source: 'viewmaps',
+        collection: 'viewmaps',
         // "viewMapId": "00000001",
-        query: [['_id', 'in', ['00000009']]],
+        query: [['_id', 'in', [this.completeViewMap._id]]],
       };
 
       this.backendService.updateAPI(data).subscribe(
