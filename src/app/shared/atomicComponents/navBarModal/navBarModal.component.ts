@@ -1,0 +1,177 @@
+import {
+  Component,
+  Inject,
+  OnInit,
+  AfterViewInit,
+  ViewChild,
+  ElementRef,
+  inject,
+} from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  DisplayGrid,
+  GridType,
+  CompactType,
+  GridsterConfig,
+} from 'angular-gridster2';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import { isNotPresent } from 'src/app/utilities/helpers';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+import {
+  CdkDragDrop,
+  CdkDropList,
+  CdkDragPreview,
+  CdkDrag,
+  CdkDragHandle,
+  moveItemInArray,
+} from '@angular/cdk/drag-drop';
+
+enum Mode {
+  select = 1,
+  add = 2,
+  display = 3,
+}
+@Component({
+  selector: 'app-nav-bar-modal',
+  templateUrl: './navBarModal.component.html',
+  styleUrls: ['./navBarModal.component.scss'],
+})
+export class NavBarModalComponent implements OnInit, AfterViewInit {
+  elementData: any = {};
+  constructor(
+    // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
+    public dialogRef: MatDialogRef<NavBarModalComponent>,
+    private commonService: CommonService,
+    private backendService: BackendService,
+    @Inject(MAT_DIALOG_DATA) public data: any
+  ) {}
+
+  // editMode: boolean = false;
+  transformedKey: string = '';
+  inputLabel: string = '';
+  currentMode: Mode = 1;
+  currentSelected: number = 0;
+  selectCount: number = 0;
+  selectedType: string = 'no';
+  selectedForeignKey: string = '_id';
+  selectedDatabase: string = 'application';
+
+  labels: { id: number; label: string; key: string; selected: boolean }[] = [
+    { id: 1, label: 'Option 1', key: 'hi', selected: false },
+    { id: 2, label: 'Option 2', key: 'hi', selected: false },
+    { id: 3, label: 'Option 3', key: 'hi', selected: false },
+    { id: 4, label: 'Option 4', key: 'key4', selected: false },
+    { id: 5, label: 'Option 5', key: 'key5', selected: false },
+    { id: 6, label: 'Option 6', key: 'key6', selected: false },
+    { id: 7, label: 'Option 7', key: 'key7', selected: false },
+    { id: 8, label: 'Option 8', key: 'key8', selected: false },
+    { id: 9, label: 'Option 9', key: 'key9', selected: false },
+    { id: 10, label: 'Option 10', key: 'key10', selected: false },
+    { id: 11, label: 'Option 11', key: 'key11', selected: false },
+    { id: 12, label: 'Option 12', key: 'key12', selected: false },
+  ];
+  filteredLabels = this.labels;
+
+  ngOnInit(): void {
+    // console.log("DATAAAAA",this.data);
+    // if(this.data.dropId=='newFields'){
+    //   this.currentMode=2;
+    //   console.log("KUCH TOH AAYA",this.data.dropId,this.currentMode)
+    // }
+  }
+  ngAfterViewInit(): void {}
+
+  applyFilter(filterValue: string) {
+    filterValue = filterValue.trim(); // Remove whitespace
+    filterValue = filterValue.toLowerCase(); // Convert to lowercase
+    this.filteredLabels = this.labels.filter((item) =>
+      item.label.toLowerCase().includes(filterValue)
+    );
+  }
+
+  newModel() {
+    this.currentMode = 2;
+  }
+
+  displayModel() {
+    this.currentMode = 3;
+  }
+
+  selectModel(id: number) {
+    this.selectCount++;
+    if (this.selectCount > 1) {
+      this.labels[this.currentSelected - 1].selected = false;
+      this.selectCount--;
+    }
+    this.labels[id - 1].selected = true;
+    this.currentSelected = id;
+    console.log('selected: ', this.labels[id - 1]);
+  }
+
+  transformLabel() {
+    const regex = /^[a-zA-Z]+(\s[a-zA-Z]*)?$/;
+    if (regex.test(this.inputLabel)) {
+      let parts = this.inputLabel.toLowerCase().split(' ');
+      if (parts.length > 1 && parts[1]) {
+        parts[1] = parts[1].endsWith('s') ? parts[1] : parts[1] + 's';
+      }
+      this.transformedKey = parts.join('_');
+    } else {
+      this.transformedKey = '';
+    }
+  }
+
+  onOptionSelected(value: string, dropdown: string) {
+    switch (dropdown) {
+      case 'type':
+        this.selectedType = value;
+        break;
+      case 'database':
+        this.selectedDatabase = value;
+        break;
+      case 'foreignKey':
+        this.selectedForeignKey = value;
+        break;
+      default:
+        break;
+    }
+  }
+
+  onNoClick(): void {
+    this.dialogRef.close();
+  }
+  action() {
+    if (this.currentMode == 2 && this.transformedKey != '') {
+      let newModelData: any = {
+        label: this.inputLabel,
+        key: this.transformedKey,
+        type: this.selectedType,
+        databaseType: this.selectedDatabase,
+        foreignKey: this.selectedForeignKey,
+      };
+      this.dialogRef.close(newModelData);
+    }
+    if (this.currentMode == 3) {
+      this.dialogRef.close(this.labels[this.currentSelected - 1]); //pass data here
+    }
+  }
+
+  close() {
+    console.log('close called..');
+    this.dialogRef.close();
+  }
+
+  callCta(item: FieldInterface) {
+    const editMode = this.commonService.getEditMode();
+    if (item['cta'] && item?.cta['click']) {
+      this.commonService.callCta(item);
+    }
+
+    if (!isNotPresent(item.cta) && !editMode) {
+      this.commonService.callCta(item);
+    }
+  }
+}

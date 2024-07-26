@@ -1,8 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { MagicExpressionBuilderComponent } from '../magic-expression-builder/magic-expression-builder.component';
 
 @Component({
   selector: 'app-magic-textarea',
@@ -17,28 +18,43 @@ export class MagicTextareaComponent implements OnInit {
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
+  @Input() isExpression: boolean = false;
+  openExpressionBuilder() {
+    this.dialog.open(MagicExpressionBuilderComponent, {
+      height: '80vh', // 55rem
+      width: '80vw', // 35rem
+      data: { element: this.selectedElement },
+    });
+  }
+
   ngOnInit(): void {
     this.element.fValue = JSON.stringify(this.element.fValue);
 
     this.commonService.getCodeUpdate().subscribe((newCode: any) => {
       // this.selectedElement['1240.theme'] = JSON.parse(newCode);
       // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
+      if (this.isExpression) {
+        console.log('setting expression ', this.selectedElement, newCode);
+        this.selectedElement['expr.user'] = newCode;
+        this.element.fValue = JSON.stringify(newCode);
+      } else {
+        if (
+          (newCode != undefined && newCode.includes('\n')) ||
+          newCode.includes(' ')
+        ) {
+          newCode = newCode.replace(/\n/g, '');
 
-      if (
-        (newCode != undefined && newCode.includes('\n')) ||
-        newCode.includes(' ')
-      ) {
-        newCode = newCode.replace(/\n/g, '');
-
-        newCode = this.removeSpacesOutsideQuotes(newCode);
+          newCode = this.removeSpacesOutsideQuotes(newCode);
+        }
+        this.element.fValue = newCode;
+        this.selectedElement = { ...this.selectedElement, '1240.theme': {} };
+        this.selectedElement['1240.theme'] = newCode;
+        console.log(
+          'selected element',
+          structuredClone(newCode),
+          newCode.includes('\n')
+        );
       }
-
-      this.selectedElement['1240.theme'] = newCode;
-      console.log(
-        'selected element',
-        structuredClone(newCode),
-        newCode.includes('\n')
-      );
     });
   }
   codeModalPolicy = {
@@ -190,37 +206,43 @@ export class MagicTextareaComponent implements OnInit {
     return result;
   }
   openModal() {
-    if (this.element.fValue == undefined) {
-      this.element.fValue = '{}';
-    }
-    console.log(
-      'openModal for theme',
-      structuredClone(this.element),
-      structuredClone(this.selectedElement)
-    );
+    if (this.isExpression) {
+      this.openExpressionBuilder();
+      return;
+    } else {
+      console.log('callFunction ');
+      if (this.element.fValue == undefined) {
+        this.element.fValue = '{}';
+      }
+      console.log(
+        'openModal for theme',
+        structuredClone(this.element),
+        structuredClone(this.selectedElement)
+      );
 
-    this.dialog.open(PopupComponent, {
-      height: '55rem', // 55rem
-      width: '35rem', // 35rem
-      data: {
-        buttonLabel: 'Save',
-        buttonIcon: 'save',
-        key: this.element.label,
-        theme: JSON.parse(this.element.fValue),
-        // theme: this.element.fValue,
-        elementType: 6,
-        buttonStyle: {
-          'background-color': '#282B2E !important',
-          height: '2rem !important',
-          width: '5rem !important',
-          color: '#30D5C8',
+      this.dialog.open(PopupComponent, {
+        height: '55rem', // 55rem
+        width: '35rem', // 35rem
+        data: {
+          buttonLabel: 'Save',
+          buttonIcon: 'save',
+          key: this.element.label,
+          theme: JSON.parse(this.element.fValue),
+          // theme: this.element.fValue,
+          elementType: 6,
+          buttonStyle: {
+            'background-color': '#282B2E !important',
+            height: '2rem !important',
+            width: '5rem !important',
+            color: '#30D5C8',
 
-          position: 'absolute',
-          right: '1.5rem',
+            position: 'absolute',
+            right: '1.5rem',
+          },
+          modalPolicy: this.codeModalPolicy,
+          // toBeUpdated: this.selectedElement['1240.theme'],
         },
-        modalPolicy: this.codeModalPolicy,
-        // toBeUpdated: this.selectedElement['1240.theme'],
-      },
-    });
+      });
+    }
   }
 }

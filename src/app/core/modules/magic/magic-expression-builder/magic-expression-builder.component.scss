@@ -1,0 +1,93 @@
+.expressionBuilderContainer {
+  background-color: #373a3d;
+  height: 80vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  .expressionBuilder {
+    flex: 1;
+    overflow: auto;
+    .expression {
+      display: flex;
+    }
+    .matIcon {
+      cursor: pointer;
+    }
+    .childExpression {
+      margin-left: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  .header,
+  .footer {
+    background-color: #282b2e;
+    height: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 1.5rem;
+    align-items: center;
+    .title {
+      color: #e3e6e8;
+      font-family: Poppins;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+    }
+    .closeModal {
+      cursor: pointer;
+    }
+  }
+  .footer {
+    justify-content: flex-end;
+    .saveExpression {
+      color: #30d5c8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+}
+
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: #373a3d !important;
+}
+
+.addNew {
+  font-family: Poppins;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  color: #30d5c8;
+  display: flex;
+  align-items: center;
+  margin-left: 1.5rem;
+  margin-bottom: 1.5rem;
+  mat-icon {
+    height: 0.875rem;
+  }
+}
+
+.loader {
+  --loader-size: 50px;
+  width: var(--loader-size);
+  aspect-ratio: 1;
+
+  position: absolute;
+  top: calc(50% - var(--loader-size));
+  left: calc(50% - var(--loader-size));
+
+  border-radius: 50%;
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/8px 8px
+      no-repeat,
+    conic-gradient(#0000 30%, #326ee9);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
+  mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
+  animation: l13 1s infinite linear;
+}
+@keyframes l13 {
+  100% {
+    transform: rotate(1turn);
+  }
+}

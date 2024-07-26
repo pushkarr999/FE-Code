@@ -692,7 +692,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     Object.keys(this.hamburgerItems).forEach((item: any) => {
       if (this.hamburgerItems[item].key == 'check') {
-        this.checkKey = item;
+        this.checkKey = this.hamburgerItems[item].fieldviews_id || '';
       }
     });
     //softcode this key later

@@ -15,9 +15,10 @@ import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { MagicModule } from '../magic/magic.module';
 import { AuthModule } from '../auth/auth.module';
+import { NavbarModule } from 'src/app/modules/navbar/navbar.module';
 
 @NgModule({
-  declarations: [NavbarComponent, MainComponent],
+  declarations: [MainComponent],
   imports: [
     CommonModule,
     MainRoutingModule,
@@ -27,6 +28,7 @@ import { AuthModule } from '../auth/auth.module';
     AtomicComponentsModule,
     MagicModule,
     RouterModule,
+    NavbarModule
     // AuthModule,
   ],
   exports: [AtomicComponentsModule],

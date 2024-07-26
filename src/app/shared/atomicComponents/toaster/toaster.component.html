@@ -7,10 +7,10 @@
 
     <mat-icon class="toasterIcon" [svgIcon]="getIcon()"></mat-icon>
     <div class="toasterText">
-      <div class="title">{{ data.title }}</div>
+      <div class="title" [ngClass]="{ 'successMessage': data.isSuccess,'warningMessage': data.isWarn, 'infoMessage': data.isInfo,'errorMessage': data.isError,'errorsMessage':data.isError}">{{ data.title }}</div>
       <div class="message" *ngIf="data.message?.length>0">{{data.message}}</div>
     </div>
 
-    <mat-icon class="modalCross" svgIcon="modalcross" (click)="closeToaster()"></mat-icon>
+    <mat-icon class="modalCross" [svgIcon]="getCloseIcon()" (click)="closeToaster()"></mat-icon>
   </div>
 </div>

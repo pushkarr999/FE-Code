@@ -1,0 +1,20 @@
+.checkboxContainer {
+  display: flex;
+  align-items: center;
+  height: 1rem;
+  //   padding-top: 1rem;
+  //   padding-left: 1rem;
+}
+.fontClass {
+  font-size: var(--filter-font-size);
+  font-weight: var(--filter-font-weight);
+  line-height: var(--filter-line-height);
+  color: var(--filter-field-font-color);
+  margin-left: 0.5rem;
+}
+.deleteIcon {
+  cursor: pointer;
+  height: 1rem;
+  width: 1rem;
+  margin-left: 3rem;
+}

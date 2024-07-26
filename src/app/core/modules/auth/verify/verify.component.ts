@@ -108,7 +108,7 @@ export class VerifyComponent implements OnInit {
           email: result.body.result.email,
           type: 'forgot',
         });
-        let link = 'list?collection=devices';
+        let link = 'list?collection=devices&key=devices';
         if (type == 'forgot') {
           link = 'changePassword';
           this.router

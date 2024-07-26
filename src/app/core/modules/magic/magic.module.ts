@@ -15,6 +15,10 @@ import { DirectivesModule } from 'src/app/shared/directives/directives.module';
 import { FormsModule } from '@angular/forms';
 import { MagicNavigationComponent } from './magicNavigation/magic-navigation.component';
 import { GridstackModule } from 'gridstack/dist/angular';
+import { MagicExpressionBuilderComponent } from './magic-expression-builder/magic-expression-builder.component';
+import { ExpressionComponent } from './expression/expression.component';
+import { DatePickerComponent } from 'src/app/shared/atomicComponents/datePicker/date-picker.component';
+import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
 
 @NgModule({
   declarations: [
@@ -28,8 +32,27 @@ import { GridstackModule } from 'gridstack/dist/angular';
     MagicButtonComponent,
     MagicTextareaComponent,
     MagicNavigationComponent,
+    MagicExpressionBuilderComponent,
+    ExpressionComponent,
   ],
-  imports: [CommonModule, MaterialModule, DirectivesModule,FormsModule, GridstackModule],
-  exports: [MagicNavbarComponent, MagicNavigationComponent],
+  // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
+  // exports: [
+  //   MagicNavbarComponent,
+  //   MagicNavigationComponent,
+  //   MagicExpressionBuilderComponent,
+  // ],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    DirectivesModule,
+    FormsModule,
+    GridstackModule,
+    AtomicComponentsModule, // ! importing for datepicker component should be removed when magic datepicker created
+  ],
+  exports: [
+    MagicNavbarComponent,
+    MagicNavigationComponent,
+    MagicExpressionBuilderComponent,
+  ],
 })
 export class MagicModule {}

@@ -1,5 +1,6 @@
 export default interface FieldInterface {
   gridKey?: string;
+  allowedView?: string[];
   type?: number;
   action?: string;
   stroke?: boolean;
@@ -13,6 +14,10 @@ export default interface FieldInterface {
   access?: any;
   accessControl?: boolean;
   isMultiSelect?: boolean;
+  query?: {
+    userQuery?: string[];
+    defaultQuery?: string[];
+  };
   disabled?: boolean;
   maxSelect?: number;
   pattern?: string;
@@ -42,10 +47,10 @@ export default interface FieldInterface {
   isLoading?: boolean;
   valueOptions?: Array<{
     // deviceTypeId?: any;
-    key: string;
+    key: any;
     label?: string;
     fValue?: any;
-    canEdit: boolean;
+    canEdit?: boolean;
   }>;
   placeholder?: string;
   sId?: string;
@@ -109,5 +114,13 @@ export default interface FieldInterface {
   data?: any;
   skipValidation?: boolean; // if true remove restriction or validation from component
   canBeCopied?: boolean;
+  hidden?: boolean;
+  visibleType?: number[];
+  dbConfig?: {
+    source: string;
+  };
+  relation?: {
+    source: string;
+  };
 }
     

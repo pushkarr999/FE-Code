@@ -335,8 +335,6 @@ export class TabsComponent implements AfterViewInit {
             this.renderer.setStyle(element, 'border', 'none');
         }
 
-        console.log('Unselect Key', preSelectedElement, elementKey);
-
         //This condition de-selects selected element when selected element if clicked
         if (
           preSelectedElement.grid == GRID_TYPES[5] &&

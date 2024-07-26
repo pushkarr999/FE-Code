@@ -56,6 +56,9 @@ import {
   GridStackOptions,
   GridStackWidget,
 } from 'gridstack';
+import { ValOptionsComponent } from '../valOptions/valOptions.component';
+import { MatDialog } from '@angular/material/dialog';
+import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 
 @Component({
   selector: 'app-form-builder',
@@ -144,7 +147,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     staticGrid: true,
     sizeToContent: true,
     handle: '.drag',
-    disableDrag: true,
+    disableDrag: false,
     disableResize: true,
     cellHeight: 48,
     margin: 0,
@@ -159,9 +162,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       handle: '.drag',
       scroll: true,
     },
-    resizable: {
-      handles: 'e, se, s, sw, w',
-    },
+    // resizable: {
+    //   handles: 'e, se, s, sw, w',
+    // },
   };
 
   getObjectValues(obj: FieldInterface): any[] {
@@ -209,6 +212,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
   }
   constructor(
+    private dialog: MatDialog,
     private formBuilder: FormBuilder, // angular form builder used to create form.,
     private commonService: CommonService,
     private backendService: BackendService,
@@ -220,6 +224,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
+    console.log('Received this element', this.element);
 
     // this.gridsterPolicy=ele
     this.addControls();
@@ -798,7 +803,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             };
 
             if (data.length > 0 || item.key != undefined)
-              this.onEmptyCellForm(item, layout);
+              this.onEmptyCellForm(item, layout, id);
             this.setGridStackOptions();
           } else {
             console.log('Ineligible item dropped onto grid; reverting...');
@@ -814,26 +819,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         }
       );
-
-      // Apply styles initially and whenever a drag event occurs
-      // this.grid.on('dragstart', () => {
-      //   console.log('Applying styles now dragstart');
-      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
-      // });
-      // this.grid.on('drag', () => {
-      //   console.log('Applying styles now drag');
-      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
-      // });
-      // this.grid.on('dragstop', () => {
-      //   console.log('Applying styles now dragstop');
-      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
-      // });
-
-      // // Optional: re-run the update function whenever new items are added to the grid
-      // this.grid.on('added', () => {
-      //   console.log('Applying styles now added');
-      //   applyPlaceholderStyles(); // Apply styles when dragstart event occurs
-      // });
     }
   }
   addControls() {
@@ -942,7 +927,112 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
   }
 
-  onEmptyCellForm(item: any, itemComponent: any) {
+  openValOptionsDialog(
+    fields: FieldInterface,
+    fieldViews: FieldInterface,
+    action: string
+  ): void {
+    const dialogRef = this.dialog.open(ValOptionsComponent, {
+      height: '620px',
+      width: '320px',
+      data: { action },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      // this.createFields(fields, fieldViews);
+      console.log(result.action.action, 'bro this is the action for modal');
+      if (result.action.action == 'create') {
+        console.log(result.action, 'bro this is the action for modal');
+        const valOptions = result.labels.map(
+          (r: { id: number; label: string; key: string; edit: boolean }) => ({
+            label: r.label,
+            key: r.key,
+          })
+        );
+        console.log('Fields ', fields, 'fieldViews', fieldViews);
+        console.log(valOptions, 'The valoptions dialog was closed');
+        fields = { ...fields, valueOptions: valOptions };
+        this.createFields(fields, fieldViews);
+      }
+    });
+  }
+
+  openRelatedDialog(
+    fields: FieldInterface,
+    fieldViews: FieldInterface,
+    buttonId: string
+  ): void {
+    const dialogRef = this.dialog.open(RelatedModalComponent, {
+      height: '539px',
+      width: '320px',
+      data: { buttonId },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      console.log(
+        'helo',
+        result,
+        'The RelatedModal dialog was closed breadcrumb:',
+        result.breadcrumb
+      );
+      if (result.buttonId == '6') {
+        const relations = {
+          source: result.object['relation.source'],
+          queryKey: result.object.key,
+          projectionKey: 'name',
+          localKey: '_id',
+        };
+        fields = { ...fields, relation: relations };
+      } else if (result.buttonId == '7') {
+        const relations = {
+          source: result.object.key,
+          queryKey: '_id',
+          projectionKey: 'name',
+        };
+        fields = { ...fields, relation: relations };
+      } else if (result.buttonId == '8') {
+        const relations = {
+          source: result.object.key,
+          queryKey: '_id',
+          projectionKey: 'name',
+        };
+        fields = { ...fields, relation: relations };
+      }
+      // else if(result.buttonId == '9'){
+      //   const relations = {
+      //     source: result.object["relation.source"],
+      //     queryKey: result.object.key,
+      //     projectionKey: "name",
+      //     localKey: "_id"
+      //   }
+      //   fields = {...fields, relation: relations}
+      // }
+      else if (result.buttonId == '9') {
+        if (result.breadcrumb.length > 0 && result.object.type == '7') {
+          const relations = {
+            source: result.object['relation.source'],
+            projectionKey: 'name',
+            queryKey: '_id',
+          };
+          fields = { ...fields, relation: relations };
+        }
+        if (result.breadcrumb.length > 1 && result.object.type != '7') {
+          console.log('level 0 field updated ');
+          const relations = {
+            source: result.object['dbConfig.source'],
+            projectionKey: result.object.key,
+            queryKey: '_id',
+            localKey: result.breadcrumb[result.breadcrumb.length - 1].key,
+          };
+          fields = { ...fields, relation: relations };
+        }
+      }
+      console.log('helloooo', fields);
+      this.createFields(fields, fieldViews);
+    });
+  }
+
+  onEmptyCellForm(item: any, itemComponent: any, id: string) {
     const keysInPolicy = Object.keys(
       structuredClone(this.gridsterPolicy) || {}
     );
@@ -961,7 +1051,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
-      this.createFields(fields, fieldViews);
+      console.log(item, 'thisisitemman');
+      if (id == '5') this.openValOptionsDialog(fields, fieldViews, item.action);
+      else if (id == '6' || id == '7' || id == '8' || id == '9') {
+        this.openRelatedDialog(fields, fieldViews, id);
+      } else {
+        this.createFields(fields, fieldViews);
+      }
     } else if (
       action === 'existingFields' &&
       !keysInPolicy.includes(item._id)
@@ -976,14 +1072,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       this.createExistingFieldViews(itemComponent, item);
     } else {
-      console.log(
-        'These are present now',
-        keysInPolicy,
-        item._id,
-        item,
-        structuredClone(this.gridsterPolicy)
-      );
-
       this.throwError('Cannot add same field twice');
     }
   }
@@ -1004,18 +1092,19 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      data: fields,
+      data: [fields],
       viewMapId: this.viewMapId.substring(0, 8),
-      source: 'fields',
+      collection: 'fields',
+      action: 1,
     };
 
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
-        this.createFieldViews(fieldViews, result.savedData);
+        this.createFieldViews(fieldViews, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1063,7 +1152,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     };
 
     const data = {
-      orgs_id: '00000001',
+      orgs_id: '00000002',
       departments_id: '00000002',
       users_id: '00000001',
       roles_id: '00000001',
@@ -1126,16 +1215,19 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let fieldKey: string = field.key || '';
 
     const data = {
-      orgs_id: '00000001',
-      departments_id: '00000002',
+      orgs_id: '00000002',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      data: {
-        name: fieldId,
-        fields_id: fieldId,
-        view: fieldViews,
-      },
-      source: 'fieldviews',
+      data: [
+        {
+          name: fieldId,
+          fields_id: fieldId,
+          view: fieldViews,
+        },
+      ],
+      collection: 'fieldviews',
+      action: 1,
     };
 
     this.backendService.write(data).subscribe(
@@ -1143,10 +1235,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
 
-        this.insertInViewMap(viewMapObj, field, result.savedData);
+        this.insertInViewMap(viewMapObj, field, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1202,13 +1294,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
       data: {
         view: this.viewMap,
       },
-      source: 'viewmaps',
+      collection: 'viewmaps',
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };

@@ -26,8 +26,8 @@ const routes: Routes = [
       },
       {
         path: 'changePassword',
-        canActivate: [AuthGuard],
         component: ChangePasswordComponent,
+        canActivate: [AuthGuard],
       },
 
       {

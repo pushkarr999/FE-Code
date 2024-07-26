@@ -57,10 +57,40 @@
   user-select: none; /* Standard */
 }
 
-.grid-stack {
+.fullHeight {
   height: 100% !important;
 }
 
-::ng-deep .grid-stack > .grid-stack-item{
+.auto-grid-stack {
+  height: auto !important;
+}
+
+.overlayHidden {
+  // position: absolute;
+  // bottom: 0;
+  // background: rgb(0, 0, 0);
+  // background: rgba(0, 0, 0, 0.5); /* Black see-through */
+  // color: #f1f1f1;
+  // // width: 100%;
+  // transition: 0.5s ease;
+  // // opacity:0;
+  // color: white;
+  // font-size: 20px;
+  // padding: 20px;
+  // text-align: center;
+}
+
+.hiddenElement {
+  border: 1px solid #e6e6e6;
+  // background-color: #e6e6e6;
+  background: repeating-linear-gradient(
+    45deg,
+    #e6e6e6,
+    #e6e6e6 10px,
+    #f7f8f9 10px,
+    #f7f8f9 20px
+  );
+}
+::ng-deep .grid-stack > .grid-stack-item {
   min-width: 0 !important;
 }

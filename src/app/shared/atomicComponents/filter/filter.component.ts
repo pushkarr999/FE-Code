@@ -1,7 +1,33 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import {
+  Component,
+  Inject,
+  Input,
+  Renderer2,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
+import { MatMenuTrigger } from '@angular/material/menu';
+import { ActivatedRoute, Router } from '@angular/router';
+import {
+  GridItemHTMLElement,
+  GridStack,
+  GridStackNode,
+  GridStackOptions,
+} from 'gridstack';
+import { GridstackComponent } from 'gridstack/dist/angular';
+import { BehaviorSubject, Subject, Subscription } from 'rxjs';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
-import {EnumInterface} from 'src/app/utilities/interfaces/common.interface';
+import {
+  getKeysFromViewMap,
+  makeGridsterPolicy,
+  newGETFormat,
+} from 'src/app/utilities/helpers';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
   selector: 'app-filter',
@@ -9,6 +35,18 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./filter.component.scss'],
 })
 export class FilterComponent {
+  collection: any;
+  viewMapKey: any;
+  constructor(
+    private backendService: BackendService,
+    private renderer: Renderer2,
+    @Inject(DOCUMENT) private document: Document,
+    private activatedRoute: ActivatedRoute,
+    private route: Router,
+    private commonService: CommonService
+  ) {}
+  @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
+  @ViewChild('menu') filterMenu!: MatMenuTrigger;
   @Input() element: FieldInterface = {
     valRepresentation: 10,
     isVisible: {
@@ -204,8 +242,25 @@ export class FilterComponent {
       'background-color': 'blue',
     },
   };
-  @ViewChild('filterMenu') filterMenu!: any;
+  @Input() isMagicModeEnabled: boolean = false;
+  testFlag: boolean = false;
+
+  policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
+
+  viewMap!: ViewMapInterface;
+  completeViewMap!: any;
+  fieldViewIds: string[] = [];
+  fieldProjection: any = {};
+  dataPack: any = {
+    completeViewMap: {},
+    filterPolicy: {
+      header: {},
+      body: {},
+      footer: {},
+    },
+  };
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
+
   toggleElement = {
     key: 'toggleElement',
     fValue: '&',
@@ -213,23 +268,374 @@ export class FilterComponent {
     data: ['&', '||', '!'],
   };
 
-  isFilterVisible: boolean = false;
+  filterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
+    header: {},
+    body: {},
+    footer: {},
+  };
 
-  showFilterMenu() {
-    // console.log("element",this.filterMenu);
-    // const nativeElement = this.filterMenu.nativeElement;
+  headerGrid!: GridStack;
+  bodyGrid!: GridStack;
+  footerGrid!: GridStack;
 
-    // // Adding a CSS class to the native element
-    // if(this.isFilterVisible){
-    //   nativeElement.classList.remove('show');
-    // }
-    // else{
-    //   nativeElement.classList.add('show');
-    // }
+  headerOptions!: GridStackOptions;
+  bodyOptions!: GridStackOptions;
+  unitOptions!: GridStackOptions;
+  footerOptions!: GridStackOptions;
+  updateSubscription!: Subscription;
 
-    this.isFilterVisible = !this.isFilterVisible;
+  activatedRouteSubscription!: Subscription;
+
+  ngOnInit() {
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+          this.viewMapKey = params['key'];
+          this.commonService.setNavigationKey(this.viewMapKey);
+          this.getViewMap('');
+        }
+        if (params['key'] == undefined) {
+          this.route.navigateByUrl('noPageFound');
+        }
+      }
+    );
+    console.log('on init', structuredClone(this.element));
+    //! Do not remove this
+    this.getViewMap('00000009');
+    this.commonService.getPageListener().subscribe((page: number) => {
+      // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
+
+      this.getViewMap('00000009');
+    });
+
+    this.updateSubscription = this.commonService
+      .getUpdateListener()
+      .subscribe((data: any) => {
+        console.log('updateListener', structuredClone(data));
+
+        this.getViewMap('00000009');
+      });
+  }
+  ngOnDestroy() {
+    this.updateSubscription && this.updateSubscription.unsubscribe();
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    console.log(
+      'on changes',
+      structuredClone(this.filterPolicy),
+      structuredClone(this.viewMap)
+    );
+  }
+  ngAfterViewInit() {
+    console.log('after view init');
   }
 
+  setGridStackOptions() {
+    this.headerOptions = {
+      animate: false,
+      handle: '.drag',
+      disableDrag: true,
+      disableResize: true,
+      cellHeight: 40,
+      margin: 0,
+      float: true,
+      minRow: 1,
+      maxRow: 0,
+      acceptWidgets: false,
+      draggable: {
+        handle: '.drag',
+        scroll: true,
+      },
+    };
+
+    this.bodyOptions = {
+      animate: true,
+      handle: '.drag',
+      disableDrag: false,
+      disableResize: true,
+      cellHeight: 286,
+      margin: 0,
+      float: true,
+      minRow: 1,
+      maxRow: 1,
+      acceptWidgets: true,
+      draggable: {
+        handle: '.drag',
+        scroll: true,
+      },
+    };
+    this.unitOptions = {
+      animate: true,
+      handle: '.drag',
+      disableDrag: false,
+      disableResize: true,
+      cellHeight: 32,
+      margin: 0,
+      float: true,
+      minRow: 9,
+      maxRow: 1000,
+      acceptWidgets: true,
+      draggable: {
+        handle: '.drag',
+        scroll: true,
+      },
+    };
+    this.footerOptions = {
+      animate: false,
+      handle: '.drag',
+      disableDrag: false,
+      disableResize: true,
+      cellHeight: 4,
+      margin: 0,
+      float: true,
+      minRow: 49,
+      maxRow: 49,
+      acceptWidgets: false,
+      draggable: {
+        handle: '.drag',
+        scroll: true,
+      },
+    };
+  }
+  private updateOverlayZIndex() {
+    const overlayContainer = this.document.querySelector(
+      '.cdk-overlay-container'
+    );
+    if (overlayContainer) {
+      const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
+      this.renderer.setStyle(overlayContainer, 'z-index', zIndex);
+    }
+  }
+  private initializeGridStack(): void {
+    console.log('initializing in filter component..');
+
+    //> header
+    const header = document.getElementById('headerGrid');
+    if (header) {
+      if (this.headerGrid) {
+        this.headerGrid.destroy();
+      }
+      // this.setGridStackOptions();
+
+      this.headerGrid = GridStack.init(this.headerOptions, header);
+
+      this.headerGrid.column(12, 'none');
+    }
+    //> body
+    const body = document.getElementById('bodyGrid');
+    if (body) {
+      if (this.bodyGrid) {
+        this.bodyGrid.destroy();
+      }
+
+      // this.setGridStackOptions();
+      this.bodyGrid = GridStack.init(this.bodyOptions, body);
+
+      this.bodyGrid.column(3, 'none');
+
+      const filterBody = this.filterPolicy['body'];
+      const sections = Object.keys(filterBody);
+      console.log(
+        'grid init in body..',
+        structuredClone(this.filterPolicy),
+        sections
+      );
+
+      console.log(
+        '...check',
+        structuredClone(sections),
+        structuredClone(filterBody)
+      );
+      sections.forEach((section: any, i: any) => {
+        let currentGrid!: GridStack;
+        const unitSection = document.getElementById(section);
+        if (unitSection) {
+          if (currentGrid) {
+            currentGrid.destroy();
+          }
+          currentGrid = GridStack.init(this.unitOptions, unitSection);
+          currentGrid.column(12, 'none');
+        }
+      });
+    }
+
+    //> footer
+    const footer = document.getElementById('footerGrid');
+    if (footer) {
+      if (this.footerGrid) {
+        this.footerGrid.destroy();
+      }
+      // this.setGridStackOptions();
+      this.footerGrid = GridStack.init(this.footerOptions, footer);
+
+      this.footerGrid.column(12, 'none');
+    }
+    console.log('initialized..', this.bodyGrid);
+  }
+
+  getViewMap(_id: string) {
+    // const data = {
+    //   orgs_id: '00000002',
+    //   // departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     // projection: {},
+    //     query: '',
+    //   },
+    //   fieldViews: [],
+    //   collection: 'viewmaps',
+    // };
+    const data = {
+      orgs_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      actionType: 3,
+      key: this.viewMapKey,
+      source: this.collection,
+      viewType: 3,
+    };
+
+    this.backendService.getViewMap(data).subscribe(
+      (result: any) => {
+        console.log('...getViewMap result');
+
+        console.log('!! response from read', result);
+
+        this.completeViewMap = result.data[0];
+        this.viewMap = result.data[0].view;
+        // this.sourceCollection = result.result.data.source;
+
+        const [
+          fieldKeys,
+          fieldViewIDs,
+          tableKeys,
+          tableViewIDs,
+          tableProjection,
+        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+
+        let query: any = '';
+        let projection = fieldKeys;
+        let fieldviews_id: string[] = fieldViewIDs || [];
+
+        this.fieldViewIds = fieldViewIDs || [];
+        this.fieldProjection = projection;
+
+        // setTimeout(() => {
+        this.getViewData(query, projection, fieldviews_id);
+        // }, 5000);
+      },
+      (error) => {
+        console.log('!! error from read', error);
+      }
+    );
+  }
+  getViewData(query: any, projection: any, fieldviews_id: string[]) {
+    console.log(
+      'getviewdata...',
+      structuredClone(projection),
+      fieldviews_id,
+      query
+    );
+
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
+
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: {
+    //     projection: projection,
+    //     query: query,
+    //     fieldViews: fieldviews_id,
+    //   },
+    //   collection: 'devices',
+    // };
+
+    const data = {
+      orgs_id: '00000002',
+      // departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: newFieldFormat,
+      fieldViews: fieldviews_id,
+      collection: 'devices',
+    };
+
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        console.log('...getViewData result');
+        console.log('!! response from read', result);
+        // ! softCode this later
+        this.filterPolicy['header'] = structuredClone(
+          this.viewMap.header
+        ) as any;
+        makeGridsterPolicy(
+          this.filterPolicy['header'],
+          result.result.fields,
+          result.result.fieldView,
+          {}
+        );
+
+        this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
+        makeGridsterPolicy(
+          this.filterPolicy['body'],
+          result.result.fields,
+          result.result.fieldView,
+          {}
+        );
+
+        this.filterPolicy['footer'] = structuredClone(
+          this.viewMap.footer
+        ) as any;
+        makeGridsterPolicy(
+          this.filterPolicy['footer'],
+          result.result.fields,
+          result.result.fieldView,
+          {}
+        );
+
+        // this.dataPack.completeViewMap = this.completeViewMap;
+        // this.dataPack.filterPolicy = this.filterPolicy;
+        // this.policyUpdate.next(this.dataPack);
+
+        this.filterPolicy = { ...this.filterPolicy };
+        this.completeViewMap = { ...this.completeViewMap };
+
+        // <<<<<<<<<<<<<<
+        // this.commonService.setNavbarPolicy(this.filterPolicy);
+        // this.route.queryParams.subscribe((params) => {
+        //   if (params['magic'] != undefined) {
+        //     this.magicModeEnabled = params['magic'];
+        //     if (this.magicModeEnabled) {
+        //       setTimeout(() => {
+        //         this.openMagicMode();
+        //       }, 200);
+        //     }
+        //   }
+        // });
+      },
+      (error) => {
+        console.log('!! error from read', error);
+      }
+    );
+  }
+  // showFilterMenu() {
+  //   console.log('...showFilterMenu');
+
+  //   this.getViewMap('00000009');
+  // }
+  menuOpened() {
+    this.testFlag = true;
+    console.log('... menu opened');
+    this.commonService.setFilterMenuOpen();
+    // this.commonService
+    // this.setGridStackOptions();
+    // this.initializeGridStack();
+  }
   stopPropagation(event: Event) {
     event.stopPropagation();
   }
@@ -322,43 +728,18 @@ export class FilterComponent {
     });
   }
 
-  // removeChip(filter: any, fValue: any, index: number) {
-  //   console.log('remove chip..', filter, fValue, index);
+  removeChip(filter: any, section: any, index: number) {
+    console.log('remove chip..', filter, section.fValue, index);
 
-  //   const ind = fValue.findIndex((obj: any) => obj.key === filter.key);
-  //   if (ind != 0) {
-  //     fValue.splice(index - 1, 2);
-  //   } else if (ind == 0) {
-  //     fValue.splice(index, 2);
-  //   }
-  //   // fValue = fValue.filter((obj:string)  => obj !== filter);
-  //   if (this.element.childs !== undefined) {
-  //     this.element.childs['Filter'].fValue = fValue;
-
-  //     //remove the check from filter section
-  //     if (this.element.childs['Filter'].childs !== undefined) {
-  //       for (let child in this.element.childs['Filter'].childs) {
-  //         if (this.element.childs['Filter'].childs[child].key == filter.key) {
-  //           this.element.childs['Filter'].childs[child].fValue = false;
-  //         }
-  //       }
-  //     }
-  //     this.element.fValue[0].data = fValue;
-  //   }
-  // }
-
-  removeChip(filter: any, abc: any, index: number) {
-    console.log('remove chip..', filter, abc.fValue, index);
-
-    const ind = abc.fValue.findIndex((obj: any) => obj.key === filter.key);
+    const ind = section.fValue.findIndex((obj: any) => obj.key === filter.key);
     if (ind != 0) {
-      abc.fValue.splice(index - 1, 2);
+      section.fValue.splice(index - 1, 2);
     } else if (ind == 0) {
-      abc.fValue.splice(index, 2);
+      section.fValue.splice(index, 2);
     }
     // fValue = fValue.filter((obj:string)  => obj !== filter);
     if (this.element.childs !== undefined) {
-      this.element.childs['Filter'].fValue = abc.fValue;
+      this.element.childs['Filter'].fValue = section.fValue;
 
       //remove the check from filter section
       if (this.element.childs['Filter'].childs !== undefined) {
@@ -368,7 +749,7 @@ export class FilterComponent {
           }
         }
       }
-      this.element.fValue[0].data = abc.fValue;
+      this.element.fValue[0].data = section.fValue;
     }
   }
 
@@ -378,3 +759,71 @@ export class FilterComponent {
     element.data.unshift(structuredClone(element.fValue));
   }
 }
+
+/*
+
+<mat-menu class="customMenu" #menu="matMenu" xPosition="before" [hasBackdrop]="!isMagicModeEnabled">
+  <div class="grid-stack editable menu-header" id="headerGrid" (click)="$event.stopPropagation()">
+    <div class="grid-stack-item headerItems" *ngFor="let ele of filterPolicy['header'] | keyvalue; let i = index"
+      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
+      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
+      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div>
+
+    </div>
+  </div>
+  <!-- <div class="grid-stack editable menu-body" id="bodyGrid">
+    <div class="grid-stack-item bodyItems" *ngFor="let ele of filterPolicy['body'] | keyvalue; let i = index"
+      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
+      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
+      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}{{ele.value['1240'].layout.y}}</div>
+    </div>
+  </div>
+  <div class="grid-stack editable menu-footer" id="footerGrid">
+    <div class="grid-stack-item footerItems" *ngFor="let ele of filterPolicy['footer'] | keyvalue; let i = index"
+      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
+      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
+      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div>
+
+    </div>
+  </div> -->
+  <ng-container>
+    <!-- <div class="grid-stack bodyContainer" *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index">
+      <div class="grid-stack editable menu-body" id="bodyGrid">
+        <div class="grid-stack-item bodyItems" *ngFor="let ele of section.value.childs | keyvalue; let i = index"
+          [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
+          [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
+          <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}{{ele.value['1240'].layout.y}}
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+
+    <div class="grid-stack" id="bodyGrid" (click)="$event.stopPropagation()">
+      <div class="grid-stack-item" *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index"
+        [attr.gs-x]="section.value['1240'].layout.x" [attr.gs-y]="section.value['1240'].layout.y"
+        [attr.gs-w]="section.value['1240'].layout.cols" [attr.gs-h]="section.value['1240'].layout.rows">
+
+        <div gs-autoPosition="false" class="grid-stack-content">
+          <div class="grid-stack" [id]="section.key">
+            <div class="grid-stack-item" [attr.gs-x]="1" [attr.gs-y]="0">
+              <div class="grid-stack-content">
+                hii{{section.key}}
+              </div>
+            </div>
+            <!-- <div class="grid-stack-item">
+              <div class="grid-stack-content">
+                hello{{section.key}}
+              </div>
+            </div> -->
+
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </ng-container>
+</mat-menu>
+
+*/

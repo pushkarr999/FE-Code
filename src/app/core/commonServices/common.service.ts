@@ -45,10 +45,13 @@ export class CommonService {
   rememberMe!: boolean;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   userDetails!: UserDetailInterface;
+  navigationKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
+  private filterMenuListener = new Subject<any>();
+  private checkBoxListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
   private magicModeToggleListener = new Subject<{
@@ -56,6 +59,7 @@ export class CommonService {
   }>();
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
+  private updateListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface>();
@@ -76,10 +80,66 @@ export class CommonService {
     element: GridHTMLElement;
   }>();
   private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private navigationKeyListener = new BehaviorSubject<string>('');
+  private navbarViewMapListener = new BehaviorSubject<any>('');
+  private toggledExpressionBuilderOperatorSubscription =
+    new BehaviorSubject<boolean>(false);
   private navbarPolicyListener = new BehaviorSubject<{
     [key: string]: { [key: string]: FieldInterface };
   }>({});
 
+  setFilterMenuOpen() {
+    this.filterMenuListener.next('');
+  }
+  getFilterMenuOpenListener() {
+    return this.filterMenuListener.asObservable();
+  }
+
+  private triggerGetViewMap = new BehaviorSubject<any>([]);
+  private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
+
+  tableColumns!: {
+    key: string;
+    label: string;
+  }[];
+  private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
+    this.tableColumns
+  );
+  getTableColumnsListener() {
+    return this.tableColumnsListener.asObservable();
+  }
+  setTableColums(columns: typeof this.tableColumns) {
+    this.tableColumns = columns;
+    console.log('columns in commonService: ', this.tableColumns);
+    this.tableColumnsListener.next(columns);
+  }
+
+  setUpdate(element: any) {
+    this.updateListener.next(element);
+  }
+  getUpdateListener() {
+    return this.updateListener.asObservable();
+  }
+  updateCheckBoxListener(data: any) {
+    this.checkBoxListener.next(data);
+  }
+  getCheckBoxListener() {
+    return this.checkBoxListener.asObservable();
+  }
+
+  getTriggerGetViewMap() {
+    return this.triggerGetViewMap.asObservable();
+  }
+  setTriggerGetViewMap(data: any) {
+    this.triggerGetViewMap.next(data);
+  }
+
+  getCommonViewMapSubscription() {
+    return this.setCommonViewMapSubscription.asObservable();
+  }
+  setCommonViewMap(data: any, id?: string) {
+    this.setCommonViewMapSubscription.next({ isCommon: data, id: id });
+  }
   getWidgetDropped() {
     return this.widgetDropped.asObservable();
   }
@@ -101,6 +161,12 @@ export class CommonService {
     this.showHiddenELementListener.next(state);
   }
 
+  setNavigationKey(key: string) {
+    this.navigationKey = key;
+  }
+  getNavigationKey() {
+    return this.navigationKey;
+  }
   getWidgetDragStop() {
     return this.widgetDragStop.asObservable();
   }
@@ -183,6 +249,7 @@ export class CommonService {
       localStorage.setItem('rememberMe', rememberMe as any);
     } else {
       localStorage.setItem('rememberMe', rememberMe as any);
+
       sessionStorage.setItem('accessToken', accessToken);
       sessionStorage.setItem('refreshToken', refreshToken);
     }
@@ -201,11 +268,18 @@ export class CommonService {
   getAuthDetail() {
     return this.authDetail;
   }
+
   getAccessToken() {
     return this.accessToken;
   }
   getRefreshToken() {
     return this.refreshToken;
+  }
+  setNavbarViewMap(viewMap: any) {
+    return this.navbarViewMapListener.next(viewMap);
+  }
+  getNavbarViewMapSubscription() {
+    return this.navbarViewMapListener.asObservable();
   }
 
   setCompleteViewMap(completeViewMap: any) {
@@ -427,5 +501,12 @@ export class CommonService {
 
   clearGlobalSave() {
     this.globalSaveForms = {};
+  }
+
+  setToggleinExpressionBuilder() {
+    this.toggledExpressionBuilderOperatorSubscription.next(true);
+  }
+  getToggledExpressionBuilderOperatorSubscription() {
+    return this.toggledExpressionBuilderOperatorSubscription.asObservable();
   }
 }

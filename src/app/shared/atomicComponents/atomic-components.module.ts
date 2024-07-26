@@ -43,6 +43,7 @@ import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-build
 import { DatePickerComponent } from './datePicker/date-picker.component';
 import { TimepickerComponent } from './timepicker/timepicker.component';
 import { DateTimePickerComponent } from './dateTimePicker/date-time-picker.component';
+import { ValOptionsComponent } from './valOptions/valOptions.component';
 import { PopupComponent } from './popup/popup.component';
 import { ImageComponent } from './image/image.component';
 import { CardComponent } from './card/card.component';
@@ -52,6 +53,11 @@ import { CodeEditorComponent } from './codeEditor/code-editor.component';
 import { DebounceClickDirective } from '../directives/debounceClick.directive';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { RadioButtonComponent } from './radioButton/radio-button.component';
+import { NoPageFoundComponent } from './no-page-found/no-page-found.component';
+import { FilterContentComponent } from './filterContent/filter-content.component';
+import { CustomCheckBoxComponent } from './customCheckBox/custom-check-box.component';
+import { NavBarModalComponent } from './navBarModal/navBarModal.component';
+import { RelatedModalComponent } from './relatedModal/relatedModal.component';
 
 @NgModule({
   declarations: [
@@ -93,10 +99,15 @@ import { RadioButtonComponent } from './radioButton/radio-button.component';
     CardComponent,
     FloatingWindowComponent,
     // ToolTipRendererDirective,
-    PopupComponent,
+    ValOptionsComponent,
     CodeEditorComponent,
     CodeEditorComponent,
     RadioButtonComponent,
+    NoPageFoundComponent,
+    FilterContentComponent,
+    CustomCheckBoxComponent,
+    NavBarModalComponent,
+    RelatedModalComponent,
   ],
   imports: [
     CommonModule,
@@ -149,6 +160,10 @@ import { RadioButtonComponent } from './radioButton/radio-button.component';
     PopupComponent,
     CodeEditorComponent,
     RadioButtonComponent,
+    FilterContentComponent,
+    NavBarModalComponent,
+    RelatedModalComponent,
+    ValOptionsComponent,
   ],
 })
 export class AtomicComponentsModule {}

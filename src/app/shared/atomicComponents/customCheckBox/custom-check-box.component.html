@@ -1,0 +1,6 @@
+<div class="checkboxContainer">
+    <input type="checkbox" [id]="completeElement.key" [name]="completeElement.label" 
+        (change)="selectedElement($event)">
+    <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label>
+    <mat-icon *ngIf="completeElement.visibility == 0" class="deleteIcon" (click)="deleteClicked()" [svgIcon]="'delete'"></mat-icon>
+</div>

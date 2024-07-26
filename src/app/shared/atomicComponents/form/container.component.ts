@@ -683,7 +683,7 @@ export class ContainerComponent {
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
           if (
-            CONTAINER_FIELDS[dropId][id] ||
+            CONTAINER_FIELDS[dropId].includes(id) ||
             CONTAINER_FIELDS[dropId] == true
           ) {
             this.commonService.setWidgetDropped(previousWidget.el);
@@ -910,11 +910,11 @@ export class ContainerComponent {
     fieldViews[1240].layout.rows += 2;
     const fieldViewData = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
       data: { view: { ...fieldViews } },
-      source: 'fieldviews',
+      collection: 'fieldviews',
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.child[formKey].fieldviews_id]]],
     };
@@ -1203,19 +1203,21 @@ export class ContainerComponent {
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      data: fields,
+      data: [fields],
+      action: 1,
+      typeId: '',
       viewMapId: this.viewMapId.substring(0, 8),
-      source: 'fields',
+      collection: 'fields',
     };
 
     console.log('data of create fields', data, this.gridKey);
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
-        this.createFieldViews(fieldViews, result.savedData);
+        this.createFieldViews(fieldViews, result.data[0].data); //! ONLY HANDLING FOR SINGLE CREATE
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1261,7 +1263,7 @@ export class ContainerComponent {
     };
 
     const data = {
-      orgs_id: '00000001',
+      orgs_id: '00000002',
       departments_id: '00000002',
       users_id: '00000001',
       roles_id: '00000001',
@@ -1318,16 +1320,19 @@ export class ContainerComponent {
     let fieldKey: string = field.key || '';
 
     const data = {
-      orgs_id: '00000001',
-      departments_id: '00000002',
+      orgs_id: '00000002',
+      // departments_id: '00000002',
       users_id: '00000001',
       roles_id: '00000001',
-      data: {
-        name: fieldId,
-        fields_id: fieldId,
-        view: fieldViews,
-      },
-      source: 'fieldviews',
+      data: [
+        {
+          name: fieldId,
+          fields_id: fieldId,
+          view: fieldViews,
+        },
+      ],
+      action: 1,
+      collection: 'fieldviews',
     };
 
     this.backendService.write(data).subscribe(
@@ -1335,10 +1340,10 @@ export class ContainerComponent {
         console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
 
-        this.insertInViewMap(viewMapObj, field, result.savedData);
+        this.insertInViewMap(viewMapObj, field, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1386,13 +1391,13 @@ export class ContainerComponent {
 
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
       data: {
         view: this.viewMap,
       },
-      source: 'viewmaps',
+      collection: 'viewmaps',
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };

@@ -16,6 +16,7 @@ import {
 import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { Router } from '@angular/router';
+import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
   selector: 'app-navbar',
@@ -120,7 +121,7 @@ export class NavbarComponent implements AfterViewInit {
     scrollSpeed: 20,
     enableEmptyCellClick: false,
     enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: false,
+    enableEmptyCellDrop: true,
     enableEmptyCellDrag: false,
     emptyCellDragMaxCols: 50,
     emptyCellDragMaxRows: 50,
@@ -198,7 +199,8 @@ export class NavbarComponent implements AfterViewInit {
   };
 
   // @Input() policy: any;
-
+  @Input() navBarPolicy!: ViewMapInterface;
+  @Input() viewMap!: ViewMapInterface;
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {
     header: {
       ICON1: {
@@ -544,8 +546,18 @@ export class NavbarComponent implements AfterViewInit {
       },
     },
   };
-
+  magicMode: boolean = false;
   ngOnInit() {
+    console.log(
+      'navbar policy in navbar ',
+      this.policy,
+      'viewMap ',
+      this.viewMap
+    );
+    if (this.router.url.includes('magic')) {
+      this.magicMode = true;
+      console.log('magicMode value', this.magicMode);
+    }
     this.commonService
       .getGridsterListener()
       .subscribe((gridsterPolicy: any) => {
