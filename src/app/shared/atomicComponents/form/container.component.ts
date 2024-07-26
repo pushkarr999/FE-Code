@@ -104,7 +104,7 @@ export class ContainerComponent {
       scroll: true,
     },
     //resizable: {
-     // handles: 'e, se, s, sw, w',
+    // handles: 'e, se, s, sw, w',
     //},
   };
 
@@ -554,7 +554,7 @@ export class ContainerComponent {
         scroll: true,
       },
       //resizable: {
-       // handles: 'e, se, s, sw, w',
+      // handles: 'e, se, s, sw, w',
       //},
     };
   }
@@ -597,7 +597,7 @@ export class ContainerComponent {
           scroll: true,
         },
         //resizable: {
-         // handles: 'e, se, s, sw, w',
+        // handles: 'e, se, s, sw, w',
         //},
       };
       this.grid = GridStack.init(this.rowOptions, element);
@@ -819,11 +819,11 @@ export class ContainerComponent {
         fieldViews[1240].layout.y += 2;
         const fieldViewData = {
           orgs_id: '00000002',
-          departments_id: '00000001',
+          // departments_id: '00000001',
           users_id: '00000001',
           roles_id: '00000001',
           data: { view: { ...fieldViews } },
-          source: 'fieldviews',
+          collection: 'fieldviews',
           // "viewMapId": "00000001",
           query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
         };

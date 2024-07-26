@@ -22,7 +22,6 @@ import {
   FormControl,
   ValidationErrors,
 } from '@angular/forms';
-import { CompactType, DisplayGrid, GridsterComponent } from 'angular-gridster2';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -60,6 +59,7 @@ import {
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { MatDialog } from '@angular/material/dialog';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-form-builder',
@@ -73,9 +73,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() gridFieldKey!: string;
   @Input() element!: FieldInterface;
   @Input() viewMap!: ViewMapInterface;
-  @Input() viewMapId: string = '00000002';
+  @Input() viewMapId: string = '';
   @Input() dontHandleSelect: boolean = false;
-  @ViewChild('gridsterForm') gridster!: GridsterComponent;
   oldValue: any;
   gridInitialized: boolean = false;
   showHiddenElements: boolean = false;
@@ -94,7 +93,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     theme: {
       scale: 1,
       width: '16px',
-      cursor: 'pointer',
     },
   };
 
@@ -137,7 +135,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   // Store a reference to the dynamically created style element
   dynamicallyAddedStyle!: any;
   previousStateOfGrid: any;
-
+  collection!: string;
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   tempGridsterPolicy = this.gridsterPolicy;
 
@@ -218,14 +216,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private activatedRoute: ActivatedRoute
   ) {}
   private observer!: MutationObserver;
   private debounceTimeout: any;
 
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
-    console.log('Gridster policy ', this.gridsterPolicy);
+    console.log('Received this element', this.element);
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
     // this.gridsterPolicy=ele
     this.addControls();
     this.setGridStackOptions();
@@ -246,7 +250,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.gridster.$options.api.resize();[]
         // this.setGridsterOptions();
         if (this.magicModeEnabled) {
-          this.gridstackEventListeners();
+          // this.gridstackEventListeners();
         } else {
           this.gridstackBlockEventListeners();
           //remove borders if any
@@ -451,7 +455,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             element.fieldviews_id
           );
           console.log('This is the node', widget.gridstackNode.id);
-
           if (widget.gridstackNode.id == element.fieldviews_id) {
             console.log('This is matched fieldview', widget);
             this.formFieldChangeDueToDelete = true;
@@ -758,7 +761,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode
         ) => {
           console.log('This is dropped', previousWidget.el);
-          this.commonService.setWidgetDropped(previousWidget.el);
 
           console.log('All grid items', this.grid.save());
           let contentElement = previousWidget.el?.querySelector(
@@ -767,7 +769,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
 
-          if (FORM_FIELDS[dropId].includes(id) || FORM_FIELDS[dropId] == true) {
+          if (FORM_FIELDS[dropId][id] || FORM_FIELDS[dropId] == true) {
+            this.commonService.setWidgetDropped(previousWidget.el);
             let data = [];
             let item: any = {};
             if (dropId == 'components') {
@@ -874,11 +877,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         if (this.gridsterPolicy[key].fieldviews_id != undefined) {
           const fieldViewData = {
             orgs_id: '00000002',
-            departments_id: '00000001',
+            // departments_id: '00000001',
             users_id: '00000001',
             roles_id: '00000001',
             data: { view: { ...fieldViews } },
-            source: 'fieldviews',
+            collection: 'fieldviews',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
           };
@@ -1512,32 +1515,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   // function called when form is submitted
   onSubmit(item: FieldInterface) {
-    item = structuredClone(item);
-    const editMode = this.commonService.getEditMode();
-    const newValue = mergeArrayOfObjects(
-      structuredClone(this.fieldsFormArray.value)
-    );
-    const oldValue = mergeArrayOfObjects(this.oldValue);
-    const returnValue = getPartialEditValue(newValue, oldValue);
+    if (!this.magicModeEnabled) {
+      item = structuredClone(item);
+      const editMode = this.commonService.getEditMode();
+      const newValue = mergeArrayOfObjects(
+        structuredClone(this.fieldsFormArray.value)
+      );
+      const oldValue = mergeArrayOfObjects(this.oldValue);
+      const returnValue = getPartialEditValue(newValue, oldValue);
 
-    item.fValue = returnValue;
+      item.fValue = returnValue;
 
-    //! HARDCODE CHANGE AFTERWARDS
-    item.cta = {
-      click: {
-        type: 0,
-        detail: {
-          url: 'updateAPI',
+      //! HARDCODE CHANGE AFTERWARDS
+      item.cta = {
+        click: {
+          type: 0,
+          detail: {
+            url: 'updateAPI',
+          },
         },
-      },
-    };
-    if (
-      !isNotPresent(item.fValue) &&
-      Object.keys(item.fValue).length > 0 &&
-      !editMode
-    ) {
-      this.commonService.callCta(item);
+      };
+      if (
+        !isNotPresent(item.fValue) &&
+        Object.keys(item.fValue).length > 0 &&
+        !editMode
+      ) {
+        this.commonService.callCta(item);
+      }
+      this.fieldsFormArray.markAllAsTouched();
     }
-    this.fieldsFormArray.markAllAsTouched();
   }
 }

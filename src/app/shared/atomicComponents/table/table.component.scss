@@ -268,3 +268,25 @@ td {
     #e5ecf6 20px
   );
 }
+
+.emptyColumn {
+  height: 34px;
+  z-index: 100;
+
+  position: absolute;
+  background-color: var(--table-header-color);
+}
+
+.tableClass {
+  border: 0ch;
+  .grid-stack-placeholder > .placeholder-content {
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0;
+    position: absolute;
+    width: auto;
+  }
+}
+
+::ng-deep .grid-stack > .grid-stack-item {
+  min-width: 0 !important;
+}

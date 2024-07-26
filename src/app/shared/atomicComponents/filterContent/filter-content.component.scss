@@ -306,4 +306,24 @@
 // }
 .footerItems {
   border: 1px solid rgb(195, 193, 193);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.headerItems {
+  border-bottom: 1px solid rgb(195, 193, 193);
+  border-right: 1px solid rgb(195, 193, 193);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sections {
+  border: 1px solid rgb(195, 193, 193);
+}
+
+.chipsContainer {
+  display: flex;
+  flex-direction: row;
 }

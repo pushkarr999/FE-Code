@@ -91,3 +91,6 @@
     #f7f8f9 20px
   );
 }
+::ng-deep .grid-stack > .grid-stack-item {
+  min-width: 0 !important;
+}

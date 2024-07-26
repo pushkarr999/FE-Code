@@ -1,4 +1,4 @@
-import {
+  import {
   Component,
   Inject,
   OnInit,
@@ -29,6 +29,7 @@ import {
   CdkDragHandle,
   moveItemInArray,
 } from '@angular/cdk/drag-drop';
+import { ActivatedRoute } from '@angular/router';
 
 interface Model {
   id: number;
@@ -55,8 +56,10 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<RelatedModalComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private activatedRoute: ActivatedRoute
   ) {}
+  collection!: string;
   pageNumber: number = 0;
   entityArrays: ModelsArray[] = [];
   showDropdown = false;
@@ -102,37 +105,31 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   butId!: string;
 
   ngOnInit(): void {
+
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+        // this.viewMapKey =
+      }
+    });
+    console.log("jacob",this.collection)
+
     console.log(this.elementData, 'aaaaaaaaaa');
     let id = this.elementData.buttonId;
     this.butId = id;
-    let subquery: Array<string | number> = [];
+    // let subquery: Array<string | number> = [];
     if (id == '6') {
-      subquery = ['fieldListTable', 'skip', 0];
-      this.query.push(subquery);
-      subquery = ['relation.source', 'eq', 'devicetypes'];
-      this.query.push(subquery);
-      subquery = ['type', 'eq', 7];
-      this.query.push(subquery);
+      this.query = `relation.source eq '${this.collection}' and type eq 7`; 
     }
     if (id == '7') {
-      subquery = ['fieldListTable', 'skip', 0];
-      this.query.push(subquery);
-      subquery = ['type', 'eq', 12];
-      this.query.push(subquery);
+      this.query = 'type eq 12';
     }
     if (id == '8') {
-      subquery = ['fieldListTable', 'skip', 0];
-      this.query.push(subquery);
-      subquery = ['type', 'eq', 12];
-      this.query.push(subquery);
+      this.query = 'type eq 12';
     }
     if (id == '9') {
-      subquery = ['fieldListTable', 'skip', 0];
-      this.query.push(subquery);
-      subquery = ['dbConfig.source', 'eq', 'devices'];
-      this.query.push(subquery);
-      subquery = ['type', 'eq', 7];
-      this.query.push(subquery);
+      // query = ['fieldListTable', 'skip', 0];
+      this.query = "dbConfig.source eq 'devices' and type eq 7";
     }
     console.log('related modal opened, button id:', id, 'qurey', this.query);
     this.getExistingFields();
@@ -143,21 +140,22 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     //! OLD INPUT
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
       fields: {
-        projection: {
+        // projection: {
           fieldListTable: {
             label: 1,
             key: 1,
             type: 1,
             'dbConfig.source': 1,
             'relation.source': 1,
-          },
-        },
-        query: this.query,
+            query: this.query,
 
+          },
+        // },
+        },
         fieldViews: [
           '00000125',
           '00000124',
@@ -167,7 +165,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
           '00000212',
           '00000213',
         ],
-      },
+      
       collection: 'fields',
     };
 
@@ -196,7 +194,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       (result: any) => {
         console.log('this is new result', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
-          const existingField: any = {
+          let existingField: any = {
             // ...field,
             // icon: TYPE_ENUM[field.type as number] || 'string',
             // action: 'existingField',
@@ -205,12 +203,13 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
             // key: field['_id'],
             // help: VALUE_TYPE_ENUM[field.valueType as number],
           };
-          existingField['_id'] = field['_id'];
-          existingField['label'] = field.label;
-          existingField['key'] = field.key;
-          existingField['type'] = field.type;
-          existingField['dbConfig.source'] = field.dbConfig?.source;
-          existingField['relation.source'] = field.relation?.source;
+          // existingField['_id'] = field['_id'];
+          // existingField['label'] = field.label;
+          // existingField['key'] = field.key;
+          // existingField['type'] = field.type;
+          // existingField['dbConfig.source'] = field.dbConfig?.source;
+          // existingField['relation.source'] = field.relation?.source;
+          existingField=field
 
           let updatedExistingField = { ...existingField, selected: false };
 
@@ -269,8 +268,9 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     // console.log('Display array before:', this.filteredLabels);
     if (this.butId == '9') {
       this.query = [];
-      this.query.push(['fieldListTable', 'skip', 0]);
-      this.query.push(['dbConfig.source', 'eq', `${relation}`]);
+      // this.query.push(['fieldListTable', 'skip', 0]);
+      console.log("relate",relation)
+      this.query =`dbConfig.source eq '${relation}'`;
     }
     this.getExistingFields(relation);
 

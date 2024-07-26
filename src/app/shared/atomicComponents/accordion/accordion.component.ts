@@ -16,7 +16,7 @@ export class AccordionComponent {
   @Input() element!: FieldInterface;
   @Input() gridsterPolicy!: { [key: string]: FieldInterface };
   appIcon: FieldInterface = {};
-  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION
+  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   expansionPanelIcon: FieldInterface = {
     fValue: 'downArrow',
     key: 'expansionPanel',
@@ -26,8 +26,8 @@ export class AccordionComponent {
     },
   };
   rows: number = 2;
-  magicModeEnabled: boolean=false;
-  constructor(private commonService: CommonService,private router: Router) {}
+  magicModeEnabled: boolean = false;
+  constructor(private commonService: CommonService, private router: Router) {}
 
   ngOnInit() {
     for (let child in this.element.childs) {
