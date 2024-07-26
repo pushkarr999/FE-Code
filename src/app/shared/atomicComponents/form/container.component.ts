@@ -48,6 +48,7 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-container',
@@ -162,17 +163,24 @@ export class ContainerComponent {
     disableWarnings: false,
     scrollToNewItems: false,
   };
+
+  collection!: string;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private activatedRoute: ActivatedRoute
   ) {}
   ngOnInit() {
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
     // ! SOFT_CODE THIS LATER
-
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
     let keys: any = Object.keys(this.element);
     this.child = this.element['1240'].childs || {};
     console.log('View Map ID in container ', this.viewMapId);
@@ -327,11 +335,12 @@ export class ContainerComponent {
           if (widget.gridstackNode.id == element.fieldviews_id) {
             console.log('This is matched fieldview', widget);
 
+            const userCredentials = this.commonService.getUserCredentials();
             const fieldViewToBeDeleted = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000011',
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               collection: 'fieldviews',
               query: [
                 ['_id', 'in', [element.fieldviews_id]],
@@ -376,11 +385,13 @@ export class ContainerComponent {
                 }
 
                 if (removedFieldViewId) {
+                  const userCredentials =
+                    this.commonService.getUserCredentials();
                   const viewMapToBeUpdated = {
-                    orgs_id: '00000002',
-                    departments_id: '00000001',
-                    users_id: '00000001',
-                    roles_id: '00000001',
+                    orgs_id: userCredentials.orgId,
+                    // departments_id: '00000001',
+                    users_id: userCredentials.userId,
+                    roles_id: userCredentials.roleId,
                     data: {
                       view: this.viewMap,
                     },
@@ -689,8 +700,10 @@ export class ContainerComponent {
             let data = [];
             if (dropId == 'components') {
               data = NEW_COMPONENT_DATA[id];
+              data[0].dbConfig.source = this.collection;
             } else if (dropId == 'newFields') {
               data = NEW_FIELDS_DATA[id];
+              data[0].dbConfig.source = this.collection;
             }
             let itemComponent = {
               x: newWidget.x,
@@ -817,13 +830,14 @@ export class ContainerComponent {
         );
         fieldViews = unflattenObject(fieldViews);
         fieldViews[1240].layout.y += 2;
+        const userCredentials = this.commonService.getUserCredentials();
         const fieldViewData = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000001',
+          orgs_id: userCredentials.orgId,
+          // departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
           data: { view: { ...fieldViews } },
-          source: 'fieldviews',
+          collection: 'fieldviews',
           // "viewMapId": "00000001",
           query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
         };
@@ -878,13 +892,14 @@ export class ContainerComponent {
         );
         fieldViews = unflattenObject(fieldViews);
         fieldViews[1240].layout.y -= 2;
+        const userCredentials = this.commonService.getUserCredentials();
         const fieldViewData = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000001',
+          orgs_id: userCredentials.orgId,
+          // departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
           data: { view: { ...fieldViews } },
-          source: 'fieldviews',
+          collection: 'fieldviews',
           // "viewMapId": "00000001",
           query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
         };
@@ -907,11 +922,12 @@ export class ContainerComponent {
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows += 2;
+    const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: { view: { ...fieldViews } },
       collection: 'fieldviews',
       // "viewMapId": "00000001",
@@ -966,11 +982,12 @@ export class ContainerComponent {
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows -= 2;
+    const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: { view: { ...fieldViews } },
       source: 'fieldviews',
       // "viewMapId": "00000001",
@@ -1115,11 +1132,12 @@ export class ContainerComponent {
         }
 
         if (this.child[key].fieldviews_id != undefined) {
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
-            departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
             source: 'fieldviews',
             // "viewMapId": "00000001",
@@ -1200,11 +1218,12 @@ export class ContainerComponent {
   }
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: [fields],
       action: 1,
       typeId: '',
@@ -1261,11 +1280,12 @@ export class ContainerComponent {
       },
     };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: fieldId,
         fields_id: fieldId,
@@ -1318,11 +1338,12 @@ export class ContainerComponent {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      // departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: [
         {
           name: fieldId,
@@ -1388,11 +1409,12 @@ export class ContainerComponent {
     //   view: this.viewMap,
     // };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         view: this.viewMap,
       },
@@ -1466,11 +1488,12 @@ export class ContainerComponent {
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
 
+      const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000001',
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
         data: { view: { ...fieldViews } },
         source: 'fieldviews',
         // "viewMapId": "00000001",

@@ -659,7 +659,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['14'], [0, 7, 4]],
-  navbar: [['3'], ['0', '12']],
+  navbar: [['3'], ['0', '12'], [12]],
 };
 
 export const COMPONENT_LIST: any = [

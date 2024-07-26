@@ -31,9 +31,9 @@ import ViewMapInterface, {
 })
 export class DetailViewComponent implements OnInit, OnDestroy {
   viewMap!: ViewMapInterface;
-  viewMapId: string = '00000002';
+  viewMapId: string = '';
   genericViewMap!: ViewMapInterface;
-  genericViewMapId: string = '00000002';
+  genericViewMapId: string = '';
 
   isGenericSelected: boolean = true;
   resourceId!: string;
@@ -45,669 +45,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   fields!: FieldInterface[];
   fieldViews!: FieldInterface[];
   data: any;
-  formPolicy: any = {
-    '1240': {
-      valRepresentation: 27,
-      layout: {
-        rows: 8,
-        cols: 1,
-        x: 0,
-        y: 32,
-      },
-      canEdit: true,
-      label: 'Test form',
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      visibility: 1,
-      childs: {
-        '00001058': {
-          '1240': {
-            valRepresentation: 11,
-            visible: {
-              isVisible: true,
-              condition: {
-                dependentField: [],
-                expr: '',
-              },
-            },
-            layout: {
-              rows: 1,
-              cols: 1,
-              x: 0,
-              y: 0,
-            },
-            canEdit: true,
-            label: 'Test Form 1.1',
-            visibility: 1,
-            key: 'fields.uphbfcwmxf',
-            _id: '00001058',
-            fieldviews_id: '00001945',
-          },
-          key: 'fields.uphbfcwmxf',
-          fieldviews_id: '00001945',
-          isVisible: true,
-          _id: '00001058',
-          label: 'Test Form 1.1',
-          valueType: 1,
-          valueOptions: [],
-          create: {
-            canStore: true,
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-          },
-          edit: {
-            isEditable: true,
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-          },
-          visible: {
-            isVisible: true,
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-          },
-          update: {
-            updateSource: 1,
-            sendToDevice: false,
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-          },
-          onDelete: {
-            type: 0,
-          },
-          parsing: {
-            ui2db: {
-              dependentField: [],
-              parsing: null,
-            },
-            db2ui: {
-              dependentField: [],
-              parsing: null,
-            },
-            device2db: {
-              dependentField: [],
-              parsing: null,
-            },
-            db2device: {
-              dependentField: [],
-              parsing: null,
-            },
-          },
-          validation: [],
-          query: {
-            userQuery: [],
-            defaultQuery: [],
-          },
-          realTimeUpdate: true,
-          getSource: 0,
-          type: 1,
-          copyValue: false,
-          help: '',
-          relation: {
-            source: null,
-            key: null,
-            localKey: null,
-          },
-          dbConfig: {
-            dbType: 0,
-            source: 'devices',
-            index: false,
-          },
-          orgs: [
-            {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-            },
-          ],
-          group: [],
-          systemField: false,
-          placeHolder: null,
-          logChanges: false,
-          accessControl: false,
-          access: {
-            view: [],
-            control: [],
-          },
-          parentId: [],
-          state: 0,
-          visibility: 1,
-          createdAt: 'Wed Jul 17 2024 15:47:18 GMT+0530 (India Standard Time)',
-          updatedAt: '2024-07-17T10:17:31.452Z',
-          __v: 0,
-          parsingDone: true,
-          canEdit: true,
-        },
-        '00000108': {
-          '1240': {
-            valRepresentation: 0,
-            layout: {
-              x: 0,
-              y: 1,
-              cols: 1,
-              rows: 1,
-            },
-            theme: {
-              'font-size': '12px !important',
-              'font-weight': '400',
-            },
-            canEdit: false,
-            label: 'Device Type nAme',
-            visible: {
-              isVisible: true,
-              condition: {
-                dependentField: [],
-                expr: '',
-              },
-            },
-            visibility: 1,
-            key: 'deviceTypeNameList',
-            _id: '00000108',
-            fieldviews_id: '00001947',
-          },
-          key: 'deviceTypeNameList',
-          fieldviews_id: '00001947',
-          valRepresentation: 0,
-          label: 'Device Type nAme',
-          _id: '00000108',
-          valueType: 10,
-          valueOptions: [{}],
-          create: {
-            canStore: true,
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-          },
-          edit: {
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-            isEditable: false,
-          },
-          visible: {
-            isVisible: true,
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-          },
-          update: {
-            updateSource: 1,
-            sendToDevice: false,
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-          },
-          onDelete: {
-            type: 0,
-            value: null,
-          },
-          parsing: {
-            db2ui: {
-              dependentField: [],
-              parsing: '',
-            },
-            ui2db: {
-              dependentField: [],
-              parsing: '',
-            },
-            device2db: {
-              dependentField: [],
-              parsing: '',
-            },
-            db2device: {
-              dependentField: [],
-              parsing: '',
-            },
-          },
-          validation: [
-            {
-              validationType: 'check',
-              dependentField: [],
-              function: '',
-              query: '',
-            },
-          ],
-          query: {
-            userQuery: [],
-            defaultQuery: [
-              ['orgs.departments_id', 'eq', '$departments_id'],
-              ['orgs.orgs_id', 'eq', '$orgs_id'],
-            ],
-          },
-          realTimeUpdate: true,
-          getSource: 0,
-          type: 7,
-          copyValue: true,
-          help: 'Device Type Name for list and valOptions',
-          relation: {
-            source: 'devicetypes',
-            key: 'name',
-            localKey: 'dTypeId',
-          },
-          dbConfig: {
-            dbType: 0,
-            source: 'devices',
-            index: true,
-          },
-          orgs: [
-            {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-            },
-          ],
-          group: [],
-          systemField: true,
-          placeholder: 'Enter device type name',
-          logChanges: true,
-          createdBy: '00000001',
-          createdAt: 123456789,
-          modifiedBy: '00000002',
-          modifiedAt: 123456789,
-          state: 0,
-          accessControl: true,
-          access: {
-            view: ['00000001', '00000002'],
-            control: ['00000001'],
-          },
-          dependent: [],
-          parentId: [],
-          visibility: 1,
-          updatedAt: '2024-06-14T06:18:53.738Z',
-          parsingDone: true,
-          canEdit: false,
-          isVisible: true,
-        },
-      },
-      key: 'fields.onkjrkmxkj',
-      _id: '00001057',
-      fieldviews_id: '00001944',
-    },
-    key: 'fields.onkjrkmxkj',
-    fieldviews_id: '00001944',
-    childs: {
-      '00001058': {
-        '1240': {
-          valRepresentation: 11,
-          visible: {
-            isVisible: true,
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-          },
-          layout: {
-            rows: 1,
-            cols: 1,
-            x: 0,
-            y: 0,
-          },
-          canEdit: true,
-          label: 'Test Form 1.1',
-          visibility: 1,
-          key: 'fields.uphbfcwmxf',
-          _id: '00001058',
-          fieldviews_id: '00001945',
-        },
-        key: 'fields.uphbfcwmxf',
-        fieldviews_id: '00001945',
-        isVisible: true,
-        _id: '00001058',
-        label: 'Test Form 1.1',
-        valueType: 1,
-        valueOptions: [],
-        create: {
-          canStore: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
-        edit: {
-          isEditable: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
-        update: {
-          updateSource: 1,
-          sendToDevice: false,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
-        onDelete: {
-          type: 0,
-        },
-        parsing: {
-          ui2db: {
-            dependentField: [],
-            parsing: null,
-          },
-          db2ui: {
-            dependentField: [],
-            parsing: null,
-          },
-          device2db: {
-            dependentField: [],
-            parsing: null,
-          },
-          db2device: {
-            dependentField: [],
-            parsing: null,
-          },
-        },
-        validation: [],
-        query: {
-          userQuery: [],
-          defaultQuery: [],
-        },
-        realTimeUpdate: true,
-        getSource: 0,
-        type: 1,
-        copyValue: false,
-        help: '',
-        relation: {
-          source: null,
-          key: null,
-          localKey: null,
-        },
-        dbConfig: {
-          dbType: 0,
-          source: 'devices',
-          index: false,
-        },
-        orgs: [
-          {
-            orgs_id: '00000002',
-            departments_id: '00000001',
-          },
-        ],
-        group: [],
-        systemField: false,
-        placeHolder: null,
-        logChanges: false,
-        accessControl: false,
-        access: {
-          view: [],
-          control: [],
-        },
-        parentId: [],
-        state: 0,
-        visibility: 1,
-        createdAt: 'Wed Jul 17 2024 15:47:18 GMT+0530 (India Standard Time)',
-        updatedAt: '2024-07-17T10:17:31.452Z',
-        __v: 0,
-        parsingDone: true,
-        canEdit: true,
-      },
-      '00000108': {
-        '1240': {
-          valRepresentation: 0,
-          layout: {
-            x: 0,
-            y: 1,
-            cols: 1,
-            rows: 1,
-          },
-          theme: {
-            'font-size': '12px !important',
-            'font-weight': '400',
-          },
-          canEdit: false,
-          label: 'Device Type nAme',
-          visible: {
-            isVisible: true,
-            condition: {
-              dependentField: [],
-              expr: '',
-            },
-          },
-          visibility: 1,
-          key: 'deviceTypeNameList',
-          _id: '00000108',
-          fieldviews_id: '00001947',
-        },
-        key: 'deviceTypeNameList',
-        fieldviews_id: '00001947',
-        valRepresentation: 0,
-        label: 'Device Type nAme',
-        _id: '00000108',
-        valueType: 10,
-        valueOptions: [{}],
-        create: {
-          canStore: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
-        edit: {
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-          isEditable: false,
-        },
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
-        update: {
-          updateSource: 1,
-          sendToDevice: false,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
-        onDelete: {
-          type: 0,
-          value: null,
-        },
-        parsing: {
-          db2ui: {
-            dependentField: [],
-            parsing: '',
-          },
-          ui2db: {
-            dependentField: [],
-            parsing: '',
-          },
-          device2db: {
-            dependentField: [],
-            parsing: '',
-          },
-          db2device: {
-            dependentField: [],
-            parsing: '',
-          },
-        },
-        validation: [
-          {
-            validationType: 'check',
-            dependentField: [],
-            function: '',
-            query: '',
-          },
-        ],
-        query: {
-          userQuery: [],
-          defaultQuery: [
-            ['orgs.departments_id', 'eq', '$departments_id'],
-            ['orgs.orgs_id', 'eq', '$orgs_id'],
-          ],
-        },
-        realTimeUpdate: true,
-        getSource: 0,
-        type: 7,
-        copyValue: true,
-        help: 'Device Type Name for list and valOptions',
-        relation: {
-          source: 'devicetypes',
-          key: 'name',
-          localKey: 'dTypeId',
-        },
-        dbConfig: {
-          dbType: 0,
-          source: 'devices',
-          index: true,
-        },
-        orgs: [
-          {
-            orgs_id: '00000002',
-            departments_id: '00000001',
-          },
-        ],
-        group: [],
-        systemField: true,
-        placeholder: 'Enter device type name',
-        logChanges: true,
-        createdBy: '00000001',
-        createdAt: 123456789,
-        modifiedBy: '00000002',
-        modifiedAt: 123456789,
-        state: 0,
-        accessControl: true,
-        access: {
-          view: ['00000001', '00000002'],
-          control: ['00000001'],
-        },
-        dependent: [],
-        parentId: [],
-        visibility: 1,
-        updatedAt: '2024-06-14T06:18:53.738Z',
-        parsingDone: true,
-        canEdit: false,
-        isVisible: true,
-      },
-    },
-    _id: '00001057',
-    label: 'Test form',
-    valueType: 3,
-    valueOptions: [],
-    create: {
-      canStore: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    edit: {
-      isEditable: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    update: {
-      updateSource: 1,
-      sendToDevice: false,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    onDelete: {
-      type: 0,
-    },
-    parsing: {
-      ui2db: {
-        dependentField: [],
-        parsing: null,
-      },
-      db2ui: {
-        dependentField: [],
-        parsing: null,
-      },
-      device2db: {
-        dependentField: [],
-        parsing: null,
-      },
-      db2device: {
-        dependentField: [],
-        parsing: null,
-      },
-    },
-    validation: [],
-    query: {
-      userQuery: [],
-      defaultQuery: [],
-    },
-    realTimeUpdate: true,
-    getSource: 0,
-    type: 3,
-    copyValue: false,
-    help: '',
-    relation: {
-      source: null,
-      key: null,
-      localKey: null,
-    },
-    dbConfig: {
-      dbType: 0,
-      source: 'devices',
-      index: false,
-    },
-    orgs: [
-      {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-      },
-    ],
-    group: [],
-    systemField: false,
-    placeHolder: null,
-    logChanges: false,
-    accessControl: false,
-    access: {
-      view: [],
-      control: [],
-    },
-    parentId: [],
-    state: 0,
-    visibility: 1,
-    createdAt: 'Wed Jul 17 2024 15:46:57 GMT+0530 (India Standard Time)',
-    updatedAt: '2024-07-17T10:17:10.598Z',
-    __v: 0,
-    parsingDone: true,
-    canEdit: true,
-    isVisible: true,
-  };
-
+  getTriggerGetViewMapSubscription!: Subscription;
   genericFields!: FieldInterface[];
   genericFieldViews!: FieldInterface[];
   genericdata: any;
@@ -787,15 +125,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
       this.commonService.setNavigationKey(params['key']);
     });
-    this.commonService.getTriggerGetViewMap().subscribe((data: any) => {
-      console.log('trgigger getViewMap', data);
-      if (data.length > 0 && this.resourceId == undefined) {
-        this.getViewMap(data[0]._id, true);
-        if (data[1] !== undefined) {
-          this.getViewMap(data[1]._id);
+    this.getTriggerGetViewMapSubscription = this.commonService
+      .getTriggerGetViewMap()
+      .subscribe((data: any) => {
+        console.log('trgigger getViewMap', data);
+        if (data.length > 0 && this.resourceId == undefined) {
+          this.getViewMap(data[0]._id, true);
+          if (data[1] !== undefined) {
+            this.getViewMap(data[1]._id);
+          }
         }
-      }
-    });
+      });
 
     this.magicListener = this.commonService
       .getMagicModeToggle()
@@ -813,6 +153,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.pageListener) this.pageListener.unsubscribe();
 
     if (this.magicListener) this.magicListener.unsubscribe();
+    if (this.getTriggerGetViewMapSubscription)
+      this.getTriggerGetViewMapSubscription.unsubscribe();
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -866,10 +208,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
+    const userCredentials = this.commonService.getUserCredentials();
     const data: any = {
-      orgs_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       actionType: 2,
       source: this.collection,
       viewType: 2,
@@ -891,9 +235,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isLoading = false;
         let completeViewMap!: any;
         // = result.data[0];
-        result.data.forEach((data: any) => {
+        result.result.viewmaps.forEach((data: any) => {
           if (data.type !== '00000000') {
             completeViewMap = data;
+            this.viewMapId = data._id;
             this.viewMapType = data.type;
           } else {
             // setTimeout(() => {
@@ -963,10 +308,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
-    const data: any = {
-      orgs_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+    const userCredentials = this.commonService.getUserCredentials();
+    const data = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       actionType: 2,
       source: this.collection,
       viewType: 2,
@@ -1018,11 +365,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   ) {
     console.log('$getting generic view map', isGeneric);
     let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       // fields: {
       //   // projection: { ...projection, dTypeId: 1 },
       //   projection: projection,
@@ -1196,48 +544,51 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = false;
   }
   updateAPI(item: FieldInterface) {
-    const updateData = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      data: convertArrayToObject(item.fValue),
-      source: this.collection,
-      viewMapId: '00000002',
-      query: [['_id', 'in', [this.resourceId]]],
-    };
-    this.isBodyLoading = true;
-    this.backendService.updateAPI(updateData).subscribe(
-      (result: any) => {
-        console.log('UPDATE API RESULTS ', result);
-        console.log('UPDATE API RESULTS ', result);
-        const updatedData = flattenObj(result.data);
-        this.data = { ...this.data, ...updatedData };
-        this.makePolicy();
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 2000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
-      },
-      (error) => {
-        console.log('!! error from updateAPI', error);
-        this.isBodyLoading = false;
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 2000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'An error occurred',
-          },
-        });
-      }
-    );
+    console.log('commented because  deprecated');
+    return;
+    // const userCredentials = this.commonService.getUserCredentials();
+    // const updateData = {
+    //   orgs_id: userCredentials.orgId,
+    //   // departments_id: '00000001',
+    //   users_id: userCredentials.userId,
+    //   roles_id: userCredentials.roleId,
+    //   data: convertArrayToObject(item.fValue),
+    //   collection: this.collection,
+    //   viewMapId: '00000002',
+    //   query: [['_id', 'in', [this.resourceId]]],
+    // };
+    // this.isBodyLoading = true;
+    // this.backendService.updateAPI(updateData).subscribe(
+    //   (result: any) => {
+    //     console.log('UPDATE API RESULTS ', result);
+    //     console.log('UPDATE API RESULTS ', result);
+    //     const updatedData = flattenObj(result.data);
+    //     this.data = { ...this.data, ...updatedData };
+    //     this.makePolicy();
+    //     this.snackBar.openFromComponent(ToasterComponent, {
+    //       duration: 2000,
+    //       horizontalPosition: 'start',
+    //       verticalPosition: 'bottom',
+    //       data: {
+    //         isSuccess: true,
+    //         title: result.message,
+    //       },
+    //     });
+    //   },
+    //   (error) => {
+    //     console.log('!! error from updateAPI', error);
+    //     this.isBodyLoading = false;
+    //     this.snackBar.openFromComponent(ToasterComponent, {
+    //       duration: 2000,
+    //       horizontalPosition: 'start',
+    //       verticalPosition: 'bottom',
+    //       data: {
+    //         isError: true,
+    //         title: 'An error occurred',
+    //       },
+    //     });
+    //   }
+    // );
   }
 
   globalSubmit(element: FieldInterface) {
@@ -1258,14 +609,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       }
     }
 
+    const userCredentials = this.commonService.getUserCredentials();
     const updateData = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: updateFields,
       source: this.collection,
-      viewMapId: '00000002',
+      viewMapId: this.viewMapId,
       query: [['_id', 'in', [this.resourceId]]],
     };
 

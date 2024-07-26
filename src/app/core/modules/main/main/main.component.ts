@@ -40,7 +40,7 @@ import {
   newGETFormat,
   unflattenObject,
 } from 'src/app/utilities/helpers';
-import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
+
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 
 @Component({
@@ -1434,10 +1434,10 @@ export class MainComponent {
   ngOnInit() {
     console.log('main component init', this.router);
     // this.openExpressionBuilder();
-    const userDetails: UserDetailInterface = {
-      roleId: '00000002',
-    };
-    this.commonService.setUserDetails(userDetails);
+    // const userDetails: UserDetailInterface = {
+    //   roleId: '00000002',
+    // };
+    // this.commonService.setUserDetails(userDetails);
 
     this.pageListener = this.commonService
       .getPageListener()
@@ -1879,12 +1879,12 @@ export class MainComponent {
         },
         visibility: 1,
         canEdit: false,
-        key: 'devicesSidebarLink',
+        key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
         stroke: false,
       },
-      key: 'devicesSidebarLink',
+      key: 'devices',
       fieldviews_id: '00001303',
       cta: {
         click: {
@@ -2040,12 +2040,12 @@ export class MainComponent {
         },
         visibility: 1,
         canEdit: false,
-        key: 'devicesSidebarLink',
+        key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
         stroke: false,
       },
-      key: 'devicesSidebarLink',
+      key: 'devices',
       fieldviews_id: '00001303',
       cta: {
         click: {
@@ -2192,12 +2192,14 @@ export class MainComponent {
     //   collection: 'viewmaps',
     // };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
-      actionType: 3,
-      source: 'viewmaps',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      // actionType: 3,
+      // source: 'viewmaps',
       // resourceId: '00000001',
       viewType: 0,
     };
@@ -2206,15 +2208,17 @@ export class MainComponent {
       (result: any) => {
         this.isLoading = false;
 
-        console.log('!! response from read', result);
+        console.log('!! response from getViewMap', result);
 
         this.isLoading = false;
 
-        this.viewMap = result.data[0].view;
-        this.sourceCollection = result.data[0].source;
+        this.viewMap = result.result.viewmaps[0].view;
+        this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
-        this.commonService.setNavbarViewMap(structuredClone(result.data[0]));
+        this.commonService.setNavbarViewMap(
+          structuredClone(result.result.viewmaps[0])
+        );
 
         const [
           fieldKeys,
@@ -2235,6 +2239,16 @@ export class MainComponent {
       },
       (err) => {
         console.log('!! error from getViewMap', err);
+        this.logout();
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Something went wrong',
+          },
+        });
       }
     );
     // this.backendService.read(data).subscribe(
@@ -2299,12 +2313,12 @@ export class MainComponent {
     //   },
     //   collection: 'fields',
     // };
-
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
       collection: 'navbars',
@@ -2358,6 +2372,16 @@ export class MainComponent {
       },
       (error) => {
         console.log('!! error from read', error);
+        this.logout();
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Something went wrong',
+          },
+        });
       }
     );
   }
@@ -2523,50 +2547,50 @@ export class MainComponent {
   getExistingFields() {
     //!DEPRECATED
     return;
-    const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      fields: {
-        projection: {
-          fieldListTable: {
-            label: 1,
-            key: 1,
-          },
-        },
-        query: [
-          ['fieldListTable', 'skip', 0],
-          // ["name","groupList",""]
-        ],
-        fieldViews: ['00000125', '00000124', '00000123', '00000130'],
-      },
-      collection: 'fields',
-    };
+    // const data = {
+    //   orgs_id: '00000002',
+    //   departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   fields: {
+    //     projection: {
+    //       fieldListTable: {
+    //         label: 1,
+    //         key: 1,
+    //       },
+    //     },
+    //     query: [
+    //       ['fieldListTable', 'skip', 0],
+    //       // ["name","groupList",""]
+    //     ],
+    //     fieldViews: ['00000125', '00000124', '00000123', '00000130'],
+    //   },
+    //   collection: 'fields',
+    // };
 
-    this.backendService.read(data).subscribe(
-      (result: any) => {
-        console.log('!! response from read', result);
-        this.existingFields = result.result.data.fieldListTable;
-        this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.TEXT[
-          '1240'
-        ].fValue = '';
-        // !THIS IS HARDCODED
+    // this.backendService.read(data).subscribe(
+    //   (result: any) => {
+    //     console.log('!! response from read', result);
+    //     this.existingFields = result.result.data.fieldListTable;
+    //     this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.TEXT[
+    //       '1240'
+    //     ].fValue = '';
+    //     // !THIS IS HARDCODED
 
-        this.createDynamicCard(
-          this.magicModePolicy['body'].TABS['1240'].childs.fields.childs
-            .container['1240'].childs,
-          this.existingFields,
-          ''
-        );
-        this.magicModePolicy['body'] = structuredClone(
-          this.magicModePolicy['body']
-        );
-      },
-      (error) => {
-        console.log('!! error from read', error);
-      }
-    );
+    //     this.createDynamicCard(
+    //       this.magicModePolicy['body'].TABS['1240'].childs.fields.childs
+    //         .container['1240'].childs,
+    //       this.existingFields,
+    //       ''
+    //     );
+    //     this.magicModePolicy['body'] = structuredClone(
+    //       this.magicModePolicy['body']
+    //     );
+    //   },
+    //   (error) => {
+    //     console.log('!! error from read', error);
+    //   }
+    // );
   }
 
   toggleWindow() {

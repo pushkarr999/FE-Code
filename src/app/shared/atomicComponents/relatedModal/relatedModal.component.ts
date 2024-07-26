@@ -29,6 +29,8 @@ import {
   CdkDragHandle,
   moveItemInArray,
 } from '@angular/cdk/drag-drop';
+import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 interface Model {
   id: number;
@@ -55,7 +57,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<RelatedModalComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private activatedRoute: ActivatedRoute
   ) {}
   pageNumber: number = 0;
   entityArrays: ModelsArray[] = [];
@@ -65,7 +68,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   selectCount: number = 0;
   isLoading: boolean = false;
   query: any = [];
-
+  activatedRouteSubscription!: Subscription;
+  collection!: string;
   breadcrumb: { label: string; key: string }[] = [
     { label: 'Related Field', key: 'Related Field' },
   ];
@@ -102,6 +106,13 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   butId!: string;
 
   ngOnInit(): void {
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      }
+    );
     console.log(this.elementData, 'aaaaaaaaaa');
     let id = this.elementData.buttonId;
     this.butId = id;
@@ -129,7 +140,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (id == '9') {
       subquery = ['fieldListTable', 'skip', 0];
       this.query.push(subquery);
-      subquery = ['dbConfig.source', 'eq', 'devices'];
+      subquery = ['dbConfig.source', 'eq', this.collection];
       this.query.push(subquery);
       subquery = ['type', 'eq', 7];
       this.query.push(subquery);
@@ -141,33 +152,23 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
 
   getExistingFields(source: string = 'devices') {
     //! OLD INPUT
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       fields: {
-        projection: {
-          fieldListTable: {
-            label: 1,
-            key: 1,
-            type: 1,
-            'dbConfig.source': 1,
-            'relation.source': 1,
-          },
+        fieldListTable: {
+          label: 1,
+          key: 1,
+          type: 1,
+          query: '',
+          // [['fieldListTable', 'skip', 0]],
         },
-        query: this.query,
-
-        fieldViews: [
-          '00000125',
-          '00000124',
-          '00000123',
-          '00000130',
-          '00000211',
-          '00000212',
-          '00000213',
-        ],
+        query: '',
       },
+      fieldViews: ['00000125', '00000124', '00000123', '00000211'],
       collection: 'fields',
     };
     this.isLoading = true;
@@ -224,7 +225,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     }
     this.filteredLabels[index].selected = true;
     this.currentSelectedId = index;
-    console.log('currentSelected: ', this.filteredLabels[index]);
   }
 
   dropDown() {

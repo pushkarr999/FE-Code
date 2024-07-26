@@ -45,7 +45,8 @@ export class LoginComponent implements OnInit {
     private backendService: BackendService,
     private snackbar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     // this.callLoginApi();
@@ -89,19 +90,19 @@ export class LoginComponent implements OnInit {
           // this.router
           //   .navigateByUrl('/loader', { skipLocationChange: true })
           //   .then(() => {
-          //     this.router.navigateByUrl('list?collection=devices&key=devicesSidebarLink');
+          //     this.router.navigateByUrl('list?collection=devices&key=devices');
           //   });
-          const uniqueOrgList: any[] = [];
-          const orgs: any = response.body.result.orgs;
-          orgs.forEach((org: any) => {
-            const indexOf = uniqueOrgList.findIndex(
-              (savedOrg) => savedOrg.orgs_id == org.orgs_id
-            );
-            if (indexOf == -1) {
-              uniqueOrgList.push(org);
-            }
-          });
-          console.log('org ', structuredClone(orgs));
+          // const uniqueOrgList: any[] = [];
+          const uniqueOrgList: any = response.body.result.orgs;
+          // orgs.forEach((org: any) => {
+          //   const indexOf = uniqueOrgList.findIndex(
+          //     (savedOrg) => savedOrg.orgs_id == org.orgs_id
+          //   );
+          //   if (indexOf == -1) {
+          //     uniqueOrgList.push(org);
+          //   }
+          // });
+          // console.log('org ', structuredClone(orgs));
           console.log('uniqueOrgList: ', uniqueOrgList);
           if (uniqueOrgList.length == 1) {
             this.getToken(
@@ -154,34 +155,50 @@ export class LoginComponent implements OnInit {
       token: token,
       type: type,
       orgs_id: orgs_id,
-      departments_id: departments_id,
+      // departments_id: departments_id,
     };
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
+        this.commonService.setOrgList([]);
+
         console.log('!! getTokenResult', getTokenResult);
-        console.log('!! rememberMe', this.rememberMeElement.fValue);
+        // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
-        this.commonService.setToken(
-          accessToken,
-          refreshToken,
-          this.rememberMeElement.fValue
-        );
+        let rememberMe = this.commonService.getRememberMe();
+        if (rememberMe == undefined) {
+          rememberMe = true;
+        }
+        this.commonService.setToken(accessToken, refreshToken, rememberMe);
+        if (
+          getTokenResult.body.result &&
+          getTokenResult.body.result.orgs?.length > 0
+        ) {
+          const orgId = getTokenResult.body.result.orgs[0].orgs_id;
+          const userId = getTokenResult.body.result._id;
+          const roleId = getTokenResult.body.result.orgs[0].roles_id;
+          const data = {
+            orgId: orgId,
+            userId: userId,
+            roleId: roleId,
+          };
+          this.commonService.setUserCredentials(data);
+        }
 
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
-            this.router.navigateByUrl('list?collection=devices');
+            this.router.navigateByUrl('list?collection=devices&key=devices');
           });
       },
       (error: any) => {
-        this.snackbar.openFromComponent(ToasterComponent, {
+        this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
           verticalPosition: 'bottom',
           data: {
             isError: true,
-            title: error.error.message,
+            title: 'Error while generating token',
           },
         });
       }

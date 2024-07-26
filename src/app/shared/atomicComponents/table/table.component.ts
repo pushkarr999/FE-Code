@@ -48,6 +48,7 @@ import {
   GridItemHTMLElement,
   GridStackWidget,
 } from 'gridstack';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-table',
@@ -101,7 +102,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
   resizeTimeout!: ReturnType<typeof setTimeout>;
-
+  collection!: string;
   //!EXP
   private mouseOverSubject = new Subject<{ event: MouseEvent; element: any }>();
   private dragOverSubject = new Subject<{ event: MouseEvent; element: any }>();
@@ -115,7 +116,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   dynamicallyAddedStyle!: any;
@@ -185,7 +187,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         columnKeys.forEach((key: string) => {
           if (this.columns !== undefined) {
             let column = this.columns[key];
-            this.totalColumnsInTable += column['1240'].layout.cols;
+            this.totalColumnsInTable += column['1240']?.layout.cols;
           }
         });
 
@@ -269,7 +271,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.grid.batchUpdate(true);
 
     let increaseBy = 1;
-    let resizeEventX = this.previousStateOfGridHashMapForResize[id].x;
+    let resizeEventX = this.previousStateOfGridHashMapForResize[id]?.x;
     let index = 1;
 
     console.log('This is increase by', increaseBy * stepSize);
@@ -335,11 +337,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
 
         if (this.columns[field_id].fieldviews_id != undefined) {
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
-            departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
             source: 'fieldviews',
             // "viewMapId": "00000001",
@@ -489,12 +492,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
         let item: any = {};
         if (dropId == 'components') {
           data = NEW_COMPONENT_DATA[id];
+          data[0].dbConfig.source = this.collection;
           item = {
             data: data,
             action: 'create',
           };
         } else if (dropId == 'newFields') {
           data = NEW_FIELDS_DATA[id];
+          data[0].dbConfig.source = this.collection;
           item = {
             data: data,
             action: 'create',
@@ -546,6 +551,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   ngOnInit() {
     // this.element.fValue = [];
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
     const colIds = Object.keys(this.columns as any);
     const tableCol: any[] = [];
     colIds.forEach((colId) => {
@@ -1112,11 +1122,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
             if (this.columns[key].affected !== undefined) {
               apiInput['affected'] = this.columns[key].affected;
             }
+            const userCredentials = this.commonService.getUserCredentials();
             const data = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               data: {
                 view: apiInput,
               },
@@ -1211,11 +1222,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   tableFieldDeleted(widget: GridHTMLElement, fieldViewId: string) {
+    const userCredentials = this.commonService.getUserCredentials();
     const fieldViewToBeDeleted = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000011',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       collection: 'fieldviews',
       query: [
         ['_id', 'in', [fieldViewId]],
@@ -1262,11 +1274,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (removedFieldViewId) {
           this.commonService.setViewDetails(this.viewMap, this.viewMapId);
 
+          const userCredentials = this.commonService.getUserCredentials();
           const viewMapToBeUpdated = {
-            orgs_id: '00000002',
-            departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: {
               view: this.viewMap,
             },
@@ -1608,11 +1621,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
 
         if (this.columns[key].fieldviews_id != undefined) {
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
-            departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
             source: 'fieldviews',
             // "viewMapId": "00000001",
@@ -1839,12 +1853,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
         },
       },
     };
-
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: fieldId,
         fields_id: fieldId,
@@ -1901,11 +1915,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
       child[fieldId] = insertObj;
     }
     console.log('This is the viewMap', this.viewMap, bodyKeys[0]);
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         view: this.viewMap,
       },
@@ -1982,11 +1997,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
 
           if (this.columns[field_id].fieldviews_id != undefined) {
+            const userCredentials = this.commonService.getUserCredentials();
             const fieldViewData = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               data: { view: { ...fieldViews } },
               source: 'fieldviews',
               query: [['_id', 'in', [this.columns[field_id].fieldviews_id]]],
@@ -2077,11 +2093,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
 
           if (this.columns[field_id].fieldviews_id != undefined) {
+            const userCredentials = this.commonService.getUserCredentials();
             const fieldViewData = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               data: { view: { ...fieldViews } },
               source: 'fieldviews',
               query: [['_id', 'in', [this.columns[field_id].fieldviews_id]]],
@@ -2131,11 +2148,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: fields,
       viewMapId: this.viewMapId.substring(0, 8),
       source: 'fields',
@@ -2158,11 +2176,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
     this.droppedFieldKey = fieldKey;
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: fieldId,
         fields_id: fieldId,

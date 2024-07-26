@@ -488,10 +488,12 @@ export class FilterComponent {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       actionType: 3,
       key: this.viewMapKey,
       source: this.collection,
@@ -504,8 +506,8 @@ export class FilterComponent {
 
         console.log('!! response from read', result);
 
-        this.completeViewMap = result.data[0];
-        this.viewMap = result.data[0].view;
+        this.completeViewMap = result.result.viewmaps[0];
+        this.viewMap = result.result.viewmaps[0].view;
         // this.sourceCollection = result.result.data.source;
 
         const [
@@ -524,6 +526,7 @@ export class FilterComponent {
         this.fieldProjection = projection;
 
         // setTimeout(() => {
+
         this.getViewData(query, projection, fieldviews_id);
         // }, 5000);
       },
@@ -555,14 +558,15 @@ export class FilterComponent {
     //   collection: 'devices',
     // };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
-      collection: 'devices',
+      collection: this.collection,
     };
 
     this.backendService.readv4(data).subscribe(
@@ -759,71 +763,3 @@ export class FilterComponent {
     element.data.unshift(structuredClone(element.fValue));
   }
 }
-
-/*
-
-<mat-menu class="customMenu" #menu="matMenu" xPosition="before" [hasBackdrop]="!isMagicModeEnabled">
-  <div class="grid-stack editable menu-header" id="headerGrid" (click)="$event.stopPropagation()">
-    <div class="grid-stack-item headerItems" *ngFor="let ele of filterPolicy['header'] | keyvalue; let i = index"
-      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div>
-
-    </div>
-  </div>
-  <!-- <div class="grid-stack editable menu-body" id="bodyGrid">
-    <div class="grid-stack-item bodyItems" *ngFor="let ele of filterPolicy['body'] | keyvalue; let i = index"
-      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}{{ele.value['1240'].layout.y}}</div>
-    </div>
-  </div>
-  <div class="grid-stack editable menu-footer" id="footerGrid">
-    <div class="grid-stack-item footerItems" *ngFor="let ele of filterPolicy['footer'] | keyvalue; let i = index"
-      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div>
-
-    </div>
-  </div> -->
-  <ng-container>
-    <!-- <div class="grid-stack bodyContainer" *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index">
-      <div class="grid-stack editable menu-body" id="bodyGrid">
-        <div class="grid-stack-item bodyItems" *ngFor="let ele of section.value.childs | keyvalue; let i = index"
-          [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-          [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-          <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}{{ele.value['1240'].layout.y}}
-          </div>
-        </div>
-      </div>
-    </div> -->
-
-
-    <div class="grid-stack" id="bodyGrid" (click)="$event.stopPropagation()">
-      <div class="grid-stack-item" *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index"
-        [attr.gs-x]="section.value['1240'].layout.x" [attr.gs-y]="section.value['1240'].layout.y"
-        [attr.gs-w]="section.value['1240'].layout.cols" [attr.gs-h]="section.value['1240'].layout.rows">
-
-        <div gs-autoPosition="false" class="grid-stack-content">
-          <div class="grid-stack" [id]="section.key">
-            <div class="grid-stack-item" [attr.gs-x]="1" [attr.gs-y]="0">
-              <div class="grid-stack-content">
-                hii{{section.key}}
-              </div>
-            </div>
-            <!-- <div class="grid-stack-item">
-              <div class="grid-stack-content">
-                hello{{section.key}}
-              </div>
-            </div> -->
-
-          </div>
-        </div>
-
-
-      </div>
-    </div>
-  </ng-container>
-</mat-menu>
-
-*/

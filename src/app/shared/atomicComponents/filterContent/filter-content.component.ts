@@ -26,6 +26,7 @@ import {
   isNotPresent,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-filter-content',
@@ -37,11 +38,13 @@ export class FilterContentComponent implements OnChanges {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private activatedRoute: ActivatedRoute
   ) {}
   @Input() isMagicModeEnabled: boolean = false;
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   @Input() completeViewMap!: any;
+  collection!: string;
   // @Input() policyUpdate!: Observable<void>;
   // private policyUpdateSubscription!: Subscription;
   // @ViewChildren('gridStack') gridStackElements!: QueryList<ElementRef>;
@@ -137,6 +140,11 @@ export class FilterContentComponent implements OnChanges {
       '...on init inside filter content',
       structuredClone(this.filterPolicy)
     );
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
     this.commonService.getFilterMenuOpenListener().subscribe(() => {
       console.log('menu opened', structuredClone(this.filterPolicy));
       // setTimeout(() => {
@@ -707,6 +715,7 @@ export class FilterContentComponent implements OnChanges {
       });
 
       let field = NEW_FIELDS_DATA['2'][0];
+      field.dbConfig.source = this.collection;
       let fieldViews = NEW_FIELDS_DATA['2'][1];
 
       let y;
@@ -811,11 +820,12 @@ export class FilterContentComponent implements OnChanges {
   }
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: fields,
       // viewMapId: '00000009',
       source: 'fields',
@@ -871,11 +881,12 @@ export class FilterContentComponent implements OnChanges {
       },
     };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: fieldId,
         fields_id: item._id,
@@ -934,11 +945,12 @@ export class FilterContentComponent implements OnChanges {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: fieldId,
         fields_id: fieldId,
@@ -1010,11 +1022,12 @@ export class FilterContentComponent implements OnChanges {
         structuredClone(this.viewMap)
       );
 
+      const userCredentials = this.commonService.getUserCredentials();
       const data = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000001',
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
         data: {
           view: this.viewMap,
         },

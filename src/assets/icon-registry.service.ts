@@ -24,6 +24,7 @@ export class IconRegistryService {
         '../assets/images/remove.svg' //svg resource
       )
     );
+    
     this.iconRegistry.addSvgIcon(
       'modalBack',
       this.sanitizer.bypassSecurityTrustResourceUrl(

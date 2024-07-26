@@ -10,26 +10,26 @@ const backendUrl = environment.backendUrl;
 export class BackendService {
   constructor(private http: HttpClient) {}
 
-  read(data: any): Observable<any> {
-    // const accessToken = localStorage.getItem('accessToken') as string;
-    let headers: HttpHeaders = new HttpHeaders();
-    headers = headers.append('Content-Type', 'application/json');
-    // headers = headers.append('token', accessToken);
+  // read(data: any): Observable<any> {
+  //   // const accessToken = localStorage.getItem('accessToken') as string;
+  //   let headers: HttpHeaders = new HttpHeaders();
+  //   headers = headers.append('Content-Type', 'application/json');
+  //   // headers = headers.append('token', accessToken);
 
-    return this.http.post<{
-      message: string;
-    }>(backendUrl + 'read', data, { headers });
-  }
-  readv2(data: any): Observable<any> {
-    // const accessToken = localStorage.getItem('accessToken') as string;
-    let headers: HttpHeaders = new HttpHeaders();
-    headers = headers.append('Content-Type', 'application/json');
-    // headers = headers.append('token', accessToken);
+  //   return this.http.post<{
+  //     message: string;
+  //   }>(backendUrl + 'read', data, { headers });
+  // }
+  // readv2(data: any): Observable<any> {
+  //   // const accessToken = localStorage.getItem('accessToken') as string;
+  //   let headers: HttpHeaders = new HttpHeaders();
+  //   headers = headers.append('Content-Type', 'application/json');
+  //   // headers = headers.append('token', accessToken);
 
-    return this.http.post<{
-      message: string;
-    }>(backendUrl + 'newread', data, { headers });
-  }
+  //   return this.http.post<{
+  //     message: string;
+  //   }>(backendUrl + 'newread', data, { headers });
+  // }
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -49,7 +49,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://192.168.1.52:3002/api/' + 'getViewmap', data, { headers });
+    }>(backendUrl + 'getView', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -66,6 +66,7 @@ export class BackendService {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
+
     return this.http.post<{
       message: string;
     }>(backendUrl + 'update', data, { headers });
@@ -105,9 +106,7 @@ export class BackendService {
         '&type=' +
         data.type +
         '&orgs_id=' +
-        data.orgs_id +
-        '&departments_id=' +
-        data.departments_id,
+        data.orgs_id,
       {
         headers,
         observe: 'response',
@@ -142,7 +141,7 @@ export class BackendService {
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
-    }>('http://localhost:3001/api/' + 'auth/login', data, {
+    }>(backendUrl + 'auth/login', data, {
       headers,
       observe: 'response',
     });

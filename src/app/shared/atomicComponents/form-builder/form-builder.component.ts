@@ -59,6 +59,7 @@ import {
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { MatDialog } from '@angular/material/dialog';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-form-builder',
@@ -72,7 +73,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() gridFieldKey!: string;
   @Input() element!: FieldInterface;
   @Input() viewMap!: ViewMapInterface;
-  @Input() viewMapId: string = '00000002';
+  @Input() viewMapId: string = '';
   @Input() dontHandleSelect: boolean = false;
   oldValue: any;
   gridInitialized: boolean = false;
@@ -134,7 +135,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   // Store a reference to the dynamically created style element
   dynamicallyAddedStyle!: any;
   previousStateOfGrid: any;
-
+  collection!: string;
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   tempGridsterPolicy = this.gridsterPolicy;
 
@@ -188,12 +189,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
-
+      const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000001',
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
         data: { view: { ...fieldViews } },
         source: 'fieldviews',
         // "viewMapId": "00000001",
@@ -215,7 +216,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private activatedRoute: ActivatedRoute
   ) {}
   private observer!: MutationObserver;
   private debounceTimeout: any;
@@ -223,7 +225,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ngOnInit(): void {
     this.magicModeEnabled = this.commonService.getMagicMode();
     console.log('Received this element', this.element);
-
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
     // this.gridsterPolicy=ele
     this.addControls();
     this.setGridStackOptions();
@@ -449,6 +455,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             element.fieldviews_id
           );
           console.log('This is the node', widget.gridstackNode.id);
+
           if (widget.gridstackNode.id == element.fieldviews_id) {
             console.log('This is matched fieldview', widget);
             this.formFieldChangeDueToDelete = true;
@@ -460,11 +467,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               return valueA - valueB;
             });
 
+            const userCredentials = this.commonService.getUserCredentials();
             const fieldViewToBeDeleted = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000011',
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               collection: 'fieldviews',
               query: [
                 ['_id', 'in', [element.fieldviews_id]],
@@ -508,11 +516,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 }
 
                 if (removedFieldViewId) {
+                  const userCredentials =
+                    this.commonService.getUserCredentials();
                   const viewMapToBeUpdated = {
-                    orgs_id: '00000002',
-                    departments_id: '00000001',
-                    users_id: '00000001',
-                    roles_id: '00000001',
+                    orgs_id: userCredentials.orgId,
+                    // departments_id: '00000001',
+                    users_id: userCredentials.userId,
+                    roles_id: userCredentials.roleId,
                     data: {
                       view: this.viewMap,
                     },
@@ -656,7 +666,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       cellHeight: 48,
       margin: 0,
       minRow: policyKeys.length + 1,
-      float: true,
+      maxRow: policyKeys.length + 1,
+      float: false,
       acceptWidgets: function (el) {
         let id = el.getAttribute('id') || '0';
         return id == 'newFields' || id == 'components' || id == 'existingField';
@@ -699,7 +710,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
         // if (this.magicModeEnabled && !this.listeningGridEvents) {
         //   setTimeout(() => {
-        // this.gridstackEventListeners();
+        this.gridstackEventListeners();
         // }, 1500);
         // }
         // this.applyCustomColumnStyles(60);
@@ -768,12 +779,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             let item: any = {};
             if (dropId == 'components') {
               data = NEW_COMPONENT_DATA[id];
+              data[0].dbConfig.source = this.collection;
               item = {
                 data: data,
                 action: 'create',
               };
             } else if (dropId == 'newFields') {
               data = NEW_FIELDS_DATA[id];
+              data[0].dbConfig.source = this.collection;
+
               item = {
                 data: data,
                 action: 'create',
@@ -868,13 +882,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
 
         if (this.gridsterPolicy[key].fieldviews_id != undefined) {
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
-            departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
-            source: 'fieldviews',
+            collection: 'fieldviews',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
           };
@@ -937,6 +952,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     dialogRef.afterClosed().subscribe((result) => {
       // this.createFields(fields, fieldViews);
       console.log(result.action.action, 'bro this is the action for modal');
+
       if (result.action.action == 'create') {
         console.log(result.action, 'bro this is the action for modal');
         const valOptions = result.labels.map(
@@ -1086,11 +1102,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: [fields],
       viewMapId: this.viewMapId.substring(0, 8),
       collection: 'fields',
@@ -1147,11 +1164,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       },
     };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: fieldId,
         fields_id: item._id,
@@ -1210,11 +1228,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: [
         {
           name: fieldId,
@@ -1288,11 +1307,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     console.log('View Map ID ', this.viewMapId);
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         view: this.viewMap,
       },

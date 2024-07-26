@@ -77,6 +77,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     // console.log("DATAAAAA",this.data);
+    
     // if(this.data.dropId=='newFields'){
     //   this.currentMode=2;
     //   console.log("KUCH TOH AAYA",this.data.dropId,this.currentMode)
@@ -161,6 +162,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
 
   close() {
     console.log('close called..');
+
     this.dialogRef.close();
   }
 

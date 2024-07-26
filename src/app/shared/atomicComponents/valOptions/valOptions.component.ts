@@ -60,6 +60,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     // { id:11, label: 'Option 11', key: 'key11', edit: false },
     // { id:12, label: 'Option 12', key: 'key12', edit: false },
   ];
+
   isBodyLoading!: boolean;
   isLoading: Boolean = true;
   @ViewChild('scrollMe') private scrollMe!: ElementRef;
@@ -77,57 +78,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
   getViewMap(_id: string) {
     return;
-    const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      resource_id: [_id],
-      fields: {
-        // projection: {
-        _id: 1,
-        valueOptions: 1,
-        label: 1,
-        // },
-        query: '_id eq "00000003"',
-        //  ["_id","eq","00000003"],
-        fieldViews: [],
-      },
-      collection: 'devices',
-    };
-
-    this.isLoading = true;
-    this.isBodyLoading = true;
-    this.backendService.read(data).subscribe(
-      (result: any) => {
-        console.log('!! response from read', result);
-        this.isLoading = false;
-
-        // this.tableData = [];
-
-        // this.commonService.setCompleteViewMap(result.result.data);
-        // this.viewMap = structuredClone(result.result.data.view);
-        // this.commonService.setViewDetails(this.viewMap, this.viewMapId);
-
-        // const [
-        // fieldKeys,
-        // fieldViewIDs,
-        // tableKeys,
-        // tableViewIDs,
-        // tableProjection,
-        // ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-        // let query: any = [['_id', 'eq', this.resourceId]];
-        // let projection = fieldKeys;
-        // let fieldviews_id: string[] = fieldViewIDs || [];
-
-        // this.getViewData(query, projection, fieldviews_id);
-      },
-      (error) => {
-        console.log('!! error from read', error);
-        this.isLoading = true;
-        this.isBodyLoading = false;
-      }
-    );
   }
 
   // readonly dialogRef = inject(MatDialogRef<PopupComponent>);
@@ -185,7 +135,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     },
     visibility: 1,
     canEdit: false,
-    key: 'devicesSidebarLink',
+    key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
     stroke: false,
