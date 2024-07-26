@@ -1,6 +1,7 @@
 <mat-form-field class="filterBox" appearance="outline">
   <div class="filterDiv">
     <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->
+    <mat-icon class="searchIcon" svgIcon="search" ></mat-icon>
     <input matInput [placeholder]="element.label || ''" [disabled]="false">
 
     <mat-icon (menuOpened)="menuOpened()" (menuClosed)="menuClosed()" class="filterIconMenu"
