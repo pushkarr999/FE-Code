@@ -71,8 +71,8 @@
 
     <div *ngIf="activeTabIndex == 2" class="fieldviewsTab">
       <ng-container *ngFor="let item of fieldsViewProperties">
-        <app-magic-textbox [element]="item" *ngIf="item.valRepresentation == 11 && !item.hidden"></app-magic-textbox>
-        <app-magic-toggle style="margin-right: 1.75rem" [element]="item"
+        <app-magic-textbox [element]="item" *ngIf="item.valRepresentation == 11 && !item.hidden" style="display: flex; padding: 0 0 0 16px;"></app-magic-textbox>
+        <app-magic-toggle style="margin-right: 1.75rem; padding-left: 1rem;  " [element]="item"
           *ngIf="item.valRepresentation == 19 && !item.hidden"></app-magic-toggle>
         <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11"></app-magic-textbox>
         <app-magic-toggle style="margin-right:1.75rem" [element]="item"
@@ -80,7 +80,7 @@
         <app-magic-textarea *ngIf="item.valRepresentation==12 && !item.hidden" [isExpression]="true"
           [selectedElement]="selectedElement" [element]="item"></app-magic-textarea>
         <app-magic-dropdown *ngIf="item.valRepresentation == 20 && !item.hidden" [element]="item"></app-magic-dropdown>
-        <app-magic-checkbox *ngIf="item.valRepresentation == 6 && !item.hidden" [element]="item"
+        <app-magic-checkbox *ngIf="item.valRepresentation == 6 && !item.hidden" [element]="item" style="padding-left: 1rem"
           (emitClick)="setSelectedElementProperty($event, item.key )"></app-magic-checkbox>
       </ng-container>
       <app-magic-accordions [selectedViews]="selectedElement['allowedView']" [label]="'TV'" *ngIf="!isLoading" style="border-bottom:1px solid #4F5358;"
@@ -106,12 +106,12 @@
     <div *ngIf="activeTabIndex == 3" class="fieldsTab">
       <ng-container *ngFor="let item of fieldsTabProperties">
         <app-magic-textbox [element]="item" *ngIf="item.valRepresentation == 11&& !item.hidden"></app-magic-textbox>
-        <app-magic-toggle style="margin-right: 1.75rem" [element]="item"
+        <app-magic-toggle  [element]="item"
           *ngIf="item.valRepresentation == 19&& !item.hidden"></app-magic-toggle>
         <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11&& !item.hidden"></app-magic-textbox>
         <app-magic-toggle style="margin-right:1.75rem" [element]="item"
           *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
-        <app-magic-textarea *ngIf="item.valRepresentation==12&& !item.hidden" [isExpression]="true"
+        <app-magic-textarea *ngIf="item.valRepresentation==12&& !item.hidden" style ="height: 3.75rem;" [isExpression]="true"
           [selectedElement]="selectedElement" [element]="item"></app-magic-textarea>
         <app-magic-dropdown *ngIf="item.valRepresentation == 20&& !item.hidden" [element]="item"></app-magic-dropdown>
 
