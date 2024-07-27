@@ -58,6 +58,8 @@ import { FilterContentComponent } from './filterContent/filter-content.component
 import { CustomCheckBoxComponent } from './customCheckBox/custom-check-box.component';
 import { NavBarModalComponent } from './navBarModal/navBarModal.component';
 import { RelatedModalComponent } from './relatedModal/relatedModal.component';
+import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-modal.component';
+import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
 
 @NgModule({
   declarations: [
@@ -108,6 +110,8 @@ import { RelatedModalComponent } from './relatedModal/relatedModal.component';
     CustomCheckBoxComponent,
     NavBarModalComponent,
     RelatedModalComponent,
+    DeleteFilterModalComponent,
+    SaveFilterModalComponent,
   ],
   imports: [
     CommonModule,

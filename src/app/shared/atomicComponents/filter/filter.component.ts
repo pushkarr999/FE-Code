@@ -243,6 +243,7 @@ export class FilterComponent {
     },
   };
   @Input() isMagicModeEnabled: boolean = false;
+  @Input() savedFilter!: { filterAndGroupBy: [string]; saved_section: string };
   testFlag: boolean = false;
 
   policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');

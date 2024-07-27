@@ -12,8 +12,8 @@
 
 <mat-menu class="customMenu" #menu="matMenu" xPosition="before">
 
-  <app-filter-content *ngIf="testFlag" [completeViewMap]="completeViewMap"
-    [filterPolicy]="filterPolicy"></app-filter-content>
+  <app-filter-content *ngIf="testFlag" [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy"
+    [savedFilter]="savedFilter"></app-filter-content>
 </mat-menu>
 
 <app-filter-content [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy"

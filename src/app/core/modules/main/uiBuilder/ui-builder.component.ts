@@ -94,6 +94,7 @@ export class UiBuilderComponent {
   widgetDeleteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
   dragStartSubscription!: Subscription;
+  applyFilterSubscription!: Subscription;
   numberOfCols: number = 60;
   uiFieldDragStop: boolean = false;
   uiFieldResizeStop: boolean = false;
@@ -113,6 +114,8 @@ export class UiBuilderComponent {
   uiFieldChangeDueToIncorrectDrop!: boolean;
   uiFieldChangeDueToDelete!: boolean;
   newField!: string;
+
+  keysWithOperators!: { filterAndGroupBy: [string]; saved_section: string };
 
   constructor(
     private commonService: CommonService,
@@ -136,6 +139,17 @@ export class UiBuilderComponent {
   ngOnInit(): void {
     console.log('...inside init', this.gridKey, structuredClone(this.element));
     console.log('Gridster policy from ui builder', this.gridsterPolicy);
+
+    this.applyFilterSubscription = this.commonService
+      .getApplyFilterListener()
+      .subscribe(
+        (keysWithOperators: {
+          filterAndGroupBy: [string];
+          saved_section: string;
+        }) => {
+          this.keysWithOperators = keysWithOperators;
+        }
+      );
 
     this.setGridStackOptions();
     this.viewId = Math.floor(1000 + Math.random() * 9000);

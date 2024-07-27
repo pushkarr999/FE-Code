@@ -116,7 +116,8 @@
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'FILTER'
         ">
           <!-- {{ item.value["1240"].layout.y }} -->
-          <app-filter class="filterHeight" [element]="item.value['1240']"></app-filter>
+          <app-filter class="filterHeight" [element]="item.value['1240']"
+            [savedFilter]="keysWithOperators"></app-filter>
         </div>
 
         <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
