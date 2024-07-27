@@ -63,38 +63,8 @@ export class FilterContentComponent implements OnChanges {
   bodyOptions!: GridStackOptions;
   unitOptions!: GridStackOptions;
   footerOptions!: GridStackOptions;
-  optionsForSaved: GridStackOptions = {
-    animate: true,
-    handle: '.drag',
-    disableDrag: true,
-    disableResize: true,
-    cellHeight: 32,
-    margin: 0,
-    float: true,
-    minRow: 9,
-    maxRow: 1000,
-    acceptWidgets: false,
-    draggable: {
-      handle: '.drag',
-      scroll: true,
-    },
-  };
-  optionsForFilterAndGroupBy: GridStackOptions = {
-    animate: true,
-    handle: '.drag',
-    disableDrag: false,
-    disableResize: true,
-    cellHeight: 32,
-    margin: 0,
-    float: true,
-    minRow: 9,
-    maxRow: 1000,
-    acceptWidgets: true,
-    draggable: {
-      handle: '.drag',
-      scroll: true,
-    },
-  };
+  optionsForSaved: GridStackOptions = {};
+  optionsForFilterAndGroupBy: GridStackOptions = {};
 
   saveFilterButton = {
     valRepresentation: 2,
@@ -243,6 +213,23 @@ export class FilterContentComponent implements OnChanges {
       minRow: 9,
       maxRow: 1000,
       acceptWidgets: true,
+      draggable: {
+        handle: '.drag',
+        scroll: true,
+      },
+    };
+    this.optionsForSaved = {
+      animate: true,
+      handle: '.drag',
+      disableDrag: true,
+      disableResize: true,
+      cellHeight: 32,
+      margin: 0,
+      float: true,
+      // staticGrid: false,
+      minRow: 9,
+      maxRow: 1000,
+      acceptWidgets: false,
       draggable: {
         handle: '.drag',
         scroll: true,

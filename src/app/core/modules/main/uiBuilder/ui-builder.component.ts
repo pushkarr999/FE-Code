@@ -85,7 +85,8 @@ export class UiBuilderComponent {
   @Input() inputValue!: any;
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
   @Input() unitOptions!: GridStackOptions;
-
+  @Input() isFilter: boolean = false;
+  @Input() isGroupBy: boolean = false;
   isMagic: boolean = false;
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
@@ -160,7 +161,7 @@ export class UiBuilderComponent {
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
           : '';
-        console.log('Applying styles now', id, obj.element.id);
+        console.log('Applying styles now', id, obj.element.id, this.gridKey);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
 
@@ -182,9 +183,30 @@ export class UiBuilderComponent {
           border: none;
         `;
         }
-        // Create a <style> element and append it to the grid.el
+
         const styleElement = this.renderer.createElement('style');
-        styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
+        if (this.isGroupBy && obj.element.id == 'newFields') {
+          console.log('Applying error styles now ', this.gridKey);
+          this.uiFieldChangeDueToIncorrectDrop = true;
+          newClassStyles = `
+          background: #F5E7E7;
+          border: none;
+        `;
+          styleElement.innerHTML = `.group > .${newClassName} { ${newClassStyles} }`;
+        } else if (this.isFilter && obj.element.id == 'existingField') {
+          console.log('Applying error styles now ', this.gridKey);
+          this.uiFieldChangeDueToIncorrectDrop = true;
+          newClassStyles = `
+        background: #F5E7E7;
+        border: none;
+      `;
+          styleElement.innerHTML = `.filter > .${newClassName} { ${newClassStyles} }`;
+        } else {
+          styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
+        }
+        console.log('Applying error styles now ', styleElement.innerHTML);
+
+        // Create a <style> element and append it to the grid.el
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
@@ -536,8 +558,11 @@ export class UiBuilderComponent {
         structuredClone(this.rowOptions),
         structuredClone(this.gridKey)
       );
-
-      this.grid = GridStack.init(this.rowOptions, element);
+      if (isNotPresent(this.unitOptions)) {
+        this.grid = GridStack.init(this.rowOptions, element);
+      } else {
+        this.grid = GridStack.init(this.unitOptions, element);
+      }
       this.grid.column(this.totalColumns, 'none');
       this.gridInitialized = true;
       // this.renderer.setStyle(
