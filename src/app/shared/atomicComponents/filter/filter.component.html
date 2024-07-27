@@ -13,7 +13,7 @@
 <mat-menu class="customMenu" #menu="matMenu" xPosition="before">
 
   <app-filter-content *ngIf="testFlag" [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy"
-    [isMagicModeEnabled]="isMagicModeEnabled"></app-filter-content>
+    [savedFilter]="savedFilter" [isMagicModeEnabled]="isMagicModeEnabled"></app-filter-content>
 </mat-menu>
 
 

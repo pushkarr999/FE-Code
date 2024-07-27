@@ -115,7 +115,8 @@
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'FILTER'
         ">
           <!-- {{ item.value["1240"].layout.y }} -->
-          <app-filter class="filterHeight" [element]="item.value['1240']"></app-filter>
+          <app-filter class="filterHeight" [element]="item.value['1240']"
+            [savedFilter]="keysWithOperators"></app-filter>
         </div>
 
         <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
@@ -226,8 +227,13 @@
           item.value.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
             'CUSTOM_CHECKBOX'
+<<<<<<< HEAD
         " (click)="selectItem(item.key, $event, id)">
           <app-custom-check-box [completeElement]="item.value"
+=======
+        ">
+          <app-custom-check-box [section]="element" [completeElement]="item.value"
+>>>>>>> origin/satyam-working-backup
             [element]="item.value['1240']">{{item.key}}</app-custom-check-box>
         </div>
 

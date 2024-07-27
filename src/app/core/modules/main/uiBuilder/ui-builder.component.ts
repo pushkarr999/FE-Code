@@ -99,6 +99,7 @@ export class UiBuilderComponent {
   dragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
   widgetDroppedSubscription!: Subscription;
+  applyFilterSubscription!: Subscription;
   numberOfCols: number = 60;
   uiFieldDragStop: boolean = false;
   uiFieldResizeStop: boolean = false;
@@ -119,6 +120,8 @@ export class UiBuilderComponent {
   uiFieldChangeDueToDelete!: boolean;
   newField!: string;
   draggedItem: any;
+
+  keysWithOperators!: { filterAndGroupBy: [string]; saved_section: string };
 
   constructor(
     private commonService: CommonService,
@@ -142,6 +145,17 @@ export class UiBuilderComponent {
   ngOnInit(): void {
     console.log('...inside init', this.gridKey, structuredClone(this.element));
     console.log('Gridster policy from ui builder', this.gridsterPolicy);
+
+    this.applyFilterSubscription = this.commonService
+      .getApplyFilterListener()
+      .subscribe(
+        (keysWithOperators: {
+          filterAndGroupBy: [string];
+          saved_section: string;
+        }) => {
+          this.keysWithOperators = keysWithOperators;
+        }
+      );
 
     this.setGridStackOptions();
     this.viewId = Math.floor(1000 + Math.random() * 9000);
@@ -1485,8 +1499,8 @@ export class UiBuilderComponent {
       valRepresentation: 31,
       label: item['1240'].label,
       canEdit: item['1240'].canEdit,
-      visibility: 1,
       '1240': {
+        visibility: 1,
         layout: item['1240'].layout,
         theme: {
           'font-size': '12px !important',
@@ -1789,7 +1803,6 @@ export class UiBuilderComponent {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         this.commonService.changePage(0);
-        // this.commonService.changePage(0);
         this.commonService.setUpdate(this.viewMap);
         console.log('!! response from updateAPI....', result);
         this.snackBar.openFromComponent(ToasterComponent, {

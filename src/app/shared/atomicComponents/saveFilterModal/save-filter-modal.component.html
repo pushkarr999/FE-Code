@@ -1,0 +1,16 @@
+<div class="modalContainer">
+  <div class="modalHeader">
+    <p>Delete Query</p>
+    <mat-icon class="authBackArrow" (click)="modalClose()" [svgIcon]="'downArrow'"></mat-icon>
+  </div>
+  <div class="modalBody">
+    <div class="content">
+
+      <app-textbox [element]="element"></app-textbox>
+    </div>
+  </div>
+  <div class="modalFooter">
+    <!-- <app-button [element]="{}"></app-button> -->
+    <button (click)="SaveClicked()">Save</button>
+  </div>
+</div>
