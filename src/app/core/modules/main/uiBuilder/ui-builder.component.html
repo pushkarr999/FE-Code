@@ -1,14 +1,12 @@
-<!-- {{showHiddenElements}} -->
-{{gridKey}}
-<div class=" grid-stack editable overlayHidden "
-  [ngClass]="[ autoHeight?'':'fullHeight',isGroupBy?'group':isFilter?'filter':'uiBuilder' ]" *ngIf="gridsterPolicy"
+<div class=" grid-stack editable overlayHidden"
+  [ngClass]="[ autoHeight?'':'fullHeight',isGroupBy?'group':isFilter?'filter': 'uiBuilder' ]" *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId" #gridster
   [ngStyle]="{ 'background-color': bgColor, visibility: gridInitialized ? 'visible' : 'hidden' }">
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div class="grid-stack-item" *ngIf="item && item.value && item.value['1240'] "
       [attr.gs-x]="item.value['1240'].layout.x" [attr.gs-y]="item.value['1240'].layout.y"
       [attr.gs-w]="item.value['1240'].layout.cols" [attr.gs-h]="item.value['1240'].layout.rows"
-      [attr.gs-id]="item.value.fieldviews_id">
+      [attr.gs-id]="item.value.fieldviews_id" [id]="id">
       <ng-container *ngIf="item.value && item.value['1240']">
         <div [id]="item.key +  gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content " [ngClass]="[!item.value['1240'].visible !== undefined &&
           !item.value['1240'].visible.isVisible && showHiddenElements?'hiddenElement':'']" *ngIf="
@@ -220,7 +218,7 @@
         ">
           <app-checkbox [element]="item.value['1240']"></app-checkbox>
         </div>
-        <div [id]="item.key + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+        <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
           item.value['1240'].layout !== undefined &&
           item.value['1240'].valRepresentation !== undefined &&
           item.value['1240'].visible !== undefined &&
@@ -228,7 +226,7 @@
           item.value.isVisible &&
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
             'CUSTOM_CHECKBOX'
-        ">
+        " (click)="selectItem(item.key, $event, id)">
           <app-custom-check-box [completeElement]="item.value"
             [element]="item.value['1240']">{{item.key}}</app-custom-check-box>
         </div>

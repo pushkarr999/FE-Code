@@ -1,7 +1,7 @@
-<mat-form-field class="filterBox" appearance="outline">
+<mat-form-field class="filterBox" appearance="outline" [ngClass]="{'filterBoxMagic': isMagicModeEnabled}">
   <div class="filterDiv">
     <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->
-    <mat-icon class="searchIcon" svgIcon="search" ></mat-icon>
+    <mat-icon class="searchIcon" svgIcon="search"></mat-icon>
     <input matInput [placeholder]="element.label || ''" [disabled]="false">
 
     <mat-icon (menuOpened)="menuOpened()" (menuClosed)="menuClosed()" class="filterIconMenu"
@@ -10,12 +10,12 @@
 
   </div>
 </mat-form-field>
-
 <mat-menu class="customMenu" #menu="matMenu" xPosition="before">
 
-  <app-filter-content *ngIf="testFlag" [completeViewMap]="completeViewMap"
-    [filterPolicy]="filterPolicy"></app-filter-content>
+  <app-filter-content *ngIf="testFlag" [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy"
+    [isMagicModeEnabled]="isMagicModeEnabled"></app-filter-content>
 </mat-menu>
 
-<app-filter-content [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy"
-  *ngIf="isMagicModeEnabled"></app-filter-content>
+
+<app-filter-content [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy" *ngIf="isMagicModeEnabled"
+  [isMagicModeEnabled]="isMagicModeEnabled"></app-filter-content>

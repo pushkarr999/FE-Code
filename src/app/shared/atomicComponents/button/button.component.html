@@ -1,8 +1,9 @@
 <button *ngIf="element.childs == undefined && !isMagicMode" class="buttonStyle" mat-flat-button
   (click)="callCta(element, $event)" [customStyle]="element" [disabled]="false" color="primary"
-  [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'">
-  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon && !isLoading"></mat-icon>
-  <p *ngIf="element.label !== undefined && !isLoading" class="labelButton"
+  [ngClass]="[element.stroke ? 'strokeClass' : 'iconRegular', element.key == 'applyFilter' ? 'applyFilter': element.key == 'saveCurrentFilter' ? 'save-current-filter': '']">
+  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon && !isLoading"
+    [ngClass]="{'save-button-color': element.key === 'saveCurrentFilter'}"></mat-icon>
+  <p *ngIf="element.label !== undefined && !isLoading" class="labelButton button-text-color"
     [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'">
     {{ element.label }}
   </p>

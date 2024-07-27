@@ -1,4 +1,10 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnDestroy,
+  OnInit,
+  ViewEncapsulation,
+} from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -10,6 +16,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   selector: 'app-custom-check-box',
   templateUrl: './custom-check-box.component.html',
   styleUrls: ['./custom-check-box.component.scss'],
+  encapsulation: ViewEncapsulation.None,
 })
 export class CustomCheckBoxComponent implements OnInit, OnDestroy {
   constructor(
@@ -67,5 +74,8 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
       structuredClone(this.completeElement)
     );
   }
-  deleteClicked() {}
+  deleteClicked() {
+    if (this.isMagicModeEnabled) return false;
+    else return true;
+  }
 }

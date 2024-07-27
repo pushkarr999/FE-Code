@@ -2,6 +2,8 @@
   display: flex;
   align-items: center;
   height: 1rem;
+  justify-content: space-between;
+  margin-right: 1rem;
   //   padding-top: 1rem;
   //   padding-left: 1rem;
 }
@@ -16,5 +18,10 @@
   cursor: pointer;
   height: 1rem;
   width: 1rem;
-  margin-left: 3rem;
+}
+
+.disabled-icon {
+  color: rgba(0, 0, 0, 0.2); /* or any color indicating disabled */
+  pointer-events: none; /* Prevents interaction */
+  cursor: not-allowed;
 }
