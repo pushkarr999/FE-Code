@@ -196,7 +196,7 @@ export class ChooseOrgComponent implements OnInit {
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
             this.router.navigateByUrl(
-              'list?collection=devices&key=devicesSidebarLink'
+              'list?collection=devices&key=devices'
             );
           });
       },

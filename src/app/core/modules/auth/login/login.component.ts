@@ -89,7 +89,7 @@ export class LoginComponent implements OnInit {
           // this.router
           //   .navigateByUrl('/loader', { skipLocationChange: true })
           //   .then(() => {
-          //     this.router.navigateByUrl('list?collection=devices&key=devicesSidebarLink');
+          //     this.router.navigateByUrl('list?collection=devices&key=devices');
           //   });
           const uniqueOrgList: any[] = [];
           const orgs: any = response.body.result.orgs;
@@ -172,7 +172,7 @@ export class LoginComponent implements OnInit {
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
             this.router.navigateByUrl(
-              'list?collection=devices&key=devicesSidebarLink'
+              'list?collection=devices&key=devices'
             );
           });
       },

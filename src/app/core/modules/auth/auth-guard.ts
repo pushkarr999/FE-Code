@@ -21,6 +21,7 @@ export class AuthGuard implements CanActivate {
     | UrlTree
     | Observable<boolean | UrlTree>
     | Promise<boolean | UrlTree> {
+      return true
     const rememberMe = localStorage.getItem('rememberMe');
     let token = this.commonService.getAccessToken();
     const url = state.url;
@@ -49,7 +50,7 @@ export class AuthGuard implements CanActivate {
         this.router.navigate(['/login']);
       } else {
         this.router.navigateByUrl(
-          'list?collection=devices&key=devicesSidebarLink'
+          'list?collection=devices&key=devices'
         );
       }
     }

@@ -77,7 +77,6 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     // console.log("DATAAAAA",this.data);
-    
     // if(this.data.dropId=='newFields'){
     //   this.currentMode=2;
     //   console.log("KUCH TOH AAYA",this.data.dropId,this.currentMode)
@@ -113,16 +112,16 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   }
 
   transformLabel() {
-    const regex = /^[a-zA-Z]+(\s[a-zA-Z]*)?$/;
-    if (regex.test(this.inputLabel)) {
-      let parts = this.inputLabel.toLowerCase().split(' ');
-      if (parts.length > 1 && parts[1]) {
-        parts[1] = parts[1].endsWith('s') ? parts[1] : parts[1] + 's';
-      }
-      this.transformedKey = parts.join('_');
-    } else {
-      this.transformedKey = '';
-    }
+    // const regex = /^[a-zA-Z]+(\s[a-zA-Z]*)?$/;
+    // if (regex.test(this.inputLabel)) {
+    //   let parts = this.inputLabel.toLowerCase().split(' ');
+    //   if (parts.length > 1 && parts[1]) {
+    //     parts[1] = parts[1].endsWith('s') ? parts[1] : parts[1] + 's';
+    //   }
+    //   this.transformedKey = parts.join('_');
+    // } else {
+    //   this.transformedKey = '';
+    // }
   }
 
   onOptionSelected(value: string, dropdown: string) {
@@ -145,13 +144,22 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     this.dialogRef.close();
   }
   action() {
-    if (this.currentMode == 2 && this.transformedKey != '') {
+    if (this.currentMode == 2 && this.transformedKey != '' && this.selectedDatabase=='timeSeries') {
       let newModelData: any = {
         label: this.inputLabel,
         key: this.transformedKey,
         type: this.selectedType,
         databaseType: this.selectedDatabase,
         foreignKey: this.selectedForeignKey,
+      };
+      this.dialogRef.close(newModelData);
+    }
+    else if(this.currentMode == 2 && this.transformedKey != '' && this.selectedDatabase=='application'){
+      let newModelData: any = {
+        label: this.inputLabel,
+        key: this.transformedKey,
+        type: this.selectedType,
+        databaseType: this.selectedDatabase,
       };
       this.dialogRef.close(newModelData);
     }
@@ -162,7 +170,6 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
 
   close() {
     console.log('close called..');
-
     this.dialogRef.close();
   }
 

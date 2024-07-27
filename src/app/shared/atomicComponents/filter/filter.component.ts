@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, Inject, Input, Renderer2, ViewChild } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
   GridItemHTMLElement,
   GridStack,
@@ -8,8 +9,9 @@ import {
   GridStackOptions,
 } from 'gridstack';
 import { GridstackComponent } from 'gridstack/dist/angular';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import {
   getKeysFromViewMap,
@@ -26,10 +28,15 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   styleUrls: ['./filter.component.scss'],
 })
 export class FilterComponent {
+  collection: any;
+  viewMapKey: any;
   constructor(
     private backendService: BackendService,
     private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    @Inject(DOCUMENT) private document: Document,
+    private activatedRoute: ActivatedRoute,
+    private route: Router,
+    private commonService: CommonService
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -268,7 +275,22 @@ export class FilterComponent {
   unitOptions!: GridStackOptions;
   footerOptions!: GridStackOptions;
 
+  activatedRouteSubscription!: Subscription;
+
   ngOnInit() {
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+          this.viewMapKey = params['key'];
+          this.commonService.setNavigationKey(this.viewMapKey);
+          this.getViewMap('');
+        }
+        if (params['key'] == undefined) {
+          this.route.navigateByUrl('noPageFound');
+        }
+      }
+    );
     console.log('on init', structuredClone(this.element));
     //! Do not remove this
     // setTimeout(() => {
@@ -432,28 +454,37 @@ export class FilterComponent {
   }
 
   getViewMap(_id: string) {
+    // const data = {
+    //   orgs_id: '00000002',
+    //   // departments_id: '00000001',
+    //   users_id: '00000001',
+    //   roles_id: '00000001',
+    //   resource_id: [_id],
+    //   fields: {
+    //     // projection: {},
+    //     query: '',
+    //   },
+    //   fieldViews: [],
+    //   collection: 'viewmaps',
+    // };
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      resource_id: [_id],
-      fields: {
-        projection: {},
-        query: [],
-        fieldViews: [],
-      },
-      collection: 'viewmaps',
+      actionType: 3,
+      key: this.viewMapKey,
+      source: this.collection,
+      viewType: 3,
     };
 
-    this.backendService.read(data).subscribe(
+    this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         console.log('...getViewMap result');
 
         console.log('!! response from read', result);
 
-        this.completeViewMap = result.result.data;
-        this.viewMap = result.result.data.view;
+        this.completeViewMap = result.data[0];
+        this.viewMap = result.data[0].view;
         // this.sourceCollection = result.result.data.source;
 
         const [
@@ -464,7 +495,7 @@ export class FilterComponent {
           tableProjection,
         ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-        let query: any = [{ skip: 0 }];
+        let query: any = '';
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
 
@@ -489,32 +520,32 @@ export class FilterComponent {
       query
     );
 
-    let newFieldFormat = newGETFormat(projection, [], '', query);
-
-    const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      fields: {
-        projection: projection,
-        query: query,
-        fieldViews: fieldviews_id,
-      },
-      collection: 'devices',
-    };
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
 
     // const data = {
     //   orgs_id: '00000002',
     //   departments_id: '00000001',
     //   users_id: '00000001',
     //   roles_id: '00000001',
-    //   fields: newFieldFormat,
-    //   fieldViews: fieldviews_id,
-    //   collection: 'fields',
+    //   fields: {
+    //     projection: projection,
+    //     query: query,
+    //     fieldViews: fieldviews_id,
+    //   },
+    //   collection: 'devices',
     // };
 
-    this.backendService.read(data).subscribe(
+    const data = {
+      orgs_id: '00000002',
+      // departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: newFieldFormat,
+      fieldViews: fieldviews_id,
+      collection: 'fields',
+    };
+
+    this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('...getViewData result');
         console.log('!! response from read', result);

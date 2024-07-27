@@ -66,6 +66,8 @@ export class CommonService {
   private containerDragOver = new Subject<string>();
   private handleFormDrop = new Subject<string>();
   private handleFormDelete = new Subject<string>();
+  private handleAccordionDrop = new Subject<string>();
+  private handleAccordionDelete = new Subject<string>();
   private widgetDragStart = new Subject<{
     event: Event;
     element: GridHTMLElement;
@@ -76,7 +78,8 @@ export class CommonService {
     event: Event;
     element: GridHTMLElement;
   }>();
-  private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private showHiddenELementListener = new BehaviorSubject<any>(undefined);
+  private getAccordionOpenEventListener = new Subject<any>();
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -87,6 +90,22 @@ export class CommonService {
 
   private triggerGetViewMap = new BehaviorSubject<any>([]);
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
+
+  tableColumns!: {
+    key: string;
+    label: string;
+  }[];
+  private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
+    this.tableColumns
+  );
+  getTableColumnsListener() {
+    return this.tableColumnsListener.asObservable();
+  }
+  setTableColums(columns: typeof this.tableColumns) {
+    this.tableColumns = columns;
+    console.log('columns in commonService: ', this.tableColumns);
+    this.tableColumnsListener.next(columns);
+  }
 
   getTriggerGetViewMap() {
     return this.triggerGetViewMap.asObservable();
@@ -134,6 +153,12 @@ export class CommonService {
   getHiddenELementListener() {
     return this.showHiddenELementListener.asObservable();
   }
+  getAccordionOpenEvent() {
+    return this.getAccordionOpenEventListener.asObservable();
+  }
+  setAccordionOpenEvent(fieldId: string,action:string) {
+    this.getAccordionOpenEventListener.next({id:fieldId,action:action});
+  }
 
   setWidgetDragStop(event: Event, el: GridHTMLElement) {
     this.widgetDragStop.next({ event: event, element: el });
@@ -164,6 +189,15 @@ export class CommonService {
   getHandleFormDrop() {
     return this.handleFormDrop.asObservable();
   }
+
+  getHandleAccordionDelete() {
+    return this.handleAccordionDelete.asObservable();
+  }
+
+  getHandleAccordionDrop() {
+    return this.handleAccordionDrop.asObservable();
+  }
+
   getLoginToken() {
     return this.loginToken;
   }
@@ -179,6 +213,12 @@ export class CommonService {
   }
   setHandleFormDrop(formKey: string) {
     this.handleFormDrop.next(formKey);
+  }
+  setHandleAccordionDelete(accordionKey: string) {
+    this.handleAccordionDelete.next(accordionKey);
+  }
+  setHandleAccordionDrop(accordionKey: string) {
+    this.handleAccordionDrop.next(accordionKey);
   }
   getOrgList() {
     return this.orgList;

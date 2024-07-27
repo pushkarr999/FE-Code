@@ -96,6 +96,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() printHeader!: boolean;
   @Input() element!: FieldInterface;
   @Input() gridKey!: string;
+  showHiddenElements: boolean = false;
   resizeClone!: FieldInterface;
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
@@ -175,6 +176,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       //Minus 6 because the vertical scroll is of that width
       let width = element.offsetWidth - 6;
+      console.log('$ Columns in table ', this.columns);
 
       this.totalColumnsInTable = 0;
       let columnKeys = Object.keys(this.columns || {});
@@ -373,6 +375,20 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   ngOnInit() {
     // this.element.fValue = [];
+    const colIds = Object.keys(this.columns as any);
+    const tableCol: any[] = [];
+    colIds.forEach((colId) => {
+      tableCol.push({
+        key: (this.columns as any)[colId].key,
+        label: (this.columns as any)[colId].label,
+      });
+    });
+    this.commonService
+      .getHiddenELementListener()
+      .subscribe((hidden: boolean) => {
+        this.showHiddenElements = hidden;
+      });
+    this.commonService.setTableColums(tableCol);
     if (
       this.element.fValue == undefined ||
       this.element.childs == undefined ||
@@ -748,12 +764,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnDestroy() {
-    this.selectedSubscription.unsubscribe();
-    this.widgetDragStartSubscription.unsubscribe();
-    this.widgetDragStopSubscription.unsubscribe();
-    this.autoResizeSubscription.unsubscribe();
-    this.widgetDeletedSubscription.unsubscribe();
-    this.magicModeToggleSubscription.unsubscribe();
+    this.selectedSubscription && this.selectedSubscription.unsubscribe();
+    this.widgetDragStartSubscription && this.widgetDragStartSubscription.unsubscribe();
+    this.widgetDragStopSubscription && this.widgetDragStopSubscription.unsubscribe();
+    this.autoResizeSubscription && this.autoResizeSubscription.unsubscribe();
+    this.widgetDeletedSubscription && this.widgetDeletedSubscription.unsubscribe();
+    this.magicModeToggleSubscription && this.magicModeToggleSubscription.unsubscribe();
     if (this.grid) {
       this.grid.destroy(false);
     }
@@ -789,6 +805,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes on table', this.magicModeEnabled);
+    this.setGridsterOptions();
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];

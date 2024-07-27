@@ -94,12 +94,12 @@ export class MagicTextareaComponent implements OnInit {
         },
         visibility: 1,
         canEdit: false,
-        key: 'devicesSidebarLink',
+        key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
         stroke: false,
       },
-      key: 'devicesSidebarLink',
+      key: 'devices',
       fieldviews_id: '00001303',
       cta: {
         click: {

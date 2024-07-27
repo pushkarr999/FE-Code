@@ -689,6 +689,7 @@ export const insertIntoViewMap = (
     let keys = Object.keys(viewMap);
     for (let key of keys) {
       if (viewMap[key].key == gridKey) {
+        
         if (viewMap[key].childs !== undefined) {
           let childs: any = viewMap[key].childs;
           childs[id] = obj;
@@ -822,13 +823,17 @@ export function newGETFormat(
   projection: any,
   tableQuery: any,
   tableKey: string,
-  query: any
+  query: any,
+  tableSkip: string,
+  tableLimit: string
 ): any {
   console.log('This is the projection', projection);
   let projectionKeys = Object.keys(projection);
   projectionKeys.forEach((key: string) => {
     if (key == tableKey) {
       projection[key]['query'] = tableQuery;
+      projection[key]['skip'] = tableSkip;
+      projection[key]['limit'] = tableLimit;
     }
   });
   projection['query'] = query;

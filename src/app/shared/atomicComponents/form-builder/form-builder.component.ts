@@ -148,7 +148,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     sizeToContent: true,
     handle: '.drag',
     disableDrag: false,
-    disableResize: false,
+    disableResize: true,
     cellHeight: 48,
     margin: 0,
     float: true,
@@ -162,9 +162,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       handle: '.drag',
       scroll: true,
     },
-    resizable: {
-      handles: 'e, se, s, sw, w',
-    },
+    // resizable: {
+    //   handles: 'e, se, s, sw, w',
+    // },
   };
 
   getObjectValues(obj: FieldInterface): any[] {
@@ -654,7 +654,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       handle: '.drag',
       staticGrid: true,
       disableDrag: false,
-      disableResize: false,
+      disableResize: true,
       cellHeight: 48,
       margin: 0,
       minRow: policyKeys.length + 1,
@@ -668,9 +668,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         handle: '.drag',
         scroll: true,
       },
-      resizable: {
-        handles: 'e, se, s, sw, w',
-      },
+      // resizable: {
+      //   handles: 'e, se, s, sw, w',
+      // },
     };
     // this.initializeGridStack();
   }
@@ -926,27 +926,33 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
   }
 
-
-
-
-  openDialog(fields: FieldInterface, fieldViews:FieldInterface, action: string): void {
-    const dialogRef = this.dialog.open(ValOptionsComponent,{
+  openDialog(
+    fields: FieldInterface,
+    fieldViews: FieldInterface,
+    action: string
+  ): void {
+    const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '620px',
       width: '320px',
-      data:{action}
+      data: { action },
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       // this.createFields(fields, fieldViews);
-      console.log(result.action.action,"bro this is the action for modal")
+      console.log(result.action.action, 'bro this is the action for modal');
 
-      if(result.action.action == 'create'){
-      console.log(result.action,"bro this is the action for modal")
-      const valOptions = result.labels.map((r: {id: number, label: string, key: string, edit: boolean}) => ({label: r.label, key: r.key}))
-      console.log("Fields ", fields, "fieldViews", fieldViews)
-      console.log(valOptions,'The valoptions dialog was closed');
-      fields = {...fields, valueOptions: valOptions}
-      this.createFields(fields, fieldViews)
+      if (result.action.action == 'create') {
+        console.log(result.action, 'bro this is the action for modal');
+        const valOptions = result.labels.map(
+          (r: { id: number; label: string; key: string; edit: boolean }) => ({
+            label: r.label,
+            key: r.key,
+          })
+        );
+        console.log('Fields ', fields, 'fieldViews', fieldViews);
+        console.log(valOptions, 'The valoptions dialog was closed');
+        fields = { ...fields, valueOptions: valOptions };
+        this.createFields(fields, fieldViews);
       }
     });
   }
@@ -972,11 +978,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
-      console.log(item,'thisisitemman');
-      if(id == '5')
-      this.openDialog(fields, fieldViews, item.action)
-      else{
-      this.createFields(fields, fieldViews);
+      console.log(item, 'thisisitemman');
+      if (id == '5') this.openDialog(fields, fieldViews, item.action);
+      else {
+        this.createFields(fields, fieldViews);
       }
 
 
@@ -1016,18 +1021,19 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      data: fields,
+      data: [fields],
       viewMapId: this.viewMapId.substring(0, 8),
-      source: 'fields',
+      collection: 'fields',
+      action: 1,
     };
 
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
-        this.createFieldViews(fieldViews, result.savedData);
+        this.createFieldViews(fieldViews, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1075,7 +1081,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     };
 
     const data = {
-      orgs_id: '00000001',
+      orgs_id: '00000002',
       departments_id: '00000002',
       users_id: '00000001',
       roles_id: '00000001',
@@ -1139,15 +1145,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
-      data: {
-        name: fieldId,
-        fields_id: fieldId,
-        view: fieldViews,
-      },
-      source: 'fieldviews',
+      data: [
+        {
+          name: fieldId,
+          fields_id: fieldId,
+          view: fieldViews,
+        },
+      ],
+      collection: 'fieldviews',
+      action: 1,
     };
 
     this.backendService.write(data).subscribe(
@@ -1155,10 +1164,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
 
-        this.insertInViewMap(viewMapObj, field, result.savedData);
+        this.insertInViewMap(viewMapObj, field, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1214,15 +1223,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     const data = {
       orgs_id: '00000002',
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: '00000001',
       roles_id: '00000001',
       data: {
         view: this.viewMap,
       },
-      source: 'viewmaps',
+      collection: 'viewmaps',
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+      // query: `_id in '${this.viewMapId.substring(0, 8)}'`,
     };
     let newField = { ...field, ...fieldView.view };
     newField = insertFieldViewsIntoScreenSize(newField);
