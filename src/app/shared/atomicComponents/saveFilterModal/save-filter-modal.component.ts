@@ -10,12 +10,18 @@ export class SaveFilterModalComponent {
   constructor(public dialogRef: MatDialogRef<SaveFilterModalComponent>) {}
 
   element = {
-    label: 'Name',
+    label: 'Save as',
     visibility: 0,
     valRepresentation: 11,
     canEdit: true,
-    placeholder: 'name',
+    placeholder: 'Enter name',
     fValue: '',
+  };
+
+  btnElement = {
+    label: 'Save',
+    key: 'saveCurrentFilter',
+    fIcon: 'save',
   };
   modalClose() {
     this.dialogRef.close();

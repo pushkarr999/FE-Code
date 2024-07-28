@@ -1,8 +1,10 @@
 <div class="checkboxContainer">
-  <input type="checkbox" [id]="completeElement.key"
-    [checked]='completeElement.fValue != undefined?completeElement.fValue : false' [name]="completeElement.label"
-    [disabled]='!completeElement.canEdit' (change)="selectedElement($event)">
-  <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label>
+  <div>
+    <input type="checkbox" [id]="completeElement.key"
+      [checked]='completeElement.fValue != undefined?completeElement.fValue : false' [name]="completeElement.label"
+      [disabled]='!completeElement.canEdit' (change)="selectedElement($event)">
+    <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label>
+  </div>
   <mat-icon *ngIf="element.visibility == 0" class="deleteIcon" (click)="deleteClicked()" [svgIcon]="'delete'"
     [ngClass]="{'disabled-icon': isMagicModeEnabled}"></mat-icon>
 </div>

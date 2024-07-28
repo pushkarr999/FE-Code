@@ -1,6 +1,7 @@
 <div class="filterContainerInMagicMode" [ngClass]="{'filterContainerBackground': isMagicModeEnabled}"
   [ngStyle]="{'height': !isMagicModeEnabled ? '524px !important': null}">
-  <div class="grid-stack editable menu-header" id="headerGridMM" (click)="$event.stopPropagation()">
+  <div class="grid-stack editable menu-header header-border--left-top" id="headerGridMM"
+    (click)="$event.stopPropagation()">
     <div class="grid-stack-item headerItems" *ngFor="let ele of filterPolicy['header'] | keyvalue; let i = index"
       [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
       [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">

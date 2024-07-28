@@ -1333,6 +1333,8 @@ export class UiBuilderComponent {
       };
       droppedElement['1240']['layout'].x = itemComponent.x;
       droppedElement['1240']['layout'].y = itemComponent.y;
+      droppedElement['1240']['layout'].rows = itemComponent.rows || 1;
+      droppedElement['1240']['layout'].cols = itemComponent.cols || 1;
 
       console.log(
         'calling createExistingFieldViews',
@@ -1498,7 +1500,6 @@ export class UiBuilderComponent {
     let fieldViews: FieldInterface = {
       valRepresentation: 31,
       label: item['1240'].label,
-      canEdit: item['1240'].canEdit,
       '1240': {
         visibility: 1,
         layout: item['1240'].layout,

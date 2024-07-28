@@ -47,7 +47,10 @@ export class FilterContentComponent implements OnChanges {
   @Input() isMagicModeEnabled: boolean = false;
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   @Input() completeViewMap!: any;
-  @Input() savedFilter!: { filterAndGroupBy: [string]; saved_section: string };
+  @Input() savedFilter!: {
+    filterAndGroupBy: Array<string>;
+    saved_section?: string;
+  };
   // @Input() policyUpdate!: Observable<void>;
   // private policyUpdateSubscription!: Subscription;
   // @ViewChildren('gridStack') gridStackElements!: QueryList<ElementRef>;
@@ -136,7 +139,7 @@ export class FilterContentComponent implements OnChanges {
         users_id: '00000001',
         roles_id: '00000011',
         collection: 'fieldviews',
-        query: [['_id', 'in', [filter.fieldview_id]]],
+        query: [['_id', 'in', [filter.fieldviews_id]]],
       };
 
       this.backendService.delete(fieldViewToBeDeleted).subscribe(
@@ -162,7 +165,13 @@ export class FilterContentComponent implements OnChanges {
             query: [['_id', 'in', [this.completeViewMap._id]]],
           };
           this.backendService.updateAPI(viewData).subscribe((result: any) => {
-            console.log('deleted');
+            this.filterChips = [];
+            this.groupByChips = [];
+            if (!!this.savedFilter) {
+              this.savedFilter.filterAndGroupBy = [];
+              this.savedFilter.saved_section = undefined;
+            }
+            this.commonService.setUpdate(this.viewMap);
           });
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
@@ -191,6 +200,10 @@ export class FilterContentComponent implements OnChanges {
         this.checkBoxClicked(data);
       }
     });
+
+    if (!!this.savedFilter.saved_section) {
+      this.saved_key = this.savedFilter.saved_section;
+    }
 
     // if (this.savedFilter.length > 0) {
     //   console.log(
@@ -1080,7 +1093,7 @@ export class FilterContentComponent implements OnChanges {
         });
 
         saveDialog.afterClosed().subscribe((result: any) => {
-          if (result.action === 'save') {
+          if (!!result && result.action === 'save') {
             this.filterChips.forEach((chip: any, i: number) => {
               if (i % 2 == 0) {
                 if (chip.key) {
@@ -1130,7 +1143,11 @@ export class FilterContentComponent implements OnChanges {
       }
     } else {
       event.stopPropagation();
-      this.throwError('No changes to save !!');
+      if (element.key == 'applyFilter') {
+        this.throwError('Filter or groupBy Selected');
+      } else if (element.key == 'saveCurrentFilter') {
+        this.throwError('No changes to save !!');
+      }
     }
   }
 
@@ -1185,8 +1202,8 @@ export class FilterContentComponent implements OnChanges {
       }
       item['layout'].x = itemComponent.x;
       item['layout'].y = itemComponent.y;
-      item['layout'].cols = itemComponent.cols;
-      item['layout'].rows = itemComponent.rows;
+      item['layout'].cols = itemComponent.cols || 1;
+      item['layout'].rows = itemComponent.rows || 1;
 
       console.log(
         '...input for create existing field views',
@@ -1447,6 +1464,10 @@ export class FilterContentComponent implements OnChanges {
 
           this.filterChips = [];
           this.groupByChips = [];
+          if (!!this.savedFilter) {
+            this.savedFilter.filterAndGroupBy = [];
+            this.savedFilter.saved_section = undefined;
+          }
           this.commonService.setUpdate(this.viewMap);
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,

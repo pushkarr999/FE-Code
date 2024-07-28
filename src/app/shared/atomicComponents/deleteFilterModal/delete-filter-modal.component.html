@@ -1,12 +1,13 @@
 <div class="modalContainer">
   <div class="modalHeader">
     <p>Delete Query</p>
-    <mat-icon class="authBackArrow" (click)="modalClose()" [svgIcon]="'downArrow'"></mat-icon>
+    <mat-icon class="authBackArrow close-icon" (click)="modalClose()" [svgIcon]="'chipCross'"></mat-icon>
   </div>
   <div class="modalBody">
     <p>This can not be undone, are you sure..</p>
   </div>
   <div class="modalFooter">
-    <button (click)="deleteClicked()">Delete</button>
+    <!-- <button (click)="deleteClicked()">Delete</button> -->
+    <app-button [element]="btnElement" (submitEmitter)="deleteClicked()"></app-button>
   </div>
 </div>

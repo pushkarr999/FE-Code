@@ -90,13 +90,13 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
       });
 
       deleteDialog.afterClosed().subscribe((result: any) => {
-        if (result.action === 'delete') {
+        if (!!result && result.action === 'delete') {
           console.log(
             'query to be deleted...',
             structuredClone(result.element)
           );
+          this.commonService.updateDeleteFilterListener(result.element);
         }
-        this.commonService.updateDeleteFilterListener(result.element);
       });
     }
   }

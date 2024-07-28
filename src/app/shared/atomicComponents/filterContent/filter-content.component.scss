@@ -107,7 +107,7 @@
 
 .filterContainerInMagicMode {
   margin: 1rem;
-  border: 1px solid grey;
+  // border: 1px solid grey;
   width: 40rem !important; //calculate this dynamically
   max-width: 1000px !important;
   display: flex;
@@ -368,4 +368,9 @@
   border-radius: 10px;
   background-clip: padding-box;
   background-color: #00000040;
+}
+
+.header-border--left-top {
+  border-left: 1px solid rgb(195, 193, 193);
+  border-top: 1px solid rgb(195, 193, 193);
 }

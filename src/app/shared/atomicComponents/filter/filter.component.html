@@ -11,8 +11,10 @@
   </div>
 </mat-form-field>
 <mat-menu class="customMenu" #menu="matMenu" xPosition="before">
-
-  <app-filter-content *ngIf="testFlag" [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy"
+  <div class="loaderContainer" *ngIf="loading">
+    <mat-icon class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+  </div>
+  <app-filter-content *ngIf="testFlag && !loading" [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy"
     [savedFilter]="savedFilter" [isMagicModeEnabled]="isMagicModeEnabled"></app-filter-content>
 </mat-menu>
 
