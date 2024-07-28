@@ -878,6 +878,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       .getWidgetDropped()
       .subscribe((draggedItem: any) => {
         // Create a new element for the widget
+        console.log(
+          'Dropped item in magic navbar ',
+          draggedItem,
+          'this dragged item',
+          this.draggedItem
+        );
         const widgetElement = document.createElement('div');
         widgetElement.classList.add('grid-stack-item');
         widgetElement.classList.add('componentsCards');
@@ -1412,6 +1418,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
       },
     });
+    if (this.router.url.includes('search')) {
+      this.router.navigate(['list'], {
+        queryParams: {
+          collection: this.collection,
+          key: this.commonService.getNavigationKey(),
+        },
+      });
+    }
   }
 
   createDeviceTypeObjects(data: any) {

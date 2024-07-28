@@ -107,9 +107,8 @@
 
 .filterContainerInMagicMode {
   margin: 1rem;
-  border: 1px solid grey;
+  // border: 1px solid grey;
   width: 40rem !important; //calculate this dynamically
-  height: 524px !important;
   max-width: 1000px !important;
   display: flex;
   flex-direction: column;
@@ -284,6 +283,12 @@
 
 //> Gridstack
 
+.grid-stack-item sections {
+  .grid-stack-content {
+    padding-top: 11rem !important;
+  }
+}
+
 .menu-header {
   height: 100%;
   width: 100%;
@@ -313,11 +318,15 @@
 //   z-index: 0 !important;
 // }
 .footerItems {
-  border: 1px solid rgb(195, 193, 193);
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
+.border-footer {
+  border: 1px solid rgb(195, 193, 193);
+}
+
 .headerItems {
   border-bottom: 1px solid rgb(195, 193, 193);
   border-right: 1px solid rgb(195, 193, 193);
@@ -335,4 +344,33 @@
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
+}
+
+.filterContainerBackground {
+  background: #ffffff !important;
+}
+
+.sectionContainerContent {
+  height: 94%;
+  padding-top: 1rem;
+  padding-left: 1rem;
+  overflow-y: auto;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 4px solid rgba(0, 0, 0, 0);
+  border-radius: 10px;
+  background-clip: padding-box;
+  background-color: #00000040;
+}
+
+.header-border--left-top {
+  border-left: 1px solid rgb(195, 193, 193);
+  border-top: 1px solid rgb(195, 193, 193);
 }

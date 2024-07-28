@@ -244,7 +244,7 @@ export class FilterComponent {
   };
   @Input() isMagicModeEnabled: boolean = false;
   @Input() savedFilter!: {
-    filterAndGroupBy: [string];
+    filterAndGroupBy: Array<string>;
     completeQuery: string;
     saved_section: string;
   };
@@ -290,6 +290,7 @@ export class FilterComponent {
   updateSubscription!: Subscription;
 
   activatedRouteSubscription!: Subscription;
+  loading = false;
 
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -298,7 +299,7 @@ export class FilterComponent {
           this.collection = params['collection'];
           this.viewMapKey = params['key'];
           this.commonService.setNavigationKey(this.viewMapKey);
-          this.getViewMap('');
+          // this.getViewMap('');
         }
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
@@ -504,7 +505,7 @@ export class FilterComponent {
       source: this.collection,
       viewType: 3,
     };
-
+    this.loading = true;
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         console.log('...getViewMap result');
@@ -611,7 +612,7 @@ export class FilterComponent {
 
         this.filterPolicy = { ...this.filterPolicy };
         this.completeViewMap = { ...this.completeViewMap };
-
+        this.loading = false;
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
         // this.route.queryParams.subscribe((params) => {
@@ -626,6 +627,7 @@ export class FilterComponent {
         // });
       },
       (error) => {
+        this.loading = false;
         console.log('!! error from read', error);
       }
     );
@@ -639,6 +641,7 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     this.commonService.setFilterMenuOpen();
+    this.getViewMap('');
     // this.filterIcon.openMenu();
     // this.filterMenu.openMenu();
     // this.commonService

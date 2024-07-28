@@ -103,21 +103,28 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       .getWidgetDropped()
       .subscribe((draggedItem: any) => {
         // draggedItem.setAttribute('gs-y', '1');
-        console.log('Widget Adding', draggedItem);
+        console.log(
+          'Widget Adding',
+          draggedItem,
+          ' Widget Id ',
+          draggedItem.id
+        );
         const id = draggedItem.id;
         // Create the new div element
-        if (this.draggedItem) {
-          draggedItem.setAttribute('gs-x', 0);
-          draggedItem.setAttribute('gs-y', this.draggedItem.y);
-          draggedItem.setAttribute('gs-w', 12);
-          draggedItem.setAttribute('gs-h', 1);
+        if (id == 'existingField') {
+          if (this.draggedItem) {
+            draggedItem.setAttribute('gs-x', 0);
+            draggedItem.setAttribute('gs-y', this.draggedItem.y);
+            draggedItem.setAttribute('gs-w', 12);
+            draggedItem.setAttribute('gs-h', 1);
 
-          // Append the new div to gridNewFields
-          if (this.gridExistingFields.el != undefined)
-            this.gridExistingFields.el.appendChild(draggedItem);
-          console.log('Widget Adding', draggedItem);
-          // Make the new div a widget
-          this.gridExistingFields.makeWidget(draggedItem);
+            // Append the new div to gridNewFields
+            if (this.gridExistingFields.el != undefined)
+              this.gridExistingFields.el.appendChild(draggedItem);
+            console.log('Widget Adding', draggedItem);
+            // Make the new div a widget
+            this.gridExistingFields.makeWidget(draggedItem);
+          }
         }
       });
   }

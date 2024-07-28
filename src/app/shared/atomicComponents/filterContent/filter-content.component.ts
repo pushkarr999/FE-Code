@@ -48,9 +48,9 @@ export class FilterContentComponent implements OnChanges {
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   @Input() completeViewMap!: any;
   @Input() savedFilter!: {
-    filterAndGroupBy: [string];
+    filterAndGroupBy: Array<string>;
     completeQuery: string;
-    saved_section: string;
+    saved_section: string | undefined;
   };
   // @Input() policyUpdate!: Observable<void>;
   // private policyUpdateSubscription!: Subscription;
@@ -72,38 +72,8 @@ export class FilterContentComponent implements OnChanges {
   bodyOptions!: GridStackOptions;
   unitOptions!: GridStackOptions;
   footerOptions!: GridStackOptions;
-  optionsForSaved: GridStackOptions = {
-    animate: true,
-    handle: '.drag',
-    disableDrag: true,
-    disableResize: true,
-    cellHeight: 32,
-    margin: 0,
-    float: true,
-    minRow: 9,
-    maxRow: 1000,
-    acceptWidgets: false,
-    draggable: {
-      handle: '.drag',
-      scroll: true,
-    },
-  };
-  optionsForFilterAndGroupBy: GridStackOptions = {
-    animate: true,
-    handle: '.drag',
-    disableDrag: false,
-    disableResize: true,
-    cellHeight: 32,
-    margin: 0,
-    float: true,
-    minRow: 9,
-    maxRow: 1000,
-    acceptWidgets: true,
-    draggable: {
-      handle: '.drag',
-      scroll: true,
-    },
-  };
+  optionsForSaved: GridStackOptions = {};
+  optionsForFilterAndGroupBy: GridStackOptions = {};
 
   saveFilterButton = {
     valRepresentation: 2,
@@ -200,6 +170,10 @@ export class FilterContentComponent implements OnChanges {
               this.filterChips = [];
               this.groupByChips = [];
             }
+            if (!!this.savedFilter) {
+              this.savedFilter.filterAndGroupBy = [];
+              this.savedFilter.saved_section = undefined;
+            }
             this.commonService.setUpdate(this.viewMap);
           });
           this.snackBar.openFromComponent(ToasterComponent, {
@@ -230,7 +204,11 @@ export class FilterContentComponent implements OnChanges {
       }
     });
 
-    this.saved_key = this.savedFilter.saved_section;
+    if (!!this.savedFilter.saved_section) {
+      this.saved_key = this.savedFilter.saved_section;
+    }
+
+    // this.saved_key = this.savedFilter.saved_section;
   }
 
   ngOnDestroy() {
@@ -341,9 +319,26 @@ export class FilterContentComponent implements OnChanges {
       cellHeight: 32,
       margin: 0,
       float: true,
-      minRow: 9,
-      maxRow: 1000,
+      minRow: 1,
+      // maxRow: 1000,
       acceptWidgets: true,
+      draggable: {
+        handle: '.drag',
+        scroll: true,
+      },
+    };
+    this.optionsForSaved = {
+      animate: true,
+      handle: '.drag',
+      disableDrag: true,
+      disableResize: true,
+      cellHeight: 32,
+      margin: 0,
+      float: false,
+      staticGrid: true,
+      minRow: 1,
+      // maxRow: 1000,
+      acceptWidgets: false,
       draggable: {
         handle: '.drag',
         scroll: true,
@@ -356,7 +351,7 @@ export class FilterContentComponent implements OnChanges {
       disableResize: true,
       cellHeight: 32,
       margin: 0,
-      float: true,
+      float: false,
       minRow: 9,
       maxRow: 1000,
       acceptWidgets: true,
@@ -1099,7 +1094,7 @@ export class FilterContentComponent implements OnChanges {
         });
 
         saveDialog.afterClosed().subscribe((result: any) => {
-          if (result.action === 'save') {
+          if (!!result && result.action === 'save') {
             this.filterChips.forEach((chip: any, i: number) => {
               if (i % 2 == 0) {
                 if (chip.key) {
@@ -1149,7 +1144,11 @@ export class FilterContentComponent implements OnChanges {
       }
     } else {
       event.stopPropagation();
-      this.throwError('No changes to save !!');
+      if (element.key == 'applyFilter') {
+        this.throwError('Filter or groupBy Selected');
+      } else if (element.key == 'saveCurrentFilter') {
+        this.throwError('No changes to save !!');
+      }
     }
   }
 
@@ -1204,8 +1203,8 @@ export class FilterContentComponent implements OnChanges {
       }
       item['layout'].x = itemComponent.x;
       item['layout'].y = itemComponent.y;
-      item['layout'].cols = itemComponent.cols;
-      item['layout'].rows = itemComponent.rows;
+      item['layout'].cols = itemComponent.cols || 1;
+      item['layout'].rows = itemComponent.rows || 1;
 
       console.log(
         '...input for create existing field views',
@@ -1466,6 +1465,10 @@ export class FilterContentComponent implements OnChanges {
 
           this.filterChips = [];
           this.groupByChips = [];
+          if (!!this.savedFilter) {
+            this.savedFilter.filterAndGroupBy = [''];
+            this.savedFilter.saved_section = undefined;
+          }
           this.commonService.setUpdate(this.viewMap);
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,

@@ -1,5 +1,7 @@
-<div class="filterContainerInMagicMode">
-  <div class="grid-stack editable menu-header" id="headerGridMM" (click)="$event.stopPropagation()">
+<div class="filterContainerInMagicMode" [ngClass]="{'filterContainerBackground': isMagicModeEnabled}"
+  [ngStyle]="{'height': !isMagicModeEnabled ? '524px !important': null}">
+  <div class="grid-stack editable menu-header header-border--left-top" id="headerGridMM"
+    (click)="$event.stopPropagation()">
     <div class="grid-stack-item headerItems" *ngFor="let ele of filterPolicy['header'] | keyvalue; let i = index"
       [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
       [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
@@ -12,7 +14,7 @@
     <div class="grid-stack-item sections" *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index"
       [attr.gs-x]="section.value['1240'].layout.x" [attr.gs-y]="section.value['1240'].layout.y"
       [attr.gs-w]="section.value['1240'].layout.cols" [attr.gs-h]="section.value['1240'].layout.rows">
-      <div gs-autoPosition="false" class="grid-stack-content" style="height: 100%;">
+      <div gs-autoPosition="false" class="grid-stack-content sectionContainerContent">
         <!-- <div class="grid-stack" [id]="section.key+'MM'" style="height: 100%;">
                     <div class="grid-stack-item">
                         <div class="grid-stack-content">
@@ -21,59 +23,62 @@
                     </div>
                 </div> -->
         <ng-container *ngIf="section.value && section.value.childs">
-
           <app-ui-builder [gridsterPolicy]="section.value.childs" [viewMapId]="completeViewMap._id" [viewMap]="viewMap"
-            [gridKey]="section.key" [unitOptions]="i==2?optionsForSaved:optionsForFilterAndGroupBy"
-            [element]="section.value"></app-ui-builder>
+            [isFilter]="i==0" [isGroupBy]="i==1" [gridKey]="section.key"
+            [unitOptions]="i==2?optionsForSaved:optionsForFilterAndGroupBy" [element]="section.value"
+            [id]="i==0 ? 'filters': i == 1 ? 'groupBy': 'saved'"></app-ui-builder>
         </ng-container>
       </div>
     </div>
   </div>
-  <div class="grid-stack" id="footerGridMM" (click)="$event.stopPropagation()">
-    <div class="grid-stack-item footerItems" *ngFor="let ele of filterPolicy['footer'] | keyvalue; let i = index"
-      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-      <div gs-autoPosition="false" class="grid-stack-content">
+  <ng-container *ngIf="!isMagicModeEnabled">
+    <div class="grid-stack" id="footerGridMM" (click)="$event.stopPropagation()">
+      <div class="grid-stack-item footerItems" *ngFor="let ele of filterPolicy['footer'] | keyvalue; let i = index"
+        [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
+        [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows"
+        [ngClass]="{'border-footer': (ele.value.key !== 'applyFilter' && ele.value.key !== 'saveCurrentFilter')}">
+        <div gs-autoPosition="false" class="grid-stack-content">
 
-        <div class="chipsContainer" *ngIf="ele.value['1240'].valRepresentation === 26">
-          <ng-container *ngIf="ele.value.key == 'filterChipsContainer'">
-            <div class="chipsWrapper" *ngFor="let filter of filterChips; let i = index">
-              <div class="custom-chip" *ngIf="i % 2 == 0">
-                <p class="chipLabel">{{filter.label}}</p>
-                <mat-icon (click)="removeChip(ele.value.key, filter, i, $event)" class="iconStyle cancelArrow"
-                  mat-icon-button svgIcon="chipCross"></mat-icon>
-              </div>
+          <div class="chipsContainer" *ngIf="ele.value['1240'].valRepresentation === 26">
+            <ng-container *ngIf="ele.value.key == 'filterChipsContainer'">
+              <div class="chipsWrapper" *ngFor="let filter of filterChips; let i = index">
+                <div class="custom-chip" *ngIf="i % 2 == 0">
+                  <p class="chipLabel">{{filter.label}}</p>
+                  <mat-icon (click)="removeChip(ele.value.key, filter, i, $event)" class="iconStyle cancelArrow"
+                    mat-icon-button svgIcon="chipCross"></mat-icon>
+                </div>
 
-              <div class="custom-chip-toggle" (click)="toggleChip(filter)" *ngIf="i % 2 != 0">
-                <div class="operator">
-                  <p>{{filter.label}}</p>
+                <div class="custom-chip-toggle" (click)="toggleChip(filter)" *ngIf="i % 2 != 0">
+                  <div class="operator">
+                    <p>{{filter.label}}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </ng-container>
+            </ng-container>
 
-          <ng-container *ngIf="ele.value.key == 'groupByChipsContainer'">
-            <div *ngFor="let group of groupByChips; let i = index">
-              <div class="custom-chip">
-                <p class="chipLabel">{{group.label}}</p>
-                <mat-icon (click)="removeChip(ele.value.key, group, i, $event)" class="iconStyle cancelArrow"
-                  mat-icon-button svgIcon="chipCross"></mat-icon>
+            <ng-container *ngIf="ele.value.key == 'groupByChipsContainer'">
+              <div *ngFor="let group of groupByChips; let i = index">
+                <div class="custom-chip">
+                  <p class="chipLabel">{{group.label}}</p>
+                  <mat-icon (click)="removeChip(ele.value.key, group, i, $event)" class="iconStyle cancelArrow"
+                    mat-icon-button svgIcon="chipCross"></mat-icon>
+                </div>
               </div>
-            </div>
-          </ng-container>
-          <!-- <div class="groupByChipsContainer">
+            </ng-container>
+            <!-- <div class="groupByChipsContainer">
 
             </div> -->
-        </div>
-        <div *ngIf="ele.value['1240'].valRepresentation === 7" class="icon">
-          <mat-icon [svgIcon]="ele.value['1240'].fValue"></mat-icon>
-        </div>
-        <app-button (click)="buttonClicked(ele.value, $event)" *ngIf="ele.value['1240'].valRepresentation === 2"
-          [element]="ele.value['1240']"></app-button>
+          </div>
+          <div *ngIf="ele.value['1240'].valRepresentation === 7" class="icon">
+            <mat-icon [svgIcon]="ele.value['1240'].fValue"></mat-icon>
+          </div>
+          <app-button (click)="buttonClicked(ele.value, $event)" *ngIf="ele.value['1240'].valRepresentation === 2"
+            [element]="ele.value['1240']"></app-button>
 
 
-        <!-- <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div> -->
+          <!-- <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div> -->
+        </div>
       </div>
     </div>
-  </div>
+  </ng-container>
 </div>

@@ -8,8 +8,8 @@
   </div>
 
   <div class="actionIcon">
-    <mat-icon *ngIf="element.visibility == 0" class="deleteIcon" (click)="deleteClicked()"
-      [svgIcon]="'delete'"></mat-icon>
+    <mat-icon *ngIf="element.visibility == 0" class="deleteIcon" (click)="deleteClicked()" [svgIcon]="'delete'"
+      [ngClass]="{'disabled-icon': isMagicModeEnabled}"></mat-icon>
 
   </div>
 </div>

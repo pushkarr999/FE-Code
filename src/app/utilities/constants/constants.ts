@@ -593,7 +593,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   ],
 };
 export const NAVBAR_FIELDS: DataInterface = {
-  newFields: ['0', '12'],
+  newFields: ['12'],
   components: ['1'],
   existingField: true,
 };
@@ -607,6 +607,18 @@ export const CONTAINER_FIELDS: DataInterface = {
   newFields: [],
   components: ['0'],
   existingField: false,
+};
+
+export const FILTER_FIELDS: DataInterface = {
+  newFields: ['0'],
+  components: [],
+  existingField: false,
+};
+
+export const GROUPBY_FIELDS: DataInterface = {
+  newFields: [],
+  components: [],
+  existingField: true,
 };
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE

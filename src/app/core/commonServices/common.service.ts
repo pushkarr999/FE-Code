@@ -46,6 +46,7 @@ export class CommonService {
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   userDetails!: UserDetailInterface;
   navigationKey!: string;
+  private filterAndGroupByGridKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
@@ -99,6 +100,14 @@ export class CommonService {
     return this.filterMenuListener.asObservable();
   }
 
+  setFilterAndGroupByGridKey(value: string) {
+    this.filterAndGroupByGridKey = value;
+  }
+
+  getFilterAndGroupByGridKey() {
+    return this.filterAndGroupByGridKey;
+  }
+
   private triggerGetViewMap = new BehaviorSubject<any>([]);
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
 
@@ -148,7 +157,7 @@ export class CommonService {
   }
 
   updateApplyFilterListener(value: {
-    filterAndGroupBy: [string];
+    filterAndGroupBy: Array<string>;
     completeQuery: string;
     saved_section: string;
   }) {

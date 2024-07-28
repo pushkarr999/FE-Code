@@ -12,6 +12,13 @@ export class DeleteFilterModalComponent {
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
   // @Input() element!:any;
+
+  btnElement = {
+    label: 'Delete',
+    // key: 'saveCurrentFilter',
+    fIcon: 'delete',
+  };
+
   modalClose() {
     this.dialogRef.close();
   }

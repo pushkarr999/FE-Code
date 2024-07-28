@@ -16,8 +16,7 @@
 
 .button:active {
   background-color: var(--button-click-color);
-};
-  
+}
 
 .iconStyle {
   justify-content: center;
@@ -67,5 +66,26 @@
 @keyframes l13 {
   100% {
     transform: rotate(1turn);
+  }
+}
+
+.applyFilter {
+  padding: 0.5rem;
+  border: 1px solid #326ee9;
+}
+
+.save-current-filter {
+  padding: 0.5rem;
+}
+
+.button-text-color {
+  color: #326ee9;
+}
+
+.save-button-color {
+  ::ng-deep svg {
+    ::ng-deep path {
+      stroke: #326ee9;
+    }
   }
 }
