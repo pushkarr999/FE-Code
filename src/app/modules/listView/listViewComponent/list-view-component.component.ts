@@ -447,6 +447,33 @@ export class ListViewComponent implements OnInit {
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
+    this.commonService.getApplyFilterListener().subscribe((obj) => {
+      console.log('apply filter in list view', obj.completeQuery);
+      const [
+        fieldKeys,
+        fieldViewIDs,
+        tableKeys,
+        tableViewIDs,
+        tableProjection,
+      ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+      let query: any = [];
+      let projection = fieldKeys;
+      let fieldviews_id: string[] = fieldViewIDs || [];
+      this.tableKeys = tableKeys || [];
+      this.fieldViewIds = fieldViewIDs || [];
+      this.commonService.setFieldViewsId(fieldViewIDs);
+      this.commonService.setFieldProjection(projection);
+      this.fieldProjection = projection;
+      let limit = '',
+        skip = '';
+      if (tableKeys !== undefined && tableKeys.length > 0) {
+        query = obj.completeQuery;
+        limit = `${tableKeys[0]} limit ${this.resourcePerPage}`;
+        skip = `${tableKeys[0]} skip ${this.activePage - 1}`;
+      }
+      this.getViewData(query, projection, fieldviews_id, skip, limit);
+    });
+
     this.commonService
       .getHiddenELementListener()
       .subscribe((hidden: boolean | unknown) => {

@@ -29,7 +29,7 @@
       </div>
     </div>
   </div>
-  <div class="grid-stack" id="footerGridMM"><!--(click)="$event.stopPropagation()"-->
+  <div class="grid-stack" id="footerGridMM" (click)="$event.stopPropagation()">
     <div class="grid-stack-item footerItems" *ngFor="let ele of filterPolicy['footer'] | keyvalue; let i = index"
       [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
       [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
@@ -37,8 +37,7 @@
 
         <div class="chipsContainer" *ngIf="ele.value['1240'].valRepresentation === 26">
           <ng-container *ngIf="ele.value.key == 'filterChipsContainer'">
-            <div (click)="$event.stopPropagation()" class="chipsWrapper"
-              *ngFor="let filter of filterChips; let i = index">
+            <div class="chipsWrapper" *ngFor="let filter of filterChips; let i = index">
               <div class="custom-chip" *ngIf="i % 2 == 0">
                 <p class="chipLabel">{{filter.label}}</p>
                 <mat-icon (click)="removeChip(ele.value.key, filter, i, $event)" class="iconStyle cancelArrow"

@@ -115,7 +115,11 @@ export class UiBuilderComponent {
   uiFieldChangeDueToDelete!: boolean;
   newField!: string;
 
-  keysWithOperators!: { filterAndGroupBy: [string]; saved_section: string };
+  keysWithOperators!: {
+    filterAndGroupBy: [string];
+    completeQuery: string;
+    saved_section: string;
+  };
 
   constructor(
     private commonService: CommonService,
@@ -145,6 +149,7 @@ export class UiBuilderComponent {
       .subscribe(
         (keysWithOperators: {
           filterAndGroupBy: [string];
+          completeQuery: string;
           saved_section: string;
         }) => {
           this.keysWithOperators = keysWithOperators;

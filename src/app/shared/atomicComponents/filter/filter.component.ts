@@ -243,7 +243,11 @@ export class FilterComponent {
     },
   };
   @Input() isMagicModeEnabled: boolean = false;
-  @Input() savedFilter!: { filterAndGroupBy: [string]; saved_section: string };
+  @Input() savedFilter!: {
+    filterAndGroupBy: [string];
+    completeQuery: string;
+    saved_section: string;
+  };
   testFlag: boolean = false;
 
   policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
@@ -328,6 +332,7 @@ export class FilterComponent {
       structuredClone(this.filterPolicy),
       structuredClone(this.viewMap)
     );
+    if (this.filterIcon) this.filterIcon.closeMenu();
   }
   ngAfterViewInit() {
     console.log('after view init');

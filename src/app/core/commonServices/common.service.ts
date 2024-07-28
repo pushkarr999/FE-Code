@@ -149,6 +149,7 @@ export class CommonService {
 
   updateApplyFilterListener(value: {
     filterAndGroupBy: [string];
+    completeQuery: string;
     saved_section: string;
   }) {
     this.applyFilterListener.next(value);

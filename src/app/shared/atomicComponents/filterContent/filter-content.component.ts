@@ -47,7 +47,11 @@ export class FilterContentComponent implements OnChanges {
   @Input() isMagicModeEnabled: boolean = false;
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   @Input() completeViewMap!: any;
-  @Input() savedFilter!: { filterAndGroupBy: [string]; saved_section: string };
+  @Input() savedFilter!: {
+    filterAndGroupBy: [string];
+    completeQuery: string;
+    saved_section: string;
+  };
   // @Input() policyUpdate!: Observable<void>;
   // private policyUpdateSubscription!: Subscription;
   // @ViewChildren('gridStack') gridStackElements!: QueryList<ElementRef>;
@@ -150,7 +154,6 @@ export class FilterContentComponent implements OnChanges {
     // this.commonService.getFilterMenuOpenListener().subscribe(() => {
     //   console.log('menu opened', structuredClone(this.filterPolicy));
     //   setTimeout(() => {
-    //     console.log('iiiiiiiiiiiiiiiiiiiiiimenu open');
     //     this.initializeGridStack();
     //   }, 100);
     // });
@@ -166,7 +169,7 @@ export class FilterContentComponent implements OnChanges {
         users_id: '00000001',
         roles_id: '00000011',
         collection: 'fieldviews',
-        query: [['_id', 'in', [filter.fieldview_id]]],
+        query: [['_id', 'in', [filter.fieldviews_id]]],
       };
 
       this.backendService.delete(fieldViewToBeDeleted).subscribe(
@@ -179,7 +182,6 @@ export class FilterContentComponent implements OnChanges {
               delete savedChilds[child];
             }
           }
-          console.log('>>>>>>', structuredClone(this.viewMap));
 
           const viewData = {
             orgs_id: '00000002',
@@ -192,7 +194,13 @@ export class FilterContentComponent implements OnChanges {
             query: [['_id', 'in', [this.completeViewMap._id]]],
           };
           this.backendService.updateAPI(viewData).subscribe((result: any) => {
-            console.log('deleted');
+            console.log('deleted', structuredClone(filter));
+            this.setGridStackOptions();
+            if (filter.fValue == true) {
+              this.filterChips = [];
+              this.groupByChips = [];
+            }
+            this.commonService.setUpdate(this.viewMap);
           });
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
@@ -222,13 +230,7 @@ export class FilterContentComponent implements OnChanges {
       }
     });
 
-    // if (this.savedFilter.length > 0) {
-    //   console.log(
-    //     '<<<<<<<<<<preserved filters',
-    //     structuredClone(this.savedFilter)
-    //   );
-
-    // }
+    this.saved_key = this.savedFilter.saved_section;
   }
 
   ngOnDestroy() {
@@ -249,38 +251,41 @@ export class FilterContentComponent implements OnChanges {
         this.initializeGridStack();
 
         //>
-        const { filterAndGroupBy, saved_section } = this.savedFilter;
-        if (filterAndGroupBy.length > 0) {
-          let menuBody: any = this.filterPolicy['body'];
+        if (!!this.savedFilter) {
+          const { filterAndGroupBy, completeQuery, saved_section } =
+            this.savedFilter;
+          if (filterAndGroupBy.length > 0) {
+            let menuBody: any = this.filterPolicy['body'];
 
-          let sections: any = Object.keys(menuBody);
-          let value = this.savedFilter;
-          // click filters and groupBy fields, And add chips according to value array
-          if (menuBody && sections) {
-            sections.forEach((section: any) => {
-              if (menuBody[section].key !== 'saved') {
-                for (let val of filterAndGroupBy) {
-                  let childIds = Object.values(menuBody[section].childs);
-                  const child = childIds.find(
-                    (childId: any) => childId.key === val
-                  ) as any;
-                  if (child) {
-                    child.fValue = true;
-                    this.checkBoxClicked(child, filterAndGroupBy);
+            let sections: any = Object.keys(menuBody);
+            let value = this.savedFilter;
+            // click filters and groupBy fields, And add chips according to value array
+            if (menuBody && sections) {
+              sections.forEach((section: any) => {
+                if (menuBody[section].key !== 'saved') {
+                  for (let val of filterAndGroupBy) {
+                    let childIds = Object.values(menuBody[section].childs);
+                    const child = childIds.find(
+                      (childId: any) => childId.key === val
+                    ) as any;
+                    if (child) {
+                      child.fValue = true;
+                      this.checkBoxClicked(child, filterAndGroupBy);
+                    }
+                  }
+                } else {
+                  if (!!saved_section) {
+                    const savedChild = Object.values(menuBody[section].childs);
+                    const child = savedChild.find(
+                      (sch: any) => sch.key === saved_section
+                    ) as FieldInterface;
+                    if (child) {
+                      child.fValue = true;
+                    }
                   }
                 }
-              } else {
-                if (!!saved_section) {
-                  const savedChild = Object.values(menuBody[section].childs);
-                  const child = savedChild.find(
-                    (sch: any) => sch.key === saved_section
-                  ) as FieldInterface;
-                  if (child) {
-                    child.fValue = true;
-                  }
-                }
-              }
-            });
+              });
+            }
           }
         }
       }, 100);
@@ -1079,6 +1084,7 @@ export class FilterContentComponent implements OnChanges {
         });
         this.commonService.updateApplyFilterListener({
           filterAndGroupBy: saveOutput,
+          completeQuery: applyOutput,
           saved_section: this.saved_key || '',
         });
 
