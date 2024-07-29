@@ -22,7 +22,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -53,7 +53,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         if (this.isExpression) {
           console.log('setting expression ', this.selectedElement, newCode);
           this.selectedElement['expr.user'] = newCode;
-          this.element.fValue = JSON.stringify(newCode);
+          this.element.fValue = newCode;
         } else {
           if (
             (newCode != undefined && newCode.includes('\n')) ||
@@ -70,7 +70,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           console.log(
             'selected element',
             structuredClone(newCode),
-            newCode.includes('\n'),
+            newCode.includes('\n')
           );
         }
       });
@@ -219,7 +219,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           return match.trim();
         }
         return insideQuotes ? match : '';
-      },
+      }
     );
     return result;
   }
@@ -234,7 +234,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       }
       console.log(
         'openModal for theme',
-        structuredClone(this.element),
+        structuredClone(this.element)
         // structuredClone(this.selectedElement)
       );
       let theme = structuredClone(this.element.fValue);

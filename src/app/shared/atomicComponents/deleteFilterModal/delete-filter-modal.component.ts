@@ -9,7 +9,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class DeleteFilterModalComponent {
   constructor(
     public dialogRef: MatDialogRef<DeleteFilterModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
   // @Input() element!:any;
 
@@ -23,7 +23,7 @@ export class DeleteFilterModalComponent {
     this.dialogRef.close();
   }
   deleteClicked() {
-    console.log('Cancel clicked...');
+    console.log('Delete clicked...');
 
     let obj = {
       action: 'delete',
