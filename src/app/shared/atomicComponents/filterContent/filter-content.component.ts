@@ -204,7 +204,7 @@ export class FilterContentComponent implements OnChanges {
       }
     });
 
-    if (!!this.savedFilter.saved_section) {
+    if (this.savedFilter && !!this.savedFilter.saved_section) {
       this.saved_key = this.savedFilter.saved_section;
     }
 
@@ -321,6 +321,7 @@ export class FilterContentComponent implements OnChanges {
       float: true,
       minRow: 1,
       // maxRow: 1000,
+      staticGrid: this.isMagicModeEnabled ? false : true,
       acceptWidgets: true,
       draggable: {
         handle: '.drag',
@@ -355,6 +356,7 @@ export class FilterContentComponent implements OnChanges {
       minRow: 9,
       maxRow: 1000,
       acceptWidgets: true,
+      staticGrid: this.isMagicModeEnabled ? false : true,
       draggable: {
         handle: '.drag',
         scroll: true,
@@ -370,6 +372,7 @@ export class FilterContentComponent implements OnChanges {
       float: true,
       minRow: 49,
       maxRow: 49,
+      staticGrid: true,
       acceptWidgets: false,
       draggable: {
         handle: '.drag',

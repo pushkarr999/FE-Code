@@ -3,8 +3,11 @@
 
     <input type="checkbox" [id]="completeElement.key"
       [checked]='completeElement.fValue != undefined?completeElement.fValue : false' [name]="completeElement.label"
-      [disabled]='!completeElement.canEdit' (change)="selectedElement($event)">
-    <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label>
+      [disabled]='isMagicModeEnabled || (!isMagicModeEnabled && !completeElement.canEdit)'
+      (change)="selectedElement($event)">
+    <!-- <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label> -->
+    <app-label-text class="fontClass"
+      [item]="{valRepresentation:0, visibility:1, label:completeElement.label, canEdit:true}"></app-label-text>
   </div>
 
   <div class="actionIcon">

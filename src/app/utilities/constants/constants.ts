@@ -365,9 +365,9 @@ export const NEW_FIELDS_DATA: DataInterface = {
         dbType: 0,
       },
       // visibility: 1,
-      expr: {
-        user: 'state eq 0',
-      },
+      // expr: {
+      //   user: 'state eq 0',
+      // },
     },
     {
       isVisible: true,

@@ -299,7 +299,7 @@ export class FilterComponent {
           this.collection = params['collection'];
           this.viewMapKey = params['key'];
           this.commonService.setNavigationKey(this.viewMapKey);
-          // this.getViewMap('');
+          if (this.isMagicModeEnabled) this.getViewMap('');
         }
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
@@ -641,7 +641,7 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     this.commonService.setFilterMenuOpen();
-    this.getViewMap('');
+    if (!this.isMagicModeEnabled) this.getViewMap('');
     // this.filterIcon.openMenu();
     // this.filterMenu.openMenu();
     // this.commonService
