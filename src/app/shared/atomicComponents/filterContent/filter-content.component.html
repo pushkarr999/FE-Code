@@ -43,7 +43,9 @@
             <ng-container *ngIf="ele.value.key == 'filterChipsContainer'">
               <div class="chipsWrapper" *ngFor="let filter of filterChips; let i = index">
                 <div class="custom-chip" *ngIf="i % 2 == 0">
-                  <p class="chipLabel">{{filter.label}}</p>
+                  <!-- <p class="chipLabel">{{filter.label}}</p> -->
+                  <app-label-text
+                    [item]="{valRepresentation: 0, label: filter.label, visibility:1, canEdit: true}"></app-label-text>
                   <mat-icon (click)="removeChip(ele.value.key, filter, i, $event)" class="iconStyle cancelArrow"
                     mat-icon-button svgIcon="chipCross"></mat-icon>
                 </div>
@@ -59,7 +61,9 @@
             <ng-container *ngIf="ele.value.key == 'groupByChipsContainer'">
               <div *ngFor="let group of groupByChips; let i = index">
                 <div class="custom-chip">
-                  <p class="chipLabel">{{group.label}}</p>
+                  <!-- <p class="chipLabel">{{group.label}}</p> -->
+                  <app-label-text
+                    [item]="{valRepresentation: 0, label: group.label, visibility:1, canEdit: true}"></app-label-text>
                   <mat-icon (click)="removeChip(ele.value.key, group, i, $event)" class="iconStyle cancelArrow"
                     mat-icon-button svgIcon="chipCross"></mat-icon>
                 </div>
