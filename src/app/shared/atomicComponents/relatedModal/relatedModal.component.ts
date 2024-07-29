@@ -146,7 +146,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
           label: 1,
           key: 1,
           type: 1,
-          query: '',
+          query: this.query,
           // [['fieldListTable', 'skip', 0]],
         },
         query: '',
