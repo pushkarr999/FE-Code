@@ -289,7 +289,7 @@ export class UiBuilderComponent {
 
               const fieldViewToBeDeleted = {
                 orgs_id: '00000002',
-                departments_id: '00000001',
+                // departments_id: '00000001',
                 users_id: '00000001',
                 roles_id: '00000011',
                 collection: 'fieldviews',
@@ -337,13 +337,13 @@ export class UiBuilderComponent {
                   if (removedFieldViewId) {
                     const viewMapToBeUpdated = {
                       orgs_id: '00000002',
-                      departments_id: '00000001',
+                      // departments_id: '00000001',
                       users_id: '00000001',
                       roles_id: '00000001',
                       data: {
                         view: this.viewMap,
                       },
-                      source: 'viewmaps',
+                      collection: 'viewmaps',
                       // "viewMapId": "00000001",
                       query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
                     };
