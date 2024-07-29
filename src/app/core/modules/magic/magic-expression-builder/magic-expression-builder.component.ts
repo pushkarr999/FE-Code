@@ -282,7 +282,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
-      departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: {
@@ -292,7 +292,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           type: 1,
           'dbConfig.source': 1,
 
-          query: `dbConfig.source eq ${this.collection}`,
+          // query: `dbConfig.source eq ${this.collection}`,
         },
       },
       fieldViews: [

@@ -55,7 +55,7 @@ export class MainComponent {
     private _overlay: Overlay,
     private snackBar: MatSnackBar,
     private _overlayPositionBuilder: OverlayPositionBuilder,
-    private router: Router,
+    public router: Router,
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private backendService: BackendService,

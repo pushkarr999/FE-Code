@@ -1,4 +1,5 @@
-<div class="textboxContainer">
+<div class="textboxContainer" [customStyle]="element">
+  <!-- {{element.key}} -->
   <label
     class="toggleLabel"
     *ngIf="element.visibility != 3"

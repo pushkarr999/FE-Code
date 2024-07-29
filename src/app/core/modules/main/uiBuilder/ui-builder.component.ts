@@ -160,6 +160,9 @@ export class UiBuilderComponent {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
       }
+      if (this.router.url.includes('navbar')) {
+        this.collection = 'navbars';
+      }
     });
 
     this.applyFilterSubscription = this.commonService
@@ -410,11 +413,11 @@ export class UiBuilderComponent {
         console.log('Applying error styles now ', styleElement.innerHTML);
 
         // Create a <style> element and append it to the grid.el
-        this.renderer.appendChild(this.grid.el, styleElement);
+        if (this.grid) this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
 
-        this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
+        this.previousStateOfGrid = this.grid?.getGridItems().map((item) => ({
           x: item.getAttribute('gs-x'),
           y: item.getAttribute('gs-y'),
           el: item,
@@ -986,12 +989,16 @@ export class UiBuilderComponent {
     let item: any = {};
     if (dropId == 'components') {
       data = NEW_COMPONENT_DATA[id];
+      data[0].dbConfig.source = this.collection;
+
       item = {
         data: data,
         action: 'create',
       };
     } else if (dropId == 'newFields') {
       data = NEW_FIELDS_DATA[id];
+      data[0].dbConfig.source = this.collection;
+
       item = {
         data: data,
         action: 'create',

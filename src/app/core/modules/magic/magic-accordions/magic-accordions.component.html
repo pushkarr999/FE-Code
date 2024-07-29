@@ -60,6 +60,7 @@
         }"
       ></app-magic-textarea>
       <app-magic-dropdown
+        *ngIf="element.type == 12"
         [element]="defaultViewDropdown1440"
         (selectEmitter)="setProperty($event.value, defaultViewDropdown1440.key)"
       ></app-magic-dropdown>
@@ -92,6 +93,7 @@
       ></app-magic-textarea>
       <app-magic-dropdown
         [element]="defaultViewDropdown1240"
+        *ngIf="element.type == 12"
         (selectEmitter)="setProperty($event.value, defaultViewDropdown1240.key)"
       ></app-magic-dropdown>
 
@@ -129,6 +131,7 @@
       ></app-magic-textarea>
       <app-magic-dropdown
         [element]="defaultViewDropdown900"
+        *ngIf="element.type == 12"
         (selectEmitter)="setProperty($event.value, defaultViewDropdown900.key)"
       ></app-magic-dropdown>
 
@@ -166,6 +169,7 @@
       ></app-magic-textarea>
       <app-magic-dropdown
         [element]="defaultViewDropdown600"
+        *ngIf="element.type == 12"
         (selectEmitter)="setProperty($event.value, defaultViewDropdown600.key)"
       ></app-magic-dropdown>
 
@@ -203,6 +207,7 @@
       ></app-magic-textarea>
       <app-magic-dropdown
         [element]="defaultViewDropdown500"
+        *ngIf="element.type == 12"
         (selectEmitter)="setProperty($event.value, defaultViewDropdown500.key)"
       ></app-magic-dropdown>
 

@@ -143,6 +143,15 @@ export class ExpressionComponent implements OnInit {
             true,
           );
       });
+    } else {
+      this.changeValue(
+        {
+          value: this.expression.field,
+        },
+        this.expression,
+        'field',
+        true,
+      );
     }
   }
   toggleChip(element: FieldInterface) {
@@ -215,6 +224,10 @@ export class ExpressionComponent implements OnInit {
     console.log('CHANGE item', item);
     if (!init && key != 'value') {
       item.value = '';
+    }
+    if (key == 'value' && (item.type == 1 || item.type == 2)) {
+      item.value = parseFloat(item.value);
+      console.log('VALUECHNGE ', item);
     }
     if (key == 'field') {
       this.fieldChanged(item);
