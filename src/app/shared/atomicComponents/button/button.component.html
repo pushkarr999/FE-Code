@@ -1,46 +1,108 @@
-<button *ngIf="element.childs == undefined && !isMagicMode" class="buttonStyle" mat-flat-button
-  (click)="callCta(element, $event)" [customStyle]="element" [disabled]="false" color="primary" [ngClass]="[
+<button
+  *ngIf="element.childs == undefined && !isMagicMode"
+  class="buttonStyle"
+  mat-flat-button
+  (click)="callCta(element, $event)"
+  [customStyle]="element"
+  [disabled]="false"
+  color="primary"
+  [ngClass]="[
     element.stroke ? 'strokeClass' : 'iconRegular',
     element.key == 'applyFilter'
       ? 'applyFilter'
       : element.key == 'saveCurrentFilter'
         ? 'save-current-filter'
         : '',
-  ]">
-  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon && !isLoading"
-    [ngClass]="{ 'save-button-color': element.key === 'saveCurrentFilter' }"></mat-icon>
-  <p *ngIf="element.label !== undefined && !isLoading" class="labelButton" [ngClass]="[
+  ]"
+>
+  <mat-icon
+    class="iconStyle"
+    mat-icon-button
+    [svgIcon]="element.fIcon"
+    *ngIf="element.fIcon && !isLoading"
+    [ngClass]="{ 'save-button-color': element.key === 'saveCurrentFilter' }"
+  ></mat-icon>
+  <p
+    *ngIf="element.label !== undefined && !isLoading"
+    class="labelButton"
+    [ngClass]="[
       element.stroke ? 'strokeClass' : 'iconRegular',
       element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
         ? 'button-text-color'
         : '',
-    ]">
+    ]"
+  >
     {{ element.label }}
   </p>
-  <mat-icon *ngIf="isLoading" class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+  <mat-icon
+    *ngIf="isLoading"
+    class="iconStyle buttonLoader"
+    [svgIcon]="'buttonLoader'"
+  ></mat-icon>
 </button>
-<label *ngIf="element.childs == undefined && isMagicMode" class="buttonStyle" style="
-    border-radius: 0%;
-    width: auto;
-  " mat-flat-buttonSelected Element [customStyle]="element" color="primary"
-  [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'">
-  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon && !isLoading"></mat-icon>
-  <p *ngIf="element.label !== undefined && !isLoading" class="labelButton"
-    [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'">
+<label
+  *ngIf="element.childs == undefined && isMagicMode"
+  class="buttonStyle"
+  style="border-radius: 0%; width: auto"
+  mat-flat-buttonSelected
+  Element
+  [customStyle]="element"
+  color="primary"
+  [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'"
+>
+  <mat-icon
+    class="iconStyle"
+    mat-icon-button
+    [svgIcon]="element.fIcon"
+    *ngIf="element.fIcon && !isLoading"
+  ></mat-icon>
+  <p
+    *ngIf="element.label !== undefined && !isLoading"
+    class="labelButton"
+    [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'"
+  >
     {{ element.label }}
   </p>
-  <mat-icon *ngIf="isLoading" class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+
+  <mat-icon
+    *ngIf="isLoading"
+    class="iconStyle buttonLoader"
+    [svgIcon]="'buttonLoader'"
+  ></mat-icon>
 </label>
-<button *ngIf="element.childs != undefined" [matMenuTriggerFor]="menu" class="buttonStyle" mat-flat-button
-  (click)="callCta(element, $event)" [customStyle]="element" [disabled]="element.disabled" color="primary">
-  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
+<button
+  *ngIf="element.childs != undefined"
+  [matMenuTriggerFor]="menu"
+  class="buttonStyle"
+  mat-flat-button
+  (click)="callCta(element, $event)"
+  [customStyle]="element"
+  [disabled]="element.disabled"
+  color="primary"
+>
+  <mat-icon
+    class="iconStyle"
+    mat-icon-button
+    [svgIcon]="element.fIcon"
+    *ngIf="element.fIcon"
+  ></mat-icon>
   <p *ngIf="element.label !== undefined && !isLoading" class="labelButton">
     {{ element.label }}
   </p>
-  <mat-icon class="downArrow" mat-icon-button [svgIcon]="'downArrow'" *ngIf="element.fIcon"></mat-icon>
+  <mat-icon
+    class="downArrow"
+    mat-icon-button
+    [svgIcon]="'downArrow'"
+    *ngIf="element.fIcon"
+  ></mat-icon>
 </button>
 <mat-menu #menu="matMenu" style="height: 200px" (close)="closeMenu()">
   <!-- changes have occurred -->
-  <app-ui-builder *ngIf="element.childs != undefined && isMenuOpen" style="height: 100px" class="heightClass"
-    [gridsterPolicy]="element.childs"></app-ui-builder>
+
+  <app-ui-builder
+    *ngIf="element.childs != undefined && isMenuOpen"
+    style="height: 100px"
+    class="heightClass"
+    [gridsterPolicy]="element.childs"
+  ></app-ui-builder>
 </mat-menu>

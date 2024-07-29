@@ -43,7 +43,7 @@ export class FilterComponent {
     @Inject(DOCUMENT) private document: Document,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -305,7 +305,7 @@ export class FilterComponent {
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      }
+      },
     );
 
     console.log('on init', structuredClone(this.element));
@@ -335,7 +335,7 @@ export class FilterComponent {
     console.log(
       'on changes',
       structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap)
+      structuredClone(this.viewMap),
     );
     if (this.filterIcon) this.filterIcon.closeMenu();
   }
@@ -412,7 +412,7 @@ export class FilterComponent {
   }
   private updateOverlayZIndex() {
     const overlayContainer = this.document.querySelector(
-      '.cdk-overlay-container'
+      '.cdk-overlay-container',
     );
     if (overlayContainer) {
       const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
@@ -451,13 +451,13 @@ export class FilterComponent {
       console.log(
         'grid init in body..',
         structuredClone(this.filterPolicy),
-        sections
+        sections,
       );
 
       console.log(
         '...check',
         structuredClone(sections),
-        structuredClone(filterBody)
+        structuredClone(filterBody),
       );
       sections.forEach((section: any, i: any) => {
         let currentGrid!: GridStack;
@@ -544,7 +544,7 @@ export class FilterComponent {
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
@@ -552,7 +552,7 @@ export class FilterComponent {
       'getviewdata...',
       structuredClone(projection),
       fieldviews_id,
-      query
+      query,
     );
 
     let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
@@ -587,13 +587,13 @@ export class FilterComponent {
         console.log('!! response from read', result);
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -601,17 +601,17 @@ export class FilterComponent {
           this.filterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.filterPolicy['footer'] = structuredClone(
-          this.viewMap.footer
+          this.viewMap.footer,
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         // this.dataPack.completeViewMap = this.completeViewMap;
@@ -637,7 +637,7 @@ export class FilterComponent {
       (error) => {
         this.loading = false;
         console.log('!! error from read', error);
-      }
+      },
     );
   }
   // showFilterMenu() {
@@ -685,7 +685,7 @@ export class FilterComponent {
         parent.fValue.push(child);
       } else {
         const index = parent.fValue.findIndex(
-          (obj: any) => obj.key === child.key
+          (obj: any) => obj.key === child.key,
         );
 
         if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {
