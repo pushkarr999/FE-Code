@@ -9,7 +9,10 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(private http: HttpClient, private commonService: CommonService) {}
+  constructor(
+    private http: HttpClient,
+    private commonService: CommonService,
+  ) {}
 
   // read(data: any): Observable<any> {
   //   // const accessToken = localStorage.getItem('accessToken') as string;
@@ -124,7 +127,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 
@@ -145,7 +148,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 

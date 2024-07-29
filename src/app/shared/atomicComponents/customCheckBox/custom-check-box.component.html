@@ -1,17 +1,36 @@
 <div class="checkboxContainer">
-  <input
-    type="checkbox"
-    [id]="completeElement.key"
-    [name]="completeElement.label"
-    (change)="selectedElement($event)"
-  />
-  <label class="fontClass" [for]="completeElement.label">{{
-    completeElement.label
-  }}</label>
-  <mat-icon
-    *ngIf="completeElement.visibility == 0"
-    class="deleteIcon"
-    (click)="deleteClicked()"
-    [svgIcon]="'delete'"
-  ></mat-icon>
+  <div class="checkBoxAndLabel">
+    <input
+      type="checkbox"
+      [id]="completeElement.key"
+      [checked]="
+        completeElement.fValue != undefined ? completeElement.fValue : false
+      "
+      [name]="completeElement.label"
+      [disabled]="
+        isMagicModeEnabled || (!isMagicModeEnabled && !completeElement.canEdit)
+      "
+      (change)="selectedElement($event)"
+    />
+    <!-- <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label> -->
+    <app-label-text
+      class="fontClass"
+      [item]="{
+        valRepresentation: 0,
+        visibility: 1,
+        label: completeElement.label,
+        canEdit: true,
+      }"
+    ></app-label-text>
+  </div>
+
+  <div class="actionIcon">
+    <mat-icon
+      *ngIf="element.visibility == 0"
+      class="deleteIcon"
+      (click)="deleteClicked()"
+      [svgIcon]="'delete'"
+      [ngClass]="{ 'disabled-icon': isMagicModeEnabled }"
+    ></mat-icon>
+  </div>
 </div>

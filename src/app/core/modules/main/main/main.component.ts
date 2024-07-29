@@ -2794,4 +2794,12 @@ export class MainComponent {
     window.dispatchEvent(new Event('resize'));
     // (1,4) (7,4) (1,11)
   }
+
+  getSearchViewBackgroundColor() {
+    if (this.magicModeEnabled && this.router.url.includes('search')) {
+      return 'search-view-background';
+    } else {
+      return '';
+    }
+  }
 }

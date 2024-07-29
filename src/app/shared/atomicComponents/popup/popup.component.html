@@ -1,9 +1,4 @@
 <div #popupContainer class="popupContainer">
-  <!-- <div>
-  <app-ui-builder #popupHeader class="popupHeader" [bgColor]="'#EAF1F8'"
-      [gridsterOptions]="headerAndFooterGridsterOptions" [gridsterPolicy]="headerPolicy"></app-ui-builder>
-  </div> -->
-
   <div class="popupHeader">
     <div class="headerContainer">
       <app-label-text [item]="headerPolicy"></app-label-text>
@@ -13,7 +8,6 @@
         (click)="close()"
       ></mat-icon>
     </div>
-    <!-- X -->
   </div>
 
   <div class="popupBody">
@@ -30,11 +24,5 @@
     <div class="footerContainer">
       <app-button (click)="action()" [element]="footerPolicy"></app-button>
     </div>
-    <!-- <app-button [element]="footerPolicy"></app-button> -->
   </div>
-
-  <!-- <div>
-    <app-ui-builder #popupHeader [bgColor]="'white'" class="popupFooter"
-      [gridsterOptions]="headerAndFooterGridsterOptions" [gridsterPolicy]="footerPolicy"></app-ui-builder>
-  </div> -->
 </div>

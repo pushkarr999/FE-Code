@@ -36,7 +36,7 @@ export class ButtonComponent {
     if (!this.isLoading) {
       console.log('clicked..', item);
 
-      this.isLoading = !this.isLoading;
+      // this.isLoading = !this.isLoading;
 
       const editMode = this.commonService.getEditMode();
 
@@ -57,9 +57,9 @@ export class ButtonComponent {
       }
     }
 
-    setTimeout(() => {
-      this.isLoading = !this.isLoading;
-    }, 3000);
+    // setTimeout(() => {
+    //   this.isLoading = !this.isLoading;
+    // }, 3000);
   }
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;

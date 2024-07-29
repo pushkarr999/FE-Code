@@ -371,8 +371,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
     },
     {
       isVisible: true,
+
       '1240': {
-        valRepresentation: 20,
+        visibility: 1,
+        valRepresentation: 31,
         visible: {
           isVisible: true,
         },
@@ -401,7 +403,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
         dbType: 0,
         primaryKey: '_id',
       },
-      visibility: 0,
+      // visibility: 0,
     },
     {
       isVisible: true,
@@ -654,6 +656,18 @@ export const CONTAINER_FIELDS: DataInterface = {
   newFields: [],
   components: ['0'],
   existingField: false,
+};
+
+export const FILTER_FIELDS: DataInterface = {
+  newFields: ['0'],
+  components: [],
+  existingField: false,
+};
+
+export const GROUPBY_FIELDS: DataInterface = {
+  newFields: [],
+  components: [],
+  existingField: true,
 };
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE

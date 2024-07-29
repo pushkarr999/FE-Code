@@ -50,11 +50,14 @@ export class CommonService {
   // userId!: string;
   // roleId!: string;
   userCredentials!: UserCredentials;
+  private filterAndGroupByGridKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
   private filterMenuListener = new Subject<any>();
+  private applyFilterListener = new Subject<any>();
+  private deleteFilterListener = new Subject<any>();
   private checkBoxListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
@@ -100,6 +103,14 @@ export class CommonService {
   }
   getFilterMenuOpenListener() {
     return this.filterMenuListener.asObservable();
+  }
+
+  setFilterAndGroupByGridKey(value: string) {
+    this.filterAndGroupByGridKey = value;
+  }
+
+  getFilterAndGroupByGridKey() {
+    return this.filterAndGroupByGridKey;
   }
 
   private triggerGetViewMap = new BehaviorSubject<any>([]);
@@ -165,12 +176,29 @@ export class CommonService {
   getCheckBoxListener() {
     return this.checkBoxListener.asObservable();
   }
-
+  updateDeleteFilterListener(data: any) {
+    this.deleteFilterListener.next(data);
+  }
+  getDeleteFilterListener() {
+    return this.deleteFilterListener.asObservable();
+  }
   getTriggerGetViewMap() {
     return this.triggerGetViewMap.asObservable();
   }
   setTriggerGetViewMap(data: any) {
     this.triggerGetViewMap.next(data);
+  }
+
+  getApplyFilterListener() {
+    return this.applyFilterListener.asObservable();
+  }
+
+  updateApplyFilterListener(value: {
+    filterAndGroupBy: Array<string>;
+    completeQuery: string;
+    saved_section: string;
+  }) {
+    this.applyFilterListener.next(value);
   }
 
   getCommonViewMapSubscription() {

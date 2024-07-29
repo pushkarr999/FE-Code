@@ -23,7 +23,7 @@ export class NavbarViewComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {}
 
   navbarPolicy: any = {
@@ -79,7 +79,7 @@ export class NavbarViewComponent {
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
         this.commonService.setNavbarViewMap(
-          structuredClone(result.result.viewmaps[0])
+          structuredClone(result.result.viewmaps[0]),
         );
 
         const [
@@ -101,7 +101,7 @@ export class NavbarViewComponent {
       },
       (err) => {
         console.log('!! error from getViewMap', err);
-      }
+      },
     );
   }
 
@@ -153,14 +153,14 @@ export class NavbarViewComponent {
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
 
         makeGridsterPolicy(
           this.navbarPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -168,24 +168,24 @@ export class NavbarViewComponent {
           this.navbarPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.navbarPolicy['footer'] = structuredClone(
-          this.viewMap.footer
+          this.viewMap.footer,
         ) as any;
         makeGridsterPolicy(
           this.navbarPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         console.log('NAVBAR POLICY SETED', this.navbarPolicy, this.viewMap);
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
   openMagicMode() {

@@ -19,8 +19,10 @@ import {
   ViewChild,
 } from '@angular/core';
 import {
+  FILTER_FIELDS,
   FORM_FIELDS,
   GRID_TYPES,
+  GROUPBY_FIELDS,
   NAVBAR_FIELDS,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
@@ -69,7 +71,7 @@ export class UiBuilderComponent {
    * This component provides a rule engine that takes merged policy as an input and outputs the UI.
    */
   @Input() autoHeight: boolean = false;
-
+  @Input() id!: string;
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   @Input() totalColumns: number = 1;
   @Input() gridKey: string = '';
@@ -86,14 +88,14 @@ export class UiBuilderComponent {
   @Input() inputValue!: any;
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
   @Input() unitOptions!: GridStackOptions;
-
+  @Input() isFilter: boolean = false;
+  @Input() isGroupBy: boolean = false;
   isMagic: boolean = false;
   child: { [key: string]: FieldInterface } = {};
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
   selectedSubscription!: Subscription;
   widgetDragStartSubscription!: Subscription;
-  widgetDragStopSubscription!: Subscription;
   getAccordionEvent!: Subscription;
   getHiddenElement!: Subscription;
   widgetDeleteSubscription!: Subscription;
@@ -101,6 +103,9 @@ export class UiBuilderComponent {
   getHandleAccordionDelete!: Subscription;
   getHandleAccordionDrop!: Subscription;
   dragStartSubscription!: Subscription;
+  widgetDragStopSubscription!: Subscription;
+  widgetDroppedSubscription!: Subscription;
+  applyFilterSubscription!: Subscription;
   numberOfCols: number = 60;
   uiFieldDragStop: boolean = false;
   uiFieldResizeStop: boolean = false;
@@ -123,6 +128,14 @@ export class UiBuilderComponent {
   gridItems: any;
   modelWidgetDropped: boolean = false;
   collection!: string;
+  draggedItem: any;
+
+  keysWithOperators!: {
+    filterAndGroupBy: Array<string>;
+    completeQuery: string;
+    saved_section: string;
+  };
+
   constructor(
     private commonService: CommonService,
     private router: Router,
@@ -141,13 +154,26 @@ export class UiBuilderComponent {
   breadcrumb!: BreadcrumbInterface[];
 
   ngOnInit(): void {
-    console.log('...inside init');
+    console.log('...inside init', this.gridKey, structuredClone(this.element));
     console.log('Gridster policy from ui builder', this.gridsterPolicy);
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
       }
     });
+
+    this.applyFilterSubscription = this.commonService
+      .getApplyFilterListener()
+      .subscribe(
+        (keysWithOperators: {
+          filterAndGroupBy: Array<string>;
+          completeQuery: string;
+          saved_section: string;
+        }) => {
+          this.keysWithOperators = keysWithOperators;
+        },
+      );
+
     this.setGridStackOptions();
     this.viewId = Math.floor(1000 + Math.random() * 9000);
     const str = localStorage.getItem('breadcrumb');
@@ -318,7 +344,6 @@ export class UiBuilderComponent {
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
           : '';
-        console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
         if (id == '12') {
@@ -326,8 +351,10 @@ export class UiBuilderComponent {
         }
 
         if (
-          NAVBAR_FIELDS[obj.element.id] == true ||
-          NAVBAR_FIELDS[obj.element.id].includes(id)
+          !!NAVBAR_FIELDS[obj.element.id] &&
+          (NAVBAR_FIELDS[obj.element.id] == true ||
+            (Array.isArray(NAVBAR_FIELDS[obj.element.id]) &&
+              NAVBAR_FIELDS[obj.element.id].includes(id)))
         ) {
           // Observe changes in the child elements of the host element
 
@@ -345,18 +372,53 @@ export class UiBuilderComponent {
         }
         // Create a <style> element and append it to the grid.el
         const styleElement = this.renderer.createElement('style');
-        styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
-        if (this.grid) {
-          this.renderer.appendChild(this.grid.el, styleElement);
-
-          this.dynamicallyAddedStyle = styleElement;
-
-          this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
-            x: item.getAttribute('gs-x'),
-            y: item.getAttribute('gs-y'),
-            el: item,
-          }));
+        if (this.isGroupBy) {
+          if (obj.element.id == 'newFields') {
+            console.log('Applying error styles now ', this.gridKey);
+            this.uiFieldChangeDueToIncorrectDrop = true;
+            newClassStyles = `
+            background: #F5E7E7;
+            border: none;
+          `;
+          } else {
+            this.uiFieldChangeDueToIncorrectDrop = false;
+            newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+          }
+          styleElement.innerHTML = `.group > .${newClassName} { ${newClassStyles} }`;
+        } else if (this.isFilter) {
+          console.log('Applying error styles now ', this.gridKey);
+          if (obj.element.id == 'existingField') {
+            this.uiFieldChangeDueToIncorrectDrop = true;
+            newClassStyles = `
+          background: #F5E7E7;
+          border: none;
+        `;
+          } else {
+            this.uiFieldChangeDueToIncorrectDrop = false;
+            newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+          }
+          styleElement.innerHTML = `.filter > .${newClassName} { ${newClassStyles} }`;
+        } else {
+          styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
         }
+        console.log('Applying error styles now ', styleElement.innerHTML);
+
+        // Create a <style> element and append it to the grid.el
+        this.renderer.appendChild(this.grid.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+
+        this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
+          x: item.getAttribute('gs-x'),
+          y: item.getAttribute('gs-y'),
+          el: item,
+        }));
       });
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
@@ -609,54 +671,7 @@ export class UiBuilderComponent {
         }
       });
 
-    this.dragStartSubscription = this.commonService
-      .getWidgetDragStart()
-      .subscribe((obj: any) => {
-        let contentElement = obj.element.querySelector('.grid-stack-content');
-        let id: string = contentElement
-          ? contentElement.id.substring(0, 8)
-          : '';
-        // console.log('Applying styles now', id, obj.element.id);
-        // const newClassName = 'grid-stack-placeholder';
-        // let newClassStyles = '';
-        // if (
-        //   CONTAINER_FIELDS[obj.element.id] == true ||
-        //   (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
-        //     CONTAINER_FIELDS[obj.element.id].includes(id))
-        // ) {
-        //   // Define a new CSS class
-        //   newClassStyles = `
-        //     background: #E7F5E9;
-        //     border: none;
-        //   `;
-        // } else {
-        //   this.containerFieldChangeDueToIncorrectDrop = true;
-        //   newClassStyles = `
-        //   background: #F5E7E7;
-        //   border: none;
 
-        // `;
-        // }
-        // // Create a <style> element and append it to the grid.el
-        // const styleElement = this.renderer.createElement('style');
-        // styleElement.innerHTML = `.formContainer > .${newClassName} { ${newClassStyles} }`;
-
-        // console.log('This is the grid', this.grid.el);
-
-        // this.renderer.appendChild(this.grid.el, styleElement);
-
-        // this.dynamicallyAddedStyle = styleElement;
-
-        // this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
-        //   x: item.getAttribute('gs-x'),
-        //   y: item.getAttribute('gs-y'),
-        //   h: item.getAttribute('gs-h'),
-        //   w: item.getAttribute('gs-w'),
-        //   el: item,
-        // }));
-
-        console.log('dragstart', contentElement, id);
-      });
   }
 
   grid!: GridStack;
@@ -684,7 +699,11 @@ export class UiBuilderComponent {
   @ViewChild('gridster', { static: true }) gridsterElement!: ElementRef;
 
   private initializeGridStack(): void {
-    let element = document.getElementById(this.viewMapId);
+    let element = document.getElementById(
+      this.element && this.element.key
+        ? (this.element.key as string)
+        : this.viewMapId,
+    );
 
     console.log('This is the gridstack', element);
 
@@ -692,9 +711,17 @@ export class UiBuilderComponent {
       if (this.grid) {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
-      console.log('Initialising gridstack', this.totalColumns);
-
-      this.grid = GridStack.init(this.rowOptions, element);
+      console.log(
+        'Initialising gridstack',
+        this.totalColumns,
+        structuredClone(this.rowOptions),
+        structuredClone(this.gridKey),
+      );
+      if (isNotPresent(this.unitOptions)) {
+        this.grid = GridStack.init(this.rowOptions, element);
+      } else {
+        this.grid = GridStack.init(this.unitOptions, element);
+      }
       this.grid.column(this.totalColumns, 'none');
       this.gridInitialized = true;
       this.gridItems = this.grid.getGridItems().reduce(
@@ -730,6 +757,10 @@ export class UiBuilderComponent {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
       this.grid.setStatic(true);
+      this.grid.opts.disableDrag =
+        this.isFilter || this.isGroupBy || !!this.rowOptions.staticGrid
+          ? true
+          : false;
       this.listeningGridEvents = false;
     }
   }
@@ -737,13 +768,23 @@ export class UiBuilderComponent {
   gridstackEventListeners() {
     // console.log('This is init', this.grid.el);
 
-    if (this.magicModeEnabled && this.grid && !this.listeningGridEvents) {
+    if (this.magicModeEnabled && this.grid) {
+      console.log('Condition true', this.grid);
       this.listeningGridEvents = true;
 
-      this.grid.setStatic(false);
+      this.grid.setStatic(
+        this.rowOptions.staticGrid != undefined
+          ? this.rowOptions.staticGrid
+          : true,
+      );
 
-      this.grid.opts.disableDrag = false;
-      // this.grid.movable('.grid-stack-item', true);
+      this.grid.opts.disableDrag =
+        this.isFilter || this.isGroupBy || !!this.rowOptions.staticGrid
+          ? true
+          : false;
+      if (!this.isFilter && !this.isGroupBy && !this.rowOptions.staticGrid) {
+        this.grid.movable('.grid-stack-item', true);
+      }
       // this.grid.opts.disableDrag = false;
       // this.grid.movable('.grid-stack-item', true);
 
@@ -752,19 +793,25 @@ export class UiBuilderComponent {
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
-        items.forEach((item: GridStackNode) => {
-          console.log('This is change', item);
-          let node: GridStackNode = item.el?.gridstackNode || {};
-          let contentElement = item.el?.querySelector('.grid-stack-content');
-          let id: string = contentElement
-            ? contentElement.id.substring(0, 8)
-            : '';
-          changedItems[id] = node;
-        });
-        this.changedItems = { ...this.changedItems, ...changedItems };
-        console.log('Changed items in UiBuilder', changedItems, this.gridKey);
-        if (!this.uiFieldChangeDueToIncorrectDrop && !this.modelWidgetDropped) {
-          this.uiChanged(changedItems);
+        const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
+        if (previousGridKey == this.gridKey || this.gridKey == 'navBarBody') {
+          items.forEach((item: GridStackNode) => {
+            console.log('This is change', item);
+            let node: GridStackNode = item.el?.gridstackNode || {};
+            let contentElement = item.el?.querySelector('.grid-stack-content');
+            let id: string = contentElement
+              ? contentElement.id.substring(0, 8)
+              : '';
+            changedItems[id] = node;
+          });
+          this.changedItems = { ...this.changedItems, ...changedItems };
+
+          if (
+            !this.uiFieldChangeDueToIncorrectDrop &&
+            !this.modelWidgetDropped
+          ) {
+            this.uiChanged(changedItems);
+          }
         }
       });
 
@@ -805,152 +852,125 @@ export class UiBuilderComponent {
             newWidget,
           );
 
-          this.commonService.setWidgetDropped(previousWidget.el);
+          // this.commonService.setWidgetDropped(previousWidget.el);
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content',
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
-          console.log('dropped id ', id, dropId);
+          console.log('Drop ID in uiBuilder ', dropId);
+          console.log('further check', NAVBAR_FIELDS[dropId], id);
 
           //! DO THIS ACCORDING TO VIEW
           if (
-            NAVBAR_FIELDS[dropId] &&
-            (NAVBAR_FIELDS[dropId].includes(id) ||
-              NAVBAR_FIELDS[dropId] == true)
+            !this.isGroupBy &&
+            !this.isFilter &&
+            !!NAVBAR_FIELDS[dropId] &&
+            ((typeof NAVBAR_FIELDS[dropId] == 'boolean' &&
+              NAVBAR_FIELDS[dropId] == true) ||
+              (typeof NAVBAR_FIELDS[dropId] != 'boolean' &&
+                NAVBAR_FIELDS[dropId].includes(id)))
           ) {
-            console.log('Inside if', id);
-
-            let data = [];
-            let item: any = {};
-            if (dropId == 'components') {
-              data = NEW_COMPONENT_DATA[id];
-              data[0].dbConfig.source = this.collection;
-              item = {
-                data: data,
-                action: 'create',
-              };
-            } else if (dropId == 'newFields') {
-              data = NEW_FIELDS_DATA[id];
-              data[0].dbConfig.source = this.collection;
-              item = {
-                data: data,
-                action: 'create',
-              };
-              console.log('Data in newfields', structuredClone(data));
-            } else if (dropId == 'existingField') {
-              let label = previousWidget.el?.getAttribute('label');
-              let key = previousWidget.el?.getAttribute('key');
-              let id = previousWidget.el?.getAttribute('field_id');
-              item = {
-                label,
-                action: 'existingFields',
-                key,
-                _id: id,
-                field_id: id,
-              };
-            }
-            let itemComponent = {
-              x: newWidget.x,
-              y: newWidget.y,
-              cols: newWidget.w,
-              rows: newWidget.h,
-            };
-            if (dropId == 'components') {
-              itemComponent['rows'] = 2;
-            }
-            // let item = {
-            //   data: data,
-            //   action: 'create',
-            // };
-            console.log('ITEMCOMPONENT', itemComponent);
-
-            if (data.length > 0 || item.key !== undefined) {
-              this.onEmptyCell(item, itemComponent, id, dropId);
-            }
-            this.setGridStackOptions();
+            this.addWidget(id, dropId, previousWidget, newWidget);
+          } else if (
+            this.isFilter &&
+            !!FILTER_FIELDS[dropId] &&
+            Array.isArray(FILTER_FIELDS[dropId]) &&
+            FILTER_FIELDS[dropId].includes(id)
+          ) {
+            //Add Widget
+            this.addWidget(id, dropId, previousWidget, newWidget);
+          } else if (
+            this.isGroupBy &&
+            !!GROUPBY_FIELDS[dropId] &&
+            GROUPBY_FIELDS[dropId] == true
+          ) {
+            // Add Widget
+            this.addWidget(id, dropId, previousWidget, newWidget);
           } else {
-            // if (newWidget.el) {
-            //   this.grid.removeAll();
+            if (newWidget.el) {
+              this.grid.removeAll();
 
-            //   // Re-add items from previous state
-            //   this.previousStateOfGrid.forEach((item: any) => {
-            //     this.grid.addWidget(item.el, { x: item.x, y: item.y });
-            //   });
-            //   this.commonService.setWidgetDropped(previousWidget.el);
-            // }
-            let data = [];
-            let item: any = {};
-            if (dropId == 'components') {
-              data = NEW_COMPONENT_DATA[id];
-              data[0].dbConfig.source = this.collection;
-
-              item = {
-                data: data,
-                action: 'create',
-              };
-            } else if (dropId == 'newFields') {
-              data = NEW_FIELDS_DATA[id];
-              data[0].dbConfig.source = this.collection;
-              item = {
-                data: data,
-                action: 'create',
-              };
-              console.log('Data in newfields', structuredClone(data));
-            } else if (dropId == 'existingField') {
-              let label = previousWidget.el?.getAttribute('label');
-              let key = previousWidget.el?.getAttribute('key');
-              let id = previousWidget.el?.getAttribute('field_id');
-              item = {
-                label,
-                action: 'existingFields',
-                key,
-                _id: id,
-                field_id: id,
-              };
+              // Re-add items from previous state
+              this.previousStateOfGrid.forEach((item: any) => {
+                this.grid.addWidget(item.el, { x: item.x, y: item.y });
+              });
             }
-            let itemComponent = {
-              x: newWidget.x,
-              y: newWidget.y,
-              cols: newWidget.w,
-              rows: newWidget.h,
-            };
-
-            // let item = {
-            //   data: data,
-            //   action: 'create',
-            // };
-            console.log('ITEMCOMPONENT', itemComponent);
-
-            if (data.length > 0 || item.key !== undefined) {
-              this.onEmptyCell(item, itemComponent, id, dropId);
-            }
-            console.log('onemptycell called');
-
-            setTimeout(() => {
-              console.log(
-                'apis done',
-                structuredClone(this.gridsterPolicy),
-                this.newField,
-              );
-              if (this.gridsterPolicy[this.newField]) {
-                console.log('passed...');
-
-                this.commonService.handleSelect({
-                  field: this.gridsterPolicy[this.newField] as any,
-                  action: 'edit',
-                });
-              }
-            }, 1000);
           }
-          console.log(
-            'Removed widget that was dragged out of grid:',
-            id,
-            dropId,
-          );
-          console.log('Added widget in dropped grid:', previousWidget.el?.id);
+          this.commonService.setWidgetDropped(previousWidget.el);
+
+          // else {
+          //   if (newWidget.el) {
+          //     this.grid.removeAll();
+
+          //     // Re-add items from previous state
+          //     this.previousStateOfGrid.forEach((item: any) => {
+          //       this.grid.addWidget(item.el, { x: item.x, y: item.y });
+          //     });
+          //     this.commonService.setWidgetDropped(previousWidget.el);
+          //   }
+          //   let data = [];
+          //   let item: any = {};
+          //   if (dropId == 'components') {
+          //     data = NEW_COMPONENT_DATA[id];
+          //     item = {
+          //       data: data,
+          //       action: 'create',
+          //     };
+          //   } else if (dropId == 'newFields') {
+          //     data = NEW_FIELDS_DATA[id];
+          //     item = {
+          //       data: data,
+          //       action: 'create',
+          //     };
+          //   } else if (dropId == 'existingField') {
+          //     console.log('>> inside existing fields drop');
+
+          //     let label = previousWidget.el?.getAttribute('label');
+          //     let key = previousWidget.el?.getAttribute('key');
+          //     let id = previousWidget.el?.getAttribute('field_id');
+          //     item = {
+          //       label,
+          //       action: 'existingFields',
+          //       key,
+          //       _id: id,
+          //       field_id: id,
+          //     };
+          //   }
+          //   let itemComponent = {
+          //     x: newWidget.x,
+          //     y: newWidget.y,
+          //     cols: newWidget.w,
+          //     rows: newWidget.h,
+          //   };
+
+          //   if (data.length > 0 || item.key !== undefined) {
+          //     this.onEmptyCell(item, itemComponent, id, dropId);
+          //     console.log('onemptycell called');
+          //   }
+
+          //   setTimeout(() => {
+          //     console.log(
+          //       'apis done',
+          //       structuredClone(this.gridsterPolicy),
+          //       this.newField
+          //     );
+          //     if (this.gridsterPolicy[this.newField]) {
+          //       this.commonService.handleSelect({
+          //         field: this.gridsterPolicy[this.newField] as any,
+          //         action: 'edit',
+          //       });
+          //     }
+          //   }, 1000);
+          // }
         },
       );
+
+      this.grid.on('dragstart', (event, item) => {
+ 
+        this.commonService.setFilterAndGroupByGridKey(this.gridKey);
+
+      });
       this.grid.on('drag', (event) => {
         console.log('Getting drag event ', event);
       });
@@ -959,6 +979,54 @@ export class UiBuilderComponent {
       });
     }
   }
+
+  addWidget(
+    id: string,
+    dropId: string,
+    previousWidget: GridStackNode,
+    newWidget: GridStackNode,
+  ) {
+    let data = [];
+    let item: any = {};
+    if (dropId == 'components') {
+      data = NEW_COMPONENT_DATA[id];
+      item = {
+        data: data,
+        action: 'create',
+      };
+    } else if (dropId == 'newFields') {
+      data = NEW_FIELDS_DATA['0'];
+      item = {
+        data: data,
+        action: 'create',
+      };
+    } else if (dropId == 'existingField') {
+      console.log('inside existing field');
+
+      let label = previousWidget.el?.getAttribute('label');
+      let key = previousWidget.el?.getAttribute('key');
+      let id = previousWidget.el?.getAttribute('field_id');
+      item = {
+        label,
+        action: 'existingField',
+        key,
+        _id: id,
+        field_id: id,
+      };
+    }
+    let itemComponent = {
+      x: newWidget.x,
+      y: newWidget.y,
+      cols: newWidget.w,
+      rows: newWidget.h,
+    };
+
+    if (data.length > 0 || item.key !== undefined) {
+      this.onEmptyCell(item, itemComponent, id, dropId);
+    }
+    this.setGridStackOptions();
+  }
+
   uiFieldAutoResized(changedItems: any) {
     let gridNodes: GridStackWidget[] | GridStackOptions =
       this.grid.save() as GridStackWidget[];
@@ -1190,24 +1258,31 @@ export class UiBuilderComponent {
   }
 
   setGridStackOptions() {
-    if (this.gridstackOptions) {
-      this.rowOptions = {
-        staticGrid: true,
-        handle: '.drag',
-        animate: false,
-        disableDrag: false,
-        disableResize: true,
-        cellHeight: this.gridstackOptions.cellHeight,
-        margin: 0,
-        float: false,
-        minRow: 10,
-        acceptWidgets: true,
-        draggable: {
-          handle: '.drag',
-          scroll: true,
-        },
-      };
-    }
+    this.rowOptions =
+      this.unitOptions != undefined
+        ? this.unitOptions
+        : {
+            staticGrid: false,
+            handle: '.drag',
+            animate: false,
+            disableDrag: false,
+            disableResize: true,
+            cellHeight:
+              this.gridstackOptions !== undefined
+                ? this.gridstackOptions.cellHeight
+                : 16,
+            margin: 0,
+            float: false,
+            minRow: 10,
+            acceptWidgets: true,
+            draggable: {
+              handle: '.drag',
+              scroll: true,
+            },
+            // resizable: {
+            //   handles: 'e, se, s, sw, w',
+            // },
+          };
   }
 
   ngAfterViewInit(): void {
@@ -1268,16 +1343,29 @@ export class UiBuilderComponent {
     }
   }
 
-  selectItem(item: string, event: any) {
+  selectItem(item: string, event: any, id: string = '') {
     event.stopPropagation();
-
-    if (this.magicModeEnabled) {
-      if (item !== undefined)
-        this.commonService.setSelectedElement({
-          key: item,
-          grid: GRID_TYPES[0],
-          gridKey: this.gridKey,
-        });
+    const presetElement = this.commonService.getSelectedElementKey();
+    const element = document.getElementById(
+      presetElement.key + presetElement.gridKey + 'ui',
+    );
+    if (!!element) {
+      this.renderer.setStyle(element, 'border', 'none');
+    }
+    if (id == 'saved') {
+      this.commonService.handleSelect({
+        field: this.gridsterPolicy[item],
+        action: 'deselect',
+      });
+    } else {
+      if (this.magicModeEnabled) {
+        if (!!item)
+          this.commonService.setSelectedElement({
+            key: item,
+            grid: GRID_TYPES[0],
+            gridKey: this.gridKey,
+          });
+      }
     }
   }
 
@@ -1314,10 +1402,21 @@ export class UiBuilderComponent {
       }
     } else if (
       action === 'existingField' &&
-      !keysInPolicy.includes(droppedElement['1240'].key)
+      !keysInPolicy.includes(droppedElement['1240'].key || droppedElement.key)
     ) {
+      droppedElement['1240'] = {
+        layout: {},
+      };
       droppedElement['1240']['layout'].x = itemComponent.x;
       droppedElement['1240']['layout'].y = itemComponent.y;
+      droppedElement['1240']['layout'].rows = itemComponent.rows || 1;
+      droppedElement['1240']['layout'].cols = itemComponent.cols || 1;
+
+      console.log(
+        'calling createExistingFieldViews',
+        structuredClone(itemComponent),
+        structuredClone(droppedElement),
+      );
 
       this.createExistingFieldViews(itemComponent, droppedElement);
     } else {
@@ -1459,8 +1558,6 @@ export class UiBuilderComponent {
             title: result.message,
           },
         });
-        console.log('FIELDVIEW IN CREATEFIELDVIEW', fieldViews);
-
         this.createFieldViews(fieldViews, result.data[0].data);
       },
       (error) => {
@@ -1546,15 +1643,16 @@ export class UiBuilderComponent {
   }
   // This creates field views on drag and drop of existing fields
   createExistingFieldViews(itemComponent: any, item: any) {
-    let fieldId: string = item['1240'].key;
-    let fieldKey: string = item['1240'].field_key;
+    let fieldId: string = item._id;
+    let fieldKey: string = item.key;
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
-      valRepresentation: 0,
+      valRepresentation: 31,
       label: item['1240'].label,
       canEdit: item['1240'].canEdit,
       '1240': {
+        visibility: 1,
         layout: item['1240'].layout,
         theme: {
           'font-size': '12px !important',
@@ -1579,17 +1677,17 @@ export class UiBuilderComponent {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
-        let fieldviews_id = result.savedData._id;
+        let fieldviews_id = result.data[0].data._id;
         let viewMapObj: any = {
           key: fieldKey,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
 
         let fieldObj = {
           _id: fieldId,
         };
 
-        this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
+        this.insertInViewMap(viewMapObj, fieldObj, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1707,8 +1805,6 @@ export class UiBuilderComponent {
 
   // This updates viewMap on drag and drop of new fields
   insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
-    console.log('VIEWMAP IN UIBUILDER', this.viewMap);
-
     let id: string = field._id || '';
     if (id !== '') {
       if (this.gridKey == 'header') {
@@ -1747,7 +1843,7 @@ export class UiBuilderComponent {
         console.log('!! response from updateAPI', result);
 
         this.listeningGridEvents = false;
-        this.initializeGridStack();
+        // this.initializeGridStack();
         this.commonService.changePage(0);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1848,7 +1944,7 @@ export class UiBuilderComponent {
       },
       collection: 'viewmaps',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', ['00000009']]],
+      query: [['_id', 'in', [this.viewMapId]]],
     };
 
     console.log(
@@ -1891,7 +1987,7 @@ export class UiBuilderComponent {
     let newField = {
       ...field,
       ...fieldViews.view,
-      fieldviews_id: fieldViews._id,
+      fieldviews_id: fieldviews_id,
     };
     console.log('newField..', structuredClone(newField));
     newField = insertFieldViewsIntoScreenSize(newField);

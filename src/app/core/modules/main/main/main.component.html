@@ -29,7 +29,7 @@
         ></app-navbar>
         <app-magic-navbar *ngIf="magicModeEnabled"></app-magic-navbar>
       </div>
-      <div class="bodyContainer">
+      <div class="bodyContainer" [ngClass]="getSearchViewBackgroundColor()">
         <!-- calling main view -->
 
         <!-- <app-popup></app-popup> -->

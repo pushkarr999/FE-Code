@@ -243,6 +243,11 @@ export class FilterComponent {
     },
   };
   @Input() isMagicModeEnabled: boolean = false;
+  @Input() savedFilter!: {
+    filterAndGroupBy: Array<string>;
+    completeQuery: string;
+    saved_section: string;
+  };
   testFlag: boolean = false;
 
   policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
@@ -285,6 +290,7 @@ export class FilterComponent {
   updateSubscription!: Subscription;
 
   activatedRouteSubscription!: Subscription;
+  loading = false;
 
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -300,9 +306,10 @@ export class FilterComponent {
         }
       },
     );
+
     console.log('on init', structuredClone(this.element));
     //! Do not remove this
-    this.getViewMap('00000009');
+    // this.getViewMap('00000009');
     this.commonService.getPageListener().subscribe((page: number) => {
       // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
 
@@ -326,6 +333,7 @@ export class FilterComponent {
       structuredClone(this.filterPolicy),
       structuredClone(this.viewMap),
     );
+    if (this.filterIcon) this.filterIcon.closeMenu();
   }
   ngAfterViewInit() {
     console.log('after view init');
@@ -499,7 +507,7 @@ export class FilterComponent {
       source: this.collection,
       viewType: 3,
     };
-
+    this.loading = true;
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         console.log('...getViewMap result');
@@ -528,7 +536,7 @@ export class FilterComponent {
         // setTimeout(() => {
 
         this.getViewData(query, projection, fieldviews_id);
-        // }, 5000);
+        // }, 2000);
       },
       (error) => {
         console.log('!! error from read', error);
@@ -608,7 +616,7 @@ export class FilterComponent {
 
         this.filterPolicy = { ...this.filterPolicy };
         this.completeViewMap = { ...this.completeViewMap };
-
+        this.loading = false;
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
         // this.route.queryParams.subscribe((params) => {
@@ -623,6 +631,7 @@ export class FilterComponent {
         // });
       },
       (error) => {
+        this.loading = false;
         console.log('!! error from read', error);
       },
     );
@@ -636,9 +645,16 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     this.commonService.setFilterMenuOpen();
+    if (!this.isMagicModeEnabled) this.getViewMap('');
+    // this.filterIcon.openMenu();
+    // this.filterMenu.openMenu();
     // this.commonService
     // this.setGridStackOptions();
     // this.initializeGridStack();
+  }
+  menuClosed() {
+    console.log('menu closed');
+    this.testFlag = false;
   }
   stopPropagation(event: Event) {
     event.stopPropagation();

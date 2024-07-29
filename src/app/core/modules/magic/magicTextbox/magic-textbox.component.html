@@ -11,7 +11,10 @@
     ></label
   >
   <mat-form-field
-    [ngClass]="{ maxWidth: element.visibility != 3 }"
+    [ngClass]="{
+      maxWidth: element.visibility != 3,
+      disabled: !element.canEdit,
+    }"
     class="textBox small"
     appearance="outline"
   >
@@ -22,7 +25,10 @@
     ></mat-icon>
     <input
       maxlength="25"
+      [type]="element.type === 1 || element.type === 3 ? 'number' : 'text'"
       (keydown)="onKeyDown($event)"
+      [ngClass]="{ disabled: !element.canEdit }"
+      (input)="inputChanges($event)"
       [(ngModel)]="element.fValue"
       matInput
       [disabled]="!element.canEdit"
