@@ -16,7 +16,7 @@ const routes: Routes = [
         path: 'list',
         loadChildren: () =>
           import('../../../modules/listView/list-view.module').then(
-            (m) => m.ListViewModule
+            (m) => m.ListViewModule,
           ),
       },
       {
@@ -24,7 +24,7 @@ const routes: Routes = [
         path: 'detail',
         loadChildren: () =>
           import('../../../modules/detailView/detail-view.module').then(
-            (m) => m.DetailViewModule
+            (m) => m.DetailViewModule,
           ),
       },
       {
@@ -32,7 +32,7 @@ const routes: Routes = [
         path: 'search',
         loadChildren: () =>
           import('../../../modules/searchView/search-view.module').then(
-            (m) => m.SearchViewModule
+            (m) => m.SearchViewModule,
           ),
       },
       {
@@ -40,7 +40,7 @@ const routes: Routes = [
         path: 'navbar',
         loadChildren: () =>
           import('../../../modules/navbar/navbar.module').then(
-            (m) => m.NavbarModule
+            (m) => m.NavbarModule,
           ),
         // component:NavbarComponent
       },

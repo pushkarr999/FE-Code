@@ -1,13 +1,16 @@
-<div class="tooltipContainer" [ngClass]="{'infoTooltip':title && description}">
+<div class="tooltipContainer" [ngClass]="{ infoTooltip: title && description }">
   <!-- <div class="arrowLeft" *ngIf="isLeft"></div>
   <div class="arrowRight" *ngIf="!isLeft"></div> -->
   <div class="tooltipText">
-    {{text}}
+    {{ text }}
   </div>
   <div class="title" *ngIf="title">
-    {{title}}
-    <mat-icon class="modalCross" svgIcon="modalcross" (click)="closeTooltip()"></mat-icon>
-
+    {{ title }}
+    <mat-icon
+      class="modalCross"
+      svgIcon="modalcross"
+      (click)="closeTooltip()"
+    ></mat-icon>
   </div>
-  <div class="description">{{description}}</div>
+  <div class="description">{{ description }}</div>
 </div>

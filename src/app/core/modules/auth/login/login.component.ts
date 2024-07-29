@@ -45,7 +45,7 @@ export class LoginComponent implements OnInit {
     private backendService: BackendService,
     private snackbar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   ngOnInit(): void {
     // this.callLoginApi();
@@ -95,7 +95,7 @@ export class LoginComponent implements OnInit {
           const orgs: any = response.body.result.orgs;
           orgs.forEach((org: any) => {
             const indexOf = uniqueOrgList.findIndex(
-              (savedOrg) => savedOrg.orgs_id == org.orgs_id
+              (savedOrg) => savedOrg.orgs_id == org.orgs_id,
             );
             if (indexOf == -1) {
               uniqueOrgList.push(org);
@@ -108,11 +108,11 @@ export class LoginComponent implements OnInit {
               response.headers.get('emailLogin'),
               'emailLogin',
               uniqueOrgList[0].orgs_id,
-              uniqueOrgList[0].departments_id
+              uniqueOrgList[0].departments_id,
             );
           } else {
             this.commonService.setLoginToken(
-              response.headers.get('emailLogin')
+              response.headers.get('emailLogin'),
             );
             this.commonService.setRememberMe(this.rememberMeElement.fValue);
             this.commonService.setOrgList(uniqueOrgList);
@@ -139,7 +139,7 @@ export class LoginComponent implements OnInit {
               title: error.error.message,
             },
           });
-        }
+        },
       );
     }
   }
@@ -148,7 +148,7 @@ export class LoginComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string
+    departments_id: string,
   ) {
     const tokenData = {
       token: token,
@@ -165,14 +165,14 @@ export class LoginComponent implements OnInit {
         this.commonService.setToken(
           accessToken,
           refreshToken,
-          this.rememberMeElement.fValue
+          this.rememberMeElement.fValue,
         );
 
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
             this.router.navigateByUrl(
-              'list?collection=devices&key=devicesSidebarLink'
+              'list?collection=devices&key=devicesSidebarLink',
             );
           });
       },
@@ -186,7 +186,7 @@ export class LoginComponent implements OnInit {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 }

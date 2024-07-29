@@ -8,7 +8,7 @@ describe('ExpressionComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ExpressionComponent]
+      declarations: [ExpressionComponent],
     });
     fixture = TestBed.createComponent(ExpressionComponent);
     component = fixture.componentInstance;

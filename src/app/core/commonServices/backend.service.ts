@@ -110,7 +110,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 
@@ -131,7 +131,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 

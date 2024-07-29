@@ -8,7 +8,7 @@ describe('DeleteFilterModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DeleteFilterModalComponent]
+      declarations: [DeleteFilterModalComponent],
     });
     fixture = TestBed.createComponent(DeleteFilterModalComponent);
     component = fixture.componentInstance;

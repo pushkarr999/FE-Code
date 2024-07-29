@@ -8,7 +8,7 @@ describe('FloatingWindowComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [FloatingWindowComponent]
+      declarations: [FloatingWindowComponent],
     });
     fixture = TestBed.createComponent(FloatingWindowComponent);
     component = fixture.componentInstance;

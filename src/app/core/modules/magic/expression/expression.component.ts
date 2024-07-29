@@ -101,7 +101,7 @@ export class ExpressionComponent implements OnInit {
   };
   constructor(
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
 
   ngOnInit(): void {
@@ -128,7 +128,7 @@ export class ExpressionComponent implements OnInit {
             },
             exp,
             'field',
-            true
+            true,
           );
       });
     }
@@ -141,7 +141,7 @@ export class ExpressionComponent implements OnInit {
     console.log('expression ', this.expression);
     if (this.expression.expression != undefined) {
       const currentIndex = element.data.findIndex(
-        (option: any) => option.value === element.value
+        (option: any) => option.value === element.value,
       );
       const nextIndex = (currentIndex + 1) % element.data.length; // Calculate the next index in a circular manner
 
@@ -157,7 +157,7 @@ export class ExpressionComponent implements OnInit {
     field: FieldInterface,
     fValue: string,
     valueOptions?: any[],
-    type?: string
+    type?: string,
   ): any {
     // console.log('fiedl ', field, fValue, valueOptions, type);
     // const newField = structuredClone(field);
@@ -288,7 +288,7 @@ export class ExpressionComponent implements OnInit {
       'isParent ',
       this.isParent,
       index,
-      structuredClone(this.expression)
+      structuredClone(this.expression),
     );
 
     if (this.isParent) {

@@ -1,16 +1,22 @@
 <div class="modalContainer">
   <div class="modalHeader">
     <p>Save current filter</p>
-    <mat-icon class="authBackArrow close-icon" (click)="modalClose()" [svgIcon]="'chipCross'"></mat-icon>
+    <mat-icon
+      class="authBackArrow close-icon"
+      (click)="modalClose()"
+      [svgIcon]="'chipCross'"
+    ></mat-icon>
   </div>
   <div class="modalBody">
     <div class="content">
-
       <app-textbox [element]="element"></app-textbox>
     </div>
   </div>
   <div class="modalFooter">
-    <app-button [element]="btnElement" (submitEmitter)="SaveClicked()"></app-button>
+    <app-button
+      [element]="btnElement"
+      (submitEmitter)="SaveClicked()"
+    ></app-button>
     <!-- <button (click)="SaveClicked()">Save</button> -->
   </div>
 </div>

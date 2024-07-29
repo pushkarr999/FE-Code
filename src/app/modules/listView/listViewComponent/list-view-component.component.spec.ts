@@ -8,7 +8,7 @@ describe('ListViewComponentComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ListViewComponent]
+      declarations: [ListViewComponent],
     });
     fixture = TestBed.createComponent(ListViewComponent);
     component = fixture.componentInstance;

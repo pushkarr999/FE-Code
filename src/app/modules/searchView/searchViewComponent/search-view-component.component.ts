@@ -17,7 +17,7 @@ export class SearchViewComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
-    private route: Router
+    private route: Router,
   ) {}
   isMagicModeEnabled: boolean = false;
   viewMap!: ViewMapInterface;
@@ -34,7 +34,6 @@ export class SearchViewComponent {
       }
     });
 
-
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -43,10 +42,10 @@ export class SearchViewComponent {
       });
 
     this.commonService.getPageListener().subscribe((page: number) => {
-      // this.isMagicModeEnabled = false; 
+      // this.isMagicModeEnabled = false;
       // setTimeout(() => {
       //   this.isMagicModeEnabled = true;
       // }, 200);
-    })
+    });
   }
 }

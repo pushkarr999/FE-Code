@@ -1,7 +1,14 @@
 <div class="paginator">
-  {{startItemNo}}-{{endItemNo}} / {{itemCount}}
-  <mat-icon (click)="goPreviousPage(startItemNo==1)" class="margin" [ngClass]="startItemNo==1?'disabled':'navigation'"
-    [svgIcon]="'backArrow'"></mat-icon>
-  <mat-icon (click)="goNextPage(itemCount==endItemNo)" [ngClass]="itemCount==endItemNo?'disabled':'navigation'"
-    [svgIcon]="'frontArrow'"></mat-icon>
+  {{ startItemNo }}-{{ endItemNo }} / {{ itemCount }}
+  <mat-icon
+    (click)="goPreviousPage(startItemNo == 1)"
+    class="margin"
+    [ngClass]="startItemNo == 1 ? 'disabled' : 'navigation'"
+    [svgIcon]="'backArrow'"
+  ></mat-icon>
+  <mat-icon
+    (click)="goNextPage(itemCount == endItemNo)"
+    [ngClass]="itemCount == endItemNo ? 'disabled' : 'navigation'"
+    [svgIcon]="'frontArrow'"
+  ></mat-icon>
 </div>

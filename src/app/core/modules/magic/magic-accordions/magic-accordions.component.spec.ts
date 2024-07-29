@@ -8,7 +8,7 @@ describe('MagicAccordionsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MagicAccordionsComponent]
+      declarations: [MagicAccordionsComponent],
     });
     fixture = TestBed.createComponent(MagicAccordionsComponent);
     component = fixture.componentInstance;

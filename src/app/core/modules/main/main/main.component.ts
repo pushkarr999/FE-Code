@@ -59,7 +59,7 @@ export class MainComponent {
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private backendService: BackendService,
-    private location: Location
+    private location: Location,
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
@@ -1474,7 +1474,7 @@ export class MainComponent {
           'elementINCTA LISTENER: ',
           element,
           url.includes('list'),
-          url
+          url,
         );
         if (this.magicModeEnabled) {
           queryParams = { ...queryParams, magic: true };
@@ -1490,7 +1490,7 @@ export class MainComponent {
           console.log(
             'urlInCtaListener ',
             element,
-            this.commonService.getNavigationKey()
+            this.commonService.getNavigationKey(),
           );
 
           queryParams = {
@@ -1580,7 +1580,7 @@ export class MainComponent {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
       )
       .join('&');
   }
@@ -2215,7 +2215,7 @@ export class MainComponent {
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
         this.commonService.setNavbarViewMap(
-          structuredClone(result.result.viewmaps[0])
+          structuredClone(result.result.viewmaps[0]),
         );
 
         const [
@@ -2237,7 +2237,7 @@ export class MainComponent {
       },
       (err) => {
         console.log('!! error from getViewMap', err);
-      }
+      },
     );
     // this.backendService.read(data).subscribe(
     //   (result: any) => {
@@ -2319,14 +2319,14 @@ export class MainComponent {
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
 
         makeGridsterPolicy(
           this.navbarPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -2334,17 +2334,17 @@ export class MainComponent {
           this.navbarPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.navbarPolicy['footer'] = structuredClone(
-          this.viewMap.footer
+          this.viewMap.footer,
         ) as any;
         makeGridsterPolicy(
           this.navbarPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         this.route.queryParams.subscribe((params) => {
@@ -2360,7 +2360,7 @@ export class MainComponent {
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -2559,15 +2559,15 @@ export class MainComponent {
           this.magicModePolicy['body'].TABS['1240'].childs.fields.childs
             .container['1240'].childs,
           this.existingFields,
-          ''
+          '',
         );
         this.magicModePolicy['body'] = structuredClone(
-          this.magicModePolicy['body']
+          this.magicModePolicy['body'],
         );
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -2637,7 +2637,7 @@ export class MainComponent {
         '1240'
       ].childs,
       this.existingFields,
-      element.fValue
+      element.fValue,
     );
   }
 
@@ -2679,7 +2679,7 @@ export class MainComponent {
       // Check if 'navbar' is in the URL segments and replace it with 'list'
       if (
         urlTree.root.children['primary'].segments.some(
-          (segment) => segment.path === 'navbar'
+          (segment) => segment.path === 'navbar',
         )
       ) {
         urlTree.root.children['primary'].segments.forEach((segment) => {
@@ -2735,7 +2735,7 @@ export class MainComponent {
   createDynamicCard(
     policy: { [key: string]: FieldInterface },
     resultData: Array<{ [key: string]: string }>,
-    searchField?: string
+    searchField?: string,
   ) {
     if (searchField != undefined && searchField.length > 0) {
       resultData = resultData.filter((data) => {

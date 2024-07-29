@@ -31,7 +31,7 @@ export class CodeEditorComponent implements AfterViewInit {
 
     ace.config.set(
       'basePath',
-      'https://unpkg.com/ace-builds@1.4.12/src-noconflict'
+      'https://unpkg.com/ace-builds@1.4.12/src-noconflict',
     );
 
     // content to be shown in code editor

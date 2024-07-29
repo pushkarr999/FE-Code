@@ -17,7 +17,7 @@ export class SignInWithLinkComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   emailElement: FieldInterface = {
@@ -60,7 +60,7 @@ export class SignInWithLinkComponent {
         'inside sign in with link',
         emailElement,
         isEmailInvalid,
-        data
+        data,
       );
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
@@ -90,7 +90,7 @@ export class SignInWithLinkComponent {
               title: error.error.message,
             },
           });
-        }
+        },
       );
     }
   }

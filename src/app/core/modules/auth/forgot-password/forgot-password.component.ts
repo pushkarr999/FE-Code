@@ -17,7 +17,7 @@ export class ForgotPasswordComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   emailElement: any = {
@@ -78,7 +78,7 @@ export class ForgotPasswordComponent {
               title: error.error.message,
             },
           });
-        }
+        },
       );
     }
   }

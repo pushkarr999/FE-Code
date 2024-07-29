@@ -26,7 +26,10 @@ export interface BreadCrumb {
   encapsulation: ViewEncapsulation.None, //! should not be used, figure out some other way to apply css
 })
 export class BreadcrumbComponent implements OnInit, OnChanges {
-  constructor(private commonService: CommonService, private router: Router) {
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {
     console.log('breadcrumb constructor');
   }
 
@@ -43,7 +46,6 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     this.breadcrumb = this.commonService.breadcrumb;
     this.visibleCrumbs = this.commonService.visibleCrumb;
     this.hiddenCrumbs = this.commonService.hiddenCrumb;
-
 
     console.log('breadcrumb init', this.breadcrumb);
 
@@ -87,7 +89,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     console.log(
       'current url:',
       item.url,
-      !areObjectsEqual(this.lastCrumb.params, item.params)
+      !areObjectsEqual(this.lastCrumb.params, item.params),
     );
     if (
       item.label != '...' &&

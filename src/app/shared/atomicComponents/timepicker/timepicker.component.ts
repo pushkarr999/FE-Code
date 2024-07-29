@@ -1,4 +1,3 @@
-
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -8,8 +7,6 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './timepicker.component.html',
   styleUrls: ['./timepicker.component.scss'],
 })
-
-
 export class TimepickerComponent {
   @Input() element!: FieldInterface;
 
@@ -206,8 +203,4 @@ export class TimepickerComponent {
       }
     }
   }
-  
-  
-  
-  
 }

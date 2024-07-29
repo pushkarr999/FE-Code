@@ -10,7 +10,6 @@ import {
 import { MatMenuTrigger } from '@angular/material/menu';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
-
 @Component({
   selector: 'app-date-picker',
   templateUrl: './date-picker.component.html',
@@ -29,7 +28,7 @@ export class DatePickerComponent {
 
   ngOnInit() {
     this.dateTimeInput = structuredClone(
-      this.element.fValue || this.element.value
+      this.element.fValue || this.element.value,
     );
     this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
     console.log('on date input ', this.element, this.dateTimeInput);
@@ -59,5 +58,4 @@ export class DatePickerComponent {
       event.stopPropagation();
     }
   }
-
 }

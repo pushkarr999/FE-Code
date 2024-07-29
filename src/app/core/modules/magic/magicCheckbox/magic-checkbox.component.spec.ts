@@ -8,7 +8,7 @@ describe('MagicCheckboxComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MagicCheckboxComponent]
+      declarations: [MagicCheckboxComponent],
     });
     fixture = TestBed.createComponent(MagicCheckboxComponent);
     component = fixture.componentInstance;
