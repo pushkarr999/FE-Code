@@ -453,8 +453,8 @@ export class AccordionComponent implements AfterViewInit {
 
     console.log('Element in accordion', this.element);
     // Test code
-    this.element.fIcon = 'devices';
-    this.element.label = 'Default Label';
+    // this.element.fIcon = 'devices';
+    // this.element.label = 'Default Label';
 
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
@@ -903,7 +903,25 @@ export class AccordionComponent implements AfterViewInit {
       collection: 'fieldviews',
       action: 1,
     };
-
+    if (field.type == 12) {
+      data.data[0].view = {
+        ...data.data[0].view,
+        cta: {
+          click: {
+            type: 1,
+            detail: {
+              url: '',
+              view: 'list',
+              data: {
+                params: {
+                  collection: field.key,
+                },
+              },
+            },
+          },
+        },
+      };
+    }
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);

@@ -455,21 +455,28 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   12: [
     {
-      type: 1,
-      // key: 'FORM1' + Math.random() * 10000000,
+      type: 12,
       dbConfig: {
-        source: 'fields',
+        source: 'navbars',
         index: false,
         dbType: 0,
-        primaryKey: '_id',
       },
     },
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 11,
+        fIcon: 'devices',
+        valRepresentation: 2,
         visible: {
           isVisible: true,
+        },
+        theme: {
+          color: 'var(--body-regular)',
+          display: 'flex !important',
+          'align-items': 'center !important',
+          'justify-content': 'flex-start !important',
+          'padding-left': '0.5rem',
+          gap: '0.5rem',
         },
         layout: {
           rows: 1,
@@ -638,7 +645,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
 };
 export const NAVBAR_FIELDS: DataInterface = {
   newFields: ['0', '12'],
-  components: ['1'],
+  components: ['3'],
   existingField: true,
 };
 export const ACCORDION_FIELDS: DataInterface = {

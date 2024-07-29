@@ -112,3 +112,8 @@
   -webkit-border-radius: 10px;
   border-radius: 10px;
 }
+
+::ng-deep .grid-stack-placeholder > .placeholder-content {
+  background-color: transparent;
+  border: 0px !important;
+}

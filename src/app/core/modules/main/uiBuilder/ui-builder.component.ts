@@ -450,7 +450,7 @@ export class UiBuilderComponent {
               const userCredentials = this.commonService.getUserCredentials();
               const fieldViewToBeDeleted = {
                 orgs_id: userCredentials.orgId,
-                departments_id: '00000001',
+                // departments_id: '00000001',
                 users_id: userCredentials.userId,
                 roles_id: userCredentials.roleId,
                 collection: 'fieldviews',
@@ -670,8 +670,6 @@ export class UiBuilderComponent {
             this.renderer.setStyle(element, 'border', 'none');
         }
       });
-
-
   }
 
   grid!: GridStack;
@@ -796,7 +794,6 @@ export class UiBuilderComponent {
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
         if (previousGridKey == this.gridKey || this.gridKey == 'navBarBody') {
           items.forEach((item: GridStackNode) => {
-            console.log('This is change', item);
             let node: GridStackNode = item.el?.gridstackNode || {};
             let contentElement = item.el?.querySelector('.grid-stack-content');
             let id: string = contentElement
@@ -810,6 +807,7 @@ export class UiBuilderComponent {
             !this.uiFieldChangeDueToIncorrectDrop &&
             !this.modelWidgetDropped
           ) {
+            console.log('This is change', changedItems);
             this.uiChanged(changedItems);
           }
         }
@@ -967,9 +965,7 @@ export class UiBuilderComponent {
       );
 
       this.grid.on('dragstart', (event, item) => {
- 
         this.commonService.setFilterAndGroupByGridKey(this.gridKey);
-
       });
       this.grid.on('drag', (event) => {
         console.log('Getting drag event ', event);
@@ -995,7 +991,7 @@ export class UiBuilderComponent {
         action: 'create',
       };
     } else if (dropId == 'newFields') {
-      data = NEW_FIELDS_DATA['0'];
+      data = NEW_FIELDS_DATA[id];
       item = {
         data: data,
         action: 'create',
@@ -1395,6 +1391,9 @@ export class UiBuilderComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
+      if (id == '3' && dropId == 'components') {
+        fieldViews['1240']['layout'].rows = 2;
+      }
       if (id == '12') {
         this.openNavDialog(fields, fieldViews, dropId);
       } else {
@@ -1489,7 +1488,7 @@ export class UiBuilderComponent {
       const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
         orgs_id: userCredentials.orgId,
-        departments_id: '00000001',
+        // departments_id: '00000001',
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         data: { view: { ...fieldViews } },
@@ -1745,8 +1744,10 @@ export class UiBuilderComponent {
             detail: {
               url: '',
               view: 'list',
-              params: {
-                collection: field.key,
+              data: {
+                params: {
+                  collection: field.key,
+                },
               },
             },
           },
@@ -1762,14 +1763,14 @@ export class UiBuilderComponent {
           fieldviews_id: result.data[0].data._id,
         };
         //Use by shubham while adding navbar model
-        // this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        this.insertInViewMapTemp(
-          fieldId,
-          fieldKey,
-          viewMapObj.fieldviews_id,
-          fieldViews,
-          field,
-        );
+        this.insertInViewMap(viewMapObj, field, result.data[0].data);
+        // this.insertInViewMapTemp(
+        //   fieldId,
+        //   fieldKey,
+        //   viewMapObj.fieldviews_id,
+        //   fieldViews,
+        //   field
+        // );
 
         console.log(
           'before insertInViewMapTemp',
@@ -1815,6 +1816,12 @@ export class UiBuilderComponent {
         this.viewMap.footer[id] = obj;
       } else if (this.gridKey == 'navBarBody') {
         this.viewMap.body[id] = obj;
+      } else if (
+        this.viewMap.body[this.gridKey].childs !== undefined &&
+        id !== undefined
+      ) {
+        let child: any = this.viewMap.body[this.gridKey].childs;
+        child[id] = obj;
       }
     }
 
