@@ -1135,7 +1135,7 @@ export class FilterContentComponent implements OnChanges {
             }
 
             console.log('output: ', saveOutput);
-
+            field.dbConfig.source = this.collection;
             field = {
               ...field,
               value: saveOutput,
