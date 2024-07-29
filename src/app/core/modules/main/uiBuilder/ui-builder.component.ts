@@ -1567,7 +1567,7 @@ export class UiBuilderComponent {
       data: {
         view: this.viewMap,
       },
-      source: 'viewmaps',
+      collection: 'viewmaps',
       // "viewMapId": "00000001",
       query: [['_id', 'in', ['00000009']]],
     };
