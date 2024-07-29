@@ -1120,8 +1120,8 @@ export class FilterContentComponent implements OnChanges {
               }
             });
             //>
-            let field = NEW_FIELDS_DATA['2'][0];
-            let fieldViews = NEW_FIELDS_DATA['2'][1];
+            let field = NEW_FIELDS_DATA['13'][0];
+            let fieldViews = NEW_FIELDS_DATA['13'][1];
 
             let y;
             let body = this.filterPolicy['body'];
@@ -1297,11 +1297,10 @@ export class FilterContentComponent implements OnChanges {
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
-      valRepresentation: 0,
       label: item.label,
       '1240': {
-        valRepresentation: 0,
-
+        valRepresentation: 31,
+        visibility: 0,
         layout: item.layout,
         theme: {
           'font-size': '12px !important',
