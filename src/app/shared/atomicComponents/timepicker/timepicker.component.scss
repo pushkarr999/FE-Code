@@ -1,5 +1,4 @@
 .timePicker {
-
   height: 2rem !important;
   width: 94% !important;
 
@@ -7,7 +6,7 @@
     display: flex;
   }
 
-  ::ng-deep .mat-mdc-text-field-wrapper{
+  ::ng-deep .mat-mdc-text-field-wrapper {
     height: 2rem !important;
     display: flex;
     align-items: center;
@@ -17,29 +16,35 @@
   }
 
   ::ng-deep .mdc-text-field--outlined {
-    --mdc-outlined-text-field-focus-outline-color: var(--textbox-border-active-color);
+    --mdc-outlined-text-field-focus-outline-color: var(
+      --textbox-border-active-color
+    );
     --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
-    --mdc-outlined-text-field-hover-outline-color: var(--textbox-border-hover-color);
-    --mdc-outlined-text-field-disabled-outline-color: var(--textbox-border-disabled-color);
-    --mdc-outlined-text-field-input-text-placeholder-color: var(--textbox-placeholder-font-color);
+    --mdc-outlined-text-field-hover-outline-color: var(
+      --textbox-border-hover-color
+    );
+    --mdc-outlined-text-field-disabled-outline-color: var(
+      --textbox-border-disabled-color
+    );
+    --mdc-outlined-text-field-input-text-placeholder-color: var(
+      --textbox-placeholder-font-color
+    );
   }
 
   // ::ng-deep .mat-input-element::placeholder{
   //   color: red;
   // }
 
-  .form-control{
+  .form-control {
     width: 2rem !important;
     margin-left: 0.5rem !important;
     // color: var(--filter-header-font-color);
     // max-width: 4rem !important;
     // min-width: 4rem !important;
   }
-  
 }
 
-.marginLeft{
+.marginLeft {
   margin-left: 0.5rem;
   // color: var(--filter-header-font-color) !important;
 }
-

@@ -96,7 +96,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
   getTableColumnsListener() {
     return this.tableColumnsListener.asObservable();
@@ -156,8 +156,8 @@ export class CommonService {
   getAccordionOpenEvent() {
     return this.getAccordionOpenEventListener.asObservable();
   }
-  setAccordionOpenEvent(fieldId: string,action:string) {
-    this.getAccordionOpenEventListener.next({id:fieldId,action:action});
+  setAccordionOpenEvent(fieldId: string, action: string) {
+    this.getAccordionOpenEventListener.next({ id: fieldId, action: action });
   }
 
   setWidgetDragStop(event: Event, el: GridHTMLElement) {
@@ -243,7 +243,7 @@ export class CommonService {
       console.log(
         'SETTING IN LOCALSTORAGE TOKEN ',
         rememberMe,
-        typeof rememberMe
+        typeof rememberMe,
       );
       localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('refreshToken', refreshToken);
@@ -401,7 +401,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem(
           'lastElement',
-          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
+          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1]),
         );
       }
     } catch (error) {

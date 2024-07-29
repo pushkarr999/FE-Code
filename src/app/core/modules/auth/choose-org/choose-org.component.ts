@@ -128,7 +128,7 @@ export class ChooseOrgComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
   ) {}
   searchOrg() {
     console.log('searchOrgElement ', this.searchOrgElement);
@@ -145,7 +145,7 @@ export class ChooseOrgComponent implements OnInit {
     this.orgList = [];
     orgs.forEach((org) => {
       const indexOf = this.orgList.findIndex(
-        (savedOrg) => savedOrg.orgs_id == org.orgs_id
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id,
       );
       if (indexOf == -1) {
         this.orgList.push({
@@ -171,7 +171,7 @@ export class ChooseOrgComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string
+    departments_id: string,
   ) {
     const tokenData = {
       token: token,
@@ -195,9 +195,7 @@ export class ChooseOrgComponent implements OnInit {
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
-            this.router.navigateByUrl(
-              'list?collection=devices&key=devices'
-            );
+            this.router.navigateByUrl('list?collection=devices&key=devices');
           });
       },
       (error: any) => {
@@ -210,7 +208,7 @@ export class ChooseOrgComponent implements OnInit {
             title: 'Error while generating token',
           },
         });
-      }
+      },
     );
   }
 }

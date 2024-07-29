@@ -1,13 +1,24 @@
 <div class="labelContainer">
-
-  <label class="label" *ngIf="item.visibility!=3" [ngClass]="{ 'disabled-label': !item.canEdit }"
-    [customStyle]="item">{{
-    item.label
-    }}<span *ngIf="item.label && item.label.length > 0 && item.visibility != 1">:</span>
+  <label
+    class="label"
+    *ngIf="item.visibility != 3"
+    [ngClass]="{ 'disabled-label': !item.canEdit }"
+    [customStyle]="item"
+    >{{ item.label
+    }}<span *ngIf="item.label && item.label.length > 0 && item.visibility != 1"
+      >:</span
+    >
   </label>
-  <label *ngIf="item.visibility!=2" [customStyle]="item" class="labelValue">{{ item.fValue }}</label>
+  <label *ngIf="item.visibility != 2" [customStyle]="item" class="labelValue">{{
+    item.fValue
+  }}</label>
   <span class="copyContainer">
-    <mat-icon (click)="copyClicked(item.label)" *ngIf="item.canBeCopied" class="copyIcon"
-      [cdkCopyToClipboard]="item.fValue" [svgIcon]="'copy'"></mat-icon>
+    <mat-icon
+      (click)="copyClicked(item.label)"
+      *ngIf="item.canBeCopied"
+      class="copyIcon"
+      [cdkCopyToClipboard]="item.fValue"
+      [svgIcon]="'copy'"
+    ></mat-icon>
   </span>
 </div>

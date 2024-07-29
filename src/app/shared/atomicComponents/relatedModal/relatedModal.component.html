@@ -53,38 +53,49 @@
       </div>
     </div>
     <div class="displayModel">
-    <div *ngFor="let oneLabel of filteredLabels; let i = index">
-      <div class="labelContainer" [class.no-icon]="{type: oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8}">
+      <div *ngFor="let oneLabel of filteredLabels; let i = index">
         <div
-          class="popupLabels"
-          (click)="selectModel(oneLabel._id)"
-          [ngClass]="{ editing: oneLabel.selected }"
+          class="labelContainer"
+          [class.no-icon]="{
+            type:
+              oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8,
+          }"
         >
-          <div class="labelText">{{ oneLabel.label }}</div>
-        </div>
-        <div
-          class="relationalButton"
-          (click)="
-            showSubModel(
-              oneLabel.label,
-              oneLabel.key,
-              oneLabel['relation.source'],
-              oneLabel['dbConfig.source'],
-              oneLabel
-            )
-          "
-          *ngIf="oneLabel.type == 6 || oneLabel.type == 7 || oneLabel.type == 8"
-          [ngClass]="{type: oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8}"
-        >
-          <mat-icon
-            class="modalCross"
-            style="width: 1rem; height: 1rem"
-            svgIcon="rightArrow"
-          ></mat-icon>
+          <div
+            class="popupLabels"
+            (click)="selectModel(oneLabel._id)"
+            [ngClass]="{ editing: oneLabel.selected }"
+          >
+            <div class="labelText">{{ oneLabel.label }}</div>
+          </div>
+          <div
+            class="relationalButton"
+            (click)="
+              showSubModel(
+                oneLabel.label,
+                oneLabel.key,
+                oneLabel['relation.source'],
+                oneLabel['dbConfig.source'],
+                oneLabel
+              )
+            "
+            *ngIf="
+              oneLabel.type == 6 || oneLabel.type == 7 || oneLabel.type == 8
+            "
+            [ngClass]="{
+              type:
+                oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8,
+            }"
+          >
+            <mat-icon
+              class="modalCross"
+              style="width: 1rem; height: 1rem"
+              svgIcon="rightArrow"
+            ></mat-icon>
+          </div>
         </div>
       </div>
     </div>
-  </div>
   </div>
 
   <div class="popupFooter">

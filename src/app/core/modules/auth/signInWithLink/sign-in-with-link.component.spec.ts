@@ -8,7 +8,7 @@ describe('SignInWithLinkComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [SignInWithLinkComponent]
+      declarations: [SignInWithLinkComponent],
     });
     fixture = TestBed.createComponent(SignInWithLinkComponent);
     component = fixture.componentInstance;

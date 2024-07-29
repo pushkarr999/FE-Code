@@ -110,8 +110,8 @@ export class UiBuilderComponent {
   selectedElement: string = '';
   showHiddenElements: boolean = true;
   gridInitialized: boolean = false;
-  dynamicallyAddedStyle!:  any;
-  previousStateOfGrid:  any;
+  dynamicallyAddedStyle!: any;
+  previousStateOfGrid: any;
   uiFieldChangeDueToIncorrectDrop!: boolean;
   uiFieldChangeDueToDelete!: boolean;
   newField!: string;
@@ -124,7 +124,7 @@ export class UiBuilderComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
 
   field: FieldInterface = {
@@ -152,120 +152,133 @@ export class UiBuilderComponent {
     this.getHandleAccordionDelete = this.commonService
       .getHandleAccordionDelete()
       .subscribe((accordion: string) => {
-      console.log("handle",accordion);
-      
-      let currentY = this.gridsterPolicy[accordion]['1240'].layout.y
-      let currentX = this.gridsterPolicy[accordion]['1240'].layout.x
-      let currentH = this.gridsterPolicy[accordion]['1240'].layout.rows
-      let gridKeys = Object.keys(this.gridsterPolicy)
-      
-      let changedKeys:any = {
-        
-      }
-      changedKeys[accordion] = {
-        x: currentX, y: currentY,w:12,h:currentH-1
-      }
-      gridKeys.forEach((key: string) => {        
-        let y = this.gridsterPolicy[key]['1240'].layout.y
-        if(y > currentY) {
-          let x = this.gridsterPolicy[key]['1240'].layout.x
-          let h = this.gridsterPolicy[key]['1240'].layout.h  
-          changedKeys[key] = {
-            x,y:y-1,h,w:12
+        console.log('handle', accordion);
+
+        let currentY = this.gridsterPolicy[accordion]['1240'].layout.y;
+        let currentX = this.gridsterPolicy[accordion]['1240'].layout.x;
+        let currentH = this.gridsterPolicy[accordion]['1240'].layout.rows;
+        let gridKeys = Object.keys(this.gridsterPolicy);
+
+        let changedKeys: any = {};
+        changedKeys[accordion] = {
+          x: currentX,
+          y: currentY,
+          w: 12,
+          h: currentH - 1,
+        };
+        gridKeys.forEach((key: string) => {
+          let y = this.gridsterPolicy[key]['1240'].layout.y;
+          if (y > currentY) {
+            let x = this.gridsterPolicy[key]['1240'].layout.x;
+            let h = this.gridsterPolicy[key]['1240'].layout.h;
+            changedKeys[key] = {
+              x,
+              y: y - 1,
+              h,
+              w: 12,
+            };
           }
-        }
-      })
-      console.log("changed keys: ",changedKeys);
-      
-      this.callUpdateAfterAccordionDrop(changedKeys)
-    });
+        });
+        console.log('changed keys: ', changedKeys);
+
+        this.callUpdateAfterAccordionDrop(changedKeys);
+      });
 
     this.getHandleAccordionDrop = this.commonService
-    .getHandleAccordionDrop()
-    .subscribe((accordion: string) => {
-      console.log("handle",accordion);
-      let currentY = this.gridsterPolicy[accordion]['1240'].layout.y
-      let currentX = this.gridsterPolicy[accordion]['1240'].layout.x
-      let currentH = this.gridsterPolicy[accordion]['1240'].layout.rows
-      let gridKeys = Object.keys(this.gridsterPolicy)
-      
-      let changedKeys:any = {
-        
-      }
-      changedKeys[accordion] = {
-        x: currentX, y: currentY,w:12,h:currentH+1
-      }
-      gridKeys.forEach((key: string) => {        
-        let y = this.gridsterPolicy[key]['1240'].layout.y
-        if(y > currentY) {
-          let x = this.gridsterPolicy[key]['1240'].layout.x
-          let h = this.gridsterPolicy[key]['1240'].layout.h  
-          changedKeys[key] = {
-            x,y:y+1,h,w:12
+      .getHandleAccordionDrop()
+      .subscribe((accordion: string) => {
+        console.log('handle', accordion);
+        let currentY = this.gridsterPolicy[accordion]['1240'].layout.y;
+        let currentX = this.gridsterPolicy[accordion]['1240'].layout.x;
+        let currentH = this.gridsterPolicy[accordion]['1240'].layout.rows;
+        let gridKeys = Object.keys(this.gridsterPolicy);
+
+        let changedKeys: any = {};
+        changedKeys[accordion] = {
+          x: currentX,
+          y: currentY,
+          w: 12,
+          h: currentH + 1,
+        };
+        gridKeys.forEach((key: string) => {
+          let y = this.gridsterPolicy[key]['1240'].layout.y;
+          if (y > currentY) {
+            let x = this.gridsterPolicy[key]['1240'].layout.x;
+            let h = this.gridsterPolicy[key]['1240'].layout.h;
+            changedKeys[key] = {
+              x,
+              y: y + 1,
+              h,
+              w: 12,
+            };
           }
-        }
-      })
-      console.log("changed keys: ",changedKeys);
-      
-      this.callUpdateAfterAccordionDrop(changedKeys)
-      
-    })
-    this.getAccordionEvent =  this.commonService
+        });
+        console.log('changed keys: ', changedKeys);
+
+        this.callUpdateAfterAccordionDrop(changedKeys);
+      });
+    this.getAccordionEvent = this.commonService
       .getAccordionOpenEvent()
       .subscribe((event: any) => {
-        console.log("Emitted Now",event);
-        
-        if(this.gridKey == 'navBarBody' && !this.magicModeEnabled){
-          let currentY = this.gridsterPolicy[event.id]['1240'].layout.y
-          let currentH = this.gridsterPolicy[event.id]['1240'].layout.rows
-          let gridKeys = Object.keys(this.gridsterPolicy)
-          
+        console.log('Emitted Now', event);
 
-          if(event.action == 'close'){
-            let currentEl = this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || '']
+        if (this.gridKey == 'navBarBody' && !this.magicModeEnabled) {
+          let currentY = this.gridsterPolicy[event.id]['1240'].layout.y;
+          let currentH = this.gridsterPolicy[event.id]['1240'].layout.rows;
+          let gridKeys = Object.keys(this.gridsterPolicy);
+
+          if (event.action == 'close') {
+            let currentEl =
+              this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || ''];
             gridKeys.forEach((key: string) => {
-              let y = this.gridsterPolicy[key]['1240'].layout.y
-              let newY = y - currentH
-              let el
-              if(this.gridsterPolicy[key].fieldviews_id)
-              el = this.gridItems[this.gridsterPolicy[key].fieldviews_id || '']
-              this.grid.update(currentEl.el,{                  
+              let y = this.gridsterPolicy[key]['1240'].layout.y;
+              let newY = y - currentH;
+              let el;
+              if (this.gridsterPolicy[key].fieldviews_id)
+                el =
+                  this.gridItems[this.gridsterPolicy[key].fieldviews_id || ''];
+              this.grid.update(currentEl.el, {
                 h: 1,
-              })
-              if(y > currentY && el) {
-                console.log("updating this",key,this.gridKey,el,newY);
-                this.grid.batchUpdate(false)
-                this.grid.update(el.el,{                  
+              });
+              if (y > currentY && el) {
+                console.log('updating this', key, this.gridKey, el, newY);
+                this.grid.batchUpdate(false);
+                this.grid.update(el.el, {
                   y: newY + 1,
-                })
-                this.grid.batchUpdate(true)
+                });
+                this.grid.batchUpdate(true);
               }
-            })
-          }
-          else if(event.action == 'open'){
-            let currentEl = this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || '']
+            });
+          } else if (event.action == 'open') {
+            let currentEl =
+              this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || ''];
             gridKeys.forEach((key: string) => {
-              let y = this.gridsterPolicy[key]['1240'].layout.y
-              let newY = y + currentH
-              let el
-              if(this.gridsterPolicy[key].fieldviews_id)
-              el = this.gridItems[this.gridsterPolicy[key].fieldviews_id || '']
-              this.grid.update(currentEl.el,{                  
+              let y = this.gridsterPolicy[key]['1240'].layout.y;
+              let newY = y + currentH;
+              let el;
+              if (this.gridsterPolicy[key].fieldviews_id)
+                el =
+                  this.gridItems[this.gridsterPolicy[key].fieldviews_id || ''];
+              this.grid.update(currentEl.el, {
                 h: currentH,
-              })
-              if(y > currentY && el) {
-                console.log("updating this",currentH,newY);
-                this.grid.batchUpdate(false)
-                this.grid.update(el.el,{                  
+              });
+              if (y > currentY && el) {
+                console.log('updating this', currentH, newY);
+                this.grid.batchUpdate(false);
+                this.grid.update(el.el, {
                   y: newY + 1,
-                })
-                this.grid.batchUpdate(true)
+                });
+                this.grid.batchUpdate(true);
               }
-            })
+            });
           }
-          console.log("Received this",event,this.gridsterPolicy, this.gridItems);
+          console.log(
+            'Received this',
+            event,
+            this.gridsterPolicy,
+            this.gridItems,
+          );
         }
-        
       });
     if (str != null) {
       this.breadcrumb = JSON.parse(str);
@@ -300,8 +313,8 @@ export class UiBuilderComponent {
         console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
-        if(id == '12'){                      
-          this.modelWidgetDropped = true
+        if (id == '12') {
+          this.modelWidgetDropped = true;
         }
 
         if (
@@ -309,7 +322,6 @@ export class UiBuilderComponent {
           NAVBAR_FIELDS[obj.element.id].includes(id)
         ) {
           // Observe changes in the child elements of the host element
-          
 
           // Define a new CSS class
           newClassStyles = `
@@ -326,17 +338,17 @@ export class UiBuilderComponent {
         // Create a <style> element and append it to the grid.el
         const styleElement = this.renderer.createElement('style');
         styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
-	if(this.grid){        
-	this.renderer.appendChild(this.grid.el, styleElement);
-	
-        this.dynamicallyAddedStyle = styleElement;
+        if (this.grid) {
+          this.renderer.appendChild(this.grid.el, styleElement);
 
-        this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
-          x: item.getAttribute('gs-x'),
-          y: item.getAttribute('gs-y'),
-          el: item,
-        }));
-	}
+          this.dynamicallyAddedStyle = styleElement;
+
+          this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
+            x: item.getAttribute('gs-x'),
+            y: item.getAttribute('gs-y'),
+            el: item,
+          }));
+        }
       });
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
@@ -350,7 +362,7 @@ export class UiBuilderComponent {
               'This is deleted',
               widget,
 
-              element.fieldviews_id
+              element.fieldviews_id,
             );
             console.log('This is the node', widget.gridstackNode);
 
@@ -396,18 +408,18 @@ export class UiBuilderComponent {
                   if (this.viewMap != undefined) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['body'],
-                      element.fieldviews_id
+                      element.fieldviews_id,
                     );
                     if (this.viewMap['header'] && !removedFieldViewId) {
                       removedFieldViewId = removeFromViewMap(
                         this.viewMap['header'],
-                        element.fieldviews_id
+                        element.fieldviews_id,
                       );
                     }
                     if (this.viewMap['footer'] && !removedFieldViewId) {
                       removedFieldViewId = removeFromViewMap(
                         this.viewMap['footer'],
-                        element.fieldviews_id
+                        element.fieldviews_id,
                       );
                     }
                   }
@@ -434,7 +446,7 @@ export class UiBuilderComponent {
                         if (element._id == objectKeys[objectKeys.length - 1]) {
                           if (this.element._id)
                             this.commonService.setHandleFormDelete(
-                              this.element._id
+                              this.element._id,
                             );
                         }
                         // this.notifyMain();
@@ -459,7 +471,7 @@ export class UiBuilderComponent {
                             title: error.error.message,
                           },
                         });
-                      }
+                      },
                     );
                   }
                 },
@@ -474,7 +486,7 @@ export class UiBuilderComponent {
                       title: error.error.message,
                     },
                   });
-                }
+                },
               );
             }
           });
@@ -504,7 +516,7 @@ export class UiBuilderComponent {
           'Selected Element',
           elementKey,
           preSelectedElement,
-          this.gridsterPolicy
+          this.gridsterPolicy,
         );
         if (
           this.magicModeEnabled &&
@@ -522,7 +534,7 @@ export class UiBuilderComponent {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'ui'
+            elementKey.key + this.gridKey + 'ui',
           );
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
@@ -536,7 +548,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -551,7 +563,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui',
           );
 
           console.log('Inside third if', element);
@@ -567,7 +579,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui',
           );
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
@@ -625,20 +637,21 @@ export class UiBuilderComponent {
       this.grid = GridStack.init(this.rowOptions, element);
       this.grid.column(this.totalColumns, 'none');
       this.gridInitialized = true;
-      this.gridItems = this.grid
-      .getGridItems()
-      .reduce((acc, item) => {
-        const gridItem = {
-          x: parseInt(item.getAttribute('gs-x') || '1'),
-          y: parseInt(item.getAttribute('gs-y') || '1'),
-          h: item.getAttribute('gs-h'),
-          id: item.getAttribute('gs-id'),
-          w: parseInt(item.getAttribute('gs-w') || '1'),
-          el: item,
-        };
-        if (gridItem.id) acc[gridItem.id] = gridItem;
-        return acc;
-      }, {} as { [key: string]: any });
+      this.gridItems = this.grid.getGridItems().reduce(
+        (acc, item) => {
+          const gridItem = {
+            x: parseInt(item.getAttribute('gs-x') || '1'),
+            y: parseInt(item.getAttribute('gs-y') || '1'),
+            h: item.getAttribute('gs-h'),
+            id: item.getAttribute('gs-id'),
+            w: parseInt(item.getAttribute('gs-w') || '1'),
+            el: item,
+          };
+          if (gridItem.id) acc[gridItem.id] = gridItem;
+          return acc;
+        },
+        {} as { [key: string]: any },
+      );
       // this.renderer.setStyle(
       //   element,
       //   'background-size',
@@ -723,19 +736,19 @@ export class UiBuilderComponent {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
+          newWidget: GridStackNode,
         ) => {
           console.log(
             '...inside ui builder',
             structuredClone(this.gridsterPolicy),
             this.gridKey,
             previousWidget,
-            newWidget
+            newWidget,
           );
-          
+
           this.commonService.setWidgetDropped(previousWidget.el);
           let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content'
+            '.grid-stack-content',
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
@@ -743,9 +756,9 @@ export class UiBuilderComponent {
 
           //! DO THIS ACCORDING TO VIEW
           if (
-            NAVBAR_FIELDS[dropId] && (
-            NAVBAR_FIELDS[dropId].includes(id) ||
-            NAVBAR_FIELDS[dropId] == true)
+            NAVBAR_FIELDS[dropId] &&
+            (NAVBAR_FIELDS[dropId].includes(id) ||
+              NAVBAR_FIELDS[dropId] == true)
           ) {
             console.log('Inside if', id);
 
@@ -782,7 +795,7 @@ export class UiBuilderComponent {
               cols: newWidget.w,
               rows: newWidget.h,
             };
-            if(dropId == 'components'){
+            if (dropId == 'components') {
               itemComponent['rows'] = 2;
             }
             // let item = {
@@ -854,7 +867,7 @@ export class UiBuilderComponent {
               console.log(
                 'apis done',
                 structuredClone(this.gridsterPolicy),
-                this.newField
+                this.newField,
               );
               if (this.gridsterPolicy[this.newField]) {
                 console.log('passed...');
@@ -869,10 +882,10 @@ export class UiBuilderComponent {
           console.log(
             'Removed widget that was dragged out of grid:',
             id,
-            dropId
+            dropId,
           );
           console.log('Added widget in dropped grid:', previousWidget.el?.id);
-        }
+        },
       );
       this.grid.on('drag', (event) => {
         console.log('Getting drag event ', event);
@@ -930,7 +943,7 @@ export class UiBuilderComponent {
             flattenObj(this.columns[node.id]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
           fieldViews = unflattenObject(fieldViews);
 
@@ -986,7 +999,7 @@ export class UiBuilderComponent {
                     },
                   });
                   console.log('error while updating', error);
-                }
+                },
               );
             }
           }
@@ -1005,7 +1018,7 @@ export class UiBuilderComponent {
             flattenObj(this.columns[item]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
           fieldViews = unflattenObject(fieldViews);
 
@@ -1060,7 +1073,7 @@ export class UiBuilderComponent {
                     },
                   });
                   console.log('error while updating', error);
-                }
+                },
               );
             }
           }
@@ -1079,14 +1092,14 @@ export class UiBuilderComponent {
           flattenObj(this.gridsterPolicy[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
         if (fieldViews['1240'].layout !== undefined) {
           fieldViews['1240'].layout.x = changedItems[key].x;
           fieldViews['1240'].layout.y = changedItems[key].y;
-          fieldViews['1240'].layout.rows = changedItems[key].h||1;
-          fieldViews['1240'].layout.cols = changedItems[key].w||1;
+          fieldViews['1240'].layout.rows = changedItems[key].h || 1;
+          fieldViews['1240'].layout.cols = changedItems[key].w || 1;
         }
         if (this.gridsterPolicy[key].fieldviews_id != undefined) {
           const fieldViewData = {
@@ -1110,7 +1123,7 @@ export class UiBuilderComponent {
   }
 
   setGridStackOptions() {
-    if(this.gridstackOptions){
+    if (this.gridstackOptions) {
       this.rowOptions = {
         staticGrid: true,
         handle: '.drag',
@@ -1142,12 +1155,14 @@ export class UiBuilderComponent {
   }
 
   ngOnDestroy() {
-    if(this.selectedSubscription) this.selectedSubscription.unsubscribe();
-    if(this.magicModeToggleSubscription) this.magicModeToggleSubscription.unsubscribe();
-    if(this.getHandleAccordionDelete) this.getHandleAccordionDelete.unsubscribe();
-    if(this.getHandleAccordionDrop) this.getHandleAccordionDrop.unsubscribe();
-    if(this.getAccordionEvent) this.getAccordionEvent.unsubscribe()
-      if(this.getHiddenElement) this.getHiddenElement.unsubscribe()
+    if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
+    if (this.magicModeToggleSubscription)
+      this.magicModeToggleSubscription.unsubscribe();
+    if (this.getHandleAccordionDelete)
+      this.getHandleAccordionDelete.unsubscribe();
+    if (this.getHandleAccordionDrop) this.getHandleAccordionDrop.unsubscribe();
+    if (this.getAccordionEvent) this.getAccordionEvent.unsubscribe();
+    if (this.getHiddenElement) this.getHiddenElement.unsubscribe();
     if (this.grid) {
       this.grid.destroy(false);
     }
@@ -1155,10 +1170,9 @@ export class UiBuilderComponent {
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log(
-      
       'A change has happened',
       changes['gridsterPolicy'],
-      this.gridsterElement
+      this.gridsterElement,
     );
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
       console.log('A change has happened', changes);
@@ -1187,7 +1201,6 @@ export class UiBuilderComponent {
 
   selectItem(item: string, event: any) {
     event.stopPropagation();
-    
 
     if (this.magicModeEnabled) {
       if (item !== undefined)
@@ -1227,8 +1240,7 @@ export class UiBuilderComponent {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       if (id == '12') {
         this.openNavDialog(fields, fieldViews, dropId);
-      }
-      else{
+      } else {
         this.createFields(fields, fieldViews);
       }
     } else if (
@@ -1246,7 +1258,7 @@ export class UiBuilderComponent {
   openNavDialog(
     fields: FieldInterface,
     fieldViews: FieldInterface,
-    dropId: any
+    dropId: any,
   ) {
     const dialogRef = this.dialog.open(NavBarModalComponent, {
       height: '620px',
@@ -1255,23 +1267,25 @@ export class UiBuilderComponent {
     });
     dialogRef.afterClosed().subscribe((result) => {
       console.log('The dialog was closed', result);
-      
+
       if (result) {
-        let typeVar=result.type=='yes'? true:false;
-        let dbTypeVar=result.type=='yes'? 1:0;
-        
-        const data={
-          orgs_id: "00000002",
-          users_id: "00000002",
-          roles_id: "00000001",
-          name:result.label,
-          key:result.key,
-          dbType:dbTypeVar,
-          collectionType:typeVar,
-          primaryKey:result.foreignKey,
+        let typeVar = result.type == 'yes' ? true : false;
+        // let typeVar=result.type
+        let dbTypeVar = result.databaseType == 'application' ? 0 : 1;
+        // let dbTypeVar=result.databaseType
+
+        const data = {
+          orgs_id: '00000002',
+          users_id: '00000002',
+          roles_id: '00000001',
+          name: result.label,
+          key: result.key,
+          dbType: dbTypeVar,
+          collectionType: typeVar,
+          primaryKey: result.foreignKey,
           // viewMapId: this.viewMapId.substring(0, 8),
-        }
-        this.createSchema(data,fieldViews)
+        };
+        this.createSchema(data, fieldViews);
         // this.createFields(fields, fieldViews);
       }
       this.commonService.changePage(0);
@@ -1299,7 +1313,7 @@ export class UiBuilderComponent {
         flattenObj(this.gridsterPolicy[item]),
         fields,
         fieldViews,
-        extra
+        extra,
       );
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
@@ -1320,7 +1334,7 @@ export class UiBuilderComponent {
           (fieldViewResult: any) => {
             console.log(
               '!! response from updateAPI on position change',
-              fieldViewResult
+              fieldViewResult,
             );
             this.snackBar.openFromComponent(ToasterComponent, {
               duration: 5000,
@@ -1345,7 +1359,7 @@ export class UiBuilderComponent {
               },
             });
             console.log('error while updating', error);
-          }
+          },
         );
       }
     }
@@ -1395,12 +1409,11 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
   }
 
   createSchema(data: any, fieldViews: any) {
-
     // const data = {
     //   orgs_id: '00000002',
     //   users_id: '00000001',
@@ -1431,10 +1444,24 @@ export class UiBuilderComponent {
         // fieldViews={...fieldViews,fields_id: fields_id}
         console.log('FIELDVIEW IN CREATEFIELDVIEW', fieldViews);
         if (!this.uiFieldChangeDueToIncorrectDrop && this.modelWidgetDropped) {
-          this.modelWidgetDropped = false
+          this.modelWidgetDropped = false;
           this.uiChanged(this.changedItems);
         }
-        this.createFieldViews(fieldViews, result.result.modal[0]);
+        let modalField = {};
+        let collectionKey = data.key.toLowerCase();
+        if (!collectionKey.endsWith('s')) {
+          collectionKey = collectionKey + 's';
+        }
+        result.result.modal.forEach((modal: FieldInterface) => {
+          console.log('modalField: ', data, modal);
+
+          if (modal.key == collectionKey) {
+            modalField = modal;
+          }
+        });
+        console.log('modalField: ', modalField);
+
+        this.createFieldViews(fieldViews, modalField);
       },
       (error) => {
         console.log('!! error from write', error);
@@ -1448,7 +1475,7 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
   }
   // This creates field views on drag and drop of existing fields
@@ -1519,7 +1546,7 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
   }
 
@@ -1544,20 +1571,22 @@ export class UiBuilderComponent {
       collection: 'fieldviews',
     };
 
-    if(field.type == 12){
-      data.data[0].view = {...data.data[0].view, cta: {
-        "click" : {
-            "type" : 1,
-            "detail" : {
-                "url" : "",
-                "view" : "list",
-                "params" : {
-                    "collection" : field.key
-                      
-                }
-            }
-        }
-      }}
+    if (field.type == 12) {
+      data.data[0].view = {
+        ...data.data[0].view,
+        cta: {
+          click: {
+            type: 1,
+            detail: {
+              url: '',
+              view: 'list',
+              params: {
+                collection: field.key,
+              },
+            },
+          },
+        },
+      };
     }
 
     this.backendService.write(data).subscribe(
@@ -1598,14 +1627,14 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
   }
 
   // This updates viewMap on drag and drop of new fields
   insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
-    console.log("VIEWMAP IN UIBUILDER",this.viewMap);
-    
+    console.log('VIEWMAP IN UIBUILDER', this.viewMap);
+
     let id: string = field._id || '';
     if (id !== '') {
       if (this.gridKey == 'header') {
@@ -1667,7 +1696,7 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
 
     let newField = {
@@ -1703,7 +1732,7 @@ export class UiBuilderComponent {
     fieldKey: string,
     fieldviews_id: string,
     fieldViews: any,
-    field: any
+    field: any,
   ) {
     let id: string = fieldId || '';
     let insertObj = {
@@ -1742,7 +1771,7 @@ export class UiBuilderComponent {
     console.log(
       'before update',
       structuredClone(this.viewMap),
-      structuredClone(this.viewMapId)
+      structuredClone(this.viewMapId),
     );
 
     this.backendService.updateAPI(data).subscribe(
@@ -1772,7 +1801,7 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
 
     let newField = {
@@ -1804,11 +1833,14 @@ export class UiBuilderComponent {
     });
   }
 
-  callUpdateAfterAccordionDrop(changedKeys:any){
-    let keys = Object.keys(changedKeys)
+  callUpdateAfterAccordionDrop(changedKeys: any) {
+    let keys = Object.keys(changedKeys);
 
-    keys.forEach((key:string, index:number) => {
-      if (this.gridsterPolicy !== undefined && this.gridsterPolicy[key] !== undefined) {
+    keys.forEach((key: string, index: number) => {
+      if (
+        this.gridsterPolicy !== undefined &&
+        this.gridsterPolicy[key] !== undefined
+      ) {
         let fields: FieldInterface = {};
         let fieldViews: FieldInterface = {};
         let extra = {};
@@ -1816,7 +1848,7 @@ export class UiBuilderComponent {
           flattenObj(this.gridsterPolicy[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -1871,11 +1903,11 @@ export class UiBuilderComponent {
                   },
                 });
                 console.log('error while updating', error);
-              }
+              },
             );
           }
         }
       }
-    })
+    });
   }
 }

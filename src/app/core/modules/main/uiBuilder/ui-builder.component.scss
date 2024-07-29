@@ -91,7 +91,7 @@
     #f7f8f9 20px
   );
 }
-.uiBuilder{
+.uiBuilder {
   overflow: auto;
 }
 ::-webkit-scrollbar {
@@ -100,7 +100,6 @@
 
 /* Track */
 ::-webkit-scrollbar-track {
-
   -webkit-border-radius: 10px;
   border-radius: 10px;
 }
@@ -109,5 +108,4 @@
 ::-webkit-scrollbar-thumb {
   -webkit-border-radius: 10px;
   border-radius: 10px;
- 
 }

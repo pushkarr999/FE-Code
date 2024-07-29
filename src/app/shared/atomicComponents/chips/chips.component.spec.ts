@@ -8,7 +8,7 @@ describe('ChipsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ChipsComponent]
+      declarations: [ChipsComponent],
     });
     fixture = TestBed.createComponent(ChipsComponent);
     component = fixture.componentInstance;

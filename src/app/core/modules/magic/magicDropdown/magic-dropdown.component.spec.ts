@@ -8,7 +8,7 @@ describe('MagicDropdownComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MagicDropdownComponent]
+      declarations: [MagicDropdownComponent],
     });
     fixture = TestBed.createComponent(MagicDropdownComponent);
     component = fixture.componentInstance;

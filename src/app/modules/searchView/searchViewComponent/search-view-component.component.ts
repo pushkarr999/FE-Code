@@ -17,7 +17,7 @@ export class SearchViewComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
-    private route: Router
+    private route: Router,
   ) {}
   isMagicModeEnabled: boolean = false;
   viewMap!: ViewMapInterface;
@@ -34,7 +34,6 @@ export class SearchViewComponent {
       }
     });
 
-
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
@@ -43,93 +42,84 @@ export class SearchViewComponent {
       });
 
     this.commonService.getPageListener().subscribe((page: number) => {
-      
       // this.viewMap = this.commonService.getViewDetails().viewMap;
       // this.viewMapId = this.commonService.getViewDetails().viewMapId;
-    //   const [fieldKeys, fieldViewID, tableKeys, tableViewIDs, tableProjection] =
-    //     getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-
-    //   let query: any = [];
-    //   let projection = fieldKeys;
-    //   let fieldviews_id: string[] = fieldViewID || [];
-
-    //   this.tableKeys = tableKeys || [];
-    //   this.fieldViewIds = fieldViewID || [];
-    //   this.commonService.setFieldViewsId(fieldViewID);
-    //   this.commonService.setFieldProjection(projection);
-    //   this.fieldProjection = projection;
-    //   this.activePage += page;
-
-    //   let projectionTemp = this.commonService.getFieldProjection();
-    //   let tableQuery = [
-    //     [
-    //       this.tableKeys[0],
-    //       'skip',
-    //       this.resourcePerPage * (this.activePage - 1),
-    //     ],
-    //     [this.tableKeys[0], 'limit', this.resourcePerPage],
-    //   ];
-
-    //   let newFieldFormat = newGETFormat(
-    //     projectionTemp,
-    //     tableQuery,
-    //     this.tableKeys[0],
-    //     []
-    //   );
-
-    //   const data = {
-    //     orgs_id: '00000002',
-    //     departments_id: '00000001',
-    //     users_id: '00000001',
-    //     roles_id: '00000001',
-    //     fields: {
-    //       projection: this.commonService.getFieldProjection(),
-    //       query: [
-    //         [
-    //           this.tableKeys[0],
-    //           'skip',
-    //           this.resourcePerPage * (this.activePage - 1),
-    //         ],
-    //         [this.tableKeys[0], 'limit', this.resourcePerPage],
-    //       ],
-    //       fieldViews: this.commonService.getFieldViewsId(),
-    //     },
-    //     collection: this.collection,
-    //   };
-
-     
-    //   this.isLoading = true;
-    //   this.backendService.read(data).subscribe(
-    //     (result: any) => {
-    //       console.log('!! response from read', result);
-    //       this.isLoading = false;
-    //       this.gridsterPolicy['header'] = structuredClone(
-    //         this.viewMap.header
-    //       ) as any;
-    //       makeGridsterPolicy(
-    //         this.gridsterPolicy['header'],
-    //         result.result.fields,
-    //         result.result.fieldView,
-    //         result.result.data,
-    //         this.resourceCount,
-    //         this.resourcePerPage,
-    //         this.activePage
-    //       );
-
-    //       this.gridsterPolicy['body'] = structuredClone(
-    //         this.viewMap.body
-    //       ) as any;
-    //       makeGridsterPolicy(
-    //         this.gridsterPolicy['body'],
-    //         result.result.fields,
-    //         result.result.fieldView,
-    //         result.result.data
-    //       );
-    //     },
-    //     (error) => {
-    //       console.log('!! error from read', error);
-    //     }
-    //   );
+      //   const [fieldKeys, fieldViewID, tableKeys, tableViewIDs, tableProjection] =
+      //     getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+      //   let query: any = [];
+      //   let projection = fieldKeys;
+      //   let fieldviews_id: string[] = fieldViewID || [];
+      //   this.tableKeys = tableKeys || [];
+      //   this.fieldViewIds = fieldViewID || [];
+      //   this.commonService.setFieldViewsId(fieldViewID);
+      //   this.commonService.setFieldProjection(projection);
+      //   this.fieldProjection = projection;
+      //   this.activePage += page;
+      //   let projectionTemp = this.commonService.getFieldProjection();
+      //   let tableQuery = [
+      //     [
+      //       this.tableKeys[0],
+      //       'skip',
+      //       this.resourcePerPage * (this.activePage - 1),
+      //     ],
+      //     [this.tableKeys[0], 'limit', this.resourcePerPage],
+      //   ];
+      //   let newFieldFormat = newGETFormat(
+      //     projectionTemp,
+      //     tableQuery,
+      //     this.tableKeys[0],
+      //     []
+      //   );
+      //   const data = {
+      //     orgs_id: '00000002',
+      //     departments_id: '00000001',
+      //     users_id: '00000001',
+      //     roles_id: '00000001',
+      //     fields: {
+      //       projection: this.commonService.getFieldProjection(),
+      //       query: [
+      //         [
+      //           this.tableKeys[0],
+      //           'skip',
+      //           this.resourcePerPage * (this.activePage - 1),
+      //         ],
+      //         [this.tableKeys[0], 'limit', this.resourcePerPage],
+      //       ],
+      //       fieldViews: this.commonService.getFieldViewsId(),
+      //     },
+      //     collection: this.collection,
+      //   };
+      //   this.isLoading = true;
+      //   this.backendService.read(data).subscribe(
+      //     (result: any) => {
+      //       console.log('!! response from read', result);
+      //       this.isLoading = false;
+      //       this.gridsterPolicy['header'] = structuredClone(
+      //         this.viewMap.header
+      //       ) as any;
+      //       makeGridsterPolicy(
+      //         this.gridsterPolicy['header'],
+      //         result.result.fields,
+      //         result.result.fieldView,
+      //         result.result.data,
+      //         this.resourceCount,
+      //         this.resourcePerPage,
+      //         this.activePage
+      //       );
+      //       this.gridsterPolicy['body'] = structuredClone(
+      //         this.viewMap.body
+      //       ) as any;
+      //       makeGridsterPolicy(
+      //         this.gridsterPolicy['body'],
+      //         result.result.fields,
+      //         result.result.fieldView,
+      //         result.result.data
+      //       );
+      //     },
+      //     (error) => {
+      //       console.log('!! error from read', error);
+      //     }
+      //   );
     });
 
     // this.commonService.getCtaListener().subscribe((element: FieldInterface) => {

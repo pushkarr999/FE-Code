@@ -1,12 +1,21 @@
 <div class="magicNavigationContainer">
-  <app-magic-dropdown class="naviagtionType" [element]="navigationType"
-    (selectEmitter)="collectionChanged($event)"></app-magic-dropdown>
+  <app-magic-dropdown
+    class="naviagtionType"
+    [element]="navigationType"
+    (selectEmitter)="collectionChanged($event)"
+  ></app-magic-dropdown>
   <div class="viewSwitcher">
-    <span class="view" *ngFor="let item of views;let index=index" [ngClass]="index==activeViewIndex?'active':''"
-      (click)="selectView(index,item.url)">
-
-      <mat-icon class="icon" [customToolTip]="item.label" [svgIcon]="item.icon"></mat-icon>
+    <span
+      class="view"
+      *ngFor="let item of views; let index = index"
+      [ngClass]="index == activeViewIndex ? 'active' : ''"
+      (click)="selectView(index, item.url)"
+    >
+      <mat-icon
+        class="icon"
+        [customToolTip]="item.label"
+        [svgIcon]="item.icon"
+      ></mat-icon>
     </span>
-
   </div>
 </div>

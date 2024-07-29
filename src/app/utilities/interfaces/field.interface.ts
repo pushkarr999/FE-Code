@@ -105,7 +105,7 @@ export default interface FieldInterface {
       type: number; // 0- func 1-routing
       detail: {
         data?: any;
-        params?:any;
+        params?: any;
         url?: string;
         view?: string;
         // addData: any;
@@ -119,8 +119,8 @@ export default interface FieldInterface {
   visibleType?: number[];
   dbConfig?: {
     source: string;
-  }
+  };
   relation?: {
     source: string;
-  }
+  };
 }

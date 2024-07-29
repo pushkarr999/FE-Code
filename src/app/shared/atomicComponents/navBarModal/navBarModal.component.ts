@@ -46,7 +46,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     public dialogRef: MatDialogRef<NavBarModalComponent>,
     private commonService: CommonService,
     private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   // editMode: boolean = false;
@@ -88,7 +88,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.label.toLowerCase().includes(filterValue)
+      item.label.toLowerCase().includes(filterValue),
     );
   }
 
@@ -125,6 +125,8 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   }
 
   onOptionSelected(value: string, dropdown: string) {
+    console.log('OPTION SELECTED ', value, dropdown);
+
     switch (dropdown) {
       case 'type':
         this.selectedType = value;
@@ -144,7 +146,11 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     this.dialogRef.close();
   }
   action() {
-    if (this.currentMode == 2 && this.transformedKey != '' && this.selectedDatabase=='timeSeries') {
+    if (
+      this.currentMode == 2 &&
+      this.transformedKey != '' &&
+      this.selectedDatabase == 'timeSeries'
+    ) {
       let newModelData: any = {
         label: this.inputLabel,
         key: this.transformedKey,
@@ -153,8 +159,11 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         foreignKey: this.selectedForeignKey,
       };
       this.dialogRef.close(newModelData);
-    }
-    else if(this.currentMode == 2 && this.transformedKey != '' && this.selectedDatabase=='application'){
+    } else if (
+      this.currentMode == 2 &&
+      this.transformedKey != '' &&
+      this.selectedDatabase == 'application'
+    ) {
       let newModelData: any = {
         label: this.inputLabel,
         key: this.transformedKey,

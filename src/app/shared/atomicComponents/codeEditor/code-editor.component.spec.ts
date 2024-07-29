@@ -8,7 +8,7 @@ describe('CodeEditorComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [CodeEditorComponent]
+      declarations: [CodeEditorComponent],
     });
     fixture = TestBed.createComponent(CodeEditorComponent);
     component = fixture.componentInstance;

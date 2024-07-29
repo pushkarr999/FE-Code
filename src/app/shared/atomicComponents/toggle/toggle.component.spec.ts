@@ -8,7 +8,7 @@ describe('ToggleComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ToggleComponent]
+      declarations: [ToggleComponent],
     });
     fixture = TestBed.createComponent(ToggleComponent);
     component = fixture.componentInstance;

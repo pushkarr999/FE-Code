@@ -8,7 +8,7 @@ describe('FilterContentComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [FilterContentComponent]
+      declarations: [FilterContentComponent],
     });
     fixture = TestBed.createComponent(FilterContentComponent);
     component = fixture.componentInstance;

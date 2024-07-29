@@ -49,9 +49,9 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>('http://192.168.29.130:3002/api/' + 'getViewmap', data, { headers });
+    }>('http://192.168.1.31:3002/api/' + 'getViewmap', data, { headers });
   }
-  
+
   createSchema(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
@@ -59,10 +59,8 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>(  backendUrl + 'createSchema', data, { headers });
+    }>(backendUrl + 'createSchema', data, { headers });
   }
-
-
 
   write(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -122,7 +120,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 
@@ -143,7 +141,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 

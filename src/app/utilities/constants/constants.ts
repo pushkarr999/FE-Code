@@ -372,14 +372,14 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visible: {
           isVisible: true,
         },
-        "theme" : {
-                "color" : "var(--body-regular)",
-                "display" : "flex !important",
-                "align-items" : "center !important",
-                "justify-content" : "flex-start !important",
-                "padding-left" : "0.5rem",
-                "gap" : "0.5rem"
-            },
+        theme: {
+          color: 'var(--body-regular)',
+          display: 'flex !important',
+          'align-items': 'center !important',
+          'justify-content': 'flex-start !important',
+          'padding-left': '0.5rem',
+          gap: '0.5rem',
+        },
         layout: {
           rows: 1,
           cols: 1,
@@ -517,12 +517,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   ],
 };
 export const NAVBAR_FIELDS: DataInterface = {
-  newFields: ['0','12'],
+  newFields: ['0', '12'],
   components: ['1'],
   existingField: true,
 };
 export const ACCORDION_FIELDS: DataInterface = {
-  newFields: ['0','12'],
+  newFields: ['0', '12'],
   components: [],
   existingField: true,
 };
@@ -547,7 +547,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['10'], []],
-  navbar: [['3'], ['0','12'],[12]],
+  navbar: [['3'], ['0', '12'], [12]],
 };
 
 export const COMPONENT_LIST: any = [
@@ -756,7 +756,7 @@ export const NEW_FIELD_LIST: any = [
     defaultDisabled: true,
     help: 'Count',
   },
-  
+
   {
     icon: 'model',
     help: 'Model',
@@ -776,7 +776,7 @@ export const NEW_FIELD_LIST: any = [
 
         isVisible: true,
         '1240': {
-          fIcon:'integer',
+          fIcon: 'integer',
           valRepresentation: 2,
           label: 'Search',
           visible: {

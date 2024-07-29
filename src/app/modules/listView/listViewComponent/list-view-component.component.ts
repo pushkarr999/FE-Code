@@ -363,7 +363,7 @@ export class ListViewComponent implements OnInit {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
-    private route: Router
+    private route: Router,
   ) {}
   collection!: string;
   viewMapKey!: string;
@@ -443,7 +443,7 @@ export class ListViewComponent implements OnInit {
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      }
+      },
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
@@ -508,7 +508,7 @@ export class ListViewComponent implements OnInit {
           this.tableKeys[0],
           [],
           '',
-          ''
+          '',
         );
 
         const data = {
@@ -546,7 +546,7 @@ export class ListViewComponent implements OnInit {
             console.log('!! response from read', result);
             this.isLoading = false;
             this.gridsterPolicy['header'] = structuredClone(
-              this.viewMap.header
+              this.viewMap.header,
             ) as any;
             makeGridsterPolicy(
               this.gridsterPolicy['header'],
@@ -555,22 +555,22 @@ export class ListViewComponent implements OnInit {
               result.result.data,
               this.resourceCount,
               this.resourcePerPage,
-              this.activePage
+              this.activePage,
             );
 
             this.gridsterPolicy['body'] = structuredClone(
-              this.viewMap.body
+              this.viewMap.body,
             ) as any;
             makeGridsterPolicy(
               this.gridsterPolicy['body'],
               result.result.fields,
               result.result.fieldView,
-              result.result.data
+              result.result.data,
             );
           },
           (error) => {
             console.log('!! error from read', error);
-          }
+          },
         );
       });
 
@@ -692,7 +692,7 @@ export class ListViewComponent implements OnInit {
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -701,7 +701,7 @@ export class ListViewComponent implements OnInit {
     projection: any,
     fieldviews_id: string[],
     skip: string,
-    limit: string
+    limit: string,
   ) {
     let projectionTemp = projection;
 
@@ -711,7 +711,7 @@ export class ListViewComponent implements OnInit {
       this.tableKeys[0],
       '',
       skip,
-      limit
+      limit,
     );
     console.log('newFIELDDATA IN GETVIEWDATA', newFieldFormat);
 
@@ -755,7 +755,7 @@ export class ListViewComponent implements OnInit {
           }
         }
         this.gridsterPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
         makeGridsterPolicy(
           this.gridsterPolicy['header'],
@@ -764,7 +764,7 @@ export class ListViewComponent implements OnInit {
           result.result.data,
           this.resourceCount, //pass deviceCount here
           this.resourcePerPage, //pass items per page hardcode 50
-          this.activePage //always first page is 1 while init
+          this.activePage, //always first page is 1 while init
         );
 
         this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -772,16 +772,16 @@ export class ListViewComponent implements OnInit {
           this.gridsterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          result.result.data
+          result.result.data,
         );
         console.log(
           'LIST VIEW GRIDster Policy ',
-          structuredClone(this.gridsterPolicy)
+          structuredClone(this.gridsterPolicy),
         );
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -858,7 +858,7 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -900,7 +900,7 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 }

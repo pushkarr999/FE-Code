@@ -8,7 +8,7 @@ describe('MagicExpressionBuilderComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MagicExpressionBuilderComponent]
+      declarations: [MagicExpressionBuilderComponent],
     });
     fixture = TestBed.createComponent(MagicExpressionBuilderComponent);
     component = fixture.componentInstance;

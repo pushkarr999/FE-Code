@@ -43,7 +43,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
 
   labels: { id: number; label: string; key: string; edit: boolean }[] = [
@@ -127,7 +127,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         console.log('!! error from read', error);
         this.isLoading = true;
         this.isBodyLoading = false;
-      }
+      },
     );
   }
 
@@ -584,17 +584,17 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
       if (
         excludingSelf.some(
-          (item) => item.label.toLowerCase() === this.labelEdit.toLowerCase()
+          (item) => item.label.toLowerCase() === this.labelEdit.toLowerCase(),
         ) ||
         excludingSelf.some(
-          (item) => item.key.toLowerCase() === this.labelEdit.toLowerCase()
+          (item) => item.key.toLowerCase() === this.labelEdit.toLowerCase(),
         )
       ) {
         this.invalidEditLabel = true;
         this.invalidEditKey = false;
         console.log(
           'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel
+          this.invalidEditLabel,
         );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -610,10 +610,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         });
       } else if (
         excludingSelf.some(
-          (item) => item.key.toLowerCase() === this.keyEdit.toLowerCase()
+          (item) => item.key.toLowerCase() === this.keyEdit.toLowerCase(),
         ) ||
         excludingSelf.some(
-          (item) => item.label.toLowerCase() === this.keyEdit.toLowerCase()
+          (item) => item.label.toLowerCase() === this.keyEdit.toLowerCase(),
         )
       ) {
         console.log('duplicate edit key');
@@ -657,10 +657,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
       if (
         this.labels.some(
-          (item) => item.label.toLowerCase() === this.label.toLowerCase()
+          (item) => item.label.toLowerCase() === this.label.toLowerCase(),
         ) ||
         this.labels.some(
-          (item) => item.key.toLowerCase() === this.label.toLowerCase()
+          (item) => item.key.toLowerCase() === this.label.toLowerCase(),
         )
       ) {
         console.log('duplicate inputlabel');
@@ -728,7 +728,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   drop(
     event: CdkDragDrop<
       { id: number; label: string; key: string; edit: boolean }[]
-    >
+    >,
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }

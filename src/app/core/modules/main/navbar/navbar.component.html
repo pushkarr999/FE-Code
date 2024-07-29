@@ -1,5 +1,5 @@
 <!-- <div class="navbarContainer"> -->
-  <div [ngClass]="!magicMode? 'navbarContainer':'magicNavContainer'">
+<div [ngClass]="!magicMode ? 'navbarContainer' : 'magicNavContainer'">
   <div #header class="header" *ngIf="!magicMode">
     <app-ui-builder
       [gridsterPolicy]="policy['header']"
@@ -10,7 +10,7 @@
     ></app-ui-builder>
   </div>
   <!-- <div class="body"> -->
-    <div [ngClass]="!magicMode? 'body':'magicBody'">
+  <div [ngClass]="!magicMode ? 'body' : 'magicBody'">
     <app-ui-builder
       class="navbarBody"
       [viewMapId]="'00000004'"

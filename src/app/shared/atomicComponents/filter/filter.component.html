@@ -1,21 +1,45 @@
 <mat-form-field class="filterBox" appearance="outline">
   <div class="filterDiv">
     <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->
-    <input matInput [placeholder]="element.label || ''" [disabled]="!element.canEdit">
+    <input
+      matInput
+      [placeholder]="element.label || ''"
+      [disabled]="!element.canEdit"
+    />
 
-    <mat-icon (menuOpened)="menuOpened()" class="filterIconMenu" *ngIf="element.fIcon !== undefined"
-      [svgIcon]="'filter'" [matMenuTriggerFor]="menu" #filterIcon="matMenuTrigger"></mat-icon>
-
+    <mat-icon
+      (menuOpened)="menuOpened()"
+      class="filterIconMenu"
+      *ngIf="element.fIcon !== undefined"
+      [svgIcon]="'filter'"
+      [matMenuTriggerFor]="menu"
+      #filterIcon="matMenuTrigger"
+    ></mat-icon>
   </div>
 </mat-form-field>
 
-<mat-menu class="customMenu" #menu="matMenu" xPosition="before" [hasBackdrop]="!isMagicModeEnabled">
-  <div class="grid-stack editable menu-header" id="headerGrid" (click)="$event.stopPropagation()">
-    <div class="grid-stack-item headerItems" *ngFor="let ele of filterPolicy['header'] | keyvalue; let i = index"
-      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div>
-
+<mat-menu
+  class="customMenu"
+  #menu="matMenu"
+  xPosition="before"
+  [hasBackdrop]="!isMagicModeEnabled"
+>
+  <div
+    class="grid-stack editable menu-header"
+    id="headerGrid"
+    (click)="$event.stopPropagation()"
+  >
+    <div
+      class="grid-stack-item headerItems"
+      *ngFor="let ele of filterPolicy['header'] | keyvalue; let i = index"
+      [attr.gs-x]="ele.value['1240'].layout.x"
+      [attr.gs-y]="ele.value['1240'].layout.y"
+      [attr.gs-w]="ele.value['1240'].layout.cols"
+      [attr.gs-h]="ele.value['1240'].layout.rows"
+    >
+      <div gs-autoPosition="false" class="grid-stack-content">
+        {{ ele.value.label }}
+      </div>
     </div>
   </div>
   <!-- <div class="grid-stack editable menu-body" id="bodyGrid">
@@ -45,32 +69,33 @@
       </div>
     </div> -->
 
-
     <div class="grid-stack" id="bodyGrid" (click)="$event.stopPropagation()">
-      <div class="grid-stack-item" *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index"
-        [attr.gs-x]="section.value['1240'].layout.x" [attr.gs-y]="section.value['1240'].layout.y"
-        [attr.gs-w]="section.value['1240'].layout.cols" [attr.gs-h]="section.value['1240'].layout.rows">
-
+      <div
+        class="grid-stack-item"
+        *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index"
+        [attr.gs-x]="section.value['1240'].layout.x"
+        [attr.gs-y]="section.value['1240'].layout.y"
+        [attr.gs-w]="section.value['1240'].layout.cols"
+        [attr.gs-h]="section.value['1240'].layout.rows"
+      >
         <div gs-autoPosition="false" class="grid-stack-content">
           <div class="grid-stack" [id]="section.key">
             <div class="grid-stack-item" [attr.gs-x]="1" [attr.gs-y]="0">
-              <div class="grid-stack-content">
-                hii{{section.key}}
-              </div>
+              <div class="grid-stack-content">hii{{ section.key }}</div>
             </div>
             <!-- <div class="grid-stack-item">
               <div class="grid-stack-content">
                 hello{{section.key}}
               </div>
             </div> -->
-
           </div>
         </div>
-
-
       </div>
     </div>
   </ng-container>
 </mat-menu>
-<app-filter-content [policyUpdate]="policyUpdate.asObservable()" [filterPolicy]="filterPolicy"
-  *ngIf="isMagicModeEnabled"></app-filter-content>
+<app-filter-content
+  [policyUpdate]="policyUpdate.asObservable()"
+  [filterPolicy]="filterPolicy"
+  *ngIf="isMagicModeEnabled"
+></app-filter-content>

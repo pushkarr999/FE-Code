@@ -9,7 +9,7 @@
         [matMenuTriggerFor]="item.label == '...' ? menu : null"
         >{{
           item.label && item.label.length > 25
-            ? (item.label | slice : 0 : 22) + "..."
+            ? (item.label | slice: 0 : 22) + "..."
             : item.label
         }}</a
       >
@@ -23,7 +23,7 @@
         >
           <a class="hiddenCrumbs">{{
             element.label && element.label.length > 25
-              ? (element.label | slice : 0 : 22) + "..."
+              ? (element.label | slice: 0 : 22) + "..."
               : element.label
           }}</a>
         </div>

@@ -55,7 +55,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<RelatedModalComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
   pageNumber: number = 0;
   entityArrays: ModelsArray[] = [];
@@ -64,7 +64,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   currentSelectedId: number = 0;
   selectCount: number = 0;
   isLoading: boolean = false;
-  
 
   breadcrumb: { label: string; key: string }[] = [
     { label: 'Related Field', key: 'Related Field' },
@@ -101,8 +100,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   filteredLabels!: any[];
 
   ngOnInit(): void {
-
-
     this.getExistingFields();
   }
   ngAfterViewInit(): void {}
@@ -195,7 +192,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
 
           // this.existingFieldList.push(existingField);
           this.labels.push(updatedExistingField);
-
         });
         this.filteredLabels = this.labels;
         console.log(this.filteredLabels, ' after map');
@@ -203,7 +199,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       },
       (err) => {
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
 
@@ -211,7 +207,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.label.toLowerCase().includes(filterValue)
+      item.label.toLowerCase().includes(filterValue),
     );
   }
   selectModel(id: number) {
@@ -236,7 +232,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     key: string,
     relation: string,
     dbConfig: string,
-    oneLabel: any
+    oneLabel: any,
   ) {
     console.log(oneLabel);
     this.currentTitle = label;
@@ -252,7 +248,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       'flitered array after:',
       this.filteredLabels,
       'labels',
-      this.labels
+      this.labels,
     );
     console.log(this.entityArrays, ' array pages');
     console.log(this.breadcrumb, ' breadcrumb');
@@ -262,7 +258,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     // console.log(this.entityArrays.find(model =>model.key == this.breadcrumb[this.breadcrumb.length-1].key),'milaaaaaaaa',)
     if (this.breadcrumb.length >= 2) {
       let updatedArray = this.entityArrays.find(
-        (model) => model.key == this.breadcrumb[this.breadcrumb.length - 1].key
+        (model) => model.key == this.breadcrumb[this.breadcrumb.length - 1].key,
       );
       if (updatedArray) {
         this.filteredLabels = [...updatedArray.model];

@@ -3,14 +3,14 @@ import { RouterModule, Routes } from '@angular/router';
 import { DetailViewComponent } from './detailViewComponent/detail-view.component';
 
 const routes: Routes = [
-    {
-        path: '',
-        component: DetailViewComponent
-    },
+  {
+    path: '',
+    component: DetailViewComponent,
+  },
 ];
 
 @NgModule({
-    imports: [RouterModule.forChild(routes)],
-    exports: [RouterModule]
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
 })
-export class DetailViewRoutingModule { }
+export class DetailViewRoutingModule {}

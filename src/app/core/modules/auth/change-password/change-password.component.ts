@@ -17,7 +17,7 @@ export class ChangePasswordComponent implements OnInit {
     private backendService: BackendService,
     private commonService: CommonService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
   ) {}
 
   newPassword: any = {
@@ -49,7 +49,7 @@ export class ChangePasswordComponent implements OnInit {
   onValueChanged(
     event: any,
     newPassword: FieldInterface,
-    confirmPassword: FieldInterface
+    confirmPassword: FieldInterface,
   ) {
     console.log('Email changed ', event.target.value);
     if (newPassword.fValue !== confirmPassword.fValue) {
@@ -109,7 +109,7 @@ export class ChangePasswordComponent implements OnInit {
               title: error.error.message,
             },
           });
-        }
+        },
       );
     }
   }

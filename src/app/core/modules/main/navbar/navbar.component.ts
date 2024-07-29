@@ -25,7 +25,10 @@ import { GridStackOptions } from 'gridstack';
   styleUrls: ['./navbar.component.scss'],
 })
 export class NavbarComponent implements AfterViewInit {
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
 
   hideSideNav: boolean = false;
   sideNavHover: boolean = false;
@@ -85,7 +88,6 @@ export class NavbarComponent implements AfterViewInit {
     },
   };
 
-
   // @Input() policy: any;
   @Input() navBarPolicy!: ViewMapInterface;
   @Input() viewMap!: ViewMapInterface;
@@ -96,7 +98,7 @@ export class NavbarComponent implements AfterViewInit {
       'navbar policy in navbar ',
       this.policy,
       'viewMap ',
-      this.viewMap
+      this.viewMap,
     );
     if (this.router.url.includes('magic')) {
       this.magicMode = true;
@@ -129,12 +131,12 @@ export class NavbarComponent implements AfterViewInit {
 
     //     //             if (gridsterPolicy.action == 'pull')
     //     //               console.log("PULL CALLED");
-                      
+
     //     //               currentY = currentY - (gridsterPolicy.rows - 2);
 
     //     //             if (gridsterPolicy.action == 'push')
     //     //               console.log("PUSH CALLED");
-                      
+
     //     //               currentY = currentY + (gridsterPolicy.rows - 2);
     //     //             // console.log("getGRidster Listener ",currentY);
     //     //             this.policy['body'][child][1240].layout = {
@@ -241,7 +243,7 @@ export class NavbarComponent implements AfterViewInit {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
       )
       .join('&');
   }
@@ -260,7 +262,6 @@ export class NavbarComponent implements AfterViewInit {
       // this.setFooterOptions();
     }, 500);
   }
-
 
   toggleHoverState(value: boolean) {
     /**

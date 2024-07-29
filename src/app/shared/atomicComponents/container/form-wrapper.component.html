@@ -1,63 +1,112 @@
 <div #FormWrapperComponent class="containerComponent">
-
-  <div [customStyle]="element">{{ element['1240'].label }}</div>
-  <gridster [ngStyle]="{ 'background-color': bgColor }" [options]="gridsterOptions" class="gridsterPolicy">
-    <ng-container *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
-      <gridster-item *ngIf="item &&
-            item.isVisible &&
-
-      item['1240'].layout" [item]="item['1240'].layout">
+  <div [customStyle]="element">{{ element["1240"].label }}</div>
+  <gridster
+    [ngStyle]="{ 'background-color': bgColor }"
+    [options]="gridsterOptions"
+    class="gridsterPolicy"
+  >
+    <ng-container
+      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
+    >
+      <gridster-item
+        *ngIf="item && item.isVisible && item['1240'].layout"
+        [item]="item['1240'].layout"
+      >
         <!-- <div [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls"> -->
-        <div [formGroup]="$any(fieldsFormArray.controls[i])" class="form-group-controls" (submit)="(onSubmit)">
-          <app-toggle [formControlName]="item['1240'].key" [element]="item['1240']" *ngIf="
-            item['1240'].key !==undefined && item['1240'].valRepresentation !== undefined &&
+        <div
+          [formGroup]="$any(fieldsFormArray.controls[i])"
+          class="form-group-controls"
+          (submit)="(onSubmit)"
+        >
+          <app-toggle
+            [formControlName]="item['1240'].key"
+            [element]="item['1240']"
+            *ngIf="
+              item['1240'].key !== undefined &&
+              item['1240'].valRepresentation !== undefined &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
+            "
+          ></app-toggle>
+          <app-textarea
+            [formControlName]="item['1240'].key"
+            *ngIf="
+              item['1240'].key !== undefined &&
+              item['1240'].valRepresentation !== undefined &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] === 'TEXTAREA'
+            "
+            [element]="item['1240']"
+          ></app-textarea>
+          <app-dropdown
+            [formControlName]="item['1240'].key"
+            [element]="item['1240']"
+            *ngIf="
+              item['1240'].key &&
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
+            "
+          ></app-dropdown>
+          <app-checkbox
+            [formControlName]="item['1240'].key"
+            [element]="item['1240']"
+            *ngIf="
+              item['1240'].key &&
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
+            "
+          ></app-checkbox>
 
-            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
-          "></app-toggle>
-          <app-textarea [formControlName]="item['1240'].key"
-            *ngIf=" item['1240'].key !==undefined && item['1240'].valRepresentation !== undefined  &&  VAL_REPRESENTATION[item['1240'].valRepresentation ] === 'TEXTAREA'"
-            [element]="item['1240']"></app-textarea>
-          <app-dropdown [formControlName]="item['1240'].key" [element]="item['1240']" *ngIf="
-            item['1240'].key &&
-            item['1240'].valRepresentation &&
-            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
-          "></app-dropdown>
-          <app-checkbox [formControlName]="item['1240'].key" [element]="item['1240']" *ngIf="
-            item['1240'].key &&
-            item['1240'].valRepresentation &&
-            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
-          "></app-checkbox>
+          <app-textbox
+            [element]="item['1240']"
+            [formControlName]="item['1240'].key"
+            *ngIf="
+              item['1240'].key &&
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
+            "
+          ></app-textbox>
 
+          <app-divider
+            class="centerVertically"
+            *ngIf="
+              item['1240'].key &&
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'
+            "
+            [element]="item"
+          ></app-divider>
 
-          <app-textbox [element]=" item['1240']" [formControlName]="item['1240'].key" *ngIf="
-            item['1240'].key &&
-            item['1240'].valRepresentation &&
-            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
-          "></app-textbox>
-
-          <app-divider class="centerVertically" *ngIf="item['1240'].key &&
-          item['1240'].valRepresentation &&
-          VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'" [element]="item"></app-divider>
-
-          <app-label-text *ngIf="
-            item['1240'].key != undefined &&
-            item['1240'].valRepresentation != undefined &&
-            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
-          " [item]="item['1240']"></app-label-text>
-          <app-form-wrapper [element]="item['1240']" [formControlName]="item['1240'].key" [bgColor]="'red'" *ngIf="
-            item['1240'].key != undefined &&
-            item['1240'].valRepresentation != undefined &&
-            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'FORM_WRAPPER'
-          ">
+          <app-label-text
+            *ngIf="
+              item['1240'].key != undefined &&
+              item['1240'].valRepresentation != undefined &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
+            "
+            [item]="item['1240']"
+          ></app-label-text>
+          <app-form-wrapper
+            [element]="item['1240']"
+            [formControlName]="item['1240'].key"
+            [bgColor]="'red'"
+            *ngIf="
+              item['1240'].key != undefined &&
+              item['1240'].valRepresentation != undefined &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                'FORM_WRAPPER'
+            "
+          >
           </app-form-wrapper>
           <!-- </gridster-item>
         <gridster-item *ngIf="item && item.layout" (click)="selectItem(item, $event)"
           [item]="item.layout"> -->
 
-          <app-button [element]="item['1240']" *ngIf="
-            item['1240'].key &&
-            item['1240'].valRepresentation &&
-            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'"></app-button>
+          <app-button
+            [element]="item['1240']"
+            *ngIf="
+              item['1240'].key &&
+              item['1240'].valRepresentation &&
+              VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'
+            "
+          ></app-button>
         </div>
       </gridster-item>
     </ng-container>

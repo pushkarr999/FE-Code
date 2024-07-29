@@ -14,7 +14,7 @@ export class MagicTextareaComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -52,7 +52,7 @@ export class MagicTextareaComponent implements OnInit {
         console.log(
           'selected element',
           structuredClone(newCode),
-          newCode.includes('\n')
+          newCode.includes('\n'),
         );
       }
     });
@@ -201,7 +201,7 @@ export class MagicTextareaComponent implements OnInit {
           return match.trim();
         }
         return insideQuotes ? match : '';
-      }
+      },
     );
     return result;
   }
@@ -217,7 +217,7 @@ export class MagicTextareaComponent implements OnInit {
       console.log(
         'openModal for theme',
         structuredClone(this.element),
-        structuredClone(this.selectedElement)
+        structuredClone(this.selectedElement),
       );
 
       this.dialog.open(PopupComponent, {
