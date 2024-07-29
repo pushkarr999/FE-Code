@@ -330,7 +330,7 @@ export const ELEMENT_TYPES: EnumInterface = {
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
-  0: [
+  1: [
     {
       type: 1,
       // key: 'FORM1' + Math.random() * 10000000,
@@ -355,7 +355,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  1: [
+  0: [
     // filter
     {
       type: 2,
@@ -814,7 +814,7 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], ['0'], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
+  list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
     ['0', '1', '2'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],

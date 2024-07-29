@@ -88,7 +88,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
@@ -117,25 +117,25 @@ export class MagicExpressionBuilderComponent implements OnInit {
           console.log(
             'toggleed  ',
             this.expressionBuilderArray,
-            tempExpression,
+            tempExpression
           );
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray),
+            structuredClone(this.expressionBuilderArray)
           );
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           this.expressionBuilderArray = [];
 
           this.expressionBuilderArray = structuredClone(tempExpressionBuilder);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray),
+            structuredClone(this.expressionBuilderArray)
           );
         }
       });
@@ -206,7 +206,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     console.log(
       'expressionBuilder ',
       this.expressionBuilderArray,
-      expressionBuilderKeys,
+      expressionBuilderKeys
     );
     if (
       this.expressionBuilderArray.expression != undefined &&
@@ -283,6 +283,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     const data = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
+      // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: {
@@ -311,6 +312,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('getExistingFields success', result);
+
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
@@ -331,7 +333,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         console.log(
           'transformExpression(this.expression) ',
           this.expressionBuilderArray,
-          this.expression,
+          this.expression
         );
 
         // console.log(
@@ -339,7 +341,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         //   transformBuilderToExpression(this.expressionBuilderArray)
         // );
         console.log(
-          'reverese      convertJSONToPrefix(this.expression) ',
+          'reverese      convertJSONToPrefix(this.expression) '
           // convertJSONToPrefix(this.expressionBuilderArray)
         );
 
@@ -347,7 +349,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
       (err: any) => {
         console.log('getExistingFields error: ', err);
-      },
+      }
     );
   }
 }
