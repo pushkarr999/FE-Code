@@ -98,6 +98,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() printHeader!: boolean;
   @Input() element!: FieldInterface;
   @Input() gridKey!: string;
+  showHiddenElements: boolean = false;
   resizeClone!: FieldInterface;
   @Input() columns: { [key: string]: FieldInterface } = {};
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
@@ -124,7 +125,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
     event: MouseEvent;
     element: any;
   }>();
-  showHiddenElements: boolean = false;
 
   constructor(
     private commonService: CommonService,

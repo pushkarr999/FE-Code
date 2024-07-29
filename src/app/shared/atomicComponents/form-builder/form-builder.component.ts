@@ -302,8 +302,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           // Observe changes in the child elements of the host element
           let element = document.getElementById(this.element.key || '');
           if (element) {
-            console.log('Observing now');
-
             this.observer.observe(element, {
               childList: true,
               subtree: false,

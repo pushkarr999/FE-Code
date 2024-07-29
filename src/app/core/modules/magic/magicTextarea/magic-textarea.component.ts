@@ -53,7 +53,8 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         if (this.isExpression) {
           console.log('setting expression ', this.selectedElement, newCode);
           this.selectedElement['expr.user'] = newCode;
-          this.element.fValue = JSON.stringify(newCode);
+          // this.element.fValue = JSON.stringify(newCode);
+          this.element.fValue = newCode;
         } else {
           if (
             (newCode != undefined && newCode.includes('\n')) ||

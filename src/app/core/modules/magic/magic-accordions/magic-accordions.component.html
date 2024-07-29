@@ -6,28 +6,14 @@
       </mat-panel-title>
     </mat-expansion-panel-header>
     <div class="existingfieldCards">
-      <app-magic-textbox
-        style="margin-bottom: 0.5rem; margin-left: 1rem"
-        [element]="searchField"
-        (enterPress)="onChange($event)"
-      ></app-magic-textbox>
+      <app-magic-textbox style="margin-bottom: 0.5rem; margin-left: 1rem" [element]="searchField"
+        (enterPress)="onChange($event)"></app-magic-textbox>
 
       <div class="grid-stack editable" id="gridExistingFields">
-        <div
-          id="existingField"
-          class="grid-stack-item"
-          *ngFor="let item of filteredList; index as i"
-          [attr.gs-x]="0"
-          [attr.gs-y]="i"
-          [attr.gs-w]="12"
-          [attr.gs-h]="1"
-          [attr.gs-no-resize]="false"
-        >
+        <div id="existingField" class="grid-stack-item" *ngFor="let item of filteredList; index as i" [attr.gs-x]="0"
+          [attr.gs-y]="i" [attr.gs-w]="12" [attr.gs-h]="1" [attr.gs-no-resize]="false">
           <div class="grid-stack-content" [id]="item._id">
-            <app-magic-cards
-              style="flex-grow: 2"
-              [element]="item"
-            ></app-magic-cards>
+            <app-magic-cards style="flex-grow: 2" [element]="item"></app-magic-cards>
           </div>
         </div>
       </div>
@@ -42,27 +28,19 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '1440.isVisible')"
-        [element]="{
+      <app-magic-checkbox [selectedElement]="element" (emitClick)="setProperty($event, '1440.isVisible')" [element]="{
           label: 'Hide',
           canEdit: true,
           key: '1440.isVisible',
           fValue: element['1440.isVisible'],
-        }"
-      ></app-magic-checkbox>
-      <app-magic-textarea
-        [element]="{
+        }"></app-magic-checkbox>
+      <app-magic-textarea [element]="{
           label: 'Change theme',
           fIcon: 'fullscreen',
           fValue: element['1440.theme'],
-        }"
-      ></app-magic-textarea>
-      <app-magic-dropdown
-        [element]="defaultViewDropdown1440"
-        (selectEmitter)="setProperty($event.value, defaultViewDropdown1440.key)"
-      ></app-magic-dropdown>
+        }"></app-magic-textarea>
+      <app-magic-dropdown *ngIf="element.type==12" [element]="defaultViewDropdown1440"
+        (selectEmitter)="setProperty($event.value, defaultViewDropdown1440.key)"></app-magic-dropdown>
 
       <!-- [element]="{label:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
     </div>
@@ -73,27 +51,19 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '1240.isVisible')"
-        [element]="{
+      <app-magic-checkbox [selectedElement]="element" (emitClick)="setProperty($event, '1240.isVisible')" [element]="{
           label: 'Hide',
           canEdit: true,
           key: '1240.isVisible',
           fValue: element['1240.isVisible'],
-        }"
-      ></app-magic-checkbox>
-      <app-magic-textarea
-        [element]="{
+        }"></app-magic-checkbox>
+      <app-magic-textarea [element]="{
           label: 'Change theme',
           fIcon: 'fullscreen',
           fValue: element['1240.theme'],
-        }"
-      ></app-magic-textarea>
-      <app-magic-dropdown
-        [element]="defaultViewDropdown1240"
-        (selectEmitter)="setProperty($event.value, defaultViewDropdown1240.key)"
-      ></app-magic-dropdown>
+        }"></app-magic-textarea>
+      <app-magic-dropdown [element]="defaultViewDropdown1240" *ngIf="element.type==12"
+        (selectEmitter)="setProperty($event.value, defaultViewDropdown1240.key)"></app-magic-dropdown>
 
       <!-- <app-magic-textarea [element]="{
           label: 'Change theme',
@@ -110,27 +80,19 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '900.isVisible')"
-        [element]="{
+      <app-magic-checkbox [selectedElement]="element" (emitClick)="setProperty($event, '900.isVisible')" [element]="{
           label: 'Hide',
           canEdit: true,
           key: '900.isVisible',
           fValue: element['900.isVisible'],
-        }"
-      ></app-magic-checkbox>
-      <app-magic-textarea
-        [element]="{
+        }"></app-magic-checkbox>
+      <app-magic-textarea [element]="{
           label: 'Change theme',
           fIcon: 'fullscreen',
           fValue: element['900.theme'],
-        }"
-      ></app-magic-textarea>
-      <app-magic-dropdown
-        [element]="defaultViewDropdown900"
-        (selectEmitter)="setProperty($event.value, defaultViewDropdown900.key)"
-      ></app-magic-dropdown>
+        }"></app-magic-textarea>
+      <app-magic-dropdown [element]="defaultViewDropdown900" *ngIf="element.type==12"
+        (selectEmitter)="setProperty($event.value, defaultViewDropdown900.key)"></app-magic-dropdown>
 
       <!-- <app-magic-textarea [element]="{
           label: 'Change theme',
@@ -147,27 +109,19 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '600.isVisible')"
-        [element]="{
+      <app-magic-checkbox [selectedElement]="element" (emitClick)="setProperty($event, '600.isVisible')" [element]="{
           label: 'Hide',
           canEdit: true,
           key: '600.isVisible',
           fValue: element['600.isVisible'],
-        }"
-      ></app-magic-checkbox>
-      <app-magic-textarea
-        [element]="{
+        }"></app-magic-checkbox>
+      <app-magic-textarea [element]="{
           label: 'Change theme',
           fIcon: 'fullscreen',
           fValue: element['600.theme'],
-        }"
-      ></app-magic-textarea>
-      <app-magic-dropdown
-        [element]="defaultViewDropdown600"
-        (selectEmitter)="setProperty($event.value, defaultViewDropdown600.key)"
-      ></app-magic-dropdown>
+        }"></app-magic-textarea>
+      <app-magic-dropdown [element]="defaultViewDropdown600" *ngIf="element.type==12"
+        (selectEmitter)="setProperty($event.value, defaultViewDropdown600.key)"></app-magic-dropdown>
 
       <!-- <app-magic-textarea [element]="{
           label: 'Change theme',
@@ -184,27 +138,19 @@
     </mat-expansion-panel-header>
 
     <div class="fieldViewsTab">
-      <app-magic-checkbox
-        [selectedElement]="element"
-        (emitClick)="setProperty($event, '500.isVisible')"
-        [element]="{
+      <app-magic-checkbox [selectedElement]="element" (emitClick)="setProperty($event, '500.isVisible')" [element]="{
           label: 'Hide',
           canEdit: true,
           key: '500.isVisible',
           fValue: element['500.isVisible'],
-        }"
-      ></app-magic-checkbox>
-      <app-magic-textarea
-        [element]="{
+        }"></app-magic-checkbox>
+      <app-magic-textarea [element]="{
           label: 'Change theme',
           fIcon: 'fullscreen',
           fValue: element['500.theme'],
-        }"
-      ></app-magic-textarea>
-      <app-magic-dropdown
-        [element]="defaultViewDropdown500"
-        (selectEmitter)="setProperty($event.value, defaultViewDropdown500.key)"
-      ></app-magic-dropdown>
+        }"></app-magic-textarea>
+      <app-magic-dropdown [element]="defaultViewDropdown500" *ngIf="element.type==12"
+        (selectEmitter)="setProperty($event.value, defaultViewDropdown500.key)"></app-magic-dropdown>
 
       <!-- <app-magic-textarea [element]="{
           label: 'Change theme',

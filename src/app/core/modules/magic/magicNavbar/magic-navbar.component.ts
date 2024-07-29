@@ -709,6 +709,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
+        if (this.router.url.includes('navbar')) {
+          this.collection = 'navbars';
+        }
         // this.viewMapKey =
         this.commonService.setNavigationKey(params['key']);
       }
@@ -1336,6 +1339,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     console.log(
       'FIELDVIEWS: ',
+      fieldviews,
       structuredClone(fieldviews['1240'].theme),
       typeof fieldviews['1240'].theme,
       // fieldviews['1240'].theme.includes(`"\"`)
@@ -1560,7 +1564,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fields['accessControl'] = false;
     }
     fields = unflattenObject(fields);
-
+    console.log('SAVE FIELDS ', fields);
     const userCredentials = this.commonService.getUserCredentials();
     const fieldData = {
       orgs_id: userCredentials.orgId,

@@ -332,7 +332,7 @@ export const ELEMENT_TYPES: EnumInterface = {
 export const NEW_FIELDS_DATA: DataInterface = {
   0: [
     {
-      type: 0,
+      type: 1,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'navbars',
@@ -358,23 +358,23 @@ export const NEW_FIELDS_DATA: DataInterface = {
   1: [
     // filter
     {
-      type: 14,
+      type: 2,
       dbConfig: {
         source: 'devices',
         index: false,
         dbType: 0,
       },
-      visibility: 1,
-      expr: {
-        user: 'state eq 0',
-      },
+      // visibility: 1,
+      // expr: {
+      //   user: 'state eq 0',
+      // },
     },
     {
       isVisible: true,
 
       '1240': {
         visibility: 1,
-        valRepresentation: 31,
+        valRepresentation: 11,
         visible: {
           isVisible: true,
         },
@@ -396,7 +396,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   2: [
     // saved queries
     {
-      type: 13,
+      type: 3,
       dbConfig: {
         source: 'devices',
         index: false,
@@ -404,65 +404,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
         primaryKey: '_id',
       },
       // visibility: 0,
-    },
-    {
-      isVisible: true,
-      '1240': {
-        valRepresentation: 31,
-        visible: {
-          isVisible: true,
-        },
-        layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
-  13: [
-    {
-      type: 1,
-      // key: 'FORM1' + Math.random() * 10000000,
-      dbConfig: {
-        source: 'fields',
-        index: false,
-        dbType: 0,
-        primaryKey: '_id',
-      },
-    },
-    {
-      isVisible: true,
-      '1240': {
-        fIcon: 'devices',
-        valRepresentation: 2,
-        visible: {
-          isVisible: true,
-        },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'padding-left': '0.5rem',
-          gap: '0.5rem',
-        },
-        layout: {
-          rows: 1,
-          cols: 1,
-        },
-      },
-    },
-  ],
-  12: [
-    {
-      type: 1,
-      // key: 'FORM1' + Math.random() * 10000000,
-      dbConfig: {
-        source: 'fields',
-        index: false,
-        dbType: 0,
-        primaryKey: '_id',
-      },
     },
     {
       isVisible: true,
@@ -478,33 +419,44 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  14: [
+  3: [
     {
-      type: 14,
+      type: 0,
       dbConfig: {
-        source: 'devices',
+        source: 'fields',
         index: false,
         dbType: 0,
-      },
-      visibility: 1,
-      expr: {
-        user: 'state eq 0',
       },
     },
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 20,
+        valRepresentation: 19,
         visible: {
           isVisible: true,
         },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'padding-left': '0.5rem',
-          gap: '0.5rem',
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  4: [
+    {
+      type: 5,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 18,
+        visible: {
+          isVisible: true,
         },
         layout: {
           rows: 1,
@@ -515,7 +467,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   5: [
     {
-      type: 1,
+      type: 4,
       dbConfig: {
         source: 'devices',
         index: false,
@@ -536,11 +488,11 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
-  3: [
+  6: [
     {
-      type: 3,
+      type: 6,
       dbConfig: {
-        source: 'fields',
+        source: 'devices',
         index: false,
         dbType: 0,
       },
@@ -548,12 +500,58 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 14,
+        valRepresentation: 20,
         visible: {
           isVisible: true,
         },
         layout: {
-          rows: 1,
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  7: [
+    {
+      type: 7,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 20,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 5,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  8: [
+    {
+      type: 8,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 20,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 5,
           cols: 1,
         },
       },
@@ -574,6 +572,150 @@ export const NEW_FIELDS_DATA: DataInterface = {
         valRepresentation: 20, // not sure change later(jacob)
         visible: {
           isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  10: [
+    {
+      type: 10,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 20, // not sure change later(jacob)
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  11: [
+    {
+      type: 11,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 0, // not sure change later(jacob)
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  12: [
+    {
+      type: 12,
+      // key: 'FORM1' + Math.random() * 10000000,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+        primaryKey: '_id',
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 2,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  13: [
+    {
+      type: 13,
+      // key: 'FORM1' + Math.random() * 10000000,
+      dbConfig: {
+        source: 'fields',
+        index: false,
+        dbType: 0,
+        primaryKey: '_id',
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        visibility: 0,
+        fIcon: 'devices',
+        valRepresentation: 31,
+        visible: {
+          isVisible: true,
+        },
+        theme: {
+          color: 'var(--body-regular)',
+          display: 'flex !important',
+          'align-items': 'center !important',
+          'justify-content': 'flex-start !important',
+          'padding-left': '0.5rem',
+          gap: '0.5rem',
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+
+  14: [
+    {
+      type: 14,
+      dbConfig: {
+        source: 'devices',
+        index: false,
+        dbType: 0,
+      },
+      // visibility: 1,
+      expr: {
+        user: '',
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        visibility: 1,
+
+        valRepresentation: 31,
+        visible: {
+          isVisible: true,
+        },
+        theme: {
+          color: 'var(--body-regular)',
+          display: 'flex !important',
+          'align-items': 'center !important',
+          'justify-content': 'flex-start !important',
+          'padding-left': '0.5rem',
+          gap: '0.5rem',
         },
         layout: {
           rows: 1,
@@ -659,7 +801,7 @@ export const CONTAINER_FIELDS: DataInterface = {
 };
 
 export const FILTER_FIELDS: DataInterface = {
-  newFields: ['0'],
+  newFields: ['14'],
   components: [],
   existingField: false,
 };
@@ -922,6 +1064,46 @@ export const NEW_FIELD_LIST: any = [
         },
       },
     ],
+  },
+  {
+    icon: '',
+    help: '',
+    defaultDisabled: true,
+    id: 13,
+    // data: [
+    //   {
+    //     type: 12,
+    //     dbConfig: {
+    //       source: 'fields',
+    //       index: false,
+    //       dbType: 0,
+    //     },
+    //   },
+    //   {
+    //     // !SCREEN SIZE HARDCODED
+
+    //     isVisible: true,
+    //     '1240': {
+    //       fIcon: 'integer',
+    //       valRepresentation: 2,
+    //       label: 'Search',
+    //       visible: {
+    //         isVisible: true,
+    //       },
+    //       visibility: 3,
+    //       layout: {
+    //         rows: 1,
+    //         cols: 1,
+    //       },
+    //     },
+    //   },
+    // ],
+  },
+  {
+    icon: 'filter',
+    help: 'Filter',
+    defaultDisabled: true,
+    id: 14,
   },
 ];
 

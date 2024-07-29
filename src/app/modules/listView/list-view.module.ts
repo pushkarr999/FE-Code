@@ -10,8 +10,8 @@ import { MainModule } from 'src/app/core/modules/main/main.module';
   declarations: [ListViewComponent],
   imports: [
     CommonModule,
-    AtomicComponentsModule,
     ListViewRoutingModule,
+    AtomicComponentsModule,
     MainModule,
   ],
 })

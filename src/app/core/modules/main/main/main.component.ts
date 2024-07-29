@@ -55,11 +55,11 @@ export class MainComponent {
     private _overlay: Overlay,
     private snackBar: MatSnackBar,
     private _overlayPositionBuilder: OverlayPositionBuilder,
-    private router: Router,
+    public router: Router,
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private backendService: BackendService,
-    private location: Location,
+    private location: Location
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
@@ -1484,7 +1484,7 @@ export class MainComponent {
           console.log(
             'urlInCtaListener ',
             element,
-            this.commonService.getNavigationKey(),
+            this.commonService.getNavigationKey()
           );
 
           queryParams = {
@@ -2211,7 +2211,7 @@ export class MainComponent {
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
         this.commonService.setNavbarViewMap(
-          structuredClone(result.result.viewmaps[0]),
+          structuredClone(result.result.viewmaps[0])
         );
 
         const [
