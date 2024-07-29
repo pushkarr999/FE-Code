@@ -1,7 +1,7 @@
 <!-- {{showHiddenElements}} -->
 
 <div
-  class="grid-stack editable overlayHidden"
+  class="grid-stack editable overlayHidden uiBuilder"
   [ngClass]="[autoHeight ? '' : 'fullHeight']"
   *ngIf="gridsterPolicy"
   [id]="viewMapId"
@@ -264,6 +264,10 @@
           <app-accordion
             [element]="item.value['1240']"
             [gridsterPolicy]="gridsterPolicy"
+            [viewMap]="viewMap"
+            [gridKey]="item.key"
+            [gridFieldKey]="item.value.key || ''"
+            [child]="item.value['1240'].childs || {}"
           ></app-accordion>
         </div>
 

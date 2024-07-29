@@ -9,10 +9,7 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(
-    private http: HttpClient,
-    private commonService: CommonService,
-  ) {}
+  constructor(private http: HttpClient, private commonService: CommonService) {}
 
   // read(data: any): Observable<any> {
   //   // const accessToken = localStorage.getItem('accessToken') as string;
@@ -54,6 +51,16 @@ export class BackendService {
     return this.http.post<{
       message: string;
     }>(backendUrl + 'getView', data, { headers });
+  }
+
+  createSchema(data: any): Observable<any> {
+    // const accessToken = localStorage.getItem('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+
+    return this.http.post<{
+      message: string;
+    }>(backendUrl + 'createSchema', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -117,7 +124,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -138,7 +145,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 

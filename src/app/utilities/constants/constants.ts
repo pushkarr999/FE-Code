@@ -63,6 +63,7 @@ export const GRID_TYPES: EnumInterface = {
   4: 'container',
   5: 'tabs',
   6: 'column',
+  7: 'accordion',
 };
 
 export const EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION: EnumInterface = {
@@ -334,7 +335,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       type: 0,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
-        source: 'devices',
+        source: 'navbars',
         index: false,
         dbType: 0,
         primaryKey: '_id',
@@ -612,7 +613,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       type: 3,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
-        source: 'fields',
+        source: 'navbars',
         index: false,
         primaryKey: '_id',
         dbType: 0,
@@ -636,6 +637,11 @@ export const NEW_COMPONENT_DATA: DataInterface = {
 export const NAVBAR_FIELDS: DataInterface = {
   newFields: ['0', '12'],
   components: ['1'],
+  existingField: true,
+};
+export const ACCORDION_FIELDS: DataInterface = {
+  newFields: ['0', '12'],
+  components: [],
   existingField: true,
 };
 export const FORM_FIELDS: DataInterface = {

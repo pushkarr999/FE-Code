@@ -2,8 +2,8 @@
 <div [ngClass]="!magicMode ? 'navbarContainer' : 'magicNavContainer'">
   <div #header class="header" *ngIf="!magicMode">
     <app-ui-builder
-      [gridsterOptions]="gridsterHeaderOptions"
       [gridsterPolicy]="policy['header']"
+      [gridstackOptions]="gridstackHeaderOptions"
       class="navbarHeader"
       [bgColor]="'white'"
       [gridKey]="'navBarHeader'"
@@ -14,9 +14,9 @@
     <app-ui-builder
       class="navbarBody"
       [viewMapId]="'00000004'"
+      [gridstackOptions]="gridstackOptions"
       [bgColor]="'white'"
       [viewMap]="viewMap"
-      [gridsterOptions]="gridsterBodyOptions"
       [gridsterPolicy]="policy['body']"
       [gridKey]="'navBarBody'"
       [totalColumns]="1"
@@ -24,8 +24,8 @@
   </div>
   <div class="footer" #footer *ngIf="!magicMode">
     <app-ui-builder
-      [gridsterOptions]="gridsterFooterOptions"
       [gridsterPolicy]="policy['footer']"
+      [gridstackOptions]="gridstackFooterOptions"
       class="navbarFooter"
       [bgColor]="'white'"
       [gridKey]="'navBarFooter'"

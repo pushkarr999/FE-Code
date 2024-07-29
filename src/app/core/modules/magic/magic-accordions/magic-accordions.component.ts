@@ -272,8 +272,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           }
           if (this.router.url.includes('navbar?')) {
             console.log('I am inside if of navbar', this.router.url);
-
-            node.h = 3;
+	    node.w = 12;
+            node.h = 1;
           }
 
           this.commonService.setWidgetDragStart(event, el);

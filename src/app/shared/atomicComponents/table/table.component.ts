@@ -1147,12 +1147,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnDestroy() {
-    this.selectedSubscription.unsubscribe();
-    this.widgetDragStartSubscription.unsubscribe();
-    this.widgetDragStopSubscription.unsubscribe();
-    this.autoResizeSubscription.unsubscribe();
-    this.widgetDeletedSubscription.unsubscribe();
-    this.magicModeToggleSubscription.unsubscribe();
+    this.selectedSubscription && this.selectedSubscription.unsubscribe();
+    this.widgetDragStartSubscription &&
+      this.widgetDragStartSubscription.unsubscribe();
+    this.widgetDragStopSubscription &&
+      this.widgetDragStopSubscription.unsubscribe();
+    this.autoResizeSubscription && this.autoResizeSubscription.unsubscribe();
+    this.widgetDeletedSubscription &&
+      this.widgetDeletedSubscription.unsubscribe();
+    this.magicModeToggleSubscription &&
+      this.magicModeToggleSubscription.unsubscribe();
     if (this.grid) {
       this.grid.destroy(false);
     }

@@ -1442,7 +1442,7 @@ export class MainComponent {
     this.pageListener = this.commonService
       .getPageListener()
       .subscribe((data) => {
-        this.getViewMap('00000004');
+        // this.getViewMap('00000004');
       });
     this.makeFloatingWindow();
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
