@@ -36,7 +36,7 @@ export class VerifyComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -124,12 +124,12 @@ export class VerifyComponent implements OnInit {
               result.headers.get('linkLogin'),
               'linkLogin',
               orgs[0].orgs_id,
-              orgs[0].departments_id
+              orgs[0].departments_id,
             );
           } else {
             this.commonService.setLoginToken(
               result.headers.get('linkLogin'),
-              'linkLogin'
+              'linkLogin',
             );
             this.commonService.setOrgList(orgs);
             this.router.navigateByUrl('chooseOrg');
@@ -143,7 +143,7 @@ export class VerifyComponent implements OnInit {
       },
       (error: any) => {
         this.hasVerificationFailed = true;
-      }
+      },
     );
   }
   resendMail() {
@@ -186,7 +186,7 @@ export class VerifyComponent implements OnInit {
               title: error.error.message,
             },
           });
-        }
+        },
       );
     }
   }
@@ -198,7 +198,7 @@ export class VerifyComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string
+    departments_id: string,
   ) {
     const tokenData = {
       token: token,
@@ -249,7 +249,7 @@ export class VerifyComponent implements OnInit {
             title: 'Error while generating token',
           },
         });
-      }
+      },
     );
   }
   navigate(url: string) {

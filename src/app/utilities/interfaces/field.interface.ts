@@ -123,4 +123,3 @@ export default interface FieldInterface {
     source: string;
   };
 }
-    

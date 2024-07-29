@@ -24,7 +24,10 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
   styleUrls: ['./navbar.component.scss'],
 })
 export class NavbarComponent implements AfterViewInit {
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
 
   hideSideNav: boolean = false;
   sideNavHover: boolean = false;
@@ -552,7 +555,7 @@ export class NavbarComponent implements AfterViewInit {
       'navbar policy in navbar ',
       this.policy,
       'viewMap ',
-      this.viewMap
+      this.viewMap,
     );
     if (this.router.url.includes('magic')) {
       this.magicMode = true;
@@ -671,7 +674,7 @@ export class NavbarComponent implements AfterViewInit {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
       )
       .join('&');
   }

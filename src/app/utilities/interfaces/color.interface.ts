@@ -1,2 +1,1 @@
-export default interface ColorInterface {
-}
+export default interface ColorInterface {}

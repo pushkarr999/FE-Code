@@ -95,15 +95,17 @@
         flex-wrap: wrap;
       }
     }
-    .fieldviewsTab{
-    ::ng-deep .magictextareaContainer[_ngcontent-ng-c487372122]   .textAreaIcon[_ngcontent-ng-c487372122]{
-      position: relative;
-      left: 80%;
-      width: 9px;
-      cursor: pointer;
-      top: -2rem;
+    .fieldviewsTab {
+      ::ng-deep
+        .magictextareaContainer[_ngcontent-ng-c487372122]
+        .textAreaIcon[_ngcontent-ng-c487372122] {
+        position: relative;
+        left: 80%;
+        width: 9px;
+        cursor: pointer;
+        top: -2rem;
+      }
     }
-  }
     .fieldsTab {
       padding-block: 1.5rem;
       padding-left: 1rem;
@@ -128,22 +130,22 @@
       width: calc(100% - 3rem);
     }
 
-    .buttonContainer{
-    background: #373A3D;
-    width: 15.75rem !important;
-    height: 5.75rem;
-    position: absolute;
-    bottom: 2.5rem;
-    left: 0rem;
-
-    .buttonDiv {
-      // display: flex;
-      justify-content: right;
-      left: 1.5rem;
+    .buttonContainer {
+      background: #373a3d;
+      width: 15.75rem !important;
+      height: 5.75rem;
       position: absolute;
-      bottom: 1.5rem;
-      width: calc(100% - 3rem);
-    }
+      bottom: 2.5rem;
+      left: 0rem;
+
+      .buttonDiv {
+        // display: flex;
+        justify-content: right;
+        left: 1.5rem;
+        position: absolute;
+        bottom: 1.5rem;
+        width: calc(100% - 3rem);
+      }
     }
   }
   .magicToolbarFooter {
@@ -202,7 +204,6 @@
   background-color: #373a3d;
 }
 
-
 .mat-expansion-panel-header-title,
 .mat-expansion-panel-header-description {
   color: var(--magic-toolbar-title-color);
@@ -214,29 +215,28 @@
   text-align: left;
 }
 
-.magicToolbar{
-
-::ng-deep .mat-expansion-indicator::after {
-  color: var(--magic-toolbar-title-color) !important;
-}
-::ng-deep .grid-stack-placeholder > .placeholder-content {
-  background-color: transparent;
-  border: 0px !important;
-}
+.magicToolbar {
+  ::ng-deep .mat-expansion-indicator::after {
+    color: var(--magic-toolbar-title-color) !important;
+  }
+  ::ng-deep .grid-stack-placeholder > .placeholder-content {
+    background-color: transparent;
+    border: 0px !important;
+  }
 }
 
 .existingfieldArea {
   // border-top: 1px solid #4f5358;
 }
 
-.advProperties{
+.advProperties {
   // margin-left: -16px;
   display: flex;
   height: 32px;
-  width:15.75rem;
+  width: 15.75rem;
   align-items: center;
   justify-content: center;
-  color: #30D5C8;
+  color: #30d5c8;
   font-family: Poppins;
   font-size: 12px;
   font-weight: 400;
@@ -245,16 +245,14 @@
 }
 
 .viewMapTabArea {
-  .advProperties{
-  margin-left: -16px;
-    
+  .advProperties {
+    margin-left: -16px;
   }
 }
 
 .fieldsTab {
-  .advProperties{
-  margin-left: -16px;
-    
+  .advProperties {
+    margin-left: -16px;
   }
 }
 
@@ -272,8 +270,8 @@
     top: 50%;
     right: 39%;
     border-radius: 50%;
-    background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/8px 8px
-        no-repeat,
+    background:
+      radial-gradient(farthest-side, #326ee9 94%, #0000) top/8px 8px no-repeat,
       conic-gradient(#0000 30%, #326ee9);
     -webkit-mask: radial-gradient(
       farthest-side,

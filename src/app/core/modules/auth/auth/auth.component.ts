@@ -14,7 +14,10 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
   styleUrls: ['./auth.component.scss'],
 })
 export class AuthComponent implements OnInit {
-  constructor(private commonService: CommonService, private router: Router) {
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {
     this.currentUrl = this.router.url;
     router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -24,7 +27,7 @@ export class AuthComponent implements OnInit {
         console.log(
           'previous and current route...',
           this.previousUrl,
-          this.currentUrl
+          this.currentUrl,
         );
       }
     });

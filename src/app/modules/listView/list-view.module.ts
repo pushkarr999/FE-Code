@@ -6,8 +6,6 @@ import { BreadcrumbComponent } from 'src/app/shared/atomicComponents/breadcrumb/
 import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
 import { MainModule } from 'src/app/core/modules/main/main.module';
 
-
-
 @NgModule({
   declarations: [ListViewComponent],
   imports: [

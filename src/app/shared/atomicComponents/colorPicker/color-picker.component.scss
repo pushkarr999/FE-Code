@@ -36,10 +36,12 @@
   ::ng-deep .mdc-notched-outline {
     height: 100% !important;
   }
-  ::ng-deep .mdc-text-field--no-label:not(.mdc-text-field--textarea) .mat-mdc-form-field-input-control.mdc-text-field__input, .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control{
-    font-size:0.75rem;
+  ::ng-deep
+    .mdc-text-field--no-label:not(.mdc-text-field--textarea)
+    .mat-mdc-form-field-input-control.mdc-text-field__input,
+  .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+    font-size: 0.75rem;
   }
-
 }
 .colorSwatch {
   width: 1rem;

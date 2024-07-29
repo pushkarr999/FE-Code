@@ -10,17 +10,14 @@
     font-family: Poppins !important;
     height: 90% !important;
   }
-  textarea::placeholder{
-    margin-top: 0.5rem    !important;
-    color: #ADB5BD !important;
+  textarea::placeholder {
+    margin-top: 0.5rem !important;
+    color: #adb5bd !important;
     font-size: 12px !important;
-    padding-left: 4px ;
+    padding-left: 4px;
     font-family: Poppins !important;
     font-weight: 400 !important;
     line-height: 130% !important;
-
-
-
   }
 
   .textAreaFormField {
@@ -52,11 +49,11 @@
 
   .textAreaFormField {
     ::ng-deep.mdc-text-field--outlined {
-      --mdc-outlined-text-field-focus-outline-color:#535456;
+      --mdc-outlined-text-field-focus-outline-color: #535456;
       //  var(
       //   --textbox-border-active-color
       // );
-      --mdc-outlined-text-field-outline-color:#535456;
+      --mdc-outlined-text-field-outline-color: #535456;
       // var(--textbox-border-color);
       --mdc-outlined-text-field-hover-outline-color: var(
         --textbox-border-hover-color
@@ -110,7 +107,7 @@
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     color: #fff !important;
     // font-size: 10px !important;
-    // height: 3rem !important; 
+    // height: 3rem !important;
   }
   .textAreaIcon {
     position: relative;
@@ -168,4 +165,3 @@
   //   cursor: pointer;
   // }
 }
-

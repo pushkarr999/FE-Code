@@ -26,7 +26,7 @@ export class AuthTextboxComponent {
 
   constructor(
     private backendService: BackendService,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   @Input() element: any = {
@@ -49,7 +49,7 @@ export class AuthTextboxComponent {
       console.log(
         'pass error from reset password',
         error,
-        structuredClone(this.element)
+        structuredClone(this.element),
       );
     });
     if (this.element.type == 'password') {
@@ -63,7 +63,7 @@ export class AuthTextboxComponent {
       console.log('first........');
       this.textboxFormField = new FormControl(
         { value: this.element.fValue, disabled: !this.element.canEdit },
-        [Validators.required, this.equalValidator.bind(this)]
+        [Validators.required, this.equalValidator.bind(this)],
       );
       this.textboxFormField.statusChanges.subscribe((status: any) => {
         this.element.status = status;
@@ -72,7 +72,7 @@ export class AuthTextboxComponent {
     } else if (this.element.error) {
       this.textboxFormField = new FormControl(
         { value: this.element.fValue, disabled: !this.element.canEdit },
-        [Validators.required, Validators.pattern(this.element.pattern)]
+        [Validators.required, Validators.pattern(this.element.pattern)],
       );
       // this.textboxFormField.markAsTouched()
 

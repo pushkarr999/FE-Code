@@ -1,18 +1,33 @@
 <mat-form-field class="filterBox" appearance="outline">
   <div class="filterDiv">
     <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->
-    <input matInput [placeholder]="element.label || ''" [disabled]="!element.canEdit">
+    <input
+      matInput
+      [placeholder]="element.label || ''"
+      [disabled]="!element.canEdit"
+    />
 
-    <mat-icon (menuOpened)="menuOpened()" class="filterIconMenu" *ngIf="element.fIcon !== undefined"
-      [svgIcon]="'filter'" [matMenuTriggerFor]="menu" #filterIcon="matMenuTrigger"></mat-icon>
-
+    <mat-icon
+      (menuOpened)="menuOpened()"
+      class="filterIconMenu"
+      *ngIf="element.fIcon !== undefined"
+      [svgIcon]="'filter'"
+      [matMenuTriggerFor]="menu"
+      #filterIcon="matMenuTrigger"
+    ></mat-icon>
   </div>
 </mat-form-field>
 
 <mat-menu class="customMenu" #menu="matMenu" xPosition="before">
-
-  <app-filter-content *ngIf="testFlag" [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy"></app-filter-content>
+  <app-filter-content
+    *ngIf="testFlag"
+    [completeViewMap]="completeViewMap"
+    [filterPolicy]="filterPolicy"
+  ></app-filter-content>
 </mat-menu>
 
-<app-filter-content [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy"
-  *ngIf="isMagicModeEnabled"></app-filter-content>
+<app-filter-content
+  [completeViewMap]="completeViewMap"
+  [filterPolicy]="filterPolicy"
+  *ngIf="isMagicModeEnabled"
+></app-filter-content>

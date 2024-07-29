@@ -28,7 +28,7 @@ import { NavbarModule } from 'src/app/modules/navbar/navbar.module';
     AtomicComponentsModule,
     MagicModule,
     RouterModule,
-    NavbarModule
+    NavbarModule,
     // AuthModule,
   ],
   exports: [AtomicComponentsModule],

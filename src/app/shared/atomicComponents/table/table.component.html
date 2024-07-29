@@ -19,7 +19,7 @@
       onMouseDown="event.stopPropagation();"
       click="event.stopPropagation();"
       [ngStyle]="{
-        cursor: magicModeEnabled ? 'pointer' : 'default'
+        cursor: magicModeEnabled ? 'pointer' : 'default',
       }"
       #header
     >
@@ -31,7 +31,7 @@
       <div
         class="grid-stack-item"
         (click)="selectItem(column.key, $event)"
-        *ngFor="let column of columns | keyvalue : compareFn; let i = index"
+        *ngFor="let column of columns | keyvalue: compareFn; let i = index"
         [attr.gs-x]="column.value['1240'].layout.x"
         [attr.gs-y]="column.value['1240'].layout.y"
         [attr.gs-w]="column.value['1240'].layout.cols"
@@ -93,7 +93,7 @@
                   class="width-100"
                   [ngClass]="{
                     check: column.value['1240'].valRepresentation == 12,
-                    checkBoxTable: column.value['1240'].valRepresentation == 7
+                    checkBoxTable: column.value['1240'].valRepresentation == 7,
                   }"
                 >
                   <span
@@ -191,10 +191,7 @@
   <div class="hamburgerOptions grid-stack editable" id="hamburger">
     <div
       class="grid-stack-item"
-      *ngFor="
-        let column of hamburgerItems | keyvalue : compareFn;
-        let i = index
-      "
+      *ngFor="let column of hamburgerItems | keyvalue: compareFn; let i = index"
       [attr.gs-x]="0"
       [attr.gs-y]="i"
       [attr.gs-w]="12"

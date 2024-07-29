@@ -8,11 +8,10 @@
   background-color: #373a3d;
 }
 
-.mat-expansion-panel-header{
+.mat-expansion-panel-header {
   padding: 0 24px 0 16px;
-  border-top: 1px solid #4F5358;
+  border-top: 1px solid #4f5358;
   height: 2.25rem;
-
 }
 
 .mat-expansion-panel-header-title,
@@ -34,9 +33,8 @@
   margin-bottom: 1rem !important;
 }
 
-
-::ng-deep .mat-expansion-panel-body{
-  padding:0px !important;
+::ng-deep .mat-expansion-panel-body {
+  padding: 0px !important;
 }
 ::ng-deep .mat-expansion-indicator::after {
   color: var(--magic-toolbar-title-color) !important;

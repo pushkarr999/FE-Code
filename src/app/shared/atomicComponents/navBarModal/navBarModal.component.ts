@@ -46,7 +46,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     public dialogRef: MatDialogRef<NavBarModalComponent>,
     private commonService: CommonService,
     private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   // editMode: boolean = false;
@@ -88,7 +88,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.label.toLowerCase().includes(filterValue)
+      item.label.toLowerCase().includes(filterValue),
     );
   }
 

@@ -119,7 +119,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           params,
           params['magic'],
           typeof params['magic'],
-          this.route.url
+          this.route.url,
         );
         const url = this.route.url.replace('detail', 'list');
         this.route.navigateByUrl(url);
@@ -188,7 +188,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private route: Router,
     private activatedRoute: ActivatedRoute,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
 
   getViewMap(type?: string, isGeneric?: boolean) {
@@ -287,7 +287,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isLoading = false;
         this.isBodyLoading = false;
         this.noViewMapFound = true;
-      }
+      },
     );
   }
   getGenericViewMap(type?: string) {
@@ -349,7 +349,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.genericViewMap = structuredClone(completeViewMap.view);
       this.commonService.setViewDetails(
         this.genericViewMap,
-        this.genericViewMapId
+        this.genericViewMapId,
       );
 
       const [
@@ -371,7 +371,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     query: any,
     projection: any,
     fieldviews_id: string[],
-    isGeneric?: boolean
+    isGeneric?: boolean,
   ) {
     console.log('$getting generic view map', isGeneric);
     let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
@@ -415,7 +415,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.viewMap,
           isGeneric,
           result,
-          data
+          data,
         );
         this.isLoading = false;
         if (isGeneric) {
@@ -432,11 +432,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // ! softCode this later
         if (isGeneric) {
           this.genericGridsterPolicy['header'] = structuredClone(
-            this.genericViewMap.header
+            this.genericViewMap.header,
           ) as any;
         } else {
           this.gridsterPolicy['header'] = structuredClone(
-            this.viewMap.header
+            this.viewMap.header,
           ) as any;
         }
         makeGridsterPolicy(
@@ -445,15 +445,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             : this.gridsterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          result.result.data
+          result.result.data,
         );
         if (isGeneric) {
           this.genericGridsterPolicy['body'] = structuredClone(
-            this.viewMap.body
+            this.viewMap.body,
           ) as any;
         } else {
           this.gridsterPolicy['body'] = structuredClone(
-            this.viewMap.body
+            this.viewMap.body,
           ) as any;
         }
         makeGridsterPolicy(
@@ -462,7 +462,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             : this.gridsterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          result.result.data
+          result.result.data,
         );
         // console.log('New gridster', structuredClone(this.gridsterPolicy));
         this.gridsterPolicy['footer'] = structuredClone(this.viewMap['footer']);
@@ -470,11 +470,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.gridsterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          result.result.data
+          result.result.data,
         );
         console.log(
           'New gridster after footer',
-          structuredClone(this.gridsterPolicy)
+          structuredClone(this.gridsterPolicy),
         );
         if (isGeneric) {
           this.makeGenericPolicy();
@@ -484,7 +484,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         console.log('!! error from read', error);
         this.isBodyLoading = false;
         this.isLoading = true;
-      }
+      },
     );
   }
 
@@ -498,7 +498,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -506,7 +506,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       '$making grdimensional policy ',
       this.gridsterPolicy['body'],
       this.fields,
-      this.fieldViews
+      this.fieldViews,
     );
     if (this.gridsterPolicy['body'])
       makeGridsterPolicy(
@@ -517,14 +517,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         0,
         0,
         0,
-        this.commonService
+        this.commonService,
       );
     console.log('New gridster', structuredClone(this.gridsterPolicy));
     this.isBodyLoading = false;
   }
   makeGenericPolicy() {
     this.genericGridsterPolicy['header'] = structuredClone(
-      this.genericViewMap.header
+      this.genericViewMap.header,
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['header'],
@@ -534,11 +534,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
 
     this.genericGridsterPolicy['body'] = structuredClone(
-      this.genericViewMap.body
+      this.genericViewMap.body,
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['body'],
@@ -548,7 +548,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService
+      this.commonService,
     );
     console.log('New gridster', structuredClone(this.genericGridsterPolicy));
     this.isBodyLoading = false;
@@ -605,7 +605,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     console.log(
       'Global Submit has been called',
       this.commonService.getGlobalSave(),
-      this.resourceId
+      this.resourceId,
     );
 
     let updateFields = {};
@@ -662,7 +662,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             title: 'An error occurred',
           },
         });
-      }
+      },
     );
   }
 }

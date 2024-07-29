@@ -1,11 +1,23 @@
-<mat-expansion-panel class="expansionClass" [customStyle]="element" hideToggle="true" [disabled]="true"
-  [expanded]="true">
+<mat-expansion-panel
+  class="expansionClass"
+  [customStyle]="element"
+  hideToggle="true"
+  [disabled]="true"
+  [expanded]="true"
+>
   <!-- [expanded]="element.fValue" -->
-  <mat-expansion-panel-header (click)="openPanel($event)" class="expansionHeader"
-    [ngClass]="element.fValue ? 'expanded' : ''">
+  <mat-expansion-panel-header
+    (click)="openPanel($event)"
+    class="expansionHeader"
+    [ngClass]="element.fValue ? 'expanded' : ''"
+  >
     <mat-panel-title [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'">
       <app-icon [element]="appIcon"></app-icon>
-      <p class="panelTitle" [ngClass]="element.fValue ? 'expanded' : ''" (click)="callCta(element)">
+      <p
+        class="panelTitle"
+        [ngClass]="element.fValue ? 'expanded' : ''"
+        (click)="callCta(element)"
+      >
         {{ element.label }}
       </p>
       <app-icon class="openIcon" [element]="expansionPanelIcon"></app-icon>

@@ -68,7 +68,10 @@
       </div>
     </div>
 
-    <div class="popupInput" [ngClass]="{'invalid': isInvalidInput, 'invalidInput': invalidLabel}">
+    <div
+      class="popupInput"
+      [ngClass]="{ invalid: isInvalidInput, invalidInput: invalidLabel }"
+    >
       <mat-icon class="dragItem" svgIcon="dragItem" cdkDragHandle></mat-icon>
       <input
         type="text"
@@ -97,11 +100,21 @@
         <div class="label-wrapper">
           <label for="label-input">Label:</label>
         </div>
-        <input type="text" class="labelEdit" [(ngModel)]="labelEdit" [ngClass]="{'invalidLabel': invalidEditLabel}"/>
+        <input
+          type="text"
+          class="labelEdit"
+          [(ngModel)]="labelEdit"
+          [ngClass]="{ invalidLabel: invalidEditLabel }"
+        />
         <div class="label-wrapper">
           <label for="key-input">Key:</label>
         </div>
-        <input type="text" class="keyEdit" [(ngModel)]="keyEdit" [ngClass]="{'invalidKey': invalidEditKey}" />
+        <input
+          type="text"
+          class="keyEdit"
+          [(ngModel)]="keyEdit"
+          [ngClass]="{ invalidKey: invalidEditKey }"
+        />
       </div>
     </div>
     <div class="footerContainer">

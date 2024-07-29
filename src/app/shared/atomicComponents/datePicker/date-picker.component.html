@@ -8,18 +8,37 @@
 </mat-form-field> -->
 <!-- <button (click)="closeMenu()">Click Me</button> -->
 <mat-form-field ngModel class="inputBoxDate small" appearance="outline">
-    <input maxlength="25" [(ngModel)]="dateTimeInput" matInput [placeholder]="element.label || ''" >
-    <mat-icon  matSuffix class="iconStyle" mat-icon-button svgIcon="frontArrow" (click)="openMatMenu()" [matMenuTriggerFor]="dateDialog"></mat-icon>
+  <input
+    maxlength="25"
+    [(ngModel)]="dateTimeInput"
+    matInput
+    [placeholder]="element.label || ''"
+  />
+  <mat-icon
+    matSuffix
+    class="iconStyle"
+    mat-icon-button
+    svgIcon="frontArrow"
+    (click)="openMatMenu()"
+    [matMenuTriggerFor]="dateDialog"
+  ></mat-icon>
 </mat-form-field>
 
-
-<mat-menu class="dateDialog" #dateDialog="matMenu" xPosition="after" (close)="closeMenu()">
-    <div class="datePickerContainer" (click)="stopPropagation($event)">
-        <owl-date-time-inline *ngIf="showDatepicker" [(ngModel)]="dateTimePicker" [pickerType]="'calendar'" #dt1></owl-date-time-inline>
-        <button mat-button class="setButton">Set</button>
-    </div>
+<mat-menu
+  class="dateDialog"
+  #dateDialog="matMenu"
+  xPosition="after"
+  (close)="closeMenu()"
+>
+  <div class="datePickerContainer" (click)="stopPropagation($event)">
+    <owl-date-time-inline
+      *ngIf="showDatepicker"
+      [(ngModel)]="dateTimePicker"
+      [pickerType]="'calendar'"
+      #dt1
+    ></owl-date-time-inline>
+    <button mat-button class="setButton">Set</button>
+  </div>
 </mat-menu>
 
-
 <!-- <owl-date-time-inline [(ngModel)]="dateTime1" [pickerType]="'calendar'" #dt2></owl-date-time-inline> -->
-

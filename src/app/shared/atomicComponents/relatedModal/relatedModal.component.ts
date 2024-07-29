@@ -58,7 +58,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     public dialogRef: MatDialogRef<RelatedModalComponent>,
     private commonService: CommonService,
     private backendService: BackendService,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
   collection!: string;
   pageNumber: number = 0;
@@ -111,7 +111,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      }
+      },
     );
     console.log(this.elementData, 'aaaaaaaaaa');
     let id = this.elementData.buttonId;
@@ -196,7 +196,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       },
       (err) => {
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
 
@@ -204,7 +204,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.label.toLowerCase().includes(filterValue)
+      item.label.toLowerCase().includes(filterValue),
     );
   }
   selectModel(id: number) {
@@ -229,7 +229,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     key: string,
     relation: string,
     dbConfig: string,
-    oneLabel: any
+    oneLabel: any,
   ) {
     console.log(oneLabel);
     this.currentTitle = label;
@@ -251,7 +251,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       'flitered array after:',
       this.filteredLabels,
       'labels',
-      this.labels
+      this.labels,
     );
     console.log(this.entityArrays, ' array pages');
     console.log(this.breadcrumb, ' breadcrumb');
@@ -261,7 +261,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     // console.log(this.entityArrays.find(model =>model.key == this.breadcrumb[this.breadcrumb.length-1].key),'milaaaaaaaa',)
     if (this.breadcrumb.length >= 2) {
       let updatedArray = this.entityArrays.find(
-        (model) => model.key == this.breadcrumb[this.breadcrumb.length - 1].key
+        (model) => model.key == this.breadcrumb[this.breadcrumb.length - 1].key,
       );
       if (updatedArray) {
         this.filteredLabels = [...updatedArray.model];

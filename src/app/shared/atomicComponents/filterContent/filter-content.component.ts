@@ -39,7 +39,7 @@ export class FilterContentComponent implements OnChanges {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
   @Input() isMagicModeEnabled: boolean = false;
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
@@ -138,7 +138,7 @@ export class FilterContentComponent implements OnChanges {
   ngOnInit() {
     console.log(
       '...on init inside filter content',
-      structuredClone(this.filterPolicy)
+      structuredClone(this.filterPolicy),
     );
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
@@ -184,7 +184,7 @@ export class FilterContentComponent implements OnChanges {
     console.log(
       'These are the changes',
       structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap)
+      structuredClone(this.viewMap),
     );
     if (Object.keys(this.filterPolicy['body']).length > 0) {
       this.setGridStackOptions();
@@ -197,7 +197,7 @@ export class FilterContentComponent implements OnChanges {
   ngAfterViewInit() {
     console.log(
       '...after view init inside filter content',
-      structuredClone(this.filterPolicy)
+      structuredClone(this.filterPolicy),
     );
   }
 
@@ -289,7 +289,7 @@ export class FilterContentComponent implements OnChanges {
   private initializeGridStack(): void {
     console.log(
       '...initializing gridstack',
-      structuredClone(this.filterPolicy)
+      structuredClone(this.filterPolicy),
     );
 
     //> header
@@ -317,7 +317,7 @@ export class FilterContentComponent implements OnChanges {
       console.log(
         'body options',
         structuredClone(this.bodyOptions),
-        structuredClone(this.filterPolicy)
+        structuredClone(this.filterPolicy),
       );
 
       this.bodyGrid = GridStack.init(this.bodyOptions, body);
@@ -329,13 +329,13 @@ export class FilterContentComponent implements OnChanges {
       console.log(
         'grid init in body..',
         structuredClone(this.filterPolicy),
-        sections
+        sections,
       );
 
       console.log(
         '...check',
         structuredClone(sections),
-        structuredClone(filterBody)
+        structuredClone(filterBody),
       );
 
       // //>FilterGrid
@@ -619,7 +619,7 @@ export class FilterContentComponent implements OnChanges {
       console.log(
         'before footer grid init',
         structuredClone(this.footerOptions),
-        structuredClone(this.filterPolicy['footer'])
+        structuredClone(this.filterPolicy['footer']),
       );
 
       this.footerGrid = GridStack.init(this.footerOptions, footer);
@@ -652,7 +652,7 @@ export class FilterContentComponent implements OnChanges {
     } else if (data.fValue == false) {
       //> unchecked
       const index = this.filterChips.findIndex(
-        (obj: any) => obj.key === data.key
+        (obj: any) => obj.key === data.key,
       );
 
       console.log('unchecked index', index);
@@ -679,7 +679,7 @@ export class FilterContentComponent implements OnChanges {
       console.log(
         'apply filter clicked',
         structuredClone(this.filterChips),
-        structuredClone(this.groupByChips)
+        structuredClone(this.groupByChips),
       );
 
       this.filterChips.forEach((chip: any, i: number) => {
@@ -738,7 +738,7 @@ export class FilterContentComponent implements OnChanges {
         'on save: ',
         structuredClone(field),
         structuredClone(fieldViews),
-        structuredClone(this.filterPolicy)
+        structuredClone(this.filterPolicy),
       );
 
       this.createFields(field, fieldViews);
@@ -773,7 +773,7 @@ export class FilterContentComponent implements OnChanges {
       console.log(
         '...input for create fields',
         structuredClone(fields),
-        structuredClone(fieldViews)
+        structuredClone(fieldViews),
       );
 
       this.createFields(fields, fieldViews);
@@ -792,7 +792,7 @@ export class FilterContentComponent implements OnChanges {
       console.log(
         '...input for create existing field views',
         structuredClone(itemComponent),
-        structuredClone(item)
+        structuredClone(item),
       );
       this.createExistingFieldViews(itemComponent, item);
     } else {
@@ -800,7 +800,7 @@ export class FilterContentComponent implements OnChanges {
         'These are present now',
         keysInPolicy,
         item._id,
-        item
+        item,
         // structuredClone(this.filterPolicy)
       );
 
@@ -856,7 +856,7 @@ export class FilterContentComponent implements OnChanges {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -913,7 +913,7 @@ export class FilterContentComponent implements OnChanges {
           viewMapObj,
           fieldObj,
           result.savedData,
-          'existingField'
+          'existingField',
         );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -936,7 +936,7 @@ export class FilterContentComponent implements OnChanges {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -968,7 +968,7 @@ export class FilterContentComponent implements OnChanges {
         };
         console.log(
           '...input for insert in view map',
-          structuredClone(viewMapObj)
+          structuredClone(viewMapObj),
         );
 
         this.insertInViewMap(viewMapObj, field, result.savedData);
@@ -993,7 +993,7 @@ export class FilterContentComponent implements OnChanges {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
   // This updates viewMap on drag and drop of new fields
@@ -1001,14 +1001,14 @@ export class FilterContentComponent implements OnChanges {
     obj: any,
     field: FieldInterface,
     fieldView: FieldInterface,
-    action: string = 'create'
+    action: string = 'create',
   ) {
     console.log(
       '...input inside insert in view map',
       structuredClone(obj),
       structuredClone(field),
       structuredClone(fieldView),
-      structuredClone(action)
+      structuredClone(action),
     );
     let id: string = field._id || '';
     let savedChilds;
@@ -1019,7 +1019,7 @@ export class FilterContentComponent implements OnChanges {
       console.log(
         'before view map update',
         structuredClone(obj),
-        structuredClone(this.viewMap)
+        structuredClone(this.viewMap),
       );
 
       const userCredentials = this.commonService.getUserCredentials();
@@ -1061,7 +1061,7 @@ export class FilterContentComponent implements OnChanges {
               title: error.error.message,
             },
           });
-        }
+        },
       );
     }
   }

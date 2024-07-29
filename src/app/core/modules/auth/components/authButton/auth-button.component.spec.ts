@@ -8,7 +8,7 @@ describe('AuthButtonComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AuthButtonComponent]
+      declarations: [AuthButtonComponent],
     });
     fixture = TestBed.createComponent(AuthButtonComponent);
     component = fixture.componentInstance;

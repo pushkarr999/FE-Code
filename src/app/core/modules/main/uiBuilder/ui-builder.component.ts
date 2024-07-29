@@ -121,7 +121,7 @@ export class UiBuilderComponent {
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private dialog: MatDialog,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   field: FieldInterface = {
@@ -211,7 +211,7 @@ export class UiBuilderComponent {
               'This is deleted',
               widget,
 
-              element.fieldviews_id
+              element.fieldviews_id,
             );
             console.log('This is the node', widget.gridstackNode);
 
@@ -258,18 +258,18 @@ export class UiBuilderComponent {
                   if (this.viewMap != undefined) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['body'],
-                      element.fieldviews_id
+                      element.fieldviews_id,
                     );
                     if (this.viewMap['header'] && !removedFieldViewId) {
                       removedFieldViewId = removeFromViewMap(
                         this.viewMap['header'],
-                        element.fieldviews_id
+                        element.fieldviews_id,
                       );
                     }
                     if (this.viewMap['footer'] && !removedFieldViewId) {
                       removedFieldViewId = removeFromViewMap(
                         this.viewMap['footer'],
-                        element.fieldviews_id
+                        element.fieldviews_id,
                       );
                     }
                   }
@@ -298,7 +298,7 @@ export class UiBuilderComponent {
                         if (element._id == objectKeys[objectKeys.length - 1]) {
                           if (this.element._id)
                             this.commonService.setHandleFormDelete(
-                              this.element._id
+                              this.element._id,
                             );
                         }
                         // this.notifyMain();
@@ -323,7 +323,7 @@ export class UiBuilderComponent {
                             title: error.error.message,
                           },
                         });
-                      }
+                      },
                     );
                   }
                 },
@@ -338,7 +338,7 @@ export class UiBuilderComponent {
                       title: error.error.message,
                     },
                   });
-                }
+                },
               );
             }
           });
@@ -368,7 +368,7 @@ export class UiBuilderComponent {
           'Selected Element',
           elementKey,
           preSelectedElement,
-          this.gridsterPolicy
+          this.gridsterPolicy,
         );
         if (
           this.magicModeEnabled &&
@@ -386,7 +386,7 @@ export class UiBuilderComponent {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'ui'
+            elementKey.key + this.gridKey + 'ui',
           );
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
@@ -400,7 +400,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -415,7 +415,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui',
           );
 
           console.log('Inside third if', element);
@@ -431,7 +431,7 @@ export class UiBuilderComponent {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui'
+            preSelectedElement.key + this.gridKey + 'ui',
           );
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
@@ -621,19 +621,19 @@ export class UiBuilderComponent {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
+          newWidget: GridStackNode,
         ) => {
           console.log(
             '...inside ui builder',
             structuredClone(this.gridsterPolicy),
             this.gridKey,
             previousWidget,
-            newWidget
+            newWidget,
           );
 
           this.commonService.setWidgetDropped(previousWidget.el);
           let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content'
+            '.grid-stack-content',
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
@@ -754,7 +754,7 @@ export class UiBuilderComponent {
               console.log(
                 'apis done',
                 structuredClone(this.gridsterPolicy),
-                this.newField
+                this.newField,
               );
               if (this.gridsterPolicy[this.newField]) {
                 console.log('passed...');
@@ -769,10 +769,10 @@ export class UiBuilderComponent {
           console.log(
             'Removed widget that was dragged out of grid:',
             id,
-            dropId
+            dropId,
           );
           console.log('Added widget in dropped grid:', previousWidget.el?.id);
-        }
+        },
       );
       this.grid.on('drag', (event) => {
         console.log('Getting drag event ', event);
@@ -830,7 +830,7 @@ export class UiBuilderComponent {
             flattenObj(this.columns[node.id]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
           fieldViews = unflattenObject(fieldViews);
 
@@ -887,7 +887,7 @@ export class UiBuilderComponent {
                     },
                   });
                   console.log('error while updating', error);
-                }
+                },
               );
             }
           }
@@ -906,7 +906,7 @@ export class UiBuilderComponent {
             flattenObj(this.columns[item]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
           fieldViews = unflattenObject(fieldViews);
 
@@ -962,7 +962,7 @@ export class UiBuilderComponent {
                     },
                   });
                   console.log('error while updating', error);
-                }
+                },
               );
             }
           }
@@ -981,7 +981,7 @@ export class UiBuilderComponent {
           flattenObj(this.gridsterPolicy[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
         if (fieldViews['1240'].layout !== undefined) {
@@ -1060,7 +1060,7 @@ export class UiBuilderComponent {
     console.log(
       'A change has happened',
       changes['gridsterPolicy'],
-      this.gridsterElement
+      this.gridsterElement,
     );
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
       console.log('A change has happened', changes);
@@ -1133,7 +1133,7 @@ export class UiBuilderComponent {
         '...input for creating fields',
         droppedElement.data,
         structuredClone(fields),
-        structuredClone(fieldViews)
+        structuredClone(fieldViews),
       );
       if (id == '0' || id == '3') {
         this.createFields(fields, fieldViews);
@@ -1153,7 +1153,7 @@ export class UiBuilderComponent {
   openNavDialog(
     fields: FieldInterface,
     fieldViews: FieldInterface,
-    dropId: any
+    dropId: any,
   ) {
     const dialogRef = this.dialog.open(NavBarModalComponent, {
       height: '620px',
@@ -1190,7 +1190,7 @@ export class UiBuilderComponent {
         flattenObj(this.gridsterPolicy[item]),
         fields,
         fieldViews,
-        extra
+        extra,
       );
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
@@ -1233,7 +1233,7 @@ export class UiBuilderComponent {
               },
             });
             console.log('error while updating', error);
-          }
+          },
         );
       }
     }
@@ -1281,7 +1281,7 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
   }
 
@@ -1353,7 +1353,7 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
   }
 
@@ -1393,13 +1393,13 @@ export class UiBuilderComponent {
           fieldKey,
           viewMapObj.fieldviews_id,
           fieldViews,
-          field
+          field,
         );
 
         console.log(
           'before insertInViewMapTemp',
           structuredClone(this.viewMap),
-          structuredClone(this.viewMapId)
+          structuredClone(this.viewMapId),
         );
 
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -1424,7 +1424,7 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
   }
 
@@ -1492,7 +1492,7 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
 
     let newField = {
@@ -1528,13 +1528,13 @@ export class UiBuilderComponent {
     fieldKey: string,
     fieldviews_id: string,
     fieldViews: any,
-    field: any
+    field: any,
   ) {
     console.log(
       'input data for insert in view map temp..',
       structuredClone(field),
       structuredClone(fieldViews),
-      structuredClone(fieldviews_id)
+      structuredClone(fieldviews_id),
     );
 
     let id: string = fieldId || '';
@@ -1575,7 +1575,7 @@ export class UiBuilderComponent {
     console.log(
       'before update',
       structuredClone(this.viewMap),
-      structuredClone(this.viewMapId)
+      structuredClone(this.viewMapId),
     );
 
     this.backendService.updateAPI(data).subscribe(
@@ -1606,7 +1606,7 @@ export class UiBuilderComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
 
     let newField = {
@@ -1619,7 +1619,7 @@ export class UiBuilderComponent {
     console.log(
       'New field in ui builder ',
       structuredClone(newField),
-      insertFieldViewsIntoScreenSize(newField)
+      insertFieldViewsIntoScreenSize(newField),
     );
     // ! SEVERE SCREEN SIZE HARDCODE
     if (newField['1240'] && isNotPresent(newField['1240'].visible)) {

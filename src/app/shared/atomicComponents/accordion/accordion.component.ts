@@ -27,7 +27,10 @@ export class AccordionComponent {
   };
   rows: number = 2;
   magicModeEnabled: boolean = false;
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
 
   ngOnInit() {
     for (let child in this.element.childs) {

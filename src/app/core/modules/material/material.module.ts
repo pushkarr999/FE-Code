@@ -89,8 +89,8 @@ import { MatRadioGroup, MatRadioModule } from '@angular/material/radio';
     },
     {
       provide: 'MAT_DAILOG_DATA',
-      useValue: {}
-    }
+      useValue: {},
+    },
   ],
 })
 export class MaterialModule {}

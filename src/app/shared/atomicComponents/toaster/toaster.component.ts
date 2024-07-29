@@ -12,7 +12,7 @@ import {
 export class ToasterComponent implements OnInit {
   constructor(
     @Inject(MAT_SNACK_BAR_DATA) public data: any,
-    private snackBarRef: MatSnackBar
+    private snackBarRef: MatSnackBar,
   ) {}
   ngOnInit(): void {
     if (this.data.title.length > 60) {

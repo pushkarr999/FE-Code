@@ -18,7 +18,10 @@ export class ButtonComponent {
   isMagicMode: boolean = false;
   isLoading: boolean = false;
 
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
 
   ngOnInit() {
     if (this.router.url.includes('magic')) {

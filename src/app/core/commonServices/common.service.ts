@@ -107,7 +107,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -278,7 +278,7 @@ export class CommonService {
       console.log(
         'SETTING IN LOCALSTORAGE TOKEN ',
         rememberMe,
-        typeof rememberMe
+        typeof rememberMe,
       );
       localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('refreshToken', refreshToken);
@@ -454,7 +454,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem(
           'lastElement',
-          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
+          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1]),
         );
       }
     } catch (error) {

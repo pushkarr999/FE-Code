@@ -186,7 +186,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         flattenObj(this.gridsterPolicy[item]),
         fields,
         fieldViews,
-        extra
+        extra,
       );
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
@@ -208,7 +208,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         },
         (error: any) => {
           console.log('!! error from updateAPI', error);
-        }
+        },
       );
     }
   }
@@ -219,7 +219,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
   private observer!: MutationObserver;
   private debounceTimeout: any;
@@ -263,7 +263,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'form'
+              preSelectedElement.key + this.gridKey + 'form',
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -366,7 +366,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           'Selected Element',
           elementKey,
           preSelectedElement,
-          this.gridsterPolicy
+          this.gridsterPolicy,
         );
 
         if (
@@ -385,7 +385,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'form'
+            elementKey.key + this.gridKey + 'form',
           );
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
@@ -398,7 +398,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'form'
+            preSelectedElement.key + this.gridKey + 'form',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -412,7 +412,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'form'
+            preSelectedElement.key + this.gridKey + 'form',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -427,7 +427,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridsterPolicy[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'form'
+            preSelectedElement.key + this.gridKey + 'form',
           );
           this.commonService.handleSelect({
             field: this.gridsterPolicy[preSelectedElement.key],
@@ -456,7 +456,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             'This is deleted',
             widget,
 
-            element.fieldviews_id
+            element.fieldviews_id,
           );
           console.log('This is the node', widget.gridstackNode.id);
 
@@ -503,18 +503,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 if (this.viewMap != undefined) {
                   removedFieldViewId = removeFromViewMap(
                     this.viewMap['body'],
-                    element.fieldviews_id
+                    element.fieldviews_id,
                   );
                   if (this.viewMap['header'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['header'],
-                      element.fieldviews_id
+                      element.fieldviews_id,
                     );
                   }
                   if (this.viewMap['footer'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['footer'],
-                      element.fieldviews_id
+                      element.fieldviews_id,
                     );
                   }
                 }
@@ -542,7 +542,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         result,
                         element._id,
                         objectKeys[objectKeys.length - 1],
-                        this.element._id
+                        this.element._id,
                       );
                       this.commonService.setCompleteViewMap(result.data);
                       this.grid.removeWidget(widget);
@@ -551,7 +551,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
                         if (this.element._id)
                           this.commonService.setHandleFormDelete(
-                            this.element._id
+                            this.element._id,
                           );
                       }
                       // this.notifyMain();
@@ -576,7 +576,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                           title: error.error.message,
                         },
                       });
-                    }
+                    },
                   );
                 }
               },
@@ -591,7 +591,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     title: error?.error?.message || 'An Error Occurred',
                   },
                 });
-              }
+              },
             );
           }
         });
@@ -656,7 +656,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.observer = new MutationObserver(() => {
       if (formElement) {
         const children = formElement.querySelectorAll(
-          '.grid-stack-placeholder'
+          '.grid-stack-placeholder',
         );
         if (children.length > 0) {
           this.renderer.setStyle(formElement, 'border', '1px solid red');
@@ -716,7 +716,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           'background-size',
           `100px 62px, calc(${
             100 / (this.grid.getColumn() as number)
-          }% + 0px) 100px, 20px 20px, 20px 20px`
+          }% + 0px) 100px, 20px 20px, 20px 20px`,
         );
         console.log('Initializing gridstack', this.grid);
 
@@ -774,13 +774,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
+          newWidget: GridStackNode,
         ) => {
           console.log('This is dropped', previousWidget.el);
 
           console.log('All grid items', this.grid.save());
           let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content'
+            '.grid-stack-content',
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
@@ -839,7 +839,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               this.commonService.setWidgetDropped(previousWidget.el);
             }
           }
-        }
+        },
       );
     }
   }
@@ -862,7 +862,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     key: any,
     parentIdx: number,
     childIndex: number,
-    childKey: any
+    childKey: any,
   ) {
     let childGroup = this.fieldsFormArray.controls[parentIdx].get(key);
 
@@ -882,7 +882,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           flattenObj(this.gridsterPolicy[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -942,7 +942,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 },
               });
               console.log('error while updating', error);
-            }
+            },
           );
         }
         console.log('This is the changed fieldview', fieldViews);
@@ -953,7 +953,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   openValOptionsDialog(
     fields: FieldInterface,
     fieldViews: FieldInterface,
-    action: string
+    action: string,
   ): void {
     const dialogRef = this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
@@ -971,7 +971,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           (r: { id: number; label: string; key: string; edit: boolean }) => ({
             label: r.label,
             key: r.key,
-          })
+          }),
         );
         console.log('Fields ', fields, 'fieldViews', fieldViews);
         console.log(valOptions, 'The valoptions dialog was closed');
@@ -984,7 +984,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   openRelatedDialog(
     fields: FieldInterface,
     fieldViews: FieldInterface,
-    buttonId: string
+    buttonId: string,
   ): void {
     const dialogRef = this.dialog.open(RelatedModalComponent, {
       height: '539px',
@@ -997,7 +997,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         'helo',
         result,
         'The RelatedModal dialog was closed breadcrumb:',
-        result.breadcrumb
+        result.breadcrumb,
       );
       if (result.buttonId == '6') {
         const relations = {
@@ -1058,7 +1058,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   onEmptyCellForm(item: any, itemComponent: any, id: string) {
     const keysInPolicy = Object.keys(
-      structuredClone(this.gridsterPolicy) || {}
+      structuredClone(this.gridsterPolicy) || {},
     );
 
     let action = item['action'];
@@ -1151,7 +1151,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -1208,7 +1208,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           viewMapObj,
           fieldObj,
           result.savedData,
-          'existingField'
+          'existingField',
         );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1231,7 +1231,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -1287,7 +1287,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -1296,7 +1296,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     obj: any,
     field: FieldInterface,
     fieldView: FieldInterface,
-    action: string = 'create'
+    action: string = 'create',
   ) {
     let id: string = field._id || '';
     if (id !== '') {
@@ -1389,7 +1389,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             title: error.error.message,
           },
         });
-      }
+      },
     );
 
     // ! ---------------------------
@@ -1442,7 +1442,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.booleanValidator]
+            [this.booleanValidator],
           ),
         });
         break;
@@ -1450,7 +1450,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.integerValidator]
+            [this.integerValidator],
           ),
         });
         break;
@@ -1458,7 +1458,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.shortTextValidator]
+            [this.shortTextValidator],
           ),
         });
         break;
@@ -1466,7 +1466,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.longTextValidator]
+            [this.longTextValidator],
           ),
         });
         break;
@@ -1477,7 +1477,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               value: item.fValue,
               disabled: !item?.canEdit,
             },
-            []
+            [],
           ),
         });
         break;
@@ -1544,7 +1544,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item = structuredClone(item);
       const editMode = this.commonService.getEditMode();
       const newValue = mergeArrayOfObjects(
-        structuredClone(this.fieldsFormArray.value)
+        structuredClone(this.fieldsFormArray.value),
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);

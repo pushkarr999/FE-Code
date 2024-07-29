@@ -12,7 +12,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class CustomCheckBoxComponent {
   constructor(
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
   @Input() element!: FieldInterface;
   @Input() completeElement!: FieldInterface;
@@ -21,7 +21,7 @@ export class CustomCheckBoxComponent {
     console.log(
       'custom checkbox init...',
       structuredClone(this.element),
-      structuredClone(this.completeElement)
+      structuredClone(this.completeElement),
     );
   }
   selectedElement(event: any) {
@@ -33,7 +33,7 @@ export class CustomCheckBoxComponent {
     console.log(
       'checked...',
       structuredClone(this.element),
-      structuredClone(this.completeElement)
+      structuredClone(this.completeElement),
     );
   }
   deleteClicked() {}

@@ -131,7 +131,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   dynamicallyAddedStyle!: any;
@@ -187,7 +187,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   private initializeGridStack(toggle?: boolean): void {
     let element = document.getElementById(
-      this.element._id + this.gridKey + 'table'
+      this.element._id + this.gridKey + 'table',
     );
     let emptySpace = document.getElementById('emptyTableSpace');
 
@@ -227,7 +227,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             ? this.maxColumnsInTable
             : this.totalColumnsInTable) *
             width) /
-            this.viewPortColumns
+            this.viewPortColumns,
         );
 
         this.rowOptions = {
@@ -275,7 +275,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.renderer.setStyle(
               emptySpace,
               'width',
-              `${emptySpaceInPixels}px`
+              `${emptySpaceInPixels}px`,
             );
           }, 50);
         } else {
@@ -287,20 +287,23 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.renderer.setStyle(element, 'width', `${widthScroll}px`);
         this.previousStateOfGridHashMapForResize = this.grid
           .getGridItems()
-          .reduce((acc, item) => {
-            const gridItem = {
-              x: parseInt(item.getAttribute('gs-x') || '1'),
-              y: parseInt(item.getAttribute('gs-y') || '1'),
-              h: item.getAttribute('gs-h'),
-              id: item.getAttribute('gs-id'),
-              w: parseInt(item.getAttribute('gs-w') || '1'),
-              el: item,
-            };
-            if (gridItem.id) acc[gridItem.id] = gridItem;
-            return acc;
-          }, {} as { [key: string]: any });
+          .reduce(
+            (acc, item) => {
+              const gridItem = {
+                x: parseInt(item.getAttribute('gs-x') || '1'),
+                y: parseInt(item.getAttribute('gs-y') || '1'),
+                h: item.getAttribute('gs-h'),
+                id: item.getAttribute('gs-id'),
+                w: parseInt(item.getAttribute('gs-w') || '1'),
+                el: item,
+              };
+              if (gridItem.id) acc[gridItem.id] = gridItem;
+              return acc;
+            },
+            {} as { [key: string]: any },
+          );
         this.sortedPreviousStateOfGridHashMapForResize = Object.keys(
-          this.previousStateOfGridHashMapForResize
+          this.previousStateOfGridHashMapForResize,
         ).sort((a, b) => {
           const valueA = this.previousStateOfGridHashMapForResize[a].x;
           const valueB = this.previousStateOfGridHashMapForResize[b].x;
@@ -346,9 +349,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.grid.update(this.previousStateOfGridHashMapForResize[item].el, {
             x: currentX + stepSize,
           });
-          this.resizedItems[
-            this.previousStateOfGridHashMapForResize[item].id
-          ] = 1;
+          this.resizedItems[this.previousStateOfGridHashMapForResize[item].id] =
+            1;
           this.previousStateOfGridHashMapForResize[item].x =
             currentX + stepSize;
         }
@@ -392,7 +394,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log(
       'These are the keys for resize',
       keys,
-      this.sortedPreviousStateOfGridHashMapForResize
+      this.sortedPreviousStateOfGridHashMapForResize,
     );
 
     keys.forEach((key: string, index) => {
@@ -413,7 +415,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           flattenObj(this.columns[field_id]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -445,7 +447,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           console.log(
             'This is the changed fieldview',
             fieldViewData.data,
-            indexOfKey
+            indexOfKey,
           );
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
@@ -483,7 +485,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 },
               });
               console.log('error while updating', error);
-            }
+            },
           );
         }
       }
@@ -513,7 +515,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.previousStateOfGridHashMapForResize[this.checkKey].el,
       {
         noResize: true,
-      }
+      },
     );
     this.grid.on('dragstop', (event: Event, items: GridStackNode[]) => {
       this.tableFieldDragStop = true;
@@ -527,21 +529,24 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       this.previousStateOfGridHashMapForResize = this.grid
         .getGridItems()
-        .reduce((acc, item) => {
-          const gridItem = {
-            x: parseInt(item.getAttribute('gs-x') || '1'),
-            y: parseInt(item.getAttribute('gs-y') || '1'),
-            h: item.getAttribute('gs-h'),
-            id: item.getAttribute('gs-id'),
-            w: parseInt(item.getAttribute('gs-w') || '1'),
-            el: item,
-          };
-          if (gridItem.id) acc[gridItem.id] = gridItem;
-          return acc;
-        }, {} as { [key: string]: any });
+        .reduce(
+          (acc, item) => {
+            const gridItem = {
+              x: parseInt(item.getAttribute('gs-x') || '1'),
+              y: parseInt(item.getAttribute('gs-y') || '1'),
+              h: item.getAttribute('gs-h'),
+              id: item.getAttribute('gs-id'),
+              w: parseInt(item.getAttribute('gs-w') || '1'),
+              el: item,
+            };
+            if (gridItem.id) acc[gridItem.id] = gridItem;
+            return acc;
+          },
+          {} as { [key: string]: any },
+        );
 
       this.sortedPreviousStateOfGridHashMapForResize = Object.keys(
-        this.previousStateOfGridHashMapForResize
+        this.previousStateOfGridHashMapForResize,
       ).sort((a, b) => {
         const valueA = this.previousStateOfGridHashMapForResize[a].x;
         const valueB = this.previousStateOfGridHashMapForResize[b].x;
@@ -557,7 +562,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       (
         event: Event,
         previousWidget: GridStackNode,
-        newWidget: GridStackNode
+        newWidget: GridStackNode,
       ) => {
         let lastColumn =
           this.previousStateOfGridHashMapForResize[
@@ -585,7 +590,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           });
         } else {
           let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content'
+            '.grid-stack-content',
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id;
@@ -633,7 +638,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           console.log('Removed widget that was dragged out of grid:', id);
           console.log('Added widget in dropped grid:', previousWidget.el?.id);
         }
-      }
+      },
     );
 
     this.grid.on('resize', (event: Event, item: GridItemHTMLElement) => {
@@ -646,7 +651,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.sortedPreviousStateOfGridHashMapForResize[
             this.sortedPreviousStateOfGridHashMapForResize.length - 1
           ]
-        ]
+        ],
       );
       let allowResize = true;
 
@@ -816,7 +821,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'table'
+              preSelectedElement.key + this.gridKey + 'table',
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -831,7 +836,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'column'
+              preSelectedElement.key + this.gridKey + 'column',
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -873,7 +878,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           console.log(
             'This is deleted',
             widget.gridstackNode.id,
-            element.fieldviews_id
+            element.fieldviews_id,
           );
           if (widget.gridstackNode.id == element.fieldviews_id) {
             if (this.columns !== undefined) {
@@ -910,7 +915,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       .getWidgetDragStop()
       .subscribe(({ event: Event, element: GridHTMLElement }) => {
         let element = document.getElementById(
-          this.element._id + this.gridKey + 'table'
+          this.element._id + this.gridKey + 'table',
         );
         this.grid.batchUpdate(true);
 
@@ -964,7 +969,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           'Selected Element in table',
           elementKey,
           preSelectedElement,
-          this.columns
+          this.columns,
         );
 
         if (
@@ -984,7 +989,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'column'
+            elementKey.key + this.gridKey + 'column',
           );
 
           if (element !== undefined) {
@@ -1000,7 +1005,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.columns[elementKey.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'column'
+            preSelectedElement.key + this.gridKey + 'column',
           );
 
           console.log('Inside third if', element);
@@ -1014,7 +1019,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             preSelectedElement.grid == GRID_TYPES[6] &&
             preSelectedElement.key !== elementKey.key &&
             this.columns !== undefined &&
-            this.columns[preSelectedElement.key] !== undefined
+            this.columns[preSelectedElement.key] !== undefined,
         );
 
         if (
@@ -1025,7 +1030,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.columns[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'column'
+            preSelectedElement.key + this.gridKey + 'column',
           );
 
           console.log('Inside third if', element);
@@ -1043,7 +1048,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.columns[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'column'
+            preSelectedElement.key + this.gridKey + 'column',
           );
 
           this.commonService.handleSelect({
@@ -1079,7 +1084,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'tableBorder'
+            elementKey.key + this.gridKey + 'tableBorder',
           );
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
@@ -1092,7 +1097,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'tableBorder'
+            preSelectedElement.key + this.gridKey + 'tableBorder',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -1106,7 +1111,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'tableBorder'
+            preSelectedElement.key + this.gridKey + 'tableBorder',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -1121,7 +1126,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'tableBorder'
+            preSelectedElement.key + this.gridKey + 'tableBorder',
           );
           this.commonService.handleSelect({
             field: this.element,
@@ -1247,7 +1252,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       cols,
       this.totalCols,
       structuredClone(this.columns),
-      numCols
+      numCols,
     );
 
     if (cols < this.totalCols) {
@@ -1264,7 +1269,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             if (index != minIndex) {
               console.log(
                 'This is minIndex',
-                structuredClone(this.columns[key])
+                structuredClone(this.columns[key]),
               );
               screenSize.layout.x = screenSize.layout.x + distributeCols;
             }
@@ -1317,14 +1322,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
                 if (!this.gridsterScrollContainer) {
                   console.error(
-                    'Could not find the gridster scroll container.'
+                    'Could not find the gridster scroll container.',
                   );
                 }
                 this.autoResizing = true;
               },
               (err) => {
                 console.log('search error: ', err);
-              }
+              },
             );
             setTimeout(() => {
               this.autoResizing = false;
@@ -1420,18 +1425,18 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (this.viewMap != undefined) {
           removedFieldViewId = removeFromViewMap(
             this.viewMap['body'],
-            fieldViewId
+            fieldViewId,
           );
           if (this.viewMap['header'] && !removedFieldViewId) {
             removedFieldViewId = removeFromViewMap(
               this.viewMap['header'],
-              fieldViewId
+              fieldViewId,
             );
           }
           if (this.viewMap['footer'] && !removedFieldViewId) {
             removedFieldViewId = removeFromViewMap(
               this.viewMap['footer'],
-              fieldViewId
+              fieldViewId,
             );
           }
         }
@@ -1485,7 +1490,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   title: error.error.message,
                 },
               });
-            }
+            },
           );
         }
       },
@@ -1500,7 +1505,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -1774,7 +1779,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           flattenObj(this.columns[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -1839,7 +1844,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 },
               });
               console.log('error while updating', error);
-            }
+            },
           );
         }
         console.log('This is the changed fieldview', fieldViews);
@@ -1860,14 +1865,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
         const valueA = this.previousStateOfGridHashMapForResize[a].x;
         const valueB = this.previousStateOfGridHashMapForResize[b].x;
         return valueA - valueB;
-      }
+      },
     );
 
     let index = 0;
     for (let item of keys) {
       console.log(
         'Action is this',
-        this.previousStateOfGridHashMapForResize[item]
+        this.previousStateOfGridHashMapForResize[item],
       );
       let currentX = this.previousStateOfGridHashMapForResize[item].x;
       let currentW = this.previousStateOfGridHashMapForResize[item].w;
@@ -2053,7 +2058,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       },
       (err) => {
         console.log('search error: ', err);
-      }
+      },
     );
   }
 
@@ -2061,7 +2066,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     fieldId: string,
     fieldKey: string,
     fieldviews_id: string,
-    fieldViews: any
+    fieldViews: any,
   ) {
     console.log('updateViewMap ', fieldId, fieldKey, fieldviews_id, fieldViews);
     //handle a case in if where the obj goes inside child
@@ -2109,7 +2114,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         console.log(
           'changed items',
           this.changedItems,
-          this.totalUpdateCallsAfterDrop
+          this.totalUpdateCallsAfterDrop,
         );
 
         //When dropped after the last column
@@ -2121,7 +2126,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       },
       (err) => {
         console.log('search error: ', err);
-      }
+      },
     );
     this.callResize = false;
   }
@@ -2162,7 +2167,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             flattenObj(this.columns[field_id]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
           fieldViews = unflattenObject(fieldViews);
 
@@ -2217,7 +2222,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   },
                 });
                 console.log('error while updating', error);
-              }
+              },
             );
           }
           console.log('This is the changed fieldview', fieldViews);
@@ -2258,7 +2263,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             flattenObj(this.columns[field_id]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
           fieldViews = unflattenObject(fieldViews);
 
@@ -2313,7 +2318,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   },
                 });
                 console.log('error while updating', error);
-              }
+              },
             );
           }
           console.log('This is the changed fieldview', fieldViews);
@@ -2343,7 +2348,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       },
       (err) => {
         console.log('search error: ', err);
-      }
+      },
     );
   }
 
@@ -2389,13 +2394,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
           fieldId,
           fieldKey,
           result.data[0].data._id,
-          fieldViews
+          fieldViews,
         );
         // this.insertInViewMap(viewMapObj, field, result.savedData);
       },
       (err) => {
         console.log('search error: ', err);
-      }
+      },
     );
   }
 
@@ -2678,7 +2683,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.hamburgerItems,
         hamKeys,
         changedKeys,
-        updatedFieldViewX
+        updatedFieldViewX,
       );
 
       changedKeys.forEach((key: any, i: number) => {
@@ -2690,7 +2695,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             flattenObj(this.hamburgerItems[key.id]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
 
           fieldViews = unflattenObject(fieldViews);
@@ -2741,7 +2746,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   },
                 });
                 console.log('error while updating', error);
-              }
+              },
             );
           }
         }

@@ -4,19 +4,26 @@
       [gridsterOptions]="headerAndFooterGridsterOptions" [gridsterPolicy]="headerPolicy"></app-ui-builder>
   </div> -->
 
-
   <div class="popupHeader">
     <div class="headerContainer">
       <app-label-text [item]="headerPolicy"></app-label-text>
-      <mat-icon class="modalCross" svgIcon="modalcross" (click)="close()"></mat-icon>
+      <mat-icon
+        class="modalCross"
+        svgIcon="modalcross"
+        (click)="close()"
+      ></mat-icon>
     </div>
     <!-- X -->
   </div>
 
-
   <div class="popupBody">
-    <app-ui-builder #popupBody [bgColor]="'#484C50'" [gridsterOptions]="bodyGridsterOptions"
-      [gridsterPolicy]="bodyPolicy" [inputValue]="inputValue"></app-ui-builder>
+    <app-ui-builder
+      #popupBody
+      [bgColor]="'#484C50'"
+      [gridsterOptions]="bodyGridsterOptions"
+      [gridsterPolicy]="bodyPolicy"
+      [inputValue]="inputValue"
+    ></app-ui-builder>
   </div>
 
   <div class="popupFooter">

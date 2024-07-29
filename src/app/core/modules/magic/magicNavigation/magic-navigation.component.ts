@@ -60,7 +60,7 @@ export class MagicNavigationComponent implements OnInit {
   constructor(
     private router: Router,
     private commonService: CommonService,
-    private activeRoute: ActivatedRoute
+    private activeRoute: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
@@ -109,7 +109,7 @@ export class MagicNavigationComponent implements OnInit {
           if (typeof nav == 'object' && Object.keys(nav).length > 0)
             this.navbarPolicy = nav;
           this.populateNavigationType(nav['body']);
-        }
+        },
       );
   }
   selectView(index: number, url: string) {
@@ -154,7 +154,7 @@ export class MagicNavigationComponent implements OnInit {
           VAL_REPRESENTATION[navBar[key][1240].valRepresentation] == 'ACCORDION'
         ) {
           this.populateNavigationType(
-            navBar[key].childs as { [key: string]: FieldInterface }
+            navBar[key].childs as { [key: string]: FieldInterface },
           );
         }
       });

@@ -52,7 +52,7 @@
   width: 1rem;
   left: 6px;
   bottom: 4px;
-  background-color: #373A3D;
+  background-color: #373a3d;
   border-radius: 50%;
   -webkit-transition: 0.4s;
   transition: 0.4s;
@@ -61,15 +61,14 @@
 input:checked + .slider:before {
   background-color: #f8f9fa;
 }
-input:hover  {
+input:hover {
   background-color: #f8f9fa;
 }
 .checked {
   background-color: #30d5c8;
 }
 .checked:hover {
-  background-color: #29AEA4;
-  ;
+  background-color: #29aea4;
 }
 
 input:focus + .slider {
