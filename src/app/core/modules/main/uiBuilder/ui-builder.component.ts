@@ -1277,7 +1277,10 @@ export class UiBuilderComponent {
             margin: 0,
             float: false,
             minRow: 10,
-            acceptWidgets: true,
+            acceptWidgets:
+              this.gridstackOptions !== undefined
+                ? this.gridstackOptions.acceptWidgets
+                : true,
             draggable: {
               handle: '.drag',
               scroll: true,
