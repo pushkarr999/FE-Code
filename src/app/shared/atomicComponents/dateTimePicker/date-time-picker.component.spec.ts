@@ -8,7 +8,7 @@ describe('DateTimePickerComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DateTimePickerComponent]
+      declarations: [DateTimePickerComponent],
     });
     fixture = TestBed.createComponent(DateTimePickerComponent);
     component = fixture.componentInstance;

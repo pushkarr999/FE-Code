@@ -218,7 +218,7 @@ td {
 .listViewSelect {
   width: 16px;
   margin-top: 0.25rem;
-  margin-left: 0.75rem;
+  margin-left: 0.5rem;
   cursor: pointer;
 }
 
@@ -231,7 +231,6 @@ td {
 }
 
 .grid-stack {
-  height: 100% !important;
   position: relative;
 }
 
@@ -247,9 +246,29 @@ td {
   text-overflow: ellipsis;
   overflow: hidden;
 }
-.hiddenElement {
-  border: 1px solid #e6e6e6;
-  // background-color: #e6e6e6;
+
+.emptyColumn {
+  height: 34px;
+  z-index: 100;
+
+  position: absolute;
+  background-color: var(--table-header-color);
+}
+
+.tableClass {
+  border: 0ch;
+  .grid-stack-placeholder > .placeholder-content {
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0;
+    position: absolute;
+    width: auto;
+  }
+}
+
+.emptyTableSpace {
+  position: absolute;
+  right: 0;
+  height: 100%;
   background: repeating-linear-gradient(
     45deg,
     #e6e6e6,
@@ -258,15 +277,42 @@ td {
     #f7f8f9 20px
   );
 }
-.hiddenHeader {
-  border-color: #eaf1f8 !important;
-  background: repeating-linear-gradient(
-    45deg,
-    #eaf1f8,
-    #eaf1f8 10px,
-    #e5ecf6 10px,
-    #e5ecf6 20px
-  );
+
+::ng-deep.hamburgerMenu {
+  width: 12.5rem !important; //calculate this dynamically
+  height: auto !important;
+  max-height: 15rem !important;
+  display: block !important;
+  overflow: hidden !important;
+}
+
+.grid-content {
+  width: calc(100% - 2rem);
+  display: flex;
+  height: 100%;
+  justify-content: space-between;
+  padding-inline: 1rem;
+  align-items: center;
+}
+
+.hamburgerOptions {
+  display: block !important;
+  padding-inline: 1rem;
+  padding-block: 0.1rem;
+  overflow: hidden;
+  cursor: pointer;
+
+  font-size: var(--tabs-header-font-size);
+  font-weight: var(--tabs-header-font-weight);
+  line-height: var(--tabs-header-line-height);
+  color: var(--body-regular);
+  .grid-stack-content {
+    height: 100%;
+  }
+}
+
+::ng-deep .grid-stack > .grid-stack-item {
+  min-width: 0 !important;
 }
 
 .emptyColumn {

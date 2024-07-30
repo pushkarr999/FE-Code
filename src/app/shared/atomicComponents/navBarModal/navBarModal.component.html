@@ -29,12 +29,12 @@
           placeholder="Enter Label"
         />
       </div>
-      <div class="inputItem" style="pointer-events: none">
+      <div class="inputItem" style="pointer-events: auto">
         <label class="modelLabel">Key:</label>
         <input
           type="text"
+          [(ngModel)]="transformedKey"
           [value]="transformedKey"
-          readonly
           placeholder="Key"
         />
       </div>
@@ -43,8 +43,8 @@
         <select
           id="type"
           name="type"
-          #selectedOption
-          (change)="onOptionSelected(selectedOption.value, 'type')"
+          #selectedtype
+          (change)="onOptionSelected(selectedtype.value, 'type')"
         >
           <option class="modelLabel" selected value="no">No</option>
           <option class="modelLabel" value="yes">Yes</option>
@@ -55,8 +55,8 @@
         <select
           id="databaseType"
           name="databaseType"
-          #selectedOption
-          (change)="onOptionSelected(selectedOption.value, 'database')"
+          #selectedDb
+          (change)="onOptionSelected(selectedDb.value, 'database')"
         >
           <option class="modelLabel" selected value="application">
             Application

@@ -3,14 +3,14 @@ import { RouterModule, Routes } from '@angular/router';
 import { ListViewComponent } from './listViewComponent/list-view-component.component';
 
 const routes: Routes = [
-    {
-        path: '',
-        component: ListViewComponent
-    },
+  {
+    path: '',
+    component: ListViewComponent,
+  },
 ];
 
 @NgModule({
-    imports: [RouterModule.forChild(routes)],
-    exports: [RouterModule]
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
 })
-export class ListViewRoutingModule { }
+export class ListViewRoutingModule {}

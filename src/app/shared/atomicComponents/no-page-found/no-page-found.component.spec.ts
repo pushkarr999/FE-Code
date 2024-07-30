@@ -8,7 +8,7 @@ describe('NoPageFoundComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [NoPageFoundComponent]
+      declarations: [NoPageFoundComponent],
     });
     fixture = TestBed.createComponent(NoPageFoundComponent);
     component = fixture.componentInstance;

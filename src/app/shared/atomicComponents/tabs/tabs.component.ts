@@ -47,6 +47,7 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-tabs',
@@ -90,10 +91,10 @@ export class TabsComponent implements AfterViewInit {
   lastTabValue!: any;
   lastTabIndex: number = 0;
   commonApiData = {
-    orgs_id: '00000002',
-    departments_id: '00000001',
-    users_id: '00000001',
-    roles_id: '00000001',
+    // orgs_id: '00000002',
+    // departments_id: '00000001',
+    // users_id: '00000001',
+    // roles_id: '00000001',
   };
   fieldData: Array<FieldInterface> = [];
   fieldViewData: Array<any> = [];
@@ -106,15 +107,16 @@ export class TabsComponent implements AfterViewInit {
   tabChilds: any;
   reOrderTabs: boolean = true;
   cloneTabs: any;
-
+  collection!: string;
   @ViewChild('scrollableTabHeader') scrollableTabHeader!: ElementRef;
   @ViewChild('header') header!: ElementRef;
-
+  activatedRouteSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   getObjectKeys(obj: FieldInterface): string[] {
@@ -128,6 +130,13 @@ export class TabsComponent implements AfterViewInit {
 
   ngOnInit() {
     //set Tab Index or get if re-init
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      },
+    );
     this.magicModeEnabled = this.commonService.getMagicMode();
 
     this.cloneTabs = structuredClone(this.element.childs);
@@ -229,7 +238,7 @@ export class TabsComponent implements AfterViewInit {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + 'tabs'
+              preSelectedElement.key + 'tabs',
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -247,7 +256,7 @@ export class TabsComponent implements AfterViewInit {
           'Selected Element',
           elementKey,
           preSelectedElement,
-          this.tabs
+          this.tabs,
         );
 
         if (
@@ -314,7 +323,7 @@ export class TabsComponent implements AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'tabs'
+            preSelectedElement.key + 'tabs',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -328,7 +337,7 @@ export class TabsComponent implements AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'tabs'
+            preSelectedElement.key + 'tabs',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -343,7 +352,7 @@ export class TabsComponent implements AfterViewInit {
           this.element !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + 'tabs'
+            preSelectedElement.key + 'tabs',
           );
           this.commonService.handleSelect({
             field: this.element,
@@ -374,14 +383,14 @@ export class TabsComponent implements AfterViewInit {
               'This is matched fieldview',
               this.tabs[key],
               tabKeys,
-              element
+              element,
             );
-
+            const userCredentials = this.commonService.getUserCredentials();
             const fieldViewToBeDeleted = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000011',
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               collection: 'fieldviews',
               query: [
                 ['_id', 'in', [element.fieldviews_id]],
@@ -409,32 +418,34 @@ export class TabsComponent implements AfterViewInit {
                 if (this.viewMap != undefined) {
                   removedFieldViewId = removeFromViewMap(
                     this.viewMap['body'],
-                    element.fieldviews_id
+                    element.fieldviews_id,
                   );
                   if (this.viewMap['header'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['header'],
-                      element.fieldviews_id
+                      element.fieldviews_id,
                     );
                   }
                   if (this.viewMap['footer'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['footer'],
-                      element.fieldviews_id
+                      element.fieldviews_id,
                     );
                   }
                 }
 
                 if (removedFieldViewId) {
+                  const userCredentials =
+                    this.commonService.getUserCredentials();
                   const viewMapToBeUpdated = {
-                    orgs_id: '00000002',
-                    departments_id: '00000001',
-                    users_id: '00000001',
-                    roles_id: '00000001',
+                    orgs_id: userCredentials.orgId,
+                    // departments_id: '00000001',
+                    users_id: userCredentials.userId,
+                    roles_id: userCredentials.roleId,
                     data: {
                       view: this.viewMap,
                     },
-                    source: 'viewmaps',
+                    collection: 'viewmaps',
                     // "viewMapId": "00000001",
                     query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
                   };
@@ -466,7 +477,7 @@ export class TabsComponent implements AfterViewInit {
                           title: error.error.message,
                         },
                       });
-                    }
+                    },
                   );
                 }
               },
@@ -481,7 +492,7 @@ export class TabsComponent implements AfterViewInit {
                     title: error.error.message,
                   },
                 });
-              }
+              },
             );
           }
         });
@@ -529,17 +540,18 @@ export class TabsComponent implements AfterViewInit {
         flattenObj(this.tabs[childObjArray[i]]),
         fields,
         fieldViews,
-        extra
+        extra,
       );
       fieldViews = unflattenObject(fieldViews);
       fieldViews[1240].layout.x -= 1;
+      const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000001',
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
         data: { view: { ...fieldViews } },
-        source: 'fieldviews',
+        collection: 'fieldviews',
         // "viewMapId": "00000001",
         query: [['_id', 'in', [this.tabs[childObjArray[i]].fieldviews_id]]],
       };
@@ -573,7 +585,7 @@ export class TabsComponent implements AfterViewInit {
             },
           });
           console.log('error while updating', error);
-        }
+        },
       );
     }
   }
@@ -696,7 +708,7 @@ export class TabsComponent implements AfterViewInit {
     console.log(
       'New Child Policy',
       structuredClone(this.gridsterPolicy),
-      this.activeTabIndex
+      this.activeTabIndex,
     );
   }
 
@@ -749,23 +761,31 @@ export class TabsComponent implements AfterViewInit {
   }
 
   addFieldsForNewTab(type: string) {
+    const userCredentials = this.commonService.getUserCredentials();
+
     const apiData = {
-      ...this.commonApiData,
-      data: {
-        type: 0,
-        dbConfig: {
-          source: 'devices',
-          index: false,
-          dbType: 0,
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      action: 1,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: [
+        {
+          type: 0,
+          dbConfig: {
+            source: this.collection,
+            index: false,
+            dbType: 0,
+          },
         },
-      },
+      ],
       viewMapId: this.viewMapId.substring(0, 8),
-      source: 'fields',
+      collection: 'fields',
     };
     this.backendService.write(apiData).subscribe(
       (result: any) => {
         console.log('Field data ', result);
-        if (result.savedData != undefined) {
+        if (result.data != undefined) {
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
             horizontalPosition: 'start',
@@ -775,9 +795,9 @@ export class TabsComponent implements AfterViewInit {
               title: 'Successfully created field',
             },
           });
-          console.log('Field saved data ', result.savedData);
-          this.fieldData.push(result.savedData);
-          this.addFieldViewForNewTab(result.savedData, type);
+          console.log('Field saved data ', result.data[0].data);
+          this.fieldData.push(result.data[0].data);
+          this.addFieldViewForNewTab(result.data[0].data, type);
         } else if ('error' in result) {
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
@@ -792,7 +812,7 @@ export class TabsComponent implements AfterViewInit {
       },
       (err) => {
         console.log('Error in tab while adding fields: ', err);
-      }
+      },
     );
   }
 
@@ -825,24 +845,32 @@ export class TabsComponent implements AfterViewInit {
     if (type == 'tab') {
       fieldViewData['theme'] = this.lastTabValue['1240'].theme;
     }
+    const userCredentials = this.commonService.getUserCredentials();
+
     const fieldViewApiData = {
-      ...this.commonApiData,
-      data: {
-        fields_id: field._id,
-        name: field._id,
-        view: fieldViewData,
-      },
-      source: 'fieldviews',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      action: 1,
+      data: [
+        {
+          fields_id: field._id,
+          name: field._id,
+          view: fieldViewData,
+        },
+      ],
+      collection: 'fieldviews',
     };
     this.backendService.write(fieldViewApiData).subscribe(
       (result) => {
         console.log('Tab field added ', result);
-        this.fieldViewData.push(result.savedData);
+        this.fieldViewData.push(result.data[0].data);
         this.tabIndex++;
         if (type == 'tab') {
           this.addFieldInViewMap = {
             key: field.key,
-            fieldviews_id: result.savedData._id,
+            fieldviews_id: result.data[0].data._id,
           };
         } else if (type == 'container') {
           this.addFieldInViewMap = {
@@ -850,7 +878,7 @@ export class TabsComponent implements AfterViewInit {
             childs: {
               [field['_id'] as string]: {
                 key: field.key,
-                fieldviews_id: result.savedData._id,
+                fieldviews_id: result.data[0].data._id,
               },
             },
           };
@@ -863,7 +891,7 @@ export class TabsComponent implements AfterViewInit {
       },
       (error) => {
         console.log('Error in tab while adding field view ', error);
-      }
+      },
     );
   }
 
@@ -890,17 +918,18 @@ export class TabsComponent implements AfterViewInit {
     //   view: this.viewMap,
     // };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         view: this.viewMap,
       },
-      source: 'viewmaps',
+      collection: 'viewmaps',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', ['00000002']]],
+      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
@@ -938,7 +967,7 @@ export class TabsComponent implements AfterViewInit {
       },
       (err) => {
         console.log('search error: ', err);
-      }
+      },
     );
 
     let newField = { ...this.fieldData[0], ...this.fieldViewData[0].view };
@@ -995,7 +1024,7 @@ export class TabsComponent implements AfterViewInit {
             'There is a change in',
             og['1240'].layout,
             clone['1240'].layout,
-            og.key
+            og.key,
           );
           if (clone['1240'].layout.x != og['1240'].layout.x) {
             if (this.magicModeEnabled) {
@@ -1006,19 +1035,20 @@ export class TabsComponent implements AfterViewInit {
                 flattenObj(og),
                 fields,
                 fieldViews,
-                extra
+                extra,
               );
               fields = unflattenObject(fields);
               fieldViews = unflattenObject(fieldViews);
               extra = unflattenObject(extra);
 
+              const userCredentials = this.commonService.getUserCredentials();
               const fieldViewData = {
-                orgs_id: '00000002',
-                departments_id: '00000001',
-                users_id: '00000001',
-                roles_id: '00000001',
+                orgs_id: userCredentials.orgId,
+                // departments_id: '00000001',
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
                 data: { view: { ...fieldViews } },
-                source: 'fieldviews',
+                collection: 'fieldviews',
                 // "viewMapId": "00000001",
                 query: [['_id', 'in', [og.fieldviews_id]]],
               };
@@ -1029,7 +1059,7 @@ export class TabsComponent implements AfterViewInit {
                 },
                 (error: any) => {
                   console.log('error while updating', error);
-                }
+                },
               );
             }
           }
@@ -1128,7 +1158,7 @@ export class TabsComponent implements AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
 
         fieldViews = unflattenObject(fieldViews);
@@ -1137,13 +1167,14 @@ export class TabsComponent implements AfterViewInit {
           fieldViews['1240'].layout.x = item.y;
         }
 
+        const userCredentials = this.commonService.getUserCredentials();
         const fieldViewData = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000001',
+          orgs_id: userCredentials.orgId,
+          // departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
           data: { view: { ...fieldViews } },
-          source: 'fieldviews',
+          collection: 'fieldviews',
           // "viewMapId": "00000001",
           query: [['_id', 'in', [this.element.childs[key].fieldviews_id]]],
         };
@@ -1161,13 +1192,13 @@ export class TabsComponent implements AfterViewInit {
               });
 
               this.activeTabIndex = keys.findIndex(
-                (temp) => temp == this.activeTabKey
+                (temp) => temp == this.activeTabKey,
               );
 
               console.log(
                 'This is the active tab index',
                 this.activeTabKey,
-                this.activeTabIndex
+                this.activeTabIndex,
               );
 
               this.snackBar.openFromComponent(ToasterComponent, {
@@ -1193,7 +1224,7 @@ export class TabsComponent implements AfterViewInit {
                 },
               });
               console.log('error while updating', error);
-            }
+            },
           );
         }
       }

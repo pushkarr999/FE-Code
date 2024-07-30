@@ -29,6 +29,8 @@ import {
   CdkDragHandle,
   moveItemInArray,
 } from '@angular/cdk/drag-drop';
+import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 interface Model {
   id: number;
@@ -55,8 +57,10 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<RelatedModalComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
+    private activatedRoute: ActivatedRoute,
   ) {}
+  collection!: string;
   pageNumber: number = 0;
   entityArrays: ModelsArray[] = [];
   showDropdown = false;
@@ -65,7 +69,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   selectCount: number = 0;
   isLoading: boolean = false;
   query: any = [];
-
+  activatedRouteSubscription!: Subscription;
   breadcrumb: { label: string; key: string }[] = [
     { label: 'Related Field', key: 'Related Field' },
   ];
@@ -102,37 +106,27 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   butId!: string;
 
   ngOnInit(): void {
+    this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
+      (params) => {
+        if (params['collection'] != undefined) {
+          this.collection = params['collection'];
+        }
+      },
+    );
     console.log(this.elementData, 'aaaaaaaaaa');
     let id = this.elementData.buttonId;
     this.butId = id;
-    let subquery: Array<string | number> = [];
     if (id == '6') {
-      subquery = ['fieldListTable', 'skip', 0];
-      this.query.push(subquery);
-      subquery = ['relation.source', 'eq', 'devicetypes'];
-      this.query.push(subquery);
-      subquery = ['type', 'eq', 7];
-      this.query.push(subquery);
+      this.query = `relation.source eq '${this.collection}' and type eq 7`;
     }
     if (id == '7') {
-      subquery = ['fieldListTable', 'skip', 0];
-      this.query.push(subquery);
-      subquery = ['type', 'eq', 12];
-      this.query.push(subquery);
+      this.query = 'type eq 12';
     }
     if (id == '8') {
-      subquery = ['fieldListTable', 'skip', 0];
-      this.query.push(subquery);
-      subquery = ['type', 'eq', 12];
-      this.query.push(subquery);
+      this.query = 'type eq 12';
     }
     if (id == '9') {
-      subquery = ['fieldListTable', 'skip', 0];
-      this.query.push(subquery);
-      subquery = ['dbConfig.source', 'eq', 'devices'];
-      this.query.push(subquery);
-      subquery = ['type', 'eq', 7];
-      this.query.push(subquery);
+      this.query = "dbConfig.source eq 'devices' and type eq 7";
     }
     console.log('related modal opened, button id:', id, 'qurey', this.query);
     this.getExistingFields();
@@ -141,33 +135,31 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
 
   getExistingFields(source: string = 'devices') {
     //! OLD INPUT
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       fields: {
-        projection: {
-          fieldListTable: {
-            label: 1,
-            key: 1,
-            type: 1,
-            'dbConfig.source': 1,
-            'relation.source': 1,
-          },
+        fieldListTable: {
+          label: 1,
+          key: 1,
+          type: 1,
+          query: this.query,
+          // [['fieldListTable', 'skip', 0]],
         },
-        query: this.query,
-
-        fieldViews: [
-          '00000125',
-          '00000124',
-          '00000123',
-          '00000130',
-          '00000211',
-          '00000212',
-          '00000213',
-        ],
+        query: '',
       },
+      fieldViews: [
+        '00000125',
+        '00000124',
+        '00000123',
+        '00000130',
+        '00000211',
+        '00000212',
+        '00000213',
+      ],
       collection: 'fields',
     };
     this.isLoading = true;
@@ -176,7 +168,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       (result: any) => {
         console.log('this is new result', result);
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
-          const existingField: any = {
+          let existingField: any = {
             // ...field,
             // icon: TYPE_ENUM[field.type as number] || 'string',
             // action: 'existingField',
@@ -185,12 +177,13 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
             // key: field['_id'],
             // help: VALUE_TYPE_ENUM[field.valueType as number],
           };
-          existingField['_id'] = field['_id'];
-          existingField['label'] = field.label;
-          existingField['key'] = field.key;
-          existingField['type'] = field.type;
-          existingField['dbConfig.source'] = field.dbConfig?.source;
-          existingField['relation.source'] = field.relation?.source;
+          // existingField['_id'] = field['_id'];
+          // existingField['label'] = field.label;
+          // existingField['key'] = field.key;
+          // existingField['type'] = field.type;
+          // existingField['dbConfig.source'] = field.dbConfig?.source;
+          // existingField['relation.source'] = field.relation?.source;
+          existingField = field;
 
           let updatedExistingField = { ...existingField, selected: false };
 
@@ -203,7 +196,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       },
       (err) => {
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
 
@@ -211,7 +204,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.label.toLowerCase().includes(filterValue)
+      item.label.toLowerCase().includes(filterValue),
     );
   }
   selectModel(id: number) {
@@ -224,7 +217,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     }
     this.filteredLabels[index].selected = true;
     this.currentSelectedId = index;
-    console.log('currentSelected: ', this.filteredLabels[index]);
   }
 
   dropDown() {
@@ -237,7 +229,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     key: string,
     relation: string,
     dbConfig: string,
-    oneLabel: any
+    oneLabel: any,
   ) {
     console.log(oneLabel);
     this.currentTitle = label;
@@ -249,8 +241,9 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     // console.log('Display array before:', this.filteredLabels);
     if (this.butId == '9') {
       this.query = [];
-      this.query.push(['fieldListTable', 'skip', 0]);
-      this.query.push(['dbConfig.source', 'eq', `${relation}`]);
+      // this.query.push(['fieldListTable', 'skip', 0]);
+      console.log('relate', relation);
+      this.query = `dbConfig.source eq '${relation}'`;
     }
     this.getExistingFields(relation);
 
@@ -258,7 +251,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       'flitered array after:',
       this.filteredLabels,
       'labels',
-      this.labels
+      this.labels,
     );
     console.log(this.entityArrays, ' array pages');
     console.log(this.breadcrumb, ' breadcrumb');
@@ -268,7 +261,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     // console.log(this.entityArrays.find(model =>model.key == this.breadcrumb[this.breadcrumb.length-1].key),'milaaaaaaaa',)
     if (this.breadcrumb.length >= 2) {
       let updatedArray = this.entityArrays.find(
-        (model) => model.key == this.breadcrumb[this.breadcrumb.length - 1].key
+        (model) => model.key == this.breadcrumb[this.breadcrumb.length - 1].key,
       );
       if (updatedArray) {
         this.filteredLabels = [...updatedArray.model];

@@ -29,7 +29,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -79,7 +79,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     },
     visibility: 1,
     canEdit: false,
-    key: 'devicesSidebarLink',
+    key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
     stroke: false,

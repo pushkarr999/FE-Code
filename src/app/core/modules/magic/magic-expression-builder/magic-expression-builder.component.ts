@@ -1,5 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { ActivatedRoute } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { TYPE_ENUM_ICON } from 'src/app/utilities/constants/constants';
@@ -18,6 +19,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class MagicExpressionBuilderComponent implements OnInit {
   isLoading: boolean = false;
   existingFieldList: any[] = [];
+  collection!: string;
   // expression: any = ['deviceListTable', 'limit', 1];
   // expression: any = [
   //   'and',
@@ -85,12 +87,21 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
-    @Inject(MAT_DIALOG_DATA) public elementData: any
+    @Inject(MAT_DIALOG_DATA) public elementData: any,
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
     console.log('elementData ', this.elementData);
     // this.expressionBuilderArray = transformExpression(this.expression);
+
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+        // this.viewMapKey =
+        this.commonService.setNavigationKey(params['key']);
+      }
+    });
     this.getExistingFields();
     this.commonService
       .getToggledExpressionBuilderOperatorSubscription()
@@ -106,25 +117,25 @@ export class MagicExpressionBuilderComponent implements OnInit {
           console.log(
             'toggleed  ',
             this.expressionBuilderArray,
-            tempExpression
+            tempExpression,
           );
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray)
+            structuredClone(this.expressionBuilderArray),
           );
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           this.expressionBuilderArray = [];
 
           this.expressionBuilderArray = structuredClone(tempExpressionBuilder);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray)
+            structuredClone(this.expressionBuilderArray),
           );
         }
       });
@@ -195,7 +206,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     console.log(
       'expressionBuilder ',
       this.expressionBuilderArray,
-      expressionBuilderKeys
+      expressionBuilderKeys,
     );
     if (
       this.expressionBuilderArray.expression != undefined &&
@@ -268,11 +279,12 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //   },
     //   collection: 'fields',
     // };
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       fields: {
         fieldListTable: {
           label: 1,
@@ -280,7 +292,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           type: 1,
           'dbConfig.source': 1,
 
-          query: ` dbConfig.source eq 'devices'`,
+          // query: `dbConfig.source eq ${this.collection}`,
         },
       },
       fieldViews: [
@@ -299,6 +311,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('getExistingFields success', result);
+
         result.result.data.fieldListTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
@@ -319,7 +332,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         console.log(
           'transformExpression(this.expression) ',
           this.expressionBuilderArray,
-          this.expression
+          this.expression,
         );
 
         // console.log(
@@ -327,7 +340,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         //   transformBuilderToExpression(this.expressionBuilderArray)
         // );
         console.log(
-          'reverese      convertJSONToPrefix(this.expression) '
+          'reverese      convertJSONToPrefix(this.expression) ',
           // convertJSONToPrefix(this.expressionBuilderArray)
         );
 
@@ -335,7 +348,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       },
       (err: any) => {
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
 }

@@ -13,7 +13,6 @@
   >
   <div class="checkboxContainer" *ngIf="element.visibility != 2">
     <div *ngFor="let child of element.valueOptions">
-
       <div class="checkbox-container">
         <input
           [disabled]="!child.canEdit"

@@ -12,7 +12,7 @@ import {
 export class ToasterComponent implements OnInit {
   constructor(
     @Inject(MAT_SNACK_BAR_DATA) public data: any,
-    private snackBarRef: MatSnackBar
+    private snackBarRef: MatSnackBar,
   ) {}
   ngOnInit(): void {
     if (this.data.title.length > 60) {
@@ -30,12 +30,13 @@ export class ToasterComponent implements OnInit {
     }
   }
 
-  getCloseIcon(){
-    let icon = 'ModalCross'
-    if(this.data.source == 'valOptions'){
-      icon = 'redModalCross'
+  //! GIVE PROPER ICONS
+  getCloseIcon() {
+    let icon = 'modalcross';
+    if (this.data.source == 'valOptions') {
+      icon = 'modalcross';
     }
-    return icon
+    return icon;
   }
   getIcon() {
     let icon = 'tick';

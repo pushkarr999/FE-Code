@@ -3,54 +3,192 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import {
+  getKeysFromViewMap,
+  makeGridsterPolicy,
+  newGETFormat,
+} from 'src/app/utilities/helpers';
+import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-navbar-view',
   templateUrl: './navbar-view.component.html',
-  styleUrls: ['./navbar-view.component.scss']
+  styleUrls: ['./navbar-view.component.scss'],
 })
 export class NavbarViewComponent {
-  constructor(private commonService: CommonService, private backendService: BackendService){}
+  sourceCollection!: string;
+  fieldViewIds: any;
+  fieldProjection: any;
+  magicModeEnabled: any;
+  isLoading: boolean = false;
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService,
+    private route: ActivatedRoute,
+  ) {}
 
-navbarPolicy!: any
-// { [key: string]: { [key: string]: FieldInterface; }; }
-viewMap!: ViewMapInterface;
- ngOnInit(){
-  this.commonService.getNavbarPolicyListener().subscribe((data)=>{
-    console.log("DATA ",data);
-    this.navbarPolicy=data;
-  });
-  // this.setNavbarViewMap('00000004');
-  this.commonService.getNavbarViewMapSubscription().subscribe((data:any)=>{
-    console.log("VIEWMAP in NAVBARVIEW ",data);
-    
-    this.viewMap=data.view
-  })
-}
-// setNavbarViewMap(_id: string){
-//   const data = {
-//     orgs_id: '00000002',
-//       departments_id: '00000001',
-//       users_id: '00000001',
-//       roles_id: '00000001',
-//       resource_id: [_id],
-//       fields: {
-//         projection: {},
-//         query: [],
-//         fieldViews: [],
-//       },
-//       collection: 'viewmaps',
-//   };
-//   this.backendService.read(data).subscribe(
-//     (result:any)=>{
-//       console.log('read response',result);
-//       this.viewMap=result.result.data.view;
-//       this.commonService.setNavbarViewMap(result.result.data);
+  navbarPolicy: any = {
+    header: {},
+    body: {},
+    footer: {},
+  };
+  // { [key: string]: { [key: string]: FieldInterface; }; }
+  viewMap!: ViewMapInterface;
+  ngOnInit() {
+    // this.commonService.getNavbarPolicyListener().subscribe((data)=>{
+    //   console.log("DATA ",data);
+    //   this.navbarPolicy=data;
+    // });
+    // this.setNavbarViewMap('00000004');
+    // this.route.queryParams.subscribe((params:any) => {
+    //   if (params['magic'] != undefined) {
 
-//     }
-//   )
-// }
-// this.commonService.setNavbarViewMap(this.viewMap).subscribe((data)=>{
-//   console.log("CompleteViewMap",data);
-//   this.viewMap=data;
-// })
+    //   }
+    // });
+    this.getViewMap();
+    this.commonService.getPageListener().subscribe((data) => {
+      this.getViewMap();
+    });
+    // this.commonService.getNavbarViewMapSubscription().subscribe((data:any)=>{
+    //   console.log("VIEWMAP in NAVBARVIEW ",data);
+
+    //   this.viewMap=data.view
+    // })
+  }
+
+  getViewMap() {
+    const data = {
+      orgs_id: '00000002',
+      users_id: '00000001',
+      roles_id: '00000001',
+      actionType: 3,
+      source: 'viewmaps',
+      // resourceId: '00000001',
+      viewType: 0,
+    };
+    this.isLoading = true;
+    this.backendService.getViewMap(data).subscribe(
+      (result: any) => {
+        this.isLoading = false;
+
+        console.log('!! response from read', result);
+
+        this.isLoading = false;
+
+        this.viewMap = result.result.viewmaps[0].view;
+        this.sourceCollection = result.result.viewmaps[0].source;
+        // this.viewMap = result.result.data.view;
+        // this.sourceCollection = result.result.data.source;
+        this.commonService.setNavbarViewMap(
+          structuredClone(result.result.viewmaps[0]),
+        );
+
+        const [
+          fieldKeys,
+          fieldViewIDs,
+          tableKeys,
+          tableViewIDs,
+          tableProjection,
+        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+
+        let query: any = '';
+        let projection = fieldKeys;
+        let fieldviews_id: string[] = fieldViewIDs || [];
+
+        this.fieldViewIds = fieldViewIDs || [];
+        this.fieldProjection = projection;
+
+        this.getViewData(query, projection, fieldviews_id);
+      },
+      (err) => {
+        console.log('!! error from getViewMap', err);
+      },
+    );
+  }
+
+  getViewData(query: any, projection: any, fieldviews_id: string[]) {
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
+
+    console.log('projection', projection);
+    const objectKeys = Object.keys(projection);
+    let navbarQuery = '';
+    objectKeys.forEach((key) => {
+      navbarQuery = navbarQuery + `'${key}',`;
+    });
+    // const data = {
+    //   orgs_id: '00000002',
+    //   users_id: '00000001',
+    //   roles_id: '00000002',
+    //   // fields: {
+    //   //   projection: projection,
+    //   //   query: query,
+    //   // },
+    //   fieldViews: fieldviews_id,
+    //   fields: {
+    //     xyz: {
+    //       _id: 1,
+    //       label: 1,
+    //       key: 1,
+    //       'visible.isVisible': 1,
+    //       'dbConfig.source': 1,
+    //       query: `key in [${navbarQuery}]`,
+    //     },
+    //   },
+    //   collection: 'fields',
+    // };
+
+    const data = {
+      orgs_id: '00000002',
+      // departments_id: '00000001',
+      users_id: '00000001',
+      roles_id: '00000001',
+      fields: newFieldFormat,
+      fieldViews: fieldviews_id,
+      collection: 'navbars',
+    };
+
+    this.isLoading = true;
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        console.log('!! response from read', result);
+        this.isLoading = false;
+        // ! softCode this later
+        this.navbarPolicy['header'] = structuredClone(
+          this.viewMap.header,
+        ) as any;
+
+        makeGridsterPolicy(
+          this.navbarPolicy['header'],
+          result.result.fields,
+          result.result.fieldView,
+          {},
+        );
+
+        this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
+        makeGridsterPolicy(
+          this.navbarPolicy['body'],
+          result.result.fields,
+          result.result.fieldView,
+          {},
+        );
+
+        this.navbarPolicy['footer'] = structuredClone(
+          this.viewMap.footer,
+        ) as any;
+        makeGridsterPolicy(
+          this.navbarPolicy['footer'],
+          result.result.fields,
+          result.result.fieldView,
+          {},
+        );
+        this.commonService.setNavbarPolicy(this.navbarPolicy);
+        console.log('NAVBAR POLICY SETED', this.navbarPolicy, this.viewMap);
+      },
+      (error) => {
+        console.log('!! error from read', error);
+      },
+    );
+  }
+  openMagicMode() {
+    throw new Error('Method not implemented.');
+  }
 }

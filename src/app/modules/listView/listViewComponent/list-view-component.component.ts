@@ -363,7 +363,7 @@ export class ListViewComponent implements OnInit {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
-    private route: Router
+    private route: Router,
   ) {}
   collection!: string;
   viewMapKey!: string;
@@ -443,9 +443,36 @@ export class ListViewComponent implements OnInit {
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      }
+      },
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
+
+    this.commonService.getApplyFilterListener().subscribe((obj) => {
+      console.log('apply filter in list view', obj.completeQuery);
+      const [
+        fieldKeys,
+        fieldViewIDs,
+        tableKeys,
+        tableViewIDs,
+        tableProjection,
+      ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+      let query: any = [];
+      let projection = fieldKeys;
+      let fieldviews_id: string[] = fieldViewIDs || [];
+      this.tableKeys = tableKeys || [];
+      this.fieldViewIds = fieldViewIDs || [];
+      this.commonService.setFieldViewsId(fieldViewIDs);
+      this.commonService.setFieldProjection(projection);
+      this.fieldProjection = projection;
+      let limit = '',
+        skip = '';
+      if (tableKeys !== undefined && tableKeys.length > 0) {
+        query = obj.completeQuery;
+        limit = `${tableKeys[0]} limit ${this.resourcePerPage}`;
+        skip = `${tableKeys[0]} skip ${this.activePage - 1}`;
+      }
+      this.getViewData(query, projection, fieldviews_id, skip, limit);
+    });
 
     this.commonService
       .getHiddenELementListener()
@@ -466,112 +493,113 @@ export class ListViewComponent implements OnInit {
 
     // this.setGridsterPolicy();
 
+    //! WRITE LOGIC TO CHANGE PAGE
     this.paginatorSubscription = this.commonService
       .getPageListener()
       .subscribe((page: number) => {
         this.getViewMap('0');
         return;
-        this.viewMap = this.commonService.getViewDetails().viewMap;
-        this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        const [
-          fieldKeys,
-          fieldViewID,
-          tableKeys,
-          tableViewIDs,
-          tableProjection,
-        ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+        // this.viewMap = this.commonService.getViewDetails().viewMap;
+        // this.viewMapId = this.commonService.getViewDetails().viewMapId;
+        // const [
+        //   fieldKeys,
+        //   fieldViewID,
+        //   tableKeys,
+        //   tableViewIDs,
+        //   tableProjection,
+        // ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
 
-        let query: any = [];
-        let projection = fieldKeys;
-        let fieldviews_id: string[] = fieldViewID || [];
+        // let query: any = [];
+        // let projection = fieldKeys;
+        // let fieldviews_id: string[] = fieldViewID || [];
 
-        this.tableKeys = tableKeys || [];
-        this.fieldViewIds = fieldViewID || [];
-        this.commonService.setFieldViewsId(fieldViewID);
-        this.commonService.setFieldProjection(projection);
-        this.fieldProjection = projection;
-        this.activePage += page;
+        // this.tableKeys = tableKeys || [];
+        // this.fieldViewIds = fieldViewID || [];
+        // this.commonService.setFieldViewsId(fieldViewID);
+        // this.commonService.setFieldProjection(projection);
+        // this.fieldProjection = projection;
+        // this.activePage += page;
 
-        let projectionTemp = this.commonService.getFieldProjection();
-        let tableQuery = [
-          [
-            this.tableKeys[0],
-            'skip',
-            this.resourcePerPage * (this.activePage - 1),
-          ],
-          [this.tableKeys[0], 'limit', this.resourcePerPage],
-        ];
+        // let projectionTemp = this.commonService.getFieldProjection();
+        // let tableQuery = [
+        //   [
+        //     this.tableKeys[0],
+        //     'skip',
+        //     this.resourcePerPage * (this.activePage - 1),
+        //   ],
+        //   [this.tableKeys[0], 'limit', this.resourcePerPage],
+        // ];
 
-        let newFieldFormat = newGETFormat(
-          projectionTemp,
-          tableQuery,
-          this.tableKeys[0],
-          [],
-          '',
-          ''
-        );
-
-        const data = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000001',
-          fields: {
-            projection: this.commonService.getFieldProjection(),
-            query: [
-              [
-                this.tableKeys[0],
-                'skip',
-                this.resourcePerPage * (this.activePage - 1),
-              ],
-              [this.tableKeys[0], 'limit', this.resourcePerPage],
-            ],
-            fieldViews: this.commonService.getFieldViewsId(),
-          },
-          collection: this.collection,
-        };
+        // let newFieldFormat = newGETFormat(
+        //   projectionTemp,
+        //   tableQuery,
+        //   this.tableKeys[0],
+        //   [],
+        //   '',
+        //   ''
+        // );
 
         // const data = {
         //   orgs_id: '00000002',
         //   departments_id: '00000001',
         //   users_id: '00000001',
         //   roles_id: '00000001',
-        //   fields: newFieldFormat,
-        //   fieldViews: this.commonService.getFieldViewsId(),
+        //   fields: {
+        //     projection: this.commonService.getFieldProjection(),
+        //     query: [
+        //       [
+        //         this.tableKeys[0],
+        //         'skip',
+        //         this.resourcePerPage * (this.activePage - 1),
+        //       ],
+        //       [this.tableKeys[0], 'limit', this.resourcePerPage],
+        //     ],
+        //     fieldViews: this.commonService.getFieldViewsId(),
+        //   },
         //   collection: this.collection,
         // };
-        this.isLoading = true;
-        this.backendService.readv4(data).subscribe(
-          (result: any) => {
-            console.log('!! response from read', result);
-            this.isLoading = false;
-            this.gridsterPolicy['header'] = structuredClone(
-              this.viewMap.header
-            ) as any;
-            makeGridsterPolicy(
-              this.gridsterPolicy['header'],
-              result.result.fields,
-              result.result.fieldView,
-              result.result.data,
-              this.resourceCount,
-              this.resourcePerPage,
-              this.activePage
-            );
 
-            this.gridsterPolicy['body'] = structuredClone(
-              this.viewMap.body
-            ) as any;
-            makeGridsterPolicy(
-              this.gridsterPolicy['body'],
-              result.result.fields,
-              result.result.fieldView,
-              result.result.data
-            );
-          },
-          (error) => {
-            console.log('!! error from read', error);
-          }
-        );
+        // // const data = {
+        // //   orgs_id: '00000002',
+        // //   departments_id: '00000001',
+        // //   users_id: '00000001',
+        // //   roles_id: '00000001',
+        // //   fields: newFieldFormat,
+        // //   fieldViews: this.commonService.getFieldViewsId(),
+        // //   collection: this.collection,
+        // // };
+        // this.isLoading = true;
+        // this.backendService.readv4(data).subscribe(
+        //   (result: any) => {
+        //     console.log('!! response from read', result);
+        //     this.isLoading = false;
+        //     this.gridsterPolicy['header'] = structuredClone(
+        //       this.viewMap.header
+        //     ) as any;
+        //     makeGridsterPolicy(
+        //       this.gridsterPolicy['header'],
+        //       result.result.fields,
+        //       result.result.fieldView,
+        //       result.result.data,
+        //       this.resourceCount,
+        //       this.resourcePerPage,
+        //       this.activePage
+        //     );
+
+        //     this.gridsterPolicy['body'] = structuredClone(
+        //       this.viewMap.body
+        //     ) as any;
+        //     makeGridsterPolicy(
+        //       this.gridsterPolicy['body'],
+        //       result.result.fields,
+        //       result.result.fieldView,
+        //       result.result.data
+        //     );
+        //   },
+        //   (error) => {
+        //     console.log('!! error from read', error);
+        //   }
+        // );
       });
 
     this.ctaSubscription = this.commonService
@@ -628,11 +656,14 @@ export class ListViewComponent implements OnInit {
     //   },
     //   collection: 'viewmaps',
     // };
+
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
-      actionType: 1,
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      // actionType: 1,
       key: this.viewMapKey,
       source: this.collection,
       viewType: 1,
@@ -644,11 +675,12 @@ export class ListViewComponent implements OnInit {
         console.log('!! response from read', result);
         this.isLoading = false;
         // this.tableData = [];
-        this.viewMap = result.data[0].view;
-        this.viewMapId = result.data[0]._id;
-        this.sourceCollection = result.data[0].source;
+        // result.data[0]
+        this.viewMap = result.result.viewmaps[0].view;
+        this.viewMapId = result.result.viewmaps[0]._id;
+        this.sourceCollection = result.result.viewmaps[0].source;
 
-        this.commonService.setCompleteViewMap(result.data[0]);
+        this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
 
         this.commonService.setViewDetails(this.viewMap, this.viewMapId);
         //remember source of the viewMap
@@ -692,7 +724,7 @@ export class ListViewComponent implements OnInit {
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -701,7 +733,7 @@ export class ListViewComponent implements OnInit {
     projection: any,
     fieldviews_id: string[],
     skip: string,
-    limit: string
+    limit: string,
   ) {
     let projectionTemp = projection;
 
@@ -711,19 +743,20 @@ export class ListViewComponent implements OnInit {
       this.tableKeys[0],
       '',
       skip,
-      limit
+      limit,
     );
     console.log('newFIELDDATA IN GETVIEWDATA', newFieldFormat);
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
       collection: this.collection,
-      showHidden: true || this.showHiddenElement,
+      showHidden: this.showHiddenElement,
     };
     // const data = {
     //   orgs_id: '00000002',
@@ -755,7 +788,7 @@ export class ListViewComponent implements OnInit {
           }
         }
         this.gridsterPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
         makeGridsterPolicy(
           this.gridsterPolicy['header'],
@@ -764,7 +797,7 @@ export class ListViewComponent implements OnInit {
           result.result.data,
           this.resourceCount, //pass deviceCount here
           this.resourcePerPage, //pass items per page hardcode 50
-          this.activePage //always first page is 1 while init
+          this.activePage, //always first page is 1 while init
         );
 
         this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -772,16 +805,16 @@ export class ListViewComponent implements OnInit {
           this.gridsterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          result.result.data
+          result.result.data,
         );
         console.log(
           'LIST VIEW GRIDster Policy ',
-          structuredClone(this.gridsterPolicy)
+          structuredClone(this.gridsterPolicy),
         );
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -823,11 +856,12 @@ export class ListViewComponent implements OnInit {
   // }
 
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000001',
-      departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: fields,
       viewMapId: '00000001',
       source: 'fields',
@@ -858,16 +892,17 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
   createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000001',
-      departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: field._id,
         fields_id: field._id,
@@ -900,7 +935,7 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 }

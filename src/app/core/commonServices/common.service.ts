@@ -5,12 +5,12 @@ import { GridsterConfig } from 'angular-gridster2';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
+import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 import SelectedItem from 'src/app/utilities/interfaces/gridType.interface';
-import UserDetailInterface from 'src/app/utilities/interfaces/userDetails.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Injectable({
@@ -44,13 +44,20 @@ export class CommonService {
   loginTokenType!: string;
   rememberMe!: boolean;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
-  userDetails!: UserDetailInterface;
   navigationKey!: string;
+
+  // selectedOrgId!: string;
+  // userId!: string;
+  // roleId!: string;
+  userCredentials!: UserCredentials;
+  private filterAndGroupByGridKey!: string;
 
   private completeViewMap = new BehaviorSubject<any>('');
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
   private filterMenuListener = new Subject<any>();
+  private applyFilterListener = new Subject<any>();
+  private deleteFilterListener = new Subject<any>();
   private checkBoxListener = new Subject<any>();
   private ctaListener = new Subject<FieldInterface>();
   private gridsterListener = new Subject<{ [key: string]: FieldInterface }>();
@@ -62,15 +69,15 @@ export class CommonService {
   private updateListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
-  private selectListener = new BehaviorSubject<FloatingWindowInterface | any>(
-    ''
-  );
+  private selectListener = new Subject<FloatingWindowInterface | any>();
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
   private containerDragOver = new Subject<string>();
   private handleFormDrop = new Subject<string>();
   private handleFormDelete = new Subject<string>();
+  private handleAccordionDrop = new Subject<string>();
+  private handleAccordionDelete = new Subject<string>();
   private widgetDragStart = new Subject<{
     event: Event;
     element: GridHTMLElement;
@@ -81,7 +88,8 @@ export class CommonService {
     event: Event;
     element: GridHTMLElement;
   }>();
-  private showHiddenELementListener = new BehaviorSubject<boolean>(false);
+  private showHiddenELementListener = new BehaviorSubject<any>(undefined);
+  private getAccordionOpenEventListener = new Subject<any>();
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -97,6 +105,14 @@ export class CommonService {
     return this.filterMenuListener.asObservable();
   }
 
+  setFilterAndGroupByGridKey(value: string) {
+    this.filterAndGroupByGridKey = value;
+  }
+
+  getFilterAndGroupByGridKey() {
+    return this.filterAndGroupByGridKey;
+  }
+
   private triggerGetViewMap = new BehaviorSubject<any>([]);
   private setCommonViewMapSubscription = new BehaviorSubject<any>([]);
 
@@ -105,8 +121,40 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
+
+  private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
+
+  setDatainMagicNavbar(key: string, value: string): void {
+    this.setDatainMagicNavbarlistener.next({ key, value });
+  }
+  getDatainMagicNavbar() {
+    return this.setDatainMagicNavbarlistener;
+  }
+
+  setUserCredentials(userCredentials: UserCredentials) {
+    this.userCredentials = userCredentials;
+
+    const orgId = userCredentials.orgId;
+    const userId = userCredentials.userId;
+    const roleId = userCredentials.roleId;
+    localStorage.setItem('userId', userId as string);
+    localStorage.setItem('orgId', orgId as string);
+    localStorage.setItem('roleId', roleId as string);
+  }
+  getUserCredentials() {
+    const orgId = localStorage.getItem('orgId') as string;
+    const userId = localStorage.getItem('userId') as string;
+    const roleId = localStorage.getItem('roleId') as string;
+    this.userCredentials = {
+      orgId,
+      userId,
+      roleId,
+    };
+    return this.userCredentials;
+  }
+
   getTableColumnsListener() {
     return this.tableColumnsListener.asObservable();
   }
@@ -128,12 +176,29 @@ export class CommonService {
   getCheckBoxListener() {
     return this.checkBoxListener.asObservable();
   }
-
+  updateDeleteFilterListener(data: any) {
+    this.deleteFilterListener.next(data);
+  }
+  getDeleteFilterListener() {
+    return this.deleteFilterListener.asObservable();
+  }
   getTriggerGetViewMap() {
     return this.triggerGetViewMap.asObservable();
   }
   setTriggerGetViewMap(data: any) {
     this.triggerGetViewMap.next(data);
+  }
+
+  getApplyFilterListener() {
+    return this.applyFilterListener.asObservable();
+  }
+
+  updateApplyFilterListener(value: {
+    filterAndGroupBy: Array<string>;
+    completeQuery: string;
+    saved_section: string;
+  }) {
+    this.applyFilterListener.next(value);
   }
 
   getCommonViewMapSubscription() {
@@ -175,6 +240,12 @@ export class CommonService {
   getHiddenELementListener() {
     return this.showHiddenELementListener.asObservable();
   }
+  getAccordionOpenEvent() {
+    return this.getAccordionOpenEventListener.asObservable();
+  }
+  setAccordionOpenEvent(fieldId: string, action: string) {
+    this.getAccordionOpenEventListener.next({ id: fieldId, action: action });
+  }
 
   setWidgetDragStop(event: Event, el: GridHTMLElement) {
     this.widgetDragStop.next({ event: event, element: el });
@@ -205,6 +276,15 @@ export class CommonService {
   getHandleFormDrop() {
     return this.handleFormDrop.asObservable();
   }
+
+  getHandleAccordionDelete() {
+    return this.handleAccordionDelete.asObservable();
+  }
+
+  getHandleAccordionDrop() {
+    return this.handleAccordionDrop.asObservable();
+  }
+
   getLoginToken() {
     return this.loginToken;
   }
@@ -220,6 +300,12 @@ export class CommonService {
   }
   setHandleFormDrop(formKey: string) {
     this.handleFormDrop.next(formKey);
+  }
+  setHandleAccordionDelete(accordionKey: string) {
+    this.handleAccordionDelete.next(accordionKey);
+  }
+  setHandleAccordionDrop(accordionKey: string) {
+    this.handleAccordionDrop.next(accordionKey);
   }
   getOrgList() {
     return this.orgList;
@@ -239,12 +325,12 @@ export class CommonService {
     if (refreshToken != undefined) {
       this.refreshToken = refreshToken;
     }
-    // const rememberMe = localStorage.getItem('rememberMe');
+    localStorage.setItem('rememberMe', rememberMe as any);
     if (rememberMe) {
       console.log(
         'SETTING IN LOCALSTORAGE TOKEN ',
         rememberMe,
-        typeof rememberMe
+        typeof rememberMe,
       );
       localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('refreshToken', refreshToken);
@@ -255,6 +341,24 @@ export class CommonService {
       sessionStorage.setItem('accessToken', accessToken);
       sessionStorage.setItem('refreshToken', refreshToken);
     }
+  }
+
+  getToken() {
+    const rememberMe = localStorage.getItem('rememberMe');
+    // const rememberMe = localStorage.getItem('rememberMe');
+    let accessToken, refreshToken;
+    console.log('ACCESS ', accessToken, refreshToken);
+
+    if (rememberMe) {
+      accessToken = localStorage.getItem('accessToken');
+      refreshToken = localStorage.getItem('refreshToken');
+    } else {
+      accessToken = sessionStorage.getItem('accessToken');
+      refreshToken = sessionStorage.getItem('refreshToken');
+    }
+    console.log('ACCESS ', accessToken, refreshToken);
+
+    return { accessToken, refreshToken };
   }
 
   getContainerDragOver() {
@@ -370,12 +474,12 @@ export class CommonService {
     this.tabIndexes[key] = index;
   }
 
-  setUserDetails(details: UserDetailInterface) {
-    this.userDetails = details;
-  }
-  getUserDetails() {
-    return this.userDetails;
-  }
+  // setUserDetails(details: UserDetailInterface) {
+  //   this.userDetails = details;
+  // }
+  // getUserDetails() {
+  //   return this.userDetails;
+  // }
 
   callCta(element: FieldInterface) {
     this.ctaListener.next(element);
@@ -402,7 +506,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem(
           'lastElement',
-          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
+          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1]),
         );
       }
     } catch (error) {

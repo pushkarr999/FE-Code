@@ -5,8 +5,11 @@
   <label *ngIf="element.label&&  element.label.length>0" class="cardLabel">{{element.label}}</label>
 </div> -->
 
-<div class="magicCardsContainer" #cardContainer [ngClass]="[
-    element.label && element.label.length > 0 ? 'cardsWithLabel' : ''
+<div
+  class="magicCardsContainer"
+  #cardContainer
+  [ngClass]="[
+    element.label && element.label.length > 0 ? 'cardsWithLabel' : '',
   ]"
 >
   <mat-icon

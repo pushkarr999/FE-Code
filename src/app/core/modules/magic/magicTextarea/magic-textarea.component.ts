@@ -1,24 +1,34 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { MagicExpressionBuilderComponent } from '../magic-expression-builder/magic-expression-builder.component';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-magic-textarea',
   templateUrl: './magic-textarea.component.html',
   styleUrls: ['./magic-textarea.component.scss'],
 })
-export class MagicTextareaComponent implements OnInit {
+export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
   @Input() isExpression: boolean = false;
+  newDataSubscription!: Subscription;
+
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80vh', // 55rem
@@ -26,36 +36,44 @@ export class MagicTextareaComponent implements OnInit {
       data: { element: this.selectedElement },
     });
   }
+  ngOnDestroy(): void {
+    if (this.newDataSubscription) {
+      this.newDataSubscription.unsubscribe();
+    }
+  }
 
   ngOnInit(): void {
     this.element.fValue = JSON.stringify(this.element.fValue);
 
-    this.commonService.getCodeUpdate().subscribe((newCode: any) => {
-      // this.selectedElement['1240.theme'] = JSON.parse(newCode);
-      // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
-      if (this.isExpression) {
-        console.log('setting expression ', this.selectedElement, newCode);
-        this.selectedElement['expr.user'] = newCode;
-        this.element.fValue = JSON.stringify(newCode);
-      } else {
-        if (
-          (newCode != undefined && newCode.includes('\n')) ||
-          newCode.includes(' ')
-        ) {
-          newCode = newCode.replace(/\n/g, '');
+    this.newDataSubscription = this.commonService
+      .getCodeUpdate()
+      .subscribe((newCode: any) => {
+        // this.selectedElement['1240.theme'] = JSON.parse(newCode);
+        // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
+        if (this.isExpression) {
+          console.log('setting expression ', this.selectedElement, newCode);
+          this.selectedElement['expr.user'] = newCode;
+          this.element.fValue = newCode;
+        } else {
+          if (
+            (newCode != undefined && newCode.includes('\n')) ||
+            newCode.includes(' ')
+          ) {
+            newCode = newCode.replace(/\n/g, '');
 
-          newCode = this.removeSpacesOutsideQuotes(newCode);
+            newCode = this.removeSpacesOutsideQuotes(newCode);
+          }
+          this.element.fValue = newCode;
+          this.selectedElement = { ...this.selectedElement, '1240.theme': {} };
+          this.selectedElement['1240.theme'] = newCode;
+          this.commonService.setDatainMagicNavbar('1240.theme', newCode);
+          console.log(
+            'selected element',
+            structuredClone(newCode),
+            newCode.includes('\n'),
+          );
         }
-        this.element.fValue = newCode;
-        this.selectedElement = { ...this.selectedElement, '1240.theme': {} };
-        this.selectedElement['1240.theme'] = newCode;
-        console.log(
-          'selected element',
-          structuredClone(newCode),
-          newCode.includes('\n')
-        );
-      }
-    });
+      });
   }
   codeModalPolicy = {
     '00000123': {
@@ -94,12 +112,12 @@ export class MagicTextareaComponent implements OnInit {
         },
         visibility: 1,
         canEdit: false,
-        key: 'devicesSidebarLink',
+        key: 'devices',
         _id: '00000303',
         fieldviews_id: '00001303',
         stroke: false,
       },
-      key: 'devicesSidebarLink',
+      key: 'devices',
       fieldviews_id: '00001303',
       cta: {
         click: {
@@ -201,7 +219,7 @@ export class MagicTextareaComponent implements OnInit {
           return match.trim();
         }
         return insideQuotes ? match : '';
-      }
+      },
     );
     return result;
   }
@@ -217,8 +235,12 @@ export class MagicTextareaComponent implements OnInit {
       console.log(
         'openModal for theme',
         structuredClone(this.element),
-        structuredClone(this.selectedElement)
+        // structuredClone(this.selectedElement)
       );
+      let theme = structuredClone(this.element.fValue);
+      if (!(typeof theme == 'string')) {
+        theme = JSON.stringify(theme);
+      }
 
       this.dialog.open(PopupComponent, {
         height: '55rem', // 55rem
@@ -227,7 +249,7 @@ export class MagicTextareaComponent implements OnInit {
           buttonLabel: 'Save',
           buttonIcon: 'save',
           key: this.element.label,
-          theme: JSON.parse(this.element.fValue),
+          theme: JSON.parse(theme),
           // theme: this.element.fValue,
           elementType: 6,
           buttonStyle: {

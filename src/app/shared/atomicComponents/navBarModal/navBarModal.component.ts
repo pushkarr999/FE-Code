@@ -46,7 +46,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     public dialogRef: MatDialogRef<NavBarModalComponent>,
     private commonService: CommonService,
     private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   // editMode: boolean = false;
@@ -88,7 +88,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.label.toLowerCase().includes(filterValue)
+      item.label.toLowerCase().includes(filterValue),
     );
   }
 
@@ -112,19 +112,21 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   }
 
   transformLabel() {
-    const regex = /^[a-zA-Z]+(\s[a-zA-Z]*)?$/;
-    if (regex.test(this.inputLabel)) {
-      let parts = this.inputLabel.toLowerCase().split(' ');
-      if (parts.length > 1 && parts[1]) {
-        parts[1] = parts[1].endsWith('s') ? parts[1] : parts[1] + 's';
-      }
-      this.transformedKey = parts.join('_');
-    } else {
-      this.transformedKey = '';
-    }
+    // const regex = /^[a-zA-Z]+(\s[a-zA-Z]*)?$/;
+    // if (regex.test(this.inputLabel)) {
+    //   let parts = this.inputLabel.toLowerCase().split(' ');
+    //   if (parts.length > 1 && parts[1]) {
+    //     parts[1] = parts[1].endsWith('s') ? parts[1] : parts[1] + 's';
+    //   }
+    //   this.transformedKey = parts.join('_');
+    // } else {
+    //   this.transformedKey = '';
+    // }
   }
 
   onOptionSelected(value: string, dropdown: string) {
+    console.log('OPTION SELECTED ', value, dropdown);
+
     switch (dropdown) {
       case 'type':
         this.selectedType = value;
@@ -144,13 +146,29 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     this.dialogRef.close();
   }
   action() {
-    if (this.currentMode == 2 && this.transformedKey != '') {
+    if (
+      this.currentMode == 2 &&
+      this.transformedKey != '' &&
+      this.selectedDatabase == 'timeSeries'
+    ) {
       let newModelData: any = {
         label: this.inputLabel,
         key: this.transformedKey,
         type: this.selectedType,
         databaseType: this.selectedDatabase,
         foreignKey: this.selectedForeignKey,
+      };
+      this.dialogRef.close(newModelData);
+    } else if (
+      this.currentMode == 2 &&
+      this.transformedKey != '' &&
+      this.selectedDatabase == 'application'
+    ) {
+      let newModelData: any = {
+        label: this.inputLabel,
+        key: this.transformedKey,
+        type: this.selectedType,
+        databaseType: this.selectedDatabase,
       };
       this.dialogRef.close(newModelData);
     }

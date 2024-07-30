@@ -48,6 +48,7 @@ import {
   GridStackNode,
   GridStackOptions,
 } from 'gridstack';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-container',
@@ -89,7 +90,7 @@ export class ContainerComponent {
   rowOptions: GridStackOptions = {
     animate: false,
     handle: '.drag',
-    disableDrag: false,
+    disableDrag: true,
     disableResize: true,
     cellHeight: 24,
     staticGrid: true,
@@ -162,17 +163,25 @@ export class ContainerComponent {
     disableWarnings: false,
     scrollToNewItems: false,
   };
+
+  collection!: string;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private activatedRoute: ActivatedRoute,
   ) {}
+
   ngOnInit() {
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
     // ! SOFT_CODE THIS LATER
-
+    this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['collection'] != undefined) {
+        this.collection = params['collection'];
+      }
+    });
     let keys: any = Object.keys(this.element);
     this.child = this.element['1240'].childs || {};
     console.log('View Map ID in container ', this.viewMapId);
@@ -210,7 +219,7 @@ export class ContainerComponent {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'container'
+              preSelectedElement.key + this.gridKey + 'container',
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -230,7 +239,7 @@ export class ContainerComponent {
           'Selected Element',
           elementKey,
           preSelectedElement,
-          this.child
+          this.child,
         );
 
         if (
@@ -249,7 +258,7 @@ export class ContainerComponent {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'container'
+            elementKey.key + this.gridKey + 'container',
           );
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
@@ -262,7 +271,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container'
+            preSelectedElement.key + this.gridKey + 'container',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -276,7 +285,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container'
+            preSelectedElement.key + this.gridKey + 'container',
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -291,7 +300,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container'
+            preSelectedElement.key + this.gridKey + 'container',
           );
           this.commonService.handleSelect({
             field: this.child[preSelectedElement.key],
@@ -320,18 +329,19 @@ export class ContainerComponent {
             'This is deleted',
             widget,
 
-            element.fieldviews_id
+            element.fieldviews_id,
           );
           console.log('This is the node', widget.gridstackNode.id);
 
           if (widget.gridstackNode.id == element.fieldviews_id) {
             console.log('This is matched fieldview', widget);
 
+            const userCredentials = this.commonService.getUserCredentials();
             const fieldViewToBeDeleted = {
-              orgs_id: '00000002',
-              departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000011',
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               collection: 'fieldviews',
               query: [
                 ['_id', 'in', [element.fieldviews_id]],
@@ -359,28 +369,30 @@ export class ContainerComponent {
                 if (this.viewMap != undefined) {
                   removedFieldViewId = removeFromViewMap(
                     this.viewMap['body'],
-                    element.fieldviews_id
+                    element.fieldviews_id,
                   );
                   if (this.viewMap['header'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['header'],
-                      element.fieldviews_id
+                      element.fieldviews_id,
                     );
                   }
                   if (this.viewMap['footer'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['footer'],
-                      element.fieldviews_id
+                      element.fieldviews_id,
                     );
                   }
                 }
 
                 if (removedFieldViewId) {
+                  const userCredentials =
+                    this.commonService.getUserCredentials();
                   const viewMapToBeUpdated = {
-                    orgs_id: '00000002',
-                    departments_id: '00000001',
-                    users_id: '00000001',
-                    roles_id: '00000001',
+                    orgs_id: userCredentials.orgId,
+                    // departments_id: '00000001',
+                    users_id: userCredentials.userId,
+                    roles_id: userCredentials.roleId,
                     data: {
                       view: this.viewMap,
                     },
@@ -416,7 +428,7 @@ export class ContainerComponent {
                           title: error.error.message,
                         },
                       });
-                    }
+                    },
                   );
                 }
               },
@@ -431,7 +443,7 @@ export class ContainerComponent {
                     title: error.error.message,
                   },
                 });
-              }
+              },
             );
           }
         });
@@ -661,7 +673,7 @@ export class ContainerComponent {
         console.log(
           'Changed Items',
           changedItems,
-          this.containerFieldChangeDueMagicModeToggle
+          this.containerFieldChangeDueMagicModeToggle,
         );
         setTimeout(() => {
           this.containerFieldChangeDueMagicModeToggle = false;
@@ -673,11 +685,11 @@ export class ContainerComponent {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
+          newWidget: GridStackNode,
         ) => {
           console.log('Listening to events in container dropped');
           let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content'
+            '.grid-stack-content',
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
@@ -689,8 +701,10 @@ export class ContainerComponent {
             let data = [];
             if (dropId == 'components') {
               data = NEW_COMPONENT_DATA[id];
+              data[0].dbConfig.source = this.collection;
             } else if (dropId == 'newFields') {
               data = NEW_FIELDS_DATA[id];
+              data[0].dbConfig.source = this.collection;
             }
             let itemComponent = {
               x: newWidget.x,
@@ -709,7 +723,7 @@ export class ContainerComponent {
           } else {
             console.log(
               'Ineligible item dropped onto grid; reverting...',
-              this.previousStateOfGrid
+              this.previousStateOfGrid,
             );
             if (newWidget.el) {
               // this.grid.removeAll();
@@ -728,7 +742,7 @@ export class ContainerComponent {
               this.commonService.setWidgetDropped(previousWidget.el);
             }
           }
-        }
+        },
       );
     }
   }
@@ -813,17 +827,18 @@ export class ContainerComponent {
           flattenObj(this.child[childKey]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
         fieldViews[1240].layout.y += 2;
+        const userCredentials = this.commonService.getUserCredentials();
         const fieldViewData = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000001',
+          orgs_id: userCredentials.orgId,
+          // departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
           data: { view: { ...fieldViews } },
-          source: 'fieldviews',
+          collection: 'fieldviews',
           // "viewMapId": "00000001",
           query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
         };
@@ -854,7 +869,7 @@ export class ContainerComponent {
 
     console.log(
       'This is total form updates after delete',
-      this.totalFormUpdatesAfterDelete
+      this.totalFormUpdatesAfterDelete,
     );
 
     if (this.totalFormUpdatesAfterDelete == 0) {
@@ -874,17 +889,18 @@ export class ContainerComponent {
           flattenObj(this.child[childKey]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
         fieldViews[1240].layout.y -= 2;
+        const userCredentials = this.commonService.getUserCredentials();
         const fieldViewData = {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-          users_id: '00000001',
-          roles_id: '00000001',
+          orgs_id: userCredentials.orgId,
+          // departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
           data: { view: { ...fieldViews } },
-          source: 'fieldviews',
+          collection: 'fieldviews',
           // "viewMapId": "00000001",
           query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
         };
@@ -903,15 +919,16 @@ export class ContainerComponent {
       flattenObj(this.child[formKey]),
       fields,
       fieldViews,
-      extra
+      extra,
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows += 2;
+    const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: { view: { ...fieldViews } },
       collection: 'fieldviews',
       // "viewMapId": "00000001",
@@ -934,7 +951,7 @@ export class ContainerComponent {
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdates
+          this.totalFormUpdates,
         );
       },
       (error: any) => {
@@ -949,7 +966,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      }
+      },
     );
   }
 
@@ -962,17 +979,18 @@ export class ContainerComponent {
       flattenObj(this.child[formKey]),
       fields,
       fieldViews,
-      extra
+      extra,
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows -= 2;
+    const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: { view: { ...fieldViews } },
-      source: 'fieldviews',
+      collection: 'fieldviews',
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.child[formKey].fieldviews_id]]],
     };
@@ -993,7 +1011,7 @@ export class ContainerComponent {
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdates
+          this.totalFormUpdates,
         );
       },
       (error: any) => {
@@ -1008,7 +1026,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      }
+      },
     );
   }
 
@@ -1030,7 +1048,7 @@ export class ContainerComponent {
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdates
+          this.totalFormUpdates,
         );
         if (this.totalFormUpdates == 0) {
           this.updateDroppedFormHeight(formKey);
@@ -1048,7 +1066,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      }
+      },
     );
   }
 
@@ -1070,7 +1088,7 @@ export class ContainerComponent {
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdatesAfterDelete
+          this.totalFormUpdatesAfterDelete,
         );
         if (this.totalFormUpdatesAfterDelete == 0) {
           this.updateDroppedFormHeightAfterDelete(formKey);
@@ -1088,7 +1106,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      }
+      },
     );
   }
 
@@ -1103,7 +1121,7 @@ export class ContainerComponent {
           flattenObj(this.child[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -1115,13 +1133,14 @@ export class ContainerComponent {
         }
 
         if (this.child[key].fieldviews_id != undefined) {
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
-            departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
-            source: 'fieldviews',
+            collection: 'fieldviews',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.child[key].fieldviews_id]]],
           };
@@ -1152,7 +1171,7 @@ export class ContainerComponent {
                 },
               });
               console.log('error while updating', error);
-            }
+            },
           );
         }
         console.log('This is the changed fieldview', fieldViews);
@@ -1200,11 +1219,12 @@ export class ContainerComponent {
   }
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: [fields],
       action: 1,
       typeId: '',
@@ -1239,7 +1259,7 @@ export class ContainerComponent {
           },
         });
         console.log('search error: ', error);
-      }
+      },
     );
   }
 
@@ -1261,11 +1281,12 @@ export class ContainerComponent {
       },
     };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: fieldId,
         fields_id: fieldId,
@@ -1309,7 +1330,7 @@ export class ContainerComponent {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -1318,11 +1339,12 @@ export class ContainerComponent {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      // departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: [
         {
           name: fieldId,
@@ -1364,7 +1386,7 @@ export class ContainerComponent {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -1388,18 +1410,18 @@ export class ContainerComponent {
     //   view: this.viewMap,
     // };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         view: this.viewMap,
       },
       collection: 'viewmaps',
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
-      // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
@@ -1437,7 +1459,7 @@ export class ContainerComponent {
             title: error.error.message,
           },
         });
-      }
+      },
     );
 
     let newField = { ...field, ...fieldView.view };
@@ -1460,17 +1482,18 @@ export class ContainerComponent {
         flattenObj(this.child[item]),
         fields,
         fieldViews,
-        extra
+        extra,
       );
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
       extra = unflattenObject(extra);
 
+      const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
-        orgs_id: '00000002',
-        departments_id: '00000001',
-        users_id: '00000001',
-        roles_id: '00000001',
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
         data: { view: { ...fieldViews } },
         source: 'fieldviews',
         // "viewMapId": "00000001",
@@ -1482,7 +1505,7 @@ export class ContainerComponent {
         },
         (error: any) => {
           console.log('!! error from updateAPI', error);
-        }
+        },
       );
     }
   }

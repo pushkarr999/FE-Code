@@ -36,7 +36,7 @@ export class VerifyComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -108,7 +108,7 @@ export class VerifyComponent implements OnInit {
           email: result.body.result.email,
           type: 'forgot',
         });
-        let link = 'list?collection=devices&key=devicesSidebarLink';
+        let link = 'list?collection=devices&key=devices';
         if (type == 'forgot') {
           link = 'changePassword';
           this.router
@@ -124,12 +124,12 @@ export class VerifyComponent implements OnInit {
               result.headers.get('linkLogin'),
               'linkLogin',
               orgs[0].orgs_id,
-              orgs[0].departments_id
+              orgs[0].departments_id,
             );
           } else {
             this.commonService.setLoginToken(
               result.headers.get('linkLogin'),
-              'linkLogin'
+              'linkLogin',
             );
             this.commonService.setOrgList(orgs);
             this.router.navigateByUrl('chooseOrg');
@@ -143,7 +143,7 @@ export class VerifyComponent implements OnInit {
       },
       (error: any) => {
         this.hasVerificationFailed = true;
-      }
+      },
     );
   }
   resendMail() {
@@ -186,7 +186,7 @@ export class VerifyComponent implements OnInit {
               title: error.error.message,
             },
           });
-        }
+        },
       );
     }
   }
@@ -198,40 +198,58 @@ export class VerifyComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string
+    departments_id: string,
   ) {
     const tokenData = {
       token: token,
       type: type,
       orgs_id: orgs_id,
-      departments_id: departments_id,
     };
     this.backendService.getToken(tokenData).subscribe(
       (getTokenResult: any) => {
+        this.commonService.setOrgList([]);
+
         console.log('!! getTokenResult', getTokenResult);
         // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
-        this.commonService.setToken(accessToken, refreshToken, true);
+        let rememberMe = this.commonService.getRememberMe();
+        if (rememberMe == undefined) {
+          rememberMe = true;
+        }
+        this.commonService.setToken(accessToken, refreshToken, rememberMe);
+        if (
+          getTokenResult.body.result &&
+          getTokenResult.body.result.orgs?.length > 0
+        ) {
+          const orgId = getTokenResult.body.result.orgs[0].orgs_id;
+          const userId = getTokenResult.body.result._id;
+          const roleId = getTokenResult.body.result.orgs[0].roles_id;
+          const data = {
+            orgId: orgId,
+            userId: userId,
+            roleId: roleId,
+          };
+          this.commonService.setUserCredentials(data);
+        }
 
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
-            this.router.navigateByUrl('list?collection=devices');
+            this.router.navigateByUrl('list?collection=devices&key=devices');
           });
       },
       (error: any) => {
-        console.log('!! error from sendLink', error);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
           verticalPosition: 'bottom',
           data: {
             isError: true,
-            title: error.error.message,
+            title: 'Error while generating token',
           },
         });
-      }
+      },
     );
   }
   navigate(url: string) {

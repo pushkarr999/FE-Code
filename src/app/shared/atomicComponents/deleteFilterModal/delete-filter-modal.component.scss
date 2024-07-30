@@ -1,0 +1,35 @@
+.modalContainer {
+  display: flex;
+  flex-direction: column;
+
+  .modalHeader {
+    height: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eaf1f8;
+    padding-inline: 1.5rem;
+    box-shadow: 0px 0px 4px 0px #00000040;
+    .close-icon {
+      width: 0.5rem;
+      height: 1rem;
+      cursor: pointer;
+    }
+  }
+  .modalBody {
+    display: flex;
+    height: 5rem;
+    padding-inline: 1.5rem;
+    background-color: #ffffff;
+    align-items: center;
+  }
+  .modalFooter {
+    height: 2.5rem;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding-inline: 1.5rem;
+    background-color: #ffffff;
+    box-shadow: 0px 0px 4px 0px #00000040;
+  }
+}

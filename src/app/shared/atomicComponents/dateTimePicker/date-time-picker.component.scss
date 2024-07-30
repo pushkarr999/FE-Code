@@ -1,194 +1,210 @@
 ::ng-deep .owl-dt-calendar-control .owl-dt-calendar-control-content {
-    font-size: var(--date-picker-header-font-size);
-    line-height: var(--date-picker-header-line-height);
-    font-weight: var(--date-picker-header-font-weight);
-    color: var(--body-regular);
+  font-size: var(--date-picker-header-font-size);
+  line-height: var(--date-picker-header-line-height);
+  font-weight: var(--date-picker-header-font-weight);
+  color: var(--body-regular);
 }
 
 ::ng-deep .owl-dt-control-arrow-button svg {
-    fill: var(--body-regular);
-    height: 0.875rem;
+  fill: var(--body-regular);
+  height: 0.875rem;
 }
 
 ::ng-deep .owl-dt-control-period-button .owl-dt-control-button-arrow {
-    display: none;
+  display: none;
 }
 
 ::ng-deep .owl-dt-calendar-control {
-    padding: 0.5rem;
-    height: 3rem;
+  padding: 0.5rem;
+  height: 3rem;
 }
 
-::ng-deep .owl-dt-calendar-main{
-    padding: 0;
+::ng-deep .owl-dt-calendar-main {
+  padding: 0;
 }
 
-::ng-deep .owl-dt-calendar-table .owl-dt-calendar-header .owl-dt-calendar-table-divider:after{
-    top:0;
-    left: 0;
-    right: 0;
-    height: 0;
-    background: none;
+::ng-deep
+  .owl-dt-calendar-table
+  .owl-dt-calendar-header
+  .owl-dt-calendar-table-divider:after {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: none;
 }
 
-::ng-deep .owl-dt-calendar-table .owl-dt-calendar-header .owl-dt-calendar-table-divider {
-    height: 0;
-    padding: 0;
+::ng-deep
+  .owl-dt-calendar-table
+  .owl-dt-calendar-header
+  .owl-dt-calendar-table-divider {
+  height: 0;
+  padding: 0;
 }
 
 ::ng-deep .owl-dt-calendar-table .owl-dt-calendar-header .owl-dt-weekdays th {
-    padding-bottom: 0;
-    height: 2rem;
-    background-color: var(--date-picker-weekday-bg-color);
-    font-size: var(--date-picker-weekday-font-size);
-    line-height: var(--date-picker-weekday-line-height);
-    font-weight: var(--date-picker-weekday-font-weight);
-    color: var(--date-picker-weekday-font-color);
+  padding-bottom: 0;
+  height: 2rem;
+  background-color: var(--date-picker-weekday-bg-color);
+  font-size: var(--date-picker-weekday-font-size);
+  line-height: var(--date-picker-weekday-line-height);
+  font-weight: var(--date-picker-weekday-font-weight);
+  color: var(--date-picker-weekday-font-color);
 }
 
-::ng-deep .owl-dt-calendar-table .owl-dt-calendar-cell-today:not(.owl-dt-calendar-cell-selected) {
-    border-color: none;
-    border: 0;
-    background-color: transparent;
-    color: var(--primary-color);
+::ng-deep
+  .owl-dt-calendar-table
+  .owl-dt-calendar-cell-today:not(.owl-dt-calendar-cell-selected) {
+  border-color: none;
+  border: 0;
+  background-color: transparent;
+  color: var(--primary-color);
 }
 
 //this is for the dot that comes on current day
-::ng-deep .owl-dt-calendar-table .owl-dt-calendar-cell-today:not(.owl-dt-calendar-cell-selected)::after {
-    content: ''; /* Required for the pseudo-element */
-    display: block; /* Make the pseudo-element a block */
-    width: 4px; /* Adjust the width of the dot */
-    height: 4px; /* Adjust the height of the dot */
-    background-color: var(--primary-color); /* Adjust the color of the dot */
-    position: absolute; /* Position the dot relative to the container */
-    bottom: 4px; /* Position the dot below the text */
-    left: 50%; /* Adjust horizontal positioning of the dot */
-    transform: translateX(-50%); /* Center the dot horizontally */
-    border-radius: 50%; /* Make the dot round */
+::ng-deep
+  .owl-dt-calendar-table
+  .owl-dt-calendar-cell-today:not(.owl-dt-calendar-cell-selected)::after {
+  content: ""; /* Required for the pseudo-element */
+  display: block; /* Make the pseudo-element a block */
+  width: 4px; /* Adjust the width of the dot */
+  height: 4px; /* Adjust the height of the dot */
+  background-color: var(--primary-color); /* Adjust the color of the dot */
+  position: absolute; /* Position the dot relative to the container */
+  bottom: 4px; /* Position the dot below the text */
+  left: 50%; /* Adjust horizontal positioning of the dot */
+  transform: translateX(-50%); /* Center the dot horizontally */
+  border-radius: 50%; /* Make the dot round */
 }
 
 ::ng-deep .owl-dt-calendar-table .owl-dt-calendar-cell-content {
-    font-size: var(--date-picker-weekday-font-size);
-    line-height: var(--date-picker-weekday-line-height);
-    font-weight: var(--date-picker-weekday-font-weight);
-    color: var(--body-regular);
+  font-size: var(--date-picker-weekday-font-size);
+  line-height: var(--date-picker-weekday-line-height);
+  font-weight: var(--date-picker-weekday-font-weight);
+  color: var(--body-regular);
 }
 
-::ng-deep .owl-dt-calendar-table .owl-dt-calendar-cell-out{
-    opacity: 0.8;
-    color: var(--body-light);
+::ng-deep .owl-dt-calendar-table .owl-dt-calendar-cell-out {
+  opacity: 0.8;
+  color: var(--body-light);
 }
 
-::ng-deep .owl-dt-calendar-table .owl-dt-calendar-cell-selected{
-    background-color: var(--date-picker-active-date-bg-color);
-    color: var(--primary-color);
+::ng-deep .owl-dt-calendar-table .owl-dt-calendar-cell-selected {
+  background-color: var(--date-picker-active-date-bg-color);
+  color: var(--primary-color);
 }
 
-::ng-deep .owl-dt-calendar-table .owl-dt-calendar-cell-content{
-    border-radius: 0.75rem;
+::ng-deep .owl-dt-calendar-table .owl-dt-calendar-cell-content {
+  border-radius: 0.75rem;
 }
 
-::ng-deep .owl-dt-inline-container{
-    box-shadow: none;
-    margin-bottom: 1rem;
+::ng-deep .owl-dt-inline-container {
+  box-shadow: none;
+  margin-bottom: 1rem;
 }
 //textbox css
 
 .inputBoxDate {
-    width: 100%;
-    height: 1.5rem;
+  width: 100%;
+  height: 1.5rem;
 }
 
 .inputBoxDate {
-    ::ng-deep .mdc-text-field--outlined {
-        --mdc-outlined-text-field-focus-outline-color: var(--textbox-border-active-color);
-        --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
-        --mdc-outlined-text-field-hover-outline-color: var(--textbox-border-hover-color);
-        --mdc-outlined-text-field-disabled-outline-color: var(--textbox-border-disabled-color);
+  ::ng-deep .mdc-text-field--outlined {
+    --mdc-outlined-text-field-focus-outline-color: var(
+      --textbox-border-active-color
+    );
+    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+    --mdc-outlined-text-field-hover-outline-color: var(
+      --textbox-border-hover-color
+    );
+    --mdc-outlined-text-field-disabled-outline-color: var(
+      --textbox-border-disabled-color
+    );
+  }
+  ::ng-deep .mat-mdc-form-field-flex {
+    height: inherit !important;
+  }
 
-    }
-    ::ng-deep .mat-mdc-form-field-flex{
-        height: inherit !important;
-    }
-    
-    ::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
-        padding: 0 !important;
-        height: inherit !important;
-    }
-    
-    ::ng-deep .mat-mdc-text-field-wrapper{
-        height: inherit;
-    }
-    
-    ::ng-deep .mat-mdc-text-field-wrapper:hover{
-        background-color: var(--textbox-background-hover-color);
-    }
-    
-    ::ng-deep .mdc-notched-outline {
-        height: 100% !important;
-    }
-}   
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding: 0 !important;
+    height: inherit !important;
+  }
 
-.inputBoxDate{
-    ::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
-        padding-top: 11px;
-        padding-bottom: 0px;
-        font-size: var(--textbox-font-size) !important;
-    }
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: inherit;
+  }
+
+  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+    background-color: var(--textbox-background-hover-color);
+  }
+
+  ::ng-deep .mdc-notched-outline {
+    height: 100% !important;
+  }
+}
+
+.inputBoxDate {
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding-top: 11px;
+    padding-bottom: 0px;
+    font-size: var(--textbox-font-size) !important;
+  }
 }
 
 .iconStyle {
-    justify-content: center;
-    align-content: center;
-    flex-wrap: wrap;
-    display: flex;
-    height: 100%;
-    cursor: pointer;
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  display: flex;
+  height: 100%;
+  cursor: pointer;
 }
 
 //mat-menu css
 
 ::ng-deep.dateTimeDialog {
-    width: 18.5rem !important; //calculate this dynamically
-    height:  27rem !important;
-    max-width: 1000px !important;
-    min-height: 27rem !important;
-    display: flex;
+  width: 18.5rem !important; //calculate this dynamically
+  height: 27rem !important;
+  max-width: 1000px !important;
+  min-height: 27rem !important;
+  display: flex;
 
-    ::ng-deep.mat-mdc-menu-content {
-        padding: 0 !important;
-        height: 22.5rem !important;
-    }
+  ::ng-deep.mat-mdc-menu-content {
+    padding: 0 !important;
+    height: 22.5rem !important;
+  }
 }
 
-
-
 .datePickerContainer {
-    height: 100%;
-    width: 100%;
-    display: block;
+  height: 100%;
+  width: 100%;
+  display: block;
 }
 
 //set button
 
 .setButton {
-    background: none;
-    border: none;
-    color: var(--primary-color);
-    font-size: var(--date-picker-set-btn-font-size);
-    line-height: var(--date-picker-set-btn-line-height);
-    font-weight: var(--date-picker-set-btn-font-weight) !important;
-    margin-top: 1rem;
-    float: right;
-    margin-inline: 0.75rem;
-    cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: var(--date-picker-set-btn-font-size);
+  line-height: var(--date-picker-set-btn-line-height);
+  font-weight: var(--date-picker-set-btn-font-weight) !important;
+  margin-top: 1rem;
+  float: right;
+  margin-inline: 0.75rem;
+  cursor: pointer;
 }
 
 .setButton:hover {
-    background-color: var(--date-picker-hover-color);
+  background-color: var(--date-picker-hover-color);
 }
 
 .timePicker {
-    margin-inline: 0.5rem;
+  margin-inline: 0.5rem;
 }
-

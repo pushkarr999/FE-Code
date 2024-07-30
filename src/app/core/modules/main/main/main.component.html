@@ -15,17 +15,29 @@
       [bgColor]="'white'" [gridKey]="'topNav'"></app-ui-builder>
   </div> -->
 
-  <div class="magicModeFlexBox" [ngStyle]="{ height:  '100vh' }">
+  <div class="magicModeFlexBox" [ngStyle]="{ height: '100vh' }">
     <!-- this is the side nav of magic mode -->
     <!-- this is the user mode -->
     <!-- [ngClass]="magicModeEnabled ? 'magicModeCanvas' : 'mainContainer'" -->
     <div class="mainContainer">
       <div class="navBarContainer">
         <!-- calling navbar -->
-        <app-navbar *ngIf="!magicModeEnabled" class="navbar" [policy]="navbarPolicy"></app-navbar>
+        <app-navbar
+          *ngIf="!magicModeEnabled"
+          class="navbar"
+          [policy]="navbarPolicy"
+        ></app-navbar>
         <app-magic-navbar *ngIf="magicModeEnabled"></app-magic-navbar>
       </div>
-      <div class="bodyContainer">
+      <!-- getSearchViewBackgroundColor()"> -->
+      <div
+        class="bodyContainer"
+        [ngClass]="
+          this.magicModeEnabled && router.url.includes('search')
+            ? 'search-view-background'
+            : ''
+        "
+      >
         <!-- calling main view -->
 
         <!-- <app-popup></app-popup> -->
@@ -40,7 +52,6 @@
           </div>
         </div>
         <router-outlet></router-outlet>
-
       </div>
     </div>
   </div>

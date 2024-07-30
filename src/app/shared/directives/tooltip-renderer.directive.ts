@@ -37,14 +37,14 @@ export class ToolTipRendererDirective {
   constructor(
     private _overlay: Overlay,
     private _overlayPositionBuilder: OverlayPositionBuilder,
-    private _elementRef: ElementRef
+    private _elementRef: ElementRef,
   ) {}
 
   /**
    * Init life cycle event handler
    */
   ngOnInit() {
-    console.log('CUSTOM TOOLTIP ', this.text);
+    // console.log('CUSTOM TOOLTIP ', this.text);
     if (!this.showToolTip && this.text == undefined) {
       return;
     }

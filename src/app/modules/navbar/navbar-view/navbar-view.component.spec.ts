@@ -8,7 +8,7 @@ describe('NavbarViewComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [NavbarViewComponent]
+      declarations: [NavbarViewComponent],
     });
     fixture = TestBed.createComponent(NavbarViewComponent);
     component = fixture.componentInstance;

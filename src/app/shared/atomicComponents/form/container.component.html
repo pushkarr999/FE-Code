@@ -1,12 +1,24 @@
-<div #gridsterContainer class="grid-stack formContainer" [id]="element.key"
-  [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }">
-  <ng-container *ngFor="let column of child | keyvalue">
-    <div *ngIf="column && column.value && column.value['1240'] " class="grid-stack-item"
-      [attr.gs-x]="column.value['1240'].layout.x" [attr.gs-y]="column.value['1240'].layout.y"
-      [attr.gs-w]="column.value['1240'].layout.cols" [attr.gs-h]="column.value['1240'].layout.rows">
-      <ng-container *ngIf="column.value">
-        <div [id]="column.key + gridKey + 'container'" class="grid-stack-content fillElement"
-          (click)="selectItem(column.key, $event)" *ngIf="
+<div
+  #gridsterContainer
+  class="grid-stack formContainer"
+  [id]="element.key"
+  [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }"
+>
+  <div
+    class="grid-stack-item"
+    [attr.gs-x]="column.value['1240'].layout.x"
+    [attr.gs-y]="column.value['1240'].layout.y"
+    [attr.gs-w]="column.value['1240'].layout.cols"
+    [attr.gs-h]="column.value['1240'].layout.rows"
+    [attr.gs-id]="column.value.fieldviews_id"
+    *ngFor="let column of child | keyvalue"
+  >
+    <ng-container *ngIf="column.value">
+      <div
+        [id]="column.key + gridKey + 'container'"
+        class="grid-stack-content fillElement"
+        (click)="selectItem(column.key, $event)"
+        *ngIf="
           column.value['1240'].layout !== undefined &&
           column.value['1240'].valRepresentation !== undefined &&
           column.value['1240'].visible !== undefined &&
@@ -14,12 +26,18 @@
           column.value.isVisible &&
           VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
             'FORM_BUILDER'
-        ">
-          <app-form-builder [id]="column.key" [element]="column.value" [gridKey]="column.value.key || ''"
-            [gridFieldKey]="column.value.key || ''" [viewMap]="viewMap" [viewMapId]="viewMapId + 'container'"
-            [gridsterPolicy]="column.value['1240'].childs || {}"></app-form-builder>
-        </div>
-      </ng-container>
-    </div>
-  </ng-container>
+        "
+      >
+        <app-form-builder
+          [id]="column.key"
+          [element]="column.value"
+          [gridKey]="column.key"
+          [gridFieldKey]="column.value.key || ''"
+          [viewMap]="viewMap"
+          [viewMapId]="viewMapId + 'container'"
+          [gridsterPolicy]="column.value['1240'].childs || {}"
+        ></app-form-builder>
+      </div>
+    </ng-container>
+  </div>
 </div>

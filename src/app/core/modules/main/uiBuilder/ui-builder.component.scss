@@ -94,3 +94,26 @@
 ::ng-deep .grid-stack > .grid-stack-item {
   min-width: 0 !important;
 }
+.uiBuilder {
+  overflow: hidden;
+}
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+}
+
+::ng-deep .grid-stack-placeholder > .placeholder-content {
+  background-color: transparent;
+  border: 0px !important;
+}

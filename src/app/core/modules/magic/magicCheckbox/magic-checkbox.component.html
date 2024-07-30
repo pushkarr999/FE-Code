@@ -1,28 +1,60 @@
-<div class="checkboxWIthLabel" *ngIf="element.valueOptions!=undefined">
-  <label class="Label  " *ngIf="element.visibility != 3" [ngClass]="{ 'disabled-label': !element.canEdit }">{{
-    element.label
-    }}<span *ngIf="
-          element.label && element.label.length > 0 && element.visibility != 1
-        ">:</span></label>
+<div class="checkboxWIthLabel" *ngIf="element.valueOptions != undefined">
+  <label
+    class="Label"
+    *ngIf="element.visibility != 3"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    >{{ element.label
+    }}<span
+      *ngIf="
+        element.label && element.label.length > 0 && element.visibility != 1
+      "
+      >:</span
+    ></label
+  >
   <div class="checkboxContainer" *ngIf="element.visibility != 2">
-    <div *ngFor="let child of element.valueOptions;let index=index" style="display: flex;">
-
+    <div
+      *ngFor="let child of element.valueOptions; let index = index"
+      style="display: flex"
+    >
       <div class="checkbox-container">
-        <input [disabled]="!child.canEdit" (click)="toggleArrayCheckbox($event,child.key)" class="checkboxInput"
-          type="checkbox" [id]="child.key" [(ngModel)]="child.fValue" />
-        <label [for]="child.key" class="checkbox" [ngClass]="!child.canEdit ? 'disabled' : ''"></label>
+        <input
+          [disabled]="!child.canEdit"
+          (click)="toggleArrayCheckbox($event, child.key)"
+          class="checkboxInput"
+          type="checkbox"
+          [id]="child.key"
+          [(ngModel)]="child.fValue"
+        />
+        <label
+          [for]="child.key"
+          class="checkbox"
+          [ngClass]="!child.canEdit ? 'disabled' : ''"
+        ></label>
       </div>
-      <label [for]="child.key" class="checkboxLabel" [ngClass]="!child.canEdit ? 'disabled' : ''">
+      <label
+        [for]="child.key"
+        class="checkboxLabel"
+        [ngClass]="!child.canEdit ? 'disabled' : ''"
+      >
         {{ child.label }}
       </label>
     </div>
   </div>
 </div>
 
-
-<div class="checkbox-container" *ngIf="element.valueOptions==undefined">
-  <input [disabled]="!element.canEdit" class="checkboxInput" [(ngModel)]="element.fValue" type="checkbox"
-    [id]="element.key" (change)="toggleCheckbox($event, element.key)" />
-  <label [for]="element.key" class="checkboxLabel" [ngClass]="!element.canEdit ? 'disabled' : ''">{{ element.label
-    }}</label>
+<div class="checkbox-container" *ngIf="element.valueOptions == undefined">
+  <input
+    [disabled]="!element.canEdit"
+    class="checkboxInput"
+    [(ngModel)]="element.fValue"
+    type="checkbox"
+    [id]="element.key"
+    (change)="toggleCheckbox($event, element.key)"
+  />
+  <label
+    [for]="element.key"
+    class="checkboxLabel"
+    [ngClass]="!element.canEdit ? 'disabled' : ''"
+    >{{ element.label }}</label
+  >
 </div>

@@ -1,32 +1,60 @@
 <div class="magicDropdownContainer">
-  <label class="magicDropdownLabel" *ngIf="element.label && element.label.length>0"
-    [ngClass]="{ 'disabled-label': !element.canEdit }">{{
-    element.label
-    }}<span class='magicDropdownLabel' *ngIf="element.label && element.label.length>0">:</span></label>
-  <mat-form-field appearance="outline" class="dropDownInputField"
-    [ngClass]="{ disabled: !element.canEdit, maxWidth: element.visibility != 3 }">
+  <label
+    class="magicDropdownLabel"
+    *ngIf="element.label && element.label.length > 0"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    >{{ element.label
+    }}<span
+      class="magicDropdownLabel"
+      *ngIf="element.label && element.label.length > 0"
+      >:</span
+    ></label
+  >
+  <mat-form-field
+    appearance="outline"
+    class="dropDownInputField"
+    [ngClass]="{
+      disabled: !element.canEdit,
+      maxWidth: element.visibility != 3,
+    }"
+  >
     <div class="dropdown">
-      <mat-select class="matSelect" #dropdown [disabled]="!element.canEdit" [(ngModel)]="element.fValue"
-        (selectionChange)="selectionChange($event)" (openedChange)="(dropdown.toggle)"
-        [placeholder]="element.placeholder+''" [multiple]="element.elementType==8" (valueChange)="changeViewType()">
+      <mat-select
+        class="matSelect"
+        #dropdown
+        [disabled]="!element.canEdit"
+        [(ngModel)]="element.fValue"
+        (selectionChange)="selectionChange($event)"
+        (openedChange)="(dropdown.toggle)"
+        [placeholder]="element.placeholder + ''"
+        [multiple]="element.elementType == 8"
+        (valueChange)="changeViewType()"
+      >
         <!-- <mat-option *ngIf="element?.valueOptions?.length == 0 " value="null" class="matOptions">
           <mat-icon svgIcon="loader"></mat-icon>
         </mat-option> -->
         <ng-container *ngIf="!element.isLoading">
           <div class="optionDiv" *ngFor="let data of element.valueOptions">
-            <mat-option class="matOption" [value]="data.key" *ngIf="data.label != ''">{{
-              data.label
-              }}</mat-option>
+            <mat-option
+              class="matOption"
+              [value]="data.key"
+              *ngIf="data.label != ''"
+              >{{ data.label }}</mat-option
+            >
           </div>
         </ng-container>
         <mat-option class="matOption" [value]="" *ngIf="element.isLoading">
           <div class="loader"></div>
         </mat-option>
       </mat-select>
-      <mat-icon class="dropdownIcon" [ngClass]="{
-            dropDownOpen: !dropdown.panelOpen,
-            dropDownClose: dropdown.panelOpen
-          }" [svgIcon]="'down'"></mat-icon>
+      <mat-icon
+        class="dropdownIcon"
+        [ngClass]="{
+          dropDownOpen: !dropdown.panelOpen,
+          dropDownClose: dropdown.panelOpen,
+        }"
+        [svgIcon]="'down'"
+      ></mat-icon>
     </div>
   </mat-form-field>
 </div>

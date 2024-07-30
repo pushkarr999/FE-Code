@@ -93,10 +93,14 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     },
   };
 
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
+
     this.filteredList = structuredClone(this.existingFieldList);
 
     this.widgetDroppedSubscription = this.commonService
@@ -106,18 +110,20 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         console.log('Widget Adding', draggedItem);
         const id = draggedItem.id;
         // Create the new div element
-        if (this.draggedItem) {
-          draggedItem.setAttribute('gs-x', 0);
-          draggedItem.setAttribute('gs-y', this.draggedItem.y);
-          draggedItem.setAttribute('gs-w', 12);
-          draggedItem.setAttribute('gs-h', 1);
+        if (id == 'existingField') {
+          if (this.draggedItem) {
+            draggedItem.setAttribute('gs-x', 0);
+            draggedItem.setAttribute('gs-y', this.draggedItem.y);
+            draggedItem.setAttribute('gs-w', 12);
+            draggedItem.setAttribute('gs-h', 1);
 
-          // Append the new div to gridNewFields
-          if (this.gridExistingFields.el != undefined)
-            this.gridExistingFields.el.appendChild(draggedItem);
-          console.log('Widget Adding', draggedItem);
-          // Make the new div a widget
-          this.gridExistingFields.makeWidget(draggedItem);
+            // Append the new div to gridNewFields
+            if (this.gridExistingFields.el != undefined)
+              this.gridExistingFields.el.appendChild(draggedItem);
+            console.log('Widget Adding', draggedItem);
+            // Make the new div a widget
+            this.gridExistingFields.makeWidget(draggedItem);
+          }
         }
       });
   }
@@ -177,10 +183,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       return field.label.toLowerCase().includes(this.searchText.toLowerCase());
     });
 
-    let hashmapResult = tempList.reduce((acc, item) => {
-      acc[item._id] = item;
-      return acc;
-    }, {} as { [key: string]: any });
+    let hashmapResult = tempList.reduce(
+      (acc, item) => {
+        acc[item._id] = item;
+        return acc;
+      },
+      {} as { [key: string]: any },
+    );
 
     this.gridExistingFields.batchUpdate(true);
     tempList.forEach((item: any, index) => {
@@ -217,21 +226,24 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
       let previousState = this.gridExistingFields.getGridItems();
 
-      this.hashmap = previousState.reduce((acc, item) => {
-        let contentElement = item.querySelector('.grid-stack-content');
-        let id: string = contentElement
-          ? contentElement.id.substring(0, 8)
-          : '';
-        acc[id] = item;
-        return acc;
-      }, {} as { [key: string]: any });
+      this.hashmap = previousState.reduce(
+        (acc, item) => {
+          let contentElement = item.querySelector('.grid-stack-content');
+          let id: string = contentElement
+            ? contentElement.id.substring(0, 8)
+            : '';
+          acc[id] = item;
+          return acc;
+        },
+        {} as { [key: string]: any },
+      );
       this.gridExistingFields.on(
         'change',
         (event: Event, items: GridStackNode[]) => {
           items.forEach((item: any) => {
             console.log('This is change', item);
           });
-        }
+        },
       );
 
       this.gridExistingFields.on(
@@ -262,12 +274,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           }
           if (this.router.url.includes('navbar?')) {
             console.log('I am inside if of navbar', this.router.url);
-
-            node.h = 3;
+            node.w = 12;
+            node.h = 1;
           }
 
           this.commonService.setWidgetDragStart(event, el);
-        }
+        },
       );
 
       this.gridExistingFields.on(
@@ -280,7 +292,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             h: 1,
           });
           this.commonService.setWidgetDragStop(event, el);
-        }
+        },
       );
     }
   }

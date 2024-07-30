@@ -43,7 +43,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
 
   labels: { id: number; label: string; key: string; edit: boolean }[] = [
@@ -60,6 +60,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     // { id:11, label: 'Option 11', key: 'key11', edit: false },
     // { id:12, label: 'Option 12', key: 'key12', edit: false },
   ];
+
   isBodyLoading!: boolean;
   isLoading: Boolean = true;
   @ViewChild('scrollMe') private scrollMe!: ElementRef;
@@ -77,57 +78,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
   getViewMap(_id: string) {
     return;
-    const data = {
-      orgs_id: '00000002',
-      departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
-      resource_id: [_id],
-      fields: {
-        // projection: {
-        _id: 1,
-        valueOptions: 1,
-        label: 1,
-        // },
-        query: '_id eq "00000003"',
-        //  ["_id","eq","00000003"],
-        fieldViews: [],
-      },
-      collection: 'devices',
-    };
-
-    this.isLoading = true;
-    this.isBodyLoading = true;
-    this.backendService.read(data).subscribe(
-      (result: any) => {
-        console.log('!! response from read', result);
-        this.isLoading = false;
-
-        // this.tableData = [];
-
-        // this.commonService.setCompleteViewMap(result.result.data);
-        // this.viewMap = structuredClone(result.result.data.view);
-        // this.commonService.setViewDetails(this.viewMap, this.viewMapId);
-
-        // const [
-        // fieldKeys,
-        // fieldViewIDs,
-        // tableKeys,
-        // tableViewIDs,
-        // tableProjection,
-        // ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-        // let query: any = [['_id', 'eq', this.resourceId]];
-        // let projection = fieldKeys;
-        // let fieldviews_id: string[] = fieldViewIDs || [];
-
-        // this.getViewData(query, projection, fieldviews_id);
-      },
-      (error) => {
-        console.log('!! error from read', error);
-        this.isLoading = true;
-        this.isBodyLoading = false;
-      }
-    );
   }
 
   // readonly dialogRef = inject(MatDialogRef<PopupComponent>);
@@ -185,7 +135,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     },
     visibility: 1,
     canEdit: false,
-    key: 'devicesSidebarLink',
+    key: 'devices',
     _id: '00000303',
     fieldviews_id: '00001303',
     stroke: false,
@@ -583,17 +533,17 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
       if (
         excludingSelf.some(
-          (item) => item.label.toLowerCase() === this.labelEdit.toLowerCase()
+          (item) => item.label.toLowerCase() === this.labelEdit.toLowerCase(),
         ) ||
         excludingSelf.some(
-          (item) => item.key.toLowerCase() === this.labelEdit.toLowerCase()
+          (item) => item.key.toLowerCase() === this.labelEdit.toLowerCase(),
         )
       ) {
         this.invalidEditLabel = true;
         this.invalidEditKey = false;
         console.log(
           'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel
+          this.invalidEditLabel,
         );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -609,10 +559,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         });
       } else if (
         excludingSelf.some(
-          (item) => item.key.toLowerCase() === this.keyEdit.toLowerCase()
+          (item) => item.key.toLowerCase() === this.keyEdit.toLowerCase(),
         ) ||
         excludingSelf.some(
-          (item) => item.label.toLowerCase() === this.keyEdit.toLowerCase()
+          (item) => item.label.toLowerCase() === this.keyEdit.toLowerCase(),
         )
       ) {
         console.log('duplicate edit key');
@@ -656,7 +606,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
       if (
         this.labels.some(
-          (item) => item.label.toLowerCase() === this.label.toLowerCase()
+          (item) => item.label.toLowerCase() === this.label.toLowerCase(),
         )
       ) {
         console.log('duplicate inputlabel matching label');
@@ -675,7 +625,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         });
       } else if (
         this.labels.some(
-          (item) => item.key.toLowerCase() === this.label.toLowerCase()
+          (item) => item.key.toLowerCase() === this.label.toLowerCase(),
         )
       ) {
         console.log('duplicate inputlabel matching key');
@@ -743,7 +693,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   drop(
     event: CdkDragDrop<
       { id: number; label: string; key: string; edit: boolean }[]
-    >
+    >,
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }

@@ -8,6 +8,7 @@
   border: 0;
   cursor: pointer;
   border-radius: 4px;
+  margin-left: 3.75rem;
 }
 .disabled {
   cursor: not-allowed;
@@ -42,6 +43,7 @@
   font-size: var(--button-font-size);
   font-weight: var(--button-font-weight);
   line-height: var(--button-line-height);
+  font-family: var(--magic-font-family);
 }
 
 .strokeClass {

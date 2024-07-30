@@ -2,22 +2,32 @@
   <div class="headerListView" *ngIf="!isMagicModeEnabled">
     <app-breadcrumb></app-breadcrumb>
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
-    <app-ui-builder [bgColor]="'#fff'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['header']"
-      [gridKey]="'header'" [viewMap]="viewMap" [viewMapId]="viewMapId + 'header'" [totalColumns]="12"></app-ui-builder>
+    <app-ui-builder
+      [bgColor]="'#fff'"
+      [gridsterOptions]="gridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['header']"
+      [gridKey]="'header'"
+      [viewMap]="viewMap"
+      [viewMapId]="viewMapId + 'header'"
+      [totalColumns]="12"
+    ></app-ui-builder>
   </div>
 
   <div class="bodyListView">
     <div class="overlayLoader" *ngIf="isLoading">
-
       <app-loader class="loader"></app-loader>
     </div>
     <!-- <app-loader style="margin: 50%; display: block" *ngIf="isLoading"></app-loader> -->
-    <app-ui-builder [bgColor]="'#F9FAFA'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['body']"
-      [tableData]="tableData" [gridKey]="'body'" [viewMap]="viewMap" [viewMapId]="viewMapId + 'body'"
-      [totalColumns]="12"></app-ui-builder>
-
-    <!-- <app-filter [isMagicModeEnabled]="isMagicModeEnabled" *ngIf="isMagicModeEnabled"></app-filter> -->
-    <!-- <app-filter-content [isMagicModeEnabled]="isMagicModeEnabled"></app-filter-content> -->
+    <app-ui-builder
+      [bgColor]="'#F9FAFA'"
+      [gridsterOptions]="gridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['body']"
+      [tableData]="tableData"
+      [gridKey]="'body'"
+      [viewMap]="viewMap"
+      [viewMapId]="viewMapId + 'body'"
+      [totalColumns]="12"
+    ></app-ui-builder>
   </div>
 </div>
 

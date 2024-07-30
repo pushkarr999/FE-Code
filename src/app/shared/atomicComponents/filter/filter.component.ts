@@ -43,7 +43,7 @@ export class FilterComponent {
     @Inject(DOCUMENT) private document: Document,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -243,6 +243,11 @@ export class FilterComponent {
     },
   };
   @Input() isMagicModeEnabled: boolean = false;
+  @Input() savedFilter!: {
+    filterAndGroupBy: Array<string>;
+    completeQuery: string;
+    saved_section: string;
+  };
   testFlag: boolean = false;
 
   policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
@@ -285,6 +290,8 @@ export class FilterComponent {
   updateSubscription!: Subscription;
 
   activatedRouteSubscription!: Subscription;
+  pageListenerSubscription!: Subscription;
+  loading = false;
 
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -298,16 +305,19 @@ export class FilterComponent {
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      }
+      },
     );
+
     console.log('on init', structuredClone(this.element));
     //! Do not remove this
-    this.getViewMap('00000009');
-    this.commonService.getPageListener().subscribe((page: number) => {
-      // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
+    // this.getViewMap('00000009');
+    this.pageListenerSubscription = this.commonService
+      .getPageListener()
+      .subscribe((page: number) => {
+        // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
 
-      this.getViewMap('00000009');
-    });
+        this.getViewMap('00000009');
+      });
 
     this.updateSubscription = this.commonService
       .getUpdateListener()
@@ -319,13 +329,15 @@ export class FilterComponent {
   }
   ngOnDestroy() {
     this.updateSubscription && this.updateSubscription.unsubscribe();
+    // this.pageListenerSubscription && this.pageListenerSubscription.unsubscribe()
   }
   ngOnChanges(changes: SimpleChanges) {
     console.log(
       'on changes',
       structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap)
+      structuredClone(this.viewMap),
     );
+    if (this.filterIcon) this.filterIcon.closeMenu();
   }
   ngAfterViewInit() {
     console.log('after view init');
@@ -400,7 +412,7 @@ export class FilterComponent {
   }
   private updateOverlayZIndex() {
     const overlayContainer = this.document.querySelector(
-      '.cdk-overlay-container'
+      '.cdk-overlay-container',
     );
     if (overlayContainer) {
       const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
@@ -439,13 +451,13 @@ export class FilterComponent {
       console.log(
         'grid init in body..',
         structuredClone(this.filterPolicy),
-        sections
+        sections,
       );
 
       console.log(
         '...check',
         structuredClone(sections),
-        structuredClone(filterBody)
+        structuredClone(filterBody),
       );
       sections.forEach((section: any, i: any) => {
         let currentGrid!: GridStack;
@@ -488,24 +500,26 @@ export class FilterComponent {
     //   fieldViews: [],
     //   collection: 'viewmaps',
     // };
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       actionType: 3,
       key: this.viewMapKey,
       source: this.collection,
       viewType: 3,
     };
-
+    this.loading = true;
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         console.log('...getViewMap result');
 
         console.log('!! response from read', result);
 
-        this.completeViewMap = result.data[0];
-        this.viewMap = result.data[0].view;
+        this.completeViewMap = result.result.viewmaps[0];
+        this.viewMap = result.result.viewmaps[0].view;
         // this.sourceCollection = result.result.data.source;
 
         const [
@@ -524,12 +538,13 @@ export class FilterComponent {
         this.fieldProjection = projection;
 
         // setTimeout(() => {
+
         this.getViewData(query, projection, fieldviews_id);
-        // }, 5000);
+        // }, 2000);
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
@@ -537,7 +552,7 @@ export class FilterComponent {
       'getviewdata...',
       structuredClone(projection),
       fieldviews_id,
-      query
+      query,
     );
 
     let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
@@ -555,14 +570,15 @@ export class FilterComponent {
     //   collection: 'devices',
     // };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
-      collection: 'devices',
+      collection: this.collection,
     };
 
     this.backendService.readv4(data).subscribe(
@@ -571,13 +587,13 @@ export class FilterComponent {
         console.log('!! response from read', result);
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -585,17 +601,17 @@ export class FilterComponent {
           this.filterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.filterPolicy['footer'] = structuredClone(
-          this.viewMap.footer
+          this.viewMap.footer,
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         // this.dataPack.completeViewMap = this.completeViewMap;
@@ -604,7 +620,7 @@ export class FilterComponent {
 
         this.filterPolicy = { ...this.filterPolicy };
         this.completeViewMap = { ...this.completeViewMap };
-
+        this.loading = false;
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
         // this.route.queryParams.subscribe((params) => {
@@ -619,8 +635,9 @@ export class FilterComponent {
         // });
       },
       (error) => {
+        this.loading = false;
         console.log('!! error from read', error);
-      }
+      },
     );
   }
   // showFilterMenu() {
@@ -632,9 +649,16 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     this.commonService.setFilterMenuOpen();
+    if (!this.isMagicModeEnabled) this.getViewMap('');
+    // this.filterIcon.openMenu();
+    // this.filterMenu.openMenu();
     // this.commonService
     // this.setGridStackOptions();
     // this.initializeGridStack();
+  }
+  menuClosed() {
+    console.log('menu closed');
+    this.testFlag = false;
   }
   stopPropagation(event: Event) {
     event.stopPropagation();
@@ -661,7 +685,7 @@ export class FilterComponent {
         parent.fValue.push(child);
       } else {
         const index = parent.fValue.findIndex(
-          (obj: any) => obj.key === child.key
+          (obj: any) => obj.key === child.key,
         );
 
         if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {
@@ -759,71 +783,3 @@ export class FilterComponent {
     element.data.unshift(structuredClone(element.fValue));
   }
 }
-
-/*
-
-<mat-menu class="customMenu" #menu="matMenu" xPosition="before" [hasBackdrop]="!isMagicModeEnabled">
-  <div class="grid-stack editable menu-header" id="headerGrid" (click)="$event.stopPropagation()">
-    <div class="grid-stack-item headerItems" *ngFor="let ele of filterPolicy['header'] | keyvalue; let i = index"
-      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div>
-
-    </div>
-  </div>
-  <!-- <div class="grid-stack editable menu-body" id="bodyGrid">
-    <div class="grid-stack-item bodyItems" *ngFor="let ele of filterPolicy['body'] | keyvalue; let i = index"
-      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}{{ele.value['1240'].layout.y}}</div>
-    </div>
-  </div>
-  <div class="grid-stack editable menu-footer" id="footerGrid">
-    <div class="grid-stack-item footerItems" *ngFor="let ele of filterPolicy['footer'] | keyvalue; let i = index"
-      [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-      [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-      <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}</div>
-
-    </div>
-  </div> -->
-  <ng-container>
-    <!-- <div class="grid-stack bodyContainer" *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index">
-      <div class="grid-stack editable menu-body" id="bodyGrid">
-        <div class="grid-stack-item bodyItems" *ngFor="let ele of section.value.childs | keyvalue; let i = index"
-          [attr.gs-x]="ele.value['1240'].layout.x" [attr.gs-y]="ele.value['1240'].layout.y"
-          [attr.gs-w]="ele.value['1240'].layout.cols" [attr.gs-h]="ele.value['1240'].layout.rows">
-          <div gs-autoPosition="false" class="grid-stack-content">{{ele.value.label}}{{ele.value['1240'].layout.y}}
-          </div>
-        </div>
-      </div>
-    </div> -->
-
-
-    <div class="grid-stack" id="bodyGrid" (click)="$event.stopPropagation()">
-      <div class="grid-stack-item" *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index"
-        [attr.gs-x]="section.value['1240'].layout.x" [attr.gs-y]="section.value['1240'].layout.y"
-        [attr.gs-w]="section.value['1240'].layout.cols" [attr.gs-h]="section.value['1240'].layout.rows">
-
-        <div gs-autoPosition="false" class="grid-stack-content">
-          <div class="grid-stack" [id]="section.key">
-            <div class="grid-stack-item" [attr.gs-x]="1" [attr.gs-y]="0">
-              <div class="grid-stack-content">
-                hii{{section.key}}
-              </div>
-            </div>
-            <!-- <div class="grid-stack-item">
-              <div class="grid-stack-content">
-                hello{{section.key}}
-              </div>
-            </div> -->
-
-          </div>
-        </div>
-
-
-      </div>
-    </div>
-  </ng-container>
-</mat-menu>
-
-*/

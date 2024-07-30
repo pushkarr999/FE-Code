@@ -12,10 +12,13 @@ import { CommonService } from '../../commonServices/common.service';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(private router: Router, private commonService: CommonService) {}
+  constructor(
+    private router: Router,
+    private commonService: CommonService,
+  ) {}
   canActivate(
     route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot
+    state: RouterStateSnapshot,
   ):
     | boolean
     | UrlTree
@@ -48,9 +51,7 @@ export class AuthGuard implements CanActivate {
       if (token == undefined) {
         this.router.navigate(['/login']);
       } else {
-        this.router.navigateByUrl(
-          'list?collection=devices&key=devicesSidebarLink'
-        );
+        this.router.navigateByUrl('list?collection=devices&key=devices');
       }
     }
 
