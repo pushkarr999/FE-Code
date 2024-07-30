@@ -146,8 +146,14 @@ export class IconRegistryService {
     this.iconRegistry.addSvgIcon(
       'filter',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/filter.svg', //svg resource
-      ),
+        '../assets/images/filter.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'magicFilter',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicFilter.svg' //svg resource
+      )
     );
     this.iconRegistry.addSvgIcon(
       'tick',

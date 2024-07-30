@@ -810,7 +810,6 @@ export class UiBuilderComponent {
             !this.uiFieldChangeDueToIncorrectDrop &&
             !this.modelWidgetDropped
           ) {
-            console.log('This is change', changedItems);
             this.uiChanged(changedItems);
           }
         }
@@ -1387,12 +1386,6 @@ export class UiBuilderComponent {
     let action = droppedElement['action'];
     const keysInPolicy = Object.keys(this.gridsterPolicy);
 
-    console.log(
-      'Action is',
-      action,
-      droppedElement,
-      structuredClone(keysInPolicy),
-    );
     if (action === 'create' && droppedElement.data !== undefined) {
       // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];
@@ -1681,14 +1674,11 @@ export class UiBuilderComponent {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: [
-        {
-          name: fieldId,
-          fields_id: fieldId,
-          view: fieldViews,
-        },
-      ],
-      action: 1,
+      data: {
+        name: fieldId,
+        fields_id: fieldId,
+        view: fieldViews,
+      },
       collection: 'fieldviews',
     };
 
