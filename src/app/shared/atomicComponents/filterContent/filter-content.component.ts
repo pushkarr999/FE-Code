@@ -21,6 +21,7 @@ import {
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import {
+  getBifurcatedDataFromField,
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
@@ -78,6 +79,8 @@ export class FilterContentComponent implements OnChanges {
   optionsForSaved: GridStackOptions = {};
   optionsForFilterAndGroupBy: GridStackOptions = {};
 
+  deleteFilterSubscription!: Subscription;
+
   saveFilterButton = {
     valRepresentation: 2,
     label: 'Save Current Filter',
@@ -129,75 +132,83 @@ export class FilterContentComponent implements OnChanges {
       }
     });
 
-    this.commonService.getDeleteFilterListener().subscribe((filter: any) => {
-      console.log(
-        'queryt to be deleted inside filter content',
-        structuredClone(filter),
-      );
+    this.deleteFilterSubscription = this.commonService
+      .getDeleteFilterListener()
+      .subscribe((filter: any) => {
+        console.log(
+          'queryt to be deleted inside filter content',
+          structuredClone(filter),
+        );
 
-      let fieldViewToBeDeleted = {
-        orgs_id: '00000002',
-        users_id: '00000001',
-        roles_id: '00000011',
-        collection: 'fieldviews',
-        query: [['_id', 'in', [filter.fieldviews_id]]],
-      };
+        let fieldViewToBeDeleted = {
+          orgs_id: '00000002',
+          users_id: '00000001',
+          roles_id: '00000011',
+          collection: 'fieldviews',
+          query: [['_id', 'in', [filter.fieldviews_id]]],
+        };
 
-      this.backendService.delete(fieldViewToBeDeleted).subscribe(
-        (result) => {
-          let savedChilds: any = this.viewMap.body['00001603'].childs;
+        this.backendService.delete(fieldViewToBeDeleted).subscribe(
+          (result) => {
+            let savedChilds: any = this.viewMap.body['00001603'].childs;
 
-          for (let child in savedChilds) {
-            console.log('>>>>>>', structuredClone(child));
-            if (savedChilds[child].key === filter.key) {
-              delete savedChilds[child];
+            for (let child in savedChilds) {
+              console.log('>>>>>>', structuredClone(child));
+              if (savedChilds[child].key === filter.key) {
+                delete savedChilds[child];
+              }
             }
-          }
 
-          const viewData = {
-            orgs_id: '00000002',
-            users_id: '00000001',
-            roles_id: '00000001',
-            data: {
-              view: this.viewMap,
-            },
-            collection: 'viewmaps',
-            query: [['_id', 'in', [this.completeViewMap._id]]],
-          };
-          this.backendService.updateAPI(viewData).subscribe((result: any) => {
-            console.log('deleted', structuredClone(filter));
-            this.setGridStackOptions();
-            if (filter.fValue == true) {
-              this.filterChips = [];
-              this.groupByChips = [];
-            }
-            if (!!this.savedFilter) {
-              this.savedFilter.filterAndGroupBy = [];
-              this.savedFilter.saved_section = undefined;
-            }
-            this.commonService.setUpdate(this.viewMap);
-          });
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: 'Deleted Successfully',
-            },
-          });
-        },
-        (error: any) => {},
-      );
-    });
+            const viewData = {
+              orgs_id: '00000002',
+              users_id: '00000001',
+              roles_id: '00000001',
+              data: {
+                view: this.viewMap,
+              },
+              collection: 'viewmaps',
+              query: [['_id', 'in', [this.completeViewMap._id]]],
+            };
+            this.backendService.updateAPI(viewData).subscribe((result: any) => {
+              console.log('deleted', structuredClone(filter));
+
+              this.setGridStackOptions();
+              if (filter.fValue == true) {
+                this.filterChips = [];
+                this.groupByChips = [];
+              }
+              if (!!this.savedFilter) {
+                this.savedFilter.filterAndGroupBy = [];
+                this.savedFilter.saved_section = undefined;
+              }
+
+              let y = filter['1240'].layout.y;
+              this.updatePosition(y);
+
+              this.commonService.setUpdate(this.viewMap);
+            });
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isSuccess: true,
+                title: 'Deleted Successfully',
+              },
+            });
+          },
+          (error: any) => {},
+        );
+      });
 
     this.commonService.getCheckBoxListener().subscribe((obj: any) => {
       let data = obj.element;
-      let sectionKey = obj.section;
+      let sectionKey = obj.sectionKey;
 
       console.log('check box clicked', structuredClone(obj));
 
-      if (sectionKey == 'saved') this.singleSelect(data);
+      // if (sectionKey == 'saved')
+      this.singleSelect(data);
       if (data.value && data.value.length > 0) {
         this.checkBoxClicked(data, data.value);
       } else {
@@ -214,6 +225,7 @@ export class FilterContentComponent implements OnChanges {
 
   ngOnDestroy() {
     console.log('filter content is destroyed');
+    this.deleteFilterSubscription.unsubscribe();
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -839,6 +851,79 @@ export class FilterContentComponent implements OnChanges {
     }
   }
 
+  updatePosition(y: any) {
+    console.log('y', y);
+    let fieldViewIds!: [string];
+
+    let menuBody: any = this.filterPolicy['body'];
+    let sections: any = Object.keys(menuBody);
+
+    if (menuBody && sections) {
+      sections.forEach((section: any) => {
+        if (menuBody[section].key == 'saved') {
+          let childIds = Object.keys(menuBody[section].childs);
+          childIds.forEach((childId: any) => {
+            let child = menuBody[section].childs[childId];
+
+            // get fieldViews depending on ['1240'].layout.y
+
+            if (child['1240'].layout && child['1240'].layout.y > y) {
+              console.log('field views to be updated', child.fieldviews_id);
+
+              let fieldViewToBeUpdated: any = {};
+              console.log(
+                'field view to be updated before separation',
+                structuredClone(child),
+              );
+              getBifurcatedDataFromField(child, {}, fieldViewToBeUpdated, {});
+              fieldViewToBeUpdated['1240'].layout.y =
+                fieldViewToBeUpdated['1240'].layout.y - 1;
+              console.log(
+                'field view to be updated >>>>>>>>',
+                structuredClone(fieldViewToBeUpdated),
+              );
+
+              const userCredentials = this.commonService.getUserCredentials();
+              const fViewData = {
+                orgs_id: userCredentials.orgId,
+                // departments_id: '00000001',
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                data: { view: fieldViewToBeUpdated },
+                collection: 'fieldviews',
+                // "viewMapId": "00000001",
+                query: [['_id', 'in', [child.fieldviews_id]]],
+              };
+
+              this.backendService.updateAPI(fViewData).subscribe(
+                (fieldResult: any) => {
+                  console.log('!! response from updateAPI', fieldResult);
+                  // if (isNotPresent(this.selectedElement.isTable))
+                  //   this.commonService.changePage(0);
+
+                  // this.autoResizeTable(this.selectedElement.fieldviews_id || '');
+                  // // this.notifyMain();
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                      isSuccess: true,
+                      title: 'Saved Successfully',
+                    },
+                  });
+                },
+                (error: any) => {
+                  console.log('!! error from updateAPI', error);
+                },
+              );
+            }
+          });
+        }
+      });
+    }
+  }
+
   singleSelect(data: any) {
     let menuBody: any = this.filterPolicy['body'];
     let sections: any = Object.keys(menuBody);
@@ -1148,7 +1233,7 @@ export class FilterContentComponent implements OnChanges {
     } else {
       event.stopPropagation();
       if (element.key == 'applyFilter') {
-        this.throwError('Filter or groupBy Selected');
+        this.throwError('Empty query, please select some fields!');
       } else if (element.key == 'saveCurrentFilter') {
         this.throwError('No changes to save !!');
       }
