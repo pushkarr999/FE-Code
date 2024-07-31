@@ -41,6 +41,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 })
 export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isLoading: boolean = false;
+  disableDelete: boolean = false;
   activeTabIndex: number = 0;
   previousStateOfGridComponents: any;
   previousStateOfGridFields: any;
@@ -823,7 +824,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             if (this.selectedElement && this.selectedElement['field_id']) {
               this.selectedElement._id = this.selectedElement['field_id'];
             }
-
+            if (element.field.key == 'check') {
+              this.disableDelete = true;
+            }
             //! OLD INPUT
             // const input = {
             //   orgs_id: '00000002',

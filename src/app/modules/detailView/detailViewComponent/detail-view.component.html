@@ -9,6 +9,7 @@
       [viewMap]="viewMap"
       [viewMapId]="genericViewMapId"
       [totalColumns]="12"
+      [gridstackOptions]="gridstackOptions"
     ></app-ui-builder>
   </div>
 
@@ -23,9 +24,10 @@
       [gridsterPolicy]="genericGridsterPolicy['body']"
       *ngIf="!isBodyLoading && genericGridsterPolicy['body']"
       [gridKey]="'genericBody'"
-      [viewMap]="viewMap"
+      [viewMap]="genericViewMap"
       [viewMapId]="genericViewMapId + 'genericHeader'"
       [totalColumns]="12"
+      [gridstackOptions]="gridstackOptions"
     ></app-ui-builder>
 
     <app-ui-builder
@@ -36,6 +38,7 @@
       [viewMap]="viewMap"
       [viewMapId]="viewMapId + 'header'"
       [totalColumns]="12"
+      [gridstackOptions]="gridstackOptions"
     ></app-ui-builder>
     <img
       *ngIf="noViewMapFound && !isBodyLoading"
@@ -49,6 +52,7 @@
       [viewMap]="viewMap"
       [viewMapId]="viewMapId + 'body'"
       [gridKey]="'footer'"
+      [gridstackOptions]="gridstackOptions"
     ></app-ui-builder>
   </div>
 </div>

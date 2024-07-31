@@ -175,11 +175,11 @@
       <div class="buttonContainer">
         <div class="buttonDiv">
           <app-magic-button
-            (click)="deleteFieldView()"
+            (click)="!disableDelete ? deleteFieldView() : ''"
             [element]="{
               label: 'Remove',
               fIcon: 'magicDelete',
-              disabled: false,
+              disabled: disableDelete,
               canEdit: true,
               theme: { border: '1px solid #F36565', color: '#F36565' },
             }"
@@ -228,11 +228,11 @@
       <div class="buttonContainer">
         <div class="buttonDiv">
           <app-magic-button
-            (click)="deleteField()"
+            (click)="!disableDelete ? deleteField() : ''"
             [element]="{
               label: 'Delete',
               fIcon: 'magicDelete',
-              disabled: false,
+              disabled: disableDelete,
               canEdit: true,
               theme: { border: '1px solid #F36565', color: '#F36565' },
             }"
