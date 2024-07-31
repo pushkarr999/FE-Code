@@ -375,7 +375,10 @@ export class FilterContentComponent implements OnChanges {
       float: false,
       minRow: 9,
       maxRow: 1000,
-      acceptWidgets: true,
+      acceptWidgets: function (el) {
+        let id = el.getAttribute('id') || '0';
+        return id == 'newFields' || id == 'components' || id == 'existingField';
+      },
       staticGrid: this.isMagicModeEnabled ? false : true,
       draggable: {
         handle: '.drag',

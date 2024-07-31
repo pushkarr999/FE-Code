@@ -64,7 +64,8 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
 
   selectedElement(event: any) {
     if (event.target) {
-      this.completeElement.fValue = event.target.checked;
+      this.completeElement.fValue =
+        event.target.checked || !this.completeElement.fValue;
     }
 
     let obj = {

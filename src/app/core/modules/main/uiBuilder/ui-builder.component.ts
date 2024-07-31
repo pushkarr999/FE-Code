@@ -715,13 +715,13 @@ export class UiBuilderComponent {
       console.log(
         'Initialising gridstack',
         this.totalColumns,
-        structuredClone(this.rowOptions),
+        // structuredClone(this.rowOptions),
         structuredClone(this.gridKey),
       );
       if (isNotPresent(this.unitOptions)) {
         this.grid = GridStack.init(this.rowOptions, element);
       } else {
-        this.grid = GridStack.init(this.unitOptions, element);
+        this.grid = GridStack.init(this.rowOptions, element);
       }
       this.grid.column(this.totalColumns, 'none');
       this.gridInitialized = true;
