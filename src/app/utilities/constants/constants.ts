@@ -754,7 +754,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   ],
   3: [
     {
-      type: 3,
+      type: 105,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'navbars',
@@ -1100,7 +1100,7 @@ export const NEW_FIELD_LIST: any = [
     // ],
   },
   {
-    icon: 'filter',
+    icon: 'magicFilter',
     help: 'Filter',
     defaultDisabled: true,
     id: 14,
