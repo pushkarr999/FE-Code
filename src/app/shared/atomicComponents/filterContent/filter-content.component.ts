@@ -225,7 +225,8 @@ export class FilterContentComponent implements OnChanges {
 
   ngOnDestroy() {
     console.log('filter content is destroyed');
-    this.deleteFilterSubscription.unsubscribe();
+    this.deleteFilterSubscription &&
+      this.deleteFilterSubscription.unsubscribe();
   }
 
   ngOnChanges(changes: SimpleChanges) {
