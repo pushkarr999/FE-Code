@@ -150,6 +150,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'magicFilter',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/magicFilter.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'tick',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/icon-success.svg', //svg resource

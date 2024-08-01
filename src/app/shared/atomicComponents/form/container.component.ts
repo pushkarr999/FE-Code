@@ -396,7 +396,7 @@ export class ContainerComponent {
                     data: {
                       view: this.viewMap,
                     },
-                    source: 'viewmaps',
+                    collection: 'viewmaps',
                     // "viewMapId": "00000001",
                     query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
                   };

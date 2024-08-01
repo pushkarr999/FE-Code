@@ -71,7 +71,7 @@
       (click)="$event.stopPropagation()"
     >
       <div
-        class="grid-stack-item footerItems"
+        class="grid-stack-item"
         *ngFor="let ele of filterPolicy['footer'] | keyvalue; let i = index"
         [attr.gs-x]="ele.value['1240'].layout.x"
         [attr.gs-y]="ele.value['1240'].layout.y"
@@ -81,6 +81,8 @@
           'border-footer':
             ele.value.key !== 'applyFilter' &&
             ele.value.key !== 'saveCurrentFilter',
+          chipsInside: ele.value['1240'].valRepresentation == 26,
+          footerItems: ele.value['1240'].valRepresentation != 26,
         }"
       >
         <div gs-autoPosition="false" class="grid-stack-content">
@@ -144,14 +146,17 @@
                 </div>
               </div>
             </ng-container>
-            <!-- <div class="groupByChipsContainer">
-
-            </div> -->
           </div>
-          <div *ngIf="ele.value['1240'].valRepresentation === 7" class="icon">
+
+          <div
+            class="filterAndGroupIcons"
+            *ngIf="ele.value['1240'].valRepresentation === 7"
+            class="icon"
+          >
             <mat-icon [svgIcon]="ele.value['1240'].fValue"></mat-icon>
           </div>
           <app-button
+            class="footerButtons"
             (click)="buttonClicked(ele.value, $event)"
             *ngIf="ele.value['1240'].valRepresentation === 2"
             [element]="ele.value['1240']"

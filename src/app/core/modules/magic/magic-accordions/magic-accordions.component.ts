@@ -178,10 +178,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     // this.gridExistingFields.destroy(true);
 
     this.searchText = (event?.target?.value).toLowerCase();
-    console.log('FILTERING EXISTING FIELDS', event);
-    const tempList = this.existingFieldList.filter((field) => {
-      return field.label.toLowerCase().includes(this.searchText.toLowerCase());
+    console.log('FILTERING EXISTING FIELDS', event, this.existingFieldList);
+    let tempList = this.existingFieldList.filter((field) => {
+      return field.label?.toLowerCase().includes(this.searchText.toLowerCase());
     });
+    if (this.searchText.length == 0) {
+      tempList = this.existingFieldList;
+    }
 
     let hashmapResult = tempList.reduce(
       (acc, item) => {
