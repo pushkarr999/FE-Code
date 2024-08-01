@@ -300,7 +300,8 @@ export class FilterComponent {
           this.collection = params['collection'];
           this.viewMapKey = params['key'];
           this.commonService.setNavigationKey(this.viewMapKey);
-          this.getViewMap('');
+          if (this.isMagicModeEnabled && this.route.url.includes('search'))
+            this.getViewMap('');
         }
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');

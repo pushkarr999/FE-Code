@@ -1280,6 +1280,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       console.log('urlEITIGN ', url);
       url = url.replace('search', 'list');
       url = url.replace('navbar', 'list');
+      url = url.replace('&magic=true', '');
       this.router.navigateByUrl(url);
       // this.router.navigate(['list'], {
       //   queryParams: {
