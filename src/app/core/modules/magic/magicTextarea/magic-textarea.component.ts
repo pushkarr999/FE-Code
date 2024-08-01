@@ -1,4 +1,4 @@
-import {
+  import {
   Component,
   EventEmitter,
   Input,
@@ -43,37 +43,44 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    console.log("Element inside textarea",this.element);
+    
     this.element.fValue = JSON.stringify(this.element.fValue);
+    console.log("element selected",structuredClone(this.selectedElement),this.selectedElement.fValue);
+    console.log("Element in ngoninit in magictextarea",this.element);
+    
+    // this.newDataSubscription = this.commonService
+    //   .getCodeUpdate()
+    //   .subscribe((newCode: any) => {
+    //     // this.selectedElement['1240.theme'] = JSON.parse(newCode);
+    //     // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
+    //     if (this.isExpression) {
+    //       console.log('setting expression ', this.selectedElement, newCode);
+    //       this.selectedElement['expr.user'] = newCode;
+    //       this.element.fValue = newCode;
+    //     } else {
+    //       if (
+    //         (newCode != undefined && newCode.includes('\n')) ||
+    //         newCode.includes(' ')
+    //       ) {
+    //         newCode = newCode.replace(/\n/g, '');
 
-    this.newDataSubscription = this.commonService
-      .getCodeUpdate()
-      .subscribe((newCode: any) => {
-        // this.selectedElement['1240.theme'] = JSON.parse(newCode);
-        // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
-        if (this.isExpression) {
-          console.log('setting expression ', this.selectedElement, newCode);
-          this.selectedElement['expr.user'] = newCode;
-          this.element.fValue = newCode;
-        } else {
-          if (
-            (newCode != undefined && newCode.includes('\n')) ||
-            newCode.includes(' ')
-          ) {
-            newCode = newCode.replace(/\n/g, '');
-
-            newCode = this.removeSpacesOutsideQuotes(newCode);
-          }
-          this.element.fValue = newCode;
-          this.selectedElement = { ...this.selectedElement, '1240.theme': {} };
-          this.selectedElement['1240.theme'] = newCode;
-          this.commonService.setDatainMagicNavbar('1240.theme', newCode);
-          console.log(
-            'selected element',
-            structuredClone(newCode),
-            newCode.includes('\n'),
-          );
-        }
-      });
+    //         newCode = this.removeSpacesOutsideQuotes(newCode);
+    //       }
+    //       this.element.fValue = newCode;
+          
+    //       this.selectedElement = { ...this.selectedElement, [`${this.element.key}`]: {} };
+    //       this.selectedElement[`${this.element.key}`] = newCode;
+    //       console.log("THEMEEE",this.selectedElement[`${this.element.key}`]);
+          
+    //       this.commonService.setDatainMagicNavbar(`${this.element.key}`, newCode);
+    //       console.log(
+    //         'selected element',this.selectedElement,
+    //         structuredClone(newCode),
+    //         newCode.includes('\n'),
+    //       );
+    //     }
+    //   });
   }
   codeModalPolicy = {
     '00000123': {
@@ -224,6 +231,40 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
     return result;
   }
   openModal() {
+    this.newDataSubscription = this.commonService
+      .getCodeUpdate()
+      .subscribe((newCode: any) => {
+        // this.selectedElement['1240.theme'] = JSON.parse(newCode);
+        // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
+        if (this.isExpression) {
+          console.log('setting expression ', this.selectedElement, newCode);
+          this.selectedElement['expr.user'] = newCode;
+          this.element.fValue = newCode;
+        } else {
+          if (
+            (newCode != undefined && newCode.includes('\n')) ||
+            newCode.includes(' ')
+          ) {
+            newCode = newCode.replace(/\n/g, '');
+
+            newCode = this.removeSpacesOutsideQuotes(newCode);
+          }
+          
+          this.element.fValue = newCode;
+          
+          this.selectedElement = { ...this.selectedElement, [`${this.element.key}`]: {} };
+          this.selectedElement[`${this.element.key}`] = newCode;
+          console.log("THEMEEE",this.selectedElement[`${this.element.key}`],this.element.key);
+          
+        //  newCode = JSON.parse(newCode);
+          this.commonService.setDatainMagicNavbar(`${this.element.key}`, newCode);
+          console.log(
+            'selected element',this.selectedElement,
+            structuredClone(newCode),
+            newCode.includes('\n'),
+          );
+        }
+      });
     if (this.isExpression) {
       this.openExpressionBuilder();
       return;

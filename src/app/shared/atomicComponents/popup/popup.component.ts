@@ -415,6 +415,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
       this.dialogRef.close();
       // this.commonService.setCodeUpdate(JSON.stringify(newCode));
       this.commonService.setCodeUpdate(newCode);
+      console.log("NEWCODEE",newCode);
+      
     } else if (this.elementData.elementType == 7) {
       // delete
       this.dialogRef.close(this.elementData.type);
