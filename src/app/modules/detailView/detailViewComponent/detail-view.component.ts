@@ -85,13 +85,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   };
   viewMapType!: string;
   ngOnInit(): void {
+    console.log('Detail View is not init');
+
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
     }
     setTimeout(() => {
-      if (!this.isMagicModeEnabled) {
-        this.getViewMap();
-      }
+      this.getViewMap();
     }, 2000);
 
     this.pageListener = this.commonService
@@ -99,9 +99,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.viewMap = this.commonService.getViewDetails().viewMap;
         this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        // console.log('get page listener ', data, this.viewMapType);
+        console.log('get page listener ', data, this.viewMapTypes);
         // this.getViewMap(this.viewMapType);
-        if (this.viewMapTypes.length > 0 && this.resourceId == undefined) {
+        if (this.viewMapTypes.length > 0) {
           this.getViewMap(this.viewMapTypes[0]._id, true);
           if (this.viewMapTypes[1] !== undefined) {
             this.getViewMap(this.viewMapTypes[1]._id);
@@ -126,8 +126,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isGenericSelected = data.isCommon;
         }
         if (data.hasOwnProperty('id') && data.id != undefined) {
-          this.viewMapType = data.id;
-          this.getViewMap(data.id);
+          // this.viewMapType = data.id;
+          // this.getViewMap(data.id, false, true);
         }
       });
 
@@ -156,7 +156,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.getTriggerGetViewMapSubscription = this.commonService
       .getTriggerGetViewMap()
       .subscribe((data: any) => {
-        console.log('trgigger getViewMap', data);
+        console.log('trgigger getViewMap', data, this.resourceId);
         this.viewMapTypes = data;
         if (data.length > 0 && this.resourceId == undefined) {
           this.getViewMap(data[0]._id, true);
@@ -214,35 +214,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     private snackBar: MatSnackBar,
   ) {}
 
-  getViewMap(type?: string, isGeneric?: boolean) {
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   resource_id: [_id],
-    //   fields: {
-    //     projection: {},
-    //     query: [],
-    //     fieldViews: [],
-    //   },
-    //   collection: 'viewmaps',
-    // };
-
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   resource_id: [_id],
-    //   fields: {
-    //     query: [[]],
-    //   },
-    //   fieldViews: [],
-    //   collection: 'viewmaps',
-    // };
+  getViewMap(
+    type?: string,
+    isGeneric?: boolean,
+    getViewMapFromToggle?: boolean,
+  ) {
     const userCredentials = this.commonService.getUserCredentials();
-    const data: any = {
+
+    let data: any = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
@@ -250,8 +229,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       actionType: 2,
       source: this.collection,
       viewType: 2,
-      resourceId: this.resourceId,
     };
+
+    if (getViewMapFromToggle == undefined) data['resourceId'] = this.resourceId;
+
     console.log('getVIEWMAP ', type, ' data ', data);
     if (type != undefined && type.length > 0) {
       data['actionType'] = 3;

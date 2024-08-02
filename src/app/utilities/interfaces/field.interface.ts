@@ -70,6 +70,7 @@ export default interface FieldInterface {
   valueType?: number;
   visible?: any;
   fIcon?: string;
+  fieldType?: string;
   rekey?: string;
   unit?: string;
   layout?: {
