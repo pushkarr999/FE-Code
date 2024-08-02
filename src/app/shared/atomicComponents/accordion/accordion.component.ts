@@ -225,6 +225,23 @@ export class AccordionComponent implements AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
+
+        //this condition deselects item when add tab is clicked
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[7] &&
+          elementKey.grid !== GRID_TYPES[7] &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined &&
+          elementKey.key == 'addTab'
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + this.gridKey + 'accordion',
+          );
+          // console.log('add tab if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+
       });
     this.commonService.getMagicModeToggle().subscribe((mode) => {
       this.magicModeEnabled = mode['isMagicEnabled'] as boolean;

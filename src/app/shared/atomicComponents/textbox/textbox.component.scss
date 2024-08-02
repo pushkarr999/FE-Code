@@ -72,6 +72,10 @@
   input {
     color: #6c757d;
   }
+  input[type="text"]:disabled {
+    pointer-events: none; /* Prevent the checkbox from blocking clicks */
+  }
+  
   input::placeholder {
     color: #adb5bd;
   }

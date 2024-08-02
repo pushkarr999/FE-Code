@@ -670,6 +670,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   ) {}
 
   selectTab(index: number, isDisabled: boolean | undefined): void {
+    if(index < 2 ){
+    this.commonService.setSelectedElement({
+      key: 'addTab',
+      grid: '',
+      gridKey: '',
+    });
+  }
     if (!isDisabled) {
       this.activeTabIndex = index;
       if (index < 2) {
