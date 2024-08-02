@@ -152,6 +152,7 @@
           [element]="item"
         ></app-magic-textarea>
         <app-magic-dropdown
+          style="display: flex; padding: 0 0 0 16px"
           *ngIf="item.valRepresentation == 20 && !item.hidden"
           [element]="item"
         ></app-magic-dropdown>
@@ -175,11 +176,11 @@
       <div class="buttonContainer">
         <div class="buttonDiv">
           <app-magic-button
-            (click)="deleteFieldView()"
+            (click)="!disableDelete ? deleteFieldView() : ''"
             [element]="{
               label: 'Remove',
               fIcon: 'magicDelete',
-              disabled: false,
+              disabled: disableDelete,
               canEdit: true,
               theme: { border: '1px solid #F36565', color: '#F36565' },
             }"
@@ -228,11 +229,11 @@
       <div class="buttonContainer">
         <div class="buttonDiv">
           <app-magic-button
-            (click)="deleteField()"
+            (click)="!disableDelete ? deleteField() : ''"
             [element]="{
               label: 'Delete',
               fIcon: 'magicDelete',
-              disabled: false,
+              disabled: disableDelete,
               canEdit: true,
               theme: { border: '1px solid #F36565', color: '#F36565' },
             }"

@@ -15,7 +15,7 @@
     <div *ngFor="let child of element.valueOptions">
       <div class="checkbox-container">
         <input
-          [disabled]="!child.canEdit"
+          [disabled]="!child.canEdit || magicModeEnabled"
           class="checkboxInput"
           type="checkbox"
           [id]="child.key"

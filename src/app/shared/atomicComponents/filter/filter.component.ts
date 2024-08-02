@@ -300,7 +300,8 @@ export class FilterComponent {
           this.collection = params['collection'];
           this.viewMapKey = params['key'];
           this.commonService.setNavigationKey(this.viewMapKey);
-          this.getViewMap('');
+          if (this.isMagicModeEnabled && this.route.url.includes('search'))
+            this.getViewMap('');
         }
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
@@ -315,8 +316,7 @@ export class FilterComponent {
       .getPageListener()
       .subscribe((page: number) => {
         // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
-
-        this.getViewMap('00000009');
+        // this.getViewMap('00000009');
       });
 
     this.updateSubscription = this.commonService

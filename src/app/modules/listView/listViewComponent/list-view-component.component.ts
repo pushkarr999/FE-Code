@@ -688,7 +688,7 @@ export class ListViewComponent implements OnInit {
           isMagicEnabled: this.isMagicModeEnabled,
           source: this.sourceCollection,
         };
-        this.commonService.setMagicModeToggle(passObj);
+        // this.commonService.setMagicModeToggle(passObj);
 
         const [
           fieldKeys,

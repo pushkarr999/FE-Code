@@ -754,7 +754,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   ],
   3: [
     {
-      type: 3,
+      type: 105,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'navbars',
@@ -814,7 +814,7 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], ['0'], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
+  list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
     ['0', '1', '2'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
@@ -1100,7 +1100,7 @@ export const NEW_FIELD_LIST: any = [
     // ],
   },
   {
-    icon: 'filter',
+    icon: 'magicFilter',
     help: 'Filter',
     defaultDisabled: true,
     id: 14,

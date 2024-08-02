@@ -7,7 +7,7 @@ import {
   GridType,
   GridsterConfig,
 } from 'angular-gridster2';
-import { GridItemHTMLElement, GridStack } from 'gridstack';
+import { GridItemHTMLElement, GridStack, GridStackOptions } from 'gridstack';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -34,6 +34,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   viewMapId: string = '';
   genericViewMap!: ViewMapInterface;
   genericViewMapId: string = '';
+  viewMapTypes!: any;
 
   isGenericSelected: boolean = true;
   resourceId!: string;
@@ -66,7 +67,22 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   magicListener!: Subscription;
   getTriggerGetViewMapSubscription!: Subscription;
   commonViewMapSubscription!: Subscription;
-
+  gridstackOptions: GridStackOptions = {
+    staticGrid: true,
+    animate: false,
+    handle: '.drag',
+    disableDrag: false,
+    disableResize: true,
+    cellHeight: 16,
+    margin: 0,
+    float: false,
+    minRow: 10,
+    acceptWidgets: false,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+  };
   viewMapType!: string;
   ngOnInit(): void {
     if (this.route.url.includes('magic=true')) {
@@ -83,8 +99,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.viewMap = this.commonService.getViewDetails().viewMap;
         this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        console.log('get page listener ', data, this.viewMapType);
-        this.getViewMap(this.viewMapType);
+        // console.log('get page listener ', data, this.viewMapType);
+        // this.getViewMap(this.viewMapType);
+        if (this.viewMapTypes.length > 0 && this.resourceId == undefined) {
+          this.getViewMap(this.viewMapTypes[0]._id, true);
+          if (this.viewMapTypes[1] !== undefined) {
+            this.getViewMap(this.viewMapTypes[1]._id);
+          }
+        }
       });
     this.subscription = this.commonService
       .getCtaListener()
@@ -135,6 +157,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .getTriggerGetViewMap()
       .subscribe((data: any) => {
         console.log('trgigger getViewMap', data);
+        this.viewMapTypes = data;
         if (data.length > 0 && this.resourceId == undefined) {
           this.getViewMap(data[0]._id, true);
           if (data[1] !== undefined) {
@@ -449,7 +472,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         );
         if (isGeneric) {
           this.genericGridsterPolicy['body'] = structuredClone(
-            this.viewMap.body,
+            this.genericViewMap.body,
           ) as any;
         } else {
           this.gridsterPolicy['body'] = structuredClone(
