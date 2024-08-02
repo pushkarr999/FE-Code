@@ -18,16 +18,12 @@
       <app-loader class="loader"></app-loader>
     </div>
     <!-- <app-loader style="margin: 50%; display: block" *ngIf="isLoading"></app-loader> -->
-    <app-ui-builder
-      [bgColor]="'#F9FAFA'"
-      [gridsterOptions]="gridsterOptions"
-      [gridsterPolicy]="gridsterPolicy['body']"
-      [tableData]="tableData"
-      [gridKey]="'body'"
-      [viewMap]="viewMap"
-      [viewMapId]="viewMapId + 'body'"
-      [totalColumns]="12"
-    ></app-ui-builder>
+    <!-- <app-ui-builder [bgColor]="'#F9FAFA'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['body']"
+      [tableData]="tableData" [gridKey]="'body'" [viewMap]="viewMap" [viewMapId]="viewMapId + 'body'"
+      [totalColumns]="12"></app-ui-builder> -->
+    <button *ngFor="let gb of groupByElements" (click)="groupByClicked(gb)">
+      {{ gb.label }} {{ gb.count }}
+    </button>
   </div>
 </div>
 

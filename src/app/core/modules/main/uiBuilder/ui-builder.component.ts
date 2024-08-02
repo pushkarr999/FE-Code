@@ -134,6 +134,9 @@ export class UiBuilderComponent {
     filterAndGroupBy: Array<string>;
     completeQuery: string;
     saved_section: string;
+    searchText: string;
+    query: string;
+    groupBy: string;
   };
 
   constructor(
@@ -172,6 +175,9 @@ export class UiBuilderComponent {
           filterAndGroupBy: Array<string>;
           completeQuery: string;
           saved_section: string;
+          searchText: string;
+          query: string;
+          groupBy: string;
         }) => {
           this.keysWithOperators = keysWithOperators;
         },

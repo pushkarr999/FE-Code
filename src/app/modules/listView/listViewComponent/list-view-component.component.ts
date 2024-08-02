@@ -42,6 +42,8 @@ export class ListViewComponent implements OnInit {
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
 
+  groupByElements: any[] = [];
+
   activatedRouteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
   paginatorSubscription!: Subscription;
@@ -427,6 +429,14 @@ export class ListViewComponent implements OnInit {
     //   },
   ];
   fieldViews: FieldInterface[] = [];
+  filterObj = {
+    search: '',
+    query: '',
+    groupBy: '',
+  };
+  applyFilterObj!: any;
+  grpArr: string[] = [];
+  currGrp: string | undefined = '' || undefined;
 
   ngOnInit() {
     // this.collection = this.route;
@@ -448,30 +458,7 @@ export class ListViewComponent implements OnInit {
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
     this.commonService.getApplyFilterListener().subscribe((obj) => {
-      console.log('apply filter in list view', obj.completeQuery);
-      const [
-        fieldKeys,
-        fieldViewIDs,
-        tableKeys,
-        tableViewIDs,
-        tableProjection,
-      ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-      let query: any = [];
-      let projection = fieldKeys;
-      let fieldviews_id: string[] = fieldViewIDs || [];
-      this.tableKeys = tableKeys || [];
-      this.fieldViewIds = fieldViewIDs || [];
-      this.commonService.setFieldViewsId(fieldViewIDs);
-      this.commonService.setFieldProjection(projection);
-      this.fieldProjection = projection;
-      let limit = '',
-        skip = '';
-      if (tableKeys !== undefined && tableKeys.length > 0) {
-        query = obj.completeQuery;
-        limit = `${tableKeys[0]} limit ${this.resourcePerPage}`;
-        skip = `${tableKeys[0]} skip ${this.activePage - 1}`;
-      }
-      this.getViewData(query, projection, fieldviews_id, skip, limit);
+      this.applyFilter(obj);
     });
 
     this.commonService
@@ -745,9 +732,48 @@ export class ListViewComponent implements OnInit {
       skip,
       limit,
     );
-    console.log('newFIELDDATA IN GETVIEWDATA', newFieldFormat);
+    console.log(
+      'newFIELDDATA IN GETVIEWDATA',
+      newFieldFormat,
+      structuredClone(this.filterObj),
+    );
 
     const userCredentials = this.commonService.getUserCredentials();
+    if (
+      this.filterObj.search != undefined &&
+      this.filterObj.search.length > 0
+    ) {
+      newFieldFormat[this.tableKeys[0]]['search'] = this.filterObj.search;
+    }
+    if (
+      this.filterObj.groupBy != undefined &&
+      this.filterObj.groupBy.length > 0
+    ) {
+      this.grpArr = this.filterObj.groupBy.split(' ');
+      this.currGrp = this.grpArr.shift();
+
+      newFieldFormat[this.tableKeys[0]]['groupBy'] =
+        this.tableKeys[0] + " groupBy '" + this.currGrp + "'";
+
+      console.log(
+        'group......',
+        structuredClone(newFieldFormat[this.tableKeys[0]]['groupBy']),
+        structuredClone(this.grpArr),
+        structuredClone(this.currGrp),
+      );
+    }
+    if (newFieldFormat[this.tableKeys[0]]['query'].length <= 0) {
+      delete newFieldFormat[this.tableKeys[0]]['query'];
+    }
+
+    console.log(
+      'input for filter...',
+      structuredClone(newFieldFormat),
+      structuredClone(this.tableKeys),
+      'filterObj>>',
+      structuredClone(this.filterObj),
+    );
+
     const data = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
@@ -807,9 +833,14 @@ export class ListViewComponent implements OnInit {
           result.result.fieldView,
           result.result.data,
         );
+        // console.log("to be added in groupby element", result);
+
+        this.groupByElements = result.result.data[this.tableKeys[0]];
+
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),
+          structuredClone(this.groupByElements),
         );
       },
       (error) => {
@@ -831,9 +862,92 @@ export class ListViewComponent implements OnInit {
       }
     }
   }
+  groupByClicked(gb: any) {
+    console.log(
+      'group by clicked',
+      gb,
+      structuredClone(this.filterObj),
+      structuredClone(this.grpArr),
+      this.currGrp,
+    );
+
+    if (this.currGrp !== undefined) {
+      let queryToBeExtended = this.applyFilterObj.query;
+      queryToBeExtended =
+        queryToBeExtended + ' and ' + this.currGrp + " eq '" + gb.value + "'";
+      this.applyFilterObj = {
+        ...this.applyFilterObj,
+        query: queryToBeExtended,
+      };
+
+      if (this.grpArr && this.grpArr.length > 0) {
+        this.applyFilterObj = {
+          ...this.applyFilterObj,
+          groupBy: this.grpArr.join(' '),
+        };
+      } else {
+        this.applyFilterObj = {
+          ...this.applyFilterObj,
+          groupBy: '',
+        };
+        // delete this.applyFilterObj.groupBy;
+        this.filterObj.groupBy = '';
+        console.log('inside else...', structuredClone(this.filterObj));
+      }
+    }
+
+    let secondLevelObj = structuredClone(this.applyFilterObj);
+
+    console.log('second level groupby...', secondLevelObj);
+
+    // this.commonService.updateApplyFilterListener(secondLevelObj);
+    this.applyFilter(secondLevelObj);
+  }
 
   getData(element: FieldInterface) {
     this.tableData = structuredClone(this.groupByData);
+  }
+
+  applyFilter(obj: any) {
+    console.log(
+      'apply filter in list view',
+      structuredClone(obj),
+      structuredClone(this.filterObj),
+    );
+    this.applyFilterObj = obj;
+    const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, tableProjection] =
+      getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
+    let query: any = [];
+    let projection = fieldKeys;
+    let fieldviews_id: string[] = fieldViewIDs || [];
+    this.tableKeys = tableKeys || [];
+    this.fieldViewIds = fieldViewIDs || [];
+    this.commonService.setFieldViewsId(fieldViewIDs);
+    this.commonService.setFieldProjection(projection);
+    this.fieldProjection = projection;
+    let limit = '',
+      skip = '';
+
+    console.log('got update from apply filter', structuredClone(obj));
+
+    if (tableKeys !== undefined && tableKeys.length > 0) {
+      if (obj.query.length > 0) {
+        query = obj.query;
+        this.filterObj.query = obj.query;
+      }
+      if (obj.groupBy != undefined && obj.groupBy?.length > 0) {
+        this.filterObj.groupBy = obj.groupBy;
+      }
+      if (obj.searchText != undefined && obj.searchText.length > 0) {
+        // query = '';
+        this.filterObj.search = "name regex '" + obj.searchText + "'";
+      }
+
+      limit = `${tableKeys[0]} limit ${this.resourcePerPage}`;
+      skip = `${tableKeys[0]} skip ${this.activePage - 1}`;
+    }
+
+    this.getViewData(query, projection, fieldviews_id, skip, limit);
   }
 
   // onEmptyCell(item: any, itemComponent: any) {

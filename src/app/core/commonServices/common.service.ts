@@ -197,6 +197,9 @@ export class CommonService {
     filterAndGroupBy: Array<string>;
     completeQuery: string;
     saved_section: string;
+    searchText: string;
+    query: string;
+    groupBy: string;
   }) {
     this.applyFilterListener.next(value);
   }

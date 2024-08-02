@@ -30,7 +30,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() completeElement!: FieldInterface;
   @Input() section!: any;
-
+  // @Input() isMagicModeEnabled!: boolean;
   isMagicModeEnabled: boolean = false;
   magicModeToggleSubscription!: Subscription;
 
@@ -81,6 +81,9 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
       structuredClone(this.element),
       structuredClone(this.completeElement),
     );
+  }
+  labelClicked(event: any) {
+    console.log('label clicked...', event);
   }
   deleteClicked() {
     if (!this.isMagicModeEnabled) {
