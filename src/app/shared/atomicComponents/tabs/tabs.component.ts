@@ -62,6 +62,7 @@ export class TabsComponent implements AfterViewInit {
   @Input() bgColor!: string;
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId!: string;
+  @Input() viewMapType!: string;
   activeTab!: FieldInterface;
   @Input() isMagic: boolean = false;
   @Input() gridKey!: string;
@@ -410,19 +411,33 @@ export class TabsComponent implements AfterViewInit {
               element,
             );
             const userCredentials = this.commonService.getUserCredentials();
-            const fieldViewToBeDeleted = {
-              orgs_id: userCredentials.orgId,
-              // departments_id: '00000001',
-              users_id: userCredentials.userId,
-              roles_id: userCredentials.roleId,
-              collection: 'fieldviews',
-              query: [
-                ['_id', 'in', [element.fieldviews_id]],
-                // more array can be added
-              ],
-            };
+            let fieldType = element['fieldType'];
+            let data = {};
+            if (fieldType == 'fieldview') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fieldviews',
+                query: [
+                  ['_id', 'in', [element.fieldviews_id]],
+                  // more array can be added
+                ],
+              };
+            } else if (fieldType == 'field') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fields',
+                query: [
+                  ['_id', 'in', [element._id]],
+                  // more array can be added
+                ],
+              };
+            }
 
-            this.backendService.delete(fieldViewToBeDeleted).subscribe(
+            this.backendService.delete(data).subscribe(
               (result) => {
                 console.log('!! response from delete', result);
                 let removedFieldViewId = false;
@@ -787,7 +802,7 @@ export class TabsComponent implements AfterViewInit {
   addFieldsForNewTab(type: string) {
     const userCredentials = this.commonService.getUserCredentials();
 
-    const apiData = {
+    const apiData: any = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       action: 1,
@@ -806,6 +821,11 @@ export class TabsComponent implements AfterViewInit {
       viewMapId: this.viewMapId.substring(0, 8),
       collection: 'fields',
     };
+
+    if (this.viewMapType !== undefined) {
+      apiData.data[0]['typeId'] = [this.viewMapType];
+    }
+
     this.backendService.write(apiData).subscribe(
       (result: any) => {
         console.log('Field data ', result);

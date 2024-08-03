@@ -83,6 +83,7 @@ export class UiBuilderComponent {
   @Input() gridsterOptions!: GridsterConfig;
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId!: string;
+  @Input() viewMapType!: string;
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
   @Input() inputValue!: any;
@@ -410,7 +411,12 @@ export class UiBuilderComponent {
         } else {
           styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
         }
-        console.log('Applying error styles now ', styleElement.innerHTML);
+        console.log(
+          'Applying error styles now ',
+          styleElement.innerHTML,
+          this.gridKey,
+          this.viewMapType,
+        );
 
         // Create a <style> element and append it to the grid.el
         if (this.grid) this.renderer.appendChild(this.grid.el, styleElement);
@@ -451,18 +457,32 @@ export class UiBuilderComponent {
               });
 
               const userCredentials = this.commonService.getUserCredentials();
-              const fieldViewToBeDeleted = {
-                orgs_id: userCredentials.orgId,
-                // departments_id: '00000001',
-                users_id: userCredentials.userId,
-                roles_id: userCredentials.roleId,
-                collection: 'fieldviews',
-                query: [
-                  ['_id', 'in', [element.fieldviews_id]],
-                  // more array can be added
-                ],
-              };
-              this.backendService.delete(fieldViewToBeDeleted).subscribe(
+              let fieldType = element['fieldType'];
+              let data = {};
+              if (fieldType == 'fieldview') {
+                data = {
+                  orgs_id: userCredentials.orgId,
+                  users_id: userCredentials.userId,
+                  roles_id: userCredentials.roleId,
+                  collection: 'fieldviews',
+                  query: [
+                    ['_id', 'in', [element.fieldviews_id]],
+                    // more array can be added
+                  ],
+                };
+              } else if (fieldType == 'field') {
+                data = {
+                  orgs_id: userCredentials.orgId,
+                  users_id: userCredentials.userId,
+                  roles_id: userCredentials.roleId,
+                  collection: 'fields',
+                  query: [
+                    ['_id', 'in', [element._id]],
+                    // more array can be added
+                  ],
+                };
+              }
+              this.backendService.delete(data).subscribe(
                 (result) => {
                   console.log('!! response from delete', result);
                   let removedFieldViewId = false;
@@ -1011,7 +1031,9 @@ export class UiBuilderComponent {
     if (dropId == 'components') {
       data = NEW_COMPONENT_DATA[id];
       data[0].dbConfig.source = this.collection;
-
+      if (this.viewMapType !== undefined) {
+        data[0]['typeId'] = [this.viewMapType];
+      }
       item = {
         data: data,
         action: 'create',
@@ -1019,7 +1041,9 @@ export class UiBuilderComponent {
     } else if (dropId == 'newFields') {
       data = NEW_FIELDS_DATA[id];
       data[0].dbConfig.source = this.collection;
-
+      if (this.viewMapType !== undefined) {
+        data[0]['typeId'] = [this.viewMapType];
+      }
       item = {
         data: data,
         action: 'create',

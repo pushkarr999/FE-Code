@@ -889,7 +889,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   this.columns[columnKey].fieldviews_id == element.fieldviews_id
                 ) {
                   console.log('This is matched fieldview', widget);
-                  this.tableFieldDeleted(widget, element.fieldviews_id);
+                  this.tableFieldDeleted(
+                    widget,
+                    element.fieldviews_id,
+                    element,
+                  );
                 }
               });
             }
@@ -1440,21 +1444,39 @@ export class TableComponent implements OnChanges, AfterViewInit {
     }
   }
 
-  tableFieldDeleted(widget: GridHTMLElement, fieldViewId: string) {
+  tableFieldDeleted(
+    widget: GridHTMLElement,
+    fieldViewId: string,
+    element: any,
+  ) {
     const userCredentials = this.commonService.getUserCredentials();
-    const fieldViewToBeDeleted = {
-      orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      collection: 'fieldviews',
-      query: [
-        ['_id', 'in', [fieldViewId]],
-        // more array can be added
-      ],
-    };
+    let fieldType = element['fieldType'];
+    let data = {};
+    if (fieldType == 'fieldview') {
+      data = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        collection: 'fieldviews',
+        query: [
+          ['_id', 'in', [element.fieldviews_id]],
+          // more array can be added
+        ],
+      };
+    } else if (fieldType == 'field') {
+      data = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        collection: 'fields',
+        query: [
+          ['_id', 'in', [element._id]],
+          // more array can be added
+        ],
+      };
+    }
 
-    this.backendService.delete(fieldViewToBeDeleted).subscribe(
+    this.backendService.delete(data).subscribe(
       (result) => {
         console.log('!! response from delete', result);
         let removedFieldViewId = false;
