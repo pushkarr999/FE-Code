@@ -1,39 +1,34 @@
-<div *ngFor="let group of dataSource.data" class="zIndex">
+<div *ngFor="let group of dataSource" class="zIndex">
   <mat-accordion>
-    <mat-expansion-panel togglePosition="before" class="expansionPanel">
-      <mat-expansion-panel-header
-        class="groupByHeader"
-        [ngStyle]="{ 'padding-left': groupId * 40 + 10 + 'px' }"
-      >
+    <mat-expansion-panel (opened)="panelOpened(group)" (closed)="panelClosed(group)" togglePosition="before"
+      class="expansionPanel">
+      <mat-expansion-panel-header class="groupByHeader" [ngStyle]="{ 'padding-left': groupId * 40 + 10 + 'px' }">
         <mat-panel-title>
           <div (click)="callCta(group)" class="alignGroup">
-            {{ group.label }}
+            {{ group.label }} {{group.count}}
           </div>
-          <app-paginator
+          <!-- <app-paginator
             class="paginator"
             *ngIf="group.childs !== undefined && group.childs.type === 'list'"
-          ></app-paginator>
+          ></app-paginator> -->
         </mat-panel-title>
       </mat-expansion-panel-header>
 
-      <div
-        *ngIf="group.childs !== undefined"
-        class="expansionPanelBody"
-        [ngStyle]="{
+      <div *ngIf="group.childs !== undefined" class="expansionPanelBody" [ngStyle]="{
           height:
             group.childs.type == 'list'
               ? group.childs.data.length * 32 + 'px'
               : 'auto',
-        }"
-      >
-        <app-table
+        }">
+
+        <!-- <app-table
           class="groupTableHeight"
           [columnData]="group.childs"
           [element]="element"
           [columns]="element.childs || {}"
           [printHeader]="false"
           [columnWidth]="columnWidth"
-        ></app-table>
+        ></app-table> -->
       </div>
     </mat-expansion-panel>
   </mat-accordion>

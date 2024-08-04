@@ -167,6 +167,7 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     FilterContentComponent,
     NavBarModalComponent,
     RelatedModalComponent,
+    TableGroupByComponent,
     ValOptionsComponent,
   ],
 })
