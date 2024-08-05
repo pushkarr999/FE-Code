@@ -2,19 +2,34 @@
   <div class="headerListView" *ngIf="!isMagicModeEnabled">
     <app-breadcrumb></app-breadcrumb>
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
-    <app-ui-builder [bgColor]="'#fff'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['header']"
-      [gridKey]="'header'" [viewMap]="viewMap" [viewMapId]="viewMapId + 'header'" [totalColumns]="12"></app-ui-builder>
+    <app-ui-builder
+      [bgColor]="'#fff'"
+      [gridsterOptions]="gridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['header']"
+      [gridKey]="'header'"
+      [viewMap]="viewMap"
+      [viewMapId]="viewMapId + 'header'"
+      [totalColumns]="12"
+    ></app-ui-builder>
   </div>
 
   <div class="bodyListView">
-    {{groupByApplied}}
+    {{ groupByApplied }}
     <div class="overlayLoader" *ngIf="isLoading">
       <app-loader class="loader"></app-loader>
     </div>
 
-    <app-ui-builder *ngIf="!groupByApplied" [bgColor]="'#F9FAFA'" [gridsterOptions]="gridsterOptions"
-      [gridsterPolicy]="gridsterPolicy['body']" [tableData]="tableData" [gridKey]="'body'" [viewMap]="viewMap"
-      [viewMapId]="viewMapId + 'body'" [totalColumns]="12"></app-ui-builder>
+    <app-ui-builder
+      *ngIf="!groupByApplied"
+      [bgColor]="'#F9FAFA'"
+      [gridsterOptions]="gridsterOptions"
+      [gridsterPolicy]="gridsterPolicy['body']"
+      [tableData]="tableData"
+      [gridKey]="'body'"
+      [viewMap]="viewMap"
+      [viewMapId]="viewMapId + 'body'"
+      [totalColumns]="12"
+    ></app-ui-builder>
 
     <!-- <app-table-group-by (panelOpenedEvent)="onPanelOpened($event)" (panelClosedEvent)="onPanelClosed($event)"
       [dataSource]="groupByElements" [columnWidth]="columnWidth" [groupId]="groupId"
@@ -23,7 +38,6 @@
     <!-- <button *ngFor="let gb of groupByElements" (click)="groupByClicked(gb)">
       {{ gb.label }} {{ gb.count }}
     </button> -->
-
   </div>
 </div>
 <!-- <app-form></app-form> -->

@@ -2248,7 +2248,7 @@ export class MainComponent {
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
-    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '', '');
 
     console.log('projection', projection);
     const objectKeys = Object.keys(projection);

@@ -1,11 +1,18 @@
 <div *ngFor="let group of dataSource" class="zIndex">
   <mat-accordion>
-    <mat-expansion-panel (opened)="panelOpened(group)" (closed)="panelClosed(group)" togglePosition="before"
-      class="expansionPanel">
-      <mat-expansion-panel-header class="groupByHeader" [ngStyle]="{ 'padding-left': groupId * 40 + 10 + 'px' }">
+    <mat-expansion-panel
+      (opened)="panelOpened(group)"
+      (closed)="panelClosed(group)"
+      togglePosition="before"
+      class="expansionPanel"
+    >
+      <mat-expansion-panel-header
+        class="groupByHeader"
+        [ngStyle]="{ 'padding-left': groupId * 40 + 10 + 'px' }"
+      >
         <mat-panel-title>
           <div (click)="callCta(group)" class="alignGroup">
-            {{ group.label }} {{group.count}}
+            {{ group.label }} {{ group.count }}
           </div>
           <!-- <app-paginator
             class="paginator"
@@ -14,13 +21,16 @@
         </mat-panel-title>
       </mat-expansion-panel-header>
 
-      <div *ngIf="group.childs !== undefined" class="expansionPanelBody" [ngStyle]="{
+      <div
+        *ngIf="group.childs !== undefined"
+        class="expansionPanelBody"
+        [ngStyle]="{
           height:
             group.childs.type == 'list'
               ? group.childs.data.length * 32 + 'px'
               : 'auto',
-        }">
-
+        }"
+      >
         <!-- <app-table
           class="groupTableHeight"
           [columnData]="group.childs"

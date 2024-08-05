@@ -366,7 +366,7 @@ export class ListViewComponent implements OnInit {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
-    private route: Router
+    private route: Router,
   ) {}
   collection!: string;
   viewMapKey!: string;
@@ -484,7 +484,7 @@ export class ListViewComponent implements OnInit {
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      }
+      },
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
@@ -707,6 +707,8 @@ export class ListViewComponent implements OnInit {
         this.viewMap = result.result.viewmaps[0].view;
         this.viewMapId = result.result.viewmaps[0]._id;
         this.sourceCollection = result.result.viewmaps[0].source;
+        let limitFromViewMap = result.result.viewmaps[0].limit;
+        let sortFromViewMap = result.result.viewmaps[0].sort;
 
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
 
@@ -736,7 +738,8 @@ export class ListViewComponent implements OnInit {
         this.commonService.setFieldProjection(projection);
         this.fieldProjection = projection;
         let limit = '',
-          skip = '';
+          skip = '',
+          sort = '';
 
         if (tableKeys !== undefined && tableKeys.length > 0) {
           query = 'state eq 0';
@@ -747,15 +750,25 @@ export class ListViewComponent implements OnInit {
           // limit = `${tableKeys[0]} limit ${this.resourcePerPage}`;
           // skip = `${tableKeys[0]} skip ${this.activePage - 1}`;
 
-          limit = `${tableKeys[0]} limit 10`;
+          //> update here to get skip, limit and sort from result of getView
+          if (limitFromViewMap != undefined) {
+            limit = `${tableKeys[0]} limit ${limitFromViewMap}`;
+          } else {
+            limit = '';
+          }
           skip = `${tableKeys[0]} skip 0`;
+          if (sortFromViewMap != undefined) {
+            sort = sortFromViewMap;
+          } else {
+            sort = '';
+          }
         }
 
-        this.getViewData(query, projection, fieldviews_id, skip, limit); //! PLEASE ADD QUERY OBJECT AGAIn
+        this.getViewData(query, projection, fieldviews_id, skip, limit, sort); //! PLEASE ADD QUERY OBJECT AGAIn
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -764,12 +777,13 @@ export class ListViewComponent implements OnInit {
     projection: any,
     fieldviews_id: string[],
     skip: string,
-    limit: string
+    limit: string,
+    sort: string,
   ) {
     console.log(
       'input in get view data....',
       structuredClone(skip),
-      structuredClone(limit)
+      structuredClone(limit),
     );
 
     let projectionTemp = projection;
@@ -780,12 +794,13 @@ export class ListViewComponent implements OnInit {
       this.tableKeys[0],
       '',
       skip,
-      limit
+      limit,
+      sort,
     );
     console.log(
       'newFIELDDATA IN GETVIEWDATA',
       newFieldFormat,
-      structuredClone(this.filterObj)
+      structuredClone(this.filterObj),
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -809,7 +824,7 @@ export class ListViewComponent implements OnInit {
         'group......',
         structuredClone(newFieldFormat[this.tableKeys[0]]['groupBy']),
         structuredClone(this.grpArr),
-        structuredClone(this.currGrp)
+        structuredClone(this.currGrp),
       );
     }
     if (newFieldFormat[this.tableKeys[0]]['query'].length <= 0) {
@@ -821,7 +836,7 @@ export class ListViewComponent implements OnInit {
       structuredClone(newFieldFormat),
       structuredClone(this.tableKeys),
       'filterObj>>',
-      structuredClone(this.filterObj)
+      structuredClone(this.filterObj),
     );
 
     const data = {
@@ -865,7 +880,7 @@ export class ListViewComponent implements OnInit {
           }
         }
         this.gridsterPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
         makeGridsterPolicy(
           this.gridsterPolicy['header'],
@@ -874,7 +889,7 @@ export class ListViewComponent implements OnInit {
           result.result.data,
           this.resourceCount, //pass deviceCount here
           this.resourcePerPage, //pass items per page hardcode 50
-          this.activePage //always first page is 1 while init
+          this.activePage, //always first page is 1 while init
         );
 
         this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -882,7 +897,7 @@ export class ListViewComponent implements OnInit {
           this.gridsterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          result.result.data
+          result.result.data,
         );
         // console.log("to be added in groupby element", result);
 
@@ -891,12 +906,12 @@ export class ListViewComponent implements OnInit {
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),
-          structuredClone(this.groupByElements)
+          structuredClone(this.groupByElements),
         );
       },
       (error) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -966,7 +981,7 @@ export class ListViewComponent implements OnInit {
     console.log(
       'apply filter in list view',
       structuredClone(obj),
-      structuredClone(this.filterObj)
+      structuredClone(this.filterObj),
     );
     this.applyFilterObj = obj;
 
@@ -980,8 +995,9 @@ export class ListViewComponent implements OnInit {
     this.commonService.setFieldViewsId(fieldViewIDs);
     this.commonService.setFieldProjection(projection);
     this.fieldProjection = projection;
-    let limit = '';
-    let skip = '';
+    let skip = '',
+      limit = '',
+      sort = '';
     limit = `${tableKeys[0]} limit ${this.resourcePerPage}`;
     skip = `${tableKeys[0]} skip ${this.activePage - 1}`;
 
@@ -999,7 +1015,7 @@ export class ListViewComponent implements OnInit {
       }
     }
 
-    this.getViewData(query, projection, fieldviews_id, skip, limit);
+    this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
   }
 
   // onEmptyCell(item: any, itemComponent: any) {
@@ -1058,7 +1074,7 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 
@@ -1101,7 +1117,7 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 }

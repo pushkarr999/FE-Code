@@ -824,6 +824,7 @@ export function newGETFormat(
   query: any,
   tableSkip: string,
   tableLimit: string,
+  tableSort: string,
 ): any {
   console.log('This is the projection', projection);
   let projectionKeys = Object.keys(projection);
@@ -832,6 +833,7 @@ export function newGETFormat(
       projection[key]['query'] = tableQuery;
       projection[key]['skip'] = tableSkip;
       projection[key]['limit'] = tableLimit;
+      projection[key]['sort'] = tableSort;
     }
   });
   projection['query'] = query;
