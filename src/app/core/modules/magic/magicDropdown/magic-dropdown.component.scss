@@ -158,13 +158,16 @@
   // .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
   //   background-color: #4c4d50 !important;
   // }
+  .mat-mdc-option.mat-mdc-option-active.mdc-list-item:hover  {
+    background-color:   #494949 !important;
+  }
 
 //! color of the selected option
   .mat-mdc-option.mat-mdc-option-active.mdc-list-item  {
-    background:   #4c4d50 !important;
+    background-color:   #4c4d50 !important;
   }
 
-  //! changes background to turquoise when selected
+  //! changes text color to turquoise when selected
   // .mat-mdc-option-active.mdc-list-item .mdc-list-item__primary-text{
   //   color: #30d5c8!important;
   // }

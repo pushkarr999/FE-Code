@@ -5,6 +5,8 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+
 
 @Component({
   selector: 'app-magic-navigation',
@@ -56,11 +58,13 @@ export class MagicNavigationComponent implements OnInit {
       },
     ],
   };
+  isLoading: boolean=false;
 
   constructor(
     private router: Router,
     private commonService: CommonService,
     private activeRoute: ActivatedRoute,
+    private backendService: BackendService,
   ) {}
 
   ngOnInit(): void {
@@ -101,17 +105,79 @@ export class MagicNavigationComponent implements OnInit {
         }
       }
     });
+
+    function traverseNestedObject(data:any) {
+      let result = [];
+      
+      // Iterate over the entries in the data object
+      for (let key in data) {
+          let node = data[key];
+  
+          // If the node is of type 12, add it to the result array
+          if (node.type === 12) {
+              result.push(node);
+          }
+  
+          // If the node is of type 105, add its children (if any) to the result array
+          if (node.type === 105 && node.childs) {
+              for (let childKey in node.childs) {
+                  let child = node.childs[childKey];
+                  if (child.type === 12) {
+                      result.push(child);
+                  }
+              }
+          }
+      }
+      
+      return result;
+  }
+
+
+
     this.commonService
       .getNavbarPolicyListener()
       .subscribe(
         (nav: { [key: string]: { [key: string]: FieldInterface } }) => {
-          console.log('$NAVBAR: ', nav);
+          console.log('$$NAVBAR: ', nav);
+          const navModels=traverseNestedObject(nav['body'])
+          console.log(navModels,'nav::')
           if (typeof nav == 'object' && Object.keys(nav).length > 0)
             this.navbarPolicy = nav;
           this.populateNavigationType(nav['body']);
         },
       );
   }
+
+//api to get models
+  
+// getViewData(){
+//     const data = {
+//       "orgs_id": "00000002",
+//       "users_id": "00000001",
+//       "roles_id": "00000001",
+//       "fields": {
+//       "fieldListTable": {
+//           "label": 1,
+//           "key": 1,
+//           "type": 1,
+//           "dbConfig.source": 1,
+//           "state": 1,
+//           "query": "dbConfig.source eq 'navbars' and type eq 12 and state eq 0"
+//       }
+//       },
+//       "collection": "fields"
+//   }
+//   this.isLoading = true;
+//     this.backendService.readv4(data).subscribe(
+//       (result: any) => {
+//         console.log('!! response from read magicnav', result);
+//         this.isLoading = false;
+    
+//   })
+// }
+  
+
+
   selectView(index: number, url: string) {
     if (index === this.activeViewIndex) return;
     console.log('navigationType ', this.navigationType);

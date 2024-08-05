@@ -189,6 +189,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     let element = document.getElementById(
       this.element._id + this.gridKey + 'table',
     );
+    console.log('element', element,this.element._id + this.gridKey + 'table')
+
     let emptySpace = document.getElementById('emptyTableSpace');
 
     if (!this.magicModeEnabled && toggle) {
@@ -736,6 +738,36 @@ export class TableComponent implements OnChanges, AfterViewInit {
     } else {
       this.emptyTable = false;
     }
+
+
+      if (
+        this.emptyTable
+      ) {
+        // let fValue = [];
+        // for (let i = 0; i < 3; i++) {
+        //   let obj: any = { check: false };
+        //   fValue.push(obj);
+        // }
+        this.element.fValue = [{
+          " _id": "",
+          "check": false,
+          "name": ""
+      },
+      {
+        " _id": "",
+        "check": false,
+        "name": ""
+      },
+      {
+        " _id": "",
+        "check": false,
+        "name": ""
+      },];
+        console.log('faavalue',this.element.fValue)
+      }
+
+
+
     this.cloneColumns = structuredClone(this.columns);
     this.lastColumn =
       this.columns![
@@ -782,7 +814,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-        console.log('Magic mode enabled', this.magicModeEnabled);
+        console.log('Magic mode enabled', this.magicModeEnabled, 'empty table', this.emptyTable);
         if (this.magicModeEnabled) {
           // this.grid.column(this.maxColumnsInTable);
 
@@ -793,21 +825,39 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.initializeGridStack();
           // this.gridstackEventListeners();
           if (
-            (this.element.fValue == undefined &&
-              this.element.childs !== undefined) ||
-            this.element.fValue.length == 0
+            this.emptyTable
           ) {
-            let fValue = [];
-            for (let i = 0; i < 3; i++) {
-              let obj: any = { check: false };
-              fValue.push(obj);
-
-              this.element.fValue = fValue;
-            }
+            // let fValue = [];
+            // for (let i = 0; i < 3; i++) {
+            //   let obj: any = { check: false };
+            //   fValue.push(obj);
+            // }
+            setTimeout(() => {
+              
+              this.initializeGridStack();
+            }, 1000);
+            this.element.fValue = [{
+              " _id": "",
+              "check": false,
+              "name": ""
+          },
+          {
+            " _id": "",
+            "check": false,
+            "name": ""
+          },
+          {
+            " _id": "",
+            "check": false,
+            "name": ""
+          },];
+            console.log('faavalue',this.element.fValue)
           }
+
         } else {
           //remove borders if any
           // this.initializeGridStack(true);
+          this.element.fValue=''
 
           //!THIS IS A TEMPORARY FIX
           this.commonService.changePage(0);
@@ -858,12 +908,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
           // !dangerous hardcode for checkbox in table
           this.element.fValue[index]['check'] = false;
         });
+        console.log("favalue",this.element.fValue)
         this.columnData = this.element.fValue;
 
         // if (this.columnData['type'] == 'list')
         // ! edit this for groupBy later
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-
+        console.log('datasource', this.dataSource.data)
         this.lastColumn = undefined;
       });
 
@@ -1246,6 +1297,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes on table', this.magicModeEnabled);
     this.setGridsterOptions();
+
+
+    
+
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];
