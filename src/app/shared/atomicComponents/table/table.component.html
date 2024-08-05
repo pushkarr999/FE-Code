@@ -3,7 +3,8 @@
   class="listView"
   *ngIf="
     (magicModeEnabled || (!magicModeEnabled && !emptyTable)) &&
-    element._id !== undefined
+    element._id !== undefined &&
+    sfgData.type == 'list'
   "
   [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }"
 >
@@ -81,7 +82,7 @@
               </div>
             </div>
 
-            <ng-container class="tableBody">
+            <ng-container class="tableBody" *ngIf="sfgData.type == 'list'">
               <div
                 *ngFor="let row of dataSource?.data; let j = index"
                 class="tableRow bgColors"
@@ -164,6 +165,14 @@
                 </div>
               </div>
             </ng-container>
+            <app-table-group-by
+              *ngIf="sfgData.type == 'group'"
+              [dataSource]="sfgData"
+              [type]="sfgData.type"
+              [element]="element"
+              [columnWidth]="columnWidth"
+              [groupId]="columnData['groupId']"
+            ></app-table-group-by>
           </div>
         </ng-container>
       </div>
@@ -187,8 +196,14 @@
   </div>
 </div>
 
+<!-- <p *ngIf="sfgData.type == 'group'">hii</p> -->
+
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
-  <div class="hamburgerOptions grid-stack editable" id="hamburger">
+  <div
+    class="hamburgerOptions grid-stack editable"
+    id="hamburger"
+    *ngIf="sfgData.type == 'list'"
+  >
     <div
       class="grid-stack-item"
       *ngFor="let column of hamburgerItems | keyvalue: compareFn; let i = index"

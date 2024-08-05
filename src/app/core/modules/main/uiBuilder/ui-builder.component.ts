@@ -86,6 +86,7 @@ export class UiBuilderComponent {
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
   @Input() inputValue!: any;
+  @Input() sfgData!: any;
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
   @Input() unitOptions!: GridStackOptions;
   @Input() isFilter: boolean = false;

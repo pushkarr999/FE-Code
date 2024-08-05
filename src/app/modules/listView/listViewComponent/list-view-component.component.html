@@ -14,13 +14,12 @@
   </div>
 
   <div class="bodyListView">
-    {{ groupByApplied }}
+    <!-- {{ groupByApplied }} -->
     <div class="overlayLoader" *ngIf="isLoading">
       <app-loader class="loader"></app-loader>
     </div>
 
     <app-ui-builder
-      *ngIf="!groupByApplied"
       [bgColor]="'#F9FAFA'"
       [gridsterOptions]="gridsterOptions"
       [gridsterPolicy]="gridsterPolicy['body']"
@@ -29,6 +28,7 @@
       [viewMap]="viewMap"
       [viewMapId]="viewMapId + 'body'"
       [totalColumns]="12"
+      [sfgData]="sfgData"
     ></app-ui-builder>
 
     <!-- <app-table-group-by (panelOpenedEvent)="onPanelOpened($event)" (panelClosedEvent)="onPanelClosed($event)"

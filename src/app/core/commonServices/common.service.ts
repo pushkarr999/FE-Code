@@ -45,6 +45,10 @@ export class CommonService {
   rememberMe!: boolean;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   navigationKey!: string;
+  tempFieldsAndFieldViews = {
+    fields: {},
+    fieldViews: {},
+  };
 
   // selectedOrgId!: string;
   // userId!: string;
@@ -162,6 +166,13 @@ export class CommonService {
     this.tableColumns = columns;
     console.log('columns in commonService: ', this.tableColumns);
     this.tableColumnsListener.next(columns);
+  }
+
+  setTempFieldsAndFieldViews(obj: any) {
+    this.tempFieldsAndFieldViews = obj;
+  }
+  getTempFieldsAndFieldViews() {
+    return this.tempFieldsAndFieldViews;
   }
 
   setUpdate(element: any) {

@@ -49,6 +49,15 @@ export const makeGridsterPolicy = (
   activePage?: number,
   commonService?: CommonService,
 ) => {
+  // if(){
+
+  // }
+  console.log(
+    'entered in makeGridsterPolicy',
+    structuredClone(policy),
+    structuredClone(fields),
+    structuredClone(fieldViews),
+  );
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -56,6 +65,8 @@ export const makeGridsterPolicy = (
     const fieldViewIndex = fieldViews.findIndex((fieldView: FieldInterface) => {
       return fieldView._id == policy[element].fieldviews_id;
     });
+    console.log('index in makegridsterpolicy', fieldIndex, fieldViewIndex);
+
     if (fieldViewIndex != -1 && fieldIndex != -1) {
       policy[element] = {
         ...policy[element],

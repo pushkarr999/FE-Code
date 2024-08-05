@@ -300,6 +300,10 @@ export class ListViewComponent implements OnInit {
     ],
   };
 
+  sfgData: any = {
+    type: 'list', // 'list' 'group'
+  };
+
   groupBy: Array<FieldInterface> = [];
 
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
@@ -490,10 +494,10 @@ export class ListViewComponent implements OnInit {
 
     this.commonService.getApplyFilterListener().subscribe((obj) => {
       obj.groupBy.length > 0
-        ? (this.groupByApplied = true)
-        : (this.groupByApplied = false);
+        ? (this.sfgData.type = 'group')
+        : (this.sfgData.type = 'list');
 
-      console.log('groupby check....', this.groupByApplied);
+      console.log('groupby check....', structuredClone(obj));
 
       this.applyFilter(obj);
     });
@@ -815,7 +819,8 @@ export class ListViewComponent implements OnInit {
       this.filterObj.groupBy.length > 0
     ) {
       this.grpArr = this.filterObj.groupBy.split(' ');
-      this.currGrp = this.grpArr.shift();
+      // this.currGrp = this.grpArr.shift();
+      this.currGrp = this.grpArr[0];
 
       newFieldFormat[this.tableKeys[0]]['groupBy'] =
         this.tableKeys[0] + " groupBy '" + this.currGrp + "'";
@@ -824,8 +829,10 @@ export class ListViewComponent implements OnInit {
         'group......',
         structuredClone(newFieldFormat[this.tableKeys[0]]['groupBy']),
         structuredClone(this.grpArr),
-        structuredClone(this.currGrp),
       );
+    } else {
+      this.grpArr = [];
+      this.currGrp = '';
     }
     if (newFieldFormat[this.tableKeys[0]]['query'].length <= 0) {
       delete newFieldFormat[this.tableKeys[0]]['query'];
@@ -893,16 +900,32 @@ export class ListViewComponent implements OnInit {
         );
 
         this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
+        console.log('list view data...', structuredClone(this.viewMap.body));
+
+        if (this.sfgData.type === 'list') {
+          // Global field and fieldviews
+          this.commonService.setTempFieldsAndFieldViews({
+            fields: result.result.fields,
+            fieldViews: result.result.fieldView,
+          });
+        }
         makeGridsterPolicy(
           this.gridsterPolicy['body'],
-          result.result.fields,
-          result.result.fieldView,
+          this.sfgData.type == 'list'
+            ? result.result.fields
+            : this.commonService.getTempFieldsAndFieldViews().fields,
+          this.sfgData.type == 'list'
+            ? result.result.fieldView
+            : this.commonService.getTempFieldsAndFieldViews().fieldViews,
           result.result.data,
         );
         // console.log("to be added in groupby element", result);
 
         this.groupByElements = result.result.data[this.tableKeys[0]];
 
+        if (this.grpArr.length > 0) {
+          this.createSfgData(this.gridsterPolicy['body']);
+        }
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),
@@ -928,6 +951,13 @@ export class ListViewComponent implements OnInit {
       }
     }
   }
+
+  createSfgData(gridsterPolicy: any) {
+    for (let element in gridsterPolicy) {
+      console.log('inside createSfgData', gridsterPolicy[element]);
+    }
+  }
+
   onPanelOpened(group: any) {
     console.log('Panel opened:', group);
     this.groupByClicked(group);
@@ -1008,6 +1038,8 @@ export class ListViewComponent implements OnInit {
       }
       if (obj.groupBy != undefined && obj.groupBy?.length > 0) {
         this.filterObj.groupBy = obj.groupBy;
+      } else {
+        this.filterObj.groupBy = '';
       }
       if (obj.searchText != undefined && obj.searchText.length > 0) {
         // query = '';
