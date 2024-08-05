@@ -195,6 +195,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
         this.isLoading = false;
       },
       (err) => {
+        this.isLoading = false;
+
         console.log('getExistingFields error: ', err);
       },
     );

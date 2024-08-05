@@ -100,6 +100,8 @@ export class NavbarViewComponent {
         this.getViewData(query, projection, fieldviews_id);
       },
       (err) => {
+        this.isLoading = false;
+
         console.log('!! error from getViewMap', err);
       },
     );
@@ -184,6 +186,8 @@ export class NavbarViewComponent {
         console.log('NAVBAR POLICY SETED', this.navbarPolicy, this.viewMap);
       },
       (error) => {
+        this.isLoading = false;
+
         console.log('!! error from read', error);
       },
     );

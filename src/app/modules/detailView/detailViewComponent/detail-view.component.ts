@@ -506,8 +506,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       (error) => {
         console.log('!! error from read', error);
         this.isBodyLoading = false;
-        this.isLoading = true;
-      },
+        this.isLoading = false;
+      }
     );
   }
 

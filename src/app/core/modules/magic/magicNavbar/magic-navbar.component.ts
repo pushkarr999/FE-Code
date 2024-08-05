@@ -1054,8 +1054,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               });
               this.magicNavLoader = false;
 
-              this.isLoading = false;
-            });
+                this.isLoading = false;
+              },
+              (err) => {
+                this.isLoading = false;
+                this.magicNavLoader = false;
+                console.log('!! errror while reading ', err);
+              }
+            );
 
             this.toggleDisabledTabs(false);
             console.log('GET SELECTED ELEMent in tab: ', element, this.tabs);
@@ -1226,6 +1232,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.roleList = result.result.data.roleListTable;
       },
       (err: any) => {
+        this.isLoading = false;
+
         console.log('getROLES error: ', err);
       },
     );
@@ -1370,6 +1378,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.isLoading = false;
       },
       (err) => {
+        this.isLoading = false;
+        this.magicNavLoader = false;
         console.log('getExistingFields error: ', err);
       },
     );

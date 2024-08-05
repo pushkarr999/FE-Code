@@ -723,6 +723,8 @@ export class ListViewComponent implements OnInit {
         this.getViewData(query, projection, fieldviews_id, skip, limit); //! PLEASE ADD QUERY OBJECT AGAIn
       },
       (error) => {
+        this.isLoading = false;
+
         console.log('!! error from read', error);
       },
     );
@@ -813,6 +815,8 @@ export class ListViewComponent implements OnInit {
         );
       },
       (error) => {
+        this.isLoading = false;
+
         console.log('!! error from read', error);
       },
     );

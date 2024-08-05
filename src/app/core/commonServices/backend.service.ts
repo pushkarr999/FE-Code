@@ -1,6 +1,15 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
+import {
+  Observable,
+  Subscription,
+  catchError,
+  delay,
+  retryWhen,
+  switchMap,
+  tap,
+  throwError,
+} from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { CommonService } from './common.service';
 
@@ -9,10 +18,7 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(
-    private http: HttpClient,
-    private commonService: CommonService,
-  ) {}
+  constructor(private http: HttpClient, private commonService: CommonService) {}
 
   // read(data: any): Observable<any> {
   //   // const accessToken = localStorage.getItem('accessToken') as string;
@@ -37,14 +43,39 @@ export class BackendService {
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
+    const accessToken = this.commonService.getToken().accessToken as string;
+    console.log('readv4 accessToken ', accessToken);
+
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
-    // headers = headers.append('token', accessToken);
-
+    headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'read', data, { headers });
   }
+  getAccessTokenFromRefresh(data: any): Observable<any> {
+    console.log('GET TOKEN', data);
+    // const accessToken = getObj('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.get<{
+      message: string;
+    }>(
+      backendUrl +
+        'auth/getToken?' +
+        'token=' +
+        data.token +
+        '&type=' +
+        data.type +
+        '&orgs_id=' +
+        data.orgs_id,
+      {
+        headers,
+        observe: 'response',
+      }
+    );
+  }
+
   getViewMap(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
