@@ -908,13 +908,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
           // !dangerous hardcode for checkbox in table
           this.element.fValue[index]['check'] = false;
         });
-        console.log("favalue",this.element.fValue)
         this.columnData = this.element.fValue;
 
         // if (this.columnData['type'] == 'list')
         // ! edit this for groupBy later
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-        console.log('datasource', this.dataSource.data)
+
         this.lastColumn = undefined;
       });
 
