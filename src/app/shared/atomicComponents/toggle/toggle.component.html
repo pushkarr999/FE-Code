@@ -12,8 +12,8 @@
     <input
       type="checkbox"
       [(ngModel)]="element.fValue"
-      (change)="onChange(element.fValue)"
-      [disabled]="!element.canEdit"
+      (click)="onChange(element.fValue)"
+      [disabled]="!element.canEdit || magicModeEnabled"
     />
     <span
       class="slider"

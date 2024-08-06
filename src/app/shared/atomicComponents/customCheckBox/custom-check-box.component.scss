@@ -6,6 +6,9 @@
   //   padding-top: 1rem;
   //   padding-left: 1rem;
 }
+input[type="checkbox"]:disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
 .fontClass {
   font-size: var(--filter-font-size);
   font-weight: var(--filter-font-weight);

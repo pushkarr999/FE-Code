@@ -19,6 +19,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 })
 export class TextboxComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
+  @Input() magicModeEnabled!:boolean;
   oldValue!: string;
   changeTimeout!: ReturnType<typeof setTimeout>;
   hide!: boolean;

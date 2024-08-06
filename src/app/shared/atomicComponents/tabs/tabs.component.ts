@@ -370,6 +370,30 @@ export class TabsComponent implements AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
+
+        //this condition deselects item when add tab is clicked
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[5] &&
+          elementKey.grid !== GRID_TYPES[5] &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined &&
+          elementKey.key == 'addTab'
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + 'tabs',
+          );
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+              gridKey: '',
+            });
+          }, 100);
+          // console.log('add tab if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
+
       });
 
     this.widgetDeleteSubscription = this.commonService

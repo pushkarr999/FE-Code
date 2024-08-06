@@ -16,6 +16,9 @@
   white-space: nowrap;
   overflow: hidden;
 }
+input[type="checkbox"]:disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
 .switch {
   position: relative;
   display: inline-block;
@@ -88,16 +91,16 @@ input + .slider {
 
 .switch input:disabled + .slider {
   background-color: #dee2e6;
-  cursor: not-allowed;
+  // cursor: not-allowed;
 }
 
 .switch input:disabled + .slider:before {
   background-color: #fff;
-  cursor: not-allowed;
+  // cursor: not-allowed;
 }
 .switch input:checked:disabled + .slider {
   background-color: #86a5e5;
-  cursor: not-allowed;
+  // cursor: not-allowed;
 }
 
 .disabled-label {

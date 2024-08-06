@@ -16,10 +16,10 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class ToggleComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
+  @Input() magicModeEnabled!:boolean;
   writeValue(input: any) {
     this.element.fValue = input;
   }
-
   onChange = (input: any) => {};
 
   registerOnChange(onChange: any) {
