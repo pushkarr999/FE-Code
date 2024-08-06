@@ -210,7 +210,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     );
     if (
       this.expressionBuilderArray.expression != undefined &&
-      expressionBuilderKeys.length > 0
+      this.expressionBuilderArray.expression.length > 0
     ) {
       this.expressionBuilderArray.expression.push({
         field: '_id',

@@ -289,6 +289,7 @@ export class UiBuilderComponent {
           } else if (event.action == 'open') {
             let currentEl =
               this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || ''];
+
             gridKeys.forEach((key: string) => {
               let y = this.gridsterPolicy[key]['1240'].layout.y;
               let newY = y + currentH;
@@ -453,7 +454,7 @@ export class UiBuilderComponent {
               const userCredentials = this.commonService.getUserCredentials();
               const fieldViewToBeDeleted = {
                 orgs_id: userCredentials.orgId,
-                // departments_id: '00000001',
+                departments_id: '00000001',
                 users_id: userCredentials.userId,
                 roles_id: userCredentials.roleId,
                 collection: 'fieldviews',
@@ -605,7 +606,8 @@ export class UiBuilderComponent {
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
             action: 'edit',
-          });
+            type: this.isGroupBy ? 1 : 3, //? 1 because we have to hide fields tab
+          }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
@@ -1358,6 +1360,12 @@ export class UiBuilderComponent {
       this.renderer.setStyle(element, 'border', 'none');
     }
     if (id == 'saved') {
+      // this.commonService.setSelectedElement({});
+      this.commonService.setSelectedElementKey({
+        key: '',
+        grid: GRID_TYPES[0],
+        gridKey: this.gridKey,
+      });
       this.commonService.handleSelect({
         field: this.gridsterPolicy[item],
         action: 'deselect',
@@ -1867,6 +1875,8 @@ export class UiBuilderComponent {
         this.listeningGridEvents = false;
         // this.initializeGridStack();
         this.commonService.changePage(0);
+        this.commonService.setUpdate(this.viewMap);
+
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1917,7 +1927,8 @@ export class UiBuilderComponent {
     this.commonService.handleSelect({
       field: handleSelectField,
       action: 'create',
-    });
+      type: this.isGroupBy ? 1 : 3, //? 1 because we have to hide fields tab
+    }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
   }
 
   insertInViewMapTemp(

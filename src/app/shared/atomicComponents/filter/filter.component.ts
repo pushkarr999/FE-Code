@@ -315,7 +315,7 @@ export class FilterComponent {
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .subscribe((page: number) => {
-        // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
+        console.log('pagelistener', structuredClone(this.filterPolicy['body']));
         // this.getViewMap('00000009');
       });
 
