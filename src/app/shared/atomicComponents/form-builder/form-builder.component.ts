@@ -1211,7 +1211,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       label: item.label,
       '1240': {
         valRepresentation: 0,
-
+        visibility: 1,
         layout: item.layout,
         theme: {
           'font-size': '12px !important',
@@ -1227,21 +1227,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        name: fieldId,
-        fields_id: item._id,
-        view: fieldViews,
-      },
-      source: 'fieldviews',
+      data: [
+        {
+          name: fieldId,
+          fields_id: item._id,
+          view: fieldViews,
+        },
+      ],
+      collection: 'fieldviews',
+      action: 1,
     };
 
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result, item);
-        let fieldviews_id = result.savedData._id;
+        let fieldviews_id = result.data[0].data._id;
         let viewMapObj: any = {
           key: item.key,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
 
         let fieldObj = {
@@ -1252,7 +1255,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.insertInViewMap(
           viewMapObj,
           fieldObj,
-          result.savedData,
+          result.data[0].data,
           'existingField',
         );
         this.snackBar.openFromComponent(ToasterComponent, {

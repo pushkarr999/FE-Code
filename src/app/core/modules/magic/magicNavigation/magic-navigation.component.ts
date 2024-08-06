@@ -150,37 +150,6 @@ export class MagicNavigationComponent implements OnInit {
         },
       );
   }
-
-//api to get models
-  
-// getViewData(){
-//     const data = {
-//       "orgs_id": "00000002",
-//       "users_id": "00000001",
-//       "roles_id": "00000001",
-//       "fields": {
-//       "fieldListTable": {
-//           "label": 1,
-//           "key": 1,
-//           "type": 1,
-//           "dbConfig.source": 1,
-//           "state": 1,
-//           "query": "dbConfig.source eq 'navbars' and type eq 12 and state eq 0"
-//       }
-//       },
-//       "collection": "fields"
-//   }
-//   this.isLoading = true;
-//     this.backendService.readv4(data).subscribe(
-//       (result: any) => {
-//         console.log('!! response from read magicnav', result);
-//         this.isLoading = false;
-    
-//   })
-// }
-  
-
-
   selectView(index: number, url: string) {
     console.log('$active view', this.activeViewIndex,'index', index,'navi',this.navigationType,'selec',this.selectedCollection,'url',url);
     if (index === this.activeViewIndex && !this.collectionChangedFlag ) return;

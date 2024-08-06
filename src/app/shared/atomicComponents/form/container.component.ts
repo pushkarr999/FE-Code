@@ -175,6 +175,7 @@ export class ContainerComponent {
   ) {}
 
   ngOnInit() {
+    this.containerFieldChangeDueMagicModeToggle = false;
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
     // ! SOFT_CODE THIS LATER
@@ -705,16 +706,17 @@ export class ContainerComponent {
         if (
           !this.containerFieldChangeDueToIncorrectDrop &&
           !this.containerFieldChangeDueMagicModeToggle
-        )
+        ) {
           this.containerFieldChanged(changedItems);
+        }
         console.log(
-          'Changed Items',
+          'Changed Items in container',
           changedItems,
           this.containerFieldChangeDueMagicModeToggle,
         );
         setTimeout(() => {
           this.containerFieldChangeDueMagicModeToggle = false;
-        }, 100);
+        }, 1000);
       });
 
       this.grid.on(
@@ -822,7 +824,6 @@ export class ContainerComponent {
         if (h !== null) {
           h = parseInt(h);
         }
-        console.log('Changed Items', widget, x, y);
         if (y == '0') {
           this.grid.update(widget, { h: h - 2 });
         } else {
@@ -834,58 +835,62 @@ export class ContainerComponent {
   totalFormUpdates = 0;
   //This function updates the x manually of all forms beneath dropped form
   updateContainerOnFormDrop(formKey: string) {
-    let droppedFormLayout = this.child[formKey][1240].layout;
-    let droppedFormX = droppedFormLayout.x;
-    let droppedFormY = droppedFormLayout.y;
+    console.log('This is the key', this.child[formKey], formKey);
 
-    let childKeys = Object.keys(this.child);
+    if (this.child[formKey]) {
+      let droppedFormLayout = this.child[formKey][1240].layout;
+      let droppedFormX = droppedFormLayout.x;
+      let droppedFormY = droppedFormLayout.y;
 
-    childKeys.forEach((childKey: string) => {
-      let childFormLayout = this.child[childKey][1240].layout;
-      let childFormX = childFormLayout.x;
-      let childFormY = childFormLayout.y;
+      let childKeys = Object.keys(this.child);
 
-      if (droppedFormX == childFormX && childFormY > droppedFormY) {
-        this.totalFormUpdates++;
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormX = childFormLayout.x;
+        let childFormY = childFormLayout.y;
+
+        if (droppedFormX == childFormX && childFormY > droppedFormY) {
+          this.totalFormUpdates++;
+        }
+      });
+
+      if (this.totalFormUpdates == 0) {
+        this.updateDroppedFormHeight(formKey);
       }
-    });
 
-    if (this.totalFormUpdates == 0) {
-      this.updateDroppedFormHeight(formKey);
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormX = childFormLayout.x;
+        let childFormY = childFormLayout.y;
+
+        if (droppedFormX == childFormX && childFormY > droppedFormY) {
+          let fields: FieldInterface = {};
+          let fieldViews: FieldInterface = {};
+          let extra = {};
+          getBifurcatedDataFromField(
+            flattenObj(this.child[childKey]),
+            fields,
+            fieldViews,
+            extra,
+          );
+          fieldViews = unflattenObject(fieldViews);
+          fieldViews[1240].layout.y += 2;
+          const userCredentials = this.commonService.getUserCredentials();
+          const fieldViewData = {
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            data: { view: { ...fieldViews } },
+            collection: 'fieldviews',
+            // "viewMapId": "00000001",
+            query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
+          };
+          console.log('Update this form', fieldViewData);
+          this.callUpdateFieldViewAPI(fieldViewData, formKey);
+        }
+      });
     }
-
-    childKeys.forEach((childKey: string) => {
-      let childFormLayout = this.child[childKey][1240].layout;
-      let childFormX = childFormLayout.x;
-      let childFormY = childFormLayout.y;
-
-      if (droppedFormX == childFormX && childFormY > droppedFormY) {
-        let fields: FieldInterface = {};
-        let fieldViews: FieldInterface = {};
-        let extra = {};
-        getBifurcatedDataFromField(
-          flattenObj(this.child[childKey]),
-          fields,
-          fieldViews,
-          extra,
-        );
-        fieldViews = unflattenObject(fieldViews);
-        fieldViews[1240].layout.y += 2;
-        const userCredentials = this.commonService.getUserCredentials();
-        const fieldViewData = {
-          orgs_id: userCredentials.orgId,
-          // departments_id: '00000001',
-          users_id: userCredentials.userId,
-          roles_id: userCredentials.roleId,
-          data: { view: { ...fieldViews } },
-          collection: 'fieldviews',
-          // "viewMapId": "00000001",
-          query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
-        };
-        console.log('Update this form', fieldViewData);
-        this.callUpdateFieldViewAPI(fieldViewData, formKey);
-      }
-    });
   }
 
   totalFormUpdatesAfterDelete = 0;
