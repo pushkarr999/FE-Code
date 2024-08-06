@@ -321,7 +321,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean
+    rememberMe: boolean,
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -330,12 +330,6 @@ export class CommonService {
       this.refreshToken = refreshToken;
     }
     localStorage.setItem('rememberMe', rememberMe as any);
-    console.log(
-      'SETTING IN STORAGE TOKEN ',
-      rememberMe,
-      accessToken,
-      refreshToken
-    );
     if (rememberMe) {
       localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('rememberMe', rememberMe as any);
@@ -361,7 +355,7 @@ export class CommonService {
       accessToken,
       refreshToken,
       rememberMe,
-      typeof rememberMe
+      typeof rememberMe,
     );
 
     if (rememberMe == 'true') {

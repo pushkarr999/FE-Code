@@ -1,15 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import {
-  Observable,
-  Subscription,
-  catchError,
-  delay,
-  retryWhen,
-  switchMap,
-  tap,
-  throwError,
-} from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { CommonService } from './common.service';
 
@@ -18,7 +9,10 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(private http: HttpClient, private commonService: CommonService) {}
+  constructor(
+    private http: HttpClient,
+    private commonService: CommonService,
+  ) {}
 
   // read(data: any): Observable<any> {
   //   // const accessToken = localStorage.getItem('accessToken') as string;
@@ -44,7 +38,7 @@ export class BackendService {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;
-    console.log('readv4 accessToken ', accessToken);
+
 
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -72,7 +66,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 

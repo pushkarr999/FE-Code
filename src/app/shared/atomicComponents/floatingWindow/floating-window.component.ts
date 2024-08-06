@@ -40,7 +40,7 @@ export class FloatingWindowComponent implements OnInit {
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   editingField!: FieldInterface;
   editingFieldView!: FieldInterface;
@@ -3222,21 +3222,21 @@ export class FloatingWindowComponent implements OnInit {
       this.viewMap['body'],
       this.editingField._id,
       this.editingFieldView.fieldviews_id,
-      fields.key
+      fields.key,
     );
     if (!shouldStop) {
       shouldStop = updateKeyInViewMap(
         this.viewMap['header'],
         this.editingField._id,
         this.editingFieldView.fieldviews_id,
-        fields.key
+        fields.key,
       );
       if (!shouldStop) {
         shouldStop = updateKeyInViewMap(
           this.viewMap['footer'],
           this.editingField._id,
           this.editingFieldView.fieldviews_id,
-          fields.key
+          fields.key,
         );
       }
     }
@@ -3259,7 +3259,7 @@ export class FloatingWindowComponent implements OnInit {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
-      }
+      },
     );
 
     this.backendService.updateAPI(fieldData).subscribe(
@@ -3292,12 +3292,12 @@ export class FloatingWindowComponent implements OnInit {
                 title: error.error.message,
               },
             });
-          }
+          },
         );
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
-      }
+      },
     );
   }
   delete() {
@@ -3331,18 +3331,18 @@ export class FloatingWindowComponent implements OnInit {
         if (this.viewMap != undefined) {
           removedFieldViewId = removeFromViewMap(
             this.viewMap['body'],
-            fieldViewId
+            fieldViewId,
           );
           if (this.viewMap['header'] && !removedFieldViewId) {
             removedFieldViewId = removeFromViewMap(
               this.viewMap['header'],
-              fieldViewId
+              fieldViewId,
             );
           }
           if (this.viewMap['footer'] && !removedFieldViewId) {
             removedFieldViewId = removeFromViewMap(
               this.viewMap['footer'],
-              fieldViewId
+              fieldViewId,
             );
           }
         }
@@ -3391,7 +3391,7 @@ export class FloatingWindowComponent implements OnInit {
                   title: error.error.message,
                 },
               });
-            }
+            },
           );
         }
       },
@@ -3406,7 +3406,7 @@ export class FloatingWindowComponent implements OnInit {
             title: error.error.message,
           },
         });
-      }
+      },
     );
   }
 

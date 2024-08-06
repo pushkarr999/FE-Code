@@ -2242,7 +2242,7 @@ export class MainComponent {
             title: 'Something went wrong',
           },
         });
-      }
+      },
     );
   }
 
