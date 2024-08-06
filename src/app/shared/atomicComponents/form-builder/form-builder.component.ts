@@ -30,6 +30,7 @@ import {
   GRID_TYPES,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
+  TYPE_ENUM_ICON,
   VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
 import {
@@ -167,6 +168,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   handles: 'e, se, s, sw, w',
     // },
   };
+
+  isNumeric(str: string) {
+    // Regular expression to check if the string contains only digits
+    const regex = /^\d+$/;
+    return regex.test(str);
+  }
 
   getObjectValues(obj: FieldInterface): any[] {
     // return policy as array
@@ -1540,6 +1547,33 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   onSubmit(item: FieldInterface) {
     if (!this.magicModeEnabled) {
       item = structuredClone(item);
+
+      this.fieldsFormArray.value.forEach((item: any) => {
+        let currKey;
+        currKey = Object.keys(item)[0];
+        if (currKey && item[currKey] !== undefined) {
+          for (const policyKey in this.gridsterPolicy) {
+            if (this.gridsterPolicy[policyKey].key === currKey) {
+              const policyItem = this.gridsterPolicy[policyKey];
+              if (policyItem.valueType) {
+                let inputValue = item[currKey];
+
+                if (TYPE_ENUM_ICON[policyItem.valueType] == 'integer') {
+                  if (!this.isNumeric(inputValue)) {
+                    this.throwError('not a number');
+                  }
+                }
+                console.log(
+                  'matching value type...',
+                  TYPE_ENUM_ICON[policyItem.valueType],
+                  typeof inputValue,
+                );
+              }
+            }
+          }
+        }
+      });
+
       const editMode = this.commonService.getEditMode();
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
