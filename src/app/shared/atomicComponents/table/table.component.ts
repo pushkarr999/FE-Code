@@ -952,11 +952,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
-    this.element.fValue.forEach((value: any, index: number) => {
-      this.element.fValue[index] = flattenObject2(value);
-      // !dangerous hardcode for checkbox in table
-      this.element.fValue[index]['check'] = false;
-    });
+
+    if (this.element.fValue)
+      this.element.fValue.forEach((value: any, index: number) => {
+        this.element.fValue[index] = flattenObject2(value);
+        // !dangerous hardcode for checkbox in table
+        this.element.fValue[index]['check'] = false;
+      });
+
     this.columnData = this.element.fValue;
 
     // if (this.columnData['type'] == 'list')
@@ -2055,11 +2058,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        name: fieldId,
-        fields_id: fieldId,
-        view: fieldViews,
-      },
+      data: [
+        {
+          name: fieldId,
+          fields_id: fieldId,
+          view: fieldViews,
+        },
+      ],
+      action: 1,
       collection: 'fieldviews',
     };
 
@@ -2067,15 +2073,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('result of fieldViews', result);
-        let fieldviews_id = result.savedData._id;
+        let fieldviews_id = result.data[0].data._id;
         let viewMapObj: any = {
           key: fieldKey,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
-        let floatingWindow = { ...result.savedData.view };
+        let floatingWindow = { ...result.data[0].data.view };
         floatingWindow['field_id'] = fieldId;
         floatingWindow['_id'] = fieldId;
-        floatingWindow['fieldviews_id'] = result.savedData._id;
+        floatingWindow['fieldviews_id'] = result.data[0].data._id;
         this.commonService.handleSelect({
           field: floatingWindow,
           action: action, // can be existingField

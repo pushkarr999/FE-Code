@@ -745,14 +745,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           });
           property.valueOptions = options;
           // property.fValue = '00000000';
-          property.fValue = options[0].key;
+          if (options.length > 0) property.fValue = options[0].key;
           console.log('$property property ', structuredClone(property));
         }
       });
       const typeData = result.result.data[key].slice(0, 2);
 
-      if (this.resourceId == undefined)
-        this.commonService.setTriggerGetViewMap(typeData);
+      // if (this.resourceId == undefined)
+      // this.commonService.setTriggerGetViewMap(typeData);
       // value.isLoading = false;
     });
   }
@@ -1611,11 +1611,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             // departments_id: '00000001',
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
-            data: [
-              {
-                view: this.completeViewMap.view,
-              },
-            ],
+            data: {
+              view: this.completeViewMap.view,
+            },
+
             collection: 'viewmaps',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.completeViewMap._id]]],
