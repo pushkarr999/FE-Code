@@ -257,7 +257,7 @@ export class UiBuilderComponent {
     this.getAccordionEvent = this.commonService
       .getAccordionOpenEvent()
       .subscribe((event: any) => {
-        console.log('Emitted Now', event);
+        console.log('Emitted Now', event, !this.magicModeEnabled);
 
         if (this.gridKey == 'navBarBody' && !this.magicModeEnabled) {
           let currentY = this.gridsterPolicy[event.id]['1240'].layout.y;
@@ -300,7 +300,7 @@ export class UiBuilderComponent {
                 h: currentH,
               });
               if (y > currentY && el) {
-                console.log('updating this', currentH, newY);
+                console.log('updating this', key, el.el, currentH, newY);
                 this.grid.batchUpdate(false);
                 this.grid.update(el.el, {
                   y: newY + 1,

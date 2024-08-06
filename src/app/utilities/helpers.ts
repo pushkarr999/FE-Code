@@ -31,8 +31,19 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
 
   for (let key of keys) {
     if (!isNotPresent(obj['1240'])) {
+      if (obj.key == 'listTable' && key == 'fValue') {
+        console.log(
+          ' insert into list table ',
+          key,
+          structuredClone(obj),
+          structuredClone(obj[key]),
+          !isNotPresent(obj[key]),
+        );
+      }
       if (!isNotPresent(obj[key])) {
         obj['1240'][key] = obj[key];
+      } else if (key == 'fValue' && obj['1240'].valRepresentation == 4) {
+        obj['1240'][key] = [];
       }
     }
   }
@@ -109,7 +120,7 @@ export const makeGridsterPolicy = (
         ...fields[fieldIndex],
       };
     }
-    if (policy[element].key && data && data[policy[element].key || '']) {
+    if (policy[element].key) {
       policy[element].fValue = data[policy[element].key || ''];
     }
     if (

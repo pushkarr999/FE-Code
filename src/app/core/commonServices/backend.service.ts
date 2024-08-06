@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
+import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { CommonService } from './common.service';
 
@@ -39,7 +39,6 @@ export class BackendService {
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;
 
-
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     headers = headers.append('token', accessToken);
@@ -74,7 +73,8 @@ export class BackendService {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
-    // headers = headers.append('token', accessToken);
+    const accessToken = this.commonService.getToken().accessToken as string;
+    headers = headers.append('token', accessToken);
 
     return this.http.post<{
       message: string;
@@ -86,6 +86,8 @@ export class BackendService {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
 
+    const accessToken = this.commonService.getToken().accessToken as string;
+    headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'createSchema', data, { headers });
@@ -96,6 +98,8 @@ export class BackendService {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
 
+    const accessToken = this.commonService.getToken().accessToken as string;
+    headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'create', data, { headers });
@@ -106,6 +110,8 @@ export class BackendService {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
 
+    const accessToken = this.commonService.getToken().accessToken as string;
+    headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'update', data, { headers });
@@ -116,17 +122,19 @@ export class BackendService {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
 
+    const accessToken = this.commonService.getToken().accessToken as string;
+    headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'update', data, { headers });
   }
 
   delete(data: any): Observable<any> {
-    // const accessToken = localStorage.getItem('accessToken') as string;
-    const accessToken = this.commonService.getToken().accessToken as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     // headers = headers.append('token', accessToken);
+    const accessToken = this.commonService.getToken().accessToken as string;
+    headers = headers.append('token', accessToken);
 
     return this.http.post<{
       message: string;

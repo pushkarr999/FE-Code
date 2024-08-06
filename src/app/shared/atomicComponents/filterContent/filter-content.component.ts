@@ -139,11 +139,13 @@ export class FilterContentComponent implements OnChanges {
           'queryt to be deleted inside filter content',
           structuredClone(filter),
         );
+        const userCredentials = this.commonService.getUserCredentials();
 
         let fieldViewToBeDeleted = {
-          orgs_id: '00000002',
-          users_id: '00000001',
-          roles_id: '00000011',
+          orgs_id: userCredentials.orgId,
+          departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
           collection: 'fieldviews',
           query: [['_id', 'in', [filter.fieldviews_id]]],
         };
@@ -1232,10 +1234,15 @@ export class FilterContentComponent implements OnChanges {
         });
       }
     } else {
-      event.stopPropagation();
       if (element.key == 'applyFilter') {
-        this.throwError('Empty query, please select some fields!');
+        // this.throwError('Empty query, please select some fields!');
+        this.commonService.updateApplyFilterListener({
+          filterAndGroupBy: [],
+          completeQuery: '',
+          saved_section: '',
+        });
       } else if (element.key == 'saveCurrentFilter') {
+        event.stopPropagation();
         this.throwError('No changes to save !!');
       }
     }
