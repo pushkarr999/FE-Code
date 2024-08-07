@@ -1281,6 +1281,9 @@ export class FilterContentComponent implements OnChanges {
           filterAndGroupBy: [],
           completeQuery: '',
           saved_section: '',
+          searchText: '',
+          query: '',
+          groupBy: '',
         });
       } else if (element.key == 'saveCurrentFilter') {
         event.stopPropagation();
