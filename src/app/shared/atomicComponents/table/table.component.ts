@@ -373,11 +373,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log('Entered if', this.previousStateOfGridHashMapForResize);
     if (event != 'magic') {
       let emptySpace = document.getElementById('emptyTableSpace');
-      if (emptySpace) {
+      let emptyColumn = document.getElementById('emptyColumn')  
+      console.log('ee',emptyColumn)
+      if (emptySpace && emptyColumn) {
         let width = emptySpace.offsetWidth;
+        let colWidth = emptyColumn?.offsetWidth;
         width = width - stepSize * this.cellWidth;
+        colWidth = colWidth + stepSize * this.cellWidth;
         if (width < 2 * this.cellWidth) width = 0;
         this.renderer.setStyle(emptySpace, 'width', `${width}px`);
+        this.renderer.setStyle(emptyColumn, 'width', `${colWidth}px`);
       }
     }
     this.grid.batchUpdate(false);
