@@ -19,6 +19,7 @@
     </div>
 
     <app-ui-builder
+      *ngIf="!isLoading"
       [bgColor]="'#F9FAFA'"
       [gridsterOptions]="gridsterOptions"
       [gridsterPolicy]="gridsterPolicy['body']"

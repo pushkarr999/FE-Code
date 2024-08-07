@@ -19,6 +19,7 @@ import {
   COMPONENT_LIST,
   FIELDVIEW_PROPERTIES,
   NEW_FIELD_LIST,
+  SELECTED_ELEMENT_TYPE_ENUM,
   TYPE_ENUM_ICON,
   VALUE_TYPE_ENUM,
   VIEWS,
@@ -33,6 +34,7 @@ import {
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import magictabInterface from 'src/app/utilities/interfaces/magictab.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 
 @Component({
   selector: 'app-magic-navbar',
@@ -46,6 +48,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   previousStateOfGridComponents: any;
   previousStateOfGridFields: any;
   selectedElement!: FieldInterface;
+  selectedElementType: number = 3;
+  SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = SELECTED_ELEMENT_TYPE_ENUM;
   collection!: string;
   completeViewMap!: any;
   currentViewMapName: any;
@@ -906,9 +910,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.ctaListenerSubscription = this.commonService
       .getSelectListener()
       .subscribe(
-        (element: { field: FieldInterface; action: string } | any) => {
+        (
+          element:
+            | { field: FieldInterface; action: string; type?: number }
+            | any,
+        ) => {
           console.log('GETSELECT LISTENer ', element);
-
+          if (!isNotPresent(element.type))
+            this.selectedElementType = element.type;
           if (element.action == 'deselect') {
             this.selectTab(0, false);
           } else {
@@ -1563,6 +1572,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
           console.log('Want to delete this', this.selectedElement);
           this.commonService.setWidgetDeleted(this.selectedElement);
+          this.activeTabIndex = 0;
+          this.selectTab(this.activeTabIndex, false);
           // this.backendService.delete(fieldViewToBeDeleted).subscribe(
           //   (result) => {
           //     console.log('!! response from delete', result);
@@ -1757,12 +1768,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               });
               this.fieldsTabProperties[1].canEdit = false;
               this.commonService.changePage(0);
+              this.commonService.setUpdate(this.completeViewMap.view);
             },
             (error) => {
               console.log('!! error from updateAPI', error);
             },
           );
         } else {
+          this.commonService.setUpdate(this.completeViewMap.view);
+
           this.commonService.changePage(0);
         }
 
