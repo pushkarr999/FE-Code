@@ -1175,9 +1175,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // this.initializeGridStack();
     }, 100);
     // console.log("Last column before ", this.lastColumn)
-    if (this.sfgData.type == 'list') {
-      this.getLastColumn();
-    }
+    // if (this.sfgData.type == 'list') {
+    this.getLastColumn();
+    // }
 
     // console.log("Last column after ", this.lastColumn)
   }

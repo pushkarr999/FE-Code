@@ -39,3 +39,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+#Dist
+dist/frontend/*
+dist/*

@@ -1186,19 +1186,6 @@ export class FilterContentComponent implements OnChanges {
             saveOutput.push(chip.key);
           }
         });
-
-        console.log(
-          'inside filtercontent..',
-          structuredClone({
-            filterAndGroupBy: saveOutput,
-            completeQuery: applyOutput,
-            saved_section: this.saved_key || '',
-            searchText: '',
-            query: filterOutput,
-            groupBy: groupByOutput,
-          }),
-        );
-
         this.commonService.updateApplyFilterListener({
           filterAndGroupBy: saveOutput,
           completeQuery: applyOutput,
