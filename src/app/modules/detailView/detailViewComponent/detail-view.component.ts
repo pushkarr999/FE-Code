@@ -397,7 +397,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     isGeneric?: boolean,
   ) {
     console.log('$getting generic view map', isGeneric);
-    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,

@@ -55,6 +55,7 @@ export class FilterContentComponent implements OnChanges {
     filterAndGroupBy: Array<string>;
     completeQuery: string;
     saved_section: string | undefined;
+    searchText: string;
   };
   // @Input() policyUpdate!: Observable<void>;
   // private policyUpdateSubscription!: Subscription;
@@ -369,7 +370,10 @@ export class FilterContentComponent implements OnChanges {
       float: false,
       minRow: 9,
       maxRow: 1000,
-      acceptWidgets: true,
+      acceptWidgets: function (el) {
+        let id = el.getAttribute('id') || '0';
+        return id == 'newFields' || id == 'components' || id == 'existingField';
+      },
       staticGrid: this.isMagicModeEnabled ? false : true,
       draggable: {
         handle: '.drag',
@@ -1125,6 +1129,8 @@ export class FilterContentComponent implements OnChanges {
       };
       let saveOutput: any = [];
       let applyOutput: any = '';
+      let filterOutput: any = '';
+      let groupByOutput: any = '';
 
       if (element.key == 'applyFilter') {
         console.log(
@@ -1134,23 +1140,35 @@ export class FilterContentComponent implements OnChanges {
           structuredClone(element),
         );
         let saveCopy: any = [];
+        let filterCopy: any = [];
+        let groupByCopy: any = [];
 
         this.filterChips.forEach((chip: any, i: number) => {
           if (i % 2 == 0) {
             if (chip.expr.user) {
               saveCopy.push(chip.expr.user);
+              filterCopy.push(chip.expr.user);
             }
           } else if (i % 2 === 1) {
             saveCopy.push(mapping[chip.fValue]);
+            filterCopy.push(mapping[chip.fValue]);
           }
         });
         this.groupByChips.forEach((chip) => {
           if (chip.key) {
             saveCopy.push('groupBy ' + chip.key);
+            groupByCopy.push(chip.key);
           }
         });
 
         applyOutput = saveCopy.join(' ');
+        if (filterCopy.length > 0) {
+          filterOutput = filterCopy.join(' ');
+        }
+        if (groupByCopy.length > 0) {
+          groupByOutput = groupByCopy.join(' ');
+        }
+
         // saving keys
         this.filterChips.forEach((chip: any, i: number) => {
           if (i % 2 == 0) {
@@ -1166,13 +1184,36 @@ export class FilterContentComponent implements OnChanges {
             saveOutput.push(chip.key);
           }
         });
+
+        console.log(
+          'inside filtercontent..',
+          structuredClone({
+            filterAndGroupBy: saveOutput,
+            completeQuery: applyOutput,
+            saved_section: this.saved_key || '',
+            searchText: '',
+            query: filterOutput,
+            groupBy: groupByOutput,
+          }),
+        );
+
         this.commonService.updateApplyFilterListener({
           filterAndGroupBy: saveOutput,
           completeQuery: applyOutput,
           saved_section: this.saved_key || '',
+          searchText: '',
+          query: filterOutput,
+          groupBy: groupByOutput,
         });
 
-        console.log('output: ', saveOutput, applyOutput);
+        console.log(
+          'output: ',
+          saveOutput,
+          applyOutput,
+          filterOutput,
+          '>>',
+          structuredClone(groupByOutput),
+        );
       } else if (element.key == 'saveCurrentFilter') {
         console.log('save filter clicked', structuredClone(this.filterPolicy));
         event.stopPropagation();

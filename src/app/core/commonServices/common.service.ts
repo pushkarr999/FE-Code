@@ -45,6 +45,10 @@ export class CommonService {
   rememberMe!: boolean;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   navigationKey!: string;
+  tempFieldsAndFieldViews = {
+    fields: {},
+    fieldViews: {},
+  };
 
   // selectedOrgId!: string;
   // userId!: string;
@@ -164,6 +168,13 @@ export class CommonService {
     this.tableColumnsListener.next(columns);
   }
 
+  setTempFieldsAndFieldViews(obj: any) {
+    this.tempFieldsAndFieldViews = obj;
+  }
+  getTempFieldsAndFieldViews() {
+    return this.tempFieldsAndFieldViews;
+  }
+
   setUpdate(element: any) {
     this.updateListener.next(element);
   }
@@ -197,6 +208,9 @@ export class CommonService {
     filterAndGroupBy: Array<string>;
     completeQuery: string;
     saved_section: string;
+    searchText: string;
+    query: string;
+    groupBy: string;
   }) {
     this.applyFilterListener.next(value);
   }

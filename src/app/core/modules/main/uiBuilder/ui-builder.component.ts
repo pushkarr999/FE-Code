@@ -86,6 +86,7 @@ export class UiBuilderComponent {
   @Input() tableData!: { [key: string]: any };
   @Input() magicModeEnabled: boolean = false;
   @Input() inputValue!: any;
+  @Input() sfgData!: any;
   @Input() columns!: { [key: string]: FieldInterface } | undefined;
   @Input() unitOptions!: GridStackOptions;
   @Input() isFilter: boolean = false;
@@ -134,6 +135,9 @@ export class UiBuilderComponent {
     filterAndGroupBy: Array<string>;
     completeQuery: string;
     saved_section: string;
+    searchText: string;
+    query: string;
+    groupBy: string;
   };
 
   constructor(
@@ -172,6 +176,9 @@ export class UiBuilderComponent {
           filterAndGroupBy: Array<string>;
           completeQuery: string;
           saved_section: string;
+          searchText: string;
+          query: string;
+          groupBy: string;
         }) => {
           this.keysWithOperators = keysWithOperators;
         },
@@ -715,13 +722,13 @@ export class UiBuilderComponent {
       console.log(
         'Initialising gridstack',
         this.totalColumns,
-        structuredClone(this.rowOptions),
+        // structuredClone(this.rowOptions),
         structuredClone(this.gridKey),
       );
       if (isNotPresent(this.unitOptions)) {
         this.grid = GridStack.init(this.rowOptions, element);
       } else {
-        this.grid = GridStack.init(this.unitOptions, element);
+        this.grid = GridStack.init(this.rowOptions, element);
       }
       this.grid.column(this.totalColumns, 'none');
       this.gridInitialized = true;
