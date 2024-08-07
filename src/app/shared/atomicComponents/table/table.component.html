@@ -84,7 +84,7 @@
               </div>
             </div>
 
-            <ng-container class="tableBody">
+            <ng-container class="tableBody" *ngIf="sfgData.type == 'list'">
               <div
                 *ngFor="let row of dataSource?.data; let j = index"
                 class="tableRow bgColors"
@@ -170,6 +170,15 @@
           </div>
         </ng-container>
       </div>
+
+      <app-table-group-by
+        *ngIf="sfgData.type == 'group'"
+        [dataSource]="element.fValue"
+        [type]="sfgData.type"
+        [element]="element"
+        [columnWidth]="columnWidth"
+        [groupId]="columnData['groupId']"
+      ></app-table-group-by>
     </div>
   </div>
 
@@ -191,7 +200,11 @@
 </div>
 
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
-  <div class="hamburgerOptions grid-stack editable" id="hamburger">
+  <div
+    class="hamburgerOptions grid-stack editable"
+    id="hamburger"
+    *ngIf="sfgData.type == 'list'"
+  >
     <div
       class="grid-stack-item"
       *ngFor="let column of hamburgerItems | keyvalue: compareFn; let i = index"

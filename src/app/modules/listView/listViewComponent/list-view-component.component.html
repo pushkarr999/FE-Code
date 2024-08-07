@@ -17,8 +17,9 @@
     <div class="overlayLoader" *ngIf="isLoading">
       <app-loader class="loader"></app-loader>
     </div>
-    <!-- <app-loader style="margin: 50%; display: block" *ngIf="isLoading"></app-loader> -->
+
     <app-ui-builder
+      *ngIf="!isLoading"
       [bgColor]="'#F9FAFA'"
       [gridsterOptions]="gridsterOptions"
       [gridsterPolicy]="gridsterPolicy['body']"
@@ -27,6 +28,7 @@
       [viewMap]="viewMap"
       [viewMapId]="viewMapId + 'body'"
       [totalColumns]="12"
+      [sfgData]="sfgData"
     ></app-ui-builder>
   </div>
 </div>

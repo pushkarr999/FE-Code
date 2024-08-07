@@ -21,6 +21,7 @@
         label: completeElement.label,
         canEdit: true,
       }"
+      (click)="!isMagicModeEnabled ? selectedElement($event) : ''"
     ></app-label-text>
   </div>
 

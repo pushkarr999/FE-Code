@@ -242,6 +242,7 @@ export class AccordionComponent implements AfterViewInit {
             this.renderer.setStyle(element, 'border', 'none');
         }
       });
+
     this.commonService.getMagicModeToggle().subscribe((mode) => {
       this.magicModeEnabled = mode['isMagicEnabled'] as boolean;
     });
@@ -310,18 +311,30 @@ export class AccordionComponent implements AfterViewInit {
     // this.child=this.element['1240'].childs||{}
     console.log('Accordion element ', this.element);
     console.log('Accordion gridstack ', this.gridsterPolicy);
-    if (this.router.url.includes('magic')) {
-      this.magicModeEnabled = true;
-    }
-    if (this.magicModeEnabled) {
-      this.gridstackEventListeners();
-    } else {
-      this.gridstackBlockEventListeners();
-      // setTimeout(() => {
-      //   if(this.element._id)
-      //   this.commonService.setAccordionOpenEvent(this.element._id, 'close')
-      // }, 100);
-    }
+    setTimeout(() => {
+      if (this.router.url.includes('magic')) {
+        this.magicModeEnabled = true;
+      } else {
+        this.magicModeEnabled = false;
+      }
+      this.initializeGrisStack();
+      if (!this.magicModeEnabled) {
+        this.expansionPanelClosed();
+      }
+      if (this.magicModeEnabled) {
+        this.gridstackEventListeners();
+      } else {
+        this.gridstackBlockEventListeners();
+        // setTimeout(() => {
+        //   if(this.element._id)
+        //   this.commonService.setAccordionOpenEvent(this.element._id, 'close')
+        // }, 100);
+        console.log('CLOSING ACCORDION');
+        // setTimeout(() => {
+        // this.expansionPanelClosed();
+        // }, 200);
+      }
+    }, 100);
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
       .subscribe((element: any) => {
@@ -543,6 +556,11 @@ export class AccordionComponent implements AfterViewInit {
         },
       };
 
+      if (!this.magicModeEnabled) {
+        console.log('ROW: magic mode');
+        rowOptions.minRow = policyKeys.length;
+        rowOptions.maxRow = policyKeys.length;
+      }
       this.grid = GridStack.init(rowOptions, element);
       console.log('ELEMENT IN ACCORDION grid', this.grid);
       this.gridstackEventListeners();

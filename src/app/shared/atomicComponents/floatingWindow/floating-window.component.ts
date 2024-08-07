@@ -3126,7 +3126,7 @@ export class FloatingWindowComponent implements OnInit {
       },
       collection: 'fields',
     };
-    this.isLoading = true;
+    // this.isLoading = true;
     // this.backendService.read(input).subscribe((data: any) => {
     //   this.editingFieldView = {
     //     ...flattenObj(data.result.fieldView[0].view),

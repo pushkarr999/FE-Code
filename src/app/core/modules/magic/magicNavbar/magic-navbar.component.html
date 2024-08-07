@@ -130,7 +130,30 @@
       </div>
     </div>
 
-    <div *ngIf="activeTabIndex == 2" class="fieldviewsTab">
+    <div
+      *ngIf="
+        activeTabIndex == 2 &&
+        (SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+          'DONT_SHOW_FIELDS_AND_FIELDVIEWS' ||
+          SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+            'DONT_SHOW_FIELDVIEWS')
+      "
+      class="emptyStateDiv"
+    >
+      {{ selectedElement.action }}
+      <img src="assets/images/emptyFieldState.svg" />
+      <div class="emptyStateTitle">Can’t Edit FieldView</div>
+    </div>
+    <div
+      *ngIf="
+        activeTabIndex == 2 &&
+        (SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+          'DONT_SHOW_FIELDS' ||
+          SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+            'SHOW_BOTH_FIELDS_AND_FIELDVIEWS')
+      "
+      class="fieldviewsTab"
+    >
       <ng-container *ngFor="let item of fieldsViewProperties">
         <app-magic-textbox
           [element]="item"
@@ -152,6 +175,7 @@
           [element]="item"
         ></app-magic-textarea>
         <app-magic-dropdown
+          style="display: flex; padding: 0 0 0 16px"
           *ngIf="item.valRepresentation == 20 && !item.hidden"
           [element]="item"
         ></app-magic-dropdown>
@@ -196,8 +220,28 @@
         </div>
       </div>
     </div>
-
-    <div *ngIf="activeTabIndex == 3" class="fieldsTab">
+    <div
+      *ngIf="
+        activeTabIndex == 3 &&
+        (SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+          'DONT_SHOW_FIELDS_AND_FIELDVIEWS' ||
+          SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] == 'DONT_SHOW_FIELDS')
+      "
+      class="emptyStateDiv"
+    >
+      <img src="assets/images/emptyFieldState.svg" />
+      <div class="emptyStateTitle">Can’t Edit Field</div>
+    </div>
+    <div
+      *ngIf="
+        activeTabIndex == 3 &&
+        (SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+          'DONT_SHOW_FIELDVIEWS' ||
+          SELECTED_ELEMENT_TYPE_ENUM[selectedElementType] ==
+            'SHOW_BOTH_FIELDS_AND_FIELDVIEWS')
+      "
+      class="fieldsTab"
+    >
       <ng-container *ngFor="let item of fieldsTabProperties">
         <app-magic-textbox
           [element]="item"

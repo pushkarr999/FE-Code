@@ -100,13 +100,15 @@ export class NavbarViewComponent {
         this.getViewData(query, projection, fieldviews_id);
       },
       (err) => {
+        this.isLoading = false;
+
         console.log('!! error from getViewMap', err);
       },
     );
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
-    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '', '');
 
     console.log('projection', projection);
     const objectKeys = Object.keys(projection);
@@ -184,6 +186,8 @@ export class NavbarViewComponent {
         console.log('NAVBAR POLICY SETED', this.navbarPolicy, this.viewMap);
       },
       (error) => {
+        this.isLoading = false;
+
         console.log('!! error from read', error);
       },
     );

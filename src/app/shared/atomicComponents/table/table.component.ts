@@ -99,6 +99,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() columnData!: { [key: string]: any };
   @Input() printHeader!: boolean;
   @Input() element!: FieldInterface;
+  @Input() sfgData!: any;
   @Input() gridKey!: string;
   showHiddenElements: boolean = false;
   resizeClone!: FieldInterface;
@@ -1401,6 +1402,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.renderer.setStyle(element, 'border', 'none');
         }
       });
+
+    // this.commonService.getApplyFilterListener().subscribe((obj: any) => {
+    //   this.setGridsterOptions();
+    //   this.initializeGridStack();
+    // });
   }
 
   ngOnDestroy() {
@@ -1424,7 +1430,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // this.initializeGridStack();
     }, 100);
     // console.log("Last column before ", this.lastColumn)
+    // if (this.sfgData.type == 'list') {
     this.getLastColumn();
+    // }
 
     // console.log("Last column after ", this.lastColumn)
   }

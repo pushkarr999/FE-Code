@@ -45,6 +45,10 @@ export class CommonService {
   rememberMe!: boolean;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   navigationKey!: string;
+  tempFieldsAndFieldViews = {
+    fields: {},
+    fieldViews: {},
+  };
 
   // selectedOrgId!: string;
   // userId!: string;
@@ -164,6 +168,13 @@ export class CommonService {
     this.tableColumnsListener.next(columns);
   }
 
+  setTempFieldsAndFieldViews(obj: any) {
+    this.tempFieldsAndFieldViews = obj;
+  }
+  getTempFieldsAndFieldViews() {
+    return this.tempFieldsAndFieldViews;
+  }
+
   setUpdate(element: any) {
     this.updateListener.next(element);
   }
@@ -197,6 +208,9 @@ export class CommonService {
     filterAndGroupBy: Array<string>;
     completeQuery: string;
     saved_section: string;
+    searchText: string;
+    query: string;
+    groupBy: string;
   }) {
     this.applyFilterListener.next(value);
   }
@@ -318,28 +332,31 @@ export class CommonService {
   getRememberMe() {
     return this.rememberMe;
   }
-  setToken(accessToken: string, refreshToken: string, rememberMe: boolean) {
-    if (accessToken != undefined) {
+  setToken(
+    accessToken: string,
+    refreshToken: string | null,
+    rememberMe: boolean,
+  ) {
+    if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
     }
-    if (refreshToken != undefined) {
+    if (refreshToken != undefined || refreshToken != null) {
       this.refreshToken = refreshToken;
     }
     localStorage.setItem('rememberMe', rememberMe as any);
     if (rememberMe) {
-      console.log(
-        'SETTING IN LOCALSTORAGE TOKEN ',
-        rememberMe,
-        typeof rememberMe,
-      );
       localStorage.setItem('accessToken', accessToken);
-      localStorage.setItem('refreshToken', refreshToken);
       localStorage.setItem('rememberMe', rememberMe as any);
+      if (refreshToken) {
+        localStorage.setItem('refreshToken', refreshToken as string);
+      }
     } else {
       localStorage.setItem('rememberMe', rememberMe as any);
 
       sessionStorage.setItem('accessToken', accessToken);
-      sessionStorage.setItem('refreshToken', refreshToken);
+      if (refreshToken) {
+        sessionStorage.setItem('refreshToken', refreshToken as string);
+      }
     }
   }
 
@@ -347,9 +364,15 @@ export class CommonService {
     const rememberMe = localStorage.getItem('rememberMe');
     // const rememberMe = localStorage.getItem('rememberMe');
     let accessToken, refreshToken;
-    console.log('ACCESS ', accessToken, refreshToken);
+    console.log(
+      'ACCESS ',
+      accessToken,
+      refreshToken,
+      rememberMe,
+      typeof rememberMe,
+    );
 
-    if (rememberMe) {
+    if (rememberMe == 'true') {
       accessToken = localStorage.getItem('accessToken');
       refreshToken = localStorage.getItem('refreshToken');
     } else {

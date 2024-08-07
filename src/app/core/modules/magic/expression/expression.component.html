@@ -4,7 +4,10 @@
     (click)="toggleChip(operator)"
     *ngIf="checkIfChildExpressionPresent() || isParent"
     [ngStyle]="{
-      cursor: expression.expression != undefined ? 'pointer' : 'not-allowed',
+      cursor:
+        expression.expression != undefined && expression.expression.length > 0
+          ? 'pointer'
+          : 'not-allowed',
     }"
   >
     <div class="operator">

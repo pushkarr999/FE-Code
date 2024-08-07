@@ -31,8 +31,19 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
 
   for (let key of keys) {
     if (!isNotPresent(obj['1240'])) {
+      if (obj.key == 'listTable' && key == 'fValue') {
+        console.log(
+          ' insert into list table ',
+          key,
+          structuredClone(obj),
+          structuredClone(obj[key]),
+          !isNotPresent(obj[key]),
+        );
+      }
       if (!isNotPresent(obj[key])) {
         obj['1240'][key] = obj[key];
+      } else if (key == 'fValue' && obj['1240'].valRepresentation == 4) {
+        obj['1240'][key] = [];
       }
     }
   }
@@ -824,6 +835,7 @@ export function newGETFormat(
   query: any,
   tableSkip: string,
   tableLimit: string,
+  tableSort: string,
 ): any {
   console.log('This is the projection', projection);
   let projectionKeys = Object.keys(projection);
@@ -832,6 +844,7 @@ export function newGETFormat(
       projection[key]['query'] = tableQuery;
       projection[key]['skip'] = tableSkip;
       projection[key]['limit'] = tableLimit;
+      projection[key]['sort'] = tableSort;
     }
   });
   projection['query'] = query;
