@@ -4,6 +4,9 @@
   flex-direction: column;
   // padding: 20px;
 }
+input[type="checkbox"]:disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
 .checkboxLabel {
   // padding-bottom: 0.25rem;
   margin-left: 1rem;

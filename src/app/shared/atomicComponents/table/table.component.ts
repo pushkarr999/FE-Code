@@ -106,6 +106,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
   checkKey: string = '00000122';
   resizeTimeout!: ReturnType<typeof setTimeout>;
+  selectIcon!: FieldInterface;
   hamburgerItems!: { [key: string]: FieldInterface };
   hamburger = {
     key: 'hamburger' + '123',
@@ -727,6 +728,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnInit() {
+      this.selectIcon = {
+      key: 'selectIcon' + this.element.key,
+      fValue: 'select',
+      theme: {
+        width: '16px',
+        cursor: 'pointer'
+        // scale: '0.7',
+      },
+    };
+
     // this.element.fValue = [];
     this.hamburgerItems = structuredClone(this.columns) || {};
 
@@ -750,7 +761,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
         label: (this.columns as any)[colId].label,
       });
     });
-
     this.commonService
       .getHiddenELementListener()
       .subscribe((hidden: boolean) => {

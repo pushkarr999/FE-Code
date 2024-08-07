@@ -193,6 +193,9 @@ td {
 .checkBoxInput {
   cursor: pointer;
 }
+input[type="checkbox"]:disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
 
 .columnHeight {
   height: auto !important;
@@ -216,10 +219,18 @@ td {
 }
 
 .listViewSelect {
-  width: 16px;
-  margin-top: 0.25rem;
-  margin-left: 0.5rem;
+  position: absolute;
   cursor: pointer;
+  width: 16px;
+  top: 0;
+}
+
+.tableSelect{
+  display: flex;
+  width: 34px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
 }
 
 .tableBody {
