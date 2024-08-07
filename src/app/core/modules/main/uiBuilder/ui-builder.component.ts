@@ -331,14 +331,15 @@ export class UiBuilderComponent {
       .getWidgetDragStop()
       .subscribe((obj: any) => {
         this.modelWidgetDropped = false;
-        if (
-          this.dynamicallyAddedStyle &&
-          this.dynamicallyAddedStyle.parentNode === this.grid.el
-        ) {
-          this.uiFieldChangeDueToIncorrectDrop = false;
-          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
-          this.dynamicallyAddedStyle = null; // Reset reference
-        }
+        if (this.grid && this.grid.el)
+          if (
+            this.dynamicallyAddedStyle &&
+            this.dynamicallyAddedStyle.parentNode === this.grid.el
+          ) {
+            this.uiFieldChangeDueToIncorrectDrop = false;
+            this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+            this.dynamicallyAddedStyle = null; // Reset reference
+          }
       });
 
     this.widgetDragStartSubscription = this.commonService
@@ -826,7 +827,7 @@ export class UiBuilderComponent {
           ? true
           : false;
       if (!this.isFilter && !this.isGroupBy && !this.rowOptions.staticGrid) {
-        this.grid.movable('.grid-stack-item', true);
+        this.grid.disable(false);
       }
       // this.grid.opts.disableDrag = false;
       // this.grid.movable('.grid-stack-item', true);
@@ -940,71 +941,6 @@ export class UiBuilderComponent {
             }
           }
           this.commonService.setWidgetDropped(previousWidget.el);
-
-          // else {
-          //   if (newWidget.el) {
-          //     this.grid.removeAll();
-
-          //     // Re-add items from previous state
-          //     this.previousStateOfGrid.forEach((item: any) => {
-          //       this.grid.addWidget(item.el, { x: item.x, y: item.y });
-          //     });
-          //     this.commonService.setWidgetDropped(previousWidget.el);
-          //   }
-          //   let data = [];
-          //   let item: any = {};
-          //   if (dropId == 'components') {
-          //     data = NEW_COMPONENT_DATA[id];
-          //     item = {
-          //       data: data,
-          //       action: 'create',
-          //     };
-          //   } else if (dropId == 'newFields') {
-          //     data = NEW_FIELDS_DATA[id];
-          //     item = {
-          //       data: data,
-          //       action: 'create',
-          //     };
-          //   } else if (dropId == 'existingField') {
-          //     console.log('>> inside existing fields drop');
-
-          //     let label = previousWidget.el?.getAttribute('label');
-          //     let key = previousWidget.el?.getAttribute('key');
-          //     let id = previousWidget.el?.getAttribute('field_id');
-          //     item = {
-          //       label,
-          //       action: 'existingFields',
-          //       key,
-          //       _id: id,
-          //       field_id: id,
-          //     };
-          //   }
-          //   let itemComponent = {
-          //     x: newWidget.x,
-          //     y: newWidget.y,
-          //     cols: newWidget.w,
-          //     rows: newWidget.h,
-          //   };
-
-          //   if (data.length > 0 || item.key !== undefined) {
-          //     this.onEmptyCell(item, itemComponent, id, dropId);
-          //     console.log('onemptycell called');
-          //   }
-
-          //   setTimeout(() => {
-          //     console.log(
-          //       'apis done',
-          //       structuredClone(this.gridsterPolicy),
-          //       this.newField
-          //     );
-          //     if (this.gridsterPolicy[this.newField]) {
-          //       this.commonService.handleSelect({
-          //         field: this.gridsterPolicy[this.newField] as any,
-          //         action: 'edit',
-          //       });
-          //     }
-          //   }, 1000);
-          // }
         },
       );
 
@@ -1325,7 +1261,7 @@ export class UiBuilderComponent {
             acceptWidgets:
               this.gridstackOptions !== undefined
                 ? this.gridstackOptions.acceptWidgets
-                : true,
+                : false,
             draggable: {
               handle: '.drag',
               scroll: true,

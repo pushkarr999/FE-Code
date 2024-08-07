@@ -71,6 +71,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
   minCols: number = 5;
   totalCols: number = 60;
   numberOfEvents: number = -1;
+  minWidthOfTable: number = 5;
+  maxWidthOfTable: number = 25;
 
   callResize = false;
   autoResizing = false;
@@ -180,6 +182,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
       handles: 'e',
     },
   };
+  private eventHandlers = new Map<
+    HTMLElement,
+    { mouseover: any; mouseleave: any }
+  >();
 
   compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
     return a.value[1240].layout.x - b.value[1240].layout.x;
@@ -189,7 +195,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     let element = document.getElementById(
       this.element._id + this.gridKey + 'table',
     );
-    console.log('element', element,this.element._id + this.gridKey + 'table')
+
+    console.log('element', element, this.element._id + this.gridKey + 'table');
 
     let emptySpace = document.getElementById('emptyTableSpace');
 
@@ -251,7 +258,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             layout: 'none',
             breakpoints: [],
           },
-          acceptWidgets: true,
+          acceptWidgets: false,
           draggable: {
             handle: '.drag',
             scroll: true,
@@ -313,6 +320,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
         });
 
         if (this.magicModeEnabled) {
+          this.grid.opts.disableResize = false;
+          this.grid.enableResize(true, true);
           this.gridstackEventListeners();
         } else {
           this.gridstackBlockEventListeners();
@@ -499,8 +508,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
       console.log('Blocking events');
       this.listeningGridEvents = false;
       this.grid.enableResize(false, true);
-      // this.grid.resizable('.grid-stack-item', false);a
-      // this.grid.disable(true);
     }
   }
 
@@ -723,6 +730,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         label: (this.columns as any)[colId].label,
       });
     });
+
     this.commonService
       .getHiddenELementListener()
       .subscribe((hidden: boolean) => {
@@ -739,34 +747,31 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.emptyTable = false;
     }
 
-
-      if (
-        this.emptyTable
-      ) {
-        // let fValue = [];
-        // for (let i = 0; i < 3; i++) {
-        //   let obj: any = { check: false };
-        //   fValue.push(obj);
-        // }
-        this.element.fValue = [{
-          " _id": "",
-          "check": false,
-          "name": ""
-      },
-      {
-        " _id": "",
-        "check": false,
-        "name": ""
-      },
-      {
-        " _id": "",
-        "check": false,
-        "name": ""
-      },];
-        console.log('faavalue',this.element.fValue)
-      }
-
-
+    if (this.emptyTable) {
+      // let fValue = [];
+      // for (let i = 0; i < 3; i++) {
+      //   let obj: any = { check: false };
+      //   fValue.push(obj);
+      // }
+      this.element.fValue = [
+        {
+          ' _id': '',
+          check: false,
+          name: '',
+        },
+        {
+          ' _id': '',
+          check: false,
+          name: '',
+        },
+        {
+          ' _id': '',
+          check: false,
+          name: '',
+        },
+      ];
+      console.log('faavalue', this.element.fValue);
+    }
 
     this.cloneColumns = structuredClone(this.columns);
     this.lastColumn =
@@ -782,6 +787,33 @@ export class TableComponent implements OnChanges, AfterViewInit {
       .subscribe((obj: any) => {
         console.log('This is widget drag start');
         this.grid.batchUpdate(true);
+        let element = document.getElementById(
+          this.element._id + this.gridKey + 'table',
+        );
+
+        if (element) {
+          const column = element.querySelectorAll('.grid-stack-item');
+
+          column.forEach((userItem: any) => {
+            const columnKey = userItem.id.substring(8, 16);
+
+            if (columnKey && this.columns[columnKey].key !== 'check') {
+              const mouseOverHandler = (event: MouseEvent) =>
+                this.onMouseOver(event, userItem);
+              const mouseLeaveHandler = (event: MouseEvent) =>
+                this.onMouseLeave(event, userItem);
+
+              userItem.addEventListener('mouseover', mouseOverHandler);
+              userItem.addEventListener('mouseleave', mouseLeaveHandler);
+
+              // Store the handlers to remove them later
+              this.eventHandlers.set(userItem, {
+                mouseover: mouseOverHandler,
+                mouseleave: mouseLeaveHandler,
+              });
+            }
+          });
+        }
 
         let gridItems: any = this.grid.getGridItems();
         gridItems.forEach((item: GridItemHTMLElement) => {
@@ -814,7 +846,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-        console.log('Magic mode enabled', this.magicModeEnabled, 'empty table', this.emptyTable);
+        console.log(
+          'Magic mode enabled',
+          this.magicModeEnabled,
+          'empty table',
+          this.emptyTable,
+        );
         if (this.magicModeEnabled) {
           // this.grid.column(this.maxColumnsInTable);
 
@@ -824,40 +861,38 @@ export class TableComponent implements OnChanges, AfterViewInit {
           //! change this later
           this.initializeGridStack();
           // this.gridstackEventListeners();
-          if (
-            this.emptyTable
-          ) {
+          if (this.emptyTable) {
             // let fValue = [];
             // for (let i = 0; i < 3; i++) {
             //   let obj: any = { check: false };
             //   fValue.push(obj);
             // }
             setTimeout(() => {
-              
               this.initializeGridStack();
             }, 1000);
-            this.element.fValue = [{
-              " _id": "",
-              "check": false,
-              "name": ""
-          },
-          {
-            " _id": "",
-            "check": false,
-            "name": ""
-          },
-          {
-            " _id": "",
-            "check": false,
-            "name": ""
-          },];
-            console.log('faavalue',this.element.fValue)
+            this.element.fValue = [
+              {
+                ' _id': '',
+                check: false,
+                name: '',
+              },
+              {
+                ' _id': '',
+                check: false,
+                name: '',
+              },
+              {
+                ' _id': '',
+                check: false,
+                name: '',
+              },
+            ];
+            console.log('faavalue', this.element.fValue);
           }
-
         } else {
           //remove borders if any
           // this.initializeGridStack(true);
-          this.element.fValue=''
+          this.element.fValue = '';
 
           //!THIS IS A TEMPORARY FIX
           this.commonService.changePage(0);
@@ -973,6 +1008,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
         );
         this.grid.batchUpdate(true);
 
+        if (element) {
+          // Remove all event listeners
+          this.eventHandlers.forEach((handlers, element) => {
+            element.removeEventListener('mouseover', handlers.mouseover);
+            element.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+        }
         let gridItems: any = this.grid.getGridItems();
         gridItems.forEach((item: GridItemHTMLElement) => {
           this.grid.update(item, {
@@ -986,8 +1031,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
         ) {
-          // this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
-          // this.dynamicallyAddedStyle = null; // Reset reference
+          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          this.dynamicallyAddedStyle = null; // Reset reference
         }
         // if (element) {
         //   //Minus 6 because the vertical scroll is of that width
@@ -1243,8 +1288,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
-
-
       });
   }
 
@@ -1274,6 +1317,25 @@ export class TableComponent implements OnChanges, AfterViewInit {
     // console.log("Last column after ", this.lastColumn)
   }
 
+  onMouseOver(event: MouseEvent, target: HTMLElement) {
+    const boundingRect = target.getBoundingClientRect();
+    const mouseX = event.clientX - boundingRect.left;
+    const elementWidth = boundingRect.width;
+
+    if (mouseX < elementWidth / 2) {
+      this.renderer.setStyle(target, 'border-left', '2px solid pink');
+      this.renderer.removeStyle(target, 'border-right');
+    } else {
+      this.renderer.setStyle(target, 'border-right', '2px solid pink');
+      this.renderer.removeStyle(target, 'border-left');
+    }
+  }
+
+  onMouseLeave(event: MouseEvent, target: HTMLElement) {
+    this.renderer.removeStyle(target, 'border-left');
+    this.renderer.removeStyle(target, 'border-right');
+  }
+
   getLastColumn() {
     for (let col in this.columns) {
       if (this.lastColumn) {
@@ -1299,9 +1361,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes on table', this.magicModeEnabled);
     this.setGridsterOptions();
-
-
-    
 
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
@@ -2599,16 +2658,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     }
   }
 
-  onMouseOver(event: MouseEvent, element: any) {
-    this.mouseOverSubject.next({ event, element });
-  }
-
-  onMouseLeave(event: MouseEvent, element: any) {
-    this.mouseLeaveSubject.next({ event, element });
-  }
-
-  onDragOver(event: MouseEvent, element: any) {
-    this.dragOverSubject.next({ event, element });
+  onDragOver() {
+    console.log('This is the dragover');
   }
 
   onDragLeave(event: MouseEvent, element: any) {

@@ -241,7 +241,6 @@ export class AccordionComponent implements AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
-
       });
     this.commonService.getMagicModeToggle().subscribe((mode) => {
       this.magicModeEnabled = mode['isMagicEnabled'] as boolean;
@@ -589,7 +588,7 @@ export class AccordionComponent implements AfterViewInit {
       this.grid.setStatic(false);
 
       this.grid.opts.disableDrag = false;
-      this.grid.movable('.grid-stack-item', true);
+      this.grid.disable(false);
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};

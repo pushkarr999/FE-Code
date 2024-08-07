@@ -393,7 +393,6 @@ export class TabsComponent implements AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
-
       });
 
     this.widgetDeleteSubscription = this.commonService

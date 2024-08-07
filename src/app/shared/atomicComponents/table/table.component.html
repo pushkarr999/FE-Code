@@ -31,12 +31,15 @@
       <div
         class="grid-stack-item"
         (click)="selectItem(column.key, $event)"
+        [id]="column.value.fieldviews_id + column.key"
         *ngFor="let column of columns | keyvalue: compareFn; let i = index"
         [attr.gs-x]="column.value['1240'].layout.x"
         [attr.gs-y]="column.value['1240'].layout.y"
         [attr.gs-w]="column.value['1240'].layout.cols"
         [attr.gs-h]="column.value['1240'].layout.rows"
         [attr.gs-id]="column.value.fieldviews_id"
+        [attr.gs-min-w]="column.value.key !== 'check' ? minWidthOfTable : 3"
+        [attr.gs-max-w]="maxWidthOfTable"
       >
         <ng-container *ngIf="column.value">
           <div
