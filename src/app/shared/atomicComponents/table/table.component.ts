@@ -730,12 +730,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnInit() {
-      this.selectIcon = {
+    this.selectIcon = {
       key: 'selectIcon' + this.element.key,
       fValue: 'select',
       theme: {
         width: '16px',
-        cursor: 'pointer'
+        cursor: 'pointer',
         // scale: '0.7',
       },
     };
@@ -1197,6 +1197,31 @@ export class TableComponent implements OnChanges, AfterViewInit {
           preSelectedElement,
           this.columns,
         );
+        //trying to select table
+        if (
+          this.magicModeEnabled &&
+          this.columns !== undefined &&
+          elementKey.grid == GRID_TYPES[2] &&
+          elementKey.gridKey == this.gridKey &&
+          preSelectedElement.key !== elementKey.key &&
+          this.columns[elementKey.key] !== undefined
+        ) {
+          console.log('Inside table selection');
+          this.commonService.handleSelect({
+            field: this.columns[elementKey.key],
+            action: 'edit',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey(elementKey);
+          }, 100);
+          const element = document.getElementById(
+            elementKey.key + this.gridKey + 'tableBorder',
+          );
+
+          if (element !== undefined) {
+            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
+          }
+        }
 
         if (
           this.magicModeEnabled &&
