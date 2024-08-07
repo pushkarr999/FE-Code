@@ -151,7 +151,7 @@ export class NavbarViewComponent {
     this.isLoading = true;
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-        console.log('!! response from read', result);
+        console.log('!! response from read navbarview', result);
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(

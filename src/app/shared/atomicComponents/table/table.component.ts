@@ -190,6 +190,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     let element = document.getElementById(
       this.element._id + this.gridKey + 'table',
     );
+    console.log('element', element, this.element._id + this.gridKey + 'table');
+
     let emptySpace = document.getElementById('emptyTableSpace');
 
     if (!this.magicModeEnabled && toggle) {
@@ -739,6 +741,33 @@ export class TableComponent implements OnChanges, AfterViewInit {
     } else {
       this.emptyTable = false;
     }
+
+    if (this.emptyTable) {
+      // let fValue = [];
+      // for (let i = 0; i < 3; i++) {
+      //   let obj: any = { check: false };
+      //   fValue.push(obj);
+      // }
+      this.element.fValue = [
+        {
+          ' _id': '',
+          check: false,
+          name: '',
+        },
+        {
+          ' _id': '',
+          check: false,
+          name: '',
+        },
+        {
+          ' _id': '',
+          check: false,
+          name: '',
+        },
+      ];
+      console.log('faavalue', this.element.fValue);
+    }
+
     this.cloneColumns = structuredClone(this.columns);
     this.lastColumn =
       this.columns![
@@ -785,7 +814,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-        console.log('Magic mode enabled', this.magicModeEnabled);
+        console.log(
+          'Magic mode enabled',
+          this.magicModeEnabled,
+          'empty table',
+          this.emptyTable,
+        );
         if (this.magicModeEnabled) {
           // this.grid.column(this.maxColumnsInTable);
 
@@ -795,22 +829,38 @@ export class TableComponent implements OnChanges, AfterViewInit {
           //! change this later
           this.initializeGridStack();
           // this.gridstackEventListeners();
-          if (
-            (this.element.fValue == undefined &&
-              this.element.childs !== undefined) ||
-            this.element.fValue.length == 0
-          ) {
-            let fValue = [];
-            for (let i = 0; i < 3; i++) {
-              let obj: any = { check: false };
-              fValue.push(obj);
-
-              this.element.fValue = fValue;
-            }
+          if (this.emptyTable) {
+            // let fValue = [];
+            // for (let i = 0; i < 3; i++) {
+            //   let obj: any = { check: false };
+            //   fValue.push(obj);
+            // }
+            setTimeout(() => {
+              this.initializeGridStack();
+            }, 1000);
+            this.element.fValue = [
+              {
+                ' _id': '',
+                check: false,
+                name: '',
+              },
+              {
+                ' _id': '',
+                check: false,
+                name: '',
+              },
+              {
+                ' _id': '',
+                check: false,
+                name: '',
+              },
+            ];
+            console.log('faavalue', this.element.fValue);
           }
         } else {
           //remove borders if any
           // this.initializeGridStack(true);
+          this.element.fValue = '';
 
           //!THIS IS A TEMPORARY FIX
           this.commonService.changePage(0);
@@ -892,7 +942,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   this.columns[columnKey].fieldviews_id == element.fieldviews_id
                 ) {
                   console.log('This is matched fieldview', widget);
-                  this.tableFieldDeleted(widget, element.fieldviews_id);
+                  this.tableFieldDeleted(
+                    widget,
+                    element.fieldviews_id,
+                    element,
+                  );
                 }
               });
             }
@@ -951,11 +1005,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
-    this.element.fValue.forEach((value: any, index: number) => {
-      this.element.fValue[index] = flattenObject2(value);
-      // !dangerous hardcode for checkbox in table
-      this.element.fValue[index]['check'] = false;
-    });
+
+    if (this.element.fValue)
+      this.element.fValue.forEach((value: any, index: number) => {
+        this.element.fValue[index] = flattenObject2(value);
+        // !dangerous hardcode for checkbox in table
+        this.element.fValue[index]['check'] = false;
+      });
+
     this.columnData = this.element.fValue;
 
     // if (this.columnData['type'] == 'list')
@@ -1070,6 +1127,27 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.renderer.setStyle(element, 'border', 'none');
           }
         }
+        //this condition deselects item when add tab is clicked
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[6] &&
+          elementKey.grid !== GRID_TYPES[6] &&
+          elementKey.key == 'addTab'
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + this.gridKey + 'column',
+          );
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+              gridKey: '',
+            });
+          }, 100);
+          // console.log('add tab if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
 
         //These are for table
         if (
@@ -1146,6 +1224,28 @@ export class TableComponent implements OnChanges, AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
+
+        //this condition deselects item when add tab is clicked
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[2] &&
+          elementKey.grid !== GRID_TYPES[2] &&
+          elementKey.key == 'addTab'
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + this.gridKey + 'tableBorder',
+          );
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+              gridKey: '',
+            });
+          }, 100);
+          // console.log('add tab if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
       });
 
     // this.commonService.getApplyFilterListener().subscribe((obj: any) => {
@@ -1207,6 +1307,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes on table', this.magicModeEnabled);
     this.setGridsterOptions();
+
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];
@@ -1405,21 +1506,39 @@ export class TableComponent implements OnChanges, AfterViewInit {
     }
   }
 
-  tableFieldDeleted(widget: GridHTMLElement, fieldViewId: string) {
+  tableFieldDeleted(
+    widget: GridHTMLElement,
+    fieldViewId: string,
+    element: any,
+  ) {
     const userCredentials = this.commonService.getUserCredentials();
-    const fieldViewToBeDeleted = {
-      orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      collection: 'fieldviews',
-      query: [
-        ['_id', 'in', [fieldViewId]],
-        // more array can be added
-      ],
-    };
+    let fieldType = element['fieldType'];
+    let data = {};
+    if (fieldType == 'fieldview') {
+      data = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        collection: 'fieldviews',
+        query: [
+          ['_id', 'in', [element.fieldviews_id]],
+          // more array can be added
+        ],
+      };
+    } else if (fieldType == 'field') {
+      data = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        collection: 'fields',
+        query: [
+          ['_id', 'in', [element._id]],
+          // more array can be added
+        ],
+      };
+    }
 
-    this.backendService.delete(fieldViewToBeDeleted).subscribe(
+    this.backendService.delete(data).subscribe(
       (result) => {
         console.log('!! response from delete', result);
         let removedFieldViewId = false;
@@ -2043,11 +2162,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        name: fieldId,
-        fields_id: fieldId,
-        view: fieldViews,
-      },
+      data: [
+        {
+          name: fieldId,
+          fields_id: fieldId,
+          view: fieldViews,
+        },
+      ],
+      action: 1,
       collection: 'fieldviews',
     };
 
@@ -2055,15 +2177,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('result of fieldViews', result);
-        let fieldviews_id = result.savedData._id;
+        let fieldviews_id = result.data[0].data._id;
         let viewMapObj: any = {
           key: fieldKey,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
-        let floatingWindow = { ...result.savedData.view };
+        let floatingWindow = { ...result.data[0].data.view };
         floatingWindow['field_id'] = fieldId;
         floatingWindow['_id'] = fieldId;
-        floatingWindow['fieldviews_id'] = result.savedData._id;
+        floatingWindow['fieldviews_id'] = result.data[0].data._id;
         this.commonService.handleSelect({
           field: floatingWindow,
           action: action, // can be existingField

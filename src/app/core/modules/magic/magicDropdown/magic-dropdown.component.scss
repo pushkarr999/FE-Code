@@ -11,6 +11,23 @@
   color: var(--magic-toolbar-title-color);
 }
 
+.matOption {
+  ::ng-deep .mat-pseudo-checkbox-checked {
+    background: #30d5c8;
+  }
+  ::ng-deep .mat-pseudo-checkbox-full {
+    color: #adb5bd;
+    border: 1px solid;
+  }
+  ::ng-deep .mat-pseudo-checkbox-full:hover {
+    color: #30d5c8;
+  }
+  ::ng-deep .mat-pseudo-checkbox {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+}
+
 .dropdownContainer {
   display: flex;
   flex-direction: column;
@@ -137,15 +154,28 @@
   .cdk-overlay-pane:not(.mat-mdc-select-panel-above)
   div.mat-mdc-select-panel:has(.optionDiv) {
   background-color: #4c4d50 !important;
+  // .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  //   background-color: #4c4d50 !important;
+  // }
+  .mat-mdc-option.mat-mdc-option-active.mdc-list-item:hover {
+    background-color: #494949 !important;
+  }
+
+  //! color of the selected option
   .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
     background-color: #4c4d50 !important;
   }
 
-  .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  //! changes text color to turquoise when selected
+  // .mat-mdc-option-active.mdc-list-item .mdc-list-item__primary-text{
+  //   color: #30d5c8!important;
+  // }
+
+  ::ng-deep .mat-mdc-option:hover {
     background-color: #494949 !important;
   }
 
-  .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+  .mat-mdc-option:hover(.mdc-list-item--disabled) {
     background-color: #494949 !important;
   }
   .mat-mdc-option .mdc-list-item__primary-text {
@@ -162,6 +192,20 @@
   .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
     border-color: #adb5bd !important;
     border-radius: 1px !important;
+  }
+  .mat-primary .mat-pseudo-checkbox-full,
+  .mat-primary
+    .mat-primary
+    .mat-pseudo-checkbox-checked
+    .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+    border-color: red !important;
+    border-radius: 1px !important;
+  }
+  .mat-pseudo-checkbox-checked::after {
+    left: 1px;
+    transform: rotate(-45deg);
+    opacity: 1;
+    box-sizing: inherit;
   }
 }
 

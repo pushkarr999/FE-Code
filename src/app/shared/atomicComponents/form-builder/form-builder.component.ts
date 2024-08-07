@@ -75,6 +75,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() element!: FieldInterface;
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId: string = '';
+  @Input() viewMapType: string = '';
   @Input() dontHandleSelect: boolean = false;
 
   oldValue: any;
@@ -449,6 +450,28 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
+        //this condition deselects item when add tab is clicked
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[1] &&
+          elementKey.grid !== GRID_TYPES[1] &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined &&
+          elementKey.key == 'addTab'
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + this.gridKey + 'form',
+          );
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+              gridKey: '',
+            });
+          }, 100);
+          // console.log('add tab if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
       });
 
     this.widgetDeleteSubscription = this.commonService
@@ -468,7 +491,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           if (widget.gridstackNode.id == element.fieldviews_id) {
             console.log('This is matched fieldview', widget);
             this.formFieldChangeDueToDelete = true;
-
+            let fieldType = element['fieldType'];
             //handle a case where there are no change events
             let objectKeys = Object.keys(this.gridsterPolicy).sort((a, b) => {
               const valueA = this.gridsterPolicy[a][1240].layout.y;
@@ -477,127 +500,143 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             });
 
             const userCredentials = this.commonService.getUserCredentials();
-            const fieldViewToBeDeleted = {
-              orgs_id: userCredentials.orgId,
-              // departments_id: '00000001',
-              users_id: userCredentials.userId,
-              roles_id: userCredentials.roleId,
-              collection: 'fieldviews',
-              query: [
-                ['_id', 'in', [element.fieldviews_id]],
-                // more array can be added
-              ],
-            };
-            this.backendService.delete(fieldViewToBeDeleted).subscribe(
-              (result) => {
-                console.log('!! response from delete', result);
-                let removedFieldViewId = false;
+            let data = {};
+            if (fieldType == 'fieldview') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fieldviews',
+                query: [
+                  ['_id', 'in', [element.fieldviews_id]],
+                  // more array can be added
+                ],
+              };
+            } else if (fieldType == 'field') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fields',
+                query: [
+                  ['_id', 'in', [element._id]],
+                  // more array can be added
+                ],
+              };
+            }
 
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isSuccess: true,
-                    title: 'Deleted Successfully',
-                  },
-                });
-                // this.completeViewMap = this.commonService.getCompleteViewMap();
-                console.log(' this.completeViewMap ', this.viewMap);
-                // this.getViewMap();
-                if (this.viewMap != undefined) {
-                  removedFieldViewId = removeFromViewMap(
-                    this.viewMap['body'],
-                    element.fieldviews_id,
-                  );
-                  if (this.viewMap['header'] && !removedFieldViewId) {
-                    removedFieldViewId = removeFromViewMap(
-                      this.viewMap['header'],
-                      element.fieldviews_id,
-                    );
-                  }
-                  if (this.viewMap['footer'] && !removedFieldViewId) {
-                    removedFieldViewId = removeFromViewMap(
-                      this.viewMap['footer'],
-                      element.fieldviews_id,
-                    );
-                  }
-                }
+            if (Object.keys(data).length > 0) {
+              this.backendService.delete(data).subscribe(
+                (result) => {
+                  console.log('!! response from delete', result);
+                  let removedFieldViewId = false;
 
-                if (removedFieldViewId) {
-                  const userCredentials =
-                    this.commonService.getUserCredentials();
-                  const viewMapToBeUpdated = {
-                    orgs_id: userCredentials.orgId,
-                    // departments_id: '00000001',
-                    users_id: userCredentials.userId,
-                    roles_id: userCredentials.roleId,
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
                     data: {
-                      view: this.viewMap,
+                      isSuccess: true,
+                      title: 'Deleted Successfully',
                     },
-                    collection: 'viewmaps',
-                    // "viewMapId": "00000001",
-                    query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
-                  };
-                  // update viewMap
-                  this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
-                    (result) => {
-                      console.log(
-                        '!! response from updateAPI',
-                        result,
-                        element._id,
-                        objectKeys[objectKeys.length - 1],
-                        this.element._id,
+                  });
+                  // this.completeViewMap = this.commonService.getCompleteViewMap();
+                  console.log(' this.completeViewMap ', this.viewMap);
+                  // this.getViewMap();
+                  if (this.viewMap != undefined) {
+                    removedFieldViewId = removeFromViewMap(
+                      this.viewMap['body'],
+                      element.fieldviews_id,
+                    );
+                    if (this.viewMap['header'] && !removedFieldViewId) {
+                      removedFieldViewId = removeFromViewMap(
+                        this.viewMap['header'],
+                        element.fieldviews_id,
                       );
-                      this.commonService.setCompleteViewMap(result.data);
-                      this.grid.removeWidget(widget);
-                      if (element._id == objectKeys[objectKeys.length - 1]) {
-                        console.log('Inside first if');
+                    }
+                    if (this.viewMap['footer'] && !removedFieldViewId) {
+                      removedFieldViewId = removeFromViewMap(
+                        this.viewMap['footer'],
+                        element.fieldviews_id,
+                      );
+                    }
+                  }
 
-                        if (this.element._id)
-                          this.commonService.setHandleFormDelete(
-                            this.element._id,
-                          );
-                      }
-                      // this.notifyMain();
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isSuccess: true,
-                          title: result.message,
-                        },
-                      });
+                  if (removedFieldViewId) {
+                    const userCredentials =
+                      this.commonService.getUserCredentials();
+                    const viewMapToBeUpdated = {
+                      orgs_id: userCredentials.orgId,
+                      // departments_id: '00000001',
+                      users_id: userCredentials.userId,
+                      roles_id: userCredentials.roleId,
+                      data: {
+                        view: this.viewMap,
+                      },
+                      collection: 'viewmaps',
+                      // "viewMapId": "00000001",
+                      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+                    };
+                    // update viewMap
+                    this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+                      (result) => {
+                        console.log(
+                          '!! response from updateAPI',
+                          result,
+                          element._id,
+                          objectKeys[objectKeys.length - 1],
+                          this.element._id,
+                        );
+                        this.commonService.setCompleteViewMap(result.data);
+                        this.grid.removeWidget(widget);
+                        if (element._id == objectKeys[objectKeys.length - 1]) {
+                          console.log('Inside first if');
+
+                          if (this.element._id)
+                            this.commonService.setHandleFormDelete(
+                              this.element._id,
+                            );
+                        }
+                        // this.notifyMain();
+                        this.snackBar.openFromComponent(ToasterComponent, {
+                          duration: 5000,
+                          horizontalPosition: 'start',
+                          verticalPosition: 'bottom',
+                          data: {
+                            isSuccess: true,
+                            title: result.message,
+                          },
+                        });
+                      },
+                      (error: any) => {
+                        console.log('!! error from updateAPI', error);
+                        this.snackBar.openFromComponent(ToasterComponent, {
+                          duration: 5000,
+                          horizontalPosition: 'start',
+                          verticalPosition: 'bottom',
+                          data: {
+                            isError: true,
+                            title: error.error.message,
+                          },
+                        });
+                      },
+                    );
+                  }
+                },
+                (error: any) => {
+                  console.log('!! error from delete', error);
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                      isError: true,
+                      title: error?.error?.message || 'An Error Occurred',
                     },
-                    (error: any) => {
-                      console.log('!! error from updateAPI', error);
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isError: true,
-                          title: error.error.message,
-                        },
-                      });
-                    },
-                  );
-                }
-              },
-              (error: any) => {
-                console.log('!! error from delete', error);
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isError: true,
-                    title: error?.error?.message || 'An Error Occurred',
-                  },
-                });
-              },
-            );
+                  });
+                },
+              );
+            }
           }
         });
       });
@@ -797,6 +836,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             if (dropId == 'components') {
               data = NEW_COMPONENT_DATA[id];
               data[0].dbConfig.source = this.collection;
+              if (this.viewMapType !== undefined) {
+                data[0]['typeId'] = [this.viewMapType];
+              }
               item = {
                 data: data,
                 action: 'create',
@@ -804,6 +846,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             } else if (dropId == 'newFields') {
               data = NEW_FIELDS_DATA[id];
               data[0].dbConfig.source = this.collection;
+              if (this.viewMapType !== undefined) {
+                data[0]['typeId'] = [this.viewMapType];
+              }
 
               item = {
                 data: data,
@@ -1171,7 +1216,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       label: item.label,
       '1240': {
         valRepresentation: 0,
-
+        visibility: 1,
         layout: item.layout,
         theme: {
           'font-size': '12px !important',
@@ -1187,21 +1232,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        name: fieldId,
-        fields_id: item._id,
-        view: fieldViews,
-      },
-      source: 'fieldviews',
+      data: [
+        {
+          name: fieldId,
+          fields_id: item._id,
+          view: fieldViews,
+        },
+      ],
+      collection: 'fieldviews',
+      action: 1,
     };
 
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result, item);
-        let fieldviews_id = result.savedData._id;
+        let fieldviews_id = result.data[0].data._id;
         let viewMapObj: any = {
           key: item.key,
-          fieldviews_id: result.savedData._id,
+          fieldviews_id: result.data[0].data._id,
         };
 
         let fieldObj = {
@@ -1212,7 +1260,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.insertInViewMap(
           viewMapObj,
           fieldObj,
-          result.savedData,
+          result.data[0].data,
           'existingField',
         );
         this.snackBar.openFromComponent(ToasterComponent, {

@@ -6,11 +6,11 @@
       [checked]="
         completeElement.fValue != undefined ? completeElement.fValue : false
       "
+      (change)="selectedElement($event)"
       [name]="completeElement.label"
       [disabled]="
         isMagicModeEnabled || (!isMagicModeEnabled && !completeElement.canEdit)
       "
-      (change)="selectedElement($event)"
     />
     <!-- <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label> -->
     <app-label-text

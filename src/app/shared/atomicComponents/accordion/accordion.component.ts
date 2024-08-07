@@ -225,6 +225,22 @@ export class AccordionComponent implements AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
+
+        //this condition deselects item when add tab is clicked
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[7] &&
+          elementKey.grid !== GRID_TYPES[7] &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined &&
+          elementKey.key == 'addTab'
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + this.gridKey + 'accordion',
+          );
+          // console.log('add tab if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
       });
 
     this.commonService.getMagicModeToggle().subscribe((mode) => {
@@ -344,18 +360,34 @@ export class AccordionComponent implements AfterViewInit {
               return valueA - valueB;
             });
 
-            const fieldViewToBeDeleted = {
-              orgs_id: '00000002',
-              // departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000011',
-              collection: 'fieldviews',
-              query: [
-                ['_id', 'in', [element.fieldviews_id]],
-                // more array can be added
-              ],
-            };
-            this.backendService.delete(fieldViewToBeDeleted).subscribe(
+            let fieldType = element['fieldType'];
+
+            const userCredentials = this.commonService.getUserCredentials();
+            let data = {};
+            if (fieldType == 'fieldview') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fieldviews',
+                query: [
+                  ['_id', 'in', [element.fieldviews_id]],
+                  // more array can be added
+                ],
+              };
+            } else if (fieldType == 'field') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fields',
+                query: [
+                  ['_id', 'in', [element._id]],
+                  // more array can be added
+                ],
+              };
+            }
+            this.backendService.delete(data).subscribe(
               (result) => {
                 console.log('!! response from delete', result);
                 let removedFieldViewId = false;

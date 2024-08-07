@@ -64,6 +64,7 @@ export class ContainerComponent {
   @ViewChild('gridsterContainer') gridster!: GridsterComponent;
   @Input() gridsterOptions!: GridsterConfig;
   @Input() viewMapId!: string;
+  @Input() viewMapType!: string;
   @Input() gridKey!: string;
   @Input() gridFieldKey!: string;
   gridInitialized: boolean = false;
@@ -174,6 +175,7 @@ export class ContainerComponent {
   ) {}
 
   ngOnInit() {
+    this.containerFieldChangeDueMagicModeToggle = false;
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
     // ! SOFT_CODE THIS LATER
@@ -317,6 +319,28 @@ export class ContainerComponent {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
+
+        //this condition deselects item when add tab is clicked
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[4] &&
+          elementKey.grid !== GRID_TYPES[4] &&
+          elementKey.key == 'addTab'
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + this.gridKey + 'container',
+          );
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey({
+              key: '',
+              grid: '',
+              gridKey: '',
+            });
+          }, 100);
+          // console.log('add tab if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
       });
 
     this.widgetDeleteSubscription = this.commonService
@@ -337,19 +361,33 @@ export class ContainerComponent {
             console.log('This is matched fieldview', widget);
 
             const userCredentials = this.commonService.getUserCredentials();
-            const fieldViewToBeDeleted = {
-              orgs_id: userCredentials.orgId,
-              // departments_id: '00000001',
-              users_id: userCredentials.userId,
-              roles_id: userCredentials.roleId,
-              collection: 'fieldviews',
-              query: [
-                ['_id', 'in', [element.fieldviews_id]],
-                // more array can be added
-              ],
-            };
+            let fieldType = element['fieldType'];
+            let data = {};
+            if (fieldType == 'fieldview') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fieldviews',
+                query: [
+                  ['_id', 'in', [element.fieldviews_id]],
+                  // more array can be added
+                ],
+              };
+            } else if (fieldType == 'field') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fields',
+                query: [
+                  ['_id', 'in', [element._id]],
+                  // more array can be added
+                ],
+              };
+            }
 
-            this.backendService.delete(fieldViewToBeDeleted).subscribe(
+            this.backendService.delete(data).subscribe(
               (result) => {
                 console.log('!! response from delete', result);
                 let removedFieldViewId = false;
@@ -668,16 +706,17 @@ export class ContainerComponent {
         if (
           !this.containerFieldChangeDueToIncorrectDrop &&
           !this.containerFieldChangeDueMagicModeToggle
-        )
+        ) {
           this.containerFieldChanged(changedItems);
+        }
         console.log(
-          'Changed Items',
+          'Changed Items in container',
           changedItems,
           this.containerFieldChangeDueMagicModeToggle,
         );
         setTimeout(() => {
           this.containerFieldChangeDueMagicModeToggle = false;
-        }, 100);
+        }, 1000);
       });
 
       this.grid.on(
@@ -705,6 +744,9 @@ export class ContainerComponent {
             } else if (dropId == 'newFields') {
               data = NEW_FIELDS_DATA[id];
               data[0].dbConfig.source = this.collection;
+            }
+            if (this.viewMapType !== undefined) {
+              data[0]['typeId'] = [this.viewMapType];
             }
             let itemComponent = {
               x: newWidget.x,
@@ -782,7 +824,6 @@ export class ContainerComponent {
         if (h !== null) {
           h = parseInt(h);
         }
-        console.log('Changed Items', widget, x, y);
         if (y == '0') {
           this.grid.update(widget, { h: h - 2 });
         } else {
@@ -794,58 +835,62 @@ export class ContainerComponent {
   totalFormUpdates = 0;
   //This function updates the x manually of all forms beneath dropped form
   updateContainerOnFormDrop(formKey: string) {
-    let droppedFormLayout = this.child[formKey][1240].layout;
-    let droppedFormX = droppedFormLayout.x;
-    let droppedFormY = droppedFormLayout.y;
+    console.log('This is the key', this.child[formKey], formKey);
 
-    let childKeys = Object.keys(this.child);
+    if (this.child[formKey]) {
+      let droppedFormLayout = this.child[formKey][1240].layout;
+      let droppedFormX = droppedFormLayout.x;
+      let droppedFormY = droppedFormLayout.y;
 
-    childKeys.forEach((childKey: string) => {
-      let childFormLayout = this.child[childKey][1240].layout;
-      let childFormX = childFormLayout.x;
-      let childFormY = childFormLayout.y;
+      let childKeys = Object.keys(this.child);
 
-      if (droppedFormX == childFormX && childFormY > droppedFormY) {
-        this.totalFormUpdates++;
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormX = childFormLayout.x;
+        let childFormY = childFormLayout.y;
+
+        if (droppedFormX == childFormX && childFormY > droppedFormY) {
+          this.totalFormUpdates++;
+        }
+      });
+
+      if (this.totalFormUpdates == 0) {
+        this.updateDroppedFormHeight(formKey);
       }
-    });
 
-    if (this.totalFormUpdates == 0) {
-      this.updateDroppedFormHeight(formKey);
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormX = childFormLayout.x;
+        let childFormY = childFormLayout.y;
+
+        if (droppedFormX == childFormX && childFormY > droppedFormY) {
+          let fields: FieldInterface = {};
+          let fieldViews: FieldInterface = {};
+          let extra = {};
+          getBifurcatedDataFromField(
+            flattenObj(this.child[childKey]),
+            fields,
+            fieldViews,
+            extra,
+          );
+          fieldViews = unflattenObject(fieldViews);
+          fieldViews[1240].layout.y += 2;
+          const userCredentials = this.commonService.getUserCredentials();
+          const fieldViewData = {
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            data: { view: { ...fieldViews } },
+            collection: 'fieldviews',
+            // "viewMapId": "00000001",
+            query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
+          };
+          console.log('Update this form', fieldViewData);
+          this.callUpdateFieldViewAPI(fieldViewData, formKey);
+        }
+      });
     }
-
-    childKeys.forEach((childKey: string) => {
-      let childFormLayout = this.child[childKey][1240].layout;
-      let childFormX = childFormLayout.x;
-      let childFormY = childFormLayout.y;
-
-      if (droppedFormX == childFormX && childFormY > droppedFormY) {
-        let fields: FieldInterface = {};
-        let fieldViews: FieldInterface = {};
-        let extra = {};
-        getBifurcatedDataFromField(
-          flattenObj(this.child[childKey]),
-          fields,
-          fieldViews,
-          extra,
-        );
-        fieldViews = unflattenObject(fieldViews);
-        fieldViews[1240].layout.y += 2;
-        const userCredentials = this.commonService.getUserCredentials();
-        const fieldViewData = {
-          orgs_id: userCredentials.orgId,
-          // departments_id: '00000001',
-          users_id: userCredentials.userId,
-          roles_id: userCredentials.roleId,
-          data: { view: { ...fieldViews } },
-          collection: 'fieldviews',
-          // "viewMapId": "00000001",
-          query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
-        };
-        console.log('Update this form', fieldViewData);
-        this.callUpdateFieldViewAPI(fieldViewData, formKey);
-      }
-    });
   }
 
   totalFormUpdatesAfterDelete = 0;

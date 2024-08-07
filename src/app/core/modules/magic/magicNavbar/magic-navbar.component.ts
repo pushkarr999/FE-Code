@@ -483,6 +483,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     },
   ];
   sortByFields!: any[];
+  resourceId!: string;
   showHiddenElements(event: any, key: string | undefined) {
     console.log('event  ', event);
     if (key == 'showHiddenElements') {
@@ -674,6 +675,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   ) {}
 
   selectTab(index: number, isDisabled: boolean | undefined): void {
+    if (index < 2) {
+      this.commonService.setSelectedElement({
+        key: 'addTab',
+        grid: '',
+        gridKey: '',
+      });
+    }
     if (!isDisabled) {
       this.activeTabIndex = index;
       if (index < 2) {
@@ -719,10 +727,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           //   ['_id', 'sort', 1],
           // ],
           // sort :
+
           sort: '_id sort 1',
           groupList: `${key}  groupList ''`,
+          query: 'state eq 0',
         },
-        query: '',
         // },
       },
       fieldViews: ['00002102'],
@@ -747,12 +756,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           });
           property.valueOptions = options;
           // property.fValue = '00000000';
-          property.fValue = options[0].key;
+          if (options.length > 0) property.fValue = options[0].key;
           console.log('$property property ', structuredClone(property));
         }
       });
       const typeData = result.result.data[key].slice(0, 2);
-      this.commonService.setTriggerGetViewMap(typeData);
+
+      // if (this.resourceId == undefined)
+      // this.commonService.setTriggerGetViewMap(typeData);
       // value.isLoading = false;
     });
   }
@@ -813,6 +824,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         // this.viewMapKey =
         this.commonService.setNavigationKey(params['key']);
       }
+      if (params['resourceId'] != undefined) {
+        this.resourceId = params['resourceId'];
+      }
     });
 
     console.log('current route ', this.router.url);
@@ -821,28 +835,28 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.router.events.subscribe((val) => {
       // see also
-      if (val instanceof NavigationEnd) {
-        this.changeNavGrid(val.url);
-        this.disbaleFieldsBasedonUrl(val.url);
-        console.log(
-          'routeCHnage',
-          val instanceof NavigationEnd,
-          this.router.url,
-        );
-        this.activeTabIndex = 0;
-        this.isListPage = this.router.url.includes('list');
-        this.selectTab(this.activeTabIndex, false);
 
-        const viewMapTabsVisible = [
-          !this.isListPage,
-          true,
-          this.isListPage,
-          this.isListPage,
-          true,
-        ];
-        this.viewMapTabProperties.forEach((value, index) => {
-          value.isVisible = viewMapTabsVisible[index];
-        });
+      if (val instanceof NavigationEnd) {
+        const match = val.url.match(/\/([^\/?#]+)/);
+
+        if (match && match[1] && match[1] !== 'loader') {
+          this.changeNavGrid(val.url);
+          this.disbaleFieldsBasedonUrl(val.url);
+          this.activeTabIndex = 0;
+          this.isListPage = this.router.url.includes('list');
+          this.selectTab(this.activeTabIndex, false);
+
+          const viewMapTabsVisible = [
+            !this.isListPage,
+            true,
+            this.isListPage,
+            this.isListPage,
+            true,
+          ];
+          this.viewMapTabProperties.forEach((value, index) => {
+            value.isVisible = viewMapTabsVisible[index];
+          });
+        }
       }
     });
 
@@ -1551,26 +1565,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         modalPolicy: this.alertModalPolicy,
       },
     });
+    console.log('This is the selected element', this.selectedElement);
 
     this.deleteFieldViewSubscription = deleteFieldViewAlert
       .afterClosed()
       .subscribe((data: any) => {
         console.log('modal closed...', data);
         if (data == 'deleteFieldView') {
-          const userCredentials = this.commonService.getUserCredentials();
-          const fieldViewData = {
-            orgs_id: userCredentials.orgId,
-            // departments_id: '00000001',
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            collection: 'fieldviews',
-            query: [
-              ['_id', 'in', [this.selectedElement.fieldviews_id]],
-              // more array can be added
-            ],
-          };
-
           console.log('Want to delete this', this.selectedElement);
+          this.selectedElement['fieldType'] = 'fieldview';
           this.commonService.setWidgetDeleted(this.selectedElement);
           this.activeTabIndex = 0;
           this.selectTab(this.activeTabIndex, false);
@@ -1744,11 +1747,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             // departments_id: '00000001',
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
-            data: [
-              {
-                view: this.completeViewMap.view,
-              },
-            ],
+            data: {
+              view: this.completeViewMap.view,
+            },
+
             collection: 'viewmaps',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.completeViewMap._id]]],
@@ -1834,38 +1836,39 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               // more array can be added
             ],
           };
-
+          this.selectedElement['fieldType'] = 'field';
+          this.commonService.setWidgetDeleted(this.selectedElement);
           // delete fieldviews
-          this.backendService.delete(fieldViewToBeDeleted).subscribe(
-            (result) => {
-              console.log('!! response from delete', result);
-              this.activeTabIndex = 0;
-              this.selectTab(this.activeTabIndex, false);
-              this.commonService.changePage(0);
-              let removedFieldViewId = false;
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isSuccess: true,
-                  title: 'Deleted Successfully',
-                },
-              });
-            },
-            (error: any) => {
-              console.log('!! error from delete', error);
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isError: true,
-                  title: error.error.message,
-                },
-              });
-            },
-          );
+          // this.backendService.delete(fieldViewToBeDeleted).subscribe(
+          //   (result) => {
+          //     console.log('!! response from delete', result);
+          //     this.activeTabIndex = 0;
+          //     this.selectTab(this.activeTabIndex, false);
+          //     this.commonService.changePage(0);
+          //     let removedFieldViewId = false;
+          //     this.snackBar.openFromComponent(ToasterComponent, {
+          //       duration: 5000,
+          //       horizontalPosition: 'start',
+          //       verticalPosition: 'bottom',
+          //       data: {
+          //         isSuccess: true,
+          //         title: 'Deleted Successfully',
+          //       },
+          //     });
+          //   },
+          //   (error: any) => {
+          //     console.log('!! error from delete', error);
+          //     this.snackBar.openFromComponent(ToasterComponent, {
+          //       duration: 5000,
+          //       horizontalPosition: 'start',
+          //       verticalPosition: 'bottom',
+          //       data: {
+          //         isError: true,
+          //         title: error.error.message,
+          //       },
+          //     });
+          //   }
+          // );
         }
       });
   }
