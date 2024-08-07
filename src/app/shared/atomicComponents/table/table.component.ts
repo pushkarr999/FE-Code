@@ -72,7 +72,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   totalCols: number = 60;
   numberOfEvents: number = -1;
   minWidthOfTable: number = 5;
-  maxWidthOfTable: number = 25;
+  maxWidthOfTable: number = 30;
 
   callResize = false;
   autoResizing = false;
@@ -119,6 +119,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     },
   };
   collection!: string;
+  droppedOnElement!: any;
   //!EXP
   private mouseOverSubject = new Subject<{ event: MouseEvent; element: any }>();
   private dragOverSubject = new Subject<{ event: MouseEvent; element: any }>();
@@ -1022,11 +1023,102 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
-      .subscribe(({ event: Event, element: GridHTMLElement }) => {
+      .subscribe((obj: any) => {
         let element = document.getElementById(
           this.element._id + this.gridKey + 'table',
         );
         this.grid.batchUpdate(true);
+
+        if (this.droppedOnElement) {
+          let lastColumn =
+            this.previousStateOfGridHashMapForResize[
+              this.sortedPreviousStateOfGridHashMapForResize[
+                this.sortedPreviousStateOfGridHashMapForResize.length - 1
+              ]
+            ];
+
+          if (
+            lastColumn.x + lastColumn.w >
+            this.maxColumnsInTable - this.defaultCols - this.emptyColumnsInTable
+          ) {
+            console.log('No Empty spaces in table available');
+            this.snackBar.openFromComponent(ToasterComponent, {
+              duration: 5000,
+              horizontalPosition: 'start',
+              verticalPosition: 'bottom',
+              data: {
+                isError: true,
+                title: 'Table full, cannot drop',
+              },
+            });
+          } else {
+            let contentElement = obj.element.querySelector(
+              '.grid-stack-content',
+            );
+            let id: string = contentElement ? contentElement.id : '';
+            let dropId = obj.element.id;
+
+            //get info of element on which field is dropped
+            let droppedOver = {
+              x: this.droppedOnElement.getAttribute('gs-x'),
+              y: this.droppedOnElement.getAttribute('gs-y'),
+              w: this.droppedOnElement.getAttribute('gs-w'),
+              id: this.droppedOnElement.getAttribute('gs-id'),
+            };
+
+            let data = [];
+            let item: any = {};
+            console.log('Dropped over this', id, dropId, obj.element);
+            if (dropId == 'components') {
+              data = NEW_COMPONENT_DATA[id];
+              data[0].dbConfig.source = this.collection;
+              item = {
+                data: data,
+                action: 'create',
+              };
+            } else if (dropId == 'newFields') {
+              data = NEW_FIELDS_DATA[id];
+              data[0].dbConfig.source = this.collection;
+              item = {
+                data: data,
+                action: 'create',
+              };
+            } else if (dropId == 'existingField') {
+              let label = obj.element.getAttribute('label');
+              let key = obj.element.getAttribute('key');
+              let id = obj.element.getAttribute('field_id');
+              item = {
+                label,
+                action: 'existingFields',
+                key,
+                _id: id,
+                field_id: id,
+              };
+            }
+
+            console.log(
+              'Dropped over this',
+              this.droppedOnElement,
+              obj.element,
+              item,
+              this.previousStateOfGridHashMapForResize,
+            );
+            let itemComponent = {
+              x: parseInt(droppedOver.x) + parseInt(droppedOver.w),
+              y: parseInt(droppedOver.y),
+              cols: 5,
+              rows: 1,
+            };
+
+            if (data.length > 0 || item.key !== undefined) {
+              this.onEmptyCellTable(item, itemComponent);
+              this.fieldDropped = true;
+            }
+
+            // console.log('Removed widget that was dragged out of grid:', id);
+            // console.log('Added widget in dropped grid:', previousWidget.el?.id);
+          }
+        }
 
         if (element) {
           // Remove all event listeners
@@ -1339,10 +1431,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   onMouseOver(event: MouseEvent, target: HTMLElement) {
     this.renderer.setStyle(target, 'border-right', '2px solid pink');
+    this.droppedOnElement = target;
   }
 
   onMouseLeave(event: MouseEvent, target: HTMLElement) {
     this.renderer.removeStyle(target, 'border-right');
+    this.droppedOnElement = undefined;
   }
 
   getLastColumn() {
