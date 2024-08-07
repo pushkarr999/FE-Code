@@ -107,7 +107,7 @@ export class AccordionComponent implements AfterViewInit {
     { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
     { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
   ];
-  magicModeEnabled: boolean = false;
+  magicModeEnabled: boolean = true;
   listeningGridEvents: boolean = false;
   newField: any;
   previousStateOfGrid: any;
@@ -642,9 +642,9 @@ export class AccordionComponent implements AfterViewInit {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          let elementDelete : any = previousWidget.el
+          let elementDelete: any = previousWidget.el;
           this.grid.removeWidget(elementDelete);
-          
+
           console.log('This is dropped in accordion', previousWidget.el);
           this.commonService.setWidgetDropped(previousWidget.el);
 

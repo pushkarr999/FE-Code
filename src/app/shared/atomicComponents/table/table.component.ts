@@ -730,12 +730,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnInit() {
-      this.selectIcon = {
+    this.selectIcon = {
       key: 'selectIcon' + this.element.key,
       fValue: 'select',
       theme: {
         width: '16px',
-        cursor: 'pointer'
+        cursor: 'pointer',
         // scale: '0.7',
       },
     };

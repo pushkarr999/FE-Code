@@ -725,10 +725,10 @@ export class ContainerComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
-           //delete dropped widget
-           let elementDelete : any = previousWidget.el
-           this.grid.removeWidget(elementDelete);
-           
+          //delete dropped widget
+          let elementDelete: any = previousWidget.el;
+          this.grid.removeWidget(elementDelete);
+
           console.log('Listening to events in container dropped');
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content',
