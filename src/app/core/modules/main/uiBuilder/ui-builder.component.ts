@@ -817,7 +817,6 @@ export class UiBuilderComponent {
             !this.uiFieldChangeDueToIncorrectDrop &&
             !this.modelWidgetDropped
           ) {
-            console.log('This is change', changedItems);
             this.uiChanged(changedItems);
           }
         }
@@ -1284,7 +1283,10 @@ export class UiBuilderComponent {
             margin: 0,
             float: false,
             minRow: 10,
-            acceptWidgets: true,
+            acceptWidgets:
+              this.gridstackOptions !== undefined
+                ? this.gridstackOptions.acceptWidgets
+                : true,
             draggable: {
               handle: '.drag',
               scroll: true,
@@ -1394,12 +1396,6 @@ export class UiBuilderComponent {
     let action = droppedElement['action'];
     const keysInPolicy = Object.keys(this.gridsterPolicy);
 
-    console.log(
-      'Action is',
-      action,
-      droppedElement,
-      structuredClone(keysInPolicy),
-    );
     if (action === 'create' && droppedElement.data !== undefined) {
       // droppedElement = droppedElement['1240'];
       let fieldViews = droppedElement.data[1];

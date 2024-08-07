@@ -962,7 +962,7 @@ export function jsonToInfix(json: any) {
       // Base case: single condition
       return `${expression.field} ${expression.operator} ${
         typeof expression.value === 'string'
-          ? `"${expression.value}"`
+          ? `'${expression.value}'`
           : expression.value
       }`;
     } else if (expression.operator) {

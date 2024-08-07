@@ -347,6 +347,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         console.log('EXPRESSionBUILDERARRay ', this.expressionBuilderArray);
       },
       (err: any) => {
+        this.isLoading = false;
         console.log('getExistingFields error: ', err);
       },
     );

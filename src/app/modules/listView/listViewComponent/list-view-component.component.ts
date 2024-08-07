@@ -722,7 +722,7 @@ export class ListViewComponent implements OnInit {
           isMagicEnabled: this.isMagicModeEnabled,
           source: this.sourceCollection,
         };
-        this.commonService.setMagicModeToggle(passObj);
+        // this.commonService.setMagicModeToggle(passObj);
 
         const [
           fieldKeys,
@@ -771,6 +771,8 @@ export class ListViewComponent implements OnInit {
         this.getViewData(query, projection, fieldviews_id, skip, limit, sort); //! PLEASE ADD QUERY OBJECT AGAIn
       },
       (error) => {
+        this.isLoading = false;
+
         console.log('!! error from read', error);
       },
     );
@@ -933,6 +935,8 @@ export class ListViewComponent implements OnInit {
         );
       },
       (error) => {
+        this.isLoading = false;
+
         console.log('!! error from read', error);
       },
     );

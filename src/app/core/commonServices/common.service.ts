@@ -332,28 +332,31 @@ export class CommonService {
   getRememberMe() {
     return this.rememberMe;
   }
-  setToken(accessToken: string, refreshToken: string, rememberMe: boolean) {
-    if (accessToken != undefined) {
+  setToken(
+    accessToken: string,
+    refreshToken: string | null,
+    rememberMe: boolean,
+  ) {
+    if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
     }
-    if (refreshToken != undefined) {
+    if (refreshToken != undefined || refreshToken != null) {
       this.refreshToken = refreshToken;
     }
     localStorage.setItem('rememberMe', rememberMe as any);
     if (rememberMe) {
-      console.log(
-        'SETTING IN LOCALSTORAGE TOKEN ',
-        rememberMe,
-        typeof rememberMe,
-      );
       localStorage.setItem('accessToken', accessToken);
-      localStorage.setItem('refreshToken', refreshToken);
       localStorage.setItem('rememberMe', rememberMe as any);
+      if (refreshToken) {
+        localStorage.setItem('refreshToken', refreshToken as string);
+      }
     } else {
       localStorage.setItem('rememberMe', rememberMe as any);
 
       sessionStorage.setItem('accessToken', accessToken);
-      sessionStorage.setItem('refreshToken', refreshToken);
+      if (refreshToken) {
+        sessionStorage.setItem('refreshToken', refreshToken as string);
+      }
     }
   }
 
@@ -361,9 +364,15 @@ export class CommonService {
     const rememberMe = localStorage.getItem('rememberMe');
     // const rememberMe = localStorage.getItem('rememberMe');
     let accessToken, refreshToken;
-    console.log('ACCESS ', accessToken, refreshToken);
+    console.log(
+      'ACCESS ',
+      accessToken,
+      refreshToken,
+      rememberMe,
+      typeof rememberMe,
+    );
 
-    if (rememberMe) {
+    if (rememberMe == 'true') {
       accessToken = localStorage.getItem('accessToken');
       refreshToken = localStorage.getItem('refreshToken');
     } else {

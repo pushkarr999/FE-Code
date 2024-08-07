@@ -17,6 +17,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
+  @Input() magicModeEnabled!: boolean;
 
   ngOnInit(): void {
     this.element = structuredClone(this.element);

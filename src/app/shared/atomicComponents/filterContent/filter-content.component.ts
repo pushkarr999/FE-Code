@@ -127,13 +127,6 @@ export class FilterContentComponent implements OnChanges {
       '...on init inside filter content',
       structuredClone(this.filterPolicy),
     );
-    // this.commonService.getFilterMenuOpenListener().subscribe(() => {
-    //   console.log('menu opened', structuredClone(this.filterPolicy));
-    //   setTimeout(() => {
-    //     this.initializeGridStack();
-    //   }, 100);
-    // });
-
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -233,7 +226,8 @@ export class FilterContentComponent implements OnChanges {
 
   ngOnDestroy() {
     console.log('filter content is destroyed');
-    this.deleteFilterSubscription.unsubscribe();
+    this.deleteFilterSubscription &&
+      this.deleteFilterSubscription.unsubscribe();
   }
 
   ngOnChanges(changes: SimpleChanges) {
