@@ -199,6 +199,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log('element', element, this.element._id + this.gridKey + 'table');
 
     let emptySpace = document.getElementById('emptyTableSpace');
+    let emptyColumn = document.getElementById('emptyColumn');
 
     if (!this.magicModeEnabled && toggle) {
       this.updateX(this.checkKey, -this.emptyColumnsInTable, 'magic');
@@ -286,6 +287,20 @@ export class TableComponent implements OnChanges, AfterViewInit {
               'width',
               `${emptySpaceInPixels}px`,
             );
+            let emptyColumnInPx = totalOccupied * this.cellWidth;
+            console.log(
+              'totalOccupied',
+              totalOccupied,
+              'totalColumnsInTable',
+              this.totalColumnsInTable,
+              columnKeys,
+              this.emptyColumnsInTable,
+            );
+            this.renderer.setStyle(
+              emptyColumn,
+              'width',
+              `${emptyColumnInPx}px `,
+            );
           }, 50);
         } else {
           this.renderer.setStyle(emptySpace, 'width', '0px');
@@ -371,11 +386,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log('Entered if', this.previousStateOfGridHashMapForResize);
     if (event != 'magic') {
       let emptySpace = document.getElementById('emptyTableSpace');
-      if (emptySpace) {
+      let emptyColumn = document.getElementById('emptyColumn');
+      console.log('ee', emptyColumn);
+      if (emptySpace && emptyColumn) {
         let width = emptySpace.offsetWidth;
+        let colWidth = emptyColumn?.offsetWidth;
         width = width - stepSize * this.cellWidth;
+        colWidth = colWidth + stepSize * this.cellWidth;
         if (width < 2 * this.cellWidth) width = 0;
         this.renderer.setStyle(emptySpace, 'width', `${width}px`);
+        this.renderer.setStyle(emptyColumn, 'width', `${colWidth}px`);
       }
     }
     this.grid.batchUpdate(false);
@@ -948,7 +968,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         // if (this.columnData['type'] == 'list')
         // ! edit this for groupBy later
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-
+        console.log('datasource', this.dataSource.data);
         this.lastColumn = undefined;
       });
 
@@ -1318,21 +1338,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   onMouseOver(event: MouseEvent, target: HTMLElement) {
-    const boundingRect = target.getBoundingClientRect();
-    const mouseX = event.clientX - boundingRect.left;
-    const elementWidth = boundingRect.width;
-
-    if (mouseX < elementWidth / 2) {
-      this.renderer.setStyle(target, 'border-left', '2px solid pink');
-      this.renderer.removeStyle(target, 'border-right');
-    } else {
-      this.renderer.setStyle(target, 'border-right', '2px solid pink');
-      this.renderer.removeStyle(target, 'border-left');
-    }
+    this.renderer.setStyle(target, 'border-right', '2px solid pink');
   }
 
   onMouseLeave(event: MouseEvent, target: HTMLElement) {
-    this.renderer.removeStyle(target, 'border-left');
     this.renderer.removeStyle(target, 'border-right');
   }
 

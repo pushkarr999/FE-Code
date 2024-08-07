@@ -11,7 +11,6 @@
     [id]="element._id + gridKey + 'tableBorder'"
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
   >
-    <div class="emptyColumn"></div>
     <div
       *ngIf="!loading"
       [id]="element._id + gridKey + 'table'"
@@ -23,6 +22,7 @@
       }"
       #header
     >
+      <div id="emptyColumn" class="emptyColumn"></div>
       <div
         id="emptyTableSpace"
         class="emptyTableSpace"

@@ -250,8 +250,9 @@ td {
 .emptyColumn {
   height: 34px;
   z-index: 100;
-
-  position: absolute;
+  top: 0;
+  // width: 100%;
+  position: sticky;
   background-color: var(--table-header-color);
 }
 
@@ -267,6 +268,7 @@ td {
 
 .emptyTableSpace {
   position: absolute;
+  margin-top: -34px;
   right: 0;
   height: 100%;
   background: repeating-linear-gradient(
@@ -313,13 +315,6 @@ td {
 
 ::ng-deep .grid-stack > .grid-stack-item {
   min-width: 0 !important;
-}
-
-.emptyColumn {
-  height: 34px;
-  z-index: 100;
-  position: absolute;
-  background-color: var(--table-header-color);
 }
 
 .tableClass {

@@ -24,7 +24,7 @@
     margin-left: 0.75rem;
     padding-left: 0.75rem;
 
-    max-width: 100%;
+    max-width: 75%;
     overflow: hidden;
     text-wrap: nowrap;
     text-overflow: ellipsis;
@@ -46,6 +46,7 @@
   background-color: var(--magic-button-click-color);
 }
 .cardsWithLabel {
+  height: 2.5rem;
   padding-inline: 0.75rem;
   width: calc(100% - 4.5rem);
   margin-inline: 1rem;
