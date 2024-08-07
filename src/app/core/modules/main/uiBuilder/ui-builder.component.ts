@@ -545,6 +545,8 @@ export class UiBuilderComponent {
                       (result) => {
                         console.log('!! response from updateAPI', result);
                         this.commonService.setCompleteViewMap(result.data);
+                        this.commonService.setUpdate(this.viewMap);
+
                         this.grid.removeWidget(widget);
                         if (element._id == objectKeys[objectKeys.length - 1]) {
                           if (this.element._id)
@@ -1413,15 +1415,15 @@ export class UiBuilderComponent {
     }
     if (id == 'saved') {
       // this.commonService.setSelectedElement({});
-      this.commonService.setSelectedElementKey({
-        key: '',
-        grid: GRID_TYPES[0],
-        gridKey: this.gridKey,
-      });
-      this.commonService.handleSelect({
-        field: this.gridsterPolicy[item],
-        action: 'deselect',
-      });
+      // this.commonService.setSelectedElementKey({
+      //   key: '',
+      //   grid: GRID_TYPES[0],
+      //   gridKey: this.gridKey,
+      // });
+      // this.commonService.handleSelect({
+      //   field: this.gridsterPolicy[item],
+      //   action: 'deselect',
+      // });
     } else {
       if (this.magicModeEnabled) {
         if (!!item)

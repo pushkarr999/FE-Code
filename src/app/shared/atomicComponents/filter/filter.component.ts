@@ -295,7 +295,7 @@ export class FilterComponent {
 
   activatedRouteSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
-  loading = false;
+  loading: boolean = false;
 
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -562,6 +562,8 @@ export class FilterComponent {
         // }, 2000);
       },
       (error) => {
+        this.loading = false;
+
         console.log('!! error from read', error);
       },
     );
@@ -608,6 +610,9 @@ export class FilterComponent {
         this.filterPolicy['header'] = structuredClone(
           this.viewMap.header,
         ) as any;
+        result.result.fields.forEach((field: FieldInterface) => {
+          if (field.edit) field.edit.isEditable = true;
+        });
         makeGridsterPolicy(
           this.filterPolicy['header'],
           result.result.fields,

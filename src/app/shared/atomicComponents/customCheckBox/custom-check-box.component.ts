@@ -63,6 +63,12 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
   }
 
   selectedElement(event: any) {
+    if (
+      this.isMagicModeEnabled ||
+      (!this.isMagicModeEnabled && !this.completeElement.canEdit)
+    ) {
+      return true;
+    }
     if (event.target) {
       this.completeElement.fValue =
         event.target.checked || !this.completeElement.fValue;
@@ -73,7 +79,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
       sectionKey: this.section.key,
     };
 
-    console.log('before updateCheckboxListener');
+    console.log('before updateCheckboxListener ', event, obj);
 
     this.commonService.updateCheckBoxListener(obj);
     console.log(
@@ -81,9 +87,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
       structuredClone(this.element),
       structuredClone(this.completeElement),
     );
-  }
-  labelClicked(event: any) {
-    console.log('label clicked...', event);
+    return true;
   }
   deleteClicked() {
     if (!this.isMagicModeEnabled) {

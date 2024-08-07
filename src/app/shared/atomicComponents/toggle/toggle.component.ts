@@ -20,6 +20,7 @@ export class ToggleComponent implements ControlValueAccessor {
   writeValue(input: any) {
     this.element.fValue = input;
   }
+
   onChange = (input: any) => {};
 
   registerOnChange(onChange: any) {

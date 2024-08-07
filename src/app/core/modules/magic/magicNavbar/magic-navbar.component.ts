@@ -1747,10 +1747,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             // departments_id: '00000001',
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
-            data: {
-              view: this.completeViewMap.view,
-            },
-
+            data: [
+              {
+                view: this.completeViewMap.view,
+              },
+            ],
             collection: 'viewmaps',
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.completeViewMap._id]]],
