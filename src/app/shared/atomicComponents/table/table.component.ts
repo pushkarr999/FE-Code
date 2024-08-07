@@ -763,6 +763,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         label: (this.columns as any)[colId].label,
       });
     });
+
     this.commonService
       .getHiddenELementListener()
       .subscribe((hidden: boolean) => {

@@ -824,6 +824,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
            this.grid.removeWidget(elementDelete);
            
           console.log('This is dropped', previousWidget.el);
+
           console.log('All grid items', this.grid.save());
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content',
