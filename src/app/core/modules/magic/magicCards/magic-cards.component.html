@@ -9,7 +9,7 @@
   class="magicCardsContainer"
   #cardContainer
   [ngClass]="[
-    element.label && element.label.length > 0 ? 'cardsWithLabel' : '',
+    element.label && element.label.length > 0 || element.type != null  ? 'cardsWithLabel' : '',
   ]"
 >
   <mat-icon

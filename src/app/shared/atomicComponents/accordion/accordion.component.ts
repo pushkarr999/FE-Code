@@ -241,7 +241,6 @@ export class AccordionComponent implements AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
-
       });
     this.commonService.getMagicModeToggle().subscribe((mode) => {
       this.magicModeEnabled = mode['isMagicEnabled'] as boolean;

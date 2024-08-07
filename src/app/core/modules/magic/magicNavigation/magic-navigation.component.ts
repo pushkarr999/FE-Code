@@ -7,7 +7,6 @@ import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 
-
 @Component({
   selector: 'app-magic-navigation',
   templateUrl: './magic-navigation.component.html',
@@ -58,8 +57,8 @@ export class MagicNavigationComponent implements OnInit {
       },
     ],
   };
-  isLoading: boolean=false;
-  collectionChangedFlag: boolean=false;
+  isLoading: boolean = false;
+  collectionChangedFlag: boolean = false;
 
   constructor(
     private router: Router,
@@ -107,40 +106,38 @@ export class MagicNavigationComponent implements OnInit {
       }
     });
 
-    function traverseNestedObject(data:any) {
-      let result:any = {};
-      
+    function traverseNestedObject(data: any) {
+      let result: any = {};
+
       // Iterate over the entries in the data object
       for (let key in data) {
-          let node = data[key];
-          // If the node is of type 12, add it to the result array
-          if (node.type === 12) {
-              result[`${key}`]=node
-              // console.log("keee",key)
+        let node = data[key];
+        // If the node is of type 12, add it to the result array
+        if (node.type === 12) {
+          result[`${key}`] = node;
+          // console.log("keee",key)
+        }
+        // If the node is of type 105, add its children (if any) to the result array
+        if (node.type === 105 && node.childs) {
+          for (let childKey in node.childs) {
+            let child = node.childs[childKey];
+            if (child.type === 12) {
+              // console.log("Adding child:", child, 'key ',childKey)
+              result[`${childKey}`] = child;
+            }
           }
-          // If the node is of type 105, add its children (if any) to the result array
-          if (node.type === 105 && node.childs) {
-              for (let childKey in node.childs) {
-                  let child = node.childs[childKey];
-                  if (child.type === 12) {
-                    // console.log("Adding child:", child, 'key ',childKey)
-                    result[`${childKey}`]=child
-                  }
-              }
-          }
+        }
       }
       return result;
-  }
-
-
+    }
 
     this.commonService
       .getNavbarPolicyListener()
       .subscribe(
         (nav: { [key: string]: { [key: string]: FieldInterface } }) => {
           console.log('$$NAVBAR: ', nav);
-          const navModels=traverseNestedObject(structuredClone(nav['body']))
-          console.log(navModels,'$$nav::')
+          const navModels = traverseNestedObject(structuredClone(nav['body']));
+          console.log(navModels, '$$nav::');
           // nav['body'] = navModels
           console.log('$$NAVBAR:after ', nav);
 
@@ -150,9 +147,49 @@ export class MagicNavigationComponent implements OnInit {
         },
       );
   }
+
+  //api to get models
+
+  // getViewData(){
+  //     const data = {
+  //       "orgs_id": "00000002",
+  //       "users_id": "00000001",
+  //       "roles_id": "00000001",
+  //       "fields": {
+  //       "fieldListTable": {
+  //           "label": 1,
+  //           "key": 1,
+  //           "type": 1,
+  //           "dbConfig.source": 1,
+  //           "state": 1,
+  //           "query": "dbConfig.source eq 'navbars' and type eq 12 and state eq 0"
+  //       }
+  //       },
+  //       "collection": "fields"
+  //   }
+  //   this.isLoading = true;
+  //     this.backendService.readv4(data).subscribe(
+  //       (result: any) => {
+  //         console.log('!! response from read magicnav', result);
+  //         this.isLoading = false;
+
+  //   })
+  // }
+
   selectView(index: number, url: string) {
-    console.log('$active view', this.activeViewIndex,'index', index,'navi',this.navigationType,'selec',this.selectedCollection,'url',url);
-    if (index === this.activeViewIndex && !this.collectionChangedFlag ) return;
+    console.log(
+      '$active view',
+      this.activeViewIndex,
+      'index',
+      index,
+      'navi',
+      this.navigationType,
+      'selec',
+      this.selectedCollection,
+      'url',
+      url,
+    );
+    if (index === this.activeViewIndex && !this.collectionChangedFlag) return;
     console.log('navigationType ', this.navigationType);
     this.activeViewIndex = index;
     let queryParams = {
@@ -165,14 +202,17 @@ export class MagicNavigationComponent implements OnInit {
       .then(() => {
         this.router.navigate([url], { queryParams });
       });
-      this.collectionChangedFlag=false
+    this.collectionChangedFlag = false;
   }
   collectionChanged(event: Event) {
     console.log('$event ', event);
-    console.log('$selectedCollection before', structuredClone(this.selectedCollection));
-    this.selectedCollection = (event as any).value; //could cause problems 
+    console.log(
+      '$selectedCollection before',
+      structuredClone(this.selectedCollection),
+    );
+    this.selectedCollection = (event as any).value; //could cause problems
     console.log('$selectedCollection after', this.selectedCollection);
-    this.collectionChangedFlag= true
+    this.collectionChangedFlag = true;
     this.selectView(0, 'list');
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {

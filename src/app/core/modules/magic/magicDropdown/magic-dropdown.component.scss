@@ -11,19 +11,18 @@
   color: var(--magic-toolbar-title-color);
 }
 
-
-.matOption{
-  ::ng-deep .mat-pseudo-checkbox-checked{
-    background: #30D5C8 ;
+.matOption {
+  ::ng-deep .mat-pseudo-checkbox-checked {
+    background: #30d5c8;
   }
-  ::ng-deep .mat-pseudo-checkbox-full{
-    color: #ADB5BD;
+  ::ng-deep .mat-pseudo-checkbox-full {
+    color: #adb5bd;
     border: 1px solid;
   }
-  ::ng-deep .mat-pseudo-checkbox-full:hover{
-    color: #30D5C8;
+  ::ng-deep .mat-pseudo-checkbox-full:hover {
+    color: #30d5c8;
   }
-  ::ng-deep .mat-pseudo-checkbox{
+  ::ng-deep .mat-pseudo-checkbox {
     width: 1rem !important;
     height: 1rem !important;
   }
@@ -158,13 +157,13 @@
   // .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
   //   background-color: #4c4d50 !important;
   // }
-  .mat-mdc-option.mat-mdc-option-active.mdc-list-item:hover  {
-    background-color:   #494949 !important;
+  .mat-mdc-option.mat-mdc-option-active.mdc-list-item:hover {
+    background-color: #494949 !important;
   }
 
-//! color of the selected option
-  .mat-mdc-option.mat-mdc-option-active.mdc-list-item  {
-    background-color:   #4c4d50 !important;
+  //! color of the selected option
+  .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+    background-color: #4c4d50 !important;
   }
 
   //! changes text color to turquoise when selected
@@ -173,8 +172,8 @@
   // }
 
   ::ng-deep .mat-mdc-option:hover {
-     background-color: #494949 !important; 
-}   
+    background-color: #494949 !important;
+  }
 
   .mat-mdc-option:hover(.mdc-list-item--disabled) {
     background-color: #494949 !important;
@@ -195,7 +194,10 @@
     border-radius: 1px !important;
   }
   .mat-primary .mat-pseudo-checkbox-full,
-  .mat-primary .mat-primary .mat-pseudo-checkbox-checked .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+  .mat-primary
+    .mat-primary
+    .mat-pseudo-checkbox-checked
+    .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
     border-color: red !important;
     border-radius: 1px !important;
   }
@@ -204,8 +206,7 @@
     transform: rotate(-45deg);
     opacity: 1;
     box-sizing: inherit;
-}
-
+  }
 }
 
 .loader {

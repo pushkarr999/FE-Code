@@ -189,9 +189,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
     let element = document.getElementById(
       this.element._id + this.gridKey + 'table',
     );
-    console.log('element', element,this.element._id + this.gridKey + 'table')
+    console.log('element', element, this.element._id + this.gridKey + 'table');
 
     let emptySpace = document.getElementById('emptyTableSpace');
+    let emptyColumn = document.getElementById('emptyColumn');
 
     if (!this.magicModeEnabled && toggle) {
       this.updateX(this.checkKey, -this.emptyColumnsInTable, 'magic');
@@ -267,6 +268,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         //Calculate the width for empty space
         if (this.magicModeEnabled) {
           setTimeout(() => {
+            console.log('$',emptyColumn, emptySpace)
             this.cellWidth = this.grid.cellWidth();
             let totalOccupied =
               this.totalColumnsInTable +
@@ -278,6 +280,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
               emptySpace,
               'width',
               `${emptySpaceInPixels}px`,
+              
+            );
+            let emptyColumnInPx = totalOccupied * this.cellWidth
+            console.log("totalOccupied", totalOccupied,"totalColumnsInTable",this.totalColumnsInTable,columnKeys,this.emptyColumnsInTable)
+            this.renderer.setStyle(
+              emptyColumn,
+              'width',
+              `${emptyColumnInPx}px `,
+
             );
           }, 50);
         } else {
@@ -739,34 +750,31 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.emptyTable = false;
     }
 
-
-      if (
-        this.emptyTable
-      ) {
-        // let fValue = [];
-        // for (let i = 0; i < 3; i++) {
-        //   let obj: any = { check: false };
-        //   fValue.push(obj);
-        // }
-        this.element.fValue = [{
-          " _id": "",
-          "check": false,
-          "name": ""
-      },
-      {
-        " _id": "",
-        "check": false,
-        "name": ""
-      },
-      {
-        " _id": "",
-        "check": false,
-        "name": ""
-      },];
-        console.log('faavalue',this.element.fValue)
-      }
-
-
+    if (this.emptyTable) {
+      // let fValue = [];
+      // for (let i = 0; i < 3; i++) {
+      //   let obj: any = { check: false };
+      //   fValue.push(obj);
+      // }
+      this.element.fValue = [
+        {
+          ' _id': '',
+          check: false,
+          name: '',
+        },
+        {
+          ' _id': '',
+          check: false,
+          name: '',
+        },
+        {
+          ' _id': '',
+          check: false,
+          name: '',
+        },
+      ];
+      console.log('faavalue', this.element.fValue);
+    }
 
     this.cloneColumns = structuredClone(this.columns);
     this.lastColumn =
@@ -814,7 +822,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.magicModeEnabled = element['isMagicEnabled'];
-        console.log('Magic mode enabled', this.magicModeEnabled, 'empty table', this.emptyTable);
+        console.log(
+          'Magic mode enabled',
+          this.magicModeEnabled,
+          'empty table',
+          this.emptyTable,
+        );
         if (this.magicModeEnabled) {
           // this.grid.column(this.maxColumnsInTable);
 
@@ -824,40 +837,38 @@ export class TableComponent implements OnChanges, AfterViewInit {
           //! change this later
           this.initializeGridStack();
           // this.gridstackEventListeners();
-          if (
-            this.emptyTable
-          ) {
+          if (this.emptyTable) {
             // let fValue = [];
             // for (let i = 0; i < 3; i++) {
             //   let obj: any = { check: false };
             //   fValue.push(obj);
             // }
             setTimeout(() => {
-              
               this.initializeGridStack();
             }, 1000);
-            this.element.fValue = [{
-              " _id": "",
-              "check": false,
-              "name": ""
-          },
-          {
-            " _id": "",
-            "check": false,
-            "name": ""
-          },
-          {
-            " _id": "",
-            "check": false,
-            "name": ""
-          },];
-            console.log('faavalue',this.element.fValue)
+            this.element.fValue = [
+              {
+                ' _id': '',
+                check: false,
+                name: '',
+              },
+              {
+                ' _id': '',
+                check: false,
+                name: '',
+              },
+              {
+                ' _id': '',
+                check: false,
+                name: '',
+              },
+            ];
+            console.log('faavalue', this.element.fValue);
           }
-
         } else {
           //remove borders if any
           // this.initializeGridStack(true);
-          this.element.fValue=''
+          this.element.fValue = '';
 
           //!THIS IS A TEMPORARY FIX
           this.commonService.changePage(0);
@@ -908,12 +919,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
           // !dangerous hardcode for checkbox in table
           this.element.fValue[index]['check'] = false;
         });
+        console.log('favalue', this.element.fValue);
         this.columnData = this.element.fValue;
 
         // if (this.columnData['type'] == 'list')
         // ! edit this for groupBy later
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-
+        console.log('datasource', this.dataSource.data);
         this.lastColumn = undefined;
       });
 
@@ -1243,8 +1255,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
-
-
       });
   }
 
@@ -1299,9 +1309,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ngOnChanges(changes: SimpleChanges) {
     console.log('Changes on table', this.magicModeEnabled);
     this.setGridsterOptions();
-
-
-    
 
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);

@@ -465,8 +465,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
-
-
       });
 
     this.widgetDeleteSubscription = this.commonService
