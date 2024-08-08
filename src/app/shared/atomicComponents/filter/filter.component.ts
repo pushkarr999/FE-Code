@@ -576,7 +576,7 @@ export class FilterComponent {
       query,
     );
 
-    let newFieldFormat = newGETFormat(projection, '', '', query, '', '', '');
+    let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
 
     // const data = {
     //   orgs_id: '00000002',

@@ -39,12 +39,12 @@ export class ListViewComponent implements OnInit {
   isLoading: Boolean = true;
 
   showHiddenElement: boolean = false;
-  tableKeys: string[] = [];
+  tableKeys: { key: string; elementType: number }[] = [];
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
 
   groupByElements: any = [];
-
+  filterObject: any = {};
   activatedRouteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
   paginatorSubscription!: Subscription;
@@ -498,7 +498,8 @@ export class ListViewComponent implements OnInit {
         : (this.sfgData.type = 'list');
 
       console.log('groupby check....', structuredClone(obj));
-
+      this.filterObject = obj;
+      this.activePage = 1;
       this.applyFilter(obj);
     });
 
@@ -515,6 +516,7 @@ export class ListViewComponent implements OnInit {
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
+        console.log('MAHIC Toggle  in listVIEW ', element);
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
       });
@@ -525,9 +527,10 @@ export class ListViewComponent implements OnInit {
     this.paginatorSubscription = this.commonService
       .getPageListener()
       .subscribe((page: number) => {
-        console.log('....inside page listener');
-
-        this.getViewMap('0');
+        console.log('....inside page listener', page);
+        this.activePage = page;
+        this.applyFilter(this.filterObject);
+        // this.getViewMap('0');
         return;
         // this.viewMap = this.commonService.getViewDetails().viewMap;
         // this.viewMapId = this.commonService.getViewDetails().viewMapId;
@@ -711,7 +714,8 @@ export class ListViewComponent implements OnInit {
         this.viewMap = result.result.viewmaps[0].view;
         this.viewMapId = result.result.viewmaps[0]._id;
         this.sourceCollection = result.result.viewmaps[0].source;
-        let limitFromViewMap = result.result.viewmaps[0].limit;
+        let limitFromViewMap = result.result.viewmaps[0].limit || 10;
+        this.resourcePerPage = limitFromViewMap;
         let sortFromViewMap = result.result.viewmaps[0].sort;
 
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
@@ -752,11 +756,19 @@ export class ListViewComponent implements OnInit {
           //   // [tableKeys[0], 'limit', this.resourcePerPage],
           // ];
           // limit = `${tableKeys[0]} limit ${this.resourcePerPage}`;
-          skip = `${tableKeys[0]} skip ${this.activePage - 1}`;
+          // let tableKey=''
+          // tableKeys.forEach()
+
+          let tablekey = tableKeys.filter((tablekey: any) => {
+            return tablekey.elementType == 0;
+          });
+          skip = `${tablekey.key} skip ${
+            (this.activePage - 1) * limitFromViewMap
+          }`;
 
           //> update here to get skip, limit and sort from result of getView
           if (limitFromViewMap != undefined) {
-            limit = `${tableKeys[0]} limit ${limitFromViewMap}`;
+            limit = `${tablekey.key} limit ${limitFromViewMap}`;
           } else {
             limit = '';
           }
@@ -790,6 +802,7 @@ export class ListViewComponent implements OnInit {
       'input in get view data....',
       structuredClone(skip),
       structuredClone(limit),
+      this.tableKeys,
     );
 
     let projectionTemp = projection;
@@ -797,7 +810,7 @@ export class ListViewComponent implements OnInit {
     let newFieldFormat = newGETFormat(
       projectionTemp,
       query,
-      this.tableKeys[0],
+      this.tableKeys,
       '',
       skip,
       limit,
@@ -814,7 +827,9 @@ export class ListViewComponent implements OnInit {
       this.filterObj.search != undefined &&
       this.filterObj.search.length > 0
     ) {
-      newFieldFormat[this.tableKeys[0]]['search'] = this.filterObj.search;
+      this.tableKeys.forEach((tableKey) => {
+        newFieldFormat[tableKey.key]['search'] = this.filterObj.search;
+      });
     }
     if (
       this.filterObj.groupBy != undefined &&
@@ -824,21 +839,29 @@ export class ListViewComponent implements OnInit {
       // this.currGrp = this.grpArr.shift();
       this.currGrp = this.grpArr[0];
 
-      newFieldFormat[this.tableKeys[0]]['groupBy'] =
-        this.tableKeys[0] + " groupBy '" + this.currGrp + "'";
+      this.tableKeys.forEach((tableKey) => {
+        newFieldFormat[tableKey.key]['groupBy'] =
+          tableKey.key + " groupBy '" + this.currGrp + "'";
+      });
 
       console.log(
         'group......',
-        structuredClone(newFieldFormat[this.tableKeys[0]]['groupBy']),
+        // structuredClone(newFieldFormat[this.tableKeys[0]]['groupBy']),
         structuredClone(this.grpArr),
       );
     } else {
       this.grpArr = [];
       this.currGrp = '';
     }
-    if (newFieldFormat[this.tableKeys[0]]['query'].length <= 0) {
-      delete newFieldFormat[this.tableKeys[0]]['query'];
-    }
+
+    this.tableKeys.forEach((tableKey) => {
+      if (
+        newFieldFormat[tableKey.key] &&
+        newFieldFormat[tableKey.key]['query'].length <= 0
+      ) {
+        delete newFieldFormat[tableKey.key]['query'];
+      }
+    });
 
     console.log(
       'input for filter...',
@@ -882,11 +905,13 @@ export class ListViewComponent implements OnInit {
         // makeGridsterPolicy()
         // ! softCode this later
         if (result.result.data) {
-          if (result.result.data['deviceCount']) {
-            this.resourceCount = result.result.data['deviceCount'];
-          } else {
-            this.resourceCount = result.result.data['fieldsCount'];
-          }
+          console.log('$DATA ', result.result.data);
+          // if (result.result.data['deviceCount']) {
+          //   this.resourceCount = result.result.data['deviceCount'];
+          // } else {
+          // this.resourceCount = result.result.data['fieldsCount'];
+          // }
+          // this.resourcePerPage=
         }
         this.gridsterPolicy['header'] = structuredClone(
           this.viewMap.header,
@@ -923,7 +948,9 @@ export class ListViewComponent implements OnInit {
         );
         // console.log("to be added in groupby element", result);
 
-        this.groupByElements = result.result.data[this.tableKeys[0]];
+        this.tableKeys.forEach((tableKey) => {
+          this.groupByElements = result.result.data[tableKey.key];
+        });
 
         if (this.grpArr.length > 0) {
           this.createSfgData(this.gridsterPolicy['body']);
@@ -1032,11 +1059,15 @@ export class ListViewComponent implements OnInit {
     let skip = '',
       limit = '',
       sort = '';
-    limit = `${tableKeys[0]} limit ${this.resourcePerPage}`;
-    skip = `${tableKeys[0]} skip ${this.activePage - 1}`;
+    let tablekey = tableKeys.filter((tablekey: any) => {
+      return tablekey.elementType == 0;
+    });
+
+    limit = `${tablekey.key} limit ${this.resourcePerPage}`;
+    skip = `${tablekey.key} skip ${this.activePage - 1}`;
 
     if (tableKeys !== undefined && tableKeys.length > 0) {
-      if (obj.query.length > 0) {
+      if (obj.query != undefined && obj.query?.length > 0) {
         query = obj.query;
         this.filterObj.query = obj.query;
       }

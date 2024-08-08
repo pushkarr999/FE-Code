@@ -981,7 +981,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
         // if (this.columnData['type'] == 'list')
         // ! edit this for groupBy later
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-        console.log('datasource', this.dataSource.data);
         this.lastColumn = undefined;
       });
 

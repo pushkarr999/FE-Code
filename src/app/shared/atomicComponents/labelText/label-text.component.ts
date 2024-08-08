@@ -12,7 +12,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 export class LabelTextComponent implements OnInit {
   constructor(private snackBar: MatSnackBar) {}
   @Input() item!: FieldInterface;
-
+  @Input() isMagicModeEnabled!: boolean;
   ngOnInit(): void {
     if (
       this.item.label &&

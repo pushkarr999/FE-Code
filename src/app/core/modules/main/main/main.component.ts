@@ -2247,7 +2247,7 @@ export class MainComponent {
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
-    let newFieldFormat = newGETFormat(projection, '', '', query, '', '', '');
+    let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
 
     console.log('projection', projection);
     const objectKeys = Object.keys(projection);
@@ -2657,6 +2657,7 @@ export class MainComponent {
   }
 
   closeMagicMode() {
+    console.log('MAHIC Toggle  ', this.magicModeEnabled);
     if (this.magicModeEnabled) {
       // Parse the current URL into an UrlTree object
       let urlTree = this.router.parseUrl(this.router.url);

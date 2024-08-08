@@ -92,6 +92,7 @@ export class UiBuilderComponent {
   @Input() unitOptions!: GridStackOptions;
   @Input() isFilter: boolean = false;
   @Input() isGroupBy: boolean = false;
+  @Input() isSaved: boolean = false;
   isMagic: boolean = false;
   child: { [key: string]: FieldInterface } = {};
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
@@ -970,15 +971,16 @@ export class UiBuilderComponent {
   }
 
   addWidget(
-    id: string,
+    inputId: string,
     dropId: string,
     previousWidget: GridStackNode,
     newWidget: GridStackNode,
   ) {
     let data = [];
     let item: any = {};
+    let shouldAdd = true;
     if (dropId == 'components') {
-      data = NEW_COMPONENT_DATA[id];
+      data = NEW_COMPONENT_DATA[inputId];
       data[0].dbConfig.source = this.collection;
       if (this.viewMapType !== undefined) {
         data[0]['typeId'] = [this.viewMapType];
@@ -988,7 +990,7 @@ export class UiBuilderComponent {
         action: 'create',
       };
     } else if (dropId == 'newFields') {
-      data = NEW_FIELDS_DATA[id];
+      data = NEW_FIELDS_DATA[inputId];
       data[0].dbConfig.source = this.collection;
       if (this.viewMapType !== undefined) {
         data[0]['typeId'] = [this.viewMapType];
@@ -998,18 +1000,24 @@ export class UiBuilderComponent {
         action: 'create',
       };
     } else if (dropId == 'existingField') {
-      console.log('inside existing field');
-
-      let label = previousWidget.el?.getAttribute('label');
-      let key = previousWidget.el?.getAttribute('key');
-      let id = previousWidget.el?.getAttribute('field_id');
-      item = {
-        label,
-        action: 'existingField',
-        key,
-        _id: id,
-        field_id: id,
-      };
+      console.log('inside existing field ', inputId, this.gridsterPolicy);
+      const fieldIdKeys = Object.keys(this.gridsterPolicy);
+      if (fieldIdKeys.length > 0 && fieldIdKeys.includes(inputId)) {
+        this.showToaster('Field already exists ', { isError: true });
+        shouldAdd = false;
+        return;
+      } else {
+        let label = previousWidget.el?.getAttribute('label');
+        let key = previousWidget.el?.getAttribute('key');
+        let id = previousWidget.el?.getAttribute('field_id');
+        item = {
+          label,
+          action: 'existingField',
+          key,
+          _id: id,
+          field_id: id,
+        };
+      }
     }
     let itemComponent = {
       x: newWidget.x,
@@ -1018,12 +1026,23 @@ export class UiBuilderComponent {
       rows: newWidget.h,
     };
 
-    if (data.length > 0 || item.key !== undefined) {
-      this.onEmptyCell(item, itemComponent, id, dropId);
+    if ((data.length > 0 || item.key !== undefined) && shouldAdd) {
+      this.onEmptyCell(item, itemComponent, inputId, dropId);
     }
     this.setGridStackOptions();
   }
 
+  showToaster(message: string, data: any = { isSuccess: true }) {
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        title: message,
+        ...data,
+      },
+    });
+  }
   uiFieldAutoResized(changedItems: any) {
     let gridNodes: GridStackWidget[] | GridStackOptions =
       this.grid.save() as GridStackWidget[];
@@ -1468,7 +1487,7 @@ export class UiBuilderComponent {
         this.createSchema(data, fieldViews);
         // this.createFields(fields, fieldViews);
       }
-      this.commonService.changePage(0);
+      // this.commonService.changePage(0);
     });
   }
   throwError(message: string) {

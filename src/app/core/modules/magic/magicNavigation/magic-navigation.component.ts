@@ -112,6 +112,7 @@ export class MagicNavigationComponent implements OnInit {
       // Iterate over the entries in the data object
       for (let key in data) {
         let node = data[key];
+
         // If the node is of type 12, add it to the result array
         if (node.type === 12) {
           result[`${key}`] = node;
