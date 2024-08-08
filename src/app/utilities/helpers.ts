@@ -422,8 +422,11 @@ export const flattenObj = (ob: any, parentKey = '', flattened = {}) => {
       i != 'theme' &&
       i != 'layout' &&
       i != '1240.layout' &&
+      i != '1240.theme' &&
       // i !== 'cta' && // !CHECK PLEASE
       i !== 'affected' &&
+      !i.includes('theme') &&
+      !i.includes('layout') &&
       !Array.isArray(ob[i])
     ) {
       const temp = flattenObj(ob[i]);

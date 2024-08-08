@@ -6,6 +6,7 @@ import { AuthGuard } from '../auth/auth-guard';
 import { NoPageFoundComponent } from 'src/app/shared/atomicComponents/no-page-found/no-page-found.component';
 
 const routes: Routes = [
+  
   {
     path: '',
     // redirectTo:''
@@ -51,10 +52,10 @@ const routes: Routes = [
       },
     ],
   },
-  // {
-  //   path: '**',
-  //   redirectTo: 'noPageFound',
-  // },
+  {
+    path: 'main',
+    component: MainComponent,
+  },
   {
     path: 'noPageFound',
     component: NoPageFoundComponent,

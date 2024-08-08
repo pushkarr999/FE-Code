@@ -99,7 +99,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.viewMap = this.commonService.getViewDetails().viewMap;
         this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        // console.log('get page listener ', data, this.viewMapType);
+        console.log('get page listener ', data, this.viewMapType);
         // this.getViewMap(this.viewMapType);
         if (this.viewMapTypes.length > 0 && this.resourceId == undefined) {
           this.getViewMap(this.viewMapTypes[0]._id, true);
