@@ -102,7 +102,6 @@ export class UiBuilderComponent {
   getHiddenElement!: Subscription;
   widgetDeleteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
-  containerDropSubscription!: Subscription;
   getHandleAccordionDelete!: Subscription;
   getHandleAccordionDrop!: Subscription;
   dragStartSubscription!: Subscription;
@@ -170,12 +169,6 @@ export class UiBuilderComponent {
         this.collection = 'navbars';
       }
     });
-
-    this.containerDropSubscription = this.commonService
-      .getHandleContainerDrop()
-      .subscribe((containerKey: string) => {
-        this.updateUibuilderOnContainerDrop(containerKey);
-      });
 
     this.applyFilterSubscription = this.commonService
       .getApplyFilterListener()
@@ -903,7 +896,7 @@ export class UiBuilderComponent {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          let elementDelete: any = previousWidget.el;
+          let elementDelete : any = newWidget.el
           this.grid.removeWidget(elementDelete);
           console.log(
             '...inside ui builder',
@@ -971,65 +964,6 @@ export class UiBuilderComponent {
       this.grid.on('dragstop', (event) => {
         this.uiFieldDragStop = true;
       });
-    }
-  }
-
-  updateUibuilderOnContainerDrop(containerKey: string) {
-    console.log('This is the key', this.child[containerKey], containerKey);
-
-    if (this.child[containerKey]) {
-      let droppedContainerLayout = this.child[containerKey][1240].layout;
-      let droppedContainerX = droppedContainerLayout.x;
-      let droppedContainerY = droppedContainerLayout.y;
-
-      let childKeys = Object.keys(this.child);
-
-      childKeys.forEach((childKey: string) => {
-        let childContainerLayout = this.child[childKey][1240].layout;
-        let childContainerX = childContainerLayout.x;
-        let childContainerY = childContainerLayout.y;
-
-        // if (droppedContainerX == childContainerX && childContainerY > droppedContainerY) {
-        //   this.totalFormUpdates++;
-        // }
-      });
-      //jacob
-      // if (this.totalFormUpdates == 0) {
-      //   this.updateDroppedFormHeight(formKey);
-      // }
-
-      // childKeys.forEach((childKey: string) => {
-      //   let childFormLayout = this.child[childKey][1240].layout;
-      //   let childFormX = childFormLayout.x;
-      //   let childFormY = childFormLayout.y;
-
-      //   if (droppedFormX == childFormX && childFormY > droppedFormY) {
-      //     let fields: FieldInterface = {};
-      //     let fieldViews: FieldInterface = {};
-      //     let extra = {};
-      //     getBifurcatedDataFromField(
-      //       flattenObj(this.child[childKey]),
-      //       fields,
-      //       fieldViews,
-      //       extra,
-      //     );
-      //     fieldViews = unflattenObject(fieldViews);
-      //     fieldViews[1240].layout.y += 2;
-      //     const userCredentials = this.commonService.getUserCredentials();
-      //     const fieldViewData = {
-      //       orgs_id: userCredentials.orgId,
-      //       // departments_id: '00000001',
-      //       users_id: userCredentials.userId,
-      //       roles_id: userCredentials.roleId,
-      //       data: { view: { ...fieldViews } },
-      //       collection: 'fieldviews',
-      //       // "viewMapId": "00000001",
-      //       query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
-      //     };
-      //     console.log('Update this form', fieldViewData);
-      //     this.callUpdateFieldViewAPI(fieldViewData, formKey);
-      //   }
-      // });
     }
   }
 

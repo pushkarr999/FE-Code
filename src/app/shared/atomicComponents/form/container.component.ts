@@ -1030,6 +1030,7 @@ export class ContainerComponent {
       extra,
     );
     fieldViews = unflattenObject(fieldViews);
+    console.log('delele');
     fieldViews[1240].layout.rows -= 2;
     const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
@@ -1484,6 +1485,12 @@ export class ContainerComponent {
           field: floatingWindow,
           action: 'create',
         });
+        // this.commonService.setHandleContainerDrop(this.element._id || '');AAAAAAAAAAAAAAAAAAAAAAA
+        console.log('approaching update height',obj)
+
+        this.onAddContainerItems(id);
+        // this.updateContainerHeight();
+
         this.commonService.changePage(0);
         // window.dispatchEvent(new Event('resize'));
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -1520,6 +1527,202 @@ export class ContainerComponent {
     }
     // ! ---------------------------
   }
+//not needed
+  uOpdateContainernFormDro(formKey: string) {
+    console.log('This is the key', this.child[formKey], formKey);
+
+    if (this.child[formKey]) {
+      let droppedFormLayout = this.child[formKey][1240].layout;
+      let droppedFormX = droppedFormLayout.x;
+      let droppedFormY = droppedFormLayout.y;
+
+      let childKeys = Object.keys(this.child);
+
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormX = childFormLayout.x;
+        let childFormY = childFormLayout.y;})}}
+
+//this function increases the height of the container on adding new items based on the heights and position of contents
+  onAddContainerItems(field_id: string){
+    console.log('bro This is the key', field_id);
+
+    if (this.child[field_id]) {
+      console.log("entered child")
+      let droppedItemrow = this.child[field_id][1240].layout.rows;
+      console.log("entered child",droppedItemrow)
+      let droppedItemLayout = this.child[field_id][1240].layout;
+      let droppedItemX = droppedItemLayout.x;
+      let droppedItemY = droppedItemLayout.y;
+
+      let childKeys = Object.keys(this.child);
+      let maxHeightX1 : number = 0;
+      let maxHeightX2 : number = 0;
+
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormX = childFormLayout.x;
+        let childFormY = childFormLayout.y;
+        console.log('nani',maxHeightX1,maxHeightX2)
+        if(childFormX == 0 && childFormY>=maxHeightX1 ){maxHeightX1 = childFormY}
+        if(childFormX == 1 && childFormY>=maxHeightX2 ){ maxHeightX2 = childFormY}
+        console.log(maxHeightX1,maxHeightX2,'maxheights')
+      })
+
+
+      if(droppedItemX == 0 ){
+        // if((maxHeightX1 + droppedItemrow + 2) - maxHeightX2 > 0){
+        //   this.updateContainerHeight((maxHeightX1 + droppedItemrow + 2) - maxHeightX2)
+        //   console.log('dropping in x0, extra height:',(maxHeightX1 + droppedItemrow) - maxHeightX2)
+        // }
+        this.updateContainerHeight(-10)
+        console.log('dropping -2')
+
+      }
+      if(droppedItemX == 1){
+        console.log("inside iffff",maxHeightX2 , droppedItemrow+ 2, maxHeightX1  )
+        if((maxHeightX2 + droppedItemrow +2) - maxHeightX1 > 0){
+
+          this.updateContainerHeight((maxHeightX2 + droppedItemrow + 2) - maxHeightX1)
+          console.log('dropping in x1, extra height:',(maxHeightX2 + droppedItemrow + 2 ) - maxHeightX1)
+        }
+      }
+
+      }
+
+  }
+
+//this function decreases the height of the container on deleting items based on the heights and position of contents
+  onDeleteContainerItems(){
+
+  }
+
+   //This function increases the height of the container in which new element is dropped
+   updateContainerHeight(height: number) {
+    let fields: FieldInterface = {};
+    let fieldViews: FieldInterface = {};
+    let extra = {};
+    console.log( fieldViews,'delulu' )
+    getBifurcatedDataFromField(
+      flattenObj(this.element),
+      fields,
+      fieldViews,
+      extra,
+    );
+    fieldViews = unflattenObject(fieldViews);
+    fieldViews[1240].layout.rows += height;
+    console.log(fieldViews,'delulu' )
+
+    const userCredentials = this.commonService.getUserCredentials();
+    const fieldViewData = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: { view: { ...fieldViews } },
+      collection: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.element.fieldviews_id]]],
+    };
+
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI', fieldViewResult);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: fieldViewResult.message,
+          },
+        });
+        this.commonService.changePage(0);
+        console.log(
+          'fieldView updated',
+          fieldViewResult,
+          this.totalFormUpdates,
+        );
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('error while updating', error);
+      },
+    );
+  }
+
+
+  updateContainerHeightAfterDelete() {
+    let fields: FieldInterface = {};
+    let fieldViews: FieldInterface = {};
+    let extra = {};
+    console.log( fieldViews,'delulu' )
+    getBifurcatedDataFromField(
+      flattenObj(this.element),
+      fields,
+      fieldViews,
+      extra,
+    );
+    fieldViews = unflattenObject(fieldViews);
+    fieldViews[1240].layout.rows -= 2;
+    console.log(fieldViews,'delulu' )
+
+    const userCredentials = this.commonService.getUserCredentials();
+    const fieldViewData = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: { view: { ...fieldViews } },
+      collection: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.element.fieldviews_id]]],
+    };
+
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI', fieldViewResult);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: fieldViewResult.message,
+          },
+        });
+        this.commonService.changePage(0);
+        console.log(
+          'fieldView updated',
+          fieldViewResult,
+          this.totalFormUpdates,
+        );
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('error while updating', error);
+      },
+    );
+  }
+
 
   onPositionChangedContainer(item: string) {
     if (this.magicModeEnabled) {

@@ -78,7 +78,6 @@ export class CommonService {
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
   private containerDragOver = new Subject<string>();
-  private handleContainerDrop = new Subject<string>();
   private handleFormDrop = new Subject<string>();
   private handleFormDelete = new Subject<string>();
   private handleAccordionDrop = new Subject<string>();
@@ -292,10 +291,6 @@ export class CommonService {
     return this.handleFormDrop.asObservable();
   }
 
-  getHandleContainerDrop() {
-    return this.handleContainerDrop.asObservable();
-  }
-
   getHandleAccordionDelete() {
     return this.handleAccordionDelete.asObservable();
   }
@@ -319,9 +314,6 @@ export class CommonService {
   }
   setHandleFormDrop(formKey: string) {
     this.handleFormDrop.next(formKey);
-  }
-  setHandleContainerDrop(containerKey: string) {
-    this.handleContainerDrop.next(containerKey);
   }
   setHandleAccordionDelete(accordionKey: string) {
     this.handleAccordionDelete.next(accordionKey);
