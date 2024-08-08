@@ -690,7 +690,6 @@ export class ContainerComponent {
       this.grid.setStatic(false);
 
       this.grid.opts.disableDrag = false;
-      this.grid.movable('.grid-stack-item', true);
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
@@ -726,6 +725,10 @@ export class ContainerComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+          //delete dropped widget
+          let elementDelete: any = previousWidget.el;
+          this.grid.removeWidget(elementDelete);
+
           console.log('Listening to events in container dropped');
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content',

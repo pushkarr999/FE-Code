@@ -606,7 +606,7 @@ export class AccordionComponent implements AfterViewInit {
       this.grid.setStatic(false);
 
       this.grid.opts.disableDrag = false;
-      this.grid.movable('.grid-stack-item', true);
+      this.grid.disable(false);
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
@@ -641,6 +641,10 @@ export class AccordionComponent implements AfterViewInit {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+          //delete dropped widget
+          let elementDelete: any = previousWidget.el;
+          this.grid.removeWidget(elementDelete);
+
           console.log('This is dropped in accordion', previousWidget.el);
           this.commonService.setWidgetDropped(previousWidget.el);
 

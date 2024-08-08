@@ -789,7 +789,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.grid.setStatic(false);
 
       this.grid.opts.disableDrag = false;
-      this.grid.movable('.grid-stack-item', true);
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
@@ -820,6 +819,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+          //delete dropped widget
+          let elementDelete: any = previousWidget.el;
+          this.grid.removeWidget(elementDelete);
+
           console.log('This is dropped', previousWidget.el);
 
           console.log('All grid items', this.grid.save());
