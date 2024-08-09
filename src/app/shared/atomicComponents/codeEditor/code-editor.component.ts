@@ -21,8 +21,16 @@ export class CodeEditorComponent implements AfterViewInit {
   // editorValue: any;
 
   ngOnInit() {
-    console.log('code editor initiated', structuredClone(this.inputValue));
-    this.inputValue = JSON.stringify(this.inputValue, null, 2);
+    console.log('code editor initiated', structuredClone(this.inputValue),typeof this.inputValue);
+    // this.inputValue = '{height:"2rem", width: "2rem",}'
+
+    if(typeof this.inputValue=='string') {
+      console.log("parsing code");
+      
+this.inputValue=JSON.parse(this.inputValue)
+    }
+    this.inputValue = JSON.stringify(this.inputValue, null, 3);
+    
   }
 
   ngAfterViewInit(): void {
@@ -35,7 +43,7 @@ export class CodeEditorComponent implements AfterViewInit {
     );
 
     // content to be shown in code editor
-    this.aceEditor.session.setValue(`${this.inputValue}`);
+    this.aceEditor.session.setValue(`${this.inputValue}`);//  '{height:"2rem", width: "2rem",}'
 
     this.aceEditor.setTheme('ace/theme/twilight');
     this.aceEditor.session.setMode('ace/mode/scss');
@@ -47,7 +55,7 @@ export class CodeEditorComponent implements AfterViewInit {
   }
   getEditorValue() {
     let editorValue = this.aceEditor.getValue();
+    console.log('code value..', structuredClone(editorValue), this.element);
     this.element.fValue = editorValue;
-    // console.log('code value..', structuredClone(editorValue), this.element);
   }
 }

@@ -37,7 +37,7 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
           key,
           structuredClone(obj),
           structuredClone(obj[key]),
-          !isNotPresent(obj[key]),
+          !isNotPresent(obj[key])
         );
       }
       if (!isNotPresent(obj[key])) {
@@ -58,7 +58,7 @@ export const makeGridsterPolicy = (
   resourceCount?: number,
   resourcePerPage?: number,
   activePage?: number,
-  commonService?: CommonService,
+  commonService?: CommonService
 ) => {
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
@@ -111,7 +111,7 @@ export const makeGridsterPolicy = (
             structuredClone(fields[fieldIndex].label),
             isVisible,
             // canEdit,
-            roleId,
+            roleId
           );
         }
       }
@@ -142,7 +142,7 @@ export const makeGridsterPolicy = (
         resourceCount,
         resourceCount,
         activePage,
-        commonService,
+        commonService
       );
     }
   }
@@ -155,11 +155,11 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
     const newData = getFilteredData(
       data,
       field.edit.condition.dependentField as string[],
-      field.key as string,
+      field.key as string
     );
     const functionExpression = evaluateFunction(
       field.edit.condition.expr,
-      newData,
+      newData
     );
     console.log('EVALUATING edit CONDITION', functionExpression);
 
@@ -170,7 +170,7 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
 export const getFilteredData = (
   data: any,
   fields: string[],
-  fieldKey: string,
+  fieldKey: string
 ) => {
   data = structuredClone(data);
   const newData: any = {};
@@ -188,11 +188,11 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
     const newData = getFilteredData(
       data,
       field.visible.condition.dependentField as string[],
-      field.key as string,
+      field.key as string
     );
     const functionExpression = evaluateFunction(
       field.visible.condition.expr,
-      newData,
+      newData
     );
     console.log('EVALUATING visible CONDITION', functionExpression);
 
@@ -433,8 +433,11 @@ export const flattenObj = (ob: any, parentKey = '', flattened = {}) => {
       i != 'theme' &&
       i != 'layout' &&
       i != '1240.layout' &&
+      i != '1240.theme' &&
       i !== 'cta' && // !CHECK PLEASE
       i !== 'affected' &&
+      !i.includes('theme') &&
+      !i.includes('layout') &&
       !Array.isArray(ob[i])
     ) {
       const temp = flattenObj(ob[i]);
@@ -472,7 +475,7 @@ export const getRecursiveFvalue = (
   policy: any,
   fields: any,
   fieldViews: any,
-  extra: any,
+  extra: any
 ) => {
   for (let field in policy) {
     if (
@@ -504,7 +507,7 @@ export const getBifurcatedDataFromField = (
   mergedField: any,
   fields: any,
   fieldViews: any,
-  extra: any,
+  extra: any
 ) => {
   for (let field in mergedField) {
     console.log('$$ KEY ', field);
@@ -525,7 +528,7 @@ export const getKeysFromObject = (
   tableElementKey?: string,
   tableKeys?: { key: string; elementType: number }[] | undefined,
   tableViewIds?: string[],
-  tableProjection?: any,
+  tableProjection?: any
 ) => {
   if (mapObject !== undefined) {
     for (let obj in mapObject) {
@@ -566,7 +569,7 @@ export const getKeysFromObject = (
               fieldviews,
               mapObject[obj].key,
               tableKeys,
-              tableViewIds,
+              tableViewIds
             );
           } else {
             keys[mapObject[obj].key] = 1;
@@ -576,7 +579,7 @@ export const getKeysFromObject = (
               fieldviews,
               '',
               tableKeys,
-              tableViewIds,
+              tableViewIds
             );
           }
         } else {
@@ -586,7 +589,7 @@ export const getKeysFromObject = (
             fieldviews,
             '',
             tableKeys,
-            tableViewIds,
+            tableViewIds
           );
         }
       } else {
@@ -612,7 +615,7 @@ export const getKeysFromViewMap = (
   fieldviews: string[],
   tableKeys?: { key: string; elementType: string }[] | any,
   tableViewIds?: string[],
-  tableProjection?: any,
+  tableProjection?: any
 ) => {
   if (!isNotPresent(viewMap['header'])) {
     let header: { [key: string]: viewMapHelperInterface } = viewMap['header'];
@@ -623,7 +626,7 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
+      tableProjection
     );
   }
   if (!isNotPresent(viewMap['body'])) {
@@ -635,7 +638,7 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
+      tableProjection
     );
   }
   if (!isNotPresent(viewMap['footer'])) {
@@ -647,7 +650,7 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
+      tableProjection
     );
   }
   return [keys, fieldviews, tableKeys, tableViewIds];
@@ -709,7 +712,7 @@ export const insertIntoViewMap = (
   viewMap: { [key: string]: viewMapHelperInterface } | undefined,
   gridKey: string | number,
   obj: any,
-  id: string,
+  id: string
 ) => {
   if (viewMap !== undefined) {
     let keys = Object.keys(viewMap);
@@ -757,7 +760,7 @@ export const insertIntoViewMap = (
 
 export const removeFromViewMap = (
   viewMap: { [key: string]: any } | undefined,
-  fieldViewId: string | undefined,
+  fieldViewId: string | undefined
 ): boolean => {
   let removedFieldViewId = false;
 
@@ -782,7 +785,7 @@ export const removeFromViewMap = (
 export function getPartialEditValue(
   formFields: any,
   validationValue: any,
-  returnValue: any = {},
+  returnValue: any = {}
 ) {
   for (let key in formFields) {
     // Check if the key exists in the second object
@@ -824,7 +827,7 @@ export function updateKeyInViewMap(
   viewMap: any,
   fieldId: any,
   fieldViewId: any,
-  newKey: any,
+  newKey: any
 ): boolean {
   let shouldStop = false;
   for (const key in viewMap) {
@@ -837,7 +840,7 @@ export function updateKeyInViewMap(
         viewMap[key].childs,
         fieldId,
         fieldViewId,
-        newKey,
+        newKey
       );
     }
   }
@@ -851,7 +854,7 @@ export function newGETFormat(
   query: any,
   tableSkip: string,
   tableLimit: string,
-  tableSort: string,
+  tableSort: string
 ): any {
   console.log('This is the projection', projection);
   let projectionKeys = Object.keys(projection);
@@ -896,7 +899,7 @@ export function parseInfixToJSON(infix: string): Expression {
 function tokenize(infix: string): string[] {
   return (
     infix.match(
-      /\(|\)|[\w.]+|==|!=|>|<|>=|<=|and|or|"[^"]*"|True|False|\d+/g,
+      /\(|\)|[\w.]+|==|!=|>|<|>=|<=|and|or|"[^"]*"|True|False|\d+/g
     ) || []
   );
 }
@@ -1022,7 +1025,7 @@ export function flattenExpression(expr: Expression): Expression {
       // If the sub-expression has the same operator as the parent,
       // add its expressions to the parent's level
       flattenedExpressions = flattenedExpressions.concat(
-        flattenedSubExpr.expression || [flattenedSubExpr],
+        flattenedSubExpr.expression || [flattenedSubExpr]
       );
     } else {
       // Otherwise, add the sub-expression as is

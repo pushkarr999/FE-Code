@@ -129,6 +129,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   }
 
   ngAfterViewInit() {
+    // if(this.element && this.element["1240.theme"]) this.element["1240.theme"] = JSON.stringify(this.element["1240.theme"]);
     setTimeout(() => {
       this.initializeGridStack();
     }, 100);
