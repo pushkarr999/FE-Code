@@ -933,7 +933,7 @@ function parseExpression(tokens: string[]): Expression {
 
 function parseComparison(tokens: string[]): Expression {
   const [field, op, value] = tokens;
-  console.log('tokens:', tokens, field, op, value,typeof(value));
+  console.log('tokens:', tokens, field, op, value);
   return {
     field,
     operator: convertOperator(op),
