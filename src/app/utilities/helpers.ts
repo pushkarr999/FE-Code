@@ -908,7 +908,7 @@ function parseExpression(tokens: string[]): Expression {
 
 function parseComparison(tokens: string[]): Expression {
   const [field, op, value] = tokens;
-  console.log('tokens:', tokens, field, op, value);
+  console.log('tokens:', tokens, field, op, value,typeof(value));
   return {
     field,
     operator: convertOperator(op),
@@ -939,7 +939,7 @@ function convertValue(value: string): any {
   if (value === 'true') return true;
   if (value === 'false') return false;
   if (value.startsWith('"') && value.endsWith('"')) return value.slice(1, -1);
-  if (!isNaN(Number(value))) return Number(value);
+  // if (!isNaN(Number(value))) return Number(value);
 
   return value;
 }
