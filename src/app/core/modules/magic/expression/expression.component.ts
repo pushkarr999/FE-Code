@@ -160,7 +160,10 @@ export class ExpressionComponent implements OnInit {
     // element.label = element.fValue;
     // element.data.unshift(structuredClone(element.fValue));
     console.log('expression ', this.expression);
-    if (this.expression.expression != undefined) {
+    if (
+      this.expression.expression != undefined &&
+      this.expression.expression.length > 0
+    ) {
       const currentIndex = element.data.findIndex(
         (option: any) => option.value === element.value,
       );

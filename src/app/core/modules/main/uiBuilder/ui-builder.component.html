@@ -111,6 +111,7 @@
             [viewMap]="viewMap"
             [gridKey]="item.key"
             [viewMapId]="viewMapId"
+            [sfgData]="sfgData"
           ></app-table>
         </div>
 
@@ -292,6 +293,7 @@
             [element]="item.value['1240']"
             [magicModeEnabled]="magicModeEnabled"
             [viewMap]="viewMap"
+            [viewMapType]="viewMapType"
             [viewMapId]="viewMapId"
             [gridKey]="item.key"
             [gridFieldKey]="item.value.key || ''"
@@ -411,7 +413,10 @@
               'TOGGLE'
           "
         >
-          <app-toggle [element]="item.value['1240']"></app-toggle>
+          <app-toggle
+            [element]="item.value['1240']"
+            [magicModeEnabled]="magicModeEnabled"
+          ></app-toggle>
         </div>
 
         <div
@@ -510,6 +515,7 @@
             [element]="item.value"
             [viewMap]="viewMap"
             [viewMapId]="viewMapId"
+            [viewMapType]="viewMapType"
             [gridKey]="item.key"
             [gridFieldKey]="item.value.key || ''"
           ></app-container>

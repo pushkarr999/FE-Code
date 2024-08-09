@@ -3,7 +3,7 @@
     class="expansionClass"
     [customStyle]="element"
     hideToggle="true"
-    [expanded]="true"
+    [expanded]="magicModeEnabled"
     (opened)="expansionPanelOpened()"
     (closed)="expansionPanelClosed()"
     [disabled]="magicModeEnabled ? true : false"

@@ -247,7 +247,11 @@ export class FilterComponent {
     filterAndGroupBy: Array<string>;
     completeQuery: string;
     saved_section: string;
+    searchText: string;
+    query: string;
+    groupBy: string;
   };
+  searchText!: string;
   testFlag: boolean = false;
 
   policyUpdate: BehaviorSubject<any> = new BehaviorSubject<any>('');
@@ -315,7 +319,6 @@ export class FilterComponent {
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .subscribe((page: number) => {
-        // console.log("pagelistener", structuredClone(this.filterPolicy['body']));
         // this.getViewMap('00000009');
       });
 
@@ -486,6 +489,22 @@ export class FilterComponent {
     console.log('initialized..', this.bodyGrid);
   }
 
+  search(searchElement: any) {
+    console.log(
+      'searching...',
+      structuredClone(searchElement),
+      structuredClone(this.savedFilter),
+    );
+    this.searchText = searchElement.fValue;
+    this.commonService.updateApplyFilterListener({
+      filterAndGroupBy: [''],
+      completeQuery: '',
+      saved_section: '',
+      searchText: this.searchText,
+      query: this.savedFilter?.query || '',
+      groupBy: this.savedFilter?.groupBy || '',
+    });
+  }
   getViewMap(_id: string) {
     // const data = {
     //   orgs_id: '00000002',
@@ -508,7 +527,7 @@ export class FilterComponent {
       roles_id: userCredentials.roleId,
       actionType: 3,
       key: this.viewMapKey,
-      source: this.collection,
+      collection: this.collection,
       viewType: 3,
     };
     this.loading = true;
@@ -555,7 +574,7 @@ export class FilterComponent {
       query,
     );
 
-    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '', '');
 
     // const data = {
     //   orgs_id: '00000002',
@@ -648,7 +667,7 @@ export class FilterComponent {
   menuOpened() {
     this.testFlag = true;
     console.log('... menu opened');
-    this.commonService.setFilterMenuOpen();
+    // this.commonService.setFilterMenuOpen();
     if (!this.isMagicModeEnabled) this.getViewMap('');
     // this.filterIcon.openMenu();
     // this.filterMenu.openMenu();

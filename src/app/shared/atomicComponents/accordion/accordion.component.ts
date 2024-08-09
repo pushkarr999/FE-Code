@@ -107,7 +107,7 @@ export class AccordionComponent implements AfterViewInit {
     { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
     { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
   ];
-  magicModeEnabled: boolean = false;
+  magicModeEnabled: boolean = true;
   listeningGridEvents: boolean = false;
   newField: any;
   previousStateOfGrid: any;
@@ -225,7 +225,24 @@ export class AccordionComponent implements AfterViewInit {
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
+
+        //this condition deselects item when add tab is clicked
+        if (
+          preSelectedElement.key !== '' &&
+          preSelectedElement.grid == GRID_TYPES[7] &&
+          elementKey.grid !== GRID_TYPES[7] &&
+          this.gridsterPolicy[preSelectedElement.key] !== undefined &&
+          elementKey.key == 'addTab'
+        ) {
+          const element = document.getElementById(
+            preSelectedElement.key + this.gridKey + 'accordion',
+          );
+          // console.log('add tab if', element);
+          if (element !== undefined && element !== null)
+            this.renderer.setStyle(element, 'border', 'none');
+        }
       });
+
     this.commonService.getMagicModeToggle().subscribe((mode) => {
       this.magicModeEnabled = mode['isMagicEnabled'] as boolean;
     });
@@ -294,18 +311,30 @@ export class AccordionComponent implements AfterViewInit {
     // this.child=this.element['1240'].childs||{}
     console.log('Accordion element ', this.element);
     console.log('Accordion gridstack ', this.gridsterPolicy);
-    if (this.router.url.includes('magic')) {
-      this.magicModeEnabled = true;
-    }
-    if (this.magicModeEnabled) {
-      this.gridstackEventListeners();
-    } else {
-      this.gridstackBlockEventListeners();
-      // setTimeout(() => {
-      //   if(this.element._id)
-      //   this.commonService.setAccordionOpenEvent(this.element._id, 'close')
-      // }, 100);
-    }
+    setTimeout(() => {
+      if (this.router.url.includes('magic')) {
+        this.magicModeEnabled = true;
+      } else {
+        this.magicModeEnabled = false;
+      }
+      this.initializeGrisStack();
+      if (!this.magicModeEnabled) {
+        this.expansionPanelClosed();
+      }
+      if (this.magicModeEnabled) {
+        this.gridstackEventListeners();
+      } else {
+        this.gridstackBlockEventListeners();
+        // setTimeout(() => {
+        //   if(this.element._id)
+        //   this.commonService.setAccordionOpenEvent(this.element._id, 'close')
+        // }, 100);
+        console.log('CLOSING ACCORDION');
+        // setTimeout(() => {
+        // this.expansionPanelClosed();
+        // }, 200);
+      }
+    }, 100);
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
       .subscribe((element: any) => {
@@ -331,18 +360,34 @@ export class AccordionComponent implements AfterViewInit {
               return valueA - valueB;
             });
 
-            const fieldViewToBeDeleted = {
-              orgs_id: '00000002',
-              // departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000011',
-              collection: 'fieldviews',
-              query: [
-                ['_id', 'in', [element.fieldviews_id]],
-                // more array can be added
-              ],
-            };
-            this.backendService.delete(fieldViewToBeDeleted).subscribe(
+            let fieldType = element['fieldType'];
+
+            const userCredentials = this.commonService.getUserCredentials();
+            let data = {};
+            if (fieldType == 'fieldview') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fieldviews',
+                query: [
+                  ['_id', 'in', [element.fieldviews_id]],
+                  // more array can be added
+                ],
+              };
+            } else if (fieldType == 'field') {
+              data = {
+                orgs_id: userCredentials.orgId,
+                users_id: userCredentials.userId,
+                roles_id: userCredentials.roleId,
+                collection: 'fields',
+                query: [
+                  ['_id', 'in', [element._id]],
+                  // more array can be added
+                ],
+              };
+            }
+            this.backendService.delete(data).subscribe(
               (result) => {
                 console.log('!! response from delete', result);
                 let removedFieldViewId = false;
@@ -511,6 +556,11 @@ export class AccordionComponent implements AfterViewInit {
         },
       };
 
+      if (!this.magicModeEnabled) {
+        console.log('ROW: magic mode');
+        rowOptions.minRow = policyKeys.length;
+        rowOptions.maxRow = policyKeys.length;
+      }
       this.grid = GridStack.init(rowOptions, element);
       console.log('ELEMENT IN ACCORDION grid', this.grid);
       this.gridstackEventListeners();
@@ -556,7 +606,7 @@ export class AccordionComponent implements AfterViewInit {
       this.grid.setStatic(false);
 
       this.grid.opts.disableDrag = false;
-      this.grid.movable('.grid-stack-item', true);
+      this.grid.disable(false);
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
@@ -591,6 +641,10 @@ export class AccordionComponent implements AfterViewInit {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+          //delete dropped widget
+          let elementDelete: any = previousWidget.el;
+          this.grid.removeWidget(elementDelete);
+
           console.log('This is dropped in accordion', previousWidget.el);
           this.commonService.setWidgetDropped(previousWidget.el);
 

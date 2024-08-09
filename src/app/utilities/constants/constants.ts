@@ -12,6 +12,13 @@ export const VIEW_MAP_TYPE: EnumInterface = {
   2: 'DETAIL',
   3: 'SEARCH',
 };
+
+export const SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = {
+  0: 'DONT_SHOW_FIELDS_AND_FIELDVIEWS',
+  1: 'DONT_SHOW_FIELDS',
+  2: 'DONT_SHOW_FIELDVIEWS',
+  3: 'SHOW_BOTH_FIELDS_AND_FIELDVIEWS',
+};
 export const VAL_REPRESENTATION: EnumInterface = {
   //! If changing any value then also change EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION
   0: 'TEXT',

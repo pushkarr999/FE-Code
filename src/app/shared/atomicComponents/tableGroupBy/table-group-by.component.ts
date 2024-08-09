@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -8,7 +8,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./table-group-by.component.scss'],
 })
 export class TableGroupByComponent {
-  @Input() dataSource!: MatTableDataSource<any>;
+  // @Input() dataSource!: MatTableDataSource<any>;
+  @Input() dataSource!: any;
   @Input() column: any;
   @Input() type!: string;
 
@@ -17,8 +18,19 @@ export class TableGroupByComponent {
   dynamicHeight: number = 500;
   @Input() element!: FieldInterface;
 
+  @Output() panelOpenedEvent = new EventEmitter<any>();
+  @Output() panelClosedEvent = new EventEmitter<any>();
+
   ngOnInit() {
     this.dynamicHeight = this.dataSource.data.length * 52;
+  }
+
+  panelOpened(group: any) {
+    this.panelOpenedEvent.emit(group);
+  }
+
+  panelClosed(group: any) {
+    this.panelClosedEvent.emit(group);
   }
 
   callCta(element: any) {}

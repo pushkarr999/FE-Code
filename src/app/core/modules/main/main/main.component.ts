@@ -2204,8 +2204,6 @@ export class MainComponent {
 
         console.log('!! response from getViewMap', result);
 
-        this.isLoading = false;
-
         this.viewMap = result.result.viewmaps[0].view;
         this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;
@@ -2233,7 +2231,8 @@ export class MainComponent {
       },
       (err) => {
         console.log('!! error from getViewMap', err);
-        this.logout();
+        // this.logout();
+        this.isLoading = false;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -2248,7 +2247,7 @@ export class MainComponent {
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
-    let newFieldFormat = newGETFormat(projection, '', '', query, '', '');
+    let newFieldFormat = newGETFormat(projection, '', '', query, '', '', '');
 
     console.log('projection', projection);
     const objectKeys = Object.keys(projection);
@@ -2739,10 +2738,12 @@ export class MainComponent {
   }
 
   logout() {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    sessionStorage.removeItem('accessToken');
-    sessionStorage.removeItem('refreshToken');
+    // localStorage.removeItem('accessToken');
+    // localStorage.removeItem('refreshToken');
+    // sessionStorage.removeItem('accessToken');
+    // sessionStorage.removeItem('refreshToken');
+    localStorage.clear();
+    sessionStorage.clear();
     this.router.navigate(['/login']);
   }
 

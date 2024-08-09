@@ -25,7 +25,7 @@
       [(ngModel)]="element.fValue"
       [disabled]="!element.canEdit"
       matInput
-      [disabled]="!element.canEdit"
+      [disabled]="!element.canEdit || magicModeEnabled"
       [placeholder]="
         element.valRepresentation == 29 ? '*****' : element.placeholder || ''
       "

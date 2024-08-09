@@ -210,7 +210,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     );
     if (
       this.expressionBuilderArray.expression != undefined &&
-      expressionBuilderKeys.length > 0
+      this.expressionBuilderArray.expression.length > 0
     ) {
       this.expressionBuilderArray.expression.push({
         field: '_id',
@@ -347,6 +347,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         console.log('EXPRESSionBUILDERARRay ', this.expressionBuilderArray);
       },
       (err: any) => {
+        this.isLoading = false;
         console.log('getExistingFields error: ', err);
       },
     );

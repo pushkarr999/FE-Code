@@ -193,6 +193,9 @@ td {
 .checkBoxInput {
   cursor: pointer;
 }
+input[type="checkbox"]:disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
 
 .columnHeight {
   height: auto !important;
@@ -216,10 +219,18 @@ td {
 }
 
 .listViewSelect {
-  width: 16px;
-  margin-top: 0.25rem;
-  margin-left: 0.5rem;
+  position: absolute;
   cursor: pointer;
+  width: 16px;
+  top: 0;
+}
+
+.tableSelect {
+  display: flex;
+  width: 34px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
 }
 
 .tableBody {
@@ -250,8 +261,9 @@ td {
 .emptyColumn {
   height: 34px;
   z-index: 100;
-
-  position: absolute;
+  top: 0;
+  // width: 100%;
+  position: sticky;
   background-color: var(--table-header-color);
 }
 
@@ -267,6 +279,7 @@ td {
 
 .emptyTableSpace {
   position: absolute;
+  margin-top: -34px;
   right: 0;
   height: 100%;
   background: repeating-linear-gradient(
@@ -313,14 +326,6 @@ td {
 
 ::ng-deep .grid-stack > .grid-stack-item {
   min-width: 0 !important;
-}
-
-.emptyColumn {
-  height: 34px;
-  z-index: 100;
-
-  position: absolute;
-  background-color: var(--table-header-color);
 }
 
 .tableClass {

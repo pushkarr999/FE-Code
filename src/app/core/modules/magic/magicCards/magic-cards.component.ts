@@ -13,6 +13,7 @@ export class MagicCardsComponent {
     data: any;
     label: string;
     help?: string;
+    type: number;
   };
 
   @ViewChild('cardContainer') cardContainer!: ElementRef;
