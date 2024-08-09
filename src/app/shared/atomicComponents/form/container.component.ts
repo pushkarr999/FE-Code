@@ -444,6 +444,10 @@ export class ContainerComponent {
                       console.log('!! response from updateAPI', result);
                       this.grid.removeWidget(widget);
                       this.commonService.setCompleteViewMap(result.data);
+                      //delete space from container
+                      console.log('deleting space from container : ',element)
+                      this.onDeleteContainerItems(element._id)
+                      this.commonService.changePage(0);
                       // this.notifyMain();
                       this.snackBar.openFromComponent(ToasterComponent, {
                         duration: 5000,
@@ -995,6 +999,7 @@ export class ContainerComponent {
             title: fieldViewResult.message,
           },
         });
+        this.updateContainerHeight(2)
         this.commonService.changePage(0);
         console.log(
           'fieldView updated',
@@ -1546,7 +1551,6 @@ export class ContainerComponent {
 //this function increases the height of the container on adding new items based on the heights and position of contents
   onAddContainerItems(field_id: string){
     console.log('bro This is the key', field_id);
-
     if (this.child[field_id]) {
       console.log("entered child")
       let droppedItemrow = this.child[field_id][1240].layout.rows;
@@ -1561,48 +1565,102 @@ export class ContainerComponent {
 
       childKeys.forEach((childKey: string) => {
         let childFormLayout = this.child[childKey][1240].layout;
+        let childFormRows = childFormLayout.rows;
         let childFormX = childFormLayout.x;
-        let childFormY = childFormLayout.y;
-        console.log('nani',maxHeightX1,maxHeightX2)
-        if(childFormX == 0 && childFormY>=maxHeightX1 ){maxHeightX1 = childFormY}
-        if(childFormX == 1 && childFormY>=maxHeightX2 ){ maxHeightX2 = childFormY}
-        console.log(maxHeightX1,maxHeightX2,'maxheights')
+        if(childFormX == 0){
+          maxHeightX1 += childFormRows}
+        if(childFormX == 1){
+          maxHeightX2 += childFormRows}
+        console.log(maxHeightX1,maxHeightX2,'onmaxheights here')
       })
-
+      
 
       if(droppedItemX == 0 ){
-        // if((maxHeightX1 + droppedItemrow + 2) - maxHeightX2 > 0){
-        //   this.updateContainerHeight((maxHeightX1 + droppedItemrow + 2) - maxHeightX2)
-        //   console.log('dropping in x0, extra height:',(maxHeightX1 + droppedItemrow) - maxHeightX2)
-        // }
-        this.updateContainerHeight(-10)
-        console.log('dropping -2')
-
-      }
-      if(droppedItemX == 1){
-        console.log("inside iffff",maxHeightX2 , droppedItemrow+ 2, maxHeightX1  )
-        if((maxHeightX2 + droppedItemrow +2) - maxHeightX1 > 0){
-
-          this.updateContainerHeight((maxHeightX2 + droppedItemrow + 2) - maxHeightX1)
-          console.log('dropping in x1, extra height:',(maxHeightX2 + droppedItemrow + 2 ) - maxHeightX1)
+        console.log("inside iffff x0",maxHeightX1 , droppedItemrow, maxHeightX2 )
+        if((maxHeightX1-droppedItemrow) >= maxHeightX2){
+            this.updateContainerHeight(droppedItemrow + 2)
+          console.log('updated height x1: ',maxHeightX1) 
         }
+        else if(maxHeightX1 - droppedItemrow <maxHeightX2 && maxHeightX1 - maxHeightX2 > 0){
+          this.updateContainerHeight((maxHeightX1) - maxHeightX2+1)
+          console.log('dropping in x0, extra excess height:',(maxHeightX1 + droppedItemrow ) - maxHeightX2)
+          }
       }
 
+      if(droppedItemX == 1){
+        console.log("inside iffff x1",maxHeightX2-droppedItemrow , droppedItemrow, maxHeightX1  )
+        if((maxHeightX2 - droppedItemrow)  >= maxHeightX1){
+            this.updateContainerHeight(droppedItemrow + 2)
+          console.log('updated height x2: ',maxHeightX2-droppedItemrow)
+        } else if(maxHeightX2 - droppedItemrow <maxHeightX1 && maxHeightX2 - maxHeightX1 > 0){
+          this.updateContainerHeight(maxHeightX2 - maxHeightX1+1)
+          console.log('dropping in x1, extra excess height:',(maxHeightX2 ) - maxHeightX1)
+          }
+        // this.updateContainerHeight(2)
       }
-
+      }
+      
   }
 
 //this function decreases the height of the container on deleting items based on the heights and position of contents
-  onDeleteContainerItems(){
+  onDeleteContainerItems(field_id: string){
+    console.log('bro This is the key', field_id);
+    if (this.child[field_id]) {
+      console.log("entered child")
+      let droppedItemrow = this.child[field_id][1240].layout.rows;
+      console.log("entered child",droppedItemrow)
+      let droppedItemLayout = this.child[field_id][1240].layout;
+      let droppedItemX = droppedItemLayout.x;
+      let droppedItemY = droppedItemLayout.y;
 
+      let childKeys = Object.keys(this.child);
+      let maxHeightX1 : number = 0;
+      let maxHeightX2 : number = 0;
+
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormRows = childFormLayout.rows;
+        let childFormX = childFormLayout.x;
+        if(childFormX == 0){
+          maxHeightX1 += childFormRows}
+        if(childFormX == 1){
+          maxHeightX2 += childFormRows}
+        console.log(maxHeightX1,maxHeightX2,'onmaxheights here')
+      })
+      
+
+      if(droppedItemX == 0 ){
+        console.log("inside iffff x0",maxHeightX1 , droppedItemrow, maxHeightX2 )
+        if((maxHeightX1-droppedItemrow) >= maxHeightX2){
+            this.updateContainerHeight(-(droppedItemrow + 2))
+          console.log('updated height x1: ',maxHeightX1) 
+        }
+        else if(maxHeightX1 - droppedItemrow <maxHeightX2 && maxHeightX1 - maxHeightX2 > 0){
+          this.updateContainerHeight(-((maxHeightX1) - maxHeightX2+1))
+          console.log('dropping in x0, extra excess height:',(maxHeightX1 + droppedItemrow ) - maxHeightX2)
+          }
+      }
+
+      if(droppedItemX == 1){
+        console.log("inside iffff x1",maxHeightX2-droppedItemrow , droppedItemrow, maxHeightX1  )
+        if((maxHeightX2 - droppedItemrow)  >= maxHeightX1){
+            this.updateContainerHeight(-(droppedItemrow + 2))
+          console.log('updated height x2: ',maxHeightX2-droppedItemrow)
+        } else if(maxHeightX2 - droppedItemrow <maxHeightX1 && maxHeightX2 - maxHeightX1 > 0){
+          this.updateContainerHeight(-(maxHeightX2 - maxHeightX1+1))
+          console.log('dropping in x1, extra excess height:',(maxHeightX2 ) - maxHeightX1)
+          }
+        // this.updateContainerHeight(2)
+      }
+      }
   }
 
    //This function increases the height of the container in which new element is dropped
    updateContainerHeight(height: number) {
+    console.log('updating container height by :',height)
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
-    console.log( fieldViews,'delulu' )
     getBifurcatedDataFromField(
       flattenObj(this.element),
       fields,
@@ -1611,8 +1669,6 @@ export class ContainerComponent {
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows += height;
-    console.log(fieldViews,'delulu' )
-
     const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
       orgs_id: userCredentials.orgId,
@@ -1637,7 +1693,7 @@ export class ContainerComponent {
             title: fieldViewResult.message,
           },
         });
-        this.commonService.changePage(0);
+        // this.commonService.changePage(0);
         console.log(
           'fieldView updated',
           fieldViewResult,
