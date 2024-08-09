@@ -361,7 +361,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
     },
     {
-      key: 'dbConfig.type',
+      key: 'dbConfig.collectionType',
       visibleType: [12],
       fValue: false,
       label: 'Type',
@@ -942,6 +942,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             }
             if (element.field.key == 'check') {
               this.disableDelete = true;
+            } else {
+              this.disableDelete = false;
             }
             //! OLD INPUT
             // const input = {
@@ -970,6 +972,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 label: 1,
                 key: 1,
                 type: 1,
+                'dbConfig.collectionType': 1,
                 valueOptions: 1,
                 'access.control': 1,
                 'access.view': 1,
@@ -1575,8 +1578,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           console.log('Want to delete this', this.selectedElement);
           this.selectedElement['fieldType'] = 'fieldview';
           this.commonService.setWidgetDeleted(this.selectedElement);
-          this.activeTabIndex = 0;
-          this.selectTab(this.activeTabIndex, false);
+
+          setTimeout(() => {
+            this.activeTabIndex = 0;
+            this.selectTab(this.activeTabIndex, false);
+          }, 100);
         }
       });
   }
@@ -1731,6 +1737,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           };
           this.selectedElement['fieldType'] = 'field';
           this.commonService.setWidgetDeleted(this.selectedElement);
+          setTimeout(() => {
+            this.activeTabIndex = 0;
+            this.selectTab(this.activeTabIndex, false);
+          }, 100);
           // delete fieldviews
           // this.backendService.delete(fieldViewToBeDeleted).subscribe(
           //   (result) => {

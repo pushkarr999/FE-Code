@@ -896,7 +896,7 @@ export class UiBuilderComponent {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          let elementDelete : any = previousWidget.el
+          let elementDelete: any = previousWidget.el;
           this.grid.removeWidget(elementDelete);
           console.log(
             '...inside ui builder',
@@ -1465,8 +1465,8 @@ export class UiBuilderComponent {
         };
         this.createSchema(data, fieldViews);
         // this.createFields(fields, fieldViews);
+        this.commonService.changePage(0);
       }
-      this.commonService.changePage(0);
     });
   }
   throwError(message: string) {

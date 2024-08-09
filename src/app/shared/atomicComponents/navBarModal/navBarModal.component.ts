@@ -28,6 +28,8 @@ import {
   CdkDragHandle,
   moveItemInArray,
 } from '@angular/cdk/drag-drop';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 enum Mode {
   select = 1,
@@ -45,6 +47,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     // @Inject(MAT_DIALOG_DATA) public elementData: any,wwe
     public dialogRef: MatDialogRef<NavBarModalComponent>,
     private commonService: CommonService,
+    private snackBar: MatSnackBar,
     private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
@@ -158,7 +161,13 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         databaseType: this.selectedDatabase,
         foreignKey: this.selectedForeignKey,
       };
-      this.dialogRef.close(newModelData);
+      if (newModelData.label.length < 2) {
+        this.throwError('Invalid Name Format');
+      } else if (!/^[a-zA-Z]+$/.test(newModelData.key)) {
+        this.throwError('Invalid key Format');
+      } else {
+        this.dialogRef.close(newModelData);
+      }
     } else if (
       this.currentMode == 2 &&
       this.transformedKey != '' &&
@@ -170,7 +179,13 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         type: this.selectedType,
         databaseType: this.selectedDatabase,
       };
-      this.dialogRef.close(newModelData);
+      if (newModelData.label.length < 2) {
+        this.throwError('Invalid Name Format');
+      } else if (!/^[a-zA-Z]+$/.test(newModelData.key)) {
+        this.throwError('Invalid Key Format');
+      } else {
+        this.dialogRef.close(newModelData);
+      }
     }
     if (this.currentMode == 3) {
       this.dialogRef.close(this.labels[this.currentSelected - 1]); //pass data here
@@ -191,5 +206,17 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     if (!isNotPresent(item.cta) && !editMode) {
       this.commonService.callCta(item);
     }
+  }
+
+  throwError(message: string) {
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        isError: true,
+        title: message,
+      },
+    });
   }
 }

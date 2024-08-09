@@ -225,7 +225,7 @@ input[type="checkbox"]:disabled {
   top: 0;
 }
 
-.tableSelect{
+.tableSelect {
   display: flex;
   width: 34px;
   align-items: center;
@@ -260,7 +260,6 @@ input[type="checkbox"]:disabled {
 
 .emptyColumn {
   height: 34px;
-  z-index: 100;
   top: 0;
   // width: 100%;
   position: sticky;
@@ -336,6 +335,10 @@ input[type="checkbox"]:disabled {
     position: absolute;
     width: auto;
   }
+}
+
+.hoverClass:hover {
+  border-right: 2px solid #30d5c8;
 }
 
 ::ng-deep .grid-stack > .grid-stack-item {

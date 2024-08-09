@@ -785,6 +785,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
     },
   ],
 };
+
 export const NAVBAR_FIELDS: DataInterface = {
   newFields: ['0', '12'],
   components: ['3'],

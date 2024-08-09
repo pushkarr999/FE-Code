@@ -5,7 +5,10 @@
     (magicModeEnabled || (!magicModeEnabled && !emptyTable)) &&
     element._id !== undefined
   "
-  [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }"
+  [ngStyle]="{
+    visibility: gridInitialized ? 'visible' : 'hidden',
+    height: (dataSource.data.length + 1) * 32 + 8 + 'px',
+  }"
 >
   <div
     [id]="element._id + gridKey + 'tableBorder'"
@@ -30,6 +33,11 @@
       ></div>
       <div
         class="grid-stack-item"
+        [ngClass]="
+          magicModeEnabled && column.value.key !== 'check' && !itemSelected
+            ? 'hoverClass'
+            : ''
+        "
         (click)="selectItem(column.key, $event)"
         [id]="column.value.fieldviews_id + column.key"
         *ngFor="let column of columns | keyvalue: compareFn; let i = index"
@@ -182,7 +190,7 @@
     </div>
   </div>
 
-  <div class ="tableSelect" *ngIf="magicModeEnabled">
+  <div class="tableSelect" *ngIf="magicModeEnabled">
     <!-- <mat-icon
       class="listViewSelect"
       (click)="openTableProperties(element)"
@@ -197,12 +205,12 @@
       [matMenuTriggerFor]="hamburgerMenu"
     ></mat-icon>
     <mat-icon
-        *ngIf="magicModeEnabled"
-        class="iconStyle"
-        [svgIcon]="'select'"
-        (click)="selectItemTable(element._id, $event)"
-        [customStyle]="selectIcon"
-      ></mat-icon>
+      *ngIf="magicModeEnabled"
+      class="iconStyle"
+      [svgIcon]="'select'"
+      (click)="selectItemTable(element._id, $event)"
+      [customStyle]="selectIcon"
+    ></mat-icon>
   </div>
 </div>
 
@@ -212,25 +220,29 @@
     id="hamburger"
     *ngIf="sfgData.type == 'list'"
   >
-    <div
-      class="grid-stack-item"
-      *ngFor="let column of hamburgerItems | keyvalue: compareFn; let i = index"
-      [attr.gs-x]="0"
-      [attr.gs-y]="i"
-      [attr.gs-w]="12"
-      [attr.gs-h]="1"
-      [attr.gs-id]="column.key"
+    <ng-container
+      *ngFor="let column of columns | keyvalue: compareFn; let i = index"
     >
-      <div class="grid-stack-content grid-content" gs-autoPosition="false">
-        {{ column.value["1240"].label }}
-        <mat-icon
-          *ngIf="magicModeEnabled"
-          class="dragIcon"
-          [svgIcon]="'move'"
-          [customStyle]="moveIcon"
-        ></mat-icon>
+      <div
+        *ngIf="column.value.key !== 'check'"
+        class="grid-stack-item"
+        [attr.gs-x]="0"
+        [attr.gs-y]="i - 1"
+        [attr.gs-w]="12"
+        [attr.gs-h]="1"
+        [attr.gs-id]="column.key"
+      >
+        <div class="grid-stack-content grid-content" gs-autoPosition="false">
+          {{ column.value["1240"].label }}
+          <mat-icon
+            *ngIf="magicModeEnabled"
+            class="dragIcon"
+            [svgIcon]="'move'"
+            [customStyle]="moveIcon"
+          ></mat-icon>
+        </div>
       </div>
-    </div>
+    </ng-container>
   </div>
 </mat-menu>
 

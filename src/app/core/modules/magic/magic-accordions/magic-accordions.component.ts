@@ -27,6 +27,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   @Input() existingFieldList!: any[];
   @Input() element!: any;
   widgetDroppedSubscription!: Subscription;
+  widgetDeletedSubscription!: Subscription;
   draggedItem: any;
   @Input() selectedViews!: any;
 
@@ -164,6 +165,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     if (this.gridExistingFields) {
       this.gridExistingFields.destroy(false);
     }
+    if (this.widgetDeletedSubscription) {
+      this.widgetDeletedSubscription.unsubscribe();
+    }
+    if (this.widgetDroppedSubscription) {
+      this.widgetDroppedSubscription.unsubscribe();
+    }
   }
 
   destroyGrid() {
@@ -218,9 +225,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
   private initializeGridStack(): void {
     const existingFields = document.getElementById('gridExistingFields');
+    console.log('Init gridstack in accordion');
+
     if (existingFields) {
       if (this.gridExistingFields) {
-        this.gridExistingFields.destroy();
+        this.gridExistingFields.destroy(true);
       }
 
       this.gridExistingFields = GridStack.init(this.rowOptions, existingFields);
