@@ -21,16 +21,19 @@ export class CodeEditorComponent implements AfterViewInit {
   // editorValue: any;
 
   ngOnInit() {
-    console.log('code editor initiated', structuredClone(this.inputValue),typeof this.inputValue);
+    console.log(
+      'code editor initiated',
+      structuredClone(this.inputValue),
+      typeof this.inputValue,
+    );
     // this.inputValue = '{height:"2rem", width: "2rem",}'
 
-    if(typeof this.inputValue=='string') {
-      console.log("parsing code");
-      
-this.inputValue=JSON.parse(this.inputValue)
+    if (typeof this.inputValue == 'string') {
+      console.log('parsing code');
+
+      this.inputValue = JSON.parse(this.inputValue);
     }
     this.inputValue = JSON.stringify(this.inputValue, null, 3);
-    
   }
 
   ngAfterViewInit(): void {
@@ -43,7 +46,7 @@ this.inputValue=JSON.parse(this.inputValue)
     );
 
     // content to be shown in code editor
-    this.aceEditor.session.setValue(`${this.inputValue}`);//  '{height:"2rem", width: "2rem",}'
+    this.aceEditor.session.setValue(`${this.inputValue}`); //  '{height:"2rem", width: "2rem",}'
 
     this.aceEditor.setTheme('ace/theme/twilight');
     this.aceEditor.session.setMode('ace/mode/scss');

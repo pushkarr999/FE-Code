@@ -52,7 +52,7 @@ export class AuthGuard implements CanActivate {
         this.router.navigate(['/login']);
       } else {
         // this.router.navigateByUrl('list?collection=devices&key=devices');
-        this.router.navigate(['/main'])
+        this.router.navigate(['/main']);
       }
     }
 
