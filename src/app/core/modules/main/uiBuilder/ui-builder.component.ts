@@ -896,7 +896,7 @@ export class UiBuilderComponent {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          let elementDelete: any = previousWidget.el;
+          let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
           console.log(
             '...inside ui builder',

@@ -820,7 +820,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          let elementDelete: any = previousWidget.el;
+          let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
 
           console.log('This is dropped', previousWidget.el);

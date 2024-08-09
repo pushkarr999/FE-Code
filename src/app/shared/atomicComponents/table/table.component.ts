@@ -1202,6 +1202,29 @@ export class TableComponent implements OnChanges, AfterViewInit {
           preSelectedElement,
           this.columns,
         );
+        //trying to select table
+        if (
+          this.magicModeEnabled &&
+          elementKey.grid == GRID_TYPES[2] &&
+          elementKey.gridKey == this.gridKey &&
+          preSelectedElement.key !== elementKey.key
+        ) {
+          console.log('Inside table selection');
+          this.commonService.handleSelect({
+            field: this.element,
+            action: 'edit',
+          });
+          setTimeout(() => {
+            this.commonService.setSelectedElementKey(elementKey);
+          }, 100);
+          const element = document.getElementById(
+            elementKey.key + this.gridKey + 'tableBorder',
+          );
+
+          if (element !== undefined) {
+            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
+          }
+        }
 
         if (
           this.magicModeEnabled &&
@@ -2400,7 +2423,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   selectItem(item: string, event: any) {
     event.stopPropagation();
-
+    console.log('selectItemTable', item);
     if (this.magicModeEnabled) {
       if (item !== undefined)
         this.commonService.setSelectedElement({
@@ -2413,6 +2436,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   selectItemTable(item: string, event: any) {
     event.stopPropagation();
+    console.log('selectItemTable', item);
 
     if (this.magicModeEnabled) {
       if (item !== undefined)
