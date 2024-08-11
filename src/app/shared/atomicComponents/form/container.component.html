@@ -11,6 +11,7 @@
     [attr.gs-w]="column.value['1240'].layout.cols"
     [attr.gs-h]="column.value['1240'].layout.rows"
     [attr.gs-id]="column.value.fieldviews_id"
+    [id]="column.key"
     *ngFor="let column of child | keyvalue"
   >
     <ng-container *ngIf="column.value">

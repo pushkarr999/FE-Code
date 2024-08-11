@@ -633,8 +633,8 @@ export class ContainerComponent {
       this.rowOptions = {
         animate: false,
         handle: '.drag',
-        staticGrid: true,
-        disableDrag: true,
+        staticGrid: false,
+        disableDrag: this.magicModeEnabled ? false : true,
         disableResize: true,
         cellHeight: 24,
         minRow: 6,
@@ -1164,7 +1164,147 @@ export class ContainerComponent {
   }
 
   containerFieldChanged(changedItem: any) {
+    let allGridItems = this.grid.getGridItems().reduce(
+      (acc, item) => {
+        const gridItem = {
+          x: parseInt(item.getAttribute('gs-x') || '1'),
+          y: parseInt(item.getAttribute('gs-y') || '1'),
+          h: parseInt(item.getAttribute('gs-h') || '1'),
+          id: item.id,
+          w: parseInt(item.getAttribute('gs-w') || '1'),
+          el: item,
+        };
+        if (gridItem.id) acc[gridItem.id] = gridItem;
+        return acc;
+      },
+      {} as { [key: string]: any },
+    );
+
+    console.log('These are all the grid items', allGridItems);
+
+    let objectKeys0 = Object.keys(allGridItems)
+      .filter((key) => allGridItems[key].x == 0) // Filter keys with layout.x === 0
+      .sort((a, b) => {
+        const valueA = allGridItems[a].y;
+        const valueB = allGridItems[b].y;
+        return valueA - valueB;
+      });
+
+    let objectKeys1 = Object.keys(allGridItems)
+      .filter((key) => allGridItems[key].x == 1) // Filter keys with layout.x === 1
+      .sort((a, b) => {
+        const valueA = allGridItems[a].y;
+        const valueB = allGridItems[b].y;
+        return valueA - valueB;
+      });
+
+    //check if all the y are unique and they do no overlap
+    let newPositions = {};
+    let isOverLap = false;
+
+    //make sure the first element has y of 0
+    let firstElementLayout = allGridItems[objectKeys0[0]];
+    let firstElementChilds = this.child[objectKeys0[0]][1240].childs || {};
+    let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
+    let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
+    if (
+      firstElementLayout.y != 0 ||
+      firstElementLayout.h != firstElementHeight
+    ) {
+      isOverLap = true;
+      this.child[objectKeys0[0]][1240].layout.y = 0;
+      this.child[objectKeys0[0]][1240].layout.rows = firstElementHeight;
+      console.log('This is first element of x0', firstElementHeight);
+
+      changedItem[objectKeys0[0]] = {
+        x: 0,
+        y: 0,
+        w: 1,
+        h: firstElementHeight,
+      };
+    }
+    objectKeys0.forEach((key: string, ind) => {
+      if (ind != 0) {
+        let currentLayout = allGridItems[key];
+        let previousLayout = allGridItems[objectKeys0[ind - 1]];
+        let currentElementChilds =
+          this.child[objectKeys0[ind]][1240].childs || {};
+        let currentElementNumberOfChilds =
+          Object.keys(currentElementChilds).length;
+        let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
+        if (
+          currentLayout.y != previousLayout.y + previousLayout.h ||
+          currentLayout.h != currentElementHeight
+        ) {
+          isOverLap = true;
+          this.child[key][1240].layout.y = previousLayout.y + previousLayout.h;
+          this.child[key][1240].layout.rows = currentElementHeight;
+          changedItem[objectKeys0[ind]] = {
+            x: 0,
+            y: previousLayout.y + previousLayout.h,
+            w: 1,
+            h: currentElementHeight,
+          };
+        }
+      }
+    });
+
+    //make sure the first element has y of 0
+    firstElementLayout = allGridItems[objectKeys1[0]];
+    firstElementChilds = this.child[objectKeys1[0]][1240].childs || {};
+    firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
+    firstElementHeight = 2 * firstElementNumberOfChilds + 4;
+    if (
+      firstElementLayout.y != 0 ||
+      firstElementLayout.h != firstElementHeight
+    ) {
+      isOverLap = true;
+      this.child[objectKeys1[0]][1240].layout.y = 0;
+      this.child[objectKeys1[0]][1240].layout.rows = firstElementHeight;
+      changedItem[objectKeys1[0]] = {
+        x: 1,
+        y: 0,
+        w: 1,
+        h: firstElementHeight,
+      };
+    }
+    objectKeys1.forEach((key: string, ind) => {
+      if (ind != 0) {
+        let currentLayout = allGridItems[key];
+        let previousLayout = allGridItems[objectKeys1[ind - 1]];
+        let currentElementChilds =
+          this.child[objectKeys1[ind]][1240].childs || {};
+        let currentElementNumberOfChilds =
+          Object.keys(currentElementChilds).length;
+        let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
+        if (
+          currentLayout.y != previousLayout.y + previousLayout.h ||
+          currentLayout.h != currentElementHeight
+        ) {
+          isOverLap = true;
+          this.child[key][1240].layout.rows = currentElementHeight;
+          this.child[key][1240].layout.y = previousLayout.y + previousLayout.h;
+          changedItem[objectKeys1[ind]] = {
+            x: 1,
+            y: previousLayout.y + previousLayout.h,
+            w: 1,
+            h: currentElementHeight,
+          };
+        }
+      }
+    });
+
     let changedKeys = Object.keys(changedItem);
+
+    console.log(
+      'Change has happened in container',
+      isOverLap,
+      changedItem,
+      this.child,
+      objectKeys0,
+      objectKeys1,
+    );
+
     changedKeys.forEach((key: string) => {
       if (this.child[key] !== undefined) {
         let fields: FieldInterface = {};

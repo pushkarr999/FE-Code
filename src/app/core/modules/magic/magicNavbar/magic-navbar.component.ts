@@ -67,7 +67,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     canEdit?: boolean;
   }>;
   magicNavLoader: boolean = false;
-
+  newFieldListLength: number = 0;
   rowOptionsComponents: GridStackOptions = {
     animate: false,
     staticGrid: false,
@@ -795,7 +795,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.newFieldList = navbarComponents[1].map(
         (index: string) => NEW_FIELD_LIST[parseInt(index, 10)],
       );
-
+      this.newFieldListLength = Math.ceil(this.newFieldList.length / 4);
       console.log('THESE ARE THE FILTERED LIST', this.newFieldList);
 
       if (navbarComponents.length < 2) {
@@ -1193,6 +1193,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.newFieldList = navbarComponents[1].map(
           (index: string) => NEW_FIELD_LIST[parseInt(index, 10)],
         );
+        this.newFieldListLength = Math.ceil(this.newFieldList.length / 4);
         console.log('NEWFIELDLIST', this.newFieldList);
 
         if (navbarComponents.length < 2) {

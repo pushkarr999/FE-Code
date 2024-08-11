@@ -160,7 +160,12 @@ export class UiBuilderComponent {
 
   ngOnInit(): void {
     console.log('...inside init', this.gridKey, structuredClone(this.element));
-    console.log('Gridster policy from ui builder', this.gridsterPolicy);
+    console.log(
+      'Gridster policy from ui builder',
+      this.gridsterPolicy,
+      this.autoHeight,
+    );
+
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -809,10 +814,7 @@ export class UiBuilderComponent {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
       this.grid.setStatic(true);
-      this.grid.opts.disableDrag =
-        this.isFilter || this.isGroupBy || !!this.rowOptions.staticGrid
-          ? true
-          : false;
+      this.grid.opts.disableDrag = true;
       this.listeningGridEvents = false;
     }
   }
@@ -1260,7 +1262,7 @@ export class UiBuilderComponent {
             staticGrid: false,
             handle: '.drag',
             animate: false,
-            disableDrag: false,
+            disableDrag: true,
             disableResize: true,
             cellHeight:
               this.gridstackOptions !== undefined

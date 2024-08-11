@@ -61,25 +61,37 @@
       >
         New Field
       </div>
+
       <div
         [ngStyle]="{
-          display: newFieldList.length > 0 ? 'block' : 'none',
+          height:
+            newFieldListLength == 1
+              ? '70px'
+              : newFieldListLength == 0
+                ? '0px'
+                : newFieldListLength * 56 + 64 + 'px',
         }"
-        class="grid-stack editable fieldArea"
-        id="gridNewFields"
-        #fieldsTab
       >
         <div
-          id="newFields"
-          *ngFor="let item of allNewFields; index as i"
-          class="grid-stack-item componentsCards"
-          [attr.gs-x]="(i % 4) * 3"
-          [attr.gs-y]="((i - (i % 4)) / 4) * 2"
-          [attr.gs-w]="1"
-          [attr.gs-h]="1"
+          [ngStyle]="{
+            display: newFieldList.length > 0 ? 'block' : 'none',
+          }"
+          class="grid-stack editable fieldArea"
+          id="gridNewFields"
+          #fieldsTab
         >
-          <div class="grid-stack-content fillParent" [id]="item.id">
-            <app-magic-cards [element]="item"></app-magic-cards>
+          <div
+            id="newFields"
+            *ngFor="let item of allNewFields; index as i"
+            class="grid-stack-item componentsCards"
+            [attr.gs-x]="(i % 4) * 3"
+            [attr.gs-y]="((i - (i % 4)) / 4) * 2"
+            [attr.gs-w]="1"
+            [attr.gs-h]="1"
+          >
+            <div class="grid-stack-content fillParent" [id]="item.id">
+              <app-magic-cards [element]="item"></app-magic-cards>
+            </div>
           </div>
         </div>
       </div>

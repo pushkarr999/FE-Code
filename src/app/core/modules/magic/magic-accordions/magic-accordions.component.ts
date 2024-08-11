@@ -26,6 +26,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   @Input() label!: string;
   @Input() existingFieldList!: any[];
   @Input() element!: any;
+  isLoading: boolean = false;
   widgetDroppedSubscription!: Subscription;
   widgetDeletedSubscription!: Subscription;
   draggedItem: any;
@@ -214,6 +215,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       }
     }
     this.gridExistingFields.batchUpdate(false);
+
     console.log('These are the results', this.hashmap, tempList);
 
     // this.filteredList = tempList;

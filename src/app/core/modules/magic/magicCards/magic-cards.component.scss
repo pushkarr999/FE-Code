@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: grab;
 
   .cardLabel {
     height: 2.5rem;
@@ -32,7 +32,7 @@
     display: flex;
     align-items: center;
 
-    cursor: pointer;
+    cursor: grab;
   }
   .magicCardsIcon {
     width: 1rem;

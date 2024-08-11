@@ -750,6 +750,33 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
         }
 
+        let policyKeys = Object.keys(this.gridsterPolicy);
+        this.rowOptions = {
+          animate: false,
+          handle: '.drag',
+          staticGrid: false,
+          disableDrag: this.magicModeEnabled ? false : true,
+          disableResize: true,
+          cellHeight: 48,
+          margin: 0,
+          minRow: policyKeys.length + 1,
+          maxRow: policyKeys.length + 1,
+          float: false,
+          acceptWidgets: function (el) {
+            let id = el.getAttribute('id') || '0';
+            return (
+              id == 'newFields' || id == 'components' || id == 'existingField'
+            );
+          },
+          draggable: {
+            handle: '.drag',
+            scroll: true,
+          },
+          resizable: {
+            handles: 'e, se, s, sw, w',
+          },
+        };
+
         this.grid = GridStack.init(this.rowOptions, element);
 
         this.grid.column(1, 'none');
@@ -925,7 +952,76 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   formFieldChanged(changedItem: any) {
+    let allGridItems = this.grid.getGridItems().reduce(
+      (acc, item) => {
+        const gridItem = {
+          x: parseInt(item.getAttribute('gs-x') || '1'),
+          y: parseInt(item.getAttribute('gs-y') || '1'),
+          h: parseInt(item.getAttribute('gs-h') || '1'),
+          id: item.id,
+          w: parseInt(item.getAttribute('gs-w') || '1'),
+          el: item,
+        };
+        if (gridItem.id) acc[gridItem.id] = gridItem;
+        return acc;
+      },
+      {} as { [key: string]: any },
+    );
+
+    let objectKeys = Object.keys(allGridItems).sort((a, b) => {
+      const valueA = allGridItems[a].y;
+      const valueB = allGridItems[b].y;
+      return valueA - valueB;
+    });
+
+    //check if all the y are unique and they do no overlap
+    let newPositions = {};
+    let isOverLap = false;
+
+    //make sure the first element has y of 0
+    let firstElementLayout = allGridItems[objectKeys[0]];
+    if (firstElementLayout.y != 0) {
+      isOverLap = true;
+      this.gridsterPolicy[objectKeys[0]][1240].layout.y = 0;
+      changedItem[objectKeys[0]] = {
+        x: 0,
+        y: 0,
+        w: 1,
+        h: firstElementLayout.h,
+      };
+      if (this.formFieldChangeDueToDelete) {
+        this.totalChangeEventsAfterFormFieldDelete++;
+      }
+    }
+    objectKeys.forEach((key: string, ind) => {
+      if (ind != 0) {
+        let currentLayout = allGridItems[key];
+        let previousLayout = allGridItems[objectKeys[ind - 1]];
+
+        if (currentLayout.y != previousLayout.y + previousLayout.h) {
+          if (this.formFieldChangeDueToDelete) {
+            this.totalChangeEventsAfterFormFieldDelete++;
+          }
+          isOverLap = true;
+          this.gridsterPolicy[key][1240].layout.y =
+            previousLayout.y + previousLayout.h;
+          changedItem[objectKeys[ind]] = {
+            x: 0,
+            y: previousLayout.y + previousLayout.h,
+            w: 1,
+            h: currentLayout.h,
+          };
+        }
+      }
+    });
+
     let changedKeys = Object.keys(changedItem);
+    console.log(
+      'These are the changed keys',
+      changedItem,
+      structuredClone(this.gridsterPolicy),
+      isOverLap,
+    );
     changedKeys.forEach((key: string) => {
       if (this.gridsterPolicy[key] !== undefined) {
         let fields: FieldInterface = {};
