@@ -1488,8 +1488,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     const selectedElementKeys = Object.keys(this.selectedElement);
     selectedElementKeys.forEach((key) => {
       if (FIELDVIEW_PROPERTIES.includes(key)) {
-        console.log('Inside first ifff');
-
         fieldviews[key] = (this.selectedElement as any)[key];
       }
       if (

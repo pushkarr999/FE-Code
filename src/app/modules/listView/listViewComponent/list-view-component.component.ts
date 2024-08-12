@@ -516,7 +516,6 @@ export class ListViewComponent implements OnInit {
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
-        console.log('MAHIC Toggle  in listVIEW ', element);
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
       });
@@ -796,13 +795,13 @@ export class ListViewComponent implements OnInit {
     fieldviews_id: string[],
     skip: string,
     limit: string,
-    sort: string,
+    sort: string
   ) {
     console.log(
       'input in get view data....',
       structuredClone(skip),
       structuredClone(limit),
-      this.tableKeys,
+      this.tableKeys
     );
 
     let projectionTemp = projection;
@@ -814,12 +813,12 @@ export class ListViewComponent implements OnInit {
       '',
       skip,
       limit,
-      sort,
+      sort
     );
     console.log(
       'newFIELDDATA IN GETVIEWDATA',
       newFieldFormat,
-      structuredClone(this.filterObj),
+      structuredClone(this.filterObj)
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -847,7 +846,7 @@ export class ListViewComponent implements OnInit {
       console.log(
         'group......',
         // structuredClone(newFieldFormat[this.tableKeys[0]]['groupBy']),
-        structuredClone(this.grpArr),
+        structuredClone(this.grpArr)
       );
     } else {
       this.grpArr = [];

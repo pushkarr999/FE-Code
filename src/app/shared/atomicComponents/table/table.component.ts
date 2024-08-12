@@ -198,9 +198,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
     let element = document.getElementById(
       this.element._id + this.gridKey + 'table',
     );
-
-    console.log('element', element, this.element._id + this.gridKey + 'table');
-
     let emptySpace = document.getElementById('emptyTableSpace');
     let emptyColumn = document.getElementById('emptyColumn');
 
