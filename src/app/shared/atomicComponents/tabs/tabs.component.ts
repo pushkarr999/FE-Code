@@ -77,6 +77,7 @@ export class TabsComponent implements AfterViewInit {
   resizeTimeout!: ReturnType<typeof setTimeout>;
   noOfTabs: number = 0;
   callUpdateTabApi: boolean = false;
+  numberOfChilds!: number ;
   @Input() magicModeEnabled: boolean = false;
 
   addIcon!: FieldInterface;
@@ -130,6 +131,8 @@ export class TabsComponent implements AfterViewInit {
   }
 
   ngOnInit() {
+    this.numberOfChilds = Object.keys(this.element.childs).length
+    console.log('numberOfChilds', this.numberOfChilds)
     //set Tab Index or get if re-init
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {

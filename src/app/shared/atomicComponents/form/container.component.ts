@@ -76,6 +76,7 @@ export class ContainerComponent {
   widgetDragStopSubscription!: Subscription;
   formDeleteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
+  numberOfChilds!: number;
 
   containerGridster: any;
   listeningGridEvents: boolean = false;
@@ -175,6 +176,8 @@ export class ContainerComponent {
   ) {}
 
   ngOnInit() {
+    this.numberOfChilds =  Object.keys(this.element['1240'].childs).length;
+    console.log(this.element,'empire',this.numberOfChilds);
     this.containerFieldChangeDueMagicModeToggle = false;
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
