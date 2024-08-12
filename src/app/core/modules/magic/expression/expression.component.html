@@ -17,7 +17,7 @@
   <div class="expressionsBuilder">
     <div
       *ngFor="let item of expression.expression; let index = index"
-      class="expression"
+      class="expression">
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'field')"
         *ngIf="item.expression == undefined"
