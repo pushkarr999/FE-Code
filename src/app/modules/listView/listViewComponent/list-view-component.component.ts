@@ -750,7 +750,8 @@ export class ListViewComponent implements OnInit {
           sort = '';
 
         if (tableKeys !== undefined && tableKeys.length > 0) {
-          query = 'state eq 0';
+          // query = 'state eq 0'; //! DONT KNOW WHY THIS WAS THERE PLEASE CHECK
+          query = '';
           // [
           //   // [tableKeys[0], 'skip', this.activePage - 1],
           //   // [tableKeys[0], 'limit', this.resourcePerPage],
@@ -759,9 +760,12 @@ export class ListViewComponent implements OnInit {
           // let tableKey=''
           // tableKeys.forEach()
 
-          let tablekey = tableKeys.filter((tablekey: any) => {
+          console.log('tableKeystableKeystableKeys ', tableKeys);
+          let tablekey = tableKeys.find((tablekey: any) => {
+            console.log('tableKeystableKeystableKeys  ', tablekey);
             return tablekey.elementType == 0;
           });
+          console.log('tableKeystableKeystableKeys  ', tablekey);
           skip = `${tablekey.key} skip ${
             (this.activePage - 1) * limitFromViewMap
           }`;
@@ -1059,7 +1063,7 @@ export class ListViewComponent implements OnInit {
     let skip = '',
       limit = '',
       sort = '';
-    let tablekey = tableKeys.filter((tablekey: any) => {
+    let tablekey = tableKeys.find((tablekey: any) => {
       return tablekey.elementType == 0;
     });
 
