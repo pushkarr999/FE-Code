@@ -18,7 +18,6 @@
     <div
       *ngFor="let item of expression.expression; let index = index"
       class="expression"
-    >
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'field')"
         *ngIf="item.expression == undefined"
@@ -101,7 +100,7 @@
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, expression, 'operator')"
         *ngIf="expression.expression == undefined"
-        [element]="returnField(operatorElement, expression.operator)"
+        [element]="returnField(operatorElement, expression.operator,[], expression.type)"
       ></app-magic-dropdown>
       <!-- <app-magic-textbox *ngIf="expression.expression==undefined" (input)="changeValue($event,expression,'value')"
         [element]="returnField(valueElement,expression.value)"></app-magic-textbox> -->

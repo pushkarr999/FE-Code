@@ -243,6 +243,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         valRepresentation: 11,
       };
     }
+    this.expressionBuilderArray=structuredClone(this.expressionBuilderArray) //this is to trigger ngOnCHanges in expression component
     // this.expressionBuilderArray
   }
   getExistingFields() {
