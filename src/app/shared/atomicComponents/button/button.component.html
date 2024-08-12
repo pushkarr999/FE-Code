@@ -1,5 +1,7 @@
 <button
-  *ngIf="element.childs == undefined && !isMagicMode"
+  *ngIf="
+    element.childs == undefined && !isMagicMode && element.valRepresentation
+  "
   class="buttonStyle"
   mat-flat-button
   (click)="callCta(element, $event)"
@@ -13,6 +15,9 @@
       : element.key == 'saveCurrentFilter'
         ? 'save-current-filter'
         : '',
+    VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON'
+      ? 'modalButton'
+      : '',
   ]"
 >
   <mat-icon
@@ -41,14 +46,21 @@
   ></mat-icon>
 </button>
 <label
-  *ngIf="element.childs == undefined && isMagicMode"
+  *ngIf="
+    element.childs == undefined && isMagicMode && element.valRepresentation
+  "
   class="buttonStyle"
   style="border-radius: 0%; width: auto"
   mat-flat-buttonSelected
   Element
   [customStyle]="element"
   color="primary"
-  [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'"
+  [ngClass]="{
+    strokeClass: element.stroke,
+    iconRegular: !element.stroke,
+    modalButton:
+      VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON',
+  }"
 >
   <mat-icon
     class="iconStyle"

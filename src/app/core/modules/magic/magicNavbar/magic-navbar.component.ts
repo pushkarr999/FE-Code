@@ -1559,7 +1559,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   setSelectedElementProperty(value: any, key: any) {
     console.log('value ', key, value);
-    (this.selectedElement as any)[key] = value;
+    if (value?.value) {
+      (this.selectedElement as any)[key] = value.value;
+    } else {
+      (this.selectedElement as any)[key] = value;
+    }
     this.selectedElement = structuredClone(this.selectedElement);
   }
 

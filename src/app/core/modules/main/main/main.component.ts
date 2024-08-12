@@ -36,6 +36,7 @@ import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindow
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import {
   getKeysFromViewMap,
+  isNotPresent,
   makeGridsterPolicy,
   newGETFormat,
   unflattenObject,
@@ -2337,11 +2338,13 @@ export class MainComponent {
             this.navbarPolicy.body[key]['1240'].layout
           ) {
             let currentChild = this.navbarPolicy.body[key]['1240'];
-            console.log('inside for in ', currentChild.layout.y);
+            console.log('inside for in ', currentChild, currentChild.layout.y);
             if (
               lowestYChild === null ||
-              currentChild.layout.y < lowestYChild.layout.y
+              (currentChild.layout.y < lowestYChild.layout.y &&
+                currentChild.valRepresentation != 14) // CHECK IF ACCORDION
             ) {
+              console.log('LOWEEST Y CHILD ', currentChild);
               lowestYChild = currentChild;
             }
           }

@@ -24,7 +24,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   0: 'TEXT',
   1: 'DIVIDER',
   2: 'BUTTON',
-  // 3: 'TEXT_BOX',
+  3: 'MODAL_BUTTON',
   4: 'TABLE',
   5: 'BREADCRUMB',
   6: 'CHECKBOX',
@@ -648,7 +648,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 2,
+        valRepresentation: 3,
         visible: {
           isVisible: true,
         },

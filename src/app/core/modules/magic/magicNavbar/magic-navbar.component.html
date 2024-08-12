@@ -178,6 +178,7 @@
           style="display: flex; padding: 0 0 0 16px"
           *ngIf="item.valRepresentation == 20 && !item.hidden"
           [element]="item"
+          (selectEmitter)="setSelectedElementProperty($event, item.key + '')"
         ></app-magic-dropdown>
         <app-magic-checkbox
           *ngIf="item.valRepresentation == 6 && !item.hidden"

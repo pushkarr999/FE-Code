@@ -62,6 +62,7 @@ export class AccordionComponent implements AfterViewInit {
   @Input() gridKey!: string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() gridFieldKey!: string;
+
   accordionDropSubscription!: Subscription;
   accordionDeleteSubscription!: Subscription;
   changedItems: any = {};
@@ -605,10 +606,10 @@ export class AccordionComponent implements AfterViewInit {
     if (this.magicModeEnabled && this.grid) {
       console.log('Listening to events in form');
       this.listeningGridEvents = true;
-      this.grid.setStatic(false);
+      // this.grid.setStatic(false);
 
       this.grid.opts.disableDrag = false;
-      this.grid.disable(false);
+      // this.grid.disable(false);
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
@@ -649,14 +650,18 @@ export class AccordionComponent implements AfterViewInit {
 
           console.log(
             'This is dropped in accordion',
+            newWidget,
+            newWidget.el,
+            newWidget.el?.getAttribute('gs-id'),
+
             previousWidget.el,
             previousWidget.el?.getAttribute('gs-id'),
             ACCORDION_FIELDS,
           );
-          const fieldVIewId = previousWidget.el?.getAttribute('gs-id');
-          const fieldId = previousWidget.el?.getAttribute('fieldId');
-          const fieldKey = previousWidget.el?.getAttribute('fieldKey');
-          console.log('DROPPED ID ', previousWidget.el, fieldId, fieldVIewId);
+          const fieldVIewId = newWidget.el?.getAttribute('gs-id');
+          const fieldId = newWidget.el?.getAttribute('fieldId');
+          const fieldKey = newWidget.el?.getAttribute('fieldKey');
+          console.log('DROPPED ID ', newWidget.el, fieldId, fieldVIewId);
 
           this.commonService.setWidgetDropped(previousWidget.el);
 
@@ -667,17 +672,39 @@ export class AccordionComponent implements AfterViewInit {
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
           if (fieldId && fieldVIewId) {
-            console.log('DROPPED ID ', fieldId, fieldVIewId);
-            let viewMapObj: any = {
-              key: fieldKey,
-              fieldviews_id: fieldVIewId,
-            };
-            removeFromViewMap(this.viewMap['body'], fieldVIewId);
-            this.insertInViewMap(
-              viewMapObj,
-              { _id: fieldId },
-              { fieldviews_id: fieldVIewId },
+            const policy = this.commonService.getNavbarPolicy();
+            const field = policy['body'][fieldId];
+            let fieldView: FieldInterface = {};
+            getBifurcatedDataFromField(field, {}, fieldView, {});
+            console.log(
+              'DROPPED ID ',
+              fieldId,
+              fieldVIewId,
+              // this.gridKey,
+              policy,
+              field,
+              fieldView,
             );
+            // ! DO THIS FOR ALL SCREEN SIZE
+            fieldView['1240'].layout = {
+              x: 0,
+              y: newWidget.y,
+              cols: 12,
+              rows: 1,
+            };
+            if (isNotPresent(field.childs)) {
+              this.updateFieldView(fieldView, fieldVIewId);
+              let viewMapObj: any = {
+                key: fieldKey,
+                fieldviews_id: fieldVIewId,
+              };
+              removeFromViewMap(this.viewMap['body'], fieldVIewId);
+              this.insertInViewMap(
+                viewMapObj,
+                { _id: fieldId },
+                { fieldviews_id: fieldVIewId },
+              );
+            }
           } else if (
             ACCORDION_FIELDS[dropId] &&
             (ACCORDION_FIELDS[dropId].includes(id) ||
@@ -739,6 +766,37 @@ export class AccordionComponent implements AfterViewInit {
         },
       );
     }
+  }
+  updateFieldView(data: any, id: string) {
+    const userCredentials = this.commonService.getUserCredentials();
+    const fieldViewData = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: { view: { ...data } },
+      collection: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [id]]],
+    };
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI', fieldViewResult);
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('error while updating', error);
+      },
+    );
   }
   openNavDialog(
     fields: FieldInterface,
@@ -833,7 +891,8 @@ export class AccordionComponent implements AfterViewInit {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
       this.listeningGridEvents = false;
-      this.grid.setStatic(true);
+      // this.grid.setStatic(true);
+      this.grid.opts.disableDrag = true;
     }
   }
   updateAccordionOnDrop(formKey: string) {

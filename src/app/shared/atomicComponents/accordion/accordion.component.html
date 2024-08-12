@@ -43,6 +43,8 @@
             [attr.gs-h]="i.value['1240'].layout.rows"
             [attr.gs-w]="i.value['1240'].layout.cols"
             [attr.gs-id]="i.value.fieldviews_id"
+            [attr.fieldId]="i.key"
+            [attr.fieldKey]="i.value.key"
           >
             <ng-container *ngIf="i.value">
               <div

@@ -1038,3 +1038,24 @@ export function flattenExpression(expr: Expression): Expression {
     expression: flattenedExpressions,
   };
 }
+
+export function findFieldInPolicy(nestedObj: any, targetKey: string): any {
+  if (nestedObj.hasOwnProperty(targetKey)) {
+    return nestedObj[targetKey];
+  }
+
+  for (let key in nestedObj) {
+    if (
+      nestedObj.hasOwnProperty(key) &&
+      typeof nestedObj[key] === 'object' &&
+      nestedObj[key].hasOwnProperty('childs')
+    ) {
+      let result = findFieldInPolicy(nestedObj[key].childs, targetKey);
+      if (result) {
+        return result;
+      }
+    }
+  }
+
+  return null;
+}
