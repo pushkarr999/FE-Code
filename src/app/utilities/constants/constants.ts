@@ -13,6 +13,11 @@ export const VIEW_MAP_TYPE: EnumInterface = {
   3: 'SEARCH',
 };
 
+export const VIEW_URL_ENUM: EnumInterface = {
+  1:'list',
+  2:'detail'
+}
+
 export const SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = {
   0: 'DONT_SHOW_FIELDS_AND_FIELDVIEWS',
   1: 'DONT_SHOW_FIELDS',

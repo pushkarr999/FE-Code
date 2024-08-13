@@ -207,6 +207,7 @@ export class ExpressionComponent implements OnInit {
     fValue: string,
     valueOptions?: any[],
     type?: string,
+    item?:any
   ): any {
     // console.log('fiedl ', field, fValue, valueOptions, type);
     // const newField = structuredClone(field);
@@ -241,7 +242,7 @@ export class ExpressionComponent implements OnInit {
       
       fValue=this.findMatchingKey(valueOption,fValue);
       // console.log("New fvalue",fValue);
-      // item.operator=fValue
+      item.operator=fValue
     }
     
     

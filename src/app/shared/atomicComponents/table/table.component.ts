@@ -1943,7 +1943,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
           field: floatingWindow,
           action: action, // can be existingField
         });
-
         this.updateViewMap(fieldId, fieldKey, fieldviews_id, fieldViews);
       },
       (err) => {
