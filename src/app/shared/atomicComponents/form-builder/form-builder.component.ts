@@ -989,6 +989,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         w: 1,
         h: firstElementLayout.h,
       };
+
+      allGridItems[objectKeys[0]].x = 0;
+      allGridItems[objectKeys[0]].y = 0;
+      allGridItems[objectKeys[0]].w = 1;
+      allGridItems[objectKeys[0]].h = firstElementLayout.h;
+
       if (this.formFieldChangeDueToDelete) {
         this.totalChangeEventsAfterFormFieldDelete++;
       }
@@ -1011,6 +1017,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             w: 1,
             h: currentLayout.h,
           };
+          allGridItems[objectKeys[ind]].x = 0;
+          allGridItems[objectKeys[ind]].y = previousLayout.y + previousLayout.h;
+          allGridItems[objectKeys[ind]].w = 1;
+          allGridItems[objectKeys[ind]].h = currentLayout.h;
         }
       }
     });

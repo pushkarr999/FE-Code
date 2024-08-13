@@ -92,6 +92,7 @@ export class UiBuilderComponent {
   @Input() unitOptions!: GridStackOptions;
   @Input() isFilter: boolean = false;
   @Input() isGroupBy: boolean = false;
+  @Input() isSaved: boolean = false;
   isMagic: boolean = false;
   child: { [key: string]: FieldInterface } = {};
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
@@ -646,8 +647,14 @@ export class UiBuilderComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'ui',
           );
-          if (element !== undefined)
-            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
+          if (element !== undefined) {
+            this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
+
+            if (
+              this.gridsterPolicy[elementKey.key][1240].valRepresentation != 14
+            )
+              this.renderer.setStyle(element, 'outline-offset', '-1px');
+          }
         }
 
         //This condition de-selects the element of different gridKey and select is in another
@@ -661,8 +668,10 @@ export class UiBuilderComponent {
             preSelectedElement.key + this.gridKey + 'ui',
           );
           console.log('Inside third if', element);
-          if (element !== undefined && element !== null)
-            this.renderer.setStyle(element, 'border', 'none');
+          if (element !== undefined && element !== null) {
+            this.renderer.removeStyle(element, 'outline-offset');
+            this.renderer.removeStyle(element, 'outline');
+          }
         }
 
         //This condition de-selects of the same grid
@@ -677,8 +686,10 @@ export class UiBuilderComponent {
           );
 
           console.log('Inside third if', element);
-          if (element !== undefined && element !== null)
-            this.renderer.setStyle(element, 'border', 'none');
+          if (element !== undefined && element !== null) {
+            this.renderer.removeStyle(element, 'outline-offset');
+            this.renderer.removeStyle(element, 'outline');
+          }
         }
 
         //This condition de-selects selected element when selected element if clicked
@@ -703,8 +714,10 @@ export class UiBuilderComponent {
             });
           }, 100);
           console.log('Inside fourth if', element);
-          if (element !== undefined && element !== null)
-            this.renderer.setStyle(element, 'border', 'none');
+          if (element !== undefined && element !== null) {
+            this.renderer.removeStyle(element, 'outline-offset');
+            this.renderer.removeStyle(element, 'outline');
+          }
         }
         //this condition deselects item when add tab is clicked
         if (
@@ -725,8 +738,10 @@ export class UiBuilderComponent {
             });
           }, 100);
           // console.log('add tab if', element);
-          if (element !== undefined && element !== null)
-            this.renderer.setStyle(element, 'border', 'none');
+          if (element !== undefined && element !== null) {
+            this.renderer.removeStyle(element, 'outline-offset');
+            this.renderer.removeStyle(element, 'outline');
+          }
         }
       });
   }
@@ -774,12 +789,40 @@ export class UiBuilderComponent {
         // structuredClone(this.rowOptions),
         structuredClone(this.gridKey),
       );
-      if (isNotPresent(this.unitOptions)) {
-        this.grid = GridStack.init(this.rowOptions, element);
-      } else {
-        this.grid = GridStack.init(this.rowOptions, element);
-      }
+
+      this.rowOptions =
+        this.unitOptions != undefined
+          ? this.unitOptions
+          : {
+              staticGrid: false,
+              handle: '.drag',
+              animate: false,
+              disableDrag: this.magicModeEnabled ? false : true,
+              disableResize: true,
+              cellHeight:
+                this.gridstackOptions !== undefined
+                  ? this.gridstackOptions.cellHeight
+                  : 16,
+              margin: 0,
+              float: false,
+              minRow: 1,
+              acceptWidgets:
+                this.gridstackOptions !== undefined
+                  ? this.gridstackOptions.acceptWidgets
+                  : false,
+              draggable: {
+                handle: '.drag',
+                scroll: true,
+              },
+              // resizable: {
+              //   handles: 'e, se, s, sw, w',
+              // },
+            };
+
+      this.grid = GridStack.init(this.rowOptions, element);
+
       this.grid.column(this.totalColumns, 'none');
+
       this.gridInitialized = true;
       this.gridItems = this.grid.getGridItems().reduce(
         (acc, item) => {
@@ -826,19 +869,10 @@ export class UiBuilderComponent {
       console.log('Condition true', this.grid);
       this.listeningGridEvents = true;
 
-      this.grid.setStatic(
-        this.rowOptions.staticGrid != undefined
-          ? this.rowOptions.staticGrid
-          : true,
-      );
-
       this.grid.opts.disableDrag =
         this.isFilter || this.isGroupBy || !!this.rowOptions.staticGrid
           ? true
           : false;
-      if (!this.isFilter && !this.isGroupBy && !this.rowOptions.staticGrid) {
-        this.grid.disable(false);
-      }
       // this.grid.opts.disableDrag = false;
       // this.grid.movable('.grid-stack-item', true);
 
@@ -1213,7 +1247,105 @@ export class UiBuilderComponent {
     }
   }
   uiChanged(changedItems: any) {
+    let allGridItems = this.grid.getGridItems().reduce(
+      (acc, item) => {
+        const gridItem = {
+          x: parseInt(item.getAttribute('gs-x') || '1'),
+          y: parseInt(item.getAttribute('gs-y') || '1'),
+          h: parseInt(item.getAttribute('gs-h') || '1'),
+          id: item.querySelector('.grid-stack-content')?.id.substring(0, 8),
+          w: parseInt(item.getAttribute('gs-w') || '1'),
+        };
+        if (gridItem.id) acc[gridItem.id] = gridItem;
+        return acc;
+      },
+      {} as { [key: string]: any },
+    );
+
+    let objectKeys = Object.keys(allGridItems).sort((a, b) => {
+      const valueA = allGridItems[a].y;
+      const valueB = allGridItems[b].y;
+      return valueA - valueB;
+    });
+
+    //check if all the y are unique and they do no overlap
+    let newPositions = {};
+    let isOverLap = false;
+    console.log('These are object keys', objectKeys);
+
+    //make sure the first element has y of 0
+    let firstElementLayout = allGridItems[objectKeys[0]];
+    let firstElementHeight = 1;
+    if (
+      !isNotPresent(this.gridsterPolicy[objectKeys[0]][1240].childs) ||
+      this.gridsterPolicy[objectKeys[0]][1240].valRepresentation == 14
+    ) {
+      let firstElementChilds =
+        this.gridsterPolicy[objectKeys[0]][1240].childs || {};
+      let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
+      firstElementHeight = firstElementNumberOfChilds + 2;
+    }
+    if (
+      firstElementLayout.y != 0 ||
+      firstElementLayout.h != firstElementHeight
+    ) {
+      isOverLap = true;
+      this.gridsterPolicy[objectKeys[0]][1240].layout.y = 0;
+      this.gridsterPolicy[objectKeys[0]][1240].layout.rows = firstElementHeight;
+      changedItems[objectKeys[0]] = {
+        x: 0,
+        y: 0,
+        w: 12,
+        h: firstElementHeight,
+      };
+      allGridItems[objectKeys[0]].x = 0;
+      allGridItems[objectKeys[0]].y = 0;
+      allGridItems[objectKeys[0]].w = 12;
+      allGridItems[objectKeys[0]].h = firstElementHeight;
+    }
+    objectKeys.forEach((key: string, ind) => {
+      if (ind != 0) {
+        let currentLayout = allGridItems[key];
+        let previousLayout = allGridItems[objectKeys[ind - 1]];
+        let currentElementHeight = 1;
+
+        if (
+          !isNotPresent(this.gridsterPolicy[objectKeys[ind]][1240].childs) ||
+          this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation == 14
+        ) {
+          let currentElementChilds =
+            this.gridsterPolicy[objectKeys[ind]][1240].childs || {};
+          let currentElementNumberOfChilds =
+            Object.keys(currentElementChilds).length;
+          currentElementHeight = currentElementNumberOfChilds + 2;
+        }
+
+        if (
+          currentLayout.y != previousLayout.y + previousLayout.h ||
+          currentLayout.h != currentElementHeight
+        ) {
+          isOverLap = true;
+          this.gridsterPolicy[key][1240].layout.y =
+            previousLayout.y + previousLayout.h;
+          this.gridsterPolicy[key][1240].layout.rows = currentElementHeight;
+          changedItems[objectKeys[ind]] = {
+            x: 0,
+            y: previousLayout.y + previousLayout.h,
+            w: 12,
+            h: currentElementHeight,
+          };
+          allGridItems[objectKeys[ind]].x = 0;
+          allGridItems[objectKeys[ind]].y = previousLayout.y + previousLayout.h;
+          allGridItems[objectKeys[ind]].w = 12;
+          allGridItems[objectKeys[ind]].h = currentElementHeight;
+        }
+      }
+    });
+
     let changedKeys = Object.keys(changedItems);
+
+    console.log('These are the changed items', changedItems, isOverLap);
+
     changedKeys.forEach((key: string) => {
       if (this.gridsterPolicy[key] != undefined) {
         let fields: FieldInterface = {};
@@ -1262,7 +1394,7 @@ export class UiBuilderComponent {
             staticGrid: false,
             handle: '.drag',
             animate: false,
-            disableDrag: true,
+            disableDrag: this.magicModeEnabled ? false : true,
             disableResize: true,
             cellHeight:
               this.gridstackOptions !== undefined

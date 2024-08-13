@@ -639,7 +639,10 @@ export class FilterComponent {
 
         this.filterPolicy = { ...this.filterPolicy };
         this.completeViewMap = { ...this.completeViewMap };
-        this.loading = false;
+
+        setTimeout(() => {
+          this.loading = false;
+        }, 200);
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
         // this.route.queryParams.subscribe((params) => {
@@ -654,7 +657,9 @@ export class FilterComponent {
         // });
       },
       (error) => {
-        this.loading = false;
+        setTimeout(() => {
+          this.loading = false;
+        }, 200);
         console.log('!! error from read', error);
       },
     );

@@ -2,7 +2,7 @@
   class="grid-stack editable overlayHidden"
   [ngClass]="[
     autoHeight ? '' : 'fullHeight',
-    isGroupBy ? 'group' : isFilter ? 'filter' : 'uiBuilder',
+    isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -253,7 +253,7 @@
         <div
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"
-          class="grid-stack-content"
+          class="grid-stack-content borderClass"
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&

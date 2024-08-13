@@ -51,6 +51,9 @@ export class FilterContentComponent implements OnChanges {
   @Input() filterPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   @Input() completeViewMap!: any;
   collection!: string;
+  bodyGridInitialized: boolean = false;
+  headerGridInitialized: boolean = false;
+  footerGridInitialized: boolean = false;
   @Input() savedFilter!: {
     filterAndGroupBy: Array<string>;
     completeQuery: string;
@@ -312,7 +315,7 @@ export class FilterContentComponent implements OnChanges {
     };
 
     this.bodyOptions = {
-      animate: true,
+      animate: false,
       handle: '.drag',
       disableDrag: true,
       disableResize: true,
@@ -329,7 +332,7 @@ export class FilterContentComponent implements OnChanges {
     };
 
     this.unitOptions = {
-      animate: true,
+      animate: false,
       handle: '.drag',
       disableDrag: false,
       disableResize: true,
@@ -346,7 +349,7 @@ export class FilterContentComponent implements OnChanges {
       },
     };
     this.optionsForSaved = {
-      animate: true,
+      animate: false,
       handle: '.drag',
       disableDrag: true,
       disableResize: true,
@@ -363,7 +366,7 @@ export class FilterContentComponent implements OnChanges {
       },
     };
     this.optionsForFilterAndGroupBy = {
-      animate: true,
+      animate: false,
       handle: '.drag',
       disableDrag: false,
       disableResize: true,
@@ -419,6 +422,10 @@ export class FilterContentComponent implements OnChanges {
       this.headerGrid = GridStack.init(this.headerOptions, header);
 
       this.headerGrid.column(12, 'none');
+
+      setTimeout(() => {
+        this.headerGridInitialized = true;
+      }, 100);
     }
     console.log('init header grid', this.headerGrid);
 
@@ -439,6 +446,10 @@ export class FilterContentComponent implements OnChanges {
       this.bodyGrid = GridStack.init(this.bodyOptions, body);
 
       this.bodyGrid.column(3, 'none');
+
+      setTimeout(() => {
+        this.bodyGridInitialized = true;
+      }, 100);
 
       const filterBody = this.filterPolicy['body'];
       const sections = Object.keys(filterBody);
@@ -740,6 +751,9 @@ export class FilterContentComponent implements OnChanges {
 
       this.footerGrid = GridStack.init(this.footerOptions, footer);
 
+      setTimeout(() => {
+        this.footerGridInitialized = true;
+      }, 100);
       this.footerGrid.column(12, 'none');
     }
     console.log('init footer grid', this.footerGrid);
