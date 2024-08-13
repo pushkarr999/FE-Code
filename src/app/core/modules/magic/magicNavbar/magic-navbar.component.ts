@@ -806,6 +806,26 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.activeTabIndex = 0;
 
     this.isListPage = this.router.url.includes('list');
+
+    this.commonService.getDatainMagicNavbar().subscribe((magicData) => {
+      console.log(
+        'Selected element in magic navbar ',
+        this.selectedElement,
+        magicData,
+      );
+      if (this.selectedElement) {
+        // if(magicData.key === '1240.theme'){
+        //   (this.selectedElement as any)[
+        //     magicData.key
+        //   ]=JSON.stringify(magicData.value);
+        // }else{
+        (this.selectedElement as any)[magicData.key] = magicData.value;
+        // }
+      }
+      console.log('MAGIC DATA: ', this.selectedElement);
+    });
+    this.commonService.getPageListener().subscribe((data) => {});
+
     this.commonService.getTableColumnsListener().subscribe((data) => {
       console.log('data');
       this.sortByFields = data;
@@ -1478,9 +1498,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         key.includes('theme') &&
         !(typeof (this.selectedElement as any)[key] == 'string')
       ) {
-        fieldviews[key] = JSON.parse((this.selectedElement as any)[key]);
+        console.log('Selected element theme ', this.selectedElement);
+        // fieldviews[key] = JSON.parse((this.selectedElement as any)[key]);
+        console.log('fieldviews key in savefieldview if ', fieldviews[key]);
       }
     });
+    fieldviews = unflattenObject(fieldviews);
 
     // fieldviews['1240'].theme = JSON.parse(fieldviews['1240'].theme || {});
     this.fieldsViewProperties.forEach((fieldview) => {
@@ -1490,8 +1513,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     console.log(
       'FIELDVIEWS: ',
       fieldviews,
-      structuredClone(fieldviews['1240'].theme),
-      typeof fieldviews['1240'].theme,
+      // structuredClone(fieldviews['1240'].theme),
+      // typeof fieldviews['1240'].theme,
       // fieldviews['1240'].theme.includes(`"\"`)
     );
     // return;
@@ -1506,11 +1529,18 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.selectedElement.fieldviews_id]]],
     };
+    console.log('fieldviewdata in magicnav', fieldViewData);
+
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldResult: any) => {
         console.log('!! response from updateAPI', fieldResult);
         if (isNotPresent(this.selectedElement.isTable))
-          this.commonService.changePage(0);
+          console.log(
+            'Inside update if ...',
+            isNotPresent(this.selectedElement.isTable),
+          );
+
+        this.commonService.changePage(0);
 
         this.autoResizeTable(this.selectedElement.fieldviews_id || '');
         // this.notifyMain();

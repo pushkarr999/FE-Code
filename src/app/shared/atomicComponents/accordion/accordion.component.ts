@@ -107,7 +107,7 @@ export class AccordionComponent implements AfterViewInit {
     { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
     { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
   ];
-  magicModeEnabled: boolean = false;
+  magicModeEnabled: boolean = true;
   listeningGridEvents: boolean = false;
   newField: any;
   previousStateOfGrid: any;
@@ -645,7 +645,17 @@ export class AccordionComponent implements AfterViewInit {
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
 
-          console.log('This is dropped in accordion', previousWidget.el);
+          console.log(
+            'This is dropped in accordion',
+            previousWidget.el,
+            previousWidget.el?.getAttribute('gs-id'),
+            ACCORDION_FIELDS,
+          );
+          const fieldVIewId = previousWidget.el?.getAttribute('gs-id');
+          const fieldId = previousWidget.el?.getAttribute('fieldId');
+          const fieldKey = previousWidget.el?.getAttribute('fieldKey');
+          console.log('DROPPED ID ', previousWidget.el, fieldId, fieldVIewId);
+
           this.commonService.setWidgetDropped(previousWidget.el);
 
           console.log('All grid items', this.grid.save());
@@ -654,8 +664,19 @@ export class AccordionComponent implements AfterViewInit {
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
-
-          if (
+          if (fieldId && fieldVIewId) {
+            console.log('DROPPED ID ', fieldId, fieldVIewId);
+            let viewMapObj: any = {
+              key: fieldKey,
+              fieldviews_id: fieldVIewId,
+            };
+            removeFromViewMap(this.viewMap['body'], fieldVIewId);
+            this.insertInViewMap(
+              viewMapObj,
+              { _id: fieldId },
+              { fieldviews_id: fieldVIewId },
+            );
+          } else if (
             ACCORDION_FIELDS[dropId] &&
             (ACCORDION_FIELDS[dropId].includes(id) ||
               ACCORDION_FIELDS[dropId] == true)
@@ -1060,11 +1081,12 @@ export class AccordionComponent implements AfterViewInit {
     let newField = { ...field, ...fieldView.view };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
-    if (isNotPresent(newField['1240'].visible)) {
-      newField['1240'].visible = {
-        isVisible: true,
-      };
-    }
+    // if (isNotPresent(newField['1240']?.visible)) {
+    //   newField['1240'].visible = {
+    //     isVisible: true,
+    //   };
+    // }
+    // return;
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('!! response from updateAPI', result);

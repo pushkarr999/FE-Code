@@ -188,7 +188,7 @@ export class LoginComponent implements OnInit {
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
-            this.router.navigateByUrl('list?collection=devices&key=devices');
+            this.router.navigateByUrl('/main');
           });
       },
       (error: any) => {

@@ -1026,12 +1026,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
 
     let changedKeys = Object.keys(changedItem);
-    console.log(
-      'These are the changed keys',
-      changedItem,
-      structuredClone(this.gridsterPolicy),
-      isOverLap,
-    );
     changedKeys.forEach((key: string) => {
       if (this.gridsterPolicy[key] !== undefined) {
         let fields: FieldInterface = {};

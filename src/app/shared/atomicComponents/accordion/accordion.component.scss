@@ -1,9 +1,4 @@
 .expansionClass {
-  p {
-    margin: 0;
-    height: 1rem;
-  }
-
   ::ng-deep .mat-expansion-panel-body {
     padding: 0 !important;
   }

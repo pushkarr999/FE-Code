@@ -433,8 +433,11 @@ export const flattenObj = (ob: any, parentKey = '', flattened = {}) => {
       i != 'theme' &&
       i != 'layout' &&
       i != '1240.layout' &&
-      // i !== 'cta' && // !CHECK PLEASE
+      i != '1240.theme' &&
+      i !== 'cta' && // !CHECK PLEASE
       i !== 'affected' &&
+      !i.includes('theme') &&
+      !i.includes('layout') &&
       !Array.isArray(ob[i])
     ) {
       const temp = flattenObj(ob[i]);
@@ -522,7 +525,7 @@ export const getKeysFromObject = (
   keys: any,
   fieldviews: string[],
   tableElementKey?: string,
-  tableKeys?: string[],
+  tableKeys?: { key: string; elementType: number }[] | undefined,
   tableViewIds?: string[],
   tableProjection?: any,
 ) => {
@@ -555,7 +558,10 @@ export const getKeysFromObject = (
         if (!isNotPresent(mapObject[obj].elementType)) {
           if (mapObject[obj].elementType == 0) {
             tableViewIds?.push(mapObject[obj].fieldviews_id);
-            tableKeys?.push(mapObject[obj].key);
+            tableKeys?.push({
+              key: mapObject[obj].key,
+              elementType: mapObject[obj].elementType,
+            });
             getKeysFromObject(
               mapObject[obj].childs,
               keys,
@@ -585,6 +591,18 @@ export const getKeysFromObject = (
             tableViewIds,
           );
         }
+      } else {
+        if (
+          !isNotPresent(mapObject[obj].elementType) &&
+          mapObject[obj].elementType == 1
+        ) {
+          console.log('TABLEKEYS ', mapObject[obj]);
+          keys[mapObject[obj].key] = {};
+          tableKeys?.push({
+            key: mapObject[obj].key,
+            elementType: mapObject[obj].elementType,
+          });
+        }
       }
     }
   }
@@ -594,7 +612,7 @@ export const getKeysFromViewMap = (
   viewMap: ViewMapInterface,
   keys: any,
   fieldviews: string[],
-  tableKeys?: string[],
+  tableKeys?: { key: string; elementType: string }[] | any,
   tableViewIds?: string[],
   tableProjection?: any,
 ) => {
@@ -831,7 +849,7 @@ export function updateKeyInViewMap(
 export function newGETFormat(
   projection: any,
   tableQuery: any,
-  tableKey: string,
+  tableKeys: { key: string; elementType: number }[],
   query: any,
   tableSkip: string,
   tableLimit: string,
@@ -840,11 +858,20 @@ export function newGETFormat(
   console.log('This is the projection', projection);
   let projectionKeys = Object.keys(projection);
   projectionKeys.forEach((key: string) => {
-    if (key == tableKey) {
+    console.log('TABLE keys ', projection[key], key);
+    const index = tableKeys.findIndex((tableKey) => {
+      return key == tableKey.key;
+    });
+    const elementTypeIndex = tableKeys.findIndex((tableKey) => {
+      return key == tableKey.key && tableKey.elementType == 0;
+    });
+    if (index != -1) {
       projection[key]['query'] = tableQuery;
-      projection[key]['skip'] = tableSkip;
-      projection[key]['limit'] = tableLimit;
       projection[key]['sort'] = tableSort;
+    }
+    if (index != -1 && elementTypeIndex != -1) {
+      projection[key]['limit'] = tableLimit;
+      projection[key]['skip'] = tableSkip;
     }
   });
   projection['query'] = query;
@@ -936,7 +963,7 @@ function convertValue(value: string): any {
   if (value === 'true') return true;
   if (value === 'false') return false;
   if (value.startsWith('"') && value.endsWith('"')) return value.slice(1, -1);
-  if (!isNaN(Number(value))) return Number(value);
+  // if (!isNaN(Number(value))) return Number(value);
 
   return value;
 }

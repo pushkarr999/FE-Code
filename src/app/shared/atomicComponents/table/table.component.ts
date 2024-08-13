@@ -201,9 +201,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
     let element = document.getElementById(
       this.element._id + this.gridKey + 'table',
     );
-
-    console.log('element', element, this.element._id + this.gridKey + 'table');
-
     let emptySpace = document.getElementById('emptyTableSpace');
     let emptyColumn = document.getElementById('emptyColumn');
 
@@ -400,7 +397,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
     if (event != 'magic') {
       let emptySpace = document.getElementById('emptyTableSpace');
       let emptyColumn = document.getElementById('emptyColumn');
-      console.log('ee', emptySpace);
       if (emptySpace && emptyColumn) {
         let width = emptySpace.offsetWidth;
         let colWidth = emptyColumn?.offsetWidth;
@@ -974,7 +970,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
         // if (this.columnData['type'] == 'list')
         // ! edit this for groupBy later
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-        console.log('datasource', this.dataSource.data);
         this.lastColumn = undefined;
       });
 
@@ -1513,9 +1508,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    console.log('Changes on table', this.magicModeEnabled);
     this.setGridsterOptions();
-
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];
@@ -2423,7 +2416,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   selectItem(item: string, event: any) {
     event.stopPropagation();
-    console.log('selectItemTable', item);
     if (this.magicModeEnabled) {
       if (item !== undefined)
         this.commonService.setSelectedElement({

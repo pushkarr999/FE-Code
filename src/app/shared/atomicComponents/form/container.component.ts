@@ -1322,16 +1322,6 @@ export class ContainerComponent {
     }
 
     let changedKeys = Object.keys(changedItem);
-
-    console.log(
-      'Change has happened in container',
-      isOverLap,
-      changedItem,
-      this.child,
-      objectKeys0,
-      objectKeys1,
-    );
-
     changedKeys.forEach((key: string) => {
       if (this.child[key] !== undefined) {
         let fields: FieldInterface = {};

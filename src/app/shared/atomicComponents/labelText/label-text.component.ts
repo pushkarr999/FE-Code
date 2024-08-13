@@ -13,7 +13,7 @@ export class LabelTextComponent implements OnInit {
   constructor(private snackBar: MatSnackBar) {}
   @Input() item!: FieldInterface;
   @Input() visibility!: any;
-
+  @Input() isMagicModeEnabled!: boolean;
   ngOnInit(): void {
     if (
       this.item.label &&

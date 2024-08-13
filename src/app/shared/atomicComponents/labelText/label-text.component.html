@@ -4,6 +4,7 @@
       labelWithIcon: visibility == 0,
       label: visibility != 0,
       'disabled-label': !item.canEdit,
+      cursor: item.canEdit,
     }"
     *ngIf="item.visibility != 3"
     [customStyle]="item"
