@@ -2247,7 +2247,7 @@ export class MainComponent {
   }
 
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
-    let newFieldFormat = newGETFormat(projection, '', '', query, '', '', '');
+    let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
 
     console.log('projection', projection);
     const objectKeys = Object.keys(projection);
@@ -2322,24 +2322,37 @@ export class MainComponent {
           {},
         );
         this.commonService.setNavbarPolicy(this.navbarPolicy);
-        let firstObj=Object.values(this.navbarPolicy.body)[0];
-        console.log("NAVBARPOLICY...",this.navbarPolicy,typeof(this.navbarPolicy),firstObj);
-        let lowestYChild:any|null =null;
-        for(const key in this.navbarPolicy.body){
-          
-          if(this.navbarPolicy.body[key] && this.navbarPolicy.body[key]["1240"] && this.navbarPolicy.body[key]["1240"].layout){
-            let currentChild=this.navbarPolicy.body[key]["1240"];
-            console.log("inside for in ",currentChild.layout.y);
-            if(lowestYChild ===null||currentChild.layout.y<lowestYChild.layout.y){
-              lowestYChild=currentChild;
+        let firstObj = Object.values(this.navbarPolicy.body)[0];
+        console.log(
+          'NAVBARPOLICY...',
+          this.navbarPolicy,
+          typeof this.navbarPolicy,
+          firstObj,
+        );
+        let lowestYChild: any | null = null;
+        for (const key in this.navbarPolicy.body) {
+          if (
+            this.navbarPolicy.body[key] &&
+            this.navbarPolicy.body[key]['1240'] &&
+            this.navbarPolicy.body[key]['1240'].layout
+          ) {
+            let currentChild = this.navbarPolicy.body[key]['1240'];
+            console.log('inside for in ', currentChild.layout.y);
+            if (
+              lowestYChild === null ||
+              currentChild.layout.y < lowestYChild.layout.y
+            ) {
+              lowestYChild = currentChild;
             }
           }
         }
-        console.log("First object in navbarpolicy",lowestYChild, lowestYChild.key);
-        this.commonService.callCta(lowestYChild)
-        
-        
-        
+        console.log(
+          'First object in navbarpolicy',
+          lowestYChild,
+          lowestYChild.key,
+        );
+        this.commonService.callCta(lowestYChild);
+
         this.route.queryParams.subscribe((params) => {
           if (params['magic'] != undefined) {
             this.magicModeEnabled = params['magic'];
@@ -2675,6 +2688,7 @@ export class MainComponent {
   }
 
   closeMagicMode() {
+    console.log('MAHIC Toggle  ', this.magicModeEnabled);
     if (this.magicModeEnabled) {
       // Parse the current URL into an UrlTree object
       let urlTree = this.router.parseUrl(this.router.url);

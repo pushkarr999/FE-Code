@@ -67,7 +67,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     canEdit?: boolean;
   }>;
   magicNavLoader: boolean = false;
-
+  newFieldListLength: number = 0;
   rowOptionsComponents: GridStackOptions = {
     animate: false,
     staticGrid: false,
@@ -361,7 +361,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       ],
     },
     {
-      key: 'dbConfig.type',
+      key: 'dbConfig.collectionType',
       visibleType: [12],
       fValue: false,
       label: 'Type',
@@ -795,7 +795,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.newFieldList = navbarComponents[1].map(
         (index: string) => NEW_FIELD_LIST[parseInt(index, 10)],
       );
-
+      this.newFieldListLength = Math.ceil(this.newFieldList.length / 4);
       console.log('THESE ARE THE FILTERED LIST', this.newFieldList);
 
       if (navbarComponents.length < 2) {
@@ -807,27 +807,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.isListPage = this.router.url.includes('list');
 
-    this.commonService.getDatainMagicNavbar().subscribe((magicData)=>{
-      console.log("Selected element in magic navbar ", this.selectedElement, magicData);
-      if(this.selectedElement){
+    this.commonService.getDatainMagicNavbar().subscribe((magicData) => {
+      console.log(
+        'Selected element in magic navbar ',
+        this.selectedElement,
+        magicData,
+      );
+      if (this.selectedElement) {
         // if(magicData.key === '1240.theme'){
         //   (this.selectedElement as any)[
         //     magicData.key
         //   ]=JSON.stringify(magicData.value);
         // }else{
-          (this.selectedElement as any)[
-            magicData.key
-          ]=magicData.value;
+        (this.selectedElement as any)[magicData.key] = magicData.value;
         // }
       }
-      console.log("MAGIC DATA: " ,this.selectedElement);
-      
-    })
-    this.commonService.getPageListener().subscribe(data =>{
-
+      console.log('MAGIC DATA: ', this.selectedElement);
     });
-    
-
+    this.commonService.getPageListener().subscribe((data) => {});
 
     this.commonService.getTableColumnsListener().subscribe((data) => {
       console.log('data');
@@ -965,6 +962,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             }
             if (element.field.key == 'check') {
               this.disableDelete = true;
+            } else {
+              this.disableDelete = false;
             }
             //! OLD INPUT
             // const input = {
@@ -993,6 +992,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 label: 1,
                 key: 1,
                 type: 1,
+                'dbConfig.collectionType': 1,
                 valueOptions: 1,
                 'access.control': 1,
                 'access.view': 1,
@@ -1213,6 +1213,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.newFieldList = navbarComponents[1].map(
           (index: string) => NEW_FIELD_LIST[parseInt(index, 10)],
         );
+        this.newFieldListLength = Math.ceil(this.newFieldList.length / 4);
         console.log('NEWFIELDLIST', this.newFieldList);
 
         if (navbarComponents.length < 2) {
@@ -1491,19 +1492,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     const selectedElementKeys = Object.keys(this.selectedElement);
     selectedElementKeys.forEach((key) => {
       if (FIELDVIEW_PROPERTIES.includes(key)) {
-        console.log("Inside first ifff");
-        
         fieldviews[key] = (this.selectedElement as any)[key];
       }
       if (
-        
         key.includes('theme') &&
         !(typeof (this.selectedElement as any)[key] == 'string')
       ) {
-        console.log("Selected element theme ", this.selectedElement)
+        console.log('Selected element theme ', this.selectedElement);
         // fieldviews[key] = JSON.parse((this.selectedElement as any)[key]);
-        console.log("fieldviews key in savefieldview if ", fieldviews[key]);
-        
+        console.log('fieldviews key in savefieldview if ', fieldviews[key]);
       }
     });
     fieldviews = unflattenObject(fieldviews);
@@ -1532,15 +1529,18 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.selectedElement.fieldviews_id]]],
     };
-    console.log("fieldviewdata in magicnav",fieldViewData);
-    
+    console.log('fieldviewdata in magicnav', fieldViewData);
+
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldResult: any) => {
         console.log('!! response from updateAPI', fieldResult);
         if (isNotPresent(this.selectedElement.isTable))
-          console.log("Inside update if ...",isNotPresent(this.selectedElement.isTable));
-          
-          this.commonService.changePage(0);
+          console.log(
+            'Inside update if ...',
+            isNotPresent(this.selectedElement.isTable),
+          );
+
+        this.commonService.changePage(0);
 
         this.autoResizeTable(this.selectedElement.fieldviews_id || '');
         // this.notifyMain();
@@ -1609,8 +1609,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           console.log('Want to delete this', this.selectedElement);
           this.selectedElement['fieldType'] = 'fieldview';
           this.commonService.setWidgetDeleted(this.selectedElement);
-          this.activeTabIndex = 0;
-          this.selectTab(this.activeTabIndex, false);
+
+          setTimeout(() => {
+            this.activeTabIndex = 0;
+            this.selectTab(this.activeTabIndex, false);
+          }, 100);
         }
       });
   }
@@ -1765,6 +1768,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           };
           this.selectedElement['fieldType'] = 'field';
           this.commonService.setWidgetDeleted(this.selectedElement);
+          setTimeout(() => {
+            this.activeTabIndex = 0;
+            this.selectTab(this.activeTabIndex, false);
+          }, 100);
           // delete fieldviews
           // this.backendService.delete(fieldViewToBeDeleted).subscribe(
           //   (result) => {

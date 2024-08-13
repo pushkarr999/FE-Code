@@ -40,6 +40,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   resourceId!: string;
   viewMapKey!: string;
   collection!: string;
+  genericContainerHeight: number = 0;
   isMagicModeEnabled: boolean = false;
   isBodyLoading!: boolean;
   noViewMapFound: boolean = false;
@@ -394,7 +395,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     isGeneric?: boolean,
   ) {
     console.log('$getting generic view map', isGeneric);
-    let newFieldFormat = newGETFormat(projection, '', '', query, '', '', '');
+    let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -464,8 +465,34 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           result.result.fieldView,
           result.result.data,
         );
-        console.log('New gridster', structuredClone(this.viewMap));
 
+        //This calculates the height of common container
+        let policyKeys = Object.keys(this.genericGridsterPolicy['body']);
+        this.genericContainerHeight = 0;
+        if (policyKeys.length > 0) {
+          console.log(
+            'These are the childs now',
+            this.genericGridsterPolicy['body'][policyKeys[0]].childs,
+          );
+          let commonContainer: any =
+            this.genericGridsterPolicy['body'][policyKeys[0]];
+          let h0 = 0;
+          let h1 = 0;
+          if (commonContainer) {
+            let childKeys = Object.keys(commonContainer.childs);
+            childKeys.forEach((key: string) => {
+              let layout = commonContainer.childs[key]['1240'].layout;
+              if (layout.x == 0) {
+                h0 += layout.rows - 2;
+              } else if (layout.x == 1) {
+                h1 += layout.rows - 2;
+              }
+              this.genericContainerHeight = Math.max(h0, h1) + 1;
+            });
+          }
+          this.genericContainerHeight = this.genericContainerHeight * 24;
+          console.log('These are rows in common', this.genericContainerHeight);
+        }
         if (this.viewMap) {
           this.gridsterPolicy['footer'] = structuredClone(
             this.viewMap['footer'],
