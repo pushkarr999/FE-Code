@@ -161,7 +161,6 @@ export class UiBuilderComponent {
 
   ngOnInit(): void {
     console.log('...inside init', this.gridKey, structuredClone(this.element));
-    console.log('Gridster policy from ui builder', this.gridsterPolicy);
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -812,10 +811,7 @@ export class UiBuilderComponent {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
       this.grid.setStatic(true);
-      this.grid.opts.disableDrag =
-        this.isFilter || this.isGroupBy || !!this.rowOptions.staticGrid
-          ? true
-          : false;
+      this.grid.opts.disableDrag = true;
       this.listeningGridEvents = false;
     }
   }
@@ -899,7 +895,7 @@ export class UiBuilderComponent {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          let elementDelete: any = previousWidget.el;
+          let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
           console.log(
             '...inside ui builder',
@@ -1281,7 +1277,7 @@ export class UiBuilderComponent {
             staticGrid: false,
             handle: '.drag',
             animate: false,
-            disableDrag: false,
+            disableDrag: true,
             disableResize: true,
             cellHeight:
               this.gridstackOptions !== undefined
@@ -1486,8 +1482,8 @@ export class UiBuilderComponent {
         };
         this.createSchema(data, fieldViews);
         // this.createFields(fields, fieldViews);
+        this.commonService.changePage(0);
       }
-      // this.commonService.changePage(0);
     });
   }
   throwError(message: string) {

@@ -79,7 +79,6 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
       sectionKey: this.section.key,
     };
 
-
     this.commonService.updateCheckBoxListener(obj);
     console.log(
       'checked...',
