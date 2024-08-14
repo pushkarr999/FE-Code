@@ -495,13 +495,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     '00000123': {
       '1240': {
         layout: {
-          x: 0,
-          y: 0,
-          rows: 10,
-          cols: 30,
+          x: 2,
+          y: 2,
+          rows: 1,
+          cols: 10,
         },
         theme: {
-          'background-color': '#373a3d',
           // 'background-color': 'red',
           'font-family': 'poppins',
           color: '#E3E6E8 !important',
@@ -510,6 +509,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           'line-height': '0.975rem',
           'padding-left': '1rem',
           'padding-top': '1rem',
+          width: 'auto !important',
+          'max-width': '50ch !important',
+          position: 'absolute',
           // display: 'flex !important',
         },
         elementType: 7,
@@ -1632,7 +1634,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fields['accessControl'] = false;
     }
     fields = unflattenObject(fields);
-    console.log('SAVE FIELDS ', fields);
+    if (fields.expr.user == '""') {
+      fields.expr.user = '';
+    }
+    console.log('SAVE FIELDS ', fields.expr.user);
     const userCredentials = this.commonService.getUserCredentials();
     const fieldData = {
       orgs_id: userCredentials.orgId,
@@ -1644,7 +1649,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.selectedElement._id]]],
     };
-    console.log('SAVE FIELD ', this.selectedElement, fields);
+    console.log('SAVE FIELD ', this.selectedElement, fieldData);
     // return;
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {

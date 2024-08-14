@@ -494,7 +494,7 @@ export class UiBuilderComponent {
                 (result) => {
                   console.log('!! response from delete', result);
                   let removedFieldViewId = false;
-
+                  this.commonService.setFilterAndGroupByGridKey(this.gridKey);
                   this.snackBar.openFromComponent(ToasterComponent, {
                     duration: 5000,
                     horizontalPosition: 'start',
@@ -546,15 +546,16 @@ export class UiBuilderComponent {
                       (result) => {
                         console.log('!! response from updateAPI', result);
                         this.commonService.setCompleteViewMap(result.data);
-                        this.commonService.setUpdate(this.viewMap);
+                        // this.commonService.setUpdate(this.viewMap);
 
                         this.grid.removeWidget(widget);
-                        if (element._id == objectKeys[objectKeys.length - 1]) {
-                          if (this.element._id)
-                            this.commonService.setHandleFormDelete(
-                              this.element._id,
-                            );
-                        }
+
+                        // if (element._id == objectKeys[objectKeys.length - 1]) {
+                        //   if (this.element._id)
+                        //     this.commonService.setHandleFormDelete(
+                        //       this.element._id
+                        //     );
+                        // }
                         // this.notifyMain();
                         this.snackBar.openFromComponent(ToasterComponent, {
                           duration: 5000,
@@ -891,7 +892,8 @@ export class UiBuilderComponent {
 
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
-            !this.modelWidgetDropped
+            !this.modelWidgetDropped &&
+            this.magicModeEnabled
           ) {
             this.uiChanged(changedItems);
           }
@@ -975,12 +977,14 @@ export class UiBuilderComponent {
             this.addWidget(id, dropId, previousWidget, newWidget);
           } else {
             if (newWidget.el) {
+              this.grid.batchUpdate(true);
               this.grid.removeAll();
 
               // Re-add items from previous state
               this.previousStateOfGrid.forEach((item: any) => {
                 this.grid.addWidget(item.el, { x: item.x, y: item.y });
               });
+              this.grid.batchUpdate(false);
             }
           }
           this.commonService.setWidgetDropped(previousWidget.el);
@@ -1613,7 +1617,7 @@ export class UiBuilderComponent {
         };
         this.createSchema(data, fieldViews);
         // this.createFields(fields, fieldViews);
-        this.commonService.changePage(0);
+        // this.commonService.changePage(0);
       }
     });
   }
@@ -1969,6 +1973,14 @@ export class UiBuilderComponent {
   // This updates viewMap on drag and drop of new fields
   insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
     let id: string = field._id || '';
+
+    console.log(
+      'Before inserting into viewMap',
+      id,
+      this.gridKey,
+      this.viewMap.body[this.gridKey],
+    );
+
     if (id !== '') {
       if (this.gridKey == 'header') {
         this.viewMap.header[id] = obj;
@@ -1979,9 +1991,12 @@ export class UiBuilderComponent {
       } else if (this.gridKey == 'navBarBody') {
         this.viewMap.body[id] = obj;
       } else if (
-        this.viewMap.body[this.gridKey].childs !== undefined &&
+        this.viewMap.body[this.gridKey] !== undefined &&
         id !== undefined
       ) {
+        if (isNotPresent(this.viewMap.body[this.gridKey].childs)) {
+          this.viewMap.body[this.gridKey].childs = {};
+        }
         let child: any = this.viewMap.body[this.gridKey].childs;
         child[id] = obj;
       }

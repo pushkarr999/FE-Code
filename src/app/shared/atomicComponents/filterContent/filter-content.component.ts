@@ -211,7 +211,7 @@ export class FilterContentComponent implements OnChanges {
       let data = obj.element;
       let sectionKey = obj.sectionKey;
 
-      console.log('check box clicked', structuredClone(obj));
+      console.log('check box clicked', structuredClone(obj), data);
 
       // if (sectionKey == 'saved')
       this.singleSelect(data);
@@ -763,6 +763,7 @@ export class FilterContentComponent implements OnChanges {
   checkBoxClicked(data: any, value: Array<string> | null = null): void {
     // getting section, filter or groupBy
     let parent: any;
+    console.log('These are the types', data.type);
 
     if (data.type == 14) {
       parent = this.filterChips;

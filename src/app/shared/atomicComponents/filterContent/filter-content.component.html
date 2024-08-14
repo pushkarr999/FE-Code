@@ -68,9 +68,9 @@
                         </div>
                     </div>
                 </div> -->
-        <ng-container *ngIf="section.value && section.value.childs">
+        <ng-container *ngIf="section.value">
           <app-ui-builder
-            [gridsterPolicy]="section.value.childs"
+            [gridsterPolicy]="section.value.childs || {}"
             [viewMapId]="completeViewMap._id"
             [viewMap]="viewMap"
             [isFilter]="i == 0"

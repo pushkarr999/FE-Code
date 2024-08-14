@@ -527,7 +527,7 @@ export class FilterComponent {
       roles_id: userCredentials.roleId,
       actionType: 3,
       key: this.viewMapKey,
-      collection: this.collection,
+      source: this.collection,
       viewType: 3,
     };
     this.loading = true;

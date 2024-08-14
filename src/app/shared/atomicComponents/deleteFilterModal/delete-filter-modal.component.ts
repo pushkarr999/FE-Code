@@ -15,8 +15,12 @@ export class DeleteFilterModalComponent {
 
   btnElement = {
     label: 'Delete',
-    // key: 'saveCurrentFilter',
-    fIcon: 'delete',
+    key: 'deleteCurrentFilter',
+    theme: {
+      stroke: 'transparent !important',
+      color: '#F36565',
+    },
+    fIcon: 'magicDelete',
   };
 
   modalClose() {
