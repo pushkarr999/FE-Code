@@ -186,7 +186,8 @@ export class MagicNavigationComponent implements OnInit {
     this.selectedCollection = (event as any).value; //could cause problems
     console.log('$selectedCollection after', this.selectedCollection);
     this.collectionChangedFlag = true;
-    this.selectView(0, 'list');
+    let url = this.activeViewIndex==0?'list':this.activeViewIndex==1?'detail':this.activeViewIndex==2?'search':'navbar';
+    this.selectView(this.activeViewIndex, url);
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
     if (typeof navBar == 'object' && Object.keys(navBar).length > 0) {

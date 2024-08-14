@@ -132,6 +132,7 @@ export class UiBuilderComponent {
   modelWidgetDropped: boolean = false;
   collection!: string;
   draggedItem: any;
+  numberOfChilds!: number;
 
   keysWithOperators!: {
     filterAndGroupBy: Array<string>;
@@ -141,6 +142,7 @@ export class UiBuilderComponent {
     query: string;
     groupBy: string;
   };
+  onMouseOverToggle: boolean = false;
 
   constructor(
     private commonService: CommonService,
@@ -158,6 +160,11 @@ export class UiBuilderComponent {
   };
 
   breadcrumb!: BreadcrumbInterface[];
+
+  private eventHandlers = new Map<
+    HTMLElement,
+    { mouseover: any; mouseleave: any }
+  >();
 
   ngOnInit(): void {
     console.log('...inside init', this.gridKey, structuredClone(this.element));
@@ -347,6 +354,24 @@ export class UiBuilderComponent {
             this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
             this.dynamicallyAddedStyle = null; // Reset reference
           }
+          let element:any;
+          if(this.id =='filters'|| this.id == 'groupBy' || this.id == 'saved'){
+            element = document.getElementById(this.element.key || '');
+            }
+            else{
+              element = document.getElementById('00000004');
+            }
+        if (element) {
+          // Remove all event listeners
+          this.eventHandlers.forEach((handlers, element) => {
+            element.removeEventListener('mouseover', handlers.mouseover);
+            element.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+          console.log('Cleared event handlers');
+        }
       });
 
     this.widgetDragStartSubscription = this.commonService
@@ -360,6 +385,26 @@ export class UiBuilderComponent {
         let newClassStyles = '';
         if (id == '12') {
           this.modelWidgetDropped = true;
+        }
+
+        let element: any = document.getElementById(this.element.key || '');
+        console.log('aaelement in ui-builder: ', element, this.element);
+
+        if (element) {
+          //Mouse over/leave event
+          const mouseOverHandler = (event: MouseEvent) =>
+            this.onMouseOver(event, element);
+          const mouseLeaveHandler = (event: MouseEvent) =>
+            this.onMouseLeave(event, element);
+
+          element.addEventListener('mouseover', mouseOverHandler);
+          element.addEventListener('mouseleave', mouseLeaveHandler);
+
+          // Store the handlers to remove them later
+          this.eventHandlers.set(element, {
+            mouseover: mouseOverHandler,
+            mouseleave: mouseLeaveHandler,
+          });
         }
 
         if (
@@ -990,8 +1035,42 @@ export class UiBuilderComponent {
           this.commonService.setWidgetDropped(previousWidget.el);
         },
       );
-
       this.grid.on('dragstart', (event, item) => {
+        console.log('entered grid dragstart',event,item);
+          
+          let node: GridStackNode = item.gridstackNode || {};
+          let newClassStyles= '';
+          const newClassName = 'grid-stack-placeholder';
+          newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+            height: 32px !important;
+          `;
+          const styleElement = this.renderer.createElement('style');
+          if (this.isGroupBy) {
+            this.uiFieldChangeDueToIncorrectDrop = false;
+            newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+            
+          `;
+          styleElement.innerHTML = `.group > .${newClassName} { ${newClassStyles} }`;
+        } else if (this.isFilter) {
+            this.uiFieldChangeDueToIncorrectDrop = false;
+            newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+          styleElement.innerHTML = `.filter > .${newClassName} { ${newClassStyles} }`;
+        } else {
+          styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
+        }
+  
+          console.log('This is the grid', this.grid.el);
+  
+          this.renderer.appendChild(this.grid.el, styleElement);
+  
+          this.dynamicallyAddedStyle = styleElement;
         this.commonService.setFilterAndGroupByGridKey(this.gridKey);
       });
       this.grid.on('drag', (event) => {
@@ -999,6 +1078,14 @@ export class UiBuilderComponent {
       });
       this.grid.on('dragstop', (event) => {
         this.uiFieldDragStop = true;
+        console.log('entered dragstop placeholder');
+          if (
+            this.dynamicallyAddedStyle &&
+            this.dynamicallyAddedStyle.parentNode === this.grid.el
+          ) {
+            this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+            this.dynamicallyAddedStyle = null; // Reset reference
+          }
       });
     }
   }
@@ -1450,6 +1537,16 @@ export class UiBuilderComponent {
     // this.applyCustomColumnStyles(60);
   }
 
+  onMouseOver(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseover event');
+    this.onMouseOverToggle = true;
+  }
+
+  onMouseLeave(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseleave event');
+    this.onMouseOverToggle = false;
+  }
+
   ngOnDestroy() {
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.magicModeToggleSubscription)
@@ -1466,7 +1563,12 @@ export class UiBuilderComponent {
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log('...inside change');
-
+    if (this.gridsterPolicy !== undefined && this.gridsterPolicy !== null) {
+      this.numberOfChilds = Object.keys(this.gridsterPolicy).length;
+    } else {
+      this.numberOfChilds = 0;
+    }
+    console.log('numberOfChilds', this.numberOfChilds);
     console.log(
       'A change has happened',
       changes['gridsterPolicy'],
