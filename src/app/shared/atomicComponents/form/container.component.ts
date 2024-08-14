@@ -77,6 +77,7 @@ export class ContainerComponent {
   formDeleteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
   numberOfChilds!: number;
+  onMouseOverToggle: boolean = false;
 
   containerGridster: any;
   listeningGridEvents: boolean = false;
@@ -175,9 +176,21 @@ export class ContainerComponent {
     private activatedRoute: ActivatedRoute,
   ) {}
 
+  private eventHandlers = new Map<
+    HTMLElement,
+    { mouseover: any; mouseleave: any }
+  >();
+
   ngOnInit() {
-    this.numberOfChilds =  Object.keys(this.element['1240'].childs).length;
-    console.log(this.element,'empire',this.numberOfChilds);
+    if (
+      this.element['1240'].childs !== undefined &&
+      this.element['1240'].childs !== null
+    ) {
+      this.numberOfChilds = Object.keys(this.element['1240'].childs).length;
+    } else {
+      this.numberOfChilds = 0;
+    }
+    console.log(this.element, 'empire', this.numberOfChilds);
     this.containerFieldChangeDueMagicModeToggle = false;
     // if (this.element.childs !== undefined)
     //   this.element = this.element.childs['1240'];
@@ -509,6 +522,24 @@ export class ContainerComponent {
           (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
             CONTAINER_FIELDS[obj.element.id].includes(id))
         ) {
+          let element: any = document.getElementById(this.element.key || '');
+          if (element) {
+            //Mouse over/leave event
+            const mouseOverHandler = (event: MouseEvent) =>
+              this.onMouseOver(event, element);
+            const mouseLeaveHandler = (event: MouseEvent) =>
+              this.onMouseLeave(event, element);
+
+            element.addEventListener('mouseover', mouseOverHandler);
+            element.addEventListener('mouseleave', mouseLeaveHandler);
+
+            // Store the handlers to remove them later
+            this.eventHandlers.set(element, {
+              mouseover: mouseOverHandler,
+              mouseleave: mouseLeaveHandler,
+            });
+          }
+
           // Define a new CSS class
           newClassStyles = `
             background: #E7F5E9;
@@ -551,6 +582,19 @@ export class ContainerComponent {
           this.containerFieldChangeDueToIncorrectDrop = false;
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
+        }
+
+        let element: any = document.getElementById(this.element.key || '');
+        if (element) {
+          // Remove all event listeners
+          this.eventHandlers.forEach((handlers, element) => {
+            element.removeEventListener('mouseover', handlers.mouseover);
+            element.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+          console.log('Cleared event handlers');
         }
       });
   }
@@ -622,6 +666,16 @@ export class ContainerComponent {
 
       // this.initializeGridStack();
     }, 100);
+  }
+
+  onMouseOver(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseover event');
+    this.onMouseOverToggle = true;
+  }
+
+  onMouseLeave(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseleave event');
+    this.onMouseOverToggle = false;
   }
 
   private initializeGridStack(): void {
@@ -1063,7 +1117,7 @@ export class ContainerComponent {
             title: fieldViewResult.message,
           },
         });
-        this.updateContainerHeight(-3)
+        this.updateContainerHeight(-3);
         this.commonService.changePage(0);
         console.log(
           'fieldView updated',
@@ -1168,9 +1222,9 @@ export class ContainerComponent {
   }
 
   containerFieldChanged(changedItem: any) {
-    let maxHeight : number;
-    let maxHeight0 : number = 0;
-    let maxHeight1 : number = 0;
+    let maxHeight: number;
+    let maxHeight0: number = 0;
+    let maxHeight1: number = 0;
     let allGridItems = this.grid.getGridItems().reduce(
       (acc, item) => {
         const gridItem = {
@@ -1214,7 +1268,7 @@ export class ContainerComponent {
     let firstElementChilds = this.child[objectKeys0[0]][1240].childs || {};
     let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
     let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
-    maxHeight0 =+ firstElementHeight;
+    maxHeight0 = +firstElementHeight;
 
     if (
       firstElementLayout.y != 0 ||
@@ -1264,7 +1318,7 @@ export class ContainerComponent {
     firstElementChilds = this.child[objectKeys1[0]][1240].childs || {};
     firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
     firstElementHeight = 2 * firstElementNumberOfChilds + 4;
-    maxHeight1 =+ firstElementHeight
+    maxHeight1 = +firstElementHeight;
     if (
       firstElementLayout.y != 0 ||
       firstElementLayout.h != firstElementHeight
@@ -1307,7 +1361,7 @@ export class ContainerComponent {
     });
 
     let changedKeys = Object.keys(changedItem);
-    maxHeight = maxHeight0 >= maxHeight1 ? maxHeight0 : maxHeight1
+    maxHeight = maxHeight0 >= maxHeight1 ? maxHeight0 : maxHeight1;
 
     console.log(
       'Change has happened in container',
@@ -1367,7 +1421,7 @@ export class ContainerComponent {
                 },
               });
               //increase/decrease the height of container when reordering
-              console.log(maxHeight,'maxheight');
+              console.log(maxHeight, 'maxheight');
               this.onChangeContainerItems(maxHeight);
               this.commonService.changePage(0);
               // this.onAddContainerItems(mainChangedItem)
@@ -1693,7 +1747,6 @@ export class ContainerComponent {
     // ! ---------------------------
   }
 
-
   //this function increases the height of the container on adding new items based on the heights and position of contents
   onAddContainerItems(field_id: string) {
     console.log('bro This is the key', field_id);
@@ -1844,7 +1897,7 @@ export class ContainerComponent {
     }
   }
 
-  onChangeContainerItems(maxHeight: number){
+  onChangeContainerItems(maxHeight: number) {
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
@@ -1855,13 +1908,19 @@ export class ContainerComponent {
       extra,
     );
     fieldViews = unflattenObject(fieldViews);
-    let containerHeight = fieldViews[1240].layout.rows
+    let containerHeight = fieldViews[1240].layout.rows;
     let conversion = 1.5 * maxHeight + 3;
-    if(conversion - containerHeight != 0){
-      console.log(maxHeight , containerHeight,'should change height by:', conversion - containerHeight,'con',conversion)
-      this.updateContainerHeight(conversion - containerHeight)
+    if (conversion - containerHeight != 0) {
+      console.log(
+        maxHeight,
+        containerHeight,
+        'should change height by:',
+        conversion - containerHeight,
+        'con',
+        conversion,
+      );
+      this.updateContainerHeight(conversion - containerHeight);
     }
-    
   }
 
   //This function increases the height of the container in which new element is dropped

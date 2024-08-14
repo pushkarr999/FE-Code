@@ -85,6 +85,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   totalChangeEventsAfterFormFieldDelete: number = 0;
   formFieldChangeDueToDelete: boolean = false;
   formFieldChangeDueToIncorrectDrop: boolean = false;
+  numberOfChilds!: number;
+  onMouseOverToggle: boolean = false;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
@@ -142,6 +144,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   collection!: string;
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
   tempGridsterPolicy = this.gridsterPolicy;
+
+  private eventHandlers = new Map<
+    HTMLElement,
+    { mouseover: any; mouseleave: any }
+  >();
 
   @Input() totalColumns: number = 1;
   grid!: GridStack;
@@ -233,6 +240,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private debounceTimeout: any;
 
   ngOnInit(): void {
+    if (
+      this.element['1240'].childs !== undefined &&
+      this.element['1240'].childs !== null
+    ) {
+      this.numberOfChilds = Object.keys(this.element['1240'].childs).length;
+    } else {
+      this.numberOfChilds = 0;
+    }
     this.magicModeEnabled = this.commonService.getMagicMode();
     console.log('Received this element', this.element);
     this.activatedRoute.queryParams.subscribe((params) => {
@@ -308,8 +323,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           FORM_FIELDS[obj.element.id].includes(id)
         ) {
           // Observe changes in the child elements of the host element
-          let element = document.getElementById(this.element.key || '');
+          let element: any = document.getElementById(this.element.key || '');
           if (element) {
+            //Mouse over/leave event
+            const mouseOverHandler = (event: MouseEvent) =>
+              this.onMouseOver(event, element);
+            const mouseLeaveHandler = (event: MouseEvent) =>
+              this.onMouseLeave(event, element);
+
+            element.addEventListener('mouseover', mouseOverHandler);
+            element.addEventListener('mouseleave', mouseLeaveHandler);
+
+            // Store the handlers to remove them later
+            this.eventHandlers.set(element, {
+              mouseover: mouseOverHandler,
+              mouseleave: mouseLeaveHandler,
+            });
+
             this.observer.observe(element, {
               childList: true,
               subtree: false,
@@ -361,6 +391,19 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.formFieldChangeDueToIncorrectDrop = false;
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
+        }
+
+        let element: any = document.getElementById(this.element.key || '');
+        if (element) {
+          // Remove all event listeners
+          this.eventHandlers.forEach((handlers, element) => {
+            element.removeEventListener('mouseover', handlers.mouseover);
+            element.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+          console.log('Cleared event handlers');
         }
       });
     //This listener is for editing field and fieldView of selected element
@@ -709,6 +752,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
       }
     });
+  }
+
+  onMouseOver(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseover event');
+    this.onMouseOverToggle = true;
+  }
+
+  onMouseLeave(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseleave event');
+    this.onMouseOverToggle = false;
   }
 
   setGridStackOptions() {

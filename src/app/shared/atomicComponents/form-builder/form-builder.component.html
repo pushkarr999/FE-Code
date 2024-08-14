@@ -16,7 +16,12 @@
       ></mat-icon>
     </div>
   </div>
-
+  <div
+    class="emptyState"
+    *ngIf="numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle"
+  >
+    + Drag & Drop a field here
+  </div>
   <div
     #gridsterForm
     [ngClass]="

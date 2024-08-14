@@ -111,3 +111,14 @@ spacer {
 .accordion {
   display: block;
 }
+
+.emptyState {
+  position: relative;
+  padding-top: 0.5rem;
+  padding-left: 1rem;
+  // top: 150%;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 130%;
+  color: #adb5bd;
+}

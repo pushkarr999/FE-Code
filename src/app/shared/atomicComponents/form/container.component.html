@@ -4,7 +4,24 @@
   [id]="element.key"
   [ngStyle]="{ visibility: gridInitialized ? 'visible' : 'hidden' }"
 >
-  <div class="emptyState" *ngIf="numberOfChilds == 0" >+ Drag & Drop a field here</div>
+  <div
+    class="emptyState"
+    *ngIf="numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle"
+  >
+    + Drag & Drop a field here
+  </div>
+  <div
+    class="noDeviceContainer"
+    *ngIf="!magicModeEnabled && numberOfChilds == 0"
+  >
+    <mat-icon
+      *ngIf="!magicModeEnabled && numberOfChilds == 0"
+      class="noDeviceAdded"
+      [svgIcon]="'noDeviceAdded'"
+    ></mat-icon>
+    No Data
+  </div>
+
   <div
     class="grid-stack-item"
     [attr.gs-x]="column.value['1240'].layout.x"
