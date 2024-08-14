@@ -31,6 +31,7 @@ import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
   TYPE_ENUM_ICON,
+  VALUE_TYPE_ENUM,
   VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
 import {
@@ -173,6 +174,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   isNumeric(str: string) {
     // Regular expression to check if the string contains only digits
     const regex = /^\d+$/;
+    return regex.test(str);
+  }
+  isFloat(str: string) {
+    // Regular expression to check if the string is a valid float
+    const regex = /^[+-]?\d+(\.\d+)?$/;
     return regex.test(str);
   }
 
@@ -1698,6 +1704,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   onSubmit(item: FieldInterface) {
     if (!this.magicModeEnabled) {
       item = structuredClone(item);
+      let errorMsg = '';
 
       this.fieldsFormArray.value.forEach((item: any) => {
         let currKey;
@@ -1706,13 +1713,61 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           for (const policyKey in this.gridsterPolicy) {
             if (this.gridsterPolicy[policyKey].key === currKey) {
               const policyItem = this.gridsterPolicy[policyKey];
-              if (policyItem.valueType) {
+              if (policyItem.valueType != undefined) {
                 let inputValue = item[currKey];
 
-                if (TYPE_ENUM_ICON[policyItem.valueType] == 'integer') {
+                if (
+                  VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
+                  inputValue.length > 0
+                ) {
                   if (!this.isNumeric(inputValue)) {
-                    this.throwError('not a number');
+                    if (errorMsg.length > 0) {
+                      errorMsg += `, ${policyItem.label} should be an integer`;
+                    } else {
+                      errorMsg += `${policyItem.label} should be an integer`;
+                    }
+                    // this.throwError(`not a number ${policyItem.label}`);
                   }
+                } else if (
+                  VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
+                  inputValue.length > 0
+                ) {
+                  if (!this.isFloat(inputValue)) {
+                    if (errorMsg.length > 0) {
+                      errorMsg += `, ${policyItem.label} should be a float`;
+                    } else {
+                      errorMsg += `${policyItem.label} should be a float`;
+                    }
+                    // this.throwError(`not a  ${policyItem.label}`);
+                  }
+                } else if (
+                  VALUE_TYPE_ENUM[policyItem.valueType] == 'boolean' &&
+                  inputValue.length > 0
+                ) {
+                  if (typeof inputValue !== 'boolean') {
+                    if (errorMsg.length > 0) {
+                      errorMsg += `, ${policyItem.label} should be a boolean`;
+                    } else {
+                      errorMsg += `${policyItem.label} should be a boolean`;
+                    }
+                    // this.throwError('not a boolean value');
+                  }
+                } else if (
+                  VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
+                  inputValue.length > 0
+                ) {
+                  if (typeof inputValue !== 'string') {
+                    if (errorMsg.length > 0) {
+                      errorMsg += `, ${policyItem.label} should be a string`;
+                    } else {
+                      errorMsg += `${policyItem.label} should be a string`;
+                    }
+                    // this.throwError('not a string value');
+                  }
+                }
+
+                if (errorMsg && errorMsg.length > 0) {
+                  this.throwError(errorMsg);
                 }
                 console.log(
                   'matching value type...',

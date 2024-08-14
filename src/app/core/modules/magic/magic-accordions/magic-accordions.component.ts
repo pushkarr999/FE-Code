@@ -215,7 +215,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       }
     }
     this.gridExistingFields.batchUpdate(false);
-
     console.log('These are the results', this.hashmap, tempList);
 
     // this.filteredList = tempList;
@@ -227,8 +226,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
   private initializeGridStack(): void {
     const existingFields = document.getElementById('gridExistingFields');
-    console.log('Init gridstack in accordion');
-
     if (existingFields) {
       if (this.gridExistingFields) {
         this.gridExistingFields.destroy(true);
