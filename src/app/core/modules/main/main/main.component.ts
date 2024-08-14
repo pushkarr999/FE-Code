@@ -1457,7 +1457,7 @@ export class MainComponent {
           isMagicEnabled: true,
         });
       }, 100);
-    }else{
+    } else {
       this.commonService.setMagicModeToggle({
         isMagicEnabled: false,
       });
@@ -2335,51 +2335,51 @@ export class MainComponent {
           typeof this.navbarPolicy,
           firstObj,
         );
-        console.log("url inside main",this.router.url);
-        
-        if(this.router.url.includes('main')){
-        let lowestYChild: any | null = null;
-        for (const key in this.navbarPolicy.body) {
-          if (
-            this.navbarPolicy.body[key] &&
-            this.navbarPolicy.body[key]['1240'] &&
-            this.navbarPolicy.body[key]['1240'].layout
-          ) {
-            let currentChild = this.navbarPolicy.body[key]['1240'];
+        console.log('url inside main', this.router.url);
+
+        if (this.router.url.includes('main')) {
+          let lowestYChild: any | null = null;
+          for (const key in this.navbarPolicy.body) {
             if (
-              lowestYChild === null ||
-              (currentChild.layout.y < lowestYChild.layout.y &&
-                currentChild.valRepresentation != 14) // CHECK IF ACCORDION
+              this.navbarPolicy.body[key] &&
+              this.navbarPolicy.body[key]['1240'] &&
+              this.navbarPolicy.body[key]['1240'].layout
             ) {
-              console.log('LOWEEST Y CHILD ', currentChild);
-              lowestYChild = currentChild;
+              let currentChild = this.navbarPolicy.body[key]['1240'];
+              if (
+                lowestYChild === null ||
+                (currentChild.layout.y < lowestYChild.layout.y &&
+                  currentChild.valRepresentation != 14) // CHECK IF ACCORDION
+              ) {
+                console.log('LOWEEST Y CHILD ', currentChild);
+                lowestYChild = currentChild;
+              }
             }
           }
-        }
-        console.log(
-          'First object in navbarpolicy',
-          lowestYChild,
-          lowestYChild.key,
-        );
-        let urlView:string=VIEW_URL_ENUM[lowestYChild.defaultView]
-        // if(lowestYChild.defaultView=="1"){
-        //   urlView="list"
-        // }
-        // else if(lowestYChild.defaultView=="2"){
-        //   urlView="detail"
-        // }
+          console.log(
+            'First object in navbarpolicy',
+            lowestYChild,
+            lowestYChild.key,
+          );
+          let urlView: string = VIEW_URL_ENUM[lowestYChild.defaultView];
+          // if(lowestYChild.defaultView=="1"){
+          //   urlView="list"
+          // }
+          // else if(lowestYChild.defaultView=="2"){
+          //   urlView="detail"
+          // }
 
+          let queryParams = {
+            key: lowestYChild.key,
+            collection: lowestYChild.key,
+          };
 
-        let queryParams={key:lowestYChild.key,
-          collection:lowestYChild.key
-        };
-        
-        // this.commonService.callCta(lowestYChild);
-        
+          // this.commonService.callCta(lowestYChild);
+
           this.router
             .navigateByUrl('/loader', { skipLocationChange: true })
             .then(() => {
-              this.router.navigate([urlView],{queryParams});
+              this.router.navigate([urlView], { queryParams });
             });
         }
 

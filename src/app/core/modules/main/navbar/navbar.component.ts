@@ -104,7 +104,7 @@ export class NavbarComponent implements AfterViewInit {
     if (this.router.url.includes('magic')) {
       this.magicMode = true;
       console.log('magicMode value', this.magicMode);
-    }else{
+    } else {
       this.magicMode = false;
     }
     // this.commonService
@@ -232,10 +232,10 @@ export class NavbarComponent implements AfterViewInit {
         }
       }
     });
-    console.log('MAHIC Toggle MAHIC Toggle ',this.magicMode);
+    console.log('MAHIC Toggle MAHIC Toggle ', this.magicMode);
     this.magicMode = this.commonService.getMagicMode();
-    console.log("Updated Magic Mode",this.magicMode);
-    
+    console.log('Updated Magic Mode', this.magicMode);
+
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {

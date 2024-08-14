@@ -1,5 +1,9 @@
 import { CommonService } from '../core/commonServices/common.service';
-import { DEFAULT_VALUE_OF_TYPES, keysToInsertInsideScreen, screenSizes } from './constants/constants';
+import {
+  DEFAULT_VALUE_OF_TYPES,
+  keysToInsertInsideScreen,
+  screenSizes,
+} from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
 import { IGroupBy } from './interfaces/common.interface';
@@ -1073,7 +1077,7 @@ function parseExpression(tokens: string[]): Expression {
       currentExpr.operator = token;
     } else {
       const comparison = parseComparison(tokens.slice(i));
-      console.log('current expression ', comparison,currentExpr);
+      console.log('current expression ', comparison, currentExpr);
       i += 2; // Skip the operator and value tokens
       currentExpr.expression!.push(comparison);
     }
@@ -1112,12 +1116,15 @@ function convertOperator(op: string): Comparison {
 }
 
 function convertValue(value: string): any {
-  console.log("Value of convertValue",value);
-  
+  console.log('Value of convertValue', value);
+
   if (value === "''" || value === '""') return '';
   if (value === 'true') return true;
   if (value === 'false') return false;
-  if (value.startsWith('"') && value.endsWith('"') || value.startsWith("'") && value.endsWith("'")) {
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
     return value.slice(1, -1);
   }
   // if (!isNaN(Number(value))) return Number(value);
@@ -1126,9 +1133,9 @@ function convertValue(value: string): any {
   // if (!value) {
   //   // Set default values based on the type
   //   if (type === 1 || type === 2) {
-  //     return 0; 
+  //     return 0;
   //   } else if (type === 3) {
-  //     return ''; 
+  //     return '';
   //   }
   // }
 
@@ -1136,7 +1143,7 @@ function convertValue(value: string): any {
   // if (value === 'true') return true;
   // if (value === 'false') return false;
   // if (value.startsWith('"') && value.endsWith('"')) return value.slice(1, -1);
-  
+
   // // Otherwise, return the value as is
   // return value;
 }
@@ -1158,14 +1165,14 @@ export function jsonToInfix(json: any) {
     console.log('buildInfix', expression);
 
     if (expression.hasOwnProperty('field')) {
-      console.log('buildInfix inside', expression,typeof(expression.value));
-      if (expression.value === ''|| isNaN(expression.value)) {
-      //   if (expression.type === 1 || expression.type === 2) {
-      //     expression.value = 0; 
-      //   } else if (expression.type === 3) {
-      //     expression.value = '';
-      //   }
-      expression.value=DEFAULT_VALUE_OF_TYPES[expression.type];//Only added for int,float and string as of now, add more later
+      console.log('buildInfix inside', expression, typeof expression.value);
+      if (expression.value === '' || isNaN(expression.value)) {
+        //   if (expression.type === 1 || expression.type === 2) {
+        //     expression.value = 0;
+        //   } else if (expression.type === 3) {
+        //     expression.value = '';
+        //   }
+        expression.value = DEFAULT_VALUE_OF_TYPES[expression.type]; //Only added for int,float and string as of now, add more later
       }
 
       // Base case: single condition

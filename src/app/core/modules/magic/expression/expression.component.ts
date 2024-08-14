@@ -1,4 +1,12 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  SimpleChange,
+  SimpleChanges,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription, groupBy } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -30,7 +38,6 @@ export class ExpressionComponent implements OnInit {
     ],
     value: 'and',
   };
-  
 
   fieldELement: any = {
     label: 'Field',
@@ -109,7 +116,7 @@ export class ExpressionComponent implements OnInit {
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
   ) {}
-  ngOnChanges(changes:SimpleChanges): void{
+  ngOnChanges(changes: SimpleChanges): void {
     if (this.expression.expression) {
       this.expression.expression.forEach((exp: any) => {
         if (exp.expression == undefined)
@@ -134,7 +141,6 @@ export class ExpressionComponent implements OnInit {
     }
   }
   ngOnInit(): void {
-    
     this.fieldELement.valueOptions = this.existingFields;
     console.log('EXPRESSIONCOMPON ', this.expression);
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -207,7 +213,7 @@ export class ExpressionComponent implements OnInit {
     fValue: string,
     valueOptions?: any[],
     type?: string,
-    item?:any
+    item?: any,
   ): any {
     // console.log('fiedl ', field, fValue, valueOptions, type);
     // const newField = structuredClone(field);
@@ -239,30 +245,28 @@ export class ExpressionComponent implements OnInit {
           return true;
         }
       });
-      
-      fValue=this.findMatchingKey(valueOption,fValue);
+
+      fValue = this.findMatchingKey(valueOption, fValue);
       // console.log("New fvalue",fValue);
-      item.operator=fValue
+      item.operator = fValue;
     }
-    
-    
-    
+
     return { ...field, valueOptions: valueOption, fValue: fValue, type: type };
   }
-  
-   findMatchingKey(array: any, fvalue: string): string {
+
+  findMatchingKey(array: any, fvalue: string): string {
     // for (let obj of structuredClone(array)) {
     //   if (obj.key === fvalue) {
-    //     return fvalue; 
+    //     return fvalue;
     //   }
     // }
-    const index=array.findIndex((obj: { key: string; }) => obj.key === fvalue);
-    if(index==-1){
-      fvalue= array[0].key;
+    const index = array.findIndex((obj: { key: string }) => obj.key === fvalue);
+    if (index == -1) {
+      fvalue = array[0].key;
     }
     // console.log('val opt ',fvalue,index);
-    
-    return fvalue; 
+
+    return fvalue;
   }
   changeValue(event: any, item: any, key: string, init?: boolean) {
     console.log('CHANGE item', event, item, key);
