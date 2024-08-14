@@ -124,6 +124,8 @@ export class AccordionComponent implements AfterViewInit {
 
   accordionChangeDueToIncorrectDrop: boolean = false;
   modelWidgetDropped: boolean = false;
+  numberOfChilds!: number;
+  onMouseOverToggle: boolean = false;
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -133,9 +135,21 @@ export class AccordionComponent implements AfterViewInit {
     private router: Router,
   ) {}
 
+  private eventHandlers = new Map<
+    HTMLElement,
+    { mouseover: any; mouseleave: any }
+  >();
+
   ngOnInit() {
-    console.log('TESTT', this.element._id);
+    console.log('TESTT', this.element);
     console.log('CHILDDD', this.child);
+
+    if (this.child !== undefined && this.child !== null) {
+      this.numberOfChilds = Object.keys(this.child).length;
+    } else {
+      this.numberOfChilds = 0;
+    }
+    console.log('numberOfChilds', this.numberOfChilds);
 
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
@@ -260,6 +274,19 @@ export class AccordionComponent implements AfterViewInit {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
+
+        let element: any = document.getElementById(this.element._id || '');
+        if (element) {
+          // Remove all event listeners
+          this.eventHandlers.forEach((handlers, element) => {
+            element.removeEventListener('mouseover', handlers.mouseover);
+            element.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+          console.log('Cleared event handlers');
+        }
       });
 
     this.widgetDragStartSubscription = this.commonService
@@ -280,6 +307,26 @@ export class AccordionComponent implements AfterViewInit {
           ACCORDION_FIELDS[obj.element.id] == true ||
           ACCORDION_FIELDS[obj.element.id].includes(id)
         ) {
+          let element: any = document.getElementById(this.element._id || '');
+          console.log('element in ui-builder: ', element, this.element);
+
+          if (element) {
+            //Mouse over/leave event
+            const mouseOverHandler = (event: MouseEvent) =>
+              this.onMouseOver(event, element);
+            const mouseLeaveHandler = (event: MouseEvent) =>
+              this.onMouseLeave(event, element);
+
+            element.addEventListener('mouseover', mouseOverHandler);
+            element.addEventListener('mouseleave', mouseLeaveHandler);
+
+            // Store the handlers to remove them later
+            this.eventHandlers.set(element, {
+              mouseover: mouseOverHandler,
+              mouseleave: mouseLeaveHandler,
+            });
+          }
+
           // Observe changes in the child elements of the host element
 
           // Define a new CSS class
@@ -527,6 +574,17 @@ export class AccordionComponent implements AfterViewInit {
       }, 100);
     }
   }
+
+  onMouseOver(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseover event');
+    this.onMouseOverToggle = true;
+  }
+
+  onMouseLeave(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseleave event');
+    this.onMouseOverToggle = false;
+  }
+
   private initializeGrisStack(): void {
     let element = document.getElementById(this.element._id || '');
     console.log('Element in initialize gridstack ', element);
@@ -747,6 +805,43 @@ export class AccordionComponent implements AfterViewInit {
               });
               this.commonService.setWidgetDropped(previousWidget.el);
             }
+          }
+        },
+      );
+      this.grid.on(
+        'dragstart',
+        (event: Event, el: GridItemHTMLElement) => {
+          console.log('entered grid dragstart',event,el);
+          
+          let node: GridStackNode = el.gridstackNode || {};
+          let newClassStyles= '';
+          const newClassName = 'grid-stack-placeholder';
+          newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+            height: 32px !important;
+          `;
+          const styleElement = this.renderer.createElement('style');
+          styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
+  
+          console.log('This is the grid', this.grid.el);
+  
+          this.renderer.appendChild(this.grid.el, styleElement);
+  
+          this.dynamicallyAddedStyle = styleElement;
+          // this.commonService.setWidgetDragStart(event, el);
+        },
+      );
+      this.grid.on(
+        'dragstop',
+        (event: Event, el: GridItemHTMLElement) => {
+          console.log('entered dragstop placeholder');
+          if (
+            this.dynamicallyAddedStyle &&
+            this.dynamicallyAddedStyle.parentNode === this.grid.el
+          ) {
+            this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+            this.dynamicallyAddedStyle = null; // Reset reference
           }
         },
       );

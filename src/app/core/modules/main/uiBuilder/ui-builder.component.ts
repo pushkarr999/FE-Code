@@ -134,6 +134,7 @@ export class UiBuilderComponent {
   modelWidgetDropped: boolean = false;
   collection!: string;
   draggedItem: any;
+  numberOfChilds!: number;
 
   keysWithOperators!: {
     filterAndGroupBy: Array<string>;
@@ -143,6 +144,7 @@ export class UiBuilderComponent {
     query: string;
     groupBy: string;
   };
+  onMouseOverToggle: boolean = false;
 
   constructor(
     private commonService: CommonService,
@@ -160,6 +162,11 @@ export class UiBuilderComponent {
   };
 
   breadcrumb!: BreadcrumbInterface[];
+
+  private eventHandlers = new Map<
+    HTMLElement,
+    { mouseover: any; mouseleave: any }
+  >();
 
   ngOnInit(): void {
     console.log('...inside init', this.gridKey, structuredClone(this.element));
@@ -353,6 +360,24 @@ export class UiBuilderComponent {
             this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
             this.dynamicallyAddedStyle = null; // Reset reference
           }
+          let element:any;
+          if(this.id =='filters'|| this.id == 'groupBy' || this.id == 'saved'){
+            element = document.getElementById(this.element.key || '');
+            }
+            else{
+              element = document.getElementById('00000004');
+            }
+        if (element) {
+          // Remove all event listeners
+          this.eventHandlers.forEach((handlers, element) => {
+            element.removeEventListener('mouseover', handlers.mouseover);
+            element.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+          console.log('Cleared event handlers');
+        }
       });
 
     this.widgetDragStartSubscription = this.commonService
@@ -366,6 +391,26 @@ export class UiBuilderComponent {
         let newClassStyles = '';
         if (id == '12') {
           this.modelWidgetDropped = true;
+        }
+
+        let element: any = document.getElementById(this.element.key || '');
+        console.log('aaelement in ui-builder: ', element, this.element);
+
+        if (element) {
+          //Mouse over/leave event
+          const mouseOverHandler = (event: MouseEvent) =>
+            this.onMouseOver(event, element);
+          const mouseLeaveHandler = (event: MouseEvent) =>
+            this.onMouseLeave(event, element);
+
+          element.addEventListener('mouseover', mouseOverHandler);
+          element.addEventListener('mouseleave', mouseLeaveHandler);
+
+          // Store the handlers to remove them later
+          this.eventHandlers.set(element, {
+            mouseover: mouseOverHandler,
+            mouseleave: mouseLeaveHandler,
+          });
         }
 
         if (
@@ -1050,8 +1095,42 @@ export class UiBuilderComponent {
           this.commonService.setWidgetDropped(previousWidget.el);
         },
       );
-
       this.grid.on('dragstart', (event, item) => {
+        console.log('entered grid dragstart',event,item);
+          
+          let node: GridStackNode = item.gridstackNode || {};
+          let newClassStyles= '';
+          const newClassName = 'grid-stack-placeholder';
+          newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+            height: 32px !important;
+          `;
+          const styleElement = this.renderer.createElement('style');
+          if (this.isGroupBy) {
+            this.uiFieldChangeDueToIncorrectDrop = false;
+            newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+            
+          `;
+          styleElement.innerHTML = `.group > .${newClassName} { ${newClassStyles} }`;
+        } else if (this.isFilter) {
+            this.uiFieldChangeDueToIncorrectDrop = false;
+            newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+          styleElement.innerHTML = `.filter > .${newClassName} { ${newClassStyles} }`;
+        } else {
+          styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
+        }
+  
+          console.log('This is the grid', this.grid.el);
+  
+          this.renderer.appendChild(this.grid.el, styleElement);
+  
+          this.dynamicallyAddedStyle = styleElement;
         this.commonService.setFilterAndGroupByGridKey(this.gridKey);
       });
       this.grid.on('drag', (event) => {
@@ -1059,6 +1138,14 @@ export class UiBuilderComponent {
       });
       this.grid.on('dragstop', (event) => {
         this.uiFieldDragStop = true;
+        console.log('entered dragstop placeholder');
+          if (
+            this.dynamicallyAddedStyle &&
+            this.dynamicallyAddedStyle.parentNode === this.grid.el
+          ) {
+            this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+            this.dynamicallyAddedStyle = null; // Reset reference
+          }
       });
     }
   }
@@ -1383,117 +1470,121 @@ export class UiBuilderComponent {
     let isOverLap = false;
     console.log('These are object keys', objectKeys);
 
-    //make sure the first element has y of 0
-    let firstElementLayout = allGridItems[objectKeys[0]];
-    let firstElementHeight = 1;
-    if (
-      !isNotPresent(this.gridsterPolicy[objectKeys[0]][1240].childs) ||
-      this.gridsterPolicy[objectKeys[0]][1240].valRepresentation == 14
-    ) {
-      let firstElementChilds =
-        this.gridsterPolicy[objectKeys[0]][1240].childs || {};
-      let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
-      firstElementHeight = firstElementNumberOfChilds + 2;
-    }
-    if (
-      firstElementLayout.y != 0 ||
-      firstElementLayout.h != firstElementHeight
-    ) {
-      isOverLap = true;
-      this.gridsterPolicy[objectKeys[0]][1240].layout.y = 0;
-      this.gridsterPolicy[objectKeys[0]][1240].layout.rows = firstElementHeight;
-      changedItems[objectKeys[0]] = {
-        x: 0,
-        y: 0,
-        w: 12,
-        h: firstElementHeight,
-      };
-      allGridItems[objectKeys[0]].x = 0;
-      allGridItems[objectKeys[0]].y = 0;
-      allGridItems[objectKeys[0]].w = 12;
-      allGridItems[objectKeys[0]].h = firstElementHeight;
-    }
-    objectKeys.forEach((key: string, ind) => {
-      if (ind != 0) {
-        let currentLayout = allGridItems[key];
-        let previousLayout = allGridItems[objectKeys[ind - 1]];
-        let currentElementHeight = 1;
-
-        if (
-          !isNotPresent(this.gridsterPolicy[objectKeys[ind]][1240].childs) ||
-          this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation == 14
-        ) {
-          let currentElementChilds =
-            this.gridsterPolicy[objectKeys[ind]][1240].childs || {};
-          let currentElementNumberOfChilds =
-            Object.keys(currentElementChilds).length;
-          currentElementHeight = currentElementNumberOfChilds + 2;
-        }
-
-        if (
-          currentLayout.y != previousLayout.y + previousLayout.h ||
-          currentLayout.h != currentElementHeight
-        ) {
-          isOverLap = true;
-          this.gridsterPolicy[key][1240].layout.y =
-            previousLayout.y + previousLayout.h;
-          this.gridsterPolicy[key][1240].layout.rows = currentElementHeight;
-          changedItems[objectKeys[ind]] = {
-            x: 0,
-            y: previousLayout.y + previousLayout.h,
-            w: 12,
-            h: currentElementHeight,
-          };
-          allGridItems[objectKeys[ind]].x = 0;
-          allGridItems[objectKeys[ind]].y = previousLayout.y + previousLayout.h;
-          allGridItems[objectKeys[ind]].w = 12;
-          allGridItems[objectKeys[ind]].h = currentElementHeight;
-        }
+    if (objectKeys.length > 0) {
+      //make sure the first element has y of 0
+      let firstElementLayout = allGridItems[objectKeys[0]];
+      let firstElementHeight = 1;
+      if (
+        !isNotPresent(this.gridsterPolicy[objectKeys[0]][1240].childs) ||
+        this.gridsterPolicy[objectKeys[0]][1240].valRepresentation == 14
+      ) {
+        let firstElementChilds =
+          this.gridsterPolicy[objectKeys[0]][1240].childs || {};
+        let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
+        firstElementHeight = firstElementNumberOfChilds + 2;
       }
-    });
-
-    let changedKeys = Object.keys(changedItems);
-
-    console.log('These are the changed items', changedItems, isOverLap);
-
-    changedKeys.forEach((key: string) => {
-      if (this.gridsterPolicy[key] != undefined) {
-        let fields: FieldInterface = {};
-        let fieldViews: FieldInterface = {};
-        let extra = {};
-        getBifurcatedDataFromField(
-          flattenObj(this.gridsterPolicy[key]),
-          fields,
-          fieldViews,
-          extra,
-        );
-        fieldViews = unflattenObject(fieldViews);
-        if (fieldViews['1240'].layout !== undefined) {
-          fieldViews['1240'].layout.x = changedItems[key].x;
-          fieldViews['1240'].layout.y = changedItems[key].y;
-          fieldViews['1240'].layout.rows = changedItems[key].h || 1;
-          fieldViews['1240'].layout.cols = changedItems[key].w || 1;
-        }
-        if (this.gridsterPolicy[key].fieldviews_id != undefined) {
-          const userCredentials = this.commonService.getUserCredentials();
-          const fieldViewData = {
-            orgs_id: userCredentials.orgId,
-            // departments_id: '00000001',
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            data: { view: { ...fieldViews } },
-            collection: 'fieldviews',
-            // "viewMapId": "00000001",
-            query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
-          };
-          this.backendService
-            .updateAPI(fieldViewData)
-            .subscribe((fieldViewResult: any) => {
-              console.log('!!response from updateApi', fieldViewResult);
-            });
-        }
+      if (
+        firstElementLayout.y != 0 ||
+        firstElementLayout.h != firstElementHeight
+      ) {
+        isOverLap = true;
+        this.gridsterPolicy[objectKeys[0]][1240].layout.y = 0;
+        this.gridsterPolicy[objectKeys[0]][1240].layout.rows =
+          firstElementHeight;
+        changedItems[objectKeys[0]] = {
+          x: 0,
+          y: 0,
+          w: 12,
+          h: firstElementHeight,
+        };
+        allGridItems[objectKeys[0]].x = 0;
+        allGridItems[objectKeys[0]].y = 0;
+        allGridItems[objectKeys[0]].w = 12;
+        allGridItems[objectKeys[0]].h = firstElementHeight;
       }
-    });
+      objectKeys.forEach((key: string, ind) => {
+        if (ind != 0) {
+          let currentLayout = allGridItems[key];
+          let previousLayout = allGridItems[objectKeys[ind - 1]];
+          let currentElementHeight = 1;
+
+          if (
+            !isNotPresent(this.gridsterPolicy[objectKeys[ind]][1240].childs) ||
+            this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation == 14
+          ) {
+            let currentElementChilds =
+              this.gridsterPolicy[objectKeys[ind]][1240].childs || {};
+            let currentElementNumberOfChilds =
+              Object.keys(currentElementChilds).length;
+            currentElementHeight = currentElementNumberOfChilds + 2;
+          }
+
+          if (
+            currentLayout.y != previousLayout.y + previousLayout.h ||
+            currentLayout.h != currentElementHeight
+          ) {
+            isOverLap = true;
+            this.gridsterPolicy[key][1240].layout.y =
+              previousLayout.y + previousLayout.h;
+            this.gridsterPolicy[key][1240].layout.rows = currentElementHeight;
+            changedItems[objectKeys[ind]] = {
+              x: 0,
+              y: previousLayout.y + previousLayout.h,
+              w: 12,
+              h: currentElementHeight,
+            };
+            allGridItems[objectKeys[ind]].x = 0;
+            allGridItems[objectKeys[ind]].y =
+              previousLayout.y + previousLayout.h;
+            allGridItems[objectKeys[ind]].w = 12;
+            allGridItems[objectKeys[ind]].h = currentElementHeight;
+          }
+        }
+      });
+
+      let changedKeys = Object.keys(changedItems);
+
+      console.log('These are the changed items', changedItems, isOverLap);
+
+      changedKeys.forEach((key: string) => {
+        if (this.gridsterPolicy[key] != undefined) {
+          let fields: FieldInterface = {};
+          let fieldViews: FieldInterface = {};
+          let extra = {};
+          getBifurcatedDataFromField(
+            flattenObj(this.gridsterPolicy[key]),
+            fields,
+            fieldViews,
+            extra,
+          );
+          fieldViews = unflattenObject(fieldViews);
+          if (fieldViews['1240'].layout !== undefined) {
+            fieldViews['1240'].layout.x = changedItems[key].x;
+            fieldViews['1240'].layout.y = changedItems[key].y;
+            fieldViews['1240'].layout.rows = changedItems[key].h || 1;
+            fieldViews['1240'].layout.cols = changedItems[key].w || 1;
+          }
+          if (this.gridsterPolicy[key].fieldviews_id != undefined) {
+            const userCredentials = this.commonService.getUserCredentials();
+            const fieldViewData = {
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              data: { view: { ...fieldViews } },
+              collection: 'fieldviews',
+              // "viewMapId": "00000001",
+              query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
+            };
+            this.backendService
+              .updateAPI(fieldViewData)
+              .subscribe((fieldViewResult: any) => {
+                console.log('!!response from updateApi', fieldViewResult);
+              });
+          }
+        }
+      });
+    }
   }
 
   setGridStackOptions() {
@@ -1538,6 +1629,16 @@ export class UiBuilderComponent {
     // this.applyCustomColumnStyles(60);
   }
 
+  onMouseOver(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseover event');
+    this.onMouseOverToggle = true;
+  }
+
+  onMouseLeave(event: MouseEvent, target: HTMLElement) {
+    console.log('entered mouseleave event');
+    this.onMouseOverToggle = false;
+  }
+
   ngOnDestroy() {
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.magicModeToggleSubscription)
@@ -1554,7 +1655,12 @@ export class UiBuilderComponent {
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log('...inside change');
-
+    if (this.gridsterPolicy !== undefined && this.gridsterPolicy !== null) {
+      this.numberOfChilds = Object.keys(this.gridsterPolicy).length;
+    } else {
+      this.numberOfChilds = 0;
+    }
+    console.log('numberOfChilds', this.numberOfChilds);
     console.log(
       'A change has happened',
       changes['gridsterPolicy'],

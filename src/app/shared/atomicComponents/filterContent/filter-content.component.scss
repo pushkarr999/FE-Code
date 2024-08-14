@@ -1,3 +1,16 @@
+.emptyState {
+  // position: relative;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 130%;
+  color: #adb5bd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: inherit;
+}
+
 .filterBox {
   width: 75%;
   // height: 100%;
@@ -366,6 +379,7 @@
   padding-top: 1rem;
   padding-left: 1rem;
   overflow-y: auto;
+  box-sizing: border-box;
   overflow-x: hidden;
 }
 

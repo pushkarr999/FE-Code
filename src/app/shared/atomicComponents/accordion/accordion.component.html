@@ -35,6 +35,18 @@
         class="grid-stack accordion"
         style="background-color: #f7f7f7; height: 32px !important"
       >
+        <div
+          class="emptyState"
+          *ngIf="numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle"
+        >
+          + Drag & Drop a field here
+        </div>
+        <div
+          class="emptyState"
+          *ngIf="numberOfChilds == 0 && !magicModeEnabled"
+        >
+          No Data
+        </div>
         <ng-container *ngIf="child">
           <div
             class="grid-stack-item forLoop"

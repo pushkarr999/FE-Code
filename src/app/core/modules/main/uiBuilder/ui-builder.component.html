@@ -13,6 +13,34 @@
     visibility: gridInitialized ? 'visible' : 'hidden',
   }"
 >
+  <div
+    class="emptyState"
+    [ngClass]="{ sfg: id == 'filters' || id == 'groupBy' }"
+    *ngIf="
+      (numberOfChilds == 0) &&
+      !onMouseOverToggle &&
+      magicModeEnabled &&
+      id != 'saved'
+    "
+  >
+    + Drag & Drop a field here
+  </div>
+  <div
+    class="emptyState"
+    [ngClass]="{ sfg: id == 'filters' || id == 'groupBy' || id == 'saved' }"
+    *ngIf="numberOfChilds == 0 && !onMouseOverToggle && !magicModeEnabled"
+  >
+    No
+    {{
+      id == "filters"
+        ? " Filters"
+        : id == "groupBy"
+          ? " Groups"
+          : id == "saved"
+            ? " Saved Searches"
+            : " Data"
+    }}
+  </div>
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div
       class="grid-stack-item"
