@@ -862,10 +862,7 @@ export class UiBuilderComponent {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
       this.grid.setStatic(true);
-      this.grid.opts.disableDrag =
-        this.isFilter || this.isGroupBy || !!this.rowOptions.staticGrid
-          ? true
-          : false;
+      this.grid.opts.disableDrag = true;
       this.listeningGridEvents = false;
     }
   }

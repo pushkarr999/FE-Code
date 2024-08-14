@@ -1060,13 +1060,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                     selectedKeys.includes(field.key as string)
                   ) {
                     field.fValue = (this.selectedElement as any)[field.key];
-                    console.log(
-                      'SELECTEDELEMENT in MAGICNAV ',
-                      field.key,
-                      '-',
-                      structuredClone(field.fValue),
-                      '-',
-                    );
                   }
                   if (
                     field.key != undefined &&
@@ -1501,8 +1494,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     const selectedElementKeys = Object.keys(this.selectedElement);
     selectedElementKeys.forEach((key) => {
       if (FIELDVIEW_PROPERTIES.includes(key)) {
-        console.log('Inside first ifff');
-
         fieldviews[key] = (this.selectedElement as any)[key];
       }
       if (

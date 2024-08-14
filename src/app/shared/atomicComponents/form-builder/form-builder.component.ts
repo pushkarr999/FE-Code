@@ -1706,11 +1706,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item = structuredClone(item);
       let errorMsg = '';
 
-      this.fieldsFormArray.value.forEach((item: any) => {
+      for (let item of this.fieldsFormArray.value) {
         let currKey;
         currKey = Object.keys(item)[0];
+        console.log('Current key ', currKey, ' items key ', item);
         if (currKey && item[currKey] !== undefined) {
           for (const policyKey in this.gridsterPolicy) {
+            console.log(
+              'Current key Policy key ',
+              policyKey,
+              this.gridsterPolicy[policyKey],
+            );
             if (this.gridsterPolicy[policyKey].key === currKey) {
               const policyItem = this.gridsterPolicy[policyKey];
               if (policyItem.valueType != undefined) {
@@ -1727,6 +1733,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       errorMsg += `${policyItem.label} should be an integer`;
                     }
                     // this.throwError(`not a number ${policyItem.label}`);
+                  } else {
+                    item[currKey] = parseInt(item[currKey]);
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
@@ -1739,6 +1747,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       errorMsg += `${policyItem.label} should be a float`;
                     }
                     // this.throwError(`not a  ${policyItem.label}`);
+                  } else {
+                    item[currKey] = parseFloat(item[currKey]);
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'boolean' &&
@@ -1768,6 +1778,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
                 if (errorMsg && errorMsg.length > 0) {
                   this.throwError(errorMsg);
+                  return;
                 }
                 console.log(
                   'matching value type...',
@@ -1778,7 +1789,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             }
           }
         }
-      });
+      }
 
       const editMode = this.commonService.getEditMode();
       const newValue = mergeArrayOfObjects(
@@ -1801,7 +1812,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       if (
         !isNotPresent(item.fValue) &&
         Object.keys(item.fValue).length > 0 &&
-        !editMode
+        !editMode &&
+        !errorMsg
       ) {
         this.commonService.callCta(item);
       }

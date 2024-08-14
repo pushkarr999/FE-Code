@@ -25,7 +25,7 @@
       }"
       #header
     >
-      <div id="emptyColumn" class="emptyColumn"></div>
+      <div id="emptyColumn" class="emptyColumn" *ngIf="printHeader"></div>
       <div
         id="emptyTableSpace"
         class="emptyTableSpace"
@@ -180,7 +180,7 @@
       </div>
       <div
         *ngIf="sfgData.type == 'group'"
-        style="position: relative; top: 2rem; z-index: 0"
+        style="position: relative; z-index: 0"
       >
         <app-table-group-by
           [dataSource]="dataSource.data"

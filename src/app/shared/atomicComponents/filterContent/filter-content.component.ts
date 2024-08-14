@@ -1138,6 +1138,27 @@ export class FilterContentComponent implements OnChanges {
     }
   }
 
+  removeEmptyFilter(
+    filters: Array<
+      | FieldInterface
+      | {
+          key: string;
+          label: string;
+          fValue: string;
+          data: Array<string>;
+          expr: { user: string };
+        }
+    >,
+  ) {
+    for (let index = 0; index < filters.length; index++) {
+      if (filters[index].expr && filters[index].expr!.user.trim() === '') {
+        if (index !== 0) filters.splice(index - 1, 2);
+        else if (index === 0) filters.splice(index, 2);
+      }
+    }
+    return filters;
+  }
+
   buttonClicked(element: any, event: any) {
     if (this.filterChips.length > 0 || this.groupByChips.length > 0) {
       const mapping: any = {
@@ -1159,7 +1180,7 @@ export class FilterContentComponent implements OnChanges {
         let saveCopy: any = [];
         let filterCopy: any = [];
         let groupByCopy: any = [];
-
+        this.filterChips = this.removeEmptyFilter(this.filterChips);
         this.filterChips.forEach((chip: any, i: number) => {
           if (i % 2 == 0) {
             if (chip.expr.user) {

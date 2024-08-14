@@ -5,6 +5,7 @@
       (closed)="panelClosed(group)"
       togglePosition="before"
       class="expansionPanel"
+      [expanded]="group.check"
     >
       <mat-expansion-panel-header
         class="groupByHeader"
@@ -12,7 +13,13 @@
       >
         <mat-panel-title>
           <div (click)="callCta(group)" class="alignGroup">
-            {{ group.label }} {{ group.count }}
+            {{ group.label }} {{ " (" + group.count + ")" }}
+          </div>
+          <div class="margin-2-rem">
+            <app-paginator
+              *ngIf="group.check"
+              [element]="group.paginator"
+            ></app-paginator>
           </div>
           <!-- <app-paginator
             class="paginator"
@@ -31,14 +38,15 @@
               : 'auto',
         }"
       >
-        <!-- <app-table
+        <app-table
           class="groupTableHeight"
-          [columnData]="group.childs"
-          [element]="element"
+          [columnData]="group.childs.data"
+          [element]="getElement(group)"
           [columns]="element.childs || {}"
           [printHeader]="false"
           [columnWidth]="columnWidth"
-        ></app-table> -->
+          [sfgData]="group.childs"
+        ></app-table>
       </div>
     </mat-expansion-panel>
   </mat-accordion>

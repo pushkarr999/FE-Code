@@ -124,4 +124,9 @@ export default interface FieldInterface {
   relation?: {
     source: string;
   };
+  groupChild?: { [key: string]: any };
+  expr?: {
+    user: string;
+    default: string;
+  };
 }

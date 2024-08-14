@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -21,16 +22,47 @@ export class TableGroupByComponent {
   @Output() panelOpenedEvent = new EventEmitter<any>();
   @Output() panelClosedEvent = new EventEmitter<any>();
 
+  expanded = false;
+  constructor(private commonService: CommonService) {}
+
   ngOnInit() {
+    console.log('Data source in table groupby ', this.dataSource);
     this.dynamicHeight = this.dataSource.data.length * 52;
   }
 
   panelOpened(group: any) {
-    this.panelOpenedEvent.emit(group);
+    console.log('Group while panel opened ', group);
+    // this.panelOpenedEvent.emit(group);
+    group = {
+      ...group,
+      paginator: {
+        fValue: group.count,
+        itemPerPage: 2,
+        pageNumber: 1,
+        type: 'group',
+      },
+    };
+    if (group.parent == undefined) {
+      this.commonService.setSelectedGroupBy(null);
+      this.commonService.setPreviousSelectedGroupBy(null);
+    }
+    if (!group.check) {
+      this.commonService.setExpansionOpenGroupBy({ ...group });
+      // this.expanded = true;
+    }
   }
 
   panelClosed(group: any) {
-    this.panelClosedEvent.emit(group);
+    group.check = false;
+    // this.panelClosedEvent.emit(group);
+  }
+
+  getElement(group: any) {
+    return {
+      ...this.element,
+      fValue: group.childs.data,
+      _id: `${Math.floor(Math.random() * 10000000)}`,
+    };
   }
 
   callCta(element: any) {}

@@ -260,6 +260,7 @@ input[type="checkbox"]:disabled {
 
 .emptyColumn {
   height: 34px;
+  z-index: 100;
   top: 0;
   // width: 100%;
   position: sticky;

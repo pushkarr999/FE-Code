@@ -13,6 +13,7 @@ import {
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 
 import {
+  addDataToFvalue,
   getKeysFromViewMap,
   getProjectionFromKeys,
   makeGridsterPolicy,
@@ -445,6 +446,7 @@ export class ListViewComponent implements OnInit {
   applyFilterObj!: any;
   grpArr: string[] = [];
   currGrp: string | undefined = '';
+  isFilterApply = false;
   // dataSource!: any;
 
   dataSource = new MatTableDataSource<any>([
@@ -500,6 +502,7 @@ export class ListViewComponent implements OnInit {
       console.log('groupby check....', structuredClone(obj));
       this.filterObject = obj;
       this.activePage = 1;
+      this.isFilterApply = true;
       this.applyFilter(obj);
     });
 
@@ -644,6 +647,32 @@ export class ListViewComponent implements OnInit {
           }
         }
       });
+
+    this.commonService.getExpansionOpenGroupBy().subscribe((value) => {
+      console.log(
+        'Value in get Expansion open groupby ',
+        value,
+        ' curr group ',
+        this.currGrp,
+      );
+      const previousSelectedGroupBy = this.commonService.getSelectedGroupBy();
+      console.log('Previous selected groupby ', previousSelectedGroupBy);
+      if (previousSelectedGroupBy != undefined) {
+        this.commonService.setPreviousSelectedGroupBy(previousSelectedGroupBy);
+      }
+      // else {
+      //   this.commonService.setPreviousSelectedGroupBy(value);
+      // }
+      this.filterObj = value.group;
+      const groupp = value.group.groupBy.split(' ');
+      if (groupp.length != 0) this.currGrp = groupp[0];
+      this.grpArr = groupp.slice(1);
+      // if (this.grpArr.length != 0) this.currGrp = this.grpArr[0];
+      console.log('Group array in expansion ', this.grpArr);
+      // this.currGrp = this.grpArr.shift();
+      this.commonService.setSelectedGroupBy(value);
+      this.groupByClicked(value);
+    });
 
     //! HERE VIEW_MAP ID IS HARDCODED
     // setTimeout(() => {
@@ -840,8 +869,10 @@ export class ListViewComponent implements OnInit {
       this.filterObj.groupBy.length > 0
     ) {
       this.grpArr = this.filterObj.groupBy.split(' ');
-      // this.currGrp = this.grpArr.shift();
-      this.currGrp = this.grpArr[0];
+      console.log('GrpArr view data', structuredClone(this.grpArr));
+      this.commonService.setGroupByArr(structuredClone(this.grpArr));
+      this.currGrp = this.grpArr.shift();
+      // this.currGrp = this.grpArr[0];
 
       this.tableKeys.forEach((tableKey) => {
         newFieldFormat[tableKey.key]['groupBy'] =
@@ -855,7 +886,8 @@ export class ListViewComponent implements OnInit {
       );
     } else {
       this.grpArr = [];
-      this.currGrp = '';
+      this.commonService.setGroupByArr(this.grpArr);
+      // this.currGrp = '';
     }
 
     this.tableKeys.forEach((tableKey) => {
@@ -930,7 +962,13 @@ export class ListViewComponent implements OnInit {
           this.activePage, //always first page is 1 while init
         );
 
-        this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
+        this.gridsterPolicy['body'] =
+          !!this.gridsterPolicy['body'] &&
+          Object.keys(this.gridsterPolicy['body']).length != 0 &&
+          this.sfgData.type === 'group' &&
+          !this.isFilterApply
+            ? this.gridsterPolicy['body']
+            : (structuredClone(this.viewMap.body) as any);
         console.log('list view data...', structuredClone(this.viewMap.body));
 
         if (this.sfgData.type === 'list') {
@@ -949,12 +987,50 @@ export class ListViewComponent implements OnInit {
             ? result.result.fieldView
             : this.commonService.getTempFieldsAndFieldViews().fieldViews,
           result.result.data,
+          this.resourceCount, //pass deviceCount here
+          this.resourcePerPage, //pass items per page hardcode 50
+          this.activePage, //always first page is 1 while init
+          this.commonService,
+          this.sfgData.type,
+          this.filterObj,
         );
         // console.log("to be added in groupby element", result);
 
         this.tableKeys.forEach((tableKey) => {
           this.groupByElements = result.result.data[tableKey.key];
         });
+        Object.keys(this.gridsterPolicy['body']).forEach((bd: any) => {
+          if (!!this.gridsterPolicy['body'][bd].groupChild) {
+            // const selectedGroup = this.commonService.getSelectedGroupBy();
+            // const fValue = this.gridsterPolicy['body'][bd].fValue;
+            // const selectedGroupByIndex = fValue.findIndex(
+            //   (fV: any) => fV.value === selectedGroup.value
+            // );
+            // console.log(
+            //   'Selected index in grister loop ',
+            //   selectedGroupByIndex
+            // );
+            // if (selectedGroupByIndex != -1) {
+            //   this.gridsterPolicy['body'][bd].fValue[
+            //     selectedGroupByIndex
+            //   ].childs = this.gridsterPolicy['body'][bd].groupChild;
+            //   this.gridsterPolicy['body'][bd].fValue[
+            //     selectedGroupByIndex
+            //   ].check = true;
+            // }
+            const updatedFValue = addDataToFvalue(
+              this.gridsterPolicy['body'][bd].fValue,
+              this.commonService,
+              this.gridsterPolicy['body'][bd].groupChild,
+              this.sfgData.type,
+              this.filterObj,
+            );
+            console.log('Updated fValue in getViewData ', updatedFValue);
+            this.gridsterPolicy['body'][bd].fValue = updatedFValue;
+          }
+        });
+        this.isFilterApply = false;
+        this.groupByElements = result.result.data;
 
         if (this.grpArr.length > 0) {
           this.createSfgData(this.gridsterPolicy['body']);
@@ -965,7 +1041,7 @@ export class ListViewComponent implements OnInit {
           structuredClone(this.groupByElements),
         );
       },
-      (error) => {
+      (error: any) => {
         this.isLoading = false;
 
         console.log('!! error from read', error);
@@ -1010,31 +1086,46 @@ export class ListViewComponent implements OnInit {
     //   structuredClone(this.grpArr),
     //   this.currGrp
     // );
-
+    let secondLevelObj = structuredClone(this.filterObj);
+    console.log(
+      'Apply filter in groupby clicked ',
+      this.applyFilterObj,
+      this.currGrp,
+      structuredClone(this.grpArr),
+    );
     if (this.currGrp !== undefined) {
-      let queryToBeExtended = this.applyFilterObj.query;
-      queryToBeExtended =
-        queryToBeExtended + ' and ' + this.currGrp + " eq '" + gb.value + "'";
-      this.applyFilterObj = {
-        ...this.applyFilterObj,
+      let queryToBeExtended = secondLevelObj.query;
+      console.log('Query to be extended ', queryToBeExtended);
+      if (!!queryToBeExtended && gb.parent != undefined) {
+        queryToBeExtended = `${queryToBeExtended} and ${this.currGrp} eq ${
+          Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+        }`;
+        // queryToBeExtended + ' and ' + this.currGrp + " eq " + Number(gb.value) + gb.value + "'";
+      } else {
+        queryToBeExtended = `${this.currGrp} eq ${
+          Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+        }`;
+        // this.currGrp + " eq '" + gb.value + "'";
+      }
+      secondLevelObj = {
+        ...secondLevelObj,
         query: queryToBeExtended,
       };
 
       if (this.grpArr && this.grpArr.length > 0) {
-        this.applyFilterObj = {
-          ...this.applyFilterObj,
+        secondLevelObj = {
+          ...secondLevelObj,
           groupBy: this.grpArr.join(' '),
         };
       } else {
-        this.applyFilterObj = {
-          ...this.applyFilterObj,
+        secondLevelObj = {
+          ...secondLevelObj,
           groupBy: '',
         };
         this.filterObj.groupBy = '';
       }
     }
-    let secondLevelObj = structuredClone(this.applyFilterObj);
-    console.log('second level groupby...', secondLevelObj);
+    console.log('second level groupby...', structuredClone(secondLevelObj));
     this.applyFilter(secondLevelObj);
   }
 
@@ -1048,7 +1139,7 @@ export class ListViewComponent implements OnInit {
       structuredClone(obj),
       structuredClone(this.filterObj),
     );
-    this.applyFilterObj = obj;
+    if (!this.applyFilterObj) this.applyFilterObj = obj;
 
     const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, tableProjection] =
       getKeysFromViewMap(this.viewMap, {}, [], [], [], {});

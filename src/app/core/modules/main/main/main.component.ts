@@ -2338,7 +2338,6 @@ export class MainComponent {
             this.navbarPolicy.body[key]['1240'].layout
           ) {
             let currentChild = this.navbarPolicy.body[key]['1240'];
-            console.log('inside for in ', currentChild, currentChild.layout.y);
             if (
               lowestYChild === null ||
               (currentChild.layout.y < lowestYChild.layout.y &&
@@ -2691,7 +2690,6 @@ export class MainComponent {
   }
 
   closeMagicMode() {
-    console.log('MAHIC Toggle  ', this.magicModeEnabled);
     if (this.magicModeEnabled) {
       // Parse the current URL into an UrlTree object
       let urlTree = this.router.parseUrl(this.router.url);

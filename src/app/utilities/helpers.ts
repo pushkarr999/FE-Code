@@ -2,6 +2,7 @@ import { CommonService } from '../core/commonServices/common.service';
 import { keysToInsertInsideScreen, screenSizes } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
 import BreadcrumbInterface from './interfaces/breadcrumb.interface';
+import { IGroupBy } from './interfaces/common.interface';
 import FieldInterface from './interfaces/field.interface';
 import ViewMapInterface, {
   viewMapHelperInterface,
@@ -59,7 +60,10 @@ export const makeGridsterPolicy = (
   resourcePerPage?: number,
   activePage?: number,
   commonService?: CommonService,
+  type: string | null = null,
+  currentGroup: any = null,
 ) => {
+  console.log('Policy before updating ', structuredClone(policy));
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -120,8 +124,46 @@ export const makeGridsterPolicy = (
         ...fields[fieldIndex],
       };
     }
-    if (policy[element].key) {
-      policy[element].fValue = data[policy[element].key || ''];
+    if (policy[element].key && data && data[policy[element].key || '']) {
+      console.log('Assign fValue', data, policy[element].key);
+      if (
+        commonService?.getSelectedGroupBy() &&
+        commonService?.getGroupByArr() &&
+        policy[element].fValue
+      ) {
+        addChildsForGroupBy(
+          policy,
+          element,
+          commonService,
+          data,
+          policy[element].fValue,
+        );
+        // const selectedGroupIndex = policy[element].fValue.findIndex(
+        //   (fV: IGroupBy) =>
+        //     fV.value === commonService?.getSelectedGroupBy().value
+        // );
+        // if (selectedGroupIndex != -1) {
+        //   policy[element].groupChild = {
+        //     type: commonService?.getGroupByArr().length == 0 ? 'list' : 'group',
+        //     data: data[policy[element].key || ''],
+        //     parent:
+        //       commonService.getPreviousSelectedGroupBy() != undefined
+        //         ? commonService.getPreviousSelectedGroupBy()
+        //         : null,
+        //   };
+        // } else {
+        //   policy[element].fValue = data[policy[element].key || ''];
+        // }
+      } else {
+        if (type === 'group' && currentGroup != null) {
+          const data1 = data[policy[element].key || ''];
+          policy[element].fValue = data1.map((d1: any) => {
+            return { ...d1, group: structuredClone(currentGroup) };
+          });
+        } else {
+          policy[element].fValue = data[policy[element].key || ''];
+        }
+      }
     }
     if (
       policy[element] != undefined &&
@@ -132,6 +174,10 @@ export const makeGridsterPolicy = (
       policy[element].itemPerPage = resourcePerPage;
       policy[element].pageNumber = activePage;
     }
+    console.log(
+      'Policy before insert into screen size ',
+      structuredClone(policy[element]),
+    );
     policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
     if (policy[element].childs) {
       makeGridsterPolicy(
@@ -147,6 +193,111 @@ export const makeGridsterPolicy = (
     }
   }
   return policy;
+};
+
+export const addChildsForGroupBy = (
+  policy: { [key: string]: FieldInterface },
+  element: string,
+  commonService: CommonService,
+  data: any,
+  policyfValue: any,
+) => {
+  const selectedGroupby = commonService.getSelectedGroupBy();
+  if (!!selectedGroupby) {
+    const selectedGroupIndex = policyfValue.findIndex(
+      (fV: IGroupBy) => fV.value === selectedGroupby.value,
+    );
+    console.log('Selected GroupIndex addChilds ', selectedGroupIndex);
+    if (selectedGroupIndex != -1) {
+      policy[element].groupChild = {
+        type: commonService?.getGroupByArr().length == 0 ? 'list' : 'group',
+        data: Array.isArray(data[policy[element].key || ''])
+          ? data[policy[element].key || '']
+          : [data[policy[element].key || '']],
+        parent: selectedGroupby != undefined ? selectedGroupby.value : null,
+        // &&
+        // commonService.getPreviousSelectedGroupBy()?.value == null
+        //   ? `${selectedGroupby.value}`
+        //   : selectedGroupby != undefined &&
+        //       commonService.getPreviousSelectedGroupBy()?.value != undefined
+        //     ? `${commonService.getPreviousSelectedGroupBy()?.value} ${
+        //         selectedGroupby.value
+        //       }`
+        //     : null,
+      };
+    } else {
+      // policy[element].fValue = data[policy[element].key || ''];
+      for (let policyData of policyfValue) {
+        console.log('Policy data ', policyData);
+        if (!!policyData.childs && !!policyData.childs.data) {
+          addChildsForGroupBy(
+            policy,
+            element,
+            commonService,
+            data,
+            policyData.childs.data,
+          );
+        }
+      }
+    }
+  }
+  return policy;
+};
+
+export const addDataToFvalue = (
+  fValue: Array<any>,
+  commonService: CommonService,
+  groupByChild: any,
+  type: string | null = null,
+  filter: any = null,
+) => {
+  for (let fV of fValue) {
+    const selectedGroup = commonService.getSelectedGroupBy();
+    const previousSelectedGroupBy = commonService.getPreviousSelectedGroupBy();
+    console.log(
+      'Fvalueeee ',
+      fV,
+      ' selectedGroup ',
+      selectedGroup,
+      ' previousSelectedGroupBy ',
+      previousSelectedGroupBy,
+    );
+    if (!!selectedGroup) {
+      const selectedGroupByIndex = fValue.findIndex(
+        (fV: any) => fV.value === selectedGroup.value,
+      );
+      if (
+        selectedGroupByIndex != -1 &&
+        selectedGroup.value === fV.value &&
+        selectedGroup.parent === fV.parent
+      ) {
+        groupByChild.data = groupByChild.data.map((dt: any) => {
+          dt = { ...dt, parent: groupByChild.parent };
+          if (type === 'group' && filter != null) {
+            dt = { ...dt, group: structuredClone(filter) };
+          }
+          return dt;
+        });
+        fValue[selectedGroupByIndex].childs = groupByChild;
+        fValue[selectedGroupByIndex].check = true;
+        fValue[selectedGroupByIndex].paginator = {
+          ...selectedGroup.paginator,
+          fValue: groupByChild.data.length,
+        };
+      } else {
+        if (!!fV.childs) {
+          addDataToFvalue(
+            fV.childs.data,
+            commonService,
+            groupByChild,
+            type,
+            filter,
+          );
+        }
+      }
+    }
+  }
+  return fValue;
 };
 
 export const evaluateEditCondtions = (field: FieldInterface, data: any) => {

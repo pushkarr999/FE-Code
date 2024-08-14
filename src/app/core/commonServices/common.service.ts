@@ -7,6 +7,7 @@ import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
+import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
@@ -101,6 +102,36 @@ export class CommonService {
   private navbarPolicyListener = new BehaviorSubject<{
     [key: string]: { [key: string]: FieldInterface };
   }>({});
+
+  private expansionOpenedGroupBy = new Subject<IGroupBy>();
+
+  private selectedGroupBy!: IGroupBy | null;
+  private previousSelectedGroupBy!: IGroupBy | null;
+  private groupByArr!: Array<string>;
+
+  setSelectedGroupBy(value: IGroupBy | null) {
+    this.selectedGroupBy = value;
+  }
+
+  getSelectedGroupBy() {
+    return this.selectedGroupBy;
+  }
+
+  setPreviousSelectedGroupBy(value: IGroupBy | null) {
+    this.previousSelectedGroupBy = value;
+  }
+
+  getPreviousSelectedGroupBy() {
+    return this.previousSelectedGroupBy;
+  }
+
+  setGroupByArr(value: Array<string>) {
+    this.groupByArr = value;
+  }
+
+  getGroupByArr() {
+    return this.groupByArr;
+  }
 
   setFilterMenuOpen() {
     this.filterMenuListener.next('');
@@ -637,5 +668,13 @@ export class CommonService {
   }
   getToggledExpressionBuilderOperatorSubscription() {
     return this.toggledExpressionBuilderOperatorSubscription.asObservable();
+  }
+
+  setExpansionOpenGroupBy(value: IGroupBy) {
+    this.expansionOpenedGroupBy.next(value);
+  }
+
+  getExpansionOpenGroupBy() {
+    return this.expansionOpenedGroupBy.asObservable();
   }
 }

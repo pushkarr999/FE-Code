@@ -754,7 +754,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
         label: (this.columns as any)[colId].label,
       });
     });
-
     this.commonService
       .getHiddenELementListener()
       .subscribe((hidden: boolean) => {
@@ -1171,14 +1170,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
-
+    console.log('Flatten object before ', structuredClone(this.element));
     if (this.element.fValue)
       this.element.fValue.forEach((value: any, index: number) => {
-        this.element.fValue[index] = flattenObject2(value);
+        // !Need to check side effect this commented for now for groupby
+        // this.element.fValue[index] = flattenObject2(value);
         // !dangerous hardcode for checkbox in table
-        this.element.fValue[index]['check'] = false;
+        if (this.element.fValue[index]['check'] == undefined)
+          this.element.fValue[index]['check'] = false;
       });
-
+    console.log('Flatten object after ', structuredClone(this.element));
     this.columnData = this.element.fValue;
 
     // if (this.columnData['type'] == 'list')
@@ -1468,9 +1469,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // this.initializeGridStack();
     }, 100);
     // console.log("Last column before ", this.lastColumn)
-    // if (this.sfgData.type == 'list') {
-    this.getLastColumn();
-    // }
+    if (this.sfgData.type == 'list') {
+      this.getLastColumn();
+    }
 
     // console.log("Last column after ", this.lastColumn)
   }
