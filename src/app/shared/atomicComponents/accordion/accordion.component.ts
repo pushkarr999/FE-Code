@@ -81,7 +81,6 @@ export class AccordionComponent implements AfterViewInit {
     minRow: 2,
     maxRow: 2,
     acceptWidgets: function (el) {
-      console.log('DRPPED  ', el);
       let id = el.getAttribute('id') || '0';
       return id == 'newFields' || id == 'components' || id == 'existingField';
     },
@@ -543,7 +542,7 @@ export class AccordionComponent implements AfterViewInit {
         handle: '.drag',
         disableDrag: false,
         disableResize: true,
-        cellHeight: 32,
+        cellHeight: 38, // !THIS IS IN USE
         margin: 0,
         minRow: policyKeys.length + 1,
         maxRow: policyKeys.length + 1,
@@ -560,6 +559,7 @@ export class AccordionComponent implements AfterViewInit {
 
       if (!this.magicModeEnabled) {
         console.log('ROW: magic mode');
+        // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
         rowOptions.minRow = policyKeys.length;
         rowOptions.maxRow = policyKeys.length;
       }
@@ -587,7 +587,6 @@ export class AccordionComponent implements AfterViewInit {
       maxRow: policyKeys.length + 1,
       float: false,
       acceptWidgets: function (el) {
-        console.log('DRPPED  ', el);
         let id = el.getAttribute('id') || '0';
         return id == 'newFields' || id == 'components' || id == 'existingField';
       },
@@ -599,6 +598,12 @@ export class AccordionComponent implements AfterViewInit {
       //   handles: 'e, se, s, sw, w',
       // },
     };
+    if (!this.magicModeEnabled) {
+      console.log('ROW: magic mode');
+      // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
+      this.rowOptions.minRow = policyKeys.length;
+      this.rowOptions.maxRow = policyKeys.length;
+    }
     // this.initializeGridStack();
   }
 

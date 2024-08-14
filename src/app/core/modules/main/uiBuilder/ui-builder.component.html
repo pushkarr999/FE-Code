@@ -3,6 +3,7 @@
   [ngClass]="[
     autoHeight ? '' : 'fullHeight',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
+    inlinePadding > 0 ? 'scroll' : '',
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -24,6 +25,10 @@
       [id]="id"
       [attr.fieldId]="item.key"
       [attr.fieldKey]="item.value.key"
+      [ngStyle]="{
+        width: 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
+        'padding-inline': inlinePadding + 'rem',
+      }"
     >
       <ng-container *ngIf="item.value && item.value['1240']">
         <div

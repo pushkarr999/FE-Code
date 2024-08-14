@@ -35,6 +35,7 @@
       element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
         ? 'button-text-color'
         : '',
+      insideAccordion ? 'accordionButton' : '',
     ]"
   >
     {{ element.label }}
@@ -64,6 +65,7 @@
 >
   <mat-icon
     class="iconStyle"
+    [ngClass]="[insideAccordion ? 'accordionButton' : '']"
     mat-icon-button
     [svgIcon]="element.fIcon"
     *ngIf="element.fIcon && !isLoading"
@@ -71,7 +73,10 @@
   <p
     *ngIf="element.label !== undefined && !isLoading"
     class="labelButton"
-    [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'"
+    [ngClass]="[
+      element.stroke ? 'strokeClass' : 'iconRegular',
+      insideAccordion ? 'accordionButton' : '',
+    ]"
   >
     {{ element.label }}
   </p>
@@ -98,7 +103,11 @@
     [svgIcon]="element.fIcon"
     *ngIf="element.fIcon"
   ></mat-icon>
-  <p *ngIf="element.label !== undefined && !isLoading" class="labelButton">
+  <p
+    *ngIf="element.label !== undefined && !isLoading"
+    class="labelButton"
+    [ngClass]="insideAccordion ? 'accordionButton' : ''"
+  >
     {{ element.label }}
   </p>
   <mat-icon

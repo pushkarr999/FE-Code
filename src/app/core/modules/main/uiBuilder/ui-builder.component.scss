@@ -97,6 +97,9 @@
 .uiBuilder {
   overflow: hidden;
 }
+.scroll {
+  overflow-y: auto;
+}
 ::-webkit-scrollbar {
   width: 6px;
 }

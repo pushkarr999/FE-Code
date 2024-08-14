@@ -1068,7 +1068,12 @@ export class ListViewComponent implements OnInit {
     });
 
     limit = `${tablekey.key} limit ${this.resourcePerPage}`;
-    skip = `${tablekey.key} skip ${this.activePage - 1}`;
+    skip = `${tablekey.key} skip ${
+      (this.activePage > 0 ? this.activePage - 1 : this.activePage) *
+      this.resourcePerPage
+    }`;
+    // limit = `${tablekey.key} limit ${this.resourcePerPage}`;
+    // skip = `${tablekey.key} skip ${this.activePage - 1}`;
 
     if (tableKeys !== undefined && tableKeys.length > 0) {
       if (obj.query != undefined && obj.query?.length > 0) {

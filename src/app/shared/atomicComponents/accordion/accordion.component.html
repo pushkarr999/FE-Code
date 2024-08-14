@@ -1,11 +1,12 @@
 <div>
   <mat-expansion-panel
+    [ngClass]="magicModeEnabled ? 'isMagic' : ''"
     class="expansionClass"
     [customStyle]="element"
     hideToggle="true"
     [expanded]="magicModeEnabled"
     (opened)="expansionPanelOpened()"
-    (closed)="expansionPanelClosed()"
+    (afterCollapse)="expansionPanelClosed()"
     [disabled]="magicModeEnabled ? true : false"
   >
     <!-- [expanded]="element.fValue" -->
@@ -61,7 +62,10 @@
                 "
                 (click)="selectItem(i.key, $event)"
               >
-                <app-button [element]="i.value['1240']"></app-button>
+                <app-button
+                  [element]="i.value['1240']"
+                  [insideAccordion]="true"
+                ></app-button>
               </div>
             </ng-container>
             <ng-container *ngIf="i.value">

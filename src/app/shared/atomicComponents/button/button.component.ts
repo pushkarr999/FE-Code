@@ -14,6 +14,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class ButtonComponent {
   @Input() element!: FieldInterface;
+  @Input() insideAccordion: boolean = false;
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;

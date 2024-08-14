@@ -17,7 +17,10 @@
   padding-left: 0.5rem;
   gap: 0.5rem;
 }
-
+.accordionButton {
+  color: #adb5bd !important;
+  stroke: #adb5bd !important;
+}
 .buttonStyle:hover {
   background-color: var(--button-hover-color);
 }

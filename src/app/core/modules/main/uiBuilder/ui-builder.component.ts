@@ -78,6 +78,7 @@ export class UiBuilderComponent {
   @Input() gridKey: string = '';
   @Input() element!: FieldInterface;
   @Input() gridstackOptions!: GridStackOptions;
+  @Input() inlinePadding: number = 0;
 
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
@@ -272,6 +273,9 @@ export class UiBuilderComponent {
         if (this.gridKey == 'navBarBody' && !this.magicModeEnabled) {
           let currentY = this.gridsterPolicy[event.id]['1240'].layout.y;
           let currentH = this.gridsterPolicy[event.id]['1240'].layout.rows;
+          if (!this.magicModeEnabled) {
+            currentH -= 1; // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
+          }
           let gridKeys = Object.keys(this.gridsterPolicy);
 
           if (event.action == 'close') {
@@ -905,7 +909,7 @@ export class UiBuilderComponent {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          let elementDelete: any = previousWidget.el;
+          let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
           console.log(
             '...inside ui builder',
@@ -1666,8 +1670,8 @@ export class UiBuilderComponent {
         };
         this.createSchema(data, fieldViews);
         // this.createFields(fields, fieldViews);
+        this.commonService.changePage(0);
       }
-      // this.commonService.changePage(0);
     });
   }
   throwError(message: string) {

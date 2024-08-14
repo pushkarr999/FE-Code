@@ -3,6 +3,9 @@
     padding: 0 !important;
   }
 }
+.isMagic {
+  border: 1px solid var(--Colors-Components-component-disabled, #dee2e6) !important;
+}
 spacer {
   margin-bottom: 1rem;
 }
@@ -33,7 +36,7 @@ spacer {
   line-height: var(--accordion-header-line-height);
   font-weight: var(--accordion-header-font-weight);
   color: inherit;
-  margin-left: 0.25rem !important;
+  // margin-left: 0.25rem !important;
 }
 
 .openIcon {
@@ -42,7 +45,7 @@ spacer {
 }
 
 .expanded {
-  background-color: var(--accordion-click-color) !important;
+  // background-color: var(--accordion-click-color) !important;
   .expansionHeader:hover {
     background-color: var(--accordion-click-color);
   }
@@ -105,4 +108,6 @@ spacer {
 
 .accordion {
   display: block;
+  margin-left: 2.5rem;
+  background-color: var(--white-color) !important;
 }

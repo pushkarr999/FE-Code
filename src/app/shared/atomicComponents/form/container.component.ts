@@ -444,6 +444,10 @@ export class ContainerComponent {
                       console.log('!! response from updateAPI', result);
                       this.grid.removeWidget(widget);
                       this.commonService.setCompleteViewMap(result.data);
+                      //delete space from container
+                      console.log('deleting space from container : ', element);
+                      this.onDeleteContainerItems(element._id);
+                      this.commonService.changePage(0);
                       // this.notifyMain();
                       this.snackBar.openFromComponent(ToasterComponent, {
                         duration: 5000,
@@ -629,8 +633,8 @@ export class ContainerComponent {
       this.rowOptions = {
         animate: false,
         handle: '.drag',
-        staticGrid: true,
-        disableDrag: true,
+        staticGrid: false,
+        disableDrag: this.magicModeEnabled ? false : true,
         disableResize: true,
         cellHeight: 24,
         minRow: 6,
@@ -726,7 +730,7 @@ export class ContainerComponent {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
-          let elementDelete: any = previousWidget.el;
+          let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
 
           console.log('Listening to events in container dropped');
@@ -995,6 +999,7 @@ export class ContainerComponent {
             title: fieldViewResult.message,
           },
         });
+        this.updateContainerHeight(2);
         this.commonService.changePage(0);
         console.log(
           'fieldView updated',
@@ -1159,6 +1164,136 @@ export class ContainerComponent {
   }
 
   containerFieldChanged(changedItem: any) {
+    let allGridItems = this.grid.getGridItems().reduce(
+      (acc, item) => {
+        const gridItem = {
+          x: parseInt(item.getAttribute('gs-x') || '1'),
+          y: parseInt(item.getAttribute('gs-y') || '1'),
+          h: parseInt(item.getAttribute('gs-h') || '1'),
+          id: item.id,
+          w: parseInt(item.getAttribute('gs-w') || '1'),
+          el: item,
+        };
+        if (gridItem.id) acc[gridItem.id] = gridItem;
+        return acc;
+      },
+      {} as { [key: string]: any },
+    );
+
+    console.log('These are all the grid items', allGridItems);
+
+    let objectKeys0 = Object.keys(allGridItems)
+      .filter((key) => allGridItems[key].x == 0) // Filter keys with layout.x === 0
+      .sort((a, b) => {
+        const valueA = allGridItems[a].y;
+        const valueB = allGridItems[b].y;
+        return valueA - valueB;
+      });
+
+    let objectKeys1 = Object.keys(allGridItems)
+      .filter((key) => allGridItems[key].x == 1) // Filter keys with layout.x === 1
+      .sort((a, b) => {
+        const valueA = allGridItems[a].y;
+        const valueB = allGridItems[b].y;
+        return valueA - valueB;
+      });
+
+    //check if all the y are unique and they do no overlap
+    let newPositions = {};
+    let isOverLap = false;
+
+    //make sure the first element has y of 0
+    let firstElementLayout = allGridItems[objectKeys0[0]];
+    let firstElementChilds = this.child[objectKeys0[0]][1240].childs || {};
+    let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
+    let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
+    if (
+      firstElementLayout.y != 0 ||
+      firstElementLayout.h != firstElementHeight
+    ) {
+      isOverLap = true;
+      this.child[objectKeys0[0]][1240].layout.y = 0;
+      this.child[objectKeys0[0]][1240].layout.rows = firstElementHeight;
+      console.log('This is first element of x0', firstElementHeight);
+
+      changedItem[objectKeys0[0]] = {
+        x: 0,
+        y: 0,
+        w: 1,
+        h: firstElementHeight,
+      };
+    }
+    objectKeys0.forEach((key: string, ind) => {
+      if (ind != 0) {
+        let currentLayout = allGridItems[key];
+        let previousLayout = allGridItems[objectKeys0[ind - 1]];
+        let currentElementChilds =
+          this.child[objectKeys0[ind]][1240].childs || {};
+        let currentElementNumberOfChilds =
+          Object.keys(currentElementChilds).length;
+        let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
+        if (
+          currentLayout.y != previousLayout.y + previousLayout.h ||
+          currentLayout.h != currentElementHeight
+        ) {
+          isOverLap = true;
+          this.child[key][1240].layout.y = previousLayout.y + previousLayout.h;
+          this.child[key][1240].layout.rows = currentElementHeight;
+          changedItem[objectKeys0[ind]] = {
+            x: 0,
+            y: previousLayout.y + previousLayout.h,
+            w: 1,
+            h: currentElementHeight,
+          };
+        }
+      }
+    });
+
+    //make sure the first element has y of 0
+    firstElementLayout = allGridItems[objectKeys1[0]];
+    firstElementChilds = this.child[objectKeys1[0]][1240].childs || {};
+    firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
+    firstElementHeight = 2 * firstElementNumberOfChilds + 4;
+    if (
+      firstElementLayout.y != 0 ||
+      firstElementLayout.h != firstElementHeight
+    ) {
+      isOverLap = true;
+      this.child[objectKeys1[0]][1240].layout.y = 0;
+      this.child[objectKeys1[0]][1240].layout.rows = firstElementHeight;
+      changedItem[objectKeys1[0]] = {
+        x: 1,
+        y: 0,
+        w: 1,
+        h: firstElementHeight,
+      };
+    }
+    objectKeys1.forEach((key: string, ind) => {
+      if (ind != 0) {
+        let currentLayout = allGridItems[key];
+        let previousLayout = allGridItems[objectKeys1[ind - 1]];
+        let currentElementChilds =
+          this.child[objectKeys1[ind]][1240].childs || {};
+        let currentElementNumberOfChilds =
+          Object.keys(currentElementChilds).length;
+        let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
+        if (
+          currentLayout.y != previousLayout.y + previousLayout.h ||
+          currentLayout.h != currentElementHeight
+        ) {
+          isOverLap = true;
+          this.child[key][1240].layout.rows = currentElementHeight;
+          this.child[key][1240].layout.y = previousLayout.y + previousLayout.h;
+          changedItem[objectKeys1[ind]] = {
+            x: 1,
+            y: previousLayout.y + previousLayout.h,
+            w: 1,
+            h: currentElementHeight,
+          };
+        }
+      }
+    });
+
     let changedKeys = Object.keys(changedItem);
     changedKeys.forEach((key: string) => {
       if (this.child[key] !== undefined) {
@@ -1484,6 +1619,12 @@ export class ContainerComponent {
           field: floatingWindow,
           action: 'create',
         });
+        // this.commonService.setHandleContainerDrop(this.element._id || '');AAAAAAAAAAAAAAAAAAAAAAA
+        console.log('approaching update height', obj);
+
+        this.onAddContainerItems(id);
+        // this.updateContainerHeight();
+
         this.commonService.changePage(0);
         // window.dispatchEvent(new Event('resize'));
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -1519,6 +1660,297 @@ export class ContainerComponent {
       };
     }
     // ! ---------------------------
+  }
+  //not needed
+  uOpdateContainernFormDro(formKey: string) {
+    console.log('This is the key', this.child[formKey], formKey);
+
+    if (this.child[formKey]) {
+      let droppedFormLayout = this.child[formKey][1240].layout;
+      let droppedFormX = droppedFormLayout.x;
+      let droppedFormY = droppedFormLayout.y;
+
+      let childKeys = Object.keys(this.child);
+
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormX = childFormLayout.x;
+        let childFormY = childFormLayout.y;
+      });
+    }
+  }
+
+  //this function increases the height of the container on adding new items based on the heights and position of contents
+  onAddContainerItems(field_id: string) {
+    console.log('bro This is the key', field_id);
+    if (this.child[field_id]) {
+      console.log('entered child');
+      let droppedItemrow = this.child[field_id][1240].layout.rows;
+      console.log('entered child', droppedItemrow);
+      let droppedItemLayout = this.child[field_id][1240].layout;
+      let droppedItemX = droppedItemLayout.x;
+      let droppedItemY = droppedItemLayout.y;
+
+      let childKeys = Object.keys(this.child);
+      let maxHeightX1: number = 0;
+      let maxHeightX2: number = 0;
+
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormRows = childFormLayout.rows;
+        let childFormX = childFormLayout.x;
+        if (childFormX == 0) {
+          maxHeightX1 += childFormRows;
+        }
+        if (childFormX == 1) {
+          maxHeightX2 += childFormRows;
+        }
+        console.log(maxHeightX1, maxHeightX2, 'onmaxheights here');
+      });
+
+      if (droppedItemX == 0) {
+        console.log(
+          'inside iffff x0',
+          maxHeightX1,
+          droppedItemrow,
+          maxHeightX2,
+        );
+        if (maxHeightX1 - droppedItemrow >= maxHeightX2) {
+          this.updateContainerHeight(droppedItemrow + 2);
+          console.log('updated height x1: ', maxHeightX1);
+        } else if (
+          maxHeightX1 - droppedItemrow < maxHeightX2 &&
+          maxHeightX1 - maxHeightX2 > 0
+        ) {
+          this.updateContainerHeight(maxHeightX1 - maxHeightX2 + 1);
+          console.log(
+            'dropping in x0, extra excess height:',
+            maxHeightX1 + droppedItemrow - maxHeightX2,
+          );
+        }
+      }
+
+      if (droppedItemX == 1) {
+        console.log(
+          'inside iffff x1',
+          maxHeightX2 - droppedItemrow,
+          droppedItemrow,
+          maxHeightX1,
+        );
+        if (maxHeightX2 - droppedItemrow >= maxHeightX1) {
+          this.updateContainerHeight(droppedItemrow + 2);
+          console.log('updated height x2: ', maxHeightX2 - droppedItemrow);
+        } else if (
+          maxHeightX2 - droppedItemrow < maxHeightX1 &&
+          maxHeightX2 - maxHeightX1 > 0
+        ) {
+          this.updateContainerHeight(maxHeightX2 - maxHeightX1 + 1);
+          console.log(
+            'dropping in x1, extra excess height:',
+            maxHeightX2 - maxHeightX1,
+          );
+        }
+        // this.updateContainerHeight(2)
+      }
+    }
+  }
+
+  //this function decreases the height of the container on deleting items based on the heights and position of contents
+  onDeleteContainerItems(field_id: string) {
+    console.log('bro This is the key', field_id);
+    if (this.child[field_id]) {
+      console.log('entered child');
+      let droppedItemrow = this.child[field_id][1240].layout.rows;
+      console.log('entered child', droppedItemrow);
+      let droppedItemLayout = this.child[field_id][1240].layout;
+      let droppedItemX = droppedItemLayout.x;
+      let droppedItemY = droppedItemLayout.y;
+
+      let childKeys = Object.keys(this.child);
+      let maxHeightX1: number = 0;
+      let maxHeightX2: number = 0;
+
+      childKeys.forEach((childKey: string) => {
+        let childFormLayout = this.child[childKey][1240].layout;
+        let childFormRows = childFormLayout.rows;
+        let childFormX = childFormLayout.x;
+        if (childFormX == 0) {
+          maxHeightX1 += childFormRows;
+        }
+        if (childFormX == 1) {
+          maxHeightX2 += childFormRows;
+        }
+        console.log(maxHeightX1, maxHeightX2, 'onmaxheights here');
+      });
+
+      if (droppedItemX == 0) {
+        console.log(
+          'inside iffff x0',
+          maxHeightX1,
+          droppedItemrow,
+          maxHeightX2,
+        );
+        if (maxHeightX1 - droppedItemrow >= maxHeightX2) {
+          this.updateContainerHeight(-(droppedItemrow + 2));
+          console.log('updated height x1: ', maxHeightX1);
+        } else if (
+          maxHeightX1 - droppedItemrow < maxHeightX2 &&
+          maxHeightX1 - maxHeightX2 > 0
+        ) {
+          this.updateContainerHeight(-(maxHeightX1 - maxHeightX2 + 1));
+          console.log(
+            'dropping in x0, extra excess height:',
+            maxHeightX1 + droppedItemrow - maxHeightX2,
+          );
+        }
+      }
+
+      if (droppedItemX == 1) {
+        console.log(
+          'inside iffff x1',
+          maxHeightX2 - droppedItemrow,
+          droppedItemrow,
+          maxHeightX1,
+        );
+        if (maxHeightX2 - droppedItemrow >= maxHeightX1) {
+          this.updateContainerHeight(-(droppedItemrow + 2));
+          console.log('updated height x2: ', maxHeightX2 - droppedItemrow);
+        } else if (
+          maxHeightX2 - droppedItemrow < maxHeightX1 &&
+          maxHeightX2 - maxHeightX1 > 0
+        ) {
+          this.updateContainerHeight(-(maxHeightX2 - maxHeightX1 + 1));
+          console.log(
+            'dropping in x1, extra excess height:',
+            maxHeightX2 - maxHeightX1,
+          );
+        }
+        // this.updateContainerHeight(2)
+      }
+    }
+  }
+
+  //This function increases the height of the container in which new element is dropped
+  updateContainerHeight(height: number) {
+    console.log('updating container height by :', height);
+    let fields: FieldInterface = {};
+    let fieldViews: FieldInterface = {};
+    let extra = {};
+    getBifurcatedDataFromField(
+      flattenObj(this.element),
+      fields,
+      fieldViews,
+      extra,
+    );
+    fieldViews = unflattenObject(fieldViews);
+    fieldViews[1240].layout.rows += height;
+    const userCredentials = this.commonService.getUserCredentials();
+    const fieldViewData = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: { view: { ...fieldViews } },
+      collection: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.element.fieldviews_id]]],
+    };
+
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI', fieldViewResult);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: fieldViewResult.message,
+          },
+        });
+        // this.commonService.changePage(0);
+        console.log(
+          'fieldView updated',
+          fieldViewResult,
+          this.totalFormUpdates,
+        );
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('error while updating', error);
+      },
+    );
+  }
+
+  updateContainerHeightAfterDelete() {
+    let fields: FieldInterface = {};
+    let fieldViews: FieldInterface = {};
+    let extra = {};
+    console.log(fieldViews, 'delulu');
+    getBifurcatedDataFromField(
+      flattenObj(this.element),
+      fields,
+      fieldViews,
+      extra,
+    );
+    fieldViews = unflattenObject(fieldViews);
+    fieldViews[1240].layout.rows -= 2;
+    console.log(fieldViews, 'delulu');
+
+    const userCredentials = this.commonService.getUserCredentials();
+    const fieldViewData = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: { view: { ...fieldViews } },
+      collection: 'fieldviews',
+      // "viewMapId": "00000001",
+      query: [['_id', 'in', [this.element.fieldviews_id]]],
+    };
+
+    this.backendService.updateAPI(fieldViewData).subscribe(
+      (fieldViewResult: any) => {
+        console.log('!! response from updateAPI', fieldViewResult);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isSuccess: true,
+            title: fieldViewResult.message,
+          },
+        });
+        this.commonService.changePage(0);
+        console.log(
+          'fieldView updated',
+          fieldViewResult,
+          this.totalFormUpdates,
+        );
+      },
+      (error: any) => {
+        console.log('!! error from updateAPI', error);
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: error.error.message,
+          },
+        });
+        console.log('error while updating', error);
+      },
+    );
   }
 
   onPositionChangedContainer(item: string) {

@@ -12,6 +12,7 @@
   <!-- <div class="body"> -->
   <div [ngClass]="!magicMode ? 'body' : 'magicBody'">
     <app-ui-builder
+      [inlinePadding]="0.5"
       class="navbarBody"
       [viewMapId]="'00000004'"
       [gridstackOptions]="gridstackOptions"

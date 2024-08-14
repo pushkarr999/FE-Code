@@ -43,7 +43,9 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   }
 
   ngOnChanges() {
-    this.element.fValue = JSON.stringify(this.element.fValue);
+    if (!this.isExpression) {
+      this.element.fValue = JSON.stringify(this.element.fValue);
+    }
     console.log(
       'on changes in magic text...',
       structuredClone(this.element.fValue),
