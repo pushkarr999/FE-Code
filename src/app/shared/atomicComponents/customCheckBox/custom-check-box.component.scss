@@ -1,4 +1,4 @@
-.checkboxContainer {
+.customcheckboxContainer {
   display: flex;
   align-items: center;
   height: 1rem;
@@ -8,6 +8,12 @@
 }
 input[type="checkbox"]:disabled {
   pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
+.checkbox {
+  cursor: pointer;
+}
+.disabled {
+  cursor: not-allowed;
 }
 .fontClass {
   font-size: var(--filter-font-size);
@@ -37,4 +43,8 @@ input[type="checkbox"]:disabled {
   color: rgba(0, 0, 0, 0.2); /* or any color indicating disabled */
   pointer-events: none; /* Prevents interaction */
   cursor: not-allowed;
+}
+
+.checkboxInput {
+  cursor: pointer;
 }

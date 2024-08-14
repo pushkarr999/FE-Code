@@ -108,7 +108,7 @@ export class VerifyComponent implements OnInit {
           email: result.body.result.email,
           type: 'forgot',
         });
-        let link = 'list?collection=devices&key=devices';
+        let link = '/main';
         if (type == 'forgot') {
           link = 'changePassword';
           this.router
@@ -236,7 +236,7 @@ export class VerifyComponent implements OnInit {
         this.router
           .navigateByUrl('/loader', { skipLocationChange: true })
           .then(() => {
-            this.router.navigateByUrl('list?collection=devices&key=devices');
+            this.router.navigateByUrl('/main');
           });
       },
       (error: any) => {

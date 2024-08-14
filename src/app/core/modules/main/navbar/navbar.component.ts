@@ -229,10 +229,12 @@ export class NavbarComponent implements AfterViewInit {
         }
       }
     });
-
+    console.log('MAHIC Toggle MAHIC Toggle ');
+    this.magicMode = this.commonService.getMagicMode();
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
+        console.log('MAHIC Toggle ', element);
         this.magicMode = element['magicMode'] as boolean;
         setTimeout(() => {
           // this.setHeaderOptions();

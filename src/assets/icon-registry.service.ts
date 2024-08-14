@@ -155,6 +155,13 @@ export class IconRegistryService {
         '../assets/images/filter.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'groupby',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/groupby.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'magicFilter',
       this.sanitizer.bypassSecurityTrustResourceUrl(

@@ -116,7 +116,7 @@
 
 ::ng-deep.customMenu {
   width: 42rem !important; //calculate this dynamically
-  height: 33.5rem !important;
+  height: 32.5rem !important;
   max-width: 1000px !important;
   display: flex;
   overflow: hidden !important;
@@ -353,4 +353,20 @@
   justify-content: center;
   align-items: center;
   height: 100%;
+}
+
+.overlayLoader {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  top: 0;
+  left: 0;
+  .loader {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  }
 }

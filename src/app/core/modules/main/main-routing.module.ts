@@ -51,10 +51,10 @@ const routes: Routes = [
       },
     ],
   },
-  // {
-  //   path: '**',
-  //   redirectTo: 'noPageFound',
-  // },
+  {
+    path: 'main',
+    component: MainComponent,
+  },
   {
     path: 'noPageFound',
     component: NoPageFoundComponent,

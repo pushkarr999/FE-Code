@@ -10,7 +10,7 @@
   >
     <!-- [expanded]="element.fValue" -->
     <mat-expansion-panel-header
-      (click)="openPanel($event)"
+      (click)="magicModeEnabled ? callCta(element) : openPanel($event)"
       class="expansionHeader"
       [ngClass]="element.fValue ? 'expanded' : ''"
     >

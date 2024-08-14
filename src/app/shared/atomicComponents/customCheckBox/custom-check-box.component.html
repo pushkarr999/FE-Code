@@ -1,33 +1,64 @@
-<div class="checkboxContainer">
+<div
+  class="customcheckboxContainer"
+  [ngClass]="{
+    disabled:
+      (isMagicModeEnabled && section?.key === 'saved') ||
+      (!isMagicModeEnabled && !completeElement.canEdit),
+    checkbox:
+      (isMagicModeEnabled && section?.key !== 'saved') ||
+      (!isMagicModeEnabled && completeElement.canEdit),
+  }"
+>
   <div class="checkBoxAndLabel">
     <input
+      [ngClass]="{
+        disabled:
+          (isMagicModeEnabled && section?.key === 'saved') ||
+          (!isMagicModeEnabled && !completeElement.canEdit),
+        checkbox:
+          (isMagicModeEnabled && section?.key !== 'saved') ||
+          (!isMagicModeEnabled && completeElement.canEdit),
+      }"
       type="checkbox"
       [id]="completeElement.key"
       [checked]="
         completeElement.fValue != undefined ? completeElement.fValue : false
       "
-      (change)="selectedElement($event)"
       [name]="completeElement.label"
       [disabled]="
         isMagicModeEnabled || (!isMagicModeEnabled && !completeElement.canEdit)
       "
+      class="checkboxInput"
+      (change)="selectedElement($event)"
     />
     <!-- <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label> -->
     <app-label-text
       class="fontClass"
+      [visibility]="element.visibility"
       [item]="{
         valRepresentation: 0,
         visibility: 1,
         label: completeElement.label,
-        canEdit: true,
+        canEdit:
+          (isMagicModeEnabled && section?.key !== 'saved') ||
+          (!isMagicModeEnabled && completeElement.canEdit),
+      }"
+      [isMagicModeEnabled]="isMagicModeEnabled"
+      [ngClass]="{
+        disabled:
+          (isMagicModeEnabled && section?.key === 'saved') ||
+          (!isMagicModeEnabled && !completeElement.canEdit),
+        checkbox:
+          (isMagicModeEnabled && section?.key !== 'saved') ||
+          (!isMagicModeEnabled && completeElement.canEdit),
       }"
       (click)="!isMagicModeEnabled ? selectedElement($event) : ''"
+      type="checkbox"
     ></app-label-text>
   </div>
 
-  <div class="actionIcon">
+  <div class="actionIcon" *ngIf="element.visibility == 0">
     <mat-icon
-      *ngIf="element.visibility == 0"
       class="deleteIcon"
       (click)="deleteClicked()"
       [svgIcon]="'delete'"

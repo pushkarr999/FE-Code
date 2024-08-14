@@ -2,7 +2,7 @@
   class="grid-stack editable overlayHidden"
   [ngClass]="[
     autoHeight ? '' : 'fullHeight',
-    isGroupBy ? 'group' : isFilter ? 'filter' : 'uiBuilder',
+    isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -16,7 +16,7 @@
     class="emptyState"
     [ngClass]="{ sfg: id == 'filters' || id == 'groupBy' }"
     *ngIf="
-      numberOfChilds == 0 &&
+      (numberOfChilds == 0) &&
       !onMouseOverToggle &&
       magicModeEnabled &&
       id != 'saved'
@@ -50,6 +50,8 @@
       [attr.gs-h]="item.value['1240'].layout.rows"
       [attr.gs-id]="item.value.fieldviews_id"
       [id]="id"
+      [attr.fieldId]="item.key"
+      [attr.fieldKey]="item.value.key"
     >
       <ng-container *ngIf="item.value && item.value['1240']">
         <div
@@ -281,7 +283,7 @@
         <div
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"
-          class="grid-stack-content"
+          class="grid-stack-content borderClass"
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
@@ -496,7 +498,7 @@
             item.value['1240'].visible.isVisible &&
             item.value.isVisible &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-              'DROPDOWN'
+              'PAGINATOR'
           "
         >
           <app-paginator [element]="item.value['1240']"></app-paginator>

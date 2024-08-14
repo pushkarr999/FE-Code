@@ -112,6 +112,7 @@ export class MagicNavigationComponent implements OnInit {
       // Iterate over the entries in the data object
       for (let key in data) {
         let node = data[key];
+
         // If the node is of type 12, add it to the result array
         if (node.type === 12) {
           result[`${key}`] = node;
@@ -185,7 +186,8 @@ export class MagicNavigationComponent implements OnInit {
     this.selectedCollection = (event as any).value; //could cause problems
     console.log('$selectedCollection after', this.selectedCollection);
     this.collectionChangedFlag = true;
-    this.selectView(0, 'list');
+    let url = this.activeViewIndex==0?'list':this.activeViewIndex==1?'detail':this.activeViewIndex==2?'search':'navbar';
+    this.selectView(this.activeViewIndex, url);
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
     if (typeof navBar == 'object' && Object.keys(navBar).length > 0) {

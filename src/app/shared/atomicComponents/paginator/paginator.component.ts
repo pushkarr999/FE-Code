@@ -19,26 +19,33 @@ export class PaginatorComponent implements AfterViewInit {
   constructor(private commonService: CommonService) {}
 
   ngOnInit() {
+    console.log('$$ Paginatior init ', this.element);
     this.itemPerPage = this.element.itemPerPage || 0;
-    this.itemCount = this.element.itemCount || 0;
+    this.itemCount = this.element.fValue || 0;
     this.pageNumber = this.element.pageNumber || 0;
-    this.startItemNo = this.itemPerPage * (this.pageNumber - 1) + 1;
-    this.endItemNo = this.itemPerPage * this.pageNumber;
+    this.startItemNo =
+      this.itemPerPage *
+        (this.pageNumber > 0 ? this.pageNumber - 1 : this.pageNumber) +
+      1;
+    this.endItemNo =
+      this.itemPerPage *
+      (this.pageNumber === 0 ? this.pageNumber + 1 : this.pageNumber);
     if (this.endItemNo > this.itemCount) {
       this.endItemNo = this.itemCount;
     }
+    if (this.startItemNo > this.endItemNo) this.startItemNo = this.endItemNo;
   }
 
   ngAfterViewInit() {}
 
   goNextPage(shouldNotNavigate: boolean) {
     if (!shouldNotNavigate) {
-      this.commonService.changePage(1);
+      this.commonService.changePage(this.pageNumber + 1);
     }
   }
   goPreviousPage(shouldNotNavigate: boolean) {
     if (!shouldNotNavigate) {
-      this.commonService.changePage(-1);
+      this.commonService.changePage(this.pageNumber - 1);
     }
   }
 }

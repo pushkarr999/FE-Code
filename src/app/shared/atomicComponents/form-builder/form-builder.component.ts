@@ -746,7 +746,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           '.grid-stack-placeholder',
         );
         if (children.length > 0) {
-          this.renderer.setStyle(formElement, 'border', '1px solid red');
+          this.renderer.setStyle(formElement, 'border', '1px solid #30D5C8');
         } else {
           this.renderer.removeStyle(formElement, 'border');
         }
@@ -974,6 +974,45 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         },
       );
+      this.grid.on(
+        'dragstart',
+        (event: Event, el: GridItemHTMLElement) => {
+          console.log('entered grid dragstart',event,el);
+          
+          let node: GridStackNode = el.gridstackNode || {};
+          let newClassStyles= '';
+          const newClassName = 'grid-stack-placeholder';
+          newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+            height: 32px !important;
+          `;
+          const styleElement = this.renderer.createElement('style');
+          styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
+  
+          console.log('This is the grid', this.grid.el);
+  
+          this.renderer.appendChild(this.grid.el, styleElement);
+  
+          this.dynamicallyAddedStyle = styleElement;
+          // this.commonService.setWidgetDragStart(event, el);
+        },
+      );
+      this.grid.on(
+        'dragstop',
+        (event: Event, el: GridItemHTMLElement) => {
+          console.log('entered dragstop placeholder');
+          if (
+            this.dynamicallyAddedStyle &&
+            this.dynamicallyAddedStyle.parentNode === this.grid.el
+          ) {
+            this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+            this.dynamicallyAddedStyle = null; // Reset reference
+            console.log('removed reorder placeholder');
+            
+          }
+        },
+      );
     }
   }
   addControls() {
@@ -1042,6 +1081,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         w: 1,
         h: firstElementLayout.h,
       };
+
+      allGridItems[objectKeys[0]].x = 0;
+      allGridItems[objectKeys[0]].y = 0;
+      allGridItems[objectKeys[0]].w = 1;
+      allGridItems[objectKeys[0]].h = firstElementLayout.h;
+
       if (this.formFieldChangeDueToDelete) {
         this.totalChangeEventsAfterFormFieldDelete++;
       }
@@ -1064,17 +1109,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             w: 1,
             h: currentLayout.h,
           };
+          allGridItems[objectKeys[ind]].x = 0;
+          allGridItems[objectKeys[ind]].y = previousLayout.y + previousLayout.h;
+          allGridItems[objectKeys[ind]].w = 1;
+          allGridItems[objectKeys[ind]].h = currentLayout.h;
         }
       }
     });
 
     let changedKeys = Object.keys(changedItem);
-    console.log(
-      'These are the changed keys',
-      changedItem,
-      structuredClone(this.gridsterPolicy),
-      isOverLap,
-    );
     changedKeys.forEach((key: string) => {
       if (this.gridsterPolicy[key] !== undefined) {
         let fields: FieldInterface = {};
