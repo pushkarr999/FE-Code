@@ -850,43 +850,37 @@ export class ContainerComponent {
           }
         },
       );
-      this.grid.on(
-        'dragstart',
-        (event: Event, el: GridItemHTMLElement) => {
-          console.log('entered grid dragstart',event,el);
-          
-          let node: GridStackNode = el.gridstackNode || {};
-          let newClassStyles= '';
-          const newClassName = 'grid-stack-placeholder';
-          newClassStyles = `
+      this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
+        console.log('entered grid dragstart', event, el);
+
+        let node: GridStackNode = el.gridstackNode || {};
+        let newClassStyles = '';
+        const newClassName = 'grid-stack-placeholder';
+        newClassStyles = `
             background: #E7F5E9;
             border: none;
             height: 32px !important;
           `;
-          const styleElement = this.renderer.createElement('style');
-          styleElement.innerHTML = `.formContainer > .${newClassName} { ${newClassStyles} }`;
-  
-          console.log('This is the grid', this.grid.el);
-  
-          this.renderer.appendChild(this.grid.el, styleElement);
-  
-          this.dynamicallyAddedStyle = styleElement;
-          // this.commonService.setWidgetDragStart(event, el);
-        },
-      );
-      this.grid.on(
-        'dragstop',
-        (event: Event, el: GridItemHTMLElement) => {
-          console.log('entered dragstop placeholder');
-          if (
-            this.dynamicallyAddedStyle &&
-            this.dynamicallyAddedStyle.parentNode === this.grid.el
-          ) {
-            this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
-            this.dynamicallyAddedStyle = null; // Reset reference
-          }
-        },
-      );
+        const styleElement = this.renderer.createElement('style');
+        styleElement.innerHTML = `.formContainer > .${newClassName} { ${newClassStyles} }`;
+
+        console.log('This is the grid', this.grid.el);
+
+        this.renderer.appendChild(this.grid.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+        // this.commonService.setWidgetDragStart(event, el);
+      });
+      this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
+        console.log('entered dragstop placeholder');
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          this.dynamicallyAddedStyle = null; // Reset reference
+        }
+      });
     }
   }
 
@@ -1306,7 +1300,7 @@ export class ContainerComponent {
       let firstElementChilds = this.child[objectKeys0[0]][1240].childs || {};
       let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
       let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
-    maxHeight0 += firstElementHeight;
+      maxHeight0 += firstElementHeight;
 
       if (
         firstElementLayout.y != 0 ||
@@ -1338,7 +1332,7 @@ export class ContainerComponent {
           let currentElementNumberOfChilds =
             Object.keys(currentElementChilds).length;
           let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
-        maxHeight0 += currentElementHeight;
+          maxHeight0 += currentElementHeight;
           if (
             currentLayout.y != previousLayout.y + previousLayout.h ||
             currentLayout.h != currentElementHeight
@@ -1370,7 +1364,7 @@ export class ContainerComponent {
       let firstElementChilds = this.child[objectKeys1[0]][1240].childs || {};
       let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
       let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
-    maxHeight1 += firstElementHeight;
+      maxHeight1 += firstElementHeight;
       if (
         firstElementLayout.y != 0 ||
         firstElementLayout.h != firstElementHeight
@@ -1399,7 +1393,7 @@ export class ContainerComponent {
           let currentElementNumberOfChilds =
             Object.keys(currentElementChilds).length;
           let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
-        maxHeight1 += currentElementHeight;
+          maxHeight1 += currentElementHeight;
           if (
             currentLayout.y != previousLayout.y + previousLayout.h ||
             currentLayout.h != currentElementHeight

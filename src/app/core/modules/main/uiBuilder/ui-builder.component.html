@@ -17,7 +17,7 @@
     class="emptyState"
     [ngClass]="{ sfg: id == 'filters' || id == 'groupBy' }"
     *ngIf="
-      (numberOfChilds == 0) &&
+      numberOfChilds == 0 &&
       !onMouseOverToggle &&
       magicModeEnabled &&
       id != 'saved'

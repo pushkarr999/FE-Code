@@ -295,21 +295,21 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valueOptions: [
         {
           key: '1',
-          canEdit: false,
+          canEdit: true,
           label: 'List View',
         },
         {
           key: '2',
-          canEdit: false,
+          canEdit: true,
           label: 'Detail View',
         },
         {
           key: '3',
-          canEdit: false,
+          canEdit: true,
           label: 'Search View',
         },
       ],
-      canEdit: false,
+      canEdit: true,
     },
   ];
   fieldsTabProperties: FieldInterface[] = [

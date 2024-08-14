@@ -360,13 +360,16 @@ export class UiBuilderComponent {
             this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
             this.dynamicallyAddedStyle = null; // Reset reference
           }
-          let element:any;
-          if(this.id =='filters'|| this.id == 'groupBy' || this.id == 'saved'){
-            element = document.getElementById(this.element.key || '');
-            }
-            else{
-              element = document.getElementById('00000004');
-            }
+        let element: any;
+        if (
+          this.id == 'filters' ||
+          this.id == 'groupBy' ||
+          this.id == 'saved'
+        ) {
+          element = document.getElementById(this.element.key || '');
+        } else {
+          element = document.getElementById('00000004');
+        }
         if (element) {
           // Remove all event listeners
           this.eventHandlers.forEach((handlers, element) => {
@@ -1096,28 +1099,28 @@ export class UiBuilderComponent {
         },
       );
       this.grid.on('dragstart', (event, item) => {
-        console.log('entered grid dragstart',event,item);
-          
-          let node: GridStackNode = item.gridstackNode || {};
-          let newClassStyles= '';
-          const newClassName = 'grid-stack-placeholder';
-          newClassStyles = `
+        console.log('entered grid dragstart', event, item);
+
+        let node: GridStackNode = item.gridstackNode || {};
+        let newClassStyles = '';
+        const newClassName = 'grid-stack-placeholder';
+        newClassStyles = `
             background: #E7F5E9;
             border: none;
             height: 32px !important;
           `;
-          const styleElement = this.renderer.createElement('style');
-          if (this.isGroupBy) {
-            this.uiFieldChangeDueToIncorrectDrop = false;
-            newClassStyles = `
+        const styleElement = this.renderer.createElement('style');
+        if (this.isGroupBy) {
+          this.uiFieldChangeDueToIncorrectDrop = false;
+          newClassStyles = `
             background: #E7F5E9;
             border: none;
             
           `;
           styleElement.innerHTML = `.group > .${newClassName} { ${newClassStyles} }`;
         } else if (this.isFilter) {
-            this.uiFieldChangeDueToIncorrectDrop = false;
-            newClassStyles = `
+          this.uiFieldChangeDueToIncorrectDrop = false;
+          newClassStyles = `
             background: #E7F5E9;
             border: none;
           `;
@@ -1125,12 +1128,12 @@ export class UiBuilderComponent {
         } else {
           styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
         }
-  
-          console.log('This is the grid', this.grid.el);
-  
-          this.renderer.appendChild(this.grid.el, styleElement);
-  
-          this.dynamicallyAddedStyle = styleElement;
+
+        console.log('This is the grid', this.grid.el);
+
+        this.renderer.appendChild(this.grid.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
         this.commonService.setFilterAndGroupByGridKey(this.gridKey);
       });
       this.grid.on('drag', (event) => {
@@ -1139,13 +1142,13 @@ export class UiBuilderComponent {
       this.grid.on('dragstop', (event) => {
         this.uiFieldDragStop = true;
         console.log('entered dragstop placeholder');
-          if (
-            this.dynamicallyAddedStyle &&
-            this.dynamicallyAddedStyle.parentNode === this.grid.el
-          ) {
-            this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
-            this.dynamicallyAddedStyle = null; // Reset reference
-          }
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          this.dynamicallyAddedStyle = null; // Reset reference
+        }
       });
     }
   }

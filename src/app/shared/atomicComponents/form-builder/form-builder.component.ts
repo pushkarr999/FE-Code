@@ -980,45 +980,38 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         },
       );
-      this.grid.on(
-        'dragstart',
-        (event: Event, el: GridItemHTMLElement) => {
-          console.log('entered grid dragstart',event,el);
-          
-          let node: GridStackNode = el.gridstackNode || {};
-          let newClassStyles= '';
-          const newClassName = 'grid-stack-placeholder';
-          newClassStyles = `
+      this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
+        console.log('entered grid dragstart', event, el);
+
+        let node: GridStackNode = el.gridstackNode || {};
+        let newClassStyles = '';
+        const newClassName = 'grid-stack-placeholder';
+        newClassStyles = `
             background: #E7F5E9;
             border: none;
             height: 32px !important;
           `;
-          const styleElement = this.renderer.createElement('style');
-          styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
-  
-          console.log('This is the grid', this.grid.el);
-  
-          this.renderer.appendChild(this.grid.el, styleElement);
-  
-          this.dynamicallyAddedStyle = styleElement;
-          // this.commonService.setWidgetDragStart(event, el);
-        },
-      );
-      this.grid.on(
-        'dragstop',
-        (event: Event, el: GridItemHTMLElement) => {
-          console.log('entered dragstop placeholder');
-          if (
-            this.dynamicallyAddedStyle &&
-            this.dynamicallyAddedStyle.parentNode === this.grid.el
-          ) {
-            this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
-            this.dynamicallyAddedStyle = null; // Reset reference
-            console.log('removed reorder placeholder');
-            
-          }
-        },
-      );
+        const styleElement = this.renderer.createElement('style');
+        styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
+
+        console.log('This is the grid', this.grid.el);
+
+        this.renderer.appendChild(this.grid.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+        // this.commonService.setWidgetDragStart(event, el);
+      });
+      this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
+        console.log('entered dragstop placeholder');
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          this.dynamicallyAddedStyle = null; // Reset reference
+          console.log('removed reorder placeholder');
+        }
+      });
     }
   }
   addControls() {
