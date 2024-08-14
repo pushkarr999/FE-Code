@@ -25,7 +25,7 @@
     ></mat-icon>
     <input
       maxlength="25"
-      [type]="element.type === 1 || element.type === 3 ? 'number' : 'text'"
+      [type]="element.type === 1 || element.type === 2 ? 'number' : 'text'"
       (keydown)="onKeyDown($event)"
       [ngClass]="{ disabled: !element.canEdit }"
       (input)="inputChanges($event)"

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription, groupBy } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -30,6 +30,7 @@ export class ExpressionComponent implements OnInit {
     ],
     value: 'and',
   };
+  
 
   fieldELement: any = {
     label: 'Field',
@@ -59,7 +60,7 @@ export class ExpressionComponent implements OnInit {
         types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11],
       },
       {
-        key: 'neq',
+        key: 'ne',
         label: 'Not Equal to',
         types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11],
       },
@@ -108,8 +109,32 @@ export class ExpressionComponent implements OnInit {
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
   ) {}
-
+  ngOnChanges(changes:SimpleChanges): void{
+    if (this.expression.expression) {
+      this.expression.expression.forEach((exp: any) => {
+        if (exp.expression == undefined)
+          this.changeValue(
+            {
+              value: exp.field,
+            },
+            exp,
+            'field',
+            true,
+          );
+      });
+    } else {
+      this.changeValue(
+        {
+          value: this.expression.field,
+        },
+        this.expression,
+        'field',
+        true,
+      );
+    }
+  }
   ngOnInit(): void {
+    
     this.fieldELement.valueOptions = this.existingFields;
     console.log('EXPRESSIONCOMPON ', this.expression);
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -182,6 +207,7 @@ export class ExpressionComponent implements OnInit {
     fValue: string,
     valueOptions?: any[],
     type?: string,
+    item?:any
   ): any {
     // console.log('fiedl ', field, fValue, valueOptions, type);
     // const newField = structuredClone(field);
@@ -192,8 +218,8 @@ export class ExpressionComponent implements OnInit {
     if (valueOptions) {
       valueOption = valueOption;
     }
+    // console.log('type ', field.valueOptions, type);
     if (type !== undefined && field.valueOptions && field.label == 'Operator') {
-      // console.log('type ', field.valueOptions, type);
       valueOption = field.valueOptions?.filter((value: any, index: number) => {
         if (value.types && value.types.length > 0) {
           if (value.types.includes(type)) {
@@ -213,9 +239,30 @@ export class ExpressionComponent implements OnInit {
           return true;
         }
       });
-      // console.log('val opt', valueOption, field, type);
+      
+      fValue=this.findMatchingKey(valueOption,fValue);
+      // console.log("New fvalue",fValue);
+      item.operator=fValue
     }
+    
+    
+    
     return { ...field, valueOptions: valueOption, fValue: fValue, type: type };
+  }
+  
+   findMatchingKey(array: any, fvalue: string): string {
+    // for (let obj of structuredClone(array)) {
+    //   if (obj.key === fvalue) {
+    //     return fvalue; 
+    //   }
+    // }
+    const index=array.findIndex((obj: { key: string; }) => obj.key === fvalue);
+    if(index==-1){
+      fvalue= array[0].key;
+    }
+    // console.log('val opt ',fvalue,index);
+    
+    return fvalue; 
   }
   changeValue(event: any, item: any, key: string, init?: boolean) {
     console.log('CHANGE item', event, item, key);

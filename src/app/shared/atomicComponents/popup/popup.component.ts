@@ -402,6 +402,47 @@ export class PopupComponent implements OnInit, AfterViewInit {
       scrollToNewItems: false,
     };
   }
+  cssStringToJson(styleString: string): any {
+    // Replace commas with semicolons
+    styleString = styleString.replace(/,/g, ';');
+
+    // Remove the surrounding curly braces and trim any leading/trailing whitespace
+    styleString = styleString.replace(/^\{|\}$/g, '').trim();
+  
+    // Split the input string by semicolons to get individual style properties
+    const styleArray = styleString.split(';');
+  
+    // Initialize an empty object to hold the style properties
+    const styleObject: any = {};
+  
+    // Iterate over the styleArray to process each property
+    styleArray.forEach(style => {
+        // Split each property by the colon to separate key and value
+        const [key, value] = style.split(':');
+  
+        // Check if key and value exist to avoid adding empty properties
+        if (key && value) {
+            // Trim whitespace from key and value
+            const trimmedKey: string = key.trim();
+            let trimmedValue: string = value.trim();
+            
+            // Handle important flag by splitting and reconstructing the value
+            const importantFlag = trimmedValue.includes('!important');
+            trimmedValue = trimmedValue.replace('!important', '').trim();
+            
+            // Add back the !important flag if it was present
+            trimmedValue = `${trimmedValue}${importantFlag ? ' !important' : ''}`;
+  
+            // Add the key-value pair to the styleObject
+            styleObject[trimmedKey] = trimmedValue;
+        }
+    });
+  
+    return JSON.stringify(styleObject);
+}
+
+// Example usage
+
 
   action() {
     console.log('footer policy ..', this.footerPolicy);
@@ -412,6 +453,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
       // save
 
       let newCode = this.bodyPolicy['00000123'].fValue;
+      newCode = this.cssStringToJson(newCode);
+      console.log("NEW STRING AFTER CONVERSION",newCode,typeof(newCode));
+      
       newCode = JSON.parse(newCode);
       console.log('updated code', newCode, typeof newCode);
 

@@ -43,6 +43,7 @@ import {
 } from 'src/app/utilities/helpers';
 
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
+import { VIEW_URL_ENUM } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-main',
@@ -1456,6 +1457,10 @@ export class MainComponent {
           isMagicEnabled: true,
         });
       }, 100);
+    }else{
+      this.commonService.setMagicModeToggle({
+        isMagicEnabled: false,
+      });
     }
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
@@ -2330,6 +2335,9 @@ export class MainComponent {
           typeof this.navbarPolicy,
           firstObj,
         );
+        console.log("url inside main",this.router.url);
+        
+        if(this.router.url.includes('main')){
         let lowestYChild: any | null = null;
         for (const key in this.navbarPolicy.body) {
           if (
@@ -2353,7 +2361,27 @@ export class MainComponent {
           lowestYChild,
           lowestYChild.key,
         );
-        this.commonService.callCta(lowestYChild);
+        let urlView:string=VIEW_URL_ENUM[lowestYChild.defaultView]
+        // if(lowestYChild.defaultView=="1"){
+        //   urlView="list"
+        // }
+        // else if(lowestYChild.defaultView=="2"){
+        //   urlView="detail"
+        // }
+
+
+        let queryParams={key:lowestYChild.key,
+          collection:lowestYChild.key
+        };
+        
+        // this.commonService.callCta(lowestYChild);
+        
+          this.router
+            .navigateByUrl('/loader', { skipLocationChange: true })
+            .then(() => {
+              this.router.navigate([urlView],{queryParams});
+            });
+        }
 
         this.route.queryParams.subscribe((params) => {
           if (params['magic'] != undefined) {
