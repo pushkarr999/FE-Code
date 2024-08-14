@@ -45,13 +45,15 @@ export class PopupComponent implements OnInit, AfterViewInit {
   bodyPolicy: { [key: string]: any } = this.elementData.modalPolicy;
   headerPolicy: { [key: string]: any } = {
     layout: {
-      x: 0,
-      y: 0,
+      x: 2,
+      y: 2,
       rows: 20,
       cols: 20,
     },
     theme: {
-      color: 'red',
+      color: 'white !important',
+      'font-weight': '600',
+      cursor: 'default',
     },
     visible: {
       isVisible: true,

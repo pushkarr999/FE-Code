@@ -444,7 +444,7 @@ export class ListViewComponent implements OnInit {
   groupByApplied: boolean = false;
   applyFilterObj!: any;
   grpArr: string[] = [];
-  currGrp: string | undefined = '' || undefined;
+  currGrp: string | undefined = '';
   // dataSource!: any;
 
   dataSource = new MatTableDataSource<any>([

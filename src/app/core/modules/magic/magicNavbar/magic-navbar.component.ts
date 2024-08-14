@@ -177,14 +177,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     },
   ];
   fieldsViewProperties: FieldInterface[] = [
-    {
-      key: 'cta.click.detail.url',
-      label: 'CTA',
-      valRepresentation: 11,
-      // fValue: 'xyz',
-      canEdit: true,
-      visibleType: [12],
-    },
+    // {
+    //   key: 'cta.click.detail.url',
+    //   label: 'CTA',
+    //   valRepresentation: 11,
+    //   // fValue: 'xyz',
+    //   canEdit: true,
+    //   visibleType: [12],
+    // },
     {
       key: '1240.fIcon',
       label: 'Icon',
@@ -291,25 +291,25 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'Supported views',
       valRepresentation: 6,
       visibleType: [12],
-      // fValue: 'xyz',
+      fValue: ['1', '2', '3'],
       valueOptions: [
         {
           key: '1',
-          canEdit: true,
+          canEdit: false,
           label: 'List View',
         },
         {
           key: '2',
-          canEdit: true,
+          canEdit: false,
           label: 'Detail View',
         },
         {
           key: '3',
-          canEdit: true,
+          canEdit: false,
           label: 'Search View',
         },
       ],
-      canEdit: true,
+      canEdit: false,
     },
   ];
   fieldsTabProperties: FieldInterface[] = [
@@ -495,13 +495,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     '00000123': {
       '1240': {
         layout: {
-          x: 0,
-          y: 0,
-          rows: 10,
-          cols: 30,
+          x: 2,
+          y: 2,
+          rows: 1,
+          cols: 10,
         },
         theme: {
-          'background-color': '#373a3d',
           // 'background-color': 'red',
           'font-family': 'poppins',
           color: '#E3E6E8 !important',
@@ -510,6 +509,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           'line-height': '0.975rem',
           'padding-left': '1rem',
           'padding-top': '1rem',
+          width: 'auto !important',
+          'max-width': '50ch !important',
+          position: 'absolute',
           // display: 'flex !important',
         },
         elementType: 7,
@@ -1657,7 +1659,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // "viewMapId": "00000001",
       query: [['_id', 'in', [this.selectedElement._id]]],
     };
-    console.log('SAVE FIELD ', this.selectedElement, fields);
+    console.log('SAVE FIELD ', this.selectedElement, fieldData);
     // return;
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {

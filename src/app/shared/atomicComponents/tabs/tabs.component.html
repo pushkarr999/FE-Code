@@ -117,6 +117,7 @@
       [attr.gs-w]="12"
       [attr.gs-h]="1"
       [attr.gs-id]="tab.key"
+      [id]="tab.key"
       *ngFor="let tab of tabs | keyvalue: compareFn; let i = index"
     >
       <div

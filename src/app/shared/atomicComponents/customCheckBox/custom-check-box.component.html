@@ -28,11 +28,13 @@
       [disabled]="
         isMagicModeEnabled || (!isMagicModeEnabled && !completeElement.canEdit)
       "
+      class="checkboxInput"
       (change)="selectedElement($event)"
     />
     <!-- <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label> -->
     <app-label-text
       class="fontClass"
+      [visibility]="element.visibility"
       [item]="{
         valRepresentation: 0,
         visibility: 1,
@@ -55,9 +57,8 @@
     ></app-label-text>
   </div>
 
-  <div class="actionIcon">
+  <div class="actionIcon" *ngIf="element.visibility == 0">
     <mat-icon
-      *ngIf="element.visibility == 0"
       class="deleteIcon"
       (click)="deleteClicked()"
       [svgIcon]="'delete'"

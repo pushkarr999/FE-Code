@@ -527,7 +527,7 @@ export class FilterComponent {
       roles_id: userCredentials.roleId,
       actionType: 3,
       key: this.viewMapKey,
-      collection: this.collection,
+      source: this.collection,
       viewType: 3,
     };
     this.loading = true;
@@ -644,7 +644,10 @@ export class FilterComponent {
 
         this.filterPolicy = { ...this.filterPolicy };
         this.completeViewMap = { ...this.completeViewMap };
-        this.loading = false;
+
+        setTimeout(() => {
+          this.loading = false;
+        }, 200);
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
         // this.route.queryParams.subscribe((params) => {
@@ -659,7 +662,9 @@ export class FilterComponent {
         // });
       },
       (error) => {
-        this.loading = false;
+        setTimeout(() => {
+          this.loading = false;
+        }, 200);
         console.log('!! error from read', error);
       },
     );

@@ -5,6 +5,7 @@
   class="filterBox"
   appearance="outline"
   [ngClass]="{ filterBoxMagic: isMagicModeEnabled }"
+  *ngIf="!isMagicModeEnabled"
 >
   <div class="filterDiv">
     <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->

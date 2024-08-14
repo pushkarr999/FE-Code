@@ -647,6 +647,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     },
     {
       isVisible: true,
+      allowedView: ['1', '2', '3'],
       '1240': {
         valRepresentation: 3,
         visible: {
