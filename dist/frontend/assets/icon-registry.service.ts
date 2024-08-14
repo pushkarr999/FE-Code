@@ -19,6 +19,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'noDeviceAdded',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/NoDeviceAdded.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'redModalCross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/remove.svg', //svg resource
@@ -147,6 +153,13 @@ export class IconRegistryService {
       'filter',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/filter.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'groupby',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/groupby.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(
