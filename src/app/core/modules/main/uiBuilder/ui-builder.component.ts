@@ -1291,117 +1291,121 @@ export class UiBuilderComponent {
     let isOverLap = false;
     console.log('These are object keys', objectKeys);
 
-    //make sure the first element has y of 0
-    let firstElementLayout = allGridItems[objectKeys[0]];
-    let firstElementHeight = 1;
-    if (
-      !isNotPresent(this.gridsterPolicy[objectKeys[0]][1240].childs) ||
-      this.gridsterPolicy[objectKeys[0]][1240].valRepresentation == 14
-    ) {
-      let firstElementChilds =
-        this.gridsterPolicy[objectKeys[0]][1240].childs || {};
-      let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
-      firstElementHeight = firstElementNumberOfChilds + 2;
-    }
-    if (
-      firstElementLayout.y != 0 ||
-      firstElementLayout.h != firstElementHeight
-    ) {
-      isOverLap = true;
-      this.gridsterPolicy[objectKeys[0]][1240].layout.y = 0;
-      this.gridsterPolicy[objectKeys[0]][1240].layout.rows = firstElementHeight;
-      changedItems[objectKeys[0]] = {
-        x: 0,
-        y: 0,
-        w: 12,
-        h: firstElementHeight,
-      };
-      allGridItems[objectKeys[0]].x = 0;
-      allGridItems[objectKeys[0]].y = 0;
-      allGridItems[objectKeys[0]].w = 12;
-      allGridItems[objectKeys[0]].h = firstElementHeight;
-    }
-    objectKeys.forEach((key: string, ind) => {
-      if (ind != 0) {
-        let currentLayout = allGridItems[key];
-        let previousLayout = allGridItems[objectKeys[ind - 1]];
-        let currentElementHeight = 1;
-
-        if (
-          !isNotPresent(this.gridsterPolicy[objectKeys[ind]][1240].childs) ||
-          this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation == 14
-        ) {
-          let currentElementChilds =
-            this.gridsterPolicy[objectKeys[ind]][1240].childs || {};
-          let currentElementNumberOfChilds =
-            Object.keys(currentElementChilds).length;
-          currentElementHeight = currentElementNumberOfChilds + 2;
-        }
-
-        if (
-          currentLayout.y != previousLayout.y + previousLayout.h ||
-          currentLayout.h != currentElementHeight
-        ) {
-          isOverLap = true;
-          this.gridsterPolicy[key][1240].layout.y =
-            previousLayout.y + previousLayout.h;
-          this.gridsterPolicy[key][1240].layout.rows = currentElementHeight;
-          changedItems[objectKeys[ind]] = {
-            x: 0,
-            y: previousLayout.y + previousLayout.h,
-            w: 12,
-            h: currentElementHeight,
-          };
-          allGridItems[objectKeys[ind]].x = 0;
-          allGridItems[objectKeys[ind]].y = previousLayout.y + previousLayout.h;
-          allGridItems[objectKeys[ind]].w = 12;
-          allGridItems[objectKeys[ind]].h = currentElementHeight;
-        }
+    if (objectKeys.length > 0) {
+      //make sure the first element has y of 0
+      let firstElementLayout = allGridItems[objectKeys[0]];
+      let firstElementHeight = 1;
+      if (
+        !isNotPresent(this.gridsterPolicy[objectKeys[0]][1240].childs) ||
+        this.gridsterPolicy[objectKeys[0]][1240].valRepresentation == 14
+      ) {
+        let firstElementChilds =
+          this.gridsterPolicy[objectKeys[0]][1240].childs || {};
+        let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
+        firstElementHeight = firstElementNumberOfChilds + 2;
       }
-    });
-
-    let changedKeys = Object.keys(changedItems);
-
-    console.log('These are the changed items', changedItems, isOverLap);
-
-    changedKeys.forEach((key: string) => {
-      if (this.gridsterPolicy[key] != undefined) {
-        let fields: FieldInterface = {};
-        let fieldViews: FieldInterface = {};
-        let extra = {};
-        getBifurcatedDataFromField(
-          flattenObj(this.gridsterPolicy[key]),
-          fields,
-          fieldViews,
-          extra,
-        );
-        fieldViews = unflattenObject(fieldViews);
-        if (fieldViews['1240'].layout !== undefined) {
-          fieldViews['1240'].layout.x = changedItems[key].x;
-          fieldViews['1240'].layout.y = changedItems[key].y;
-          fieldViews['1240'].layout.rows = changedItems[key].h || 1;
-          fieldViews['1240'].layout.cols = changedItems[key].w || 1;
-        }
-        if (this.gridsterPolicy[key].fieldviews_id != undefined) {
-          const userCredentials = this.commonService.getUserCredentials();
-          const fieldViewData = {
-            orgs_id: userCredentials.orgId,
-            // departments_id: '00000001',
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            data: { view: { ...fieldViews } },
-            collection: 'fieldviews',
-            // "viewMapId": "00000001",
-            query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
-          };
-          this.backendService
-            .updateAPI(fieldViewData)
-            .subscribe((fieldViewResult: any) => {
-              console.log('!!response from updateApi', fieldViewResult);
-            });
-        }
+      if (
+        firstElementLayout.y != 0 ||
+        firstElementLayout.h != firstElementHeight
+      ) {
+        isOverLap = true;
+        this.gridsterPolicy[objectKeys[0]][1240].layout.y = 0;
+        this.gridsterPolicy[objectKeys[0]][1240].layout.rows =
+          firstElementHeight;
+        changedItems[objectKeys[0]] = {
+          x: 0,
+          y: 0,
+          w: 12,
+          h: firstElementHeight,
+        };
+        allGridItems[objectKeys[0]].x = 0;
+        allGridItems[objectKeys[0]].y = 0;
+        allGridItems[objectKeys[0]].w = 12;
+        allGridItems[objectKeys[0]].h = firstElementHeight;
       }
-    });
+      objectKeys.forEach((key: string, ind) => {
+        if (ind != 0) {
+          let currentLayout = allGridItems[key];
+          let previousLayout = allGridItems[objectKeys[ind - 1]];
+          let currentElementHeight = 1;
+
+          if (
+            !isNotPresent(this.gridsterPolicy[objectKeys[ind]][1240].childs) ||
+            this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation == 14
+          ) {
+            let currentElementChilds =
+              this.gridsterPolicy[objectKeys[ind]][1240].childs || {};
+            let currentElementNumberOfChilds =
+              Object.keys(currentElementChilds).length;
+            currentElementHeight = currentElementNumberOfChilds + 2;
+          }
+
+          if (
+            currentLayout.y != previousLayout.y + previousLayout.h ||
+            currentLayout.h != currentElementHeight
+          ) {
+            isOverLap = true;
+            this.gridsterPolicy[key][1240].layout.y =
+              previousLayout.y + previousLayout.h;
+            this.gridsterPolicy[key][1240].layout.rows = currentElementHeight;
+            changedItems[objectKeys[ind]] = {
+              x: 0,
+              y: previousLayout.y + previousLayout.h,
+              w: 12,
+              h: currentElementHeight,
+            };
+            allGridItems[objectKeys[ind]].x = 0;
+            allGridItems[objectKeys[ind]].y =
+              previousLayout.y + previousLayout.h;
+            allGridItems[objectKeys[ind]].w = 12;
+            allGridItems[objectKeys[ind]].h = currentElementHeight;
+          }
+        }
+      });
+
+      let changedKeys = Object.keys(changedItems);
+
+      console.log('These are the changed items', changedItems, isOverLap);
+
+      changedKeys.forEach((key: string) => {
+        if (this.gridsterPolicy[key] != undefined) {
+          let fields: FieldInterface = {};
+          let fieldViews: FieldInterface = {};
+          let extra = {};
+          getBifurcatedDataFromField(
+            flattenObj(this.gridsterPolicy[key]),
+            fields,
+            fieldViews,
+            extra,
+          );
+          fieldViews = unflattenObject(fieldViews);
+          if (fieldViews['1240'].layout !== undefined) {
+            fieldViews['1240'].layout.x = changedItems[key].x;
+            fieldViews['1240'].layout.y = changedItems[key].y;
+            fieldViews['1240'].layout.rows = changedItems[key].h || 1;
+            fieldViews['1240'].layout.cols = changedItems[key].w || 1;
+          }
+          if (this.gridsterPolicy[key].fieldviews_id != undefined) {
+            const userCredentials = this.commonService.getUserCredentials();
+            const fieldViewData = {
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              data: { view: { ...fieldViews } },
+              collection: 'fieldviews',
+              // "viewMapId": "00000001",
+              query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
+            };
+            this.backendService
+              .updateAPI(fieldViewData)
+              .subscribe((fieldViewResult: any) => {
+                console.log('!!response from updateApi', fieldViewResult);
+              });
+          }
+        }
+      });
+    }
   }
 
   setGridStackOptions() {
