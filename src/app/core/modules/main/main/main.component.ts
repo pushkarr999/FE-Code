@@ -1456,6 +1456,10 @@ export class MainComponent {
           isMagicEnabled: true,
         });
       }, 100);
+    }else{
+      this.commonService.setMagicModeToggle({
+        isMagicEnabled: false,
+      });
     }
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
@@ -2330,6 +2334,9 @@ export class MainComponent {
           typeof this.navbarPolicy,
           firstObj,
         );
+        console.log("url inside main",this.router.url);
+        
+        if(this.router.url.includes('main')){
         let lowestYChild: any | null = null;
         for (const key in this.navbarPolicy.body) {
           if (
@@ -2366,11 +2373,13 @@ export class MainComponent {
         };
         
         // this.commonService.callCta(lowestYChild);
-        this.router
-          .navigateByUrl('/loader', { skipLocationChange: true })
-          .then(() => {
-            this.router.navigate([urlView],{queryParams});
-          });
+        
+          this.router
+            .navigateByUrl('/loader', { skipLocationChange: true })
+            .then(() => {
+              this.router.navigate([urlView],{queryParams});
+            });
+        }
 
         this.route.queryParams.subscribe((params) => {
           if (params['magic'] != undefined) {

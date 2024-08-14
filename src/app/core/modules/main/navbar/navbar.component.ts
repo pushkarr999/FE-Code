@@ -97,12 +97,15 @@ export class NavbarComponent implements AfterViewInit {
     console.log(
       'navbar policy in navbar ',
       this.policy,
+      this.router.url,
       'viewMap ',
       this.viewMap,
     );
     if (this.router.url.includes('magic')) {
       this.magicMode = true;
       console.log('magicMode value', this.magicMode);
+    }else{
+      this.magicMode = false;
     }
     // this.commonService
     //   .getGridsterListener()
@@ -229,8 +232,10 @@ export class NavbarComponent implements AfterViewInit {
         }
       }
     });
-    console.log('MAHIC Toggle MAHIC Toggle ');
+    console.log('MAHIC Toggle MAHIC Toggle ',this.magicMode);
     this.magicMode = this.commonService.getMagicMode();
+    console.log("Updated Magic Mode",this.magicMode);
+    
     this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {

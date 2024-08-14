@@ -17,6 +17,11 @@ export const VIEW_URL_ENUM: EnumInterface = {
   1:'list',
   2:'detail'
 }
+export const DEFAULT_VALUE_OF_TYPES: any = {
+  1:0,
+  2:0.0,
+  3:''
+}
 
 export const SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = {
   0: 'DONT_SHOW_FIELDS_AND_FIELDVIEWS',
