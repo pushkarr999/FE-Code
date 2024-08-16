@@ -140,6 +140,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ) {}
 
   dynamicallyAddedStyle!: any;
+  dynamicallyAddedStyleOnHamburger!: any;
   numberOfRows: number = 0;
   viewPortColumns: number = 60;
   totalColumnsInTable: number = 0;
@@ -1678,7 +1679,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       // !dangerous hardcode for checkbox
 
-      if (cta !== undefined && column.key === 'check') {
+      console.log('Clicked in checkbox', index, cta);
+      if (column.key === 'check') {
         if (index == -1) {
           this.selectAllCheckBox = !this.selectAllCheckBox;
           this.element.fValue.forEach((value: any, index: number) => {
@@ -1865,7 +1867,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingFields' &&
-      !keysInPolicy.includes(item.key)
+      !keysInPolicy.includes(item._id)
     ) {
       droppedElement['layout'] = {};
       droppedElement['layout'].x = itemComponent.x;
@@ -2475,6 +2477,37 @@ export class TableComponent implements OnChanges, AfterViewInit {
       console.log('This is the gridstack', this.grid);
       this.gridHam.on('change', (event: Event, items: GridStackNode[]) => {
         this.repositionColumns(items);
+      });
+
+      this.gridHam.on('dragstart', (event: Event, items: GridStackNode[]) => {
+        const newClassName = 'grid-stack-placeholder';
+        let newClassStyles = '';
+
+        // Define a new CSS class
+        newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+
+        // Create a <style> element and append it to the grid.el
+        const styleElement = this.renderer.createElement('style');
+        styleElement.innerHTML = `.hamburgerOptions > .${newClassName} { ${newClassStyles} }`;
+        this.renderer.appendChild(this.gridHam.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+      });
+
+      this.gridHam.on('dragstop', (event: Event, items: GridStackNode[]) => {
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.renderer.removeChild(
+            this.gridHam.el,
+            this.dynamicallyAddedStyle,
+          );
+          this.dynamicallyAddedStyle = null; // Reset reference
+        }
       });
     }
   }

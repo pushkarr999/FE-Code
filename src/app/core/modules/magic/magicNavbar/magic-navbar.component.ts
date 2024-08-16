@@ -887,6 +887,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       .subscribe((completeViewMap: any) => {
         console.log('!! response from read viewMap in ');
         console.log('COMPLETE VIEW_MAP', completeViewMap);
+        let sort = completeViewMap.sort;
+        // Split the string by spaces
+        let sortBy = '';
+        let sortOrder = '';
+        if (sort) {
+          let parts = sort.split(' ');
+
+          // Extract the left part and the right part
+          sortBy = parts[0]; // "name"
+          sortOrder = parts[parts.length - 1]; // "1"
+        }
         this.completeViewMap = completeViewMap;
 
         this.viewMapTabProperties.forEach((field) => {
@@ -894,6 +905,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           //   field.fValue = completeViewMap.name;
           // } else if (field.key == 'type') {
           field.fValue = completeViewMap[field.key as string];
+
+          if (field.key == 'sortBy') {
+            field.fValue = sortBy;
+          }
+
+          if (field.key == 'sortOrder') {
+            field.fValue = sortOrder;
+          }
+
           // }
         });
       });
@@ -1443,11 +1463,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   saveViewMap() {
     console.log('viewMApTABPRopery ', this.viewMapTabProperties);
     const data: any = {};
+    let sort = '';
+    let sortOrder = '';
     this.viewMapTabProperties.forEach((value: any) => {
       if (value.isVisible) {
-        data[value.key] = value.fValue;
+        if (value.key == 'sortBy') {
+          sort = value.fValue + ' sort ';
+        } else if (value.key == 'sortOrder') {
+          sortOrder = value.fValue;
+        } else {
+          data[value.key] = value.fValue;
+        }
       }
     });
+
+    sort += sortOrder;
+
+    if (sort.length > 0) data['sort'] = sort;
+
     // const viewMapData
     const userCredentials = this.commonService.getUserCredentials();
     const viewMapData = {
@@ -1456,7 +1489,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       data: data,
-      source: 'viewmaps',
+      collection: 'viewmaps',
       query: [['_id', 'in', [this.completeViewMap._id]]],
     };
     console.log('save clicked in viewMap tab', viewMapData);

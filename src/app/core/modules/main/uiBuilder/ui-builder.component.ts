@@ -395,7 +395,7 @@ export class UiBuilderComponent {
           this.modelWidgetDropped = true;
         }
 
-        let element: any = document.getElementById(this.element.key || '');
+        let element: any = document.getElementById(this.element?.key || '');
         console.log('aaelement in ui-builder: ', element, this.element);
 
         if (element) {
