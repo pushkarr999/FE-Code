@@ -524,7 +524,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
         valRepresentation: 0,
         fIcon: 'devices',
-        label: `Are you sure you want to delete this field?`,
+        label: 'Are you sure you want to delete this field?',
+        skipValidation: true,
         cta: {
           click: {
             type: 1,

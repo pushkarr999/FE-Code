@@ -269,7 +269,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   };
 
   ngOnInit(): void {
-    console.log('element data in pop up component', this.headerPolicy);
+    console.log('element data in pop up component', this.headerPolicy,this.elementData);
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
