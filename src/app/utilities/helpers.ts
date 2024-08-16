@@ -178,10 +178,6 @@ export const makeGridsterPolicy = (
       policy[element].itemPerPage = resourcePerPage;
       policy[element].pageNumber = activePage;
     }
-    console.log(
-      'Policy before insert into screen size ',
-      structuredClone(policy[element]),
-    );
     policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
     if (policy[element].childs) {
       makeGridsterPolicy(
@@ -665,7 +661,6 @@ export const getBifurcatedDataFromField = (
   extra: any,
 ) => {
   for (let field in mergedField) {
-    console.log('$$ KEY ', field);
     if (FIELD_PROPERTIES.includes(field)) {
       fields[field] = mergedField[field];
     } else if (FIELDVIEW_PROPERTIES.includes(field)) {
@@ -1130,22 +1125,6 @@ function convertValue(value: string): any {
   // if (!isNaN(Number(value))) return Number(value);
 
   return value;
-  // if (!value) {
-  //   // Set default values based on the type
-  //   if (type === 1 || type === 2) {
-  //     return 0;
-  //   } else if (type === 3) {
-  //     return '';
-  //   }
-  // }
-
-  // // Return the value after converting based on type
-  // if (value === 'true') return true;
-  // if (value === 'false') return false;
-  // if (value.startsWith('"') && value.endsWith('"')) return value.slice(1, -1);
-
-  // // Otherwise, return the value as is
-  // return value;
 }
 
 function simplifyExpression(expr: Expression): Expression {

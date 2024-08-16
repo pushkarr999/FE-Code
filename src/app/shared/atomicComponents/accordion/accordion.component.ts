@@ -81,7 +81,6 @@ export class AccordionComponent implements AfterViewInit {
     minRow: 2,
     maxRow: 2,
     acceptWidgets: function (el) {
-      console.log('DRPPED  ', el);
       let id = el.getAttribute('id') || '0';
       return id == 'newFields' || id == 'components' || id == 'existingField';
     },
@@ -646,7 +645,6 @@ export class AccordionComponent implements AfterViewInit {
       maxRow: policyKeys.length + 1,
       float: false,
       acceptWidgets: function (el) {
-        console.log('DRPPED  ', el);
         let id = el.getAttribute('id') || '0';
         return id == 'newFields' || id == 'components' || id == 'existingField';
       },
@@ -715,10 +713,6 @@ export class AccordionComponent implements AfterViewInit {
 
           console.log(
             'This is dropped in accordion',
-            newWidget,
-            newWidget.el,
-            newWidget.el?.getAttribute('gs-id'),
-
             previousWidget.el,
             previousWidget.el?.getAttribute('gs-id'),
             ACCORDION_FIELDS,

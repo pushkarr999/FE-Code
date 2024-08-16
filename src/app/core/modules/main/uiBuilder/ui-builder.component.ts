@@ -170,7 +170,6 @@ export class UiBuilderComponent {
 
   ngOnInit(): void {
     console.log('...inside init', this.gridKey, structuredClone(this.element));
-    console.log('Gridster policy from ui builder', this.gridsterPolicy);
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -535,8 +534,6 @@ export class UiBuilderComponent {
               } else if (fieldType == 'field') {
                 data = {
                   orgs_id: userCredentials.orgId,
-                  departments_id: '00000001',
-
                   users_id: userCredentials.userId,
                   roles_id: userCredentials.roleId,
                   collection: 'fields',
@@ -934,8 +931,6 @@ export class UiBuilderComponent {
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
-        console.log('$$CHANGED ', items);
-
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
         if (previousGridKey == this.gridKey || this.gridKey == 'navBarBody') {
           items.forEach((item: GridStackNode) => {
@@ -953,7 +948,6 @@ export class UiBuilderComponent {
             !this.modelWidgetDropped &&
             this.magicModeEnabled
           ) {
-            console.log('$$CHANGED ', changedItems);
             this.uiChanged(changedItems);
           }
         }
@@ -1446,7 +1440,6 @@ export class UiBuilderComponent {
     );
   }
   uiChanged(changedItems: any) {
-    console.log('UI Changed ', this.grid, this.gridKey);
     let allGridItems = this.grid.getGridItems().reduce(
       (acc, item) => {
         const gridItem = {
@@ -1607,10 +1600,10 @@ export class UiBuilderComponent {
             margin: 0,
             float: false,
             minRow: 10,
-            acceptWidgets: function (el) {
-              console.log('DRPPED ', el, el.getAttribute('id'));
-              return true;
-            },
+            acceptWidgets:
+              this.gridstackOptions !== undefined
+                ? this.gridstackOptions.acceptWidgets
+                : false,
             draggable: {
               handle: '.drag',
               scroll: true,

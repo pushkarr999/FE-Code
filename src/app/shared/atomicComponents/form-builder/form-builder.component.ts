@@ -1797,11 +1797,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('Current key ', currKey, ' items key ', item);
         if (currKey && item[currKey] !== undefined) {
           for (const policyKey in this.gridsterPolicy) {
-            console.log(
-              'Current key Policy key ',
-              policyKey,
-              this.gridsterPolicy[policyKey],
-            );
             if (this.gridsterPolicy[policyKey].key === currKey) {
               const policyItem = this.gridsterPolicy[policyKey];
               if (policyItem.valueType != undefined) {
