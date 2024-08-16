@@ -224,7 +224,6 @@ export class ExpressionComponent implements OnInit {
     if (valueOptions) {
       valueOption = valueOption;
     }
-    // console.log('type ', field.valueOptions, type);
     if (type !== undefined && field.valueOptions && field.label == 'Operator') {
       valueOption = field.valueOptions?.filter((value: any, index: number) => {
         if (value.types && value.types.length > 0) {

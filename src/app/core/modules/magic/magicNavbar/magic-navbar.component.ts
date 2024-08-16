@@ -913,12 +913,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           contentWrapper.classList.add('fillParent');
           widgetElement.appendChild(contentElement.cloneNode(true));
         }
-
+        console.log('draggedItem ', this.draggedItem);
         // Assign the gridstack attributes to the element
         widgetElement.setAttribute('gs-w', '1');
         widgetElement.setAttribute('gs-h', '1');
-        widgetElement.setAttribute('gs-x', this.draggedItem.x);
-        widgetElement.setAttribute('gs-y', this.draggedItem.y);
+        widgetElement.setAttribute('gs-x', this.draggedItem?.x);
+        widgetElement.setAttribute('gs-y', this.draggedItem?.y);
 
         const id = draggedItem.id;
         // // Create the new div element
@@ -1060,6 +1060,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                     selectedKeys.includes(field.key as string)
                   ) {
                     field.fValue = (this.selectedElement as any)[field.key];
+                    console.log(
+                      'SELECTEDELEMENT in MAGICNAV ',
+                      field.key,
+                      '-',
+                      structuredClone(field.fValue),
+                      '-',
+                    );
                   }
                   if (
                     field.key != undefined &&
@@ -1654,7 +1661,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     // return;
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
-        console.log('!! response from updateAPI', fieldResult);
+        console.log(
+          '!! response from updateAPI',
+          fieldResult,
+          '-',
+          this.completeViewMap,
+          '-',
+        );
         if (fields.key != this.selectedElement.key) {
           let shouldStop = updateKeyInViewMap(
             this.completeViewMap.view['body'],

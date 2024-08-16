@@ -69,8 +69,10 @@
                   i.value['1240'].visible !== undefined &&
                   i.value['1240'].visible.isVisible &&
                   i.value.isVisible &&
-                  VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
-                    'BUTTON'
+                  (VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
+                    'BUTTON' ||
+                    VAL_REPRESENTATION[i.value['1240'].valRepresentation] ===
+                      'MODAL_BUTTON')
                 "
                 (click)="selectItem(i.key, $event)"
               >
