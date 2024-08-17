@@ -92,7 +92,7 @@ export class NavbarComponent implements AfterViewInit {
   @Input() navBarPolicy!: ViewMapInterface;
   @Input() viewMap!: ViewMapInterface;
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {};
-  magicMode: boolean = false;
+  @Input() magicMode: boolean = false;
   ngOnInit() {
     console.log(
       'navbar policy in navbar ',
@@ -101,11 +101,14 @@ export class NavbarComponent implements AfterViewInit {
       'viewMap ',
       this.viewMap,
     );
-    if (this.router.url.includes('magic')) {
-      this.magicMode = true;
-      console.log('magicMode value', this.magicMode);
-    } else {
-      this.magicMode = false;
+    const editMode = this.commonService.getEditMode();
+    if (editMode) {
+      if (this.router.url.includes('magic')) {
+        this.magicMode = true;
+        console.log('magicMode value', this.magicMode);
+      } else {
+        this.magicMode = false;
+      }
     }
     // this.commonService
     //   .getGridsterListener()

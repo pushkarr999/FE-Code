@@ -1456,11 +1456,15 @@ export class MainComponent {
         this.commonService.setMagicModeToggle({
           isMagicEnabled: true,
         });
+        this.editMode = true;
+        this.commonService.setEditMode(true);
       }, 100);
     } else {
       this.commonService.setMagicModeToggle({
         isMagicEnabled: false,
       });
+      this.editMode = false;
+      this.commonService.setEditMode(false);
     }
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
@@ -1471,6 +1475,7 @@ export class MainComponent {
         !this.magicModeEnabled &&
         !editMode
       ) {
+        console.log('Nav bar policy at main ', this.navbarPolicy);
         const url: string = element?.cta['click']?.detail?.view as string;
         //  +
         // '/' +
@@ -1574,7 +1579,12 @@ export class MainComponent {
         this.selectedElement = element;
         this.toggleWindow();
       });
-    this.getViewMap('00000004'); // gor navbar
+
+      this.getViewMap('00000004');
+    // setTimeout(() => {
+    //   console.log('Timeout for navbar API', this.editMode);
+    //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar
+    // }, 100);
   }
 
   serialize(obj: any): string {
@@ -2777,9 +2787,7 @@ export class MainComponent {
         isMagicEnabled: false,
       };
       this.commonService.setMagicModeToggle(passObject);
-      setTimeout(() => {
-        window.location.reload();
-      }, 300);
+      this.getViewMap('');
     }
   }
 

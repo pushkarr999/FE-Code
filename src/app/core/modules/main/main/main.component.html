@@ -26,6 +26,7 @@
           *ngIf="!magicModeEnabled"
           class="navbar"
           [policy]="navbarPolicy"
+          [magicMode]="magicModeEnabled"
         ></app-navbar>
         <app-magic-navbar *ngIf="magicModeEnabled"></app-magic-navbar>
       </div>

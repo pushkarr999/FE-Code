@@ -108,6 +108,7 @@ export class CommonService {
   private selectedGroupBy!: IGroupBy | null;
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
+  private filter!: { [key: string]: any };
 
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
@@ -676,5 +677,13 @@ export class CommonService {
 
   getExpansionOpenGroupBy() {
     return this.expansionOpenedGroupBy.asObservable();
+  }
+
+  setFilter(filter: { [key: string]: any }) {
+    this.filter = filter;
+  }
+
+  getFilter() {
+    return this.filter;
   }
 }

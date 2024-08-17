@@ -34,6 +34,8 @@
       visibility: gridInitialized ? 'visible' : 'hidden',
     }"
   >
+  <ng-container 
+  *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
     <div
       class="grid-stack-item centerItem"
       [attr.gs-x]="item['1240'].layout.x"
@@ -42,7 +44,7 @@
       [attr.gs-h]="item['1240'].layout.rows"
       [attr.gs-id]="item.fieldviews_id"
       [id]="item._id"
-      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
+      *ngIf="item && item['1240'] "
     >
       <div
         class="grid-stack-content"
@@ -193,5 +195,6 @@
         </div>
       </div>
     </div>
+  </ng-container>
   </div>
 </form>

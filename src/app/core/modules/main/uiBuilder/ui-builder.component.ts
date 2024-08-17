@@ -681,6 +681,7 @@ export class UiBuilderComponent {
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean') {
+          console.log('Magic mode is called in ui builder ', element);
           this.magicModeEnabled = element['isMagicEnabled'];
           if (this.magicModeEnabled) {
             this.gridstackEventListeners();
@@ -956,13 +957,14 @@ export class UiBuilderComponent {
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
+        
         if (previousGridKey == this.gridKey || this.gridKey == 'navBarBody') {
           items.forEach((item: GridStackNode) => {
             let node: GridStackNode = item.el?.gridstackNode || {};
             let contentElement = item.el?.querySelector('.grid-stack-content');
             let id: string = contentElement
-              ? contentElement.id.substring(0, 8)
-              : '';
+            ? contentElement.id.substring(0, 8)
+            : '';
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };

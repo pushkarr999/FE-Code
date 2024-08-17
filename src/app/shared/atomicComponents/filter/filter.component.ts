@@ -296,6 +296,7 @@ export class FilterComponent {
   activatedRouteSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
   loading: boolean = false;
+  filter!: { [key: string]: any };
 
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -329,6 +330,13 @@ export class FilterComponent {
 
         this.getViewMap('00000009');
       });
+    this.filter = this.commonService.getFilter();
+
+    if (!!this.filter && this.filter['searchText'] != undefined) {
+      this.element.fValue = this.filter['searchText'];
+    }
+
+    console.log('Filter value in component ', this.filter);
   }
   ngOnDestroy() {
     this.updateSubscription && this.updateSubscription.unsubscribe();
@@ -497,9 +505,9 @@ export class FilterComponent {
     );
     this.searchText = searchElement.fValue;
     this.commonService.updateApplyFilterListener({
-      filterAndGroupBy: [''],
-      completeQuery: '',
-      saved_section: '',
+      filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
+      completeQuery: this.savedFilter?.completeQuery || '',
+      saved_section: this.savedFilter?.saved_section || '',
       searchText: this.searchText,
       query: this.savedFilter?.query || '',
       groupBy: this.savedFilter?.groupBy || '',
@@ -810,5 +818,13 @@ export class FilterComponent {
     element.fValue = structuredClone(element.data.pop());
     element.label = element.fValue;
     element.data.unshift(structuredClone(element.fValue));
+  }
+
+  showFilterDot() {
+    return (
+      !!this.filter &&
+      this.filter['filterAndGroupBy'] &&
+      this.filter['filterAndGroupBy'].length != 0
+    );
   }
 }
