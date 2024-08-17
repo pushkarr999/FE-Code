@@ -2574,11 +2574,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
             fieldViews['1240'].layout.x = updatedFieldViewX[key.id];
           }
 
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
+            orgs_id: userCredentials.orgId,
             // departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
             collection: 'fieldviews',
             // "viewMapId": "00000001",

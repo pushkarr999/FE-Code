@@ -56,10 +56,11 @@ export class NavbarViewComponent {
   }
 
   getViewMap() {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       actionType: 3,
       source: 'viewmaps',
       // resourceId: '00000001',
@@ -138,12 +139,12 @@ export class NavbarViewComponent {
     //   },
     //   collection: 'fields',
     // };
-
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
       collection: 'navbars',

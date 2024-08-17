@@ -524,7 +524,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
         valRepresentation: 0,
         fIcon: 'devices',
-        label: `Are you sure you want to delete this field?`,
+        label: 'Are you sure you want to delete this field?',
+        skipValidation: true,
         cta: {
           click: {
             type: 1,
@@ -736,7 +737,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
         // },
       },
-      fieldViews: ['00002102'],
+      // fieldViews: ['00002102'],
       // conditionSource: ['getSource', 'eq', 0],
       collection: this.collection,
     };
@@ -933,11 +934,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           contentWrapper.classList.add('fillParent');
           widgetElement.appendChild(contentElement.cloneNode(true));
         }
+
         // Assign the gridstack attributes to the element
         widgetElement.setAttribute('gs-w', '1');
         widgetElement.setAttribute('gs-h', '1');
-        widgetElement.setAttribute('gs-x', this.draggedItem?.x);
-        widgetElement.setAttribute('gs-y', this.draggedItem?.y);
+        widgetElement.setAttribute('gs-x', this.draggedItem.x);
+        widgetElement.setAttribute('gs-y', this.draggedItem.y);
 
         const id = draggedItem.id;
         // // Create the new div element
@@ -1002,11 +1004,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             // };
 
             //! NEW INPUT
+            const userCredentials = this.commonService.getUserCredentials();
             const input = {
-              orgs_id: '00000002',
+              orgs_id: userCredentials.orgId,
               // departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               // resource_id: [],
               fields: {
                 _id: 1,
@@ -1686,13 +1689,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     // return;
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
-        console.log(
-          '!! response from updateAPI',
-          fieldResult,
-          '-',
-          this.completeViewMap,
-          '-',
-        );
+        console.log('!! response from updateAPI', fieldResult);
         if (fields.key != this.selectedElement.key) {
           let shouldStop = updateKeyInViewMap(
             this.completeViewMap.view['body'],

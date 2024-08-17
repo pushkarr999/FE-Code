@@ -1825,11 +1825,11 @@ export class UiBuilderComponent {
         // let typeVar=result.type
         let dbTypeVar = result.databaseType == 'application' ? 0 : 1;
         // let dbTypeVar=result.databaseType
-
+        const userCredentials = this.commonService.getUserCredentials();
         const data = {
-          orgs_id: '00000002',
-          users_id: '00000002',
-          roles_id: '00000001',
+          orgs_id: userCredentials.orgId,
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
           name: result.label,
           key: result.key,
           dbType: dbTypeVar,
@@ -2463,11 +2463,12 @@ export class UiBuilderComponent {
         }
 
         if (this.gridsterPolicy[key].fieldviews_id != undefined) {
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
+            orgs_id: userCredentials.orgId,
             // departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
             collection: 'fieldviews',
             // "viewMapId": "00000001",

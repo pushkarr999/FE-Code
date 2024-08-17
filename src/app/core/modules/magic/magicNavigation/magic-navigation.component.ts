@@ -193,7 +193,7 @@ export class MagicNavigationComponent implements OnInit {
           ? 'detail'
           : this.activeViewIndex == 2
             ? 'search'
-            : 'navbar'; // ! IMPROVE THIS LOGIC
+            : 'navbar';
     this.selectView(this.activeViewIndex, url);
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
