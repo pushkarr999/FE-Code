@@ -660,6 +660,7 @@ export class UiBuilderComponent {
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean') {
+          console.log('Magic mode is called in ui builder ', element);
           this.magicModeEnabled = element['isMagicEnabled'];
           if (this.magicModeEnabled) {
             this.gridstackEventListeners();

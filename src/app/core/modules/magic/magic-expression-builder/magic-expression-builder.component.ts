@@ -292,6 +292,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
           key: 1,
           type: 1,
           'dbConfig.source': 1,
+          query: `dbConfig.source eq ${
+            `'` + this.collection + `'`
+          } and state eq 0 and type in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,
 
           // query: `dbConfig.source eq ${this.collection}`,
         },

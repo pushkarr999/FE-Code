@@ -539,6 +539,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             },
           },
         },
+        skipValidation: true,
         visibility: 1,
         canEdit: false,
         key: 'devices',

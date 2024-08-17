@@ -50,6 +50,8 @@ export class ListViewComponent implements OnInit {
   magicModeToggleSubscription!: Subscription;
   paginatorSubscription!: Subscription;
   ctaSubscription!: Subscription;
+  applyFilterSubscription!: Subscription;
+  groupByExpansionSubscription!: Subscription;
 
   listViewData: { [key: string]: any } = {
     type: 'list',
@@ -494,17 +496,20 @@ export class ListViewComponent implements OnInit {
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
-    this.commonService.getApplyFilterListener().subscribe((obj) => {
-      obj.groupBy.length > 0
-        ? (this.sfgData.type = 'group')
-        : (this.sfgData.type = 'list');
+    this.applyFilterSubscription = this.commonService
+      .getApplyFilterListener()
+      .subscribe((obj) => {
+        obj.groupBy.length > 0
+          ? (this.sfgData.type = 'group')
+          : (this.sfgData.type = 'list');
 
-      console.log('groupby check....', structuredClone(obj));
-      this.filterObject = obj;
-      this.activePage = 1;
-      this.isFilterApply = true;
-      this.applyFilter(obj);
-    });
+        console.log('groupby check....', structuredClone(obj));
+        this.commonService.setFilter(obj);
+        this.filterObject = obj;
+        this.activePage = 1;
+        this.isFilterApply = true;
+        this.applyFilter(obj);
+      });
 
     this.commonService
       .getHiddenELementListener()
@@ -648,31 +653,37 @@ export class ListViewComponent implements OnInit {
         }
       });
 
-    this.commonService.getExpansionOpenGroupBy().subscribe((value) => {
-      console.log(
-        'Value in get Expansion open groupby ',
-        value,
-        ' curr group ',
-        this.currGrp,
-      );
-      const previousSelectedGroupBy = this.commonService.getSelectedGroupBy();
-      console.log('Previous selected groupby ', previousSelectedGroupBy);
-      if (previousSelectedGroupBy != undefined) {
-        this.commonService.setPreviousSelectedGroupBy(previousSelectedGroupBy);
-      }
-      // else {
-      //   this.commonService.setPreviousSelectedGroupBy(value);
-      // }
-      this.filterObj = value.group;
-      const groupp = value.group.groupBy.split(' ');
-      if (groupp.length != 0) this.currGrp = groupp[0];
-      this.grpArr = groupp.slice(1);
-      // if (this.grpArr.length != 0) this.currGrp = this.grpArr[0];
-      console.log('Group array in expansion ', this.grpArr);
-      // this.currGrp = this.grpArr.shift();
-      this.commonService.setSelectedGroupBy(value);
-      this.groupByClicked(value);
-    });
+    this.groupByExpansionSubscription = this.commonService
+      .getExpansionOpenGroupBy()
+      .subscribe((value) => {
+        console.log(
+          'Value in get Expansion open groupby ',
+          value,
+          ' curr group ',
+          this.currGrp,
+        );
+        const previousSelectedGroupBy = this.commonService.getSelectedGroupBy();
+        console.log('Previous selected groupby ', previousSelectedGroupBy);
+        if (previousSelectedGroupBy != undefined) {
+          this.commonService.setPreviousSelectedGroupBy(
+            previousSelectedGroupBy,
+          );
+        }
+        // else {
+        //   this.commonService.setPreviousSelectedGroupBy(value);
+        // }
+        this.filterObj = value.group;
+        const groupp = value.group.groupBy.split(' ');
+        if (groupp.length != 0) this.currGrp = groupp[0];
+        this.grpArr = groupp.slice(1);
+        // if (this.grpArr.length != 0) this.currGrp = this.grpArr[0];
+        console.log('Group array in expansion ', this.grpArr);
+        // this.currGrp = this.grpArr.shift();
+        this.resourcePerPage = value.paginator.itemPerPage;
+        this.activePage = value.paginator.pageNumber;
+        this.commonService.setSelectedGroupBy(value);
+        this.groupByClicked(value);
+      });
 
     //! HERE VIEW_MAP ID IS HARDCODED
     // setTimeout(() => {
@@ -685,10 +696,15 @@ export class ListViewComponent implements OnInit {
   ngOnChanges(changes: SimpleChange) {}
 
   ngOnDestroy() {
-    this.activatedRouteSubscription.unsubscribe();
-    this.magicModeToggleSubscription.unsubscribe();
-    this.paginatorSubscription.unsubscribe();
-    this.ctaSubscription.unsubscribe();
+    this.activatedRouteSubscription &&
+      this.activatedRouteSubscription.unsubscribe();
+    this.magicModeToggleSubscription &&
+      this.magicModeToggleSubscription.unsubscribe();
+    this.paginatorSubscription && this.paginatorSubscription.unsubscribe();
+    this.ctaSubscription && this.ctaSubscription.unsubscribe();
+    this.applyFilterSubscription && this.applyFilterSubscription.unsubscribe();
+    this.groupByExpansionSubscription &&
+      this.groupByExpansionSubscription.unsubscribe();
   }
 
   //This function is responsible to get the view_map onInit
@@ -1179,6 +1195,8 @@ export class ListViewComponent implements OnInit {
       if (obj.searchText != undefined && obj.searchText.length > 0) {
         // query = '';
         this.filterObj.search = "name regex '" + obj.searchText + "'";
+      } else {
+        this.filterObj.search = '';
       }
     }
 
