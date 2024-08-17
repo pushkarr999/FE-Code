@@ -182,7 +182,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     this.dialogRef.close();
   }
   saveExpression(): void {
-    console.log('EXPRESSION ', this.expressionBuilderArray);
+    console.log('EXPRESSION ', structuredClone(this.expressionBuilderArray));
     //> this.expression=this.elementData['query.userQuery']
     this.expression = jsonToInfix(this.expressionBuilderArray);
     console.log(' saveExpression ', this.expression, this.elementData);
