@@ -165,10 +165,11 @@ export class FilterContentComponent implements OnChanges {
               }
             }
 
+            const userCredentials = this.commonService.getUserCredentials();
             const viewData = {
-              orgs_id: '00000002',
-              users_id: '00000001',
-              roles_id: '00000001',
+              orgs_id: userCredentials.orgId,
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               data: {
                 view: this.viewMap,
               },
@@ -1170,6 +1171,7 @@ export class FilterContentComponent implements OnChanges {
       let applyOutput: any = '';
       let filterOutput: any = '';
       let groupByOutput: any = '';
+
       if (element.key == 'applyFilter') {
         console.log(
           'apply filter clicked',

@@ -140,6 +140,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ) {}
 
   dynamicallyAddedStyle!: any;
+  dynamicallyAddedStyleOnHamburger!: any;
   numberOfRows: number = 0;
   viewPortColumns: number = 60;
   totalColumnsInTable: number = 0;
@@ -754,6 +755,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         label: (this.columns as any)[colId].label,
       });
     });
+
     this.commonService
       .getHiddenELementListener()
       .subscribe((hidden: boolean) => {
@@ -1170,7 +1172,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
-    console.log('Flatten object before ', structuredClone(this.element));
+
     if (this.element.fValue)
       this.element.fValue.forEach((value: any, index: number) => {
         // !Need to check side effect this commented for now for groupby
@@ -1677,7 +1679,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       // !dangerous hardcode for checkbox
 
-      if (cta !== undefined && column.key === 'check') {
+      console.log('Clicked in checkbox', index, cta);
+      if (column.key === 'check') {
         if (index == -1) {
           this.selectAllCheckBox = !this.selectAllCheckBox;
           this.element.fValue.forEach((value: any, index: number) => {
@@ -1864,7 +1867,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingFields' &&
-      !keysInPolicy.includes(item.key)
+      !keysInPolicy.includes(item._id)
     ) {
       droppedElement['layout'] = {};
       droppedElement['layout'].x = itemComponent.x;
@@ -2475,6 +2478,37 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.gridHam.on('change', (event: Event, items: GridStackNode[]) => {
         this.repositionColumns(items);
       });
+
+      this.gridHam.on('dragstart', (event: Event, items: GridStackNode[]) => {
+        const newClassName = 'grid-stack-placeholder';
+        let newClassStyles = '';
+
+        // Define a new CSS class
+        newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+
+        // Create a <style> element and append it to the grid.el
+        const styleElement = this.renderer.createElement('style');
+        styleElement.innerHTML = `.hamburgerOptions > .${newClassName} { ${newClassStyles} }`;
+        this.renderer.appendChild(this.gridHam.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+      });
+
+      this.gridHam.on('dragstop', (event: Event, items: GridStackNode[]) => {
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.renderer.removeChild(
+            this.gridHam.el,
+            this.dynamicallyAddedStyle,
+          );
+          this.dynamicallyAddedStyle = null; // Reset reference
+        }
+      });
     }
   }
 
@@ -2540,11 +2574,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
             fieldViews['1240'].layout.x = updatedFieldViewX[key.id];
           }
 
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
+            orgs_id: userCredentials.orgId,
             // departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
             collection: 'fieldviews',
             // "viewMapId": "00000001",

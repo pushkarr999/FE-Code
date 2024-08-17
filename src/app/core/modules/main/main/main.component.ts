@@ -1579,10 +1579,12 @@ export class MainComponent {
         this.selectedElement = element;
         this.toggleWindow();
       });
-    setTimeout(() => {
-      console.log('Timeout for navbar API', this.editMode);
-      if (!this.editMode) this.getViewMap('00000004'); // gor navbar
-    }, 100);
+
+      this.getViewMap('00000004');
+    // setTimeout(() => {
+    //   console.log('Timeout for navbar API', this.editMode);
+    //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar
+    // }, 100);
   }
 
   serialize(obj: any): string {

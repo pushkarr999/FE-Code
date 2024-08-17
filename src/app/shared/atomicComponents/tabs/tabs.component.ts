@@ -436,102 +436,112 @@ export class TabsComponent implements AfterViewInit {
               };
             }
 
-            this.backendService.delete(data).subscribe(
-              (result) => {
-                console.log('!! response from delete', result);
-                let removedFieldViewId = false;
-
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isSuccess: true,
-                    title: 'Deleted Successfully',
-                  },
-                });
-                // this.completeViewMap = this.commonService.getCompleteViewMap();
-                console.log(' this.completeViewMap ', this.viewMap);
-                // this.getViewMap();
-                if (this.viewMap != undefined) {
-                  removedFieldViewId = removeFromViewMap(
-                    this.viewMap['body'],
-                    element.fieldviews_id,
-                  );
-                  if (this.viewMap['header'] && !removedFieldViewId) {
-                    removedFieldViewId = removeFromViewMap(
-                      this.viewMap['header'],
-                      element.fieldviews_id,
-                    );
-                  }
-                  if (this.viewMap['footer'] && !removedFieldViewId) {
-                    removedFieldViewId = removeFromViewMap(
-                      this.viewMap['footer'],
-                      element.fieldviews_id,
-                    );
-                  }
-                }
-
-                if (removedFieldViewId) {
-                  const userCredentials =
-                    this.commonService.getUserCredentials();
-                  const viewMapToBeUpdated = {
-                    orgs_id: userCredentials.orgId,
-                    // departments_id: '00000001',
-                    users_id: userCredentials.userId,
-                    roles_id: userCredentials.roleId,
+            if (tabKeys.length > 1) {
+              this.backendService.delete(data).subscribe(
+                (result) => {
+                  console.log('!! response from delete', result);
+                  let removedFieldViewId = false;
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
                     data: {
-                      view: this.viewMap,
+                      isSuccess: true,
+                      title: 'Deleted Successfully',
                     },
-                    collection: 'viewmaps',
-                    // "viewMapId": "00000001",
-                    query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
-                  };
-                  // update viewMap
-                  this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
-                    (result) => {
-                      console.log('!! response from updateAPI', result);
-                      this.commonService.setCompleteViewMap(result.data);
-                      // this.notifyMain();
-                      this.updateCorrespondingPositionOfTabs(element);
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isSuccess: true,
-                          title: result.message,
-                        },
-                      });
+                  });
+                  // this.completeViewMap = this.commonService.getCompleteViewMap();
+                  console.log(' this.completeViewMap ', this.viewMap);
+                  // this.getViewMap();
+                  if (this.viewMap != undefined) {
+                    removedFieldViewId = removeFromViewMap(
+                      this.viewMap['body'],
+                      element.fieldviews_id,
+                    );
+                    if (this.viewMap['header'] && !removedFieldViewId) {
+                      removedFieldViewId = removeFromViewMap(
+                        this.viewMap['header'],
+                        element.fieldviews_id,
+                      );
+                    }
+                    if (this.viewMap['footer'] && !removedFieldViewId) {
+                      removedFieldViewId = removeFromViewMap(
+                        this.viewMap['footer'],
+                        element.fieldviews_id,
+                      );
+                    }
+                  }
+                  if (removedFieldViewId) {
+                    const userCredentials =
+                      this.commonService.getUserCredentials();
+                    const viewMapToBeUpdated = {
+                      orgs_id: userCredentials.orgId,
+                      // departments_id: '00000001',
+                      users_id: userCredentials.userId,
+                      roles_id: userCredentials.roleId,
+                      data: {
+                        view: this.viewMap,
+                      },
+                      collection: 'viewmaps',
+                      // "viewMapId": "00000001",
+                      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+                    };
+                    // update viewMap
+                    this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+                      (result) => {
+                        console.log('!! response from updateAPI', result);
+                        this.commonService.setCompleteViewMap(result.data);
+                        // this.notifyMain();
+                        this.updateCorrespondingPositionOfTabs(element);
+                        this.snackBar.openFromComponent(ToasterComponent, {
+                          duration: 5000,
+                          horizontalPosition: 'start',
+                          verticalPosition: 'bottom',
+                          data: {
+                            isSuccess: true,
+                            title: result.message,
+                          },
+                        });
+                      },
+                      (error: any) => {
+                        console.log('!! error from updateAPI', error);
+                        this.snackBar.openFromComponent(ToasterComponent, {
+                          duration: 5000,
+                          horizontalPosition: 'start',
+                          verticalPosition: 'bottom',
+                          data: {
+                            isError: true,
+                            title: error.error.message,
+                          },
+                        });
+                      },
+                    );
+                  }
+                },
+                (error: any) => {
+                  console.log('!! error from delete', error);
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                      isError: true,
+                      title: error.error.message,
                     },
-                    (error: any) => {
-                      console.log('!! error from updateAPI', error);
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isError: true,
-                          title: error.error.message,
-                        },
-                      });
-                    },
-                  );
-                }
-              },
-              (error: any) => {
-                console.log('!! error from delete', error);
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isError: true,
-                    title: error.error.message,
-                  },
-                });
-              },
-            );
+                  });
+                },
+              );
+            } else {
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: 'Cannot delete last tab',
+                },
+              });
+            }
           }
         });
       });

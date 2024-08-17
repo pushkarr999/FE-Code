@@ -659,6 +659,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
       isVisible: true,
       allowedView: ['1', '2', '3'],
       '1240': {
+        defaultView: 1,
         valRepresentation: 3,
         visible: {
           isVisible: true,
@@ -836,7 +837,7 @@ export const GROUPBY_FIELDS: DataInterface = {
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
-    ['0', '1', '2'],
+    ['0', '1'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],

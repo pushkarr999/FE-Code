@@ -33,9 +33,19 @@ export class CodeEditorComponent implements AfterViewInit {
 
       this.inputValue = JSON.parse(this.inputValue);
     }
-    this.inputValue = JSON.stringify(this.inputValue, null, 3);
+    console.log("is stringified?",this.inputValue);
+    this.inputValue=this.convertObjectToCssString(this.inputValue);
+    // this.inputValue = JSON.stringify(this.inputValue, null, 3);
+    console.log("is stringified?",this.inputValue);
+    
   }
-
+  convertObjectToCssString(cssObject: { [key: string]: string }): string {
+    const cssRules = Object.entries(cssObject)
+      .map(([key, value]) => `${key}: ${value};`)
+      .join('\n');
+    
+    return `{\n${cssRules}\n}`;
+  }
   ngAfterViewInit(): void {
     this.aceEditor = ace.edit(this.editor.nativeElement);
     ace.config.set('fontSize', '14px');
@@ -58,7 +68,6 @@ export class CodeEditorComponent implements AfterViewInit {
   }
   getEditorValue() {
     let editorValue = this.aceEditor.getValue();
-    console.log('code value..', structuredClone(editorValue), this.element);
     this.element.fValue = editorValue;
     // console.log('code value..', structuredClone(editorValue), this.element);
   }

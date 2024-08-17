@@ -524,7 +524,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
         valRepresentation: 0,
         fIcon: 'devices',
-        label: `Are you sure you want to delete this field?`,
+        label: 'Are you sure you want to delete this field?',
+        skipValidation: true,
         cta: {
           click: {
             type: 1,
@@ -539,7 +540,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             },
           },
         },
-        skipValidation: true,
         visibility: 1,
         canEdit: false,
         key: 'devices',
@@ -737,7 +737,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
         // },
       },
-      fieldViews: ['00002102'],
+      // fieldViews: ['00002102'],
       // conditionSource: ['getSource', 'eq', 0],
       collection: this.collection,
     };
@@ -888,6 +888,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       .subscribe((completeViewMap: any) => {
         console.log('!! response from read viewMap in ');
         console.log('COMPLETE VIEW_MAP', completeViewMap);
+        let sort = completeViewMap.sort;
+        // Split the string by spaces
+        let sortBy = '';
+        let sortOrder = '';
+        if (sort) {
+          let parts = sort.split(' ');
+
+          // Extract the left part and the right part
+          sortBy = parts[0]; // "name"
+          sortOrder = parts[parts.length - 1]; // "1"
+        }
         this.completeViewMap = completeViewMap;
 
         this.viewMapTabProperties.forEach((field) => {
@@ -895,6 +906,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           //   field.fValue = completeViewMap.name;
           // } else if (field.key == 'type') {
           field.fValue = completeViewMap[field.key as string];
+
+          if (field.key == 'sortBy') {
+            field.fValue = sortBy;
+          }
+
+          if (field.key == 'sortOrder') {
+            field.fValue = sortOrder;
+          }
+
           // }
         });
       });
@@ -984,11 +1004,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             // };
 
             //! NEW INPUT
+            const userCredentials = this.commonService.getUserCredentials();
             const input = {
-              orgs_id: '00000002',
+              orgs_id: userCredentials.orgId,
               // departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               // resource_id: [],
               fields: {
                 _id: 1,
@@ -1444,11 +1465,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   saveViewMap() {
     console.log('viewMApTABPRopery ', this.viewMapTabProperties);
     const data: any = {};
+    let sort = '';
+    let sortOrder = '';
     this.viewMapTabProperties.forEach((value: any) => {
       if (value.isVisible) {
-        data[value.key] = value.fValue;
+        if (value.key == 'sortBy') {
+          sort = value.fValue + ' sort ';
+        } else if (value.key == 'sortOrder') {
+          sortOrder = value.fValue;
+        } else {
+          data[value.key] = value.fValue;
+        }
       }
     });
+
+    sort += sortOrder;
+
+    if (sort.length > 0) data['sort'] = sort;
+
     // const viewMapData
     const userCredentials = this.commonService.getUserCredentials();
     const viewMapData = {
@@ -1457,7 +1491,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       data: data,
-      source: 'viewmaps',
+      collection: 'viewmaps',
       query: [['_id', 'in', [this.completeViewMap._id]]],
     };
     console.log('save clicked in viewMap tab', viewMapData);

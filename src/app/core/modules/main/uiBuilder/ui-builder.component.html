@@ -420,7 +420,7 @@
         <div
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"
-          class="grid-stack-content"
+          class="grid-stack-content width-200"
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
@@ -431,7 +431,6 @@
               'CUSTOM_CHECKBOX'
           "
           (click)="selectItem(item.key, $event, id)"
-          class="width-200"
         >
           <app-custom-check-box
             [section]="element"
