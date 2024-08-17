@@ -81,6 +81,7 @@ export class NavbarViewComponent {
         this.commonService.setNavbarViewMap(
           structuredClone(result.result.viewmaps[0]),
         );
+        this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
 
         const [
           fieldKeys,

@@ -255,16 +255,22 @@ export class UiBuilderComponent {
           h: currentH + 1,
         };
         gridKeys.forEach((key: string) => {
-          let y = this.gridsterPolicy[key]['1240'].layout.y;
-          if (y > currentY) {
-            let x = this.gridsterPolicy[key]['1240'].layout.x;
-            let h = this.gridsterPolicy[key]['1240'].layout.h;
-            changedKeys[key] = {
-              x,
-              y: y + 1,
-              h,
-              w: 12,
-            };
+          if (
+            this.gridsterPolicy &&
+            this.gridsterPolicy[key] &&
+            this.gridsterPolicy[key]['1240']
+          ) {
+            let y = this.gridsterPolicy[key]['1240'].layout.y;
+            if (y > currentY) {
+              let x = this.gridsterPolicy[key]['1240'].layout.x;
+              let h = this.gridsterPolicy[key]['1240'].layout.h;
+              changedKeys[key] = {
+                x,
+                y: y + 1,
+                h,
+                w: 12,
+              };
+            }
           }
         });
         console.log('changed keys: ', changedKeys);
@@ -288,46 +294,65 @@ export class UiBuilderComponent {
             let currentEl =
               this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || ''];
             gridKeys.forEach((key: string) => {
-              let y = this.gridsterPolicy[key]['1240'].layout.y;
-              let newY = y - currentH;
-              let el;
-              if (this.gridsterPolicy[key].fieldviews_id)
-                el =
-                  this.gridItems[this.gridsterPolicy[key].fieldviews_id || ''];
-              this.grid.update(currentEl.el, {
-                h: 1,
-              });
-              if (y > currentY && el) {
-                console.log('updating this', key, this.gridKey, el, newY);
-                this.grid.batchUpdate(false);
-                this.grid.update(el.el, {
-                  y: newY + 1,
+              if (this.gridsterPolicy[key]['1240']) {
+                console.log(
+                  'this.gridsterPolicy[key] ',
+                  this.gridsterPolicy[key],
+                );
+                let y = this.gridsterPolicy[key]['1240'].layout.y;
+                let newY = y - currentH;
+                let el;
+                if (this.gridsterPolicy[key].fieldviews_id)
+                  el =
+                    this.gridItems[
+                      this.gridsterPolicy[key].fieldviews_id || ''
+                    ];
+                this.grid.update(currentEl.el, {
+                  h: 1,
                 });
-                this.grid.batchUpdate(true);
+                if (y > currentY && el) {
+                  console.log('updating this', key, this.gridKey, el, newY);
+                  this.grid.batchUpdate(false);
+                  this.grid.update(el.el, {
+                    y: newY + 1,
+                  });
+                  this.grid.batchUpdate(true);
+                }
               }
             });
           } else if (event.action == 'open') {
-            let currentEl =
-              this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || ''];
-            gridKeys.forEach((key: string) => {
-              let y = this.gridsterPolicy[key]['1240'].layout.y;
-              let newY = y + currentH;
-              let el;
-              if (this.gridsterPolicy[key].fieldviews_id)
-                el =
-                  this.gridItems[this.gridsterPolicy[key].fieldviews_id || ''];
-              this.grid.update(currentEl.el, {
-                h: currentH,
-              });
-              if (y > currentY && el) {
-                console.log('updating this', key, el.el, currentH, newY);
-                this.grid.batchUpdate(false);
-                this.grid.update(el.el, {
-                  y: newY + 1,
+            console.log('this.gridsterPolicy ', this.gridItems);
+            if (
+              this.gridItems &&
+              this.gridsterPolicy &&
+              this.gridsterPolicy[event.id]
+            ) {
+              let currentEl =
+                this.gridItems[
+                  this.gridsterPolicy[event.id]?.fieldviews_id || ''
+                ];
+              gridKeys.forEach((key: string) => {
+                let y = this.gridsterPolicy[key]['1240'].layout.y;
+                let newY = y + currentH;
+                let el;
+                if (this.gridsterPolicy[key].fieldviews_id)
+                  el =
+                    this.gridItems[
+                      this.gridsterPolicy[key].fieldviews_id || ''
+                    ];
+                this.grid.update(currentEl.el, {
+                  h: currentH,
                 });
-                this.grid.batchUpdate(true);
-              }
-            });
+                if (y > currentY && el) {
+                  console.log('updating this', key, el.el, currentH, newY);
+                  this.grid.batchUpdate(false);
+                  this.grid.update(el.el, {
+                    y: newY + 1,
+                  });
+                  this.grid.batchUpdate(true);
+                }
+              });
+            }
           }
           console.log(
             'Received this',
@@ -422,7 +447,6 @@ export class UiBuilderComponent {
               NAVBAR_FIELDS[obj.element.id].includes(id)))
         ) {
           // Observe changes in the child elements of the host element
-
           // Define a new CSS class
           newClassStyles = `
             background: #E7F5E9;
@@ -1047,7 +1071,8 @@ export class UiBuilderComponent {
             this.insertInViewMap(
               viewMapObj,
               { _id: fieldId },
-              { fieldviews_id: fieldVIewId },
+              { fieldviews_id: fieldVIewId, _id: fieldVIewId },
+              'existinFields',
             );
             // }
           }
@@ -1109,7 +1134,7 @@ export class UiBuilderComponent {
           newClassStyles = `
             background: #E7F5E9;
             border: none;
-            
+
           `;
           styleElement.innerHTML = `.group > .${newClassName} { ${newClassStyles} }`;
         } else if (this.isFilter) {
@@ -1505,7 +1530,10 @@ export class UiBuilderComponent {
           let currentElementHeight = 1;
 
           if (
-            !isNotPresent(this.gridsterPolicy[objectKeys[ind]][1240].childs) ||
+            (this.gridsterPolicy[objectKeys[ind]] &&
+              !isNotPresent(
+                this.gridsterPolicy[objectKeys[ind]][1240].childs,
+              )) ||
             this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation == 14
           ) {
             let currentElementChilds =
@@ -2165,7 +2193,12 @@ export class UiBuilderComponent {
   }
 
   // This updates viewMap on drag and drop of new fields
-  insertInViewMap(obj: any, field: FieldInterface, fieldView: FieldInterface) {
+  insertInViewMap(
+    obj: any,
+    field: FieldInterface,
+    fieldView: FieldInterface,
+    action?: string,
+  ) {
     let id: string = field._id || '';
 
     console.log(
@@ -2257,7 +2290,7 @@ export class UiBuilderComponent {
     };
     newField = insertFieldViewsIntoScreenSize(newField);
     // ! SEVERE SCREEN SIZE HARDCODE
-    if (isNotPresent(newField['1240'].visible)) {
+    if (newField['1240'] && isNotPresent(newField['1240'].visible)) {
       newField['1240'].visible = {
         isVisible: true,
       };
@@ -2274,7 +2307,7 @@ export class UiBuilderComponent {
     };
     this.commonService.handleSelect({
       field: handleSelectField,
-      action: 'create',
+      action: action ? action : 'create',
       type: this.isGroupBy ? 1 : 3, //? 1 because we have to hide fields tab
     }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
   }

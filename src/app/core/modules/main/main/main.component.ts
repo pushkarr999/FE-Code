@@ -2777,6 +2777,9 @@ export class MainComponent {
         isMagicEnabled: false,
       };
       this.commonService.setMagicModeToggle(passObject);
+      setTimeout(() => {
+        window.location.reload();
+      }, 300);
     }
   }
 
