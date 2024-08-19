@@ -1580,7 +1580,7 @@ export class MainComponent {
         this.toggleWindow();
       });
 
-      this.getViewMap('00000004');
+    this.getViewMap('00000004');
     // setTimeout(() => {
     //   console.log('Timeout for navbar API', this.editMode);
     //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar

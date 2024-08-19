@@ -60,6 +60,10 @@
             : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
 
         'padding-inline': inlinePadding + 'rem',
+        height:
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
+            ? '100%'
+            : 'auto',
       }"
     >
       <ng-container *ngIf="item.value && item.value['1240']">
