@@ -147,7 +147,7 @@ export class FilterContentComponent implements OnChanges {
 
         let fieldViewToBeDeleted = {
           orgs_id: userCredentials.orgId,
-          departments_id: '00000001',
+          // departments_id: '00000001',
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
           collection: 'fieldviews',
@@ -165,10 +165,11 @@ export class FilterContentComponent implements OnChanges {
               }
             }
 
+            const userCredentials = this.commonService.getUserCredentials();
             const viewData = {
-              orgs_id: '00000002',
-              users_id: '00000001',
-              roles_id: '00000001',
+              orgs_id: userCredentials.orgId,
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               data: {
                 view: this.viewMap,
               },
@@ -1160,6 +1161,7 @@ export class FilterContentComponent implements OnChanges {
   }
 
   buttonClicked(element: any, event: any) {
+    let appliedFilter = this.commonService.getFilter();
     if (this.filterChips.length > 0 || this.groupByChips.length > 0) {
       const mapping: any = {
         '&': 'and',
@@ -1226,7 +1228,10 @@ export class FilterContentComponent implements OnChanges {
           filterAndGroupBy: saveOutput,
           completeQuery: applyOutput,
           saved_section: this.saved_key || '',
-          searchText: '',
+          searchText:
+            !!appliedFilter && !!appliedFilter['searchText']
+              ? appliedFilter['searchText']
+              : '',
           query: filterOutput,
           groupBy: groupByOutput,
         });
@@ -1244,7 +1249,7 @@ export class FilterContentComponent implements OnChanges {
         event.stopPropagation();
         const saveDialog = this.dialog.open(SaveFilterModalComponent, {
           height: '10rem',
-          width: '25rem',
+          width: '27rem',
           data: {},
         });
 
@@ -1304,7 +1309,10 @@ export class FilterContentComponent implements OnChanges {
           filterAndGroupBy: [],
           completeQuery: '',
           saved_section: '',
-          searchText: '',
+          searchText:
+            appliedFilter && appliedFilter['searchText']
+              ? appliedFilter['searchText']
+              : '',
           query: '',
           groupBy: '',
         });

@@ -269,7 +269,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
   };
 
   ngOnInit(): void {
-    console.log('element data in pop up component', this.headerPolicy,this.elementData);
+    console.log(
+      'element data in pop up component',
+      this.headerPolicy,
+      this.elementData,
+    );
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -402,10 +406,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       scrollToNewItems: false,
     };
   }
-  cssStringToJson(styleString: string): any {
-    // Replace commas with semicolons
-    styleString = styleString.replace(/,/g, ';');
-
+  cssStringToJson(styleString: string): string {
     // Remove the surrounding curly braces and trim any leading/trailing whitespace
     styleString = styleString.replace(/^\{|\}$/g, '').trim();
 
@@ -417,31 +418,32 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
     // Iterate over the styleArray to process each property
     styleArray.forEach((style) => {
-      // Split each property by the colon to separate key and value
-      const [key, value] = style.split(':');
+        // Split each property by the colon to separate key and value
+        const [key, value] = style.split(':');
 
-      // Check if key and value exist to avoid adding empty properties
-      if (key && value) {
-        // Trim whitespace from key and value
-        const trimmedKey: string = key.trim();
-        let trimmedValue: string = value.trim();
+        // Check if key and value exist to avoid adding empty properties
+        if (key && value) {
+            // Trim whitespace from key and value
+            const trimmedKey: string = key.trim();
+            let trimmedValue: string = value.trim();
 
-        // Handle important flag by splitting and reconstructing the value
-        const importantFlag = trimmedValue.includes('!important');
-        trimmedValue = trimmedValue.replace('!important', '').trim();
+            // Handle important flag by splitting and reconstructing the value
+            const importantFlag = trimmedValue.includes('!important');
+            trimmedValue = trimmedValue.replace('!important', '').trim();
 
-        // Add back the !important flag if it was present
-        trimmedValue = `${trimmedValue}${importantFlag ? ' !important' : ''}`;
+            // Add back the !important flag if it was present
+            trimmedValue = `${trimmedValue}${importantFlag ? ' !important' : ''}`;
 
-        // Add the key-value pair to the styleObject
-        styleObject[trimmedKey] = trimmedValue;
-      }
+            // Add the key-value pair to the styleObject
+            styleObject[trimmedKey] = trimmedValue;
+        }
     });
 
+    // Return the object as a JSON string
     return JSON.stringify(styleObject);
-  }
+} 
 
-  // Example usage
+  
 
   action() {
     console.log('footer policy ..', this.footerPolicy);

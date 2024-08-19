@@ -21,6 +21,7 @@ export class DeleteFilterModalComponent {
       color: '#F36565',
     },
     fIcon: 'magicDelete',
+    valRepresentation: 2,
   };
 
   modalClose() {

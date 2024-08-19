@@ -43,7 +43,7 @@
 }
 .magicCardsContainer:active:not(.disabled) {
   border: 1px solid #30d5c8;
-  background-color:   var(--magic-cards-dragging-background-color)
+  background-color: var(--magic-cards-dragging-background-color);
 }
 .cardsWithLabel {
   height: 2.5rem;

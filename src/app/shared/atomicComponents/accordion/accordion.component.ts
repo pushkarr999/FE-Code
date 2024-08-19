@@ -35,6 +35,7 @@ import {
   flattenObj,
   unflattenObject,
   removeFromViewMap,
+  findFieldInPolicy,
 } from 'src/app/utilities/helpers';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -472,11 +473,13 @@ export class AccordionComponent implements AfterViewInit {
                 }
 
                 if (removedFieldViewId) {
+                  const userCredentials =
+                    this.commonService.getUserCredentials();
                   const viewMapToBeUpdated = {
-                    orgs_id: '00000002',
+                    orgs_id: userCredentials.orgId,
                     // departments_id: '00000001',
-                    users_id: '00000001',
-                    roles_id: '00000001',
+                    users_id: userCredentials.userId,
+                    roles_id: userCredentials.roleId,
                     data: {
                       view: this.viewMap,
                     },
@@ -672,7 +675,7 @@ export class AccordionComponent implements AfterViewInit {
       this.grid.setStatic(false);
 
       this.grid.opts.disableDrag = false;
-      this.grid.disable(false);
+      // this.grid.disable(false); // ! COULD NOT DRAG MODELS BEACUSE OF THIS
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
@@ -731,17 +734,41 @@ export class AccordionComponent implements AfterViewInit {
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
           if (fieldId && fieldVIewId) {
-            console.log('DROPPED ID ', fieldId, fieldVIewId);
-            let viewMapObj: any = {
-              key: fieldKey,
-              fieldviews_id: fieldVIewId,
-            };
-            removeFromViewMap(this.viewMap['body'], fieldVIewId);
-            this.insertInViewMap(
-              viewMapObj,
-              { _id: fieldId },
-              { fieldviews_id: fieldVIewId },
+            const policy = this.commonService.getNavbarPolicy();
+            // const field = policy['body'][fieldId];
+            const field = findFieldInPolicy(policy['body'], fieldId);
+            let fieldView: FieldInterface = {};
+            getBifurcatedDataFromField(field, {}, fieldView, {});
+            console.log(
+              'DROPPED ID ',
+              fieldId,
+              fieldVIewId,
+              // this.gridKey,
+              policy,
+              field,
+              fieldView,
             );
+            // ! DO THIS FOR ALL SCREEN SIZE
+            fieldView['1240'].layout = {
+              x: 0,
+              y: newWidget.y,
+              cols: 12,
+              rows: 1,
+            };
+            if (isNotPresent(field.childs)) {
+              this.updateFieldView(fieldView, fieldVIewId);
+              let viewMapObj: any = {
+                key: fieldKey,
+                fieldviews_id: fieldVIewId,
+              };
+              removeFromViewMap(this.viewMap['body'], fieldVIewId);
+              this.insertInViewMap(
+                viewMapObj,
+                { _id: fieldId },
+                { fieldviews_id: fieldVIewId, _id: fieldVIewId },
+                'existinFields',
+              );
+            }
           } else if (
             ACCORDION_FIELDS[dropId] &&
             (ACCORDION_FIELDS[dropId].includes(id) ||
@@ -882,11 +909,11 @@ export class AccordionComponent implements AfterViewInit {
       if (result) {
         let typeVar = result.type == 'yes' ? true : false;
         let dbTypeVar = result.type == 'yes' ? 1 : 0;
-
+        const userCredentials = this.commonService.getUserCredentials();
         const data = {
-          orgs_id: '00000002',
-          users_id: '00000002',
-          roles_id: '00000001',
+          orgs_id: userCredentials.orgId,
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
           name: result.label,
           key: result.key,
           dbType: dbTypeVar,
@@ -959,7 +986,8 @@ export class AccordionComponent implements AfterViewInit {
     if (!this.magicModeEnabled && this.grid) {
       console.log('Blocking events');
       this.listeningGridEvents = false;
-      this.grid.setStatic(true);
+      // this.grid.setStatic(true);
+      this.grid.opts.disableDrag = true;
     }
   }
   updateAccordionOnDrop(formKey: string) {
@@ -1030,11 +1058,12 @@ export class AccordionComponent implements AfterViewInit {
         }
         console.log('Gridster polic key ', this.child[key]);
         if (this.child[key].fieldviews_id != undefined) {
+          const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
-            orgs_id: '00000002',
+            orgs_id: userCredentials.orgId,
             // departments_id: '00000001',
-            users_id: '00000001',
-            roles_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
             data: { view: { ...fieldViews } },
             collection: 'fieldviews',
             // "viewMapId": "00000001",
@@ -1090,12 +1119,12 @@ export class AccordionComponent implements AfterViewInit {
   createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
     let fieldId: string = field._id || '';
     let fieldKey: string = field.key || '';
-
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: [
         {
           name: fieldId,
@@ -1192,12 +1221,12 @@ export class AccordionComponent implements AfterViewInit {
     // };
 
     console.log('View Map ID ', this.viewMapId);
-
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         view: this.viewMap,
       },
@@ -1275,11 +1304,12 @@ export class AccordionComponent implements AfterViewInit {
   }
 
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: [fields],
       viewMapId: this.viewMapId.substring(0, 8),
       collection: 'fields',
@@ -1388,11 +1418,12 @@ export class AccordionComponent implements AfterViewInit {
       },
     };
 
+    const userCredentials = this.commonService.getUserCredentials();
     const data = {
-      orgs_id: '00000002',
+      orgs_id: userCredentials.orgId,
       // departments_id: '00000002',
-      users_id: '00000001',
-      roles_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
       data: {
         name: fieldId,
         fields_id: item._id,

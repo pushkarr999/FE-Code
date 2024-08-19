@@ -1110,7 +1110,7 @@ function convertOperator(op: string): Comparison {
   }
 }
 
-function convertValue(value: string): any {
+function convertValue(value: any): any {
   console.log('Value of convertValue', value);
 
   if (value === "''" || value === '""') return '';
@@ -1144,8 +1144,8 @@ export function jsonToInfix(json: any) {
     console.log('buildInfix', expression);
 
     if (expression.hasOwnProperty('field')) {
-      console.log('buildInfix inside', expression, typeof expression.value);
-      if (expression.value === '' || isNaN(expression.value)) {
+      console.log('buildInfix inside', expression, typeof expression.type);
+      if (expression.value === '' || (isNaN(expression.value)&&(expression.type==1||expression.type==2))) {
         //   if (expression.type === 1 || expression.type === 2) {
         //     expression.value = 0;
         //   } else if (expression.type === 3) {
@@ -1154,9 +1154,11 @@ export function jsonToInfix(json: any) {
         expression.value = DEFAULT_VALUE_OF_TYPES[expression.type]; //Only added for int,float and string as of now, add more later
       }
 
+      console.log("value of value",structuredClone(expression.value),expression.type);
+      
       // Base case: single condition
       return `${expression.field} ${expression.operator} ${
-        typeof expression.value === 'string'
+        expression.type === 3
           ? `'${expression.value}'`
           : expression.value
       }`;

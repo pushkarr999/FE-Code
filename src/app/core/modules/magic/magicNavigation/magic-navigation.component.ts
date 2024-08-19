@@ -208,18 +208,21 @@ export class MagicNavigationComponent implements OnInit {
         //   canEdit: false,
         // },
         console.log('$NAVBAR:  ', navBar[key]);
-        const newType: any = {
-          key: navBar[key][1240].key,
-          label: navBar[key][1240].label as string,
-          cta: navBar[key][1240].cta as string,
-        };
-        this.navigationType.valueOptions?.push(newType);
-        if (
-          VAL_REPRESENTATION[navBar[key][1240].valRepresentation] == 'ACCORDION'
-        ) {
-          this.populateNavigationType(
-            navBar[key].childs as { [key: string]: FieldInterface },
-          );
+        if (!!navBar[key] && !!navBar[key][1240]) {
+          const newType: any = {
+            key: navBar[key][1240].key,
+            label: navBar[key][1240].label as string,
+            cta: navBar[key][1240].cta as string,
+          };
+          this.navigationType.valueOptions?.push(newType);
+          if (
+            VAL_REPRESENTATION[navBar[key][1240].valRepresentation] ==
+            'ACCORDION'
+          ) {
+            this.populateNavigationType(
+              navBar[key].childs as { [key: string]: FieldInterface },
+            );
+          }
         }
       });
     }

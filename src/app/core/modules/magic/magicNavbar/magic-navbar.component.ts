@@ -737,7 +737,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
         // },
       },
-      fieldViews: ['00002102'],
+      // fieldViews: ['00002102'],
       // conditionSource: ['getSource', 'eq', 0],
       collection: this.collection,
     };
@@ -1004,11 +1004,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             // };
 
             //! NEW INPUT
+            const userCredentials = this.commonService.getUserCredentials();
             const input = {
-              orgs_id: '00000002',
+              orgs_id: userCredentials.orgId,
               // departments_id: '00000001',
-              users_id: '00000001',
-              roles_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
               // resource_id: [],
               fields: {
                 _id: 1,

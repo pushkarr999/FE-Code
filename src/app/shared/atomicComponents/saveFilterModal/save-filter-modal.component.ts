@@ -22,6 +22,7 @@ export class SaveFilterModalComponent {
     label: 'Save',
     key: 'saveCurrentFilter',
     fIcon: 'save',
+    valRepresentation: 2,
   };
   modalClose() {
     this.dialogRef.close();
