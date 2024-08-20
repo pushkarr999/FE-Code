@@ -1,3 +1,27 @@
+
+.dateTimeContainer {
+  display: flex;
+
+  .dateTimeLabel {
+    // position: fixed;
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    width: 23ch;
+    max-width: 23ch;
+    min-width: 23ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+
+.maxWidth{
+  max-width: 12.5rem;
+}
+
+
 ::ng-deep .owl-dt-calendar-control .owl-dt-calendar-control-content {
   font-size: var(--date-picker-header-font-size);
   line-height: var(--date-picker-header-line-height);
@@ -144,6 +168,9 @@
   ::ng-deep .mdc-notched-outline {
     height: 100% !important;
   }
+  ::ng-deep .mdc-text-field--disabled .mdc-text-field__input {
+    pointer-events: none !important;
+  }
 }
 
 .inputBoxDate {
@@ -156,6 +183,10 @@
   }
 }
 
+.iconStyle.disabled{
+  pointer-events: none;
+  opacity: 0.4;
+}
 .iconStyle {
   justify-content: center;
   align-content: center;

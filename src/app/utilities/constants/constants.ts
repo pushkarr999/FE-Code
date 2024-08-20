@@ -401,8 +401,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
           display: 'flex !important',
           'align-items': 'center !important',
           'justify-content': 'flex-start !important',
-          'padding-left': '0.5rem',
-          gap: '0.5rem',
         },
         layout: {
           rows: 1,

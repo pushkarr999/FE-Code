@@ -8,6 +8,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class DateTimePickerComponent {
   @Input() element!: FieldInterface;
+  @Input() magicModeEnabled: boolean = false;
+
 
   showDatepicker: boolean = true;
 
