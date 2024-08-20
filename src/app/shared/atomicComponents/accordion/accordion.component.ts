@@ -109,7 +109,7 @@ export class AccordionComponent implements AfterViewInit {
     { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
     { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
   ];
-  magicModeEnabled: boolean = true;
+  magicModeEnabled: boolean = false;
   listeningGridEvents: boolean = false;
   newField: any;
   previousStateOfGrid: any;
@@ -1497,13 +1497,15 @@ export class AccordionComponent implements AfterViewInit {
   }
 
   expansionPanelOpened() {
-    console.log('ExpansionPanelOpened', this.element._id);
+    console.log('ExpansionPanelOpened', this.element);
+    this.element.stroke = true;
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }
 
   expansionPanelClosed() {
-    console.log('ExpansionPanelOpened', this.element._id);
+    console.log('ExpansionPanelClosed', this.element);
+    this.element.stroke = false;
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'close');
   }

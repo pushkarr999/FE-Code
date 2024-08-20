@@ -1618,6 +1618,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         this.commonService.setHandleFormDrop(this.element._id || '');
         // this.commonService.changePage(0);
+        this.selectItem(id);
         this.setGridStackOptions();
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1646,10 +1647,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // ! ---------------------------
   }
 
-  selectItem(item: any, event: any): void {
+  selectItem(item: any, event?: any): void {
     // function called when clicked on element in magic mode.
     console.log('Calling Set');
-    event.stopPropagation();
+    if (event != undefined) event.stopPropagation();
     if (this.magicModeEnabled) {
       if (item !== undefined)
         this.commonService.setSelectedElement({

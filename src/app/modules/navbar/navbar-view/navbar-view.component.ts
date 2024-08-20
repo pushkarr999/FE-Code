@@ -8,7 +8,7 @@ import {
   makeGridsterPolicy,
   newGETFormat,
 } from 'src/app/utilities/helpers';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-navbar-view',
   templateUrl: './navbar-view.component.html',
@@ -23,7 +23,7 @@ export class NavbarViewComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private route: ActivatedRoute,
+    private route: Router,
   ) {}
 
   navbarPolicy: any = {
@@ -44,6 +44,8 @@ export class NavbarViewComponent {
 
     //   }
     // });
+    if (this.route.url.includes('magic=true')) this.magicModeEnabled = true;
+    else this.magicModeEnabled = false;
     this.getViewMap();
     this.commonService.getPageListener().subscribe((data) => {
       this.getViewMap();

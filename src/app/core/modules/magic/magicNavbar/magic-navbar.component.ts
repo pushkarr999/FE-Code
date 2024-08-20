@@ -975,6 +975,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           console.log('GETSELECT LISTENer ', element);
           if (!isNotPresent(element.type))
             this.selectedElementType = element.type;
+          else this.selectedElementType = 3;
           if (element.action == 'deselect') {
             this.selectTab(0, false);
           } else {

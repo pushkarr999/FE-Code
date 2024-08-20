@@ -129,4 +129,5 @@ export default interface FieldInterface {
     user: string;
     default: string;
   };
+  selected?: boolean;
 }

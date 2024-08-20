@@ -280,6 +280,8 @@ export class UiBuilderComponent {
     this.getAccordionEvent = this.commonService
       .getAccordionOpenEvent()
       .subscribe((event: any) => {
+        console.log('Emitted Now', event, !this.magicModeEnabled);
+
         if (this.gridKey == 'navBarBody' && !this.magicModeEnabled) {
           let currentY = this.gridsterPolicy[event.id]['1240'].layout.y;
           let currentH = this.gridsterPolicy[event.id]['1240'].layout.rows;
@@ -1734,8 +1736,9 @@ export class UiBuilderComponent {
     }
   }
 
-  selectItem(item: string, event: any, id: string = '') {
-    event.stopPropagation();
+  selectItem(item: string, id: string = '', event?: any) {
+    if (event != undefined) event.stopPropagation();
+    console.log('Selected item ', item);
     const presetElement = this.commonService.getSelectedElementKey();
     const element = document.getElementById(
       presetElement.key + presetElement.gridKey + 'ui',
