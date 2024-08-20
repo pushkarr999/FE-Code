@@ -1,54 +1,58 @@
 <div class="dateTimeContainer">
   <label
-  class="dateTimeLabel"
-  *ngIf="element.visibility != 3"
-  [ngClass]="{ 'disabled-label': !element.canEdit }"
-  >{{ element.label
-  }}<span
-    *ngIf="
-      element.label && element.label.length > 0 && element.visibility != 3
-    "
-    >:</span
-  ></label
->
-<mat-form-field 
-  ngModel class="inputBoxDate small" 
-  appearance="outline"
-  [ngClass]="{ maxWidth: element.visibility != 3 }"
+    class="dateTimeLabel"
+    *ngIf="element.visibility != 3"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    >{{ element.label
+    }}<span
+      *ngIf="
+        element.label && element.label.length > 0 && element.visibility != 3
+      "
+      >:</span
+    ></label
   >
-  <input
-    maxlength="25"
-    [(ngModel)]="dateTimeInput"
-    matInput
-    [placeholder]="element.label || ''"
-    [disabled]="magicModeEnabled"
-  />
-  <mat-icon
-    matSuffix
-    class="iconStyle"
-    mat-icon-button
-    svgIcon="frontArrow"
-    (click)="openMatMenu()"
-    [matMenuTriggerFor]="dateDialog"
-    [ngClass]="{'disabled': magicModeEnabled}"
-  ></mat-icon>
-</mat-form-field>
+  <mat-form-field
+    ngModel
+    class="inputBoxDate small"
+    appearance="outline"
+    [ngClass]="{ maxWidth: element.visibility != 3 }"
+  >
+    <input
+      maxlength="25"
+      [(ngModel)]="dateTimeInput"
+      matInput
+      [placeholder]="element.label || ''"
+      [disabled]="magicModeEnabled"
+    />
+    <mat-icon
+      matSuffix
+      class="iconStyle"
+      mat-icon-button
+      svgIcon="frontArrow"
+      (click)="openMatMenu()"
+      [matMenuTriggerFor]="dateDialog"
+      [ngClass]="{ disabled: magicModeEnabled }"
+    ></mat-icon>
+  </mat-form-field>
 
-<mat-menu
-  class="dateTimeDialog"
-  #dateDialog="matMenu"
-  xPosition="after"
-  (close)="closeMenu()"
->
-  <div class="datePickerContainer" (click)="stopPropagation($event)">
-    <owl-date-time-inline
-      *ngIf="showDatepicker"
-      [(ngModel)]="dateTimePicker"
-      [pickerType]="'calendar'"
-      #dt1
-    ></owl-date-time-inline>
-    <app-timepicker class="timePicker" [element]="timePicker"></app-timepicker>
-    <button mat-button class="setButton">Set</button>
-  </div>
-</mat-menu>
+  <mat-menu
+    class="dateTimeDialog"
+    #dateDialog="matMenu"
+    xPosition="after"
+    (close)="closeMenu()"
+  >
+    <div class="datePickerContainer" (click)="stopPropagation($event)">
+      <owl-date-time-inline
+        *ngIf="showDatepicker"
+        [(ngModel)]="dateTimePicker"
+        [pickerType]="'calendar'"
+        #dt1
+      ></owl-date-time-inline>
+      <app-timepicker
+        class="timePicker"
+        [element]="timePicker"
+      ></app-timepicker>
+      <button mat-button class="setButton">Set</button>
+    </div>
+  </mat-menu>
 </div>

@@ -15,7 +15,10 @@
     *ngIf="element.visibility != 2"
     appearance="outline"
     class="dropDownInputField"
-    [ngClass]="{ disabled: !element.canEdit || magicModeEnabled, maxWidth: element.visibility != 3 }"
+    [ngClass]="{
+      disabled: !element.canEdit || magicModeEnabled,
+      maxWidth: element.visibility != 3,
+    }"
   >
     <div class="dropdown">
       <mat-select
