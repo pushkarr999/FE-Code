@@ -334,7 +334,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'Value Options',
       placeholder: 'Add Options',
       visibleType: [4],
-      valRepresentation: 12,
+      valRepresentation: 32,
       canEdit: false,
       fIcon: 'fullscreen',
     },

@@ -267,7 +267,10 @@
         <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11&& !item.hidden"></app-magic-textbox>
         <app-magic-toggle style="margin-right:1.75rem" [element]="item"
           *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
-        <app-magic-textarea
+        <div *ngIf="item.valRepresentation == 32 && !item.hidden" >valoptions modal
+
+        </div>
+          <app-magic-textarea
           *ngIf="item.valRepresentation == 12 && !item.hidden"
           style="height: 3.75rem"
           [activeTab]="activeTabIndex"

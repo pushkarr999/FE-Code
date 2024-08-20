@@ -133,6 +133,27 @@
   width: 0.5rem;
 }
 
+::ng-deep .mat-mdc-select-panel:has(.optionDiv) { 
+  max-height: 300px;  /* Set the maximum height to enable scrolling */
+  overflow-y: auto;   /* Enable vertical scrolling */
+
+  /* Custom scrollbar styles */
+  &::-webkit-scrollbar {
+    width: 6px;
+    flex-shrink: 0;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #373a3d;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #4c4d50;
+    border-radius: 12px;
+  }
+}
+
+
 .magicDropdownContainer {
   display: flex;
   flex-direction: column;
