@@ -1580,7 +1580,7 @@ export class MainComponent {
         this.toggleWindow();
       });
 
-      this.getViewMap('00000004');
+    this.getViewMap('00000004');
     // setTimeout(() => {
     //   console.log('Timeout for navbar API', this.editMode);
     //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar
@@ -2787,7 +2787,10 @@ export class MainComponent {
         isMagicEnabled: false,
       };
       this.commonService.setMagicModeToggle(passObject);
-      this.getViewMap('');
+      setTimeout(() => {
+        // window.location.reload();
+        this.getViewMap('');
+      }, 300);
     }
   }
 

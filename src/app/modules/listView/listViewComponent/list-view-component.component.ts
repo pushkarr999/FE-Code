@@ -524,6 +524,7 @@ export class ListViewComponent implements OnInit {
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
+        console.log('MAHIC Toggle  in listVIEW ', element);
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
       });

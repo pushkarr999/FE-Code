@@ -1145,7 +1145,11 @@ export function jsonToInfix(json: any) {
 
     if (expression.hasOwnProperty('field')) {
       console.log('buildInfix inside', expression, typeof expression.type);
-      if (expression.value === '' || (isNaN(expression.value)&&(expression.type==1||expression.type==2))) {
+      if (
+        expression.value === '' ||
+        (isNaN(expression.value) &&
+          (expression.type == 1 || expression.type == 2))
+      ) {
         //   if (expression.type === 1 || expression.type === 2) {
         //     expression.value = 0;
         //   } else if (expression.type === 3) {
@@ -1154,13 +1158,15 @@ export function jsonToInfix(json: any) {
         expression.value = DEFAULT_VALUE_OF_TYPES[expression.type]; //Only added for int,float and string as of now, add more later
       }
 
-      console.log("value of value",structuredClone(expression.value),expression.type);
-      
+      console.log(
+        'value of value',
+        structuredClone(expression.value),
+        expression.type,
+      );
+
       // Base case: single condition
       return `${expression.field} ${expression.operator} ${
-        expression.type === 3
-          ? `'${expression.value}'`
-          : expression.value
+        expression.type === 3 ? `'${expression.value}'` : expression.value
       }`;
     } else if (expression.operator) {
       // Recursive case: handle nested expressions
