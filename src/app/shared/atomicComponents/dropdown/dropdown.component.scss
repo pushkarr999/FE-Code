@@ -10,11 +10,17 @@
 }
 .disabled {
   .dropdownIcon {
-    stroke: #dee2e6;
+    stroke: #ADB5BD;
   }
+}
+
+.maxWidth{
+  max-width: 12.5rem;
 }
 .dropdownContainer {
   display: flex;
+  width: 100%;
+  height: 1.5rem;
   .dropdownLabel {
     // position: fixed;
     font-size: 0.75rem;

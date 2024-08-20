@@ -1,9 +1,27 @@
-<mat-form-field ngModel class="inputBoxDate small" appearance="outline">
+<div class="dateTimeContainer">
+  <label
+  class="dateTimeLabel"
+  *ngIf="element.visibility != 3"
+  [ngClass]="{ 'disabled-label': !element.canEdit }"
+  >{{ element.label
+  }}<span
+    *ngIf="
+      element.label && element.label.length > 0 && element.visibility != 3
+    "
+    >:</span
+  ></label
+>
+<mat-form-field 
+  ngModel class="inputBoxDate small" 
+  appearance="outline"
+  [ngClass]="{ maxWidth: element.visibility != 3 }"
+  >
   <input
     maxlength="25"
     [(ngModel)]="dateTimeInput"
     matInput
     [placeholder]="element.label || ''"
+    [disabled]="magicModeEnabled"
   />
   <mat-icon
     matSuffix
@@ -12,6 +30,7 @@
     svgIcon="frontArrow"
     (click)="openMatMenu()"
     [matMenuTriggerFor]="dateDialog"
+    [ngClass]="{'disabled': magicModeEnabled}"
   ></mat-icon>
 </mat-form-field>
 
@@ -32,3 +51,4 @@
     <button mat-button class="setButton">Set</button>
   </div>
 </mat-menu>
+</div>

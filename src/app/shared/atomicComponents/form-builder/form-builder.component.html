@@ -96,6 +96,7 @@
           <app-dropdown
             [formControlName]="item['1240'].key"
             [element]="item"
+            [magicModeEnabled]="magicModeEnabled"
             *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
@@ -172,6 +173,7 @@
 
           <app-date-time-picker
             [element]="item"
+            [magicModeEnabled]="magicModeEnabled"
             *ngIf="
               item.key &&
               item['1240'].valRepresentation &&
