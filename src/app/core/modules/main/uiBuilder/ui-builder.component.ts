@@ -957,14 +957,13 @@ export class UiBuilderComponent {
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
-        
         if (previousGridKey == this.gridKey || this.gridKey == 'navBarBody') {
           items.forEach((item: GridStackNode) => {
             let node: GridStackNode = item.el?.gridstackNode || {};
             let contentElement = item.el?.querySelector('.grid-stack-content');
             let id: string = contentElement
-            ? contentElement.id.substring(0, 8)
-            : '';
+              ? contentElement.id.substring(0, 8)
+              : '';
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
@@ -1717,8 +1716,9 @@ export class UiBuilderComponent {
     }
   }
 
-  selectItem(item: string, event: any, id: string = '') {
-    event.stopPropagation();
+  selectItem(item: string, id: string = '', event?: any) {
+    if (event != undefined) event.stopPropagation();
+    console.log('Selected item ', item);
     const presetElement = this.commonService.getSelectedElementKey();
     const element = document.getElementById(
       presetElement.key + presetElement.gridKey + 'ui',
@@ -2259,7 +2259,9 @@ export class UiBuilderComponent {
         // this.initializeGridStack();
         this.commonService.changePage(0);
         this.commonService.setUpdate(this.viewMap);
-
+        setTimeout(() => {
+          this.selectItem(id);
+        }, 500);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

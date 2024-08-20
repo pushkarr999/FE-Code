@@ -755,7 +755,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
         label: (this.columns as any)[colId].label,
       });
     });
-
     this.commonService
       .getHiddenELementListener()
       .subscribe((hidden: boolean) => {
@@ -1172,7 +1171,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
-
     if (this.element.fValue)
       this.element.fValue.forEach((value: any, index: number) => {
         // !Need to check side effect this commented for now for groupby
@@ -1679,8 +1677,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       // !dangerous hardcode for checkbox
 
-      console.log('Clicked in checkbox', index, cta);
-      if (column.key === 'check') {
+      if (cta !== undefined && column.key === 'check') {
         if (index == -1) {
           this.selectAllCheckBox = !this.selectAllCheckBox;
           this.element.fValue.forEach((value: any, index: number) => {

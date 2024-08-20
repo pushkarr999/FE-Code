@@ -481,6 +481,8 @@ export class ListViewComponent implements OnInit {
     // this.collection = this.route;
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
+    } else {
+      this.isMagicModeEnabled = false;
     }
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {

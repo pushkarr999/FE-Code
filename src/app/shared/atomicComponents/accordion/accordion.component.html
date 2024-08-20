@@ -19,11 +19,8 @@
         [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'"
       >
         <app-icon [element]="appIcon"></app-icon>
-        <p
-          class="panelTitle"
-          [ngClass]="element.fValue ? 'expanded' : ''"
-          (click)="callCta(element)"
-        >
+        <!-- (click)="callCta(element)" -->
+        <p class="panelTitle" [ngClass]="element.fValue ? 'expanded' : ''">
           {{ element.label }}
         </p>
         <app-icon class="openIcon" [element]="expansionPanelIcon"></app-icon>

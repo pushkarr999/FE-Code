@@ -235,9 +235,9 @@ export class NavbarComponent implements AfterViewInit {
         }
       }
     });
-    console.log('MAHIC Toggle MAHIC Toggle ', this.magicMode);
-    this.magicMode = this.commonService.getMagicMode();
-    console.log('Updated Magic Mode', this.magicMode);
+    // console.log('MAHIC Toggle MAHIC Toggle ', this.magicMode);
+    // this.magicMode = this.commonService.getMagicMode();
+    // console.log('Updated Magic Mode', this.magicMode);
 
     this.commonService
       .getMagicModeToggle()
