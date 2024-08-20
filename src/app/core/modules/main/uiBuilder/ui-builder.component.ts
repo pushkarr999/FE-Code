@@ -280,12 +280,12 @@ export class UiBuilderComponent {
     this.getAccordionEvent = this.commonService
       .getAccordionOpenEvent()
       .subscribe((event: any) => {
-        console.log('Emitted Now', event, !this.magicModeEnabled);
-
         if (this.gridKey == 'navBarBody' && !this.magicModeEnabled) {
           let currentY = this.gridsterPolicy[event.id]['1240'].layout.y;
           let currentH = this.gridsterPolicy[event.id]['1240'].layout.rows;
-          if (!this.magicModeEnabled) {
+          const childs = this.gridsterPolicy[event.id]['1240'].childs;
+          const childsLenght = Object.keys(childs).length;
+          if (!this.magicModeEnabled && childsLenght > 0) {
             currentH -= 1; // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
           }
           let gridKeys = Object.keys(this.gridsterPolicy);
@@ -321,7 +321,12 @@ export class UiBuilderComponent {
               }
             });
           } else if (event.action == 'open') {
-            console.log('this.gridsterPolicy ', this.gridItems);
+            console.log(
+              'this.gridsterPolicy ',
+              this.gridItems,
+              currentY,
+              currentH,
+            );
             if (
               this.gridItems &&
               this.gridsterPolicy &&
@@ -332,7 +337,7 @@ export class UiBuilderComponent {
                   this.gridsterPolicy[event.id]?.fieldviews_id || ''
                 ];
               gridKeys.forEach((key: string) => {
-                let y = this.gridsterPolicy[key]['1240'].layout.y;
+                let y = this.gridsterPolicy[key]['1240']?.layout.y;
                 let newY = y + currentH;
                 let el;
                 if (this.gridsterPolicy[key].fieldviews_id)
@@ -1013,7 +1018,7 @@ export class UiBuilderComponent {
           this.grid.removeWidget(elementDelete);
           console.log(
             '...inside ui builder',
-            structuredClone(this.gridsterPolicy),
+            // structuredClone(this.gridsterPolicy),
             this.gridKey,
             previousWidget,
             newWidget,
@@ -1070,11 +1075,14 @@ export class UiBuilderComponent {
               fieldviews_id: fieldVIewId,
             };
             removeFromViewMap(this.viewMap['body'], fieldVIewId);
+            removeFromViewMap(this.gridsterPolicy, fieldVIewId);
+            this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+            console.log('REMOVED ', this.gridsterPolicy);
             this.insertInViewMap(
               viewMapObj,
               { _id: fieldId },
               { fieldviews_id: fieldVIewId, _id: fieldVIewId },
-              'existinFields',
+              'existingFields',
             );
             // }
           }
@@ -1536,7 +1544,9 @@ export class UiBuilderComponent {
               !isNotPresent(
                 this.gridsterPolicy[objectKeys[ind]][1240].childs,
               )) ||
-            this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation == 14
+            (this.gridsterPolicy[objectKeys[ind]] &&
+              this.gridsterPolicy[objectKeys[ind]][1240].valRepresentation ==
+                14)
           ) {
             let currentElementChilds =
               this.gridsterPolicy[objectKeys[ind]][1240].childs || {};
@@ -1550,9 +1560,11 @@ export class UiBuilderComponent {
             currentLayout.h != currentElementHeight
           ) {
             isOverLap = true;
-            this.gridsterPolicy[key][1240].layout.y =
-              previousLayout.y + previousLayout.h;
-            this.gridsterPolicy[key][1240].layout.rows = currentElementHeight;
+            if (this.gridsterPolicy[key]) {
+              this.gridsterPolicy[key][1240].layout.y =
+                previousLayout.y + previousLayout.h;
+              this.gridsterPolicy[key][1240].layout.rows = currentElementHeight;
+            }
             changedItems[objectKeys[ind]] = {
               x: 0,
               y: previousLayout.y + previousLayout.h,
@@ -1565,9 +1577,10 @@ export class UiBuilderComponent {
             allGridItems[objectKeys[ind]].w = 12;
             allGridItems[objectKeys[ind]].h = currentElementHeight;
           }
+          console.log('ELSE CHILD LAYOUT ', allGridItems[key]);
         }
       });
-
+      // ! Restore logic till here
       let changedKeys = Object.keys(changedItems);
 
       console.log('These are the changed items', changedItems, isOverLap);
@@ -1611,6 +1624,10 @@ export class UiBuilderComponent {
         }
       });
     }
+    // console.log('')
+
+    // this.hideUI=true;
+    this.gridsterPolicy = structuredClone(this.gridsterPolicy);
   }
 
   setGridStackOptions() {
@@ -1992,10 +2009,6 @@ export class UiBuilderComponent {
         // let fields_id=result.result.modal[0]._id;
         // fieldViews={...fieldViews,fields_id: fields_id}
         console.log('FIELDVIEW IN CREATEFIELDVIEW', fieldViews);
-        if (!this.uiFieldChangeDueToIncorrectDrop && this.modelWidgetDropped) {
-          this.modelWidgetDropped = false;
-          this.uiChanged(this.changedItems);
-        }
         let modalField = {};
         let collectionKey = data.key.toLowerCase();
         if (!collectionKey.endsWith('s')) {
@@ -2258,8 +2271,11 @@ export class UiBuilderComponent {
         this.listeningGridEvents = false;
         // this.initializeGridStack();
         this.commonService.changePage(0);
-        this.commonService.setUpdate(this.viewMap);
-
+        // this.commonService.setUpdate(this.viewMap);
+        if (!this.uiFieldChangeDueToIncorrectDrop && this.modelWidgetDropped) {
+          this.modelWidgetDropped = false;
+          this.uiChanged(this.changedItems);
+        }
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
