@@ -966,6 +966,7 @@ export class UiBuilderComponent {
       // this.grid.resizable('.grid-stack-item', true);
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
+        console.log('$$CHANGED ', event);
         let changedItems: any = {};
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
 
@@ -1528,6 +1529,7 @@ export class UiBuilderComponent {
         let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
         firstElementHeight = firstElementNumberOfChilds + 2;
       }
+
       if (
         firstElementLayout.y != 0 ||
         firstElementLayout.h != firstElementHeight
@@ -1641,7 +1643,7 @@ export class UiBuilderComponent {
     // console.log('')
 
     // this.hideUI=true;
-    this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+    // this.gridsterPolicy = structuredClone(this.gridsterPolicy);
   }
 
   setGridStackOptions() {
@@ -2006,7 +2008,7 @@ export class UiBuilderComponent {
 
     //   // viewMapId: this.viewMapId.substring(0, 8),
     // };
-    console.log('Create Schema API called');
+    console.log('Create Schema API called ', data, fieldViews);
 
     this.backendService.createSchema(data).subscribe(
       (result: any) => {

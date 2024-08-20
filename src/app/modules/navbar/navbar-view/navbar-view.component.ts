@@ -73,7 +73,6 @@ export class NavbarViewComponent {
 
         console.log('!! response from read', result);
 
-
         this.viewMap = result.result.viewmaps[0].view;
         this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;
