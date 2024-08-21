@@ -65,6 +65,8 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     this.commonService
       .getBreadcrumbListener()
       .subscribe((breadcrumb: BreadcrumbInterface[]) => {
+        console.log("breadcrumbbb",breadcrumb);
+        
         this.breadcrumb = this.commonService.breadcrumb;
         this.visibleCrumbs = this.commonService.visibleCrumb;
         this.hiddenCrumbs = this.commonService.hiddenCrumb;

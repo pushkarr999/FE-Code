@@ -8,6 +8,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  font-family: Poppins;
+  font-weight: 500;
   color: var(--magic-toolbar-title-color);
 }
 
@@ -46,7 +48,7 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 130%;
-    color: #adb5bd !important;
+    color: #E3E6E8 !important;
     top: -2px;
     position: relative;
   }
@@ -192,6 +194,7 @@
   }
   .mat-mdc-option .mdc-list-item__primary-text {
     color: #e3e6e8 !important;
+    font-family:poppins;
   }
   .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
   .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {

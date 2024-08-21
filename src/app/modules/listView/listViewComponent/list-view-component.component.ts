@@ -313,7 +313,11 @@ export class ListViewComponent implements OnInit {
     header: {},
     body: {},
   };
-
+  gridstackHeaderOptions:any = {
+    float:true,
+    cellHeight:16,
+    acceptWidgets:false,
+  }
   gridsterOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
     compactType: CompactType.None,

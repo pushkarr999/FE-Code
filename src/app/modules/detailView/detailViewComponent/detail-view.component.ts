@@ -401,7 +401,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}'` },
+      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}'`},
       fieldViews: fieldviews_id,
 
       collection: this.collection,

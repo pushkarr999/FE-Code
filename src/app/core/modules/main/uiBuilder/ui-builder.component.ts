@@ -879,7 +879,7 @@ export class UiBuilderComponent {
                   ? this.gridstackOptions.cellHeight
                   : 16,
               margin: 0,
-              float: false,
+              float: this.gridstackOptions?.float==undefined? false : this.gridstackOptions?.float,
               minRow: 1,
               acceptWidgets:
                 this.gridstackOptions !== undefined
