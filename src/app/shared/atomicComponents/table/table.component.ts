@@ -2675,13 +2675,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
       console.log(
         'This is the input',
-        'columns',
         this.columns,
-        'hamKeys',
         hamKeys,
-        'changedKeys',
         changedKeys,
-        'fieldViewX',
         updatedFieldViewX,
       );
 

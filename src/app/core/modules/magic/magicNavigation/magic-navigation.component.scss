@@ -5,8 +5,6 @@
   padding-inline: 1rem;
   align-items: center;
 
-  .naviagtionType {
-  }
   .viewSwitcher {
     display: flex;
     gap: 0.5rem;
@@ -32,6 +30,9 @@
     .active {
       border-color: var(--magic-tabs-selected-color);
       background-color: var(--magic-view-active-color) !important;
+    }
+    :hover {
+      border-color: var(--magic-tabs-selected-color);
     }
   }
 }

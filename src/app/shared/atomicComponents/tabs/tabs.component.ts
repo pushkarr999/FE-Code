@@ -59,6 +59,7 @@ export class TabsComponent implements AfterViewInit {
   @Input() activeTabIndex: number = 0;
   activeTabKey: string = '';
   tabs!: { [key: string]: FieldInterface };
+  contTabs!: { [key: string]: FieldInterface };
   @Input() bgColor!: string;
   @Input() viewMap!: ViewMapInterface;
   @Input() viewMapId!: string;
@@ -69,6 +70,7 @@ export class TabsComponent implements AfterViewInit {
   @Input() gridFieldKey!: string;
 
   visibleTabStart: number = 0;
+  activeTabIndexHam: number = 0;
   visibleTabEnd: number = 0;
   totalTabs: any = 0;
   tabWidth: number = 180;
@@ -1313,11 +1315,53 @@ export class TabsComponent implements AfterViewInit {
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
               console.log('!! response from updateAPI', fieldViewResult);
-              this.tabs = structuredClone(this.element.childs);
+              console.log(
+                'hello',
+                this.tabs,
+                structuredClone(this.element),
+                this.element.childs,
+              );
+              this.cloneTabs = structuredClone(this.element.childs);
 
-              let keys = Object.keys(this.element.childs).sort((a, b) => {
-                const valueA = this.element.childs[a][1240].layout.x;
-                const valueB = this.element.childs[b][1240].layout.x;
+              console.log(
+                'hel1lo',
+                this.tabs,
+                structuredClone(this.element),
+                this.element.childs,
+              );
+
+              //   let elemente = document.getElementById('hamburger');
+              //   if(elemente){
+              //   if (this.grid) {
+              //     this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+              //   }
+
+              //   let rowOptions: GridStackOptions = {
+              //     animate: false,
+              //     handle: '.drag',
+              //     disableDrag: false,
+              //     disableResize: true,
+              //     cellHeight: 32,
+              //     margin: 0,
+              //     minRow: Object.keys(this.element.childs).length,
+              //     maxRow: Object.keys(this.element.childs).length,
+              //     float: true,
+              //     acceptWidgets: false,
+              //     draggable: {
+              //       handle: '.dragIcon',
+              //       scroll: true,
+              //     },
+              //     resizable: {
+              //       handles: 'e, se, s, sw, w',
+              //     },
+              //   };
+              //   this.grid = GridStack.init(rowOptions, elemente);
+              //   console.log('reinit done', this.grid);
+              // }
+
+              let keys = Object.keys(this.cloneTabs).sort((a, b) => {
+                const valueA = this.cloneTabs[a][1240].layout.x;
+                const valueB = this.cloneTabs[b][1240].layout.x;
                 return valueA - valueB;
               });
 
@@ -1329,6 +1373,9 @@ export class TabsComponent implements AfterViewInit {
                 'This is the active tab index',
                 this.activeTabKey,
                 this.activeTabIndex,
+                structuredClone(this.cloneTabs),
+                structuredClone(this.tabs),
+                keys,
               );
 
               if (currentIndex == length - 1) {

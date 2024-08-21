@@ -63,6 +63,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   29: 'PASSWORD_TEXTBOX',
   30: 'COPY_TEXTBOX',
   31: 'CUSTOM_CHECKBOX',
+  32: 'VALUE_OPTION',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {

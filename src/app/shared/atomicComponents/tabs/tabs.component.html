@@ -14,7 +14,7 @@
       <div
         class="tab"
         [id]="tab.key + 'tab'"
-        *ngFor="let tab of tabs | keyvalue: compareFn; let i = index"
+        *ngFor="let tab of cloneTabs | keyvalue: compareFn; let i = index"
         [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
         (click)="changeTab(tab, i)"
         (click)="selectItem(tab.key, $event)"
@@ -111,30 +111,33 @@
 </div>
 
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
-  <div class="hamburgerOptions grid-stack editable" id="hamburger">
-    <div
-      class="grid-stack-item hamLabel"
-      [attr.gs-x]="0"
-      [attr.gs-y]="element.childs[tab.key]['1240'].layout.x"
-      [attr.gs-w]="12"
-      [attr.gs-h]="1"
-      [attr.gs-id]="tab.key"
-      [id]="tab.key"
-      *ngFor="let tab of tabs | keyvalue: compareFn; let i = index"
-    >
+  <div class="scrollbar">
+    <div class="hamburgerOptions grid-stack editable" id="hamburger">
       <div
-        class="grid-stack-content grid-content"
-        gs-autoPosition="false"
-        (click)="changeTab(element.childs[tab.key], i)"
-        [ngStyle]="{ color: i == activeTabIndex ? '#326EE9' : '#6C757D' }"
+        class="grid-stack-item hamLabel"
+        [attr.gs-x]="0"
+        [attr.gs-y]="tabs[tab.key]['1240'].layout.x"
+        [attr.gs-w]="12"
+        [attr.gs-h]="1"
+        [attr.gs-id]="tab.key"
+        [id]="tab.key"
+        *ngFor="let tab of tabs | keyvalue: compareFn; let i = index"
       >
-        {{ element.childs[tab.key].label }}
-        <mat-icon
-          *ngIf="magicModeEnabled"
-          class="dragIcon"
-          [svgIcon]="'move'"
-          [customStyle]="moveIcon"
-        ></mat-icon>
+        <div
+          class="grid-stack-content grid-content"
+          *ngIf="tab.key"
+          gs-autoPosition="false"
+          (click)="changeTab(tabs[tab.key], i)"
+          [ngStyle]="{ color: i == activeTabIndex ? '#326EE9' : '#6C757D' }"
+        >
+          {{ tabs[tab.key].label }} {{ i }}
+          <mat-icon
+            *ngIf="magicModeEnabled"
+            class="dragIcon"
+            [svgIcon]="'move'"
+            [customStyle]="moveIcon"
+          ></mat-icon>
+        </div>
       </div>
     </div>
   </div>
