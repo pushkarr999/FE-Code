@@ -61,6 +61,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   dataSource!: MatTableDataSource<any>;
   magicModeEnabled: boolean = false;
   hoveredRowIndex!: number | null;
+  clickedRowIndex!: number | null;
   isGroupBy: boolean = false;
   dataType: string = 'list';
   childWidth: number = 0;
@@ -73,7 +74,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   numberOfEvents: number = -1;
   minWidthOfTable: number = 5;
   maxWidthOfTable: number = 100;
-
+  clickedCheckBoxes: Array<number> = [];
   callResize = false;
   autoResizing = false;
   columnReordering = false;
@@ -107,6 +108,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
   checkKey: string = '00000122';
   resizeTimeout!: ReturnType<typeof setTimeout>;
+  idColumnPolicyForCTA!: any;
   selectIcon!: FieldInterface;
   hamburgerItems!: { [key: string]: FieldInterface };
   hamburger = {
@@ -314,6 +316,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         //--------------------------
 
         this.renderer.setStyle(element, 'width', `${widthScroll}px`);
+
         this.previousStateOfGridHashMapForResize = this.grid
           .getGridItems()
           .reduce(
@@ -740,6 +743,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.checkKey = this.hamburgerItems[item].fieldviews_id || '';
       }
     });
+
+    let IDKey = '';
+    Object.keys(this.hamburgerItems).forEach((item: any) => {
+      if (this.hamburgerItems[item].key == '_id') {
+        IDKey = this.hamburgerItems[item]._id || '';
+      }
+    });
+
+    this.idColumnPolicyForCTA = this.columns[IDKey];
     //softcode this key later
     delete this.hamburgerItems[this.checkKey];
     this.activatedRoute.queryParams.subscribe((params) => {
@@ -755,6 +767,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         label: (this.columns as any)[colId].label,
       });
     });
+
     this.commonService
       .getHiddenELementListener()
       .subscribe((hidden: boolean) => {
@@ -1522,22 +1535,60 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   //---handles resize events to resize table width
   @HostListener('window:resize', ['$event'])
-  // onResize(event: Event) {
-  //   clearTimeout(this.resizeTimeout);
-  //   this.resizeTimeout = setTimeout(() => {
-  //     let element = document.getElementById(this.element._id + 'table');
+  onResize(event: Event) {
+    clearTimeout(this.resizeTimeout);
+    this.resizeTimeout = setTimeout(() => {
+      let element = document.getElementById(
+        this.element._id + this.gridKey + 'table',
+      );
+      let borderElement = document.getElementById(
+        this.element._id + this.gridKey + 'tableBorder',
+      );
+      let emptySpace = document.getElementById('emptyTableSpace');
+      let emptyColumn = document.getElementById('emptyColumn');
+      let columnKeys = Object.keys(this.columns || {});
 
-  //     if (element) {
-  //       //Minus 6 because the vertical scroll is of that width
-  //       let width = element.offsetWidth - 6;
-  //       let widthScroll = Math.ceil(
-  //         (this.totalColumnsInTable * width) / this.viewPortColumns
-  //       );
-  //       this.renderer.setStyle(element, 'width', `${widthScroll}px`);
-  //       console.log('This is the host listener');
-  //     }
-  //   }, 50);
-  // }
+      if (element && borderElement) {
+        let width = borderElement.offsetWidth - 6;
+        let widthScroll = Math.ceil(
+          ((this.magicModeEnabled
+            ? this.maxColumnsInTable
+            : this.totalColumnsInTable) *
+            width) /
+            this.viewPortColumns,
+        );
+        console.log('Resizing Table Now', width, event);
+
+        this.renderer.setStyle(element, 'width', `${widthScroll}px`);
+
+        if (this.magicModeEnabled) {
+          setTimeout(() => {
+            this.cellWidth = this.grid.cellWidth();
+            let totalOccupied =
+              this.totalColumnsInTable +
+              columnKeys.length * this.emptyColumnsInTable;
+            let emptySpaceInPixels =
+              this.maxColumnsInTable * this.cellWidth -
+              totalOccupied * this.cellWidth;
+            this.renderer.setStyle(
+              emptySpace,
+              'width',
+              `${emptySpaceInPixels}px`,
+            );
+
+            let emptyColumnInPx = totalOccupied * this.cellWidth;
+            this.renderer.setStyle(
+              emptyColumn,
+              'width',
+              `${emptyColumnInPx}px `,
+            );
+          }, 50);
+        } else {
+          this.renderer.setStyle(emptySpace, 'width', '0px');
+        }
+      }
+    }, 50);
+  }
   autoResize() {
     let cols = 0;
     let numCols = 0;
@@ -1674,19 +1725,32 @@ export class TableComponent implements OnChanges, AfterViewInit {
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
         this.commonService.callCta(column);
-      }
-
-      // !dangerous hardcode for checkbox
-
-      if (cta !== undefined && column.key === 'check') {
+      } else if (column.key === 'check') {
         if (index == -1) {
           this.selectAllCheckBox = !this.selectAllCheckBox;
           this.element.fValue.forEach((value: any, index: number) => {
             this.element.fValue[index]['check'] = this.selectAllCheckBox;
+            if (this.selectAllCheckBox) {
+              this.clickedCheckBoxes.push(index);
+            } else {
+              this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+                (v) => v !== index,
+              );
+            }
           });
         } else {
           this.element.fValue[index]['check'] =
             !this.element.fValue[index]['check'];
+
+          //this is to get the active state
+          if (this.element.fValue[index]['check'] == true) {
+            this.clickedCheckBoxes.push(index);
+          } else {
+            this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
+              (v) => v !== index,
+            );
+          }
+
           if (
             this.selectAllCheckBox &&
             this.element.fValue[index]['check'] == false
@@ -1705,7 +1769,18 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         }
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+      } else {
+        let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
+        let idColumn = idCTAPolicy['1240'];
+        let idCTA = idColumn.cta;
+        idCTA['click'].detail.url = row['_id'];
+        idCTA['click'].detail.data.params.resourceId = row['_id'];
+        this.commonService.callCta(idColumn);
       }
+
+      // !dangerous hardcode for checkbox
+
+      console.log('Clicked in checkbox', index, cta);
     }
   }
 
@@ -2520,38 +2595,64 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   repositionColumns(item: GridStackNode[]) {
     if (this.magicModeEnabled) {
-      let hamKeys = Object.keys(this.columns).sort((a, b) => {
-        const valueA = this.columns[a][1240].layout.x;
-        const valueB = this.columns[b][1240].layout.x;
-        return valueA - valueB;
-      });
+      let hamKeys = this.grid
+        .getGridItems()
+        .map((item) => ({
+          x: parseInt(item.getAttribute('gs-x') || '1'),
+          y: parseInt(item.getAttribute('gs-y') || '1'),
+          h: parseInt(item.getAttribute('gs-h') || '1'),
+          w: parseInt(item.getAttribute('gs-w') || '1'),
+          id: item.getAttribute('gs-id'),
+          el: item,
+        }))
+        .sort((a, b) => {
+          const valueA = a.x;
+          const valueB = b.x;
+          return valueA - valueB;
+        });
 
-      let changedKeys: any = item.sort((a, b) => {
-        const valueA = a.y || 0;
-        const valueB = b.y || 0;
-        return valueA - valueB;
-      });
-
-      hamKeys.shift();
-
-      console.log('Changed items', item, hamKeys, changedKeys);
-
+      let changedKeys: any = this.gridHam
+        .getGridItems()
+        .map((item) => ({
+          x: parseInt(item.getAttribute('gs-x') || '1'),
+          y: parseInt(item.getAttribute('gs-y') || '1'),
+          h: parseInt(item.getAttribute('gs-h') || '1'),
+          w: parseInt(item.getAttribute('gs-w') || '1'),
+          id: item.getAttribute('gs-id'),
+          field_id: item.id,
+          el: item,
+        }))
+        .sort((a, b) => {
+          const valueA = a.y || 0;
+          const valueB = b.y || 0;
+          return valueA - valueB;
+        });
       let updatedFieldViewX: any = {};
-      updatedFieldViewX[changedKeys[0]['id']] =
-        this.columns[hamKeys[changedKeys[0].y]]['1240'].layout.x;
+
+      updatedFieldViewX[changedKeys[0]['id']] = hamKeys[0].x + hamKeys[0].w;
+
+      // hamKeys.shift();
+
+      // console.log('Changed items', item, hamKeys, changedKeys);
 
       changedKeys.forEach((key: any, i: number) => {
         if (i !== 0) {
+          let currentW = hamKeys.find((a) => a.id == changedKeys[i - 1].id) || {
+            w: 1,
+          };
           updatedFieldViewX[changedKeys[i]['id']] =
-            updatedFieldViewX[changedKeys[i - 1].id] +
-            this.columns[changedKeys[i - 1].id]['1240'].layout.cols;
+            updatedFieldViewX[changedKeys[i - 1].id] + currentW.w;
         }
       });
       console.log(
         'This is the input',
+        'columns',
         this.columns,
+        'hamKeys',
         hamKeys,
+        'changedKeys',
         changedKeys,
+        'fieldViewX',
         updatedFieldViewX,
       );
 
@@ -2561,63 +2662,71 @@ export class TableComponent implements OnChanges, AfterViewInit {
           let fieldViews: FieldInterface = {};
           let extra = {};
           getBifurcatedDataFromField(
-            flattenObj(this.columns[key.id]),
+            flattenObj(this.columns[key.field_id]),
             fields,
             fieldViews,
             extra,
           );
 
           fieldViews = unflattenObject(fieldViews);
-          if (fieldViews['1240'].layout !== undefined) {
-            fieldViews['1240'].layout.x = updatedFieldViewX[key.id];
-          }
+          if (fieldViews['1240'].layout.x != updatedFieldViewX[key.id]) {
+            if (fieldViews['1240'].layout !== undefined) {
+              fieldViews['1240'].layout.x = updatedFieldViewX[key.id];
+            }
 
-          const userCredentials = this.commonService.getUserCredentials();
-          const fieldViewData = {
-            orgs_id: userCredentials.orgId,
-            // departments_id: '00000001',
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            data: { view: { ...fieldViews } },
-            collection: 'fieldviews',
-            // "viewMapId": "00000001",
-            query: [['_id', 'in', [this.columns[key.id].fieldviews_id]]],
-          };
+            const userCredentials = this.commonService.getUserCredentials();
+            const fieldViewData = {
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              data: { view: { ...fieldViews } },
+              collection: 'fieldviews',
+              // "viewMapId": "00000001",
+              query: [
+                ['_id', 'in', [this.columns[key.field_id].fieldviews_id]],
+              ],
+            };
 
-          console.log('This is updated', fieldViewData);
+            console.log('This is updated', fieldViewData);
 
-          if (this.columns[key.id].fieldviews_id != undefined) {
-            this.backendService.updateAPI(fieldViewData).subscribe(
-              (fieldViewResult: any) => {
-                if (i == changedKeys.length - 1) {
-                  this.commonService.changePage(0);
-                }
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isSuccess: true,
-                    title: fieldViewResult.message,
-                  },
-                });
+            if (this.columns[key.field_id].fieldviews_id != undefined) {
+              this.backendService.updateAPI(fieldViewData).subscribe(
+                (fieldViewResult: any) => {
+                  if (i == changedKeys.length - 1) {
+                    this.commonService.changePage(0);
+                  }
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                      isSuccess: true,
+                      title: fieldViewResult.message,
+                    },
+                  });
 
-                console.log('field updated', fieldViewResult);
-              },
-              (error: any) => {
-                console.log('!! error from updateAPI', error);
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isError: true,
-                    title: error.error.message,
-                  },
-                });
-                console.log('error while updating', error);
-              },
-            );
+                  console.log('field updated', fieldViewResult);
+                },
+                (error: any) => {
+                  console.log('!! error from updateAPI', error);
+                  this.snackBar.openFromComponent(ToasterComponent, {
+                    duration: 5000,
+                    horizontalPosition: 'start',
+                    verticalPosition: 'bottom',
+                    data: {
+                      isError: true,
+                      title: error.error.message,
+                    },
+                  });
+                  console.log('error while updating', error);
+                },
+              );
+            }
+          } else {
+            if (i == changedKeys.length - 1) {
+              this.commonService.changePage(0);
+            }
           }
         }
       });

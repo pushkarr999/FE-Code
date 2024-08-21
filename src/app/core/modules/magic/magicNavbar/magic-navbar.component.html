@@ -184,7 +184,7 @@
           *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
         <app-magic-textarea
           *ngIf="item.valRepresentation == 12 && !item.hidden"
-          [isExpression]="true"
+          [activeTab]="activeTabIndex"
           [selectedElement]="selectedElement"
           [element]="item"
         ></app-magic-textarea>
@@ -272,7 +272,7 @@
         <app-magic-textarea
           *ngIf="item.valRepresentation == 12 && !item.hidden"
           style="height: 3.75rem"
-          [isExpression]="true"
+          [activeTab]="activeTabIndex"
           [selectedElement]="selectedElement"
           [element]="item"
         ></app-magic-textarea>

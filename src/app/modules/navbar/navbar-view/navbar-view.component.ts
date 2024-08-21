@@ -75,8 +75,6 @@ export class NavbarViewComponent {
 
         console.log('!! response from read', result);
 
-        this.isLoading = false;
-
         this.viewMap = result.result.viewmaps[0].view;
         this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;
@@ -186,6 +184,7 @@ export class NavbarViewComponent {
           result.result.fieldView,
           {},
         );
+        this.navbarPolicy = structuredClone(this.navbarPolicy);
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         console.log('NAVBAR POLICY SETED', this.navbarPolicy, this.viewMap);
       },

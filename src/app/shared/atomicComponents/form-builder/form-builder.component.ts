@@ -1207,9 +1207,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     dialogRef.afterClosed().subscribe((result) => {
       // this.createFields(fields, fieldViews);
-      console.log(result.action.action, 'bro this is the action for modal');
 
-      if (result.action.action == 'create') {
+      if (result.action == 'create') {
         console.log(result.action, 'bro this is the action for modal');
         const valOptions = result.labels.map(
           (r: { id: number; label: string; key: string; edit: boolean }) => ({

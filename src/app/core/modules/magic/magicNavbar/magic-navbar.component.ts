@@ -959,8 +959,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         // Assign the gridstack attributes to the element
         widgetElement.setAttribute('gs-w', '1');
         widgetElement.setAttribute('gs-h', '1');
-        widgetElement.setAttribute('gs-x', this.draggedItem.x);
-        widgetElement.setAttribute('gs-y', this.draggedItem.y);
+        widgetElement.setAttribute('gs-x', this.draggedItem?.x);
+        widgetElement.setAttribute('gs-y', this.draggedItem?.y);
         const id = draggedItem.id;
         // // Create the new div element
         if (id == 'components') {

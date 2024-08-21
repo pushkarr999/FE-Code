@@ -44,6 +44,7 @@ import {
 
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 import { VIEW_URL_ENUM } from 'src/app/utilities/constants/constants';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-main',
@@ -54,6 +55,7 @@ export class MainComponent {
   pageListener: any;
   constructor(
     private commonService: CommonService,
+    private activatedRoute: ActivatedRoute,
     private _overlay: Overlay,
     private snackBar: MatSnackBar,
     private _overlayPositionBuilder: OverlayPositionBuilder,
@@ -78,6 +80,7 @@ export class MainComponent {
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
   existingFields!: Array<{ [key: string]: string }>;
+  activatedRouteSubscription!: Subscription;
 
   magicModePolicy: any = {
     header: {

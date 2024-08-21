@@ -341,7 +341,16 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     //     this.getViewMap('00000002');
     //   });
 
-    console.log('element data in pop up component', this.headerPolicy);
+    const exisitingLabels = this.elementData.valOptions?.map(
+      (item: { label: string; key: string }, index: number) => ({
+        id: index + 1, // Assign a count-numbered id starting from 1
+        label: item.label, // Keep the existing label
+        key: item.key, // Keep the existing key
+        edit: false, // Add the edit property with value false
+      }),
+    );
+    this.labels = exisitingLabels ? exisitingLabels : [];
+    console.log('element data in pop up component', exisitingLabels);
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -480,13 +489,17 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     this.editMode = false;
     this.editCount = 0;
     localStorage.setItem('labels', JSON.stringify(this.labels));
-    if (this.labels.length > 0)
-      this.dialogRef.close({ labels: this.labels, action: this.elementData });
-    else {
+    if (this.labels.length > 0) {
+      this.commonService.setCodeUpdate(this.labels);
+      this.dialogRef.close({
+        labels: this.labels,
+        action: this.elementData.action,
+      });
+    } else {
       this.isInvalidInput = this.label.trim() === '' && this.labels.length == 0;
       console.log('Modal cant be empty!!');
       this.snackBar.openFromComponent(ToasterComponent, {
-        duration: 511000,
+        duration: 5000,
         horizontalPosition: 'start',
         verticalPosition: 'bottom',
         data: {

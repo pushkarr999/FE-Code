@@ -101,6 +101,12 @@ td {
 .emptyPage {
   height: 100%;
   width: 100%;
+
+  top: 20%;
+  left: 25%;
+  position: relative;
+  height: 40%;
+  width: 40%;
 }
 .table-header {
   z-index: 100 !important;
@@ -112,7 +118,7 @@ td {
   display: flex;
   align-content: center;
   flex-wrap: wrap;
-
+  background-color: var(--table-body-bg-color);
   .width-100 {
     width: 100%;
   }
@@ -147,12 +153,24 @@ td {
 .tableHeaderText {
   text-align: left;
   padding-left: 10px;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--table-header-text-color) !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .hoveredRow {
   background-color: var(
     --table-row-hover
-  ); /* Change the background color as desired */
+  ) !important; /* Change the background color as desired */
+}
+
+.clickedRow {
+  background-color: var(
+    --table-row-active
+  ) !important; /* Change the background color as desired */
 }
 
 .groupByHeader {
@@ -231,6 +249,7 @@ input[type="checkbox"]:disabled {
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  border-left: 1px solid #e5ecf6;
 }
 
 .tableBody {
@@ -256,6 +275,8 @@ input[type="checkbox"]:disabled {
   text-wrap: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
+  color: var(--table-body-text-color) !important;
+  font-size: 12px !important;
 }
 
 .emptyColumn {
@@ -268,6 +289,7 @@ input[type="checkbox"]:disabled {
 
 .tableClass {
   border: 0ch;
+  background-color: var(--table-body-bg-color);
   .grid-stack-placeholder > .placeholder-content {
     background-color: rgba(0, 0, 0, 0.1);
     margin: 0;
@@ -305,6 +327,11 @@ input[type="checkbox"]:disabled {
   justify-content: space-between;
   padding-inline: 1rem;
   align-items: center;
+
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard */
 }
 
 .hamburgerOptions {
@@ -318,6 +345,11 @@ input[type="checkbox"]:disabled {
   font-weight: var(--tabs-header-font-weight);
   line-height: var(--tabs-header-line-height);
   color: var(--body-regular);
+
+  .lockAxis {
+    left: 0 !important;
+  }
+
   .grid-stack-content {
     height: 100%;
   }

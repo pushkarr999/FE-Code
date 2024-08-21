@@ -18,7 +18,7 @@
   }
 
   .bodyListView {
-    height: 85%;
+    height: 100%;
     display: block;
     overflow-x: hidden;
     overflow-y: scroll;
@@ -30,7 +30,7 @@
   width: 100vw;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.5);
-  z-index: 10;
+  z-index: 200;
   top: 0;
   left: 0;
   .loader {
