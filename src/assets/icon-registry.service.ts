@@ -19,6 +19,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'saveBlue',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/saveBlue.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'noDeviceAdded',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/NoDeviceAdded.svg', //svg resource

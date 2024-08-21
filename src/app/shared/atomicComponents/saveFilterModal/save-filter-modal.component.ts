@@ -21,6 +21,14 @@ export class SaveFilterModalComponent {
   btnElement = {
     label: 'Save',
     key: 'saveCurrentFilter',
+    disabled:true,
+    theme:{
+      'font-family':'poppins',
+      '--btn-hover-color':'#F8F9FA',
+      '--btn-click-color': '#E9ECEF',
+      '--button-disabled-color':'yellow  '
+      
+    },
     fIcon: 'save',
     valRepresentation: 2,
   };

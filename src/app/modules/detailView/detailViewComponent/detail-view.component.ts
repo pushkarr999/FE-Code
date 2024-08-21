@@ -62,6 +62,22 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       body: {},
       footer: {},
     };
+  gridstackHeaderOptions: any= {
+    staticGrid: true,
+    animate: false,
+    handle: '.drag',
+    disableDrag: false,
+    disableResize: true,
+    cellHeight: 16,
+    margin: 0,
+    float: true,
+    minRow: 10,
+    acceptWidgets: false,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+  };
   isLoading: Boolean = true;
   subscription!: Subscription;
   pageListener!: Subscription;

@@ -4,14 +4,15 @@
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder
       [bgColor]="'#fff'"
+      [gridstackOptions]="gridstackHeaderOptions"
       [gridsterPolicy]="genericGridsterPolicy['header']"
       [gridKey]="'header'"
       [viewMap]="viewMap"
       [viewMapId]="genericViewMapId"
       [totalColumns]="12"
-      [gridstackOptions]="gridstackOptions"
-    ></app-ui-builder>
-  </div>
+      ></app-ui-builder>
+    </div>
+    
 
   <div class="bodydetailView">
     <div class="overlayLoader" *ngIf="isBodyLoading">

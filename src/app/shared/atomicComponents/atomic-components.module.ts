@@ -57,7 +57,7 @@ import { NoPageFoundComponent } from './no-page-found/no-page-found.component';
 import { FilterContentComponent } from './filterContent/filter-content.component';
 import { CustomCheckBoxComponent } from './customCheckBox/custom-check-box.component';
 import { NavBarModalComponent } from './navBarModal/navBarModal.component';
-import { RelatedModalComponent } from './relatedModal/relatedModal.component';
+// import { RelatedModalComponent } from './relatedModal/relatedModal.component';
 import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-modal.component';
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
 
@@ -101,7 +101,7 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     CardComponent,
     FloatingWindowComponent,
     // ToolTipRendererDirective,
-    ValOptionsComponent,
+    // ValOptionsComponent,
     CodeEditorComponent,
     CodeEditorComponent,
     RadioButtonComponent,
@@ -109,7 +109,7 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     FilterContentComponent,
     CustomCheckBoxComponent,
     NavBarModalComponent,
-    RelatedModalComponent,
+    // RelatedModalComponent,
     DeleteFilterModalComponent,
     SaveFilterModalComponent,
   ],
@@ -166,9 +166,9 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     RadioButtonComponent,
     FilterContentComponent,
     NavBarModalComponent,
-    RelatedModalComponent,
+    // RelatedModalComponent,
     TableGroupByComponent,
-    ValOptionsComponent,
+    // ValOptionsComponent,
   ],
 })
 export class AtomicComponentsModule {}
