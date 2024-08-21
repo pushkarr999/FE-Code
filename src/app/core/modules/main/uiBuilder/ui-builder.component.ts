@@ -290,7 +290,10 @@ export class UiBuilderComponent {
           let currentY = this.gridsterPolicy[event.id]['1240'].layout.y;
           let currentH = this.gridsterPolicy[event.id]['1240'].layout.rows;
           const childs = this.gridsterPolicy[event.id]['1240'].childs;
-          const childsLenght = Object.keys(childs).length;
+          let childsLenght = 0;
+          if (childs) {
+            childsLenght = Object.keys(childs).length;
+          }
           if (!this.magicModeEnabled && childsLenght > 0) {
             currentH -= 1; // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
           }
@@ -301,10 +304,10 @@ export class UiBuilderComponent {
               this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || ''];
             gridKeys.forEach((key: string) => {
               if (this.gridsterPolicy[key]['1240']) {
-                console.log(
-                  'this.gridsterPolicy[key] ',
-                  this.gridsterPolicy[key],
-                );
+                // console.log(
+                //   'this.gridsterPolicy[key] ',
+                //   this.gridsterPolicy[key]
+                // );
                 let y = this.gridsterPolicy[key]['1240'].layout.y;
                 let newY = y - currentH;
                 let el;
@@ -317,7 +320,7 @@ export class UiBuilderComponent {
                   h: 1,
                 });
                 if (y > currentY && el) {
-                  console.log('updating this', key, this.gridKey, el, newY);
+                  // console.log('updating this', key, this.gridKey, el, newY);
                   this.grid.batchUpdate(false);
                   this.grid.update(el.el, {
                     y: newY + 1,
@@ -327,12 +330,12 @@ export class UiBuilderComponent {
               }
             });
           } else if (event.action == 'open') {
-            console.log(
-              'this.gridsterPolicy ',
-              this.gridItems,
-              currentY,
-              currentH,
-            );
+            // console.log(
+            //   'this.gridsterPolicy ',
+            //   this.gridItems,
+            //   currentY,
+            //   currentH
+            // );
             if (
               this.gridItems &&
               this.gridsterPolicy &&
@@ -355,7 +358,7 @@ export class UiBuilderComponent {
                   h: currentH,
                 });
                 if (y > currentY && el) {
-                  console.log('updating this', key, el.el, currentH, newY);
+                  // console.log('updating this', key, el.el, currentH, newY);
                   this.grid.batchUpdate(false);
                   this.grid.update(el.el, {
                     y: newY + 1,
@@ -1052,11 +1055,13 @@ export class UiBuilderComponent {
           );
           // return;
           if (fieldId && fieldVIewId) {
+            this.modelWidgetDropped = true;
             const policy = this.commonService.getNavbarPolicy();
             console.log('DROPPED ID OF NEWWIDGET', policy);
             const field: any = findFieldInPolicy(policy['body'], fieldId);
             let fieldView: FieldInterface = {};
             getBifurcatedDataFromField(field, {}, fieldView, {});
+            // ! DO THIS FOR ALL SCREEN SIZE
 
             fieldView['1240'].layout = {
               x: 0,
@@ -1118,6 +1123,8 @@ export class UiBuilderComponent {
             !!GROUPBY_FIELDS[dropId] &&
             GROUPBY_FIELDS[dropId] == true
           ) {
+            console.log('GROUP DROPPED$$');
+
             // Add Widget
             this.addWidget(id, dropId, previousWidget, newWidget);
           } else {
@@ -2063,10 +2070,11 @@ export class UiBuilderComponent {
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
-      valRepresentation: 31,
+      valRepresentation: this.gridKey == 'navBarBody' ? 3 : 31,
       label: item['1240'].label,
       canEdit: item['1240'].canEdit,
       '1240': {
+        fIcon: this.gridKey == 'navBarBody' ? 'devices' : '',
         visibility: 1,
         layout: item['1240'].layout,
         theme: {
