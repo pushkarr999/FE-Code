@@ -40,7 +40,7 @@ import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModa
     MagicLabelButtonComponent,
     ExpressionComponent,
     RelatedModalComponent,
-    NavBarModalComponent
+    NavBarModalComponent,
     ValOptionsComponent,
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],

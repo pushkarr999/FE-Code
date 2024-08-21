@@ -101,7 +101,6 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     CardComponent,
     FloatingWindowComponent,
     // ToolTipRendererDirective,
-    ValOptionsComponent,
     CodeEditorComponent,
     CodeEditorComponent,
     RadioButtonComponent,
@@ -168,7 +167,6 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     // NavBarModalComponent,
     //RelatedModalComponent,
     TableGroupByComponent,
-    ValOptionsComponent,
   ],
 })
 export class AtomicComponentsModule {}
