@@ -19,7 +19,7 @@ export class IconRegistryService {
       ),
     );
 
-this.iconRegistry.addSvgIcon(
+    this.iconRegistry.addSvgIcon(
       'valOptionEdit',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/ValOptionEdit.svg', //svg resource
