@@ -32,7 +32,7 @@ export class MagicNavigationComponent implements OnInit {
       url: 'search',
     },
     {
-      icon: 'magicMenu',
+      icon: 'navbar',
       label: 'Nav View',
       url: 'navbar',
     },

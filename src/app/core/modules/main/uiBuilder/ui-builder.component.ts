@@ -281,13 +281,14 @@ export class UiBuilderComponent {
     this.getAccordionEvent = this.commonService
       .getAccordionOpenEvent()
       .subscribe((event: any) => {
-        console.log('Emitted Now', event, !this.magicModeEnabled);
-
         if (this.gridKey == 'navBarBody' && !this.magicModeEnabled) {
           let currentY = this.gridsterPolicy[event.id]['1240'].layout.y;
           let currentH = this.gridsterPolicy[event.id]['1240'].layout.rows;
           const childs = this.gridsterPolicy[event.id]['1240'].childs;
-          const childsLenght = Object.keys(childs).length;
+          let childsLenght = 0;
+          if (childs) {
+            childsLenght = Object.keys(childs).length;
+          }
           if (!this.magicModeEnabled && childsLenght > 0) {
             currentH -= 1; // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
           }
@@ -298,10 +299,10 @@ export class UiBuilderComponent {
               this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || ''];
             gridKeys.forEach((key: string) => {
               if (this.gridsterPolicy[key]['1240']) {
-                console.log(
-                  'this.gridsterPolicy[key] ',
-                  this.gridsterPolicy[key],
-                );
+                // console.log(
+                //   'this.gridsterPolicy[key] ',
+                //   this.gridsterPolicy[key]
+                // );
                 let y = this.gridsterPolicy[key]['1240'].layout.y;
                 let newY = y - currentH;
                 let el;
@@ -324,12 +325,12 @@ export class UiBuilderComponent {
               }
             });
           } else if (event.action == 'open') {
-            console.log(
-              'this.gridsterPolicy ',
-              this.gridItems,
-              currentY,
-              currentH,
-            );
+            // console.log(
+            //   'this.gridsterPolicy ',
+            //   this.gridItems,
+            //   currentY,
+            //   currentH
+            // );
             if (
               this.gridItems &&
               this.gridsterPolicy &&
@@ -889,7 +890,10 @@ export class UiBuilderComponent {
                   ? this.gridstackOptions.cellHeight
                   : 16,
               margin: 0,
-              float: false,
+              float:
+                this.gridstackOptions?.float == undefined
+                  ? false
+                  : this.gridstackOptions?.float,
               minRow: 1,
               acceptWidgets:
                 this.gridstackOptions !== undefined
@@ -1049,11 +1053,13 @@ export class UiBuilderComponent {
           );
           // return;
           if (fieldId && fieldVIewId) {
+            this.modelWidgetDropped = true;
             const policy = this.commonService.getNavbarPolicy();
             console.log('DROPPED ID OF NEWWIDGET', policy);
             const field: any = findFieldInPolicy(policy['body'], fieldId);
             let fieldView: FieldInterface = {};
             getBifurcatedDataFromField(field, {}, fieldView, {});
+            // ! DO THIS FOR ALL SCREEN SIZE
 
             fieldView['1240'].layout = {
               x: 0,
@@ -1132,7 +1138,6 @@ export class UiBuilderComponent {
           this.commonService.setWidgetDropped(previousWidget.el);
         },
       );
-
       this.grid.on('dragstart', (event, item) => {
         console.log('entered grid dragstart', event, item);
 
@@ -1520,6 +1525,7 @@ export class UiBuilderComponent {
         let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
         firstElementHeight = firstElementNumberOfChilds + 2;
       }
+
       if (
         firstElementLayout.y != 0 ||
         firstElementLayout.h != firstElementHeight
@@ -1642,7 +1648,7 @@ export class UiBuilderComponent {
     // console.log('')
 
     // this.hideUI=true;
-    this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+    // this.gridsterPolicy = structuredClone(this.gridsterPolicy);
   }
 
   setGridStackOptions() {
@@ -2067,10 +2073,11 @@ export class UiBuilderComponent {
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
-      valRepresentation: 31,
+      valRepresentation: this.gridKey == 'navBarBody' ? 3 : 31,
       label: item['1240'].label,
       canEdit: item['1240'].canEdit,
       '1240': {
+        fIcon: this.gridKey == 'navBarBody' ? 'devices' : '',
         visibility: 1,
         layout: item['1240'].layout,
         theme: {

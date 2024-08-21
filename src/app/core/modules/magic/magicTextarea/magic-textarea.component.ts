@@ -37,8 +37,9 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
 
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
-      height: '80vh', // 55rem
-      width: '80vw', // 35rem
+      height: '80%', // 55rem
+      width: '79%', // 35rem
+      panelClass: 'custom-panel-class',
       data: { element: this.selectedElement },
     });
   }

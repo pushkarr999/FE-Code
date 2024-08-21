@@ -21,6 +21,7 @@ import { DatePickerComponent } from 'src/app/shared/atomicComponents/datePicker/
 import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
 import { RelatedModalComponent } from 'src/app/shared/atomicComponents/relatedModal/relatedModal.component';
 import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component';
+import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/
     MagicExpressionBuilderComponent,
     ExpressionComponent,
     RelatedModalComponent,
+    NavBarModalComponent
     ValOptionsComponent,
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],

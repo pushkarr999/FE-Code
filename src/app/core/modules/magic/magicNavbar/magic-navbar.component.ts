@@ -755,20 +755,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               key: value._id,
               label: value[key],
             });
-            console.log('property property ', value);
-          });
-          property.valueOptions = options;
-          // property.fValue = '00000000';
-          if (options.length > 0) property.fValue = options[0].key;
-          console.log('$property property ', structuredClone(property));
-        }
-      });
-      const typeData = result.result.data[key].slice(0, 2);
+            property.valueOptions = options;
+            if (options.length == 1) {
+              property.isVisible = false;
+            } else {
+              property.isVisible = true;
+            }
+            // property.fValue = '00000000';
+            if (options.length > 0) property.fValue = options[0].key;
+            console.log('$property property ', options, property);
+          }
+        });
+        const typeData = result.result.data[key].slice(0, 2);
 
-      // if (this.resourceId == undefined)
-      // this.commonService.setTriggerGetViewMap(typeData);
-      // value.isLoading = false;
-    });
+        // if (this.resourceId == undefined)
+        // this.commonService.setTriggerGetViewMap(typeData);
+        // value.isLoading = false;
+      },
+      (err) => {
+        this.viewMapTabProperties.forEach((property) => {
+          if (property.key == 'type') {
+            property.isVisible = false;
+          }
+        });
+      },
+    );
   }
   changeType(event: any, key: string) {
     console.log('event:', event);
@@ -905,7 +916,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // if (field.key == 'name') {
           //   field.fValue = completeViewMap.name;
           // } else if (field.key == 'type') {
-          field.fValue = completeViewMap[field.key as string];
+          // field.fValue = completeViewMap[field.key as string];
 
           if (field.key == 'sortBy') {
             field.fValue = sortBy;
@@ -1086,9 +1097,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   }
                   if (
                     field.key != undefined &&
-                    (field.key == 'key' ||
-                      field.key == 'primaryKey' ||
-                      field.key == 'dbConfig.dbType') &&
+                    (field.key == 'key' || field.key == 'primaryKey') &&
+                    // ||
+                    // field.key == 'dbConfig.dbType')
                     element.action == 'create'
                   ) {
                     field.canEdit = true;
@@ -1249,6 +1260,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     }
     this.getExistingFields();
+    this.getTypes();
     this.loadNavGrid();
     // console.log(
     //   'These are grid items updated',

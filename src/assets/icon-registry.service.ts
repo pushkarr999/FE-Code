@@ -260,6 +260,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'navbar',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/navbar.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'delete',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/delete.svg', //svg resource
