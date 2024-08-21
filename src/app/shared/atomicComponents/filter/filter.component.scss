@@ -46,9 +46,24 @@
 }
 
 .filterIconMenu {
-  height: 2rem;
-  margin-inline: 1.5rem;
+  height: 1.2rem;
+  margin-inline-start: 1.5rem;
+  margin-inline-end: 1rem;
   cursor: pointer;
+  width: 2.5rem;
+  padding: 2px;
+}
+
+.filterIconMenu:hover {
+  background-color: var(--textbox-background-hover-color);
+  border-radius: 4px;
+}
+
+.filterIconMenu:active {
+  background-color: #e9ecef;
+  stroke: #326ee9;
+  color: #326ee9;
+  border-radius: 4px;
 }
 
 .filterBox {
@@ -75,10 +90,6 @@
     padding-top: 0.5rem !important;
   }
 
-  ::ng-deep .mat-mdc-text-field-wrapper:hover {
-    background-color: var(--textbox-background-hover-color);
-  }
-
   ::ng-deep .mdc-notched-outline {
     height: 100% !important;
   }
@@ -87,6 +98,12 @@
     padding: 0px !important;
     height: 100% !important;
     width: 20rem !important;
+  }
+}
+
+.filterBox:hover:not(:has(.filterIconMenu:hover)) {
+  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+    background-color: var(--textbox-background-hover-color);
   }
 }
 
@@ -322,7 +339,7 @@
     cursor: auto;
     width: 1.25rem;
     height: 1.25rem;
-    padding-right: 0.75rem;
+    margin-right: 12px;
     margin-bottom: 2px;
   }
   ::ng-deep .mat-mdc-form-field-input-control {

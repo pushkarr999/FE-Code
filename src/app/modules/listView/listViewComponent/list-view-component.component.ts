@@ -673,6 +673,9 @@ export class ListViewComponent implements OnInit {
         // else {
         //   this.commonService.setPreviousSelectedGroupBy(value);
         // }
+        this.gridsterPolicy['body'] = structuredClone(
+          this.gridsterPolicy['body'],
+        );
         this.filterObj = value.group;
         const groupp = value.group.groupBy.split(' ');
         if (groupp.length != 0) this.currGrp = groupp[0];

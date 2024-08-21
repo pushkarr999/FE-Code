@@ -162,7 +162,10 @@ export const makeGridsterPolicy = (
         if (type === 'group' && currentGroup != null) {
           const data1 = data[policy[element].key || ''];
           policy[element].fValue = data1.map((d1: any) => {
-            return { ...d1, group: structuredClone(currentGroup) };
+            return {
+              ...d1,
+              group: structuredClone(currentGroup),
+            };
           });
         } else {
           policy[element].fValue = data[policy[element].key || ''];

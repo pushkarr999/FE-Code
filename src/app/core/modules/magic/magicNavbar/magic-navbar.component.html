@@ -46,6 +46,7 @@
           [attr.gs-y]="((i - (i % 4)) / 4) * 2"
           [attr.gs-w]="1"
           [attr.gs-h]="1"
+          [attr.data-target]="'components_' + i"
         >
           <div class="grid-stack-content fillParent" [id]="item.id">
             <app-magic-cards [element]="item"></app-magic-cards>
@@ -88,6 +89,7 @@
             [attr.gs-y]="((i - (i % 4)) / 4) * 2"
             [attr.gs-w]="1"
             [attr.gs-h]="1"
+            [attr.data-target]="'newFields_' + i"
           >
             <div class="grid-stack-content fillParent" [id]="item.id">
               <app-magic-cards [element]="item"></app-magic-cards>

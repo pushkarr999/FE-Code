@@ -250,6 +250,10 @@
   }
 }
 
+.custom-chip:hover {
+  background-color: var(--chip-hover-color);
+}
+
 .displayFlex {
   display: flex;
   padding: 1rem;
@@ -274,9 +278,13 @@
     display: contents;
   }
 }
-
 .custom-chip-toggle:hover {
   background-color: var(--chip-hover-color);
+  cursor: pointer;
+}
+
+.custom-chip-toggle:active {
+  background-color: var(--chip-onclick-color);
   cursor: pointer;
 }
 

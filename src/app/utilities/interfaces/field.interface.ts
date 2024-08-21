@@ -130,4 +130,5 @@ export default interface FieldInterface {
     default: string;
   };
   selected?: boolean;
+  systemField?: boolean;
 }

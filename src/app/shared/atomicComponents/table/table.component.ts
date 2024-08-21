@@ -917,7 +917,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.element.fValue = '';
 
           //!THIS IS A TEMPORARY FIX
-          this.commonService.changePage(0);
+          //> Need to check why we are using. Commented for because after existing from magic mode change page is called and due to which one extra API is called
+          // this.commonService.changePage(0);
           this.gridInitialized = false;
 
           let preSelectedElement = this.commonService.getSelectedElementKey();
