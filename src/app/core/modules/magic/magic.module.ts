@@ -4,6 +4,7 @@ import { MagicNavbarComponent } from './magicNavbar/magic-navbar.component';
 import { MaterialModule } from '../material/material.module';
 import { MagicCardsComponent } from './magicCards/magic-cards.component';
 import { MagicAccordionsComponent } from './magic-accordions/magic-accordions.component';
+import { MagicLabelButtonComponent } from './magic-label-button/magic-label-button.component';
 
 import { MagicTextboxComponent } from './magicTextbox/magic-textbox.component';
 import { MagicDropdownComponent } from './magicDropdown/magic-dropdown.component';
@@ -33,6 +34,7 @@ import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-c
     MagicTextareaComponent,
     MagicNavigationComponent,
     MagicExpressionBuilderComponent,
+    MagicLabelButtonComponent,
     ExpressionComponent,
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],

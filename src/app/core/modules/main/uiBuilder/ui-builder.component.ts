@@ -1008,6 +1008,32 @@ export class UiBuilderComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+
+          let element: any;
+        if (
+          this.id == 'filters' ||
+          this.id == 'groupBy' ||
+          this.id == 'saved'
+        ) {
+          element = document.getElementById(this.element.key || '');
+        } else {
+          element = document.getElementById('00000004');
+        }
+        if (element) {
+          // Remove all event listeners
+          this.onMouseOverToggle=false;
+          this.eventHandlers.forEach((handlers, element) => {
+            element.removeEventListener('mouseover', handlers.mouseover);
+            element.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+          if(previousWidget.el)
+          this.commonService.setWidgetDragStop(event,previousWidget?.el);
+          console.log('Cleared event handlers');
+        }
+
           //delete dropped widget
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);

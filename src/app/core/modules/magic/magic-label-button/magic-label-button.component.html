@@ -1,0 +1,19 @@
+<div class="magicLabelButtonContainer">
+  <label
+    class="magicLabel"
+    *ngIf="element.label && element.label.length > 0"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    >{{ element.label
+    }}<span
+      *ngIf="element.label && element.label.length > 0"
+      class="magicLabel"
+      ></span
+    ></label
+  >
+    <mat-icon
+      class="buttonIcon"
+      *ngIf="element.fIcon"
+      [svgIcon]="element.fIcon"
+      (click) = "onClickAction()"
+    ></mat-icon>
+</div>

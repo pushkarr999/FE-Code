@@ -320,31 +320,35 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
           : '';
+        let element: any = document.getElementById(this.element.key || '');
         console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
+
+        if (element) {
+          //Mouse over/leave event
+          const mouseOverHandler = (event: MouseEvent) =>
+            this.onMouseOver(event, element);
+          const mouseLeaveHandler = (event: MouseEvent) =>
+            this.onMouseLeave(event, element);
+
+          element.addEventListener('mouseover', mouseOverHandler);
+          element.addEventListener('mouseleave', mouseLeaveHandler);
+
+          // Store the handlers to remove them later
+          this.eventHandlers.set(element, {
+            mouseover: mouseOverHandler,
+            mouseleave: mouseLeaveHandler,
+          });
+        }
 
         if (
           FORM_FIELDS[obj.element.id] == true ||
           FORM_FIELDS[obj.element.id].includes(id)
         ) {
           // Observe changes in the child elements of the host element
-          let element: any = document.getElementById(this.element.key || '');
           if (element) {
             //Mouse over/leave event
-            const mouseOverHandler = (event: MouseEvent) =>
-              this.onMouseOver(event, element);
-            const mouseLeaveHandler = (event: MouseEvent) =>
-              this.onMouseLeave(event, element);
-
-            element.addEventListener('mouseover', mouseOverHandler);
-            element.addEventListener('mouseleave', mouseLeaveHandler);
-
-            // Store the handlers to remove them later
-            this.eventHandlers.set(element, {
-              mouseover: mouseOverHandler,
-              mouseleave: mouseLeaveHandler,
-            });
 
             this.observer.observe(element, {
               childList: true,
@@ -383,6 +387,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
+        console.log('Cleared event handlers get drag stop',this.eventHandlers);
+        let element: any = document.getElementById(this.element.key || '');
+        if (element) {
+          // Remove all event listeners
+          this.eventHandlers.forEach((handlers, element) => {
+            console.log("These are the events",handlers.mouseover);
+            
+            element.removeEventListener('mouseover', handlers.mouseover);
+            element.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+        }
         if (this.observer) {
           this.observer.disconnect();
         }
@@ -399,18 +417,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.dynamicallyAddedStyle = null; // Reset reference
         }
 
-        let element: any = document.getElementById(this.element.key || '');
-        if (element) {
-          // Remove all event listeners
-          this.eventHandlers.forEach((handlers, element) => {
-            element.removeEventListener('mouseover', handlers.mouseover);
-            element.removeEventListener('mouseleave', handlers.mouseleave);
-          });
-
-          // Clear the event handlers map
-          this.eventHandlers.clear();
-          console.log('Cleared event handlers');
-        }
+        
       });
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
@@ -906,6 +913,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
+
+          let elementN: any = document.getElementById(this.element.key || '');
+          console.log('Cleared event handlers',this.eventHandlers,elementN);
+        if (elementN) {
+          this.onMouseOverToggle=false;
+          // Remove all event listeners
+          this.eventHandlers.forEach((handlers, elementN) => {
+            console.log("These are the events",handlers.mouseover);
+            elementN.removeEventListener('mouseover', handlers.mouseover);
+            elementN.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+          if(previousWidget.el)
+          this.commonService.setWidgetDragStop(event,previousWidget?.el);
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+          
+        }
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
 
@@ -978,6 +1002,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               this.commonService.setWidgetDropped(previousWidget.el);
             }
           }
+
+
         },
       );
       this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
@@ -1200,7 +1226,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     action: string,
   ): void {
     const dialogRef = this.dialog.open(ValOptionsComponent, {
-      height: '41.32rem',
+      height: '41.3rem',
       width: '20rem',
       data: { action },
     });

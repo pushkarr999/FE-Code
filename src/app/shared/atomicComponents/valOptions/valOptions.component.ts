@@ -490,6 +490,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     localStorage.setItem('labels', JSON.stringify(this.labels));
     if (this.labels.length > 0){
       this.commonService.setCodeUpdate(this.labels);
+      console.log('setcodeUpdate from valOptions',this.labels);
+      
       this.dialogRef.close({ labels: this.labels, action: this.elementData.action });
     }
     else {

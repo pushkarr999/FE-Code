@@ -46,6 +46,16 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 130%;
+    color: #e3e6e8 !important;
+    top: -2px;
+    position: relative;
+  }
+
+  ::ng-deep .mat-mdc-select-placeholder{
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 130%;
     color: #adb5bd !important;
     top: -2px;
     position: relative;

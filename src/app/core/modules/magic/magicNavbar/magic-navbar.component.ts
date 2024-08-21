@@ -336,7 +336,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       visibleType: [4],
       valRepresentation: 32,
       canEdit: false,
-      fIcon: 'fullscreen',
+      fIcon: 'valOptionEdit',
     },
     {
       key: 'dbConfig.primaryKey',
@@ -1076,7 +1076,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   }
                 });
                 this.fieldsTabProperties.forEach((field: FieldInterface) => {
-                  field.fValue = '';
+                  // field.fValue = '';
                   if (
                     field.key != undefined &&
                     selectedKeys.includes(field.key as string)
