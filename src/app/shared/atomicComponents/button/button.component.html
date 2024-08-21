@@ -6,7 +6,7 @@
   mat-flat-button
   (click)="callCta(element, $event)"
   [customStyle]="element"
-  [disabled]="false"
+  [disabled]="element.disabled"
   color="primary"
   [ngClass]="[
     element.selected ? 'strokeClass' : 'iconRegular',

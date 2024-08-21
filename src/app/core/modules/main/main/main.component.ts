@@ -45,6 +45,7 @@ import {
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 import { VIEW_URL_ENUM } from 'src/app/utilities/constants/constants';
 import { Subscription } from 'rxjs';
+import { LoginComponent } from '../../auth/login/login.component';
 
 @Component({
   selector: 'app-main',
@@ -1348,6 +1349,8 @@ export class MainComponent {
       this.commonService.setEditMode(false);
       this.magicModeEnabled = false;
     }
+    this.breadcrumb = this.commonService.breadcrumb;
+    console.log('Breadcrumb in the start', this.breadcrumb);
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       const editMode = this.commonService.getEditMode();
@@ -1408,16 +1411,9 @@ export class MainComponent {
             this.router.navigate([url], { queryParams });
           });
         // this.router.navigateByUrl(url);
-        const crumb = { label: element.label, url: url, params: queryParams };
+        console.log('for setbreadcrumb', element, url, queryParams);
 
-        this.breadcrumb = this.commonService.breadcrumb;
-        const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
-
-        if (!this.breadcrumb.length || crumb.url != lastCrumb.url) {
-          this.breadcrumb.push(crumb);
-          this.commonService.setBreadcrumb(this.breadcrumb);
-        }
-
+        this.setBreadCrumb(element, url, queryParams);
         element['stroke'] = true;
       }
 
@@ -1484,7 +1480,19 @@ export class MainComponent {
     //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar
     // }, 100);
   }
+  setBreadCrumb(element: any, url: any, queryParams: any) {
+    const crumb = { label: element.label, url: url, params: queryParams };
 
+    this.breadcrumb = this.commonService.breadcrumb;
+    console.log('breadcrumb in main init', this.breadcrumb);
+
+    const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+
+    if (!this.breadcrumb.length || crumb.url != lastCrumb.url) {
+      this.breadcrumb.push(crumb);
+      this.commonService.setBreadcrumb(this.breadcrumb);
+    }
+  }
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(

@@ -14,10 +14,10 @@
   cursor: not-allowed;
 }
 .buttonStyle:hover:not(.disabled) {
-  background-color: var(--magic-button-hover-color);
+  background-color: var(--magic-button-hover-color) !important;
 }
 
-.buttonStyle:active {
+.buttonStyle:active:not(.disabled) {
   background-color: var(--magic-button-click-color) !important;
 }
 

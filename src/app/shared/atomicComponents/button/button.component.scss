@@ -8,6 +8,7 @@
   border: 0;
   cursor: pointer;
   border-radius: 4px;
+  font-family: poppins;
 }
 .modalButton {
   color: var(--body-regular);
@@ -28,7 +29,17 @@
 .buttonStyle:active {
   background-color: var(--button-click-color);
 }
+.disabled {
+  background-color: black !important;
+}
 
+.buttonStyle:disabled {
+  stroke: var(--button-disabled-color);
+}
+
+.buttonStyle:active {
+  background-color: var(--button-click-color);
+}
 .iconStyle {
   justify-content: center;
   align-content: center;
