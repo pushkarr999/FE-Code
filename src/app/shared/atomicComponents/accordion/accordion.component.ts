@@ -59,7 +59,7 @@ export class AccordionComponent implements AfterViewInit {
   @Input() element!: FieldInterface;
   @Input() gridsterPolicy!: { [key: string]: FieldInterface };
   @Input() child!: { [key: string]: FieldInterface };
-  @Input() viewMapId: string = '00000004';
+  @Input() viewMapId: string = '';
   @Input() gridKey!: string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() gridFieldKey!: string;
@@ -181,6 +181,7 @@ export class AccordionComponent implements AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'accordion',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }

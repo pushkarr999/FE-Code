@@ -278,6 +278,7 @@ export class ContainerComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'container',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -403,6 +404,7 @@ export class ContainerComponent {
               };
             }
 
+            this.commonService.setMagicModeLoaderListener(true);
             this.backendService.delete(data).subscribe(
               (result) => {
                 console.log('!! response from delete', result);
@@ -1088,7 +1090,6 @@ export class ContainerComponent {
           },
         });
         this.updateContainerHeight(3);
-        this.commonService.changePage(0);
         console.log(
           'fieldView updated',
           fieldViewResult,
@@ -1097,6 +1098,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1158,6 +1160,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1198,6 +1201,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1238,6 +1242,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1432,7 +1437,7 @@ export class ContainerComponent {
       objectKeys0,
       objectKeys1,
     );
-
+    this.commonService.setMagicModeLoaderListener(true);
     changedKeys.forEach((key: string) => {
       if (this.child[key] !== undefined) {
         let fields: FieldInterface = {};
@@ -1487,6 +1492,7 @@ export class ContainerComponent {
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
+              this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -1557,7 +1563,7 @@ export class ContainerComponent {
       viewMapId: this.viewMapId.substring(0, 8),
       collection: 'fields',
     };
-
+    this.commonService.setMagicModeLoaderListener(true);
     console.log('data of create fields', data, this.gridKey);
     this.backendService.write(data).subscribe(
       (result: any) => {
@@ -1575,6 +1581,7 @@ export class ContainerComponent {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1703,6 +1710,7 @@ export class ContainerComponent {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1782,6 +1790,7 @@ export class ContainerComponent {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -2028,6 +2037,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

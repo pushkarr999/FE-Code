@@ -28,7 +28,7 @@
   <div
     class="emptyState"
     [ngClass]="{ sfg: id == 'filters' || id == 'groupBy' || id == 'saved' }"
-    *ngIf="numberOfChilds == 0 && !onMouseOverToggle && !magicModeEnabled"
+    *ngIf="numberOfChilds == 0 && !onMouseOverToggle && !magicModeEnabled && id"
   >
     No
     {{
@@ -38,9 +38,17 @@
           ? " Groups"
           : id == "saved"
             ? " Saved Searches"
-            : " Data"
+            : " "
     }}
   </div>
+
+  <mat-icon
+    *ngIf="
+      numberOfChilds == 0 && !onMouseOverToggle && !magicModeEnabled && !id
+    "
+    [svgIcon]="'noData'"
+    class="emptyPage"
+  ></mat-icon>
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div
       class="grid-stack-item"

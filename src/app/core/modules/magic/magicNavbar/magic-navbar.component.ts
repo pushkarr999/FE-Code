@@ -1128,10 +1128,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.magicNavLoader = false;
 
                 this.isLoading = false;
+                this.commonService.setMagicModeLoaderListener(false);
               },
               (err) => {
                 this.isLoading = false;
                 this.magicNavLoader = false;
+                this.commonService.setMagicModeLoaderListener(false);
                 console.log('!! errror while reading ', err);
               },
             );
@@ -1654,6 +1656,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
           setTimeout(() => {
             this.activeTabIndex = 0;
+
+            this.commonService.setGridStackInitListener('existingFields');
+
             this.selectTab(this.activeTabIndex, false);
           }, 100);
         }
@@ -1812,6 +1817,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.commonService.setWidgetDeleted(this.selectedElement);
           setTimeout(() => {
             this.activeTabIndex = 0;
+
+            this.commonService.setGridStackInitListener('existingFields');
+
             this.selectTab(this.activeTabIndex, false);
           }, 100);
           // delete fieldviews

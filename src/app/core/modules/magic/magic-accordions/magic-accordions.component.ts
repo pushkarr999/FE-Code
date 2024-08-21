@@ -29,6 +29,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   isLoading: boolean = false;
   widgetDroppedSubscription!: Subscription;
   widgetDeletedSubscription!: Subscription;
+  gridstackInitSubscription!: Subscription;
   draggedItem: any;
   @Input() selectedViews!: any;
 
@@ -105,6 +106,15 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
     this.filteredList = structuredClone(this.existingFieldList);
 
+    this.gridstackInitSubscription = this.commonService
+      .getGridStackInitListener()
+      .subscribe((key: string) => {
+        setTimeout(() => {
+          console.log('This is the filtered list', this.filteredList);
+          if (this.filteredList) this.initializeGridStack();
+        }, 100);
+      });
+
     this.widgetDroppedSubscription = this.commonService
       .getWidgetDropped()
       .subscribe((draggedItem: any) => {
@@ -137,7 +147,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(' ACCORDION ON CHANGE ', this.selectedViews);
+    console.log(' ACCORDION ON CHANGE ', this.selectedViews, changes);
     let views = VIEW_MAP_TYPE;
     const defaultViewOption: any[] = [];
     this.selectedViews?.forEach((view: any) => {
@@ -171,6 +181,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     }
     if (this.widgetDroppedSubscription) {
       this.widgetDroppedSubscription.unsubscribe();
+    }
+
+    if (this.gridstackInitSubscription) {
+      this.gridstackInitSubscription.unsubscribe();
     }
   }
 

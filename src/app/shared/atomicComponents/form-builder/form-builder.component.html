@@ -8,11 +8,13 @@
         [svgIcon]="'save'"
         [customStyle]="formTheme"
         (click)="onSubmit(formSubmit)"
+        class="buttonState"
       ></mat-icon>
       <mat-icon
         [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
         [svgIcon]="'refresh'"
         [customStyle]="formTheme"
+        class="buttonState"
       ></mat-icon>
     </div>
   </div>

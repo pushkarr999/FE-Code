@@ -107,6 +107,7 @@ export class TabsComponent implements AfterViewInit {
   tabIndex: number = 0;
   tabChilds: any;
   reOrderTabs: boolean = true;
+  tabElementSelected = false;
   cloneTabs: any;
   collection!: string;
   @ViewChild('scrollableTabHeader') scrollableTabHeader!: ElementRef;
@@ -270,6 +271,7 @@ export class TabsComponent implements AfterViewInit {
             field: this.tabs[elementKey.key],
             action: 'edit',
           });
+          this.commonService.setMagicModeLoaderListener(true);
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
@@ -313,6 +315,8 @@ export class TabsComponent implements AfterViewInit {
             });
           }, 100);
           const element = document.getElementById(elementKey.key + 'tabs');
+          this.tabElementSelected = true;
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
         }
@@ -327,6 +331,7 @@ export class TabsComponent implements AfterViewInit {
             preSelectedElement.key + 'tabs',
           );
           console.log('Inside third if', element);
+          this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -341,6 +346,7 @@ export class TabsComponent implements AfterViewInit {
             preSelectedElement.key + 'tabs',
           );
           console.log('Inside third if', element);
+          this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -367,6 +373,7 @@ export class TabsComponent implements AfterViewInit {
             });
           }, 100);
           console.log('Inside fourth if', element);
+          this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -390,6 +397,7 @@ export class TabsComponent implements AfterViewInit {
             });
           }, 100);
           // console.log('add tab if', element);
+          this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -832,7 +840,7 @@ export class TabsComponent implements AfterViewInit {
     if (this.viewMapType !== undefined) {
       apiData.data[0]['typeId'] = [this.viewMapType];
     }
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(apiData).subscribe(
       (result: any) => {
         console.log('Field data ', result);
@@ -850,6 +858,7 @@ export class TabsComponent implements AfterViewInit {
           this.fieldData.push(result.data[0].data);
           this.addFieldViewForNewTab(result.data[0].data, type);
         } else if ('error' in result) {
+          this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
             horizontalPosition: 'start',
@@ -862,6 +871,7 @@ export class TabsComponent implements AfterViewInit {
         }
       },
       (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('Error in tab while adding fields: ', err);
       },
     );
@@ -886,7 +896,7 @@ export class TabsComponent implements AfterViewInit {
             : {
                 x: 0,
                 y: 1,
-                rows: 60,
+                rows: 200,
                 cols: 60,
               },
         valRepresentation: 26,
@@ -913,6 +923,7 @@ export class TabsComponent implements AfterViewInit {
       ],
       collection: 'fieldviews',
     };
+
     this.backendService.write(fieldViewApiData).subscribe(
       (result) => {
         console.log('Tab field added ', result);
@@ -941,6 +952,7 @@ export class TabsComponent implements AfterViewInit {
         }
       },
       (error) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('Error in tab while adding field view ', error);
       },
     );
@@ -1017,6 +1029,7 @@ export class TabsComponent implements AfterViewInit {
         });
       },
       (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
       },
     );
@@ -1252,16 +1265,16 @@ export class TabsComponent implements AfterViewInit {
         });
 
         console.log('These are changed items in tab', items);
-
-        items.forEach((item: any) => {
+        this.commonService.setMagicModeLoaderListener(true);
+        items.forEach((item: any, index: number) => {
           console.log('This is change', item);
-          this.reorderTab(item);
+          this.reorderTab(item, index, items.length);
         });
       });
     }
   }
 
-  reorderTab(item: GridStackNode) {
+  reorderTab(item: GridStackNode, currentIndex: number, length: number) {
     if (this.magicModeEnabled) {
       console.log('This is the input', item);
 
@@ -1318,19 +1331,23 @@ export class TabsComponent implements AfterViewInit {
                 this.activeTabIndex,
               );
 
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isSuccess: true,
-                  title: fieldViewResult.message,
-                },
-              });
+              if (currentIndex == length - 1) {
+                this.commonService.setMagicModeLoaderListener(false);
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isSuccess: true,
+                    title: fieldViewResult.message,
+                  },
+                });
+              }
               console.log('field updated', fieldViewResult);
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
+              this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',

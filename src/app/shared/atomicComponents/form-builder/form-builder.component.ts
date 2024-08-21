@@ -85,6 +85,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   listeningGridEvents: boolean = false;
   totalChangeEventsAfterFormFieldDelete: number = 0;
   formFieldChangeDueToDelete: boolean = false;
+  formFieldChangeDueToDrop: boolean = false;
   formFieldChangeDueToIncorrectDrop: boolean = false;
   numberOfChilds!: number;
   onMouseOverToggle: boolean = false;
@@ -442,6 +443,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'form',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -963,8 +965,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               rows: newWidget.h,
             };
 
-            if (data.length > 0 || item.key != undefined)
+            if (data.length > 0 || item.key != undefined) {
+              this.formFieldChangeDueToDrop = true;
               this.onEmptyCellForm(item, layout, id);
+            }
             this.setGridStackOptions();
           } else {
             console.log('Ineligible item dropped onto grid; reverting...');
@@ -1117,7 +1121,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
 
     let changedKeys = Object.keys(changedItem);
-    changedKeys.forEach((key: string) => {
+    changedKeys.forEach((key: string, ind: number) => {
       if (this.gridsterPolicy[key] !== undefined) {
         let fields: FieldInterface = {};
         let fieldViews: FieldInterface = {};
@@ -1136,7 +1140,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           fieldViews['1240'].layout.rows = changedItem[key].h;
           fieldViews['1240'].layout.cols = changedItem[key].w;
         }
-
+        this.commonService.setMagicModeLoaderListener(true);
         if (this.gridsterPolicy[key].fieldviews_id != undefined) {
           const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
@@ -1162,6 +1166,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   title: fieldViewResult.message,
                 },
               });
+
+              if (
+                ind == changedKeys.length - 1 &&
+                !this.formFieldChangeDueToDelete
+              ) {
+                this.commonService.setMagicModeLoaderListener(false);
+              }
               if (this.formFieldChangeDueToDelete) {
                 this.totalChangeEventsAfterFormFieldDelete--;
                 if (this.totalChangeEventsAfterFormFieldDelete == 0) {
@@ -1176,6 +1187,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
+              this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -1374,6 +1386,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       action: 1,
     };
 
+    this.commonService.setMagicModeLoaderListener(true);
+
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
@@ -1390,6 +1404,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1440,7 +1455,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       collection: 'fieldviews',
       action: 1,
     };
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result, item);
@@ -1529,6 +1544,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1632,6 +1648,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

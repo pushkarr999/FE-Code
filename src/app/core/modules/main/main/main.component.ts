@@ -75,12 +75,14 @@ export class MainComponent {
   floatingWindowVisible: Boolean = false;
   selectedElement!: FloatingWindowInterface;
   isLoading: Boolean = false;
+  magicModeLoader: boolean = false;
   editMode: boolean = false;
   viewMap!: ViewMapInterface;
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
   existingFields!: Array<{ [key: string]: string }>;
   activatedRouteSubscription!: Subscription;
+  magicModeLoaderSubscription!: Subscription;
 
   magicModePolicy: any = {
     header: {
@@ -1212,148 +1214,9 @@ export class MainComponent {
   };
 
   //---handles resize events to resize gridster of magic mode nav
-  resizeTimeout!: ReturnType<typeof setTimeout>;
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
-    clearTimeout(this.resizeTimeout);
-    this.resizeTimeout = setTimeout(() => {
-      // this.windowWidth = window.innerWidth;
-      this.setTopNavOptions();
-      this.setSideNavOptions();
-    }, 500);
-  }
 
-  //top nav options
-  setTopNavOptions() {
-    if (this.topNav && this.topNav.nativeElement) {
-      const headerWidth = this.topNav.nativeElement.offsetWidth;
-      const headerHeight = this.topNav.nativeElement.offsetHeight;
-
-      this.magicModeTopNavGridsterOptions = {
-        gridType: GridType.Fixed,
-        compactType: CompactType.None,
-        margin: 0,
-        outerMargin: true,
-        outerMarginTop: null,
-        outerMarginRight: null,
-        outerMarginBottom: null,
-        outerMarginLeft: null,
-        useTransformPositioning: true,
-        mobileBreakpoint: 2,
-        minCols: 1,
-        maxCols: 70,
-        minRows: 1,
-        maxRows: 100,
-        maxItemCols: 70,
-        minItemCols: 1,
-        maxItemRows: 100,
-        minItemRows: 1,
-        maxItemArea: 50000,
-        minItemArea: 1,
-        defaultItemCols: 1,
-        defaultItemRows: 1,
-        fixedRowHeight: headerHeight / 8,
-        fixedColWidth: headerWidth / 64,
-        keepFixedHeightInMobile: false,
-        keepFixedWidthInMobile: false,
-        scrollSensitivity: 10,
-        scrollSpeed: 20,
-        enableEmptyCellClick: false,
-        enableOccupiedCellDrop: true,
-        enableEmptyCellContextMenu: true,
-        enableEmptyCellDrop: true,
-        enableEmptyCellDrag: false,
-        emptyCellDragMaxCols: 50,
-        emptyCellDragMaxRows: 50,
-        ignoreMarginInRow: false,
-        draggable: {
-          enabled: false,
-        },
-        resizable: {
-          enabled: false,
-        },
-        swap: true,
-        pushItems: true,
-        disablePushOnDrag: false,
-        disablePushOnResize: false,
-        pushDirections: { north: true, east: true, south: true, west: true },
-        pushResizeItems: false,
-        displayGrid: DisplayGrid.Always,
-        disableWindowResize: false,
-        disableWarnings: false,
-        scrollToNewItems: false,
-      };
-    }
-  }
-
-  setSideNavOptions() {
-    if (this.sideNav && this.sideNav.nativeElement) {
-      const headerWidth = this.sideNav.nativeElement.offsetWidth;
-      const headerHeight = this.sideNav.nativeElement.offsetHeight;
-
-      this.magicModeSideNavGridsterOptions = {
-        gridType: GridType.Fixed,
-        compactType: CompactType.None,
-        margin: 0,
-        outerMargin: true,
-        outerMarginTop: null,
-        outerMarginRight: null,
-        outerMarginBottom: null,
-        outerMarginLeft: null,
-        useTransformPositioning: true,
-        mobileBreakpoint: 2,
-        minCols: 1,
-        maxCols: 1,
-        minRows: 1,
-        maxRows: 1,
-        maxItemCols: 1,
-        minItemCols: 1,
-        maxItemRows: 1,
-        minItemRows: 1,
-        maxItemArea: 1,
-        minItemArea: 1,
-        defaultItemCols: 1,
-        defaultItemRows: 1,
-        fixedRowHeight: headerHeight,
-        fixedColWidth: headerWidth,
-        keepFixedHeightInMobile: false,
-        keepFixedWidthInMobile: false,
-        scrollSensitivity: 10,
-        scrollSpeed: 20,
-        enableEmptyCellClick: false,
-        enableOccupiedCellDrop: true,
-        enableEmptyCellContextMenu: true,
-        enableEmptyCellDrop: true,
-        enableEmptyCellDrag: false,
-        emptyCellDragMaxCols: 50,
-        emptyCellDragMaxRows: 50,
-        ignoreMarginInRow: false,
-        draggable: {
-          enabled: false,
-        },
-        resizable: {
-          enabled: false,
-        },
-        swap: true,
-        pushItems: true,
-        disablePushOnDrag: false,
-        disablePushOnResize: false,
-        pushDirections: { north: true, east: true, south: true, west: true },
-        pushResizeItems: false,
-        displayGrid: DisplayGrid.Always,
-        disableWindowResize: false,
-        disableWarnings: false,
-        scrollToNewItems: false,
-      };
-    }
-  }
   //-----------------------------------------------------------------------------
 
-  ngAfterViewInit() {
-    // console.log("width",this.header.nativeElement.getBoundingRect().width)
-    this.setTopNavOptions();
-    this.setSideNavOptions();
-  }
   makeFloatingWindow() {
     var dragItem = document.querySelector('#item');
     var header = document.querySelector('#header');
@@ -1436,6 +1299,12 @@ export class MainComponent {
       el.style.transform = 'translate3d(' + xPos + 'px, ' + yPos + 'px, 0)';
     }
   }
+
+  ngOnDestroy() {
+    if (this.magicModeLoaderSubscription)
+      this.magicModeLoaderSubscription.unsubscribe();
+  }
+
   ngOnInit() {
     console.log('main component init', this.router);
     // this.openExpressionBuilder();
@@ -1449,6 +1318,14 @@ export class MainComponent {
       .subscribe((data) => {
         // this.getViewMap('00000004');
       });
+
+    this.magicModeLoaderSubscription = this.commonService
+      .getMagicModeLoaderListener()
+      .subscribe((data) => {
+        console.log('This is the magic mode loader', data);
+        this.magicModeLoader = data;
+      });
+
     this.makeFloatingWindow();
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     this.commonService.setBreadcrumb(this.breadcrumb);
@@ -1601,7 +1478,7 @@ export class MainComponent {
         this.toggleWindow();
       });
 
-    this.getViewMap('00000004');
+    this.getViewMap('');
     // setTimeout(() => {
     //   console.log('Timeout for navbar API', this.editMode);
     //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar

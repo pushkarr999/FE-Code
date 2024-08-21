@@ -78,10 +78,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
   callResize = false;
   autoResizing = false;
   columnReordering = false;
+  tableSelected = false;
   selectedSubscription!: Subscription;
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
   autoResizeSubscription!: Subscription;
+  tableDataLoader!: Subscription;
   widgetDeletedSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
   lastColumn!: FieldInterface | undefined;
@@ -162,6 +164,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   changedItems: any = {};
   resizedItems: any = {};
   gridInitialized: boolean = false;
+  isLoading: boolean = false;
 
   tableFieldDragStop: boolean = false;
   tableFieldResizeStop: boolean = false;
@@ -484,7 +487,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.clonedPreviousStateOfGridHashMapForResize,
       resizedItems,
     );
-
+    this.commonService.setMagicModeLoaderListener(true);
     keys.forEach((key: string, index) => {
       let indexOfKey =
         this.sortedPreviousStateOfGridHashMapForResize.indexOf(key);
@@ -593,6 +596,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               console.log('field updated', fieldViewResult);
             },
             (error: any) => {
+              this.commonService.setMagicModeLoaderListener(false);
               console.log('!! error from updateAPI', error);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
@@ -1034,6 +1038,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
       });
 
+    this.tableDataLoader = this.commonService
+      .getTableDataLoader()
+      .subscribe((emit: boolean) => {
+        console.log('Loader done', emit);
+
+        this.isLoading = emit;
+      });
+
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
@@ -1230,7 +1242,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'tableBorder',
           );
-
+          this.tableSelected = true;
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined) {
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
           }
@@ -1249,6 +1262,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
             field: this.columns[elementKey.key],
             action: 'edit',
           });
+
+          this.commonService.setMagicModeLoaderListener(true);
           this.itemSelected = true;
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
@@ -1374,6 +1389,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'tableBorder',
           );
+          this.tableSelected = true;
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
         }
@@ -1388,6 +1404,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             preSelectedElement.key + this.gridKey + 'tableBorder',
           );
           console.log('Inside third if', element);
+          this.tableSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -1402,6 +1419,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             preSelectedElement.key + this.gridKey + 'tableBorder',
           );
           console.log('Inside third if', element);
+          this.tableSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -1428,6 +1446,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               gridKey: '',
             });
           }, 100);
+          this.tableSelected = false;
           console.log('Inside fourth if', element);
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
@@ -1451,6 +1470,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             });
           }, 100);
           // console.log('add tab if', element);
+          this.tableSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -1815,7 +1835,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         ],
       };
     }
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.delete(data).subscribe(
       (result) => {
         console.log('!! response from delete', result);
@@ -1891,6 +1911,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               });
             },
             (error: any) => {
+              this.commonService.setMagicModeLoaderListener(false);
               console.log('!! error from updateAPI', error);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
@@ -1936,7 +1957,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].rows = 1;
       fieldViews['1240']['layout'].cols = 5;
-
+      this.commonService.setMagicModeLoaderListener(true);
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingFields' &&
@@ -1947,7 +1968,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       droppedElement['layout'].y = itemComponent.y;
       droppedElement['layout'].rows = 1;
       droppedElement['layout'].cols = 5;
-
+      this.commonService.setMagicModeLoaderListener(true);
       this.createFieldViews(itemComponent, droppedElement, 'existingField');
     } else {
       this.throwError('Cannot add same field twice');
@@ -2024,6 +2045,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.updateViewMap(fieldId, fieldKey, fieldviews_id, fieldViews);
       },
       (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
       },
     );
@@ -2085,6 +2107,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         // this.tableFieldChanged(this.changedItems);
       },
       (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
       },
     );
@@ -2184,6 +2207,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 console.log('field updated', fieldViewResult);
               },
               (error: any) => {
+                this.commonService.setMagicModeLoaderListener(false);
                 console.log('!! error from updateAPI', error);
                 this.snackBar.openFromComponent(ToasterComponent, {
                   duration: 5000,
@@ -2275,6 +2299,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 console.log('field updated', fieldViewResult);
               },
               (error: any) => {
+                this.commonService.setMagicModeLoaderListener(false);
                 console.log('!! error from updateAPI', error);
                 this.snackBar.openFromComponent(ToasterComponent, {
                   duration: 5000,
@@ -2374,6 +2399,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   console.log('field updated', fieldViewResult);
                 },
                 (error: any) => {
+                  this.commonService.setMagicModeLoaderListener(false);
                   console.log('!! error from updateAPI', error);
                   this.snackBar.openFromComponent(ToasterComponent, {
                     duration: 5000,
@@ -2415,6 +2441,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.createNewFieldViews(fieldViews, result.data[0].data);
       },
       (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
       },
     );
@@ -2467,6 +2494,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         // this.insertInViewMap(viewMapObj, field, result.savedData);
       },
       (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
       },
     );
@@ -2594,6 +2622,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   repositionColumns(item: GridStackNode[]) {
+    this.commonService.setMagicModeLoaderListener(true);
     if (this.magicModeEnabled) {
       let hamKeys = this.grid
         .getGridItems()
@@ -2694,6 +2723,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               this.backendService.updateAPI(fieldViewData).subscribe(
                 (fieldViewResult: any) => {
                   if (i == changedKeys.length - 1) {
+                    // this.commonService.setMagicModeLoaderListener(false);
                     this.commonService.changePage(0);
                   }
                   this.snackBar.openFromComponent(ToasterComponent, {
@@ -2725,6 +2755,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             }
           } else {
             if (i == changedKeys.length - 1) {
+              // this.commonService.setMagicModeLoaderListener(false);
               this.commonService.changePage(0);
             }
           }
