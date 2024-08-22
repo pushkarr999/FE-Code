@@ -1658,7 +1658,12 @@ export class UiBuilderComponent {
                   //this is for loader
                   this.commonService.setMagicModeLoaderListener(false);
                 }
-                console.log('!!response from updateApi', fieldViewResult);
+                console.log(
+                  '!!response from updateApi',
+                  fieldViewResult,
+                  index,
+                  changedKeys.length,
+                );
               },
               (err: any) => {
                 this.commonService.setMagicModeLoaderListener(false);
@@ -1782,14 +1787,14 @@ export class UiBuilderComponent {
 
   selectItem(item: string, id: string = '', event?: any) {
     if (event != undefined) event.stopPropagation();
-    console.log('Selected item ', item);
-    const presetElement = this.commonService.getSelectedElementKey();
-    const element = document.getElementById(
-      presetElement.key + presetElement.gridKey + 'ui',
-    );
-    if (!!element) {
-      this.renderer.setStyle(element, 'border', 'none');
-    }
+    // console.log('Selected item ', item);
+    // const presetElement = this.commonService.getSelectedElementKey();
+    // const element = document.getElementById(
+    //   presetElement.key + presetElement.gridKey + 'ui',
+    // );
+    // if (!!element) {
+    //   this.renderer.setStyle(element, 'border', 'none');
+    // }
     if (id == 'saved') {
       // this.commonService.setSelectedElement({});
       // this.commonService.setSelectedElementKey({

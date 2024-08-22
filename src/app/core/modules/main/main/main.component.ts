@@ -1500,59 +1500,6 @@ export class MainComponent {
       )
       .join('&');
   }
-  gridsterOptions: GridsterConfig = {
-    gridType: GridType.VerticalFixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: 60,
-    maxCols: 60,
-    minRows: 1,
-    maxRows: 100,
-    maxItemCols: 60,
-    minItemCols: 1,
-    maxItemRows: 100,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 16,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: false,
-    },
-    resizable: {
-      enabled: false,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.Always,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
   gridsterPolicy: { [key: string]: FieldInterface } = {
     h1Medium: {
       valRepresentation: 0,
@@ -2273,60 +2220,49 @@ export class MainComponent {
           firstObj,
         );
         console.log('url inside main', this.router.url);
-
-        const modelExists = this.checkModelExist(this.navbarPolicy['body']);
+	const modelExists = this.checkModelExist(this.navbarPolicy['body']);
         if (modelExists) {
-          if (this.router.url.includes('main')) {
-            let lowestYChild: any | null = null;
-            console.log(
-              'Navbar body ',
-              structuredClone(this.navbarPolicy.body),
-            );
-            // for (const key in this.navbarPolicy.body) {
-            //   console.log(
-            //     'Current child for main route ',
-            //     this.navbarPolicy.body[key]
-            //   );
-            //   if (
-            //     this.navbarPolicy.body[key] &&
-            //     this.navbarPolicy.body[key]['1240'] &&
-            //     this.navbarPolicy.body[key]['1240'].layout
-            //   ) {
-            //     let currentChild = this.navbarPolicy.body[key]['1240'];
-            //     console.log('Current child within condition ', currentChild);
-            //     if (
-            //       (lowestYChild === null &&
-            //         currentChild.valRepresentation != 14) ||
-            //       (lowestYChild !== null &&
-            //         currentChild.layout.y < lowestYChild.layout.y &&
-            //         currentChild.valRepresentation != 14) // CHECK IF ACCORDION
-            //     ) {
-            //       console.log('LOWEEST Y CHILD ', currentChild);
-            //       lowestYChild = currentChild;
-            //     }
-            //   }
-            // }
-            lowestYChild = this.getFirstModel(
+        if (this.router.url.includes('main')) {
+          // this.setBreadcrumb()
+          let lowestYChild: any | null = null;
+          //for (const key in this.navbarPolicy.body) {
+            //if (
+              //this.navbarPolicy.body[key] &&
+              //this.navbarPolicy.body[key]['1240'] &&
+              //this.navbarPolicy.body[key]['1240'].layout
+           // ) {
+             // let currentChild = this.navbarPolicy.body[key]['1240'];
+              //if (
+                //lowestYChild === null ||
+                //(currentChild.layout.y < lowestYChild.layout.y &&
+                  //currentChild.valRepresentation != 14) // CHECK IF ACCORDION
+              //) {
+                //console.log('LOWEEST Y CHILD ', currentChild);
+                //lowestYChild = currentChild;
+              //}
+            //}
+          //}
+ 	     lowestYChild = this.getFirstModel(
               this.navbarPolicy['body'],
               lowestYChild,
             );
-            console.log(
-              'First object in navbarpolicy',
-              lowestYChild,
-              lowestYChild.key,
-            );
-            let urlView: string = VIEW_URL_ENUM[lowestYChild.defaultView];
-            // if(lowestYChild.defaultView=="1"){
-            //   urlView="list"
-            // }
-            // else if(lowestYChild.defaultView=="2"){
-            //   urlView="detail"
-            // }
+          console.log(
+            'First object in navbarpolicy',
+            lowestYChild,
+            lowestYChild.key,
+          );
+          let urlView: string = VIEW_URL_ENUM[lowestYChild.defaultView];
+          // if(lowestYChild.defaultView=="1"){
+          //   urlView="list"
+          // }
+          // else if(lowestYChild.defaultView=="2"){
+          //   urlView="detail"
+          // }
 
-            let queryParams: { [key: string]: string | boolean } = {
-              key: lowestYChild.key,
-              collection: lowestYChild.key,
-            };
+           let queryParams: { [key: string]: string | boolean } = {
+            key: lowestYChild.key,
+            collection: lowestYChild.key,
+          };
             if (this.magicModeEnabled) queryParams['magic'] = true;
 
             // this.commonService.callCta(lowestYChild);
@@ -2334,12 +2270,39 @@ export class MainComponent {
               this.navbarPolicy['body'],
               queryParams['key'] as string,
             );
-            this.router
-              .navigateByUrl('/loader', { skipLocationChange: true })
-              .then(() => {
-                this.router.navigate([urlView], { queryParams });
-              });
-          } else {
+          let queryParam: any = lowestYChild?.cta['click']?.detail?.data?.params;
+        if (this.magicModeEnabled) {
+          queryParam = { ...queryParam, magic: true };
+        }
+        if (urlView.includes('list')) {
+          console.log('urlInCtaListener ', lowestYChild.key);
+          queryParam = {
+            ...queryParam,
+            key: lowestYChild.key,
+          };
+          this.commonService.setNavigationKey(lowestYChild.key as string);
+        } else {
+          console.log(
+            'urlInCtaListener ',
+            lowestYChild,
+            this.commonService.getNavigationKey(),
+          );
+
+          queryParam = {
+            ...queryParam,
+            key: this.commonService.getNavigationKey(),
+          };
+        }
+          // this.commonService.callCta(lowestYChild);
+          console.log("for setbreadcrumb lowestchild",lowestYChild,urlView,queryParams);
+          this.setBreadCrumb(lowestYChild,urlView,queryParam)
+          this.router
+            .navigateByUrl('/loader', { skipLocationChange: true })
+            .then(() => {
+              this.router.navigate([urlView], { queryParams });
+            });
+        } //correct till here
+	else {
             const key = this.route.snapshot.queryParams['key'];
             this.navbarPolicy['body'] = this.setSelectedModel(
               this.navbarPolicy['body'],
@@ -2355,19 +2318,19 @@ export class MainComponent {
             //     }
             //   }
             // }
-          }
+        }
 
-          this.route.queryParams.subscribe((params) => {
-            if (params['magic'] != undefined) {
-              this.magicModeEnabled = params['magic'];
-              if (this.magicModeEnabled) {
-                setTimeout(() => {
-                  this.openMagicMode();
-                }, 200);
-              }
+        this.route.queryParams.subscribe((params) => {
+          if (params['magic'] != undefined) {
+            this.magicModeEnabled = params['magic'];
+            if (this.magicModeEnabled) {
+              setTimeout(() => {
+                this.openMagicMode();
+              }, 200);
             }
-          });
-        } else {
+          }
+        });
+      } else {
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
             horizontalPosition: 'start',
@@ -2902,3 +2865,4 @@ export class MainComponent {
     this.router.navigate(['/chooseOrg']);
   }
 }
+
