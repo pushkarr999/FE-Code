@@ -59,7 +59,7 @@ export class AccordionComponent implements AfterViewInit {
   @Input() element!: FieldInterface;
   @Input() gridsterPolicy!: { [key: string]: FieldInterface };
   @Input() child!: { [key: string]: FieldInterface };
-  @Input() viewMapId: string = '00000004';
+  @Input() viewMapId: string = '';
   @Input() gridKey!: string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() gridFieldKey!: string;
@@ -181,6 +181,7 @@ export class AccordionComponent implements AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'accordion',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -296,6 +297,8 @@ export class AccordionComponent implements AfterViewInit {
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
           : '';
+        let element: any = document.getElementById(this.element._id || '');
+
         console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
@@ -303,30 +306,28 @@ export class AccordionComponent implements AfterViewInit {
           this.modelWidgetDropped = true;
         }
 
+        if (element) {
+          //Mouse over/leave event
+          const mouseOverHandler = (event: MouseEvent) =>
+            this.onMouseOver(event, element);
+          const mouseLeaveHandler = (event: MouseEvent) =>
+            this.onMouseLeave(event, element);
+
+          element.addEventListener('mouseover', mouseOverHandler);
+          element.addEventListener('mouseleave', mouseLeaveHandler);
+
+          // Store the handlers to remove them later
+          this.eventHandlers.set(element, {
+            mouseover: mouseOverHandler,
+            mouseleave: mouseLeaveHandler,
+          });
+        }
+
         if (
           ACCORDION_FIELDS[obj.element.id] == true ||
           ACCORDION_FIELDS[obj.element.id].includes(id)
         ) {
-          let element: any = document.getElementById(this.element._id || '');
           console.log('element in ui-builder: ', element, this.element);
-
-          if (element) {
-            //Mouse over/leave event
-            const mouseOverHandler = (event: MouseEvent) =>
-              this.onMouseOver(event, element);
-            const mouseLeaveHandler = (event: MouseEvent) =>
-              this.onMouseLeave(event, element);
-
-            element.addEventListener('mouseover', mouseOverHandler);
-            element.addEventListener('mouseleave', mouseLeaveHandler);
-
-            // Store the handlers to remove them later
-            this.eventHandlers.set(element, {
-              mouseover: mouseOverHandler,
-              mouseleave: mouseLeaveHandler,
-            });
-          }
-
           // Observe changes in the child elements of the host element
 
           // Define a new CSS class
@@ -710,6 +711,22 @@ export class AccordionComponent implements AfterViewInit {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+          let elementN: any = document.getElementById(this.element._id || '');
+          console.log('Cleared event handlers', this.eventHandlers, elementN);
+          if (elementN) {
+            this.onMouseOverToggle = false;
+            // Remove all event listeners
+            this.eventHandlers.forEach((handlers, elementN) => {
+              console.log('These are the events', handlers.mouseover);
+              elementN.removeEventListener('mouseover', handlers.mouseover);
+              elementN.removeEventListener('mouseleave', handlers.mouseleave);
+            });
+            if (previousWidget.el)
+              this.commonService.setWidgetDragStop(event, previousWidget?.el);
+            // Clear the event handlers map
+            this.eventHandlers.clear();
+          }
+
           //delete dropped widget
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
@@ -942,7 +959,7 @@ export class AccordionComponent implements AfterViewInit {
     //   // viewMapId: this.viewMapId.substring(0, 8),
     // };
     console.log('Create Schema API called');
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.createSchema(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
@@ -1069,7 +1086,7 @@ export class AccordionComponent implements AfterViewInit {
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.child[key].fieldviews_id]]],
           };
-
+          // this.commonService.setMagicModeLoaderListener(true);
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
               console.log('!! response from updateAPI', fieldViewResult);
@@ -1090,6 +1107,7 @@ export class AccordionComponent implements AfterViewInit {
                     this.commonService.setHandleAccordionDelete(
                       this.element._id,
                     );
+                    this.commonService.setMagicModeLoaderListener(false);
                     console.log('Change form now');
                   }
                 }
@@ -1098,6 +1116,7 @@ export class AccordionComponent implements AfterViewInit {
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
+              this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -1175,6 +1194,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1275,6 +1295,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1315,7 +1336,7 @@ export class AccordionComponent implements AfterViewInit {
       collection: 'fields',
       action: 1,
     };
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
@@ -1332,6 +1353,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1497,13 +1519,15 @@ export class AccordionComponent implements AfterViewInit {
   }
 
   expansionPanelOpened() {
-    console.log('ExpansionPanelOpened', this.element._id);
+    console.log('ExpansionPanelOpened', this.element);
+    this.element.stroke = true;
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }
 
   expansionPanelClosed() {
-    console.log('ExpansionPanelOpened', this.element._id);
+    console.log('ExpansionPanelClosed', this.element);
+    this.element.stroke = false;
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'close');
   }

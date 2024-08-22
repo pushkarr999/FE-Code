@@ -17,7 +17,7 @@
   background-color: var(--magic-button-hover-color) !important;
 }
 
-.buttonStyle:active:not(.disabled){
+.buttonStyle:active:not(.disabled) {
   background-color: var(--magic-button-click-color) !important;
 }
 

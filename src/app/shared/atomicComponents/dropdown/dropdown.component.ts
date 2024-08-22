@@ -17,6 +17,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class DropdownComponent implements OnInit, ControlValueAccessor {
   @Input() element: any = {};
+  @Input() magicModeEnabled!: boolean;
   @Input() isLoading: boolean = false;
   ngOnInit(): void {
     console.log('DROPDOWN INIT ', this.element);

@@ -1,9 +1,12 @@
-<div class="navbarview">
+<div class="navbarview" *ngIf="!isLoading">
   <app-navbar
     class="navbar"
     *ngIf="!isLoading"
     [policy]="navbarPolicy"
     [viewMap]="viewMap"
     [navBarPolicy]="navbarPolicy"
+    [magicMode]="magicModeEnabled"
+    [viewMapId]="viewMapId"
   ></app-navbar>
 </div>
+<div class="navbarLoader" *ngIf="isLoading"></div>

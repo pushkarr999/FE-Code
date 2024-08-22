@@ -18,6 +18,13 @@ export class IconRegistryService {
         '../assets/images/circum_edit.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'valOptionEdit',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/ValOptionEdit.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'saveBlue',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -260,6 +267,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'navbar',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/navbar.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'delete',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/delete.svg', //svg resource
@@ -311,6 +324,18 @@ export class IconRegistryService {
       'next',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/Next.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'paginatorNext',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/PaginatorNext.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'paginatorPrevious',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/PaginatorPrevious.svg', //svg resource
       ),
     );
 

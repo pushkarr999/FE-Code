@@ -1,4 +1,3 @@
-
 .magictextareaContainer {
   textarea {
     resize: none;
@@ -11,7 +10,6 @@
     font-family: Poppins !important;
     height: 90% !important;
   }
-  
   textarea::placeholder {
     margin-top: 0.5rem !important;
     color: #adb5bd !important;
@@ -28,7 +26,7 @@
     position: relative;
     background-color: #535456;
     border-radius: 4px;
-    overflow: auto;
+    overflow: hidden;
   }
 
   ::-webkit-scrollbar {

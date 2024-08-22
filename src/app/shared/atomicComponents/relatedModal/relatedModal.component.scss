@@ -139,6 +139,7 @@
       align-items: center;
       width: 100%;
       border-bottom: 1px solid #6b7076;
+      cursor: pointer !important;
     }
     .relationalButton.type:hover {
       background: #434345;
@@ -151,6 +152,7 @@
       justify-content: center;
       align-items: center;
       background-color: #535456;
+      cursor: pointer !important;
     }
   }
 

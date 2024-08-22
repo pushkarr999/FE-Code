@@ -1,5 +1,13 @@
 <!-- this is the main screen div -->
-<app-loader class="loader" *ngIf="isLoading == true"></app-loader>
+<app-loader
+  class="loader"
+  *ngIf="isLoading == true || magicModeLoader == true"
+  [type]="isLoading ? 'user' : 'magic'"
+  [ngStyle]="{
+    'background-color': isLoading ? 'white' : '#D6DBE1',
+  }"
+></app-loader>
+
 <div *ngIf="isLoading != true" id="mainContainer" class="magicModeContainer">
   <!-- <div id="item" *ngIf="false">
     <div class="header">

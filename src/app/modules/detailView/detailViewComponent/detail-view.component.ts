@@ -42,7 +42,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   collection!: string;
   genericContainerHeight: number = 0;
   isMagicModeEnabled: boolean = false;
-  isBodyLoading!: boolean;
+  isBodyLoading: boolean = true;
   noViewMapFound: boolean = false;
   fields!: FieldInterface[];
   fieldViews!: FieldInterface[];
@@ -62,7 +62,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       body: {},
       footer: {},
     };
-  gridstackHeaderOptions: any= {
+  gridstackHeaderOptions: any = {
     staticGrid: true,
     animate: false,
     handle: '.drag',
@@ -417,7 +417,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}'`},
+      fields: { ...newFieldFormat, query: `_id eq '${this.resourceId}'` },
       fieldViews: fieldviews_id,
 
       collection: this.collection,
@@ -507,6 +507,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             });
           }
           this.genericContainerHeight = this.genericContainerHeight * 24;
+
           console.log('These are rows in common', this.genericContainerHeight);
         }
         if (this.viewMap) {
@@ -524,12 +525,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           'New gridster after footer',
           structuredClone(this.gridsterPolicy),
         );
+        this.commonService.setMagicModeLoaderListener(false);
         if (isGeneric) {
           this.makeGenericPolicy();
         } else this.makePolicy();
       },
       (error) => {
         console.log('!! error from read', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.isBodyLoading = false;
         this.isLoading = false;
       },

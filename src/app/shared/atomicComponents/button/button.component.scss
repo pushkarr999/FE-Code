@@ -26,15 +26,15 @@
   background-color: var(--button-hover-color);
 }
 
-.button:active {
+.buttonStyle:active {
   background-color: var(--button-click-color);
 }
-.disabled{
+.disabled {
   background-color: black !important;
 }
 
 .buttonStyle:disabled {
-  stroke: var(--button-disabled-color)
+  stroke: var(--button-disabled-color);
 }
 
 .buttonStyle:active {
@@ -58,6 +58,7 @@
 
 .labelButton {
   margin: 0.25rem;
+  font-family: "Poppins";
   color: inherit;
   font-size: var(--button-font-size);
   font-weight: var(--button-font-weight);

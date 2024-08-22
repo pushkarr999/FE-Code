@@ -8,7 +8,7 @@ import {
   makeGridsterPolicy,
   newGETFormat,
 } from 'src/app/utilities/helpers';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-navbar-view',
   templateUrl: './navbar-view.component.html',
@@ -20,10 +20,11 @@ export class NavbarViewComponent {
   fieldProjection: any;
   magicModeEnabled: any;
   isLoading: boolean = false;
+  viewMapId: string = '';
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private route: ActivatedRoute,
+    private route: Router,
   ) {}
 
   navbarPolicy: any = {
@@ -44,6 +45,8 @@ export class NavbarViewComponent {
 
     //   }
     // });
+    if (this.route.url.includes('magic=true')) this.magicModeEnabled = true;
+    else this.magicModeEnabled = false;
     this.getViewMap();
     this.commonService.getPageListener().subscribe((data) => {
       this.getViewMap();
@@ -69,13 +72,10 @@ export class NavbarViewComponent {
     this.isLoading = true;
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
-        this.isLoading = false;
-
         console.log('!! response from read', result);
 
-        this.isLoading = false;
-
         this.viewMap = result.result.viewmaps[0].view;
+        this.viewMapId = result.result.viewmaps[0]._id;
         this.sourceCollection = result.result.viewmaps[0].source;
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
@@ -184,6 +184,7 @@ export class NavbarViewComponent {
           result.result.fieldView,
           {},
         );
+        this.navbarPolicy = structuredClone(this.navbarPolicy);
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         console.log('NAVBAR POLICY SETED', this.navbarPolicy, this.viewMap);
       },

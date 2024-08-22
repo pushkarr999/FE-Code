@@ -21,9 +21,9 @@ export class DeleteFilterModalComponent {
       color: '#F36565',
       '--button-hover-color': '#F8F9FA',
       '--button-click-color': '#E9ECEF',
-      '--button-disabled-color':'#000000',
-      'font-family':'poppins',
-      'font-weight':'400'
+      '--button-disabled-color': '#000000',
+      'font-family': 'poppins',
+      'font-weight': '400',
     },
     fIcon: 'magicDelete',
     valRepresentation: 2,

@@ -1,19 +1,25 @@
 .paginator {
   display: flex;
-    align-content: center;
-    justify-content: end;
-    margin-right: 10px;
-    flex-wrap: wrap;
-    font-weight: 400;
-    font-size: 12px;
-    align-items: center;
-    color:#6C757D;
-    margin-top: 12px;
+  align-content: center;
+  justify-content: end;
+  margin-right: 10px;
+  flex-wrap: wrap;
+  font-weight: 400;
+  font-size: 12px;
+  align-items: center;
+  color: #6c757d;
+  margin-top: 12px;
   .navigation {
     cursor: pointer;
+    width: 16px !important;
+    height: 16px !important;
+    // stroke:#6C757D
   }
   .disabled {
     cursor: not-allowed;
+    width: 16px !important;
+    height: 16px !important;
+    stroke: #dee2e6;
   }
 }
 
