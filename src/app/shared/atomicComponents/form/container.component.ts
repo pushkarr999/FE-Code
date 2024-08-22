@@ -173,7 +173,7 @@ export class ContainerComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   private eventHandlers = new Map<
@@ -237,7 +237,7 @@ export class ContainerComponent {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'container',
+              preSelectedElement.key + this.gridKey + 'container'
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -257,7 +257,7 @@ export class ContainerComponent {
           'Selected Element',
           elementKey,
           preSelectedElement,
-          this.child,
+          this.child
         );
 
         if (
@@ -276,7 +276,7 @@ export class ContainerComponent {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
           const element = document.getElementById(
-            elementKey.key + this.gridKey + 'container',
+            elementKey.key + this.gridKey + 'container'
           );
           this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
@@ -290,7 +290,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container',
+            preSelectedElement.key + this.gridKey + 'container'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -304,7 +304,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container',
+            preSelectedElement.key + this.gridKey + 'container'
           );
           console.log('Inside third if', element);
           if (element !== undefined && element !== null)
@@ -319,7 +319,7 @@ export class ContainerComponent {
           this.child[preSelectedElement.key] !== undefined
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container',
+            preSelectedElement.key + this.gridKey + 'container'
           );
           this.commonService.handleSelect({
             field: this.child[preSelectedElement.key],
@@ -345,7 +345,7 @@ export class ContainerComponent {
           elementKey.key == 'addTab'
         ) {
           const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'container',
+            preSelectedElement.key + this.gridKey + 'container'
           );
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
@@ -370,7 +370,7 @@ export class ContainerComponent {
             'This is deleted',
             widget,
 
-            element.fieldviews_id,
+            element.fieldviews_id
           );
           console.log('This is the node', widget.gridstackNode.id);
 
@@ -425,18 +425,18 @@ export class ContainerComponent {
                 if (this.viewMap != undefined) {
                   removedFieldViewId = removeFromViewMap(
                     this.viewMap['body'],
-                    element.fieldviews_id,
+                    element.fieldviews_id
                   );
                   if (this.viewMap['header'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['header'],
-                      element.fieldviews_id,
+                      element.fieldviews_id
                     );
                   }
                   if (this.viewMap['footer'] && !removedFieldViewId) {
                     removedFieldViewId = removeFromViewMap(
                       this.viewMap['footer'],
-                      element.fieldviews_id,
+                      element.fieldviews_id
                     );
                   }
                 }
@@ -488,7 +488,7 @@ export class ContainerComponent {
                           title: error.error.message,
                         },
                       });
-                    },
+                    }
                   );
                 }
               },
@@ -503,7 +503,7 @@ export class ContainerComponent {
                     title: error.error.message,
                   },
                 });
-              },
+              }
             );
           }
         });
@@ -785,7 +785,7 @@ export class ContainerComponent {
         console.log(
           'Changed Items in container',
           changedItems,
-          this.containerFieldChangeDueMagicModeToggle,
+          this.containerFieldChangeDueMagicModeToggle
         );
         setTimeout(() => {
           this.containerFieldChangeDueMagicModeToggle = false;
@@ -797,7 +797,7 @@ export class ContainerComponent {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode,
+          newWidget: GridStackNode
         ) => {
           let elementN: any = document.getElementById(this.element.key || '');
           console.log('Cleared event handlers', this.eventHandlers, elementN);
@@ -821,7 +821,7 @@ export class ContainerComponent {
 
           console.log('Listening to events in container dropped');
           let contentElement = previousWidget.el?.querySelector(
-            '.grid-stack-content',
+            '.grid-stack-content'
           );
           let id: string = contentElement ? contentElement.id : '';
           let dropId = previousWidget.el?.id || '';
@@ -858,7 +858,7 @@ export class ContainerComponent {
           } else {
             console.log(
               'Ineligible item dropped onto grid; reverting...',
-              this.previousStateOfGrid,
+              this.previousStateOfGrid
             );
             if (newWidget.el) {
               // this.grid.removeAll();
@@ -877,7 +877,7 @@ export class ContainerComponent {
               this.commonService.setWidgetDropped(previousWidget.el);
             }
           }
-        },
+        }
       );
       this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
@@ -995,7 +995,7 @@ export class ContainerComponent {
             flattenObj(this.child[childKey]),
             fields,
             fieldViews,
-            extra,
+            extra
           );
           fieldViews = unflattenObject(fieldViews);
           fieldViews[1240].layout.y += 2;
@@ -1038,7 +1038,7 @@ export class ContainerComponent {
 
     console.log(
       'This is total form updates after delete',
-      this.totalFormUpdatesAfterDelete,
+      this.totalFormUpdatesAfterDelete
     );
 
     if (this.totalFormUpdatesAfterDelete == 0) {
@@ -1058,7 +1058,7 @@ export class ContainerComponent {
           flattenObj(this.child[childKey]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
         fieldViews[1240].layout.y -= 2;
@@ -1088,7 +1088,7 @@ export class ContainerComponent {
       flattenObj(this.child[formKey]),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows += 2;
@@ -1120,7 +1120,7 @@ export class ContainerComponent {
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdates,
+          this.totalFormUpdates
         );
       },
       (error: any) => {
@@ -1136,7 +1136,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      },
+      }
     );
   }
 
@@ -1149,7 +1149,7 @@ export class ContainerComponent {
       flattenObj(this.child[formKey]),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows -= 2;
@@ -1182,7 +1182,7 @@ export class ContainerComponent {
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdates,
+          this.totalFormUpdates
         );
       },
       (error: any) => {
@@ -1198,7 +1198,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      },
+      }
     );
   }
 
@@ -1220,7 +1220,7 @@ export class ContainerComponent {
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdates,
+          this.totalFormUpdates
         );
         if (this.totalFormUpdates == 0) {
           this.updateDroppedFormHeight(formKey);
@@ -1239,7 +1239,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      },
+      }
     );
   }
 
@@ -1261,7 +1261,7 @@ export class ContainerComponent {
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdatesAfterDelete,
+          this.totalFormUpdatesAfterDelete
         );
         if (this.totalFormUpdatesAfterDelete == 0) {
           this.updateDroppedFormHeightAfterDelete(formKey);
@@ -1280,7 +1280,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      },
+      }
     );
   }
 
@@ -1288,21 +1288,18 @@ export class ContainerComponent {
     let maxHeight: number;
     let maxHeight0: number = 0;
     let maxHeight1: number = 0;
-    let allGridItems = this.grid.getGridItems().reduce(
-      (acc, item) => {
-        const gridItem = {
-          x: parseInt(item.getAttribute('gs-x') || '1'),
-          y: parseInt(item.getAttribute('gs-y') || '1'),
-          h: parseInt(item.getAttribute('gs-h') || '1'),
-          id: item.id,
-          w: parseInt(item.getAttribute('gs-w') || '1'),
-          el: item,
-        };
-        if (gridItem.id) acc[gridItem.id] = gridItem;
-        return acc;
-      },
-      {} as { [key: string]: any },
-    );
+    let allGridItems = this.grid.getGridItems().reduce((acc, item) => {
+      const gridItem = {
+        x: parseInt(item.getAttribute('gs-x') || '1'),
+        y: parseInt(item.getAttribute('gs-y') || '1'),
+        h: parseInt(item.getAttribute('gs-h') || '1'),
+        id: item.id,
+        w: parseInt(item.getAttribute('gs-w') || '1'),
+        el: item,
+      };
+      if (gridItem.id) acc[gridItem.id] = gridItem;
+      return acc;
+    }, {} as { [key: string]: any });
 
     console.log('These are all the grid items', allGridItems);
 
@@ -1462,7 +1459,7 @@ export class ContainerComponent {
       changedItem,
       this.child,
       objectKeys0,
-      objectKeys1,
+      objectKeys1
     );
     this.commonService.setMagicModeLoaderListener(true);
     changedKeys.forEach((key: string) => {
@@ -1474,7 +1471,7 @@ export class ContainerComponent {
           flattenObj(this.child[key]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -1530,7 +1527,7 @@ export class ContainerComponent {
                 },
               });
               console.log('error while updating', error);
-            },
+            }
           );
         }
         console.log('This is the changed fieldview', fieldViews);
@@ -1619,7 +1616,7 @@ export class ContainerComponent {
           },
         });
         console.log('search error: ', error);
-      },
+      }
     );
   }
 
@@ -1690,7 +1687,7 @@ export class ContainerComponent {
             title: error.error.message,
           },
         });
-      },
+      }
     );
   }
 
@@ -1747,7 +1744,7 @@ export class ContainerComponent {
             title: error.error.message,
           },
         });
-      },
+      }
     );
   }
 
@@ -1827,7 +1824,7 @@ export class ContainerComponent {
             title: error.error.message,
           },
         });
-      },
+      }
     );
 
     let newField = { ...field, ...fieldView.view };
@@ -1874,7 +1871,7 @@ export class ContainerComponent {
           'inside iffff x0',
           maxHeightX1,
           droppedItemrow,
-          maxHeightX2,
+          maxHeightX2
         );
         if (maxHeightX1 - droppedItemrow >= maxHeightX2) {
           this.updateContainerHeight(droppedItemrow + 2);
@@ -1886,7 +1883,7 @@ export class ContainerComponent {
           this.updateContainerHeight(maxHeightX1 - maxHeightX2 + 1);
           console.log(
             'dropping in x0, extra excess height:',
-            maxHeightX1 + droppedItemrow - maxHeightX2,
+            maxHeightX1 + droppedItemrow - maxHeightX2
           );
         }
       }
@@ -1896,7 +1893,7 @@ export class ContainerComponent {
           'inside iffff x1',
           maxHeightX2 - droppedItemrow,
           droppedItemrow,
-          maxHeightX1,
+          maxHeightX1
         );
         if (maxHeightX2 - droppedItemrow >= maxHeightX1) {
           this.updateContainerHeight(droppedItemrow + 2);
@@ -1908,7 +1905,7 @@ export class ContainerComponent {
           this.updateContainerHeight(maxHeightX2 - maxHeightX1 + 1);
           console.log(
             'dropping in x1, extra excess height:',
-            maxHeightX2 - maxHeightX1,
+            maxHeightX2 - maxHeightX1
           );
         }
         // this.updateContainerHeight(2)
@@ -1949,7 +1946,7 @@ export class ContainerComponent {
           'inside iffff x0',
           maxHeightX1,
           droppedItemrow,
-          maxHeightX2,
+          maxHeightX2
         );
         if (maxHeightX1 - droppedItemrow >= maxHeightX2) {
           this.updateContainerHeight(-(droppedItemrow + 2));
@@ -1961,7 +1958,7 @@ export class ContainerComponent {
           this.updateContainerHeight(-(maxHeightX1 - maxHeightX2 + 1));
           console.log(
             'dropping in x0, extra excess height:',
-            maxHeightX1 + droppedItemrow - maxHeightX2,
+            maxHeightX1 + droppedItemrow - maxHeightX2
           );
         }
       }
@@ -1971,7 +1968,7 @@ export class ContainerComponent {
           'inside iffff x1',
           maxHeightX2 - droppedItemrow,
           droppedItemrow,
-          maxHeightX1,
+          maxHeightX1
         );
         if (maxHeightX2 - droppedItemrow >= maxHeightX1) {
           this.updateContainerHeight(-(droppedItemrow + 2));
@@ -1983,7 +1980,7 @@ export class ContainerComponent {
           this.updateContainerHeight(-(maxHeightX2 - maxHeightX1 + 1));
           console.log(
             'dropping in x1, extra excess height:',
-            maxHeightX2 - maxHeightX1,
+            maxHeightX2 - maxHeightX1
           );
         }
         // this.updateContainerHeight(2)
@@ -1999,7 +1996,7 @@ export class ContainerComponent {
       flattenObj(this.element),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
     let containerHeight = fieldViews[1240].layout.rows;
@@ -2011,7 +2008,7 @@ export class ContainerComponent {
         'should change height by:',
         conversion - containerHeight,
         'con',
-        conversion,
+        conversion
       );
       this.updateContainerHeight(conversion - containerHeight);
     }
@@ -2027,7 +2024,7 @@ export class ContainerComponent {
       flattenObj(this.element),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows += height;
@@ -2055,11 +2052,11 @@ export class ContainerComponent {
             title: fieldViewResult.message,
           },
         });
-        // this.commonService.changePage(0);
+        this.commonService.changePage(0);
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdates,
+          this.totalFormUpdates
         );
       },
       (error: any) => {
@@ -2075,7 +2072,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      },
+      }
     );
   }
 
@@ -2088,7 +2085,7 @@ export class ContainerComponent {
       flattenObj(this.element),
       fields,
       fieldViews,
-      extra,
+      extra
     );
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows -= 2;
@@ -2122,7 +2119,7 @@ export class ContainerComponent {
         console.log(
           'fieldView updated',
           fieldViewResult,
-          this.totalFormUpdates,
+          this.totalFormUpdates
         );
       },
       (error: any) => {
@@ -2137,7 +2134,7 @@ export class ContainerComponent {
           },
         });
         console.log('error while updating', error);
-      },
+      }
     );
   }
 
@@ -2150,7 +2147,7 @@ export class ContainerComponent {
         flattenObj(this.child[item]),
         fields,
         fieldViews,
-        extra,
+        extra
       );
       fields = unflattenObject(fields);
       fieldViews = unflattenObject(fieldViews);
@@ -2173,7 +2170,7 @@ export class ContainerComponent {
         },
         (error: any) => {
           console.log('!! error from updateAPI', error);
-        },
+        }
       );
     }
   }
