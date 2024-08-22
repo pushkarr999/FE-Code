@@ -23,6 +23,11 @@ body {
   font-family: "Volkorn";
   src: url("./assets/images/Vollkorn/Vollkorn-VariableFont_wght.ttf");
 }
+
+.cdk-overlay-container {
+  z-index: 998 !important;
+}
+
 .custom-panel-class {
   margin-left: 12.5%;
   margin-top: 6%;

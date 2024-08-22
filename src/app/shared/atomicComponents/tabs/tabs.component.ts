@@ -266,14 +266,21 @@ export class TabsComponent implements AfterViewInit {
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[3] &&
+          preSelectedElement.grid != elementKey.grid &&
+          preSelectedElement.key != elementKey.key &&
           this.tabs[elementKey.key] !== undefined
         ) {
-          console.log('Inside first if');
+          console.log('Inside first if in tabs in single tab');
           this.commonService.handleSelect({
             field: this.tabs[elementKey.key],
             action: 'edit',
           });
           this.commonService.setMagicModeLoaderListener(true);
+          const element = document.getElementById(elementKey.key + 'tab');
+          if (element !== undefined) {
+            this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
+            this.renderer.setStyle(element, 'outline-offset', '-3px');
+          }
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
@@ -282,13 +289,73 @@ export class TabsComponent implements AfterViewInit {
         if (
           preSelectedElement.grid == GRID_TYPES[3] &&
           preSelectedElement.grid == elementKey.grid &&
+          preSelectedElement.key != elementKey.key &&
+          this.tabs[elementKey.key] !== undefined
+        ) {
+          console.log('Inside second if in tabs in single tab');
+          const element = document.getElementById(
+            preSelectedElement.key + 'tab',
+          );
+          if (element !== undefined) {
+            this.renderer.removeStyle(element, 'outline');
+            this.renderer.removeStyle(element, 'outline-offset');
+          }
+
+          const elementSelected = document.getElementById(
+            elementKey.key + 'tab',
+          );
+          if (elementSelected !== undefined) {
+            this.commonService.handleSelect({
+              field: this.tabs[elementKey.key],
+              action: 'edit',
+            });
+            this.commonService.setSelectedElementKey(elementKey);
+            this.commonService.setMagicModeLoaderListener(true);
+            this.renderer.setStyle(
+              elementSelected,
+              'outline',
+              '1px solid #30D5C8',
+            );
+            this.renderer.setStyle(elementSelected, 'outline-offset', '-3px');
+          }
+        }
+
+        if (
+          preSelectedElement.grid == GRID_TYPES[3] &&
+          preSelectedElement.grid !== elementKey.grid &&
+          preSelectedElement.key !== elementKey.key &&
+          this.tabs[elementKey.key] == undefined
+        ) {
+          console.log('Inside third if in tabs in single tab');
+
+          const element = document.getElementById(
+            preSelectedElement.key + 'tab',
+          );
+          if (element !== undefined) {
+            this.renderer.removeStyle(element, 'outline');
+            this.renderer.removeStyle(element, 'outline-offset');
+          }
+        }
+
+        if (
+          preSelectedElement.grid == GRID_TYPES[3] &&
+          preSelectedElement.grid == elementKey.grid &&
           preSelectedElement.key == elementKey.key &&
           this.tabs[elementKey.key] !== undefined
         ) {
+          console.log('Inside dourth if in tabs in single tab');
+
           this.commonService.handleSelect({
             field: this.tabs[elementKey.key],
             action: 'deselect',
           });
+
+          const element = document.getElementById(elementKey.key + 'tab');
+          if (element !== undefined) {
+            this.renderer.removeStyle(element, 'outline');
+            this.renderer.removeStyle(element, 'outline-offset');
+          }
+
           setTimeout(() => {
             this.commonService.setSelectedElementKey({
               key: '',
@@ -827,7 +894,7 @@ export class TabsComponent implements AfterViewInit {
       roles_id: userCredentials.roleId,
       data: [
         {
-          type: 0,
+          type: type == 'tab' ? 102 : 104,
           dbConfig: {
             source: this.collection,
             index: false,
@@ -845,7 +912,7 @@ export class TabsComponent implements AfterViewInit {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(apiData).subscribe(
       (result: any) => {
-        console.log('Field data ', result);
+        console.log('Field data created', result, type);
         if (result.data != undefined) {
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
