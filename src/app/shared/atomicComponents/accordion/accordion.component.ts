@@ -368,9 +368,9 @@ export class AccordionComponent implements AfterViewInit {
         this.magicModeEnabled = false;
       }
       this.initializeGrisStack();
-      if (!this.magicModeEnabled) {
-        this.expansionPanelClosed();
-      }
+      // if (!this.magicModeEnabled) {
+      //   this.expansionPanelClosed();
+      // }
       if (this.magicModeEnabled) {
         this.gridstackEventListeners();
       } else {

@@ -1637,7 +1637,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // typeof fieldviews['1240'].theme,
       // fieldviews['1240'].theme.includes(`"\"`)
     );
-    return;
+    // return;
     const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
       orgs_id: userCredentials.orgId,
