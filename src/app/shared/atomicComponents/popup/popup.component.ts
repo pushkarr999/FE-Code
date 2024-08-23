@@ -268,8 +268,30 @@ export class PopupComponent implements OnInit, AfterViewInit {
     scrollToNewItems: false,
   };
 
+  rowOptions = {
+    animate: false,
+    handle: '.drag',
+    disableDrag: true,
+    disableResize: true,
+    cellHeight: 32,
+    margin: 0,
+    float: false,
+    staticGrid: true,
+    minRow: 1,
+    // maxRow: 1000,
+    acceptWidgets: false,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+  };
+
   ngOnInit(): void {
-    console.log('element data in pop up component', this.headerPolicy);
+    console.log(
+      'element data in pop up component',
+      this.headerPolicy,
+      this.elementData,
+    );
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -438,8 +460,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
     // Return the object as a JSON string
     return JSON.stringify(styleObject);
   }
-
-  // Example usage
 
   action() {
     console.log('footer policy ..', this.footerPolicy);

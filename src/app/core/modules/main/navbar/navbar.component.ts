@@ -91,6 +91,7 @@ export class NavbarComponent implements AfterViewInit {
   // @Input() policy: any;
   @Input() navBarPolicy!: ViewMapInterface;
   @Input() viewMap!: ViewMapInterface;
+  @Input() viewMapId!: string;
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {};
   @Input() magicMode: boolean = false;
   ngOnInit() {

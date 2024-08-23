@@ -27,7 +27,7 @@
     <mat-icon
       (click)="copyClicked(item.label)"
       *ngIf="item.canBeCopied"
-      class="copyIcon"
+      class="copyIcon buttonState"
       [cdkCopyToClipboard]="item.fValue"
       [svgIcon]="'copy'"
     ></mat-icon>

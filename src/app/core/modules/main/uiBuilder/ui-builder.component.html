@@ -28,7 +28,7 @@
   <div
     class="emptyState"
     [ngClass]="{ sfg: id == 'filters' || id == 'groupBy' || id == 'saved' }"
-    *ngIf="numberOfChilds == 0 && !onMouseOverToggle && !magicModeEnabled"
+    *ngIf="numberOfChilds == 0 && !onMouseOverToggle && !magicModeEnabled && id"
   >
     No
     {{
@@ -41,6 +41,14 @@
             : " Data"
     }}
   </div>
+
+  <mat-icon
+    *ngIf="
+      numberOfChilds == 0 && !onMouseOverToggle && !magicModeEnabled && !id
+    "
+    [svgIcon]="'noData'"
+    class="emptyPage"
+  ></mat-icon>
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div
       class="grid-stack-item"
@@ -60,6 +68,10 @@
             : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
 
         'padding-inline': inlinePadding + 'rem',
+        height:
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
+            ? '100%'
+            : 'auto',
       }"
     >
       <ng-container *ngIf="item.value && item.value['1240']">
@@ -83,7 +95,7 @@
             item.value.isVisible &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
           "
-          (click)="selectItem(item.key, $event)"
+          (click)="selectItem(item.key, '', $event)"
         >
           <app-label-text [item]="item.value['1240']"></app-label-text>
         </div>
@@ -102,7 +114,7 @@
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                 'MODAL_BUTTON')
           "
-          (click)="selectItem(item.key, $event)"
+          (click)="selectItem(item.key, '', $event)"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-button [element]="item.value['1240']"></app-button>
@@ -267,7 +279,7 @@
               'TEXTBOX'
           "
           (click)="callCta(item.value['1240'])"
-          (click)="selectItem(item.key, $event)"
+          (click)="selectItem(item.key, '', $event)"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-textbox [element]="item.value['1240']"></app-textbox>
@@ -304,7 +316,7 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'ACCORDION'
           "
-          (click)="selectItem(item.key, $event)"
+          (click)="selectItem(item.key, '', $event)"
         >
           <app-accordion
             [element]="item.value['1240']"
@@ -430,7 +442,7 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CUSTOM_CHECKBOX'
           "
-          (click)="selectItem(item.key, $event, id)"
+          (click)="selectItem(item.key, id, $event)"
         >
           <app-custom-check-box
             [section]="element"

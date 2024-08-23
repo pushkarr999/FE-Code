@@ -8,6 +8,7 @@
   --text-body-4-color: #97a1b6;
   --text-body-5-color: #adb5bd;
   --text-body-6-color: #495057;
+
   --text-disabled: #97a1b6;
 
   --outline-btn-color: #ffffff;
@@ -22,11 +23,14 @@
   --cta-btn-disabled: #ebf2ff;
 
   --table-header-color: #eaf1f8;
+  --table-body-bg-color: #ffffff;
   --table-divider-color: #e5ecf6;
   --table-row-color: #ffffff;
   --table-row-hover: #f8f9fa;
   --table-row-active: #e9ecef;
   --table-border-color: #eaf1f8;
+  --table-header-text-color: #354669;
+  --table-body-text-color: #5b6885;
 
   --sideNav-background-color: #f3f6fa;
 
@@ -52,7 +56,8 @@
   --chip-font-size: 0.75rem;
   --chip-font-weight: 400;
   --chip-line-height: 1rem;
-  --chip-hover-color: #adb5bd;
+  --chip-hover-color: #f8f9fa;
+  --chip-onclick-color: #adb5bd;
 
   --button-background-color: #ffffff;
   --button-hover-color: #f8f9fa;
@@ -149,4 +154,6 @@
 
   --magic-auth-textbox-disable-background-color: #3c3c3e;
   --magic-font-family: Poppins;
+
+  font-family: var(--magic-font-family);
 }

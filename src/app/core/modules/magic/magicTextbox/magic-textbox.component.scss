@@ -16,15 +16,16 @@
   }
   .magicTexboxLabel {
     // position: fixed;
-    font-family: "Poppins";
     font-size: 0.75rem;
     margin-right: 4px;
     white-space: nowrap;
     width: 23ch;
+    font-family: Poppins;
     max-width: 23ch;
     min-width: 23ch;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-weight: 500;
     overflow: hidden;
     color: var(--magic-toolbar-title-color);
   }
@@ -92,7 +93,7 @@
     }
   }
   ::ng-deep .mdc-text-field--outlined .mdc-text-field__input {
-    color: #adb5bd !important;
+    color: #e3e6e8 !important;
     line-height: 130%;
     font-size: 12px;
     font-family: var(--magic-font-family);

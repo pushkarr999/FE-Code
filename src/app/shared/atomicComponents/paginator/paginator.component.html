@@ -2,7 +2,7 @@
   {{ startItemNo }}-{{ endItemNo }} / {{ itemCount }}
   <mat-icon
     (click)="goPreviousPage(startItemNo == 1)"
-    class="margin"
+    class="margin buttonState"
     [ngClass]="startItemNo == 1 ? 'disabled' : 'navigation'"
     [svgIcon]="'backArrow'"
   ></mat-icon>
@@ -10,5 +10,6 @@
     (click)="goNextPage(itemCount == endItemNo)"
     [ngClass]="itemCount == endItemNo ? 'disabled' : 'navigation'"
     [svgIcon]="'frontArrow'"
+    class="buttonState"
   ></mat-icon>
 </div>

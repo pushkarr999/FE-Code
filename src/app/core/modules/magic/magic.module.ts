@@ -4,6 +4,7 @@ import { MagicNavbarComponent } from './magicNavbar/magic-navbar.component';
 import { MaterialModule } from '../material/material.module';
 import { MagicCardsComponent } from './magicCards/magic-cards.component';
 import { MagicAccordionsComponent } from './magic-accordions/magic-accordions.component';
+import { MagicLabelButtonComponent } from './magic-label-button/magic-label-button.component';
 
 import { MagicTextboxComponent } from './magicTextbox/magic-textbox.component';
 import { MagicDropdownComponent } from './magicDropdown/magic-dropdown.component';
@@ -19,6 +20,8 @@ import { MagicExpressionBuilderComponent } from './magic-expression-builder/magi
 import { ExpressionComponent } from './expression/expression.component';
 import { DatePickerComponent } from 'src/app/shared/atomicComponents/datePicker/date-picker.component';
 import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
+import { RelatedModalComponent } from 'src/app/shared/atomicComponents/relatedModal/relatedModal.component';
+import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component';
 import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
 
 @NgModule({
@@ -34,8 +37,11 @@ import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModa
     MagicTextareaComponent,
     MagicNavigationComponent,
     MagicExpressionBuilderComponent,
+    MagicLabelButtonComponent,
     ExpressionComponent,
+    RelatedModalComponent,
     NavBarModalComponent,
+    ValOptionsComponent,
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
   // exports: [

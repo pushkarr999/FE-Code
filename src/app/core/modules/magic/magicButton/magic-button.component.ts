@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -8,4 +8,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class MagicButtonComponent {
   @Input() element!: FieldInterface;
+  @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
+
+  callClick(event: MouseEvent, element: FieldInterface) {
+    this.submitEmitter.emit();
+  }
 }

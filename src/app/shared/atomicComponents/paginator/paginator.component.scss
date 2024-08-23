@@ -1,7 +1,14 @@
 .paginator {
   display: flex;
   align-content: center;
+  justify-content: end;
+  margin-right: 10px;
   flex-wrap: wrap;
+  font-weight: 400;
+  font-size: 12px;
+  align-items: center;
+  color: #6c757d;
+  margin-top: 12px;
   .navigation {
     cursor: pointer;
   }
