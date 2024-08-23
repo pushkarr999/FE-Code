@@ -21,7 +21,7 @@ export class SaveFilterModalComponent {
   btnElement = {
     label: 'Save',
     key: 'saveCurrentFilter',
-    disabled: true,
+    disabled: false,
     theme: {
       'font-family': 'poppins',
       '--btn-hover-color': '#F8F9FA',
