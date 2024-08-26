@@ -820,7 +820,7 @@ export class TabsComponent implements AfterViewInit {
       roles_id: userCredentials.roleId,
       data: [
         {
-          type: 0,
+          type: type == 'tab' ? 102 : 104,
           dbConfig: {
             source: this.collection,
             index: false,
@@ -838,7 +838,7 @@ export class TabsComponent implements AfterViewInit {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(apiData).subscribe(
       (result: any) => {
-        console.log('Field data ', result);
+        console.log('Field data created', result, type);
         if (result.data != undefined) {
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,

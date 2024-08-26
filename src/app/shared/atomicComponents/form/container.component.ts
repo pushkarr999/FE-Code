@@ -2054,7 +2054,7 @@ export class ContainerComponent {
             title: fieldViewResult.message,
           },
         });
-        // this.commonService.changePage(0);
+        this.commonService.changePage(0);
         console.log(
           'fieldView updated',
           fieldViewResult,

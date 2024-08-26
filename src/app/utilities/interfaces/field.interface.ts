@@ -131,5 +131,4 @@ export default interface FieldInterface {
   };
   selected?: boolean;
   systemField?: boolean;
-  defaultView?: number;
 }

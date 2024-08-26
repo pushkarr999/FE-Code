@@ -144,6 +144,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   newFieldList: any = [];
   componentList: any = [];
+  disableFieldDeleteBtn: boolean = false;
   previousWidgetNewFields: GridItemHTMLElement[] = [];
   allNewFields: any = NEW_FIELD_LIST;
   allComponentList: any = COMPONENT_LIST;
@@ -1122,9 +1123,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 console.log('FIEDLVIEW ', structuredClone(editingFieldView));
 
                 if (this.selectedElement.systemField) {
-                  this.disableDelete = true;
+                  this.disableFieldDeleteBtn = true;
                 } else {
-                  this.disableDelete = false;
+                  this.disableFieldDeleteBtn = false;
                 }
 
                 const selectedKeys = Object.keys(this.selectedElement);

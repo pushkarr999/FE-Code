@@ -968,7 +968,7 @@ export class AccordionComponent implements AfterViewInit {
     //   // viewMapId: this.viewMapId.substring(0, 8),
     // };
     console.log('Create Schema API called');
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.createSchema(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
@@ -1095,7 +1095,7 @@ export class AccordionComponent implements AfterViewInit {
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.child[key].fieldviews_id]]],
           };
-
+          // this.commonService.setMagicModeLoaderListener(true);
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
               console.log('!! response from updateAPI', fieldViewResult);
@@ -1116,6 +1116,7 @@ export class AccordionComponent implements AfterViewInit {
                     this.commonService.setHandleAccordionDelete(
                       this.element._id,
                     );
+                    this.commonService.setMagicModeLoaderListener(false);
                     console.log('Change form now');
                   }
                 }
@@ -1124,6 +1125,7 @@ export class AccordionComponent implements AfterViewInit {
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
+              this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -1201,6 +1203,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1301,6 +1304,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1341,7 +1345,7 @@ export class AccordionComponent implements AfterViewInit {
       collection: 'fields',
       action: 1,
     };
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
@@ -1358,6 +1362,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
