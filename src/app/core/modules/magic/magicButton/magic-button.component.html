@@ -1,7 +1,15 @@
 <button
   [ngStyle]="element.theme"
   class="buttonStyle"
-  [ngClass]="element.disabled ? 'disabled' : ''"
+  [ngClass]="
+    element.disabled
+      ? element.fIcon == 'magicDelete'
+        ? 'disabled'
+        : element.fIcon == 'magicSave'
+          ? 'saveDisable'
+          : ''
+      : ''
+  "
   mat-flat-button
   [disabled]="element.disabled"
   color="primary"

@@ -38,6 +38,8 @@ export class ListViewComponent implements OnInit {
   isMagicModeEnabled: boolean = false;
   sourceCollection: string = '';
   isLoading: Boolean = true;
+  limitFromViewMap: number = 10;
+  isListViewLoading: boolean = true;
 
   showHiddenElement: boolean = false;
   tableKeys: { key: string; elementType: number }[] = [];
@@ -313,7 +315,11 @@ export class ListViewComponent implements OnInit {
     header: {},
     body: {},
   };
-
+  gridstackHeaderOptions: any = {
+    float: true,
+    cellHeight: 16,
+    acceptWidgets: false,
+  };
   gridsterOptions: GridsterConfig = {
     gridType: GridType.VerticalFixed,
     compactType: CompactType.None,
@@ -509,6 +515,7 @@ export class ListViewComponent implements OnInit {
         this.commonService.setFilter(obj);
         this.filterObject = obj;
         this.activePage = 1;
+        this.resourcePerPage = this.limitFromViewMap;
         this.isFilterApply = true;
         this.applyFilter(obj);
       });
@@ -659,7 +666,7 @@ export class ListViewComponent implements OnInit {
       .subscribe((value) => {
         console.log(
           'Value in get Expansion open groupby ',
-          value,
+          structuredClone(value),
           ' curr group ',
           this.currGrp,
         );
@@ -676,8 +683,8 @@ export class ListViewComponent implements OnInit {
         this.gridsterPolicy['body'] = structuredClone(
           this.gridsterPolicy['body'],
         );
-        this.filterObj = value.group;
-        const groupp = value.group.groupBy.split(' ');
+        this.filterObj = value.groupby;
+        const groupp = value.groupby.groupBy.split(' ');
         if (groupp.length != 0) this.currGrp = groupp[0];
         this.grpArr = groupp.slice(1);
         // if (this.grpArr.length != 0) this.currGrp = this.grpArr[0];
@@ -686,6 +693,10 @@ export class ListViewComponent implements OnInit {
         this.resourcePerPage = value.paginator.itemPerPage;
         this.activePage = value.paginator.pageNumber;
         this.commonService.setSelectedGroupBy(value);
+        console.log(
+          'Value in expansion before groupbyclicked ',
+          structuredClone(value),
+        );
         this.groupByClicked(value);
       });
 
@@ -753,18 +764,16 @@ export class ListViewComponent implements OnInit {
       viewType: 1,
     };
 
-    this.isLoading = true;
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
-        this.isLoading = false;
         // this.tableData = [];
         // result.data[0]
         this.viewMap = result.result.viewmaps[0].view;
         this.viewMapId = result.result.viewmaps[0]._id;
         this.sourceCollection = result.result.viewmaps[0].source;
-        let limitFromViewMap = result.result.viewmaps[0].limit || 10;
-        this.resourcePerPage = limitFromViewMap;
+        this.limitFromViewMap = result.result.viewmaps[0].limit || 10;
+        this.resourcePerPage = this.limitFromViewMap;
         let sortFromViewMap = result.result.viewmaps[0].sort;
 
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
@@ -816,12 +825,12 @@ export class ListViewComponent implements OnInit {
           });
           console.log('tableKeystableKeystableKeys  ', tablekey);
           skip = `${tablekey.key} skip ${
-            (this.activePage - 1) * limitFromViewMap
+            (this.activePage - 1) * this.limitFromViewMap
           }`;
 
           //> update here to get skip, limit and sort from result of getView
-          if (limitFromViewMap != undefined) {
-            limit = `${tablekey.key} limit ${limitFromViewMap}`;
+          if (this.limitFromViewMap != undefined) {
+            limit = `${tablekey.key} limit ${this.limitFromViewMap}`;
           } else {
             limit = '';
           }
@@ -836,8 +845,6 @@ export class ListViewComponent implements OnInit {
         this.getViewData(query, projection, fieldviews_id, skip, limit, sort); //! PLEASE ADD QUERY OBJECT AGAIn
       },
       (error) => {
-        this.isLoading = false;
-
         console.log('!! error from read', error);
       },
     );
@@ -951,11 +958,10 @@ export class ListViewComponent implements OnInit {
     // };
     console.log('input in read...', structuredClone(data));
 
-    this.isLoading = true;
+    this.commonService.setTableDataLoader(true);
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
-        this.isLoading = !true;
         // makeGridsterPolicy()
 
         // makeGridsterPolicy()
@@ -990,7 +996,10 @@ export class ListViewComponent implements OnInit {
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         console.log('list view data...', structuredClone(this.viewMap.body));
-
+        console.log(
+          'List view gridster policy before ',
+          structuredClone(this.gridsterPolicy['body']),
+        );
         if (this.sfgData.type === 'list') {
           // Global field and fieldviews
           this.commonService.setTempFieldsAndFieldViews({
@@ -1060,9 +1069,12 @@ export class ListViewComponent implements OnInit {
           structuredClone(this.gridsterPolicy),
           structuredClone(this.groupByElements),
         );
+        this.commonService.setMagicModeLoaderListener(false);
+        this.commonService.setTableDataLoader(false);
+        this.isListViewLoading = false;
       },
       (error: any) => {
-        this.isLoading = false;
+        this.commonService.setTableDataLoader(false);
 
         console.log('!! error from read', error);
       },
@@ -1116,7 +1128,7 @@ export class ListViewComponent implements OnInit {
     if (this.currGrp !== undefined) {
       let queryToBeExtended = secondLevelObj.query;
       console.log('Query to be extended ', queryToBeExtended);
-      if (!!queryToBeExtended && gb.parent != undefined) {
+      if (!!queryToBeExtended) {
         queryToBeExtended = `${queryToBeExtended} and ${this.currGrp} eq ${
           Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
         }`;
@@ -1199,6 +1211,8 @@ export class ListViewComponent implements OnInit {
       if (obj.searchText != undefined && obj.searchText.length > 0) {
         // query = '';
         this.filterObj.search = "name regex '" + obj.searchText + "'";
+      } else if (obj.search != undefined && obj.search.length > 0) {
+        this.filterObj.search = obj.search;
       } else {
         this.filterObj.search = '';
       }

@@ -6,7 +6,7 @@
   mat-flat-button
   (click)="callCta(element, $event)"
   [customStyle]="element"
-  [disabled]="false"
+  [disabled]="element.disabled"
   color="primary"
   [ngClass]="[
     element.selected ? 'strokeClass' : 'iconRegular',
@@ -35,7 +35,7 @@
       element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
         ? 'button-text-color'
         : '',
-      insideAccordion ? 'accordionButton' : '',
+      insideAccordion && !element.selected ? 'accordionButton' : '',
     ]"
   >
     {{ element.label }}

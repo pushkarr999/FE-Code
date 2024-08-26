@@ -13,11 +13,24 @@
 .disabled {
   cursor: not-allowed;
 }
-.buttonStyle:hover:not(.disabled) {
-  background-color: var(--magic-button-hover-color);
+
+.disabled:disabled {
+  background-color: #7e6c6c !important;
 }
 
-.buttonStyle:active {
+.saveDisable {
+  cursor: not-allowed;
+}
+
+.saveDisable:disabled {
+  background-color: #758c8a !important;
+}
+
+.buttonStyle:hover:not(.disabled) {
+  background-color: var(--magic-button-hover-color) !important;
+}
+
+.buttonStyle:active:not(.disabled) {
   background-color: var(--magic-button-click-color) !important;
 }
 

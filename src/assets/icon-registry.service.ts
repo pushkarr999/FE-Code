@@ -18,6 +18,19 @@ export class IconRegistryService {
         '../assets/images/circum_edit.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'valOptionEdit',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/ValOptionEdit.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'saveBlue',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/saveBlue.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'noDeviceAdded',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -251,6 +264,12 @@ export class IconRegistryService {
       'modalcross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/modalcross.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'navbar',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/navbar.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(

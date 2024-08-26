@@ -461,8 +461,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
     return JSON.stringify(styleObject);
   }
 
-  // Example usage
-
   action() {
     console.log('footer policy ..', this.footerPolicy);
 

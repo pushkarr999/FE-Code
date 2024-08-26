@@ -228,12 +228,14 @@ input[type="checkbox"]:disabled {
   display: block;
   width: 100%;
   overflow: auto;
+  height: 100%;
 }
 
 .listViewListMagic {
   display: block;
   width: 97%;
   overflow: auto;
+  height: 100%;
 }
 
 .listViewSelect {
@@ -369,10 +371,44 @@ input[type="checkbox"]:disabled {
   }
 }
 
+.dragIcon {
+  cursor: move;
+}
+
 .hoverClass:hover {
   border-right: 2px solid #30d5c8;
 }
 
 ::ng-deep .grid-stack > .grid-stack-item {
   min-width: 0 !important;
+}
+
+.overlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayLoader:before,
+.overlayLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
 }

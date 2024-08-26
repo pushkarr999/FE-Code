@@ -3,6 +3,7 @@ import {
   Component,
   EventEmitter,
   Input,
+  NgZone,
   Output,
   Renderer2,
   SimpleChanges,
@@ -59,7 +60,7 @@ export class AccordionComponent implements AfterViewInit {
   @Input() element!: FieldInterface;
   @Input() gridsterPolicy!: { [key: string]: FieldInterface };
   @Input() child!: { [key: string]: FieldInterface };
-  @Input() viewMapId: string = '00000004';
+  @Input() viewMapId: string = '';
   @Input() gridKey!: string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() gridFieldKey!: string;
@@ -126,6 +127,7 @@ export class AccordionComponent implements AfterViewInit {
   modelWidgetDropped: boolean = false;
   numberOfChilds!: number;
   onMouseOverToggle: boolean = false;
+  accordionInitialzed = false;
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -133,6 +135,7 @@ export class AccordionComponent implements AfterViewInit {
     private backendService: BackendService,
     private dialog: MatDialog,
     private router: Router,
+    private ngZone: NgZone,
   ) {}
 
   private eventHandlers = new Map<
@@ -296,6 +299,8 @@ export class AccordionComponent implements AfterViewInit {
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
           : '';
+        let element: any = document.getElementById(this.element._id || '');
+
         console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
@@ -303,30 +308,28 @@ export class AccordionComponent implements AfterViewInit {
           this.modelWidgetDropped = true;
         }
 
+        if (element) {
+          //Mouse over/leave event
+          const mouseOverHandler = (event: MouseEvent) =>
+            this.onMouseOver(event, element);
+          const mouseLeaveHandler = (event: MouseEvent) =>
+            this.onMouseLeave(event, element);
+
+          element.addEventListener('mouseover', mouseOverHandler);
+          element.addEventListener('mouseleave', mouseLeaveHandler);
+
+          // Store the handlers to remove them later
+          this.eventHandlers.set(element, {
+            mouseover: mouseOverHandler,
+            mouseleave: mouseLeaveHandler,
+          });
+        }
+
         if (
           ACCORDION_FIELDS[obj.element.id] == true ||
           ACCORDION_FIELDS[obj.element.id].includes(id)
         ) {
-          let element: any = document.getElementById(this.element._id || '');
           console.log('element in ui-builder: ', element, this.element);
-
-          if (element) {
-            //Mouse over/leave event
-            const mouseOverHandler = (event: MouseEvent) =>
-              this.onMouseOver(event, element);
-            const mouseLeaveHandler = (event: MouseEvent) =>
-              this.onMouseLeave(event, element);
-
-            element.addEventListener('mouseover', mouseOverHandler);
-            element.addEventListener('mouseleave', mouseLeaveHandler);
-
-            // Store the handlers to remove them later
-            this.eventHandlers.set(element, {
-              mouseover: mouseOverHandler,
-              mouseleave: mouseLeaveHandler,
-            });
-          }
-
           // Observe changes in the child elements of the host element
 
           // Define a new CSS class
@@ -568,6 +571,13 @@ export class AccordionComponent implements AfterViewInit {
     setTimeout(() => {
       // this.initializeGrisStack();
     }, 100);
+    this.ngZone.runOutsideAngular(() => {
+      setTimeout(() => {
+        this.ngZone.run(() => {
+          this.accordionInitialzed = true;
+        });
+      }, 0);
+    });
   }
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element'] && this.child) {
@@ -710,6 +720,22 @@ export class AccordionComponent implements AfterViewInit {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+          let elementN: any = document.getElementById(this.element._id || '');
+          console.log('Cleared event handlers', this.eventHandlers, elementN);
+          if (elementN) {
+            this.onMouseOverToggle = false;
+            // Remove all event listeners
+            this.eventHandlers.forEach((handlers, elementN) => {
+              console.log('These are the events', handlers.mouseover);
+              elementN.removeEventListener('mouseover', handlers.mouseover);
+              elementN.removeEventListener('mouseleave', handlers.mouseleave);
+            });
+            if (previousWidget.el)
+              this.commonService.setWidgetDragStop(event, previousWidget?.el);
+            // Clear the event handlers map
+            this.eventHandlers.clear();
+          }
+
           //delete dropped widget
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
@@ -1498,15 +1524,18 @@ export class AccordionComponent implements AfterViewInit {
 
   expansionPanelOpened() {
     console.log('ExpansionPanelOpened', this.element);
-    this.element.stroke = true;
+    this.element.selected = true;
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }
 
   expansionPanelClosed() {
-    console.log('ExpansionPanelClosed', this.element);
-    this.element.stroke = false;
-    if (this.element._id)
-      this.commonService.setAccordionOpenEvent(this.element._id, 'close');
+    if (this.accordionInitialzed) {
+      console.log('ExpansionPanelClosed', structuredClone(this.element));
+      // this.element.selected = false;
+      console.log('ExpansionPanelClosed after', structuredClone(this.element));
+      if (this.element._id)
+        this.commonService.setAccordionOpenEvent(this.element._id, 'close');
+    }
   }
 }

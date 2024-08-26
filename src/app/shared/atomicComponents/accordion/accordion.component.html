@@ -16,14 +16,18 @@
       [ngClass]="element.fValue ? 'expanded' : ''"
     >
       <mat-panel-title
-        [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'"
+        [ngClass]="element.selected ? 'strokeClass' : 'iconRegular'"
       >
         <app-icon [element]="appIcon"></app-icon>
         <!-- (click)="callCta(element)" -->
         <p class="panelTitle" [ngClass]="element.fValue ? 'expanded' : ''">
           {{ element.label }}
         </p>
-        <app-icon class="openIcon" [element]="expansionPanelIcon"></app-icon>
+        <app-icon
+          class="openIcon"
+          [element]="expansionPanelIcon"
+          [selected]="element.selected"
+        ></app-icon>
       </mat-panel-title>
     </mat-expansion-panel-header>
     <ng-template matExpansionPanelContent>
@@ -38,6 +42,7 @@
         >
           + Drag & Drop a field here
         </div>
+
         <div
           class="emptyState"
           *ngIf="numberOfChilds == 0 && !magicModeEnabled"

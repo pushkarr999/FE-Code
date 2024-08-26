@@ -5,6 +5,7 @@
   align-items: center;
   .popupHeader {
     // display: flex;
+
     width: 100%;
     max-width: 20rem;
     // justify-content: space-between;
@@ -38,7 +39,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: #535456;
+      background: var(--magic-toolbar-background-color);
       margin-top: 10rem;
       flex-direction: column;
     }
@@ -56,11 +57,31 @@
       line-height: 130%;
       cursor: pointer;
     }
+    .modelButton:hover {
+      // background-color: red;
+      border: 1px solid var(--magic-selected-color, #30d5c8);
+    }
+    .modelButton:focus-visible {
+      // background-color: red;
+      outline: none;
+    }
+    .modelButton:disabled {
+      background-color: #303133;
+      color: #7d8082;
+      cursor: not-allowed;
+      border: none;
+    }
+    .modelButton:active:not(:disabled) {
+      background-color: #181a1c;
+    }
     //add
     .addModel {
       width: 12.5rem;
       height: 1.5rem;
       margin: 1.5rem 0 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
     }
     .inputItem {
       display: flex;
@@ -104,7 +125,7 @@
     overflow-y: overlay;
     display: flex;
     flex-direction: column;
-    background: #535456;
+    background: var(--magic-toolbar-background-color);
     width: 20rem;
     height: 36.25rem;
     padding-bottom: 1.25rem;

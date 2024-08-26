@@ -85,6 +85,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   listeningGridEvents: boolean = false;
   totalChangeEventsAfterFormFieldDelete: number = 0;
   formFieldChangeDueToDelete: boolean = false;
+  formFieldChangeDueToDrop: boolean = false;
   formFieldChangeDueToIncorrectDrop: boolean = false;
   numberOfChilds!: number;
   onMouseOverToggle: boolean = false;
@@ -320,31 +321,35 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
           : '';
+        let element: any = document.getElementById(this.element.key || '');
         console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
+
+        if (element) {
+          //Mouse over/leave event
+          const mouseOverHandler = (event: MouseEvent) =>
+            this.onMouseOver(event, element);
+          const mouseLeaveHandler = (event: MouseEvent) =>
+            this.onMouseLeave(event, element);
+
+          element.addEventListener('mouseover', mouseOverHandler);
+          element.addEventListener('mouseleave', mouseLeaveHandler);
+
+          // Store the handlers to remove them later
+          this.eventHandlers.set(element, {
+            mouseover: mouseOverHandler,
+            mouseleave: mouseLeaveHandler,
+          });
+        }
 
         if (
           FORM_FIELDS[obj.element.id] == true ||
           FORM_FIELDS[obj.element.id].includes(id)
         ) {
           // Observe changes in the child elements of the host element
-          let element: any = document.getElementById(this.element.key || '');
           if (element) {
             //Mouse over/leave event
-            const mouseOverHandler = (event: MouseEvent) =>
-              this.onMouseOver(event, element);
-            const mouseLeaveHandler = (event: MouseEvent) =>
-              this.onMouseLeave(event, element);
-
-            element.addEventListener('mouseover', mouseOverHandler);
-            element.addEventListener('mouseleave', mouseLeaveHandler);
-
-            // Store the handlers to remove them later
-            this.eventHandlers.set(element, {
-              mouseover: mouseOverHandler,
-              mouseleave: mouseLeaveHandler,
-            });
 
             this.observer.observe(element, {
               childList: true,
@@ -383,6 +388,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
+        console.log('Cleared event handlers get drag stop', this.eventHandlers);
+        let element: any = document.getElementById(this.element.key || '');
+        if (element) {
+          // Remove all event listeners
+          this.eventHandlers.forEach((handlers, element) => {
+            console.log('These are the events', handlers.mouseover);
+
+            element.removeEventListener('mouseover', handlers.mouseover);
+            element.removeEventListener('mouseleave', handlers.mouseleave);
+          });
+
+          // Clear the event handlers map
+          this.eventHandlers.clear();
+        }
         if (this.observer) {
           this.observer.disconnect();
         }
@@ -397,19 +416,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.formFieldChangeDueToIncorrectDrop = false;
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
-        }
-
-        let element: any = document.getElementById(this.element.key || '');
-        if (element) {
-          // Remove all event listeners
-          this.eventHandlers.forEach((handlers, element) => {
-            element.removeEventListener('mouseover', handlers.mouseover);
-            element.removeEventListener('mouseleave', handlers.mouseleave);
-          });
-
-          // Clear the event handlers map
-          this.eventHandlers.clear();
-          console.log('Cleared event handlers');
         }
       });
     //This listener is for editing field and fieldView of selected element
@@ -906,6 +912,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           newWidget: GridStackNode,
         ) => {
           //delete dropped widget
+
+          let elementN: any = document.getElementById(this.element.key || '');
+          console.log('Cleared event handlers', this.eventHandlers, elementN);
+          if (elementN) {
+            this.onMouseOverToggle = false;
+            // Remove all event listeners
+            this.eventHandlers.forEach((handlers, elementN) => {
+              console.log('These are the events', handlers.mouseover);
+              elementN.removeEventListener('mouseover', handlers.mouseover);
+              elementN.removeEventListener('mouseleave', handlers.mouseleave);
+            });
+            if (previousWidget.el)
+              this.commonService.setWidgetDragStop(event, previousWidget?.el);
+            // Clear the event handlers map
+            this.eventHandlers.clear();
+          }
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
 
@@ -963,8 +985,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               rows: newWidget.h,
             };
 
-            if (data.length > 0 || item.key != undefined)
+            if (data.length > 0 || item.key != undefined) {
+              this.formFieldChangeDueToDrop = true;
               this.onEmptyCellForm(item, layout, id);
+            }
             this.setGridStackOptions();
           } else {
             console.log('Ineligible item dropped onto grid; reverting...');
@@ -1117,7 +1141,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
 
     let changedKeys = Object.keys(changedItem);
-    changedKeys.forEach((key: string) => {
+    changedKeys.forEach((key: string, ind: number) => {
       if (this.gridsterPolicy[key] !== undefined) {
         let fields: FieldInterface = {};
         let fieldViews: FieldInterface = {};
@@ -1136,7 +1160,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           fieldViews['1240'].layout.rows = changedItem[key].h;
           fieldViews['1240'].layout.cols = changedItem[key].w;
         }
-
+        this.commonService.setMagicModeLoaderListener(true);
         if (this.gridsterPolicy[key].fieldviews_id != undefined) {
           const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
@@ -1162,6 +1186,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   title: fieldViewResult.message,
                 },
               });
+
+              if (
+                ind == changedKeys.length - 1 &&
+                !this.formFieldChangeDueToDelete
+              ) {
+                this.commonService.setMagicModeLoaderListener(false);
+              }
               if (this.formFieldChangeDueToDelete) {
                 this.totalChangeEventsAfterFormFieldDelete--;
                 if (this.totalChangeEventsAfterFormFieldDelete == 0) {
@@ -1176,6 +1207,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
+              this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -1207,6 +1239,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     dialogRef.afterClosed().subscribe((result) => {
       // this.createFields(fields, fieldViews);
+      console.log(
+        result.action.action,
+        'bro this is the action for modal',
+        result,
+      );
 
       if (result.action == 'create') {
         console.log(result.action, 'bro this is the action for modal');
@@ -1369,6 +1406,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       action: 1,
     };
 
+    this.commonService.setMagicModeLoaderListener(true);
+
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
@@ -1385,6 +1424,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1435,7 +1475,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       collection: 'fieldviews',
       action: 1,
     };
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result, item);
@@ -1524,6 +1564,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1613,7 +1654,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         this.commonService.setHandleFormDrop(this.element._id || '');
         // this.commonService.changePage(0);
-        this.selectItem(id);
+        // this.selectItem(id);
         this.setGridStackOptions();
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -1627,6 +1668,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

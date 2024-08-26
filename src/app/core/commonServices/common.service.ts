@@ -61,6 +61,7 @@ export class CommonService {
   private passwordError = new BehaviorSubject<any>('');
   private codeUpdateListener = new Subject<any>();
   private filterMenuListener = new Subject<any>();
+  private magicModeLoaderListener = new Subject<any>();
   private applyFilterListener = new Subject<any>();
   private deleteFilterListener = new Subject<any>();
   private checkBoxListener = new Subject<any>();
@@ -75,6 +76,9 @@ export class CommonService {
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
+
+  //this listener is used to re-init magic-accordions
+  private gridstackInit = new Subject<any>();
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
@@ -95,6 +99,7 @@ export class CommonService {
   }>();
   private showHiddenELementListener = new BehaviorSubject<any>(undefined);
   private getAccordionOpenEventListener = new Subject<any>();
+  private tableDataLoaderListener = new Subject<boolean>();
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -139,6 +144,14 @@ export class CommonService {
   }
   getFilterMenuOpenListener() {
     return this.filterMenuListener.asObservable();
+  }
+
+  setMagicModeLoaderListener(value: boolean) {
+    this.magicModeLoaderListener.next(value);
+  }
+
+  getMagicModeLoaderListener() {
+    return this.magicModeLoaderListener.asObservable();
   }
 
   setFilterAndGroupByGridKey(value: string) {
@@ -291,6 +304,13 @@ export class CommonService {
   }
   setAccordionOpenEvent(fieldId: string, action: string) {
     this.getAccordionOpenEventListener.next({ id: fieldId, action: action });
+  }
+
+  getTableDataLoader() {
+    return this.tableDataLoaderListener.asObservable();
+  }
+  setTableDataLoader(loader: boolean) {
+    this.tableDataLoaderListener.next(loader);
   }
 
   setWidgetDragStop(event: Event, el: GridHTMLElement) {
@@ -635,6 +655,13 @@ export class CommonService {
   }
   handleSelect(field: FloatingWindowInterface) {
     this.selectListener.next(field);
+  }
+
+  getGridStackInitListener() {
+    return this.gridstackInit.asObservable(); //
+  }
+  setGridStackInitListener(key: string) {
+    this.gridstackInit.next(key);
   }
 
   setViewDetails(viewMap: ViewMapInterface, viewMapId: string) {
