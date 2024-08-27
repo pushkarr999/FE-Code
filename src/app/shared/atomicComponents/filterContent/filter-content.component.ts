@@ -87,7 +87,7 @@ export class FilterContentComponent implements OnChanges {
 
   saveFilterButton = {
     valRepresentation: 2,
-    label: 'Save Current Filter',
+    label: 'Save Current Search',
     visible: {
       isVisible: true,
     },

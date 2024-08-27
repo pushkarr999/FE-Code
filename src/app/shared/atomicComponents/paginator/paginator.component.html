@@ -3,7 +3,7 @@
   <mat-icon
     (click)="goPreviousPage(startItemNo == 1)"
     class="margin buttonState"
-    [ngClass]="startItemNo == 1 ? 'disabled' : 'navigation'"
+    [ngClass]="startItemNo <= 1 ? 'disabled' : 'navigation'"
     [svgIcon]="'paginatorPrevious'"
   ></mat-icon>
   <mat-icon

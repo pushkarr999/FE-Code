@@ -327,6 +327,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'fetch',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fetch.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'paginatorNext',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/PaginatorNext.svg', //svg resource
