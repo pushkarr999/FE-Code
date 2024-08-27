@@ -92,6 +92,55 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       scroll: true,
     },
   };
+  footerPolicy: { [key: string]: any } = {
+    layout: {
+      x: 0,
+      y: 0,
+      rows: 1,
+      cols: 1,
+    },
+    theme: {
+      '--button-background-color': '#282B2E',
+      '--button-hover-color': '#3D3D3D',
+      '--button-click-color': '#181A1C',
+      '--button-disabled-color': '#636363',
+      color: '#E3E6E8',
+      'margin-top': '4px',
+      'border-radius': '4px !important',
+      'padding-inline': '8px',
+      'margin-right': '-8px',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    valRepresentation: 2,
+    fIcon: 'exit',
+    label: 'Exit',
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: '',
+          view: '',
+        },
+      },
+    },
+    visibility: 1,
+    canEdit: false,
+    key: 'reportsSidebarLink',
+    _id: '00000302',
+    fieldviews_id: '00001302',
+    stroke: false,
+  };
 
   rowOptionsNewFields: GridStackOptions = {
     animate: false,
@@ -1707,13 +1756,18 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         selectedElement: this.selectedElement,
         elementType: 7,
         buttonLabel: 'Delete',
-        buttonIcon: 'delete',
+        buttonIcon: 'magicDelete',
         buttonStyle: {
-          'background-color': '#282B2E !important',
-          width: '5rem !important',
+          '--button-background-color': '#282B2E',
+          '--button-hover-color': '#3D3D3D',
+          '--button-click-color': '#181A1C',
+          '--button-disabled-color': '#636363',
+          width: '4.5rem !important',
+          'justify-content': 'space-evenly !important',
           height: '2rem !important',
           color: '#F36565',
-
+          'border-radius': '4px !important',
+          'padding-inline-start': '4px',
           position: 'absolute',
           right: '1.5rem',
         },
@@ -1859,12 +1913,18 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         selectedElement: this.selectedElement,
         elementType: 7,
         buttonLabel: 'Delete',
-        buttonIcon: 'delete',
+        buttonIcon: 'magicDelete',
         buttonStyle: {
-          'background-color': '#282B2E !important',
-          width: '5rem !important',
+          '--button-background-color': '#282B2E',
+          '--button-hover-color': '#3D3D3D',
+          '--button-click-color': '#181A1C',
+          '--button-disabled-color': '#636363',
+          width: '4.5rem !important',
+          'justify-content': 'space-evenly !important',
           height: '2rem !important',
           color: '#F36565',
+          'border-radius': '4px !important',
+          'padding-inline-start': '4px',
 
           position: 'absolute',
           right: '1.5rem',

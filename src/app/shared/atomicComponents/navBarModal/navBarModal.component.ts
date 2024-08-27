@@ -54,10 +54,12 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   labelField: FieldInterface = {
     label: 'Name',
     canEdit: true,
+    placeholder: 'Enter Label',
   };
   keyField: FieldInterface = {
     label: 'Key',
     canEdit: true,
+    placeholder: 'Enter key',
   };
   dataBaseField: FieldInterface = {
     label: 'Database Type',

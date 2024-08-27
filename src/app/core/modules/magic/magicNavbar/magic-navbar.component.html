@@ -325,8 +325,12 @@
   </div>
 
   <div class="magicToolbarFooter">
-    <div class="exitButton" (click)="closeMagicMode()">
+    <!-- <div class="exitButton" (click)="closeMagicMode()">
       <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> Exit
-    </div>
+    </div> -->
+    <app-button
+      (click)="closeMagicMode()"
+      [element]="footerPolicy"
+    ></app-button>
   </div>
 </div>

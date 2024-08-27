@@ -963,7 +963,7 @@ export class ListViewComponent implements OnInit {
         // makeGridsterPolicy()
         // ! softCode this later
         if (result.result.data) {
-          console.log('$DATA ', result.result.data);
+          console.log('$DATA ', result.result.data, result.result.fieldview);
           // if (result.result.data['deviceCount']) {
           //   this.resourceCount = result.result.data['deviceCount'];
           // } else {
@@ -982,6 +982,10 @@ export class ListViewComponent implements OnInit {
           this.resourceCount, //pass deviceCount here
           this.resourcePerPage, //pass items per page hardcode 50
           this.activePage, //always first page is 1 while init
+        );
+        console.log(
+          'Gridster policy in listview for header',
+          this.gridsterPolicy['header'],
         );
 
         this.gridsterPolicy['body'] =
