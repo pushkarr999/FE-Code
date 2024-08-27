@@ -474,7 +474,7 @@ export class UiBuilderComponent {
             const field = findFieldInPolicy(policy['body'], fieldId);
             let fieldView: FieldInterface = {};
             getBifurcatedDataFromField(field, {}, fieldView, {});
-            if (field.type == 12) {
+            if (field?.type == 12) {
               let newClassStyles = '';
               // const newClassName = 'grid-stack-placeholder';
               newClassStyles = `
@@ -482,7 +482,7 @@ export class UiBuilderComponent {
                   border: none;
                 `;
               const styleElement = this.renderer.createElement('style');
-              styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
+              styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
               console.log('This is the grid', this.grid.el);
               this.renderer.appendChild(this.grid.el, styleElement);
               this.dynamicallyAddedStyle = styleElement;

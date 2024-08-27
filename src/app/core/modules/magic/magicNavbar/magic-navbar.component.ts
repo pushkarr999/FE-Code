@@ -397,6 +397,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       canEdit: true,
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
     },
+    //below code can temporarily be commented in case of wrong data passed due to expression builder
     {
       key: 'expr.user',
       fValue: '',

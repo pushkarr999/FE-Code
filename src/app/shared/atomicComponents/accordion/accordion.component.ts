@@ -324,9 +324,29 @@ export class AccordionComponent implements AfterViewInit {
         }
 
         // check for girdkey in all other components while adding placeholder
+
+        if (
+          ACCORDION_FIELDS[obj.element.id] == true ||
+          ACCORDION_FIELDS[obj.element.id]?.includes(id)
+        ) {
+          console.log(
+            'element in ui-builder: ',
+            obj.element.id,
+            element,
+            this.element,
+          );
+
+
+          // Define a new CSS class
+          newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+          `;
+        }
+        else if(obj.element.gridstackNode.el){
+        // Observe changes in the child elements of the host element
         const fieldVIewId = obj.element.gridstackNode.el?.getAttribute('gs-id');
         const fieldId = obj.element.gridstackNode.el?.getAttribute('fieldId');
-        const fieldKey = obj.element.gridstackNode.el?.getAttribute('fieldKey');
         console.log('DROPPED ID ', obj, fieldId, fieldVIewId);
 
         if (fieldId && fieldVIewId) {
@@ -344,8 +364,7 @@ export class AccordionComponent implements AfterViewInit {
             field,
             fieldView,
           );
-
-          if (field.type == 12) {
+          if (field?.type == 12) {
             let newClassStyles = '';
             // const newClassName = 'grid-stack-placeholder';
             newClassStyles = `
@@ -363,29 +382,11 @@ export class AccordionComponent implements AfterViewInit {
             this.renderer.appendChild(this.grid.el, styleElement);
 
             this.dynamicallyAddedStyle = styleElement;
-            let ele = document.getElementsByClassName('grid-stack-placeholder');
-            console.log(ele, 'yyess');
           }
         }
 
-        if (
-          ACCORDION_FIELDS[obj.element.id] == true ||
-          ACCORDION_FIELDS[obj.element.id]?.includes(id)
-        ) {
-          console.log(
-            'element in ui-builder: ',
-            obj.element.id,
-            element,
-            this.element,
-          );
-          // Observe changes in the child elements of the host element
-
-          // Define a new CSS class
-          newClassStyles = `
-            background: #E7F5E9;
-            border: none;
-          `;
-        } else {
+        }
+        else {
           this.accordionChangeDueToIncorrectDrop = true;
           newClassStyles = `
           background: #F5E7E7;
@@ -898,27 +899,28 @@ export class AccordionComponent implements AfterViewInit {
       );
       this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
+        
+        //not needed
+        // let node: GridStackNode = el.gridstackNode || {};
+        // let newClassStyles = '';
+        // const newClassName = 'grid-stack-placeholder';
+        // newClassStyles = `
+        //     background: #E7F5E9;
+        //     border: none;
+        //     height: 32px !important;
+        //   `;
+        // const styleElement = this.renderer.createElement('style');
+        // styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
 
-        let node: GridStackNode = el.gridstackNode || {};
-        let newClassStyles = '';
-        const newClassName = 'grid-stack-placeholder';
-        newClassStyles = `
-            background: #E7F5E9;
-            border: none;
-            height: 32px !important;
-          `;
-        const styleElement = this.renderer.createElement('style');
-        styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
+        // console.log('This is the grid', this.grid.el);
 
-        console.log('This is the grid', this.grid.el);
+        // this.renderer.appendChild(this.grid.el, styleElement);
 
-        this.renderer.appendChild(this.grid.el, styleElement);
-
-        this.dynamicallyAddedStyle = styleElement;
-        let ele = document.getElementsByClassName(
-          'grid-stack-placeholder grid-stack-item',
-        );
-        console.log(ele, 'element');
+        // this.dynamicallyAddedStyle = styleElement;
+        // let ele = document.getElementsByClassName(
+        //   'grid-stack-placeholder grid-stack-item',
+        // );
+        // console.log(ele, 'element');
 
         this.commonService.setWidgetDragStart(event, el);
       });
@@ -931,6 +933,8 @@ export class AccordionComponent implements AfterViewInit {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
+        this.commonService.setWidgetDragStop(event, el);
+
       });
     }
   }
