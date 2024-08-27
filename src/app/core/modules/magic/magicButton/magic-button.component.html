@@ -8,6 +8,7 @@
   mat-flat-button
   [disabled]="element.disabled"
   color="primary"
+  (click)="callClick($event, element)"
 >
   <mat-icon
     class="iconStyle"

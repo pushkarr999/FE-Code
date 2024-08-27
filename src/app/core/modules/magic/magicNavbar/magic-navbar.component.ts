@@ -810,11 +810,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       collection: this.collection,
     };
 
-    this.backendService.readv4(apitInput).subscribe((result: any) => {
-      console.log('result of GetTYPES ', result);
+    this.backendService.readv4(apitInput).subscribe(
+      (result: any) => {
+        console.log('result of GetTYPES ', result);
 
-      this.viewMapTabProperties.forEach(
-        (property) => {
+        this.viewMapTabProperties.forEach((property) => {
           if (property.key == 'type') {
             const options: any[] = [
               //   { key: '00000000', label: 'Generic View Map' },
@@ -837,21 +837,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             if (options.length > 0) property.fValue = options[0].key;
             console.log('$property property ', structuredClone(property));
           }
-        },
-        (err: any) => {
-          this.viewMapTabProperties.forEach((property) => {
-            if (property.key == 'type') {
-              property.isVisible = false;
-            }
-          });
-        },
-      );
-      const typeData = result.result.data[key].slice(0, 2);
+        });
+        const typeData = result.result.data[key].slice(0, 2);
 
-      // if (this.resourceId == undefined)
-      // this.commonService.setTriggerGetViewMap(typeData);
-      // value.isLoading = false;
-    });
+        // if (this.resourceId == undefined)
+        // this.commonService.setTriggerGetViewMap(typeData);
+        // value.isLoading = false;
+      },
+      (err: any) => {
+        console.log('$PROPERTY: ', this.viewMapTabProperties);
+
+        this.viewMapTabProperties.forEach((property) => {
+          console.log('$PROPERTY: ', property);
+          if (property.key == 'type') {
+            property.isVisible = false;
+          }
+        });
+      },
+    );
   }
   changeType(event: any, key: string) {
     console.log('event:', event);

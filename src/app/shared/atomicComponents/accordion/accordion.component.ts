@@ -110,7 +110,7 @@ export class AccordionComponent implements AfterViewInit {
     { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
     { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
   ];
-  magicModeEnabled: boolean = true;
+  magicModeEnabled: boolean = true; // !Please Take this
   listeningGridEvents: boolean = false;
   newField: any;
   previousStateOfGrid: any;
