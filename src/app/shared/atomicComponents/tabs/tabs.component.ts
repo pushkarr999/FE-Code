@@ -70,7 +70,7 @@ export class TabsComponent implements AfterViewInit {
   @Input() gridFieldKey!: string;
 
   visibleTabStart: number = 0;
-  activeTabIndexHam:number = 0
+  activeTabIndexHam: number = 0;
   visibleTabEnd: number = 0;
   totalTabs: any = 0;
   tabWidth: number = 180;
@@ -109,6 +109,7 @@ export class TabsComponent implements AfterViewInit {
   tabIndex: number = 0;
   tabChilds: any;
   reOrderTabs: boolean = true;
+  tabElementSelected = false;
   cloneTabs: any;
   collection!: string;
   @ViewChild('scrollableTabHeader') scrollableTabHeader!: ElementRef;
@@ -142,7 +143,8 @@ export class TabsComponent implements AfterViewInit {
     );
     this.magicModeEnabled = this.commonService.getMagicMode();
 
-    this.cloneTabs = structuredClone(this.element.childs); 
+    this.cloneTabs = structuredClone(this.element.childs);
+
     this.tabs = this.element.childs;
 
     this.arrangeTabs();
@@ -271,6 +273,7 @@ export class TabsComponent implements AfterViewInit {
             field: this.tabs[elementKey.key],
             action: 'edit',
           });
+          this.commonService.setMagicModeLoaderListener(true);
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
           }, 100);
@@ -314,6 +317,8 @@ export class TabsComponent implements AfterViewInit {
             });
           }, 100);
           const element = document.getElementById(elementKey.key + 'tabs');
+          this.tabElementSelected = true;
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
         }
@@ -328,6 +333,7 @@ export class TabsComponent implements AfterViewInit {
             preSelectedElement.key + 'tabs',
           );
           console.log('Inside third if', element);
+          this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -342,6 +348,7 @@ export class TabsComponent implements AfterViewInit {
             preSelectedElement.key + 'tabs',
           );
           console.log('Inside third if', element);
+          this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -368,6 +375,7 @@ export class TabsComponent implements AfterViewInit {
             });
           }, 100);
           console.log('Inside fourth if', element);
+          this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -391,6 +399,7 @@ export class TabsComponent implements AfterViewInit {
             });
           }, 100);
           // console.log('add tab if', element);
+          this.tabElementSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -833,7 +842,7 @@ export class TabsComponent implements AfterViewInit {
     if (this.viewMapType !== undefined) {
       apiData.data[0]['typeId'] = [this.viewMapType];
     }
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(apiData).subscribe(
       (result: any) => {
         console.log('Field data ', result);
@@ -851,6 +860,7 @@ export class TabsComponent implements AfterViewInit {
           this.fieldData.push(result.data[0].data);
           this.addFieldViewForNewTab(result.data[0].data, type);
         } else if ('error' in result) {
+          this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(ToasterComponent, {
             duration: 5000,
             horizontalPosition: 'start',
@@ -863,6 +873,7 @@ export class TabsComponent implements AfterViewInit {
         }
       },
       (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('Error in tab while adding fields: ', err);
       },
     );
@@ -887,7 +898,7 @@ export class TabsComponent implements AfterViewInit {
             : {
                 x: 0,
                 y: 1,
-                rows: 60,
+                rows: 200,
                 cols: 60,
               },
         valRepresentation: 26,
@@ -914,6 +925,7 @@ export class TabsComponent implements AfterViewInit {
       ],
       collection: 'fieldviews',
     };
+
     this.backendService.write(fieldViewApiData).subscribe(
       (result) => {
         console.log('Tab field added ', result);
@@ -942,6 +954,7 @@ export class TabsComponent implements AfterViewInit {
         }
       },
       (error) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('Error in tab while adding field view ', error);
       },
     );
@@ -1018,6 +1031,7 @@ export class TabsComponent implements AfterViewInit {
         });
       },
       (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
       },
     );
@@ -1237,6 +1251,8 @@ export class TabsComponent implements AfterViewInit {
               isOverLap = true;
               this.element.childs[key][1240].layout.x =
                 previousLayout.y + previousLayout.h;
+              this.tabs[key][1240].layout.x =
+                previousLayout.y + previousLayout.h;
               items[objectKeys[ind]] = {
                 x: 0,
                 y: previousLayout.y + previousLayout.h,
@@ -1253,19 +1269,16 @@ export class TabsComponent implements AfterViewInit {
         });
 
         console.log('These are changed items in tab', items);
-
-        items.forEach((item: any) => {
+        this.commonService.setMagicModeLoaderListener(true);
+        items.forEach((item: any, index: number) => {
           console.log('This is change', item);
-          this.reorderTab(item);
+          this.reorderTab(item, index, items.length);
         });
       });
-      this.grid.on('dragstart', (event: Event, items: GridStackNode[])=>{
-        console.log('dragstart', event);
-      })
     }
   }
 
-  reorderTab(item: GridStackNode) {
+  reorderTab(item: GridStackNode, currentIndex: number, length: number) {
     if (this.magicModeEnabled) {
       console.log('This is the input', item);
 
@@ -1285,7 +1298,7 @@ export class TabsComponent implements AfterViewInit {
         fieldViews = unflattenObject(fieldViews);
 
         if (fieldViews['1240'].layout !== undefined) {
-          fieldViews['1240'].layout.x = item.y
+          fieldViews['1240'].layout.x = item.y;
         }
 
         const userCredentials = this.commonService.getUserCredentials();
@@ -1304,47 +1317,56 @@ export class TabsComponent implements AfterViewInit {
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
               console.log('!! response from updateAPI', fieldViewResult);
-              console.log('hello',this.tabs,structuredClone(this.element), this.element.childs)
+              console.log(
+                'hello',
+                this.tabs,
+                structuredClone(this.element),
+                this.element.childs,
+              );
               this.cloneTabs = structuredClone(this.element.childs);
+              // this.tabs = structuredClone(this.cloneTabs)
+              console.log(
+                'hel1lo',
+                this.tabs,
+                structuredClone(this.element),
+                this.element.childs,
+              );
 
-              console.log('hel1lo',this.tabs,structuredClone(this.element), this.element.childs)  
+              //   let elemente = document.getElementById('hamburger');
+              //   if(elemente){
+              //   if (this.grid) {
+              //     this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+              //   }
 
-            //   let elemente = document.getElementById('hamburger');
-            //   if(elemente){
-            //   if (this.grid) {
-            //     this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
-            //   }
-        
-            //   let rowOptions: GridStackOptions = {
-            //     animate: false,
-            //     handle: '.drag',
-            //     disableDrag: false,
-            //     disableResize: true,
-            //     cellHeight: 32,
-            //     margin: 0,
-            //     minRow: Object.keys(this.element.childs).length,
-            //     maxRow: Object.keys(this.element.childs).length,
-            //     float: true,
-            //     acceptWidgets: false,
-            //     draggable: {
-            //       handle: '.dragIcon',
-            //       scroll: true,
-            //     },
-            //     resizable: {
-            //       handles: 'e, se, s, sw, w',
-            //     },
-            //   };
-            //   this.grid = GridStack.init(rowOptions, elemente);
-            //   console.log('reinit done', this.grid);
-            // }
-              
-            let keys = Object.keys(this.cloneTabs).sort((a, b) => {
-              const valueA = this.cloneTabs[a][1240].layout.x;
-              const valueB = this.cloneTabs[b][1240].layout.x;
-              return valueA - valueB;
+              //   let rowOptions: GridStackOptions = {
+              //     animate: false,
+              //     handle: '.drag',
+              //     disableDrag: false,
+              //     disableResize: true,
+              //     cellHeight: 32,
+              //     margin: 0,
+              //     minRow: Object.keys(this.element.childs).length,
+              //     maxRow: Object.keys(this.element.childs).length,
+              //     float: true,
+              //     acceptWidgets: false,
+              //     draggable: {
+              //       handle: '.dragIcon',
+              //       scroll: true,
+              //     },
+              //     resizable: {
+              //       handles: 'e, se, s, sw, w',
+              //     },
+              //   };
+              //   this.grid = GridStack.init(rowOptions, elemente);
+              //   console.log('reinit done', this.grid);
+              // }
+
+              let keys = Object.keys(this.cloneTabs).sort((a, b) => {
+                const valueA = this.cloneTabs[a][1240].layout.x;
+                const valueB = this.cloneTabs[b][1240].layout.x;
+                return valueA - valueB;
               });
-              
-              
+
               this.activeTabIndex = keys.findIndex(
                 (temp) => temp == this.activeTabKey,
               );
@@ -1355,22 +1377,27 @@ export class TabsComponent implements AfterViewInit {
                 this.activeTabIndex,
                 structuredClone(this.cloneTabs),
                 structuredClone(this.tabs),
-                keys
+                keys,
               );
 
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isSuccess: true,
-                  title: fieldViewResult.message,
-                },
-              });
+              if (currentIndex == length - 1) {
+                this.commonService.setMagicModeLoaderListener(false);
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {
+                    isSuccess: true,
+                    title: fieldViewResult.message,
+                  },
+                });
+              }
+              // this.opened()
               console.log('field updated', fieldViewResult);
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
+              this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',

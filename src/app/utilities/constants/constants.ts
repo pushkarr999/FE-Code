@@ -63,7 +63,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   29: 'PASSWORD_TEXTBOX',
   30: 'COPY_TEXTBOX',
   31: 'CUSTOM_CHECKBOX',
-  32: 'VALUE_OPTION'
+  32: 'VALUE_OPTION',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -346,6 +346,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
   8: 'DROPDOWN_WITH_MULTISELECT',
+  9: 'MAGIC_ICON_BUTTON',
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {

@@ -1,18 +1,24 @@
 <!-- ! i have removed *ngIf="columnData['type'] === 'list'" to only show list view now -->
 <div
   class="listView"
-  *ngIf="
-    (magicModeEnabled || (!magicModeEnabled && !emptyTable)) &&
-    element._id !== undefined
-  "
   [ngStyle]="{
     visibility: gridInitialized ? 'visible' : 'hidden',
-    height: (dataSource.data.length + 1) * 32 + 8 + 'px',
+    height:
+      (emptyTable && !magicModeEnabled) || isLoading
+        ? '32px'
+        : sfgData.type == 'group'
+          ? 'stretch'
+          : (dataSource.data.length + 1) * 32 + 8 + 'px',
+    'max-height': magicModeEnabled ? '87vh' : '85vh',
   }"
 >
   <div
     [id]="element._id + gridKey + 'tableBorder'"
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
+    [ngStyle]="{
+      'overflow-y': emptyTable || isLoading ? 'hidden' : 'auto',
+      'overflow-x': isLoading ? 'hidden' : 'auto',
+    }"
   >
     <div
       *ngIf="!loading"
@@ -92,13 +98,28 @@
               </div>
             </div>
 
-            <ng-container class="tableBody" *ngIf="sfgData.type == 'list'">
+            <ng-container
+              class="tableBody"
+              *ngIf="
+                sfgData.type == 'list' || (!emptyTable && !magicModeEnabled)
+              "
+            >
               <div
                 *ngFor="let row of dataSource?.data; let j = index"
                 class="tableRow bgColors"
-                [ngClass]="{ hoveredRow: hoveredRowIndex === j }"
+                [ngClass]="{
+                  hoveredRow: !magicModeEnabled && hoveredRowIndex === j,
+                  clickedRow:
+                    (clickedRowIndex === j || clickedCheckBoxes.includes(j)) &&
+                    !magicModeEnabled,
+                }"
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'default' : 'pointer',
+                }"
                 (mouseover)="hoveredRowIndex = j"
                 (mouseout)="hoveredRowIndex = null"
+                (mousedown)="clickedRowIndex = j"
+                (mouseup)="clickedRowIndex = null"
               >
                 <div
                   class="width-100"
@@ -202,16 +223,17 @@
     ></mat-icon> -->
     <mat-icon
       [svgIcon]="hamburger.fValue"
-      class="listViewSelect"
+      class="listViewSelect buttonState"
       (menuOpened)="opened()"
       [customStyle]="hamburger"
       [matMenuTriggerFor]="hamburgerMenu"
     ></mat-icon>
     <mat-icon
       *ngIf="magicModeEnabled"
-      class="iconStyle"
+      class="iconStyle buttonState"
       [svgIcon]="'select'"
-      (click)="selectItemTable(element._id, $event)"
+      (click)="selectItemTable(element._id || '', $event)"
+      [ngStyle]="{ 'background-color': tableSelected ? '#e9ecef' : '' }"
       [customStyle]="selectIcon"
     ></mat-icon>
   </div>
@@ -228,12 +250,13 @@
     >
       <div
         *ngIf="column.value.key !== 'check'"
-        class="grid-stack-item"
+        class="grid-stack-item lockAxis"
         [attr.gs-x]="0"
         [attr.gs-y]="i - 1"
         [attr.gs-w]="12"
         [attr.gs-h]="1"
-        [attr.gs-id]="column.key"
+        [attr.gs-id]="column.value.fieldviews_id"
+        [id]="column.key"
       >
         <div class="grid-stack-content grid-content" gs-autoPosition="false">
           {{ column.value["1240"].label }}
@@ -248,6 +271,8 @@
     </ng-container>
   </div>
 </mat-menu>
+
+<div *ngIf="isLoading" class="overlayLoader"></div>
 
 <mat-icon
   *ngIf="emptyTable && !magicModeEnabled"

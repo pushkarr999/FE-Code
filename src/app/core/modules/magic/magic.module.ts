@@ -20,6 +20,9 @@ import { MagicExpressionBuilderComponent } from './magic-expression-builder/magi
 import { ExpressionComponent } from './expression/expression.component';
 import { DatePickerComponent } from 'src/app/shared/atomicComponents/datePicker/date-picker.component';
 import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-components.module';
+import { RelatedModalComponent } from 'src/app/shared/atomicComponents/relatedModal/relatedModal.component';
+import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component';
+import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +39,9 @@ import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-c
     MagicExpressionBuilderComponent,
     MagicLabelButtonComponent,
     ExpressionComponent,
+    RelatedModalComponent,
+    NavBarModalComponent,
+    ValOptionsComponent,
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
   // exports: [

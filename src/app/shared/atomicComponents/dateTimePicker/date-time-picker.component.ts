@@ -10,7 +10,6 @@ export class DateTimePickerComponent {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled: boolean = false;
 
-
   showDatepicker: boolean = true;
 
   public dateTimeInput!: Date;

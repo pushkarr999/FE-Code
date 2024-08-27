@@ -19,7 +19,7 @@
 
   .bodydetailView {
     background-color: white !important;
-    height: 85%;
+    height: 92%;
     display: block;
     overflow-x: hidden;
     overflow-y: scroll;
@@ -35,7 +35,7 @@
   width: 100vw;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.5);
-  z-index: 10;
+  z-index: 200;
   top: 0;
   left: 0;
   .loader {
@@ -67,4 +67,34 @@
   // line-height: 20%; /* Matches new height for vertical centering */
   // text-align: center;
   // overflow: hidden; /* To handle text overflow */
+}
+
+.overlayDetailLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayDetailLoader:before,
+.overlayDetailLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayDetailLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
 }

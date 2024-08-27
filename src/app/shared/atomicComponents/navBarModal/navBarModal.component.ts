@@ -51,7 +51,55 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     private backendService: BackendService,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
-
+  labelField: FieldInterface = {
+    label: 'Name',
+    canEdit: true,
+  };
+  keyField: FieldInterface = {
+    label: 'Key',
+    canEdit: true,
+  };
+  dataBaseField: FieldInterface = {
+    label: 'Database Type',
+    canEdit: true,
+    fValue: 'application',
+    valueOptions: [
+      {
+        key: 'application',
+        label: 'Application',
+      },
+      {
+        label: 'Time Series',
+        key: 'timeSeries',
+      },
+    ],
+  };
+  collectionTypeField: FieldInterface = {
+    label: 'Type',
+    canEdit: true,
+    fValue: 'no',
+    valueOptions: [
+      {
+        key: 'no',
+        label: 'No',
+      },
+      {
+        key: 'yes',
+        label: 'Yes',
+      },
+    ],
+  };
+  foreignKeyField: FieldInterface = {
+    label: 'Foreign Key',
+    canEdit: true,
+    fValue: '_id',
+    valueOptions: [
+      {
+        key: '_id',
+        label: '_id',
+      },
+    ],
+  };
   // editMode: boolean = false;
   transformedKey: string = '';
   inputLabel: string = '';
@@ -94,13 +142,22 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
       item.label.toLowerCase().includes(filterValue),
     );
   }
+  valueChanged(event: any, key: string) {
+    console.log('valueChanged', event, key);
+    if (key == 'key') {
+      this.transformedKey = event.target.value;
+    } else if (key == 'label') {
+      this.inputLabel = event.target.value;
+    }
+  }
 
   newModel() {
     this.currentMode = 2;
   }
 
   displayModel() {
-    this.currentMode = 3;
+    //! now it is disabled so commented.
+    // this.currentMode = 3;
   }
 
   selectModel(id: number) {
@@ -127,7 +184,8 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     // }
   }
 
-  onOptionSelected(value: string, dropdown: string) {
+  onOptionSelected(event: any, dropdown: string) {
+    const value = event.value;
     console.log('OPTION SELECTED ', value, dropdown);
 
     switch (dropdown) {

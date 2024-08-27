@@ -278,6 +278,7 @@ export class ContainerComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'container',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -403,6 +404,7 @@ export class ContainerComponent {
               };
             }
 
+            this.commonService.setMagicModeLoaderListener(true);
             this.backendService.delete(data).subscribe(
               (result) => {
                 console.log('!! response from delete', result);
@@ -542,7 +544,6 @@ export class ContainerComponent {
           (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
             CONTAINER_FIELDS[obj.element.id].includes(id))
         ) {
-
           // Define a new CSS class
           newClassStyles = `
             background: #E7F5E9;
@@ -578,7 +579,14 @@ export class ContainerComponent {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
-        console.log('entered dragstop');
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.containerFieldChangeDueToIncorrectDrop = false;
+          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          this.dynamicallyAddedStyle = null; // Reset reference
+        }
 
         let element: any = document.getElementById(this.element.key || '');
         if (element) {
@@ -592,7 +600,7 @@ export class ContainerComponent {
           this.eventHandlers.clear();
           console.log('Cleared event handlers');
         }
-        
+
         if (
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
@@ -601,7 +609,6 @@ export class ContainerComponent {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
-
       });
   }
 
@@ -792,25 +799,21 @@ export class ContainerComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
-
-
           let elementN: any = document.getElementById(this.element.key || '');
-          console.log('Cleared event handlers',this.eventHandlers,elementN);
-        if (elementN) {
-          this.onMouseOverToggle=false;
-          // Remove all event listeners
-          this.eventHandlers.forEach((handlers, elementN) => {
-            console.log("These are the events",handlers.mouseover);
-            elementN.removeEventListener('mouseover', handlers.mouseover);
-            elementN.removeEventListener('mouseleave', handlers.mouseleave);
-          });
-          if(previousWidget.el)
-          this.commonService.setWidgetDragStop(event,previousWidget?.el);
-          // Clear the event handlers map
-          this.eventHandlers.clear();
-          
-        }
-
+          console.log('Cleared event handlers', this.eventHandlers, elementN);
+          if (elementN) {
+            this.onMouseOverToggle = false;
+            // Remove all event listeners
+            this.eventHandlers.forEach((handlers, elementN) => {
+              console.log('These are the events', handlers.mouseover);
+              elementN.removeEventListener('mouseover', handlers.mouseover);
+              elementN.removeEventListener('mouseleave', handlers.mouseleave);
+            });
+            if (previousWidget.el)
+              this.commonService.setWidgetDragStop(event, previousWidget?.el);
+            // Clear the event handlers map
+            this.eventHandlers.clear();
+          }
 
           //delete dropped widget
           let elementDelete: any = newWidget.el;
@@ -1114,7 +1117,6 @@ export class ContainerComponent {
           },
         });
         this.updateContainerHeight(3);
-        this.commonService.changePage(0);
         console.log(
           'fieldView updated',
           fieldViewResult,
@@ -1123,6 +1125,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1184,6 +1187,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1224,6 +1228,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1264,6 +1269,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1458,7 +1464,7 @@ export class ContainerComponent {
       objectKeys0,
       objectKeys1,
     );
-
+    this.commonService.setMagicModeLoaderListener(true);
     changedKeys.forEach((key: string) => {
       if (this.child[key] !== undefined) {
         let fields: FieldInterface = {};
@@ -1513,6 +1519,7 @@ export class ContainerComponent {
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
+              this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -1583,7 +1590,7 @@ export class ContainerComponent {
       viewMapId: this.viewMapId.substring(0, 8),
       collection: 'fields',
     };
-
+    this.commonService.setMagicModeLoaderListener(true);
     console.log('data of create fields', data, this.gridKey);
     this.backendService.write(data).subscribe(
       (result: any) => {
@@ -1601,6 +1608,7 @@ export class ContainerComponent {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1729,6 +1737,7 @@ export class ContainerComponent {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1808,6 +1817,7 @@ export class ContainerComponent {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -2045,7 +2055,7 @@ export class ContainerComponent {
             title: fieldViewResult.message,
           },
         });
-        // this.commonService.changePage(0);
+        this.commonService.changePage(0);
         console.log(
           'fieldView updated',
           fieldViewResult,
@@ -2054,6 +2064,7 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',

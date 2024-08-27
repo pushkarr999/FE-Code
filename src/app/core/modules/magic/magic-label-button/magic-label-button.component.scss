@@ -1,6 +1,6 @@
 .magicLabelButtonContainer {
   display: flex;
-  flex-direction: row;  
+  flex-direction: row;
 }
 .magicLabelButtonContainer {
   /* Chrome, Safari, Edge, Opera */
@@ -40,11 +40,9 @@
       ) !important;
     }
   }
-  .buttonIcon{
+  .buttonIcon {
     width: 32px;
     height: 32px;
     cursor: pointer;
   }
-
-
 }

@@ -44,6 +44,8 @@ import {
 
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
 import { VIEW_URL_ENUM } from 'src/app/utilities/constants/constants';
+import { Subscription } from 'rxjs';
+import { LoginComponent } from '../../auth/login/login.component';
 
 @Component({
   selector: 'app-main',
@@ -54,6 +56,7 @@ export class MainComponent {
   pageListener: any;
   constructor(
     private commonService: CommonService,
+    private activatedRoute: ActivatedRoute,
     private _overlay: Overlay,
     private snackBar: MatSnackBar,
     private _overlayPositionBuilder: OverlayPositionBuilder,
@@ -73,11 +76,14 @@ export class MainComponent {
   floatingWindowVisible: Boolean = false;
   selectedElement!: FloatingWindowInterface;
   isLoading: Boolean = false;
+  magicModeLoader: boolean = false;
   editMode: boolean = false;
   viewMap!: ViewMapInterface;
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
   existingFields!: Array<{ [key: string]: string }>;
+  activatedRouteSubscription!: Subscription;
+  magicModeLoaderSubscription!: Subscription;
 
   magicModePolicy: any = {
     header: {
@@ -1209,148 +1215,9 @@ export class MainComponent {
   };
 
   //---handles resize events to resize gridster of magic mode nav
-  resizeTimeout!: ReturnType<typeof setTimeout>;
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
-    clearTimeout(this.resizeTimeout);
-    this.resizeTimeout = setTimeout(() => {
-      // this.windowWidth = window.innerWidth;
-      this.setTopNavOptions();
-      this.setSideNavOptions();
-    }, 500);
-  }
 
-  //top nav options
-  setTopNavOptions() {
-    if (this.topNav && this.topNav.nativeElement) {
-      const headerWidth = this.topNav.nativeElement.offsetWidth;
-      const headerHeight = this.topNav.nativeElement.offsetHeight;
-
-      this.magicModeTopNavGridsterOptions = {
-        gridType: GridType.Fixed,
-        compactType: CompactType.None,
-        margin: 0,
-        outerMargin: true,
-        outerMarginTop: null,
-        outerMarginRight: null,
-        outerMarginBottom: null,
-        outerMarginLeft: null,
-        useTransformPositioning: true,
-        mobileBreakpoint: 2,
-        minCols: 1,
-        maxCols: 70,
-        minRows: 1,
-        maxRows: 100,
-        maxItemCols: 70,
-        minItemCols: 1,
-        maxItemRows: 100,
-        minItemRows: 1,
-        maxItemArea: 50000,
-        minItemArea: 1,
-        defaultItemCols: 1,
-        defaultItemRows: 1,
-        fixedRowHeight: headerHeight / 8,
-        fixedColWidth: headerWidth / 64,
-        keepFixedHeightInMobile: false,
-        keepFixedWidthInMobile: false,
-        scrollSensitivity: 10,
-        scrollSpeed: 20,
-        enableEmptyCellClick: false,
-        enableOccupiedCellDrop: true,
-        enableEmptyCellContextMenu: true,
-        enableEmptyCellDrop: true,
-        enableEmptyCellDrag: false,
-        emptyCellDragMaxCols: 50,
-        emptyCellDragMaxRows: 50,
-        ignoreMarginInRow: false,
-        draggable: {
-          enabled: false,
-        },
-        resizable: {
-          enabled: false,
-        },
-        swap: true,
-        pushItems: true,
-        disablePushOnDrag: false,
-        disablePushOnResize: false,
-        pushDirections: { north: true, east: true, south: true, west: true },
-        pushResizeItems: false,
-        displayGrid: DisplayGrid.Always,
-        disableWindowResize: false,
-        disableWarnings: false,
-        scrollToNewItems: false,
-      };
-    }
-  }
-
-  setSideNavOptions() {
-    if (this.sideNav && this.sideNav.nativeElement) {
-      const headerWidth = this.sideNav.nativeElement.offsetWidth;
-      const headerHeight = this.sideNav.nativeElement.offsetHeight;
-
-      this.magicModeSideNavGridsterOptions = {
-        gridType: GridType.Fixed,
-        compactType: CompactType.None,
-        margin: 0,
-        outerMargin: true,
-        outerMarginTop: null,
-        outerMarginRight: null,
-        outerMarginBottom: null,
-        outerMarginLeft: null,
-        useTransformPositioning: true,
-        mobileBreakpoint: 2,
-        minCols: 1,
-        maxCols: 1,
-        minRows: 1,
-        maxRows: 1,
-        maxItemCols: 1,
-        minItemCols: 1,
-        maxItemRows: 1,
-        minItemRows: 1,
-        maxItemArea: 1,
-        minItemArea: 1,
-        defaultItemCols: 1,
-        defaultItemRows: 1,
-        fixedRowHeight: headerHeight,
-        fixedColWidth: headerWidth,
-        keepFixedHeightInMobile: false,
-        keepFixedWidthInMobile: false,
-        scrollSensitivity: 10,
-        scrollSpeed: 20,
-        enableEmptyCellClick: false,
-        enableOccupiedCellDrop: true,
-        enableEmptyCellContextMenu: true,
-        enableEmptyCellDrop: true,
-        enableEmptyCellDrag: false,
-        emptyCellDragMaxCols: 50,
-        emptyCellDragMaxRows: 50,
-        ignoreMarginInRow: false,
-        draggable: {
-          enabled: false,
-        },
-        resizable: {
-          enabled: false,
-        },
-        swap: true,
-        pushItems: true,
-        disablePushOnDrag: false,
-        disablePushOnResize: false,
-        pushDirections: { north: true, east: true, south: true, west: true },
-        pushResizeItems: false,
-        displayGrid: DisplayGrid.Always,
-        disableWindowResize: false,
-        disableWarnings: false,
-        scrollToNewItems: false,
-      };
-    }
-  }
   //-----------------------------------------------------------------------------
 
-  ngAfterViewInit() {
-    // console.log("width",this.header.nativeElement.getBoundingRect().width)
-    this.setTopNavOptions();
-    this.setSideNavOptions();
-  }
   makeFloatingWindow() {
     var dragItem = document.querySelector('#item');
     var header = document.querySelector('#header');
@@ -1433,6 +1300,12 @@ export class MainComponent {
       el.style.transform = 'translate3d(' + xPos + 'px, ' + yPos + 'px, 0)';
     }
   }
+
+  ngOnDestroy() {
+    if (this.magicModeLoaderSubscription)
+      this.magicModeLoaderSubscription.unsubscribe();
+  }
+
   ngOnInit() {
     console.log('main component init', this.router);
     // this.openExpressionBuilder();
@@ -1446,6 +1319,14 @@ export class MainComponent {
       .subscribe((data) => {
         // this.getViewMap('00000004');
       });
+
+    this.magicModeLoaderSubscription = this.commonService
+      .getMagicModeLoaderListener()
+      .subscribe((data) => {
+        console.log('This is the magic mode loader', data);
+        this.magicModeLoader = data;
+      });
+
     this.makeFloatingWindow();
     this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     this.commonService.setBreadcrumb(this.breadcrumb);
@@ -1458,6 +1339,7 @@ export class MainComponent {
         });
         this.editMode = true;
         this.commonService.setEditMode(true);
+        this.magicModeEnabled = true;
       }, 100);
     } else {
       this.commonService.setMagicModeToggle({
@@ -1465,7 +1347,10 @@ export class MainComponent {
       });
       this.editMode = false;
       this.commonService.setEditMode(false);
+      this.magicModeEnabled = false;
     }
+    this.breadcrumb = this.commonService.breadcrumb;
+    console.log('Breadcrumb in the start', this.breadcrumb);
 
     this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       const editMode = this.commonService.getEditMode();
@@ -1490,6 +1375,22 @@ export class MainComponent {
             ...queryParams,
             key: element.key,
           };
+          const navbarBody = this.navbarPolicy['body'];
+          if (!!navbarBody) {
+            // for (let bodykey in navbarBody) {
+            //   if (navbarBody[bodykey].type === 12) {
+            //     if (element.key === this.navbarPolicy['body'][bodykey].key) {
+            //       this.navbarPolicy['body'][bodykey]['1240'].selected = true;
+            //     } else {
+            //       this.navbarPolicy['body'][bodykey]['1240'].selected = false;
+            //     }
+            //   }
+            // }
+            this.navbarPolicy['body'] = this.setSelectedModel(
+              navbarBody,
+              element.key,
+            );
+          }
           this.commonService.setNavigationKey(element.key as string);
         } else {
           console.log(
@@ -1510,16 +1411,9 @@ export class MainComponent {
             this.router.navigate([url], { queryParams });
           });
         // this.router.navigateByUrl(url);
-        const crumb = { label: element.label, url: url, params: queryParams };
+        console.log('for setbreadcrumb', element, url, queryParams);
 
-        this.breadcrumb = this.commonService.breadcrumb;
-        const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
-
-        if (!this.breadcrumb.length || crumb.url != lastCrumb.url) {
-          this.breadcrumb.push(crumb);
-          this.commonService.setBreadcrumb(this.breadcrumb);
-        }
-
+        this.setBreadCrumb(element, url, queryParams);
         element['stroke'] = true;
       }
 
@@ -1580,13 +1474,25 @@ export class MainComponent {
         this.toggleWindow();
       });
 
-      this.getViewMap('00000004');
+    this.getViewMap('');
     // setTimeout(() => {
     //   console.log('Timeout for navbar API', this.editMode);
     //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar
     // }, 100);
   }
+  setBreadCrumb(element: any, url: any, queryParams: any) {
+    const crumb = { label: element.label, url: url, params: queryParams };
 
+    this.breadcrumb = this.commonService.breadcrumb;
+    console.log('breadcrumb in main init', this.breadcrumb);
+
+    const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+
+    if (!this.breadcrumb.length || crumb.url != lastCrumb.url) {
+      this.breadcrumb.push(crumb);
+      this.commonService.setBreadcrumb(this.breadcrumb);
+    }
+  }
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
@@ -2173,6 +2079,23 @@ export class MainComponent {
     this.toggleWindow();
   }
 
+  setSelectedModel(
+    navbarBody: { [key: string]: FieldInterface },
+    key?: string,
+  ) {
+    for (let bodyKey in navbarBody) {
+      if (navbarBody[bodyKey].type === 12) {
+        if (key === navbarBody[bodyKey].key) {
+          navbarBody[bodyKey]['1240'].selected = true;
+          navbarBody[bodyKey]['1240'].stroke = true;
+        } else {
+          navbarBody[bodyKey]['1240'].selected = false;
+        }
+      }
+    }
+    return navbarBody;
+  }
+
   getViewMap(_id: string) {
     //! OLD INPUT
     // const data = {
@@ -2247,7 +2170,7 @@ export class MainComponent {
       },
       (err) => {
         console.log('!! error from getViewMap', err);
-        // this.logout();
+        this.logout();
         this.isLoading = false;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -2255,9 +2178,13 @@ export class MainComponent {
           verticalPosition: 'bottom',
           data: {
             isError: true,
-            title: 'Something went wrong',
+            title:
+              err.error && err.error.message
+                ? err.error.message
+                : 'Something went wrong',
           },
         });
+        // this.redirectToChooseOrg();
       },
     );
   }
@@ -2347,62 +2274,111 @@ export class MainComponent {
         );
         console.log('url inside main', this.router.url);
 
-        if (this.router.url.includes('main')) {
-          let lowestYChild: any | null = null;
-          for (const key in this.navbarPolicy.body) {
-            if (
-              this.navbarPolicy.body[key] &&
-              this.navbarPolicy.body[key]['1240'] &&
-              this.navbarPolicy.body[key]['1240'].layout
-            ) {
-              let currentChild = this.navbarPolicy.body[key]['1240'];
-              if (
-                lowestYChild === null ||
-                (currentChild.layout.y < lowestYChild.layout.y &&
-                  currentChild.valRepresentation != 14) // CHECK IF ACCORDION
-              ) {
-                console.log('LOWEEST Y CHILD ', currentChild);
-                lowestYChild = currentChild;
+        const modelExists = this.checkModelExist(this.navbarPolicy['body']);
+        if (modelExists) {
+          if (this.router.url.includes('main')) {
+            let lowestYChild: any | null = null;
+            console.log(
+              'Navbar body ',
+              structuredClone(this.navbarPolicy.body),
+            );
+            // for (const key in this.navbarPolicy.body) {
+            //   console.log(
+            //     'Current child for main route ',
+            //     this.navbarPolicy.body[key]
+            //   );
+            //   if (
+            //     this.navbarPolicy.body[key] &&
+            //     this.navbarPolicy.body[key]['1240'] &&
+            //     this.navbarPolicy.body[key]['1240'].layout
+            //   ) {
+            //     let currentChild = this.navbarPolicy.body[key]['1240'];
+            //     console.log('Current child within condition ', currentChild);
+            //     if (
+            //       (lowestYChild === null &&
+            //         currentChild.valRepresentation != 14) ||
+            //       (lowestYChild !== null &&
+            //         currentChild.layout.y < lowestYChild.layout.y &&
+            //         currentChild.valRepresentation != 14) // CHECK IF ACCORDION
+            //     ) {
+            //       console.log('LOWEEST Y CHILD ', currentChild);
+            //       lowestYChild = currentChild;
+            //     }
+            //   }
+            // }
+            lowestYChild = this.getFirstModel(
+              this.navbarPolicy['body'],
+              lowestYChild,
+            );
+            console.log(
+              'First object in navbarpolicy',
+              lowestYChild,
+              lowestYChild.key,
+            );
+            let urlView: string = VIEW_URL_ENUM[lowestYChild.defaultView];
+            // if(lowestYChild.defaultView=="1"){
+            //   urlView="list"
+            // }
+            // else if(lowestYChild.defaultView=="2"){
+            //   urlView="detail"
+            // }
+
+            let queryParams: { [key: string]: string | boolean } = {
+              key: lowestYChild.key,
+              collection: lowestYChild.key,
+            };
+            if (this.magicModeEnabled) queryParams['magic'] = true;
+
+            // this.commonService.callCta(lowestYChild);
+            this.navbarPolicy['body'] = this.setSelectedModel(
+              this.navbarPolicy['body'],
+              queryParams['key'] as string,
+            );
+            this.router
+              .navigateByUrl('/loader', { skipLocationChange: true })
+              .then(() => {
+                this.router.navigate([urlView], { queryParams });
+              });
+          } else {
+            const key = this.route.snapshot.queryParams['key'];
+            this.navbarPolicy['body'] = this.setSelectedModel(
+              this.navbarPolicy['body'],
+              key,
+            );
+            // for (let bodyKey in this.navbarPolicy['body']) {
+            //   if (this.navbarPolicy['body'][bodyKey].type === 12) {
+            //     if (key === this.navbarPolicy['body'][bodyKey].key) {
+            //       this.navbarPolicy['body'][bodyKey]['1240'].selected = true;
+            //       this.navbarPolicy['body'][bodyKey]['1240'].stroke = true;
+            //     } else {
+            //       this.navbarPolicy['body'][bodyKey]['1240'].selected = false;
+            //     }
+            //   }
+            // }
+          }
+
+          this.route.queryParams.subscribe((params) => {
+            if (params['magic'] != undefined) {
+              this.magicModeEnabled = params['magic'];
+              if (this.magicModeEnabled) {
+                setTimeout(() => {
+                  this.openMagicMode();
+                }, 200);
               }
             }
-          }
-          console.log(
-            'First object in navbarpolicy',
-            lowestYChild,
-            lowestYChild.key,
-          );
-          let urlView: string = VIEW_URL_ENUM[lowestYChild.defaultView];
-          // if(lowestYChild.defaultView=="1"){
-          //   urlView="list"
-          // }
-          // else if(lowestYChild.defaultView=="2"){
-          //   urlView="detail"
-          // }
-
-          let queryParams = {
-            key: lowestYChild.key,
-            collection: lowestYChild.key,
-          };
-
-          // this.commonService.callCta(lowestYChild);
-
-          this.router
-            .navigateByUrl('/loader', { skipLocationChange: true })
-            .then(() => {
-              this.router.navigate([urlView], { queryParams });
-            });
+          });
+        } else {
+          this.snackBar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: 'Model does not exist',
+            },
+          });
+          this.logout();
         }
-
-        this.route.queryParams.subscribe((params) => {
-          if (params['magic'] != undefined) {
-            this.magicModeEnabled = params['magic'];
-            if (this.magicModeEnabled) {
-              setTimeout(() => {
-                this.openMagicMode();
-              }, 200);
-            }
-          }
-        });
       },
       (error) => {
         console.log('!! error from read', error);
@@ -2418,6 +2394,52 @@ export class MainComponent {
         });
       },
     );
+  }
+
+  checkModelExist(navBody: { [key: string]: FieldInterface }): boolean {
+    let found = false;
+    for (let bKey in navBody) {
+      if (!!navBody[bKey]) {
+        if (navBody[bKey].type === 105) {
+          found = this.checkModelExist(
+            navBody[bKey].childs as { [key: string]: FieldInterface },
+          );
+          if (found) return found;
+        } else if (navBody[bKey].type === 12) {
+          found = true;
+          break;
+        }
+      }
+    }
+    return found;
+  }
+
+  getFirstModel(
+    navBarBody: { [key: string]: FieldInterface },
+    element: any = null,
+  ) {
+    for (let nbody in navBarBody) {
+      if (
+        navBarBody[nbody] &&
+        navBarBody[nbody]['1240'] &&
+        navBarBody[nbody]['1240'].layout
+      ) {
+        let currentChild = navBarBody[nbody]['1240'];
+        console.log('Current child within condition ', currentChild);
+        if (
+          (element === null && currentChild.valRepresentation != 14) ||
+          (element !== null &&
+            currentChild.layout.y < element.layout.y &&
+            currentChild.valRepresentation != 14) // CHECK IF ACCORDION
+        ) {
+          console.log('LOWEEST Y CHILD ', currentChild);
+          element = currentChild;
+        } else if (currentChild.valRepresentation === 14) {
+          this.getFirstModel(currentChild['childs'], element);
+        }
+      }
+    }
+    return element;
   }
 
   openInfoToaster() {
@@ -2874,5 +2896,9 @@ export class MainComponent {
     } else {
       return '';
     }
+  }
+
+  redirectToChooseOrg() {
+    this.router.navigate(['/chooseOrg']);
   }
 }

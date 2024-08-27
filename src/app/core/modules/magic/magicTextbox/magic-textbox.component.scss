@@ -20,10 +20,12 @@
     margin-right: 4px;
     white-space: nowrap;
     width: 23ch;
+    font-family: Poppins;
     max-width: 23ch;
     min-width: 23ch;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-weight: 500;
     overflow: hidden;
     color: var(--magic-toolbar-title-color);
   }

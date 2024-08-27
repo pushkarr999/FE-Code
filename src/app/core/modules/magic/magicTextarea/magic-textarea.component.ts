@@ -28,70 +28,74 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
-  clonedSelectedElement:any;
+  clonedSelectedElement: any;
   isExpression: boolean = false;
   isSelection: boolean = false;
-  @Input() activeTab !: number;
+  @Input() activeTab!: number;
   newDataSubscription!: Subscription;
-  valOptions: any [] =[];
+  valOptions: any[] = [];
 
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
-      height: '80vh', // 55rem
-      width: '80vw', // 35rem
+      height: '80%', // 55rem
+      width: '79%', // 35rem
+      panelClass: 'custom-panel-class',
       data: { element: this.selectedElement },
     });
   }
   openValOptions(valOptions: any) {
-    let action = 'edit'
+    let action = 'edit';
     this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
       width: '20rem',
       data: { action, valOptions },
     });
-}
-  ngOnDestroy(): void {    
+  }
+  ngOnDestroy(): void {
     if (this.newDataSubscription) {
       this.newDataSubscription.unsubscribe();
     }
   }
 
   ngOnChanges(changes: SimpleChanges) {
-
     if (!this.isExpression) {
       this.element.fValue = JSON.stringify(this.element.fValue);
     }
 
-    if(changes['selectedElement']){
-      this.clonedSelectedElement = structuredClone(this.selectedElement)
+    if (changes['selectedElement']) {
+      this.clonedSelectedElement = structuredClone(this.selectedElement);
       console.log(
         'on changes in magic text...',
-        structuredClone(this.clonedSelectedElement),changes
+        structuredClone(this.clonedSelectedElement),
+        changes,
       );
     }
   }
 
   ngOnInit(): void {
     this.selectedElement = structuredClone(this.selectedElement);
-    // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :  
-    console.log('CELEMENT',this.selectedElement);
-    if(this.selectedElement[1240]?.valRepresentation || this.selectedElement?.['1240.valRepresentation'] ){       
-      let selectedValRep = this.selectedElement[1240]?.valRepresentation ? this.selectedElement[1240]?.valRepresentation : this.selectedElement?.['1240.valRepresentation']
-      
-      if(selectedValRep == 12){
+    // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
+    console.log('CELEMENT', this.selectedElement);
+    if (
+      this.selectedElement[1240]?.valRepresentation ||
+      this.selectedElement?.['1240.valRepresentation']
+    ) {
+      let selectedValRep = this.selectedElement[1240]?.valRepresentation
+        ? this.selectedElement[1240]?.valRepresentation
+        : this.selectedElement?.['1240.valRepresentation'];
+
+      if (selectedValRep == 12) {
         this.isExpression = true;
         this.isSelection = false;
-      }
-      else if(selectedValRep  == 20){
+      } else if (selectedValRep == 20) {
         this.isSelection = true;
         this.isExpression = false;
         this.valOptions = this.selectedElement.valueOptions;
-      }
-      else{
+      } else {
         this.isExpression = false;
         this.isSelection = false;
       }
-      console.log('CElement inside textarea',this.selectedElement);
+      console.log('CElement inside textarea', this.selectedElement);
     }
 
     // this.element.fValue = JSON.stringify(this.element.fValue);
@@ -336,15 +340,12 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           console.log('setting expression ', this.selectedElement, newCode);
           this.selectedElement['expr.user'] = newCode;
           this.element.fValue = newCode;
-        }
-        else if(this.isSelection && this.activeTab == 3){
-          console.log('setting selection',newCode)
+        } else if (this.isSelection && this.activeTab == 3) {
+          console.log('setting selection', newCode);
           this.selectedElement.valueOptions = newCode;
           this.element.fValue = newCode;
-          console.log(this.element.fValue,'aa');
-          
-        }
-        else {
+          console.log(this.element.fValue, 'aa');
+        } else {
           // if (
           //   newCode != undefined && (newCode.includes('\n') ||
           //   newCode.includes(' '))
@@ -389,14 +390,12 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           // );
         }
       });
-    if (this.isExpression) {
+    if (this.isExpression && this.activeTab == 3) {
       this.openExpressionBuilder();
       return;
-    } 
-    else if(this.isSelection && this.activeTab == 3){
+    } else if (this.isSelection && this.activeTab == 3) {
       this.openValOptions(this.valOptions);
-      }
-    else {
+    } else {
       console.log('callFunction ');
       if (this.element.fValue == undefined) {
         this.element.fValue = '{}';

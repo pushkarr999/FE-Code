@@ -13,67 +13,70 @@
   <div class="popupBody" #scrollMe>
     <!-- select model -->
     <div *ngIf="currentMode == 1" class="selectModelType">
-      <button class="modelButton" (click)="newModel()">New Model</button>
-      <button class="modelButton" (click)="displayModel()">
+      <button class="modelButton" [autofocus]="false" (click)="newModel()">
+        New Model
+      </button>
+      <button class="modelButton" [disabled]="true" (click)="displayModel()">
         Exisiting Model
       </button>
     </div>
     <!-- add model -->
     <div *ngIf="currentMode == 2" class="addModel">
       <div class="inputItem">
-        <label class="modelLabel">Name:</label>
-        <input
-          type="text"
-          [(ngModel)]="inputLabel"
-          (ngModelChange)="transformLabel()"
-          placeholder="Enter Label"
-        />
+        <!-- <label class="modelLabel">Name:</label>
+        <input type="text" [(ngModel)]="inputLabel" (ngModelChange)="transformLabel()" placeholder="Enter Label" /> -->
+
+        <app-magic-textbox
+          (input)="valueChanged($event, 'label')"
+          [element]="labelField"
+        ></app-magic-textbox>
       </div>
       <div class="inputItem" style="pointer-events: auto">
-        <label class="modelLabel">Key:</label>
-        <input
-          type="text"
-          [(ngModel)]="transformedKey"
-          [value]="transformedKey"
-          placeholder="Key"
-        />
+        <app-magic-textbox
+          (input)="valueChanged($event, 'key')"
+          [element]="keyField"
+        ></app-magic-textbox>
+        <!-- <label class="modelLabel">Key:</label>
+        <input type="text" [(ngModel)]="transformedKey" [value]="transformedKey" placeholder="Key" /> -->
       </div>
       <div class="inputItem">
-        <label class="modelLabel">Type:</label>
-        <select
-          id="type"
-          name="type"
-          #selectedtype
-          (change)="onOptionSelected(selectedtype.value, 'type')"
-        >
+        <!-- <label class="modelLabel">Type:</label>
+        <select id="type" name="type" #selectedtype (change)="onOptionSelected(selectedtype.value, 'type')">
           <option class="modelLabel" selected value="no">No</option>
           <option class="modelLabel" value="yes">Yes</option>
         </select>
+      -->
+        <app-magic-dropdown
+          (selectEmitter)="onOptionSelected($event, 'type')"
+          [element]="collectionTypeField"
+        ></app-magic-dropdown>
       </div>
+
       <div class="inputItem">
-        <label class="modelLabel">Database Type:</label>
-        <select
-          id="databaseType"
-          name="databaseType"
-          #selectedDb
-          (change)="onOptionSelected(selectedDb.value, 'database')"
-        >
+        <!-- <label class="modelLabel">Database Type:</label>
+        <select id="databaseType" name="databaseType" #selectedDb
+          (change)="onOptionSelected(selectedDb.value, 'database')">
           <option class="modelLabel" selected value="application">
             Application
           </option>
           <option class="modelLabel" value="timeSeries">Time Series</option>
-        </select>
-        <div class="inputItem">
-          <label class="modelLabel">Foreign Key:</label>
-          <select
-            id="foreignKey"
-            name="foreignKey"
-            #selectedOption
-            (change)="onOptionSelected(selectedOption.value, 'foreignKey')"
-          >
+        </select> -->
+        <app-magic-dropdown
+          [element]="dataBaseField"
+          (selectEmitter)="onOptionSelected($event, 'database')"
+        ></app-magic-dropdown>
+      </div>
+      <div class="inputItem">
+        <!-- <label class="modelLabel">Foreign Key:</label>
+          <select id="foreignKey" name="foreignKey" #selectedOption
+            (change)="onOptionSelected(selectedOption.value, 'foreignKey')">
             <option class="modelLabel" selected value="_id">_id</option>
-          </select>
-        </div>
+          </select> -->
+
+        <app-magic-dropdown
+          [element]="foreignKeyField"
+          (selectEmitter)="onOptionSelected($event, 'foreignKey')"
+        ></app-magic-dropdown>
       </div>
     </div>
     <!-- display -->

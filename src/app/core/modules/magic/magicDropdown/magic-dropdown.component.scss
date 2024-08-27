@@ -8,6 +8,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  font-family: Poppins;
+  font-weight: 500;
   color: var(--magic-toolbar-title-color);
 }
 
@@ -51,7 +53,7 @@
     position: relative;
   }
 
-  ::ng-deep .mat-mdc-select-placeholder{
+  ::ng-deep .mat-mdc-select-placeholder {
     font-family: Poppins;
     font-size: 12px;
     font-weight: 400;
@@ -143,9 +145,9 @@
   width: 0.5rem;
 }
 
-::ng-deep .mat-mdc-select-panel:has(.optionDiv) { 
-  max-height: 300px;  /* Set the maximum height to enable scrolling */
-  overflow-y: auto;   /* Enable vertical scrolling */
+::ng-deep .mat-mdc-select-panel:has(.optionDiv) {
+  max-height: 300px; /* Set the maximum height to enable scrolling */
+  overflow-y: auto; /* Enable vertical scrolling */
 
   /* Custom scrollbar styles */
   &::-webkit-scrollbar {
@@ -162,7 +164,6 @@
     border-radius: 12px;
   }
 }
-
 
 .magicDropdownContainer {
   display: flex;
@@ -223,6 +224,7 @@
   }
   .mat-mdc-option .mdc-list-item__primary-text {
     color: #e3e6e8 !important;
+    font-family: poppins;
   }
   .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
   .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {

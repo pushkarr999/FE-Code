@@ -27,6 +27,13 @@
     display: flex;
     width: 100%;
     justify-content: space-evenly;
+
+    ::ng-deep .tab:active {
+      background-color: #131314 !important;
+    }
+    .tab:not(.disabled):hover {
+      background-color: #212326;
+    }
     .tab {
       width: 100%;
       // border: 1px solid red;

@@ -103,10 +103,25 @@
 
   <div class="popupFooter">
     <div class="footerContainer">
-      <div *ngIf="1" class="icon-text" (click)="action()">
+      <app-magic-button
+        (click)="action()"
+        [element]="{
+          label: 'Save',
+          fIcon: 'magicSave',
+          canEdit: true,
+          theme: {
+            color: '#30D5C8',
+            'background-color': 'transparent',
+            '--magic-button-hover-color': '#3D3D3D',
+            '--magic-button-click-color': '#181A1C',
+            '--magic-button-disabled-color': '#636363',
+          },
+        }"
+      ></app-magic-button>
+      <!-- <div *ngIf="1" class="icon-text" (click)="action()">
         <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
         <span class="save">Save</span>
-      </div>
+      </div> -->
     </div>
   </div>
 </div>

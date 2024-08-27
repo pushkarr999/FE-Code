@@ -32,7 +32,7 @@ export class MagicNavigationComponent implements OnInit {
       url: 'search',
     },
     {
-      icon: 'magicMenu',
+      icon: 'navbar',
       label: 'Nav View',
       url: 'navbar',
     },
@@ -193,7 +193,7 @@ export class MagicNavigationComponent implements OnInit {
           ? 'detail'
           : this.activeViewIndex == 2
             ? 'search'
-            : 'navbar';
+            : 'navbar'; // ! IMPROVE THIS LOGIC
     this.selectView(this.activeViewIndex, url);
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {

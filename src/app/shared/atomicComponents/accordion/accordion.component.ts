@@ -59,7 +59,7 @@ export class AccordionComponent implements AfterViewInit {
   @Input() element!: FieldInterface;
   @Input() gridsterPolicy!: { [key: string]: FieldInterface };
   @Input() child!: { [key: string]: FieldInterface };
-  @Input() viewMapId: string = '00000004';
+  @Input() viewMapId: string = '';
   @Input() gridKey!: string; // what is parent of formBuilder component
   @Input() viewMap!: ViewMapInterface;
   @Input() gridFieldKey!: string;
@@ -109,7 +109,7 @@ export class AccordionComponent implements AfterViewInit {
     { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
     { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
   ];
-  magicModeEnabled: boolean = true;
+  magicModeEnabled: boolean = false;
   listeningGridEvents: boolean = false;
   newField: any;
   previousStateOfGrid: any;
@@ -181,6 +181,7 @@ export class AccordionComponent implements AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'accordion',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -298,7 +299,7 @@ export class AccordionComponent implements AfterViewInit {
           : '';
         let element: any = document.getElementById(this.element._id || '');
 
-        console.log('Applying styles now', id, obj.element.id);
+        console.log('Applying styles now', id, obj.element.id, obj);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
         if (id == '12') {
@@ -322,11 +323,61 @@ export class AccordionComponent implements AfterViewInit {
           });
         }
 
+        // check for girdkey in all other components while adding placeholder
+        const fieldVIewId = obj.element.gridstackNode.el?.getAttribute('gs-id');
+        const fieldId = obj.element.gridstackNode.el?.getAttribute('fieldId');
+        const fieldKey = obj.element.gridstackNode.el?.getAttribute('fieldKey');
+        console.log('DROPPED ID ', obj, fieldId, fieldVIewId);
+
+        if (fieldId && fieldVIewId) {
+          const policy = this.commonService.getNavbarPolicy();
+          // const field = policy['body'][fieldId];
+          const field = findFieldInPolicy(policy['body'], fieldId);
+          let fieldView: FieldInterface = {};
+          getBifurcatedDataFromField(field, {}, fieldView, {});
+          console.log(
+            'acccDROPPED ID ',
+            fieldId,
+            fieldVIewId,
+            this.gridKey,
+            policy,
+            field,
+            fieldView,
+          );
+
+          if (field.type == 12) {
+            let newClassStyles = '';
+            // const newClassName = 'grid-stack-placeholder';
+            newClassStyles = `
+                  background: #E7F5E9;
+                  border: none;
+                  height: 32px !important;
+                  width:100% !important; 
+                  position: absolute !important;
+                  left: 0 !important;
+                `;
+            const styleElement = this.renderer.createElement('style');
+            styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
+            console.log('This is the grid', this.grid.el);
+
+            this.renderer.appendChild(this.grid.el, styleElement);
+
+            this.dynamicallyAddedStyle = styleElement;
+            let ele = document.getElementsByClassName('grid-stack-placeholder');
+            console.log(ele, 'yyess');
+          }
+        }
+
         if (
           ACCORDION_FIELDS[obj.element.id] == true ||
-          ACCORDION_FIELDS[obj.element.id].includes(id)
+          ACCORDION_FIELDS[obj.element.id]?.includes(id)
         ) {
-          console.log('element in ui-builder: ', element, this.element);
+          console.log(
+            'element in ui-builder: ',
+            obj.element.id,
+            element,
+            this.element,
+          );
           // Observe changes in the child elements of the host element
 
           // Define a new CSS class
@@ -610,7 +661,7 @@ export class AccordionComponent implements AfterViewInit {
         float: false,
         acceptWidgets: true,
         draggable: {
-          handle: '.dragIcon',
+          handle: '.drag',
           scroll: true,
         },
         resizable: {
@@ -710,23 +761,21 @@ export class AccordionComponent implements AfterViewInit {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
-
           let elementN: any = document.getElementById(this.element._id || '');
-          console.log('Cleared event handlers',this.eventHandlers,elementN);
-        if (elementN) {
-          this.onMouseOverToggle=false;
-          // Remove all event listeners
-          this.eventHandlers.forEach((handlers, elementN) => {
-            console.log("These are the events",handlers.mouseover);
-            elementN.removeEventListener('mouseover', handlers.mouseover);
-            elementN.removeEventListener('mouseleave', handlers.mouseleave);
-          });
-          if(previousWidget.el)
-          this.commonService.setWidgetDragStop(event,previousWidget?.el);
-          // Clear the event handlers map
-          this.eventHandlers.clear();
-          
-        }
+          console.log('Cleared event handlers', this.eventHandlers, elementN);
+          if (elementN) {
+            this.onMouseOverToggle = false;
+            // Remove all event listeners
+            this.eventHandlers.forEach((handlers, elementN) => {
+              console.log('These are the events', handlers.mouseover);
+              elementN.removeEventListener('mouseover', handlers.mouseover);
+              elementN.removeEventListener('mouseleave', handlers.mouseleave);
+            });
+            if (previousWidget.el)
+              this.commonService.setWidgetDragStop(event, previousWidget?.el);
+            // Clear the event handlers map
+            this.eventHandlers.clear();
+          }
 
           //delete dropped widget
           let elementDelete: any = newWidget.el;
@@ -866,7 +915,12 @@ export class AccordionComponent implements AfterViewInit {
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
-        // this.commonService.setWidgetDragStart(event, el);
+        let ele = document.getElementsByClassName(
+          'grid-stack-placeholder grid-stack-item',
+        );
+        console.log(ele, 'element');
+
+        this.commonService.setWidgetDragStart(event, el);
       });
       this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered dragstop placeholder');
@@ -1515,13 +1569,15 @@ export class AccordionComponent implements AfterViewInit {
   }
 
   expansionPanelOpened() {
-    console.log('ExpansionPanelOpened', this.element._id);
+    console.log('ExpansionPanelOpened', this.element);
+    this.element.stroke = true;
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }
 
   expansionPanelClosed() {
-    console.log('ExpansionPanelOpened', this.element._id);
+    console.log('ExpansionPanelClosed', this.element);
+    this.element.stroke = false;
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'close');
   }

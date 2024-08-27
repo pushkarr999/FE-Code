@@ -1,4 +1,3 @@
-
 .dateTimeContainer {
   display: flex;
 
@@ -17,10 +16,9 @@
   }
 }
 
-.maxWidth{
+.maxWidth {
   max-width: 12.5rem;
 }
-
 
 ::ng-deep .owl-dt-calendar-control .owl-dt-calendar-control-content {
   font-size: var(--date-picker-header-font-size);
@@ -127,6 +125,7 @@
   margin-bottom: 1rem;
 }
 //textbox css
+
 .inputBoxDate {
   width: 100%;
   height: 1.5rem;
@@ -182,7 +181,7 @@
   }
 }
 
-.iconStyle.disabled{
+.iconStyle.disabled {
   pointer-events: none;
   opacity: 0.4;
 }

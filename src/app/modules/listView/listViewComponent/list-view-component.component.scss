@@ -18,7 +18,7 @@
   }
 
   .bodyListView {
-    height: 85%;
+    height: 100%;
     display: block;
     overflow-x: hidden;
     overflow-y: scroll;
@@ -26,17 +26,42 @@
 }
 
 .overlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayLoader:before,
+.overlayLoader:after {
+  content: "";
   position: absolute;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 10;
-  top: 0;
-  left: 0;
-  .loader {
-    display: block;
-    position: absolute;
-    top: 50%;
-    left: 50%;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
   }
+}
+
+.emptyPage {
+  height: 100%;
+  width: 100%;
+
+  top: 20%;
+  left: 25%;
+  position: relative;
+  height: 40%;
+  width: 40%;
 }

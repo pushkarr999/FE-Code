@@ -1,7 +1,10 @@
 <button
   [ngStyle]="element.theme"
   class="buttonStyle"
-  [ngClass]="element.disabled ? 'disabled' : ''"
+  [ngClass]="{
+    magicButton: ELEMENT_TYPES[elementType] === 'MAGIC_ICON_BUTTON',
+    disabled: element.disabled,
+  }"
   mat-flat-button
   [disabled]="element.disabled"
   color="primary"
@@ -16,6 +19,10 @@
     *ngIf="element.label !== undefined"
     class="labelButton"
     [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'"
+    [ngStyle]="{
+      margin:
+        ELEMENT_TYPES[elementType] === 'MAGIC_ICON_BUTTON' ? '0rem' : '0.25rem',
+    }"
   >
     {{ element.label }}
   </p>

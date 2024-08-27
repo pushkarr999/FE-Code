@@ -1,22 +1,22 @@
 <app-breadcrumb *ngIf="!isMagicModeEnabled"></app-breadcrumb>
-<div class="detailViewComponent">
+<div class="detailViewComponent" *ngIf="!isBodyLoading">
   <div class="headerdetailView" *ngIf="!isMagicModeEnabled">
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder
       [bgColor]="'#fff'"
+      [gridstackOptions]="gridstackHeaderOptions"
       [gridsterPolicy]="genericGridsterPolicy['header']"
       [gridKey]="'header'"
       [viewMap]="viewMap"
       [viewMapId]="genericViewMapId"
       [totalColumns]="12"
-      [gridstackOptions]="gridstackOptions"
     ></app-ui-builder>
   </div>
 
   <div class="bodydetailView">
-    <div class="overlayLoader" *ngIf="isBodyLoading">
+    <!-- <div class="overlayLoader" *ngIf="isBodyLoading">
       <app-loader class="loader"></app-loader>
-    </div>
+    </div> -->
     <app-ui-builder
       [ngStyle]="{
         height: isMagicModeEnabled ? 'auto' : genericContainerHeight + 'px',
@@ -25,6 +25,7 @@
       class="unselectedOverlay"
       [autoHeight]="true"
       [bgColor]="'#FFFFFF'"
+      [tabContainer]="true"
       [gridsterPolicy]="genericGridsterPolicy['body']"
       *ngIf="!isBodyLoading && genericGridsterPolicy['body']"
       [gridKey]="'genericBody'"
@@ -40,6 +41,7 @@
       *ngIf="!isBodyLoading && !noViewMapFound"
       [gridKey]="'body'"
       [viewMap]="viewMap"
+      [tabContainer]="true"
       [viewMapType]="viewMapType"
       [viewMapId]="viewMapId + 'header'"
       [totalColumns]="12"
@@ -50,7 +52,7 @@
       src="assets/images/pageNotFound.svg"
     /> -->
   </div>
-  <div class="footerdetailView">
+  <!-- <div class="footerdetailView">
     <app-ui-builder
       [bgColor]="'#fff'"
       [gridsterPolicy]="gridsterPolicy['footer']"
@@ -59,5 +61,6 @@
       [gridKey]="'footer'"
       [gridstackOptions]="gridstackOptions"
     ></app-ui-builder>
-  </div>
+  </div> -->
 </div>
+<div *ngIf="isBodyLoading" class="overlayDetailLoader"></div>

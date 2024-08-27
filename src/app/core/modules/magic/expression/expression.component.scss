@@ -62,10 +62,27 @@
   gap: 0.75rem;
   margin-top: 1.25rem;
   align-items: center;
+
   .matIcon {
     height: 0.875rem;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  .matIcon:hover {
+    background-color: #2f3235;
+  }
+  .matIcon:active {
+    background-color: #26292b;
   }
   .childExpressionAdd {
     height: 1.5rem;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .childExpressionAdd:hover {
+    background-color: #2f3235;
+  }
+  .childExpressionAdd:active {
+    background-color: #26292b;
   }
 }
