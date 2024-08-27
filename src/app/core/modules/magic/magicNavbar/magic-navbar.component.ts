@@ -496,6 +496,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   tableColumListenerSubscription!: Subscription;
   queryParamsSubscription!: Subscription;
   routerEventSubscription!: Subscription;
+  navigatioBarSubscription!: Subscription;
+  paramsKey!: string;
+  navBarBodyPolicy!: { [key: string]: FieldInterface };
   showHiddenElements(event: any, key: string | undefined) {
     console.log('event  ', event);
     if (key == 'showHiddenElements') {
@@ -678,6 +681,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   ctaListenerSubscription!: Subscription;
   newFieldGrid: any;
   componentGrid: any;
+  isTypeCollection = false;
 
   constructor(
     private commonService: CommonService,
@@ -884,12 +888,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         if (params['resourceId'] != undefined) {
           this.resourceId = params['resourceId'];
         }
+
+        if (params['key'] != undefined) {
+          this.paramsKey = params['key'];
+        }
       },
     );
 
     console.log('current route ', this.router.url);
 
-    this.getTypes();
+    //! Make it conditional according to type exists or not
+    // this.getTypes();
 
     this.routerEventSubscription = this.router.events.subscribe((val) => {
       // see also
@@ -918,6 +927,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         }
       }
     });
+
+    this.navigatioBarSubscription = this.commonService
+      .getNavbarPolicyListener()
+      .subscribe((navbar) => {
+        console.log('Nav bar policy in magic navbar ', navbar);
+        this.navBarBodyPolicy = navbar['body'];
+        const paramsKey = this.activatedRoute.snapshot.queryParams['key'];
+        if (this.checkTypeExist()) this.getTypes();
+      });
 
     this.getCompleteViewMapSubscription = this.commonService
       .getCompleteViewMap()
@@ -1337,12 +1355,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     }
     this.getExistingFields();
-    this.getTypes();
+    if (this.checkTypeExist()) this.getTypes();
     this.loadNavGrid();
     // console.log(
     //   'These are grid items updated',
     //   this.gridComponents.getGridItems()
     // );
+  }
+
+  checkTypeExist() {
+    let typeexists = false;
+    for (let navbarKey in this.navBarBodyPolicy) {
+      if (
+        this.navBarBodyPolicy[navbarKey].key == this.paramsKey &&
+        this.navBarBodyPolicy[navbarKey].dbConfig?.collectionType
+      ) {
+        typeexists = true;
+      } else {
+      }
+    }
+    if (typeexists) {
+      this.isTypeCollection = true;
+    } else {
+      this.isTypeCollection = false;
+    }
+    return typeexists;
   }
 
   getRoles() {

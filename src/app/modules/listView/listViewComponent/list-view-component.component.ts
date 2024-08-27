@@ -374,6 +374,8 @@ export class ListViewComponent implements OnInit {
     scrollToNewItems: false,
   };
 
+  isPageChange = false;
+
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -545,6 +547,7 @@ export class ListViewComponent implements OnInit {
       .subscribe((page: number) => {
         console.log('....inside page listener', page);
         this.activePage = page;
+        this.isPageChange = true;
         this.applyFilter(this.filterObject);
         // this.getViewMap('0');
         return;
@@ -975,18 +978,37 @@ export class ListViewComponent implements OnInit {
           // }
           // this.resourcePerPage=
         }
-        this.gridsterPolicy['header'] = structuredClone(
-          this.viewMap.header,
-        ) as any;
-        makeGridsterPolicy(
-          this.gridsterPolicy['header'],
-          result.result.fields,
-          result.result.fieldView,
-          result.result.data,
-          this.resourceCount, //pass deviceCount here
-          this.resourcePerPage, //pass items per page hardcode 50
-          this.activePage, //always first page is 1 while init
-        );
+        if (!this.isPageChange) {
+          this.gridsterPolicy['header'] = structuredClone(
+            this.viewMap.header,
+          ) as any;
+          makeGridsterPolicy(
+            this.gridsterPolicy['header'],
+            result.result.fields,
+            result.result.fieldView,
+            result.result.data,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+          );
+        } else {
+          for (let headerKey in this.gridsterPolicy['header']) {
+            if (
+              this.gridsterPolicy['header'][headerKey]['1240']
+                .valRepresentation == 24
+            ) {
+              this.gridsterPolicy['header'][headerKey]['1240'].itemCount =
+                this.resourceCount;
+              this.gridsterPolicy['header'][headerKey]['1240'].itemPerPage =
+                this.resourcePerPage;
+              this.gridsterPolicy['header'][headerKey]['1240'].pageNumber =
+                this.activePage;
+              this.gridsterPolicy['header'][headerKey] = {
+                ...this.gridsterPolicy['header'][headerKey],
+              };
+            }
+          }
+        }
 
         this.gridsterPolicy['body'] =
           !!this.gridsterPolicy['body'] &&
