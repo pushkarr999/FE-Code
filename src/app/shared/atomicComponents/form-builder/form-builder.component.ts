@@ -1233,7 +1233,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     action: string,
   ): void {
     const dialogRef = this.dialog.open(ValOptionsComponent, {
-      height: '41.32rem',
+      height: '41.3rem',
       width: '20rem',
       data: { action },
     });

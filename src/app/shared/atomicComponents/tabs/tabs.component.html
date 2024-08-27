@@ -127,10 +127,15 @@
           class="grid-stack-content grid-content"
           *ngIf="tab.key"
           gs-autoPosition="false"
-          (click)="changeTab(tabs[tab.key], i)"
-          [ngStyle]="{ color: i == activeTabIndex ? '#326EE9' : '#6C757D' }"
+          (click)="changeTab(tabs[tab.key], tabs[tab.key]['1240'].layout.x)"
+          [ngStyle]="{
+            color:
+              tabs[tab.key]['1240'].layout.x == activeTabIndex
+                ? '#326EE9'
+                : '#6C757D',
+          }"
         >
-          {{ tabs[tab.key].label }} {{ i }}
+          {{ tabs[tab.key].label }}
           <mat-icon
             *ngIf="magicModeEnabled"
             class="dragIcon"

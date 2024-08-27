@@ -36,13 +36,15 @@
         line-height: var(--tabs-header-line-height);
         color: var(--body-regular);
         background-color: var(--tabs-header-background-color);
+        // background-color: var(--tabs-header-background-color);
         cursor: pointer;
 
         border-right: 1px solid #eaeaea;
       }
 
       .tab:hover {
-        background-color: var(--tabs-header-hover-color);
+        // background-color: var(--tabs-header-hover-color);
+        background-color: var(--tabs-header-click-color);
       }
 
       .tab:active {
@@ -115,7 +117,8 @@
   height: auto !important;
   max-height: 15rem !important;
   display: block !important;
-  overflow: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
 }
 
 .mat-menu ::-webkit-scrollbar {

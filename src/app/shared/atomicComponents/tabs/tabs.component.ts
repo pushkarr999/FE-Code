@@ -1318,6 +1318,8 @@ export class TabsComponent implements AfterViewInit {
               isOverLap = true;
               this.element.childs[key][1240].layout.x =
                 previousLayout.y + previousLayout.h;
+              this.tabs[key][1240].layout.x =
+                previousLayout.y + previousLayout.h;
               items[objectKeys[ind]] = {
                 x: 0,
                 y: previousLayout.y + previousLayout.h,
@@ -1389,7 +1391,7 @@ export class TabsComponent implements AfterViewInit {
                 this.element.childs,
               );
               this.cloneTabs = structuredClone(this.element.childs);
-
+              // this.tabs = structuredClone(this.cloneTabs)
               console.log(
                 'hel1lo',
                 this.tabs,
@@ -1457,6 +1459,7 @@ export class TabsComponent implements AfterViewInit {
                   },
                 });
               }
+              // this.opened()
               console.log('field updated', fieldViewResult);
             },
             (error: any) => {

@@ -448,6 +448,7 @@ export class UiBuilderComponent {
             mouseleave: mouseLeaveHandler,
           });
         }
+        console.log('object', obj, obj.element.gridstackNode.id);
 
         if (
           !!NAVBAR_FIELDS[obj.element.id] &&
@@ -461,6 +462,32 @@ export class UiBuilderComponent {
             background: #E7F5E9;
             border: none;
           `;
+        } else if (obj.element.gridstackNode.id) {
+          const fieldVIewId =
+            obj.element.gridstackNode.el?.getAttribute('gs-id');
+          const fieldId = obj.element.gridstackNode.el?.getAttribute('fieldId');
+          console.log('DROPPED ID ', obj, fieldId, fieldVIewId);
+
+          if (fieldId && fieldVIewId) {
+            const policy = this.commonService.getNavbarPolicy();
+            // const field = policy['body'][fieldId];
+            const field = findFieldInPolicy(policy['body'], fieldId);
+            let fieldView: FieldInterface = {};
+            getBifurcatedDataFromField(field, {}, fieldView, {});
+            if (field?.type == 12) {
+              let newClassStyles = '';
+              // const newClassName = 'grid-stack-placeholder';
+              newClassStyles = `
+                  background: #E7F5E9 !important;
+                  border: none;
+                `;
+              const styleElement = this.renderer.createElement('style');
+              styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
+              console.log('This is the grid', this.grid.el);
+              this.renderer.appendChild(this.grid.el, styleElement);
+              this.dynamicallyAddedStyle = styleElement;
+            }
+          }
         } else {
           this.uiFieldChangeDueToIncorrectDrop = true;
           newClassStyles = `
@@ -1200,13 +1227,15 @@ export class UiBuilderComponent {
 
         this.dynamicallyAddedStyle = styleElement;
         this.commonService.setFilterAndGroupByGridKey(this.gridKey);
+
+        this.commonService.setWidgetDragStart(event, item);
       });
       this.grid.on('drag', (event) => {
         console.log('Getting drag event ', event);
       });
-      this.grid.on('dragstop', (event) => {
+      this.grid.on('dragstop', (event: any, item) => {
         this.uiFieldDragStop = true;
-        console.log('entered dragstop placeholder');
+        console.log('entered dragstop placeholder', event, ' item ', item);
         if (
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
@@ -1214,6 +1243,7 @@ export class UiBuilderComponent {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
+        this.commonService.setWidgetDragStop(event, item);
       });
     }
   }
@@ -1658,12 +1688,7 @@ export class UiBuilderComponent {
                   //this is for loader
                   this.commonService.setMagicModeLoaderListener(false);
                 }
-                console.log(
-                  '!!response from updateApi',
-                  fieldViewResult,
-                  index,
-                  changedKeys.length,
-                );
+                console.log('!!response from updateApi', fieldViewResult);
               },
               (err: any) => {
                 this.commonService.setMagicModeLoaderListener(false);
@@ -1787,14 +1812,14 @@ export class UiBuilderComponent {
 
   selectItem(item: string, id: string = '', event?: any) {
     if (event != undefined) event.stopPropagation();
-    // console.log('Selected item ', item);
-    // const presetElement = this.commonService.getSelectedElementKey();
-    // const element = document.getElementById(
-    //   presetElement.key + presetElement.gridKey + 'ui',
-    // );
-    // if (!!element) {
-    //   this.renderer.setStyle(element, 'border', 'none');
-    // }
+    console.log('Selected item ', item);
+    const presetElement = this.commonService.getSelectedElementKey();
+    const element = document.getElementById(
+      presetElement.key + presetElement.gridKey + 'ui',
+    );
+    if (!!element) {
+      this.renderer.setStyle(element, 'border', 'none');
+    }
     if (id == 'saved') {
       // this.commonService.setSelectedElement({});
       // this.commonService.setSelectedElementKey({

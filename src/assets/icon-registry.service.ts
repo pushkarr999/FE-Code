@@ -20,6 +20,13 @@ export class IconRegistryService {
     );
 
     this.iconRegistry.addSvgIcon(
+      'removeWhite',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/removeWhite.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
       'valOptionEdit',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/ValOptionEdit.svg', //svg resource

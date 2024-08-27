@@ -2220,6 +2220,7 @@ export class MainComponent {
           firstObj,
         );
         console.log('url inside main', this.router.url);
+
         const modelExists = this.checkModelExist(this.navbarPolicy['body']);
         if (modelExists) {
           if (this.router.url.includes('main')) {

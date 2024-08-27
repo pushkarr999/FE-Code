@@ -103,7 +103,7 @@
     overflow-y: overlay;
     display: flex;
     flex-direction: column;
-    background: #373a3d;
+    background: #535456;
     width: 20rem;
     height: 28.75rem;
 
@@ -139,7 +139,6 @@
       align-items: center;
       width: 100%;
       border-bottom: 1px solid #6b7076;
-      cursor: pointer !important;
     }
     .relationalButton.type:hover {
       background: #434345;
@@ -151,8 +150,7 @@
       border-left: 1px solid #6b7076;
       justify-content: center;
       align-items: center;
-      background-color: #373a3d;
-      cursor: pointer !important;
+      background-color: #535456;
     }
   }
 
@@ -228,7 +226,7 @@
   width: 19.25rem;
   height: 3.75rem;
   border-bottom: 1px solid #6b7076;
-  background: #373a3d;
+  background: #535456;
 }
 
 .searchIcon {
