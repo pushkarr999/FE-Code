@@ -325,12 +325,6 @@ export class UiBuilderComponent {
               }
             });
           } else if (event.action == 'open') {
-            // console.log(
-            //   'this.gridsterPolicy ',
-            //   this.gridItems,
-            //   currentY,
-            //   currentH
-            // );
             if (
               this.gridItems &&
               this.gridsterPolicy &&
@@ -448,7 +442,6 @@ export class UiBuilderComponent {
             mouseleave: mouseLeaveHandler,
           });
         }
-        console.log('object', obj, obj.element.gridstackNode.id);
 
         if (
           !!NAVBAR_FIELDS[obj.element.id] &&

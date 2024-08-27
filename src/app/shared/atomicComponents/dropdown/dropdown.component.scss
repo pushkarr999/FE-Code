@@ -50,6 +50,11 @@
 }
 .matOptions {
   height: 2rem;
+  ::ng-deep .mdc-list-item__primary-text {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
 }
 
 ::ng-deep .mdc-text-field--outlined {

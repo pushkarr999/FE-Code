@@ -3,6 +3,7 @@ import {
   Component,
   EventEmitter,
   Input,
+  NgZone,
   Output,
   Renderer2,
   SimpleChanges,
@@ -126,6 +127,7 @@ export class AccordionComponent implements AfterViewInit {
   modelWidgetDropped: boolean = false;
   numberOfChilds!: number;
   onMouseOverToggle: boolean = false;
+  accordionInitialzed = false;
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -133,6 +135,7 @@ export class AccordionComponent implements AfterViewInit {
     private backendService: BackendService,
     private dialog: MatDialog,
     private router: Router,
+    private ngZone: NgZone,
   ) {}
 
   private eventHandlers = new Map<
@@ -617,6 +620,13 @@ export class AccordionComponent implements AfterViewInit {
     setTimeout(() => {
       // this.initializeGrisStack();
     }, 100);
+    this.ngZone.runOutsideAngular(() => {
+      setTimeout(() => {
+        this.ngZone.run(() => {
+          this.accordionInitialzed = true;
+        });
+      }, 0);
+    });
   }
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element'] && this.child) {
@@ -1575,15 +1585,18 @@ export class AccordionComponent implements AfterViewInit {
 
   expansionPanelOpened() {
     console.log('ExpansionPanelOpened', this.element);
-    this.element.stroke = true;
+    this.element.selected = true;
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }
 
   expansionPanelClosed() {
-    console.log('ExpansionPanelClosed', this.element);
-    this.element.stroke = false;
-    if (this.element._id)
-      this.commonService.setAccordionOpenEvent(this.element._id, 'close');
+    if (this.accordionInitialzed) {
+      console.log('ExpansionPanelClosed', structuredClone(this.element));
+      // this.element.selected = false;
+      console.log('ExpansionPanelClosed after', structuredClone(this.element));
+      if (this.element._id)
+        this.commonService.setAccordionOpenEvent(this.element._id, 'close');
+    }
   }
 }

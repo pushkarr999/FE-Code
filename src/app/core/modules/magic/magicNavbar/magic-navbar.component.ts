@@ -437,7 +437,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'Help text',
       valRepresentation: 11,
       canEdit: true,
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
     {
       key: 'systemField',
@@ -445,7 +445,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'System Field',
       valRepresentation: 19,
       canEdit: true,
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
     //below code can temporarily be commented in case of wrong data passed due to expression builder
     {
@@ -466,7 +466,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       canEdit: true,
       elementType: 8,
       placeholder: 'Select Role',
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
     {
       key: 'access.control',
@@ -476,7 +476,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       canEdit: true,
       elementType: 8,
       placeholder: 'Select Role',
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
   ];
 
@@ -546,6 +546,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   tableColumListenerSubscription!: Subscription;
   queryParamsSubscription!: Subscription;
   routerEventSubscription!: Subscription;
+  navigatioBarSubscription!: Subscription;
+  paramsKey!: string;
+  navBarBodyPolicy!: { [key: string]: FieldInterface };
   showHiddenElements(event: any, key: string | undefined) {
     console.log('event  ', event);
     if (key == 'showHiddenElements') {
@@ -728,6 +731,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   ctaListenerSubscription!: Subscription;
   newFieldGrid: any;
   componentGrid: any;
+  isTypeCollection = false;
 
   constructor(
     private commonService: CommonService,
@@ -934,12 +938,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         if (params['resourceId'] != undefined) {
           this.resourceId = params['resourceId'];
         }
+
+        if (params['key'] != undefined) {
+          this.paramsKey = params['key'];
+        }
       },
     );
 
     console.log('current route ', this.router.url);
 
-    this.getTypes();
+    //! Make it conditional according to type exists or not
+    // this.getTypes();
 
     this.routerEventSubscription = this.router.events.subscribe((val) => {
       // see also
@@ -968,6 +977,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         }
       }
     });
+
+    this.navigatioBarSubscription = this.commonService
+      .getNavbarPolicyListener()
+      .subscribe((navbar) => {
+        console.log('Nav bar policy in magic navbar ', navbar);
+        this.navBarBodyPolicy = navbar['body'];
+        const paramsKey = this.activatedRoute.snapshot.queryParams['key'];
+        if (this.checkTypeExist()) this.getTypes();
+      });
 
     this.getCompleteViewMapSubscription = this.commonService
       .getCompleteViewMap()
@@ -1014,7 +1032,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         widgetElement.classList.add('componentsCards');
         widgetElement.classList.add('ng-star-inserted');
         let contentElement = draggedItem.querySelector('.grid-stack-content');
-
+        let content_id = '';
         if (contentElement) {
           const contentWrapper = this.renderer.createElement('div');
           contentWrapper.classList.add('grid-stack-item-content');
@@ -1023,6 +1041,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             widgetElement,
             contentElement.cloneNode(true),
           );
+          content_id = contentElement.id != undefined ? contentElement.id : '';
         }
 
         // Assign the gridstack attributes to the element
@@ -1038,30 +1057,40 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // Append the new div to gridNewFields
           // Add the new element to the grid
           widgetElement.id = 'components';
-          widgetElement.setAttribute(
-            'data-target',
-            contentElement && contentElement.id != undefined
-              ? `components_${contentElement.id}`
-              : '',
-          );
+          widgetElement.setAttribute('data-target', `components_${content_id}`);
           const componentTab =
             this.el.nativeElement.querySelector('#gridComponents');
-          this.renderer.appendChild(componentTab, widgetElement);
+          const componentChild = componentTab.children;
+          if (content_id >= componentChild.length) {
+            this.renderer.appendChild(componentTab, widgetElement);
+          } else {
+            const referenceChild = componentChild[content_id];
+            this.renderer.insertBefore(
+              componentTab,
+              componentChild,
+              referenceChild,
+            );
+          }
           this.gridComponents.makeWidget(widgetElement);
           this.componentGrid = this.gridComponents.getGridItems();
         } else if (id == 'newFields') {
           // Append the new div to gridNewFields
           // Add the new element to the grid
           widgetElement.id = 'newFields';
-          widgetElement.setAttribute(
-            'data-target',
-            contentElement && contentElement.id != undefined
-              ? `newFields_${contentElement.id}`
-              : '',
-          );
+          widgetElement.setAttribute('data-target', `newFields_${content_id}`);
           const fieldsTab =
             this.el.nativeElement.querySelector('#gridNewFields');
-          this.renderer.appendChild(fieldsTab, widgetElement);
+          const fieldChildren = fieldsTab.children;
+          if (content_id >= fieldChildren.length) {
+            this.renderer.appendChild(fieldsTab, widgetElement);
+          } else {
+            const referenceChild = fieldChildren[content_id];
+            this.renderer.insertBefore(
+              fieldsTab,
+              widgetElement,
+              referenceChild,
+            );
+          }
           this.gridNewFields.makeWidget(widgetElement);
           this.newFieldGrid = this.gridNewFields.getGridItems();
         }
@@ -1376,12 +1405,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     }
     this.getExistingFields();
-    this.getTypes();
+    if (this.checkTypeExist()) this.getTypes();
     this.loadNavGrid();
     // console.log(
     //   'These are grid items updated',
     //   this.gridComponents.getGridItems()
     // );
+  }
+
+  checkTypeExist() {
+    let typeexists = false;
+    for (let navbarKey in this.navBarBodyPolicy) {
+      if (
+        this.navBarBodyPolicy[navbarKey].key == this.paramsKey &&
+        this.navBarBodyPolicy[navbarKey].dbConfig?.collectionType
+      ) {
+        typeexists = true;
+      } else {
+      }
+    }
+    if (typeexists) {
+      this.isTypeCollection = true;
+    } else {
+      this.isTypeCollection = false;
+    }
+    return typeexists;
   }
 
   getRoles() {

@@ -84,6 +84,7 @@ export class MainComponent {
   existingFields!: Array<{ [key: string]: string }>;
   activatedRouteSubscription!: Subscription;
   magicModeLoaderSubscription!: Subscription;
+  firstElement: FieldInterface | null = null;
 
   magicModePolicy: any = {
     header: {
@@ -2031,6 +2032,13 @@ export class MainComponent {
     key?: string,
   ) {
     for (let bodyKey in navbarBody) {
+      console.log(
+        'Body key in selected Model ',
+        bodyKey,
+        navbarBody[bodyKey],
+        ' key ',
+        key,
+      );
       if (navbarBody[bodyKey].type === 12) {
         if (key === navbarBody[bodyKey].key) {
           navbarBody[bodyKey]['1240'].selected = true;
@@ -2038,8 +2046,33 @@ export class MainComponent {
         } else {
           navbarBody[bodyKey]['1240'].selected = false;
         }
+      } else {
+        if (!!navbarBody[bodyKey].childs) {
+          this.setSelectedModel(
+            navbarBody[bodyKey].childs as { [key: string]: FieldInterface },
+            key,
+          );
+          let childSelected = false;
+          for (let nbodychilds in navbarBody[bodyKey].childs) {
+            childSelected = (
+              navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
+            )[nbodychilds]['1240'].selected;
+            console.log('Child selected flag ', childSelected);
+            if (childSelected) {
+              navbarBody[bodyKey]['1240'].selected = true;
+              break;
+            }
+          }
+          console.log(
+            'Child selected flag after loop ',
+            childSelected,
+            structuredClone(navbarBody),
+          );
+          if (!childSelected) navbarBody[bodyKey]['1240'].selected = false;
+        }
       }
     }
+    console.log('Nav bar body before return ', navbarBody);
     return navbarBody;
   }
 
@@ -2224,92 +2257,76 @@ export class MainComponent {
         const modelExists = this.checkModelExist(this.navbarPolicy['body']);
         if (modelExists) {
           if (this.router.url.includes('main')) {
-            // this.setBreadcrumb()
             let lowestYChild: any | null = null;
-            //for (const key in this.navbarPolicy.body) {
-            //if (
-            //this.navbarPolicy.body[key] &&
-            //this.navbarPolicy.body[key]['1240'] &&
-            //this.navbarPolicy.body[key]['1240'].layout
-            // ) {
-            // let currentChild = this.navbarPolicy.body[key]['1240'];
-            //if (
-            //lowestYChild === null ||
-            //(currentChild.layout.y < lowestYChild.layout.y &&
-            //currentChild.valRepresentation != 14) // CHECK IF ACCORDION
-            //) {
-            //console.log('LOWEEST Y CHILD ', currentChild);
-            //lowestYChild = currentChild;
-            //}
-            //}
-            //}
-            lowestYChild = this.getFirstModel(
-              this.navbarPolicy['body'],
-              lowestYChild,
-            );
             console.log(
-              'First object in navbarpolicy',
-              lowestYChild,
-              lowestYChild.key,
+              'Navbar body ',
+              structuredClone(this.navbarPolicy.body),
             );
-            let urlView: string = VIEW_URL_ENUM[lowestYChild.defaultView];
-            // if(lowestYChild.defaultView=="1"){
-            //   urlView="list"
+            // for (const key in this.navbarPolicy.body) {
+            //   console.log(
+            //     'Current child for main route ',
+            //     this.navbarPolicy.body[key]
+            //   );
+            //   if (
+            //     this.navbarPolicy.body[key] &&
+            //     this.navbarPolicy.body[key]['1240'] &&
+            //     this.navbarPolicy.body[key]['1240'].layout
+            //   ) {
+            //     let currentChild = this.navbarPolicy.body[key]['1240'];
+            //     console.log('Current child within condition ', currentChild);
+            //     if (
+            //       (lowestYChild === null &&
+            //         currentChild.valRepresentation != 14) ||
+            //       (lowestYChild !== null &&
+            //         currentChild.layout.y < lowestYChild.layout.y &&
+            //         currentChild.valRepresentation != 14) // CHECK IF ACCORDION
+            //     ) {
+            //       console.log('LOWEEST Y CHILD ', currentChild);
+            //       lowestYChild = currentChild;
+            //     }
+            //   }
             // }
-            // else if(lowestYChild.defaultView=="2"){
-            //   urlView="detail"
-            // }
+            this.getFirstModel(this.navbarPolicy['body']);
+            console.log('First object in navbarpolicy', this.firstElement);
+            if (this.firstElement != null) {
+              let urlView: string =
+                VIEW_URL_ENUM[this.firstElement.defaultView as number];
+              // if(lowestYChild.defaultView=="1"){
+              //   urlView="list"
+              // }
+              // else if(lowestYChild.defaultView=="2"){
+              //   urlView="detail"
+              // }
 
-            let queryParams: { [key: string]: string | boolean } = {
-              key: lowestYChild.key,
-              collection: lowestYChild.key,
-            };
-            if (this.magicModeEnabled) queryParams['magic'] = true;
-
-            // this.commonService.callCta(lowestYChild);
-            this.navbarPolicy['body'] = this.setSelectedModel(
-              this.navbarPolicy['body'],
-              queryParams['key'] as string,
-            );
-            let queryParam: any =
-              lowestYChild?.cta['click']?.detail?.data?.params;
-            if (this.magicModeEnabled) {
-              queryParam = { ...queryParam, magic: true };
-            }
-            if (urlView.includes('list')) {
-              console.log('urlInCtaListener ', lowestYChild.key);
-              queryParam = {
-                ...queryParam,
-                key: lowestYChild.key,
+              let queryParams: { [key: string]: string | boolean } = {
+                key: this.firstElement.key as string,
+                collection: this.firstElement.key as string,
               };
-              this.commonService.setNavigationKey(lowestYChild.key as string);
-            } else {
-              console.log(
-                'urlInCtaListener ',
-                lowestYChild,
-                this.commonService.getNavigationKey(),
+              if (this.magicModeEnabled) queryParams['magic'] = true;
+
+              // this.commonService.callCta(lowestYChild);
+              this.navbarPolicy['body'] = this.setSelectedModel(
+                this.navbarPolicy['body'],
+                queryParams['key'] as string,
               );
-
-              queryParam = {
-                ...queryParam,
-                key: this.commonService.getNavigationKey(),
-              };
-            }
-            // this.commonService.callCta(lowestYChild);
-            console.log(
-              'for setbreadcrumb lowestchild',
-              lowestYChild,
-              urlView,
-              queryParams,
-            );
-            this.setBreadCrumb(lowestYChild, urlView, queryParam);
-            this.router
-              .navigateByUrl('/loader', { skipLocationChange: true })
-              .then(() => {
-                this.router.navigate([urlView], { queryParams });
+              this.router
+                .navigateByUrl('/loader', { skipLocationChange: true })
+                .then(() => {
+                  this.router.navigate([urlView], { queryParams });
+                });
+            } else {
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: 'No model to redirect',
+                },
               });
-          } //correct till here
-          else {
+              this.logout();
+            }
+          } else {
             const key = this.route.snapshot.queryParams['key'];
             this.navbarPolicy['body'] = this.setSelectedModel(
               this.navbarPolicy['body'],
@@ -2384,11 +2401,9 @@ export class MainComponent {
     return found;
   }
 
-  getFirstModel(
-    navBarBody: { [key: string]: FieldInterface },
-    element: any = null,
-  ) {
+  getFirstModel(navBarBody: { [key: string]: FieldInterface }) {
     for (let nbody in navBarBody) {
+      console.log('Navbar body loop ', nbody, ' body data ', navBarBody[nbody]);
       if (
         navBarBody[nbody] &&
         navBarBody[nbody]['1240'] &&
@@ -2397,19 +2412,26 @@ export class MainComponent {
         let currentChild = navBarBody[nbody]['1240'];
         console.log('Current child within condition ', currentChild);
         if (
-          (element === null && currentChild.valRepresentation != 14) ||
-          (element !== null &&
-            currentChild.layout.y < element.layout.y &&
+          (this.firstElement === null &&
+            currentChild.valRepresentation != 14) ||
+          (this.firstElement != null &&
+            currentChild.layout.y <
+              (
+                this.firstElement?.layout as {
+                  x: number;
+                  y: number;
+                  rows: number;
+                  cols: number;
+                }
+              ).y &&
             currentChild.valRepresentation != 14) // CHECK IF ACCORDION
         ) {
-          console.log('LOWEEST Y CHILD ', currentChild);
-          element = currentChild;
+          this.firstElement = currentChild;
         } else if (currentChild.valRepresentation === 14) {
-          this.getFirstModel(currentChild['childs'], element);
+          this.getFirstModel(currentChild['childs']);
         }
       }
     }
-    return element;
   }
 
   openInfoToaster() {
