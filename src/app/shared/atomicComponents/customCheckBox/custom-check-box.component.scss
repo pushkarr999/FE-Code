@@ -32,7 +32,8 @@ input[type="checkbox"]:disabled {
 .actionIcon {
   display: flex;
   align-items: center;
-  margin-inline: 1rem;
+  // margin-inline: 1rem;
+  margin-right: 1rem;
 }
 
 .checkBoxAndLabel {
