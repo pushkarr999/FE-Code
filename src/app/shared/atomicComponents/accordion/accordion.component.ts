@@ -110,7 +110,7 @@ export class AccordionComponent implements AfterViewInit {
     { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
     { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
   ];
-  magicModeEnabled: boolean = false;
+  magicModeEnabled: boolean = true; // !Please Take this
   listeningGridEvents: boolean = false;
   newField: any;
   previousStateOfGrid: any;
@@ -325,18 +325,60 @@ export class AccordionComponent implements AfterViewInit {
           });
         }
 
+        // check for girdkey in all other components while adding placeholder
+
         if (
           ACCORDION_FIELDS[obj.element.id] == true ||
-          ACCORDION_FIELDS[obj.element.id].includes(id)
+          ACCORDION_FIELDS[obj.element.id]?.includes(id)
         ) {
-          console.log('element in ui-builder: ', element, this.element);
-          // Observe changes in the child elements of the host element
 
           // Define a new CSS class
           newClassStyles = `
             background: #E7F5E9;
             border: none;
           `;
+        } else if (obj.element.gridstackNode.el) {
+          // Observe changes in the child elements of the host element
+          const fieldVIewId =
+            obj.element.gridstackNode.el?.getAttribute('gs-id');
+          const fieldId = obj.element.gridstackNode.el?.getAttribute('fieldId');
+          console.log('DROPPED ID ', obj, fieldId, fieldVIewId);
+
+          if (fieldId && fieldVIewId) {
+            const policy = this.commonService.getNavbarPolicy();
+            // const field = policy['body'][fieldId];
+            const field = findFieldInPolicy(policy['body'], fieldId);
+            let fieldView: FieldInterface = {};
+            getBifurcatedDataFromField(field, {}, fieldView, {});
+            console.log(
+              'acccDROPPED ID ',
+              fieldId,
+              fieldVIewId,
+              this.gridKey,
+              policy,
+              field,
+              fieldView,
+            );
+            if (field?.type == 12) {
+              let newClassStyles = '';
+              // const newClassName = 'grid-stack-placeholder';
+              newClassStyles = `
+                  background: #E7F5E9;
+                  border: none;
+                  height: 32px !important;
+                  width:100% !important; 
+                  position: absolute !important;
+                  left: 0 !important;
+                `;
+              const styleElement = this.renderer.createElement('style');
+              styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
+              console.log('This is the grid', this.grid.el);
+
+              this.renderer.appendChild(this.grid.el, styleElement);
+
+              this.dynamicallyAddedStyle = styleElement;
+            }
+          }
         } else {
           this.accordionChangeDueToIncorrectDrop = true;
           newClassStyles = `
@@ -620,7 +662,7 @@ export class AccordionComponent implements AfterViewInit {
         float: false,
         acceptWidgets: true,
         draggable: {
-          handle: '.dragIcon',
+          handle: '.drag',
           scroll: true,
         },
         resizable: {
@@ -858,23 +900,29 @@ export class AccordionComponent implements AfterViewInit {
       this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
 
-        let node: GridStackNode = el.gridstackNode || {};
-        let newClassStyles = '';
-        const newClassName = 'grid-stack-placeholder';
-        newClassStyles = `
-            background: #E7F5E9;
-            border: none;
-            height: 32px !important;
-          `;
-        const styleElement = this.renderer.createElement('style');
-        styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
+        //not needed
+        // let node: GridStackNode = el.gridstackNode || {};
+        // let newClassStyles = '';
+        // const newClassName = 'grid-stack-placeholder';
+        // newClassStyles = `
+        //     background: #E7F5E9;
+        //     border: none;
+        //     height: 32px !important;
+        //   `;
+        // const styleElement = this.renderer.createElement('style');
+        // styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
 
-        console.log('This is the grid', this.grid.el);
+        // console.log('This is the grid', this.grid.el);
 
-        this.renderer.appendChild(this.grid.el, styleElement);
+        // this.renderer.appendChild(this.grid.el, styleElement);
 
-        this.dynamicallyAddedStyle = styleElement;
-        // this.commonService.setWidgetDragStart(event, el);
+        // this.dynamicallyAddedStyle = styleElement;
+        // let ele = document.getElementsByClassName(
+        //   'grid-stack-placeholder grid-stack-item',
+        // );
+        // console.log(ele, 'element');
+
+        this.commonService.setWidgetDragStart(event, el);
       });
       this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered dragstop placeholder');
@@ -885,6 +933,7 @@ export class AccordionComponent implements AfterViewInit {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
+        this.commonService.setWidgetDragStop(event, el);
       });
     }
   }

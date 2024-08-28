@@ -565,6 +565,7 @@ export class FilterComponent {
         this.fieldProjection = projection;
 
         // setTimeout(() => {
+        this.commonService.setCompleteViewMap(this.completeViewMap);
 
         this.getViewData(query, projection, fieldviews_id);
         // }, 2000);

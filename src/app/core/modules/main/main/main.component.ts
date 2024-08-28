@@ -2032,13 +2032,6 @@ export class MainComponent {
     key?: string,
   ) {
     for (let bodyKey in navbarBody) {
-      console.log(
-        'Body key in selected Model ',
-        bodyKey,
-        navbarBody[bodyKey],
-        ' key ',
-        key,
-      );
       if (navbarBody[bodyKey].type === 12) {
         if (key === navbarBody[bodyKey].key) {
           navbarBody[bodyKey]['1240'].selected = true;
@@ -2072,7 +2065,6 @@ export class MainComponent {
         }
       }
     }
-    console.log('Nav bar body before return ', navbarBody);
     return navbarBody;
   }
 
@@ -2403,7 +2395,6 @@ export class MainComponent {
 
   getFirstModel(navBarBody: { [key: string]: FieldInterface }) {
     for (let nbody in navBarBody) {
-      console.log('Navbar body loop ', nbody, ' body data ', navBarBody[nbody]);
       if (
         navBarBody[nbody] &&
         navBarBody[nbody]['1240'] &&

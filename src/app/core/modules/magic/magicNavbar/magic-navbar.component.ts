@@ -92,6 +92,55 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       scroll: true,
     },
   };
+  footerPolicy: { [key: string]: any } = {
+    layout: {
+      x: 0,
+      y: 0,
+      rows: 1,
+      cols: 1,
+    },
+    theme: {
+      '--button-background-color': '#282B2E',
+      '--button-hover-color': '#3D3D3D',
+      '--button-click-color': '#181A1C',
+      '--button-disabled-color': '#636363',
+      color: '#E3E6E8',
+      'margin-top': '4px',
+      'border-radius': '4px !important',
+      'padding-inline': '8px',
+      'margin-right': '-8px',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    valRepresentation: 2,
+    fIcon: 'exit',
+    label: 'Exit',
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: '',
+          view: '',
+        },
+      },
+    },
+    visibility: 1,
+    canEdit: false,
+    key: 'reportsSidebarLink',
+    _id: '00000302',
+    fieldviews_id: '00001302',
+    stroke: false,
+  };
 
   rowOptionsNewFields: GridStackOptions = {
     animate: false,
@@ -398,6 +447,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       canEdit: true,
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
+    //below code can temporarily be commented in case of wrong data passed due to expression builder
     {
       key: 'expr.user',
       fValue: '',
@@ -760,11 +810,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       collection: this.collection,
     };
 
-    this.backendService.readv4(apitInput).subscribe((result: any) => {
-      console.log('result of GetTYPES ', result);
+    this.backendService.readv4(apitInput).subscribe(
+      (result: any) => {
+        console.log('result of GetTYPES ', result);
 
-      this.viewMapTabProperties.forEach(
-        (property) => {
+        this.viewMapTabProperties.forEach((property) => {
           if (property.key == 'type') {
             const options: any[] = [
               //   { key: '00000000', label: 'Generic View Map' },
@@ -787,21 +837,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             if (options.length > 0) property.fValue = options[0].key;
             console.log('$property property ', structuredClone(property));
           }
-        },
-        (err: any) => {
-          this.viewMapTabProperties.forEach((property) => {
-            if (property.key == 'type') {
-              property.isVisible = false;
-            }
-          });
-        },
-      );
-      const typeData = result.result.data[key].slice(0, 2);
+        });
+        const typeData = result.result.data[key].slice(0, 2);
 
-      // if (this.resourceId == undefined)
-      // this.commonService.setTriggerGetViewMap(typeData);
-      // value.isLoading = false;
-    });
+        // if (this.resourceId == undefined)
+        // this.commonService.setTriggerGetViewMap(typeData);
+        // value.isLoading = false;
+      },
+      (err: any) => {
+        console.log('$PROPERTY: ', this.viewMapTabProperties);
+
+        this.viewMapTabProperties.forEach((property) => {
+          console.log('$PROPERTY: ', property);
+          if (property.key == 'type') {
+            property.isVisible = false;
+          }
+        });
+      },
+    );
   }
   changeType(event: any, key: string) {
     console.log('event:', event);
@@ -1755,13 +1808,18 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         selectedElement: this.selectedElement,
         elementType: 7,
         buttonLabel: 'Delete',
-        buttonIcon: 'delete',
+        buttonIcon: 'magicDelete',
         buttonStyle: {
-          'background-color': '#282B2E !important',
-          width: '5rem !important',
+          '--button-background-color': '#282B2E',
+          '--button-hover-color': '#3D3D3D',
+          '--button-click-color': '#181A1C',
+          '--button-disabled-color': '#636363',
+          width: '4.5rem !important',
+          'justify-content': 'space-evenly !important',
           height: '2rem !important',
           color: '#F36565',
-
+          'border-radius': '4px !important',
+          'padding-inline-start': '4px',
           position: 'absolute',
           right: '1.5rem',
         },
@@ -1821,14 +1879,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     // return;
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
-        console.log(
-          '!! response from updateAPI fields ',
-          fieldResult,
-          ' fields ',
-          fields,
-          ' complete view map body ',
-          structuredClone(this.completeViewMap.view['body']),
-        );
+        console.log('!! response from updateAPI', fieldResult);
         if (fields.key != this.selectedElement.key) {
           let shouldStop = updateKeyInViewMap(
             this.completeViewMap.view['body'],
@@ -1889,6 +1940,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           );
         } else {
           this.commonService.setUpdate(this.completeViewMap.view);
+
           this.commonService.changePage(0);
         }
 
@@ -1913,12 +1965,18 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         selectedElement: this.selectedElement,
         elementType: 7,
         buttonLabel: 'Delete',
-        buttonIcon: 'delete',
+        buttonIcon: 'magicDelete',
         buttonStyle: {
-          'background-color': '#282B2E !important',
-          width: '5rem !important',
+          '--button-background-color': '#282B2E',
+          '--button-hover-color': '#3D3D3D',
+          '--button-click-color': '#181A1C',
+          '--button-disabled-color': '#636363',
+          width: '4.5rem !important',
+          'justify-content': 'space-evenly !important',
           height: '2rem !important',
           color: '#F36565',
+          'border-radius': '4px !important',
+          'padding-inline-start': '4px',
 
           position: 'absolute',
           right: '1.5rem',

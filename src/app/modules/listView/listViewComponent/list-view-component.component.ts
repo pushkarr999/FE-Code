@@ -696,10 +696,6 @@ export class ListViewComponent implements OnInit {
         this.resourcePerPage = value.paginator.itemPerPage;
         this.activePage = value.paginator.pageNumber;
         this.commonService.setSelectedGroupBy(value);
-        console.log(
-          'Value in expansion before groupbyclicked ',
-          structuredClone(value),
-        );
         this.groupByClicked(value);
       });
 
@@ -1018,10 +1014,6 @@ export class ListViewComponent implements OnInit {
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         console.log('list view data...', structuredClone(this.viewMap.body));
-        console.log(
-          'List view gridster policy before ',
-          structuredClone(this.gridsterPolicy['body']),
-        );
         if (this.sfgData.type === 'list') {
           // Global field and fieldviews
           this.commonService.setTempFieldsAndFieldViews({

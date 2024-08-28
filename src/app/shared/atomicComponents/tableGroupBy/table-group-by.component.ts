@@ -51,7 +51,6 @@ export class TableGroupByComponent {
   }
 
   panelClosed(group: any) {
-    console.log('Group while panel closed ', group);
     group.check = false;
     // this.panelClosedEvent.emit(group);
   }
