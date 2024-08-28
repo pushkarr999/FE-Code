@@ -1243,7 +1243,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'tableBorder',
           );
-
+          this.tableSelected = true;
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined) {
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
           }
@@ -1262,6 +1263,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
             field: this.columns[elementKey.key],
             action: 'edit',
           });
+
+          this.commonService.setMagicModeLoaderListener(true);
           this.itemSelected = true;
           setTimeout(() => {
             this.commonService.setSelectedElementKey(elementKey);
@@ -1387,6 +1390,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'tableBorder',
           );
+          this.tableSelected = true;
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
         }
@@ -1401,6 +1405,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             preSelectedElement.key + this.gridKey + 'tableBorder',
           );
           console.log('Inside third if', element);
+          this.tableSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -1415,6 +1420,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             preSelectedElement.key + this.gridKey + 'tableBorder',
           );
           console.log('Inside third if', element);
+          this.tableSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -1441,6 +1447,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               gridKey: '',
             });
           }, 100);
+          this.tableSelected = false;
           console.log('Inside fourth if', element);
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
@@ -1464,6 +1471,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             });
           }, 100);
           // console.log('add tab if', element);
+          this.tableSelected = false;
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }

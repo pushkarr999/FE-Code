@@ -448,6 +448,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'form',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }

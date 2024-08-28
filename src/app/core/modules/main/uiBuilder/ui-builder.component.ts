@@ -677,6 +677,7 @@ export class UiBuilderComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'ui',
           );
+            this.commonService.setMagicModeLoaderListener(true)
           if (element !== undefined) {
             this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
 

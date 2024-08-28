@@ -184,6 +184,7 @@ export class AccordionComponent implements AfterViewInit {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'accordion',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }

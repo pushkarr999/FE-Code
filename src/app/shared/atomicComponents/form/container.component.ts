@@ -278,6 +278,7 @@ export class ContainerComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'container',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
