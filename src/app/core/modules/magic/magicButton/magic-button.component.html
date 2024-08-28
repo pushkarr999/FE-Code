@@ -3,7 +3,8 @@
   class="buttonStyle"
   [ngClass]="{
     magicButton: ELEMENT_TYPES[elementType] === 'MAGIC_ICON_BUTTON',
-    disabled: element.disabled,
+    disabled: element.disabled && element.fIcon == 'magicDelete',
+    saveDisable: element.disabled && element.fIcon == 'magicSave'
   }"
   mat-flat-button
   [disabled]="element.disabled"

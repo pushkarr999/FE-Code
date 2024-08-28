@@ -677,7 +677,7 @@ export class UiBuilderComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'ui',
           );
-          this.commonService.setMagicModeLoaderListener(true);
+            this.commonService.setMagicModeLoaderListener(true)
           if (element !== undefined) {
             this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
 
@@ -1835,14 +1835,6 @@ export class UiBuilderComponent {
 
   selectItem(item: string, id: string = '', event?: any) {
     if (event != undefined) event.stopPropagation();
-    console.log('Selected item ', item);
-    const presetElement = this.commonService.getSelectedElementKey();
-    const element = document.getElementById(
-      presetElement.key + presetElement.gridKey + 'ui',
-    );
-    if (!!element) {
-      this.renderer.setStyle(element, 'border', 'none');
-    }
     if (id == 'saved') {
       // this.commonService.setSelectedElement({});
       // this.commonService.setSelectedElementKey({

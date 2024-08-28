@@ -332,12 +332,6 @@ export class AccordionComponent implements AfterViewInit {
           ACCORDION_FIELDS[obj.element.id] == true ||
           ACCORDION_FIELDS[obj.element.id]?.includes(id)
         ) {
-          console.log(
-            'element in ui-builder: ',
-            obj.element.id,
-            element,
-            this.element,
-          );
 
           // Define a new CSS class
           newClassStyles = `
