@@ -30,24 +30,22 @@ export class TableGroupByComponent {
     this.dynamicHeight = this.dataSource.data.length * 52;
   }
 
-  panelOpened(group: any) {
-    console.log('Group while panel opened ', group);
+  panelOpened($group: any) {
+    console.log('Group while panel opened ', structuredClone($group));
+    console.log('Group while panel opened not structuredclone ', $group);
     // this.panelOpenedEvent.emit(group);
-    group = {
-      ...group,
-      paginator: {
-        fValue: group.count,
-        itemPerPage: 2,
-        pageNumber: 1,
-        type: 'group',
-      },
+    $group['paginator'] = {
+      fValue: $group.count,
+      itemPerPage: 2,
+      pageNumber: 1,
+      type: 'group',
     };
-    if (group.parent == undefined) {
-      this.commonService.setSelectedGroupBy(null);
-      this.commonService.setPreviousSelectedGroupBy(null);
-    }
-    if (!group.check) {
-      this.commonService.setExpansionOpenGroupBy({ ...group });
+    if (!$group.check) {
+      if ($group.parent == undefined) {
+        this.commonService.setSelectedGroupBy(null);
+        this.commonService.setPreviousSelectedGroupBy(null);
+      }
+      this.commonService.setExpansionOpenGroupBy($group);
       // this.expanded = true;
     }
   }

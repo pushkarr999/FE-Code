@@ -390,7 +390,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           // );
         }
       });
-    if (this.isExpression) {
+    if (this.isExpression && this.activeTab == 3) {
       this.openExpressionBuilder();
       return;
     } else if (this.isSelection && this.activeTab == 3) {

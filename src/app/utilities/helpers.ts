@@ -162,7 +162,7 @@ export const makeGridsterPolicy = (
         if (type === 'group' && currentGroup != null) {
           const data1 = data[policy[element].key || ''];
           policy[element].fValue = data1.map((d1: any) => {
-            return { ...d1, group: structuredClone(currentGroup) };
+            return { ...d1, groupby: structuredClone(currentGroup) };
           });
         } else {
           policy[element].fValue = data[policy[element].key || ''];
@@ -274,7 +274,7 @@ export const addDataToFvalue = (
         groupByChild.data = groupByChild.data.map((dt: any) => {
           dt = { ...dt, parent: groupByChild.parent };
           if (type === 'group' && filter != null) {
-            dt = { ...dt, group: structuredClone(filter) };
+            dt = { ...dt, groupby: structuredClone(filter) };
           }
           return dt;
         });

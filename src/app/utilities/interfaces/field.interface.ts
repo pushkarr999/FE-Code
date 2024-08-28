@@ -11,6 +11,7 @@ export default interface FieldInterface {
   info?: string;
   isEditor?: boolean;
   role?: string;
+  // defaultView?: number;
   access?: any;
   accessControl?: boolean;
   isMultiSelect?: boolean;
@@ -120,6 +121,7 @@ export default interface FieldInterface {
   visibleType?: number[];
   dbConfig?: {
     source: string;
+    collectionType: boolean;
   };
   relation?: {
     source: string;
@@ -131,4 +133,5 @@ export default interface FieldInterface {
   };
   selected?: boolean;
   systemField?: boolean;
+  defaultView?: number;
 }

@@ -10,7 +10,7 @@
       <span class="popup-title">Selection</span>
       <mat-icon
         class="headerCross"
-        svgIcon="modalcross"
+        svgIcon="removeWhite"
         (click)="close()"
       ></mat-icon>
     </div>
@@ -41,30 +41,103 @@
         <div class="example-custom-placeholder" *cdkDragPlaceholder></div>
         <mat-icon class="dragItem" svgIcon="dragItem" cdkDragHandle></mat-icon>
         <div class="labelText">{{ oneLabel.label }}</div>
-        <mat-icon
+        <div class="allButtons">
+          <app-magic-button
+            *ngIf="!oneLabel.edit"
+            (click)="editLabel(oneLabel)"
+            [element]="{
+              elementType: 9,
+              label: '',
+              fIcon: 'edit',
+              canEdit: true,
+              theme: {
+                color: '#30D5C8',
+                'background-color': 'transparent',
+                '--magic-button-hover-color': '#0000001F',
+                '--magic-button-click-color': '#0000003D',
+                '--magic-button-disabled-color': '#636363',
+              },
+            }"
+          ></app-magic-button>
+          <!-- <mat-icon
           *ngIf="!oneLabel.edit"
           class="editIcon"
           svgIcon="edit"
           (click)="editLabel(oneLabel)"
-        ></mat-icon>
-        <mat-icon
+        ></mat-icon> -->
+
+          <app-magic-button
+            *ngIf="!oneLabel.edit"
+            (click)="deleteLabel(oneLabel.id)"
+            [element]="{
+              elementType: 9,
+              label: '',
+              fIcon: 'valOptionDelete',
+              canEdit: true,
+              theme: {
+                color: '#30D5C8',
+                'background-color': 'transparent',
+                '--magic-button-hover-color': '#0000001F',
+                '--magic-button-click-color': '#0000003D',
+                '--magic-button-disabled-color': '#636363',
+              },
+            }"
+          ></app-magic-button>
+          <!-- <mat-icon
           *ngIf="!oneLabel.edit"
           class="deleteIcon"
           svgIcon="valOptionDelete"
           (click)="deleteLabel(oneLabel.id)"
-        ></mat-icon>
-        <mat-icon
+        ></mat-icon> -->
+
+          <app-magic-button
+            *ngIf="oneLabel.edit"
+            (click)="addLabel(oneLabel)"
+            [element]="{
+              elementType: 9,
+              label: '',
+              fIcon: 'tickMark',
+              canEdit: true,
+              theme: {
+                color: '#30D5C8',
+                'background-color': 'transparent',
+                '--magic-button-hover-color': '#0000001F',
+                '--magic-button-click-color': '#0000003D',
+                '--magic-button-disabled-color': '#636363',
+              },
+            }"
+          ></app-magic-button>
+          <!-- <mat-icon
           *ngIf="oneLabel.edit"
           class="modalCross"
           svgIcon="tickMark"
           (click)="addLabel(oneLabel)"
-        ></mat-icon>
-        <mat-icon
+        ></mat-icon> -->
+
+          <app-magic-button
+            *ngIf="oneLabel.edit"
+            (click)="cancel(oneLabel)"
+            [element]="{
+              elementType: 9,
+              label: '',
+              fIcon: 'removeWhite',
+              canEdit: true,
+              theme: {
+                color: '#30D5C8',
+                'background-color': 'transparent',
+                '--magic-button-hover-color': '#0000001F',
+                '--magic-button-click-color': '#0000003D',
+                '--magic-button-disabled-color': '#636363',
+              },
+            }"
+          ></app-magic-button>
+        </div>
+        <!-- <mat-icon
           *ngIf="oneLabel.edit"
           class="modalCross"
           svgIcon="modalcross"
           (click)="cancel(oneLabel)"
-        ></mat-icon>
+        ></mat-icon> -->
       </div>
     </div>
 
@@ -81,16 +154,50 @@
         [(ngModel)]="label"
         placeholder="Enter label"
       />
-      <mat-icon
+      <div class="allButtons">
+        <app-magic-button
+          (click)="addLabel(null)"
+          [element]="{
+            elementType: 9,
+            label: '',
+            fIcon: 'tickMark',
+            canEdit: true,
+            theme: {
+              color: '#30D5C8',
+              'background-color': 'transparent',
+              '--magic-button-hover-color': '#0000001F',
+              '--magic-button-click-color': '#0000003D',
+              '--magic-button-disabled-color': '#636363',
+            },
+          }"
+        ></app-magic-button>
+        <!-- <mat-icon
         class="modalCross"
         svgIcon="tickMark"
         (click)="addLabel(null)"
-      ></mat-icon>
-      <mat-icon
+      ></mat-icon> -->
+        <app-magic-button
+          (click)="cancel(null)"
+          [element]="{
+            elementType: 9,
+            label: '',
+            fIcon: 'removeWhite',
+            canEdit: true,
+            theme: {
+              color: '#30D5C8',
+              'background-color': 'transparent',
+              '--magic-button-hover-color': '#0000001F',
+              '--magic-button-click-color': '#0000003D',
+              '--magic-button-disabled-color': '#636363',
+            },
+          }"
+        ></app-magic-button>
+      </div>
+      <!-- <mat-icon
         class="modalCross"
-        svgIcon="modalcross"
+        svgIcon="removeWhite"
         (click)="cancel(null)"
-      ></mat-icon>
+      ></mat-icon> -->
     </div>
   </div>
 

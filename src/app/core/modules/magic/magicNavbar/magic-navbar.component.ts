@@ -100,11 +100,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       cols: 1,
     },
     theme: {
-    '--button-background-color': '#282B2E',
-          '--button-hover-color':'#3D3D3D',
-          '--button-click-color': '#181A1C',
-          '--button-disabled-color': '#636363',
-      color:'#E3E6E8',
+      '--button-background-color': '#282B2E',
+      '--button-hover-color': '#3D3D3D',
+      '--button-click-color': '#181A1C',
+      '--button-disabled-color': '#636363',
+      color: '#E3E6E8',
       'margin-top': '4px',
       'border-radius': '4px !important',
       'padding-inline': '8px',
@@ -437,7 +437,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'Help text',
       valRepresentation: 11,
       canEdit: true,
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
     {
       key: 'systemField',
@@ -445,8 +445,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'System Field',
       valRepresentation: 19,
       canEdit: true,
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
+    //below code can temporarily be commented in case of wrong data passed due to expression builder
     {
       key: 'expr.user',
       fValue: '',
@@ -465,7 +466,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       canEdit: true,
       elementType: 8,
       placeholder: 'Select Role',
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
     {
       key: 'access.control',
@@ -475,7 +476,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       canEdit: true,
       elementType: 8,
       placeholder: 'Select Role',
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
   ];
 
@@ -545,6 +546,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   tableColumListenerSubscription!: Subscription;
   queryParamsSubscription!: Subscription;
   routerEventSubscription!: Subscription;
+  navigatioBarSubscription!: Subscription;
+  paramsKey!: string;
+  navBarBodyPolicy!: { [key: string]: FieldInterface };
   showHiddenElements(event: any, key: string | undefined) {
     console.log('event  ', event);
     if (key == 'showHiddenElements') {
@@ -727,6 +731,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   ctaListenerSubscription!: Subscription;
   newFieldGrid: any;
   componentGrid: any;
+  isTypeCollection = false;
 
   constructor(
     private commonService: CommonService,
@@ -805,11 +810,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       collection: this.collection,
     };
 
-    this.backendService.readv4(apitInput).subscribe((result: any) => {
-      console.log('result of GetTYPES ', result);
+    this.backendService.readv4(apitInput).subscribe(
+      (result: any) => {
+        console.log('result of GetTYPES ', result);
 
-      this.viewMapTabProperties.forEach(
-        (property) => {
+        this.viewMapTabProperties.forEach((property) => {
           if (property.key == 'type') {
             const options: any[] = [
               //   { key: '00000000', label: 'Generic View Map' },
@@ -832,21 +837,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             if (options.length > 0) property.fValue = options[0].key;
             console.log('$property property ', structuredClone(property));
           }
-        },
-        (err: any) => {
-          this.viewMapTabProperties.forEach((property) => {
-            if (property.key == 'type') {
-              property.isVisible = false;
-            }
-          });
-        },
-      );
-      const typeData = result.result.data[key].slice(0, 2);
+        });
+        const typeData = result.result.data[key].slice(0, 2);
 
-      // if (this.resourceId == undefined)
-      // this.commonService.setTriggerGetViewMap(typeData);
-      // value.isLoading = false;
-    });
+        // if (this.resourceId == undefined)
+        // this.commonService.setTriggerGetViewMap(typeData);
+        // value.isLoading = false;
+      },
+      (err: any) => {
+        console.log('$PROPERTY: ', this.viewMapTabProperties);
+
+        this.viewMapTabProperties.forEach((property) => {
+          console.log('$PROPERTY: ', property);
+          if (property.key == 'type') {
+            property.isVisible = false;
+          }
+        });
+      },
+    );
   }
   changeType(event: any, key: string) {
     console.log('event:', event);
@@ -933,12 +941,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         if (params['resourceId'] != undefined) {
           this.resourceId = params['resourceId'];
         }
+
+        if (params['key'] != undefined) {
+          this.paramsKey = params['key'];
+        }
       },
     );
 
     console.log('current route ', this.router.url);
 
-    this.getTypes();
+    //! Make it conditional according to type exists or not
+    // this.getTypes();
 
     this.routerEventSubscription = this.router.events.subscribe((val) => {
       // see also
@@ -967,6 +980,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         }
       }
     });
+
+    this.navigatioBarSubscription = this.commonService
+      .getNavbarPolicyListener()
+      .subscribe((navbar) => {
+        console.log('Nav bar policy in magic navbar ', navbar);
+        this.navBarBodyPolicy = navbar['body'];
+        const paramsKey = this.activatedRoute.snapshot.queryParams['key'];
+        if (this.checkTypeExist()) this.getTypes();
+      });
 
     this.getCompleteViewMapSubscription = this.commonService
       .getCompleteViewMap()
@@ -1013,7 +1035,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         widgetElement.classList.add('componentsCards');
         widgetElement.classList.add('ng-star-inserted');
         let contentElement = draggedItem.querySelector('.grid-stack-content');
-
+        let content_id = '';
         if (contentElement) {
           const contentWrapper = this.renderer.createElement('div');
           contentWrapper.classList.add('grid-stack-item-content');
@@ -1022,6 +1044,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             widgetElement,
             contentElement.cloneNode(true),
           );
+          content_id = contentElement.id != undefined ? contentElement.id : '';
         }
 
         // Assign the gridstack attributes to the element
@@ -1037,30 +1060,40 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // Append the new div to gridNewFields
           // Add the new element to the grid
           widgetElement.id = 'components';
-          widgetElement.setAttribute(
-            'data-target',
-            contentElement && contentElement.id != undefined
-              ? `components_${contentElement.id}`
-              : '',
-          );
+          widgetElement.setAttribute('data-target', `components_${content_id}`);
           const componentTab =
             this.el.nativeElement.querySelector('#gridComponents');
-          this.renderer.appendChild(componentTab, widgetElement);
+          const componentChild = componentTab.children;
+          if (content_id >= componentChild.length) {
+            this.renderer.appendChild(componentTab, widgetElement);
+          } else {
+            const referenceChild = componentChild[content_id];
+            this.renderer.insertBefore(
+              componentTab,
+              componentChild,
+              referenceChild,
+            );
+          }
           this.gridComponents.makeWidget(widgetElement);
           this.componentGrid = this.gridComponents.getGridItems();
         } else if (id == 'newFields') {
           // Append the new div to gridNewFields
           // Add the new element to the grid
           widgetElement.id = 'newFields';
-          widgetElement.setAttribute(
-            'data-target',
-            contentElement && contentElement.id != undefined
-              ? `newFields_${contentElement.id}`
-              : '',
-          );
+          widgetElement.setAttribute('data-target', `newFields_${content_id}`);
           const fieldsTab =
             this.el.nativeElement.querySelector('#gridNewFields');
-          this.renderer.appendChild(fieldsTab, widgetElement);
+          const fieldChildren = fieldsTab.children;
+          if (content_id >= fieldChildren.length) {
+            this.renderer.appendChild(fieldsTab, widgetElement);
+          } else {
+            const referenceChild = fieldChildren[content_id];
+            this.renderer.insertBefore(
+              fieldsTab,
+              widgetElement,
+              referenceChild,
+            );
+          }
           this.gridNewFields.makeWidget(widgetElement);
           this.newFieldGrid = this.gridNewFields.getGridItems();
         }
@@ -1375,12 +1408,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     }
     this.getExistingFields();
-    this.getTypes();
+    if (this.checkTypeExist()) this.getTypes();
     this.loadNavGrid();
     // console.log(
     //   'These are grid items updated',
     //   this.gridComponents.getGridItems()
     // );
+  }
+
+  checkTypeExist() {
+    let typeexists = false;
+    for (let navbarKey in this.navBarBodyPolicy) {
+      if (
+        this.navBarBodyPolicy[navbarKey].key == this.paramsKey &&
+        this.navBarBodyPolicy[navbarKey].dbConfig?.collectionType
+      ) {
+        typeexists = true;
+      } else {
+      }
+    }
+    if (typeexists) {
+      this.isTypeCollection = true;
+    } else {
+      this.isTypeCollection = false;
+    }
+    return typeexists;
   }
 
   getRoles() {
@@ -1759,14 +1811,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         buttonIcon: 'magicDelete',
         buttonStyle: {
           '--button-background-color': '#282B2E',
-          '--button-hover-color':'#3D3D3D',
+          '--button-hover-color': '#3D3D3D',
           '--button-click-color': '#181A1C',
           '--button-disabled-color': '#636363',
           width: '4.5rem !important',
           'justify-content': 'space-evenly !important',
           height: '2rem !important',
           color: '#F36565',
-          'border-radius':'4px !important',
+          'border-radius': '4px !important',
           'padding-inline-start': '4px',
           position: 'absolute',
           right: '1.5rem',
@@ -1916,7 +1968,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         buttonIcon: 'magicDelete',
         buttonStyle: {
           '--button-background-color': '#282B2E',
-          '--button-hover-color':'#3D3D3D',
+          '--button-hover-color': '#3D3D3D',
           '--button-click-color': '#181A1C',
           '--button-disabled-color': '#636363',
           width: '4.5rem !important',

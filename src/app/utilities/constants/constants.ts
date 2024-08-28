@@ -346,6 +346,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
   8: 'DROPDOWN_WITH_MULTISELECT',
+  9: 'MAGIC_ICON_BUTTON',
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
@@ -748,7 +749,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
 export const NEW_COMPONENT_DATA: DataInterface = {
   0: [
     {
-      type: 3,
+      type: 103,
       // key: 'FORM1' + Math.random() * 10000000, //! REMOVE THIS LINE WHEN BACKEND IS FIXED
       dbConfig: {
         source: 'devices',

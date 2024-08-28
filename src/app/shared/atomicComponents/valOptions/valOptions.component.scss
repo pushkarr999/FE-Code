@@ -3,6 +3,7 @@
   flex-direction: column;
   height: 100%;
   align-items: center;
+  overflow: hidden;
   .popupHeader {
     // display: flex;
     width: 100%;
@@ -32,7 +33,7 @@
     overflow-y: overlay;
     display: flex;
     flex-direction: column;
-    background: #535456;
+    background: #373a3d;
     width: 20rem;
     height: 27.5rem;
     padding-bottom: 1.25rem;
@@ -40,9 +41,9 @@
       height: 2.25rem;
       border: none;
       width: 100%;
+      caret-color: #30d5c8;
       color: #e3e6e8;
-      color: #e3e6e8;
-      background-color: #535456; //textbox
+      background-color: #373a3d; //textbox
       outline: 0;
       padding-left: 0.75rem;
       padding-right: 0px;
@@ -53,15 +54,25 @@
       line-height: 130%;
       text-align: left;
     }
+
+    .allButtons {
+      display: flex;
+      gap: 1rem;
+      margin-right: 1rem;
+    }
     .popupInput.invalid {
       // border-color: red; /* Red border for invalid state */
-      box-shadow: inset 0 0 0 1px #f36565; /* Inward shadow effect */
+      // box-shadow: inset 0 0 0 1px #f36565; /* Inward shadow effect */
+      outline: 1px solid #f36565;
+      outline-offset: -1px;
     }
     .popupInput.invalidInput {
-      box-shadow: inset 0 0 0 1px #f36565;
+      // box-shadow: inset 0 0 0 1px #f36565;
+      outline: 1px solid #f36565;
+      outline-offset: -1px;
     }
     .popupInput {
-      height: 2.5rem;
+      height: 2.5rem !important;
       border: none;
       color: #6b7076;
       font-family: Poppins;
@@ -71,13 +82,14 @@
       display: flex;
       align-items: center;
       width: 100%;
-      border-bottom: 1px solid #6b7076;
+      border-bottom: 1px solid #54575a;
     }
     .popupLabels.editing {
-      background-color: #343a40;
+      background-color: #0000004d;
+      box-shadow: inset 0 0 0 1px #30d5c8; /* Inward shadow effect */
     }
     .popupLabels {
-      background-color: #535456;
+      background-color: #373a3d;
       display: flex;
       width: 20rem;
       height: 2.5rem;
@@ -86,7 +98,7 @@
       display: flex;
       align-items: center;
       width: 100%;
-      border-bottom: 1px solid #6b7076;
+      border-bottom: 1px solid #54575a;
     }
   }
 
@@ -141,7 +153,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #535456;
+      background-color: #373a3d;
       justify-content: center;
       width: 20rem;
       height: 7.5rem;
@@ -150,7 +162,7 @@
   }
 
   .headerContainer {
-    padding: 0.75rem;
+    padding: 0.75rem 1rem;
     display: flex;
     align-items: center;
     height: 1rem;
@@ -188,9 +200,8 @@
 }
 
 .headerCross {
-  width: 0.75rem;
-  height: 1.25rem;
-  margin-right: 0.25rem;
+  width: 1rem;
+  height: 1rem;
   cursor: pointer;
 }
 

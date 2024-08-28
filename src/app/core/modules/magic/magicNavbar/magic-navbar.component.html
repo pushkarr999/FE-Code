@@ -121,7 +121,16 @@
           (input)="viewNameChange($event)"
         ></app-magic-textbox>
         <app-magic-dropdown
-          *ngIf="item.valRepresentation == 20 && item.isVisible"
+          *ngIf="
+            item.valRepresentation == 20 && item.isVisible && isTypeCollection
+          "
+          (selectEmitter)="changeType($event, item.key + '')"
+          [element]="item"
+        ></app-magic-dropdown>
+        <app-magic-dropdown
+          *ngIf="
+            item.valRepresentation == 20 && item.isVisible && !isTypeCollection
+          "
           (selectEmitter)="changeType($event, item.key + '')"
           [element]="item"
         ></app-magic-dropdown>
@@ -328,6 +337,9 @@
     <!-- <div class="exitButton" (click)="closeMagicMode()">
       <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> Exit
     </div> -->
-    <app-button (click)="closeMagicMode()" [element]="footerPolicy"></app-button>
+    <app-button
+      (click)="closeMagicMode()"
+      [element]="footerPolicy"
+    ></app-button>
   </div>
 </div>

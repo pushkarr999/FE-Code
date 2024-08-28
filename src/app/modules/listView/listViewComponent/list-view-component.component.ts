@@ -374,6 +374,8 @@ export class ListViewComponent implements OnInit {
     scrollToNewItems: false,
   };
 
+  isPageChange = false;
+
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -545,6 +547,7 @@ export class ListViewComponent implements OnInit {
       .subscribe((page: number) => {
         console.log('....inside page listener', page);
         this.activePage = page;
+        this.isPageChange = true;
         this.applyFilter(this.filterObject);
         // this.getViewMap('0');
         return;
@@ -666,7 +669,7 @@ export class ListViewComponent implements OnInit {
       .subscribe((value) => {
         console.log(
           'Value in get Expansion open groupby ',
-          value,
+          structuredClone(value),
           ' curr group ',
           this.currGrp,
         );
@@ -683,8 +686,8 @@ export class ListViewComponent implements OnInit {
         this.gridsterPolicy['body'] = structuredClone(
           this.gridsterPolicy['body'],
         );
-        this.filterObj = value.group;
-        const groupp = value.group.groupBy.split(' ');
+        this.filterObj = value.groupby;
+        const groupp = value.groupby.groupBy.split(' ');
         if (groupp.length != 0) this.currGrp = groupp[0];
         this.grpArr = groupp.slice(1);
         // if (this.grpArr.length != 0) this.currGrp = this.grpArr[0];
@@ -963,7 +966,7 @@ export class ListViewComponent implements OnInit {
         // makeGridsterPolicy()
         // ! softCode this later
         if (result.result.data) {
-          console.log('$DATA ', result.result.data,result.result.fieldview);
+          console.log('$DATA ', result.result.data);
           // if (result.result.data['deviceCount']) {
           //   this.resourceCount = result.result.data['deviceCount'];
           // } else {
@@ -971,20 +974,38 @@ export class ListViewComponent implements OnInit {
           // }
           // this.resourcePerPage=
         }
-        this.gridsterPolicy['header'] = structuredClone(
-          this.viewMap.header,
-        ) as any;
-        makeGridsterPolicy(
-          this.gridsterPolicy['header'],
-          result.result.fields,
-          result.result.fieldView,
-          result.result.data,
-          this.resourceCount, //pass deviceCount here
-          this.resourcePerPage, //pass items per page hardcode 50
-          this.activePage, //always first page is 1 while init
-        );
-        console.log("Gridster policy in listview for header",this.gridsterPolicy['header']);
-        
+        if (!this.isPageChange) {
+          this.gridsterPolicy['header'] = structuredClone(
+            this.viewMap.header,
+          ) as any;
+          makeGridsterPolicy(
+            this.gridsterPolicy['header'],
+            result.result.fields,
+            result.result.fieldView,
+            result.result.data,
+            this.resourceCount, //pass deviceCount here
+            this.resourcePerPage, //pass items per page hardcode 50
+            this.activePage, //always first page is 1 while init
+          );
+        } else {
+          for (let headerKey in this.gridsterPolicy['header']) {
+            if (
+              this.gridsterPolicy['header'][headerKey]['1240']
+                .valRepresentation == 24
+            ) {
+              this.gridsterPolicy['header'][headerKey]['1240'].itemCount =
+                this.resourceCount;
+              this.gridsterPolicy['header'][headerKey]['1240'].itemPerPage =
+                this.resourcePerPage;
+              this.gridsterPolicy['header'][headerKey]['1240'].pageNumber =
+                this.activePage;
+              this.gridsterPolicy['header'][headerKey] = {
+                ...this.gridsterPolicy['header'][headerKey],
+              };
+            }
+          }
+        }
+
         this.gridsterPolicy['body'] =
           !!this.gridsterPolicy['body'] &&
           Object.keys(this.gridsterPolicy['body']).length != 0 &&
@@ -993,7 +1014,6 @@ export class ListViewComponent implements OnInit {
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         console.log('list view data...', structuredClone(this.viewMap.body));
-
         if (this.sfgData.type === 'list') {
           // Global field and fieldviews
           this.commonService.setTempFieldsAndFieldViews({
@@ -1122,7 +1142,7 @@ export class ListViewComponent implements OnInit {
     if (this.currGrp !== undefined) {
       let queryToBeExtended = secondLevelObj.query;
       console.log('Query to be extended ', queryToBeExtended);
-      if (!!queryToBeExtended && gb.parent != undefined) {
+      if (!!queryToBeExtended) {
         queryToBeExtended = `${queryToBeExtended} and ${this.currGrp} eq ${
           Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
         }`;
@@ -1205,6 +1225,8 @@ export class ListViewComponent implements OnInit {
       if (obj.searchText != undefined && obj.searchText.length > 0) {
         // query = '';
         this.filterObj.search = "name regex '" + obj.searchText + "'";
+      } else if (obj.search != undefined && obj.search.length > 0) {
+        this.filterObj.search = obj.search;
       } else {
         this.filterObj.search = '';
       }
