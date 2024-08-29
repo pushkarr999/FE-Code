@@ -20,7 +20,10 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() magicModeEnabled!: boolean;
 
   ngOnInit(): void {
-    this.element = structuredClone(this.element);
+    this.element = structuredClone(this.element); 
+    console.log("checkbox element",this.element);
+    console.log("Magic mode in checkbox component",this.magicModeEnabled);
+    
     if (this.rowValue !== undefined) {
       if (this.element.valueOptions !== undefined)
         this.element.valueOptions[0].key =
@@ -28,16 +31,33 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     }
   }
   toggleCheckbox(key: string): void {
-    if (this.element.canEdit) {
-      // this.element.fValue = !this.element.fValue;
-      const index = this.element.fValue?.indexOf(key);
-
-      if (index == -1) {
-        this.element.fValue.push(key);
-      } else {
-        this.element.fValue.splice(index, 1);
+    console.log("toggle checkbox ", key, this.element);
+    
+    // Check element type before proceeding
+    if (this.element['1240'].elementType != 10) {
+      if (this.element.canEdit) {
+        // Initialize fValue properly as an array or boolean
+        if (Array.isArray(this.element.fValue)) {
+          const index = this.element.fValue.indexOf(key);
+  
+          // Toggle the presence of the key in the array
+          if (index === -1) {
+            this.element.fValue.push(key);
+          } else {
+            this.element.fValue.splice(index, 1);
+          }
+        } else if (typeof this.element.fValue === 'boolean') {
+          // Toggle boolean value
+          this.element.fValue = !this.element.fValue;
+        } else {
+          // Set fValue to default if undefined or another type
+          this.element.fValue = false;
+        }
+  
+        this.onChange(this.element.fValue);
       }
-
+    } else {
+      // Handle case for elementType 10
       this.onChange(this.element.fValue);
     }
   }

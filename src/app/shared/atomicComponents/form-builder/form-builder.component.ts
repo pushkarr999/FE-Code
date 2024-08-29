@@ -247,6 +247,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private debounceTimeout: any;
 
   ngOnInit(): void {
+    console.log("gridsterpolicy in form builder",structuredClone(this.gridsterPolicy),this.element);
+    
     if (
       this.element['1240'].childs !== undefined &&
       this.element['1240'].childs !== null

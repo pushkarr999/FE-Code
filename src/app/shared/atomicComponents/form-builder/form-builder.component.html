@@ -110,6 +110,8 @@
             ></app-dropdown>
             <app-checkbox
               [formControlName]="item.key"
+              [magicModeEnabled]="magicModeEnabled"
+              [element]="item"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
