@@ -1655,7 +1655,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         this.commonService.setHandleFormDrop(this.element._id || '');
         // this.commonService.changePage(0);
-        this.selectItem(id);
+        // this.selectItem(id);
         this.setGridStackOptions();
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,

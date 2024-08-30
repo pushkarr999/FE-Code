@@ -749,7 +749,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
 export const NEW_COMPONENT_DATA: DataInterface = {
   0: [
     {
-      type: 3,
+      type: 103,
       // key: 'FORM1' + Math.random() * 10000000, //! REMOVE THIS LINE WHEN BACKEND IS FIXED
       dbConfig: {
         source: 'devices',

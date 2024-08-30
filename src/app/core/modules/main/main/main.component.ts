@@ -84,6 +84,7 @@ export class MainComponent {
   existingFields!: Array<{ [key: string]: string }>;
   activatedRouteSubscription!: Subscription;
   magicModeLoaderSubscription!: Subscription;
+  firstElement: FieldInterface | null = null;
 
   magicModePolicy: any = {
     header: {
@@ -1500,59 +1501,6 @@ export class MainComponent {
       )
       .join('&');
   }
-  gridsterOptions: GridsterConfig = {
-    gridType: GridType.VerticalFixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: 60,
-    maxCols: 60,
-    minRows: 1,
-    maxRows: 100,
-    maxItemCols: 60,
-    minItemCols: 1,
-    maxItemRows: 100,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 16,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: false,
-    },
-    resizable: {
-      enabled: false,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.Always,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
   gridsterPolicy: { [key: string]: FieldInterface } = {
     h1Medium: {
       valRepresentation: 0,
@@ -2091,6 +2039,30 @@ export class MainComponent {
         } else {
           navbarBody[bodyKey]['1240'].selected = false;
         }
+      } else {
+        if (!!navbarBody[bodyKey].childs) {
+          this.setSelectedModel(
+            navbarBody[bodyKey].childs as { [key: string]: FieldInterface },
+            key,
+          );
+          let childSelected = false;
+          for (let nbodychilds in navbarBody[bodyKey].childs) {
+            childSelected = (
+              navbarBody[bodyKey].childs as { [key: string]: FieldInterface }
+            )[nbodychilds]['1240'].selected;
+            console.log('Child selected flag ', childSelected);
+            if (childSelected) {
+              navbarBody[bodyKey]['1240'].selected = true;
+              break;
+            }
+          }
+          console.log(
+            'Child selected flag after loop ',
+            childSelected,
+            structuredClone(navbarBody),
+          );
+          if (!childSelected) navbarBody[bodyKey]['1240'].selected = false;
+        }
       }
     }
     return navbarBody;
@@ -2306,39 +2278,46 @@ export class MainComponent {
             //     }
             //   }
             // }
-            lowestYChild = this.getFirstModel(
-              this.navbarPolicy['body'],
-              lowestYChild,
-            );
-            console.log(
-              'First object in navbarpolicy',
-              lowestYChild,
-              lowestYChild.key,
-            );
-            let urlView: string = VIEW_URL_ENUM[lowestYChild.defaultView];
-            // if(lowestYChild.defaultView=="1"){
-            //   urlView="list"
-            // }
-            // else if(lowestYChild.defaultView=="2"){
-            //   urlView="detail"
-            // }
+            this.getFirstModel(this.navbarPolicy['body']);
+            console.log('First object in navbarpolicy', this.firstElement);
+            if (this.firstElement != null) {
+              let urlView: string =
+                VIEW_URL_ENUM[this.firstElement.defaultView as number];
+              // if(lowestYChild.defaultView=="1"){
+              //   urlView="list"
+              // }
+              // else if(lowestYChild.defaultView=="2"){
+              //   urlView="detail"
+              // }
 
-            let queryParams: { [key: string]: string | boolean } = {
-              key: lowestYChild.key,
-              collection: lowestYChild.key,
-            };
-            if (this.magicModeEnabled) queryParams['magic'] = true;
+              let queryParams: { [key: string]: string | boolean } = {
+                key: this.firstElement.key as string,
+                collection: this.firstElement.key as string,
+              };
+              if (this.magicModeEnabled) queryParams['magic'] = true;
 
-            // this.commonService.callCta(lowestYChild);
-            this.navbarPolicy['body'] = this.setSelectedModel(
-              this.navbarPolicy['body'],
-              queryParams['key'] as string,
-            );
-            this.router
-              .navigateByUrl('/loader', { skipLocationChange: true })
-              .then(() => {
-                this.router.navigate([urlView], { queryParams });
+              // this.commonService.callCta(lowestYChild);
+              this.navbarPolicy['body'] = this.setSelectedModel(
+                this.navbarPolicy['body'],
+                queryParams['key'] as string,
+              );
+              this.router
+                .navigateByUrl('/loader', { skipLocationChange: true })
+                .then(() => {
+                  this.router.navigate([urlView], { queryParams });
+                });
+            } else {
+              this.snackBar.openFromComponent(ToasterComponent, {
+                duration: 5000,
+                horizontalPosition: 'start',
+                verticalPosition: 'bottom',
+                data: {
+                  isError: true,
+                  title: 'No model to redirect',
+                },
               });
+              this.logout();
+            }
           } else {
             const key = this.route.snapshot.queryParams['key'];
             this.navbarPolicy['body'] = this.setSelectedModel(
@@ -2414,10 +2393,7 @@ export class MainComponent {
     return found;
   }
 
-  getFirstModel(
-    navBarBody: { [key: string]: FieldInterface },
-    element: any = null,
-  ) {
+  getFirstModel(navBarBody: { [key: string]: FieldInterface }) {
     for (let nbody in navBarBody) {
       if (
         navBarBody[nbody] &&
@@ -2427,19 +2403,26 @@ export class MainComponent {
         let currentChild = navBarBody[nbody]['1240'];
         console.log('Current child within condition ', currentChild);
         if (
-          (element === null && currentChild.valRepresentation != 14) ||
-          (element !== null &&
-            currentChild.layout.y < element.layout.y &&
+          (this.firstElement === null &&
+            currentChild.valRepresentation != 14) ||
+          (this.firstElement != null &&
+            currentChild.layout.y <
+              (
+                this.firstElement?.layout as {
+                  x: number;
+                  y: number;
+                  rows: number;
+                  cols: number;
+                }
+              ).y &&
             currentChild.valRepresentation != 14) // CHECK IF ACCORDION
         ) {
-          console.log('LOWEEST Y CHILD ', currentChild);
-          element = currentChild;
+          this.firstElement = currentChild;
         } else if (currentChild.valRepresentation === 14) {
-          this.getFirstModel(currentChild['childs'], element);
+          this.getFirstModel(currentChild['childs']);
         }
       }
     }
-    return element;
   }
 
   openInfoToaster() {

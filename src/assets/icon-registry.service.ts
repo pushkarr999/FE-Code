@@ -333,6 +333,24 @@ export class IconRegistryService {
         '../assets/images/Next.svg', //svg resource
       ),
     );
+    this.iconRegistry.addSvgIcon(
+      'fetch',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fetch.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'paginatorNext',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/PaginatorNext.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'paginatorPrevious',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/PaginatorPrevious.svg', //svg resource
+      ),
+    );
 
     this.iconRegistry.addSvgIcon(
       'dashboard',

@@ -3,6 +3,7 @@ import {
   Component,
   EventEmitter,
   Input,
+  NgZone,
   Output,
   Renderer2,
   SimpleChanges,
@@ -109,7 +110,7 @@ export class AccordionComponent implements AfterViewInit {
     { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
     { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
   ];
-  magicModeEnabled: boolean = false;
+  magicModeEnabled: boolean = true; // !Please Take this
   listeningGridEvents: boolean = false;
   newField: any;
   previousStateOfGrid: any;
@@ -126,6 +127,7 @@ export class AccordionComponent implements AfterViewInit {
   modelWidgetDropped: boolean = false;
   numberOfChilds!: number;
   onMouseOverToggle: boolean = false;
+  accordionInitialzed = false;
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -133,6 +135,7 @@ export class AccordionComponent implements AfterViewInit {
     private backendService: BackendService,
     private dialog: MatDialog,
     private router: Router,
+    private ngZone: NgZone,
   ) {}
 
   private eventHandlers = new Map<
@@ -299,7 +302,7 @@ export class AccordionComponent implements AfterViewInit {
           : '';
         let element: any = document.getElementById(this.element._id || '');
 
-        console.log('Applying styles now', id, obj.element.id, obj);
+        console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
         if (id == '12') {
@@ -336,38 +339,37 @@ export class AccordionComponent implements AfterViewInit {
             this.element,
           );
 
-
           // Define a new CSS class
           newClassStyles = `
             background: #E7F5E9;
             border: none;
           `;
-        }
-        else if(obj.element.gridstackNode.el){
-        // Observe changes in the child elements of the host element
-        const fieldVIewId = obj.element.gridstackNode.el?.getAttribute('gs-id');
-        const fieldId = obj.element.gridstackNode.el?.getAttribute('fieldId');
-        console.log('DROPPED ID ', obj, fieldId, fieldVIewId);
+        } else if (obj.element.gridstackNode.el) {
+          // Observe changes in the child elements of the host element
+          const fieldVIewId =
+            obj.element.gridstackNode.el?.getAttribute('gs-id');
+          const fieldId = obj.element.gridstackNode.el?.getAttribute('fieldId');
+          console.log('DROPPED ID ', obj, fieldId, fieldVIewId);
 
-        if (fieldId && fieldVIewId) {
-          const policy = this.commonService.getNavbarPolicy();
-          // const field = policy['body'][fieldId];
-          const field = findFieldInPolicy(policy['body'], fieldId);
-          let fieldView: FieldInterface = {};
-          getBifurcatedDataFromField(field, {}, fieldView, {});
-          console.log(
-            'acccDROPPED ID ',
-            fieldId,
-            fieldVIewId,
-            this.gridKey,
-            policy,
-            field,
-            fieldView,
-          );
-          if (field?.type == 12) {
-            let newClassStyles = '';
-            // const newClassName = 'grid-stack-placeholder';
-            newClassStyles = `
+          if (fieldId && fieldVIewId) {
+            const policy = this.commonService.getNavbarPolicy();
+            // const field = policy['body'][fieldId];
+            const field = findFieldInPolicy(policy['body'], fieldId);
+            let fieldView: FieldInterface = {};
+            getBifurcatedDataFromField(field, {}, fieldView, {});
+            console.log(
+              'acccDROPPED ID ',
+              fieldId,
+              fieldVIewId,
+              this.gridKey,
+              policy,
+              field,
+              fieldView,
+            );
+            if (field?.type == 12) {
+              let newClassStyles = '';
+              // const newClassName = 'grid-stack-placeholder';
+              newClassStyles = `
                   background: #E7F5E9;
                   border: none;
                   height: 32px !important;
@@ -375,18 +377,16 @@ export class AccordionComponent implements AfterViewInit {
                   position: absolute !important;
                   left: 0 !important;
                 `;
-            const styleElement = this.renderer.createElement('style');
-            styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
-            console.log('This is the grid', this.grid.el);
+              const styleElement = this.renderer.createElement('style');
+              styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
+              console.log('This is the grid', this.grid.el);
 
-            this.renderer.appendChild(this.grid.el, styleElement);
+              this.renderer.appendChild(this.grid.el, styleElement);
 
-            this.dynamicallyAddedStyle = styleElement;
+              this.dynamicallyAddedStyle = styleElement;
+            }
           }
-        }
-
-        }
-        else {
+        } else {
           this.accordionChangeDueToIncorrectDrop = true;
           newClassStyles = `
           background: #F5E7E7;
@@ -620,6 +620,13 @@ export class AccordionComponent implements AfterViewInit {
     setTimeout(() => {
       // this.initializeGrisStack();
     }, 100);
+    this.ngZone.runOutsideAngular(() => {
+      setTimeout(() => {
+        this.ngZone.run(() => {
+          this.accordionInitialzed = true;
+        });
+      }, 0);
+    });
   }
   ngOnChanges(changes: SimpleChanges) {
     if (changes['element'] && this.child) {
@@ -899,7 +906,7 @@ export class AccordionComponent implements AfterViewInit {
       );
       this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
-        
+
         //not needed
         // let node: GridStackNode = el.gridstackNode || {};
         // let newClassStyles = '';
@@ -934,7 +941,6 @@ export class AccordionComponent implements AfterViewInit {
           this.dynamicallyAddedStyle = null; // Reset reference
         }
         this.commonService.setWidgetDragStop(event, el);
-
       });
     }
   }
@@ -1018,7 +1024,7 @@ export class AccordionComponent implements AfterViewInit {
     //   // viewMapId: this.viewMapId.substring(0, 8),
     // };
     console.log('Create Schema API called');
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.createSchema(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
@@ -1145,7 +1151,7 @@ export class AccordionComponent implements AfterViewInit {
             // "viewMapId": "00000001",
             query: [['_id', 'in', [this.child[key].fieldviews_id]]],
           };
-
+          // this.commonService.setMagicModeLoaderListener(true);
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
               console.log('!! response from updateAPI', fieldViewResult);
@@ -1166,6 +1172,7 @@ export class AccordionComponent implements AfterViewInit {
                     this.commonService.setHandleAccordionDelete(
                       this.element._id,
                     );
+                    this.commonService.setMagicModeLoaderListener(false);
                     console.log('Change form now');
                   }
                 }
@@ -1174,6 +1181,7 @@ export class AccordionComponent implements AfterViewInit {
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
+              this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(ToasterComponent, {
                 duration: 5000,
                 horizontalPosition: 'start',
@@ -1251,6 +1259,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1351,6 +1360,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1391,7 +1401,7 @@ export class AccordionComponent implements AfterViewInit {
       collection: 'fields',
       action: 1,
     };
-
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
@@ -1408,6 +1418,7 @@ export class AccordionComponent implements AfterViewInit {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1574,15 +1585,18 @@ export class AccordionComponent implements AfterViewInit {
 
   expansionPanelOpened() {
     console.log('ExpansionPanelOpened', this.element);
-    this.element.stroke = true;
+    this.element.selected = true;
     if (this.element._id)
       this.commonService.setAccordionOpenEvent(this.element._id, 'open');
   }
 
   expansionPanelClosed() {
-    console.log('ExpansionPanelClosed', this.element);
-    this.element.stroke = false;
-    if (this.element._id)
-      this.commonService.setAccordionOpenEvent(this.element._id, 'close');
+    if (this.accordionInitialzed) {
+      console.log('ExpansionPanelClosed', structuredClone(this.element));
+      // this.element.selected = false;
+      console.log('ExpansionPanelClosed after', structuredClone(this.element));
+      if (this.element._id)
+        this.commonService.setAccordionOpenEvent(this.element._id, 'close');
+    }
   }
 }

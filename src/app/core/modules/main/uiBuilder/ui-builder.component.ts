@@ -282,92 +282,10 @@ export class UiBuilderComponent {
       .getAccordionOpenEvent()
       .subscribe((event: any) => {
         if (this.gridKey == 'navBarBody' && !this.magicModeEnabled) {
-          let currentY = this.gridsterPolicy[event.id]['1240'].layout.y;
-          let currentH = this.gridsterPolicy[event.id]['1240'].layout.rows;
-          const childs = this.gridsterPolicy[event.id]['1240'].childs;
-          let childsLenght = 0;
-          if (childs) {
-            childsLenght = Object.keys(childs).length;
-          }
-          if (!this.magicModeEnabled && childsLenght > 0) {
-            currentH -= 1; // ACCORDION SHOULD NOT HAVE EMPTY ROW IN USER MODE
-          }
-          let gridKeys = Object.keys(this.gridsterPolicy);
-
-          if (event.action == 'close') {
-            let currentEl =
-              this.gridItems[this.gridsterPolicy[event.id].fieldviews_id || ''];
-            gridKeys.forEach((key: string) => {
-              if (this.gridsterPolicy[key]['1240']) {
-                // console.log(
-                //   'this.gridsterPolicy[key] ',
-                //   this.gridsterPolicy[key]
-                // );
-                let y = this.gridsterPolicy[key]['1240'].layout.y;
-                let newY = y - currentH;
-                let el;
-                if (this.gridsterPolicy[key].fieldviews_id)
-                  el =
-                    this.gridItems[
-                      this.gridsterPolicy[key].fieldviews_id || ''
-                    ];
-                this.grid.update(currentEl.el, {
-                  h: 1,
-                });
-                if (y > currentY && el) {
-                  console.log('updating this', key, this.gridKey, el, newY);
-                  this.grid.batchUpdate(false);
-                  this.grid.update(el.el, {
-                    y: newY + 1,
-                  });
-                  this.grid.batchUpdate(true);
-                }
-              }
-            });
-          } else if (event.action == 'open') {
-            // console.log(
-            //   'this.gridsterPolicy ',
-            //   this.gridItems,
-            //   currentY,
-            //   currentH
-            // );
-            if (
-              this.gridItems &&
-              this.gridsterPolicy &&
-              this.gridsterPolicy[event.id]
-            ) {
-              let currentEl =
-                this.gridItems[
-                  this.gridsterPolicy[event.id]?.fieldviews_id || ''
-                ];
-              gridKeys.forEach((key: string) => {
-                let y = this.gridsterPolicy[key]['1240']?.layout.y;
-                let newY = y + currentH;
-                let el;
-                if (this.gridsterPolicy[key].fieldviews_id)
-                  el =
-                    this.gridItems[
-                      this.gridsterPolicy[key].fieldviews_id || ''
-                    ];
-                this.grid.update(currentEl.el, {
-                  h: currentH,
-                });
-                if (y > currentY && el) {
-                  console.log('updating this', key, el.el, currentH, newY);
-                  this.grid.batchUpdate(false);
-                  this.grid.update(el.el, {
-                    y: newY + 1,
-                  });
-                  this.grid.batchUpdate(true);
-                }
-              });
-            }
-          }
+          this.handleAccordionToggle(event);
           console.log(
-            'Received this',
-            event,
-            this.gridsterPolicy,
-            this.gridItems,
+            'ACOORDION GRISTSAK ',
+            structuredClone(this.gridsterPolicy),
           );
         }
       });
@@ -383,7 +301,8 @@ export class UiBuilderComponent {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
-        this.modelWidgetDropped = false;
+        console.log('DRAG START OF COLLECTION stopped drag');
+        // this.modelWidgetDropped = false;
         if (this.grid && this.grid.el)
           if (
             this.dynamicallyAddedStyle &&
@@ -426,6 +345,7 @@ export class UiBuilderComponent {
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
         if (id == '12') {
+          console.log(' DRAG START OF COLLECTION ', id);
           this.modelWidgetDropped = true;
         }
 
@@ -448,7 +368,6 @@ export class UiBuilderComponent {
             mouseleave: mouseLeaveHandler,
           });
         }
-        console.log('object', obj, obj.element.gridstackNode.id);
 
         if (
           !!NAVBAR_FIELDS[obj.element.id] &&
@@ -534,7 +453,6 @@ export class UiBuilderComponent {
         }
         console.log(
           'Applying error styles now ',
-          newClassStyles,
           styleElement.innerHTML,
           this.gridKey,
           this.viewMapType,
@@ -923,6 +841,7 @@ export class UiBuilderComponent {
                   ? false
                   : this.gridstackOptions?.float,
               minRow: 1,
+              maxRow: 1000,
               acceptWidgets:
                 this.gridstackOptions !== undefined
                   ? this.gridstackOptions.acceptWidgets
@@ -968,6 +887,79 @@ export class UiBuilderComponent {
 
       // this.applyCustomColumnStyles(60);
     }
+  }
+
+  handleAccordionToggle(event: any) {
+    const { id, action } = event;
+
+    // Helper function to find the item by ID recursively
+    function findItemById(policy: any, targetId: string): any {
+      for (let key in policy) {
+        if (policy[key]._id === targetId) {
+          return policy[key];
+        }
+
+        if (policy[key].childs) {
+          const childResult = findItemById(policy[key].childs, targetId);
+          if (childResult) return childResult;
+        }
+      }
+      return null;
+    }
+
+    // Helper function to update Y positions of first-level elements
+    function updateYPositionsFirstLevel(
+      policy: any,
+      baseY: number,
+      deltaY: number,
+    ) {
+      for (let key in policy) {
+        if (policy[key]['1240'].layout.y > baseY) {
+          policy[key]['1240'].layout.y += deltaY;
+        }
+      }
+    }
+
+    // Find the target item
+    const targetItem = findItemById(this.gridsterPolicy, id);
+
+    if (targetItem) {
+      console.log('targetItemtargetItem ', targetItem);
+      let numberOfChildren = targetItem.childs
+        ? Object.keys(targetItem.childs).length
+        : 0;
+      numberOfChildren = numberOfChildren == 0 ? 1 : numberOfChildren;
+      console.log('NO OFHICLS ', numberOfChildren, targetItem.childs);
+      const extraRows = this.magicModeEnabled ? 1 : 0;
+      const totalRows = 1 + numberOfChildren + extraRows;
+      const rowDifference = totalRows - targetItem['1240'].layout?.rows;
+
+      if (action === 'open' && numberOfChildren > 0) {
+        // Update rows and height
+        targetItem['1240'].layout.rows = totalRows;
+        targetItem['1240'].layout.h = totalRows;
+
+        // Adjust Y positions of first-level elements
+        updateYPositionsFirstLevel(
+          this.gridsterPolicy,
+          targetItem['1240'].layout.y,
+          rowDifference,
+        );
+      } else if (action === 'close') {
+        // Reset to 1 row and height
+        const rowsToRemove = targetItem['1240'].layout.rows - 1;
+        targetItem['1240'].layout.rows = 1;
+        targetItem['1240'].layout.h = 1;
+
+        // Adjust Y positions of first-level elements
+        updateYPositionsFirstLevel(
+          this.gridsterPolicy,
+          targetItem['1240'].layout.y,
+          -rowsToRemove,
+        );
+      }
+    }
+    // return gridsterPolicy;
   }
 
   gridstackBlockEventListeners() {
@@ -1304,8 +1296,36 @@ export class UiBuilderComponent {
       cols: newWidget.w,
       rows: newWidget.h,
     };
-
-    if ((data.length > 0 || item.key !== undefined) && shouldAdd) {
+    if (this.gridKey == 'navBarBody' && item['action'] == 'existingField') {
+      let fieldViews = {
+        isVisible: true,
+        allowedView: ['1', '2', '3'],
+        '1240': {
+          defaultView: 1,
+          valRepresentation: 3,
+          visible: {
+            isVisible: true,
+          },
+          layout: {
+            rows: 1,
+            cols: 1,
+          },
+          fIcon: 'devices',
+          theme: {
+            color: 'var(--body-regular)',
+            display: 'flex !important',
+            'align-items': 'center !important',
+            'justify-content': 'flex-start !important',
+            'padding-left': '0.5rem',
+            gap: '0.5rem',
+          },
+        },
+      };
+      let key = previousWidget.el?.getAttribute('key') as string;
+      let id = previousWidget.el?.getAttribute('field_id') as string;
+      this.createFieldViews(fieldViews, { _id: id, key: key });
+    } else if ((data.length > 0 || item.key !== undefined) && shouldAdd) {
+      console.log('DEFAULT FIELVIEW OnEmptyCell ', this.gridKey);
       this.onEmptyCell(item, itemComponent, inputId, dropId);
     }
     this.setGridStackOptions();
@@ -1708,6 +1728,8 @@ export class UiBuilderComponent {
   }
 
   setGridStackOptions() {
+    let policyKeys = Object.keys(this.gridsterPolicy);
+
     this.rowOptions =
       this.unitOptions != undefined
         ? this.unitOptions
@@ -2356,9 +2378,10 @@ export class UiBuilderComponent {
         // this.initializeGridStack();
         this.commonService.changePage(0);
         this.commonService.setMagicModeLoaderListener(false);
-        // this.commonService.setUpdate(this.viewMap);
+        this.commonService.setUpdate(this.viewMap);
         if (!this.uiFieldChangeDueToIncorrectDrop && this.modelWidgetDropped) {
           this.modelWidgetDropped = false;
+          console.log('change event trigger');
           this.uiChanged(this.changedItems);
         }
         this.snackBar.openFromComponent(ToasterComponent, {

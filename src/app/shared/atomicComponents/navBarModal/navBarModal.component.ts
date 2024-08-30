@@ -54,10 +54,12 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   labelField: FieldInterface = {
     label: 'Name',
     canEdit: true,
+    placeholder: 'Enter Label',
   };
   keyField: FieldInterface = {
     label: 'Key',
     canEdit: true,
+    placeholder: 'Enter key',
   };
   dataBaseField: FieldInterface = {
     label: 'Database Type',
@@ -207,8 +209,18 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     this.dialogRef.close();
   }
   action() {
+    let isError = false;
+    console.log(
+      'click action ',
+      this.currentMode,
+      'a',
+      this.transformedKey,
+      'a',
+      this.selectedDatabase,
+    );
     if (
       this.currentMode == 2 &&
+      this.inputLabel != '' &&
       this.transformedKey != '' &&
       this.selectedDatabase == 'timeSeries'
     ) {
@@ -219,33 +231,61 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         databaseType: this.selectedDatabase,
         foreignKey: this.selectedForeignKey,
       };
-      if (newModelData.label.length < 2) {
+      console.log('newModelData.label ', newModelData.label);
+      if (isNotPresent(newModelData) && newModelData.label.length < 2) {
         this.throwError('Invalid Name Format');
-      } else if (!/^[a-zA-Z]+$/.test(newModelData.key)) {
+        isError = true;
+
+        return;
+      } else if (
+        !/^[a-zA-Z]+$/.test(newModelData.key) ||
+        newModelData.key.length < 2
+      ) {
         this.throwError('Invalid key Format');
+        isError = true;
+        return;
       } else {
         this.dialogRef.close(newModelData);
       }
     } else if (
       this.currentMode == 2 &&
+      this.inputLabel != '' &&
       this.transformedKey != '' &&
       this.selectedDatabase == 'application'
     ) {
+      console.log('invalid name');
       let newModelData: any = {
         label: this.inputLabel,
         key: this.transformedKey,
         type: this.selectedType,
         databaseType: this.selectedDatabase,
       };
-      if (newModelData.label.length < 2) {
+      if (isNotPresent(newModelData) && newModelData.label.length < 2) {
+        isError = true;
         this.throwError('Invalid Name Format');
-      } else if (!/^[a-zA-Z]+$/.test(newModelData.key)) {
+      } else if (
+        !/^[a-zA-Z]+$/.test(newModelData.key) ||
+        newModelData.key.length < 2
+      ) {
         this.throwError('Invalid Key Format');
+        isError = true;
       } else {
         this.dialogRef.close(newModelData);
       }
+    } else if (this.transformedKey == '' || this.inputLabel == '') {
+      console.log('IF NO LABEL ', this.transformedKey, this.inputLabel);
+      if (this.transformedKey == '' && this.inputLabel == '') {
+        isError = true;
+        this.throwError('Name and Key is required');
+      } else if (this.transformedKey == '') {
+        isError = true;
+        this.throwError('Key is required');
+      } else {
+        this.throwError('Name is required');
+        isError = true;
+      }
     }
-    if (this.currentMode == 3) {
+    if (this.currentMode == 3 && !isError) {
       this.dialogRef.close(this.labels[this.currentSelected - 1]); //pass data here
     }
   }

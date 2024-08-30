@@ -44,6 +44,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1440.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -52,6 +53,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1240.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -59,6 +61,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1240.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -67,6 +70,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1240.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -75,6 +79,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1240.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -147,27 +152,59 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(' ACCORDION ON CHANGE ', this.selectedViews, changes);
-    let views = VIEW_MAP_TYPE;
+    console.log(' ACCORDION ON CHANGE ', this.selectedViews);
+    let views = [
+      {
+        key: 1,
+        canEdit: true,
+        label: 'List View',
+      },
+      {
+        key: 2,
+        canEdit: true,
+        label: 'Detail View',
+      },
+      {
+        key: 3,
+        canEdit: true,
+        label: 'Search View',
+      },
+    ];
     const defaultViewOption: any[] = [];
-    this.selectedViews?.forEach((view: any) => {
-      defaultViewOption.push({
-        key: view,
-        label: views[view],
-      });
-    });
+    // this.selectedViews?.forEach((view: any) => {
+    //   console.log("SELECTED VIEW ", view);
+      
+    //   defaultViewOption.push({
+    //     key: view,
+    //     label: views[view].label,
+    //   });
+    // });
+
+    views.forEach((view) => {
+    console.log("$$$ defaultViewOption ",this.selectedViews,view.key);
+
+      if(this.selectedViews?.includes(view.key)){
+        defaultViewOption.push({
+          key: view.key,
+          label: view.label,
+        });
+      }
+    })
+    console.log("$$$ defaultViewOption ",defaultViewOption,this.element );
+    
     if (this.element) {
-      (this.defaultViewDropdown1440.fValue = this.element['1440.defaultView']),
-        (this.defaultViewDropdown1240.fValue =
-          this.element['1240.defaultView']),
-        (this.defaultViewDropdown900.fValue = this.element['900.defaultView']),
-        (this.defaultViewDropdown600.fValue = this.element['600.defaultView']),
-        (this.defaultViewDropdown500.fValue = this.element['500.defaultView']),
+      (this.defaultViewDropdown1440.fValue = this.element['1440.defaultView'] == undefined ?'': this.element['1440.defaultView']),
+        (this.defaultViewDropdown1240.fValue = this.element['1240.defaultView']?this.element['1240.defaultView']: ''),
+        (this.defaultViewDropdown900.fValue = this.element['900.defaultView']?this.element['900.defaultView']: ''),
+        (this.defaultViewDropdown600.fValue = this.element['600.defaultView']?this.element['600.defaultView']: ''),
+        (this.defaultViewDropdown500.fValue = this.element['500.defaultView']?this.element['500.defaultView']: ''),
         (this.defaultViewDropdown1440.valueOptions = defaultViewOption);
       this.defaultViewDropdown1240.valueOptions = defaultViewOption;
       this.defaultViewDropdown900.valueOptions = defaultViewOption;
       this.defaultViewDropdown600.valueOptions = defaultViewOption;
       this.defaultViewDropdown500.valueOptions = defaultViewOption;
+      console.log('defaultViewDropdown',this.defaultViewDropdown1240.fValue,this.defaultViewDropdown1440.fValue,this.defaultViewDropdown500);
+      
     }
     this.filteredList = structuredClone(this.existingFieldList);
   }

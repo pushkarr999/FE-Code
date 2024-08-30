@@ -30,14 +30,20 @@
         [placeholder]="element.fLabel"
       >
         <mat-option
-          *ngIf="element?.valueOptions?.length == 0 && !isLoading"
+          *ngIf="element?.valueOptions?.length == 0 || !isLoading"
           value="null"
           class="matOptions"
         >
           <mat-icon
+            *ngIf="isLoading"
             class="iconStyle buttonLoader"
             [svgIcon]="'buttonLoader'"
           ></mat-icon>
+          <span
+            *ngIf="element?.valueOptions?.length == 0 && !isLoading"
+            class="no-data"
+            >No Data</span
+          >
         </mat-option>
         <div *ngFor="let data of element.valueOptions">
           <mat-option [value]="data.key" *ngIf="data.label != ''">{{

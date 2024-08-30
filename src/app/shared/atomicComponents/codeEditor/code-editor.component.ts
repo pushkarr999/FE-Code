@@ -56,6 +56,7 @@ export class CodeEditorComponent implements AfterViewInit {
 
     // content to be shown in code editor
     this.aceEditor.session.setValue(`${this.inputValue}`); //  '{height:"2rem", width: "2rem",}'
+    this.aceEditor.setOptions({ fontFamily: 'monospace' });
 
     this.aceEditor.setTheme('ace/theme/twilight');
     this.aceEditor.session.setMode('ace/mode/scss');
