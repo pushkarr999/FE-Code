@@ -420,7 +420,7 @@ export class AccordionComponent implements AfterViewInit {
       }
       this.initializeGrisStack();
       if (!this.magicModeEnabled) {
-        this.expansionPanelClosed();
+        // this.expansionPanelClosed();
       }
       if (this.magicModeEnabled) {
         this.gridstackEventListeners();
@@ -1572,7 +1572,15 @@ export class AccordionComponent implements AfterViewInit {
 
   openPanel(event: Event) {
     event.stopPropagation();
+    console.log('open panel ', event);
     this.element.fValue = !this.element.fValue;
+    this.element.selected = this.element.fValue
+      ? this.element.selected
+        ? true
+        : true
+      : this.element.selected
+        ? true
+        : false;
   }
 
   callCta(item: FieldInterface) {
@@ -1585,18 +1593,19 @@ export class AccordionComponent implements AfterViewInit {
 
   expansionPanelOpened() {
     console.log('ExpansionPanelOpened', this.element);
-    this.element.selected = true;
-    if (this.element._id)
-      this.commonService.setAccordionOpenEvent(this.element._id, 'open');
+    if (this.accordionInitialzed) {
+      if (this.element._id) {
+        this.commonService.setAccordionOpenEvent(this.element._id, 'open');
+      }
+    }
   }
 
   expansionPanelClosed() {
+    console.log('ExpansionPanelClosed', this.element);
     if (this.accordionInitialzed) {
-      console.log('ExpansionPanelClosed', structuredClone(this.element));
-      // this.element.selected = false;
-      console.log('ExpansionPanelClosed after', structuredClone(this.element));
-      if (this.element._id)
+      if (this.element._id) {
         this.commonService.setAccordionOpenEvent(this.element._id, 'close');
+      }
     }
   }
 }

@@ -2301,6 +2301,40 @@ export class MainComponent {
                 this.navbarPolicy['body'],
                 queryParams['key'] as string,
               );
+              let queryParam: any =
+                this.firstElement?.cta?.['click']?.detail?.data?.params;
+              if (this.magicModeEnabled) {
+                queryParam = { ...queryParam, magic: true };
+              }
+              if (urlView.includes('list')) {
+                console.log('urlInCtaListener ', this.firstElement.key);
+                queryParam = {
+                  ...queryParam,
+                  key: this.firstElement.key,
+                };
+                this.commonService.setNavigationKey(
+                  this.firstElement.key as string,
+                );
+              } else {
+                console.log(
+                  'urlInCtaListener ',
+                  this.firstElement,
+                  this.commonService.getNavigationKey(),
+                );
+
+                queryParam = {
+                  ...queryParam,
+                  key: this.commonService.getNavigationKey(),
+                };
+              }
+              // this.commonService.callCta(lowestYChild);
+              console.log(
+                'for setbreadcrumb lowestchild',
+                this.firstElement,
+                urlView,
+                queryParams,
+              );
+              this.setBreadCrumb(this.firstElement, urlView, queryParam);
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
                 .then(() => {
