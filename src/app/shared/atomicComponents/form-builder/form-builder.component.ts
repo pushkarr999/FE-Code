@@ -35,6 +35,7 @@ import {
   VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
 import {
+  convertArrayToObject,
   flattenObj,
   getBifurcatedDataFromField,
   getPartialEditValue,
@@ -81,6 +82,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   oldValue: any;
   gridInitialized: boolean = false;
+  isLoading: boolean = false;
   showHiddenElements: boolean = false;
   listeningGridEvents: boolean = false;
   totalChangeEventsAfterFormFieldDelete: number = 0;
@@ -194,45 +196,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // return policy as array
     if (obj != undefined) return Object.values(obj);
     else return [];
-  }
-  onPositionChanged(item: string) {
-    if (
-      this.magicModeEnabled &&
-      !this.dontHandleSelect &&
-      this.gridsterPolicy[item] != undefined
-    ) {
-      let fields: FieldInterface = {};
-      let fieldViews: FieldInterface = {};
-      let extra = {};
-      getBifurcatedDataFromField(
-        flattenObj(this.gridsterPolicy[item]),
-        fields,
-        fieldViews,
-        extra,
-      );
-      fields = unflattenObject(fields);
-      fieldViews = unflattenObject(fieldViews);
-      extra = unflattenObject(extra);
-      const userCredentials = this.commonService.getUserCredentials();
-      const fieldViewData = {
-        orgs_id: userCredentials.orgId,
-        // departments_id: '00000001',
-        users_id: userCredentials.userId,
-        roles_id: userCredentials.roleId,
-        data: { view: { ...fieldViews } },
-        source: 'fieldviews',
-        // "viewMapId": "00000001",
-        query: [['_id', 'in', [this.gridsterPolicy[item].fieldviews_id]]],
-      };
-      this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {
-          console.log('!! response from updateAPI', fieldViewResult);
-        },
-        (error: any) => {
-          console.log('!! error from updateAPI', error);
-        },
-      );
-    }
   }
   constructor(
     private dialog: MatDialog,
@@ -1863,6 +1826,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
+                  inputValue !== null &&
                   inputValue.length > 0
                 ) {
                   if (!this.isFloat(inputValue)) {
@@ -1877,6 +1841,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'boolean' &&
+                  inputValue !== null &&
                   inputValue.length > 0
                 ) {
                   if (typeof inputValue !== 'boolean') {
@@ -1908,7 +1873,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 console.log(
                   'matching value type...',
                   TYPE_ENUM_ICON[policyItem.valueType],
-                  typeof inputValue,
+                  typeof inputValue
                 );
               }
             }
@@ -1940,9 +1905,62 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         !editMode &&
         !errorMsg
       ) {
-        this.commonService.callCta(item);
+        this.updateAPI(item);
       }
       this.fieldsFormArray.markAllAsTouched();
     }
+  }
+
+  updateAPI(item: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
+    let data = convertArrayToObject(item.fValue);
+
+    //! HARDCODE WILL BE REMOVED AFTER PULLING PUSHKAR'S CODE
+    // data['_id'] = '00000007';
+    const updateData = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: data,
+      collection: this.collection,
+      query: [['_id', 'in', ['00000007']]],
+    };
+
+    console.log('This is the payload', updateData);
+    this.isLoading = true;
+    this.backendService.updateAPI(updateData).subscribe(
+      (result: any) => {
+        console.log('UPDATE API RESULTS ', result);
+        console.log('UPDATE API RESULTS ', result);
+        const updatedData = flattenObj(result.data);
+        this.isLoading = false;
+
+        // this.data = { ...this.data, ...updatedData };
+        // this.makePolicy();
+        // this.snackBar.openFromComponent(
+        //   ToasterComponent,
+        //   showAPIStatus(result.data, result.message)
+        // );
+      },
+      (error) => {
+        console.log('!! error from updateAPI', error);
+        this.isLoading = false;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'An error occurred',
+          },
+        });
+      }
+    );
+  }
+  onRefresh(){
+    console.log("Inside onrefresh");
+    
+    this.commonService.changePage(0)
   }
 }

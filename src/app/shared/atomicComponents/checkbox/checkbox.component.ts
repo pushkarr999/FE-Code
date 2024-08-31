@@ -53,11 +53,13 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
           // Set fValue to default if undefined or another type
           this.element.fValue = false;
         }
-  
         this.onChange(this.element.fValue);
       }
     } else {
-      // Handle case for elementType 10
+      if(this.element.fValue==undefined){this.element.fValue==false}
+      this.element.fValue = !this.element.fValue;
+      console.log("Fvalue of ",this.element.key,"in togglecheckbox", this.element.fValue);
+      
       this.onChange(this.element.fValue);
     }
   }

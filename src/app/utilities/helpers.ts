@@ -83,6 +83,24 @@ export const makeGridsterPolicy = (
     }
     if (fieldIndex != -1) {
       // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
+      if (fields[fieldIndex].accessControl) {
+        const roleId = commonService?.getUserCredentials().roleId;
+        if (roleId != undefined) {
+          const isVisible = fields[fieldIndex].access?.view?.includes(roleId);
+          const canEdit = fields[fieldIndex].access?.control?.includes(roleId);
+
+          fields[fieldIndex].isVisible = isVisible;
+          fields[fieldIndex].canEdit = canEdit;
+          console.log(
+            'ISVisible',
+            structuredClone(fields[fieldIndex]._id),
+            structuredClone(fields[fieldIndex].label),
+            isVisible,
+            // canEdit,
+            roleId,
+          );
+        }
+      }
       if (
         fields[fieldIndex].edit?.isEditable &&
         fields[fieldIndex].edit != undefined &&
@@ -105,30 +123,13 @@ export const makeGridsterPolicy = (
       } else {
         fields[fieldIndex].isVisible = fields[fieldIndex].visible?.isVisible;
       }
-      if (fields[fieldIndex].accessControl) {
-        const roleId = commonService?.getUserCredentials().roleId;
-        if (roleId != undefined) {
-          const isVisible = fields[fieldIndex].access?.view?.includes(roleId);
-          const canEdit = fields[fieldIndex].access?.control?.includes(roleId);
-
-          fields[fieldIndex].isVisible = isVisible;
-          fields[fieldIndex].canEdit = canEdit;
-          console.log(
-            'ISVisible',
-            structuredClone(fields[fieldIndex]._id),
-            structuredClone(fields[fieldIndex].label),
-            isVisible,
-            // canEdit,
-            roleId,
-          );
-        }
-      }
+     
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
       };
     }
-    if (policy[element].key && data && data[policy[element].key || '']) {
+    if (policy[element].key && data) {
       console.log('Assign fValue', data, policy[element].key);
       if (
         commonService?.getSelectedGroupBy() &&

@@ -347,6 +347,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   7: 'ALERT_MODAL',
   8: 'DROPDOWN_WITH_MULTISELECT',
   9: 'MAGIC_ICON_BUTTON',
+  10: 'SINGLE_CHECKBOX'
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
