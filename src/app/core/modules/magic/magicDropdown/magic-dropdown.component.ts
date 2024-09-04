@@ -30,6 +30,7 @@ export class MagicDropdownComponent implements OnChanges {
       // });
     }
     console.log('property property  ', structuredClone(this.element));
+    // this.element.fValue='6'
   }
   ngOnChanges(changes: SimpleChanges): void {
     // console.log(

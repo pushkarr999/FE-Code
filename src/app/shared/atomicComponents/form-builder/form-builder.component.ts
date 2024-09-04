@@ -20,6 +20,7 @@ import {
   FormArray,
   FormBuilder,
   FormControl,
+  FormGroup,
   ValidationErrors,
 } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -210,8 +211,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private debounceTimeout: any;
 
   ngOnInit(): void {
-    console.log("gridsterpolicy in form builder",structuredClone(this.gridsterPolicy),this.element);
-    
+    console.log(
+      'gridsterpolicy in form builder',
+      structuredClone(this.gridsterPolicy),
+      this.element,
+    );
+
     if (
       this.element['1240'].childs !== undefined &&
       this.element['1240'].childs !== null
@@ -1005,16 +1010,31 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
   }
   addControls() {
-    // function which adds controls to form.
     this.fieldsFormArray = this.formBuilder.array([]);
 
-    for (const gridKey in this.gridsterPolicy) {
+    Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
       const item: FieldInterface = this.gridsterPolicy[gridKey];
 
       const tempFormGroup = this.addFormGroup(item);
       this.fieldsFormArray.push(tempFormGroup);
-    }
+      console.log('fieldsFormArray after pushing', this.fieldsFormArray);
+    });
+
     this.oldValue = structuredClone(this.fieldsFormArray.value || {});
+  }
+
+  onDataEmitted(newData: any) {
+    this.fieldsFormArray.controls.forEach((control, index) => {
+      if (control instanceof FormGroup) {
+        const formGroup = control as FormGroup;
+        const valueOptionsControl = formGroup.get('valueOptions');
+
+        if (valueOptionsControl) {
+          const valueOptionsArray = valueOptionsControl as FormArray;
+          valueOptionsArray.setValue(newData.value);
+        }
+      }
+    });
   }
 
   childArray: any; //! mostly deprecated
@@ -1827,7 +1847,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
                   inputValue !== null &&
-                  inputValue.length > 0
+                  inputValue?.length > 0
                 ) {
                   if (!this.isFloat(inputValue)) {
                     if (errorMsg.length > 0) {
@@ -1854,7 +1874,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
-                  inputValue.length > 0
+                  inputValue?.length > 0
                 ) {
                   if (typeof inputValue !== 'string') {
                     if (errorMsg.length > 0) {
@@ -1873,7 +1893,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 console.log(
                   'matching value type...',
                   TYPE_ENUM_ICON[policyItem.valueType],
-                  typeof inputValue
+                  typeof inputValue,
+                  item[currKey],
                 );
               }
             }
@@ -1882,11 +1903,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
 
       const editMode = this.commonService.getEditMode();
+
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
+      console.log('Old valuee', oldValue, newValue, returnValue);
 
       item.fValue = returnValue;
 
@@ -1955,12 +1978,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             title: 'An error occurred',
           },
         });
-      }
+      },
     );
   }
-  onRefresh(){
-    console.log("Inside onrefresh");
-    
-    this.commonService.changePage(0)
+  onRefresh() {
+    console.log('Inside onrefresh');
+
+    this.commonService.changePage(0);
   }
 }

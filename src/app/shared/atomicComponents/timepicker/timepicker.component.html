@@ -13,6 +13,7 @@
     placeholder="HH"
     (input)="validateInput('hours', $event)"
     (click)="focusInput($event)"
+    [disabled]="magicModeEnabled"
   />
   :
   <input

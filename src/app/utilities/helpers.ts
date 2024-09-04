@@ -123,7 +123,7 @@ export const makeGridsterPolicy = (
       } else {
         fields[fieldIndex].isVisible = fields[fieldIndex].visible?.isVisible;
       }
-     
+
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],

@@ -57,7 +57,7 @@
       ></app-magic-dropdown>
       <app-date-picker
         [element]="returnField(valueElement, item.value, item.valueOptions)"
-        (onChange)="changeValue($event, item, 'value')"
+        (emitOutput)="changeValue($event, item, 'value')"
         *ngIf="item.expression == undefined && item.valRepresentation == 18"
       ></app-date-picker>
 
@@ -148,7 +148,7 @@
         [element]="
           returnField(valueElement, expression.value, expression.valueOptions)
         "
-        (onChange)="changeValue($event, expression, 'value')"
+        (emitOutput)="changeValue($event, expression, 'value')"
         *ngIf="expression.valRepresentation == 18"
       ></app-date-picker>
 

@@ -60,6 +60,7 @@ import { NavBarModalComponent } from './navBarModal/navBarModal.component';
 // import { RelatedModalComponent } from './relatedModal/relatedModal.component';
 import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-modal.component';
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
+import { LabelButtonComponent } from './label-button/label-button.component';
 
 @NgModule({
   declarations: [
@@ -111,6 +112,7 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     // RelatedModalComponent,
     DeleteFilterModalComponent,
     SaveFilterModalComponent,
+    LabelButtonComponent,
   ],
   imports: [
     CommonModule,

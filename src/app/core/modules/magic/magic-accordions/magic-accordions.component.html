@@ -101,6 +101,41 @@
         *ngIf="element.type == 12"
         (selectEmitter)="setProperty($event.value, defaultViewDropdown1240.key)"
       ></app-magic-dropdown>
+      <app-magic-dropdown
+        *ngIf="element.type == 3"
+        [element]="stringDropdown1240"
+        (selectEmitter)="setProperty($event.value, stringDropdown1240.key)"
+      ></app-magic-dropdown>
+      <app-magic-dropdown
+        *ngIf="element.type == 4"
+        [element]="selectionDropdown1240"
+        (selectEmitter)="setProperty($event.value, selectionDropdown1240.key)"
+      ></app-magic-dropdown>
+      <app-magic-dropdown
+        *ngIf="element.type == 1 || element.type == 2"
+        [element]="intFloatDropdown1240"
+        (selectEmitter)="setProperty($event.value, intFloatDropdown1240.key)"
+      ></app-magic-dropdown>
+      <app-magic-dropdown
+        *ngIf="element.type == 0"
+        [element]="booleanDropdown1240"
+        (selectEmitter)="setProperty($event.value, booleanDropdown1240.key)"
+      ></app-magic-dropdown>
+      <app-magic-dropdown
+        *ngIf="element.type == 5"
+        [element]="dateTimeDropdown1240"
+        (selectEmitter)="setProperty($event.value, dateTimeDropdown1240.key)"
+      ></app-magic-dropdown>
+      <app-magic-dropdown
+        *ngIf="element.type == 7 || element.type == 8"
+        [element]="manyToOneDropdown1240"
+        (selectEmitter)="setProperty($event.value, manyToOneDropdown1240.key)"
+      ></app-magic-dropdown>
+      <app-magic-dropdown
+        *ngIf="element.type == 9"
+        [element]="relatedDropdown1240"
+        (selectEmitter)="setProperty($event.value, relatedDropdown1240.key)"
+      ></app-magic-dropdown>
 
       <!-- <app-magic-textarea [element]="{
           label: 'Change theme',

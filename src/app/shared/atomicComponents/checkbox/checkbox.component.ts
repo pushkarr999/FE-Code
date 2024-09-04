@@ -20,10 +20,10 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() magicModeEnabled!: boolean;
 
   ngOnInit(): void {
-    this.element = structuredClone(this.element); 
-    console.log("checkbox element",this.element);
-    console.log("Magic mode in checkbox component",this.magicModeEnabled);
-    
+    this.element = structuredClone(this.element);
+    console.log('checkbox element', structuredClone(this.element));
+    console.log('Magic mode in checkbox component', this.magicModeEnabled);
+
     if (this.rowValue !== undefined) {
       if (this.element.valueOptions !== undefined)
         this.element.valueOptions[0].key =
@@ -31,15 +31,15 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     }
   }
   toggleCheckbox(key: string): void {
-    console.log("toggle checkbox ", key, this.element);
-    
+    console.log('toggle checkbox ', key, this.element);
+
     // Check element type before proceeding
     if (this.element['1240'].elementType != 10) {
       if (this.element.canEdit) {
         // Initialize fValue properly as an array or boolean
         if (Array.isArray(this.element.fValue)) {
           const index = this.element.fValue.indexOf(key);
-  
+
           // Toggle the presence of the key in the array
           if (index === -1) {
             this.element.fValue.push(key);
@@ -56,10 +56,17 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         this.onChange(this.element.fValue);
       }
     } else {
-      if(this.element.fValue==undefined){this.element.fValue==false}
+      if (this.element.fValue == undefined) {
+        this.element.fValue == false;
+      }
       this.element.fValue = !this.element.fValue;
-      console.log("Fvalue of ",this.element.key,"in togglecheckbox", this.element.fValue);
-      
+      console.log(
+        'Fvalue of ',
+        this.element.key,
+        'in togglecheckbox',
+        this.element.fValue,
+      );
+
       this.onChange(this.element.fValue);
     }
   }
