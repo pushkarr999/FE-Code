@@ -732,6 +732,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   newFieldGrid: any;
   componentGrid: any;
   isTypeCollection = false;
+  isNavBarPage = this.router.url.includes('navbar');
 
   constructor(
     private commonService: CommonService,
@@ -895,6 +896,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.activeTabIndex = 0;
 
     this.isListPage = this.router.url.includes('list');
+    this.isNavBarPage = this.router.url.includes('navbar');
 
     this.dataInMagicNavBarSubscription = this.commonService
       .getDatainMagicNavbar()
@@ -965,6 +967,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.disbaleFieldsBasedonUrl(val.url);
           this.activeTabIndex = 0;
           this.isListPage = this.router.url.includes('list');
+          this.isNavBarPage = this.router.url.includes('navbar');
           this.selectTab(this.activeTabIndex, false);
 
           const viewMapTabsVisible = [
@@ -987,7 +990,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         console.log('Nav bar policy in magic navbar ', navbar);
         this.navBarBodyPolicy = navbar['body'];
         const paramsKey = this.activatedRoute.snapshot.queryParams['key'];
-        if (this.checkTypeExist()) this.getTypes();
+        if (this.checkTypeExist() && !this.isNavBarPage) this.getTypes();
       });
 
     this.getCompleteViewMapSubscription = this.commonService
@@ -1408,7 +1411,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     }
     this.getExistingFields();
-    if (this.checkTypeExist()) this.getTypes();
+    if (this.checkTypeExist() && !this.router.url.includes('navbar'))
+      this.getTypes();
     this.loadNavGrid();
     // console.log(
     //   'These are grid items updated',

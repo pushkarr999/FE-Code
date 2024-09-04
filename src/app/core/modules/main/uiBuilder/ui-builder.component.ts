@@ -146,6 +146,7 @@ export class UiBuilderComponent {
     groupBy: string;
   };
   onMouseOverToggle: boolean = false;
+  droppedElement: any;
 
   constructor(
     private commonService: CommonService,
@@ -163,7 +164,7 @@ export class UiBuilderComponent {
   };
 
   breadcrumb!: BreadcrumbInterface[];
-
+  isChangeEvent: boolean = false;
   private eventHandlers = new Map<
     HTMLElement,
     { mouseover: any; mouseleave: any }
@@ -344,10 +345,10 @@ export class UiBuilderComponent {
           : '';
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
-        if (id == '12') {
-          console.log(' DRAG START OF COLLECTION ', id);
-          this.modelWidgetDropped = true;
-        }
+        // if (id == '12') {
+        console.log(' DRAG START OF COLLECTION ', id);
+        this.modelWidgetDropped = true;
+        // }
 
         let element: any = document.getElementById(this.element?.key || '');
         console.log('aaelement in ui-builder: ', element, this.element);
@@ -677,7 +678,7 @@ export class UiBuilderComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'ui',
           );
-            this.commonService.setMagicModeLoaderListener(true)
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined) {
             this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
 
@@ -1005,10 +1006,11 @@ export class UiBuilderComponent {
 
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
-            !this.modelWidgetDropped &&
+            this.isChangeEvent &&
             this.magicModeEnabled
           ) {
             this.uiChanged(changedItems);
+            this.isChangeEvent = false;
           }
         }
       });
@@ -1043,6 +1045,12 @@ export class UiBuilderComponent {
           newWidget: GridStackNode,
         ) => {
           let element: any;
+          console.log(
+            'These are object on dropped ui-builder ',
+            previousWidget,
+            ' newWidget ',
+            newWidget,
+          );
           if (
             this.id == 'filters' ||
             this.id == 'groupBy' ||
@@ -1220,6 +1228,7 @@ export class UiBuilderComponent {
 
         this.dynamicallyAddedStyle = styleElement;
         this.commonService.setFilterAndGroupByGridKey(this.gridKey);
+        if (!this.modelWidgetDropped) this.isChangeEvent = true;
 
         this.commonService.setWidgetDragStart(event, item);
       });
@@ -1235,6 +1244,20 @@ export class UiBuilderComponent {
         ) {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
+        }
+
+        const gridItem = {
+          x: parseInt(item.getAttribute('gs-x') || '1'),
+          y: parseInt(item.getAttribute('gs-y') || '1'),
+          w: parseInt(item.getAttribute('gs-w') || '1'),
+          h: parseInt(item.getAttribute('gs-h') || '1'),
+          id: item.querySelector('.grid-stack-content')?.id.substring(0, 8),
+        };
+        for (let allgriditem in this.gridsterPolicy) {
+          if (allgriditem == gridItem.id) {
+            if (this.gridsterPolicy[allgriditem]['1240'].layout.y == gridItem.y)
+              this.isChangeEvent = false;
+          }
         }
         this.commonService.setWidgetDragStop(event, item);
       });
@@ -1582,6 +1605,43 @@ export class UiBuilderComponent {
       const valueB = allGridItems[b].y;
       return valueA - valueB;
     });
+    console.log(
+      'These are object keys after sorting ',
+      structuredClone(objectKeys),
+    );
+    if (!!this.droppedElement) {
+      objectKeys = objectKeys.filter(
+        (objKey) => objKey != this.droppedElement.id,
+      );
+      if (this.droppedElement.y === 0) {
+        objectKeys.unshift(this.droppedElement.id);
+      } else {
+        const index = objectKeys.findIndex(
+          (objKey) => allGridItems[objKey].y == this.droppedElement.y,
+        );
+        console.log(
+          'These are object Index of same element ',
+          index,
+          ' object length ',
+          objectKeys.length,
+        );
+        if (index != -1 && index != objectKeys.length) {
+          const slicedArray = objectKeys.slice(index);
+          console.log(
+            'These are object Index of same element sliceArray ',
+            slicedArray,
+          );
+          objectKeys[index] = this.droppedElement.id;
+          objectKeys = [...objectKeys.slice(0, index + 1), ...slicedArray];
+        } else {
+          objectKeys.push(this.droppedElement.id);
+        }
+      }
+
+      if (allGridItems[this.droppedElement.id] == undefined) {
+        allGridItems[this.droppedElement.id] = this.droppedElement;
+      }
+    }
 
     //check if all the y are unique and they do no overlap
     let newPositions = {};
@@ -1675,6 +1735,7 @@ export class UiBuilderComponent {
       this.commonService.setMagicModeLoaderListener(true);
       changedKeys.forEach((key: string, index: number) => {
         if (this.gridsterPolicy[key] != undefined) {
+          changedItems[key] = allGridItems[key];
           let fields: FieldInterface = {};
           let fieldViews: FieldInterface = {};
           let extra = {};
@@ -2186,6 +2247,14 @@ export class UiBuilderComponent {
           _id: fieldId,
         };
 
+        this.droppedElement = {
+          x: result.data[0].data.view['1240'].layout.x,
+          y: result.data[0].data.view['1240'].layout.y,
+          w: result.data[0].data.view['1240'].layout.cols,
+          h: result.data[0].data.view['1240'].layout.rows,
+          id: result.data[0].data.fields_id,
+        };
+
         this.insertInViewMap(viewMapObj, fieldObj, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -2263,6 +2332,13 @@ export class UiBuilderComponent {
           fieldviews_id: result.data[0].data._id,
         };
         //Use by shubham while adding navbar model
+        this.droppedElement = {
+          x: result.data[0].data.view['1240'].layout.x,
+          y: result.data[0].data.view['1240'].layout.y,
+          w: result.data[0].data.view['1240'].layout.cols,
+          h: result.data[0].data.view['1240'].layout.rows,
+          id: result.data[0].data.fields_id,
+        };
         this.insertInViewMap(viewMapObj, field, result.data[0].data);
         // this.insertInViewMapTemp(
         //   fieldId,
