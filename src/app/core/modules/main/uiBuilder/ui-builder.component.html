@@ -119,7 +119,22 @@
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-button [element]="item.value['1240']"></app-button>
         </div>
-
+        <div
+          [id]="item.key + gridKey + 'ui'"
+          gs-autoPosition="false"
+          class="grid-stack-content"
+          *ngIf="
+            item.value['1240'].layout !== undefined &&
+            item.value['1240'].valRepresentation !== undefined &&
+            item.value['1240'].visible !== undefined &&
+            item.value['1240'].visible.isVisible &&
+            VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+              'GRAPHICAL_COMPONENT'
+          "
+          (click)="selectItem(item.key, '', $event)"
+        >
+          <app-canvas [element]="item.value"></app-canvas>
+        </div>
         <div
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"

@@ -99,6 +99,7 @@ export class CommonService {
   }>();
   private showHiddenELementListener = new BehaviorSubject<any>(undefined);
   private getAccordionOpenEventListener = new Subject<any>();
+  private addWidgetListener = new Subject<any>();
   private tableDataLoaderListener = new Subject<boolean>();
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
@@ -154,6 +155,13 @@ export class CommonService {
     return this.magicModeLoaderListener.asObservable();
   }
 
+  setAddWidgetListener(value: any) {
+    this.addWidgetListener.next(value);
+  }
+
+  getAddWidgetListener() {
+    return this.addWidgetListener.asObservable();
+  }
   setFilterAndGroupByGridKey(value: string) {
     this.filterAndGroupByGridKey = value;
   }

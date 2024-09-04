@@ -29,6 +29,15 @@ const routes: Routes = [
       },
       {
         canActivate: [AuthGuard],
+        path: 'plot',
+        // component: GraphicalComponentComponent,
+        loadChildren: () =>
+          import('../../../modules/graphicalView/graphical-view.module').then(
+            (m) => m.GraphicalViewModule,
+          ),
+      },
+      {
+        canActivate: [AuthGuard],
         path: 'search',
         loadChildren: () =>
           import('../../../modules/searchView/search-view.module').then(

@@ -64,6 +64,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   30: 'COPY_TEXTBOX',
   31: 'CUSTOM_CHECKBOX',
   32: 'VALUE_OPTION',
+  33: 'GRAPHICAL_COMPONENT',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -330,6 +331,12 @@ export const FIELDVIEW_PROPERTIES = [
   '1440.fIcon',
   '2000.fIcon',
   '1240.canEdit',
+
+  '500.visibility',
+  '600.visibility',
+  '900.visibility',
+  '1240.visibility',
+  '1440.visibility',
 
   '1240',
   'cta',
@@ -796,6 +803,32 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+  4: [
+    {
+      type: 108,
+      // key: 'FORM1' + Math.random() * 10000000,
+      dbConfig: {
+        source: 'navbars',
+        index: false,
+        primaryKey: '_id',
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 33,
+        visibility: 2,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 10,
+          cols: 2,
+        },
+      },
+    },
+  ],
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
@@ -816,7 +849,7 @@ export const FORM_FIELDS: DataInterface = {
 
 export const CONTAINER_FIELDS: DataInterface = {
   newFields: [],
-  components: ['0'],
+  components: ['0', '4'],
   existingField: false,
 };
 
@@ -836,7 +869,7 @@ export const GROUPBY_FIELDS: DataInterface = {
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
-    ['0', '1'],
+    ['0', '1', '4'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
@@ -893,6 +926,12 @@ export const COMPONENT_LIST: any = [
     icon: 'accordion',
     id: 3,
     help: 'accordion',
+    defaultDisabled: true,
+  },
+  {
+    icon: 'graph',
+    id: 4,
+    help: 'canvas',
     defaultDisabled: true,
   },
 ];

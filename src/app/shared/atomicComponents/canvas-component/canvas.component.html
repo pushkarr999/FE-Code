@@ -1,0 +1,78 @@
+<div class="graphicalContainer">
+  <div
+    *ngIf="
+      element !== undefined &&
+      (VISIBLITY_ENUM[element['1240'].visibility] == 'SHOW_ONLY_HEADER' ||
+        VISIBLITY_ENUM[element['1240'].visibility] ==
+          'SHOW_BOTH_HEADER_AND_BODY')
+    "
+    class="graphicalHeaderHC"
+  >
+    <p class="graphicalTitleNew">{{ element.label }}</p>
+
+    <div class="graphicalIcons">
+      <!-- [customStyle]="graphicalTheme" -->
+      <mat-icon
+        [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        [svgIcon]="'save'"
+        (click)="onSubmit()"
+        class="buttonState"
+      ></mat-icon>
+      <mat-icon
+        [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        [svgIcon]="'refresh'"
+        class="buttonState"
+      ></mat-icon>
+      <!-- <mat-icon [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }" [svgIcon]="'kebab'"
+      class="buttonState"></mat-icon> -->
+      <app-icon [element]="settingElement"></app-icon>
+      <!-- [customStyle]="graphicalTheme" -->
+    </div>
+  </div>
+  <div
+    [id]="element.key"
+    class="grid-stack graphicalBody"
+    *ngIf="
+      element !== undefined &&
+      element.childs &&
+      (VISIBLITY_ENUM[element['1240'].visibility] == 'SHOW_ONLY_BODY' ||
+        VISIBLITY_ENUM[element['1240'].visibility] ==
+          'SHOW_BOTH_HEADER_AND_BODY')
+    "
+  >
+    <!-- <ng-container *ngFor="let item of element.childs | keyvalue;let index=index">
+      {{index}} {{item.value.label}}
+    </ng-container> -->
+    <ng-container
+      *ngFor="let item of getObjectValues(element.childs); let i = index"
+    >
+      <div
+        class="grid-stack-item widget"
+        [attr.gs-x]="item['1240'].layout.x"
+        [attr.gs-y]="item['1240'].layout.y"
+        [attr.gs-w]="item['1240'].layout.cols"
+        [attr.gs-h]="item['1240'].layout.rows"
+        [attr.gs-id]="item.fieldviews_id"
+        [id]="item._id"
+        *ngIf="item && item['1240']"
+      >
+        <div
+          class="grid-stack-content widgetBuilder"
+          *ngIf="
+            item != undefined &&
+            item['1240'] != undefined &&
+            item.isVisible &&
+            item['1240'].layout != undefined
+          "
+        >
+          <!-- {{item.label}} -->
+          <!-- <app-ui-builder [gridsterPolicy]="item.header"></app-ui-builder> -->
+          <app-widget-builder
+            class="widgetBuilder"
+            [widgetData]="item"
+          ></app-widget-builder>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

@@ -261,6 +261,19 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'graph',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/graph.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'kebab',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/kebab.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'modalcross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/modalcross.svg', //svg resource

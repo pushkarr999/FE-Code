@@ -861,7 +861,7 @@ export class UiBuilderComponent {
 
       // this.applyCustomColumnStyles(60);
     }
-}
+  }
 
   handleAccordionToggle(event: any) {
     const { id, action } = event;

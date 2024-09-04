@@ -60,6 +60,8 @@ import { NavBarModalComponent } from './navBarModal/navBarModal.component';
 // import { RelatedModalComponent } from './relatedModal/relatedModal.component';
 import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-modal.component';
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
+import { CanvasComponent } from './canvas-component/canvas.component';
+import { WidgetBuilderComponent } from './widget-builder/widget-builder.component';
 
 @NgModule({
   declarations: [
@@ -111,6 +113,8 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     // RelatedModalComponent,
     DeleteFilterModalComponent,
     SaveFilterModalComponent,
+    CanvasComponent,
+    WidgetBuilderComponent,
   ],
   imports: [
     CommonModule,
@@ -167,6 +171,7 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     // NavBarModalComponent,
     //RelatedModalComponent,
     TableGroupByComponent,
+    CanvasComponent,
   ],
 })
 export class AtomicComponentsModule {}
