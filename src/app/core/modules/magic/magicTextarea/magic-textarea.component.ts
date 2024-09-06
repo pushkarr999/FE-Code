@@ -75,7 +75,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.selectedElement = structuredClone(this.selectedElement);
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
-    console.log('CELEMENT', this.selectedElement, ' item ', this.element);
+    console.log('CELEMENT', this.selectedElement);
     if (
       this.selectedElement[1240]?.valRepresentation ||
       this.selectedElement?.['1240.valRepresentation']
@@ -365,8 +365,9 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               ...this.selectedElement,
               [`${this.element.key}`]: {},
             };
-            console.log('Setting to selected element ', newCode);
-            this.selectedElement[`${this.element.key}`] = newCode;
+            this.selectedElement[`${this.element.key}`] = JSON.stringify(
+              structuredClone(newCode),
+            );
             // newCode=JSON.parse(newCode);
             console.log(
               'THEMEEE',

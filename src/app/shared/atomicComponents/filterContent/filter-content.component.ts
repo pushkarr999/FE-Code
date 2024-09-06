@@ -26,6 +26,7 @@ import {
   insertIntoViewMap,
   isNotPresent,
   makeGridsterPolicy,
+  showAPIStatus,
 } from 'src/app/utilities/helpers';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatDialog } from '@angular/material/dialog';
@@ -170,11 +171,15 @@ export class FilterContentComponent implements OnChanges {
               orgs_id: userCredentials.orgId,
               users_id: userCredentials.userId,
               roles_id: userCredentials.roleId,
-              data: {
-                view: this.viewMap,
-              },
+              action: 1,
+              data: [
+                {
+                  view: this.viewMap,
+                  _id: this.completeViewMap._id,
+                },
+              ],
               collection: 'viewmaps',
-              query: [['_id', 'in', [this.completeViewMap._id]]],
+              // query: [['_id', 'in', [this.completeViewMap._id]]],
             };
             this.backendService.updateAPI(viewData).subscribe((result: any) => {
               console.log('deleted', structuredClone(filter));
@@ -193,18 +198,18 @@ export class FilterContentComponent implements OnChanges {
               this.updatePosition(y);
 
               this.commonService.setUpdate(this.viewMap);
-            });
-            this.snackBar.openFromComponent(ToasterComponent, {
-              duration: 5000,
-              horizontalPosition: 'start',
-              verticalPosition: 'bottom',
-              data: {
-                isSuccess: true,
-                title: 'Deleted Successfully',
-              },
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(result.data, result.message),
+              );
             });
           },
-          (error: any) => {},
+          (error: any) => {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], error.error.message),
+            );
+          },
         );
       });
 
@@ -882,6 +887,7 @@ export class FilterContentComponent implements OnChanges {
     let sections: any = Object.keys(menuBody);
 
     if (menuBody && sections) {
+      let changedData: any = [];
       sections.forEach((section: any) => {
         if (menuBody[section].key == 'saved') {
           let childIds = Object.keys(menuBody[section].childs);
@@ -906,44 +912,51 @@ export class FilterContentComponent implements OnChanges {
                 structuredClone(fieldViewToBeUpdated),
               );
 
-              const userCredentials = this.commonService.getUserCredentials();
-              const fViewData = {
-                orgs_id: userCredentials.orgId,
-                // departments_id: '00000001',
-                users_id: userCredentials.userId,
-                roles_id: userCredentials.roleId,
-                data: { view: fieldViewToBeUpdated },
-                collection: 'fieldviews',
-                // "viewMapId": "00000001",
-                query: [['_id', 'in', [child.fieldviews_id]]],
-              };
-
-              this.backendService.updateAPI(fViewData).subscribe(
-                (fieldResult: any) => {
-                  console.log('!! response from updateAPI', fieldResult);
-                  // if (isNotPresent(this.selectedElement.isTable))
-                  //   this.commonService.changePage(0);
-
-                  // this.autoResizeTable(this.selectedElement.fieldviews_id || '');
-                  // // this.notifyMain();
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isSuccess: true,
-                      title: 'Saved Successfully',
-                    },
-                  });
-                },
-                (error: any) => {
-                  console.log('!! error from updateAPI', error);
-                },
-              );
+              changedData.push({
+                view: fieldViewToBeUpdated,
+                _id: child.fieldviews_id,
+              });
             }
           });
         }
       });
+
+      if (changedData.length > 0) {
+        const userCredentials = this.commonService.getUserCredentials();
+        const fViewData = {
+          orgs_id: userCredentials.orgId,
+          // departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          data: changedData,
+          action: 1,
+          collection: 'fieldviews',
+          // "viewMapId": "00000001",
+          // query: [['_id', 'in', [child.fieldviews_id]]],
+        };
+
+        this.backendService.updateAPI(fViewData).subscribe(
+          (fieldResult: any) => {
+            console.log('!! response from updateAPI', fieldResult);
+            // if (isNotPresent(this.selectedElement.isTable))
+            //   this.commonService.changePage(0);
+
+            // this.autoResizeTable(this.selectedElement.fieldviews_id || '');
+            // // this.notifyMain();
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(fieldResult.data, fieldResult.message),
+            );
+          },
+          (error: any) => {
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], error.error.message),
+            );
+            console.log('!! error from updateAPI', error);
+          },
+        );
+      }
     }
   }
 
@@ -1477,11 +1490,14 @@ export class FilterContentComponent implements OnChanges {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        name: fieldId,
-        fields_id: item._id,
-        view: fieldViews,
-      },
+      data: [
+        {
+          name: fieldId,
+          fields_id: item._id,
+          view: fieldViews,
+        },
+      ],
+      action: 1,
       source: 'fieldviews',
     };
 
@@ -1621,12 +1637,16 @@ export class FilterContentComponent implements OnChanges {
         // departments_id: '00000001',
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
-        data: {
-          view: this.viewMap,
-        },
+        action: 1,
+        data: [
+          {
+            view: this.viewMap,
+            _id: this.completeViewMap._id,
+          },
+        ],
         collection: 'viewmaps',
         // "viewMapId": "00000001",
-        query: [['_id', 'in', [this.completeViewMap._id]]],
+        // query: [['_id', 'in', [this.completeViewMap._id]]],
       };
 
       this.backendService.updateAPI(data).subscribe(
@@ -1642,27 +1662,17 @@ export class FilterContentComponent implements OnChanges {
             this.savedFilter.saved_section = undefined;
           }
           this.commonService.setUpdate(this.viewMap);
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: result.message,
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(result.data, result.message),
+          );
         },
         (error) => {
           console.log('!! error from updateAPI', error);
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: error.error.message,
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message),
+          );
         },
       );
     }

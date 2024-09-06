@@ -94,6 +94,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
             );
             // this.selectedElement.valueOptions = updatedArray;
             this.element.fValue = updatedArray;
+            this.valOptions = updatedArray;
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
           }
         });

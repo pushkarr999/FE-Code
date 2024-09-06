@@ -52,7 +52,7 @@ export class ToolTipRendererDirective {
       .flexibleConnectedTo(this._elementRef)
       .withPositions([
         {
-          originX: 'start',
+          originX: 'center',
           originY: 'bottom',
           overlayX: 'center',
           overlayY: 'top',

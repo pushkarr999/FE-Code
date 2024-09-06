@@ -37,6 +37,7 @@ import {
   unflattenObject,
   removeFromViewMap,
   findFieldInPolicy,
+  showAPIStatus,
 } from 'src/app/utilities/helpers';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -110,7 +111,7 @@ export class AccordionComponent implements AfterViewInit {
     { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
     { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
   ];
-  magicModeEnabled: boolean = true; // !Please Take this
+  magicModeEnabled: boolean = true;
   listeningGridEvents: boolean = false;
   newField: any;
   previousStateOfGrid: any;
@@ -526,12 +527,16 @@ export class AccordionComponent implements AfterViewInit {
                     // departments_id: '00000001',
                     users_id: userCredentials.userId,
                     roles_id: userCredentials.roleId,
-                    data: {
-                      view: this.viewMap,
-                    },
+                    action: 1,
+                    data: [
+                      {
+                        view: this.viewMap,
+                        _id: this.viewMapId.substring(0, 8),
+                      },
+                    ],
                     collection: 'viewmaps',
                     // "viewMapId": "00000001",
-                    query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+                    // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
                   };
                   // update viewMap
                   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
@@ -551,27 +556,17 @@ export class AccordionComponent implements AfterViewInit {
                           );
                       }
                       // this.notifyMain();
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isSuccess: true,
-                          title: result.message,
-                        },
-                      });
+                      this.snackBar.openFromComponent(
+                        ToasterComponent,
+                        showAPIStatus(result.data, result.message),
+                      );
                     },
                     (error: any) => {
                       console.log('!! error from updateAPI', error);
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isError: true,
-                          title: error.error.message,
-                        },
-                      });
+                      this.snackBar.openFromComponent(
+                        ToasterComponent,
+                        showAPIStatus([], ''),
+                      );
                     },
                   );
                 }
@@ -944,27 +939,27 @@ export class AccordionComponent implements AfterViewInit {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
+      action: 1,
       roles_id: userCredentials.roleId,
-      data: { view: { ...data } },
+      data: [{ view: { ...data }, _id: id }],
       collection: 'fieldviews',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [id]]],
+      // query: [['_id', 'in', [id]]],
     };
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
         console.log('!! response from updateAPI', fieldViewResult);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+        );
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], ''),
+        );
         console.log('error while updating', error);
       },
     );
@@ -1105,6 +1100,7 @@ export class AccordionComponent implements AfterViewInit {
   }
   accordionChanged(changedItem: any) {
     let changedKeys = Object.keys(changedItem);
+
     let allGridItems = this.grid.getGridItems().reduce(
       (acc, item) => {
         const gridItems = {
@@ -1470,12 +1466,16 @@ export class AccordionComponent implements AfterViewInit {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        view: this.viewMap,
-      },
+      action: 1,
+      data: [
+        {
+          view: this.viewMap,
+          _id: this.viewMapId.substring(0, 8),
+        },
+      ],
       collection: 'viewmaps',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+      // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
       // query: `_id in '${this.viewMapId.substring(0, 8)}'`,
     };
     let newField = { ...field, ...fieldView.view };
@@ -1690,11 +1690,14 @@ export class AccordionComponent implements AfterViewInit {
       // departments_id: '00000002',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        name: fieldId,
-        fields_id: item._id,
-        view: fieldViews,
-      },
+      data: [
+        {
+          name: fieldId,
+          fields_id: item._id,
+          view: fieldViews,
+        },
+      ],
+      action: 1,
       collection: 'fieldviews',
     };
 

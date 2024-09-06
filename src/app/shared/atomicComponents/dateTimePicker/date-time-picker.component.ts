@@ -1,12 +1,20 @@
 import { Component, Input, ViewChild } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
   selector: 'app-date-time-picker',
   templateUrl: './date-time-picker.component.html',
   styleUrls: ['./date-time-picker.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: DateTimePickerComponent,
+    },
+  ],
 })
-export class DateTimePickerComponent {
+export class DateTimePickerComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled: boolean = false;
 
@@ -56,4 +64,16 @@ export class DateTimePickerComponent {
       event.stopPropagation();
     }
   }
+  writeValue(input: any) {
+    this.element.fValue = input;
+  }
+
+  onChange = (input: any) => {
+    console.log('WRITE VALUE', input);
+  };
+
+  registerOnChange(onChange: any) {
+    this.onChange = onChange;
+  }
+  registerOnTouched(onTouched: any) {}
 }

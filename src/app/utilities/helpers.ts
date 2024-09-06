@@ -1,5 +1,6 @@
 import { CommonService } from '../core/commonServices/common.service';
 import {
+  API_SUCCESS,
   DEFAULT_VALUE_OF_TYPES,
   keysToInsertInsideScreen,
   screenSizes,
@@ -123,12 +124,13 @@ export const makeGridsterPolicy = (
           );
         }
       }
+
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
       };
     }
-    if (policy[element].key && data && data[policy[element].key || '']) {
+    if (policy[element].key && data && policy[element].key) {
       console.log('Assign fValue', data, policy[element].key);
       if (
         commonService?.getSelectedGroupBy() &&
@@ -160,12 +162,17 @@ export const makeGridsterPolicy = (
         // }
       } else {
         if (type === 'group' && currentGroup != null) {
-          const data1 = data[policy[element].key || ''];
-          policy[element].fValue = data1.map((d1: any) => {
-            return { ...d1, groupby: structuredClone(currentGroup) };
-          });
+          if (policy[element].key !== undefined) {
+            let data1 = data[policy[element].key || ''];
+            policy[element].fValue = data1.map((d1: any) => {
+              return { ...d1, group: structuredClone(currentGroup) };
+            });
+          }
         } else {
-          policy[element].fValue = data[policy[element].key || ''];
+          console.log('mapping here fvalue', policy[element].key);
+
+          if (policy[element].key !== undefined)
+            policy[element].fValue = data[policy[element].key || ''];
         }
       }
     }
@@ -190,6 +197,17 @@ export const makeGridsterPolicy = (
         activePage,
         commonService,
       );
+    }
+    if (fields[fieldIndex] !== undefined && fields[fieldIndex].type == 7) {
+      policy[element].cta = {
+        click: {
+          type: 0,
+          detail: {
+            url: 'm2o',
+          },
+        },
+      };
+      console.log('This is the related field', policy[element]);
     }
   }
   return policy;
@@ -250,6 +268,8 @@ export const addDataToFvalue = (
   groupByChild: any,
   type: string | null = null,
   filter: any = null,
+  activePage: number,
+  pageSize: number,
 ) => {
   for (let fV of fValue) {
     const selectedGroup = commonService.getSelectedGroupBy();
@@ -282,7 +302,8 @@ export const addDataToFvalue = (
         fValue[selectedGroupByIndex].check = true;
         fValue[selectedGroupByIndex].paginator = {
           ...selectedGroup.paginator,
-          fValue: groupByChild.data.length,
+          pageNumber: activePage,
+          fValue: pageSize,
         };
       } else {
         if (!!fV.childs) {
@@ -292,6 +313,8 @@ export const addDataToFvalue = (
             groupByChild,
             type,
             filter,
+            activePage,
+            pageSize,
           );
         }
       }
@@ -1229,4 +1252,65 @@ export function findFieldInPolicy(nestedObj: any, targetKey: string): any {
   }
 
   return null;
+}
+
+export function showAPIStatus(data: any, result: string): any {
+  let msg: any = {
+    duration: 5000,
+    horizontalPosition: 'start',
+    verticalPosition: 'bottom',
+    data: {
+      title: 'Updated Successfully',
+    },
+  };
+
+  if (data.length > 0) {
+    let failedCount = 0;
+    let dataLength = data.length;
+    data.forEach((item: any) => {
+      if (!API_SUCCESS.includes(item.status)) {
+        failedCount++;
+      }
+      // console.log('This is the failedcount', item);
+    });
+
+    if (failedCount > 0) {
+      msg.data['isError'] = true;
+      msg.data.title = `${failedCount} out of ${dataLength} update failed`;
+    } else {
+      msg.data['isSuccess'] = true;
+    }
+  } else {
+    msg.data['isError'] = true;
+    msg.data.title = "Couldn't update data";
+  }
+
+  return msg;
+}
+
+export function deepMerge(obj1: any, obj2: any): any {
+  const result: any = {};
+
+  // Iterate over keys in obj1 and obj2
+  const keys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
+
+  keys.forEach((key) => {
+    if (
+      typeof obj1[key] === 'object' &&
+      obj1[key] !== null &&
+      typeof obj2[key] === 'object' &&
+      obj2[key] !== null
+    ) {
+      // If both values are objects, recursively merge them
+      result[key] = deepMerge(obj1[key], obj2[key]);
+    } else if (key in obj1) {
+      // If key is only in obj1, take it from obj1
+      result[key] = obj1[key];
+    } else {
+      // If key is only in obj2, take it from obj2
+      result[key] = obj2[key];
+    }
+  });
+
+  return result;
 }

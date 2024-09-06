@@ -127,7 +127,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'update', data, { headers });
+    }>(backendUrl + 'v2/update', data, { headers });
   }
 
   delete(data: any): Observable<any> {

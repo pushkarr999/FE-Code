@@ -7,6 +7,7 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -14,10 +15,18 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   selector: 'app-date-picker',
   templateUrl: './date-picker.component.html',
   styleUrls: ['./date-picker.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: DatePickerComponent,
+    },
+  ],
 })
-export class DatePickerComponent {
+export class DatePickerComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
-  @Output() onChange: EventEmitter<any> = new EventEmitter();
+  @Input() magicModeEnabled!: boolean;
+  @Output() emitOutput: EventEmitter<any> = new EventEmitter();
 
   showDatepicker: boolean = true;
 
@@ -41,12 +50,17 @@ export class DatePickerComponent {
   }
 
   closeMenu() {
-    console.log('hii', this.dateTimePicker);
+    console.log(
+      'hii',
+      this.dateTimePicker,
+      Math.floor((this.dateTimePicker as any) / 1000),
+    );
     this.dateTimeInput = this.dateTimePicker;
     this.showDatepicker = false;
-    this.onChange.emit({
+    this.emitOutput.emit({
       value: Math.floor((this.dateTimePicker as any) / 1000),
     });
+    this.onChange((this.dateTimePicker as any) / 1000);
   }
 
   stopPropagation(event: any) {
@@ -58,4 +72,19 @@ export class DatePickerComponent {
       event.stopPropagation();
     }
   }
+
+  valueChanged(value: any): void {
+    this.onChange(value);
+    this.element.fValue = value;
+  }
+  writeValue(input: any) {
+    this.element.fValue = input;
+  }
+
+  onChange = (input: any) => {};
+
+  registerOnChange(onChange: any) {
+    this.onChange = onChange;
+  }
+  registerOnTouched(onTouched: any) {}
 }
