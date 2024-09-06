@@ -97,6 +97,7 @@ export class CommonService {
     event: Event;
     element: GridHTMLElement;
   }>();
+  private widgetResized = new Subject<string>();
   private showHiddenELementListener = new BehaviorSubject<any>(undefined);
   private getAccordionOpenEventListener = new Subject<any>();
   private addWidgetListener = new Subject<any>();
@@ -118,6 +119,12 @@ export class CommonService {
 
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
+  }
+  getWidgetResized() {
+    return this.widgetResized.asObservable();
+  }
+  setWidgetResized(id: string) {
+    this.widgetResized.next(id);
   }
 
   getSelectedGroupBy() {

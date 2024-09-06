@@ -55,6 +55,7 @@ export class ButtonComponent {
       }
       if (!editMode) {
         if (!isNotPresent(item.cta)) {
+          console.log('CALLING CTA FROM BYTTON');
           this.commonService.callCta(item);
         }
         this.submitEmitter.emit();

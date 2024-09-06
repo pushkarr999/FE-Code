@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { GraphicalComponentComponent } from './canvas.component';
+import { CanvasComponent } from './canvas.component';
 
-describe('GraphicalComponentComponent', () => {
-  let component: GraphicalComponentComponent;
-  let fixture: ComponentFixture<GraphicalComponentComponent>;
+describe('CanvasComponent', () => {
+  let component: CanvasComponent;
+  let fixture: ComponentFixture<CanvasComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [GraphicalComponentComponent],
+      declarations: [CanvasComponent],
     });
-    fixture = TestBed.createComponent(GraphicalComponentComponent);
+    fixture = TestBed.createComponent(CanvasComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

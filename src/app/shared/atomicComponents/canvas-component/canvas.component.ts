@@ -129,7 +129,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           handle: '.drag',
           staticGrid: true,
           disableDrag: true,
-          disableResize: true,
+          disableResize: false,
           cellHeight: 48,
           margin: 0,
           minRow: 0,
@@ -146,7 +146,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             scroll: true,
           },
           resizable: {
-            handles: 'e, se, s, sw, w',
+            handles: 'se',
           },
         };
 
@@ -194,6 +194,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             ? contentElement.id.substring(0, 8)
             : '';
           changedItems[id] = node;
+          this.commonService.setWidgetResized(id);
         });
         console.log('These are changed items', changedItems);
       });

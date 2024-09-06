@@ -1,4 +1,4 @@
-<div class="graphicalContainer">
+<div class="canvasContainer">
   <div
     *ngIf="
       element !== undefined &&
@@ -6,12 +6,12 @@
         VISIBLITY_ENUM[element['1240'].visibility] ==
           'SHOW_BOTH_HEADER_AND_BODY')
     "
-    class="graphicalHeaderHC"
+    class="canvasHeaderHC"
   >
-    <p class="graphicalTitleNew">{{ element.label }}</p>
+    <p class="canvasTitleNew">{{ element.label }}</p>
 
-    <div class="graphicalIcons">
-      <!-- [customStyle]="graphicalTheme" -->
+    <div class="canvasIcons">
+      <!-- [customStyle]="canvasTheme" -->
       <mat-icon
         [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
         [svgIcon]="'save'"
@@ -26,12 +26,12 @@
       <!-- <mat-icon [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }" [svgIcon]="'kebab'"
       class="buttonState"></mat-icon> -->
       <app-icon [element]="settingElement"></app-icon>
-      <!-- [customStyle]="graphicalTheme" -->
+      <!-- [customStyle]="canvasTheme" -->
     </div>
   </div>
   <div
     [id]="element.key"
-    class="grid-stack graphicalBody"
+    class="grid-stack canvasBody"
     *ngIf="
       element !== undefined &&
       element.childs &&
@@ -64,13 +64,12 @@
             item.isVisible &&
             item['1240'].layout != undefined
           "
+          [id]="item._id"
         >
           <!-- {{item.label}} -->
           <!-- <app-ui-builder [gridsterPolicy]="item.header"></app-ui-builder> -->
-          <app-widget-builder
-            class="widgetBuilder"
-            [widgetData]="item"
-          ></app-widget-builder>
+          <!-- <app-widget-builder class="widgetBuilder" [widgetData]="item"></app-widget-builder> -->
+          <app-widget-renderer [element]="item"></app-widget-renderer>
         </div>
       </div>
     </ng-container>

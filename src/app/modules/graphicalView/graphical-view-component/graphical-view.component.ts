@@ -1,8 +1,15 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DisplayGrid } from 'angular-gridster2';
 import * as echarts from 'echarts';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription } from 'rxjs';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import {
+  getKeysFromViewMap,
+  mergeArrayOfObjects,
+  mergeArrayToObject,
+  mergeArraysToArray,
+} from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 @Component({
   selector: 'app-graphical-view-component',
@@ -14,7 +21,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   gridOptions = {
     animate: true,
     handle: '.drag',
-    disableDrag: false,
+    disableDrag: true,
     disableResize: true,
     cellHeight: 32,
     margin: 0,
@@ -591,106 +598,294 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         },
         childs: {
           abcd: {
-            _id: '00000001',
+            _id: '00009902',
             valRepresentation: 33,
+            key: 'graphical',
             label: 'Graphical Component',
             isVisible: true,
-            options: {
-              title: {
-                text: 'Referer of a Website',
-                subtext: 'Fake Data',
-                left: 'center',
-              },
-              tooltip: {
-                trigger: 'item',
-              },
-              legend: {
-                orient: 'vertical',
-                left: 'left',
-              },
-              series: [
-                {
-                  name: 'Access From',
-                  type: 'pie',
-                  radius: '50%',
-                  data: [
-                    { value: 1048, name: 'Search Engine' },
-                    { value: 735, name: 'Direct' },
-                    { value: 580, name: 'Email' },
-                    { value: 484, name: 'Union Ads' },
-                    { value: 300, name: 'Video Ads' },
-                  ],
-                  emphasis: {
-                    itemStyle: {
-                      shadowBlur: 10,
-                      shadowOffsetX: 0,
-                      shadowColor: 'rgba(0, 0, 0, 0.5)',
-                    },
-                  },
-                },
-              ],
-            },
-            1240: {
-              valRepresentation: 33,
-              visibility: 1,
-              visible: { isVisible: true },
-              layout: {
-                x: 0,
-                y: 0,
-                rows: 5,
-                cols: 10,
-              },
-            },
-          },
-          abcd2: {
-            _id: '00000002',
 
-            valRepresentation: 33,
-            label: 'ADDED Component',
-            isVisible: true,
+            // childs: {
+            //   abcd2: {
+            //     _id: '000099902',
+            //     key: 'abcd23easas',
+            //     valRepresentation: 33,
+            //     label: 'Line Chart of Device 1',
+            //     isVisible: true,
+            //     1240: {
+            //       valRepresentation: 33,
+            //       visibility: 1,
+            //       visible: { isVisible: true },
+            //       layout: {
+            //         x: 0,
+            //         y: 0,
+            //         rows: 2,
+            //         cols: 4,
+            //       },
+            //     },
+            //   },
+            // },
+            header: {
+              abcd2: {
+                _id: '000099902',
+                key: 'abcd23easas',
+                valRepresentation: 0,
+                label: 'Line Chart of Device 1',
+                isVisible: true,
+                1240: {
+                  valRepresentation: 0,
+                  visibility: 1,
+                  label: 'Line Chart of Device 1',
+                  visible: { isVisible: true },
+                  layout: {
+                    x: 0,
+                    y: 0,
+                    rows: 1,
+                    cols: 4,
+                  },
+                },
+              },
+              abcd4: {
+                _id: '001299902',
+                key: 'abcd23easas2',
+                valRepresentation: 7,
+                fValue: 'kebab',
+                isVisible: true,
+                1240: {
+                  valRepresentation: 7,
+                  fValue: 'kebab',
+                  visibility: 1,
+                  visible: { isVisible: true },
+                  layout: {
+                    x: 8,
+                    y: 0,
+                    rows: 1,
+                    cols: 4,
+                  },
+                },
+              },
+            },
+            body: {
+              abcd2: {
+                _id: '00009901',
+                widgetId: '00009902',
+                key: 'abcd23easas',
+                valRepresentation: 34,
+                label: 'Line Chart of Device 1',
+                isVisible: true,
+                1240: {
+                  valRepresentation: 34,
+                  visibility: 1,
+                  visible: { isVisible: true },
+                  layout: {
+                    x: 0,
+                    y: 0,
+                    rows: 5,
+                    cols: 12,
+                  },
+                },
+                // options: {
+                //   title: {
+                //     text: 'Referer of a Website',
+                //     subtext: 'Fake Data',
+                //     left: 'center',
+                //   },
+                //   tooltip: {
+                //     trigger: 'item',
+                //   },
+                //   legend: {
+                //     orient: 'vertical',
+                //     left: 'left',
+                //   },
+                //   series: [
+                //     {
+                //       name: 'Access From',
+                //       type: 'pie',
+                //       radius: '50%',
+                //       data: [
+                //         { value: 1048, name: 'Search Engine' },
+                //         { value: 735, name: 'Direct' },
+                //         { value: 580, name: 'Email' },
+                //         { value: 484, name: 'Union Ads' },
+                //         { value: 300, name: 'Video Ads' },
+                //       ],
+                //       emphasis: {
+                //         itemStyle: {
+                //           shadowBlur: 10,
+                //           shadowOffsetX: 0,
+                //           shadowColor: 'rgba(0, 0, 0, 0.5)',
+                //         },
+                //       },
+                //     },
+                //   ],
+                // },
+                options: {
+                  xAxis: {
+                    type: 'time', // X-axis expects numerical values
+                    name: 'a',
+                  },
+                  yAxis: {
+                    type: 'value', // Y-axis expects categorical values
+                    name: 'b',
+                  },
+                  tooltip: {
+                    show: true,
+                  },
+                  // toolbox: {
+                  dataZoom: [
+                    {
+                      type: 'slider',
+                      xAxisIndex: 0,
+                      filterMode: 'none',
+                    },
+                    {
+                      type: 'slider',
+                      yAxisIndex: 0,
+                      filterMode: 'none',
+                    },
+                    {
+                      type: 'inside',
+                      xAxisIndex: 0,
+                      filterMode: 'none',
+                    },
+                    {
+                      type: 'inside',
+                      yAxisIndex: 0,
+                      filterMode: 'none',
+                    },
+                  ],
+                  // },
+                  series: [
+                    {
+                      data: [
+                        [2, 1725345350],
+                        [3, 2],
+
+                        [4, 1725345249],
+                        [6, 17250000000],
+                        [7, 1025345249],
+                        [9, 1025345249],
+                        [10, 1225345249],
+                      ],
+                      type: 'line', // Change to 'scatter' or 'bar' instead of 'line'
+                      // encode: {
+                      //   x: 0, // Map property 'a' to x-axis
+                      //   y: 1, // Map property 'b' to y-axis
+                      // },
+                    },
+                  ],
+                },
+              },
+            },
             1240: {
               valRepresentation: 33,
               visibility: 1,
               visible: { isVisible: true },
               layout: {
-                x: 3,
-                y: 6,
-                rows: 5,
-                cols: 2,
+                x: 1,
+                y: 3,
+                rows: 7,
+                cols: 5,
               },
-            },
-            options: {
-              xAxis: {
-                type: 'time', // X-axis expects numerical values
-                name: 'a',
-              },
-              yAxis: {
-                type: 'value', // Y-axis expects categorical values
-                name: 'b',
-              },
-              tooltip: {
-                show: true,
-              },
-              series: [
-                {
-                  data: [
-                    [2, 1725345350],
-                    [3, 1725345249],
-                  ],
-                  type: 'line', // Change to 'scatter' or 'bar' instead of 'line'
-                  encode: {
-                    x: 0, // Map property 'a' to x-axis
-                    y: 1, // Map property 'b' to y-axis
-                  },
-                },
-              ],
             },
           },
+          // abcd2: {
+          //   _id: '00000002',
+          //   key: 'ADDED Component ',
+          //   valRepresentation: 33,
+          //   label: 'ADDED Component',
+          //   isVisible: true,
+          //   1240: {
+          //     valRepresentation: 33,
+          //     visibility: 1,
+          //     visible: { isVisible: true },
+          //     layout: {
+          //       x: 0,
+          //       y: 0,
+          //       rows: 5,
+          //       cols: 12,
+          //     },
+          //   },
+          //   options: {
+          //     xAxis: {
+          //       type: 'time', // X-axis expects numerical values
+          //       name: 'a',
+          //     },
+          //     yAxis: {
+          //       type: 'value', // Y-axis expects categorical values
+          //       name: 'b',
+          //     },
+          //     tooltip: {
+          //       show: true,
+          //     },
+          //     // toolbox: {
+          //     dataZoom: [
+          //       {
+          //         type: 'slider',
+          //         xAxisIndex: 0,
+          //         filterMode: 'none',
+          //       },
+          //       {
+          //         type: 'slider',
+          //         yAxisIndex: 0,
+          //         filterMode: 'none',
+          //       },
+          //       {
+          //         type: 'inside',
+          //         xAxisIndex: 0,
+          //         filterMode: 'none',
+          //       },
+          //       {
+          //         type: 'inside',
+          //         yAxisIndex: 0,
+          //         filterMode: 'none',
+          //       },
+          //     ],
+          //     // },
+          //     series: [
+          //       {
+          //         data: [
+          //           [2, 1725345350],
+          //           [3, 1725345249],
+          //         ],
+          //         type: 'line', // Change to 'scatter' or 'bar' instead of 'line'
+          //         // encode: {
+          //         //   x: 0, // Map property 'a' to x-axis
+          //         //   y: 1, // Map property 'b' to y-axis
+          //         // },
+          //       },
+          //     ],
+          //   },
+          //   childs: {
+          //     abcd2: {
+          //       _id: '21212',
+          //       key: 'abcd23ea',
+          //       valRepresentation: 33,
+          //       label: 'Line Chart of Device 2',
+          //       isVisible: true,
+          //       1240: {
+          //         valRepresentation: 33,
+          //         visibility: 1,
+          //         visible: { isVisible: true },
+          //         layout: {
+          //           x: 0,
+          //           y: 0,
+          //           rows: 2,
+          //           cols: 4,
+          //         },
+          //       },
+          //     },
+          //   },
+          // },
         },
       },
     },
   };
-  constructor(private commonService: CommonService) {}
+
+  viewMapListener: Subject<any> = new Subject<any>();
+  constructor(
+    private commonService: CommonService,
+    private _backendService: BackendService,
+  ) {}
   ngOnInit() {
     this.ctaListener = this.commonService
       .getCtaListener()
@@ -702,200 +897,52 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           }
         }
       });
-    // const data = {
-    //   energyparametersCount: 13,
-    //   energyparametersListTable: [
-    //     {
-    //       id: '00000001',
-    //       deviceName: 'Sakinaka New Gateway',
-    //       I: {
-    //         value: 1083.44872197,
-    //         time: '12/8/2024, 11:15:18 am',
-    //       },
-    //       V: {
-    //         value: 25.0657045869,
-    //         time: '2024-08-12T05:45:18.059000064Z',
-    //       },
-    //       power: 27157.40559995437,
-    //       ch1: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //       bi: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //     },
-    //     {
-    //       id: '00000002',
-    //       deviceName: '2 Channel converter',
-    //       I: {
-    //         value: 1245.32436534,
-    //         time: '12/8/2024, 11:15:18 am',
-    //       },
-    //       V: {
-    //         value: 28.123456789,
-    //         time: '2024-08-12T05:45:18.060000065Z',
-    //       },
-    //       power: 35022.82597692834,
-    //       ch1: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //       bi: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //     },
-    //     {
-    //       id: '00000001',
-    //       deviceName: 'Sakinaka New Gateway',
-    //       I: {
-    //         value: 1123.45678901,
-    //         time: '12/8/2024, 11:15:18 am',
-    //       },
-    //       V: {
-    //         value: 26.987654321,
-    //         time: '2024-08-12T05:45:18.061000066Z',
-    //       },
-    //       power: 30319.463466382513,
-    //       ch1: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //       bi: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //     },
-    //     {
-    //       id: '00000003',
-    //       deviceName: 'EM6436 Device',
-    //       I: {
-    //         value: 987.6543210899999,
-    //         time: '12/8/2024, 11:15:18 am',
-    //       },
-    //       V: {
-    //         value: 22.5432109876,
-    //         time: '2024-08-12T05:45:18.062000067Z',
-    //       },
-    //       power: 22264.899743146703,
-    //       ch1: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //       bi: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //     },
-    //     {
-    //       id: '00000002',
-    //       deviceName: '2 Channel converter',
-    //       I: {
-    //         value: 1056.78901234,
-    //         time: '12/8/2024, 11:15:18 am',
-    //       },
-    //       V: {
-    //         value: 23.2109876543,
-    //         time: '2024-08-12T05:45:18.063000068Z',
-    //       },
-    //       power: 24529.116718623627,
-    //       ch1: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //       bi: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //     },
-    //     {
-    //       id: '00000006',
-    //       deviceName: null,
-    //       I: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //       V: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //       power: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //       ch1: {
-    //         value: null,
-    //         time: null,
-    //       },
-    //       bi: {
-    //         value: 24.5678901234,
-    //         time: '2024-08-12T05:45:18.063000068Z',
-    //       },
-    //     },
-    //   ],
-    // };
-    // function convertData(input: any, key: any) {
-    //   // Initialize the result array
-    //   const result: any = [];
-    //   // Loop through each item in the energyparametersListTable array
-    //   input.forEach((item: any) => {
-    //     // Check if the key exists in the item and has a value that is not null
-    //     if (item[key] && item[key].value !== null && item[key].time !== null) {
-    //       result.push([
-    //         item[key].time, // Add the time
-    //         item[key].value, // Add the value
-    //       ]);
-    //     }
-    //   });
-    //   return { data: result };
-    // }
-    // const widgetContainer = document.getElementById('widgetContainer');
-    // const myChart = echarts.init(widgetContainer, null, {
-    //   renderer: 'canvas',
-    //   useDirtyRect: false,
-    // });
-    // let option = {
-    //   xAxis: {
-    //     type: 'time',
-    //     // data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-    //     axisLabel: {
-    //       formatter: {
-    //         hour: 'HH:mm',
-    //         day: 'MMM DD',
-    //         month: 'MMM',
-    //         year: 'YYYY',
-    //       },
-    //     },
-    //   },
-    //   yAxis: {
-    //     type: 'value',
-    //   },
-    //   legend: {
-    //     data: ['current', 'voltage'],
-    //   },
-    //   tooltip: {
-    //     shared: true,
-    //   },
-    //   series: [
-    //     // {
-    //     //   name: 'current',
-    //     //   data: [12, 13],
-    //     //   type: 'line',
-    //     // },
-    //     {
-    //       name: 'voltage',
-    //       data: convertData(data.energyparametersListTable, 'V').data,
-    //       type: 'line',
-    //     },
-    //   ],
-    // };
-    // console.log(
-    //   ' convertData ',
-    //   convertData(data.energyparametersListTable, 'V')
-    // );
-    // myChart.setOption(option);
+    this.getViewmapListener().subscribe((result) => {
+      const [
+        fieldKeys,
+        fieldViewIDs,
+        tableKeys,
+        tableViewIDs,
+        tableProjection,
+      ]: any = [[], [], [], [], []];
+      result.result.viewmaps.forEach((viewmap: any, ind: number) => {
+        const keys = getKeysFromViewMap(viewmap.view, {}, [], [], [], {});
+        console.log('KYEEEEES ', keys);
+        fieldKeys[ind] = keys[0];
+        fieldViewIDs[ind] = keys[1];
+        tableKeys[ind] = keys[2];
+        tableViewIDs[ind] = keys[3];
+        tableProjection[ind] = keys[4];
+      });
+      let AllfieldKeys = mergeArrayToObject(fieldKeys);
+      let AllfieldViews = mergeArraysToArray(fieldViewIDs);
+      console.log(
+        'VIEWMAPDATA ',
+        result,
+        AllfieldKeys,
+        AllfieldViews,
+        fieldKeys,
+        fieldViewIDs,
+        tableKeys,
+        tableViewIDs,
+        tableProjection,
+      );
+
+      const readData = {
+        orgs_id: '00000002',
+        users_id: '00000001',
+        roles_id: '00000001',
+        fields: AllfieldKeys,
+        fieldViews: AllfieldViews,
+        collection: 'dashboards',
+      };
+      this._backendService.readv4(readData).subscribe((readOutput) => {
+        console.log('readOutput ', readOutput);
+      });
+    });
+
+    // this.viewMapListener.next()
+    this.giveViewMap();
   }
   ngOnDestroy(): void {
     this.ctaListener?.unsubscribe();
@@ -958,6 +1005,84 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             },
           ],
         },
+      },
+    });
+  }
+
+  getViewmapListener() {
+    return this.viewMapListener.asObservable();
+  }
+  giveViewMap() {
+    this.viewMapListener.next({
+      result: {
+        viewmaps: [
+          {
+            _id: '00000808',
+            name: 'Dashboard 1 Viewmap',
+            source: 'devicetypes',
+            view: {
+              header: {
+                '00000763': {
+                  key: 'name',
+                  fieldviews_id: '00000030',
+                },
+              },
+              body: {
+                '00000314': {
+                  key: 'canvas',
+                  fieldviews_id: '00000031',
+                  elementType: 3,
+                  childs: {
+                    '00000315': {
+                      key: 'widget1',
+                      fieldviews_id: '00000034',
+                      viewMapId: '00000809',
+                    },
+                  },
+                },
+              },
+            },
+            viewType: 4,
+            state: 0,
+            orgs_id: ['00000002'],
+            type: '00000000',
+            isDefault: false,
+            createdBy: '00000001',
+            createdAt:
+              'Thu Aug 29 2024 14:36:56 GMT+0000 (Coordinated Universal Time)',
+            updatedAt: '2024-08-30T07:03:30.045Z',
+            __v: 0,
+          },
+          {
+            _id: '00000809',
+            name: 'Line Chart Viewmap',
+            source: 'devicetypes',
+            view: {
+              header: {
+                '00000320': {
+                  key: 'widgetTitle',
+                  fieldviews_id: '00000032',
+                },
+              },
+              body: {
+                '00000316': {
+                  key: 'lineChart',
+                  fieldviews_id: '00000033',
+                },
+              },
+            },
+            viewType: 4,
+            state: 0,
+            orgs_id: ['00000002'],
+            type: '00000000',
+            isDefault: false,
+            createdBy: '00000001',
+            createdAt:
+              'Thu Aug 29 2024 14:36:56 GMT+0000 (Coordinated Universal Time)',
+            updatedAt: '2024-08-30T07:03:30.045Z',
+            __v: 0,
+          },
+        ],
       },
     });
   }

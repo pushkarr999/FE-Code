@@ -170,7 +170,12 @@ export class UiBuilderComponent {
   >();
 
   ngOnInit(): void {
-    console.log('...inside init', this.gridKey, structuredClone(this.element));
+    console.log(
+      '...inside init',
+      structuredClone(this.gridsterPolicy),
+      this.gridKey,
+      structuredClone(this.element),
+    );
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -610,7 +615,11 @@ export class UiBuilderComponent {
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean') {
-          console.log('Magic mode is called in ui builder ', element);
+          console.log(
+            'Magic mode is called in ui builder ',
+            element,
+            this.gridKey,
+          );
           this.magicModeEnabled = element['isMagicEnabled'];
           if (this.magicModeEnabled) {
             this.gridstackEventListeners();
@@ -949,7 +958,7 @@ export class UiBuilderComponent {
     // console.log('This is init', this.grid.el);
 
     if (this.magicModeEnabled && this.grid) {
-      console.log('Condition true', this.grid);
+      console.log('Condition true', this.grid, this.gridKey);
       this.listeningGridEvents = true;
 
       this.grid.opts.disableDrag =

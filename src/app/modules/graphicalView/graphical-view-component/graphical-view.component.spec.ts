@@ -1,16 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { GraphicalViewComponent } from './graphical-view.component';
 
-import { CanvasViewComponentComponent } from './canvas-view-component.component';
-
-describe('CanvasViewComponentComponent', () => {
-  let component: CanvasViewComponentComponent;
-  let fixture: ComponentFixture<CanvasViewComponentComponent>;
+describe('GraphicalViewComponent', () => {
+  let component: GraphicalViewComponent;
+  let fixture: ComponentFixture<GraphicalViewComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [CanvasViewComponentComponent],
+      declarations: [GraphicalViewComponent],
     });
-    fixture = TestBed.createComponent(CanvasViewComponentComponent);
+    fixture = TestBed.createComponent(GraphicalViewComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

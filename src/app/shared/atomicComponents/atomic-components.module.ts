@@ -62,6 +62,7 @@ import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-mo
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
 import { CanvasComponent } from './canvas-component/canvas.component';
 import { WidgetBuilderComponent } from './widget-builder/widget-builder.component';
+import { WidgetRendererComponent } from './widget-renderer/widget-renderer.component';
 
 @NgModule({
   declarations: [
@@ -115,6 +116,7 @@ import { WidgetBuilderComponent } from './widget-builder/widget-builder.componen
     SaveFilterModalComponent,
     CanvasComponent,
     WidgetBuilderComponent,
+    WidgetRendererComponent,
   ],
   imports: [
     CommonModule,

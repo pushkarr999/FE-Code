@@ -973,6 +973,17 @@ export function mergeArrayOfObjects(arr: any) {
   }, {});
 }
 
+// Function above this not working so using this
+export function mergeArrayToObject(array: any) {
+  return array.reduce((accumulator: any, currentObject: any) => {
+    return { ...accumulator, ...currentObject };
+  }, {});
+}
+export function mergeArraysToArray(array: any) {
+  return array.reduce((accumulator: any, currentArray: any) => {
+    return [...accumulator, ...currentArray];
+  }, []);
+}
 export function updateKeyInViewMap(
   viewMap: any,
   fieldId: any,

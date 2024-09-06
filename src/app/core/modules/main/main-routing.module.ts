@@ -4,7 +4,6 @@ import { MainComponent } from './main/main.component';
 import { LoaderComponent } from 'src/app/shared/atomicComponents/loader/loader.component';
 import { AuthGuard } from '../auth/auth-guard';
 import { NoPageFoundComponent } from 'src/app/shared/atomicComponents/no-page-found/no-page-found.component';
-
 const routes: Routes = [
   {
     path: '',
@@ -30,7 +29,6 @@ const routes: Routes = [
       {
         canActivate: [AuthGuard],
         path: 'plot',
-        // component: GraphicalComponentComponent,
         loadChildren: () =>
           import('../../../modules/graphicalView/graphical-view.module').then(
             (m) => m.GraphicalViewModule,

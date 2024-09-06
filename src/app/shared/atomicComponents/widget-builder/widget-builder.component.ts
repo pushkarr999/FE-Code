@@ -1,7 +1,17 @@
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  HostListener,
+  Input,
+  OnDestroy,
+  OnInit,
+} from '@angular/core';
 import { EChartsOption } from 'echarts';
 import * as echarts from 'echarts';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { RESIZE_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
 
 const hours = [
   '12a',
@@ -44,7 +54,9 @@ const data = [[0, 0, 5], [0, 1, 1], [0, 2, 0], [0, 3, 0], [0, 4, 0], [0, 5, 0], 
   templateUrl: './widget-builder.component.html',
   styleUrls: ['./widget-builder.component.scss'],
 })
-export class WidgetBuilderComponent implements OnInit, AfterViewInit {
+export class WidgetBuilderComponent
+  implements OnInit, OnDestroy, AfterViewInit
+{
   @Input() option: EChartsOption = {
     tooltip: {
       position: 'top',
@@ -92,47 +104,51 @@ export class WidgetBuilderComponent implements OnInit, AfterViewInit {
       },
     ],
   };
-  // {
-  //   xAxis: {
-  //     type: 'time', // X-axis expects numerical values
-  //     name: 'a',
-  //   },
-  //   yAxis: {
-  //     type: 'value', // Y-axis expects categorical values
-  //     name: 'b',
-  //   },
-  //   tooltip: {
-  //     show: true,
-  //   },
-  //   series: [
-  //     {
-  //       data: [
-  //         [2, 1725345350],
-  //         [3, 1725345249],
-  //       ],
-  //       type: 'line', // Change to 'scatter' or 'bar' instead of 'line'
-  //       encode: {
-  //         x: 1, // Map property 'a' to x-axis
-  //         y: 0, // Map property 'b' to y-axis
-  //       },
-  //     },
-  //   ],
-  // };
   widgetHTMLElement!: HTMLElement;
   widget!: echarts.ECharts;
-
   @Input() widgetData!: any;
+  resizeTimeout!: ReturnType<typeof setTimeout>;
 
-  constructor(private _backendService: BackendService) {}
+  widgetResizeListener!: Subscription;
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    clearTimeout(this.resizeTimeout);
+    this.resizeTimeout = setTimeout(() => {
+      // console.log('chartting resize on window resize');
+      if (this.widget) this.widget.resize();
+    }, RESIZE_DEBOUNCE_TIME_IN_MS);
+  }
+  constructor(
+    private _backendService: BackendService,
+    private commonService: CommonService,
+  ) {}
   ngOnInit(): void {
-    console.log('$widgetBuilder Init');
+    console.log('$widgetBuilder Init ', this.widgetData);
     this.option = this.widgetData.options;
+    this.widgetResizeListener = this.commonService
+      .getWidgetResized()
+      .subscribe((id: string) => {
+        if (id == this.widgetData.widgetId) {
+          // have to put widget id ( field Id of widget in chart field)
+          console.log('$widgetBuilder resized ', this.widgetData, id);
+          if (this.widget) this.widget.resize();
+        }
+      });
+  }
+  ngOnDestroy(): void {
+    this.widgetResizeListener?.unsubscribe();
   }
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
       'widget' + this.widgetData._id,
     ) as HTMLElement;
-    console.log('$widgetBuilder afterview init ', this.widgetHTMLElement);
+    console.log(
+      '$widgetBuilder afterview init ',
+      this.widgetHTMLElement,
+      structuredClone(this.widgetHTMLElement.offsetWidth),
+      this.widgetHTMLElement.offsetWidth,
+    );
 
     this.widget = echarts.init(this.widgetHTMLElement, '', {
       renderer: 'canvas',
@@ -176,8 +192,14 @@ export class WidgetBuilderComponent implements OnInit, AfterViewInit {
       this.widget.setOption(this.option);
     }
     setTimeout(() => {
+      console.log(
+        '$widgetBuilder afterview init ',
+        this.widgetHTMLElement,
+        structuredClone(this.widgetHTMLElement.offsetWidth),
+        this.widgetHTMLElement.offsetWidth,
+      );
       this.widget.resize();
-    }, 1000);
+    }, 2000);
   }
   convertData(input: any, key: string) {
     // Initialize the result array

@@ -1,4 +1,5 @@
 import { EnumInterface, DataInterface } from '../interfaces/common.interface';
+export const RESIZE_DEBOUNCE_TIME_IN_MS = 500;
 
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
@@ -64,7 +65,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   30: 'COPY_TEXTBOX',
   31: 'CUSTOM_CHECKBOX',
   32: 'VALUE_OPTION',
-  33: 'GRAPHICAL_COMPONENT',
+  33: 'CANVAS',
+  34: 'WIDGETS',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -349,6 +351,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
   1: 'PAGINATOR',
   2: 'TABS_WITHOUT_PAGINATION',
+  3: 'CANVAS',
   5: 'INFO_CARDS',
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
