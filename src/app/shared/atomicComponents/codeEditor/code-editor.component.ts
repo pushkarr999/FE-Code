@@ -17,6 +17,7 @@ export class CodeEditorComponent implements AfterViewInit {
 
   @Input() inputValue!: any;
   @Input() element!: any;
+  @Input() magicModeEnabled!: boolean;
   aceEditor: any;
   // editorValue: any;
 

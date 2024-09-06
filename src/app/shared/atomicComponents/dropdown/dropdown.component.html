@@ -27,10 +27,10 @@
         [(ngModel)]="element.fValue"
         (openedChange)="(dropdown.toggle)"
         (selectionChange)="callDropDownCta($event, element)"
-        [placeholder]="element.fLabel"
+        [placeholder]="placeHolder"
       >
         <mat-option
-          *ngIf="element?.valueOptions?.length == 0 || !isLoading"
+          *ngIf="element?.valueOptions?.length == 0 && !isLoading"
           value="null"
           class="matOptions"
         >
