@@ -9,7 +9,8 @@
     >
       <mat-expansion-panel-header
         class="groupByHeader"
-        [ngStyle]="{ 'padding-left': groupId * 40 + 10 + 'px' }"
+        [ngStyle]="{ 'padding-left': group.groupId == 0 ? '' : group.groupId* 40 + 10 + 'px' }"
+        (click)="openPanel($event, group)"
       >
         <mat-panel-title>
           <div (click)="callCta(group)" class="alignGroup">
@@ -18,7 +19,7 @@
           <div class="margin-2-rem">
             <app-paginator
               *ngIf="group.check"
-              [element]="group.paginator"
+              [element]="getGroupElement(group)"
             ></app-paginator>
           </div>
           <!-- <app-paginator
@@ -31,12 +32,7 @@
       <div
         *ngIf="group.childs !== undefined"
         class="expansionPanelBody"
-        [ngStyle]="{
-          height:
-            group.childs.type == 'list'
-              ? group.childs.data.length * 32 + 'px'
-              : 'auto',
-        }"
+        [ngStyle]="{ 'height': group.parentHeight + 'px' }"
       >
         <app-table
           class="groupTableHeight"
@@ -46,6 +42,7 @@
           [printHeader]="false"
           [columnWidth]="columnWidth"
           [sfgData]="group.childs"
+          [fullData]="fullData"
         ></app-table>
       </div>
     </mat-expansion-panel>

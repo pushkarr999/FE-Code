@@ -38,18 +38,14 @@ export class MagicCheckboxComponent implements OnInit {
   }
   ngOnInit(): void {
     console.log('Element in checkbox ', this.element);
-    this.element.valueOptions?.forEach(openOption => {
-      if(this.element.fValue.includes(openOption.key))
-      {
+    this.element.valueOptions?.forEach((openOption) => {
+      if (this.element.fValue.includes(openOption.key)) {
         openOption.fValue = true;
+      } else {
+        openOption.fValue = false;
       }
-      else{
-        openOption.fValue = false;  
-      }
-    })
-console.log("$$ checkbox ",structuredClone(this.element.valueOptions));
-
-    
+    });
+    console.log('$$ checkbox ', structuredClone(this.element.valueOptions));
   }
 
   writeValue(input: any) {

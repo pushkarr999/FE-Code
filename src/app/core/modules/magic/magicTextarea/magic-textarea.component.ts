@@ -365,9 +365,16 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               ...this.selectedElement,
               [`${this.element.key}`]: {},
             };
-            console.log('Setting to selected element ', newCode);
-            this.selectedElement[`${this.element.key}`] = newCode;
+            this.selectedElement[`${this.element.key}`] = JSON.stringify(
+              structuredClone(newCode),
+            );
             // newCode=JSON.parse(newCode);
+            console.log(
+              'Setting to selected element ',
+              newCode,
+              typeof JSON.stringify(structuredClone(newCode)),
+              this.selectedElement[`${this.element.key}`],
+            );
             console.log(
               'THEMEEE',
               newCode,
@@ -380,7 +387,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             //  newCode = JSON.parse(newCode);
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
-              newCode,
+              JSON.stringify(structuredClone(newCode)),
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(

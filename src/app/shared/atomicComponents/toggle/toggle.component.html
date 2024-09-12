@@ -8,11 +8,15 @@
     >{{ element.label
     }}<span *ngIf="element.label && element.label.length > 0">:</span></label
   >
-  <label class="switch" matTooltipClass="custom-tooltip">
+
+  <label
+    class="switch"
+    (click)="valueChanged(!element.fValue)"
+    matTooltipClass="custom-tooltip"
+  >
     <input
       type="checkbox"
       [(ngModel)]="element.fValue"
-      (click)="onChange(element.fValue)"
       [disabled]="!element.canEdit || magicModeEnabled"
     />
     <span

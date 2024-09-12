@@ -35,6 +35,7 @@ import {
   flattenObj,
   isNotPresent,
   removeFromViewMap,
+  showAPIStatus,
   unflattenObject,
   updateKeyInViewMap,
 } from 'src/app/utilities/helpers';
@@ -62,6 +63,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   currentViewMapName: any;
   draggedItem: any;
   isDetailPage: boolean = this.router.url.includes('detail');
+  isListPage: boolean = this.router.url.includes('list');
   deleteFieldViewSubscription!: Subscription;
   deleteFieldSubscription!: Subscription;
   gridComponents!: GridStack;
@@ -92,6 +94,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       scroll: true,
     },
   };
+
   footerPolicy: { [key: string]: any } = {
     layout: {
       x: 0,
@@ -732,6 +735,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   newFieldGrid: any;
   componentGrid: any;
   isTypeCollection = false;
+  isNavBarPage = this.router.url.includes('navbar');
 
   constructor(
     private commonService: CommonService,
@@ -895,6 +899,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.activeTabIndex = 0;
 
     this.isDetailPage = this.router.url.includes('detail');
+    this.isNavBarPage = this.router.url.includes('navbar');this.isNavBarPage = this.router.url.includes('navbar');
 
     this.dataInMagicNavBarSubscription = this.commonService
       .getDatainMagicNavbar()
@@ -965,6 +970,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.disbaleFieldsBasedonUrl(val.url);
           this.activeTabIndex = 0;
           this.isDetailPage = this.router.url.includes('detail');
+   	  this.isNavBarPage = this.router.url.includes('navbar');
           this.selectTab(this.activeTabIndex, false);
 
           // const viewMapTabsVisible = [
@@ -976,7 +982,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // ];
           // this.viewMapTabProperties.forEach((value, index) => {
           //   value.isVisible = viewMapTabsVisible[index];
-            
+
           // });
         }
       }
@@ -1409,7 +1415,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     }
     this.getExistingFields();
-    if (this.checkTypeExist()) this.getTypes();
+    if (this.checkTypeExist() && !this.router.url.includes('navbar'))
+      this.getTypes();
     this.loadNavGrid();
     // console.log(
     //   'These are grid items updated',
@@ -1668,40 +1675,31 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     // const viewMapData
     const userCredentials = this.commonService.getUserCredentials();
+    data['_id'] = this.completeViewMap._id;
     const viewMapData = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: data,
+      data: [data],
       collection: 'viewmaps',
-      query: [['_id', 'in', [this.completeViewMap._id]]],
+      action: 1,
     };
     console.log('save clicked in viewMap tab', viewMapData);
     this.backendService.updateAPI(viewMapData).subscribe(
       (result) => {
         console.log('!! response from updateAPI', result);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(result.data, result.message),
+        );
       },
       (error) => {
         console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
       },
     );
   }
@@ -1739,15 +1737,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     );
     // return;
     const userCredentials = this.commonService.getUserCredentials();
+    let data = {
+      _id: this.selectedElement.fieldviews_id,
+      view: fieldviews,
+    };
     const fieldViewData = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: { view: fieldviews },
+      data: [data],
+      action: 1,
       collection: 'fieldviews',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.selectedElement.fieldviews_id]]],
+      // query: [['_id', 'in', [this.selectedElement.fieldviews_id]]],
     };
     console.log('fieldviewdata in magicnav', fieldViewData);
 
@@ -1764,17 +1767,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
         this.autoResizeTable(this.selectedElement.fieldviews_id || '');
         // this.notifyMain();
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Saved Successfully',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(fieldResult.data, fieldResult.message),
+        );
       },
       (error: any) => {
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
         console.log('!! error from updateAPI', error);
       },
     );
@@ -1866,21 +1868,24 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     fields = unflattenObject(fields);
     console.log('SAVE FIELDS ', fields);
     const userCredentials = this.commonService.getUserCredentials();
+    fields['_id'] = this.selectedElement._id;
     const fieldData = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: fields,
+      data: [fields],
       collection: 'fields',
+      action: 1,
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.selectedElement._id]]],
+      // query: [['_id', 'in', [this.selectedElement._id]]],
     };
     console.log('SAVE FIELD ', this.selectedElement, fieldData);
     // return;
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
         console.log('!! response from updateAPI', fieldResult);
+        console.log('viewmappold',this.completeViewMap.view);
         if (fields.key != this.selectedElement.key) {
           let shouldStop = updateKeyInViewMap(
             this.completeViewMap.view['body'],
@@ -1904,50 +1909,61 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               );
             }
           }
+          console.log('viewmappnew',this.completeViewMap.view);
+          
           const userCredentials = this.commonService.getUserCredentials();
+
+          let data = {
+            _id: this.completeViewMap._id,
+            view: this.completeViewMap.view,
+          };
           const viewMapData = {
             orgs_id: userCredentials.orgId,
             // departments_id: '00000001',
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
-            data: {
-              view: this.completeViewMap.view,
-            },
-
+            data: [data],
+            action: 1,
             collection: 'viewmaps',
             // "viewMapId": "00000001",
-            query: [['_id', 'in', [this.completeViewMap._id]]],
+            // query: [['_id', 'in', [this.completeViewMap._id]]],
           };
           this.backendService.updateAPI(viewMapData).subscribe(
             (result) => {
               console.log('!! response from updateAPI', result);
 
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isSuccess: true,
-                  title: 'Saved Successfully',
-                },
-              });
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(result.data, result.message),
+              );
               this.fieldsTabProperties[1].canEdit = false;
               this.commonService.changePage(0);
               this.commonService.setUpdate(this.completeViewMap.view);
             },
             (error) => {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], error.error.message),
+              );
               console.log('!! error from updateAPI', error);
             },
           );
         } else {
           this.commonService.setUpdate(this.completeViewMap.view);
-
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(fieldResult.data, fieldResult.message),
+          );
           this.commonService.changePage(0);
         }
 
         // this.notifyMain();
       },
       (error: any) => {
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
         console.log('!! error from updateAPI', error);
       },
     );

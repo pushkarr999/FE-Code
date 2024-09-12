@@ -71,6 +71,13 @@ export class IconRegistryService {
         '../assets/images/design_move.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'dragItemBlue',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/tdesign_move.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'model',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -79,9 +86,23 @@ export class IconRegistryService {
     );
 
     this.iconRegistry.addSvgIcon(
+      'removeUC',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/remove_black.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
       'valOptionDelete',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/valOptionDelete.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'valOptionDeleteUC',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/delete-black.svg', //svg resource
       ),
     );
 
@@ -102,6 +123,13 @@ export class IconRegistryService {
       'tickMark',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/check_icon.svg',
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'editWhite',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/edit_white.svg',
       ),
     );
 

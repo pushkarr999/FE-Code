@@ -2453,6 +2453,26 @@ export class MainComponent {
         ) {
           this.firstElement = currentChild;
         } else if (currentChild.valRepresentation === 14) {
+          const sortedChildY = Object.keys(currentChild['childs']).sort(
+            (a, b) =>
+              currentChild['childs'][a]['1240'].layout.y -
+              currentChild['childs'][b]['1240'].layout.y,
+          );
+          for (let i = 0; i < sortedChildY.length; i++) {
+            if (i == 0) {
+              currentChild['childs'][sortedChildY[i]]['1240'].layout = {
+                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
+                y: currentChild.layout.y + 1,
+              };
+            } else {
+              const previousLayout =
+                currentChild['childs'][sortedChildY[i - 1]]['1240'].layout;
+              currentChild['childs'][sortedChildY[i]]['1240'].layout = {
+                ...currentChild['childs'][sortedChildY[i]]['1240'].layout,
+                y: previousLayout.y + previousLayout.rows,
+              };
+            }
+          }
           this.getFirstModel(currentChild['childs']);
         }
       }

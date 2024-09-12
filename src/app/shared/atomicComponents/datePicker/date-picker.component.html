@@ -13,6 +13,7 @@
     [(ngModel)]="dateTimeInput"
     matInput
     [placeholder]="element.label || ''"
+    [disabled]="magicModeEnabled"
   />
   <mat-icon
     matSuffix
