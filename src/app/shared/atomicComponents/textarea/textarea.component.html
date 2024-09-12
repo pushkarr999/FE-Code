@@ -17,11 +17,28 @@
     *ngIf="element.visibility != 2"
   >
     <textarea
+    *ngIf="element['1240'].valRepresentation!=28"
       matInput
       class="textArea"
       (input)="inputChanges($event)"
       [placeholder]="element.label || ''"
       >{{ element.fValue }}</textarea
     >
+    <textarea
+    *ngIf="element['1240'].valRepresentation==28"
+      matInput
+      class="textArea"
+      [disabled]="true"
+      (input)="inputChanges($event)"
+      [placeholder]="element.label || ''"
+      >{{ element.fValue }}</textarea
+    >
   </mat-form-field>
+  <mat-icon
+    class="textAreaIcon"
+    *ngIf="element['1240'].valRepresentation==28"
+    [svgIcon]="'fullscreen'"
+    (click)="openModal()"
+    ></mat-icon>
+    <!-- [svgIcon]="element.fIcon" -->
 </div>

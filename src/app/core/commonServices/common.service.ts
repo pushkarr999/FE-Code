@@ -38,6 +38,7 @@ export class CommonService {
 
   dbConfigDetails!: any;
   accessToken!: string;
+  resourceId!: string;
   refreshToken!: string;
   authDetail!: any;
   orgList!: any[];
@@ -73,6 +74,8 @@ export class CommonService {
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
+  private fieldViewValRep = new Subject<any>();
+  private groupbyPaginationListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
@@ -114,6 +117,14 @@ export class CommonService {
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
   private filter!: { [key: string]: any };
+
+  setResourceID(value: string) {
+    this.resourceId = value;
+  }
+
+  getResourceID() {
+    return this.resourceId;
+  }
 
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
@@ -228,6 +239,13 @@ export class CommonService {
   }
   updateCheckBoxListener(data: any) {
     this.checkBoxListener.next(data);
+  }
+
+  setFieldViewValRep(oldValue: any, newValue:any){
+    this.fieldViewValRep.next({oldValue, newValue});
+  }
+  getFieldViewValRep() {
+    return this.fieldViewValRep.asObservable();
   }
   getCheckBoxListener() {
     return this.checkBoxListener.asObservable();
@@ -648,6 +666,14 @@ export class CommonService {
   changePage(page: number) {
     console.log('PAGE chnage event called in cs');
     this.pageListener.next(page);
+  }
+
+  getGroupbyPagination() {
+    return this.groupbyPaginationListener.asObservable();
+  }
+
+  setGroupbyPagination(data: { page: number; group: any }) {
+    this.groupbyPaginationListener.next(data);
   }
 
   getSelectListener() {

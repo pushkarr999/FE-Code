@@ -10,6 +10,7 @@
       <mat-expansion-panel-header
         class="groupByHeader"
         [ngStyle]="{ 'padding-left': groupId * 40 + 10 + 'px' }"
+        (click)="openPanel($event, group)"
       >
         <mat-panel-title>
           <div (click)="callCta(group)" class="alignGroup">
@@ -18,7 +19,7 @@
           <div class="margin-2-rem">
             <app-paginator
               *ngIf="group.check"
-              [element]="group.paginator"
+              [element]="getGroupElement(group)"
             ></app-paginator>
           </div>
           <!-- <app-paginator

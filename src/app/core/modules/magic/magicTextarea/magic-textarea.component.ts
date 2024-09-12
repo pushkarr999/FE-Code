@@ -364,8 +364,9 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               ...this.selectedElement,
               [`${this.element.key}`]: {},
             };
-            console.log('Setting to selected element ', newCode);
-            this.selectedElement[`${this.element.key}`] = newCode;
+            this.selectedElement[`${this.element.key}`] = JSON.stringify(
+              structuredClone(newCode),
+            );
             // newCode=JSON.parse(newCode);
             console.log(
               'THEMEEE',

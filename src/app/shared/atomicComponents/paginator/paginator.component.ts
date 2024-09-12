@@ -38,14 +38,36 @@ export class PaginatorComponent implements AfterViewInit {
 
   ngAfterViewInit() {}
 
-  goNextPage(shouldNotNavigate: boolean) {
+  goNextPage(event: MouseEvent, shouldNotNavigate: boolean) {
+    event.stopPropagation();
     if (!shouldNotNavigate) {
-      this.commonService.changePage(this.pageNumber + 1);
+      if (
+        typeof this.element.type === 'string' &&
+        this.element.type === 'group'
+      ) {
+        let data = { page: this.pageNumber + 1, group: this.element };
+        console.log('setting page number to ' + +this.pageNumber);
+
+        this.commonService.setGroupbyPagination(data);
+      } else {
+        this.commonService.changePage(this.pageNumber + 1);
+      }
     }
   }
-  goPreviousPage(shouldNotNavigate: boolean) {
+  goPreviousPage(event: MouseEvent, shouldNotNavigate: boolean) {
+    event.stopPropagation();
     if (!shouldNotNavigate) {
-      this.commonService.changePage(this.pageNumber - 1);
+      if (
+        typeof this.element.type == 'string' &&
+        this.element.type == 'group'
+      ) {
+        console.log('it is a group');
+
+        let data = { page: this.pageNumber - 1, group: this.element };
+        this.commonService.setGroupbyPagination(data);
+      } else {
+        this.commonService.changePage(this.pageNumber - 1);
+      }
     }
   }
 }

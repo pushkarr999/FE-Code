@@ -18,6 +18,10 @@ export class MagicDropdownComponent implements OnChanges {
   @Input() element!: FieldInterface;
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
   ngOnInit() {
+    console.log(
+      'property property of accordion ',
+      structuredClone(this.element),
+    );
     if (this.element.elementType == 8) {
       this.element['isMultiSelect'] = true;
     } else {
@@ -28,9 +32,9 @@ export class MagicDropdownComponent implements OnChanges {
       // this.selectEmitter.emit({
       //   value: this.element.fValue,
       // });
+      // this.element.fValue='1'
     }
     console.log('property property  ', structuredClone(this.element));
-    // this.element.fValue='6'
   }
   ngOnChanges(changes: SimpleChanges): void {
     // console.log(

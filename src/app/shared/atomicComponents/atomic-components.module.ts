@@ -47,7 +47,6 @@ import { ValOptionsComponent } from './valOptions/valOptions.component';
 import { PopupComponent } from './popup/popup.component';
 import { ImageComponent } from './image/image.component';
 import { CardComponent } from './card/card.component';
-import { FloatingWindowComponent } from './floatingWindow/floating-window.component';
 // import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directive';
 import { CodeEditorComponent } from './codeEditor/code-editor.component';
 import { DebounceClickDirective } from '../directives/debounceClick.directive';
@@ -60,6 +59,7 @@ import { NavBarModalComponent } from './navBarModal/navBarModal.component';
 // import { RelatedModalComponent } from './relatedModal/relatedModal.component';
 import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-modal.component';
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
+import { AddRecourceModalComponent } from './addResourceModal/add-recource-modal.component';
 import { LabelButtonComponent } from './label-button/label-button.component';
 
 @NgModule({
@@ -100,7 +100,6 @@ import { LabelButtonComponent } from './label-button/label-button.component';
     PopupComponent,
     ImageComponent,
     CardComponent,
-    FloatingWindowComponent,
     // ToolTipRendererDirective,
     CodeEditorComponent,
     CodeEditorComponent,
@@ -112,7 +111,8 @@ import { LabelButtonComponent } from './label-button/label-button.component';
     // RelatedModalComponent,
     DeleteFilterModalComponent,
     SaveFilterModalComponent,
-    LabelButtonComponent,
+    AddRecourceModalComponent,
+LabelButtonComponent,
   ],
   imports: [
     CommonModule,
@@ -161,7 +161,6 @@ import { LabelButtonComponent } from './label-button/label-button.component';
     ContainerComponent,
     FormBuilderComponent,
     FormWrapperComponent,
-    FloatingWindowComponent,
     PopupComponent,
     CodeEditorComponent,
     RadioButtonComponent,

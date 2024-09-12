@@ -37,6 +37,15 @@ export class MagicCheckboxComponent implements OnInit {
     console.log('toggle toggle', this.element);
   }
   ngOnInit(): void {
+    console.log('Element in checkbox ', this.element);
+    this.element.valueOptions?.forEach((openOption) => {
+      if (this.element.fValue.includes(openOption.key)) {
+        openOption.fValue = true;
+      } else {
+        openOption.fValue = false;
+      }
+    });
+    console.log('$$ checkbox ', structuredClone(this.element.valueOptions));
   }
 
   writeValue(input: any) {

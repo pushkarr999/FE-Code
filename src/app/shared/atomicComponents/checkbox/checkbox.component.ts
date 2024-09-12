@@ -21,9 +21,6 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
   ngOnInit(): void {
     this.element = structuredClone(this.element);
-    console.log('checkbox element', structuredClone(this.element));
-    console.log('Magic mode in checkbox component', this.magicModeEnabled);
-
     if (this.rowValue !== undefined) {
       if (this.element.valueOptions !== undefined)
         this.element.valueOptions[0].key =

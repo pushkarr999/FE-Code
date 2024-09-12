@@ -44,6 +44,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1440.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -52,6 +53,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1240.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -61,46 +63,52 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '11',
+        key: 11,
         label: 'Text Box',
         valRepresentation: 11,
         canEdit: true,
       },
 
       {
-        key: '0',
+        key: 0,
         label: 'Text',
         valRepresentation: 0,
         canEdit: true,
       },
       {
-        key: '8',
+        key: 8,
         label: 'Chip',
         valRepresentation: 8,
         canEdit: true,
       },
       {
-        key: '12',
+        key: 12,
         label: 'Text Area',
         valRepresentation: 12,
         canEdit: true,
       },
       {
-        key: '28',
+        key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
         canEdit: true,
       },
       {
-        key: '29',
+        key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
         canEdit: true,
       },
       {
-        key: '30',
+        key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
+        canEdit: true,
+      },
+      {
+        key: 20,
+        label: 'Dropdown',
+        valRepresentation: 20,
         canEdit: true,
       },
     ],
@@ -113,25 +121,25 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '20',
+        key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
         canEdit: true,
       },
       {
-        key: '20',
+        key: 20,
         label: 'Multi Dropdown',
         valRepresentation: 20,
         canEdit: true,
       },
       {
-        key: '6',
+        key: 6,
         label: 'Check Box',
         valRepresentation: 6,
         canEdit: true,
       },
       {
-        key: '13',
+        key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
         canEdit: true,
@@ -146,13 +154,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '11',
+        key: 11,
         label: 'Text Box',
         valRepresentation: 11,
         canEdit: true,
       },
       {
-        key: '0',
+        key: 0,
         label: 'Text',
         valRepresentation: 0,
         canEdit: true,
@@ -169,19 +177,19 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
     valueOptions: [
       {
-        key: '6',
+        key: 6,
         label: 'Check Box Single Select',
         valRepresentation: 6,
         canEdit: true,
       },
       {
-        key: '19',
+        key: 19,
         label: 'Toggle Button',
         valRepresentation: 19,
         canEdit: true,
       },
       {
-        key: '13',
+        key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
         canEdit: true,
@@ -196,25 +204,25 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '16',
+        key: 16,
         label: 'Date',
         valRepresentation: 16,
         canEdit: true,
       },
       {
-        key: '17',
+        key: 17,
         label: 'Time',
         valRepresentation: 17,
         canEdit: true,
       },
       {
-        key: '18',
+        key: 18,
         label: 'Date and Time',
         valRepresentation: 18,
         canEdit: true,
       },
       {
-        key: '0',
+        key: 0,
         label: 'Text',
         valRepresentation: 0,
         canEdit: true,
@@ -229,7 +237,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '1',
+        key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
         canEdit: true,
@@ -244,7 +252,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '1',
+        key: 1,
         label: 'Relation',
         canEdit: true,
       },
@@ -258,7 +266,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.defaultView',
     valueOptions: [
       {
-        key: '1',
+        key: 1,
         label: 'Jacob',
         canEdit: true,
       },
@@ -270,6 +278,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1240.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -278,6 +287,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1240.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -286,6 +296,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     label: 'Default View',
     key: '1240.defaultView',
     valueOptions: [],
+    placeholder: 'Choose a default view ',
     canEdit: true,
     disabled: false,
   };
@@ -318,19 +329,19 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       console.log('inside ngoninit element', this.element);
 
       (this.stringDropdown1240.fValue =
-        this.element['1240.valRepresentation'] + ''),
+        this.element['1240.valRepresentation']),
         (this.booleanDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.selectionDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.intFloatDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.dateTimeDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation'] ),
         (this.manyToOneDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.relatedDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + '');
+          this.element['1240.valRepresentation']);
     }
     this.filteredList = structuredClone(this.existingFieldList);
 
@@ -375,36 +386,73 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    let views = VIEW_MAP_TYPE;
-    if (this.element)
-      console.log(
-        'valRepresentation element abc: ',
-        this.element['1240.valRepresentation'],
-      );
-
+    console.log(' ACCORDION ON CHANGE ', this.selectedViews);
+    let views = [
+      {
+        key: 1,
+        canEdit: true,
+        label: 'List View',
+      },
+      {
+        key: 2,
+        canEdit: true,
+        label: 'Detail View',
+      },
+      {
+        key: 3,
+        canEdit: true,
+        label: 'Search View',
+      },
+    ];
     const defaultViewOption: any[] = [];
-    this.selectedViews?.forEach((view: any) => {
-      defaultViewOption.push({
-        key: view,
-        label: views[view],
-      });
+    // this.selectedViews?.forEach((view: any) => {
+    //   console.log("SELECTED VIEW ", view);
+
+    //   defaultViewOption.push({
+    //     key: view,
+    //     label: views[view].label,
+    //   });
+    // });
+
+    views.forEach((view) => {
+      console.log('$$$ defaultViewOption ', this.selectedViews, view.key);
+
+      if (this.selectedViews?.includes(view.key)) {
+        defaultViewOption.push({
+          key: view.key,
+          label: view.label,
+        });
+      }
     });
+    console.log('$$$ defaultViewOption ', defaultViewOption, this.element);
+
     if (this.element) {
-      (this.defaultViewDropdown1440.fValue = this.element['1440.defaultView']),
-        (this.defaultViewDropdown1240.fValue =
-          this.element['1240.defaultView']),
-        (this.defaultViewDropdown900.fValue = this.element['900.defaultView']),
-        (this.defaultViewDropdown600.fValue = this.element['600.defaultView']),
-        (this.defaultViewDropdown500.fValue = this.element['500.defaultView']),
+      (this.defaultViewDropdown1440.fValue =
+        this.element['1440.defaultView'] == undefined
+          ? ''
+          : this.element['1440.defaultView']),
+        (this.defaultViewDropdown1240.fValue = this.element['1240.defaultView']
+          ? this.element['1240.defaultView']
+          : ''),
+        (this.defaultViewDropdown900.fValue = this.element['900.defaultView']
+          ? this.element['900.defaultView']
+          : ''),
+        (this.defaultViewDropdown600.fValue = this.element['600.defaultView']
+          ? this.element['600.defaultView']
+          : ''),
+        (this.defaultViewDropdown500.fValue = this.element['500.defaultView']
+          ? this.element['500.defaultView']
+          : ''),
         (this.defaultViewDropdown1440.valueOptions = defaultViewOption);
       this.defaultViewDropdown1240.valueOptions = defaultViewOption;
       this.defaultViewDropdown900.valueOptions = defaultViewOption;
       this.defaultViewDropdown600.valueOptions = defaultViewOption;
       this.defaultViewDropdown500.valueOptions = defaultViewOption;
-
       console.log(
-        'valRepresentation element abc: ',
-        this.element['1240.valRepresentation'],
+        'defaultViewDropdown',
+        this.defaultViewDropdown1240.fValue,
+        this.defaultViewDropdown1440.fValue,
+        this.defaultViewDropdown500,
       );
       (this.stringDropdown1240.fValue =
         this.element['1240.valRepresentation'] + ''),
@@ -490,7 +538,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     // this.filteredList = tempList;
   }
   setProperty(value: any, key: string) {
-    console.log('visible', value, key);
+    console.log('visible magicacccc', value, key);
     this.element[key] = value;
   }
 

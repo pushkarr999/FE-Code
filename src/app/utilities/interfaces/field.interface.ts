@@ -11,7 +11,6 @@ export default interface FieldInterface {
   info?: string;
   isEditor?: boolean;
   role?: string;
-  // defaultView?: number;
   access?: any;
   accessControl?: boolean;
   isMultiSelect?: boolean;
@@ -125,6 +124,10 @@ export default interface FieldInterface {
   };
   relation?: {
     source: string;
+    localKey?:string;
+    projectionKey?:string;
+    queryKey?:string;
+    expr?:string;
   };
   groupChild?: { [key: string]: any };
   expr?: {

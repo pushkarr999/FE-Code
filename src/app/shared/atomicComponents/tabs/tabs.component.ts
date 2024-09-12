@@ -28,6 +28,7 @@ import {
   insertIntoViewMap,
   isNotPresent,
   removeFromViewMap,
+  showAPIStatus,
   unflattenObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -556,12 +557,16 @@ export class TabsComponent implements AfterViewInit {
                       // departments_id: '00000001',
                       users_id: userCredentials.userId,
                       roles_id: userCredentials.roleId,
-                      data: {
-                        view: this.viewMap,
-                      },
+                      action: 1,
+                      data: [
+                        {
+                          view: this.viewMap,
+                          _id: this.viewMapId.substring(0, 8),
+                        },
+                      ],
                       collection: 'viewmaps',
                       // "viewMapId": "00000001",
-                      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+                      // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
                     };
                     // update viewMap
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
@@ -570,27 +575,17 @@ export class TabsComponent implements AfterViewInit {
                         this.commonService.setCompleteViewMap(result.data);
                         // this.notifyMain();
                         this.updateCorrespondingPositionOfTabs(element);
-                        this.snackBar.openFromComponent(ToasterComponent, {
-                          duration: 5000,
-                          horizontalPosition: 'start',
-                          verticalPosition: 'bottom',
-                          data: {
-                            isSuccess: true,
-                            title: result.message,
-                          },
-                        });
+                        this.snackBar.openFromComponent(
+                          ToasterComponent,
+                          showAPIStatus(result.data, result.result.message),
+                        );
                       },
                       (error: any) => {
                         console.log('!! error from updateAPI', error);
-                        this.snackBar.openFromComponent(ToasterComponent, {
-                          duration: 5000,
-                          horizontalPosition: 'start',
-                          verticalPosition: 'bottom',
-                          data: {
-                            isError: true,
-                            title: error.error.message,
-                          },
-                        });
+                        this.snackBar.openFromComponent(
+                          ToasterComponent,
+                          showAPIStatus([], error.error.message),
+                        );
                       },
                     );
                   }
@@ -657,6 +652,7 @@ export class TabsComponent implements AfterViewInit {
       this.commonService.changePage(0);
     }
 
+    let changedData: any = [];
     for (let i = index + 1; i < childObjArray.length; i++) {
       let fields: FieldInterface = {};
       let fieldViews: FieldInterface = {};
@@ -669,46 +665,43 @@ export class TabsComponent implements AfterViewInit {
       );
       fieldViews = unflattenObject(fieldViews);
       fieldViews[1240].layout.x -= 1;
+
+      changedData.push({
+        view: { ...fieldViews },
+        _id: this.tabs[childObjArray[i]].fieldviews_id,
+      });
+    }
+
+    if (changedData.length > 0) {
       const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
         orgs_id: userCredentials.orgId,
         // departments_id: '00000001',
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
-        data: { view: { ...fieldViews } },
+        action: 1,
+        data: changedData,
         collection: 'fieldviews',
         // "viewMapId": "00000001",
-        query: [['_id', 'in', [this.tabs[childObjArray[i]].fieldviews_id]]],
+        // query: [['_id', 'in', [this.tabs[childObjArray[i]].fieldviews_id]]],
       };
 
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
           console.log('!! response from updateAPI', fieldViewResult);
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: fieldViewResult.message,
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+          );
 
-          if (i == childObjArray.length - 1) {
-            this.commonService.changePage(0);
-          }
+          this.commonService.changePage(0);
         },
         (error: any) => {
           console.log('!! error from updateAPI', error);
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: error.error.message,
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message),
+          );
           console.log('error while updating', error);
         },
       );
@@ -1056,12 +1049,16 @@ export class TabsComponent implements AfterViewInit {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        view: this.viewMap,
-      },
+      action: 1,
+      data: [
+        {
+          view: this.viewMap,
+          _id: this.viewMapId.substring(0, 8),
+        },
+      ],
       collection: 'viewmaps',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+      // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
@@ -1087,18 +1084,17 @@ export class TabsComponent implements AfterViewInit {
           field: floatingWindow as FloatingWindowInterface,
           action: 'create',
         });
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Successfully updated',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(result.data, result.message),
+        );
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], err.error.message),
+        );
         console.log('search error: ', err);
       },
     );
@@ -1142,65 +1138,6 @@ export class TabsComponent implements AfterViewInit {
 
   drop(event: CdkDragDrop<string[]>): void {
     moveItemInArray(this.tabChilds, event.previousIndex, event.currentIndex);
-  }
-
-  onTabChanged(item: any, element: any) {
-    clearTimeout(this.resizeTimeout);
-    this.resizeTimeout = setTimeout(() => {
-      if (this.magicModeEnabled && this.callUpdateTabApi) {
-        console.log('Tab Changed Happened', item);
-        let keys = Object.keys(this.tabs);
-        for (let child of keys) {
-          let clone = this.cloneTabs[child];
-          let og = this.tabs[child];
-          console.log(
-            'There is a change in',
-            og['1240'].layout,
-            clone['1240'].layout,
-            og.key,
-          );
-          if (clone['1240'].layout.x != og['1240'].layout.x) {
-            if (this.magicModeEnabled) {
-              let fields: FieldInterface = {};
-              let fieldViews: FieldInterface = {};
-              let extra = {};
-              getBifurcatedDataFromField(
-                flattenObj(og),
-                fields,
-                fieldViews,
-                extra,
-              );
-              fields = unflattenObject(fields);
-              fieldViews = unflattenObject(fieldViews);
-              extra = unflattenObject(extra);
-
-              const userCredentials = this.commonService.getUserCredentials();
-              const fieldViewData = {
-                orgs_id: userCredentials.orgId,
-                // departments_id: '00000001',
-                users_id: userCredentials.userId,
-                roles_id: userCredentials.roleId,
-                data: { view: { ...fieldViews } },
-                collection: 'fieldviews',
-                // "viewMapId": "00000001",
-                query: [['_id', 'in', [og.fieldviews_id]]],
-              };
-              console.log('fieldviewsDATA ', fieldViewData);
-              this.backendService.updateAPI(fieldViewData).subscribe(
-                (fieldViewResult: any) => {
-                  console.log('field updated', fieldViewResult);
-                },
-                (error: any) => {
-                  console.log('error while updating', error);
-                },
-              );
-            }
-          }
-        }
-        this.cloneTabs = structuredClone(this.element.childs);
-      }
-    }, 20);
-    console.log('Item changed', item, element);
   }
 
   OnDragStart(item: any, itemComponent: any) {
@@ -1337,50 +1274,54 @@ export class TabsComponent implements AfterViewInit {
 
         console.log('These are changed items in tab', items);
         this.commonService.setMagicModeLoaderListener(true);
+
+        let changedData: any = [];
         items.forEach((item: any, index: number) => {
           console.log('This is change', item);
-          this.reorderTab(item, index, items.length);
+          if (this.magicModeEnabled) {
+            console.log('This is the input', item);
+
+            let key = item.id || '';
+
+            if (key !== '') {
+              let fields: FieldInterface = {};
+              let fieldViews: FieldInterface = {};
+              let extra = {};
+              getBifurcatedDataFromField(
+                flattenObj(this.element.childs[key]),
+                fields,
+                fieldViews,
+                extra,
+              );
+
+              fieldViews = unflattenObject(fieldViews);
+
+              if (fieldViews['1240'].layout !== undefined) {
+                fieldViews['1240'].layout.x = item.y;
+              }
+
+              changedData.push({
+                view: { ...fieldViews },
+                _id: this.element.childs[key].fieldviews_id,
+              });
+            }
+          }
         });
-      });
-    }
-  }
 
-  reorderTab(item: GridStackNode, currentIndex: number, length: number) {
-    if (this.magicModeEnabled) {
-      console.log('This is the input', item);
+        if (changedData.length > 0) {
+          const userCredentials = this.commonService.getUserCredentials();
+          const fieldViewData = {
+            orgs_id: userCredentials.orgId,
+            // departments_id: '00000001',
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            action: 1,
+            data: changedData,
+            collection: 'fieldviews',
+            // "viewMapId": "00000001",
+            // query: [['_id', 'in', [this.element.childs[key].fieldviews_id]]],
+          };
 
-      let key = item.id || '';
-
-      if (key !== '') {
-        let fields: FieldInterface = {};
-        let fieldViews: FieldInterface = {};
-        let extra = {};
-        getBifurcatedDataFromField(
-          flattenObj(this.element.childs[key]),
-          fields,
-          fieldViews,
-          extra,
-        );
-
-        fieldViews = unflattenObject(fieldViews);
-
-        if (fieldViews['1240'].layout !== undefined) {
-          fieldViews['1240'].layout.x = item.y;
-        }
-
-        const userCredentials = this.commonService.getUserCredentials();
-        const fieldViewData = {
-          orgs_id: userCredentials.orgId,
-          // departments_id: '00000001',
-          users_id: userCredentials.userId,
-          roles_id: userCredentials.roleId,
-          data: { view: { ...fieldViews } },
-          collection: 'fieldviews',
-          // "viewMapId": "00000001",
-          query: [['_id', 'in', [this.element.childs[key].fieldviews_id]]],
-        };
-
-        if (this.element.childs[key].fieldviews_id != undefined) {
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
               console.log('!! response from updateAPI', fieldViewResult);
@@ -1391,42 +1332,6 @@ export class TabsComponent implements AfterViewInit {
                 this.element.childs,
               );
               this.cloneTabs = structuredClone(this.element.childs);
-              // this.tabs = structuredClone(this.cloneTabs)
-              console.log(
-                'hel1lo',
-                this.tabs,
-                structuredClone(this.element),
-                this.element.childs,
-              );
-
-              //   let elemente = document.getElementById('hamburger');
-              //   if(elemente){
-              //   if (this.grid) {
-              //     this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
-              //   }
-
-              //   let rowOptions: GridStackOptions = {
-              //     animate: false,
-              //     handle: '.drag',
-              //     disableDrag: false,
-              //     disableResize: true,
-              //     cellHeight: 32,
-              //     margin: 0,
-              //     minRow: Object.keys(this.element.childs).length,
-              //     maxRow: Object.keys(this.element.childs).length,
-              //     float: true,
-              //     acceptWidgets: false,
-              //     draggable: {
-              //       handle: '.dragIcon',
-              //       scroll: true,
-              //     },
-              //     resizable: {
-              //       handles: 'e, se, s, sw, w',
-              //     },
-              //   };
-              //   this.grid = GridStack.init(rowOptions, elemente);
-              //   console.log('reinit done', this.grid);
-              // }
 
               let keys = Object.keys(this.cloneTabs).sort((a, b) => {
                 const valueA = this.cloneTabs[a][1240].layout.x;
@@ -1438,47 +1343,26 @@ export class TabsComponent implements AfterViewInit {
                 (temp) => temp == this.activeTabKey,
               );
 
-              console.log(
-                'This is the active tab index',
-                this.activeTabKey,
-                this.activeTabIndex,
-                structuredClone(this.cloneTabs),
-                structuredClone(this.tabs),
-                keys,
+              this.commonService.setMagicModeLoaderListener(false);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(fieldViewResult.data, fieldViewResult.message),
               );
 
-              if (currentIndex == length - 1) {
-                this.commonService.setMagicModeLoaderListener(false);
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isSuccess: true,
-                    title: fieldViewResult.message,
-                  },
-                });
-              }
-              // this.opened()
               console.log('field updated', fieldViewResult);
             },
             (error: any) => {
               console.log('!! error from updateAPI', error);
               this.commonService.setMagicModeLoaderListener(false);
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isError: true,
-                  title: error.error.message,
-                },
-              });
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], error.error.message),
+              );
               console.log('error while updating', error);
             },
           );
         }
-      }
+      });
     }
   }
 
