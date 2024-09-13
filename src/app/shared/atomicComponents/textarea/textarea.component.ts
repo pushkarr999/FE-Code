@@ -1,6 +1,12 @@
 import { Component, Input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { PopupComponent } from '../popup/popup.component';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { MagicExpressionBuilderComponent } from 'src/app/core/modules/magic/magic-expression-builder/magic-expression-builder.component';
+import { ValOptionsComponent } from '../valOptions/valOptions.component';
 
 @Component({
   selector: 'app-textarea',
@@ -15,10 +21,308 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class TextareaComponent implements ControlValueAccessor {
+  constructor(
+    public dialogRef: MatDialogRef<PopupComponent>,
+    private dialog: MatDialog,
+    private commonService: CommonService,
+  ) {}
   @Input() element!: FieldInterface;
+  @Input() selectedElement!: any;
+  valOptions: any[] = [];
+  newDataSubscription!: Subscription;
+  isExpression: boolean = false;
+  isSelection: boolean = false;
+  @Input() activeTab!: number;
+  openExpressionBuilder() {
+    this.dialog.open(MagicExpressionBuilderComponent, {
+      height: '80%', // 55rem
+      width: '79%', // 35rem
+      panelClass: 'custom-panel-class',
+      data: { element: this.selectedElement },
+    });
+  }
+  openValOptions(valOptions: any) {
+    let action = 'edit';
+    this.dialog.open(ValOptionsComponent, {
+      height: '41.32rem',
+      width: '20rem',
+      data: { action, valOptions },
+    });
+  }
   ngOnInit() {
     if (this.element) {
+      this.selectedElement = structuredClone(this.element);
     }
+    // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
+    console.log('CELEMENT', this.selectedElement, this.selectedElement[1240], this.selectedElement['1240']);
+    if (
+      this.selectedElement['1240']?.valRepresentation ||
+      this.selectedElement?.['1240.valRepresentation'] || this.selectedElement[1240]?.valRepresentation
+    ) {
+      let selectedValRep = this.selectedElement[1240]?.valRepresentation
+        ? this.selectedElement['1240']?.valRepresentation
+        : this.selectedElement?.['1240.valRepresentation'];
+        console.log('CElement inside textarea', this.selectedElement,selectedValRep);
+      if (selectedValRep == 12) {
+        this.isExpression = true;
+        this.isSelection = false;
+      } else if (selectedValRep == 20) {
+        this.isSelection = true;
+        this.isExpression = false;
+        this.valOptions = this.selectedElement.valueOptions;
+      } else {
+        this.isExpression = false;
+        this.isSelection = false;
+      }
+      console.log('CElement inside textarea', this.selectedElement);
+    }
+  }
+
+  codeModalPolicy = {
+    '00000123': {
+      '1240': {
+        layout: {
+          x: 0,
+          y: 0,
+          rows: 50,
+          cols: 30,
+        },
+        theme: {},
+        elementType: 6,
+        visible: {
+          isVisible: true,
+          condition: {
+            dependentField: [],
+            expr: '',
+          },
+        },
+        valRepresentation: 28,
+        fIcon: 'devices',
+        label: 'Devices',
+        cta: {
+          click: {
+            type: 1,
+            detail: {
+              url: '',
+              view: '',
+              data: {
+                params: {
+                  collection: '',
+                },
+              },
+            },
+          },
+        },
+        visibility: 1,
+        canEdit: false,
+        key: 'fields',
+        _id: '00000002',
+        fieldviews_id: '00011959',
+        stroke: false,
+      },
+      key: 'fields',
+      fieldviews_id: '00011959',
+      cta: {
+        click: {
+          type: 1,
+          detail: {
+            url: '',
+            view: '',
+            data: {
+              params: {
+                collection: '',
+              },
+            },
+          },
+        },
+      },
+      _id: '00000002',
+      label: 'Fields',
+      placeholder: '',
+      valueType: 0,
+      valueOptions: [{}],
+      create: {
+        canStore: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      edit: {
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+        isEditable: true,
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      update: {
+        updateSource: 0,
+        sendToDevice: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      onDelete: {
+        type: 0,
+        value: null,
+      },
+      validation: [],
+      query: {
+        userQuery: [],
+        defaultQuery: [],
+      },
+      realTimeUpdate: true,
+      getSource: 0,
+      type: 0,
+      copyValue: true,
+      help: 'This is code',
+      relation: {},
+      dbConfig: {
+        dbType: 0,
+        source: 'some source',
+        index: false,
+      },
+      orgs: [
+        {
+          orgs_id: '00000004',
+          departments_id: '00000001',
+        },
+      ],
+      group: [],
+      systemField: true,
+      logChanges: true,
+      createdBy: '00000001',
+      modifiedBy: '00000002',
+      state: 0,
+      accessControl: true,
+      access: {
+        view: ['00000001'],
+        control: ['00000001'],
+      },
+      visibility: 1,
+      canEdit: false,
+      isVisible: true,
+    },
+  };
+
+  openModal() {
+    this.newDataSubscription = this.commonService
+      .getCodeUpdate()
+      .subscribe((newCode: any) => {
+        console.log('Code update...', structuredClone(newCode), typeof newCode);
+
+        // this.selectedElement['1240.theme'] = JSON.parse(newCode);
+        // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
+        // if (this.isExpression) {
+        //   console.log('setting expression ', this.selectedElement, newCode);
+        //   this.selectedElement['expr.user'] = newCode;
+        //   this.element.fValue = newCode;
+        // } else if (this.isSelection && this.activeTab == 3) {
+        //   console.log('setting selection', newCode);
+        //   this.selectedElement.valueOptions = newCode;
+        //   this.element.fValue = newCode;
+        //   console.log(this.element.fValue, 'aa');
+        // } else {
+          // if (
+          //   newCode != undefined && (newCode.includes('\n') ||
+          //   newCode.includes(' '))
+          // ) {
+          //   newCode = newCode.replace(/\n/g, '');
+
+          //   newCode = this.removeSpacesOutsideQuotes(newCode);
+          // }
+          if (newCode != undefined) {
+            console.log('New code before ', structuredClone(newCode), typeof newCode);
+            // this.element.fValue = JSON.stringify(structuredClone(newCode));
+            this.element.fValue=newCode
+            // newCode=this.cssStringToJson(newCode)
+            console.log('Stringify log', this.element.fValue, newCode);
+
+            this.selectedElement = {
+              ...this.selectedElement,
+              [`${this.element.key}`]: {},
+            };
+            this.selectedElement[`${this.element.key}`] = 
+              newCode
+          ;
+            // newCode=JSON.parse(newCode);
+            console.log(
+              'THEMEEE',
+              newCode,
+              this.element.fValue,
+              this.selectedElement[`${this.element.key}`],
+              this.element.key,
+              this.element,
+              this.selectedElement,
+            );
+
+            //  newCode = JSON.parse(newCode);
+            // this.commonService.setDatainMagicNavbar(
+            //   `${this.element.key}`,
+            //   newCode,
+            // );
+            this.newDataSubscription && this.newDataSubscription.unsubscribe();
+            // console.log(
+            //   'selected element',this.selectedElement,
+            //   structuredClone(newCode),
+            //   newCode.includes('\n'),
+          }
+          // );
+        // }
+      });
+    // if (this.isExpression && this.activeTab == 3) {
+    //   this.openExpressionBuilder();
+    //   return;
+    // } else if (this.isSelection && this.activeTab == 3) {
+    //   this.openValOptions(this.valOptions);
+    // } else {
+      console.log('callFunction ');
+      if (this.element.fValue == undefined) {
+        this.element.fValue = '{}';
+      }
+      console.log(
+        'openModal for theme',
+        structuredClone(this.element),
+        // structuredClone(this.selectedElement)
+      );
+      let theme = structuredClone(this.element.fValue);
+      if (!(typeof theme == 'string')) {
+        // theme = JSON.stringify(theme);
+      }
+
+      this.dialog.open(PopupComponent, {
+        height: '55rem', // 55rem
+        width: '35rem', // 35rem
+        data: {
+          buttonLabel: 'Save',
+          buttonIcon: 'save',
+          key: this.element.label,
+          // theme: '{xyz:abcd}',
+          theme: this.element.fValue,
+          elementType: 6,
+          buttonStyle: {
+            'background-color': '#282B2E !important',
+            height: '2rem !important',
+            width: '5rem !important',
+            color: '#30D5C8',
+
+            position: 'absolute',
+            right: '1.5rem',
+          },
+          modalPolicy: this.codeModalPolicy,
+          // toBeUpdated: this.selectedElement['1240.theme'],
+        },
+      });
+    // }
+    
   }
 
   inputChanges(event: any) {

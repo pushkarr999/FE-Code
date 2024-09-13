@@ -2,14 +2,16 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  EventEmitter,
   OnDestroy,
   OnInit,
+  Output,
   Renderer2,
 } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription } from 'rxjs';
 import {
   GridItemHTMLElement,
   GridStack,
@@ -66,6 +68,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isListPage: boolean = this.router.url.includes('list');
   deleteFieldViewSubscription!: Subscription;
   deleteFieldSubscription!: Subscription;
+  previousFieldView:any;
+  @Output() valRepresentationChanged = new EventEmitter<any>();
+  private saveFieldViewSubject = new Subject<any>();
+ 
   gridComponents!: GridStack;
   gridNewFields!: GridStack;
   roleList!: Array<{
@@ -94,7 +100,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       scroll: true,
     },
   };
-
   footerPolicy: { [key: string]: any } = {
     layout: {
       x: 0,
@@ -1118,6 +1123,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             | { field: FieldInterface; action: string; type?: number }
             | any,
         ) => {
+          this.previousFieldView = element.field; 
           console.log('GETSELECT LISTENer ', element);
           if (!isNotPresent(element.type))
             this.selectedElementType = element.type;
@@ -1735,6 +1741,22 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // fieldviews['1240'].theme.includes(`"\"`)
     );
     // return;
+    // this.previousFieldView= unflattenObject(previousFieldView)
+    if(fieldviews['1240']?.valRepresentation==12 || fieldviews['1240']?.valRepresentation==28){
+      fieldviews['1240'].layout.rows=2;
+    }else{
+      fieldviews['1240'].layout.rows=1;
+    }
+    console.log("BEfore comparingg", this.previousFieldView['1240']?.valRepresentation,fieldviews['1240']?.valRepresentation, this.previousFieldView, fieldviews  );
+    
+    if (this.previousFieldView['1240']?.valRepresentation !== fieldviews['1240']?.valRepresentation) {
+      console.log('valRepresentation has changed! Emitting...');
+      // this.valRepresentationChanged.emit({
+        let oldValue= this.previousFieldView
+        let newValue= fieldviews
+      // });
+      this.commonService.setFieldViewValRep(oldValue, newValue)
+    }
     const userCredentials = this.commonService.getUserCredentials();
     let data = {
       _id: this.selectedElement.fieldviews_id,

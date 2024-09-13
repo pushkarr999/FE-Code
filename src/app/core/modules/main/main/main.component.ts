@@ -2451,7 +2451,7 @@ export class MainComponent {
             currentChild.valRepresentation != 14) // CHECK IF ACCORDION
         ) {
           this.firstElement = currentChild;
-        } else if (currentChild.valRepresentation === 14) {
+        } else if (currentChild.valRepresentation === 14 && currentChild['childs']) {
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>
               currentChild['childs'][a]['1240'].layout.y -

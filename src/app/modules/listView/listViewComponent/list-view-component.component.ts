@@ -490,7 +490,6 @@ export class ListViewComponent implements OnInit {
   ]);
 
   columnWidth = 100;
-  groupId = 1;
   element = this.gridsterPolicy['body']['childs'];
   ngOnInit() {
     // this.collection = this.route;
@@ -557,16 +556,22 @@ export class ListViewComponent implements OnInit {
 
         this.activeGroupbyPage = data.page;
         this.isGroupPage = true;
-
-        const filteredObject = {
+        let filteredObject: any = {
           count: data.group.count,
           value: data.group.value,
           label: data.group.label,
           groupby: data.group.groupby,
           check: data.group.check,
           paginator: data.group.paginator,
-        };
-        console.log('fvalueee asdasd', filteredObject);
+        }
+        if(data.group.parent){
+          filteredObject["parent"]= data.group.parent
+
+        }
+
+
+
+        console.log(this.activeGroupbyPage,'fvalueee asdasd from getgroupby', filteredObject);
         // if (groupp.length != 0) this.currGrp = groupp[0];
         this.commonService.setSelectedGroupBy(filteredObject);
         this.commonService.setExpansionOpenGroupBy(filteredObject);
@@ -1070,7 +1075,6 @@ export class ListViewComponent implements OnInit {
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         console.log('list view data...', structuredClone(this.viewMap.body));
-
         if (this.sfgData.type === 'list') {
           // Global field and fieldviews
           this.commonService.setTempFieldsAndFieldViews({
@@ -1150,6 +1154,7 @@ export class ListViewComponent implements OnInit {
         this.commonService.setMagicModeLoaderListener(false);
         this.commonService.setTableDataLoader(false);
         this.isListViewLoading = false;
+        this.isGroupPage=false
         this.activeGroupbyPage = 1;
       },
       (error: any) => {
@@ -1311,6 +1316,9 @@ export class ListViewComponent implements OnInit {
       if (obj.query != undefined && obj.query?.length > 0) {
         query = obj.query;
         this.filterObj.query = obj.query;
+      }
+      else{
+        this.filterObj.query = ''
       }
       if (obj.groupBy != undefined && obj.groupBy?.length > 0) {
         this.filterObj.groupBy = obj.groupBy;

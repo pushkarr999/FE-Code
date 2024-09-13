@@ -74,7 +74,7 @@ export class CommonService {
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
-
+  private fieldViewValRep = new Subject<any>();
   private groupbyPaginationListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
@@ -239,6 +239,13 @@ export class CommonService {
   }
   updateCheckBoxListener(data: any) {
     this.checkBoxListener.next(data);
+  }
+
+  setFieldViewValRep(oldValue: any, newValue:any){
+    this.fieldViewValRep.next({oldValue, newValue});
+  }
+  getFieldViewValRep() {
+    return this.fieldViewValRep.asObservable();
   }
   getCheckBoxListener() {
     return this.checkBoxListener.asObservable();

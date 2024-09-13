@@ -122,6 +122,19 @@
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
+                &&(item.type!=6&&item.type!=7&&item.type!=8)
+              "
+            ></app-dropdown>
+            <app-dropdown
+              [formControlName]="item['1240'].key"
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                item.isVisible &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
+                &&(item.type==6||item.type==7||item.type==8)
               "
             ></app-dropdown>
             <app-checkbox
@@ -217,7 +230,17 @@
                   'DATE_PICKER'
               "
             ></app-date-picker>
-
+           <app-textarea *ngIf="
+           !item.hidden &&
+           item['1240'].valRepresentation &&
+           
+           VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+             'CODE_EDITOR'"
+             style="height: 5rem;"
+             [element]="item"
+             [selectedElement]="selectedElement"
+            [activeTab]="activeTabIndex"
+             ></app-textarea>
             <app-timepicker
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
@@ -230,7 +253,7 @@
                   'TIME_PICKER'
               "
             ></app-timepicker>
-            <app-code-editor
+            <!-- <app-code-editor
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
               [formControlName]="item.key"
@@ -241,7 +264,8 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'CODE_EDITOR'
               "
-            ></app-code-editor>
+            ></app-code-editor> -->
+
             <app-container
               [element]="item"
               [gridKey]="item._id"
