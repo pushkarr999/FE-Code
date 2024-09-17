@@ -45,6 +45,10 @@
   border: 1px solid #30d5c8;
   background-color: var(--magic-cards-dragging-background-color);
 }
+.cardsWithLabel:active:not(.disabled) {
+  background-color: var(--magic-cards-dragging-background-color);
+  color: white;
+}
 .cardsWithLabel {
   height: 2.5rem;
   padding-inline: 0.75rem;

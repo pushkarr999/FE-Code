@@ -18,6 +18,26 @@ export class IconRegistryService {
         '../assets/images/circum_edit.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'removeWhite',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/removeWhite.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'valOptionEdit',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/ValOptionEdit.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'saveBlue',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/saveBlue.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'noDeviceAdded',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -51,6 +71,13 @@ export class IconRegistryService {
         '../assets/images/design_move.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'dragItemBlue',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/tdesign_move.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'model',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -59,9 +86,23 @@ export class IconRegistryService {
     );
 
     this.iconRegistry.addSvgIcon(
-      'valOptionDelete',
+      'removeUC',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/remove_black.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      '',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/valOptionDelete.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'valOptionDeleteUC',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/delete-black.svg', //svg resource
       ),
     );
 
@@ -82,6 +123,13 @@ export class IconRegistryService {
       'tickMark',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/check_icon.svg',
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'editWhite',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/edit_white.svg',
       ),
     );
 
@@ -248,9 +296,28 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'graph',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/graph.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'kebab',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/kebab.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'modalcross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/modalcross.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'navbar',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/navbar.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(
@@ -305,6 +372,24 @@ export class IconRegistryService {
       'next',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/Next.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'fetch',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fetch.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'paginatorNext',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/PaginatorNext.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'paginatorPrevious',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/PaginatorPrevious.svg', //svg resource
       ),
     );
 

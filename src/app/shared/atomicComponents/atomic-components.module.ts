@@ -47,7 +47,6 @@ import { ValOptionsComponent } from './valOptions/valOptions.component';
 import { PopupComponent } from './popup/popup.component';
 import { ImageComponent } from './image/image.component';
 import { CardComponent } from './card/card.component';
-import { FloatingWindowComponent } from './floatingWindow/floating-window.component';
 // import { ToolTipRendererDirective } from '../directives/tooltip-renderer.directive';
 import { CodeEditorComponent } from './codeEditor/code-editor.component';
 import { DebounceClickDirective } from '../directives/debounceClick.directive';
@@ -57,9 +56,15 @@ import { NoPageFoundComponent } from './no-page-found/no-page-found.component';
 import { FilterContentComponent } from './filterContent/filter-content.component';
 import { CustomCheckBoxComponent } from './customCheckBox/custom-check-box.component';
 import { NavBarModalComponent } from './navBarModal/navBarModal.component';
-import { RelatedModalComponent } from './relatedModal/relatedModal.component';
+// import { RelatedModalComponent } from './relatedModal/relatedModal.component';
 import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-modal.component';
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
+import { AddRecourceModalComponent } from './addResourceModal/add-recource-modal.component';
+import { LabelButtonComponent } from './label-button/label-button.component';
+import { CanvasComponent } from './canvas-component/canvas.component';
+import { WidgetBuilderComponent } from './widget-builder/widget-builder.component';
+import { WidgetRendererComponent } from './widget-renderer/widget-renderer.component';
+import { AddWidgetModalComponent } from './addWidgetModal/add-widget-modal.component';
 
 @NgModule({
   declarations: [
@@ -99,19 +104,23 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     PopupComponent,
     ImageComponent,
     CardComponent,
-    FloatingWindowComponent,
     // ToolTipRendererDirective,
-    ValOptionsComponent,
     CodeEditorComponent,
     CodeEditorComponent,
     RadioButtonComponent,
     NoPageFoundComponent,
     FilterContentComponent,
     CustomCheckBoxComponent,
-    NavBarModalComponent,
-    RelatedModalComponent,
+    //NavBarModalComponent,
+    // RelatedModalComponent,
     DeleteFilterModalComponent,
     SaveFilterModalComponent,
+    AddRecourceModalComponent,
+    LabelButtonComponent,
+    CanvasComponent,
+    WidgetBuilderComponent,
+    WidgetRendererComponent,
+    AddWidgetModalComponent,
   ],
   imports: [
     CommonModule,
@@ -160,15 +169,14 @@ import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.co
     ContainerComponent,
     FormBuilderComponent,
     FormWrapperComponent,
-    FloatingWindowComponent,
     PopupComponent,
     CodeEditorComponent,
     RadioButtonComponent,
     FilterContentComponent,
-    NavBarModalComponent,
-    RelatedModalComponent,
+    // NavBarModalComponent,
+    //RelatedModalComponent,
     TableGroupByComponent,
-    ValOptionsComponent,
+    CanvasComponent,
   ],
 })
 export class AtomicComponentsModule {}

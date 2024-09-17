@@ -12,6 +12,6 @@ export interface IGroupBy {
   label: string | number;
   check: boolean;
   parent?: string;
-  group?: any;
+  groupby?: any;
   paginator?: any;
 }

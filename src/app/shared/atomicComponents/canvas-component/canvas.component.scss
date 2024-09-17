@@ -1,0 +1,21 @@
+.canvasHeaderHC {
+  display: flex;
+  height: 2rem;
+  width: calc(100% - 2rem);
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-inline: 1rem;
+}
+
+.canvasIcons {
+  display: flex;
+}
+
+.widget {
+  border: 1px solid #0000001f;
+}
+.widgetBuilder {
+  width: 100%;
+  height: 100%;
+}

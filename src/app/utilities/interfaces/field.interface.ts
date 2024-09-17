@@ -120,6 +120,7 @@ export default interface FieldInterface {
   visibleType?: number[];
   dbConfig?: {
     source: string;
+    collectionType: boolean;
   };
   relation?: {
     source: string;
@@ -129,4 +130,7 @@ export default interface FieldInterface {
     user: string;
     default: string;
   };
+  selected?: boolean;
+  systemField?: boolean;
+  defaultView?: number;
 }

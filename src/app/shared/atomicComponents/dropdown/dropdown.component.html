@@ -2,7 +2,7 @@
   <label
     class="dropdownLabel"
     *ngIf="element.visibility != 3"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    [ngClass]="{ 'disabled-label': !element.canEdit || magicModeEnabled }"
     >{{ element.label
     }}<span
       *ngIf="
@@ -15,16 +15,19 @@
     *ngIf="element.visibility != 2"
     appearance="outline"
     class="dropDownInputField"
-    [ngClass]="{ disabled: !element.canEdit }"
+    [ngClass]="{
+      disabled: !element.canEdit || magicModeEnabled,
+      maxWidth: element.visibility != 3,
+    }"
   >
     <div class="dropdown">
       <mat-select
         #dropdown
-        [disabled]="!element.canEdit"
+        [disabled]="!element.canEdit || magicModeEnabled"
         [(ngModel)]="element.fValue"
         (openedChange)="(dropdown.toggle)"
         (selectionChange)="callDropDownCta($event, element)"
-        [placeholder]="element.fLabel"
+        [placeholder]="placeHolder"
       >
         <mat-option
           *ngIf="element?.valueOptions?.length == 0 && !isLoading"
@@ -32,9 +35,15 @@
           class="matOptions"
         >
           <mat-icon
+            *ngIf="isLoading"
             class="iconStyle buttonLoader"
             [svgIcon]="'buttonLoader'"
           ></mat-icon>
+          <span
+            *ngIf="element?.valueOptions?.length == 0 && !isLoading"
+            class="no-data"
+            >No Data</span
+          >
         </mat-option>
         <div *ngFor="let data of element.valueOptions">
           <mat-option [value]="data.key" *ngIf="data.label != ''">{{

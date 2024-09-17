@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
+import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { CommonService } from './common.service';
 
@@ -9,31 +9,10 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(
-    private http: HttpClient,
-    private commonService: CommonService,
-  ) {}
+  constructor(private http: HttpClient, private commonService: CommonService) {}
 
-  // read(data: any): Observable<any> {
-  //   // const accessToken = localStorage.getItem('accessToken') as string;
-  //   let headers: HttpHeaders = new HttpHeaders();
-  //   headers = headers.append('Content-Type', 'application/json');
-  //   // headers = headers.append('token', accessToken);
+  postmanMockUrl = 'https://e6c3733e-c0cf-4960-b49a-e8bae184a145.mock.pstmn.io';
 
-  //   return this.http.post<{
-  //     message: string;
-  //   }>(backendUrl + 'read', data, { headers });
-  // }
-  // readv2(data: any): Observable<any> {
-  //   // const accessToken = localStorage.getItem('accessToken') as string;
-  //   let headers: HttpHeaders = new HttpHeaders();
-  //   headers = headers.append('Content-Type', 'application/json');
-  //   // headers = headers.append('token', accessToken);
-
-  //   return this.http.post<{
-  //     message: string;
-  //   }>(backendUrl + 'newread', data, { headers });
-  // }
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -45,6 +24,19 @@ export class BackendService {
     return this.http.post<{
       message: string;
     }>(backendUrl + 'read', data, { headers });
+  }
+
+  getWidgetData(data: any): Observable<any> {
+    console.log('readv4', data);
+    // const accessToken = localStorage.getItem('accessToken') as string;
+    const accessToken = this.commonService.getToken().accessToken as string;
+
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    headers = headers.append('token', accessToken);
+    return this.http.post<{
+      message: string;
+    }>('http://192.168.0.116:3002/api/read', data, { headers });
   }
   getAccessTokenFromRefresh(data: any): Observable<any> {
     console.log('GET TOKEN', data);
@@ -65,7 +57,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -127,7 +119,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'update', data, { headers });
+    }>(backendUrl + 'v2/update', data, { headers });
   }
 
   delete(data: any): Observable<any> {
@@ -161,7 +153,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -182,7 +174,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -215,6 +207,61 @@ export class BackendService {
     return this.http.post<{
       message: string;
     }>(backendUrl + 'auth/forgotpassword', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  mockGetView(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>(this.postmanMockUrl + '/getView', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  // mockGetView(data: any): Observable<any> {
+  //   let headers: HttpHeaders = new HttpHeaders();
+  //   headers = headers.append('Content-Type', 'application/json');
+  //   return this.http.post<{
+  //     message: string;
+  //   }>('http://192.168.0.104:3010/api/getView', data, {
+  //     headers,
+  //     observe: 'response',
+  //   });
+  // }
+
+  mockFirstRead(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>(this.postmanMockUrl + '/firstRead', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  mockSecondRead(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>(this.postmanMockUrl + '/secondRead', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  mockGetWidgetViewMap(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>(this.postmanMockUrl + '/getViewWidget', data, {
       headers,
       observe: 'response',
     });

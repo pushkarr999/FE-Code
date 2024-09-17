@@ -8,6 +8,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  font-family: Poppins;
+  font-weight: 500;
   color: var(--magic-toolbar-title-color);
 }
 
@@ -46,6 +48,16 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 130%;
+    color: #e3e6e8 !important;
+    top: -2px;
+    position: relative;
+  }
+
+  ::ng-deep .mat-mdc-select-placeholder {
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 130%;
     color: #adb5bd !important;
     top: -2px;
     position: relative;
@@ -59,9 +71,7 @@
     --mdc-outlined-text-field-focus-outline-color: #30d5c8;
     --mdc-outlined-text-field-outline-color: #63666a;
     --mdc-outlined-text-field-hover-outline-color: #30d5c8;
-    --mdc-outlined-text-field-disabled-outline-color: var(
-      --textbox-border-disabled-color
-    );
+    --mdc-outlined-text-field-disabled-outline-color: #63666a;
     background-color: var(--magic-textbox-background-color);
   }
 
@@ -133,6 +143,26 @@
   width: 0.5rem;
 }
 
+::ng-deep .mat-mdc-select-panel:has(.optionDiv) {
+  max-height: 300px; /* Set the maximum height to enable scrolling */
+  overflow-y: auto; /* Enable vertical scrolling */
+
+  /* Custom scrollbar styles */
+  &::-webkit-scrollbar {
+    width: 6px;
+    flex-shrink: 0;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #373a3d;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #4c4d50;
+    border-radius: 12px;
+  }
+}
+
 .magicDropdownContainer {
   display: flex;
   flex-direction: column;
@@ -162,9 +192,7 @@
     }
   }
 }
-::ng-deep
-  .cdk-overlay-pane:not(.mat-mdc-select-panel-above)
-  div.mat-mdc-select-panel:has(.optionDiv) {
+::ng-deep .cdk-overlay-pane div.mat-mdc-select-panel:has(.optionDiv) {
   background-color: #4c4d50 !important;
   // .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
   //   background-color: #4c4d50 !important;
@@ -192,6 +220,7 @@
   }
   .mat-mdc-option .mdc-list-item__primary-text {
     color: #e3e6e8 !important;
+    font-family: poppins;
   }
   .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
   .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {

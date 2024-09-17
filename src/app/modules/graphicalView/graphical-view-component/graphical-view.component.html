@@ -1,0 +1,27 @@
+<div class="listViewComponent" *ngIf="!isViewLoading">
+  <div class="headerListView" *ngIf="!isMagicModeEnabled">
+    <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
+    <app-ui-builder
+      class="header"
+      [bgColor]="'#fff'"
+      *ngIf="dashBoardViewMap && dashBoardViewMap.view"
+      [gridsterPolicy]="dashBoardViewMap.view['header']"
+      [unitOptions]="gridOptions"
+      [gridKey]="'canvasHeader'"
+      [totalColumns]="12"
+    ></app-ui-builder>
+  </div>
+
+  <div class="bodyListView">
+    <app-ui-builder
+      [bgColor]="'#fff'"
+      *ngIf="dashBoardViewMap && dashBoardViewMap.view"
+      [gridsterPolicy]="dashBoardViewMap.view['body']"
+      [unitOptions]="gridOptions"
+      [gridKey]="'canvasBody'"
+      [totalColumns]="1"
+    ></app-ui-builder>
+  </div>
+</div>
+
+<div *ngIf="isViewLoading" class="overlayLoader"></div>

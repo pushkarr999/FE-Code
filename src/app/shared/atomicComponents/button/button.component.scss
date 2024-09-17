@@ -8,6 +8,8 @@
   border: 0;
   cursor: pointer;
   border-radius: 4px;
+  font-family: poppins;
+  overflow: hidden;
 }
 .modalButton {
   color: var(--body-regular);
@@ -25,10 +27,20 @@
   background-color: var(--button-hover-color);
 }
 
-.button:active {
+.buttonStyle:active {
   background-color: var(--button-click-color);
 }
+.disabled {
+  background-color: black !important;
+}
 
+.buttonStyle:disabled {
+  stroke: var(--button-disabled-color);
+}
+
+.buttonStyle:active {
+  background-color: var(--button-click-color);
+}
 .iconStyle {
   justify-content: center;
   align-content: center;
@@ -47,10 +59,12 @@
 
 .labelButton {
   margin: 0.25rem;
+  font-family: "Poppins";
   color: inherit;
   font-size: var(--button-font-size);
   font-weight: var(--button-font-weight);
   line-height: var(--button-line-height);
+  overflow: hidden;
 }
 
 .strokeClass {

@@ -28,6 +28,7 @@ export class MagicDropdownComponent implements OnChanges {
       // this.selectEmitter.emit({
       //   value: this.element.fValue,
       // });
+      // this.element.fValue='1'
     }
     console.log('property property  ', structuredClone(this.element));
   }

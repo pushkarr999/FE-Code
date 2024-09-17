@@ -47,7 +47,6 @@
 
 .tableHeight {
   height: 100%;
-  overflow: auto;
 }
 
 .disable-select {
@@ -144,4 +143,15 @@
 
 .width-200 {
   width: 200px !important;
+}
+
+.emptyPage {
+  height: 100%;
+  width: 100%;
+
+  top: 20%;
+  left: 25%;
+  position: relative;
+  height: 40%;
+  width: 40%;
 }

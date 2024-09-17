@@ -91,6 +91,7 @@ export class NavbarComponent implements AfterViewInit {
   // @Input() policy: any;
   @Input() navBarPolicy!: ViewMapInterface;
   @Input() viewMap!: ViewMapInterface;
+  @Input() viewMapId!: string;
   @Input() policy: { [key: string]: { [key: string]: FieldInterface } } = {};
   @Input() magicMode: boolean = false;
   ngOnInit() {
@@ -235,9 +236,9 @@ export class NavbarComponent implements AfterViewInit {
         }
       }
     });
-    console.log('MAHIC Toggle MAHIC Toggle ', this.magicMode);
-    this.magicMode = this.commonService.getMagicMode();
-    console.log('Updated Magic Mode', this.magicMode);
+    // console.log('MAHIC Toggle MAHIC Toggle ', this.magicMode);
+    // this.magicMode = this.commonService.getMagicMode();
+    // console.log('Updated Magic Mode', this.magicMode);
 
     this.commonService
       .getMagicModeToggle()

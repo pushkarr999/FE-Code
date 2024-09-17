@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ElementRef } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
@@ -14,10 +14,13 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   convertArrayToObject,
+  deepMerge,
   flattenObj,
   getKeysFromViewMap,
   makeGridsterPolicy,
   newGETFormat,
+  showAPIStatus,
+  unflattenObject,
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -35,14 +38,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   genericViewMap!: ViewMapInterface;
   genericViewMapId: string = '';
   viewMapTypes!: any;
-
+  resourceType!: string;
   isGenericSelected: boolean = true;
   resourceId!: string;
   viewMapKey!: string;
   collection!: string;
   genericContainerHeight: number = 0;
   isMagicModeEnabled: boolean = false;
-  isBodyLoading!: boolean;
+  isBodyLoading: boolean = true;
   noViewMapFound: boolean = false;
   fields!: FieldInterface[];
   fieldViews!: FieldInterface[];
@@ -62,6 +65,22 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       body: {},
       footer: {},
     };
+  gridstackHeaderOptions: any = {
+    staticGrid: true,
+    animate: false,
+    handle: '.drag',
+    disableDrag: false,
+    disableResize: true,
+    cellHeight: 16,
+    margin: 0,
+    float: true,
+    minRow: 10,
+    acceptWidgets: false,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+  };
   isLoading: Boolean = true;
   subscription!: Subscription;
   pageListener!: Subscription;
@@ -92,7 +111,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.isMagicModeEnabled = true;
     }
     setTimeout(() => {
-      this.getViewMap();
+      //! HARDCODE FOR ADD RECORD
+      if (this.resourceId == 'addRecord') {
+        this.getViewMap('00000000', true, false);
+      } else if (this.resourceId == 'addResource') {
+        this.getViewMap('00000000', true, false, true);
+        this.getViewMap(this.resourceType, false, false, true);
+      } else {
+        this.getViewMap();
+      }
     }, 2000);
 
     this.pageListener = this.commonService
@@ -143,8 +170,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRoute.queryParams.subscribe((params) => {
+      if (params['resourceType'] != undefined) {
+        this.resourceType = params['resourceType'];
+      }
       if (params['resourceId'] != undefined) {
         this.resourceId = params['resourceId'];
+
+        this.commonService.setResourceID(this.resourceId);
       } else if (params['magic'] != 'true') {
         console.log(
           'route parameter ',
@@ -153,6 +185,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           typeof params['magic'],
           this.route.url,
         );
+
         const url = this.route.url.replace('detail', 'list');
         this.route.navigateByUrl(url);
       }
@@ -209,6 +242,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           case 'updateAPI':
             this.updateAPI(element);
             break;
+          case 'addResource':
+            this.addResource(element);
+            break;
+          case 'addRecord':
+            this.addRecord(element);
+            break;
           case 'globalSubmit':
             this.globalSubmit(element);
             break;
@@ -228,6 +267,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     type?: string,
     isGeneric?: boolean,
     getViewMapFromToggle?: boolean,
+    addResource?: boolean,
   ) {
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -263,6 +303,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.viewMapTypes.push([]);
           this.viewMapTypes.push([]);
         }
+
+        //this if handles no data condition where there is no type specific viewmap
+        if (result.result.viewmaps.length == 1 && addResource == undefined) {
+          this.noViewMapFound = true;
+        }
+
         result.result.viewmaps.forEach((data: any) => {
           if (data.type !== '00000000') {
             completeViewMap = data;
@@ -300,7 +346,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           let projection = fieldKeys;
           let fieldviews_id: string[] = fieldViewIDs || [];
 
-          this.getViewData(query, projection, fieldviews_id);
+          this.getViewData(query, projection, fieldviews_id, isGeneric);
         }
       },
       (error) => {
@@ -491,6 +537,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             });
           }
           this.genericContainerHeight = this.genericContainerHeight * 24;
+
           console.log('These are rows in common', this.genericContainerHeight);
         }
         if (this.viewMap) {
@@ -508,12 +555,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           'New gridster after footer',
           structuredClone(this.gridsterPolicy),
         );
+        this.commonService.setMagicModeLoaderListener(false);
         if (isGeneric) {
           this.makeGenericPolicy();
         } else this.makePolicy();
       },
       (error) => {
         console.log('!! error from read', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.isBodyLoading = false;
         this.isLoading = false;
       },
@@ -585,20 +634,24 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     console.log('New gridster', structuredClone(this.genericGridsterPolicy));
     this.isBodyLoading = false;
   }
+
   updateAPI(item: FieldInterface) {
     console.log('commented because  deprecated');
-    return;
-    // const userCredentials = this.commonService.getUserCredentials();
-    // const updateData = {
-    //   orgs_id: userCredentials.orgId,
-    //   // departments_id: '00000001',
-    //   users_id: userCredentials.userId,
-    //   roles_id: userCredentials.roleId,
-    //   data: convertArrayToObject(item.fValue),
-    //   collection: this.collection,
-    //   viewMapId: '00000002',
-    //   query: [['_id', 'in', [this.resourceId]]],
-    // };
+    const userCredentials = this.commonService.getUserCredentials();
+    let data = convertArrayToObject(item.fValue);
+    data['_id'] = this.resourceId;
+    const updateData = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: [data],
+      collection: this.collection,
+      // query: [['_id', 'in', [this.resourceId]]],
+    };
+
+    console.log('This is the payload', updateData);
+
     // this.isBodyLoading = true;
     // this.backendService.updateAPI(updateData).subscribe(
     //   (result: any) => {
@@ -633,6 +686,107 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     // );
   }
 
+  addRecord(element: FieldInterface) {
+    if (this.resourceId == 'addRecord') {
+      let updateFields: any = {};
+
+      let formValues = this.commonService.getGlobalSave();
+      let keys = Object.keys(formValues);
+
+      if (keys.length > 0) {
+        for (let key of keys) {
+          let unflattenObj = unflattenObject(formValues[key]);
+          updateFields = deepMerge(unflattenObj, updateFields);
+        }
+      }
+
+      const userCredentials = this.commonService.getUserCredentials();
+      const updateData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: [updateFields],
+        collection: this.collection,
+        viewMapId: this.genericViewMapId,
+        action: 1,
+        // query: [['_id', 'in', [this.resourceId]]],
+      };
+
+      if (Object.keys(updateFields).length > 0) {
+        console.log('updated data in global save', updateData);
+        this.isBodyLoading = true;
+        this.backendService.write(updateData).subscribe(
+          (result: any) => {
+            this.isBodyLoading = false;
+          },
+          (error) => {
+            console.log('!! error from updateAPI', error);
+            this.isBodyLoading = false;
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], ''),
+            );
+          },
+        );
+      }
+      console.log('Add Record has been called', updateFields);
+    } else {
+      this.globalSubmit(element);
+    }
+  }
+
+  addResource(element: FieldInterface) {
+    if (this.resourceId == 'addResource') {
+      let updateFields: any = {};
+
+      let formValues = this.commonService.getGlobalSave();
+      let keys = Object.keys(formValues);
+
+      if (keys.length > 0) {
+        for (let key of keys) {
+          let unflattenObj = unflattenObject(formValues[key]);
+          updateFields = deepMerge(unflattenObj, updateFields);
+          console.log('Add resource has been called', unflattenObj);
+        }
+      }
+      let typeCollection =
+        this.collection.substring(0, this.collection.length - 1) + 'types_id';
+      updateFields[typeCollection] = this.resourceType;
+      console.log('Add resource has been called', updateFields);
+      const userCredentials = this.commonService.getUserCredentials();
+      const updateData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: [updateFields],
+        collection: this.collection,
+        viewMapId: this.genericViewMapId,
+        action: 1,
+        // query: [['_id', 'in', [this.resourceId]]],
+      };
+
+      if (Object.keys(updateFields).length > 0) {
+        console.log('updated data in global save', updateData);
+        this.isBodyLoading = true;
+        this.backendService.write(updateData).subscribe(
+          (result: any) => {
+            this.isBodyLoading = false;
+          },
+          (error) => {
+            console.log('!! error from updateAPI', error);
+            this.isBodyLoading = false;
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], ''),
+            );
+          },
+        );
+      }
+    } else {
+      this.globalSubmit(element);
+    }
+  }
+
   globalSubmit(element: FieldInterface) {
     console.log(
       'Global Submit has been called',
@@ -640,27 +794,30 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.resourceId,
     );
 
-    let updateFields = {};
+    let updateFields: any = {};
 
     let formValues = this.commonService.getGlobalSave();
     let keys = Object.keys(formValues);
 
     if (keys.length > 0) {
       for (let key of keys) {
-        updateFields = { ...updateFields, ...formValues[key] };
+        let unflattenObj = unflattenObject(formValues[key]);
+        updateFields = deepMerge(unflattenObj, updateFields);
       }
     }
 
     const userCredentials = this.commonService.getUserCredentials();
+    updateFields['_id'] = this.resourceId;
     const updateData = {
       orgs_id: userCredentials.orgId,
-      departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: updateFields,
-      source: this.collection,
+      data: [updateFields],
+      collection: this.collection,
+      typeId: this.viewMapType,
       viewMapId: this.viewMapId,
-      query: [['_id', 'in', [this.resourceId]]],
+      action: 1,
+      // query: [['_id', 'in', [this.resourceId]]],
     };
 
     console.log('updated data in global save', updateData);
@@ -673,27 +830,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.data = { ...this.data, ...updatedData };
         this.makePolicy();
         this.commonService.clearGlobalSave();
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 2000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(result.data, result.message),
+        );
       },
       (error) => {
         console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 2000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'An error occurred',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], ''),
+        );
       },
     );
   }

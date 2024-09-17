@@ -1,4 +1,5 @@
 import { EnumInterface, DataInterface } from '../interfaces/common.interface';
+export const RESIZE_DEBOUNCE_TIME_IN_MS = 500;
 
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
@@ -63,6 +64,10 @@ export const VAL_REPRESENTATION: EnumInterface = {
   29: 'PASSWORD_TEXTBOX',
   30: 'COPY_TEXTBOX',
   31: 'CUSTOM_CHECKBOX',
+  32: 'VALUE_OPTION',
+  33: 'CANVAS',
+  34: 'WIDGETS',
+  35: 'WIDGET_CARD',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -330,6 +335,12 @@ export const FIELDVIEW_PROPERTIES = [
   '2000.fIcon',
   '1240.canEdit',
 
+  '500.visibility',
+  '600.visibility',
+  '900.visibility',
+  '1240.visibility',
+  '1440.visibility',
+
   '1240',
   'cta',
   'affected',
@@ -341,10 +352,13 @@ export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
   1: 'PAGINATOR',
   2: 'TABS_WITHOUT_PAGINATION',
+  3: 'CANVAS',
   5: 'INFO_CARDS',
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
   8: 'DROPDOWN_WITH_MULTISELECT',
+  9: 'MAGIC_ICON_BUTTON',
+  10: 'SINGLE_CHECKBOX',
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
@@ -401,8 +415,6 @@ export const NEW_FIELDS_DATA: DataInterface = {
           display: 'flex !important',
           'align-items': 'center !important',
           'justify-content': 'flex-start !important',
-          'padding-left': '0.5rem',
-          gap: '0.5rem',
         },
         layout: {
           rows: 1,
@@ -749,7 +761,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
 export const NEW_COMPONENT_DATA: DataInterface = {
   0: [
     {
-      type: 3,
+      type: 103,
       // key: 'FORM1' + Math.random() * 10000000, //! REMOVE THIS LINE WHEN BACKEND IS FIXED
       dbConfig: {
         source: 'devices',
@@ -797,6 +809,32 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+  4: [
+    {
+      type: 108,
+      // key: 'FORM1' + Math.random() * 10000000,
+      dbConfig: {
+        source: 'navbars',
+        index: false,
+        primaryKey: '_id',
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 33,
+        visibility: 2,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 10,
+          cols: 2,
+        },
+      },
+    },
+  ],
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
@@ -817,7 +855,7 @@ export const FORM_FIELDS: DataInterface = {
 
 export const CONTAINER_FIELDS: DataInterface = {
   newFields: [],
-  components: ['0'],
+  components: ['0', '4'],
   existingField: false,
 };
 
@@ -837,7 +875,7 @@ export const GROUPBY_FIELDS: DataInterface = {
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
-    ['0', '1'],
+    ['0', '1', '4'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
@@ -896,7 +934,25 @@ export const COMPONENT_LIST: any = [
     help: 'accordion',
     defaultDisabled: true,
   },
+  {
+    icon: 'graph',
+    id: 4,
+    help: 'canvas',
+    defaultDisabled: true,
+  },
 ];
+
+//!THIS SHOULD COME FROM WIDGET DATA
+export const DEFAULT_WIDGET_DIMENSIONS: any = {
+  '00000001': {
+    rows: 5,
+    cols: 5,
+  },
+  '00000002': {
+    rows: 5,
+    cols: 5,
+  },
+};
 
 export const NEW_FIELD_LIST: any = [
   {
@@ -1129,3 +1185,51 @@ export const NEW_FIELD_LIST: any = [
 ];
 
 export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
+
+export const API_SUCCESS = [200, 201, 202, 204, 205, 206, 207];
+export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429];
+
+//? Information responses
+export const CONTINUE: number = 100;
+export const SWITCHING_PROTOCOL: number = 101;
+export const EARLY_HINTS: number = 103;
+
+//* Successful responses
+export const SUCCESSFUL: number = 200;
+export const CREATED: number = 201;
+export const ACCEPTED: number = 202;
+// 203 NON-AUTHORITATIVE INFORMATION
+export const NO_CONTENT: number = 204;
+export const RESET_CONTENT: number = 205;
+export const PARTIAL_CONTENT: number = 206;
+export const MULTI_STATUS: number = 207;
+
+//? Redirection messages
+export const MULTIPLE_CHOICES: number = 300;
+export const MOVED_PERMANENTLY: number = 301;
+export const FOUND: number = 302;
+export const SEE_OTHER: number = 303;
+export const NOT_MODIFIED: number = 304;
+export const TEMPORARY_REDIRECT: number = 307;
+export const PERMANENT_REDIRECT: number = 308;
+
+//! Client error responses
+export const BAD_REQUEST: number = 400;
+export const UNAUTHORIZED: number = 401;
+export const PAYMENT_REQUIRED: number = 402;
+export const FORBIDDEN: number = 403;
+export const NOT_FOUND: number = 404;
+export const NOT_ALLOWED: number = 405;
+export const NOT_ACCEPTABLE: number = 406;
+// 407 Proxy Authentication Required
+export const REQUEST_TIMEOUT: number = 408;
+export const DUPLICATE: number = 409;
+export const GONE: number = 410;
+// 412 Precondition Failed
+export const TOO_MANY_REQUESTS: number = 429;
+
+//! Server error responses
+export const INTERNAL_SERVER_ERROR: number = 500;
+export const BAD_GATEWAY: number = 502;
+export const SERVICE_UNAVAILABLE: number = 503;
+export const GATEWAY_TIMEOUT: number = 504;

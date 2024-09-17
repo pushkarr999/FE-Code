@@ -1,9 +1,11 @@
-<div class="listViewComponent">
+<div class="listViewComponent" *ngIf="!isListViewLoading">
   <div class="headerListView" *ngIf="!isMagicModeEnabled">
     <app-breadcrumb></app-breadcrumb>
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder
+      style="height: 97px; display: block"
       [bgColor]="'#fff'"
+      [gridstackOptions]="gridstackHeaderOptions"
       [gridsterOptions]="gridsterOptions"
       [gridsterPolicy]="gridsterPolicy['header']"
       [gridKey]="'header'"
@@ -14,13 +16,8 @@
   </div>
 
   <div class="bodyListView">
-    <div class="overlayLoader" *ngIf="isLoading">
-      <app-loader class="loader"></app-loader>
-    </div>
-
     <app-ui-builder
-      *ngIf="!isLoading"
-      [bgColor]="'#F9FAFA'"
+      [bgColor]="'#FFFFFF'"
       [gridsterOptions]="gridsterOptions"
       [gridsterPolicy]="gridsterPolicy['body']"
       [tableData]="tableData"
@@ -33,5 +30,6 @@
   </div>
 </div>
 
+<div *ngIf="isListViewLoading" class="overlayLoader"></div>
 <!-- <app-form></app-form> -->
 <!-- <app-form-builder></app-form-builder> -->

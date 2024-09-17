@@ -1,5 +1,6 @@
 import { CommonService } from '../core/commonServices/common.service';
 import {
+  API_SUCCESS,
   DEFAULT_VALUE_OF_TYPES,
   keysToInsertInsideScreen,
   screenSizes,
@@ -123,12 +124,13 @@ export const makeGridsterPolicy = (
           );
         }
       }
+
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
       };
     }
-    if (policy[element].key && data && data[policy[element].key || '']) {
+    if (policy[element].key && data && policy[element].key) {
       console.log('Assign fValue', data, policy[element].key);
       if (
         commonService?.getSelectedGroupBy() &&
@@ -160,12 +162,19 @@ export const makeGridsterPolicy = (
         // }
       } else {
         if (type === 'group' && currentGroup != null) {
-          const data1 = data[policy[element].key || ''];
-          policy[element].fValue = data1.map((d1: any) => {
-            return { ...d1, group: structuredClone(currentGroup) };
-          });
+          if (policy[element].key !== undefined) {
+            let data1 = data[policy[element].key || ''];
+            policy[element].fValue = data1.map((d1: any) => {
+              return { ...d1, group: structuredClone(currentGroup) };
+            });
+          }
         } else {
-          policy[element].fValue = data[policy[element].key || ''];
+          //THIS IS FOR MANY TO ONE FIELDS VALUE MAPPING
+          if (policy[element].key !== undefined && policy[element].type == 7) {
+            policy[element].fValue = data[policy[element].key || ''].key;
+            policy[element].valueOptions = [data[policy[element].key || '']];
+          } else if (policy[element].key !== undefined)
+            policy[element].fValue = data[policy[element].key || ''];
         }
       }
     }
@@ -190,6 +199,17 @@ export const makeGridsterPolicy = (
         activePage,
         commonService,
       );
+    }
+    if (fields[fieldIndex] !== undefined && fields[fieldIndex].type == 7) {
+      policy[element].cta = {
+        click: {
+          type: 0,
+          detail: {
+            url: 'm2o',
+          },
+        },
+      };
+      console.log('This is the related field', policy[element]);
     }
   }
   return policy;
@@ -250,6 +270,8 @@ export const addDataToFvalue = (
   groupByChild: any,
   type: string | null = null,
   filter: any = null,
+  activePage: number,
+  pageSize: number,
 ) => {
   for (let fV of fValue) {
     const selectedGroup = commonService.getSelectedGroupBy();
@@ -274,7 +296,7 @@ export const addDataToFvalue = (
         groupByChild.data = groupByChild.data.map((dt: any) => {
           dt = { ...dt, parent: groupByChild.parent };
           if (type === 'group' && filter != null) {
-            dt = { ...dt, group: structuredClone(filter) };
+            dt = { ...dt, groupby: structuredClone(filter) };
           }
           return dt;
         });
@@ -282,7 +304,8 @@ export const addDataToFvalue = (
         fValue[selectedGroupByIndex].check = true;
         fValue[selectedGroupByIndex].paginator = {
           ...selectedGroup.paginator,
-          fValue: groupByChild.data.length,
+          pageNumber: activePage,
+          fValue: pageSize,
         };
       } else {
         if (!!fV.childs) {
@@ -292,6 +315,8 @@ export const addDataToFvalue = (
             groupByChild,
             type,
             filter,
+            activePage,
+            pageSize,
           );
         }
       }
@@ -679,6 +704,7 @@ export const getKeysFromObject = (
   tableKeys?: { key: string; elementType: number }[] | undefined,
   tableViewIds?: string[],
   tableProjection?: any,
+  canvasKeys?: any,
 ) => {
   if (mapObject !== undefined) {
     for (let obj in mapObject) {
@@ -720,8 +746,14 @@ export const getKeysFromObject = (
               mapObject[obj].key,
               tableKeys,
               tableViewIds,
+              canvasKeys,
             );
-          } else {
+          } else if (mapObject[obj].elementType == 3) {
+            if (
+              canvasKeys !== undefined &&
+              !canvasKeys.includes(mapObject[obj].key)
+            )
+              canvasKeys.push(mapObject[obj].key);
             keys[mapObject[obj].key] = 1;
             getKeysFromObject(
               mapObject[obj].childs,
@@ -730,6 +762,19 @@ export const getKeysFromObject = (
               '',
               tableKeys,
               tableViewIds,
+              canvasKeys,
+            );
+          } else {
+            console.log('Reached here', mapObject[obj], obj);
+            keys[mapObject[obj].key] = 1;
+            getKeysFromObject(
+              mapObject[obj].childs,
+              keys,
+              fieldviews,
+              '',
+              tableKeys,
+              tableViewIds,
+              canvasKeys,
             );
           }
         } else {
@@ -740,6 +785,7 @@ export const getKeysFromObject = (
             '',
             tableKeys,
             tableViewIds,
+            canvasKeys,
           );
         }
       } else {
@@ -759,6 +805,33 @@ export const getKeysFromObject = (
   }
 };
 
+export const getFieldViewsOfCanvas = (
+  viewMap: any,
+  canvasKey: string,
+  fieldViewsId: any,
+) => {
+  if (viewMap !== undefined) {
+    for (let obj in viewMap) {
+      if (viewMap[obj].key == canvasKey) {
+        if (
+          !isNotPresent(viewMap[obj].childs) &&
+          viewMap[obj].childs !== undefined
+        ) {
+          for (let childs in viewMap[obj].childs) {
+            fieldViewsId.push(viewMap[obj].childs[childs].fieldviews_id);
+          }
+        }
+      }
+      if (
+        !isNotPresent(viewMap[obj].childs) &&
+        viewMap[obj].childs !== undefined
+      ) {
+        getFieldViewsOfCanvas(viewMap[obj].childs, canvasKey, fieldViewsId);
+      }
+    }
+  }
+};
+
 export const getKeysFromViewMap = (
   viewMap: ViewMapInterface,
   keys: any,
@@ -766,6 +839,7 @@ export const getKeysFromViewMap = (
   tableKeys?: { key: string; elementType: string }[] | any,
   tableViewIds?: string[],
   tableProjection?: any,
+  canvasKeys?: any,
 ) => {
   if (!isNotPresent(viewMap['header'])) {
     let header: { [key: string]: viewMapHelperInterface } = viewMap['header'];
@@ -777,6 +851,7 @@ export const getKeysFromViewMap = (
       tableKeys,
       tableViewIds,
       tableProjection,
+      canvasKeys,
     );
   }
   if (!isNotPresent(viewMap['body'])) {
@@ -789,6 +864,7 @@ export const getKeysFromViewMap = (
       tableKeys,
       tableViewIds,
       tableProjection,
+      canvasKeys,
     );
   }
   if (!isNotPresent(viewMap['footer'])) {
@@ -801,9 +877,10 @@ export const getKeysFromViewMap = (
       tableKeys,
       tableViewIds,
       tableProjection,
+      canvasKeys,
     );
   }
-  return [keys, fieldviews, tableKeys, tableViewIds];
+  return [keys, fieldviews, tableKeys, tableViewIds, canvasKeys];
 };
 
 export const getProjectionFromKeys = (keys: string[]) => {
@@ -879,6 +956,26 @@ export const insertIntoViewMap = (
       }
       if (!isNotPresent(viewMap[key].childs)) {
         insertIntoViewMap(viewMap[key].childs, gridKey, obj, id);
+      }
+    }
+  }
+};
+
+export const insertOptionsAndDataIntoWidget = (
+  policy: any,
+  widgetKey: string,
+  options: any,
+) => {
+  if (policy !== undefined) {
+    let keys = Object.keys(policy);
+    for (let key of keys) {
+      if (policy[key].key == widgetKey) {
+        console.log('Matching Key Found', policy[key]);
+
+        policy[key]['options'] = options;
+      }
+      if (!isNotPresent(policy[key].childs)) {
+        insertOptionsAndDataIntoWidget(policy[key].childs, widgetKey, options);
       }
     }
   }
@@ -973,6 +1070,17 @@ export function mergeArrayOfObjects(arr: any) {
   }, {});
 }
 
+// Function above this not working so using this
+export function mergeArrayToObject(array: any) {
+  return array.reduce((accumulator: any, currentObject: any) => {
+    return { ...accumulator, ...currentObject };
+  }, {});
+}
+export function mergeArraysToArray(array: any) {
+  return array.reduce((accumulator: any, currentArray: any) => {
+    return [...accumulator, ...currentArray];
+  }, []);
+}
 export function updateKeyInViewMap(
   viewMap: any,
   fieldId: any,
@@ -1145,7 +1253,11 @@ export function jsonToInfix(json: any) {
 
     if (expression.hasOwnProperty('field')) {
       console.log('buildInfix inside', expression, typeof expression.type);
-      if (expression.value === '' || (isNaN(expression.value)&&(expression.type==1||expression.type==2))) {
+      if (
+        expression.value === '' ||
+        (isNaN(expression.value) &&
+          (expression.type == 1 || expression.type == 2))
+      ) {
         //   if (expression.type === 1 || expression.type === 2) {
         //     expression.value = 0;
         //   } else if (expression.type === 3) {
@@ -1154,11 +1266,9 @@ export function jsonToInfix(json: any) {
         expression.value = DEFAULT_VALUE_OF_TYPES[expression.type]; //Only added for int,float and string as of now, add more later
       }
 
-      console.log("value of value",structuredClone(expression.value),expression.type);
-      
       // Base case: single condition
       return `${expression.field} ${expression.operator} ${
-        expression.type === 3
+        typeof expression.value === 'string'
           ? `'${expression.value}'`
           : expression.value
       }`;
@@ -1228,3 +1338,215 @@ export function findFieldInPolicy(nestedObj: any, targetKey: string): any {
 
   return null;
 }
+
+export function showAPIStatus(data: any, result: string): any {
+  let msg: any = {
+    duration: 5000,
+    horizontalPosition: 'start',
+    verticalPosition: 'bottom',
+    data: {
+      title: 'Updated Successfully',
+    },
+  };
+
+  if (data.length > 0) {
+    let failedCount = 0;
+    let dataLength = data.length;
+    data.forEach((item: any) => {
+      if (!API_SUCCESS.includes(item.status)) {
+        failedCount++;
+      }
+      // console.log('This is the failedcount', item);
+    });
+
+    if (failedCount > 0) {
+      msg.data['isError'] = true;
+      msg.data.title = `${failedCount} out of ${dataLength} update failed`;
+    } else {
+      msg.data['isSuccess'] = true;
+    }
+  } else {
+    msg.data['isError'] = true;
+    msg.data.title = "Couldn't update data";
+  }
+
+  return msg;
+}
+
+export function deepMerge(obj1: any, obj2: any): any {
+  const result: any = {};
+
+  // Iterate over keys in obj1 and obj2
+  const keys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
+
+  keys.forEach((key) => {
+    if (
+      typeof obj1[key] === 'object' &&
+      obj1[key] !== null &&
+      typeof obj2[key] === 'object' &&
+      obj2[key] !== null
+    ) {
+      // If both values are objects, recursively merge them
+      result[key] = deepMerge(obj1[key], obj2[key]);
+    } else if (key in obj1) {
+      // If key is only in obj1, take it from obj1
+      result[key] = obj1[key];
+    } else {
+      // If key is only in obj2, take it from obj2
+      result[key] = obj2[key];
+    }
+  });
+
+  return result;
+}
+
+type widgetLayout = {
+  x: number;
+  y: number;
+  cols: number;
+  rows: number;
+};
+
+// Utility function to check if a given rectangle can fit in a specified area
+function canFit(
+  grid: boolean[][],
+  x: number,
+  y: number,
+  cols: number,
+  rows: number,
+  parentWidth: number,
+  parentHeight: number,
+): boolean {
+  // Check if the rectangle goes out of bounds
+  if (x + cols > parentWidth || y + rows > parentHeight) return false;
+
+  // Check if the widget overlaps any occupied cells
+  for (let i = y; i < y + rows; i++) {
+    for (let j = x; j < x + cols; j++) {
+      if (grid[i][j]) {
+        return false; // If any cell is occupied, the rectangle cannot fit
+      }
+    }
+  }
+
+  return true;
+}
+
+// Function to mark a widget's area as occupied in the grid
+function markOccupied(
+  grid: boolean[][],
+  x: number,
+  y: number,
+  cols: number,
+  rows: number,
+) {
+  for (let i = y; i < y + rows; i++) {
+    for (let j = x; j < x + cols; j++) {
+      grid[i][j] = true; // Mark the cells as occupied
+    }
+  }
+}
+
+export function insertRectangles(
+  parentWidth: number,
+  parentHeight: number,
+  children: widgetLayout[],
+  newRectangles: { cols: number; rows: number }[],
+): (widgetLayout | null)[] {
+  // Initialize a grid to keep track of occupied cells
+  const grid: boolean[][] = Array.from({ length: parentHeight }, () =>
+    Array(parentWidth).fill(false),
+  );
+
+  // Mark existing children rectangles as occupied in the grid
+  for (const child of children) {
+    markOccupied(grid, child.x, child.y, child.cols, child.rows);
+  }
+
+  const placedRectangles: (widgetLayout | null)[] = [];
+
+  // Insert new rectangles using binary search to find available positions
+  for (const newRect of newRectangles) {
+    const { cols: newWidth, rows: newHeight } = newRect;
+    let foundPosition: widgetLayout | null = null;
+
+    // Perform binary search to find the lowest possible y
+    let left = 0;
+    let right = parentHeight - newHeight;
+
+    while (left <= right) {
+      const midY = Math.floor((left + right) / 2);
+      let foundInRow = false;
+
+      // Binary search horizontally in the x
+      let leftX = 0;
+      let rightX = parentWidth - newWidth;
+      while (leftX <= rightX) {
+        const midX = Math.floor((leftX + rightX) / 2);
+
+        // Check if rectangle can fit at (midX, midY)
+        if (
+          canFit(
+            grid,
+            midX,
+            midY,
+            newWidth,
+            newHeight,
+            parentWidth,
+            parentHeight,
+          )
+        ) {
+          foundPosition = {
+            x: midX,
+            y: midY,
+            cols: newWidth,
+            rows: newHeight,
+          };
+          rightX = midX - 1; // Try to find a smaller `x` in the same row
+          foundInRow = true;
+        } else {
+          leftX = midX + 1; // Move to the right half
+        }
+      }
+
+      if (foundInRow) {
+        right = midY - 1; // Try to find a smaller `y`
+      } else {
+        left = midY + 1; // Move to the lower half of the grid
+      }
+    }
+
+    if (foundPosition) {
+      placedRectangles.push(foundPosition);
+      markOccupied(grid, foundPosition.x, foundPosition.y, newWidth, newHeight); // Mark the area as occupied
+    } else {
+      placedRectangles.push(null); // No position found for this rectangle
+    }
+  }
+
+  return placedRectangles;
+}
+
+// Example usage
+const parentWidth = 10;
+const parentHeight = 10;
+const children: widgetLayout[] = [
+  { x: 0, y: 0, cols: 2, rows: 2 },
+  { x: 2, y: 0, cols: 2, rows: 2 },
+  { x: 0, y: 2, cols: 2, rows: 2 },
+];
+
+const newRectangles = [
+  { cols: 3, rows: 3 },
+  { cols: 2, rows: 2 },
+  { cols: 5, rows: 7 },
+];
+
+const positions = insertRectangles(
+  parentWidth,
+  parentHeight,
+  children,
+  newRectangles,
+);
+
+console.log(positions); // Example output: [{x: 4, y: 0, width: 3, height: 3}, {x: 0, y: 5, width: 2, height: 2}, {x: 5, y: 5, width: 5, height: 5}]

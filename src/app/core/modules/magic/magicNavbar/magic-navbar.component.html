@@ -46,6 +46,7 @@
           [attr.gs-y]="((i - (i % 4)) / 4) * 2"
           [attr.gs-w]="1"
           [attr.gs-h]="1"
+          [attr.data-target]="'components_' + i"
         >
           <div class="grid-stack-content fillParent" [id]="item.id">
             <app-magic-cards [element]="item"></app-magic-cards>
@@ -88,6 +89,7 @@
             [attr.gs-y]="((i - (i % 4)) / 4) * 2"
             [attr.gs-w]="1"
             [attr.gs-h]="1"
+            [attr.data-target]="'newFields_' + i"
           >
             <div class="grid-stack-content fillParent" [id]="item.id">
               <app-magic-cards [element]="item"></app-magic-cards>
@@ -119,7 +121,16 @@
           (input)="viewNameChange($event)"
         ></app-magic-textbox>
         <app-magic-dropdown
-          *ngIf="item.valRepresentation == 20 && item.isVisible"
+          *ngIf="
+            item.valRepresentation == 20 && item.isVisible && isTypeCollection
+          "
+          (selectEmitter)="changeType($event, item.key + '')"
+          [element]="item"
+        ></app-magic-dropdown>
+        <app-magic-dropdown
+          *ngIf="
+            item.valRepresentation == 20 && item.isVisible && !isTypeCollection
+          "
           (selectEmitter)="changeType($event, item.key + '')"
           [element]="item"
         ></app-magic-dropdown>
@@ -182,7 +193,7 @@
           *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
         <app-magic-textarea
           *ngIf="item.valRepresentation == 12 && !item.hidden"
-          [isExpression]="true"
+          [activeTab]="activeTabIndex"
           [selectedElement]="selectedElement"
           [element]="item"
         ></app-magic-textarea>
@@ -267,10 +278,15 @@
         <!-- <app-magic-textbox [element]="item" *ngIf="item.valRepresentation==11&& !item.hidden"></app-magic-textbox>
         <app-magic-toggle style="margin-right:1.75rem" [element]="item"
           *ngIf="item.valRepresentation==19"></app-magic-toggle> -->
+        <app-magic-label-button
+          *ngIf="item.valRepresentation == 32 && !item.hidden"
+          [element]="item"
+          [selectedElement]="selectedElement"
+        ></app-magic-label-button>
         <app-magic-textarea
           *ngIf="item.valRepresentation == 12 && !item.hidden"
           style="height: 3.75rem"
-          [isExpression]="true"
+          [activeTab]="activeTabIndex"
           [selectedElement]="selectedElement"
           [element]="item"
         ></app-magic-textarea>
@@ -285,11 +301,13 @@
       <div class="buttonContainer">
         <div class="buttonDiv">
           <app-magic-button
-            (click)="!disableDelete ? deleteField() : ''"
+            (click)="
+              !disableDelete && !disableFieldDeleteBtn ? deleteField() : ''
+            "
             [element]="{
               label: 'Delete',
               fIcon: 'magicDelete',
-              disabled: disableDelete,
+              disabled: disableDelete || disableFieldDeleteBtn,
               canEdit: true,
               theme: { border: '1px solid #F36565', color: '#F36565' },
             }"
@@ -316,8 +334,12 @@
   </div>
 
   <div class="magicToolbarFooter">
-    <div class="exitButton" (click)="closeMagicMode()">
+    <!-- <div class="exitButton" (click)="closeMagicMode()">
       <mat-icon class="exitIcon" svgIcon="exit"></mat-icon> Exit
-    </div>
+    </div> -->
+    <app-button
+      (click)="closeMagicMode()"
+      [element]="footerPolicy"
+    ></app-button>
   </div>
 </div>

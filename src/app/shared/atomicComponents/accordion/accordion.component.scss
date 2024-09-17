@@ -32,6 +32,7 @@ spacer {
 }
 
 .panelTitle {
+  font-family: "Poppins";
   font-size: var(--accordion-header-font-size);
   line-height: var(--accordion-header-line-height);
   font-weight: var(--accordion-header-font-weight);
@@ -55,7 +56,6 @@ spacer {
 }
 
 .expanded:hover {
-  background-color: var(--accordion-click-color);
   .expansionHeader {
     background-color: var(--accordion-click-color);
   }

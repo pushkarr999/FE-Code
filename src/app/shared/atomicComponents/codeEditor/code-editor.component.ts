@@ -17,6 +17,7 @@ export class CodeEditorComponent implements AfterViewInit {
 
   @Input() inputValue!: any;
   @Input() element!: any;
+  @Input() magicModeEnabled!: boolean;
   aceEditor: any;
   // editorValue: any;
 
@@ -33,17 +34,16 @@ export class CodeEditorComponent implements AfterViewInit {
 
       this.inputValue = JSON.parse(this.inputValue);
     }
-    console.log("is stringified?",this.inputValue);
-    this.inputValue=this.convertObjectToCssString(this.inputValue);
+    console.log('is stringified?', this.inputValue);
+    this.inputValue = this.convertObjectToCssString(this.inputValue);
     // this.inputValue = JSON.stringify(this.inputValue, null, 3);
-    console.log("is stringified?",this.inputValue);
-    
+    console.log('is stringified?', this.inputValue);
   }
   convertObjectToCssString(cssObject: { [key: string]: string }): string {
     const cssRules = Object.entries(cssObject)
       .map(([key, value]) => `${key}: ${value};`)
       .join('\n');
-    
+
     return `{\n${cssRules}\n}`;
   }
   ngAfterViewInit(): void {
@@ -57,6 +57,7 @@ export class CodeEditorComponent implements AfterViewInit {
 
     // content to be shown in code editor
     this.aceEditor.session.setValue(`${this.inputValue}`); //  '{height:"2rem", width: "2rem",}'
+    this.aceEditor.setOptions({ fontFamily: 'monospace' });
 
     this.aceEditor.setTheme('ace/theme/twilight');
     this.aceEditor.session.setMode('ace/mode/scss');

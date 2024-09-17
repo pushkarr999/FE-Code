@@ -1,0 +1,48 @@
+.magicLabelButtonContainer {
+  display: flex;
+  flex-direction: row;
+}
+.magicLabelButtonContainer {
+  /* Chrome, Safari, Edge, Opera */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  /* Firefox */
+
+  .magicLabel {
+    // position: fixed;
+    font-size: 0.75rem;
+    margin-right: 4px;
+    white-space: nowrap;
+    align-self: center;
+    width: 22ch;
+    max-width: 22ch;
+    min-width: 22ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    color: var(--magic-toolbar-title-color);
+  }
+
+  .maxWidth {
+    max-width: 12.5rem;
+  }
+  .disabled {
+    cursor: not-allowed;
+  }
+  .disabled {
+    ::ng-deep .mat-mdc-text-field-wrapper {
+      background-color: var(
+        --magic-auth-textbox-disable-background-color,
+        #3c3c3e
+      ) !important;
+    }
+  }
+  .buttonIcon {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+  }
+}

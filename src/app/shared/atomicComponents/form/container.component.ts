@@ -5,6 +5,7 @@ import {
   insertIntoViewMap,
   isNotPresent,
   removeFromViewMap,
+  showAPIStatus,
   unflattenObject,
 } from './../../../utilities/helpers';
 import {
@@ -278,6 +279,7 @@ export class ContainerComponent {
           const element = document.getElementById(
             elementKey.key + this.gridKey + 'container',
           );
+          this.commonService.setMagicModeLoaderListener(true);
           if (element !== undefined)
             this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
         }
@@ -403,6 +405,7 @@ export class ContainerComponent {
               };
             }
 
+            this.commonService.setMagicModeLoaderListener(true);
             this.backendService.delete(data).subscribe(
               (result) => {
                 console.log('!! response from delete', result);
@@ -447,12 +450,16 @@ export class ContainerComponent {
                     // departments_id: '00000001',
                     users_id: userCredentials.userId,
                     roles_id: userCredentials.roleId,
-                    data: {
-                      view: this.viewMap,
-                    },
+                    action: 1,
+                    data: [
+                      {
+                        view: this.viewMap,
+                        _id: this.viewMapId.substring(0, 8),
+                      },
+                    ],
                     collection: 'viewmaps',
                     // "viewMapId": "00000001",
-                    query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+                    // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
                   };
                   // update viewMap
                   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
@@ -465,27 +472,17 @@ export class ContainerComponent {
                       this.onDeleteContainerItems(element._id);
                       this.commonService.changePage(0);
                       // this.notifyMain();
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isSuccess: true,
-                          title: result.message,
-                        },
-                      });
+                      this.snackBar.openFromComponent(
+                        ToasterComponent,
+                        showAPIStatus(result.data, result.message),
+                      );
                     },
                     (error: any) => {
                       console.log('!! error from updateAPI', error);
-                      this.snackBar.openFromComponent(ToasterComponent, {
-                        duration: 5000,
-                        horizontalPosition: 'start',
-                        verticalPosition: 'bottom',
-                        data: {
-                          isError: true,
-                          title: error.error.message,
-                        },
-                      });
+                      this.snackBar.openFromComponent(
+                        ToasterComponent,
+                        showAPIStatus([], error.error.message),
+                      );
                     },
                   );
                 }
@@ -514,32 +511,34 @@ export class ContainerComponent {
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
           : '';
+        let element: any = document.getElementById(this.element.key || '');
+
         console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
+
+        if (element) {
+          //Mouse over/leave event
+          const mouseOverHandler = (event: MouseEvent) =>
+            this.onMouseOver(event, element);
+          const mouseLeaveHandler = (event: MouseEvent) =>
+            this.onMouseLeave(event, element);
+
+          element.addEventListener('mouseover', mouseOverHandler);
+          element.addEventListener('mouseleave', mouseLeaveHandler);
+
+          // Store the handlers to remove them later
+          this.eventHandlers.set(element, {
+            mouseover: mouseOverHandler,
+            mouseleave: mouseLeaveHandler,
+          });
+        }
+
         if (
           CONTAINER_FIELDS[obj.element.id] == true ||
           (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
             CONTAINER_FIELDS[obj.element.id].includes(id))
         ) {
-          let element: any = document.getElementById(this.element.key || '');
-          if (element) {
-            //Mouse over/leave event
-            const mouseOverHandler = (event: MouseEvent) =>
-              this.onMouseOver(event, element);
-            const mouseLeaveHandler = (event: MouseEvent) =>
-              this.onMouseLeave(event, element);
-
-            element.addEventListener('mouseover', mouseOverHandler);
-            element.addEventListener('mouseleave', mouseLeaveHandler);
-
-            // Store the handlers to remove them later
-            this.eventHandlers.set(element, {
-              mouseover: mouseOverHandler,
-              mouseleave: mouseLeaveHandler,
-            });
-          }
-
           // Define a new CSS class
           newClassStyles = `
             background: #E7F5E9;
@@ -595,6 +594,15 @@ export class ContainerComponent {
           // Clear the event handlers map
           this.eventHandlers.clear();
           console.log('Cleared event handlers');
+        }
+
+        if (
+          this.dynamicallyAddedStyle &&
+          this.dynamicallyAddedStyle.parentNode === this.grid.el
+        ) {
+          this.containerFieldChangeDueToIncorrectDrop = false;
+          this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          this.dynamicallyAddedStyle = null; // Reset reference
         }
       });
   }
@@ -786,6 +794,22 @@ export class ContainerComponent {
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
         ) => {
+          let elementN: any = document.getElementById(this.element.key || '');
+          console.log('Cleared event handlers', this.eventHandlers, elementN);
+          if (elementN) {
+            this.onMouseOverToggle = false;
+            // Remove all event listeners
+            this.eventHandlers.forEach((handlers, elementN) => {
+              console.log('These are the events', handlers.mouseover);
+              elementN.removeEventListener('mouseover', handlers.mouseover);
+              elementN.removeEventListener('mouseleave', handlers.mouseleave);
+            });
+            if (previousWidget.el)
+              this.commonService.setWidgetDragStop(event, previousWidget?.el);
+            // Clear the event handlers map
+            this.eventHandlers.clear();
+          }
+
           //delete dropped widget
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
@@ -953,6 +977,7 @@ export class ContainerComponent {
         this.updateDroppedFormHeight(formKey);
       }
 
+      let changedData: any = [];
       childKeys.forEach((childKey: string) => {
         let childFormLayout = this.child[childKey][1240].layout;
         let childFormX = childFormLayout.x;
@@ -970,21 +995,51 @@ export class ContainerComponent {
           );
           fieldViews = unflattenObject(fieldViews);
           fieldViews[1240].layout.y += 2;
-          const userCredentials = this.commonService.getUserCredentials();
-          const fieldViewData = {
-            orgs_id: userCredentials.orgId,
-            // departments_id: '00000001',
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            data: { view: { ...fieldViews } },
-            collection: 'fieldviews',
-            // "viewMapId": "00000001",
-            query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
-          };
-          console.log('Update this form', fieldViewData);
-          this.callUpdateFieldViewAPI(fieldViewData, formKey);
+
+          changedData.push({
+            view: { ...fieldViews },
+            _id: this.child[childKey].fieldviews_id,
+          });
         }
       });
+
+      if (changedData.length > 0) {
+        const userCredentials = this.commonService.getUserCredentials();
+        const fieldViewData = {
+          orgs_id: userCredentials.orgId,
+          action: 1,
+          // departments_id: '00000001',
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          data: changedData,
+          collection: 'fieldviews',
+          // "viewMapId": "00000001",
+        };
+        this.backendService.updateAPI(fieldViewData).subscribe(
+          (fieldViewResult: any) => {
+            console.log('!! response from updateAPI', fieldViewResult);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+            );
+            console.log(
+              'fieldView updated',
+              fieldViewResult,
+              this.totalFormUpdates,
+            );
+            this.updateDroppedFormHeight(formKey);
+          },
+          (error: any) => {
+            console.log('!! error from updateAPI', error);
+            this.commonService.setMagicModeLoaderListener(false);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], error.error.message),
+            );
+            console.log('error while updating', error);
+          },
+        );
+      }
     }
   }
 
@@ -1016,6 +1071,7 @@ export class ContainerComponent {
       this.updateDroppedFormHeightAfterDelete(formKey);
     }
 
+    let changedData: any = [];
     childKeys.forEach((childKey: string) => {
       let childFormLayout = this.child[childKey][1240].layout;
       let childFormX = childFormLayout.x;
@@ -1033,21 +1089,52 @@ export class ContainerComponent {
         );
         fieldViews = unflattenObject(fieldViews);
         fieldViews[1240].layout.y -= 2;
-        const userCredentials = this.commonService.getUserCredentials();
-        const fieldViewData = {
-          orgs_id: userCredentials.orgId,
-          // departments_id: '00000001',
-          users_id: userCredentials.userId,
-          roles_id: userCredentials.roleId,
-          data: { view: { ...fieldViews } },
-          collection: 'fieldviews',
-          // "viewMapId": "00000001",
-          query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
-        };
-        console.log('Update this form', fieldViewData);
-        this.callUpdateFieldViewAPIAfterDelete(fieldViewData, formKey);
+
+        changedData.push({
+          view: { ...fieldViews },
+          _id: this.child[childKey].fieldviews_id,
+        });
       }
     });
+
+    if (changedData.length > 0) {
+      const userCredentials = this.commonService.getUserCredentials();
+      const fieldViewData = {
+        orgs_id: userCredentials.orgId,
+        action: 1,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: changedData,
+        collection: 'fieldviews',
+        // "viewMapId": "00000001",
+        // query: [['_id', 'in', [this.child[childKey].fieldviews_id]]],
+      };
+      this.backendService.updateAPI(fieldViewData).subscribe(
+        (fieldViewResult: any) => {
+          console.log('!! response from updateAPI', fieldViewResult);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+          );
+          console.log(
+            'fieldView updated',
+            fieldViewResult,
+            this.totalFormUpdatesAfterDelete,
+          );
+          this.updateDroppedFormHeightAfterDelete(formKey);
+        },
+        (error: any) => {
+          console.log('!! error from updateAPI', error);
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message),
+          );
+          console.log('error while updating', error);
+        },
+      );
+    }
   }
 
   //This function increases the height of the form on which new element is dropped
@@ -1066,29 +1153,26 @@ export class ContainerComponent {
     const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
       orgs_id: userCredentials.orgId,
+      action: 1,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: { view: { ...fieldViews } },
+      data: [
+        { view: { ...fieldViews }, _id: this.child[formKey].fieldviews_id },
+      ],
       collection: 'fieldviews',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.child[formKey].fieldviews_id]]],
+      // query: [['_id', 'in', [this.child[formKey].fieldviews_id]]],
     };
 
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
         console.log('!! response from updateAPI', fieldViewResult);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: fieldViewResult.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+        );
         this.updateContainerHeight(3);
-        this.commonService.changePage(0);
         console.log(
           'fieldView updated',
           fieldViewResult,
@@ -1097,15 +1181,11 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
         console.log('error while updating', error);
       },
     );
@@ -1127,27 +1207,25 @@ export class ContainerComponent {
     const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
       orgs_id: userCredentials.orgId,
+      action: 1,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: { view: { ...fieldViews } },
+      data: [
+        { view: { ...fieldViews }, _id: this.child[formKey].fieldviews_id },
+      ],
       collection: 'fieldviews',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.child[formKey].fieldviews_id]]],
+      // query: [['_id', 'in', [this.child[formKey].fieldviews_id]]],
     };
 
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
         console.log('!! response from updateAPI', fieldViewResult);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: fieldViewResult.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+        );
         this.updateContainerHeight(-3);
         this.commonService.changePage(0);
         console.log(
@@ -1158,95 +1236,11 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
-        console.log('error while updating', error);
-      },
-    );
-  }
-
-  //This functions calls update API for fieldViews
-  callUpdateFieldViewAPI(data: any, formKey: string) {
-    this.backendService.updateAPI(data).subscribe(
-      (fieldViewResult: any) => {
-        console.log('!! response from updateAPI', fieldViewResult);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: fieldViewResult.message,
-          },
-        });
-        this.totalFormUpdates--;
-        console.log(
-          'fieldView updated',
-          fieldViewResult,
-          this.totalFormUpdates,
+        this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
         );
-        if (this.totalFormUpdates == 0) {
-          this.updateDroppedFormHeight(formKey);
-        }
-      },
-      (error: any) => {
-        console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
-        console.log('error while updating', error);
-      },
-    );
-  }
-
-  //This functions calls update API for fieldViews after delete
-  callUpdateFieldViewAPIAfterDelete(data: any, formKey: string) {
-    this.backendService.updateAPI(data).subscribe(
-      (fieldViewResult: any) => {
-        console.log('!! response from updateAPI', fieldViewResult);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: fieldViewResult.message,
-          },
-        });
-        this.totalFormUpdatesAfterDelete--;
-        console.log(
-          'fieldView updated',
-          fieldViewResult,
-          this.totalFormUpdatesAfterDelete,
-        );
-        if (this.totalFormUpdatesAfterDelete == 0) {
-          this.updateDroppedFormHeightAfterDelete(formKey);
-        }
-      },
-      (error: any) => {
-        console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
         console.log('error while updating', error);
       },
     );
@@ -1432,7 +1426,8 @@ export class ContainerComponent {
       objectKeys0,
       objectKeys1,
     );
-
+    this.commonService.setMagicModeLoaderListener(true);
+    let changedData: any = [];
     changedKeys.forEach((key: string) => {
       if (this.child[key] !== undefined) {
         let fields: FieldInterface = {};
@@ -1454,55 +1449,54 @@ export class ContainerComponent {
         }
 
         if (this.child[key].fieldviews_id != undefined) {
-          const userCredentials = this.commonService.getUserCredentials();
-          const fieldViewData = {
-            orgs_id: userCredentials.orgId,
-            // departments_id: '00000001',
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            data: { view: { ...fieldViews } },
-            collection: 'fieldviews',
-            // "viewMapId": "00000001",
-            query: [['_id', 'in', [this.child[key].fieldviews_id]]],
-          };
-
-          this.backendService.updateAPI(fieldViewData).subscribe(
-            (fieldViewResult: any) => {
-              console.log('!! response from updateAPI', fieldViewResult);
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isSuccess: true,
-                  title: fieldViewResult.message,
-                },
-              });
-              //increase/decrease the height of container when reordering
-              console.log(maxHeight, 'maxheight');
-              this.onChangeContainerItems(maxHeight);
-              this.commonService.changePage(0);
-              // this.onAddContainerItems(mainChangedItem)
-              console.log('field updated', fieldViewResult);
-            },
-            (error: any) => {
-              console.log('!! error from updateAPI', error);
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isError: true,
-                  title: error.error.message,
-                },
-              });
-              console.log('error while updating', error);
-            },
-          );
+          changedData.push({
+            view: { ...fieldViews },
+            _id: this.child[key].fieldviews_id,
+          });
         }
         console.log('This is the changed fieldview', fieldViews);
       }
     });
+
+    if (changedData.length > 0) {
+      const userCredentials = this.commonService.getUserCredentials();
+      const fieldViewData = {
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        action: 1,
+        roles_id: userCredentials.roleId,
+        data: changedData,
+        collection: 'fieldviews',
+        // "viewMapId": "00000001",
+        // query: [['_id', 'in', [this.child[key].fieldviews_id]]],
+      };
+
+      this.backendService.updateAPI(fieldViewData).subscribe(
+        (fieldViewResult: any) => {
+          console.log('!! response from updateAPI', fieldViewResult);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+          );
+          //increase/decrease the height of container when reordering
+          console.log(maxHeight, 'maxheight');
+          this.onChangeContainerItems(maxHeight);
+          this.commonService.changePage(0);
+          // this.onAddContainerItems(mainChangedItem)
+          console.log('field updated', fieldViewResult);
+        },
+        (error: any) => {
+          console.log('!! error from updateAPI', error);
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message),
+          );
+          console.log('error while updating', error);
+        },
+      );
+    }
   }
 
   onEmptyCellContainer(item: any, itemComponent: any) {
@@ -1557,7 +1551,7 @@ export class ContainerComponent {
       viewMapId: this.viewMapId.substring(0, 8),
       collection: 'fields',
     };
-
+    this.commonService.setMagicModeLoaderListener(true);
     console.log('data of create fields', data, this.gridKey);
     this.backendService.write(data).subscribe(
       (result: any) => {
@@ -1575,6 +1569,7 @@ export class ContainerComponent {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1613,11 +1608,14 @@ export class ContainerComponent {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: {
-        name: fieldId,
-        fields_id: fieldId,
-        view: fieldViews,
-      },
+      data: [
+        {
+          name: fieldId,
+          fields_id: fieldId,
+          view: fieldViews,
+        },
+      ],
+      action: 1,
       source: 'fieldviews',
     };
 
@@ -1703,6 +1701,7 @@ export class ContainerComponent {
       },
       (error) => {
         console.log('!! error from write', error);
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
           horizontalPosition: 'start',
@@ -1741,13 +1740,17 @@ export class ContainerComponent {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
+      action: 1,
       roles_id: userCredentials.roleId,
-      data: {
-        view: this.viewMap,
-      },
+      data: [
+        {
+          view: this.viewMap,
+          _id: this.viewMapId.substring(0, 8),
+        },
+      ],
       collection: 'viewmaps',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+      // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
     };
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
@@ -1770,27 +1773,18 @@ export class ContainerComponent {
 
         this.commonService.changePage(0);
         // window.dispatchEvent(new Event('resize'));
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(result.data, result.message),
+        );
       },
       (error) => {
         console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
       },
     );
 
@@ -2000,26 +1994,22 @@ export class ContainerComponent {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
+      action: 1,
       roles_id: userCredentials.roleId,
-      data: { view: { ...fieldViews } },
+      data: [{ view: { ...fieldViews }, _id: this.element.fieldviews_id }],
       collection: 'fieldviews',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.element.fieldviews_id]]],
+      // query: [['_id', 'in', [this.element.fieldviews_id]]],
     };
 
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
         console.log('!! response from updateAPI', fieldViewResult);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: fieldViewResult.message,
-          },
-        });
-        // this.commonService.changePage(0);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+        );
+        this.commonService.changePage(0);
         console.log(
           'fieldView updated',
           fieldViewResult,
@@ -2028,15 +2018,11 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.commonService.setMagicModeLoaderListener(false);
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
         console.log('error while updating', error);
       },
     );
@@ -2063,24 +2049,20 @@ export class ContainerComponent {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: { view: { ...fieldViews } },
+      action: 1,
+      data: [{ view: { ...fieldViews }, _id: this.element.fieldviews_id }],
       collection: 'fieldviews',
       // "viewMapId": "00000001",
-      query: [['_id', 'in', [this.element.fieldviews_id]]],
+      // query: [['_id', 'in', [this.element.fieldviews_id]]],
     };
 
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldViewResult: any) => {
         console.log('!! response from updateAPI', fieldViewResult);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: fieldViewResult.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+        );
         this.commonService.changePage(0);
         console.log(
           'fieldView updated',
@@ -2090,15 +2072,10 @@ export class ContainerComponent {
       },
       (error: any) => {
         console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message),
+        );
         console.log('error while updating', error);
       },
     );
@@ -2125,10 +2102,13 @@ export class ContainerComponent {
         // departments_id: '00000001',
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
-        data: { view: { ...fieldViews } },
+        action: 1,
+        data: [
+          { view: { ...fieldViews }, _id: this.child[item].fieldviews_id },
+        ],
         source: 'fieldviews',
         // "viewMapId": "00000001",
-        query: [['_id', 'in', [this.child[item].fieldviews_id]]],
+        // query: [['_id', 'in', [this.child[item].fieldviews_id]]],
       };
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {

@@ -1,4 +1,5 @@
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -6,9 +7,17 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   selector: 'app-timepicker',
   templateUrl: './timepicker.component.html',
   styleUrls: ['./timepicker.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: TimepickerComponent,
+    },
+  ],
 })
-export class TimepickerComponent {
+export class TimepickerComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
+  @Input() magicModeEnabled!: boolean;
 
   @ViewChild('hoursInput') hoursInput!: ElementRef;
   @ViewChild('minutesInput') minutesInput!: ElementRef;
@@ -135,6 +144,7 @@ export class TimepickerComponent {
       parseInt(this.hours) * 3600 +
       parseInt(this.minutes) * 60 +
       parseInt(this.secs);
+    this.onChange(this.element.fValue);
   }
 
   validateAM(event: any) {
@@ -203,4 +213,19 @@ export class TimepickerComponent {
       }
     }
   }
+
+  valueChanged(value: any): void {
+    this.onChange(value);
+    this.element.fValue = value;
+  }
+  writeValue(input: any) {
+    this.element.fValue = input;
+  }
+
+  onChange = (input: any) => {};
+
+  registerOnChange(onChange: any) {
+    this.onChange = onChange;
+  }
+  registerOnTouched(onTouched: any) {}
 }

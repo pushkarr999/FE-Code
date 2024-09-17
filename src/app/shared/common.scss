@@ -75,3 +75,11 @@
   width: 12px !important;
   height: 12px !important;
 }
+
+.buttonState:hover {
+  background-color: #f8f9fa;
+}
+
+.buttonState:active {
+  background-color: #e9ecef;
+}

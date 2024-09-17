@@ -10,11 +10,17 @@
 }
 .disabled {
   .dropdownIcon {
-    stroke: #dee2e6;
+    stroke: #adb5bd;
   }
+}
+
+.maxWidth {
+  max-width: 12.5rem;
 }
 .dropdownContainer {
   display: flex;
+  width: 100%;
+  height: 1.5rem;
   .dropdownLabel {
     // position: fixed;
     font-size: 0.75rem;
@@ -44,6 +50,11 @@
 }
 .matOptions {
   height: 2rem;
+  ::ng-deep .mdc-list-item__primary-text {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
 }
 
 ::ng-deep .mdc-text-field--outlined {

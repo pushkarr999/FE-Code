@@ -120,8 +120,8 @@
 
 .filterContainerInMagicMode {
   // border: 1px solid grey;
-  width: 100% !important; //calculate this dynamically
-  max-width: 700px !important;
+  width: 640px !important; //calculate this dynamically
+  max-width: 640px !important;
   display: flex;
   flex-direction: column;
 }
@@ -250,6 +250,10 @@
   }
 }
 
+.custom-chip:hover {
+  background-color: var(--chip-hover-color);
+}
+
 .displayFlex {
   display: flex;
   padding: 1rem;
@@ -277,6 +281,11 @@
 
 .custom-chip-toggle:hover {
   background-color: var(--chip-hover-color);
+  cursor: pointer;
+}
+
+.custom-chip-toggle:active {
+  background-color: var(--chip-onclick-color);
   cursor: pointer;
 }
 

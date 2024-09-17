@@ -12,7 +12,10 @@
     [svgIcon]="element.fValue"
     [customStyle]="element"
     (click)="callCta(element)"
-    [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
+    [ngClass]="[
+      element.childs !== undefined ? 'cursorClass' : '',
+      selected ? 'strokeColor' : '',
+    ]"
   ></mat-icon>
 </div>
 <mat-menu #menuIcon="matMenu" style="height: 200px" (close)="closeMenu()">

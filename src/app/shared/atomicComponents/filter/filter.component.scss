@@ -46,9 +46,24 @@
 }
 
 .filterIconMenu {
-  height: 2rem;
-  margin-inline: 1.5rem;
+  height: 1.2rem;
+  margin-inline-start: 1.5rem;
+  margin-inline-end: 1rem;
   cursor: pointer;
+  width: 2.5rem;
+  padding: 2px;
+}
+
+.filterIconMenu:hover {
+  background-color: var(--textbox-background-hover-color);
+  border-radius: 4px;
+}
+
+.filterIconMenu:active {
+  background-color: #e9ecef;
+  stroke: #326ee9;
+  color: #326ee9;
+  border-radius: 4px;
 }
 
 .filterBox {
@@ -86,7 +101,15 @@
   ::ng-deep .mdc-text-field {
     padding: 0px !important;
     height: 100% !important;
-    width: 20rem !important;
+    width: 98% !important;
+    margin-right: 50px !important;
+    stroke: #97a1b6 !important;
+  }
+}
+
+.filterBox:hover:not(:has(.filterIconMenu:hover)) {
+  ::ng-deep .mat-mdc-text-field-wrapper:hover {
+    background-color: var(--textbox-background-hover-color);
   }
 }
 
@@ -356,18 +379,32 @@
 }
 
 .overlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayLoader:before,
+.overlayLoader:after {
+  content: "";
   position: absolute;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 10;
-  top: 0;
-  left: 0;
-  .loader {
-    display: block;
-    position: absolute;
-    top: 50%;
-    left: 50%;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
   }
 }
 

@@ -11,7 +11,7 @@ export class MagicCheckboxComponent implements OnInit {
   @Input() selectedElement!: FieldInterface;
   @Output() emitClick: EventEmitter<boolean> = new EventEmitter<boolean>();
   toggleCheckbox(event: any, key: string | undefined): void {
-    console.log('ELEMENT : ', this.selectedElement, this.element);
+    console.log('ELEMENT in checkbox : ', this.selectedElement, this.element);
     this.emitClick.emit(this.element.fValue);
     if (this.selectedElement)
       (this.selectedElement as any)[this.element.key as string] =
@@ -38,6 +38,14 @@ export class MagicCheckboxComponent implements OnInit {
   }
   ngOnInit(): void {
     console.log('Element in checkbox ', this.element);
+    this.element.valueOptions?.forEach((openOption) => {
+      if (this.element.fValue.includes(openOption.key)) {
+        openOption.fValue = true;
+      } else {
+        openOption.fValue = false;
+      }
+    });
+    console.log('$$ checkbox ', structuredClone(this.element.valueOptions));
   }
 
   writeValue(input: any) {
