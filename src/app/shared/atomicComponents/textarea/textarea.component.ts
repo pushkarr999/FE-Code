@@ -305,6 +305,7 @@ export class TextareaComponent implements ControlValueAccessor {
           buttonLabel: 'Save',
           buttonIcon: 'save',
           key: this.element.label,
+          aceType: 'javascript',
           // theme: '{xyz:abcd}',
           theme: this.element.fValue,
           elementType: 6,

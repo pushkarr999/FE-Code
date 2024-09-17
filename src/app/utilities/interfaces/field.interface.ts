@@ -53,6 +53,7 @@ export default interface FieldInterface {
     canEdit?: boolean;
   }>;
   placeholder?: string;
+  placeHolder?: string;
   sId?: string;
   dashId?: string;
   sTime?: number;

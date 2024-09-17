@@ -21,7 +21,7 @@
       matInput
       class="textArea"
       (input)="inputChanges($event)"
-      [placeholder]="element.label || ''"
+      [placeholder]="element.placeHolder || ''"
       >{{ element.fValue }}</textarea
     >
     <textarea
@@ -30,7 +30,7 @@
       class="textArea"
       [disabled]="true"
       (input)="inputChanges($event)"
-      [placeholder]="element.label || ''"
+      [placeholder]="element.placeHolder || ''"
       >{{ element.fValue }}</textarea
     >
   </mat-form-field>

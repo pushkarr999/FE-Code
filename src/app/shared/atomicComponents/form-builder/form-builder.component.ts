@@ -795,15 +795,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private initializeGridStack(): void {
     if (this.element.key !== undefined) {
       let element = document.getElementById(this.element.key);
+      let totalHeight=0
 
-      console.log('This is the gridstack', element);
-
+      console.log('This is the gridstack', element,this.gridsterPolicy);
+      Object.keys(this.gridsterPolicy).forEach((key) => {
+        totalHeight=totalHeight + this.gridsterPolicy[key][1240].layout.rows
+      });
+      console.log("total height", totalHeight);
+      
       if (element) {
         if (this.grid) {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
         }
 
         let policyKeys = Object.keys(this.gridsterPolicy);
+        console.log("total Height policykeys", policyKeys.length);
+        
         this.rowOptions = {
           animate: false,
           handle: '.drag',
@@ -812,8 +819,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           disableResize: true,
           cellHeight: 48,
           margin: 0,
-          minRow: policyKeys.length + 1,
-          maxRow: 100,
+          minRow: totalHeight+1,
+          maxRow: totalHeight+1,
           float: false,
           acceptWidgets: function (el) {
             let id = el.getAttribute('id') || '0';
@@ -1035,7 +1042,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       const tempFormGroup = this.addFormGroup(item);
       this.fieldsFormArray.push(tempFormGroup);
-      console.log('fieldsFormArray after pushing', this.fieldsFormArray);
+      console.log('fieldsFormArray after pushing', this.fieldsFormArray,gridKey);
     });
 
     this.oldValue = structuredClone(this.fieldsFormArray.value || {});
@@ -1915,7 +1922,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      console.log('Old valuee', oldValue, newValue, returnValue);
+      console.log('Old valuee', structuredClone(oldValue), newValue, returnValue);
 
       item.fValue = returnValue;
 
@@ -1957,7 +1964,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       // query: [['_id', 'in', [this.resourceId]]],
     };
 
-    console.log('This is the payload', updateData);
+    console.log('This is the payload',structuredClone(item), updateData);
     this.isLoading = true;
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
