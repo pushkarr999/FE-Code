@@ -140,9 +140,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
+  fieldViewValRepSubscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
+  @Input() activeTab!: number;
+  @Input() selectedElement!: any;
+  activeTabIndex: number = 0;
 
   // Store a reference to the dynamically created style element
   dynamicallyAddedStyle!: any;
@@ -279,7 +283,36 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.commonService.pushGlobalSave(returnValue, this.element.key);
       }
     });
+    this.fieldViewValRepSubscription = this.commonService
+      .getFieldViewValRep()
+      .subscribe((data: any) => {
+        let policyKeys = Object.keys(this.gridsterPolicy);
+        policyKeys.forEach((key: string) => {
+          if (this.gridsterPolicy[key].key == data.oldValue.key) {
+            console.log(
+              'got data from magic-navbar in formbuilder',
+              data,
+              this.element,
+              this.gridsterPolicy,
+              data.oldValue.key,
+              Object.keys(this.gridsterPolicy),
+            );
+            if (
+              data.newValue['1240'].layout.rows >
+              data.oldValue['1240'].layout.rows
+            ) {
+              console.log('form drop called');
 
+              this.commonService.setHandleFormDrop(this.element._id || '');
+            } else if (
+              data.newValue['1240'].layout.rows <
+              data.oldValue['1240'].layout.rows
+            ) {
+              this.commonService.setHandleFormDelete(this.element._id || '');
+            }
+          }
+        });
+      });
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
@@ -661,6 +694,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ngOnDestroy() {
     if (this.subscription) this.subscription.unsubscribe();
 
+    if (this.fieldViewValRepSubscription)
+      this.fieldViewValRepSubscription.unsubscribe();
+
     if (this.widgetDragStartSubscription)
       this.widgetDragStartSubscription.unsubscribe();
 
@@ -786,7 +822,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           cellHeight: 48,
           margin: 0,
           minRow: policyKeys.length + 1,
-          maxRow: policyKeys.length + 1,
+          maxRow: 100,
           float: false,
           acceptWidgets: function (el) {
             let id = el.getAttribute('id') || '0';
@@ -1203,7 +1239,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     action: string,
   ): void {
     const dialogRef = this.dialog.open(ValOptionsComponent, {
-      height: '41.3rem',
+      height: '41.32rem',
       width: '20rem',
       data: { action },
     });
@@ -1916,9 +1952,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const userCredentials = this.commonService.getUserCredentials();
     let data = convertArrayToObject(item.fValue);
     data['_id'] = this.commonService.getResourceID();
-    const updateData = {
+    const updateData: any = {
       orgs_id: userCredentials.orgId,
-      typeId: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       data: [data],
@@ -1927,6 +1962,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       viewMapId: this.viewMapId.substring(0, 8),
       // query: [['_id', 'in', [this.resourceId]]],
     };
+
+    if (this.collection != 'fields') {
+      updateData.typeId = '00000001';
+      updateData.viewMapId = this.viewMapId.substring(0, 8);
+    }
 
     console.log('This is the payload', updateData);
     this.isLoading = true;

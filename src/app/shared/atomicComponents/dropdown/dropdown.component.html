@@ -25,9 +25,10 @@
         #dropdown
         [disabled]="!element.canEdit || magicModeEnabled"
         [(ngModel)]="element.fValue"
-        (openedChange)="(dropdown.toggle)"
+        (openedChange)="!isDropdownLoaded && callAPI(element)"
         (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="placeHolder"
+        [multiple]="element.type == 6 || element.type == 8"
       >
         <mat-option
           *ngIf="element?.valueOptions?.length == 0 && !isLoading"
@@ -45,10 +46,12 @@
             >No Data</span
           >
         </mat-option>
-        <div *ngFor="let data of element.valueOptions">
-          <mat-option [value]="data.key" *ngIf="data.label != ''">{{
-            data.label
-          }}</mat-option>
+        <div *ngIf="element.valueOptions">
+          <div *ngFor="let data of element.valueOptions">
+            <mat-option [value]="data.key" *ngIf="data.label != ''">{{
+              data.label
+            }}</mat-option>
+          </div>
         </div>
       </mat-select>
       <mat-icon

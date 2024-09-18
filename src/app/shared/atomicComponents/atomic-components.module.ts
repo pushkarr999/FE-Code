@@ -112,7 +112,7 @@ import { LabelButtonComponent } from './label-button/label-button.component';
     DeleteFilterModalComponent,
     SaveFilterModalComponent,
     AddRecourceModalComponent,
-LabelButtonComponent,
+    LabelButtonComponent,
   ],
   imports: [
     CommonModule,

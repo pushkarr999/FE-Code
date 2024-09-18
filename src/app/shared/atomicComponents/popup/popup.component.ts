@@ -470,10 +470,10 @@ export class PopupComponent implements OnInit, AfterViewInit {
       // save
 
       let newCode = this.bodyPolicy['00000123'].fValue;
-      newCode = this.cssStringToJson(newCode);
+      // newCode = this.cssStringToJson(newCode);
       console.log('NEW STRING AFTER CONVERSION', newCode, typeof newCode);
 
-      newCode = JSON.parse(newCode);
+      // newCode = JSON.parse(newCode);
       console.log('updated code', newCode, typeof newCode);
 
       this.dialogRef.close();

@@ -3,15 +3,15 @@
   class="listView"
   [ngStyle]="{
     visibility: gridInitialized ? 'visible' : 'hidden',
-    height:
-      (emptyTable && !magicModeEnabled) || isLoading
-        ? '32px'
-        : sfgData.type == 'group'
-          ? 'stretch'
-          : (dataSource.data.length + 1) * 32 + 8 + 'px',
-    'max-height': magicModeEnabled ? '87vh' : '85vh',
   }"
 >
+  <!-- height:
+  (emptyTable && !magicModeEnabled) || isLoading
+    ? '32px'
+    : sfgData.type == 'group'
+      ? 'stretch'
+      : (dataSource.data.length + 1) * 32 + 8 + 'px',
+'max-height': magicModeEnabled ? '87vh' : '85vh', -->
   <div
     [id]="element._id + gridKey + 'tableBorder'"
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"

@@ -172,7 +172,12 @@ export class UiBuilderComponent {
   >();
 
   ngOnInit(): void {
-    console.log('...inside init',this.gridsterPolicy, this.gridKey, structuredClone(this.element));
+    console.log(
+      '...inside init',
+      this.gridsterPolicy,
+      this.gridKey,
+      structuredClone(this.element),
+    );
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];

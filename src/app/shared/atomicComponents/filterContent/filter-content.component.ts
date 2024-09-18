@@ -1329,8 +1329,6 @@ export class FilterContentComponent implements OnChanges {
           query: '',
           groupBy: '',
         });
-        console.log('showfilterdot emptied content');
-        
       } else if (element.key == 'saveCurrentFilter') {
         event.stopPropagation();
         this.throwError('No changes to save !!');

@@ -59,7 +59,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges) {
     if (!this.isExpression) {
-      this.element.fValue = JSON.stringify(this.element.fValue);
+      this.element.fValue = this.element.fValue;
     }
 
     if (changes['selectedElement']) {
@@ -361,10 +361,10 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             // newCode=this.cssStringToJson(newCode)
             console.log('Stringify log', this.element.fValue, newCode);
 
-            this.selectedElement = {
-              ...this.selectedElement,
-              [`${this.element.key}`]: {},
-            };
+            // this.selectedElement = {
+            //   ...this.selectedElement,
+            //   [`${this.element.key}`]: {},
+            // };
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
               structuredClone(newCode),
             );
@@ -387,7 +387,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             //  newCode = JSON.parse(newCode);
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
-              JSON.stringify(structuredClone(newCode)),
+              newCode,
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(
@@ -425,7 +425,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           buttonLabel: 'Save',
           buttonIcon: 'save',
           key: this.element.label,
-          theme: JSON.parse(theme),
+          theme: theme,
           // theme: this.element.fValue,
           elementType: 6,
           buttonStyle: {

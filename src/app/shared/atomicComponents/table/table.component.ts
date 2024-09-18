@@ -58,7 +58,7 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./table.component.scss'],
 })
 export class TableComponent implements OnChanges, AfterViewInit {
-  @Input() fullData: any
+  @Input() fullData: any;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   dataSource!: MatTableDataSource<any>;
   magicModeEnabled: boolean = false;
@@ -220,7 +220,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       if (this.grid) {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
-      console.log('Initialising gridstack', this.dataSource.data);
+      console.log('Initialising gridstack', this.dataSource.data.length);
       let height = this.dataSource.data.length * 32 + 32;
 
       //Minus 6 because the vertical scroll is of that width
@@ -721,8 +721,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnInit() {
-    console.log('yesyes',this.element,this.columnData);
-    
     this.selectIcon = {
       key: 'selectIcon' + this.element.key,
       fValue: 'select',

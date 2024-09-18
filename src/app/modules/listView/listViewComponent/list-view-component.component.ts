@@ -518,7 +518,7 @@ export class ListViewComponent implements OnInit {
         obj.groupBy.length > 0
           ? (this.sfgData.type = 'group')
           : (this.sfgData.type = 'list');
-
+        this.isListViewLoading = true;
         console.log('groupby check....', structuredClone(obj));
         this.commonService.setFilter(obj);
         this.filterObject = obj;
@@ -563,15 +563,16 @@ export class ListViewComponent implements OnInit {
           groupby: data.group.groupby,
           check: data.group.check,
           paginator: data.group.paginator,
+        };
+        if (data.group.parent) {
+          filteredObject['parent'] = data.group.parent;
         }
-        if(data.group.parent){
-          filteredObject["parent"]= data.group.parent
 
-        }
-
-
-
-        console.log(this.activeGroupbyPage,'fvalueee asdasd from getgroupby', filteredObject);
+        console.log(
+          this.activeGroupbyPage,
+          'fvalueee asdasd from getgroupby',
+          filteredObject,
+        );
         // if (groupp.length != 0) this.currGrp = groupp[0];
         this.commonService.setSelectedGroupBy(filteredObject);
         this.commonService.setExpansionOpenGroupBy(filteredObject);
@@ -1071,7 +1072,9 @@ export class ListViewComponent implements OnInit {
           !!this.gridsterPolicy['body'] &&
           Object.keys(this.gridsterPolicy['body']).length != 0 &&
           this.sfgData.type === 'group' &&
-          !this.isFilterApply
+          !this.isFilterApply &&
+          Array.isArray(result.result.data.listTable) &&
+          result.result.data.listTable.length > 0
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         console.log('list view data...', structuredClone(this.viewMap.body));
@@ -1154,9 +1157,8 @@ export class ListViewComponent implements OnInit {
         this.commonService.setMagicModeLoaderListener(false);
         this.commonService.setTableDataLoader(false);
         this.isListViewLoading = false;
-        this.isGroupPage=false
+        this.isGroupPage = false;
         this.activeGroupbyPage = 1;
-        // this.groupIds++;
       },
       (error: any) => {
         this.commonService.setTableDataLoader(false);
@@ -1215,16 +1217,24 @@ export class ListViewComponent implements OnInit {
     );
     if (this.currGrp !== undefined) {
       let queryToBeExtended = secondLevelObj.query;
-      console.log('Query to be extended ', queryToBeExtended);
+      console.log('Query to be extended ', queryToBeExtended, this.currGrp);
       if (!!queryToBeExtended) {
-        queryToBeExtended = `${queryToBeExtended} and ${this.currGrp} eq ${
-          Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
-        }`;
+        if (gb.value == 'Others') {
+          queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} exists false`;
+        } else {
+          queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} eq ${
+            Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+          }`;
+        }
         // queryToBeExtended + ' and ' + this.currGrp + " eq " + Number(gb.value) + gb.value + "'";
       } else {
-        queryToBeExtended = `${this.currGrp} eq ${
-          Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
-        }`;
+        if (gb.value == 'Others') {
+          queryToBeExtended = `${this.currGrp} exists false`;
+        } else {
+          queryToBeExtended = `${this.currGrp} eq ${
+            Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+          }`;
+        }
         // this.currGrp + " eq '" + gb.value + "'";
       }
       secondLevelObj = {
@@ -1237,7 +1247,9 @@ export class ListViewComponent implements OnInit {
           ...secondLevelObj,
           groupBy: this.grpArr.join(' '),
         };
-      } else {
+      }
+      // if(this.grpArr && this.grpArr.length > 0) {}
+      else {
         secondLevelObj = {
           ...secondLevelObj,
           groupBy: '',
@@ -1317,9 +1329,8 @@ export class ListViewComponent implements OnInit {
       if (obj.query != undefined && obj.query?.length > 0) {
         query = obj.query;
         this.filterObj.query = obj.query;
-      }
-      else{
-        this.filterObj.query = ''
+      } else {
+        this.filterObj.query = '';
       }
       if (obj.groupBy != undefined && obj.groupBy?.length > 0) {
         this.filterObj.groupBy = obj.groupBy;
