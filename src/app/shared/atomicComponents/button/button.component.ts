@@ -22,10 +22,7 @@ export class ButtonComponent {
   isMagicMode: boolean = false;
   isLoading: boolean = false;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
 
   ngOnInit() {
     if (this.router.url.includes('magic')) {
@@ -60,6 +57,11 @@ export class ButtonComponent {
           }
           this.submitEmitter.emit();
         }
+      } else {
+        if (!isNotPresent(item.cta)) {
+          this.commonService.callCta(item);
+        }
+        this.submitEmitter.emit();
       }
     }
 
