@@ -1,20 +1,25 @@
+<!-- labelWithIcon: visibility == 0,
+label: visibility != 0, -->
 <div class="labelContainer">
   <label
     [ngClass]="{
-      labelWithIcon: visibility == 0,
-      label: visibility != 0,
+      label:visibility!=0,
       'disabled-label': !item.canEdit,
       cursor: item.canEdit,
     }"
-    *ngIf="item.visibility != 3"
+    *ngIf="item.visibility != VISIBILITY_ENUM['VALUE']"
     [customStyle]="item"
     >{{ item.label
-    }}<span *ngIf="item.label && item.label.length > 0 && item.visibility != 1"
-      >:</span
-    >
+    }}<span *ngIf="item.label && item.label.length > 0 && item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']"
+      > : </span
+    ><mat-icon *ngIf="element && element.label && element.label.length > 0  && element.help && element.visibility!=VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']"
+      [svgIcon]="'tooltip'"
+      style="width: 1rem; align-items: center ;"
+      [customToolTip]="element.help"
+      ></mat-icon>
   </label>
   <label
-    *ngIf="item.visibility != 2"
+    *ngIf="item.visibility != VISIBILITY_ENUM['LABEL']"
     [customStyle]="item"
     [ngClass]="{
       labelWithIcon: visibility == 0,

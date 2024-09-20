@@ -1,21 +1,25 @@
 <div class="dateTimeContainer">
   <label
     class="dateTimeLabel"
-    *ngIf="element.visibility != 3"
+    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
     >{{ element.label
     }}<span
       *ngIf="
-        element.label && element.label.length > 0 && element.visibility != 3
+       element.label && element.label.length > 0 && element.visibility != VISIBILITY_ENUM['VALUE']
       "
-      >:</span
-    ></label
+      > : </span
+    ><mat-icon *ngIf="element.label && element.label.length > 0 && element.visibility != VISIBILITY_ENUM['VALUE']"
+      [svgIcon]="'tooltip'"
+      style="width: 1rem; align-items: center ;"
+      [customToolTip]="element.help"
+      ></mat-icon></label
   >
   <mat-form-field
     ngModel
     class="inputBoxDate small"
     appearance="outline"
-    [ngClass]="{ maxWidth: element.visibility != 3 }"
+    [ngClass]="{ maxWidth: element.visibility!= VISIBILITY_ENUM['VALUE'] }"
   >
     <input
       maxlength="25"

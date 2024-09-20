@@ -68,7 +68,7 @@ export const makeGridsterPolicy = (
   type: string | null = null,
   currentGroup: any = null,
 ) => {
-  console.log('Policy before updating ', structuredClone(policy));
+  console.log('Policy before updating ', structuredClone(policy),data);
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -124,7 +124,6 @@ export const makeGridsterPolicy = (
           );
         }
       }
-
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
@@ -165,7 +164,7 @@ export const makeGridsterPolicy = (
           if (policy[element].key !== undefined) {
             let data1 = data[policy[element].key || ''];
             policy[element].fValue = data1.map((d1: any) => {
-              return { ...d1, group: structuredClone(currentGroup) };
+              return { ...d1, groupby: structuredClone(currentGroup), groupId:0 };
             });
           }
         } else {
@@ -282,6 +281,7 @@ export const addDataToFvalue = (
       ' previousSelectedGroupBy ',
       previousSelectedGroupBy,
     );
+let level = selectedGroup?.groupId !== undefined ? selectedGroup?.groupId + 1 : 1;
     if (!!selectedGroup) {
       const selectedGroupByIndex = fValue.findIndex(
         (fV: any) => fV.value === selectedGroup.value,
@@ -293,13 +293,14 @@ export const addDataToFvalue = (
       ) {
         groupByChild.data = groupByChild.data.map((dt: any) => {
           dt = { ...dt, parent: groupByChild.parent };
-          if (type === 'group' && filter != null) {
-            dt = { ...dt, groupby: structuredClone(filter) };
+          if ((type === 'group') && filter != null) {
+            dt = { ...dt, groupby: structuredClone(filter), groupId: level };
           }
           return dt;
         });
         fValue[selectedGroupByIndex].childs = groupByChild;
         fValue[selectedGroupByIndex].check = true;
+        // fValue[selectedGroupByIndex].groupId = groupId;
         fValue[selectedGroupByIndex].paginator = {
           ...selectedGroup.paginator,
           pageNumber: activePage,
@@ -348,11 +349,11 @@ export const getFilteredData = (
 ) => {
   data = structuredClone(data);
   const newData: any = {};
-  // for (let key in data) {
-  //   if (fields.includes(key) || key == fieldKey) {
-  //     newData[key] = data[key];
-  //   }
-  // }
+  for (let key in data) {
+    if (fields.includes(key) || key == fieldKey) {
+      newData[key] = data[key];
+    }
+  }
   return newData;
 };
 
@@ -378,8 +379,8 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
 export function evaluateFunction(func: any, data: any) {
   try {
     // console.log('evaluating function in helper ', func, data);
-    // const newData =  new Function(`return ${func}`)()(data);
-    return true;
+    const newData =  new Function(`return ${func}`)()(data);
+    return newData;
   } catch {
     return data;
   }

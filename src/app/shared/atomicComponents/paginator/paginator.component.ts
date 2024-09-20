@@ -11,7 +11,7 @@ export class PaginatorComponent implements AfterViewInit {
   @Input() element!: FieldInterface;
   itemPerPage: number = 10;
   itemCount: number = 20;
-  pageNumber: number = 2;
+  pageNumber: number = 1;
 
   startItemNo!: number;
   endItemNo!: number;

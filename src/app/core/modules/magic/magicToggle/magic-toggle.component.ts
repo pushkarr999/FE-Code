@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -8,4 +9,5 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class MagicToggleComponent {
   @Input() element!: FieldInterface;
+  VISIBILITY_ENUM= VISIBILITY_ENUM;
 }

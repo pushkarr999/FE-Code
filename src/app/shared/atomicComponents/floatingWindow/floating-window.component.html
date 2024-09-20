@@ -1,0 +1,28 @@
+<div class="floatingWindowContainer">
+  <!-- <div class="header">
+    <div>Edit Properties</div>
+    <div>X</div>
+  </div> -->
+  <app-loader class="loader" *ngIf="isLoading"></app-loader>
+
+  <app-ui-builder
+    *ngIf="!isLoading"
+    class="body"
+    [bgColor]="'white'"
+    [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="gridsterPolicy"
+  ></app-ui-builder>
+  <!-- <app-form-builder
+    [bgColor]="'red'"
+    [gridsterOptions]="gridsterOptions"
+    [gridsterPolicy]="gridsterPolicy"
+    class="formColumn"
+  ></app-form-builder> -->
+
+  <div class="header">
+    <div class="delete" (click)="delete()">Delete Field</div>
+    <div class="save" (click)="print()" style="cursor: pointer">
+      Save Changes
+    </div>
+  </div>
+</div>

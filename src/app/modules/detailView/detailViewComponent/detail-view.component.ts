@@ -469,6 +469,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.genericFields = result.result.fields;
           this.genericFieldViews = result.result.fieldView;
           this.genericdata = result.result.data || {};
+          console.log("Data in read result of detail view", structuredClone(this.genericdata));
         } else {
           this.fields = result.result.fields;
           this.fieldViews = result.result.fieldView;
@@ -527,6 +528,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (commonContainer) {
             let childKeys = Object.keys(commonContainer.childs);
             childKeys.forEach((key: string) => {
+              if(commonContainer.childs[key] && commonContainer&&commonContainer.childs[key]['1240'] && commonContainer.childs[key]['1240'].layout){
               let layout = commonContainer.childs[key]['1240'].layout;
               if (layout.x == 0) {
                 h0 += layout.rows - 2;
@@ -534,7 +536,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 h1 += layout.rows - 2;
               }
               this.genericContainerHeight = Math.max(h0, h1) + 1;
-            });
+          }});
           }
           this.genericContainerHeight = this.genericContainerHeight * 24;
 

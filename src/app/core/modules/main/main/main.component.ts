@@ -2434,8 +2434,7 @@ export class MainComponent {
         navBarBody[nbody]['1240'] &&
         navBarBody[nbody]['1240'].layout
       ) {
-        let currentChild = navBarBody[nbody]['1240'];
-        console.log('Current child within condition ', currentChild);
+        let currentChild = structuredClone(navBarBody[nbody]['1240']);
         if (
           (this.firstElement === null &&
             currentChild.valRepresentation != 14) ||
@@ -2452,7 +2451,7 @@ export class MainComponent {
             currentChild.valRepresentation != 14) // CHECK IF ACCORDION
         ) {
           this.firstElement = currentChild;
-        } else if (currentChild.valRepresentation === 14) {
+        } else if (currentChild.valRepresentation === 14 && currentChild['childs']) {
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>
               currentChild['childs'][a]['1240'].layout.y -

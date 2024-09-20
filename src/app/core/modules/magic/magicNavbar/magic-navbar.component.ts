@@ -904,8 +904,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.activeTabIndex = 0;
 
     this.isDetailPage = this.router.url.includes('detail');
-    this.isNavBarPage = this.router.url.includes('navbar');this.isNavBarPage = this.router.url.includes('navbar');
-
+    this.isNavBarPage = this.router.url.includes('navbar');
     this.dataInMagicNavBarSubscription = this.commonService
       .getDatainMagicNavbar()
       .subscribe((magicData) => {
@@ -999,7 +998,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         console.log('Nav bar policy in magic navbar ', navbar);
         this.navBarBodyPolicy = navbar['body'];
         const paramsKey = this.activatedRoute.snapshot.queryParams['key'];
-        if (this.checkTypeExist()) this.getTypes();
+        if (this.checkTypeExist() && !this.isNavBarPage) this.getTypes();
       });
 
     this.getCompleteViewMapSubscription = this.commonService
@@ -1712,15 +1711,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   saveFieldView() {
     let fieldviews: any = {};
-    // let previousFieldView = this.selectedElement
-    console.log('FIELDVIEWS in saveFieldView: ', this.selectedElement, this.previousFieldView);
+    console.log('FIELDVIEWS: ', this.selectedElement);
     const selectedElementKeys = Object.keys(this.selectedElement);
     selectedElementKeys.forEach((key) => {
-      console.log("key in saveFiedFieldView: ", key);
-      
       if (FIELDVIEW_PROPERTIES.includes(key)) {
-        console.log("inside first if", key);
-        
         fieldviews[key] = (this.selectedElement as any)[key];
       }
       if (
@@ -1779,7 +1773,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // "viewMapId": "00000001",
       // query: [['_id', 'in', [this.selectedElement.fieldviews_id]]],
     };
-    console.log('fieldviewdata in magicnav', fieldviews);
+    console.log('fieldviewdata in magicnav', fieldViewData);
 
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldResult: any) => {

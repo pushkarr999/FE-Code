@@ -4,6 +4,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-textbox',
@@ -20,6 +21,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 export class TextboxComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
+  VISIBILITY_ENUM= VISIBILITY_ENUM;
   oldValue!: string;
   changeTimeout!: ReturnType<typeof setTimeout>;
   hide!: boolean;
@@ -29,7 +31,7 @@ export class TextboxComponent implements ControlValueAccessor {
     private snackBar: MatSnackBar,
   ) {}
   ngOnInit() {
-    console.log('element in textbox', this.element);
+    console.log('element in textbox', this.element,this.element.help);
 
     this.oldValue = structuredClone(this.element.fValue);
 

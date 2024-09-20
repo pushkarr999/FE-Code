@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -10,6 +11,7 @@ export class MagicCheckboxComponent implements OnInit {
   @Input() element!: FieldInterface;
   @Input() selectedElement!: FieldInterface;
   @Output() emitClick: EventEmitter<boolean> = new EventEmitter<boolean>();
+VISIBILITY_ENUM= VISIBILITY_ENUM;
   toggleCheckbox(event: any, key: string | undefined): void {
     console.log('ELEMENT in checkbox : ', this.selectedElement, this.element);
     this.emitClick.emit(this.element.fValue);

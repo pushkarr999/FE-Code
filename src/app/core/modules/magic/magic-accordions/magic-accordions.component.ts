@@ -538,7 +538,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     // this.filteredList = tempList;
   }
   setProperty(value: any, key: string) {
-    console.log('visible magicacccc', value, key);
+    console.log('visible', value, key);
     this.element[key] = value;
   }
 

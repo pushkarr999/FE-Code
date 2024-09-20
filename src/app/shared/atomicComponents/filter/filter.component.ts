@@ -322,8 +322,7 @@ export class FilterComponent {
       .subscribe((page: number) => {
         // this.getViewMap('00000009');
       });
-      console.log("placeholderrrrrrrrrrrrrrrrrr", this.element.placeHolder, this.element.placeholder, this.element);
-      
+
     this.updateSubscription = this.commonService
       .getUpdateListener()
       .subscribe((data: any) => {

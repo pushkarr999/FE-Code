@@ -44,7 +44,7 @@ export class ToolTipRendererDirective {
    * Init life cycle event handler
    */
   ngOnInit() {
-    // console.log('CUSTOM TOOLTIP ', this.text);
+    console.log('CUSTOM TOOLTIP ', this.text,this.showToolTip );
     if (!this.showToolTip && this.text == undefined) {
       return;
     }

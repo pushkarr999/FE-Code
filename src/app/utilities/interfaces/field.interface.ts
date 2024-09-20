@@ -71,6 +71,7 @@ export default interface FieldInterface {
   valueType?: number;
   visible?: any;
   fIcon?: string;
+  help?:string;
   fieldType?: string;
   rekey?: string;
   unit?: string;

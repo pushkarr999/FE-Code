@@ -7,6 +7,7 @@ import { PopupComponent } from '../popup/popup.component';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { MagicExpressionBuilderComponent } from 'src/app/core/modules/magic/magic-expression-builder/magic-expression-builder.component';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-textarea',
@@ -28,10 +29,13 @@ export class TextareaComponent implements ControlValueAccessor {
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
+  VISIBILITY_ENUM= VISIBILITY_ENUM;
   valOptions: any[] = [];
   newDataSubscription!: Subscription;
   isExpression: boolean = false;
   isSelection: boolean = false;
+  isCss: boolean=false;
+  isCode: boolean = false;
   @Input() activeTab!: number;
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
@@ -41,6 +45,33 @@ export class TextareaComponent implements ControlValueAccessor {
       data: { element: this.selectedElement },
     });
   }
+  openCodeEditor(){
+    this.dialog.open(PopupComponent, {
+      height: '55rem', // 55rem
+      width: '35rem', // 35rem
+      data: {
+        buttonLabel: 'Save',
+        buttonIcon: 'save',
+        key: this.element.label,
+        aceType: 'javascript',
+        // theme: '{xyz:abcd}',
+        theme: this.element.fValue,
+        elementType: 6,
+        buttonStyle: {
+          'background-color': '#282B2E !important',
+          height: '2rem !important',
+          width: '5rem !important',
+          color: '#30D5C8',
+
+          position: 'absolute',
+          right: '1.5rem',
+        },
+        modalPolicy: this.codeModalPolicy,
+        // toBeUpdated: this.selectedElement['1240.theme'],
+      },
+    });
+
+  };
   openValOptions(valOptions: any) {
     let action = 'edit';
     this.dialog.open(ValOptionsComponent, {
@@ -53,29 +84,48 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.element) {
       this.selectedElement = structuredClone(this.element);
     }
+    if(this.selectedElement.key !== undefined) {
+      const expr="expr"
+      const regexForExpr=new RegExp(`^${expr}.*(default|user)$`);
+      if (/^expr\.(user|default)$/.test(this.selectedElement.key)){
+        this.isExpression = true;
+        this.isCode = false;
+        this.isCss=false
+      }else if(this.selectedElement.key=="1240.theme"){
+        this.isCode = false;
+        this.isCss=true;
+        this.isExpression = false;
+      }else if (/^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(this.selectedElement.key)){
+        this.isCode = true;
+        this.isCss=false;
+        this.isExpression = false;
+        console.log("IScode is true", this.isCode);
+        
+      }
+    }
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
     console.log('CELEMENT', this.selectedElement, this.selectedElement[1240], this.selectedElement['1240']);
-    if (
-      this.selectedElement['1240']?.valRepresentation ||
-      this.selectedElement?.['1240.valRepresentation'] || this.selectedElement[1240]?.valRepresentation
-    ) {
-      let selectedValRep = this.selectedElement[1240]?.valRepresentation
-        ? this.selectedElement['1240']?.valRepresentation
-        : this.selectedElement?.['1240.valRepresentation'];
-        console.log('CElement inside textarea', this.selectedElement,selectedValRep);
-      if (selectedValRep == 12) {
-        this.isExpression = true;
-        this.isSelection = false;
-      } else if (selectedValRep == 20) {
-        this.isSelection = true;
-        this.isExpression = false;
-        this.valOptions = this.selectedElement.valueOptions;
-      } else {
-        this.isExpression = false;
-        this.isSelection = false;
-      }
-      console.log('CElement inside textarea', this.selectedElement);
-    }
+    // if (
+    //   this.selectedElement['1240']?.valRepresentation ||
+    //   this.selectedElement?.['1240.valRepresentation'] || this.selectedElement[1240]?.valRepresentation
+    // ) {
+    //   let selectedValRep = this.selectedElement[1240]?.valRepresentation
+    //     ? this.selectedElement['1240']?.valRepresentation
+    //     : this.selectedElement?.['1240.valRepresentation'];
+    //     console.log('CElement inside textarea', this.selectedElement,selectedValRep);
+    //   if (selectedValRep == 12) {
+    //     this.isExpression = true;
+    //     this.isSelection = false;
+    //   } else if (selectedValRep == 20) {
+    //     this.isSelection = true;
+    //     this.isExpression = false;
+    //     this.valOptions = this.selectedElement.valueOptions;
+    //   } else {
+    //     this.isExpression = false;
+    //     this.isSelection = false;
+    //   }
+    //   console.log('CElement inside textarea', this.selectedElement);
+    // }
   }
 
   codeModalPolicy = {
@@ -263,6 +313,10 @@ export class TextareaComponent implements ControlValueAccessor {
               this.element,
               this.selectedElement,
             );
+            console.log("ONCHHHHHHHHHHHH ",typeof this.element.fValue);
+            
+            // this.onChange("sasaS")
+            this.valueChanged(this.element.fValue)
 
             //  newCode = JSON.parse(newCode);
             // this.commonService.setDatainMagicNavbar(
@@ -278,52 +332,130 @@ export class TextareaComponent implements ControlValueAccessor {
           // );
         // }
       });
+      if(this.isExpression){
+        this.openExpressionBuilder();
+      }else if(this.isCode){
+        this.openCodeEditor();
+      }else if(this.isCss){
+        this.openCssEditor();
+      }else{console.log('callFunction ');
+        if (this.element.fValue == undefined) {
+          this.element.fValue = '{}';
+        }
+        console.log(
+          'openModal for theme',
+          structuredClone(this.element),
+          // structuredClone(this.selectedElement)
+        );
+        let theme = structuredClone(this.element.fValue);
+        if (!(typeof theme == 'string')) {
+          // theme = JSON.stringify(theme);
+        }
+  
+        const openDialog = this.dialog.open(PopupComponent, {
+          height: '55rem', // 55rem
+          width: '35rem', // 35rem
+          data: {
+            buttonLabel: 'Save',
+            buttonIcon: 'save',
+            key: this.element.label,
+            aceType: 'javascript',
+            // theme: '{xyz:abcd}',
+            theme: this.element.fValue,
+            elementType: 6,
+            buttonStyle: {
+              'background-color': '#282B2E !important',
+              height: '2rem !important',
+              width: '5rem !important',
+              color: '#30D5C8',
+  
+              position: 'absolute',
+              right: '1.5rem',
+            },
+            modalPolicy: this.codeModalPolicy,
+            // toBeUpdated: this.selectedElement['1240.theme'],
+          },
+        });
+  
+
+      }
     // if (this.isExpression && this.activeTab == 3) {
     //   this.openExpressionBuilder();
     //   return;
     // } else if (this.isSelection && this.activeTab == 3) {
     //   this.openValOptions(this.valOptions);
     // } else {
-      console.log('callFunction ');
-      if (this.element.fValue == undefined) {
-        this.element.fValue = '{}';
-      }
-      console.log(
-        'openModal for theme',
-        structuredClone(this.element),
-        // structuredClone(this.selectedElement)
-      );
-      let theme = structuredClone(this.element.fValue);
-      if (!(typeof theme == 'string')) {
-        // theme = JSON.stringify(theme);
-      }
+        // console.log('callFunction ');
+        // if (this.element.fValue == undefined) {
+        //   this.element.fValue = '{}';
+        // }
+        // console.log(
+        //   'openModal for theme',
+        //   structuredClone(this.element),
+        //   // structuredClone(this.selectedElement)
+        // );
+        // let theme = structuredClone(this.element.fValue);
+        // if (!(typeof theme == 'string')) {
+        //   // theme = JSON.stringify(theme);
+        // }
 
-      this.dialog.open(PopupComponent, {
-        height: '55rem', // 55rem
-        width: '35rem', // 35rem
-        data: {
-          buttonLabel: 'Save',
-          buttonIcon: 'save',
-          key: this.element.label,
-          aceType: 'javascript',
-          // theme: '{xyz:abcd}',
-          theme: this.element.fValue,
-          elementType: 6,
-          buttonStyle: {
-            'background-color': '#282B2E !important',
-            height: '2rem !important',
-            width: '5rem !important',
-            color: '#30D5C8',
+        // const openDialog = this.dialog.open(PopupComponent, {
+        //   height: '55rem', // 55rem
+        //   width: '35rem', // 35rem
+        //   data: {
+        //     buttonLabel: 'Save',
+        //     buttonIcon: 'save',
+        //     key: this.element.label,
+        //     aceType: 'javascript',
+        //     // theme: '{xyz:abcd}',
+        //     theme: this.element.fValue,
+        //     elementType: 6,
+        //     buttonStyle: {
+        //       'background-color': '#282B2E !important',
+        //       height: '2rem !important',
+        //       width: '5rem !important',
+        //       color: '#30D5C8',
 
-            position: 'absolute',
-            right: '1.5rem',
-          },
-          modalPolicy: this.codeModalPolicy,
-          // toBeUpdated: this.selectedElement['1240.theme'],
-        },
-      });
+        //       position: 'absolute',
+        //       right: '1.5rem',
+        //     },
+        //     modalPolicy: this.codeModalPolicy,
+        //     // toBeUpdated: this.selectedElement['1240.theme'],
+        //   },
+        // });
+
+      // openDialog.afterClosed().subscribe((result) => {
+        
+      // })
     // }
     
+  }
+  openCssEditor() {
+    this.dialog.open(PopupComponent, {
+      height: '55rem', // 55rem
+      width: '35rem', // 35rem
+      data: {
+        buttonLabel: 'Save',
+        buttonIcon: 'save',
+        key: this.element.label,
+        aceType: 'scss',
+        // theme: '{xyz:abcd}',
+        theme: this.element.fValue,
+        elementType: 6,
+        buttonStyle: {
+          'background-color': '#282B2E !important',
+          height: '2rem !important',
+          width: '5rem !important',
+          color: '#30D5C8',
+
+          position: 'absolute',
+          right: '1.5rem',
+        },
+        modalPolicy: this.codeModalPolicy,
+        // toBeUpdated: this.selectedElement['1240.theme'],
+      },
+    });
+
   }
 
   inputChanges(event: any) {
@@ -339,7 +471,10 @@ export class TextareaComponent implements ControlValueAccessor {
     this.element.fValue = input;
   }
 
-  onChange = (input: any) => {};
+  onChange = (input: any) => {
+    console.log("onChange triggered in textArea",input);
+
+  };
 
   registerOnChange(onChange: any) {
     this.onChange = onChange;

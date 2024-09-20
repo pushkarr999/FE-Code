@@ -108,7 +108,7 @@
                 item['1240'].key !== undefined &&
                 item['1240'].valRepresentation !== undefined &&
                 item.isVisible &&
-              VAL_REPRESENTATION[item['1240'].valRepresentation] ===
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ===
                   'TEXTAREA'
               "
               [element]="item"
@@ -168,6 +168,7 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
               "
               [item]="item['1240']"
+              [element]="item"
             ></app-label-text>
 
             <app-icon
@@ -230,7 +231,9 @@
                   'DATE_PICKER'
               "
             ></app-date-picker>
-           <app-textarea *ngIf="
+           <app-textarea
+           [formControlName]="item.key"
+           *ngIf="
            !item.hidden &&
            item['1240'].valRepresentation &&
            

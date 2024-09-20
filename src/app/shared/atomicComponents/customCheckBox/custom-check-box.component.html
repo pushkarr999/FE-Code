@@ -11,6 +11,7 @@
 >
   <div class="checkBoxAndLabel">
     <input
+    *ngIf="element && element.visibility && element.visibility !=VISIBILITY_ENUM['VALUE']"
       [ngClass]="{
         disabled:
           (isMagicModeEnabled && section?.key === 'saved') ||
@@ -57,7 +58,7 @@
     ></app-label-text>
   </div>
 
-  <div class="actionIcon" *ngIf="element.visibility == 0">
+  <div class="actionIcon" *ngIf=" element.visibility == 0">
     <mat-icon
       class="deleteIcon"
       (click)="deleteClicked()"
