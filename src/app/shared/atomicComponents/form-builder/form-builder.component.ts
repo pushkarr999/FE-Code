@@ -275,13 +275,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     //this emits event for every value change for global save
     this.fieldsFormArray.valueChanges.subscribe((value) => {
+      console.log("Field for array change detected",value);
+      
       if (this.element.key !== undefined) {
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
+        console.log("old value and new value", oldValue, newValue);
         if (Object.keys(returnValue).length > 0)
           this.commonService.pushGlobalSave(returnValue, this.element.key);
       }
+      
     });
     this.fieldViewValRepSubscription = this.commonService
       .getFieldViewValRep()
@@ -1048,11 +1052,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       const item: FieldInterface = this.gridsterPolicy[gridKey];
 
       const tempFormGroup = this.addFormGroup(item);
+      console.log("tempFormGroup for fieldsformarray", tempFormGroup);
+      
       this.fieldsFormArray.push(tempFormGroup);
       console.log('fieldsFormArray after pushing', this.fieldsFormArray);
     });
     console.log("Add controls form array after ", this.fieldsFormArray.value)
     this.oldValue = structuredClone(this.fieldsFormArray.value || {});
+    console.log("old valueeee in add controls",this.oldValue);
+    
   }
 
   onDataEmitted(newData: any) {
@@ -1849,7 +1857,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     if (!this.magicModeEnabled) {
       item = structuredClone(item);
       let errorMsg = '';
-
+      console.log("fields form array after submit", this.fieldsFormArray);
+      
       for (let item of this.fieldsFormArray.value) {
         let currKey;
         currKey = Object.keys(item)[0];
@@ -1952,14 +1961,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           }
         }
       }
+      console.log("formsfieldarray after validation check", this.fieldsFormArray,this.oldValue, typeof this.oldValue);
+      
 
       const editMode = this.commonService.getEditMode();
+      const setOldValue = structuredClone(this.fieldsFormArray.value)
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value)
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      console.log('Old valuee ',structuredClone( this.fieldsFormArray.value), oldValue, newValue, returnValue);
+      console.log('Old valuee ',structuredClone( this.fieldsFormArray.value), structuredClone(oldValue),oldValue, newValue, returnValue);
 
       item.fValue = returnValue;
 
@@ -1978,13 +1990,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         !editMode &&
         !errorMsg
       ) {
-        this.updateAPI(item);
+        this.updateAPI(item,oldValue,setOldValue);
       }
       this.fieldsFormArray.markAllAsTouched();
     }
   }
 
-  updateAPI(item: FieldInterface) {
+  updateAPI(item: FieldInterface,oldValue:any,newValue:any) {
     const userCredentials = this.commonService.getUserCredentials();
     let data = convertArrayToObject(item.fValue);
     data['_id'] = this.commonService.getResourceID();
@@ -2010,6 +2022,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('UPDATE API RESULTS ', result);
         console.log('UPDATE API RESULTS ', result);
         const updatedData = flattenObj(result.data);
+        this.oldValue = newValue
         this.isLoading = false;
 
         // this.data = { ...this.data, ...updatedData };

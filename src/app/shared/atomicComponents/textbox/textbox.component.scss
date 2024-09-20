@@ -5,8 +5,16 @@
 .maxWidth {
   max-width: 12.5rem;
 }
+.labelAndIcon{
+  display: flex;
+  width: 17.6ch;
+  max-width: 23ch;
+}
 .textboxContainer {
   display: flex;
+  min-width: 100%;
+  max-width: 100%;
+  justify-content: space-between;
 
   .toggleLabel {
     // position: fixed;
@@ -14,9 +22,9 @@
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
-    width: 23ch;
-    max-width: 23ch;
-    min-width: 23ch;
+    // width: 23ch;
+    // max-width: 23ch;
+    // min-width: 23ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;

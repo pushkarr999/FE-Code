@@ -1,5 +1,6 @@
 <!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
 <div class="dropdownContainer">
+  <div class="labelAndIcon">
   <label
     class="dropdownLabel"
     *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
@@ -11,12 +12,13 @@
         element.label && element.label.length > 0 && element.visibility != VISIBILITY_ENUM['VALUE']
       "
       > : </span
+    ></label
     ><mat-icon *ngIf="element.visibility!=VISIBILITY_ENUM['VALUE'] && element.help && element.label && element.label.length>0"
       [svgIcon]="'tooltip'"
-      style="width: 1rem; align-items: center ;"
+      style="width: 1rem;height:1.1rem; align-items: center ;"
       [customToolTip]="element.help"
-      ></mat-icon></label
-  >
+      ></mat-icon>
+    </div>
   <mat-form-field
     *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
     appearance="outline"

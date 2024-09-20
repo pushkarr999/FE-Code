@@ -7,6 +7,9 @@
 input[type="checkbox"]:disabled {
   pointer-events: none; /* Prevent the checkbox from blocking clicks */
 }
+.labelAndIcon{
+  display: flex;
+}
 .checkboxLabel {
   // padding-bottom: 0.25rem;
   margin-left: 1rem;
@@ -98,13 +101,14 @@ input {
   color: #6c757d;
   margin-right: 4px;
   white-space: nowrap;
-  width: 23ch;
-  max-width: 23ch;
-  min-width: 23ch;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
 }
 .checkboxWIthLabel {
   display: flex;
+  min-width: 23ch;
+  max-width: 23ch;
+  justify-content: space-between;
+  align-items: center;
 }
