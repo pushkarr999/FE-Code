@@ -348,6 +348,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   8: 'DROPDOWN_WITH_MULTISELECT',
   9: 'MAGIC_ICON_BUTTON',
   10: 'SINGLE_CHECKBOX',
+  11: 'ICON_BUTTON'
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {

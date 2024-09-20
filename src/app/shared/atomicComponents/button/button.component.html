@@ -59,13 +59,14 @@
   [ngClass]="{
     strokeClass: element.stroke,
     iconRegular: !element.stroke,
+    closeButtonStroke:  ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     modalButton:
       VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON',
   }"
 >
   <mat-icon
     class="iconStyle"
-    [ngClass]="[insideAccordion ? 'accordionButton' : '']"
+    [ngClass]="[insideAccordion ? 'accordionButton' : '', ELEMENT_TYPES[elementType] === 'ICON_BUTTON'?'closeButtonSize':'']"
     mat-icon-button
     [svgIcon]="element.fIcon"
     *ngIf="element.fIcon && !isLoading"
@@ -75,6 +76,7 @@
     class="labelButton"
     [ngClass]="[
       element.stroke ? 'strokeClass' : 'iconRegular',
+      ELEMENT_TYPES[elementType] === 'ICON_BUTTON'? 'closeButton': '',
       insideAccordion ? 'accordionButton' : '',
     ]"
   >

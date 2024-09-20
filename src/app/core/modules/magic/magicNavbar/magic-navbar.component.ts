@@ -1983,6 +1983,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         console.log('!! response from updateAPI', fieldResult);
         console.log('viewmappold', this.completeViewMap.view);
         if (fields.key != this.selectedElement.key) {
+          this.selectedElement.key = fields.key;
           let currentViewMap = this.findViewMapbyFieldId(
             this.ViewMapArray,
             this.updateFieldId,

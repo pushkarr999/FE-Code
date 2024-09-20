@@ -2,11 +2,7 @@
   <div class="popupHeader">
     <div class="headerContainer">
       <app-label-text [item]="headerPolicy"></app-label-text>
-      <mat-icon
-        class="modalCross"
-        svgIcon="modalcross"
-        (click)="close()"
-      ></mat-icon>
+  <app-button (click)="action()" [element]="closePolicy"></app-button>
     </div>
   </div>
 

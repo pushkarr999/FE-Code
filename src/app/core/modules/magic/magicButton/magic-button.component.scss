@@ -35,11 +35,17 @@
 .buttonStyle:hover:not(.disabled) {
   background-color: var(--magic-button-hover-color) !important;
 }
+.buttonStyle:focus-visible:not(.disabled) {
+  outline: none !important;
+}
 
 .buttonStyle:active:not(.disabled) {
   background-color: var(--magic-button-click-color) !important;
 }
 
+.iconStyle:focus-visible{
+  outline: none !important;
+}
 .iconStyle {
   justify-content: center;
   align-content: center;
