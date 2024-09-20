@@ -527,13 +527,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (commonContainer) {
             let childKeys = Object.keys(commonContainer.childs);
             childKeys.forEach((key: string) => {
-              let layout = commonContainer.childs[key]['1240'].layout;
-              if (layout.x == 0) {
-                h0 += layout.rows - 2;
-              } else if (layout.x == 1) {
-                h1 += layout.rows - 2;
+              if (
+                commonContainer.childs[key] &&
+                commonContainer &&
+                commonContainer.childs[key]['1240'] &&
+                commonContainer.childs[key]['1240'].layout
+              ) {
+                let layout = commonContainer.childs[key]['1240'].layout;
+                if (layout.x == 0) {
+                  h0 += layout.rows - 2;
+                } else if (layout.x == 1) {
+                  h1 += layout.rows - 2;
+                }
+                this.genericContainerHeight = Math.max(h0, h1) + 1;
               }
-              this.genericContainerHeight = Math.max(h0, h1) + 1;
             });
           }
           this.genericContainerHeight = this.genericContainerHeight * 24;

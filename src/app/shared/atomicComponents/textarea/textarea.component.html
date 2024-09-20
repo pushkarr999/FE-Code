@@ -1,27 +1,40 @@
 <div class="textareaContainer">
   <label
     class="textAreaLabel"
-    *ngIf="element.visibility != 3"
+    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
     >{{ element.label
     }}<span
       *ngIf="
-        element.label && element.label.length > 0 && element.visibility != 3
+        element.label &&
+        element.label.length > 0 &&
+        element.visibility != VISIBILITY_ENUM['VALUE']
       "
-      >:</span
-    ></label
-  >
+    >
+      : </span
+    ><mat-icon
+      *ngIf="
+        element.help &&
+        element.label &&
+        element.visibility != VISIBILITY_ENUM['VALUE'] &&
+        element.label.length > 0
+      "
+      [svgIcon]="'tooltip'"
+      style="width: 1rem; align-items: center"
+      [customToolTip]="element.help"
+    ></mat-icon
+  ></label>
   <mat-form-field
     class="textAreaFormField"
     appearance="outline"
-    *ngIf="element.visibility != 2"
+    *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
   >
     <textarea
       *ngIf="element['1240'].valRepresentation != 28"
       matInput
       class="textArea"
       (input)="inputChanges($event)"
-      [placeholder]="element.label || ''"
+      [placeholder]="element.placeHolder || ''"
       >{{ element.fValue }}</textarea
     >
     <textarea
@@ -30,7 +43,7 @@
       class="textArea"
       [disabled]="true"
       (input)="inputChanges($event)"
-      [placeholder]="element.label || ''"
+      [placeholder]="element.placeHolder || ''"
       >{{ element.fValue }}</textarea
     >
   </mat-form-field>
