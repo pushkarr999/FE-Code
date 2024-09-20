@@ -81,6 +81,7 @@ export class UiBuilderComponent {
   @Input() gridstackOptions!: GridStackOptions;
   @Input() inlinePadding: number = 0;
   @Input() tabContainer: boolean = false;
+  @Input() resourceId: string = '';
 
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
@@ -815,7 +816,9 @@ export class UiBuilderComponent {
         // structuredClone(this.rowOptions),
         structuredClone(this.gridKey),
       );
-
+      if (this.unitOptions !== undefined) {
+        this.unitOptions.acceptWidgets = this.isMagic;
+      }
       this.rowOptions =
         this.unitOptions != undefined
           ? this.unitOptions
@@ -837,10 +840,12 @@ export class UiBuilderComponent {
                   : this.gridstackOptions?.float,
               minRow: 1,
               maxRow: 1000,
-              acceptWidgets:
-                this.gridstackOptions !== undefined
+              acceptWidgets: this.isMagic
+                ? this.gridstackOptions !== undefined
                   ? this.gridstackOptions.acceptWidgets
-                  : false,
+                  : false
+                : false,
+
               draggable: {
                 handle: '.drag',
                 scroll: true,

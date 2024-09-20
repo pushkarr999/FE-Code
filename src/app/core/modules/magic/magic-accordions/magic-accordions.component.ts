@@ -586,9 +586,17 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             : '';
 
           const field = this.filteredList.find((field: any) => field._id == id);
+          console.log('This is the field', field);
+
           el.setAttribute('label', field.label);
           el.setAttribute('field_id', id);
           el.setAttribute('key', field.key);
+
+          let jsonString = JSON.stringify(field.typeId);
+
+          // Replace double quotes with single quotes to match the original format
+          jsonString = jsonString.replace(/"/g, "'");
+          el.setAttribute('typeId', jsonString);
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }

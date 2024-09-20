@@ -1,0 +1,374 @@
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  OnDestroy,
+  Renderer2,
+} from '@angular/core';
+import {
+  GridItemHTMLElement,
+  GridStack,
+  GridStackNode,
+  GridStackOptions,
+} from 'gridstack';
+import { Subscription } from 'rxjs';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+@Component({
+  selector: 'app-widget-renderer',
+  templateUrl: './widget-renderer.component.html',
+  styleUrls: ['./widget-renderer.component.scss'],
+})
+export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
+  @Input() element: any;
+  @Input() viewMapId: string = '';
+  @Input() policy: any;
+
+  ctaListener!: Subscription;
+
+  VAL_REPRESENTATION = VAL_REPRESENTATION;
+  gridHeader!: GridStack;
+  gridBody!: GridStack;
+  magicModeEnabled: boolean = true;
+  addWidgetListener!: Subscription;
+  gridInitialized!: boolean;
+  headerOptions!: GridStackOptions;
+  bodyOptions!: GridStackOptions;
+  dynamicallyAddedStyle!: any;
+
+  listeningGridEvents!: boolean;
+  constructor(
+    private commonService: CommonService,
+    private renderer: Renderer2,
+  ) {}
+  getObjectValues(obj: any): any[] {
+    // return policy as array
+    if (obj != undefined) return Object.values(obj);
+    else return [];
+  }
+
+  ngOnInit() {
+    let widgetData = this.commonService.getWidgetData()[this.policy._id];
+    if (widgetData) {
+      console.log('$widgetData ', widgetData);
+      // this.widgetTypeId = widgetData['widgettypes_id'];
+    }
+    console.log('$widget-renderer', this.element, this.policy);
+    this.ctaListener = this.commonService
+      .getCtaListener()
+      .subscribe((ctaData: any) => {
+        console.log('CTA DATA ', ctaData);
+        if (ctaData.cta) {
+          if (ctaData.cta['click']?.type == 0) {
+            this.ctaFunctionCaller(ctaData);
+          }
+        }
+      });
+  }
+  ngOnDestroy(): void {
+    if (this.ctaListener) this.ctaListener?.unsubscribe();
+  }
+
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+        console.log('FUNCTION: ', functionName, element);
+        switch (functionName) {
+          case 'removeWidget':
+            // this.removeWidget();
+            break;
+        }
+      }
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.initializeGridStack();
+  }
+
+  private initializeGridStack(): void {
+    console.log('initializeGridStack ', this.element);
+
+    let headerElement = document.getElementById(this.policy._id + 'header');
+
+    console.log(
+      'This is the gridstack initializeGridStack in widget',
+      headerElement,
+    );
+
+    if (headerElement) {
+      if (this.gridHeader) {
+        this.gridHeader.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      }
+      console.log('This is the gridHeader initializeGridStack', headerElement);
+
+      this.headerOptions = {
+        animate: false,
+        handle: '.drag',
+        staticGrid: false,
+        disableDrag: true,
+        disableResize: true,
+        cellHeight: 48,
+        margin: 0,
+        minRow: 0,
+        maxRow: 100,
+        float: true,
+        acceptWidgets: function (el) {
+          let id = el.getAttribute('id') || '0';
+          return false;
+        },
+        draggable: {
+          handle: '.drag',
+          scroll: true,
+        },
+        resizable: {
+          handles: 'e, se, s, sw, w',
+        },
+      };
+
+      this.gridHeader = GridStack.init(this.headerOptions, headerElement);
+      // this.grid.disable()
+
+      this.gridHeader.column(12, 'none');
+
+      this.gridInitialized = true;
+      // this.renderer.setStyle(
+      //   element,
+      //   'background-size',
+      //   `100px 62px, calc(${
+      //     100 / (this.grid.getColumn() as number)
+      //   }% + 0px) 100px, 20px 20px, 20px 20px`
+      // );
+      console.log(
+        'Initializing gridstack initializeGridStack',
+        this.gridHeader,
+      );
+
+      // // if (this.magicModeEnabled && !this.listeningGridEvents) {
+      // //   setTimeout(() => {
+      this.gridstackHeaderEventListeners();
+      // // }, 1500);
+      // // }
+      // // this.applyCustomColumnStyles(60);
+    }
+
+    let bodyELement = document.getElementById(this.policy._id + 'body');
+    if (bodyELement) {
+      if (this.gridBody) {
+        this.gridBody.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      }
+
+      this.bodyOptions = {
+        animate: false,
+        handle: '.drag',
+        staticGrid: false,
+        disableDrag: true,
+        disableResize: true,
+        // cellHeight: auto,
+        margin: 0,
+        minRow: 0,
+        maxRow: 100,
+        float: true,
+        acceptWidgets: function (el) {
+          let id = el.getAttribute('id') || '0';
+          return false;
+        },
+        draggable: {
+          handle: '.drag',
+          scroll: true,
+        },
+        resizable: {
+          handles: 'e, se, s, sw, w',
+        },
+      };
+
+      this.gridBody = GridStack.init(this.bodyOptions, bodyELement);
+      // this.grid.disable()
+
+      this.gridBody.column(12, 'none');
+
+      this.gridInitialized = true;
+      // this.renderer.setStyle(
+      //   element,
+      //   'background-size',
+      //   `100px 62px, calc(${
+      //     100 / (this.grid.getColumn() as number)
+      //   }% + 0px) 100px, 20px 20px, 20px 20px`
+      // );
+      console.log('Initializing gridstack initializeGridStack', this.gridBody);
+
+      // // if (this.magicModeEnabled && !this.listeningGridEvents) {
+      // //   setTimeout(() => {
+      this.gridstackBodyEventListeners();
+      // // }, 1500);
+      // // }
+      // // this.applyCustomColumnStyles(60);
+    }
+  }
+  gridstackHeaderEventListeners() {
+    if (this.magicModeEnabled && this.gridHeader) {
+      console.log('Listening to events in form');
+      this.listeningGridEvents = true;
+      this.gridHeader.setStatic(false);
+
+      this.gridHeader.opts.disableDrag = false;
+
+      this.gridHeader.on('change', (event: Event, items: GridStackNode[]) => {
+        let changedItems: any = {};
+        items.forEach((item: GridStackNode) => {
+          console.log('This is change', item);
+
+          let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
+          let contentElement = item.el?.querySelector('.grid-stack-content');
+          let id: string = contentElement
+            ? contentElement.id.substring(0, 8)
+            : '';
+          changedItems[id] = node;
+        });
+        console.log('These are changed items', changedItems);
+      });
+
+      this.gridHeader.on(
+        'dropped',
+        (
+          event: Event,
+          previousWidget: GridStackNode,
+          newWidget: GridStackNode,
+        ) => {},
+      );
+      this.gridHeader.on(
+        'dragstart',
+        (event: Event, el: GridItemHTMLElement) => {
+          console.log('entered grid dragstart', event, el);
+
+          let node: GridStackNode = el.gridstackNode || {};
+          let newClassStyles = '';
+          const newClassName = 'grid-stack-placeholder';
+          newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+            height: 32px !important;
+          `;
+          const styleElement = this.renderer.createElement('style');
+          styleElement.innerHTML = `.graphicalBody > .${newClassName} { ${newClassStyles} }`;
+
+          console.log('This is the grid', this.gridHeader.el);
+
+          this.renderer.appendChild(this.gridHeader.el, styleElement);
+
+          this.dynamicallyAddedStyle = styleElement;
+          // this.commonService.setWidgetDragStart(event, el);
+        },
+      );
+      this.gridHeader.on(
+        'dragstop',
+        (event: Event, el: GridItemHTMLElement) => {
+          console.log('entered dragstop placeholder');
+          // if (
+          //   this.dynamicallyAddedStyle &&
+          //   this.dynamicallyAddedStyle.parentNode === this.grid.el
+          // ) {
+          //   this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+          //   this.dynamicallyAddedStyle = null; // Reset reference
+          //   console.log('removed reorder placeholder');
+          // }
+        },
+      );
+    }
+  }
+  gridstackBodyEventListeners() {
+    if (this.magicModeEnabled && this.gridBody) {
+      console.log('Listening to events in form');
+      this.listeningGridEvents = true;
+      this.gridBody.setStatic(false);
+
+      this.gridBody.opts.disableDrag = false;
+
+      this.gridBody.on('change', (event: Event, items: GridStackNode[]) => {
+        let changedItems: any = {};
+        items.forEach((item: GridStackNode) => {
+          console.log('This is change', item);
+
+          let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
+          let contentElement = item.el?.querySelector('.grid-stack-content');
+          let id: string = contentElement
+            ? contentElement.id.substring(0, 8)
+            : '';
+          changedItems[id] = node;
+        });
+        console.log('These are changed items', changedItems);
+      });
+
+      this.gridBody.on(
+        'dropped',
+        (
+          event: Event,
+          previousWidget: GridStackNode,
+          newWidget: GridStackNode,
+        ) => {},
+      );
+      this.gridBody.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
+        console.log('entered grid dragstart', event, el);
+
+        let node: GridStackNode = el.gridstackNode || {};
+        let newClassStyles = '';
+        const newClassName = 'grid-stack-placeholder';
+        newClassStyles = `
+            background: #E7F5E9;
+            border: none;
+            height: 32px !important;
+          `;
+        const styleElement = this.renderer.createElement('style');
+        styleElement.innerHTML = `.graphicalBody > .${newClassName} { ${newClassStyles} }`;
+
+        console.log('This is the grid', this.gridBody.el);
+
+        this.renderer.appendChild(this.gridBody.el, styleElement);
+
+        this.dynamicallyAddedStyle = styleElement;
+        // this.commonService.setWidgetDragStart(event, el);
+      });
+      this.gridBody.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
+        console.log('entered dragstop placeholder');
+        // if (
+        //   this.dynamicallyAddedStyle &&
+        //   this.dynamicallyAddedStyle.parentNode === this.grid.el
+        // ) {
+        //   this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
+        //   this.dynamicallyAddedStyle = null; // Reset reference
+        //   console.log('removed reorder placeholder');
+        // }
+      });
+    }
+  }
+
+  removeWidget() {
+    console.log('These are the info', this.policy);
+
+    this.commonService.setWidgetDeleteListener(this.policy);
+  }
+  calculateHeight(heightPercentage: number, id: string): number {
+    // Get the body element which has the chart/widget
+    const bodyElement = document.getElementById(
+      this.policy._id + 'rendererBody',
+    );
+    // Get the widget element whose height has to be fixed.
+    const widgetElement = document.querySelector(`[widgetId="${id}"]`);
+    // widgetElement?.setStyle('height', `${heightPercentage}%`);
+    const cellHeight = 16;
+    if (!bodyElement) {
+      console.error('Element with ID "rendererBody" not found');
+      return 0;
+    }
+    const bodyHeight = bodyElement.clientHeight;
+    const newHeight = Math.floor((bodyHeight * heightPercentage) / 100);
+    if (widgetElement) {
+      this.renderer.setStyle(widgetElement, 'height', `${newHeight}px`);
+    }
+
+    return Math.floor(newHeight / cellHeight);
+  }
+}

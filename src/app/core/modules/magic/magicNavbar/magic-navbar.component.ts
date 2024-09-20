@@ -25,6 +25,7 @@ import {
   ADD_SIDEBAR_PER_VIEW,
   COMPONENT_LIST,
   FIELDVIEW_PROPERTIES,
+  NEW_COMPONENT_DATA,
   NEW_FIELD_LIST,
   SELECTED_ELEMENT_TYPE_ENUM,
   TYPE_ENUM_ICON,
@@ -969,7 +970,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.disbaleFieldsBasedonUrl(val.url);
           this.activeTabIndex = 0;
           this.isDetailPage = this.router.url.includes('detail');
-   	  this.isNavBarPage = this.router.url.includes('navbar');
+          this.isNavBarPage = this.router.url.includes('navbar');
           this.selectTab(this.activeTabIndex, false);
 
           // const viewMapTabsVisible = [
@@ -2080,6 +2081,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       this.gridComponents.on(
         'dragstart',
         (event: Event, el: GridItemHTMLElement) => {
+          const componentData = NEW_COMPONENT_DATA;
+          console.log('componentData ', componentData, event, el);
           let node: GridStackNode = el.gridstackNode || {};
           this.draggedItem = {
             x: structuredClone(node.x),
@@ -2089,6 +2092,21 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           };
           console.log('This is the dragged item', this.draggedItem);
 
+          let isCanvas = false;
+          console.log('drag starttttt ', el.getAttribute('id'));
+          if (el.getAttribute('id') == 'components') {
+            console.log(
+              'drag starttttt  ',
+              (el.childNodes[0] as HTMLElement).getAttribute('id'),
+            );
+            const componentId = (el.childNodes[0] as HTMLElement).getAttribute(
+              'id',
+            );
+            if (componentData[componentId as string][0].type == '108') {
+              isCanvas = true;
+            }
+          }
+          console.log('This is the dragged item', this.draggedItem, node);
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }
@@ -2098,6 +2116,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           if (this.router.url.includes('navbar?')) {
             node.h = 1;
             node.w = 12;
+          }
+          if (isCanvas) {
+            node.w = 2;
           }
 
           this.commonService.setWidgetDragStart(event, el);

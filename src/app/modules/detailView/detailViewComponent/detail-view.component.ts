@@ -687,95 +687,103 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   addRecord(element: FieldInterface) {
-    let updateFields: any = {};
+    if (this.resourceId == 'addRecord') {
+      let updateFields: any = {};
 
-    let formValues = this.commonService.getGlobalSave();
-    let keys = Object.keys(formValues);
+      let formValues = this.commonService.getGlobalSave();
+      let keys = Object.keys(formValues);
 
-    if (keys.length > 0) {
-      for (let key of keys) {
-        let unflattenObj = unflattenObject(formValues[key]);
-        updateFields = deepMerge(unflattenObj, updateFields);
+      if (keys.length > 0) {
+        for (let key of keys) {
+          let unflattenObj = unflattenObject(formValues[key]);
+          updateFields = deepMerge(unflattenObj, updateFields);
+        }
       }
-    }
 
-    const userCredentials = this.commonService.getUserCredentials();
-    const updateData = {
-      orgs_id: userCredentials.orgId,
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      data: [updateFields],
-      collection: this.collection,
-      viewMapId: this.genericViewMapId,
-      action: 1,
-      // query: [['_id', 'in', [this.resourceId]]],
-    };
+      const userCredentials = this.commonService.getUserCredentials();
+      const updateData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: [updateFields],
+        collection: this.collection,
+        viewMapId: this.genericViewMapId,
+        action: 1,
+        // query: [['_id', 'in', [this.resourceId]]],
+      };
 
-    if (Object.keys(updateFields).length > 0) {
-      console.log('updated data in global save', updateData);
-      this.isBodyLoading = true;
-      this.backendService.write(updateData).subscribe(
-        (result: any) => {
-          this.isBodyLoading = false;
-        },
-        (error) => {
-          console.log('!! error from updateAPI', error);
-          this.isBodyLoading = false;
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], ''),
-          );
-        },
-      );
+      if (Object.keys(updateFields).length > 0) {
+        console.log('updated data in global save', updateData);
+        this.isBodyLoading = true;
+        this.backendService.write(updateData).subscribe(
+          (result: any) => {
+            this.isBodyLoading = false;
+          },
+          (error) => {
+            console.log('!! error from updateAPI', error);
+            this.isBodyLoading = false;
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], ''),
+            );
+          },
+        );
+      }
+      console.log('Add Record has been called', updateFields);
+    } else {
+      this.globalSubmit(element);
     }
-    console.log('Add Record has been called', updateFields);
   }
 
   addResource(element: FieldInterface) {
-    let updateFields: any = {};
+    if (this.resourceId == 'addResource') {
+      let updateFields: any = {};
 
-    let formValues = this.commonService.getGlobalSave();
-    let keys = Object.keys(formValues);
+      let formValues = this.commonService.getGlobalSave();
+      let keys = Object.keys(formValues);
 
-    if (keys.length > 0) {
-      for (let key of keys) {
-        let unflattenObj = unflattenObject(formValues[key]);
-        updateFields = deepMerge(unflattenObj, updateFields);
-        console.log('Add resource has been called', unflattenObj);
+      if (keys.length > 0) {
+        for (let key of keys) {
+          let unflattenObj = unflattenObject(formValues[key]);
+          updateFields = deepMerge(unflattenObj, updateFields);
+          console.log('Add resource has been called', unflattenObj);
+        }
       }
-    }
-    let typeCollection =
-      this.collection.substring(0, this.collection.length - 1) + 'types_id';
-    updateFields[typeCollection] = this.resourceType;
-    console.log('Add resource has been called', updateFields);
-    const userCredentials = this.commonService.getUserCredentials();
-    const updateData = {
-      orgs_id: userCredentials.orgId,
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      data: [updateFields],
-      collection: this.collection,
-      viewMapId: this.genericViewMapId,
-      action: 1,
-      // query: [['_id', 'in', [this.resourceId]]],
-    };
+      let typeCollection =
+        this.collection.substring(0, this.collection.length - 1) + 'types_id';
+      updateFields[typeCollection] = this.resourceType;
+      console.log('Add resource has been called', updateFields);
+      const userCredentials = this.commonService.getUserCredentials();
+      const updateData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: [updateFields],
+        collection: this.collection,
+        viewMapId: this.genericViewMapId,
+        action: 1,
+        // query: [['_id', 'in', [this.resourceId]]],
+      };
 
-    if (Object.keys(updateFields).length > 0) {
-      console.log('updated data in global save', updateData);
-      this.isBodyLoading = true;
-      this.backendService.write(updateData).subscribe(
-        (result: any) => {
-          this.isBodyLoading = false;
-        },
-        (error) => {
-          console.log('!! error from updateAPI', error);
-          this.isBodyLoading = false;
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], ''),
-          );
-        },
-      );
+      if (Object.keys(updateFields).length > 0) {
+        console.log('updated data in global save', updateData);
+        this.isBodyLoading = true;
+        this.backendService.write(updateData).subscribe(
+          (result: any) => {
+            this.isBodyLoading = false;
+          },
+          (error) => {
+            console.log('!! error from updateAPI', error);
+            this.isBodyLoading = false;
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], ''),
+            );
+          },
+        );
+      }
+    } else {
+      this.globalSubmit(element);
     }
   }
 
@@ -806,6 +814,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       roles_id: userCredentials.roleId,
       data: [updateFields],
       collection: this.collection,
+      typeId: this.viewMapType,
       viewMapId: this.viewMapId,
       action: 1,
       // query: [['_id', 'in', [this.resourceId]]],

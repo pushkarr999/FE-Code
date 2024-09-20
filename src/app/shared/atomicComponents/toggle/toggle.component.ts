@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -17,6 +18,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ToggleComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
+
+  constructor(private commonService: CommonService) {}
+
   valueChanged(value: boolean) {
     this.onChange(value);
   }
@@ -24,7 +28,9 @@ export class ToggleComponent implements ControlValueAccessor {
     this.element.fValue = input;
   }
   onChange = (input: any) => {
-    console.log('change in onchange', input);
+    setTimeout(() => {
+      this.commonService.callCta(this.element);
+    }, 500);
   };
 
   registerOnChange(onChange: any) {

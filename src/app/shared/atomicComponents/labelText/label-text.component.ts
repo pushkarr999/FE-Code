@@ -15,6 +15,8 @@ export class LabelTextComponent implements OnInit {
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
   ngOnInit(): void {
+    console.log('$labelText init ', this.item);
+
     if (
       this.item.label &&
       this.item.label.length > 25 &&

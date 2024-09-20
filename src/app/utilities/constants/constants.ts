@@ -1,4 +1,6 @@
 import { EnumInterface, DataInterface } from '../interfaces/common.interface';
+import widgetLayout from '../interfaces/wigetLayout.interface';
+export const RESIZE_DEBOUNCE_TIME_IN_MS = 500;
 
 export const HOVER_DEBOUNCE_TIME_IN_MS = 100;
 export const ONE_SECS_IN_MS = 1000;
@@ -64,6 +66,9 @@ export const VAL_REPRESENTATION: EnumInterface = {
   30: 'COPY_TEXTBOX',
   31: 'CUSTOM_CHECKBOX',
   32: 'VALUE_OPTION',
+  33: 'CANVAS',
+  34: 'WIDGETS',
+  35: 'WIDGET_CARD',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -331,6 +336,12 @@ export const FIELDVIEW_PROPERTIES = [
   '2000.fIcon',
   '1240.canEdit',
 
+  '500.visibility',
+  '600.visibility',
+  '900.visibility',
+  '1240.visibility',
+  '1440.visibility',
+
   '1240',
   'cta',
   'affected',
@@ -342,6 +353,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
   1: 'PAGINATOR',
   2: 'TABS_WITHOUT_PAGINATION',
+  3: 'CANVAS',
   5: 'INFO_CARDS',
   6: 'CODE_MODAL',
   7: 'ALERT_MODAL',
@@ -798,6 +810,32 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+  4: [
+    {
+      type: 108,
+      // key: 'FORM1' + Math.random() * 10000000,
+      dbConfig: {
+        source: 'navbars',
+        index: false,
+        primaryKey: '_id',
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 33,
+        visibility: 2,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 10,
+          cols: 2,
+        },
+      },
+    },
+  ],
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
@@ -818,7 +856,7 @@ export const FORM_FIELDS: DataInterface = {
 
 export const CONTAINER_FIELDS: DataInterface = {
   newFields: [],
-  components: ['0'],
+  components: ['0', '4'],
   existingField: false,
 };
 
@@ -838,7 +876,7 @@ export const GROUPBY_FIELDS: DataInterface = {
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
-    ['0', '1'],
+    ['0', '1', '4'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     [0, 1, 3, 4, 5, 6, 7, 8, 9],
   ],
@@ -897,7 +935,33 @@ export const COMPONENT_LIST: any = [
     help: 'accordion',
     defaultDisabled: true,
   },
+  {
+    icon: 'graph',
+    id: 4,
+    help: 'canvas',
+    defaultDisabled: true,
+  },
 ];
+
+//!THIS SHOULD COME FROM WIDGET DATA
+export const DEFAULT_WIDGET_DIMENSIONS: any = {
+  '00000001': {
+    rows: 5,
+    cols: 5,
+    minCols: 2,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
+  },
+  '00000002': {
+    rows: 5,
+    cols: 5,
+  },
+  '00000003': {
+    rows: 3,
+    cols: 3,
+  },
+};
 
 export const NEW_FIELD_LIST: any = [
   {
@@ -1133,6 +1197,16 @@ export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
 
 export const API_SUCCESS = [200, 201, 202, 204, 205, 206, 207];
 export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429];
+export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
+  minCols: 2,
+  maxCols: 12,
+  minRows: 4,
+  maxRows: 12,
+  x: 0,
+  y: 0,
+  cols: 2,
+  rows: 4,
+};
 
 //? Information responses
 export const CONTINUE: number = 100;

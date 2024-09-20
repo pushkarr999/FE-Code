@@ -910,6 +910,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               data[0].dbConfig.source = this.collection;
               if (this.viewMapType !== undefined) {
                 data[0]['typeId'] = [this.viewMapType];
+              } else {
+                data[0]['typeId'] = ['00000000'];
               }
               item = {
                 data: data,
@@ -920,6 +922,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               data[0].dbConfig.source = this.collection;
               if (this.viewMapType !== undefined) {
                 data[0]['typeId'] = [this.viewMapType];
+              } else {
+                data[0]['typeId'] = ['00000000'];
               }
 
               item = {
@@ -930,6 +934,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               let label = previousWidget.el?.getAttribute('label');
               let key = previousWidget.el?.getAttribute('key');
               let id = previousWidget.el?.getAttribute('field_id');
+              let typeId = previousWidget.el?.getAttribute('typeId');
               item = {
                 label,
                 action: 'existingFields',
@@ -937,6 +942,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 _id: id,
                 field_id: id,
               };
+              this.updateField(typeId, id || '', false);
             }
 
             let layout = {
@@ -997,6 +1003,67 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           console.log('removed reorder placeholder');
         }
       });
+    }
+  }
+
+  updateField(typeId: any, id: string, remove: boolean) {
+    console.log('This is the typeId', typeId);
+    const validJsonStr = typeId.replace(/'/g, '"');
+
+    // Parse the modified string using JSON.parse
+    let typeArray = JSON.parse(validJsonStr);
+    let includesType = true;
+    if (typeArray == undefined) {
+      typeArray = [];
+    }
+    if (this.viewMapType !== undefined) {
+      if (!typeId.includes(this.viewMapType) && !remove) {
+        typeArray.push(this.viewMapType);
+        includesType = false;
+      }
+    } else {
+      if (!typeId.includes('00000000') && !remove) {
+        typeArray.push('00000000');
+        includesType = false;
+      }
+    }
+    if (id && !includesType) {
+      const userCredentials = this.commonService.getUserCredentials();
+      const data = {
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        action: 1,
+        data: [
+          {
+            typeId: typeArray,
+            _id: id,
+          },
+        ],
+        collection: 'fields',
+        // "viewMapId": "00000001",
+        // query: [['_id', 'in', [this.viewMapId.substring(0, 8)]]],
+      };
+
+      this.backendService.updateAPI(data).subscribe(
+        (result: any) => {
+          console.log('!! response from updateAPI', result);
+
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(result.data, result.message),
+          );
+        },
+        (error) => {
+          console.log('!! error from updateAPI', error);
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message),
+          );
+        },
+      );
     }
   }
   addControls() {
@@ -1917,18 +1984,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const userCredentials = this.commonService.getUserCredentials();
     let data = convertArrayToObject(item.fValue);
     data['_id'] = this.commonService.getResourceID();
-    const updateData = {
+    const updateData: any = {
       orgs_id: userCredentials.orgId,
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: [data],
+      data: [unflattenObject(data)],
       collection: this.collection,
       action: 1,
       viewMapId: this.viewMapId.substring(0, 8),
       // query: [['_id', 'in', [this.resourceId]]],
     };
 
+    if (this.viewMapType !== undefined) {
+      updateData['typeId'] = this.viewMapType;
+    }
     console.log('This is the payload', updateData);
     this.isLoading = true;
     this.backendService.updateAPI(updateData).subscribe(
