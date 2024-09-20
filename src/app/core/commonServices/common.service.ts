@@ -241,8 +241,8 @@ export class CommonService {
     this.checkBoxListener.next(data);
   }
 
-  setFieldViewValRep(oldValue: any, newValue:any){
-    this.fieldViewValRep.next({oldValue, newValue});
+  setFieldViewValRep(oldValue: any, newValue: any) {
+    this.fieldViewValRep.next({ oldValue, newValue });
   }
   getFieldViewValRep() {
     return this.fieldViewValRep.asObservable();

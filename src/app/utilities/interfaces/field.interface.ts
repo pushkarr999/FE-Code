@@ -124,10 +124,10 @@ export default interface FieldInterface {
   };
   relation?: {
     source: string;
-    localKey?:string;
-    projectionKey?:string;
-    queryKey?:string;
-    expr?:string;
+    localKey?: string;
+    projectionKey?: string;
+    queryKey?: string;
+    expr?: string;
   };
   groupChild?: { [key: string]: any };
   expr?: {

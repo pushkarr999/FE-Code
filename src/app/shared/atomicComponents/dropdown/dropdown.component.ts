@@ -19,67 +19,87 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class DropdownComponent implements OnInit, ControlValueAccessor {
-  constructor( private backendService: BackendService,private commonService: CommonService){}
+  constructor(
+    private backendService: BackendService,
+    private commonService: CommonService,
+  ) {}
   @Input() element: any = {};
   @Input() magicModeEnabled!: boolean;
   @Input() isLoading: boolean = false;
   placeHolder!: string;
-  isDropdownLoaded:boolean= false;
-  
-  @ViewChild('dropdown') dropdown!: MatSelect
+  isDropdownLoaded: boolean = false;
+
+  @ViewChild('dropdown') dropdown!: MatSelect;
   ngOnInit(): void {
     console.log('DROPDOWN INIT ', this.element, this.element.fValue);
     this.placeHolder = VALUE_TYPE_ENUM[this.element.fValue];
     console.log('placeholder of dropdown: ', this.placeHolder);
-    if(this.element.type == 6 || this.element.type == 8){
-      this.element['isMultiSelect']=true;
-    }else{
-      this.element['isMultiSelect']=false;
+    if (this.element.type == 6 || this.element.type == 8) {
+      this.element['isMultiSelect'] = true;
+    } else {
+      this.element['isMultiSelect'] = false;
     }
-    console.log("MULTISELECT OF DROPDOWN: ", this.element['isMultiSelect'], this.element);
-    
+    console.log(
+      'MULTISELECT OF DROPDOWN: ',
+      this.element['isMultiSelect'],
+      this.element,
+    );
   }
 
   callAPI(element: FieldInterface) {
-      
-    if (!this.isDropdownLoaded && (element.type == 6 || element.type == 3 || element.type == 8 || element.type == 7)) {
-      console.log("element in dropdown callAPI", element, element.relation?.projectionKey);
-      
+    if (
+      !this.isDropdownLoaded &&
+      (element.type == 6 ||
+        element.type == 3 ||
+        element.type == 8 ||
+        element.type == 7)
+    ) {
+      console.log(
+        'element in dropdown callAPI',
+        element,
+        element.relation?.projectionKey,
+      );
+
       const userCredentials = this.commonService.getUserCredentials();
-      
+
       const apiInput: any = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         fields: {},
         collection: element.relation?.source,
-        showHidden: false
+        showHidden: false,
       };
-  
+
       apiInput.fields['listTable'] = {};
       if (element.relation?.projectionKey) {
         apiInput.fields['listTable'][element.relation.projectionKey] = 1;
       }
-  
+
       if (element.relation?.expr && element.dbConfig?.source) {
-        apiInput.fields['listTable']['query'] = element.relation.expr.replace('${dbConfig.source}', `'${element.dbConfig.source}'`);
+        apiInput.fields['listTable']['query'] = element.relation.expr.replace(
+          '${dbConfig.source}',
+          `'${element.dbConfig.source}'`,
+        );
       }
-  
+
       if (element.relation?.queryKey) {
         apiInput.fields['listTable'][element.relation.queryKey] = 1;
       }
-  
+
       this.backendService.readv4(apiInput).subscribe((result: any) => {
-        console.log("result from dropdown API", result.result.data.listTable);
-        result.result.data.listTable = result.result.data.listTable.map((item: { _id: any; name: any; key: any; label: any; }) => {
-          if (item._id && item.name) {
-            return { key: item._id, label: item.name };
-          } else if (item.key && item.label) {
-            return item;
-          } else {
-            return item;
-          }
-        });
+        console.log('result from dropdown API', result.result.data.listTable);
+        result.result.data.listTable = result.result.data.listTable.map(
+          (item: { _id: any; name: any; key: any; label: any }) => {
+            if (item._id && item.name) {
+              return { key: item._id, label: item.name };
+            } else if (item.key && item.label) {
+              return item;
+            } else {
+              return item;
+            }
+          },
+        );
         element.valueOptions = result.result.data.listTable;
         this.isDropdownLoaded = true; // Set flag to true after data is loaded
       });

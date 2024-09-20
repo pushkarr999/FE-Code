@@ -68,7 +68,7 @@ export const makeGridsterPolicy = (
   type: string | null = null,
   currentGroup: any = null,
 ) => {
-  console.log('Policy before updating ', structuredClone(policy));
+  console.log('Policy before updating ', structuredClone(policy), type);
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -163,9 +163,16 @@ export const makeGridsterPolicy = (
         if (type === 'group' && currentGroup != null) {
           if (policy[element].key !== undefined) {
             let data1 = data[policy[element].key || ''];
-            policy[element].fValue = data1.map((d1: any) => {
-              return { ...d1, groupby: structuredClone(currentGroup), groupId:0 };
-            });
+            if (Array.isArray(data1)) {
+              policy[element].fValue = data1.map((d1: any) => {
+                return {
+                  ...d1,
+                  groupby: structuredClone(currentGroup),
+                  groupId: 0,
+                  type: type,
+                };
+              });
+            }
           }
         } else {
           console.log('mapping here fvalue', policy[element].key);
@@ -231,7 +238,12 @@ export const addChildsForGroupBy = (
         data: Array.isArray(data[policy[element].key || ''])
           ? data[policy[element].key || '']
           : [data[policy[element].key || '']],
-        parent: selectedGroupby != undefined ? selectedGroupby.value : null,
+        parent:
+          selectedGroupby != undefined
+            ? selectedGroupby.parent != undefined
+              ? selectedGroupby.parent + selectedGroupby.value
+              : selectedGroupby.value
+            : null,
         // &&
         // commonService.getPreviousSelectedGroupBy()?.value == null
         //   ? `${selectedGroupby.value}`
@@ -281,7 +293,8 @@ export const addDataToFvalue = (
       ' previousSelectedGroupBy ',
       previousSelectedGroupBy,
     );
-let level = selectedGroup?.groupId !== undefined ? selectedGroup?.groupId + 1 : 1;
+    let level =
+      selectedGroup?.groupId !== undefined ? selectedGroup?.groupId + 1 : 1;
     if (!!selectedGroup) {
       const selectedGroupByIndex = fValue.findIndex(
         (fV: any) => fV.value === selectedGroup.value,
@@ -293,8 +306,13 @@ let level = selectedGroup?.groupId !== undefined ? selectedGroup?.groupId + 1 : 
       ) {
         groupByChild.data = groupByChild.data.map((dt: any) => {
           dt = { ...dt, parent: groupByChild.parent };
-          if ((type === 'group') && filter != null) {
-            dt = { ...dt, groupby: structuredClone(filter), groupId: level };
+          if (type === 'group' && filter != null) {
+            dt = {
+              ...dt,
+              groupby: structuredClone(filter),
+              groupId: level,
+              type: groupByChild.type,
+            };
           }
           return dt;
         });

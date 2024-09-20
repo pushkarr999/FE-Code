@@ -28,7 +28,7 @@
         (openedChange)="!isDropdownLoaded && callAPI(element)"
         (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="placeHolder"
-        [multiple]="element.type==6 || element.type== 8"
+        [multiple]="element.type == 6 || element.type == 8"
       >
         <mat-option
           *ngIf="element?.valueOptions?.length == 0 && !isLoading"
@@ -47,12 +47,12 @@
           >
         </mat-option>
         <div *ngIf="element.valueOptions">
-        <div *ngFor="let data of element.valueOptions">
-          <mat-option [value]="data.key" *ngIf="data.label != ''">{{
-            data.label
-          }}</mat-option>
+          <div *ngFor="let data of element.valueOptions">
+            <mat-option [value]="data.key" *ngIf="data.label != ''">{{
+              data.label
+            }}</mat-option>
+          </div>
         </div>
-      </div>
       </mat-select>
       <mat-icon
         class="dropdownIcon"

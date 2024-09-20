@@ -145,6 +145,7 @@
 
 ::ng-deep .mat-mdc-select-panel:has(.optionDiv) {
   max-height: 300px; /* Set the maximum height to enable scrolling */
+  width: 200px !important;
   overflow-y: auto; /* Enable vertical scrolling */
 
   /* Custom scrollbar styles */
