@@ -12,10 +12,11 @@
   display: flex;
 }
 
-.widget {
-  border: 1px solid #0000001f;
-}
 .widgetBuilder {
-  width: 100%;
-  height: 100%;
+  border: 1px solid #0000001f;
+  width: calc(100% - 1rem);
+  height: calc(100% - 1rem);
+  left: 1rem;
+  top: 1rem;
+  position: relative;
 }

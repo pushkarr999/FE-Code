@@ -12,6 +12,7 @@ import FieldInterface from './interfaces/field.interface';
 import ViewMapInterface, {
   viewMapHelperInterface,
 } from './interfaces/viewMap.interface';
+import widgetLayout from './interfaces/wigetLayout.interface';
 
 export const isNotPresent = (data: any) => {
   return data === null || data === undefined;
@@ -171,8 +172,19 @@ export const makeGridsterPolicy = (
         } else {
           //THIS IS FOR MANY TO ONE FIELDS VALUE MAPPING
           if (policy[element].key !== undefined && policy[element].type == 7) {
-            policy[element].fValue = data[policy[element].key || ''].key;
-            policy[element].valueOptions = [data[policy[element].key || '']];
+            console.log(
+              'Inseide the if',
+              data[policy[element].key || ''],
+              policy[element].key,
+            );
+
+            if (
+              data[policy[element].key || ''] !== undefined &&
+              data[policy[element].key || ''] !== null
+            ) {
+              policy[element].fValue = data[policy[element].key || ''].key;
+              policy[element].valueOptions = [data[policy[element].key || '']];
+            }
           } else if (policy[element].key !== undefined)
             policy[element].fValue = data[policy[element].key || ''];
         }
@@ -1400,13 +1412,6 @@ export function deepMerge(obj1: any, obj2: any): any {
   return result;
 }
 
-type widgetLayout = {
-  x: number;
-  y: number;
-  cols: number;
-  rows: number;
-};
-
 // Utility function to check if a given rectangle can fit in a specified area
 function canFit(
   grid: boolean[][],
@@ -1451,39 +1456,46 @@ export function insertRectangles(
   parentWidth: number,
   parentHeight: number,
   children: widgetLayout[],
-  newRectangles: { cols: number; rows: number }[],
+  newRectangles: {
+    cols: number;
+    rows: number;
+    minCols: number;
+    maxCols: number;
+    minRows: number;
+    maxRows: number;
+  }[],
 ): (widgetLayout | null)[] {
   // Initialize a grid to keep track of occupied cells
   const grid: boolean[][] = Array.from({ length: parentHeight }, () =>
     Array(parentWidth).fill(false),
   );
-
   // Mark existing children rectangles as occupied in the grid
   for (const child of children) {
     markOccupied(grid, child.x, child.y, child.cols, child.rows);
   }
-
   const placedRectangles: (widgetLayout | null)[] = [];
-
   // Insert new rectangles using binary search to find available positions
   for (const newRect of newRectangles) {
-    const { cols: newWidth, rows: newHeight } = newRect;
+    const {
+      cols: newWidth,
+      rows: newHeight,
+      minCols,
+      maxCols,
+      minRows,
+      maxRows,
+    } = newRect;
     let foundPosition: widgetLayout | null = null;
-
     // Perform binary search to find the lowest possible y
     let left = 0;
     let right = parentHeight - newHeight;
-
     while (left <= right) {
       const midY = Math.floor((left + right) / 2);
       let foundInRow = false;
-
       // Binary search horizontally in the x
       let leftX = 0;
       let rightX = parentWidth - newWidth;
       while (leftX <= rightX) {
         const midX = Math.floor((leftX + rightX) / 2);
-
         // Check if rectangle can fit at (midX, midY)
         if (
           canFit(
@@ -1501,6 +1513,10 @@ export function insertRectangles(
             y: midY,
             cols: newWidth,
             rows: newHeight,
+            minCols: minCols,
+            maxCols: maxCols,
+            minRows: minRows,
+            maxRows: maxRows,
           };
           rightX = midX - 1; // Try to find a smaller `x` in the same row
           foundInRow = true;
@@ -1508,14 +1524,12 @@ export function insertRectangles(
           leftX = midX + 1; // Move to the right half
         }
       }
-
       if (foundInRow) {
         right = midY - 1; // Try to find a smaller `y`
       } else {
         left = midY + 1; // Move to the lower half of the grid
       }
     }
-
     if (foundPosition) {
       placedRectangles.push(foundPosition);
       markOccupied(grid, foundPosition.x, foundPosition.y, newWidth, newHeight); // Mark the area as occupied
@@ -1523,30 +1537,5 @@ export function insertRectangles(
       placedRectangles.push(null); // No position found for this rectangle
     }
   }
-
   return placedRectangles;
 }
-
-// Example usage
-const parentWidth = 10;
-const parentHeight = 10;
-const children: widgetLayout[] = [
-  { x: 0, y: 0, cols: 2, rows: 2 },
-  { x: 2, y: 0, cols: 2, rows: 2 },
-  { x: 0, y: 2, cols: 2, rows: 2 },
-];
-
-const newRectangles = [
-  { cols: 3, rows: 3 },
-  { cols: 2, rows: 2 },
-  { cols: 5, rows: 7 },
-];
-
-const positions = insertRectangles(
-  parentWidth,
-  parentHeight,
-  children,
-  newRectangles,
-);
-
-console.log(positions); // Example output: [{x: 4, y: 0, width: 3, height: 3}, {x: 0, y: 5, width: 2, height: 2}, {x: 5, y: 5, width: 5, height: 5}]

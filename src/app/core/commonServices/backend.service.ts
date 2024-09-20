@@ -9,9 +9,12 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(private http: HttpClient, private commonService: CommonService) {}
+  constructor(
+    private http: HttpClient,
+    private commonService: CommonService,
+  ) {}
 
-  postmanMockUrl = 'https://e6c3733e-c0cf-4960-b49a-e8bae184a145.mock.pstmn.io';
+  postmanMockUrl = 'https://cdf6eab1-58ec-437b-85c6-4b51be0c7997.mock.pstmn.io';
 
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
@@ -57,7 +60,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 
@@ -153,7 +156,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 
@@ -174,7 +177,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
 
@@ -223,23 +226,23 @@ export class BackendService {
     });
   }
 
-  // mockGetView(data: any): Observable<any> {
-  //   let headers: HttpHeaders = new HttpHeaders();
-  //   headers = headers.append('Content-Type', 'application/json');
-  //   return this.http.post<{
-  //     message: string;
-  //   }>('http://192.168.0.104:3010/api/getView', data, {
-  //     headers,
-  //     observe: 'response',
-  //   });
-  // }
-
   mockFirstRead(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
     }>(this.postmanMockUrl + '/firstRead', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  readWidget(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>(backendUrl + '/readWidget', data, {
       headers,
       observe: 'response',
     });

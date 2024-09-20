@@ -16,7 +16,10 @@ import {
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import {
   flattenObj,
   getBifurcatedDataFromField,
@@ -35,7 +38,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
     label: 'Graphical Component',
   };
-
+  DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
+    DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS;
   VISIBLITY_ENUM: any = {
     0: 'SHOW_ONLY_HEADER',
     1: 'SHOW_ONLY_BODY',
@@ -92,7 +96,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
@@ -152,7 +156,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           disableDrag: false,
           disableResize: false,
           cellHeight: 48,
-          margin: 0,
+          margin: '10px',
           minRow: 0,
           maxRow: 100,
           float: true,
@@ -221,7 +225,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -260,7 +264,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+            showAPIStatus(fieldViewResult.data, fieldViewResult.message),
           );
 
           // this.onAddContainerItems(mainChangedItem)
@@ -271,10 +275,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message)
+            showAPIStatus([], error.error.message),
           );
           console.log('error while updating', error);
-        }
+        },
       );
     }
   }

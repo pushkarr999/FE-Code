@@ -1,4 +1,10 @@
-import { AfterViewInit, Component, Input, Renderer2 } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  OnDestroy,
+  Renderer2,
+} from '@angular/core';
 import {
   GridItemHTMLElement,
   GridStack,
@@ -15,10 +21,12 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   templateUrl: './widget-renderer.component.html',
   styleUrls: ['./widget-renderer.component.scss'],
 })
-export class WidgetRendererComponent implements AfterViewInit {
+export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() element: any;
   @Input() viewMapId: string = '';
   @Input() policy: any;
+
+  ctaListener!: Subscription;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION;
   gridHeader!: GridStack;
@@ -33,7 +41,7 @@ export class WidgetRendererComponent implements AfterViewInit {
   listeningGridEvents!: boolean;
   constructor(
     private commonService: CommonService,
-    private renderer: Renderer2
+    private renderer: Renderer2,
   ) {}
   getObjectValues(obj: any): any[] {
     // return policy as array
@@ -41,7 +49,41 @@ export class WidgetRendererComponent implements AfterViewInit {
     else return [];
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    let widgetData = this.commonService.getWidgetData()[this.policy._id];
+    if (widgetData) {
+      console.log('$widgetData ', widgetData  );
+      // this.widgetTypeId = widgetData['widgettypes_id'];
+    }
+    console.log('$widget-renderer', this.element, this.policy);
+    this.ctaListener = this.commonService
+      .getCtaListener()
+      .subscribe((ctaData: any) => {
+        console.log('CTA DATA ', ctaData);
+        if (ctaData.cta) {
+          if (ctaData.cta['click']?.type == 0) {
+            this.ctaFunctionCaller(ctaData);
+          }
+        }
+      });
+  }
+  ngOnDestroy(): void {
+    if (this.ctaListener) this.ctaListener?.unsubscribe();
+  }
+
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+        console.log('FUNCTION: ', functionName, element);
+        switch (functionName) {
+          case 'removeWidget':
+            // this.removeWidget();
+            break;
+        }
+      }
+    }
+  }
 
   ngAfterViewInit(): void {
     this.initializeGridStack();
@@ -54,7 +96,7 @@ export class WidgetRendererComponent implements AfterViewInit {
 
     console.log(
       'This is the gridstack initializeGridStack in widget',
-      headerElement
+      headerElement,
     );
 
     if (headerElement) {
@@ -102,7 +144,7 @@ export class WidgetRendererComponent implements AfterViewInit {
       // );
       console.log(
         'Initializing gridstack initializeGridStack',
-        this.gridHeader
+        this.gridHeader,
       );
 
       // // if (this.magicModeEnabled && !this.listeningGridEvents) {
@@ -194,8 +236,8 @@ export class WidgetRendererComponent implements AfterViewInit {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
-        ) => {}
+          newWidget: GridStackNode,
+        ) => {},
       );
       this.gridHeader.on(
         'dragstart',
@@ -219,7 +261,7 @@ export class WidgetRendererComponent implements AfterViewInit {
 
           this.dynamicallyAddedStyle = styleElement;
           // this.commonService.setWidgetDragStart(event, el);
-        }
+        },
       );
       this.gridHeader.on(
         'dragstop',
@@ -233,7 +275,7 @@ export class WidgetRendererComponent implements AfterViewInit {
           //   this.dynamicallyAddedStyle = null; // Reset reference
           //   console.log('removed reorder placeholder');
           // }
-        }
+        },
       );
     }
   }
@@ -265,8 +307,8 @@ export class WidgetRendererComponent implements AfterViewInit {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
-        ) => {}
+          newWidget: GridStackNode,
+        ) => {},
       );
       this.gridBody.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
@@ -307,5 +349,26 @@ export class WidgetRendererComponent implements AfterViewInit {
     console.log('These are the info', this.policy);
 
     this.commonService.setWidgetDeleteListener(this.policy);
+  }
+  calculateHeight(heightPercentage: number, id: string): number {
+    // Get the body element which has the chart/widget
+    const bodyElement = document.getElementById(
+      this.policy._id + 'rendererBody',
+    );
+    // Get the widget element whose height has to be fixed.
+    const widgetElement = document.querySelector(`[widgetId="${id}"]`);
+    // widgetElement?.setStyle('height', `${heightPercentage}%`);
+    const cellHeight = 16;
+    if (!bodyElement) {
+      console.error('Element with ID "rendererBody" not found');
+      return 0;
+    }
+    const bodyHeight = bodyElement.clientHeight;
+    const newHeight = Math.floor((bodyHeight * heightPercentage) / 100);
+    if (widgetElement) {
+      this.renderer.setStyle(widgetElement, 'height', `${newHeight}px`);
+    }
+
+    return Math.floor(newHeight / cellHeight);
   }
 }

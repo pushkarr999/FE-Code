@@ -117,7 +117,10 @@
           (click)="selectItem(item.key, '', $event)"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
-          <app-button [element]="item.value['1240']"></app-button>
+          <app-button
+            [element]="item.value['1240']"
+            [resourceId]="resourceId"
+          ></app-button>
         </div>
         <div
           [id]="item.key + gridKey + 'ui'"
