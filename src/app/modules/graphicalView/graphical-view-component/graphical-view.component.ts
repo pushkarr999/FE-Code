@@ -1987,9 +1987,14 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       action: 1,
     };
 
+    const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
+      getKeysFromViewMap(this.viewMap.view, {}, [], [], [], {}, []);
+    this.firstReadProjection = fieldKeys;
+    this.firstReadFieldViews = fieldViewIDs;
     this._backendService.updateAPI(updateData).subscribe(
       (result) => {
         console.log('!! response from updateAPI', result);
+        this.fetchWidget();
       },
       (error) => {
         console.log('!! error from updateAPI', error);
@@ -2200,6 +2205,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         console.log(
           'These are the values',
           widgetCardId,
+
           this.widgetsViewMapPerCard[widgetCardId],
           widgetData,
         );
