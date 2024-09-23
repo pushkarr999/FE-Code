@@ -9,6 +9,7 @@
   cursor: pointer;
   border-radius: 4px;
   font-family: poppins;
+  overflow: hidden;
 }
 .modalButton {
   color: var(--body-regular);
@@ -63,6 +64,7 @@
   font-size: var(--button-font-size);
   font-weight: var(--button-font-weight);
   line-height: var(--button-line-height);
+  overflow: hidden;
 }
 
 .strokeClass {

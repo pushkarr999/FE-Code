@@ -490,6 +490,7 @@ export class ListViewComponent implements OnInit {
   ]);
 
   columnWidth = 100;
+  groupId = 1;
   element = this.gridsterPolicy['body']['childs'];
   ngOnInit() {
     // this.collection = this.route;
@@ -1339,7 +1340,9 @@ export class ListViewComponent implements OnInit {
       }
       if (obj.searchText != undefined && obj.searchText.length > 0) {
         // query = '';
-        this.filterObj.search = "name regex '" + obj.searchText + "'";
+        this.filterObj.search = `${
+          this.collection == 'fields' ? 'label' : 'name'
+        } regex '${obj.searchText}'`;
       } else if (obj.search != undefined && obj.search.length > 0) {
         this.filterObj.search = obj.search;
       } else {
