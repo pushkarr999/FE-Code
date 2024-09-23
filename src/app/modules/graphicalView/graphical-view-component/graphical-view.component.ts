@@ -1831,8 +1831,17 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
     const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
       getKeysFromViewMap(this.viewMap.view, {}, [], [], [], {}, []);
+
+    this.getFieldViewIds = [];
+    getFieldViewsOfCanvas(
+      this.viewMap.view.body,
+      canvasKeys[0],
+      this.getFieldViewIds
+    );
+
     this.firstReadProjection = fieldKeys;
     this.firstReadFieldViews = fieldViewIDs;
+    this.firstReadFieldViews.push(...this.getFieldViewIds);
     this._backendService.updateAPI(updateData).subscribe(
       (result) => {
         console.log('!! response from updateAPI', result);
@@ -1917,6 +1926,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
           console.log(
             'These are fieldViews inside canvas',
+            viewMap,
             this.getFieldViewIds
           );
 
@@ -1925,7 +1935,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           fieldViews.push(...fieldViewIDs);
           this.dashBoardViewMap = viewMap;
           this.viewMap = structuredClone(viewMap);
-          console.log('These are the canvas keys', canvasKeys);
+          console.log('These are the canvas keys', canvasKeys, viewMap);
         }
 
         // this.getViewData(query, projection, fieldviews_id, isGeneric);
@@ -1955,7 +1965,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       let data = read.result.data;
       let fields = read.result.fields;
 
-      fields = fields.concat(this.hardcodedWidgetsFields);
+      // fields = fields.concat(this.hardcodedWidgetsFields);
       let fieldViews = read.result.fieldView;
 
       //!GET DIMENSIONS OF CURRENT WIDGETS
