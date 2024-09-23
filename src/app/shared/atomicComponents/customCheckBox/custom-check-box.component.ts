@@ -13,6 +13,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { DeleteFilterModalComponent } from '../deleteFilterModal/delete-filter-modal.component';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-custom-check-box',
@@ -30,6 +31,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
   @Input() element!: FieldInterface;
   @Input() completeElement!: FieldInterface;
   @Input() section!: any;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
   // @Input() isMagicModeEnabled!: boolean;
   isMagicModeEnabled: boolean = false;
   magicModeToggleSubscription!: Subscription;

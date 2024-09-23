@@ -8,6 +8,12 @@
       *ngIf="element.label && element.label.length > 0"
       class="magicLabel"
     ></span
+    ><mat-icon
+      *ngIf="element.label && element.label.length > 0 && element.help"
+      [svgIcon]="'tooltip'"
+      style="width: 1rem; align-items: center"
+      [customToolTip]="element.help"
+    ></mat-icon
   ></label>
   <!-- *ngIf="element.fIcon" -->
   <mat-icon

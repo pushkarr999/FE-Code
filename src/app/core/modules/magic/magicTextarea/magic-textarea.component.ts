@@ -59,7 +59,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges) {
     if (!this.isExpression) {
-      this.element.fValue = JSON.stringify(this.element.fValue);
+      this.element.fValue = this.element.fValue;
     }
 
     if (changes['selectedElement']) {
@@ -419,7 +419,8 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           buttonLabel: 'Save',
           buttonIcon: 'save',
           key: this.element.label,
-          theme: JSON.parse(theme),
+          theme: theme,
+          aceType: 'scss',
           // theme: this.element.fValue,
           elementType: 6,
           buttonStyle: {

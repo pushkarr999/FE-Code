@@ -131,8 +131,8 @@ export const makeGridsterPolicy = (
         ...fields[fieldIndex],
       };
     }
-    if (policy[element].key && data && policy[element].key) {
-      console.log('Assign fValue', data, policy[element].key);
+    if (policy[element].key && data && data[policy[element].key || '']) {
+      //console.log('Assign fValue', data, policy[element].key);
       if (
         commonService?.getSelectedGroupBy() &&
         commonService?.getGroupByArr() &&
@@ -165,19 +165,20 @@ export const makeGridsterPolicy = (
         if (type === 'group' && currentGroup != null) {
           if (policy[element].key !== undefined) {
             let data1 = data[policy[element].key || ''];
-            policy[element].fValue = data1.map((d1: any) => {
-              return { ...d1, group: structuredClone(currentGroup) };
-            });
+            if (Array.isArray(data1)) {
+              policy[element].fValue = data1.map((d1: any) => {
+                return {
+                  ...d1,
+                  groupby: structuredClone(currentGroup),
+                  groupId: 0,
+                  type: type,
+                };
+              });
+            }
           }
         } else {
           //THIS IS FOR MANY TO ONE FIELDS VALUE MAPPING
           if (policy[element].key !== undefined && policy[element].type == 7) {
-            console.log(
-              'Inseide the if',
-              data[policy[element].key || ''],
-              policy[element].key,
-            );
-
             if (
               data[policy[element].key || ''] !== undefined &&
               data[policy[element].key || ''] !== null
@@ -246,7 +247,12 @@ export const addChildsForGroupBy = (
         data: Array.isArray(data[policy[element].key || ''])
           ? data[policy[element].key || '']
           : [data[policy[element].key || '']],
-        parent: selectedGroupby != undefined ? selectedGroupby.value : null,
+        parent:
+          selectedGroupby != undefined
+            ? selectedGroupby.parent != undefined
+              ? selectedGroupby.parent + selectedGroupby.value
+              : selectedGroupby.value
+            : null,
         // &&
         // commonService.getPreviousSelectedGroupBy()?.value == null
         //   ? `${selectedGroupby.value}`
@@ -296,6 +302,8 @@ export const addDataToFvalue = (
       ' previousSelectedGroupBy ',
       previousSelectedGroupBy,
     );
+    let level =
+      selectedGroup?.groupId !== undefined ? selectedGroup?.groupId + 1 : 1;
     if (!!selectedGroup) {
       const selectedGroupByIndex = fValue.findIndex(
         (fV: any) => fV.value === selectedGroup.value,
@@ -308,7 +316,12 @@ export const addDataToFvalue = (
         groupByChild.data = groupByChild.data.map((dt: any) => {
           dt = { ...dt, parent: groupByChild.parent };
           if (type === 'group' && filter != null) {
-            dt = { ...dt, groupby: structuredClone(filter) };
+            dt = {
+              ...dt,
+              groupby: structuredClone(filter),
+              groupId: level,
+              type: groupByChild.type,
+            };
           }
           return dt;
         });
@@ -362,11 +375,11 @@ export const getFilteredData = (
 ) => {
   data = structuredClone(data);
   const newData: any = {};
-  // for (let key in data) {
-  //   if (fields.includes(key) || key == fieldKey) {
-  //     newData[key] = data[key];
-  //   }
-  // }
+  for (let key in data) {
+    if (fields.includes(key) || key == fieldKey) {
+      newData[key] = data[key];
+    }
+  }
   return newData;
 };
 
@@ -391,9 +404,10 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
 
 export function evaluateFunction(func: any, data: any) {
   try {
-    // console.log('evaluating function in helper ', func, data);
-    // const newData =  new Function(`return ${func}`)()(data);
-    return true;
+    //console.log('evaluating function in helper ', func, data);
+    const newData = new Function(`return ${func}`)()(data);
+    //console.log('New data after expr ', newData);
+    return newData;
   } catch {
     return data;
   }

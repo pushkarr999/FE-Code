@@ -566,7 +566,15 @@ export class ListViewComponent implements OnInit {
           check: data.group.check,
           paginator: data.group.paginator,
         };
-        console.log('fvalueee asdasd', filteredObject);
+        if (data.group.parent) {
+          filteredObject['parent'] = data.group.parent;
+        }
+
+        console.log(
+          this.activeGroupbyPage,
+          'fvalueee asdasd from getgroupby',
+          filteredObject,
+        );
         // if (groupp.length != 0) this.currGrp = groupp[0];
         this.commonService.setSelectedGroupBy(filteredObject);
         this.commonService.setExpansionOpenGroupBy(filteredObject);
@@ -1150,6 +1158,7 @@ export class ListViewComponent implements OnInit {
         this.commonService.setMagicModeLoaderListener(false);
         this.commonService.setTableDataLoader(false);
         this.isListViewLoading = false;
+        this.isGroupPage = false;
         this.activeGroupbyPage = 1;
       },
       (error: any) => {
@@ -1311,6 +1320,8 @@ export class ListViewComponent implements OnInit {
       if (obj.query != undefined && obj.query?.length > 0) {
         query = obj.query;
         this.filterObj.query = obj.query;
+      } else {
+        this.filterObj.query = '';
       }
       if (obj.groupBy != undefined && obj.groupBy?.length > 0) {
         this.filterObj.groupBy = obj.groupBy;
@@ -1319,7 +1330,9 @@ export class ListViewComponent implements OnInit {
       }
       if (obj.searchText != undefined && obj.searchText.length > 0) {
         // query = '';
-        this.filterObj.search = "name regex '" + obj.searchText + "'";
+        this.filterObj.search = `${
+          this.collection == 'fields' ? 'label' : 'name'
+        } regex '${obj.searchText}'`;
       } else if (obj.search != undefined && obj.search.length > 0) {
         this.filterObj.search = obj.search;
       } else {

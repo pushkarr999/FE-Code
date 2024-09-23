@@ -93,7 +93,7 @@ export class IconRegistryService {
     );
 
     this.iconRegistry.addSvgIcon(
-      '',
+      'valOptionDelete',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/valOptionDelete.svg', //svg resource
       ),

@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { CommonService } from 'src/app/core/commonServices/common.service';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -18,9 +18,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ToggleComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
-
-  constructor(private commonService: CommonService) {}
-
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
   valueChanged(value: boolean) {
     this.onChange(value);
   }
@@ -28,9 +26,7 @@ export class ToggleComponent implements ControlValueAccessor {
     this.element.fValue = input;
   }
   onChange = (input: any) => {
-    setTimeout(() => {
-      this.commonService.callCta(this.element);
-    }, 500);
+    console.log('change in onchange', input);
   };
 
   registerOnChange(onChange: any) {

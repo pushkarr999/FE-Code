@@ -3,6 +3,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToasterComponent } from '../toaster/toaster.component';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-label-text',
@@ -12,10 +13,12 @@ import { ToasterComponent } from '../toaster/toaster.component';
 export class LabelTextComponent implements OnInit {
   constructor(private snackBar: MatSnackBar) {}
   @Input() item!: FieldInterface;
+  @Input() element!: FieldInterface;
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
   ngOnInit(): void {
-    console.log('$labelText init ', this.item);
+    console.log('element in label text component', this.element);
 
     if (
       this.item.label &&
