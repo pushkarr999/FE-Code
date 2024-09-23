@@ -22,7 +22,10 @@ export class ButtonComponent {
   isMagicMode: boolean = false;
   isLoading: boolean = false;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
 
   ngOnInit() {
     if (this.router.url.includes('magic')) {
@@ -35,7 +38,7 @@ export class ButtonComponent {
 
   callCta(item: FieldInterface, event: Event) {
     if (!this.isLoading) {
-      console.log('clicked..', item);
+      console.log('clicked..', item, this.resourceId);
 
       // this.isLoading = !this.isLoading;
 
@@ -57,6 +60,14 @@ export class ButtonComponent {
           }
           this.submitEmitter.emit();
         }
+      }
+      if (
+        item.cta !== undefined &&
+        item.cta['click'].detail.url == 'removeWidget'
+      ) {
+        item['resourceId'] = this.resourceId;
+        this.commonService.callCta(item);
+        console.log('Remove Widget Called');
       } else {
         if (!isNotPresent(item.cta)) {
           this.commonService.callCta(item);

@@ -408,6 +408,12 @@ export class AddWidgetModalComponent {
             objKeys.forEach((key: any) => {
               viewMap[obj].childs[key] = viewObj[key];
             });
+          } else {
+            viewMap[obj]['childs'] = {};
+            let objKeys = Object.keys(viewObj);
+            objKeys.forEach((key: any) => {
+              viewMap[obj].childs[key] = viewObj[key];
+            });
           }
         }
         if (

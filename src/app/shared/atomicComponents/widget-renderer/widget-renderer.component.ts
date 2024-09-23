@@ -32,6 +32,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   gridHeader!: GridStack;
   gridBody!: GridStack;
   magicModeEnabled: boolean = true;
+  widgetId: string = '';
   addWidgetListener!: Subscription;
   gridInitialized!: boolean;
   headerOptions!: GridStackOptions;
@@ -52,14 +53,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   ngOnInit() {
     let widgetData = this.commonService.getWidgetData()[this.policy._id];
     if (widgetData) {
-      console.log('$widgetData ', widgetData  );
-      // this.widgetTypeId = widgetData['widgettypes_id'];
+      console.log('$widgetData ', widgetData);
+      this.widgetId = widgetData['_id'];
     }
-    console.log('$widget-renderer', this.element, this.policy);
     this.ctaListener = this.commonService
       .getCtaListener()
       .subscribe((ctaData: any) => {
-        console.log('CTA DATA ', ctaData);
         if (ctaData.cta) {
           if (ctaData.cta['click']?.type == 0) {
             this.ctaFunctionCaller(ctaData);
@@ -78,7 +77,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         console.log('FUNCTION: ', functionName, element);
         switch (functionName) {
           case 'removeWidget':
-            // this.removeWidget();
+            this.removeWidget(element);
             break;
         }
       }
@@ -345,10 +344,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  removeWidget() {
-    console.log('These are the info', this.policy);
-
-    this.commonService.setWidgetDeleteListener(this.policy);
+  removeWidget(element: FieldInterface) {
+    console.log('These are the info', element, this.widgetId);
+    if (element.resourceId == this.widgetId)
+      this.commonService.setWidgetDeleteListener(this.policy);
   }
   calculateHeight(heightPercentage: number, id: string): number {
     // Get the body element which has the chart/widget
