@@ -3,21 +3,20 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { CommonService } from './common.service';
-
 const backendUrl = environment.backendUrl;
 @Injectable({
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(private http: HttpClient, private commonService: CommonService) {}
-
-  postmanMockUrl = 'https://e6c3733e-c0cf-4960-b49a-e8bae184a145.mock.pstmn.io';
-
+  constructor(
+    private http: HttpClient,
+    private commonService: CommonService,
+  ) {}
+  postmanMockUrl = 'https://cdf6eab1-58ec-437b-85c6-4b51be0c7997.mock.pstmn.io';
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;
-
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     headers = headers.append('token', accessToken);
@@ -25,12 +24,10 @@ export class BackendService {
       message: string;
     }>(backendUrl + 'read', data, { headers });
   }
-
   getWidgetData(data: any): Observable<any> {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;
-
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     headers = headers.append('token', accessToken);
@@ -57,83 +54,69 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
-
   getViewMap(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;
-
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     headers = headers.append('token', accessToken);
-
     return this.http.post<{
       message: string;
     }>(backendUrl + 'getView', data, { headers });
   }
-
   createSchema(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
-
     const accessToken = this.commonService.getToken().accessToken as string;
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'createSchema', data, { headers });
   }
-
   write(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
-
     const accessToken = this.commonService.getToken().accessToken as string;
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'create', data, { headers });
   }
-
   update(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
-
     const accessToken = this.commonService.getToken().accessToken as string;
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'update', data, { headers });
   }
-
   updateAPI(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
-
     const accessToken = this.commonService.getToken().accessToken as string;
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'v2/update', data, { headers });
   }
-
   delete(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     // headers = headers.append('token', accessToken);
     const accessToken = this.commonService.getToken().accessToken as string;
     headers = headers.append('token', accessToken);
-
     return this.http.post<{
       message: string;
     }>(backendUrl + 'delete', data, { headers });
   }
-
   getToken(data: any): Observable<any> {
     console.log('GET TOKEN', data);
     // const accessToken = getObj('accessToken') as string;
@@ -153,10 +136,9 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
-
   verifyLink(data: any): Observable<any> {
     console.log('verifyLink', data);
     // const accessToken = getObj('accessToken') as string;
@@ -174,10 +156,9 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      }
+      },
     );
   }
-
   login(data: any): Observable<any> {
     // const accessToken = getObj('accessToken') as string;
     let headers: HttpHeaders = new HttpHeaders();
@@ -189,7 +170,6 @@ export class BackendService {
       observe: 'response',
     });
   }
-
   sendLink(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -200,7 +180,6 @@ export class BackendService {
       observe: 'response',
     });
   }
-
   changePassword(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -211,7 +190,6 @@ export class BackendService {
       observe: 'response',
     });
   }
-
   mockGetView(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -223,17 +201,6 @@ export class BackendService {
     });
   }
 
-  // mockGetView(data: any): Observable<any> {
-  //   let headers: HttpHeaders = new HttpHeaders();
-  //   headers = headers.append('Content-Type', 'application/json');
-  //   return this.http.post<{
-  //     message: string;
-  //   }>('http://192.168.0.104:3010/api/getView', data, {
-  //     headers,
-  //     observe: 'response',
-  //   });
-  // }
-
   mockFirstRead(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -244,7 +211,16 @@ export class BackendService {
       observe: 'response',
     });
   }
-
+  readWidget(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>(backendUrl + '/readWidget', data, {
+      headers,
+      observe: 'response',
+    });
+  }
   mockSecondRead(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -255,7 +231,6 @@ export class BackendService {
       observe: 'response',
     });
   }
-
   mockGetWidgetViewMap(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');

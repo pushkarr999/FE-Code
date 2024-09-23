@@ -16,7 +16,10 @@ import {
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import {
   flattenObj,
   getBifurcatedDataFromField,
@@ -35,7 +38,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
     label: 'Graphical Component',
   };
-
+  DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
+    DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS;
   VISIBLITY_ENUM: any = {
     0: 'SHOW_ONLY_HEADER',
     1: 'SHOW_ONLY_BODY',
@@ -152,7 +156,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           disableDrag: false,
           disableResize: false,
           cellHeight: 48,
-          margin: 0,
+          // marg
+          margin: 10,
           minRow: 0,
           maxRow: 100,
           float: true,
@@ -207,7 +212,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     console.log('These are the changed keys', changedItem, changedKeys);
 
     changedKeys.forEach((key: string) => {
-      console.log('TRIGGER RESIZE');
+      console.log('TRIGGER RESIZE ', key);
 
       this.commonService.setWidgetResized(key);
       if (

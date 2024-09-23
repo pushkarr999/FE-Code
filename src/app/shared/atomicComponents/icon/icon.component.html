@@ -1,32 +1,16 @@
 <div *ngIf="element.fValue !== undefined">
-  <mat-icon
-    *ngIf="element.childs"
-    [svgIcon]="element.fValue"
-    [customStyle]="element"
-    [matMenuTriggerFor]="menuIcon"
-    (click)="callCta(element)"
-    [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
-  ></mat-icon>
-  <mat-icon
-    *ngIf="!element.childs"
-    [svgIcon]="element.fValue"
-    [customStyle]="element"
-    (click)="callCta(element)"
+  <mat-icon *ngIf="element.childs" [svgIcon]="element.fValue" [customStyle]="element" [matMenuTriggerFor]="menuIcon"
+    (click)="callCta(element)" [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"></mat-icon>
+  <mat-icon *ngIf="!element.childs" [svgIcon]="element.fValue" [customStyle]="element" (click)="callCta(element)"
     [ngClass]="[
       element.childs !== undefined ? 'cursorClass' : '',
       selected ? 'strokeColor' : '',
-    ]"
-  ></mat-icon>
+    ]"></mat-icon>
 </div>
 <mat-menu #menuIcon="matMenu" style="height: 200px" (close)="closeMenu()">
   <!-- changes have occurred -->
 
-  <app-ui-builder
-    [bgColor]="'white'"
-    *ngIf="element.childs != undefined && isMenuOpen"
-    [gridsterOptions]="gridsterOptions"
-    class="heightClass"
-    [gridsterPolicy]="element.childs"
-    [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"
-  ></app-ui-builder>
+  <app-ui-builder [bgColor]="'white'" *ngIf="element.childs != undefined && isMenuOpen"
+    [gridsterOptions]="gridsterOptions" class="heightClass" [gridsterPolicy]="element.childs"
+    [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"></app-ui-builder>
 </mat-menu>

@@ -39,6 +39,7 @@ export class CommonService {
   dbConfigDetails!: any;
   accessToken!: string;
   resourceId!: string;
+  widgetData!: any;
   refreshToken!: string;
   authDetail!: any;
   orgList!: any[];
@@ -128,6 +129,14 @@ export class CommonService {
 
   getWidgetPolicies() {
     return this.widgetPolicies;
+  }
+
+  setWidgetData(data: any) {
+    this.widgetData = data;
+  }
+
+  getWidgetData() {
+    return this.widgetData;
   }
 
   setResourceID(value: string) {
@@ -460,13 +469,6 @@ export class CommonService {
     const rememberMe = localStorage.getItem('rememberMe');
     // const rememberMe = localStorage.getItem('rememberMe');
     let accessToken, refreshToken;
-    console.log(
-      'ACCESS ',
-      accessToken,
-      refreshToken,
-      rememberMe,
-      typeof rememberMe,
-    );
 
     if (rememberMe == 'true') {
       accessToken = localStorage.getItem('accessToken');
@@ -475,7 +477,7 @@ export class CommonService {
       accessToken = sessionStorage.getItem('accessToken');
       refreshToken = sessionStorage.getItem('refreshToken');
     }
-    console.log('ACCESS ', accessToken, refreshToken);
+    // console.log('ACCESS ', accessToken, refreshToken);
 
     return { accessToken, refreshToken };
   }

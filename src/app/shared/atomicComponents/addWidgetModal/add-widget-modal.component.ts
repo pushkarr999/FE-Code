@@ -123,6 +123,21 @@ export class AddWidgetModalComponent {
       data[dashboardData.canvasKey] = this.alreadyAddedWidgets.concat(
         this.selectedWidgets,
       );
+
+      //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
+      let widgetIds: any = [];
+
+      data[dashboardData.canvasKey].forEach((element: any) => {
+        if (typeof element == 'string') {
+          widgetIds.push(element);
+        } else if (Array.isArray(element)) {
+          element.forEach((id: string) => {
+            widgetIds.push(id);
+          });
+        }
+      });
+
+      data[dashboardData.canvasKey] = widgetIds;
       data['_id'] = dashboardData['_id'];
 
       console.log('This is the button', data, dashboardData);
@@ -153,6 +168,7 @@ export class AddWidgetModalComponent {
   callGetViewMaps(selectedWidgets: any) {
     console.log('These are selected widgets', selectedWidgets);
     let viewMaps: any = {};
+    let fetchedViewMaps = -1;
     selectedWidgets.forEach((widgetId: string, index: number) => {
       const userCredentials = this.commonService.getUserCredentials();
       const viewMapData = {
@@ -165,15 +181,23 @@ export class AddWidgetModalComponent {
         viewType: 4,
       };
 
-      this.backendService.mockGetWidgetViewMap(viewMapData).subscribe(
+      this.backendService.getViewMap(viewMapData).subscribe(
         (result: any) => {
           console.log(
             '!! response from getView',
             result,
             this.alreadyAddedWidgets,
           );
-          viewMaps[widgetId] = result.body.viewmaps[0];
-          if (index == selectedWidgets.length - 1) {
+          fetchedViewMaps++;
+          viewMaps[widgetId] = result.result.viewmaps[0];
+          console.log(
+            'These are the total viewMaps',
+            viewMaps,
+            selectedWidgets,
+            index,
+          );
+
+          if (fetchedViewMaps == selectedWidgets.length - 1) {
             this.createFields(viewMaps);
           }
         },
@@ -190,7 +214,7 @@ export class AddWidgetModalComponent {
     const userCredentials = this.commonService.getUserCredentials();
 
     let fieldData = {
-      type: 107,
+      type: 15,
       dbConfig: {
         source: 'dashboards',
         index: false,
@@ -211,9 +235,10 @@ export class AddWidgetModalComponent {
     let widgetKeys = Object.keys(viewMaps);
 
     widgetKeys.forEach((key: string) => {
-      let fData: any = fieldData;
+      let fData: any = structuredClone(fieldData);
       fData['value'] = key;
       data.data.push(fData);
+      console.log('These are fields data', key, fData, data.data, viewMaps);
     });
 
     let fieldToViewMapMapping: any = {};
@@ -274,14 +299,24 @@ export class AddWidgetModalComponent {
 
     console.log('These are the new positions', occupiedWidgets, newWidgets);
 
-    let newPositions = insertRectangles(100, 100, occupiedWidgets, newWidgets);
+    let newPositions = insertRectangles(12, 100, occupiedWidgets, newWidgets);
 
     objectKeys.forEach((key: string, index: number) => {
+      console.log(
+        'These are the object keys',
+        objectKeys,
+        key,
+        index,
+        fields[index],
+        fields,
+        newPositions[index],
+      );
+
       if (fields[index] && newPositions[index]) {
         let currentField = fields[index].data;
         let currentPosition = newPositions[index];
 
-        let insertFieldView = fieldViewData;
+        let insertFieldView = structuredClone(fieldViewData);
         insertFieldView.name = currentField._id;
         insertFieldView.fields_id = currentField._id;
 
@@ -289,12 +324,15 @@ export class AddWidgetModalComponent {
 
         fieldViewsData.push(insertFieldView);
 
+        console.log('These are the fieldViewsData', insertFieldView);
         //construct the object to be inserted in viewMap
         viewMapObjects[currentField._id] = {
           key: currentField.key,
         };
       }
     });
+
+    console.log('These are the fieldViewsData', fieldViewsData);
 
     data.data = fieldViewsData;
     this.backendService.write(data).subscribe(

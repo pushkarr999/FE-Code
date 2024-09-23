@@ -1,2 +1,18 @@
 <!-- <p>widget-builder works!</p> -->
-<div [id]="'widget' + widgetCardId" style="height: 100%; width: 100%"></div>
+<div
+  *ngIf="widgetTypeId !== '' && widgetTypeId !== '00000003'"
+  [id]="'widget' + widgetCardId"
+  style="height: 100%; width: 100%"
+></div>
+
+<div
+  *ngIf="
+    widgetTypeId == '00000003' &&
+    widgetData?.options?.series &&
+    widgetData?.options?.series?.data
+  "
+>
+  <div *ngFor="let data of widgetData.options.series.data">
+    {{ data.name }}:{{ data.value }}
+  </div>
+</div>
