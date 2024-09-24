@@ -123,7 +123,9 @@
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DROPDOWN' &&
-                item.type != 6 && item.type != 7 && item.type != 8
+                item.type != 6 &&
+                item.type != 7 &&
+                item.type != 8
               "
             ></app-dropdown>
             <app-dropdown
@@ -170,6 +172,7 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
               "
               [item]="item['1240']"
+              [element]="item"
             ></app-label-text>
 
             <app-icon
@@ -233,6 +236,7 @@
               "
             ></app-date-picker>
             <app-textarea
+              [formControlName]="item.key"
               *ngIf="
                 !item.hidden &&
                 item['1240'].valRepresentation &&

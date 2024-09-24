@@ -2036,6 +2036,7 @@ export class MainComponent {
         if (key === navbarBody[bodyKey].key) {
           navbarBody[bodyKey]['1240'].selected = true;
           navbarBody[bodyKey]['1240'].stroke = true;
+          this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig)
         } else {
           navbarBody[bodyKey]['1240'].selected = false;
         }

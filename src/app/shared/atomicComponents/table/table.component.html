@@ -17,7 +17,8 @@
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
     [ngStyle]="{
       'overflow-y': emptyTable || isLoading ? 'hidden' : 'auto',
-      'overflow-x': isLoading || element.fValue[0].groupId > 0 ? 'hidden' : 'auto',
+      'overflow-x':
+        isLoading || element.fValue[0].groupId > 0 ? 'hidden' : 'auto',
     }"
   >
     <div

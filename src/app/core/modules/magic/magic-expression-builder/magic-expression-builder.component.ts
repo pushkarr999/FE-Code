@@ -81,8 +81,6 @@ export class MagicExpressionBuilderComponent implements OnInit {
     // ],
   };
 
-
-
   footerPolicy: { [key: string]: any } = {
     layout: {
       x: 0,

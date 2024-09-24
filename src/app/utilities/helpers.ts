@@ -367,11 +367,11 @@ export const getFilteredData = (
 ) => {
   data = structuredClone(data);
   const newData: any = {};
-  // for (let key in data) {
-  //   if (fields.includes(key) || key == fieldKey) {
-  //     newData[key] = data[key];
-  //   }
-  // }
+  for (let key in data) {
+    if (fields.includes(key) || key == fieldKey) {
+      newData[key] = data[key];
+    }
+  }
   return newData;
 };
 
@@ -388,19 +388,19 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
       newData,
     );
     console.log('EVALUATING visible CONDITION', functionExpression);
-
-    field.isVisible = field?.edit?.isEditable && functionExpression;
+    // field?.edit?.isEditable && 
+    field.isVisible = functionExpression;
   }
   return field;
 };
 
 export function evaluateFunction(func: any, data: any) {
   try {
-    // console.log('evaluating function in helper ', func, data);
-    // const newData =  new Function(`return ${func}`)()(data);
-    return true;
+    console.log('evaluating function in helper ', func, data);
+    const newData =  new Function(`return ${func}`)()(data);
+    return newData;
   } catch {
-    return data;
+    return false;
   }
 }
 

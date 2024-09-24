@@ -1,5 +1,6 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, SimpleChanges } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -10,6 +11,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./add-recource-modal.component.scss'],
 })
 export class AddRecourceModalComponent {
+  groupByPaginationSubscription!: Subscription;
+  getSearchTextSubscription!: Subscription;
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
@@ -18,6 +21,55 @@ export class AddRecourceModalComponent {
   ) {}
 
   displayedColumns: string[] = ['check', 'name'];
+
+  activepage: number = 1;
+  searchText : string = '';
+  itemsPerpage : number =  10;
+
+  isLoading: boolean = true;
+  singleSelected: boolean = false;
+  singleSelectedID: string = '';
+  typeCollection = '';
+
+  page_element!: FieldInterface & {page_type: string}
+
+  filterElement: FieldInterface & {page_type: string} = {
+    "valRepresentation": 10,
+    "label": "Devices",
+    "placeHolder": "Fields",
+    page_type:"modal"
+}
+
+sample = {
+  "defaultView": 1,
+  "visible": {
+      "isVisible": true,
+      "condition": {
+          "dependentField": [],
+          "expr": ""
+      }
+  },
+  "valRepresentation": 24,
+  "visibility": 1,
+  "layout": {
+      "x": 10,
+      "y": 3,
+      "rows": 2,
+      "cols": 2
+  },
+  "label": "Devices",
+  "itemCount": 150,
+  "itemPerPage": 20,
+  "pageNumber": 1,
+  "fValue": 39,
+  "canEdit": false,
+  "key": "paginator",
+  "_id": "00002106",
+  "fieldviews_id": "00002230"
+}
+
+
+
   addBtn = {
     valRepresentation: 2,
     fIcon: 'addIcon',
@@ -52,10 +104,6 @@ export class AddRecourceModalComponent {
     _id: '00000000',
     fieldviews_id: '00000000',
   };
-  isLoading: boolean = true;
-  singleSelected: boolean = false;
-  singleSelectedID: string = '';
-  typeCollection = '';
   dataSource = [
     {
       name: 'ILM 2',
@@ -69,11 +117,44 @@ export class AddRecourceModalComponent {
 
   ngOnInit() {
     console.log('This is the data', this.data);
+    
+    this.getSearchTextSubscription = this.commonService.getResourceModalSearchListener().subscribe((result) => {
+      this.searchText = result
+      this.getTableData();
+      console.log('searchtext', this.searchText);
+      
+    })
+
+    this.getTableData();
+
+
+
+  this.groupByPaginationSubscription = this.commonService
+  .getGroupbyPagination()
+  .subscribe((data: { page: number; group: any }) => {
+    console.log("Pagination data in add resource modal ", data)
+    this.activepage = data.page;
+    this.getTableData();
+  })
+  }
+
+  ngAfterViewInit() {
+    console.log('$ pag');
+    // this.element = structuredClone(this.element);
+    
+  }
+  ngOnChanges(changes: SimpleChanges){
+    console.log('$ pag');
+    
+  }
+
+
+  getTableData(){
     let collection = this.data['collection'];
     this.typeCollection =
       collection.substring(0, collection.length - 1) + 'types';
     const userCredentials = this.commonService.getUserCredentials();
-    let listPayload = {
+    let listPayload: any = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
@@ -84,15 +165,22 @@ export class AddRecourceModalComponent {
           check: 1,
           query: `orgs_id in ['${userCredentials.orgId}']`,
           sort: '',
-          limit: 'listTable limit 10',
-          skip: 'listTable skip 0',
+          limit: `listTable limit ${this.itemsPerpage}`,
+          skip: `listTable skip ${(this.activepage> 0 ? this.activepage - 1: this.activepage) * this.itemsPerpage}`,
         },
+        paginator:{
+          "sort": "state sort -1",
+          query: `orgs_id in ['${userCredentials.orgId}']`
+      },
         query: '',
       },
       fieldViews: [],
       collection: this.typeCollection,
       showHidden: false,
     };
+    if (this.searchText && this.searchText.length > 0) {
+      listPayload.fields.listTable['search'] = `name regex '${this.searchText}'`;
+    }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
       (result: any) => {
@@ -103,6 +191,15 @@ export class AddRecourceModalComponent {
         });
         this.dataSource = tableData;
 
+        this.page_element = {
+          fValue: result.result.data.paginator,
+          itemPerPage: this.itemsPerpage,
+          pageNumber: this.activepage,
+          page_type: 'modal',
+        };
+        // this.element.fValue = result.result.data.listTable.length;
+        console.log('response from readd:',result.result.data.listTable.length,this.page_element);
+        
         this.isLoading = false;
       },
       (error: any) => {
@@ -148,5 +245,12 @@ export class AddRecourceModalComponent {
       this.commonService.callCta(addBtn);
       this.dialogRef.close();
     }
+  }
+  ngonDestroy() {
+    this.groupByPaginationSubscription &&
+    this.groupByPaginationSubscription.unsubscribe();
+
+    this.getSearchTextSubscription && 
+    this.getSearchTextSubscription.unsubscribe();
   }
 }

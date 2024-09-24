@@ -47,8 +47,9 @@ export class FilterComponent {
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
-  @Input() element: FieldInterface = {
+  @Input() element: FieldInterface & {page_type: string} = {
     valRepresentation: 10,
+    page_type: '',
     isVisible: {
       '1400': true,
     },
@@ -314,7 +315,7 @@ export class FilterComponent {
       },
     );
 
-    console.log('on init', structuredClone(this.element));
+    console.log('on initt', structuredClone(this.element));
     //! Do not remove this
     // this.getViewMap('00000009');
     this.pageListenerSubscription = this.commonService
@@ -504,6 +505,10 @@ export class FilterComponent {
       structuredClone(this.savedFilter),
     );
     this.searchText = searchElement.fValue;
+    if(this.element.page_type=='modal'){
+      this.commonService.setResourceModalSearchListener(this.searchText)
+    }
+    else{
     this.commonService.updateApplyFilterListener({
       filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
       completeQuery: this.savedFilter?.completeQuery || '',
@@ -512,6 +517,7 @@ export class FilterComponent {
       query: this.savedFilter?.query || '',
       groupBy: this.savedFilter?.groupBy || '',
     });
+    }
   }
   getViewMap(_id: string) {
     // const data = {

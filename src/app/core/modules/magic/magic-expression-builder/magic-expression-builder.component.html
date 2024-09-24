@@ -5,21 +5,21 @@
       <mat-icon class="modalcross" svgIcon="modalcross"></mat-icon>
     </div> -->
     <app-magic-button
-    (click)="closeModal()"
-    [element]="{
-      elementType: 9,
-      label: '',
-      fIcon: 'removeWhite',
-      canEdit: true,
-      theme: {
-        color: '#30D5C8',
-        'background-color': 'transparent',
-        '--magic-button-hover-color': '#3D3D3D',
-        '--magic-button-click-color': '#181A1C',
-        '--magic-button-disabled-color': '#636363',
-      },
-    }"
-  ></app-magic-button>
+      (click)="closeModal()"
+      [element]="{
+        elementType: 9,
+        label: '',
+        fIcon: 'removeWhite',
+        canEdit: true,
+        theme: {
+          color: '#30D5C8',
+          'background-color': 'transparent',
+          '--magic-button-hover-color': '#3D3D3D',
+          '--magic-button-click-color': '#181A1C',
+          '--magic-button-disabled-color': '#636363',
+        },
+      }"
+    ></app-magic-button>
   </div>
   <div class="expressionBuilder">
     <app-expression
@@ -42,6 +42,10 @@
     <!-- <div class="matIcon" (click)="saveExpression()" class="saveExpression">
       <mat-icon [svgIcon]="'magicSave'" style="width: 1rem"></mat-icon> Save
     </div> -->
-    <app-button class="saveExpression" (click)="saveExpression()" [element]="footerPolicy  "></app-button>
+    <app-button
+      class="saveExpression"
+      (click)="saveExpression()"
+      [element]="footerPolicy"
+    ></app-button>
   </div>
 </div>

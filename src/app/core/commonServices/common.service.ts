@@ -37,6 +37,7 @@ export class CommonService {
   };
 
   dbConfigDetails!: any;
+  dbConfig!:any;
   accessToken!: string;
   resourceId!: string;
   refreshToken!: string;
@@ -76,6 +77,7 @@ export class CommonService {
   private updateListener = new Subject<any>();
   private fieldViewValRep = new Subject<any>();
   private groupbyPaginationListener = new Subject<any>();
+  private resourceModalSearchListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
@@ -276,6 +278,14 @@ export class CommonService {
     groupBy: string;
   }) {
     this.applyFilterListener.next(value);
+  }
+
+  getResourceModalSearchListener(){
+    return this.resourceModalSearchListener.asObservable();
+  }
+
+  setResourceModalSearchListener(searchText: string){
+    this.resourceModalSearchListener.next(searchText);
   }
 
   getCommonViewMapSubscription() {
@@ -486,7 +496,12 @@ export class CommonService {
     this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
   }
-
+  setDbConfig(config: any) {
+    this.dbConfig=config;
+  }
+  getDbConfig() {
+    return this.dbConfig;
+  }
   setDbConfigDetails(configDetails: any) {
     this.dbConfigDetails = configDetails;
   }

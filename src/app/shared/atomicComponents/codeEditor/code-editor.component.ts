@@ -2,10 +2,14 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  Inject,
   Input,
   ViewChild,
 } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import * as ace from 'ace-builds';
+import { Subscription } from 'rxjs';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-code-editor',
@@ -13,12 +17,18 @@ import * as ace from 'ace-builds';
   styleUrls: ['./code-editor.component.scss'],
 })
 export class CodeEditorComponent implements AfterViewInit {
+  constructor(
+    private commonService: CommonService,
+    public dialogRef: MatDialogRef<CodeEditorComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+  ) {}
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
 
   @Input() inputValue!: any;
   @Input() element!: any;
   @Input() magicModeEnabled!: boolean;
   aceEditor: any;
+  type: string = '';
   // editorValue: any;
 
   ngOnInit() {
@@ -26,16 +36,21 @@ export class CodeEditorComponent implements AfterViewInit {
       'code editor initiated',
       structuredClone(this.inputValue),
       typeof this.inputValue,
+      this.data,
     );
     // this.inputValue = '{height:"2rem", width: "2rem",}'
-
+    this.type = this.data.aceType;
     if (typeof this.inputValue == 'string') {
       console.log('parsing code');
 
       this.inputValue = JSON.parse(this.inputValue);
     }
     console.log('is stringified?', this.inputValue);
-    this.inputValue = this.convertObjectToCssString(this.inputValue);
+    if (this.type == 'json') {
+      this.inputValue = JSON.stringify(this.inputValue, null, 2);
+    } else {
+      this.inputValue = this.convertObjectToCssString(this.inputValue);
+    }
     // this.inputValue = JSON.stringify(this.inputValue, null, 3);
     console.log('is stringified?', this.inputValue);
   }
@@ -60,7 +75,13 @@ export class CodeEditorComponent implements AfterViewInit {
     this.aceEditor.setOptions({ fontFamily: 'monospace' });
 
     this.aceEditor.setTheme('ace/theme/twilight');
-    this.aceEditor.session.setMode('ace/mode/scss');
+    console.log(
+      'data received from aceType',
+      'ace/mode/' + this.type,
+      this.type,
+    );
+
+    this.aceEditor.session.setMode('ace/mode/' + this.type);
 
     this.aceEditor.on('change', () => {
       //   console.log(aceEditor.getValue());

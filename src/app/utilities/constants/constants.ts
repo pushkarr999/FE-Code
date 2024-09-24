@@ -22,7 +22,11 @@ export const DEFAULT_VALUE_OF_TYPES: any = {
   2: 0.0,
   3: '',
 };
-
+export const VISIBILITY_ENUM = {
+  LABEL_WITH_COLON_AND_VALUE: 1,
+  LABEL: 2,
+  VALUE: 3,
+};
 export const SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = {
   0: 'DONT_SHOW_FIELDS_AND_FIELDVIEWS',
   1: 'DONT_SHOW_FIELDS',
@@ -224,6 +228,7 @@ export const keysToInsertInsideScreen: string[] = [
   'visible.isVisible',
   'visibility',
   'itemCount',
+  'placeHolder',
   'itemPerPage',
   'pageNumber',
   'childs',
@@ -334,6 +339,7 @@ export const FIELDVIEW_PROPERTIES = [
   '1240',
   'cta',
   'affected',
+  'placeHolder',
   'elementType',
   '_id',
   'allowedView',
@@ -348,7 +354,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   8: 'DROPDOWN_WITH_MULTISELECT',
   9: 'MAGIC_ICON_BUTTON',
   10: 'SINGLE_CHECKBOX',
-  11: 'ICON_BUTTON'
+  11: 'ICON_BUTTON',
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {

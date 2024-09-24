@@ -126,7 +126,8 @@ export class PopupComponent implements OnInit, AfterViewInit {
       '--button-background-color': '#282B2E',
       '--button-hover-color': '#3D3D3D',
       '--button-click-color': '#181A1C',
-      '--button-disabled-color': '#636363'},
+      '--button-disabled-color': '#636363',
+    },
     // theme: {
     //   'background-color': '#282B2E',
     //   color: 'red',
@@ -138,7 +139,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     visibility: 1,
     canEdit: false,
     stroke: false,
-    elementType:11
+    elementType: 11,
   };
 
   footerPolicy: { [key: string]: any } = {

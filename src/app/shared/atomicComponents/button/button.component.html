@@ -6,9 +6,10 @@
   mat-flat-button
   (click)="callCta(element, $event)"
   [customStyle]="element"
-  [disabled]="element.disabled"
+  [disabled]="element.disabled || !element.canEdit"
   color="primary"
   [ngClass]="[
+    ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonStroke' : '',
     element.selected ? 'strokeClass' : 'iconRegular',
     element.key == 'applyFilter'
       ? 'applyFilter'
@@ -25,12 +26,16 @@
     mat-icon-button
     [svgIcon]="element.fIcon"
     *ngIf="element.fIcon && !isLoading"
-    [ngClass]="{ 'save-button-color': element.key === 'saveCurrentFilter' }"
+    [ngClass]="{
+      'save-button-color': element.key === 'saveCurrentFilter',
+      closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
+    }"
   ></mat-icon>
   <p
     *ngIf="element.label !== undefined && !isLoading"
     class="labelButton"
     [ngClass]="[
+      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       element.selected ? 'strokeClass' : 'iconRegular',
       element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
         ? 'button-text-color'
@@ -59,14 +64,17 @@
   [ngClass]="{
     strokeClass: element.stroke,
     iconRegular: !element.stroke,
-    closeButtonStroke:  ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
+    closeButtonStroke: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     modalButton:
       VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON',
   }"
 >
   <mat-icon
     class="iconStyle"
-    [ngClass]="[insideAccordion ? 'accordionButton' : '', ELEMENT_TYPES[elementType] === 'ICON_BUTTON'?'closeButtonSize':'']"
+    [ngClass]="[
+      insideAccordion ? 'accordionButton' : '',
+      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : '',
+    ]"
     mat-icon-button
     [svgIcon]="element.fIcon"
     *ngIf="element.fIcon && !isLoading"
@@ -76,7 +84,7 @@
     class="labelButton"
     [ngClass]="[
       element.stroke ? 'strokeClass' : 'iconRegular',
-      ELEMENT_TYPES[elementType] === 'ICON_BUTTON'? 'closeButton': '',
+      ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       insideAccordion ? 'accordionButton' : '',
     ]"
   >

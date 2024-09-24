@@ -1,4 +1,9 @@
 <div Class="listViewListNormal">
+  <app-filter [element]="filterElement"></app-filter>
+  <app-paginator
+  *ngIf="!isLoading"
+  [element]="page_element"
+  ></app-paginator>
   <table
     mat-table
     [dataSource]="dataSource"

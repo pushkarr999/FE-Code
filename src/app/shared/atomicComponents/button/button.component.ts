@@ -2,7 +2,10 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { ELEMENT_TYPES, VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  ELEMENT_TYPES,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -29,9 +32,8 @@ export class ButtonComponent {
   ) {}
 
   ngOnInit() {
-
     this.elementType = this.element.elementType || -1;
-    
+
     if (this.router.url.includes('magic')) {
       this.isMagicMode = true;
     }
@@ -41,6 +43,7 @@ export class ButtonComponent {
   }
 
   callCta(item: FieldInterface, event: Event) {
+    console.log("Item in button ", item)
     if (!this.isLoading) {
       console.log('clicked..', item);
 

@@ -550,6 +550,7 @@ export class ListViewComponent implements OnInit {
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
       .subscribe((data: { page: number; group: any }) => {
+        if(data.group != null) {
         console.log('asdasd', data);
         this.groupResourceCount = data.group.fValue;
         console.log('updated fvalue', this.groupResourceCount);
@@ -579,6 +580,7 @@ export class ListViewComponent implements OnInit {
         // this.filterObj = filteredObject;
         // this.applyFilter(this.filterObj)
         console.log('applying filter ffilterobj', this.filterObject);
+      }
       });
 
     //! WRITE LOGIC TO CHANGE PAGE
@@ -854,7 +856,8 @@ export class ListViewComponent implements OnInit {
 
         if (tableKeys !== undefined && tableKeys.length > 0) {
           // query = 'state eq 0'; //! DONT KNOW WHY THIS WAS THERE PLEASE CHECK
-          query = '';
+        query = `orgs_id in ['${userCredentials.orgId}']`; //To get data wrt to orgs id
+          // query = '';
           // [
           //   // [tableKeys[0], 'skip', this.activePage - 1],
           //   // [tableKeys[0], 'limit', this.resourcePerPage],

@@ -804,8 +804,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private initializeGridStack(): void {
     if (this.element.key !== undefined) {
       let element = document.getElementById(this.element.key);
+      let totalHeight = 0;
 
-      console.log('This is the gridstack', element);
+      console.log('This is the gridstack', element, this.gridsterPolicy);
+      Object.keys(this.gridsterPolicy).forEach((key) => {
+        totalHeight = totalHeight + this.gridsterPolicy[key][1240].layout.rows;
+      });
+      console.log('total height', totalHeight);
 
       if (element) {
         if (this.grid) {
@@ -821,8 +826,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           disableResize: true,
           cellHeight: 48,
           margin: 0,
-          minRow: policyKeys.length + 1,
-          maxRow: 100,
+          minRow: totalHeight + 1,
+          maxRow: totalHeight + 1,
           float: false,
           acceptWidgets: function (el) {
             let id = el.getAttribute('id') || '0';
@@ -1046,7 +1051,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.fieldsFormArray.push(tempFormGroup);
       console.log('fieldsFormArray after pushing', this.fieldsFormArray);
     });
-
+    console.log('Add controls form array after ', this.fieldsFormArray.value);
     this.oldValue = structuredClone(this.fieldsFormArray.value || {});
   }
 
@@ -1362,7 +1367,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
-      console.log(item, 'thisisitemman');
+      console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
       if (id == '5') this.openValOptionsDialog(fields, fieldViews, item.action);
       else if (id == '6' || id == '7' || id == '8' || id == '9') {
         this.openRelatedDialog(fields, fieldViews, id);
@@ -1740,7 +1745,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.integerValidator],
+            // [this.integerValidator]
           ),
         });
         break;
@@ -1761,15 +1766,33 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         break;
       default:
-        returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
-            {
-              value: item.fValue,
-              disabled: !item?.canEdit,
-            },
-            [],
-          ),
-        });
+        console.log(
+          'Default case for valueType',
+          item.fValue,
+          item.key,
+          item.type,
+        );
+        if (item.type === 8 && /^access.(view|control)$/g.test(item.key)) {
+          returnGroup = this.formBuilder.group({
+            [item.key]: new FormControl(
+              {
+                value: item.fValue.map((val: any) => val._id),
+                disabled: !item?.canEdit,
+              },
+              [],
+            ),
+          });
+        } else {
+          returnGroup = this.formBuilder.group({
+            [item.key]: new FormControl(
+              {
+                value: item.fValue,
+                disabled: !item?.canEdit,
+              },
+              [],
+            ),
+          });
+        }
         break;
     }
     return returnGroup;
@@ -1837,19 +1860,33 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       for (let item of this.fieldsFormArray.value) {
         let currKey;
         currKey = Object.keys(item)[0];
-        console.log('Current key ', currKey, ' items key ', item);
+        console.log(
+          'Current key ',
+          currKey,
+          ' items key ',
+          item,
+          item[currKey],
+        );
         if (currKey && item[currKey] !== undefined) {
           for (const policyKey in this.gridsterPolicy) {
             if (this.gridsterPolicy[policyKey].key === currKey) {
               const policyItem = this.gridsterPolicy[policyKey];
               if (policyItem.valueType != undefined) {
                 let inputValue = item[currKey];
+                console.log(
+                  'policyItem for testing Integer validation',
+                  policyItem,
+                );
 
                 if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
                   inputValue.length > 0
                 ) {
-                  if (!this.isNumeric(inputValue)) {
+                  console.log(
+                    'in validation of integer',
+                    inputValue.includes('.'),
+                  );
+                  if (!this.isNumeric(inputValue || inputValue.includes('.'))) {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.label} should be an integer`;
                     } else {
@@ -1858,47 +1895,64 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     // this.throwError(`not a number ${policyItem.label}`);
                   } else {
                     item[currKey] = parseInt(item[currKey]);
+                    console.log('item currKey for integer: ', item[currKey]);
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
                   inputValue !== null &&
                   inputValue?.length > 0
                 ) {
-                  if (!this.isFloat(inputValue)) {
+                  if (this.isNumeric(inputValue)) {
+                    item[currKey] = parseFloat(inputValue);
+                  }
+                  if (Number.isInteger(parseFloat(inputValue))) {
+                    item[currKey] = parseFloat(item[currKey]).toFixed(1);
+                    console.log(
+                      'converting to float',
+                      typeof item[currKey],
+                      parseFloat(item[currKey]).toFixed(1),
+                    );
+                  } else if (
+                    typeof inputValue == 'boolean' ||
+                    typeof inputValue == 'string'
+                  ) {
+                    console.log('entered value is a string/boolean');
+
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.label} should be a float`;
                     } else {
                       errorMsg += `${policyItem.label} should be a float`;
                     }
-                    // this.throwError(`not a  ${policyItem.label}`);
-                  } else {
-                    item[currKey] = parseFloat(item[currKey]);
                   }
+                  // if (!this.isFloat(inputValue)) {
+                  //   if (errorMsg.length > 0) {
+                  //     errorMsg += `, ${policyItem.label} should be a float`;
+                  //   } else {
+                  //     errorMsg += `${policyItem.label} should be a float`;
+                  //   }
+                  //   // this.throwError(`not a  ${policyItem.label}`);
+                  // } else {
+                  //   item[currKey] = parseFloat(item[currKey]);
+                  // }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'boolean' &&
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
-                  if (typeof inputValue !== 'boolean') {
+                  console.log('in validation of boolean', typeof inputValue);
+                  if (inputValue !== 'true' && inputValue !== 'false') {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.label} should be a boolean`;
                     } else {
                       errorMsg += `${policyItem.label} should be a boolean`;
                     }
-                    // this.throwError('not a boolean value');
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
                   inputValue?.length > 0
                 ) {
-                  if (typeof inputValue !== 'string') {
-                    if (errorMsg.length > 0) {
-                      errorMsg += `, ${policyItem.label} should be a string`;
-                    } else {
-                      errorMsg += `${policyItem.label} should be a string`;
-                    }
-                    // this.throwError('not a string value');
-                  }
+                  console.log('in validation of string', typeof inputValue);
+                  item[currKey] = inputValue;
                 }
 
                 if (errorMsg && errorMsg.length > 0) {
@@ -1923,7 +1977,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      console.log('Old valuee', oldValue, newValue, returnValue);
+      console.log(
+        'Old valuee ',
+        structuredClone(this.fieldsFormArray.value),
+        oldValue,
+        newValue,
+        returnValue,
+      );
 
       item.fValue = returnValue;
 
@@ -1950,6 +2010,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   updateAPI(item: FieldInterface) {
     const userCredentials = this.commonService.getUserCredentials();
+    const dbConfig = this.commonService.getDbConfig();
     let data = convertArrayToObject(item.fValue);
     data['_id'] = this.commonService.getResourceID();
     const updateData: any = {
@@ -1963,9 +2024,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       // query: [['_id', 'in', [this.resourceId]]],
     };
 
-    if (this.collection != 'fields') {
-      updateData.typeId = '00000001';
-      updateData.viewMapId = this.viewMapId.substring(0, 8);
+    // if (this.collection != 'fields') {
+    //   updateData.typeId = '00000001';
+    //   updateData.viewMapId = this.viewMapId.substring(0, 8);
+    // }
+    if(dbConfig && dbConfig.collectionType && dbConfig.collectionType.length > 0) {
+      if(dbConfig.collectionType==true){
+        updateData.typeId = '00000001';
+        updateData.viewMapId = this.viewMapId.substring(0, 8);
+      }else if(dbConfig.collectionType==false){
+        updateData.viewMapId = this.viewMapId.substring(0, 8);
+      }
     }
 
     console.log('This is the payload', updateData);

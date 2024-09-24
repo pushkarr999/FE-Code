@@ -17,21 +17,21 @@
         (click)="close()"
       ></mat-icon> -->
       <app-magic-button
-      (click)="close()"
-      [element]="{
-        elementType: 9,
-        label: '',
-        fIcon: 'removeWhite',
-        canEdit: true,
-        theme: {
-          color: '#30D5C8',
-          'background-color': 'transparent',
-          '--magic-button-hover-color': '#0000001F',
-          '--magic-button-click-color': '#0000003D',
-          '--magic-button-disabled-color': '#636363',
-        },
-      }"
-    ></app-magic-button>
+        (click)="close()"
+        [element]="{
+          elementType: 9,
+          label: '',
+          fIcon: 'removeWhite',
+          canEdit: true,
+          theme: {
+            color: '#30D5C8',
+            'background-color': 'transparent',
+            '--magic-button-hover-color': '#0000001F',
+            '--magic-button-click-color': '#0000003D',
+            '--magic-button-disabled-color': '#636363',
+          },
+        }"
+      ></app-magic-button>
       <mat-icon
         *ngIf="!magicModeEnabled"
         class="headerCross"

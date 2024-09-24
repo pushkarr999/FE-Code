@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -17,6 +18,7 @@ export class RadioButtonComponent {
     ],
     visibility: 1,
   };
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   valueChanged(event: any): void {
     console.log('radio..', event);
