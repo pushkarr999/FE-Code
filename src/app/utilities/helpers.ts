@@ -857,7 +857,6 @@ export const getKeysFromViewMap = (
 ) => {
   if (!isNotPresent(viewMap['header'])) {
     let header: { [key: string]: viewMapHelperInterface } = viewMap['header'];
-    console.log('These are the canvas keys', canvasKeys);
     getKeysFromObject(
       header,
       keys,
@@ -870,8 +869,6 @@ export const getKeysFromViewMap = (
   }
   if (!isNotPresent(viewMap['body'])) {
     let body: { [key: string]: viewMapHelperInterface } = viewMap['body'];
-    console.log('These are the canvas keys', canvasKeys);
-
     getKeysFromObject(
       body,
       keys,
@@ -884,7 +881,6 @@ export const getKeysFromViewMap = (
   }
   if (!isNotPresent(viewMap['footer'])) {
     let footer: { [key: string]: viewMapHelperInterface } = viewMap['footer'];
-    console.log('These are the canvas keys', canvasKeys);
     getKeysFromObject(
       footer,
       keys,
@@ -1541,4 +1537,28 @@ export function insertRectangles(
     }
   }
   return placedRectangles;
+}
+
+export function findAndInsertWidgetViewMaps(
+  widgetViewMaps: any,
+  completeViewMap: any,
+  result: any
+) {
+  for (let key in completeViewMap) {
+    if (completeViewMap.hasOwnProperty(key)) {
+      // If the object has a 'viewMapId', push it to the array
+      if (completeViewMap[key] && completeViewMap[key].viewMapId) {
+        result.push(completeViewMap[key].viewMapId);
+      }
+
+      // Recursively search the 'childs' property if it exists
+      if (completeViewMap[key] && completeViewMap[key].childs) {
+        findAndInsertWidgetViewMaps(
+          widgetViewMaps,
+          completeViewMap[key].childs,
+          result
+        );
+      }
+    }
+  }
 }

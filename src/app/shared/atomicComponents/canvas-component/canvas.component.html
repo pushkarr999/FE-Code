@@ -43,7 +43,7 @@
     <!-- <ng-container *ngFor="let item of element.childs | keyvalue;let index=index">
       {{index}} {{item.value.label}}
     </ng-container> -->
-    <!-- <ng-container
+    <ng-container
       *ngFor="let item of getObjectValues(element.childs); let i = index"
     >
       <div
@@ -87,6 +87,7 @@
             [element]="widgetPolicies[item._id].view"
             [viewMapId]="item.viewMapId"
             *ngIf="
+              widgetPolicies &&
               widgetPolicies[item._id] &&
               widgetPolicies[item._id].view &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
@@ -95,6 +96,9 @@
           ></app-widget-renderer>
         </div>
       </div>
-    </ng-container> -->
+    </ng-container>
+  </div>
+  <div *ngIf="isLoading" class="overlayContainer">
+    <div class="overlayLoader"></div>
   </div>
 </div>

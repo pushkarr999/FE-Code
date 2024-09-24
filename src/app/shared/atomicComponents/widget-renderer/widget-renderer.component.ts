@@ -26,6 +26,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() viewMapId: string = '';
   @Input() policy: any;
 
+  editMode!: boolean;
+
   ctaListener!: Subscription;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION;
@@ -65,6 +67,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           }
         }
       });
+    this.editMode = this.commonService.getCanvasState(
+      this.policy.key as string,
+    );
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
@@ -79,6 +84,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           case 'removeWidget':
             this.removeWidget(element);
             break;
+          case 'toggleEditWidget':
+            this.toggleEditWidget(element);
+            break;
         }
       }
     }
@@ -86,6 +94,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.initializeGridStack();
+  }
+  toggleEditWidget(element: FieldInterface) {
+    this.editMode = element.fValue;
+
+    this.commonService.setCanvasState(
+      this.policy.key as string,
+      element.fValue,
+    );
   }
 
   private initializeGridStack(): void {
@@ -166,7 +182,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         staticGrid: false,
         disableDrag: true,
         disableResize: true,
-        // cellHeight: auto,
+        // cellHeight: 16,
         margin: 0,
         minRow: 0,
         maxRow: 100,

@@ -39,20 +39,22 @@ export class CommonService {
   dbConfigDetails!: any;
   accessToken!: string;
   resourceId!: string;
-  widgetData!: any;
+  widgetData: any = {};
   refreshToken!: string;
   authDetail!: any;
   orgList!: any[];
   loginToken!: string;
   loginTokenType!: string;
   rememberMe!: boolean;
-  widgetPolicies!: any;
+  widgetPolicies: any = {};
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   navigationKey!: string;
   tempFieldsAndFieldViews = {
     fields: {},
     fieldViews: {},
   };
+
+  canvasStates: { [key: string]: boolean } = {};
 
   // selectedOrgId!: string;
   // userId!: string;
@@ -81,7 +83,7 @@ export class CommonService {
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
-
+  private graphicViewLoader = new Subject<boolean>();
   //this listener is used to re-init magic-accordions
   private gridstackInit = new Subject<any>();
   private breadCrumbMargin = new Subject<number>();
@@ -124,15 +126,32 @@ export class CommonService {
   private filter!: { [key: string]: any };
 
   setWidgetPolicies(policies: any) {
-    this.widgetPolicies = policies;
+    for (let obj in policies) {
+      if (this.widgetPolicies[obj] == undefined) {
+        this.widgetPolicies[obj] = policies[obj];
+      }
+    }
   }
 
   getWidgetPolicies() {
     return this.widgetPolicies;
   }
 
+  setCanvasState(key: string, value: boolean) {
+    this.canvasStates[key] = value;
+    console.log('isEditable ', this.canvasStates);
+  }
+  getCanvasState(key: string) {
+    return this.canvasStates[key] || false;
+  }
+
   setWidgetData(data: any) {
-    this.widgetData = data;
+    for (let obj in data) {
+      if (this.widgetData[obj] == undefined) {
+        this.widgetData[obj] = data[obj];
+      }
+    }
+    // this.widgetData = data;
   }
 
   getWidgetData() {
@@ -150,6 +169,14 @@ export class CommonService {
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
   }
+
+  setGraphicLoader(value: boolean) {
+    this.graphicViewLoader.next(value);
+  }
+  getGraphicLoader() {
+    return this.graphicViewLoader.asObservable();
+  }
+
   getWidgetResized() {
     return this.widgetResized.asObservable();
   }
@@ -215,7 +242,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -440,7 +467,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -627,7 +654,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem(
           'lastElement',
-          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1]),
+          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
         );
       }
     } catch (error) {

@@ -40,7 +40,7 @@ export class WidgetBuilderComponent
   }
   constructor(
     private _backendService: BackendService,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   ngOnInit(): void {
     console.log(
@@ -48,7 +48,7 @@ export class WidgetBuilderComponent
       this.widgetData,
       this.widgetCardId,
       this.option,
-      this.commonService.getWidgetData(),
+      this.commonService.getWidgetData()
     );
 
     let widgetData = this.commonService.getWidgetData()[this.widgetCardId];
@@ -71,7 +71,7 @@ export class WidgetBuilderComponent
   }
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + this.widgetCardId,
+      'widget' + this.widgetCardId
     ) as HTMLElement;
 
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS

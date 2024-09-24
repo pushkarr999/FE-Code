@@ -1678,11 +1678,15 @@ export class ContainerComponent {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('!! response from write', result);
+        console.log('!! response from write in fieldView');
+
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.data[0].data._id,
         };
+        if (result.data[0].data.view['1240'].valRepresentation == 33) {
+          viewMapObj['elementType'] = 3;
+        }
 
         this.insertInViewMap(viewMapObj, field, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {

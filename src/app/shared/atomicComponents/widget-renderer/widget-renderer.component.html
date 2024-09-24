@@ -1,13 +1,10 @@
 <div [id]="policy._id + 'header'" class="grid-stack">
-  <!-- <div class="widgetHeader">
-    <app-label-text [item]="{label:'Graphical Component'}"></app-label-text>
-    <app-icon [element]="{fValue: 'delete'}" (click)="removeWidget()"></app-icon>
-  </div> -->
   <ng-container
     *ngFor="let item of getObjectValues(element.header); let i = index"
   >
     <div
-      class="grid-stack-item field"
+      class="grid-stack-item"
+      [ngClass]="editMode ? 'disable-select' : ''"
       [attr.gs-x]="item['1240'].layout.x"
       [attr.gs-y]="item['1240'].layout.y"
       [attr.gs-w]="item['1240'].layout.cols"
