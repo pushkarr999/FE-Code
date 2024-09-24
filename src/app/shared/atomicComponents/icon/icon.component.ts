@@ -11,6 +11,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class IconComponent {
   @Input() element!: FieldInterface;
   @Input() selected: any;
+  @Input() resourceId: string = '';
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
   gridsterOptions = {

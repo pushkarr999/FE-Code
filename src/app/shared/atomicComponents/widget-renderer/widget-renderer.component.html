@@ -1,102 +1,169 @@
 <div [id]="policy._id + 'header'" class="grid-stack">
-  <div class="widgetHeader">
-    <app-label-text [item]="{label:'Graphical Component'}"></app-label-text>
-    <app-icon [element]="{fValue: 'delete'}" (click)="removeWidget()"></app-icon>
-  </div>
-  <!-- <ng-container *ngFor="let item of getObjectValues(element.header); let i = index">
-    <div class="grid-stack-item field" [attr.gs-x]="item['1240'].layout.x" [attr.gs-y]="item['1240'].layout.y"
-      [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="item['1240'].layout.rows" [attr.gs-id]="item.fieldviews_id"
-      [id]="item._id" *ngIf="item && item['1240']">
-      <div class="grid-stack-content" *ngIf="
+  <ng-container
+    *ngFor="let item of getObjectValues(element.header); let i = index"
+  >
+    <div
+      class="grid-stack-item"
+      [ngClass]="editMode ? 'disable-select' : ''"
+      [attr.gs-x]="item['1240'].layout.x"
+      [attr.gs-y]="item['1240'].layout.y"
+      [attr.gs-w]="item['1240'].layout.cols"
+      [attr.gs-h]="item['1240'].layout.rows"
+      [attr.gs-id]="item.fieldviews_id"
+      [id]="item._id"
+      *ngIf="item && item['1240']"
+    >
+      <div
+        class="grid-stack-content"
+        *ngIf="
           item != undefined &&
           item['1240'] != undefined &&
           item.isVisible &&
           item['1240'].layout != undefined
-        ">
-        <app-label-text *ngIf="
+        "
+      >
+        <app-label-text
+          *ngIf="
             item.key != undefined &&
             item['1240'].valRepresentation != undefined &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
-          " [item]="item['1240']"></app-label-text>
-        <app-icon *ngIf="
+          "
+          [item]="item['1240']"
+        ></app-label-text>
+        <app-icon
+          *ngIf="
             item.key != undefined &&
             item['1240'].valRepresentation != undefined &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
-          " [element]="item['1240']"></app-icon>
+          "
+          [resourceId]="widgetId"
+          [element]="item['1240']"
+        ></app-icon>
 
-        <app-toggle [formControlName]="item.key" *ngIf="
+        <app-toggle
+          [formControlName]="item.key"
+          *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
-          " [magicModeEnabled]="magicModeEnabled" [element]="item"></app-toggle>
-        <app-divider class="centerVertically" *ngIf="
+          "
+          [magicModeEnabled]="magicModeEnabled"
+          [element]="item"
+        ></app-toggle>
+        <app-divider
+          class="centerVertically"
+          *ngIf="
             item['1240'].key &&
             item['1240'].valRepresentation &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'
-          " [element]="item"></app-divider>
-        <app-textarea [formControlName]="item['1240'].key" *ngIf="
+          "
+          [element]="item"
+        ></app-divider>
+        <app-textarea
+          [formControlName]="item['1240'].key"
+          *ngIf="
             item['1240'].key !== undefined &&
             item['1240'].valRepresentation !== undefined &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] === 'TEXTAREA'
-          " [element]="item['1240']"></app-textarea>
-        <app-dropdown [formControlName]="item['1240'].key" [element]="item" [magicModeEnabled]="magicModeEnabled" *ngIf="
+          "
+          [element]="item['1240']"
+        ></app-textarea>
+        <app-dropdown
+          [formControlName]="item['1240'].key"
+          [element]="item"
+          [magicModeEnabled]="magicModeEnabled"
+          *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
-          "></app-dropdown>
-        <app-checkbox [formControlName]="item.key" *ngIf="
+          "
+        ></app-dropdown>
+        <app-checkbox
+          [formControlName]="item.key"
+          *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
-          "></app-checkbox>
-        <app-textbox [element]="item" [magicModeEnabled]="magicModeEnabled" [formControlName]="item.key" *ngIf="
+          "
+        ></app-checkbox>
+        <app-textbox
+          [element]="item"
+          [magicModeEnabled]="magicModeEnabled"
+          [formControlName]="item.key"
+          *ngIf="
             item.key &&
             item.isVisible &&
             item['1240'].valRepresentation &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
-          "></app-textbox>
+          "
+        ></app-textbox>
 
-        <app-button [element]="item" [formControlName]="item.key" *ngIf="
+        <app-button
+          [element]="item"
+          [resourceId]="widgetId"
+          [formControlName]="item.key"
+          *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'
-          "></app-button>
+          "
+        ></app-button>
 
-        <app-date-time-picker [element]="item" [magicModeEnabled]="magicModeEnabled" *ngIf="
+        <app-date-time-picker
+          [element]="item"
+          [magicModeEnabled]="magicModeEnabled"
+          *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] ==
               'DATE_TIME_PICKER'
-          "></app-date-time-picker>
+          "
+        ></app-date-time-picker>
       </div>
     </div>
-  </ng-container> -->
+  </ng-container>
 </div>
 <div class="rendererBody" [id]="policy._id + 'rendererBody'">
   <div [id]="policy._id + 'body'" class="grid-stack">
-    <ng-container *ngFor="let item of getObjectValues(element.body); let i = index">
-      <div class="grid-stack-item field" [attr.gs-x]="item['1240'].layout.x" [attr.gs-y]="item['1240'].layout.y"
-        [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="
+    <ng-container
+      *ngFor="let item of getObjectValues(element.body); let i = index"
+    >
+      <div
+        class="grid-stack-item field"
+        [attr.gs-x]="item['1240'].layout.x"
+        [attr.gs-y]="item['1240'].layout.y"
+        [attr.gs-w]="item['1240'].layout.cols"
+        [attr.gs-h]="
           calculateHeight(item['1240'].layout.rows, item._id + policy._id) || 10
-        " [attr.widgetId]="item._id + policy._id" [attr.gs-id]="item.fieldviews_id" [id]="item._id"
-        *ngIf="item && item['1240']">
-        <div class="grid-stack-content widgetBuilder" *ngIf="
+        "
+        [attr.widgetId]="item._id + policy._id"
+        [attr.gs-id]="item.fieldviews_id"
+        [id]="item._id"
+        *ngIf="item && item['1240']"
+      >
+        <div
+          class="grid-stack-content widgetBuilder"
+          *ngIf="
             item != undefined &&
             item['1240'] != undefined &&
             item.isVisible &&
             item['1240'].layout != undefined
-          ">
-          <app-widget-builder class="widgetBuilder" [widgetData]="item"
-            [widgetCardId]="policy._id"></app-widget-builder>
+          "
+        >
+          <app-widget-builder
+            class="widgetBuilder"
+            [widgetData]="item"
+            [widgetCardId]="policy._id"
+          ></app-widget-builder>
         </div>
       </div>
     </ng-container>

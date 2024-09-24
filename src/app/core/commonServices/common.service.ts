@@ -54,6 +54,8 @@ export class CommonService {
     fieldViews: {},
   };
 
+  canvasStates: { [key: string]: boolean } = {};
+
   // selectedOrgId!: string;
   // userId!: string;
   // roleId!: string;
@@ -81,7 +83,7 @@ export class CommonService {
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
-
+  private graphicViewLoader = new Subject<boolean>();
   //this listener is used to re-init magic-accordions
   private gridstackInit = new Subject<any>();
   private breadCrumbMargin = new Subject<number>();
@@ -131,6 +133,14 @@ export class CommonService {
     return this.widgetPolicies;
   }
 
+  setCanvasState(key: string, value: boolean) {
+    this.canvasStates[key] = value;
+    console.log('isEditable ', this.canvasStates);
+  }
+  getCanvasState(key: string) {
+    return this.canvasStates[key] || false;
+  }
+
   setWidgetData(data: any) {
     this.widgetData = data;
   }
@@ -150,6 +160,14 @@ export class CommonService {
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
   }
+
+  setGraphicLoader(value: boolean) {
+    this.graphicViewLoader.next(value);
+  }
+  getGraphicLoader() {
+    return this.graphicViewLoader.asObservable();
+  }
+
   getWidgetResized() {
     return this.widgetResized.asObservable();
   }

@@ -11,6 +11,7 @@
   [ngStyle]="{
     'background-color': bgColor,
     visibility: gridInitialized ? 'visible' : 'hidden',
+    overflow: gridKey == 'canvasBody' ? 'auto' : 'hidden',
   }"
 >
   <div
@@ -117,7 +118,10 @@
           (click)="selectItem(item.key, '', $event)"
         >
           <!-- {{ item.value["1240"].layout.y }} -->
-          <app-button [element]="item.value['1240']"></app-button>
+          <app-button
+            [element]="item.value['1240']"
+            [resourceId]="resourceId"
+          ></app-button>
         </div>
         <div
           [id]="item.key + gridKey + 'ui'"

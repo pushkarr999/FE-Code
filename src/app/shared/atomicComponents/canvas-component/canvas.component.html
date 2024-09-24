@@ -1,65 +1,103 @@
 <div class="canvasContainer">
-  <div *ngIf="
+  <div
+    *ngIf="
       element !== undefined &&
       (VISIBLITY_ENUM[element['1240'].visibility] == 'SHOW_ONLY_HEADER' ||
         VISIBLITY_ENUM[element['1240'].visibility] ==
           'SHOW_BOTH_HEADER_AND_BODY')
-    " class="canvasHeaderHC">
+    "
+    class="canvasHeaderHC"
+  >
     <p class="canvasTitleNew">{{ element.label }}</p>
 
     <div class="canvasIcons">
       <!-- [customStyle]="canvasTheme" -->
-      <mat-icon [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }" [svgIcon]="'save'" (click)="onSubmit()"
-        class="buttonState"></mat-icon>
-      <mat-icon [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }" [svgIcon]="'refresh'"
-        class="buttonState"></mat-icon>
+      <mat-icon
+        [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        [svgIcon]="'save'"
+        (click)="onSubmit()"
+        class="buttonState"
+      ></mat-icon>
+      <mat-icon
+        [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        [svgIcon]="'refresh'"
+        class="buttonState"
+      ></mat-icon>
       <!-- <mat-icon [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }" [svgIcon]="'kebab'"
       class="buttonState"></mat-icon> -->
       <app-icon [element]="settingElement"></app-icon>
       <!-- [customStyle]="canvasTheme" -->
     </div>
   </div>
-  <div [id]="element.key" class="grid-stack canvasBody" *ngIf="
+  <div
+    [id]="element.key"
+    class="grid-stack canvasBody"
+    *ngIf="
       element !== undefined &&
       element.childs &&
       (VISIBLITY_ENUM[element['1240'].visibility] == 'SHOW_ONLY_BODY' ||
         VISIBLITY_ENUM[element['1240'].visibility] ==
           'SHOW_BOTH_HEADER_AND_BODY')
-    ">
+    "
+  >
     <!-- <ng-container *ngFor="let item of element.childs | keyvalue;let index=index">
       {{index}} {{item.value.label}}
     </ng-container> -->
-    <ng-container *ngFor="let item of getObjectValues(element.childs); let i = index">
-      <div class="grid-stack-item widget" [attr.gs-x]="item['1240'].layout.x" [attr.gs-y]="item['1240'].layout.y"
-        [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="item['1240'].layout.rows" [attr.gs-id]="item.fieldviews_id"
+    <ng-container
+      *ngFor="let item of getObjectValues(element.childs); let i = index"
+    >
+      <div
+        class="grid-stack-item widget"
+        [attr.gs-x]="item['1240'].layout.x"
+        [attr.gs-y]="item['1240'].layout.y"
+        [attr.gs-w]="item['1240'].layout.cols"
+        [attr.gs-h]="item['1240'].layout.rows"
+        [attr.gs-id]="item.fieldviews_id"
         [attr.gs-min-w]="
           item['1240'].layout.minCols ||
           DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.minCols
-        " [attr.gs-min-h]="
+        "
+        [attr.gs-min-h]="
           item['1240'].layout.minRows ||
           DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.minRows
-        " [attr.gs-max-w]="
+        "
+        [attr.gs-max-w]="
           item['1240'].layout.maxCols ||
           DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.maxCols
-        " [attr.gs-max-h]="
+        "
+        [attr.gs-max-h]="
           item['1240'].layout.maxRows ||
           DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS.maxRows
-        " [id]="item._id" *ngIf="item && item['1240']">
-        <div class="grid-stack-content widgetBuilder" *ngIf="
+        "
+        [id]="item._id"
+        *ngIf="item && item['1240']"
+      >
+        <div
+          class="grid-stack-content widgetBuilder"
+          *ngIf="
             item != undefined &&
             item['1240'] != undefined &&
             item.isVisible &&
             item['1240'].layout != undefined
-          " [id]="item._id">
-          <app-widget-renderer [policy]="item" [element]="widgetPolicies[item._id].view" [viewMapId]="item.viewMapId"
+          "
+          [id]="item._id"
+        >
+          <app-widget-renderer
+            [policy]="item"
+            [element]="widgetPolicies[item._id].view"
+            [viewMapId]="item.viewMapId"
             *ngIf="
               widgetPolicies[item._id] &&
               widgetPolicies[item._id].view &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                 'WIDGET_CARD'
-            "></app-widget-renderer>
+            "
+          ></app-widget-renderer>
         </div>
       </div>
     </ng-container>
+  </div>
+  <div *ngIf="isLoading" class="overlayContainer">
+    <div class="overlayLoader"></div>
   </div>
 </div>

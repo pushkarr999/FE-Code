@@ -12,10 +12,52 @@
   display: flex;
 }
 
-.widget {
-  border: 1px solid #0000001f;
-}
 .widgetBuilder {
+  border: 1px solid #0000001f;
+  width: calc(100% - 1rem);
+  height: calc(100% - 1rem);
+  left: 1rem;
+  top: 1rem;
+  position: relative;
+}
+.canvasContainer {
+  position: relative;
+}
+.overlayContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  // z-index: 10;
+  background-color: #fff;
+}
+.overlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayLoader:before,
+.overlayLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
 }

@@ -59,12 +59,14 @@ export class AddWidgetModalComponent {
   alreadyAddedWidgets: any = [];
   selectedWidgets: any = [];
   selectedWidgetsTypeId: any = {};
-  dataSource = [];
+  dataSource: any = [];
+
+  dataToBeUpdated: any = {};
 
   ngOnInit() {
     console.log('This is the data', this.data);
     this.data.widgets.forEach((widget: any) => {
-      this.alreadyAddedWidgets.push(widget.value);
+      this.alreadyAddedWidgets.push(...widget.value);
     });
     const userCredentials = this.commonService.getUserCredentials();
     let listPayload = {
@@ -77,7 +79,7 @@ export class AddWidgetModalComponent {
           name: 1,
           check: 1,
           widgettypes_id: 1,
-          query: `orgs_id in ['${userCredentials.orgId}']`,
+          query: `orgs_id in ['${userCredentials.orgId}'] `, // !&& _id ne [${this.alreadyAddedWidgets}] backend is not ready for not in
           sort: '',
           limit: 'listTable limit 10',
           skip: 'listTable skip 0',
@@ -93,12 +95,13 @@ export class AddWidgetModalComponent {
       (result: any) => {
         console.log('!! response from read', result);
         let tableData = result.result.data.listTable;
+        this.dataSource = [];
         tableData.forEach((element: any) => {
-          if (this.alreadyAddedWidgets.includes(element._id))
-            element['check'] = true;
-          else element['check'] = false;
+          if (!this.alreadyAddedWidgets.includes(element._id)) {
+            this.dataSource.push(element);
+          }
         });
-        this.dataSource = tableData;
+        // this.dataSource = tableData;
 
         console.log('This is the dataSource', this.dataSource);
 
@@ -139,6 +142,7 @@ export class AddWidgetModalComponent {
 
       data[dashboardData.canvasKey] = widgetIds;
       data['_id'] = dashboardData['_id'];
+      this.dataToBeUpdated['resource'] = data;
 
       console.log('This is the button', data, dashboardData);
       const userCredentials = this.commonService.getUserCredentials();
@@ -169,6 +173,8 @@ export class AddWidgetModalComponent {
     console.log('These are selected widgets', selectedWidgets);
     let viewMaps: any = {};
     let fetchedViewMaps = -1;
+    this.commonService.setGraphicLoader(true);
+    this.dialogRef.close();
     selectedWidgets.forEach((widgetId: string, index: number) => {
       const userCredentials = this.commonService.getUserCredentials();
       const viewMapData = {
@@ -388,7 +394,8 @@ export class AddWidgetModalComponent {
     this.backendService.updateAPI(viewMapData).subscribe(
       (result) => {
         console.log('!! response from updateAPI', result);
-        this.dialogRef.close();
+        // this.dialogRef.close();
+        this.commonService.setGraphicLoader(false);
       },
       (error) => {
         console.log('!! error from updateAPI', error);
@@ -404,6 +411,12 @@ export class AddWidgetModalComponent {
             !isNotPresent(viewMap[obj].childs) &&
             viewMap[obj].childs !== undefined
           ) {
+            let objKeys = Object.keys(viewObj);
+            objKeys.forEach((key: any) => {
+              viewMap[obj].childs[key] = viewObj[key];
+            });
+          } else {
+            viewMap[obj]['childs'] = {};
             let objKeys = Object.keys(viewObj);
             objKeys.forEach((key: any) => {
               viewMap[obj].childs[key] = viewObj[key];

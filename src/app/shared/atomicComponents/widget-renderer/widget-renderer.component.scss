@@ -1,7 +1,5 @@
 // field having border and shadow all over
 .field {
-  border: 1px solid #0000001f;
-  box-shadow: 0px 2px 4px 0px #0000001f;
 }
 .widgetBuilder {
   width: 100%;
@@ -10,10 +8,9 @@
 .rendererBody {
   height: calc(100% - 48px);
 }
-
-.widgetHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 48px;
+.disable-select {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard */
 }

@@ -12,7 +12,9 @@ export class BackendService {
     private http: HttpClient,
     private commonService: CommonService,
   ) {}
+
   postmanMockUrl = 'https://cdf6eab1-58ec-437b-85c6-4b51be0c7997.mock.pstmn.io';
+
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -115,7 +117,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'delete', data, { headers });
+    }>(backendUrl + 'v2/delete', data, { headers });
   }
   getToken(data: any): Observable<any> {
     console.log('GET TOKEN', data);
@@ -211,6 +213,7 @@ export class BackendService {
       observe: 'response',
     });
   }
+
   readWidget(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -221,6 +224,7 @@ export class BackendService {
       observe: 'response',
     });
   }
+
   mockSecondRead(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
