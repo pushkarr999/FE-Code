@@ -912,892 +912,12 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       },
     },
   };
-
-  hardcodedWidgetsFields = [
-    {
-      _id: '00016910',
-      label: 'Card Chart',
-      key: 'cardChart',
-      valueType: 3,
-      valueOptions: [{}],
-      create: {
-        canStore: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      edit: {
-        isEditable: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      update: {
-        updateSource: 1,
-        sendToDevice: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      onDelete: {
-        type: 0,
-        value: null,
-      },
-      parsing: {
-        ui2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2ui: {
-          dependentField: [],
-          parsing: '',
-        },
-        device2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2device: {
-          dependentField: [],
-          parsing: '',
-        },
-      },
-      validation: [],
-      query: {
-        userQuery: [],
-        defaultQuery: [],
-      },
-      expr: {
-        user: '',
-        default: '',
-      },
-      realTimeUpdate: true,
-      read: {
-        getSource: 0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      type: 109,
-      copyValue: true,
-      help: 'Widget Title',
-      typeId: ['00000000', '00000001'],
-      relation: {
-        source: '',
-        localKey: '',
-        queryKey: '',
-        projectionKey: '',
-      },
-      dbConfig: {
-        dbType: 0,
-        source: 'widgets',
-        index: true,
-        primaryKey: '_id',
-        collectionType: false,
-      },
-      orgs_id: ['00000002'],
-      orgs: [],
-      group: [],
-      systemField: true,
-      placeHolder: null,
-      logChanges: true,
-      createdAt: '123456789',
-      createdBy: '00000001',
-      state: 0,
-      accessControl: false,
-      access: {
-        view: [],
-        control: [],
-      },
-      parentId: [],
-      value: '',
-      isDefault: false,
-      default: {
-        isDefault: false,
-        value: 0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      required: {
-        isRequired: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      check: {
-        isValueCheck: false,
-      },
-      unique: {
-        isUnique: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      updatedAt: '1970-01-02T10:17:36.789+0000',
-      __v: 0,
-    },
-    ,
-    {
-      _id: '00015338',
-      label: 'Widgets Name',
-      key: 'name',
-      valueType: 3,
-      valueOptions: [{}],
-      create: {
-        canStore: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      edit: {
-        isEditable: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      update: {
-        updateSource: 1,
-        sendToDevice: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      onDelete: {
-        type: 0,
-        value: null,
-      },
-      parsing: {
-        ui2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2ui: {
-          dependentField: [],
-          parsing: '',
-        },
-        device2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2device: {
-          dependentField: [],
-          parsing: '',
-        },
-      },
-      validation: [],
-      query: {
-        userQuery: [],
-        defaultQuery: [],
-      },
-      expr: {
-        user: '',
-        default: '',
-      },
-      realTimeUpdate: true,
-      read: {
-        getSource: 0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      type: 3,
-      copyValue: true,
-      help: 'Id',
-      typeId: ['00000000'],
-      relation: {
-        source: null,
-        localKey: '',
-        queryKey: null,
-        projectionKey: null,
-      },
-      dbConfig: {
-        dbType: 0,
-        source: 'widgets',
-        index: false,
-        primaryKey: '_id',
-        collectionType: false,
-      },
-      orgs_id: ['00000002'],
-      orgs: [],
-      group: [],
-      systemField: false,
-      placeHolder: null,
-      logChanges: true,
-      createdAt: '123456789',
-      createdBy: '00000001',
-      state: 0,
-      accessControl: false,
-      access: {
-        view: [
-          '00000001',
-          '00000002',
-          '00000003',
-          '00000004',
-          '00000005',
-          '00000006',
-          '00000007',
-        ],
-        control: [
-          '00000001',
-          '00000002',
-          '00000003',
-          '00000004',
-          '00000005',
-          '00000006',
-          '00000007',
-        ],
-      },
-      parentId: [],
-      value: null,
-      isDefault: false,
-      default: {
-        isDefault: false,
-      },
-      required: {
-        isRequired: false,
-      },
-      check: {
-        isValueCheck: false,
-      },
-      unique: {
-        isUnique: false,
-      },
-      updatedAt: '1970-01-02T10:17:36.789+0000',
-      __v: 0,
-    },
-    {
-      _id: '00016293',
-      label: 'Line Chart',
-      key: 'lineChart',
-      valueType: 3,
-      valueOptions: [{}],
-      create: {
-        canStore: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      edit: {
-        isEditable: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      update: {
-        updateSource: 1,
-        sendToDevice: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      onDelete: {
-        type: 0,
-        value: null,
-      },
-      parsing: {
-        ui2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2ui: {
-          dependentField: [],
-          parsing: '',
-        },
-        device2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2device: {
-          dependentField: [],
-          parsing: '',
-        },
-      },
-      validation: [],
-      query: {
-        userQuery: [],
-        defaultQuery: [],
-      },
-      expr: {
-        user: '',
-        default: '',
-      },
-      realTimeUpdate: true,
-      read: {
-        getSource: 0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      type: 109,
-      copyValue: true,
-      help: 'Widget Title',
-      typeId: ['00000000', '00000001'],
-      relation: {
-        source: '',
-        localKey: '',
-        queryKey: '',
-        projectionKey: '',
-      },
-      dbConfig: {
-        dbType: 0,
-        source: 'widgets',
-        index: true,
-        primaryKey: '_id',
-        collectionType: false,
-      },
-      orgs_id: ['00000002'],
-      orgs: [],
-      group: [],
-      systemField: true,
-      placeHolder: null,
-      logChanges: true,
-      createdAt: '123456789',
-      createdBy: '00000001',
-      state: 0,
-      accessControl: false,
-      access: {
-        view: [],
-        control: [],
-      },
-      parentId: [],
-      value: '',
-      isDefault: false,
-      default: {
-        isDefault: false,
-        value: 0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      required: {
-        isRequired: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      check: {
-        isValueCheck: false,
-      },
-      unique: {
-        isUnique: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      updatedAt: '1970-01-02T10:17:36.789+0000',
-      __v: 0,
-    },
-    {
-      _id: '00016911',
-      label: '',
-      key: 'widgetKebab',
-      placeholder: '',
-      valueType: 0,
-      valueOptions: [{}],
-      create: {
-        canStore: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      default: {
-        isDefault: false,
-        value: 0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      required: {
-        isRequired: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      check: {
-        isValueCheck: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      unique: {
-        isUnique: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      edit: {
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-        isEditable: false,
-      },
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      update: {
-        updateSource: 0,
-        sendToDevice: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      onDelete: {
-        type: 0,
-        value: null,
-      },
-      parsing: {
-        db2ui: {
-          dependentField: [],
-          parsing: '',
-        },
-        ui2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        device2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2device: {
-          dependentField: [],
-          parsing: '',
-        },
-      },
-      validation: [],
-      query: {
-        userQuery: [],
-        defaultQuery: [],
-      },
-      realTimeUpdate: true,
-      getSource: 0,
-      type: 107,
-      copyValue: true,
-      help: 'This is settings',
-      relation: {},
-      dbConfig: {
-        dbType: 0,
-        source: 'widgets',
-        index: false,
-      },
-      orgs: [
-        {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-        },
-      ],
-      group: [],
-      systemField: true,
-      logChanges: true,
-      createdBy: '00000001',
-      modifiedBy: '00000002',
-      state: 0,
-      accessControl: true,
-      access: {
-        view: [
-          '00000001',
-          '00000002',
-          '00000003',
-          '00000004',
-          '00000005',
-          '00000006',
-          '00000007',
-        ],
-        control: [
-          '00000001',
-          '00000002',
-          '00000003',
-          '00000004',
-          '00000005',
-          '00000006',
-          '00000007',
-        ],
-      },
-      dependent: [],
-      parentId: [],
-      visibility: 1,
-      orgs_id: [
-        '00000002',
-        '00000001',
-        '00000003',
-        '00000004',
-        '00000005',
-        '00000006',
-        '00000007',
-      ],
-      read: {
-        getSource: 0.0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-    },
-    {
-      _id: '00016994',
-      label: 'Detail',
-      key: 'widgetDetail',
-      placeholder: '',
-      valueType: 0,
-      valueOptions: [{}],
-      create: {
-        canStore: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      default: {
-        isDefault: false,
-        value: 0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      required: {
-        isRequired: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      check: {
-        isValueCheck: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      unique: {
-        isUnique: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      edit: {
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-        isEditable: false,
-      },
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      update: {
-        updateSource: 0,
-        sendToDevice: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      onDelete: {
-        type: 0,
-        value: null,
-      },
-      parsing: {
-        db2ui: {
-          dependentField: [],
-          parsing: '',
-        },
-        ui2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        device2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2device: {
-          dependentField: [],
-          parsing: '',
-        },
-      },
-      validation: [],
-      query: {
-        userQuery: [],
-        defaultQuery: [],
-      },
-      realTimeUpdate: true,
-      getSource: 0,
-      type: 106,
-      copyValue: true,
-      help: 'This is magic mode',
-      relation: {},
-      dbConfig: {
-        dbType: 0,
-        source: 'widgets',
-        index: false,
-      },
-      orgs: [
-        {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-        },
-      ],
-      group: [],
-      systemField: true,
-      logChanges: true,
-      createdBy: '00000001',
-      modifiedBy: '00000002',
-      state: 0,
-      accessControl: true,
-      access: {
-        view: [
-          '00000001',
-          '00000002',
-          '00000003',
-          '00000004',
-          '00000005',
-          '00000006',
-          '00000007',
-        ],
-        control: [
-          '00000001',
-          '00000002',
-          '00000003',
-          '00000004',
-          '00000005',
-          '00000006',
-          '00000007',
-        ],
-      },
-      dependent: [],
-      parentId: [],
-      visibility: 1,
-      orgs_id: [
-        '00000002',
-        '00000001',
-        '00000003',
-        '00000004',
-        '00000005',
-        '00000006',
-        '00000007',
-      ],
-      read: {
-        getSource: 0.0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-    },
-    {
-      _id: '00016912',
-      label: 'Remove',
-      key: 'widgetRemove',
-      placeholder: '',
-      valueType: 0,
-      valueOptions: [{}],
-      create: {
-        canStore: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      default: {
-        isDefault: false,
-        value: 0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      required: {
-        isRequired: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      check: {
-        isValueCheck: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      unique: {
-        isUnique: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      edit: {
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-        isEditable: false,
-      },
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      update: {
-        updateSource: 0,
-        sendToDevice: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      onDelete: {
-        type: 0,
-        value: null,
-      },
-      parsing: {
-        db2ui: {
-          dependentField: [],
-          parsing: '',
-        },
-        ui2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        device2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2device: {
-          dependentField: [],
-          parsing: '',
-        },
-      },
-      validation: [],
-      query: {
-        userQuery: [],
-        defaultQuery: [],
-      },
-      realTimeUpdate: true,
-      getSource: 0,
-      type: 0,
-      copyValue: true,
-      help: 'This is magic mode',
-      relation: {},
-      dbConfig: {
-        dbType: 0,
-        source: 'widgets',
-        index: false,
-      },
-      orgs: [
-        {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-        },
-      ],
-      group: [],
-      systemField: true,
-      logChanges: true,
-      createdBy: '00000001',
-      modifiedBy: '00000002',
-      state: 0,
-      accessControl: true,
-      access: {
-        view: [
-          '00000001',
-          '00000002',
-          '00000003',
-          '00000004',
-          '00000005',
-          '00000006',
-          '00000007',
-        ],
-        control: [
-          '00000001',
-          '00000002',
-          '00000003',
-          '00000004',
-          '00000005',
-          '00000006',
-          '00000007',
-        ],
-      },
-      dependent: [],
-      parentId: [],
-      visibility: 1,
-      orgs_id: [
-        '00000002',
-        '00000001',
-        '00000003',
-        '00000004',
-        '00000005',
-        '00000006',
-        '00000007',
-      ],
-      read: {
-        getSource: 0.0,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-    },
-  ];
+  allViewmaps: any[] = [];
+  widgetDataFetched: string[] = [];
+  widgetData: any = {};
 
   viewMapListener: Subject<any> = new Subject<any>();
-  graphicLoaderListener: Subject<any> = new Subject<any>();
+  graphicDataListener: Subject<any> = new Subject<any>();
   allFields: any;
   allFieldViews: any;
   graphicData: any;
@@ -1828,9 +948,25 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         }
       });
 
-    // this.graphicLoaderListener =
-    this.commonService.getGraphicLoader().subscribe((isLoading: boolean) => {
-      this.isBodyLoading = isLoading;
+    // this.graphicDataListener =
+    this.commonService.getGraphicData().subscribe((data: any) => {
+      console.log('GET GRAPHICDATA ', structuredClone(data));
+
+      if (data.data) {
+        this.widgetsViewMapPerCard = {};
+        // let isNewWidgetViewMapLenght = this.allViewmaps.length;
+        this.allViewmaps.forEach((view) => {
+          if (isNotPresent(view.resourceId)) {
+          } else {
+            view.view = data.data.resourceViewMapView;
+          }
+        });
+        console.log('CALLING API ', structuredClone(this.allViewmaps));
+        this.processViewmaps(this.allViewmaps);
+        // this.mockFirstRead(readData);
+      } else {
+        this.isBodyLoading = data.isLoading;
+      }
     });
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
@@ -1843,7 +979,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.ctaListener?.unsubscribe();
     this.widgetDeleteSubscription?.unsubscribe();
-    this.graphicLoaderListener?.unsubscribe();
+    this.graphicDataListener?.unsubscribe();
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -1878,6 +1014,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     };
 
     this.isBodyLoading = true;
+    this.widgetDataFetched = [];
     this.mockFirstRead(readData);
   }
 
@@ -1895,6 +1032,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       resourceIds: [policy._id],
     };
     this.isBodyLoading = true;
+
     this._backendService.delete(data).subscribe(
       (result) => {
         console.log('!! response from delete', result);
@@ -1968,6 +1106,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   }
 
   updateDashboard(policy: any) {
+    console.log('$policy in updateDashboared ', policy);
     let widgetIds: any = [];
     this.widgetCardFields.forEach((widgets: any) => {
       console.log('Widgets Deleting', widgets.value, widgetIds);
@@ -2000,48 +1139,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     };
 
     this.widgetsViewMapPerCard = {};
-
-    // delete this.widgetsViewMapPerCard[policy._id];
-    // delete this.widgetsViewMap[policy._id];
-
-    // console.log(
-    //   '$widget Viewmpa ',
-    //   structuredClone(this.widgetsViewMapPerCard),
-    //   structuredClone(this.widgetsViewMap)
-    // );
-    // let fieldViews: any = [];
-    // let projection = {};
-    // const viewmapKyes = Object.keys(this.widgetsViewMap);
-    // viewmapKyes.forEach((viewMap: any) => {
-    //   //remember all viewmaps that we received
-    //   const [fieldKeys, fieldViewIDs] = getKeysFromViewMap(
-    //     this.widgetsViewMap[viewMap].view,
-    //     {},
-    //     [],
-    //     [],
-    //     [],
-    //     {},
-    //     []
-    //   );
-    //   fieldViews.push(...fieldViewIDs);
-    // });
-
-    // const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
-    //   getKeysFromViewMap(this.viewMap.view, {}, [], [], [], {}, []);
-
-    // this.getFieldViewIds = [];
-    // getFieldViewsOfCanvas(
-    //   this.viewMap.view.body,
-    //   canvasKeys[0],
-    //   this.getFieldViewIds
-    // );
-
-    // projection = fieldKeys;
-    // this.canvasKeys = canvasKeys;
-    // fieldViews.push(...fieldViewIDs);
-
-    // this.firstReadFieldViews = fieldViews;
-    // this.firstReadProjection = projection;
 
     this._backendService.updateAPI(updateData).subscribe(
       (result) => {
@@ -2123,69 +1220,73 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.isBodyLoading = true;
 
     this._backendService.getViewMap(data).subscribe((getView) => {
-      let fieldViews: any = [];
-      let projection = {};
-      getView.result.viewmaps.forEach((viewMap: any) => {
-        if (isNotPresent(viewMap.resourceId)) {
-          //remember all viewmaps that we received
-          this.widgetsViewMap[viewMap._id] = viewMap;
-          const [fieldKeys, fieldViewIDs] = getKeysFromViewMap(
-            viewMap.view,
-            {},
-            [],
-            [],
-            [],
-            {},
-            [],
-          );
-          fieldViews.push(...fieldViewIDs);
-        } else {
-          const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
-            getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
-
-          this.getFieldViewIds = [];
-          getFieldViewsOfCanvas(
-            viewMap.view.body,
-            canvasKeys[0],
-            this.getFieldViewIds,
-          );
-
-          console.log(
-            'These are fieldViews inside canvas',
-            viewMap,
-            this.getFieldViewIds,
-          );
-
-          projection = fieldKeys;
-          this.canvasKeys = canvasKeys;
-          fieldViews.push(...fieldViewIDs);
-          this.dashBoardViewMap = viewMap;
-          this.viewMap = structuredClone(viewMap);
-          console.log('These are the canvas keys', canvasKeys, viewMap);
-        }
-
-        // this.getViewData(query, projection, fieldviews_id, isGeneric);
-      });
-
-      console.log('These are the projection', projection, fieldViews);
-
-      const userCredentials = this.commonService.getUserCredentials();
-      const readData = {
-        orgs_id: userCredentials.orgId,
-        users_id: userCredentials.userId,
-        roles_id: userCredentials.roleId,
-        collection: this.collection,
-        fieldViews: fieldViews,
-        fields: { ...projection, query: `_id eq '${this.resourceId}'` },
-      };
-      this.firstReadFieldViews = fieldViews;
-      this.firstReadProjection = projection;
-      this.mockFirstRead(readData);
-      console.log('This is the read of second mock', readData);
+      this.allViewmaps = getView.result.viewmaps;
+      this.processViewmaps(getView.result.viewmaps);
     });
   }
+  processViewmaps(viewMap: any) {
+    let fieldViews: any = [];
+    let projection = {};
+    viewMap.forEach((viewMap: any) => {
+      if (isNotPresent(viewMap.resourceId)) {
+        //remember all viewmaps that we received
+        this.widgetsViewMap[viewMap._id] = viewMap;
+        const [fieldKeys, fieldViewIDs] = getKeysFromViewMap(
+          viewMap.view,
+          {},
+          [],
+          [],
+          [],
+          {},
+          [],
+        );
+        fieldViews.push(...fieldViewIDs);
+      } else {
+        const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
+          getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
 
+        this.getFieldViewIds = [];
+        getFieldViewsOfCanvas(
+          viewMap.view.body,
+          canvasKeys[0],
+          this.getFieldViewIds,
+        );
+
+        console.log(
+          'These are fieldViews inside canvas',
+          viewMap,
+          this.getFieldViewIds,
+        );
+
+        projection = fieldKeys;
+        this.canvasKeys = canvasKeys;
+        fieldViews.push(...fieldViewIDs);
+        this.dashBoardViewMap = structuredClone(viewMap);
+        this.viewMap = structuredClone(viewMap);
+        console.log('These are the canvas keys', canvasKeys, viewMap);
+      }
+
+      // this.getViewData(query, projection, fieldviews_id, isGeneric);
+    });
+
+    console.log('These are the projection', projection, fieldViews);
+
+    const userCredentials = this.commonService.getUserCredentials();
+    const readData = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      collection: this.collection,
+      fieldViews: fieldViews,
+      fields: { ...projection, query: `_id eq '${this.resourceId}'` },
+    };
+    this.firstReadFieldViews = fieldViews;
+    this.firstReadProjection = projection;
+    this.mockFirstRead(readData);
+    console.log('This is the read of second mock', readData);
+  }
   mockFirstRead(apiData: any) {
+    console.log('$widget Viewmpa ', this.widgetsViewMap);
     this._backendService.readv4(apiData).subscribe((read) => {
       console.log('This is the result of first read', read);
       this.allFields = read.result.fields;
@@ -2268,6 +1369,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       });
       console.log('$WIDGET FIELDVIEWS ', fieldViews);
 
+      console.log(
+        '$widget Viewmpa ',
+        structuredClone(this.widgetsViewMapPerCard),
+        structuredClone(this.widgetCardFields),
+      );
       //construct viewMap of widgets according to data
       viewMapIds.forEach((widgetCardId: any, index: number) => {
         let widgetCardField = this.widgetCardFields.filter(
@@ -2289,20 +1395,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
         this.widgetDataPerId[widgetCardId] = widgetData;
 
-        console.log(
-          'These are the values',
-          widgetCardId,
-
-          this.widgetsViewMapPerCard[widgetCardId],
-          widgetData,
-        );
-
-        console.log(
-          '$running ',
-          structuredClone(widgetCardViewMap.view.header),
-          fields,
-          fieldViews,
-        );
         makeGridsterPolicy(
           widgetCardViewMap.view.header,
           structuredClone(widgetInsideFields),
@@ -2352,7 +1444,16 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //   fieldKeyInCurrentViewMap
       // );
       this.widgetFields.forEach((field: any) => {
-        if (fieldKeyInCurrentViewMap.includes(field.key)) {
+        console.log(
+          'widgetDataFetched ',
+          structuredClone(this.widgetDataFetched),
+          structuredClone(field._id),
+          structuredClone(!this.widgetDataFetched.includes(widgetCard._id)),
+        );
+        if (
+          fieldKeyInCurrentViewMap.includes(field.key) &&
+          !this.widgetDataFetched.includes(widgetCard._id)
+        ) {
           console.log('This is the viewMap', field);
           let widgetValueInField = widgetCard.value;
           //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
@@ -2393,8 +1494,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           console.log('Second Read Mock Payload', readData, matchingWidget);
 
           this._backendService.readWidget(readData).subscribe((read) => {
+            console.log('$$ output of second read', read, field);
+            this.widgetDataFetched.push(widgetCard._id);
             let options = matchingWidget.options;
             options.series.data = read.body.result.data[field.key];
+            this.widgetData[widgetCard._id] = options;
             insertOptionsAndDataIntoWidget(
               widgetCardViewMap.view.body,
               field.key,
@@ -2403,6 +1507,12 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             this.isBodyLoading = false;
             console.log('This is output of mock second read', read, options);
           });
+        } else if (this.widgetData[widgetCard._id]) {
+          insertOptionsAndDataIntoWidget(
+            widgetCardViewMap.view.body,
+            field.key,
+            this.widgetData[widgetCard._id],
+          );
         }
       });
     });

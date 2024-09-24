@@ -61,3 +61,6 @@
     transform: rotate(1turn);
   }
 }
+::ng-deep .grid-stack-placeholder > .placeholder-content {
+  background-color: #e7f5e9;
+}

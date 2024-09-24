@@ -61,7 +61,13 @@ export class AddWidgetModalComponent {
   selectedWidgetsTypeId: any = {};
   dataSource: any = [];
 
-  dataToBeUpdated: any = {};
+  dataToBeUpdated: any = {
+    resource: {},
+    widgetViewMaps: [],
+    resourceViewMapView: {},
+    fields: [],
+    fieldViews: [],
+  };
 
   ngOnInit() {
     console.log('This is the data', this.data);
@@ -144,7 +150,12 @@ export class AddWidgetModalComponent {
       data['_id'] = dashboardData['_id'];
       this.dataToBeUpdated['resource'] = data;
 
-      console.log('This is the button', data, dashboardData);
+      console.log(
+        'This is the button',
+        this.dataToBeUpdated,
+        data,
+        dashboardData,
+      );
       const userCredentials = this.commonService.getUserCredentials();
       const viewMapData = {
         orgs_id: userCredentials.orgId,
@@ -173,7 +184,7 @@ export class AddWidgetModalComponent {
     console.log('These are selected widgets', selectedWidgets);
     let viewMaps: any = {};
     let fetchedViewMaps = -1;
-    this.commonService.setGraphicLoader(true);
+    this.commonService.setGraphicData({ isLoading: true, data: null });
     this.dialogRef.close();
     selectedWidgets.forEach((widgetId: string, index: number) => {
       const userCredentials = this.commonService.getUserCredentials();
@@ -196,6 +207,9 @@ export class AddWidgetModalComponent {
           );
           fetchedViewMaps++;
           viewMaps[widgetId] = result.result.viewmaps[0];
+          this.dataToBeUpdated['widgetViewMaps'].push({
+            [widgetId]: viewMaps[widgetId],
+          });
           console.log(
             'These are the total viewMaps',
             viewMaps,
@@ -252,8 +266,11 @@ export class AddWidgetModalComponent {
       (result: any) => {
         console.log('!! response from write', result.data);
         result.data.forEach((field: any) => {
-          if (viewMaps[field.data.value])
+          if (viewMaps[field.data.value]) {
             fieldToViewMapMapping[field.data._id] = viewMaps[field.data.value];
+          }
+
+          this.dataToBeUpdated['fields'].push(field.data);
         });
 
         this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
@@ -345,7 +362,7 @@ export class AddWidgetModalComponent {
       (result: any) => {
         result.data.forEach((fieldView: any) => {
           console.log('These are the result', viewMapObjects, fieldView.data);
-
+          this.dataToBeUpdated['fieldViews'].push(fieldView.data);
           if (viewMapObjects[fieldView.data.fields_id]) {
             viewMapObjects[fieldView.data.fields_id]['fieldviews_id'] =
               fieldView.data._id;
@@ -395,7 +412,12 @@ export class AddWidgetModalComponent {
       (result) => {
         console.log('!! response from updateAPI', result);
         // this.dialogRef.close();
-        this.commonService.setGraphicLoader(false);
+        this.dataToBeUpdated['resourceViewMapView'] = viewMapUpdated;
+        console.log('!! response from updateAPI', result, this.dataToBeUpdated);
+        this.commonService.setGraphicData({
+          isLoading: false,
+          data: this.dataToBeUpdated,
+        });
       },
       (error) => {
         console.log('!! error from updateAPI', error);

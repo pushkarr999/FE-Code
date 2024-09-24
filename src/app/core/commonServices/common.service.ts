@@ -83,7 +83,7 @@ export class CommonService {
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
-  private graphicViewLoader = new Subject<boolean>();
+  private graphicViewData = new Subject<{ isLoading: boolean; data: any }>();
   //this listener is used to re-init magic-accordions
   private gridstackInit = new Subject<any>();
   private breadCrumbMargin = new Subject<number>();
@@ -161,11 +161,11 @@ export class CommonService {
     this.selectedGroupBy = value;
   }
 
-  setGraphicLoader(value: boolean) {
-    this.graphicViewLoader.next(value);
+  setGraphicData(value: { isLoading: boolean; data: any }) {
+    this.graphicViewData.next(value);
   }
-  getGraphicLoader() {
-    return this.graphicViewLoader.asObservable();
+  getGraphicData() {
+    return this.graphicViewData.asObservable();
   }
 
   getWidgetResized() {
