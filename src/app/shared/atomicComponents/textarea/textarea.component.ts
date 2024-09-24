@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
@@ -29,14 +29,37 @@ export class TextareaComponent implements ControlValueAccessor {
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
-  VISIBILITY_ENUM= VISIBILITY_ENUM;
+  chips: string[] = [];
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
   valOptions: any[] = [];
   newDataSubscription!: Subscription;
   isExpression: boolean = false;
   isSelection: boolean = false;
-  isCss: boolean=false;
+  isCss: boolean = false;
   isCode: boolean = false;
   @Input() activeTab!: number;
+  @Output() chipAdded = new EventEmitter<string>();
+  convertToChip(event: Event) {
+    const keyboardEvent = event as KeyboardEvent;
+  
+    if (keyboardEvent.key === 'Enter') {
+      keyboardEvent.preventDefault(); // Prevent default behavior like newline
+      const inputElement = keyboardEvent.target as HTMLTextAreaElement;
+      const textValue = inputElement.value.trim();
+  
+      if (textValue) {
+        this.chipAdded.emit(textValue); // Assuming 'chips' is the array for chips
+        inputElement.value = ''; // Clear the input after converting to chip
+      }
+      console.log("chipssss",this.chips);
+      
+    }
+  }
+  
+  
+  
+  
+  
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80%', // 55rem
@@ -45,7 +68,7 @@ export class TextareaComponent implements ControlValueAccessor {
       data: { element: this.selectedElement },
     });
   }
-  openCodeEditor(){
+  openCodeEditor() {
     this.dialog.open(PopupComponent, {
       height: '55rem', // 55rem
       width: '35rem', // 35rem
@@ -70,8 +93,7 @@ export class TextareaComponent implements ControlValueAccessor {
         // toBeUpdated: this.selectedElement['1240.theme'],
       },
     });
-
-  };
+  }
   openValOptions(valOptions: any) {
     let action = 'edit';
     this.dialog.open(ValOptionsComponent, {
@@ -84,27 +106,35 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.element) {
       this.selectedElement = structuredClone(this.element);
     }
-    if(this.selectedElement.key !== undefined) {
-      const expr="expr"
-      const regexForExpr=new RegExp(`^${expr}.*(default|user)$`);
-      if (/^expr\.(user|default)$/.test(this.selectedElement.key)){
+    if (this.selectedElement.key !== undefined) {
+      const expr = 'expr';
+      const regexForExpr = new RegExp(`^${expr}.*(default|user)$`);
+      if (/^expr\.(user|default)$/.test(this.selectedElement.key)) {
         this.isExpression = true;
         this.isCode = false;
-        this.isCss=false
-      }else if(this.selectedElement.key=="1240.theme"){
+        this.isCss = false;
+      } else if (this.selectedElement.key == '1240.theme') {
         this.isCode = false;
-        this.isCss=true;
+        this.isCss = true;
         this.isExpression = false;
-      }else if (/^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(this.selectedElement.key)){
+      } else if (
+        /^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
+          this.selectedElement.key,
+        )
+      ) {
         this.isCode = true;
-        this.isCss=false;
+        this.isCss = false;
         this.isExpression = false;
-        console.log("IScode is true", this.isCode);
-        
+        console.log('IScode is true', this.isCode);
       }
     }
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
-    console.log('CELEMENT', this.selectedElement, this.selectedElement[1240], this.selectedElement['1240']);
+    console.log(
+      'CELEMENT',
+      this.selectedElement,
+      this.selectedElement[1240],
+      this.selectedElement['1240'],
+    );
     // if (
     //   this.selectedElement['1240']?.valRepresentation ||
     //   this.selectedElement?.['1240.valRepresentation'] || this.selectedElement[1240]?.valRepresentation
@@ -281,154 +311,154 @@ export class TextareaComponent implements ControlValueAccessor {
         //   this.element.fValue = newCode;
         //   console.log(this.element.fValue, 'aa');
         // } else {
-          // if (
-          //   newCode != undefined && (newCode.includes('\n') ||
-          //   newCode.includes(' '))
-          // ) {
-          //   newCode = newCode.replace(/\n/g, '');
+        // if (
+        //   newCode != undefined && (newCode.includes('\n') ||
+        //   newCode.includes(' '))
+        // ) {
+        //   newCode = newCode.replace(/\n/g, '');
 
-          //   newCode = this.removeSpacesOutsideQuotes(newCode);
-          // }
-          if (newCode != undefined) {
-            console.log('New code before ', structuredClone(newCode), typeof newCode);
-            // this.element.fValue = JSON.stringify(structuredClone(newCode));
-            this.element.fValue=newCode
-            // newCode=this.cssStringToJson(newCode)
-            console.log('Stringify log', this.element.fValue, newCode);
+        //   newCode = this.removeSpacesOutsideQuotes(newCode);
+        // }
+        if (newCode != undefined) {
+          console.log(
+            'New code before ',
+            structuredClone(newCode),
+            typeof newCode,
+          );
+          // this.element.fValue = JSON.stringify(structuredClone(newCode));
+          this.element.fValue = newCode;
+          // newCode=this.cssStringToJson(newCode)
+          console.log('Stringify log', this.element.fValue, newCode);
 
-            this.selectedElement = {
-              ...this.selectedElement,
-              [`${this.element.key}`]: {},
-            };
-            this.selectedElement[`${this.element.key}`] = 
-              newCode
-          ;
-            // newCode=JSON.parse(newCode);
-            console.log(
-              'THEMEEE',
-              newCode,
-              this.element.fValue,
-              this.selectedElement[`${this.element.key}`],
-              this.element.key,
-              this.element,
-              this.selectedElement,
-            );
-            console.log("ONCHHHHHHHHHHHH ",typeof this.element.fValue);
-            
-            // this.onChange("sasaS")
-            this.valueChanged(this.element.fValue)
+          this.selectedElement = {
+            ...this.selectedElement,
+            [`${this.element.key}`]: {},
+          };
+          this.selectedElement[`${this.element.key}`] = newCode;
+          // newCode=JSON.parse(newCode);
+          console.log(
+            'THEMEEE',
+            newCode,
+            this.element.fValue,
+            this.selectedElement[`${this.element.key}`],
+            this.element.key,
+            this.element,
+            this.selectedElement,
+          );
+          console.log('ONCHHHHHHHHHHHH ', typeof this.element.fValue);
 
-            //  newCode = JSON.parse(newCode);
-            // this.commonService.setDatainMagicNavbar(
-            //   `${this.element.key}`,
-            //   newCode,
-            // );
-            this.newDataSubscription && this.newDataSubscription.unsubscribe();
-            // console.log(
-            //   'selected element',this.selectedElement,
-            //   structuredClone(newCode),
-            //   newCode.includes('\n'),
-          }
+          // this.onChange("sasaS")
+          this.valueChanged(this.element.fValue);
+
+          //  newCode = JSON.parse(newCode);
+          // this.commonService.setDatainMagicNavbar(
+          //   `${this.element.key}`,
+          //   newCode,
           // );
+          this.newDataSubscription && this.newDataSubscription.unsubscribe();
+          // console.log(
+          //   'selected element',this.selectedElement,
+          //   structuredClone(newCode),
+          //   newCode.includes('\n'),
+        }
+        // );
         // }
       });
-      if(this.isExpression){
-        this.openExpressionBuilder();
-      }else if(this.isCode){
-        this.openCodeEditor();
-      }else if(this.isCss){
-        this.openCssEditor();
-      }else{console.log('callFunction ');
-        if (this.element.fValue == undefined) {
-          this.element.fValue = '{}';
-        }
-        console.log(
-          'openModal for theme',
-          structuredClone(this.element),
-          // structuredClone(this.selectedElement)
-        );
-        let theme = structuredClone(this.element.fValue);
-        if (!(typeof theme == 'string')) {
-          // theme = JSON.stringify(theme);
-        }
-  
-        const openDialog = this.dialog.open(PopupComponent, {
-          height: '55rem', // 55rem
-          width: '35rem', // 35rem
-          data: {
-            buttonLabel: 'Save',
-            buttonIcon: 'save',
-            key: this.element.label,
-            aceType: 'javascript',
-            // theme: '{xyz:abcd}',
-            theme: this.element.fValue,
-            elementType: 6,
-            buttonStyle: {
-              'background-color': '#282B2E !important',
-              height: '2rem !important',
-              width: '5rem !important',
-              color: '#30D5C8',
-  
-              position: 'absolute',
-              right: '1.5rem',
-            },
-            modalPolicy: this.codeModalPolicy,
-            // toBeUpdated: this.selectedElement['1240.theme'],
-          },
-        });
-  
-
+    if (this.isExpression) {
+      this.openExpressionBuilder();
+    } else if (this.isCode) {
+      this.openCodeEditor();
+    } else if (this.isCss) {
+      this.openCssEditor();
+    } else {
+      console.log('callFunction ');
+      if (this.element.fValue == undefined) {
+        this.element.fValue = '{}';
       }
+      console.log(
+        'openModal for theme',
+        structuredClone(this.element),
+        // structuredClone(this.selectedElement)
+      );
+      let theme = structuredClone(this.element.fValue);
+      if (!(typeof theme == 'string')) {
+        // theme = JSON.stringify(theme);
+      }
+
+      const openDialog = this.dialog.open(PopupComponent, {
+        height: '55rem', // 55rem
+        width: '35rem', // 35rem
+        data: {
+          buttonLabel: 'Save',
+          buttonIcon: 'save',
+          key: this.element.label,
+          aceType: 'javascript',
+          // theme: '{xyz:abcd}',
+          theme: this.element.fValue,
+          elementType: 6,
+          buttonStyle: {
+            'background-color': '#282B2E !important',
+            height: '2rem !important',
+            width: '5rem !important',
+            color: '#30D5C8',
+
+            position: 'absolute',
+            right: '1.5rem',
+          },
+          modalPolicy: this.codeModalPolicy,
+          // toBeUpdated: this.selectedElement['1240.theme'],
+        },
+      });
+    }
     // if (this.isExpression && this.activeTab == 3) {
     //   this.openExpressionBuilder();
     //   return;
     // } else if (this.isSelection && this.activeTab == 3) {
     //   this.openValOptions(this.valOptions);
     // } else {
-        // console.log('callFunction ');
-        // if (this.element.fValue == undefined) {
-        //   this.element.fValue = '{}';
-        // }
-        // console.log(
-        //   'openModal for theme',
-        //   structuredClone(this.element),
-        //   // structuredClone(this.selectedElement)
-        // );
-        // let theme = structuredClone(this.element.fValue);
-        // if (!(typeof theme == 'string')) {
-        //   // theme = JSON.stringify(theme);
-        // }
-
-        // const openDialog = this.dialog.open(PopupComponent, {
-        //   height: '55rem', // 55rem
-        //   width: '35rem', // 35rem
-        //   data: {
-        //     buttonLabel: 'Save',
-        //     buttonIcon: 'save',
-        //     key: this.element.label,
-        //     aceType: 'javascript',
-        //     // theme: '{xyz:abcd}',
-        //     theme: this.element.fValue,
-        //     elementType: 6,
-        //     buttonStyle: {
-        //       'background-color': '#282B2E !important',
-        //       height: '2rem !important',
-        //       width: '5rem !important',
-        //       color: '#30D5C8',
-
-        //       position: 'absolute',
-        //       right: '1.5rem',
-        //     },
-        //     modalPolicy: this.codeModalPolicy,
-        //     // toBeUpdated: this.selectedElement['1240.theme'],
-        //   },
-        // });
-
-      // openDialog.afterClosed().subscribe((result) => {
-        
-      // })
+    // console.log('callFunction ');
+    // if (this.element.fValue == undefined) {
+    //   this.element.fValue = '{}';
     // }
-    
+    // console.log(
+    //   'openModal for theme',
+    //   structuredClone(this.element),
+    //   // structuredClone(this.selectedElement)
+    // );
+    // let theme = structuredClone(this.element.fValue);
+    // if (!(typeof theme == 'string')) {
+    //   // theme = JSON.stringify(theme);
+    // }
+
+    // const openDialog = this.dialog.open(PopupComponent, {
+    //   height: '55rem', // 55rem
+    //   width: '35rem', // 35rem
+    //   data: {
+    //     buttonLabel: 'Save',
+    //     buttonIcon: 'save',
+    //     key: this.element.label,
+    //     aceType: 'javascript',
+    //     // theme: '{xyz:abcd}',
+    //     theme: this.element.fValue,
+    //     elementType: 6,
+    //     buttonStyle: {
+    //       'background-color': '#282B2E !important',
+    //       height: '2rem !important',
+    //       width: '5rem !important',
+    //       color: '#30D5C8',
+
+    //       position: 'absolute',
+    //       right: '1.5rem',
+    //     },
+    //     modalPolicy: this.codeModalPolicy,
+    //     // toBeUpdated: this.selectedElement['1240.theme'],
+    //   },
+    // });
+
+    // openDialog.afterClosed().subscribe((result) => {
+
+    // })
+    // }
   }
   openCssEditor() {
     this.dialog.open(PopupComponent, {
@@ -455,7 +485,6 @@ export class TextareaComponent implements ControlValueAccessor {
         // toBeUpdated: this.selectedElement['1240.theme'],
       },
     });
-
   }
 
   inputChanges(event: any) {
@@ -472,8 +501,7 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   onChange = (input: any) => {
-    console.log("onChange triggered in textArea",input);
-
+    console.log('onChange triggered in textArea', input);
   };
 
   registerOnChange(onChange: any) {

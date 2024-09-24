@@ -91,7 +91,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'createSchema', data, { headers });
+    }>(backendUrl + 'createModel', data, { headers });
   }
 
   write(data: any): Observable<any> {

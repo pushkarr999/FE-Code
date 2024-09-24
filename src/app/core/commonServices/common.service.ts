@@ -37,6 +37,7 @@ export class CommonService {
   };
 
   dbConfigDetails!: any;
+  dbConfig!:any;
   accessToken!: string;
   resourceId!: string;
   refreshToken!: string;
@@ -199,18 +200,22 @@ export class CommonService {
     const orgId = userCredentials.orgId;
     const userId = userCredentials.userId;
     const roleId = userCredentials.roleId;
+    const emailId = userCredentials.emailId;
     localStorage.setItem('userId', userId as string);
     localStorage.setItem('orgId', orgId as string);
     localStorage.setItem('roleId', roleId as string);
+    localStorage.setItem('emailId', emailId as string);
   }
   getUserCredentials() {
     const orgId = localStorage.getItem('orgId') as string;
     const userId = localStorage.getItem('userId') as string;
     const roleId = localStorage.getItem('roleId') as string;
+    const emailId = localStorage.getItem('emailId') as string;
     this.userCredentials = {
       orgId,
       userId,
       roleId,
+      emailId
     };
     return this.userCredentials;
   }
@@ -241,8 +246,8 @@ export class CommonService {
     this.checkBoxListener.next(data);
   }
 
-  setFieldViewValRep(oldValue: any, newValue:any){
-    this.fieldViewValRep.next({oldValue, newValue});
+  setFieldViewValRep(oldValue: any, newValue: any) {
+    this.fieldViewValRep.next({ oldValue, newValue });
   }
   getFieldViewValRep() {
     return this.fieldViewValRep.asObservable();
@@ -486,7 +491,14 @@ export class CommonService {
     this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
   }
-
+  setDbConfig(dbConfig:any){
+    this.dbConfig = dbConfig;
+    console.log("setDbConfig in commonservice",dbConfig);
+    
+  }
+  getDbConfig() {
+    return this.dbConfig;
+  }
   setDbConfigDetails(configDetails: any) {
     this.dbConfigDetails = configDetails;
   }

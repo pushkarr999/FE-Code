@@ -1,24 +1,32 @@
 <!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
 <div class="dropdownContainer">
-  <div class="labelAndIcon">
-  <label
-    class="dropdownLabel"
-    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
-    
-    [ngClass]="{ 'disabled-label': !element.canEdit || magicModeEnabled }"
-    >{{ element.label
-    }}<span
+  <div class="labelAndIcon" *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']">
+    <label
+      class="dropdownLabel"
+      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+      [ngClass]="{ 'disabled-label': !element.canEdit || magicModeEnabled }"
+      >{{ element.label
+      }}<span
+        *ngIf="
+          element.label &&
+          element.label.length > 0 &&
+          element.visibility != VISIBILITY_ENUM['VALUE']
+        "
+      >
+        :
+      </span></label
+    ><mat-icon
       *ngIf="
-        element.label && element.label.length > 0 && element.visibility != VISIBILITY_ENUM['VALUE']
+        element.visibility != VISIBILITY_ENUM['VALUE'] &&
+        element.help &&
+        element.label &&
+        element.label.length > 0
       "
-      > : </span
-    ></label
-    ><mat-icon *ngIf="element.visibility!=VISIBILITY_ENUM['VALUE'] && element.help && element.label && element.label.length>0"
       [svgIcon]="'tooltip'"
-      style="width: 1rem;height:1.1rem; align-items: center ;"
+      style="width: 1rem; height: 1.1rem; align-items: center"
       [customToolTip]="element.help"
-      ></mat-icon>
-    </div>
+    ></mat-icon>
+  </div>
   <mat-form-field
     *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
     appearance="outline"
@@ -36,7 +44,7 @@
         (openedChange)="!isDropdownLoaded && callAPI(element)"
         (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="placeHolder"
-        [multiple]="element.type==6 || element.type== 8"
+        [multiple]="element.type == 6 || element.type == 8"
       >
         <mat-option
           *ngIf="element?.valueOptions?.length == 0 && !isLoading"
@@ -55,12 +63,12 @@
           >
         </mat-option>
         <div *ngIf="element.valueOptions">
-        <div *ngFor="let data of element.valueOptions">
-          <mat-option [value]="data.key" *ngIf="data.label != ''">{{
-            data.label
-          }}</mat-option>
+          <div *ngFor="let data of element.valueOptions">
+            <mat-option [value]="data.key" *ngIf="data.label != ''">{{
+              data.label
+            }}</mat-option>
+          </div>
         </div>
-      </div>
       </mat-select>
       <mat-icon
         class="dropdownIcon"

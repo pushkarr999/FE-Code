@@ -18,7 +18,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class DateTimePickerComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled: boolean = false;
-  VISIBILITY_ENUM= VISIBILITY_ENUM;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   showDatepicker: boolean = true;
 

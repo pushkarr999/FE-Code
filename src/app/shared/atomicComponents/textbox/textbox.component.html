@@ -1,27 +1,29 @@
 <div class="textboxContainer" [customStyle]="element">
   <!-- {{element.key}} -->
-   <div class="labelAndIcon">
-  <label
-    class="toggleLabel"
-    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label}}
-    <span style="width:1rem; align-items: end; position: relative;">
-    </span>
-    <span
-    *ngIf="
-        element.label && element.label.length > 0 && element.visibility != VISIBILITY_ENUM['VALUE']
-      "
-      > : </span></label
-      
+  <div class="labelAndIcon">
+    <label
+      class="toggleLabel"
+      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      >{{ element.label }}
+      <span style="width: 1rem; align-items: end; position: relative"> </span>
+      <span
+        *ngIf="
+          element.label &&
+          element.label.length > 0 &&
+          element.visibility != VISIBILITY_ENUM['VALUE']
+        "
       >
-      <mat-icon *ngIf="element.visibility!=VISIBILITY_ENUM['VALUE'] && element.help"
+        :
+      </span></label
+    >
+    <mat-icon
+      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE'] && element.help"
       [svgIcon]="'tooltip'"
-      style="width: 1rem; height:1.1rem; align-items: end;"
+      style="width: 1rem; height: 1.1rem; align-items: end"
       [customToolTip]="element.help"
-      ></mat-icon>
-      
-</div>
+    ></mat-icon>
+  </div>
   <mat-form-field
     [ngClass]="{ maxWidth: element.visibility != VISIBILITY_ENUM['VALUE'] }"
     class="textBox small"

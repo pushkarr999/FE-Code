@@ -26,6 +26,7 @@ import { Subscription } from 'rxjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-recource-modal.component';
+import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
 
 @Component({
   selector: 'app-list-view-component',
@@ -518,7 +519,7 @@ export class ListViewComponent implements OnInit {
         obj.groupBy.length > 0
           ? (this.sfgData.type = 'group')
           : (this.sfgData.type = 'list');
-
+        this.isListViewLoading = true;
         console.log('groupby check....', structuredClone(obj));
         this.commonService.setFilter(obj);
         this.filterObject = obj;
@@ -563,15 +564,16 @@ export class ListViewComponent implements OnInit {
           groupby: data.group.groupby,
           check: data.group.check,
           paginator: data.group.paginator,
+        };
+        if (data.group.parent) {
+          filteredObject['parent'] = data.group.parent;
         }
-        if(data.group.parent){
-          filteredObject["parent"]= data.group.parent
 
-        }
-
-
-
-        console.log(this.activeGroupbyPage,'fvalueee asdasd from getgroupby', filteredObject);
+        console.log(
+          this.activeGroupbyPage,
+          'fvalueee asdasd from getgroupby',
+          filteredObject,
+        );
         // if (groupp.length != 0) this.currGrp = groupp[0];
         this.commonService.setSelectedGroupBy(filteredObject);
         this.commonService.setExpansionOpenGroupBy(filteredObject);
@@ -1071,7 +1073,9 @@ export class ListViewComponent implements OnInit {
           !!this.gridsterPolicy['body'] &&
           Object.keys(this.gridsterPolicy['body']).length != 0 &&
           this.sfgData.type === 'group' &&
-          !this.isFilterApply
+          !this.isFilterApply &&
+          Array.isArray(result.result.data.listTable) &&
+          result.result.data.listTable.length > 0
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         console.log('list view data...', structuredClone(this.viewMap.body));
@@ -1154,7 +1158,7 @@ export class ListViewComponent implements OnInit {
         this.commonService.setMagicModeLoaderListener(false);
         this.commonService.setTableDataLoader(false);
         this.isListViewLoading = false;
-        this.isGroupPage=false
+        this.isGroupPage = false;
         this.activeGroupbyPage = 1;
       },
       (error: any) => {
@@ -1173,6 +1177,9 @@ export class ListViewComponent implements OnInit {
         switch (functionName) {
           case 'addResourceModal':
             this.addResourceModal(element);
+            break;
+          case 'inviteModal':
+            this.inviteModal(element)
             break;
           case 'getData':
             this.getData(element);
@@ -1214,16 +1221,24 @@ export class ListViewComponent implements OnInit {
     );
     if (this.currGrp !== undefined) {
       let queryToBeExtended = secondLevelObj.query;
-      console.log('Query to be extended ', queryToBeExtended);
+      console.log('Query to be extended ', queryToBeExtended, this.currGrp);
       if (!!queryToBeExtended) {
-        queryToBeExtended = `${queryToBeExtended} and ${this.currGrp} eq ${
-          Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
-        }`;
+        if (gb.value == 'Others') {
+          queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} exists false`;
+        } else {
+          queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} eq ${
+            Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+          }`;
+        }
         // queryToBeExtended + ' and ' + this.currGrp + " eq " + Number(gb.value) + gb.value + "'";
       } else {
-        queryToBeExtended = `${this.currGrp} eq ${
-          Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
-        }`;
+        if (gb.value == 'Others') {
+          queryToBeExtended = `${this.currGrp} exists false`;
+        } else {
+          queryToBeExtended = `${this.currGrp} eq ${
+            Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+          }`;
+        }
         // this.currGrp + " eq '" + gb.value + "'";
       }
       secondLevelObj = {
@@ -1236,7 +1251,9 @@ export class ListViewComponent implements OnInit {
           ...secondLevelObj,
           groupBy: this.grpArr.join(' '),
         };
-      } else {
+      }
+      // if(this.grpArr && this.grpArr.length > 0) {}
+      else {
         secondLevelObj = {
           ...secondLevelObj,
           groupBy: '',
@@ -1254,6 +1271,28 @@ export class ListViewComponent implements OnInit {
       const deleteDialog = this.dialog.open(AddRecourceModalComponent, {
         height: '75vh',
         width: '60vw',
+        data: element,
+      });
+
+      // deleteDialog.afterClosed().subscribe((result: any) => {
+      //   if (!!result && result.action === 'delete') {
+      //     console.log(
+      //       'query to be deleted...',
+      //       structuredClone(result.element)
+      //     );
+      //     this.commonService.updateDeleteFilterListener(result.element);
+      //   }
+      // });
+    }
+  }
+  inviteModal(element: any) {
+    if (!this.isMagicModeEnabled) {
+      element['collection'] = this.collection;
+      console.log("element for invite popup",element);
+      
+      const deleteDialog = this.dialog.open(InviteModalComponent, {
+        height: '265px',
+        width: '250px',
         data: element,
       });
 
@@ -1316,9 +1355,8 @@ export class ListViewComponent implements OnInit {
       if (obj.query != undefined && obj.query?.length > 0) {
         query = obj.query;
         this.filterObj.query = obj.query;
-      }
-      else{
-        this.filterObj.query = ''
+      } else {
+        this.filterObj.query = '';
       }
       if (obj.groupBy != undefined && obj.groupBy?.length > 0) {
         this.filterObj.groupBy = obj.groupBy;

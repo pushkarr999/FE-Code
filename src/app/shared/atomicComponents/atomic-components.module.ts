@@ -61,6 +61,7 @@ import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-mo
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
 import { AddRecourceModalComponent } from './addResourceModal/add-recource-modal.component';
 import { LabelButtonComponent } from './label-button/label-button.component';
+import { InviteModalComponent } from './invite-modal/invite-modal.component';
 
 @NgModule({
   declarations: [
@@ -112,7 +113,8 @@ import { LabelButtonComponent } from './label-button/label-button.component';
     DeleteFilterModalComponent,
     SaveFilterModalComponent,
     AddRecourceModalComponent,
-LabelButtonComponent,
+    LabelButtonComponent,
+    InviteModalComponent,
   ],
   imports: [
     CommonModule,

@@ -17,25 +17,29 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
   styleUrls: ['./code-editor.component.scss'],
 })
 export class CodeEditorComponent implements AfterViewInit {
-  constructor(private commonService: CommonService,public dialogRef: MatDialogRef<CodeEditorComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,){}
+  constructor(
+    private commonService: CommonService,
+    public dialogRef: MatDialogRef<CodeEditorComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+  ) {}
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
 
   @Input() inputValue!: any;
   @Input() element!: any;
   @Input() magicModeEnabled!: boolean;
   aceEditor: any;
-  type: string='';
+  type: string = '';
   // editorValue: any;
 
   ngOnInit() {
     console.log(
       'code editor initiated',
       structuredClone(this.inputValue),
-      typeof this.inputValue,this.data
+      typeof this.inputValue,
+      this.data,
     );
     // this.inputValue = '{height:"2rem", width: "2rem",}'
-    this.type = this.data.aceType
+    this.type = this.data.aceType;
     if (typeof this.inputValue == 'string') {
       console.log('parsing code');
 
@@ -54,10 +58,7 @@ export class CodeEditorComponent implements AfterViewInit {
     return `{\n${cssRules}\n}`;
   }
   ngAfterViewInit(): void {
-    
-
-
-      this.aceEditor = ace.edit(this.editor.nativeElement);
+    this.aceEditor = ace.edit(this.editor.nativeElement);
     ace.config.set('fontSize', '14px');
 
     ace.config.set(
@@ -68,12 +69,15 @@ export class CodeEditorComponent implements AfterViewInit {
     // content to be shown in code editor
     this.aceEditor.session.setValue(`${this.inputValue}`); //  '{height:"2rem", width: "2rem",}'
     this.aceEditor.setOptions({ fontFamily: 'monospace' });
-    
-    
+
     this.aceEditor.setTheme('ace/theme/twilight');
-    console.log("data received from aceType", 'ace/mode/'+ this.type, this.type);
-    
-    this.aceEditor.session.setMode('ace/mode/'+this.type);
+    console.log(
+      'data received from aceType',
+      'ace/mode/' + this.type,
+      this.type,
+    );
+
+    this.aceEditor.session.setMode('ace/mode/' + this.type);
 
     this.aceEditor.on('change', () => {
       //   console.log(aceEditor.getValue());

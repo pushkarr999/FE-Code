@@ -27,12 +27,11 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
     private backendService: BackendService,
     private route: ActivatedRoute,
     private dialog: MatDialog,
-    
   ) {}
   @Input() element!: FieldInterface;
   @Input() completeElement!: FieldInterface;
   @Input() section!: any;
-  VISIBILITY_ENUM= VISIBILITY_ENUM;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
   // @Input() isMagicModeEnabled!: boolean;
   isMagicModeEnabled: boolean = false;
   magicModeToggleSubscription!: Subscription;

@@ -18,7 +18,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ToggleComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
-  VISIBILITY_ENUM= VISIBILITY_ENUM;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
   valueChanged(value: boolean) {
     this.onChange(value);
   }

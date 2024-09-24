@@ -18,7 +18,7 @@ export class RadioButtonComponent {
     ],
     visibility: 1,
   };
-  VISIBILITY_ENUM= VISIBILITY_ENUM;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   valueChanged(event: any): void {
     console.log('radio..', event);

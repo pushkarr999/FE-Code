@@ -121,8 +121,9 @@
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
-                VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
-                &&(item.type!=6&&item.type!=7&&item.type!=8)
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'DROPDOWN' &&
+                item.type != 6 && item.type != 7 && item.type != 8
               "
             ></app-dropdown>
             <app-dropdown
@@ -133,8 +134,9 @@
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
-                VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
-                &&(item.type==6||item.type==7||item.type==8)
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'DROPDOWN' &&
+                (item.type == 6 || item.type == 7 || item.type == 8)
               "
             ></app-dropdown>
             <app-checkbox

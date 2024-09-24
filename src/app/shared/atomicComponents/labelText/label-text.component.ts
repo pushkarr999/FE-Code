@@ -16,10 +16,10 @@ export class LabelTextComponent implements OnInit {
   @Input() element!: FieldInterface;
   @Input() visibility!: any;
   @Input() isMagicModeEnabled!: boolean;
-  VISIBILITY_ENUM= VISIBILITY_ENUM;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
   ngOnInit(): void {
-    console.log("element in label text component",this.element);
-    
+    console.log('element in label text component', this.element);
+
     if (
       this.item.label &&
       this.item.label.length > 25 &&

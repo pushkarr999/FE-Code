@@ -71,7 +71,7 @@ export default interface FieldInterface {
   valueType?: number;
   visible?: any;
   fIcon?: string;
-  help?:string;
+  help?: string;
   fieldType?: string;
   rekey?: string;
   unit?: string;
@@ -126,10 +126,10 @@ export default interface FieldInterface {
   };
   relation?: {
     source: string;
-    localKey?:string;
-    projectionKey?:string;
-    queryKey?:string;
-    expr?:string;
+    localKey?: string;
+    projectionKey?: string;
+    queryKey?: string;
+    expr?: string;
   };
   groupChild?: { [key: string]: any };
   expr?: {

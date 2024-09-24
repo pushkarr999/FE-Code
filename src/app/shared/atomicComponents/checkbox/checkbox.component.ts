@@ -19,11 +19,15 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
   @Input() magicModeEnabled!: boolean;
-  VISIBILITY_ENUM= VISIBILITY_ENUM;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   ngOnInit(): void {
-    console.log("log for checkbox init, checking visibility",this.element.visibility,this.element);
-    
+    console.log(
+      'log for checkbox init, checking visibility',
+      this.element.visibility,
+      this.element,
+    );
+
     this.element = structuredClone(this.element);
     if (this.rowValue !== undefined) {
       if (this.element.valueOptions !== undefined)

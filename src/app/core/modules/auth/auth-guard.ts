@@ -27,7 +27,7 @@ export class AuthGuard implements CanActivate {
     const rememberMe = localStorage.getItem('rememberMe');
     let token = this.commonService.getAccessToken();
     const url = state.url;
-    console.log('url ', url, rememberMe, typeof rememberMe);
+    console.log('url ', url,route, rememberMe, typeof rememberMe);
     if (rememberMe == 'true') {
       console.log('localStorage ', rememberMe);
       token = localStorage.getItem('accessToken') as string;

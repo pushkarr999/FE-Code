@@ -59,7 +59,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges) {
     if (!this.isExpression) {
-      this.element.fValue = JSON.stringify(this.element.fValue);
+      this.element.fValue = this.element.fValue;
     }
 
     if (changes['selectedElement']) {
@@ -75,7 +75,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.selectedElement = structuredClone(this.selectedElement);
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
-    console.log('CELEMENT', this.selectedElement);
+    console.log('CELEMENT', this.selectedElement, ' item ', this.element);
     if (
       this.selectedElement[1240]?.valRepresentation ||
       this.selectedElement?.['1240.valRepresentation']
@@ -84,10 +84,11 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         ? this.selectedElement[1240]?.valRepresentation
         : this.selectedElement?.['1240.valRepresentation'];
 
-      if (selectedValRep == 12) {
+      // selectedValRep == 12
+      if (this.element.key === 'expr.user') {
         this.isExpression = true;
         this.isSelection = false;
-      } else if (selectedValRep == 20) {
+      } else if (this.element.key?.includes('.theme')) {
         this.isSelection = true;
         this.isExpression = false;
         this.valOptions = this.selectedElement.valueOptions;
@@ -360,14 +361,20 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             // newCode=this.cssStringToJson(newCode)
             console.log('Stringify log', this.element.fValue, newCode);
 
-            this.selectedElement = {
-              ...this.selectedElement,
-              [`${this.element.key}`]: {},
-            };
+            // this.selectedElement = {
+            //   ...this.selectedElement,
+            //   [`${this.element.key}`]: {},
+            // };
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
               structuredClone(newCode),
             );
             // newCode=JSON.parse(newCode);
+            console.log(
+              'Setting to selected element ',
+              newCode,
+              typeof JSON.stringify(structuredClone(newCode)),
+              this.selectedElement[`${this.element.key}`],
+            );
             console.log(
               'THEMEEE',
               newCode,
@@ -418,8 +425,8 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           buttonLabel: 'Save',
           buttonIcon: 'save',
           key: this.element.label,
-          theme: JSON.parse(theme),
-          aceType:'scss',
+          theme: theme,
+          aceType: 'scss',
           // theme: this.element.fValue,
           elementType: 6,
           buttonStyle: {

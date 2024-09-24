@@ -6,12 +6,14 @@
     for="element.label"
     *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
     >{{ element.label
-    }}<span *ngIf="element.label && element.label.length > 0"> : </span><mat-icon *ngIf="element.label && element.help &&element.label.length > 0"
+    }}<span *ngIf="element.label && element.label.length > 0"> : </span
+    ><mat-icon
+      *ngIf="element.label && element.help && element.label.length > 0"
       [svgIcon]="'tooltip'"
-      style="width: 1rem; align-items: center ;"
+      style="width: 1rem; align-items: center"
       [customToolTip]="element.help"
-      ></mat-icon></label
-  >
+    ></mat-icon
+  ></label>
 
   <label
     class="switch"
