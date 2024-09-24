@@ -17,6 +17,7 @@ import {
   ADD_SIDEBAR_PER_VIEW,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
+  VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
@@ -28,11 +29,12 @@ import {
   makeGridsterPolicy,
   showAPIStatus,
 } from 'src/app/utilities/helpers';
-import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import ViewMapInterface, { viewMapHelperInterface } from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { DeleteFilterModalComponent } from '../deleteFilterModal/delete-filter-modal.component';
 import { SaveFilterModalComponent } from '../saveFilterModal/save-filter-modal.component';
 import { ActivatedRoute } from '@angular/router';
+import { KeyValue } from '@angular/common';
 
 @Component({
   selector: 'app-filter-content',
@@ -123,13 +125,15 @@ export class FilterContentComponent implements OnChanges {
   };
 
   saved_key!: string | undefined;
+  saveKeyInViewMap!:string
   // completeViewMap!: any;
   // viewMap!: ViewMapInterface;
 
   ngOnInit() {
     console.log(
       '...on init inside filter content',
-      structuredClone(this.filterPolicy),
+      // structuredClone(this.filterPolicy),
+      structuredClone(this.savedFilter)
     );
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
@@ -966,7 +970,7 @@ export class FilterContentComponent implements OnChanges {
 
     if (menuBody && sections) {
       sections.forEach((section: any) => {
-        if (menuBody[section].key == 'saved') {
+        if (menuBody[section].key == 'saved' && !!menuBody[section].childs) {
           let childIds = Object.keys(menuBody[section].childs);
           childIds.forEach((childId: any) => {
             let child = menuBody[section].childs[childId];
@@ -1290,6 +1294,7 @@ export class FilterContentComponent implements OnChanges {
             let body = this.filterPolicy['body'];
             for (const key in body) {
               if (body[key].key == 'saved') {
+                this.saveKeyInViewMap = key
                 let childs = body[key].childs;
                 if (childs != undefined) {
                   y = Object.keys(childs).length;
@@ -1371,6 +1376,7 @@ export class FilterContentComponent implements OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
+      fieldViews['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
       console.log(
         '...input for create fields',
         structuredClone(fields),
@@ -1620,9 +1626,12 @@ export class FilterContentComponent implements OnChanges {
       structuredClone(action),
     );
     let id: string = field._id || '';
-    let savedChilds;
-    if (this.viewMap.body['00001603'].childs) {
-      savedChilds = this.viewMap.body['00001603'].childs;
+    let savedChilds!: {[key: string ]: viewMapHelperInterface};
+    if(!!this.saveKeyInViewMap && !!this.viewMap.body[this.saveKeyInViewMap] && !this.viewMap.body[this.saveKeyInViewMap].childs){
+      this.viewMap.body[this.saveKeyInViewMap].childs = {}
+    }
+    if (!!this.saveKeyInViewMap && this.viewMap.body[this.saveKeyInViewMap].childs) {
+      savedChilds = this.viewMap.body[this.saveKeyInViewMap].childs as {[key:string]: viewMapHelperInterface};
       savedChilds[id] = obj;
 
       console.log(
@@ -1676,5 +1685,9 @@ export class FilterContentComponent implements OnChanges {
         },
       );
     }
+  }
+  
+  compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
+    return a.value[1240].layout.x - b.value[1240].layout.x;
   }
 }

@@ -34,6 +34,7 @@ import {
   TYPE_ENUM_ICON,
   VALUE_TYPE_ENUM,
   VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import {
   convertArrayToObject,
@@ -1435,6 +1436,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
+      fieldViews['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
       console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
       if (id == '5') this.openValOptionsDialog(fields, fieldViews, item.action);
       else if (id == '6' || id == '7' || id == '8' || id == '9') {
@@ -1453,6 +1455,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item['layout'].y = itemComponent.y;
       item['layout'].cols = itemComponent.cols;
       item['layout'].rows = itemComponent.rows;
+      item['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
 
       this.createExistingFieldViews(itemComponent, item);
     } else {

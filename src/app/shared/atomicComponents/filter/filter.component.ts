@@ -534,7 +534,7 @@ export class FilterComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       actionType: 3,
-      key: this.viewMapKey,
+      key: this.element.key != 'FILTER123' ? this.element.key : `searchBox${this.collection}`,
       source: this.collection,
       viewType: 3,
     };

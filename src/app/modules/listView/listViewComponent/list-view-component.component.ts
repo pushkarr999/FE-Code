@@ -1224,7 +1224,7 @@ export class ListViewComponent implements OnInit {
           queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} exists false`;
         } else {
           queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} eq ${
-            Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+            typeof gb.value == 'string' ? `'` + gb.value + `'` : gb.value 
           }`;
         }
         // queryToBeExtended + ' and ' + this.currGrp + " eq " + Number(gb.value) + gb.value + "'";
@@ -1233,7 +1233,7 @@ export class ListViewComponent implements OnInit {
           queryToBeExtended = `${this.currGrp} exists false`;
         } else {
           queryToBeExtended = `${this.currGrp} eq ${
-            Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+            typeof gb.value === 'string' ? `'` + gb.value + `'` : gb.value
           }`;
         }
         // this.currGrp + " eq '" + gb.value + "'";

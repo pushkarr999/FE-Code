@@ -34,6 +34,7 @@ import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
   VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -1513,6 +1514,7 @@ export class ContainerComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = 4;
+      fieldViews['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
@@ -1520,7 +1522,7 @@ export class ContainerComponent {
     ) {
       item['1240']['layout'].x = itemComponent.x;
       item['1240']['layout'].y = itemComponent.y;
-
+      item['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
       this.createExistingFieldViews(itemComponent, item);
     } else {
       this.throwError('Cannot add same field twice');

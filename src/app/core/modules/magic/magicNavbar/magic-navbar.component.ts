@@ -1172,6 +1172,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               fields: {
                 _id: 1,
                 label: 1,
+                // name: 1,
                 key: 1,
                 type: 1,
                 'dbConfig.collectionType': 1,
@@ -1635,12 +1636,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       roles_id: userCredentials.roleId,
       showHidden: true,
       fields: {
-        fieldListTable: {
+        listTable: {
           label: 1,
           key: 1,
           type: 1,
           'dbConfig.source': 1,
-
+          'typeId': 1,
           query: `dbConfig.source eq '${this.collection}' and type in  [${this.magicNavExistingFieldsQuery}] `,
         },
       },
@@ -1680,7 +1681,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         this.magicNavLoader = false;
-        result.result.data.fieldListTable?.forEach((field: FieldInterface) => {
+        result.result.data.listTable?.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
             icon: TYPE_ENUM_ICON[field.type as number] || 'string',
@@ -1937,7 +1938,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   saveField() {
     let fields: any = {};
     this.fieldsTabProperties.forEach((field) => {
-      if (field.key != undefined) fields[field.key] = field.fValue;
+      if (field.key != undefined && field.fValue != undefined) fields[field.key] = field.fValue;
     });
     if (
       (fields['access.view'] && fields['access.view'].length > 0) ||
@@ -2263,7 +2264,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             w: node.w,
             h: node.h,
           };
-
+          console.log('drag starttttt ', el.getAttribute('id'));
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }

@@ -1045,7 +1045,7 @@ export const NEW_FIELD_LIST: any = [
           visible: {
             isVisible: true,
           },
-          visibility: 3,
+          visibility: VISIBILITY_ENUM["LABEL_WITH_COLON_AND_VALUE"],
           layout: {
             rows: 5,
             cols: 10,
@@ -1078,7 +1078,7 @@ export const NEW_FIELD_LIST: any = [
           visible: {
             isVisible: true,
           },
-          visibility: 3,
+          visibility: VISIBILITY_ENUM["LABEL_WITH_COLON_AND_VALUE"],
           layout: {
             rows: 5,
             cols: 10,
@@ -1116,6 +1116,7 @@ export const NEW_FIELD_LIST: any = [
             cols: 10,
           },
           key: 'Text123',
+          visibility: VISIBILITY_ENUM["LABEL_WITH_COLON_AND_VALUE"]
         },
       },
     ],
@@ -1200,7 +1201,7 @@ export const NEW_FIELD_LIST: any = [
           visible: {
             isVisible: true,
           },
-          visibility: 3,
+          visibility: VISIBILITY_ENUM["VALUE"],
           layout: {
             rows: 1,
             cols: 1,
