@@ -1802,7 +1802,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private _backendService: BackendService,
     private activatedRoute: ActivatedRoute,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
   ngOnInit() {
     this.widgetDeleteSubscription = this.commonService
@@ -1891,7 +1891,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       },
       (error: any) => {
         console.log('!! error from delete', error);
-      },
+      }
     );
   }
 
@@ -1915,7 +1915,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       },
       (error: any) => {
         console.log('!! error from delete', error);
-      },
+      }
     );
   }
 
@@ -1924,7 +1924,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     if (this.viewMap != undefined) {
       removedFieldViewId = removeFromViewMap(
         this.viewMap.view['body'],
-        policy.fieldviews_id,
+        policy.fieldviews_id
       );
     }
 
@@ -1950,7 +1950,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         },
         (error: any) => {
           console.log('!! error from updateAPI', error);
-        },
+        }
       );
     }
   }
@@ -1998,7 +1998,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       },
       (error) => {
         console.log('!! error from updateAPI', error);
-      },
+      }
     );
   }
 
@@ -2059,7 +2059,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             [],
             [],
             {},
-            [],
+            []
           );
           fieldViews.push(...fieldViewIDs);
         } else {
@@ -2070,12 +2070,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           getFieldViewsOfCanvas(
             viewMap.view.body,
             canvasKeys[0],
-            this.getFieldViewIds,
-          );
-
-          console.log(
-            'These are fieldViews inside canvas',
-            this.getFieldViewIds,
+            this.getFieldViewIds
           );
 
           projection = fieldKeys;
@@ -2083,13 +2078,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           fieldViews.push(...fieldViewIDs);
           this.dashBoardViewMap = viewMap;
           this.viewMap = structuredClone(viewMap);
-          console.log('These are the canvas keys', canvasKeys);
         }
-
-        // this.getViewData(query, projection, fieldviews_id, isGeneric);
       });
-
-      console.log('These are the projection', projection, fieldViews);
 
       const userCredentials = this.commonService.getUserCredentials();
       const readData = {
@@ -2131,7 +2121,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //!THIS SHOULD BE OPTIMIZED LATER
       let canvasChilds = this.getCanvasChilds(
         this.dashBoardViewMap.view.body,
-        this.canvasKeys[0],
+        this.canvasKeys[0]
       );
       console.log('These are canvas childs', canvasChilds);
 
@@ -2146,7 +2136,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             canvasChilds[widgetCardKey].viewMapId
           ) {
             this.widgetsViewMapPerCard[widgetCardKey] = structuredClone(
-              this.widgetsViewMap[viewMapId],
+              this.widgetsViewMap[viewMapId]
             );
           }
         });
@@ -2163,13 +2153,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         this.dashBoardViewMap.view.header,
         dashboardsFields,
         fieldViews,
-        data,
+        data
       );
       makeGridsterPolicy(
         this.dashBoardViewMap.view.body,
         dashboardsFields,
         fieldViews,
-        data,
+        data
       );
       this.isHeaderLoading = false;
       let viewMapIds = Object.keys(this.widgetsViewMapPerCard);
@@ -2184,20 +2174,20 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //construct viewMap of widgets according to data
       viewMapIds.forEach((widgetCardId: any, index: number) => {
         let widgetCardField = this.widgetCardFields.filter(
-          (obj: any) => obj._id == widgetCardId,
+          (obj: any) => obj._id == widgetCardId
         )[0];
 
         console.log(
           'These are the viewMaps',
           widgetCardField,
           widgetCardId,
-          this.widgetCardFields,
+          this.widgetCardFields
         );
 
         let widgetCardWidgetId = widgetCardField.value;
         let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
         let widgetData = data[this.canvasKeys[0]].filter(
-          (obj: any) => obj._id == widgetCardWidgetId,
+          (obj: any) => obj._id == widgetCardWidgetId
         )[0];
 
         this.widgetDataPerId[widgetCardId] = widgetData;
@@ -2207,20 +2197,20 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           widgetCardId,
 
           this.widgetsViewMapPerCard[widgetCardId],
-          widgetData,
+          widgetData
         );
 
         makeGridsterPolicy(
           widgetCardViewMap.view.header,
           structuredClone(widgetInsideFields),
           structuredClone(fieldViews),
-          structuredClone(widgetData),
+          structuredClone(widgetData)
         );
         makeGridsterPolicy(
           widgetCardViewMap.view.body,
           widgetInsideFields,
           fieldViews,
-          widgetData,
+          widgetData
         );
       });
 
@@ -2236,7 +2226,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       'These are the viewMap ID',
       data,
       this.widgetCardFields,
-      this.widgetFields,
+      this.widgetFields
     );
 
     this.widgetCardFields.forEach((widgetCard: any) => {
@@ -2258,7 +2248,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           let matchingWidgetInData: any = [];
           this.canvasKeys.forEach((key: string) => {
             matchingWidgetInData = data[key].filter(
-              (obj: any) => obj._id == widgetValueInField,
+              (obj: any) => obj._id == widgetValueInField
             );
           });
           let matchingWidget = matchingWidgetInData[0];
@@ -2267,7 +2257,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             this.widgetValuesAgainstCard,
             matchingWidget,
             widgetValueInField,
-            matchingWidgetInData,
+            matchingWidgetInData
           );
           const userCredentials = this.commonService.getUserCredentials();
           const readData: any = {
@@ -2287,8 +2277,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             .map((item: any) => `'${item}'`)
             .join(',')}]`;
           //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-          readData.fields['query'] =
-            `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+          readData.fields[
+            'query'
+          ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
           console.log('Second Read Mock Payload', readData, matchingWidget);
 
           this._backendService.readWidget(readData).subscribe((read) => {
@@ -2297,7 +2288,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             insertOptionsAndDataIntoWidget(
               widgetCardViewMap.view.body,
               field.key,
-              options,
+              options
             );
             this.isBodyLoading = false;
             console.log('This is output of mock second read', read, options);

@@ -812,7 +812,8 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   ],
   4: [
     {
-      type: 108,
+      type: 8,
+      valueType: 4,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'navbars',

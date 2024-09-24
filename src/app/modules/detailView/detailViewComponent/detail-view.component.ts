@@ -16,7 +16,9 @@ import {
   convertArrayToObject,
   deepMerge,
   flattenObj,
+  getFieldViewsOfCanvas,
   getKeysFromViewMap,
+  isNotPresent,
   makeGridsterPolicy,
   newGETFormat,
   showAPIStatus,
@@ -44,6 +46,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   viewMapKey!: string;
   collection!: string;
   genericContainerHeight: number = 0;
+  getFieldViewIds: any;
   isMagicModeEnabled: boolean = false;
   isBodyLoading: boolean = true;
   noViewMapFound: boolean = false;
@@ -51,7 +54,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   fieldViews!: FieldInterface[];
   data: any;
 
-  genericFields!: FieldInterface[];
+  genericFields!: any[];
   genericFieldViews!: FieldInterface[];
   genericdata: any;
   gridsterPolicy: { [key: string]: { [key: string]: FieldInterface } } = {
@@ -85,6 +88,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   subscription!: Subscription;
   pageListener!: Subscription;
   magicListener!: Subscription;
+  canvasKeysInCommon: any;
+  widgetViewMapsInCommon: any = [];
   getTriggerGetViewMapSubscription!: Subscription;
   commonViewMapSubscription!: Subscription;
   gridstackOptions: GridStackOptions = {
@@ -104,6 +109,894 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     },
   };
   viewMapType!: string;
+
+  hardcodedWidgetsFields = [
+    {
+      _id: '00016910',
+      label: 'Card Chart',
+      key: 'cardChart',
+      valueType: 3,
+      valueOptions: [{}],
+      create: {
+        canStore: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      edit: {
+        isEditable: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      update: {
+        updateSource: 1,
+        sendToDevice: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      onDelete: {
+        type: 0,
+        value: null,
+      },
+      parsing: {
+        ui2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2ui: {
+          dependentField: [],
+          parsing: '',
+        },
+        device2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2device: {
+          dependentField: [],
+          parsing: '',
+        },
+      },
+      validation: [],
+      query: {
+        userQuery: [],
+        defaultQuery: [],
+      },
+      expr: {
+        user: '',
+        default: '',
+      },
+      realTimeUpdate: true,
+      read: {
+        getSource: 0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      type: 109,
+      copyValue: true,
+      help: 'Widget Title',
+      typeId: ['00000000', '00000001'],
+      relation: {
+        source: '',
+        localKey: '',
+        queryKey: '',
+        projectionKey: '',
+      },
+      dbConfig: {
+        dbType: 0,
+        source: 'widgets',
+        index: true,
+        primaryKey: '_id',
+        collectionType: false,
+      },
+      orgs_id: ['00000002'],
+      orgs: [],
+      group: [],
+      systemField: true,
+      placeHolder: null,
+      logChanges: true,
+      createdAt: '123456789',
+      createdBy: '00000001',
+      state: 0,
+      accessControl: false,
+      access: {
+        view: [],
+        control: [],
+      },
+      parentId: [],
+      value: '',
+      isDefault: false,
+      default: {
+        isDefault: false,
+        value: 0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      required: {
+        isRequired: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      check: {
+        isValueCheck: false,
+      },
+      unique: {
+        isUnique: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      updatedAt: '1970-01-02T10:17:36.789+0000',
+      __v: 0,
+    },
+    ,
+    {
+      _id: '00015338',
+      label: 'Widgets Name',
+      key: 'name',
+      valueType: 3,
+      valueOptions: [{}],
+      create: {
+        canStore: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      edit: {
+        isEditable: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      update: {
+        updateSource: 1,
+        sendToDevice: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      onDelete: {
+        type: 0,
+        value: null,
+      },
+      parsing: {
+        ui2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2ui: {
+          dependentField: [],
+          parsing: '',
+        },
+        device2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2device: {
+          dependentField: [],
+          parsing: '',
+        },
+      },
+      validation: [],
+      query: {
+        userQuery: [],
+        defaultQuery: [],
+      },
+      expr: {
+        user: '',
+        default: '',
+      },
+      realTimeUpdate: true,
+      read: {
+        getSource: 0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      type: 3,
+      copyValue: true,
+      help: 'Id',
+      typeId: ['00000000'],
+      relation: {
+        source: null,
+        localKey: '',
+        queryKey: null,
+        projectionKey: null,
+      },
+      dbConfig: {
+        dbType: 0,
+        source: 'widgets',
+        index: false,
+        primaryKey: '_id',
+        collectionType: false,
+      },
+      orgs_id: ['00000002'],
+      orgs: [],
+      group: [],
+      systemField: false,
+      placeHolder: null,
+      logChanges: true,
+      createdAt: '123456789',
+      createdBy: '00000001',
+      state: 0,
+      accessControl: false,
+      access: {
+        view: [
+          '00000001',
+          '00000002',
+          '00000003',
+          '00000004',
+          '00000005',
+          '00000006',
+          '00000007',
+        ],
+        control: [
+          '00000001',
+          '00000002',
+          '00000003',
+          '00000004',
+          '00000005',
+          '00000006',
+          '00000007',
+        ],
+      },
+      parentId: [],
+      value: null,
+      isDefault: false,
+      default: {
+        isDefault: false,
+      },
+      required: {
+        isRequired: false,
+      },
+      check: {
+        isValueCheck: false,
+      },
+      unique: {
+        isUnique: false,
+      },
+      updatedAt: '1970-01-02T10:17:36.789+0000',
+      __v: 0,
+    },
+    {
+      _id: '00016293',
+      label: 'Line Chart',
+      key: 'lineChart',
+      valueType: 3,
+      valueOptions: [{}],
+      create: {
+        canStore: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      edit: {
+        isEditable: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      update: {
+        updateSource: 1,
+        sendToDevice: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      onDelete: {
+        type: 0,
+        value: null,
+      },
+      parsing: {
+        ui2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2ui: {
+          dependentField: [],
+          parsing: '',
+        },
+        device2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2device: {
+          dependentField: [],
+          parsing: '',
+        },
+      },
+      validation: [],
+      query: {
+        userQuery: [],
+        defaultQuery: [],
+      },
+      expr: {
+        user: '',
+        default: '',
+      },
+      realTimeUpdate: true,
+      read: {
+        getSource: 0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      type: 109,
+      copyValue: true,
+      help: 'Widget Title',
+      typeId: ['00000000', '00000001'],
+      relation: {
+        source: '',
+        localKey: '',
+        queryKey: '',
+        projectionKey: '',
+      },
+      dbConfig: {
+        dbType: 0,
+        source: 'widgets',
+        index: true,
+        primaryKey: '_id',
+        collectionType: false,
+      },
+      orgs_id: ['00000002'],
+      orgs: [],
+      group: [],
+      systemField: true,
+      placeHolder: null,
+      logChanges: true,
+      createdAt: '123456789',
+      createdBy: '00000001',
+      state: 0,
+      accessControl: false,
+      access: {
+        view: [],
+        control: [],
+      },
+      parentId: [],
+      value: '',
+      isDefault: false,
+      default: {
+        isDefault: false,
+        value: 0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      required: {
+        isRequired: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      check: {
+        isValueCheck: false,
+      },
+      unique: {
+        isUnique: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      updatedAt: '1970-01-02T10:17:36.789+0000',
+      __v: 0,
+    },
+    {
+      _id: '00016911',
+      label: '',
+      key: 'widgetKebab',
+      placeholder: '',
+      valueType: 0,
+      valueOptions: [{}],
+      create: {
+        canStore: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      default: {
+        isDefault: false,
+        value: 0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      required: {
+        isRequired: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      check: {
+        isValueCheck: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      unique: {
+        isUnique: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      edit: {
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+        isEditable: false,
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      update: {
+        updateSource: 0,
+        sendToDevice: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      onDelete: {
+        type: 0,
+        value: null,
+      },
+      parsing: {
+        db2ui: {
+          dependentField: [],
+          parsing: '',
+        },
+        ui2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        device2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2device: {
+          dependentField: [],
+          parsing: '',
+        },
+      },
+      validation: [],
+      query: {
+        userQuery: [],
+        defaultQuery: [],
+      },
+      realTimeUpdate: true,
+      getSource: 0,
+      type: 107,
+      copyValue: true,
+      help: 'This is settings',
+      relation: {},
+      dbConfig: {
+        dbType: 0,
+        source: 'widgets',
+        index: false,
+      },
+      orgs: [
+        {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+        },
+      ],
+      group: [],
+      systemField: true,
+      logChanges: true,
+      createdBy: '00000001',
+      modifiedBy: '00000002',
+      state: 0,
+      accessControl: true,
+      access: {
+        view: [
+          '00000001',
+          '00000002',
+          '00000003',
+          '00000004',
+          '00000005',
+          '00000006',
+          '00000007',
+        ],
+        control: [
+          '00000001',
+          '00000002',
+          '00000003',
+          '00000004',
+          '00000005',
+          '00000006',
+          '00000007',
+        ],
+      },
+      dependent: [],
+      parentId: [],
+      visibility: 1,
+      orgs_id: [
+        '00000002',
+        '00000001',
+        '00000003',
+        '00000004',
+        '00000005',
+        '00000006',
+        '00000007',
+      ],
+      read: {
+        getSource: 0.0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+    },
+    {
+      _id: '00016994',
+      label: 'Detail',
+      key: 'widgetDetail',
+      placeholder: '',
+      valueType: 0,
+      valueOptions: [{}],
+      create: {
+        canStore: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      default: {
+        isDefault: false,
+        value: 0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      required: {
+        isRequired: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      check: {
+        isValueCheck: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      unique: {
+        isUnique: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      edit: {
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+        isEditable: false,
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      update: {
+        updateSource: 0,
+        sendToDevice: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      onDelete: {
+        type: 0,
+        value: null,
+      },
+      parsing: {
+        db2ui: {
+          dependentField: [],
+          parsing: '',
+        },
+        ui2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        device2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2device: {
+          dependentField: [],
+          parsing: '',
+        },
+      },
+      validation: [],
+      query: {
+        userQuery: [],
+        defaultQuery: [],
+      },
+      realTimeUpdate: true,
+      getSource: 0,
+      type: 106,
+      copyValue: true,
+      help: 'This is magic mode',
+      relation: {},
+      dbConfig: {
+        dbType: 0,
+        source: 'widgets',
+        index: false,
+      },
+      orgs: [
+        {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+        },
+      ],
+      group: [],
+      systemField: true,
+      logChanges: true,
+      createdBy: '00000001',
+      modifiedBy: '00000002',
+      state: 0,
+      accessControl: true,
+      access: {
+        view: [
+          '00000001',
+          '00000002',
+          '00000003',
+          '00000004',
+          '00000005',
+          '00000006',
+          '00000007',
+        ],
+        control: [
+          '00000001',
+          '00000002',
+          '00000003',
+          '00000004',
+          '00000005',
+          '00000006',
+          '00000007',
+        ],
+      },
+      dependent: [],
+      parentId: [],
+      visibility: 1,
+      orgs_id: [
+        '00000002',
+        '00000001',
+        '00000003',
+        '00000004',
+        '00000005',
+        '00000006',
+        '00000007',
+      ],
+      read: {
+        getSource: 0.0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+    },
+    {
+      _id: '00016912',
+      label: 'Remove',
+      key: 'widgetRemove',
+      placeholder: '',
+      valueType: 0,
+      valueOptions: [{}],
+      create: {
+        canStore: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      default: {
+        isDefault: false,
+        value: 0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      required: {
+        isRequired: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      check: {
+        isValueCheck: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      unique: {
+        isUnique: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      edit: {
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+        isEditable: false,
+      },
+      visible: {
+        isVisible: true,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      update: {
+        updateSource: 0,
+        sendToDevice: false,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+      onDelete: {
+        type: 0,
+        value: null,
+      },
+      parsing: {
+        db2ui: {
+          dependentField: [],
+          parsing: '',
+        },
+        ui2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        device2db: {
+          dependentField: [],
+          parsing: '',
+        },
+        db2device: {
+          dependentField: [],
+          parsing: '',
+        },
+      },
+      validation: [],
+      query: {
+        userQuery: [],
+        defaultQuery: [],
+      },
+      realTimeUpdate: true,
+      getSource: 0,
+      type: 0,
+      copyValue: true,
+      help: 'This is magic mode',
+      relation: {},
+      dbConfig: {
+        dbType: 0,
+        source: 'widgets',
+        index: false,
+      },
+      orgs: [
+        {
+          orgs_id: '00000002',
+          departments_id: '00000001',
+        },
+      ],
+      group: [],
+      systemField: true,
+      logChanges: true,
+      createdBy: '00000001',
+      modifiedBy: '00000002',
+      state: 0,
+      accessControl: true,
+      access: {
+        view: [
+          '00000001',
+          '00000002',
+          '00000003',
+          '00000004',
+          '00000005',
+          '00000006',
+          '00000007',
+        ],
+        control: [
+          '00000001',
+          '00000002',
+          '00000003',
+          '00000004',
+          '00000005',
+          '00000006',
+          '00000007',
+        ],
+      },
+      dependent: [],
+      parentId: [],
+      visibility: 1,
+      orgs_id: [
+        '00000002',
+        '00000001',
+        '00000003',
+        '00000004',
+        '00000005',
+        '00000006',
+        '00000007',
+      ],
+      read: {
+        getSource: 0.0,
+        condition: {
+          dependentField: [],
+          expr: '',
+        },
+      },
+    },
+  ];
+  widgetFieldsInCommon: any;
+  widgetCardFieldsInCommon: any;
+  widgetsViewMapPerCard: any;
+  widgetDataPerId: any;
+
   ngOnInit(): void {
     console.log('Detail View is not init');
 
@@ -183,7 +1076,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           params,
           params['magic'],
           typeof params['magic'],
-          this.route.url,
+          this.route.url
         );
 
         const url = this.route.url.replace('detail', 'list');
@@ -260,14 +1153,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private route: Router,
     private activatedRoute: ActivatedRoute,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
 
   getViewMap(
     type?: string,
     isGeneric?: boolean,
     getViewMapFromToggle?: boolean,
-    addResource?: boolean,
+    addResource?: boolean
   ) {
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -283,7 +1176,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     if (getViewMapFromToggle == undefined) data['resourceId'] = this.resourceId;
 
-    console.log('getVIEWMAP ', type, ' data ', data);
     if (type != undefined && type.length > 0) {
       data['actionType'] = 3;
       data['type'] = type;
@@ -305,29 +1197,33 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
 
         //this if handles no data condition where there is no type specific viewmap
-        if (result.result.viewmaps.length == 1 && addResource == undefined) {
+        let numberOfDetailViewMaps = 0;
+        let genericData: any = {};
+        let fetchGenericViewMap = false;
+        result.result.viewmaps.forEach((data: any) => {
+          if (data.source != 'widgets') {
+            numberOfDetailViewMaps += 1;
+          }
+        });
+        if (numberOfDetailViewMaps == 1 && addResource == undefined) {
           this.noViewMapFound = true;
         }
 
         result.result.viewmaps.forEach((data: any) => {
-          if (data.type !== '00000000') {
+          if (data.type !== '00000000' && data.viewType != 4) {
             completeViewMap = data;
             this.viewMapId = data._id;
             this.viewMapType = data.type;
 
             this.viewMapTypes[1] = { _id: data.type };
-          } else {
-            // setTimeout(() => {
-            // }, 10000);
-            // completeViewMap = data;
-            //   completeViewMap = data;
-            // } else {
+          } else if (data.type == '00000000' && data.viewType != 4) {
             this.viewMapTypes[0] = { _id: '00000000' };
-            this.getGenericViewMap(data);
+            genericData = data;
+            fetchGenericViewMap = true;
+          } else if (data.viewType == 4) {
+            this.widgetViewMapsInCommon.push(structuredClone(data));
           }
         });
-        // this.tableData = [];
-        // // ! change because type specific viewMap will not be on first position always
 
         if (completeViewMap != undefined) {
           this.commonService.setCompleteViewMap(completeViewMap);
@@ -348,43 +1244,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           this.getViewData(query, projection, fieldviews_id, isGeneric);
         }
+        if (fetchGenericViewMap) {
+          this.getGenericViewMap(genericData);
+        }
       },
       (error) => {
         console.log('!! error from read', error);
         this.isLoading = false;
         this.isBodyLoading = false;
         this.noViewMapFound = true;
-      },
+      }
     );
   }
+
   getGenericViewMap(type?: string) {
     console.log('$getting generic view map', type);
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   resource_id: [_id],
-    //   fields: {
-    //     projection: {},
-    //     query: [],
-    //     fieldViews: [],
-    //   },
-    //   collection: 'viewmaps',
-    // };
-
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   resource_id: [_id],
-    //   fields: {
-    //     query: [[]],
-    //   },
-    //   fieldViews: [],
-    //   collection: 'viewmaps',
-    // };
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
@@ -396,19 +1270,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       viewType: 2,
       resourceId: this.resourceId,
     };
-    // if (type != undefined && type.length > 0) {
-    //   data['actionType'] = 3;
-    //   data['type'] = type;
-    // }
-    // console.log('isMagicModeEnabled ', this.isMagicModeEnabled);
-    // this.isLoading = true;
-    // this.isBodyLoading = true;
 
     let completeViewMap: any = type;
-    // = result.data[0];
-
-    // this.tableData = [];
-    // // ! change because type specific viewMap will not be on first position always
 
     if (completeViewMap != undefined) {
       this.genericViewMapId = completeViewMap._id;
@@ -416,29 +1279,50 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.genericViewMap = structuredClone(completeViewMap.view);
       this.commonService.setViewDetails(
         this.genericViewMap,
-        this.genericViewMapId,
+        this.genericViewMapId
       );
 
-      const [
-        fieldKeys,
-        fieldViewIDs,
-        tableKeys,
-        tableViewIDs,
-        tableProjection,
-      ] = getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {});
+      const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
+        getKeysFromViewMap(this.genericViewMap, {}, [], [], [], {}, []);
+
       let query: any = '';
-      //  [['_id', 'eq', this.resourceId]];
       let projection = fieldKeys;
       let fieldviews_id: string[] = fieldViewIDs || [];
 
+      console.log('These are canvas keys', this.genericViewMap, canvasKeys);
+
+      this.widgetViewMapsInCommon.forEach((viewMap: any) => {
+        this.getFieldViewIds = [];
+
+        if (canvasKeys !== undefined) {
+          canvasKeys.forEach((canvasKey: any) => {
+            getFieldViewsOfCanvas(
+              viewMap.view.body,
+              canvasKey,
+              this.getFieldViewIds
+            );
+          });
+        }
+
+        projection = { ...projection, ...fieldKeys };
+        this.canvasKeysInCommon = canvasKeys;
+        fieldviews_id.push(...fieldViewIDs);
+        console.log(
+          'These are canvas keys',
+          fieldKeys,
+          canvasKeys,
+          viewMap.view
+        );
+      });
       this.getViewData(query, projection, fieldviews_id, true);
     }
   }
+
   getViewData(
     query: any,
     projection: any,
     fieldviews_id: string[],
-    isGeneric?: boolean,
+    isGeneric?: boolean
   ) {
     console.log('$getting generic view map', isGeneric);
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
@@ -462,11 +1346,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.viewMap,
           isGeneric,
           result,
-          data,
+          data
         );
         this.isLoading = false;
         if (isGeneric) {
           this.genericFields = result.result.fields;
+
+          //!REMOVE THIS HARDCODE LATER
+          this.genericFields = this.genericFields.concat(
+            this.hardcodedWidgetsFields
+          );
           this.genericFieldViews = result.result.fieldView;
           this.genericdata = result.result.data || {};
         } else {
@@ -479,11 +1368,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         // ! softCode this later
         if (isGeneric) {
           this.genericGridsterPolicy['header'] = structuredClone(
-            this.genericViewMap.header,
+            this.genericViewMap.header
           ) as any;
         } else {
           this.gridsterPolicy['header'] = structuredClone(
-            this.viewMap.header,
+            this.viewMap.header
           ) as any;
         }
         makeGridsterPolicy(
@@ -492,15 +1381,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             : this.gridsterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          result.result.data,
+          result.result.data
         );
         if (isGeneric) {
           this.genericGridsterPolicy['body'] = structuredClone(
-            this.genericViewMap.body,
+            this.genericViewMap.body
           ) as any;
         } else {
           this.gridsterPolicy['body'] = structuredClone(
-            this.viewMap.body,
+            this.viewMap.body
           ) as any;
         }
         makeGridsterPolicy(
@@ -509,7 +1398,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             : this.gridsterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          result.result.data,
+          result.result.data
         );
 
         //This calculates the height of common container
@@ -518,7 +1407,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (policyKeys.length > 0) {
           console.log(
             'These are the childs now',
-            this.genericGridsterPolicy['body'][policyKeys[0]].childs,
+            this.genericGridsterPolicy['body'][policyKeys[0]].childs
           );
           let commonContainer: any =
             this.genericGridsterPolicy['body'][policyKeys[0]];
@@ -529,9 +1418,21 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             childKeys.forEach((key: string) => {
               let layout = commonContainer.childs[key]['1240'].layout;
               if (layout.x == 0) {
-                h0 += layout.rows - 2;
+                if (
+                  commonContainer.childs[key]['1240'].valRepresentation == 27
+                ) {
+                  h0 += layout.rows - 2;
+                } else {
+                  h0 += layout.rows;
+                }
               } else if (layout.x == 1) {
-                h1 += layout.rows - 2;
+                if (
+                  commonContainer.childs[key]['1240'].valRepresentation == 27
+                ) {
+                  h1 += layout.rows - 2;
+                } else {
+                  h1 += layout.rows;
+                }
               }
               this.genericContainerHeight = Math.max(h0, h1) + 1;
             });
@@ -542,31 +1443,153 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
         if (this.viewMap) {
           this.gridsterPolicy['footer'] = structuredClone(
-            this.viewMap['footer'],
+            this.viewMap['footer']
           );
           makeGridsterPolicy(
             this.gridsterPolicy['footer'],
             result.result.fields,
             result.result.fieldView,
-            result.result.data,
+            result.result.data
           );
         }
         console.log(
           'New gridster after footer',
-          structuredClone(this.gridsterPolicy),
+          structuredClone(this.gridsterPolicy)
         );
         this.commonService.setMagicModeLoaderListener(false);
         if (isGeneric) {
           this.makeGenericPolicy();
         } else this.makePolicy();
+
+        //!THIS IS NOW FOR WIDGETS AND CANVAS
+        if (isGeneric) {
+          console.log('This is the generic');
+
+          //! ASSUMING WIDGET TYPE 109
+          this.widgetFieldsInCommon = result.result.fields.filter(
+            (obj: any) => obj.type == 109
+          );
+
+          this.widgetCardFieldsInCommon = result.result.fieldView.filter(
+            (obj: any) => obj.type == 15
+          );
+          console.log(
+            '$widget Fields ',
+            this.widgetFieldsInCommon,
+            this.widgetCardFieldsInCommon
+          );
+
+          //!THIS SHOULD BE OPTIMIZED LATER
+          let canvasChilds = this.getCanvasChilds(
+            this.genericGridsterPolicy['body'],
+            this.canvasKeysInCommon[0]
+          );
+
+          //!THIS IS COMING UNDEFINED
+          console.log(
+            'These are canvas childs',
+            canvasChilds,
+            this.canvasKeysInCommon,
+            this.genericGridsterPolicy
+          );
+
+          //get all widget cards and save their viewMap
+          let canvasChildKeys = Object.keys(canvasChilds || {});
+          canvasChildKeys.forEach((widgetCardKey: string) => {
+            let widgetViewMapIds = Object.keys(this.widgetViewMapsInCommon);
+
+            widgetViewMapIds.forEach((viewMapId: string) => {
+              if (
+                this.widgetViewMapsInCommon[viewMapId]._id ==
+                canvasChilds[widgetCardKey].viewMapId
+              ) {
+                this.widgetsViewMapPerCard[widgetCardKey] = structuredClone(
+                  this.widgetViewMapsInCommon[viewMapId]
+                );
+              }
+            });
+          });
+
+          let viewMapIds = Object.keys(this.widgetsViewMapPerCard);
+          let widgetInsideFields: any = [];
+          result.result.fields.forEach((field: any) => {
+            if (field.dbConfig.source == 'widgets') {
+              widgetInsideFields.push(field);
+            }
+          });
+
+          //construct viewMap of widgets according to data
+          viewMapIds.forEach((widgetCardId: any, index: number) => {
+            let widgetCardField = this.widgetCardFieldsInCommon.filter(
+              (obj: any) => obj._id == widgetCardId
+            )[0];
+
+            let widgetCardWidgetId = widgetCardField.value;
+            let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
+            let widgetData: any = result.result.data[
+              this.canvasKeysInCommon[0]
+            ].filter((obj: any) => obj._id == widgetCardWidgetId)[0];
+
+            this.widgetDataPerId[widgetCardId] = widgetData;
+
+            makeGridsterPolicy(
+              widgetCardViewMap.view.header,
+              structuredClone(widgetInsideFields),
+              structuredClone(result.result.fieldViews),
+              structuredClone(widgetData)
+            );
+            makeGridsterPolicy(
+              widgetCardViewMap.view.body,
+              widgetInsideFields,
+              result.result.fieldViews,
+              widgetData
+            );
+            console.log(
+              'These are the viewmaps',
+              this.widgetDataPerId,
+              this.widgetsViewMapPerCard
+            );
+          });
+
+          console.log(
+            'These are the viewmaps',
+            this.widgetDataPerId,
+            this.widgetsViewMapPerCard
+          );
+
+          this.commonService.setWidgetData(this.widgetDataPerId);
+          //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
+          this.commonService.setWidgetPolicies(this.widgetsViewMapPerCard);
+        }
       },
       (error) => {
         console.log('!! error from read', error);
         this.commonService.setMagicModeLoaderListener(false);
         this.isBodyLoading = false;
         this.isLoading = false;
-      },
+      }
     );
+  }
+
+  getCanvasChilds(viewMap: any, canvasKey: string) {
+    if (viewMap !== undefined) {
+      for (let obj in viewMap) {
+        if (viewMap[obj].key == canvasKey) {
+          if (
+            !isNotPresent(viewMap[obj].childs) &&
+            viewMap[obj].childs !== undefined
+          ) {
+            return viewMap[obj].childs;
+          }
+        }
+        if (
+          !isNotPresent(viewMap[obj].childs) &&
+          viewMap[obj].childs !== undefined
+        ) {
+          this.getCanvasChilds(viewMap[obj].childs, canvasKey);
+        }
+      }
+    }
   }
 
   makePolicy() {
@@ -579,7 +1602,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService,
+      this.commonService
     );
 
     this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -587,7 +1610,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       '$making grdimensional policy ',
       this.gridsterPolicy['body'],
       this.fields,
-      this.fieldViews,
+      this.fieldViews
     );
     if (this.gridsterPolicy['body'])
       makeGridsterPolicy(
@@ -598,14 +1621,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         0,
         0,
         0,
-        this.commonService,
+        this.commonService
       );
     console.log('New gridster', structuredClone(this.gridsterPolicy));
     this.isBodyLoading = false;
   }
   makeGenericPolicy() {
     this.genericGridsterPolicy['header'] = structuredClone(
-      this.genericViewMap.header,
+      this.genericViewMap.header
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['header'],
@@ -615,11 +1638,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService,
+      this.commonService
     );
 
     this.genericGridsterPolicy['body'] = structuredClone(
-      this.genericViewMap.body,
+      this.genericViewMap.body
     ) as any;
     makeGridsterPolicy(
       this.genericGridsterPolicy['body'],
@@ -629,7 +1652,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       0,
       0,
       0,
-      this.commonService,
+      this.commonService
     );
     console.log('New gridster', structuredClone(this.genericGridsterPolicy));
     this.isBodyLoading = false;
@@ -724,9 +1747,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.isBodyLoading = false;
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], ''),
+              showAPIStatus([], '')
             );
-          },
+          }
         );
       }
       console.log('Add Record has been called', updateFields);
@@ -777,9 +1800,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.isBodyLoading = false;
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], ''),
+              showAPIStatus([], '')
             );
-          },
+          }
         );
       }
     } else {
@@ -791,7 +1814,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     console.log(
       'Global Submit has been called',
       this.commonService.getGlobalSave(),
-      this.resourceId,
+      this.resourceId
     );
 
     let updateFields: any = {};
@@ -832,16 +1855,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.commonService.clearGlobalSave();
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(result.data, result.message),
+          showAPIStatus(result.data, result.message)
         );
       },
       (error) => {
         console.log('!! error from updateAPI', error);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], ''),
+          showAPIStatus([], '')
         );
-      },
+      }
     );
   }
 }
