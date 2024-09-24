@@ -698,5 +698,54 @@ export class IconRegistryService {
         '../assets/images/move.svg', //svg resource
       ),
     );
+    
+    this.iconRegistry.addSvgIcon(
+      'dashboards',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/dashboards.svg', //svg resource
+      ),
+    );
+    
+    this.iconRegistry.addSvgIcon(
+      'fieldviews',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fieldviews.svg', //svg resource
+      ),
+    );
+    
+    this.iconRegistry.addSvgIcon(
+      'orgs',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/orgs.svg', //svg resource
+      ),
+    );
+    
+    this.iconRegistry.addSvgIcon(
+      'devicetypes',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/devicetypes.svg', //svg resource
+      ),
+    );
+    
+    this.iconRegistry.addSvgIcon(
+      'widgets',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/widgets.svg', //svg resource
+      ),
+    );
+    
+    this.iconRegistry.addSvgIcon(
+      'widgettypes',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/widgettypes.svg', //svg resource
+      ),
+    );
+    
+    this.iconRegistry.addSvgIcon(
+      'viewmaps',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/viewmaps.svg', //svg resource
+      ),
+    );
   }
 }
