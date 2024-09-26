@@ -78,8 +78,8 @@ export class CommonService {
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
+  private fieldViewValRep = new Subject<any>();
   private widgetDataListener = new BehaviorSubject<any>(null);
-
   private groupbyPaginationListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
@@ -243,7 +243,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -308,6 +308,13 @@ export class CommonService {
   }
   updateCheckBoxListener(data: any) {
     this.checkBoxListener.next(data);
+  }
+
+  setFieldViewValRep(oldValue: any, newValue: any) {
+    this.fieldViewValRep.next({ oldValue, newValue });
+  }
+  getFieldViewValRep() {
+    return this.fieldViewValRep.asObservable();
   }
   getCheckBoxListener() {
     return this.checkBoxListener.asObservable();
@@ -475,7 +482,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean
+    rememberMe: boolean,
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -662,7 +669,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem(
           'lastElement',
-          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
+          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1]),
         );
       }
     } catch (error) {

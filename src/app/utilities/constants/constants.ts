@@ -24,7 +24,11 @@ export const DEFAULT_VALUE_OF_TYPES: any = {
   2: 0.0,
   3: '',
 };
-
+export const VISIBILITY_ENUM = {
+  LABEL: 1,
+  LABEL_WITH_COLON_AND_VALUE: 2,
+  VALUE: 3,
+};
 export const SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = {
   0: 'DONT_SHOW_FIELDS_AND_FIELDVIEWS',
   1: 'DONT_SHOW_FIELDS',
@@ -229,6 +233,7 @@ export const keysToInsertInsideScreen: string[] = [
   'visible.isVisible',
   'visibility',
   'itemCount',
+  'placeHolder',
   'itemPerPage',
   'pageNumber',
   'childs',
@@ -345,6 +350,7 @@ export const FIELDVIEW_PROPERTIES = [
   '1240',
   'cta',
   'affected',
+  'placeHolder',
   'elementType',
   '_id',
   'allowedView',
@@ -670,7 +676,20 @@ export const NEW_FIELDS_DATA: DataInterface = {
     },
     {
       isVisible: true,
-      allowedView: ['1', '2', '3'],
+      allowedView: [1, 2, 3],
+      '1440': {
+        defaultView: 1,
+        valRepresentation: 3,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+        fIcon: 'devices',
+        theme: {},
+      },
       '1240': {
         defaultView: 1,
         valRepresentation: 3,
@@ -690,6 +709,45 @@ export const NEW_FIELDS_DATA: DataInterface = {
           'padding-left': '0.5rem',
           gap: '0.5rem',
         },
+      },
+      '900': {
+        defaultView: 1,
+        valRepresentation: 3,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+        fIcon: 'devices',
+        theme: {},
+      },
+      '600': {
+        defaultView: 1,
+        valRepresentation: 3,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+        fIcon: 'devices',
+        theme: {},
+      },
+      '500': {
+        defaultView: 1,
+        valRepresentation: 3,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+        fIcon: 'devices',
+        theme: {},
       },
     },
   ],
@@ -988,7 +1046,7 @@ export const NEW_FIELD_LIST: any = [
           visible: {
             isVisible: true,
           },
-          visibility: 3,
+          visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
           layout: {
             rows: 5,
             cols: 10,
@@ -1021,7 +1079,7 @@ export const NEW_FIELD_LIST: any = [
           visible: {
             isVisible: true,
           },
-          visibility: 3,
+          visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
           layout: {
             rows: 5,
             cols: 10,
@@ -1059,6 +1117,7 @@ export const NEW_FIELD_LIST: any = [
             cols: 10,
           },
           key: 'Text123',
+          visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         },
       },
     ],
@@ -1143,7 +1202,7 @@ export const NEW_FIELD_LIST: any = [
           visible: {
             isVisible: true,
           },
-          visibility: 3,
+          visibility: VISIBILITY_ENUM['VALUE'],
           layout: {
             rows: 1,
             cols: 1,

@@ -51,7 +51,10 @@
   <div class="grid-stack" id="bodyGridMM" (click)="$event.stopPropagation()">
     <div
       class="grid-stack-item sections"
-      *ngFor="let section of filterPolicy['body'] | keyvalue; let i = index"
+      *ngFor="
+        let section of filterPolicy['body'] | keyvalue: compareFn;
+        let i = index
+      "
       [attr.gs-x]="section.value['1240'].layout.x"
       [attr.gs-y]="section.value['1240'].layout.y"
       [attr.gs-w]="section.value['1240'].layout.cols"
@@ -82,6 +85,7 @@
             "
             [element]="section.value"
             [id]="i == 0 ? 'filters' : i == 1 ? 'groupBy' : 'saved'"
+            [isMagic]="isMagicModeEnabled"
           ></app-ui-builder>
         </ng-container>
       </div>

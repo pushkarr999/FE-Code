@@ -14,7 +14,6 @@ export class BackendService {
     private commonService: CommonService,
   ) {}
 
-  postmanMockUrl = 'https://cdf6eab1-58ec-437b-85c6-4b51be0c7997.mock.pstmn.io';
 
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
@@ -215,56 +214,12 @@ export class BackendService {
     });
   }
 
-  mockGetView(data: any): Observable<any> {
-    let headers: HttpHeaders = new HttpHeaders();
-    headers = headers.append('Content-Type', 'application/json');
-    return this.http.post<{
-      message: string;
-    }>(this.postmanMockUrl + '/getView', data, {
-      headers,
-      observe: 'response',
-    });
-  }
-
-  mockFirstRead(data: any): Observable<any> {
-    let headers: HttpHeaders = new HttpHeaders();
-    headers = headers.append('Content-Type', 'application/json');
-    return this.http.post<{
-      message: string;
-    }>(this.postmanMockUrl + '/firstRead', data, {
-      headers,
-      observe: 'response',
-    });
-  }
-
   readWidget(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
     }>(backendUrl + '/readWidget', data, {
-      headers,
-      observe: 'response',
-    });
-  }
-
-  mockSecondRead(data: any): Observable<any> {
-    let headers: HttpHeaders = new HttpHeaders();
-    headers = headers.append('Content-Type', 'application/json');
-    return this.http.post<{
-      message: string;
-    }>(this.postmanMockUrl + '/secondRead', data, {
-      headers,
-      observe: 'response',
-    });
-  }
-
-  mockGetWidgetViewMap(data: any): Observable<any> {
-    let headers: HttpHeaders = new HttpHeaders();
-    headers = headers.append('Content-Type', 'application/json');
-    return this.http.post<{
-      message: string;
-    }>(this.postmanMockUrl + '/getViewWidget', data, {
       headers,
       observe: 'response',
     });

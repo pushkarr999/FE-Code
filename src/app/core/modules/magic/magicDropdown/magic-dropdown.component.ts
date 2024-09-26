@@ -18,6 +18,16 @@ export class MagicDropdownComponent implements OnChanges {
   @Input() element!: FieldInterface;
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
   ngOnInit() {
+    console.log(
+      'property property of accordion ',
+      structuredClone(this.element),
+    );
+
+    // !TEMPORARILY DISABLING DEFAULTVIEW DROPDOWN
+    if (this.element.key?.includes('defaultView')) {
+      this.element.canEdit = false;
+    }
+
     if (this.element.elementType == 8) {
       this.element['isMultiSelect'] = true;
     } else {

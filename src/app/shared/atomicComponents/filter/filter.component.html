@@ -10,7 +10,7 @@
     <mat-icon class="searchIcon" svgIcon="search"></mat-icon>
     <input
       matInput
-      [placeholder]="element.label || ''"
+      [placeholder]="element.placeHolder || ''"
       [disabled]="isMagicModeEnabled"
       [(ngModel)]="element.fValue"
       (keyup.enter)="search(element)"
