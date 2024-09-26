@@ -39,14 +39,14 @@ export class CommonService {
   dbConfigDetails!: any;
   accessToken!: string;
   resourceId!: string;
-  widgetData!: any;
+  widgetData: any = {};
   refreshToken!: string;
   authDetail!: any;
   orgList!: any[];
   loginToken!: string;
   loginTokenType!: string;
   rememberMe!: boolean;
-  widgetPolicies!: any;
+  widgetPolicies: any = {};
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   navigationKey!: string;
   tempFieldsAndFieldViews = {
@@ -78,7 +78,8 @@ export class CommonService {
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
-
+  private fieldViewValRep = new Subject<any>();
+  private widgetDataListener = new BehaviorSubject<any>(null);
   private groupbyPaginationListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
@@ -126,7 +127,11 @@ export class CommonService {
   private filter!: { [key: string]: any };
 
   setWidgetPolicies(policies: any) {
-    this.widgetPolicies = policies;
+    for (let obj in policies) {
+      if (this.widgetPolicies[obj] == undefined) {
+        this.widgetPolicies[obj] = policies[obj];
+      }
+    }
   }
 
   getWidgetPolicies() {
@@ -142,7 +147,12 @@ export class CommonService {
   }
 
   setWidgetData(data: any) {
-    this.widgetData = data;
+    for (let obj in data) {
+      if (this.widgetData[obj] == undefined) {
+        this.widgetData[obj] = data[obj];
+      }
+    }
+    // this.widgetData = data;
   }
 
   getWidgetData() {
@@ -283,6 +293,13 @@ export class CommonService {
     return this.tempFieldsAndFieldViews;
   }
 
+  setWidgetDataListener(element: any) {
+    this.widgetDataListener.next(element);
+  }
+  getWidgetDataListener() {
+    return this.widgetDataListener.asObservable();
+  }
+
   setUpdate(element: any) {
     this.updateListener.next(element);
   }
@@ -291,6 +308,13 @@ export class CommonService {
   }
   updateCheckBoxListener(data: any) {
     this.checkBoxListener.next(data);
+  }
+
+  setFieldViewValRep(oldValue: any, newValue: any) {
+    this.fieldViewValRep.next({ oldValue, newValue });
+  }
+  getFieldViewValRep() {
+    return this.fieldViewValRep.asObservable();
   }
   getCheckBoxListener() {
     return this.checkBoxListener.asObservable();

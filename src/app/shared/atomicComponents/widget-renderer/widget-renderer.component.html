@@ -39,6 +39,7 @@
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
           "
           [resourceId]="widgetId"
+          [canvasId]="canvasId"
           [element]="item['1240']"
         ></app-icon>
 
@@ -108,6 +109,7 @@
         <app-button
           [element]="item"
           [resourceId]="widgetId"
+          [canvasId]="canvasId"
           [formControlName]="item.key"
           *ngIf="
             item.key &&

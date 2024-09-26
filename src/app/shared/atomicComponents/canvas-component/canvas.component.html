@@ -14,18 +14,24 @@
       <!-- [customStyle]="canvasTheme" -->
       <mat-icon
         [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        style="width: 16px"
         [svgIcon]="'save'"
         (click)="onSubmit()"
         class="buttonState"
       ></mat-icon>
       <mat-icon
         [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        style="width: 16px"
         [svgIcon]="'refresh'"
         class="buttonState"
       ></mat-icon>
       <!-- <mat-icon [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }" [svgIcon]="'kebab'"
       class="buttonState"></mat-icon> -->
-      <app-icon [element]="settingElement"></app-icon>
+      <app-icon
+        [resourceId]="element._id || ''"
+        style="width: 16px"
+        [element]="settingElement"
+      ></app-icon>
       <!-- [customStyle]="canvasTheme" -->
     </div>
   </div>
@@ -84,9 +90,11 @@
         >
           <app-widget-renderer
             [policy]="item"
+            [canvasId]="element.key"
             [element]="widgetPolicies[item._id].view"
             [viewMapId]="item.viewMapId"
             *ngIf="
+              widgetPolicies &&
               widgetPolicies[item._id] &&
               widgetPolicies[item._id].view &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==

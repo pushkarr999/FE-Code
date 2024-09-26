@@ -142,7 +142,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: {
-        fieldListTable: {
+        listTable: {
           label: 1,
           key: 1,
           type: 1,

@@ -29,6 +29,7 @@ import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
   VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -82,6 +83,7 @@ export class UiBuilderComponent {
   @Input() inlinePadding: number = 0;
   @Input() tabContainer: boolean = false;
   @Input() resourceId: string = '';
+  @Input() canvasId: string = '';
 
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
@@ -98,7 +100,7 @@ export class UiBuilderComponent {
   @Input() isFilter: boolean = false;
   @Input() isGroupBy: boolean = false;
   @Input() isSaved: boolean = false;
-  isMagic: boolean = false;
+  @Input() isMagic: boolean = false;
   child: { [key: string]: FieldInterface } = {};
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
@@ -173,7 +175,6 @@ export class UiBuilderComponent {
   >();
 
   ngOnInit(): void {
-    console.log('...inside init', this.gridKey, structuredClone(this.element));
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -1757,6 +1758,8 @@ export class UiBuilderComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       if (id == '3' && dropId == 'components') {
         fieldViews['1240']['layout'].rows = 2;
       }
@@ -1781,6 +1784,8 @@ export class UiBuilderComponent {
       droppedElement['1240']['layout'].y = itemComponent.y;
       droppedElement['1240']['layout'].rows = itemComponent.rows || 1;
       droppedElement['1240']['layout'].cols = itemComponent.cols || 1;
+      droppedElement['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
       console.log(
         'calling createExistingFieldViews',

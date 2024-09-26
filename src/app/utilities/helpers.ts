@@ -69,7 +69,7 @@ export const makeGridsterPolicy = (
   type: string | null = null,
   currentGroup: any = null,
 ) => {
-  console.log('Policy before updating ', structuredClone(policy));
+  console.log('Policy before updating ', structuredClone(policy), type);
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -165,19 +165,20 @@ export const makeGridsterPolicy = (
         if (type === 'group' && currentGroup != null) {
           if (policy[element].key !== undefined) {
             let data1 = data[policy[element].key || ''];
-            policy[element].fValue = data1.map((d1: any) => {
-              return { ...d1, group: structuredClone(currentGroup) };
-            });
+            if (Array.isArray(data1)) {
+              policy[element].fValue = data1.map((d1: any) => {
+                return {
+                  ...d1,
+                  groupby: structuredClone(currentGroup),
+                  groupId: 0,
+                  type: type,
+                };
+              });
+            }
           }
         } else {
           //THIS IS FOR MANY TO ONE FIELDS VALUE MAPPING
           if (policy[element].key !== undefined && policy[element].type == 7) {
-            console.log(
-              'Inseide the if',
-              data[policy[element].key || ''],
-              policy[element].key,
-            );
-
             if (
               data[policy[element].key || ''] !== undefined &&
               data[policy[element].key || ''] !== null
@@ -246,7 +247,12 @@ export const addChildsForGroupBy = (
         data: Array.isArray(data[policy[element].key || ''])
           ? data[policy[element].key || '']
           : [data[policy[element].key || '']],
-        parent: selectedGroupby != undefined ? selectedGroupby.value : null,
+        parent:
+          selectedGroupby != undefined
+            ? selectedGroupby.parent != undefined
+              ? selectedGroupby.parent + selectedGroupby.value
+              : selectedGroupby.value
+            : null,
         // &&
         // commonService.getPreviousSelectedGroupBy()?.value == null
         //   ? `${selectedGroupby.value}`
@@ -296,6 +302,8 @@ export const addDataToFvalue = (
       ' previousSelectedGroupBy ',
       previousSelectedGroupBy,
     );
+    let level =
+      selectedGroup?.groupId !== undefined ? selectedGroup?.groupId + 1 : 1;
     if (!!selectedGroup) {
       const selectedGroupByIndex = fValue.findIndex(
         (fV: any) => fV.value === selectedGroup.value,
@@ -308,7 +316,12 @@ export const addDataToFvalue = (
         groupByChild.data = groupByChild.data.map((dt: any) => {
           dt = { ...dt, parent: groupByChild.parent };
           if (type === 'group' && filter != null) {
-            dt = { ...dt, groupby: structuredClone(filter) };
+            dt = {
+              ...dt,
+              groupby: structuredClone(filter),
+              groupId: level,
+              type: groupByChild.type,
+            };
           }
           return dt;
         });
@@ -362,11 +375,11 @@ export const getFilteredData = (
 ) => {
   data = structuredClone(data);
   const newData: any = {};
-  // for (let key in data) {
-  //   if (fields.includes(key) || key == fieldKey) {
-  //     newData[key] = data[key];
-  //   }
-  // }
+  for (let key in data) {
+    if (fields.includes(key) || key == fieldKey) {
+      newData[key] = data[key];
+    }
+  }
   return newData;
 };
 
@@ -391,9 +404,10 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
 
 export function evaluateFunction(func: any, data: any) {
   try {
-    // console.log('evaluating function in helper ', func, data);
-    // const newData =  new Function(`return ${func}`)()(data);
-    return true;
+    //console.log('evaluating function in helper ', func, data);
+    const newData = new Function(`return ${func}`)()(data);
+    //console.log('New data after expr ', newData);
+    return newData;
   } catch {
     return data;
   }
@@ -715,7 +729,6 @@ export const getKeysFromObject = (
   tableElementKey?: string,
   tableKeys?: { key: string; elementType: number }[] | undefined,
   tableViewIds?: string[],
-  tableProjection?: any,
   canvasKeys?: any,
 ) => {
   if (mapObject !== undefined) {
@@ -762,13 +775,15 @@ export const getKeysFromObject = (
               canvasKeys,
             );
           } else if (mapObject[obj].elementType == 3) {
-            console.log('Found a canvas key', mapObject);
-
             if (
               canvasKeys !== undefined &&
               !canvasKeys.includes(mapObject[obj].key)
             )
               canvasKeys.push(mapObject[obj].key);
+            if (canvasKeys == undefined) {
+              canvasKeys = [];
+              canvasKeys.push(mapObject[obj].key);
+            }
             keys[mapObject[obj].key] = 1;
             getKeysFromObject(
               mapObject[obj].childs,
@@ -780,7 +795,6 @@ export const getKeysFromObject = (
               canvasKeys,
             );
           } else {
-            console.log('Reached here', mapObject[obj], obj);
             keys[mapObject[obj].key] = 1;
             getKeysFromObject(
               mapObject[obj].childs,
@@ -808,7 +822,6 @@ export const getKeysFromObject = (
           !isNotPresent(mapObject[obj].elementType) &&
           mapObject[obj].elementType == 1
         ) {
-          console.log('TABLEKEYS ', mapObject[obj]);
           keys[mapObject[obj].key] = {};
           tableKeys?.push({
             key: mapObject[obj].key,
@@ -865,7 +878,6 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
       canvasKeys,
     );
   }
@@ -878,7 +890,6 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
       canvasKeys,
     );
   }
@@ -891,7 +902,6 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
       canvasKeys,
     );
   }
@@ -1056,6 +1066,11 @@ export function getPartialEditValue(
       if (formFields[key] != validationValue[key]) {
         returnValue[key] = formFields[key];
       }
+    } else if (
+      validationValue == undefined ||
+      Object.keys(validationValue).length == 0
+    ) {
+      returnValue[key] = formFields[key];
     }
   }
   return returnValue;
@@ -1078,11 +1093,15 @@ export const areObjectsEqual = (obj1: any, obj2: any) => {
 };
 
 export function mergeArrayOfObjects(arr: any) {
-  return arr.reduce((result: any, obj: any) => {
-    const key = Object.keys(obj)[0]; // Get the key of the object
-    result[key] = obj[key]; // Assign the key-value pair to the result object
-    return result;
-  }, {});
+  if (arr) {
+    return arr.reduce((result: any, obj: any) => {
+      const key = Object.keys(obj)[0]; // Get the key of the object
+      result[key] = obj[key]; // Assign the key-value pair to the result object
+      return result;
+    }, {});
+  } else {
+    return {};
+  }
 }
 
 // Function above this not working so using this
@@ -1541,4 +1560,50 @@ export function insertRectangles(
     }
   }
   return placedRectangles;
+}
+
+export function findAndInsertWidgetViewMaps(
+  widgetViewMaps: any,
+  completeViewMap: any,
+  result: any,
+) {
+  for (let key in completeViewMap) {
+    if (completeViewMap.hasOwnProperty(key)) {
+      // If the object has a 'viewMapId', push it to the array
+      if (completeViewMap[key] && completeViewMap[key].viewMapId) {
+        result.push(completeViewMap[key].viewMapId);
+      }
+
+      // Recursively search the 'childs' property if it exists
+      if (completeViewMap[key] && completeViewMap[key].childs) {
+        findAndInsertWidgetViewMaps(
+          widgetViewMaps,
+          completeViewMap[key].childs,
+          result,
+        );
+      }
+    }
+  }
+}
+
+export function returnFieldPresentInViewMap(fieldId: string, policy: any): any {
+  for (let key in policy) {
+    if (policy.hasOwnProperty(key)) {
+      // If the object has the 'fieldId', return it
+      if (key === fieldId) {
+        return policy[key];
+      }
+
+      // Recursively search the 'childs' property if it exists
+      if (policy[key] && policy[key].childs) {
+        const result = returnFieldPresentInViewMap(fieldId, policy[key].childs);
+        if (result !== undefined) {
+          return result; // Return only if the field is found in the recursive call
+        }
+      }
+    }
+  }
+
+  // Return undefined if no match is found after checking all levels
+  return undefined;
 }

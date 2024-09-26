@@ -25,6 +25,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() element: any;
   @Input() viewMapId: string = '';
   @Input() policy: any;
+  @Input() canvasId: any;
+
+  editMode!: boolean;
 
   editMode!: boolean;
 
@@ -363,9 +366,16 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   removeWidget(element: FieldInterface) {
-    console.log('These are the info', element, this.widgetId);
-    if (element.resourceId == this.widgetId)
-      this.commonService.setWidgetDeleteListener(this.policy);
+    console.log('These are the info', element, this.widgetId, this.canvasId);
+    if (
+      element.resourceId == this.widgetId &&
+      element.canvasId == this.canvasId
+    ) {
+      let widgetCardObject = structuredClone(this.policy);
+      widgetCardObject['resourceId'] = this.widgetId;
+      widgetCardObject['canvasId'] = this.canvasId;
+      this.commonService.setWidgetDeleteListener(widgetCardObject);
+    }
   }
   calculateHeight(heightPercentage: number, id: string): number {
     // Get the body element which has the chart/widget

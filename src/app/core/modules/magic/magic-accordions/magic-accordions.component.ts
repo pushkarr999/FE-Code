@@ -63,46 +63,52 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '11',
+        key: 11,
         label: 'Text Box',
         valRepresentation: 11,
         canEdit: true,
       },
 
       {
-        key: '0',
+        key: 0,
         label: 'Text',
         valRepresentation: 0,
         canEdit: true,
       },
       {
-        key: '8',
+        key: 8,
         label: 'Chip',
         valRepresentation: 8,
         canEdit: true,
       },
       {
-        key: '12',
+        key: 12,
         label: 'Text Area',
         valRepresentation: 12,
         canEdit: true,
       },
       {
-        key: '28',
+        key: 28,
         label: 'Code Editor',
         valRepresentation: 28,
         canEdit: true,
       },
       {
-        key: '29',
+        key: 29,
         label: 'Password Text Box ',
         valRepresentation: 29,
         canEdit: true,
       },
       {
-        key: '30',
+        key: 30,
         label: 'Text Box with Copy',
         valRepresentation: 30,
+        canEdit: true,
+      },
+      {
+        key: 20,
+        label: 'Dropdown',
+        valRepresentation: 20,
         canEdit: true,
       },
     ],
@@ -115,25 +121,25 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '20',
+        key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
         canEdit: true,
       },
       {
-        key: '20',
+        key: 20,
         label: 'Multi Dropdown',
         valRepresentation: 20,
         canEdit: true,
       },
       {
-        key: '6',
+        key: 6,
         label: 'Check Box',
         valRepresentation: 6,
         canEdit: true,
       },
       {
-        key: '13',
+        key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
         canEdit: true,
@@ -148,13 +154,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '11',
+        key: 11,
         label: 'Text Box',
         valRepresentation: 11,
         canEdit: true,
       },
       {
-        key: '0',
+        key: 0,
         label: 'Text',
         valRepresentation: 0,
         canEdit: true,
@@ -171,19 +177,19 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
     valueOptions: [
       {
-        key: '6',
+        key: 6,
         label: 'Check Box Single Select',
         valRepresentation: 6,
         canEdit: true,
       },
       {
-        key: '19',
+        key: 19,
         label: 'Toggle Button',
         valRepresentation: 19,
         canEdit: true,
       },
       {
-        key: '13',
+        key: 13,
         label: 'Radio Button',
         valRepresentation: 13,
         canEdit: true,
@@ -198,25 +204,25 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '16',
+        key: 16,
         label: 'Date',
         valRepresentation: 16,
         canEdit: true,
       },
       {
-        key: '17',
+        key: 17,
         label: 'Time',
         valRepresentation: 17,
         canEdit: true,
       },
       {
-        key: '18',
+        key: 18,
         label: 'Date and Time',
         valRepresentation: 18,
         canEdit: true,
       },
       {
-        key: '0',
+        key: 0,
         label: 'Text',
         valRepresentation: 0,
         canEdit: true,
@@ -231,7 +237,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '1',
+        key: 20,
         label: 'Dropdown',
         valRepresentation: 20,
         canEdit: true,
@@ -246,7 +252,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: '1',
+        key: 1,
         label: 'Relation',
         canEdit: true,
       },
@@ -260,7 +266,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.defaultView',
     valueOptions: [
       {
-        key: '1',
+        key: 1,
         label: 'Jacob',
         canEdit: true,
       },
@@ -593,10 +599,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           el.setAttribute('key', field.key);
 
           let jsonString = JSON.stringify(field.typeId);
-
-          // Replace double quotes with single quotes to match the original format
-          jsonString = jsonString.replace(/"/g, "'");
-          el.setAttribute('typeId', jsonString);
+          if (jsonString) {
+            // Replace double quotes with single quotes to match the original format
+            jsonString = jsonString.replace(/"/g, "'");
+            el.setAttribute('typeId', jsonString);
+          }
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }

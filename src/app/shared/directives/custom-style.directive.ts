@@ -21,10 +21,15 @@ export class CustomStyleDirectives implements OnInit {
     // console.log("Custom Style received for", this.element)
     if (this.element) {
       //checks if element has theme object to construct css class
-      const theme =
+      let theme =
         this.element.theme ||
         (this.element['1240'] ? this.element['1240'].theme : '');
       if (theme) {
+        //Checking if theme is string, converting string to object
+        if (typeof theme === 'string') {
+          theme = this.convertStyleStringToObject(theme);
+        }
+
         //generate 4 digit random number to attach with key to form a unique class name
         const randomNumber = Math.floor(1000 + Math.random() * 9000).toString();
         let key =
@@ -47,5 +52,24 @@ export class CustomStyleDirectives implements OnInit {
         this.renderer.appendChild(this.elRef.nativeElement, style);
       }
     }
+  }
+
+  convertStyleStringToObject(styleString: string): Record<string, string> {
+    const styleObject: Record<string, string> = {};
+    const styleArray = styleString
+      .trim()
+      .replace(/[\{\}]/g, '')
+      .split(';');
+
+    styleArray.forEach((style) => {
+      if (style) {
+        const [property, value] = style.split(':').map((part) => part.trim());
+        if (property && value) {
+          styleObject[property] = value;
+        }
+      }
+    });
+
+    return styleObject;
   }
 }

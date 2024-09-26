@@ -53,6 +53,7 @@ export default interface FieldInterface {
     canEdit?: boolean;
   }>;
   placeholder?: string;
+  placeHolder?: string;
   sId?: string;
   dashId?: string;
   sTime?: number;
@@ -70,6 +71,7 @@ export default interface FieldInterface {
   valueType?: number;
   visible?: any;
   fIcon?: string;
+  help?: string;
   fieldType?: string;
   rekey?: string;
   unit?: string;
@@ -124,6 +126,10 @@ export default interface FieldInterface {
   };
   relation?: {
     source: string;
+    localKey?: string;
+    projectionKey?: string;
+    queryKey?: string;
+    expr?: string;
   };
   groupChild?: { [key: string]: any };
   expr?: {
@@ -134,4 +140,5 @@ export default interface FieldInterface {
   systemField?: boolean;
   defaultView?: number;
   resourceId?: string;
+  canvasId?: string;
 }

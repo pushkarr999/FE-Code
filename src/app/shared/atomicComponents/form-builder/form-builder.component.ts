@@ -34,6 +34,7 @@ import {
   TYPE_ENUM_ICON,
   VALUE_TYPE_ENUM,
   VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import {
   convertArrayToObject,
@@ -140,9 +141,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
+  fieldViewValRepSubscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
+  @Input() activeTab!: number;
+  @Input() selectedElement!: any;
+  activeTabIndex: number = 0;
 
   // Store a reference to the dynamically created style element
   dynamicallyAddedStyle!: any;
@@ -279,7 +284,36 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.commonService.pushGlobalSave(returnValue, this.element.key);
       }
     });
+    this.fieldViewValRepSubscription = this.commonService
+      .getFieldViewValRep()
+      .subscribe((data: any) => {
+        let policyKeys = Object.keys(this.gridsterPolicy);
+        policyKeys.forEach((key: string) => {
+          if (this.gridsterPolicy[key].key == data.oldValue.key) {
+            console.log(
+              'got data from magic-navbar in formbuilder',
+              data,
+              this.element,
+              this.gridsterPolicy,
+              data.oldValue.key,
+              Object.keys(this.gridsterPolicy),
+            );
+            if (
+              data.newValue['1240'].layout.rows >
+              data.oldValue['1240'].layout.rows
+            ) {
+              console.log('form drop called');
 
+              this.commonService.setHandleFormDrop(this.element._id || '');
+            } else if (
+              data.newValue['1240'].layout.rows <
+              data.oldValue['1240'].layout.rows
+            ) {
+              this.commonService.setHandleFormDelete(this.element._id || '');
+            }
+          }
+        });
+      });
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
@@ -661,6 +695,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ngOnDestroy() {
     if (this.subscription) this.subscription.unsubscribe();
 
+    if (this.fieldViewValRepSubscription)
+      this.fieldViewValRepSubscription.unsubscribe();
+
     if (this.widgetDragStartSubscription)
       this.widgetDragStartSubscription.unsubscribe();
 
@@ -768,8 +805,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private initializeGridStack(): void {
     if (this.element.key !== undefined) {
       let element = document.getElementById(this.element.key);
+      let totalHeight = 0;
 
-      console.log('This is the gridstack', element);
+      console.log('This is the gridstack', element, this.gridsterPolicy);
+      Object.keys(this.gridsterPolicy).forEach((key) => {
+        totalHeight = totalHeight + this.gridsterPolicy[key][1240].layout.rows;
+      });
+      console.log('total height', totalHeight);
 
       if (element) {
         if (this.grid) {
@@ -785,8 +827,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           disableResize: true,
           cellHeight: 48,
           margin: 0,
-          minRow: policyKeys.length + 1,
-          maxRow: policyKeys.length + 1,
+          minRow: totalHeight + 1,
+          maxRow: totalHeight + 1,
           float: false,
           acceptWidgets: function (el) {
             let id = el.getAttribute('id') || '0';
@@ -1393,7 +1435,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
-      console.log(item, 'thisisitemman');
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
+      console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
       if (id == '5') this.openValOptionsDialog(fields, fieldViews, item.action);
       else if (id == '6' || id == '7' || id == '8' || id == '9') {
         this.openRelatedDialog(fields, fieldViews, id);
@@ -1411,6 +1455,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item['layout'].y = itemComponent.y;
       item['layout'].cols = itemComponent.cols;
       item['layout'].rows = itemComponent.rows;
+      item['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
       this.createExistingFieldViews(itemComponent, item);
     } else {
@@ -1792,15 +1837,34 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         break;
       default:
-        returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
-            {
-              value: item.fValue,
-              disabled: !item?.canEdit,
-            },
-            [],
-          ),
-        });
+        console.log(
+          'Default case for valueType',
+          item.fValue,
+          item.key,
+          item.type,
+        );
+        if (item.type === 8 && /^access.(view|control)$/g.test(item.key)) {
+          console.log('Item key hereeeeeeeee ', item.key);
+          returnGroup = this.formBuilder.group({
+            [item.key]: new FormControl(
+              {
+                value: item.fValue.map((val: any) => val._id),
+                disabled: !item?.canEdit,
+              },
+              [],
+            ),
+          });
+        } else {
+          returnGroup = this.formBuilder.group({
+            [item.key]: new FormControl(
+              {
+                value: item.fValue,
+                disabled: !item?.canEdit,
+              },
+              [],
+            ),
+          });
+        }
         break;
     }
     return returnGroup;
@@ -1868,7 +1932,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       for (let item of this.fieldsFormArray.value) {
         let currKey;
         currKey = Object.keys(item)[0];
-        console.log('Current key ', currKey, ' items key ', item);
         if (currKey && item[currKey] !== undefined) {
           for (const policyKey in this.gridsterPolicy) {
             if (this.gridsterPolicy[policyKey].key === currKey) {
@@ -1880,7 +1943,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
                   inputValue.length > 0
                 ) {
-                  if (!this.isNumeric(inputValue)) {
+                  console.log(
+                    'in validation of integer',
+                    inputValue.includes('.'),
+                  );
+                  if (!this.isNumeric(inputValue || inputValue.includes('.'))) {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.label} should be an integer`;
                     } else {
@@ -1895,7 +1962,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   inputValue !== null &&
                   inputValue?.length > 0
                 ) {
-                  if (!this.isFloat(inputValue)) {
+                  if (this.isNumeric(inputValue)) {
+                    item[currKey] = parseFloat(inputValue);
+                  }
+                  if (Number.isInteger(parseFloat(inputValue))) {
+                    item[currKey] = parseFloat(item[currKey]).toFixed(1);
+                    console.log(
+                      'converting to float',
+                      typeof item[currKey],
+                      parseFloat(item[currKey]).toFixed(1),
+                    );
+                  } else if (
+                    typeof inputValue == 'boolean' ||
+                    typeof inputValue == 'string'
+                  ) {
+                    console.log('entered value is a string/boolean');
+
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.label} should be a float`;
                     } else {
@@ -1910,26 +1992,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
-                  if (typeof inputValue !== 'boolean') {
+                  console.log('in validation of boolean', typeof inputValue);
+                  if (inputValue !== 'true' && inputValue !== 'false') {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.label} should be a boolean`;
                     } else {
                       errorMsg += `${policyItem.label} should be a boolean`;
                     }
-                    // this.throwError('not a boolean value');
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'string' &&
                   inputValue?.length > 0
                 ) {
-                  if (typeof inputValue !== 'string') {
-                    if (errorMsg.length > 0) {
-                      errorMsg += `, ${policyItem.label} should be a string`;
-                    } else {
-                      errorMsg += `${policyItem.label} should be a string`;
-                    }
-                    // this.throwError('not a string value');
-                  }
+                  console.log('in validation of string', typeof inputValue);
+                  item[currKey] = inputValue;
                 }
 
                 if (errorMsg && errorMsg.length > 0) {
@@ -1949,13 +2025,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
 
       const editMode = this.commonService.getEditMode();
-
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
       );
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      console.log('Old valuee', oldValue, newValue, returnValue);
 
       item.fValue = returnValue;
 
@@ -1986,19 +2060,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     data['_id'] = this.commonService.getResourceID();
     const updateData: any = {
       orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      data: [unflattenObject(data)],
+      data: [data],
       collection: this.collection,
       action: 1,
       viewMapId: this.viewMapId.substring(0, 8),
       // query: [['_id', 'in', [this.resourceId]]],
     };
 
-    if (this.viewMapType !== undefined) {
-      updateData['typeId'] = this.viewMapType;
+    if (this.collection != 'fields') {
+      if (this.viewMapType !== undefined) {
+        updateData['typeId'] = this.viewMapType;
+      }
     }
+
     console.log('This is the payload', updateData);
     this.isLoading = true;
     this.backendService.updateAPI(updateData).subscribe(
