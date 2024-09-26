@@ -1562,3 +1562,25 @@ export function findAndInsertWidgetViewMaps(
     }
   }
 }
+
+export function returnFieldPresentInViewMap(fieldId: string, policy: any): any {
+  for (let key in policy) {
+    if (policy.hasOwnProperty(key)) {
+      // If the object has the 'fieldId', return it
+      if (key === fieldId) {
+        return policy[key];
+      }
+
+      // Recursively search the 'childs' property if it exists
+      if (policy[key] && policy[key].childs) {
+        const result = returnFieldPresentInViewMap(fieldId, policy[key].childs);
+        if (result !== undefined) {
+          return result; // Return only if the field is found in the recursive call
+        }
+      }
+    }
+  }
+
+  // Return undefined if no match is found after checking all levels
+  return undefined;
+}

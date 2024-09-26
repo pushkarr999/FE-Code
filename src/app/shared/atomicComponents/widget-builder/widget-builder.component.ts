@@ -5,6 +5,7 @@ import {
   Input,
   OnDestroy,
   OnInit,
+  SimpleChange,
 } from '@angular/core';
 import { EChartsOption } from 'echarts';
 import * as echarts from 'echarts';
@@ -29,6 +30,7 @@ export class WidgetBuilderComponent
   resizeTimeout!: ReturnType<typeof setTimeout>;
   widgetTypeId: string = '';
   widgetResizeListener!: Subscription;
+  widgetDataListener!: Subscription;
 
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
@@ -43,14 +45,6 @@ export class WidgetBuilderComponent
     private commonService: CommonService
   ) {}
   ngOnInit(): void {
-    console.log(
-      '$widgetBuilder Init ',
-      this.widgetData,
-      this.widgetCardId,
-      this.option,
-      this.commonService.getWidgetData()
-    );
-
     let widgetData = this.commonService.getWidgetData()[this.widgetCardId];
     if (widgetData) {
       this.widgetTypeId = widgetData['widgettypes_id'];
@@ -65,10 +59,24 @@ export class WidgetBuilderComponent
           if (this.widget) this.widget.resize();
         }
       });
+
+    this.widgetDataListener = this.commonService
+      .getWidgetDataListener()
+      .subscribe((id: string) => {
+        console.log('This is getWidget Data Listener', id, this.widgetCardId);
+
+        if (id == this.widgetCardId && this.widget && this.widgetHTMLElement) {
+          this.option = this.widgetData.options;
+
+          this.widget.setOption(this.option);
+        }
+      });
   }
   ngOnDestroy(): void {
     this.widgetResizeListener?.unsubscribe();
+    this.widgetDataListener?.unsubscribe();
   }
+
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
       'widget' + this.widgetCardId
@@ -79,11 +87,12 @@ export class WidgetBuilderComponent
       if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
         this.widget = echarts.init(this.widgetHTMLElement);
         this.option = this.widgetData.options;
-        this.widget.setOption(this.option);
+
+        if (this.option) this.widget.setOption(this.option);
+        else {
+          console.log('This is getWidget data with value null');
+        }
       }
     }, 1000);
-    // setTimeout(() => {
-    //   this.widget.resize();
-    // }, 2000);
   }
 }

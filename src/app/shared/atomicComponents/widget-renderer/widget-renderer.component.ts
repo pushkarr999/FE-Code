@@ -25,6 +25,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() element: any;
   @Input() viewMapId: string = '';
   @Input() policy: any;
+  @Input() canvasId: any;
 
   editMode!: boolean;
 
@@ -44,7 +45,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   listeningGridEvents!: boolean;
   constructor(
     private commonService: CommonService,
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) {}
   getObjectValues(obj: any): any[] {
     // return policy as array
@@ -68,7 +69,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         }
       });
     this.editMode = this.commonService.getCanvasState(
-      this.policy.key as string,
+      this.policy.key as string
     );
   }
   ngOnDestroy(): void {
@@ -100,7 +101,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     this.commonService.setCanvasState(
       this.policy.key as string,
-      element.fValue,
+      element.fValue
     );
   }
 
@@ -111,7 +112,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     console.log(
       'This is the gridstack initializeGridStack in widget',
-      headerElement,
+      headerElement
     );
 
     if (headerElement) {
@@ -159,7 +160,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       // );
       console.log(
         'Initializing gridstack initializeGridStack',
-        this.gridHeader,
+        this.gridHeader
       );
 
       // // if (this.magicModeEnabled && !this.listeningGridEvents) {
@@ -251,8 +252,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode,
-        ) => {},
+          newWidget: GridStackNode
+        ) => {}
       );
       this.gridHeader.on(
         'dragstart',
@@ -276,7 +277,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
           this.dynamicallyAddedStyle = styleElement;
           // this.commonService.setWidgetDragStart(event, el);
-        },
+        }
       );
       this.gridHeader.on(
         'dragstop',
@@ -290,7 +291,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           //   this.dynamicallyAddedStyle = null; // Reset reference
           //   console.log('removed reorder placeholder');
           // }
-        },
+        }
       );
     }
   }
@@ -322,8 +323,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode,
-        ) => {},
+          newWidget: GridStackNode
+        ) => {}
       );
       this.gridBody.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
@@ -361,14 +362,21 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   removeWidget(element: FieldInterface) {
-    console.log('These are the info', element, this.widgetId);
-    if (element.resourceId == this.widgetId)
-      this.commonService.setWidgetDeleteListener(this.policy);
+    console.log('These are the info', element, this.widgetId, this.canvasId);
+    if (
+      element.resourceId == this.widgetId &&
+      element.canvasId == this.canvasId
+    ) {
+      let widgetCardObject = structuredClone(this.policy);
+      widgetCardObject['resourceId'] = this.widgetId;
+      widgetCardObject['canvasId'] = this.canvasId;
+      this.commonService.setWidgetDeleteListener(widgetCardObject);
+    }
   }
   calculateHeight(heightPercentage: number, id: string): number {
     // Get the body element which has the chart/widget
     const bodyElement = document.getElementById(
-      this.policy._id + 'rendererBody',
+      this.policy._id + 'rendererBody'
     );
     // Get the widget element whose height has to be fixed.
     const widgetElement = document.querySelector(`[widgetId="${id}"]`);

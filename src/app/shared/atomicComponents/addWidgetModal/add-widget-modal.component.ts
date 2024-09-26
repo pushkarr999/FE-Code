@@ -6,6 +6,8 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { insertRectangles, isNotPresent } from 'src/app/utilities/helpers';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-add-widget-modal',
@@ -16,8 +18,9 @@ export class AddWidgetModalComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
+    private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   displayedColumns: string[] = ['check', 'name'];
@@ -61,10 +64,18 @@ export class AddWidgetModalComponent {
   selectedWidgetsTypeId: any = {};
   dataSource: any = [];
 
-  dataToBeUpdated: any = {};
+  dataToBeUpdated: any = {
+    resource: {},
+    widgetViewMaps: [],
+    resourceViewMapView: {},
+    fields: [],
+    fieldViews: [],
+  };
+  collection = '';
 
   ngOnInit() {
     console.log('This is the data', this.data);
+    this.collection = this.data.collection;
     this.data.widgets.forEach((widget: any) => {
       this.alreadyAddedWidgets.push(...widget.value);
     });
@@ -109,7 +120,7 @@ export class AddWidgetModalComponent {
       },
       (error: any) => {
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -124,7 +135,7 @@ export class AddWidgetModalComponent {
       let data: any = {};
 
       data[dashboardData.canvasKey] = this.alreadyAddedWidgets.concat(
-        this.selectedWidgets,
+        this.selectedWidgets
       );
 
       //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
@@ -144,18 +155,21 @@ export class AddWidgetModalComponent {
       data['_id'] = dashboardData['_id'];
       this.dataToBeUpdated['resource'] = data;
 
-      console.log('This is the button', data, dashboardData);
       const userCredentials = this.commonService.getUserCredentials();
-      const viewMapData = {
+      const viewMapData: any = {
         orgs_id: userCredentials.orgId,
         // departments_id: '00000001',
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         data: [data],
-        collection: 'dashboards',
+        collection: this.collection,
         viewMapId: dashboardData.viewMapId,
         action: 1,
       };
+
+      if (this.data.typeId !== undefined && this.data.typeId !== '') {
+        viewMapData['typeId'] = this.data.typeId;
+      }
 
       this.backendService.updateAPI(viewMapData).subscribe(
         (result) => {
@@ -164,7 +178,11 @@ export class AddWidgetModalComponent {
         },
         (error) => {
           console.log('!! error from updateAPI', error);
-        },
+          this.showToaster(
+            { isError: true },
+            'Failed to add widget. Please try again.'
+          );
+        }
       );
     }
   }
@@ -173,7 +191,7 @@ export class AddWidgetModalComponent {
     console.log('These are selected widgets', selectedWidgets);
     let viewMaps: any = {};
     let fetchedViewMaps = -1;
-    this.commonService.setGraphicLoader(true);
+    this.commonService.setGraphicData({ isLoading: true, data: null });
     this.dialogRef.close();
     selectedWidgets.forEach((widgetId: string, index: number) => {
       const userCredentials = this.commonService.getUserCredentials();
@@ -192,15 +210,16 @@ export class AddWidgetModalComponent {
           console.log(
             '!! response from getView',
             result,
-            this.alreadyAddedWidgets,
+            this.alreadyAddedWidgets
           );
           fetchedViewMaps++;
           viewMaps[widgetId] = result.result.viewmaps[0];
+          this.dataToBeUpdated['widgetViewMaps'].push(viewMaps[widgetId]);
           console.log(
             'These are the total viewMaps',
             viewMaps,
             selectedWidgets,
-            index,
+            index
           );
 
           if (fetchedViewMaps == selectedWidgets.length - 1) {
@@ -209,9 +228,12 @@ export class AddWidgetModalComponent {
         },
         (err) => {
           this.isLoading = false;
-
+          this.showToaster(
+            { isError: true },
+            'Failed to add widget. Please try again.'
+          );
           console.log('!! error from getViewMap', err);
-        },
+        }
       );
     });
   }
@@ -222,7 +244,7 @@ export class AddWidgetModalComponent {
     let fieldData = {
       type: 15,
       dbConfig: {
-        source: 'dashboards',
+        source: this.collection,
         index: false,
         dbType: 0,
         primaryKey: '_id',
@@ -252,15 +274,22 @@ export class AddWidgetModalComponent {
       (result: any) => {
         console.log('!! response from write', result.data);
         result.data.forEach((field: any) => {
-          if (viewMaps[field.data.value])
+          if (viewMaps[field.data.value]) {
             fieldToViewMapMapping[field.data._id] = viewMaps[field.data.value];
+          }
+
+          this.dataToBeUpdated['fields'].push(field.data);
         });
 
         this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
       },
       (error) => {
+        this.showToaster(
+          { isError: true },
+          'Failed to add widget. Please try again.'
+        );
         console.log('!! error from write', error);
-      },
+      }
     );
   }
 
@@ -315,7 +344,7 @@ export class AddWidgetModalComponent {
         index,
         fields[index],
         fields,
-        newPositions[index],
+        newPositions[index]
       );
 
       if (fields[index] && newPositions[index]) {
@@ -345,7 +374,7 @@ export class AddWidgetModalComponent {
       (result: any) => {
         result.data.forEach((fieldView: any) => {
           console.log('These are the result', viewMapObjects, fieldView.data);
-
+          this.dataToBeUpdated['fieldViews'].push(fieldView.data);
           if (viewMapObjects[fieldView.data.fields_id]) {
             viewMapObjects[fieldView.data.fields_id]['fieldviews_id'] =
               fieldView.data._id;
@@ -360,8 +389,12 @@ export class AddWidgetModalComponent {
         console.log('!! response from write', result.data, viewMapObjects);
       },
       (error) => {
+        this.showToaster(
+          { isError: true },
+          'Failed to add widget. Please try again.'
+        );
         console.log('!! error from write', error);
-      },
+      }
     );
 
     console.log('These are the new positions', newPositions);
@@ -369,10 +402,16 @@ export class AddWidgetModalComponent {
 
   insertWidgetsIntoViewMap(viewMapObjects: any) {
     let viewMapUpdated = structuredClone(this.data.dashboard.viewMap.view);
+    console.log(
+      'This is insert into viewMap object',
+      viewMapObjects,
+      viewMapUpdated.body,
+      this.data.dashboard.canvasKey
+    );
     this.viewMapHelperFunction(
       viewMapUpdated.body,
       this.data.dashboard.canvasKey,
-      viewMapObjects,
+      viewMapObjects
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -395,14 +434,35 @@ export class AddWidgetModalComponent {
       (result) => {
         console.log('!! response from updateAPI', result);
         // this.dialogRef.close();
-        this.commonService.setGraphicLoader(false);
+        this.dataToBeUpdated['resourceViewMapView'] = viewMapUpdated;
+        console.log('!! response from updateAPI', result, this.dataToBeUpdated);
+        this.commonService.setGraphicData({
+          isLoading: false,
+          data: this.dataToBeUpdated,
+        });
+        this.showToaster({ isSuccess: true }, 'Widget added successfully!');
       },
       (error) => {
         console.log('!! error from updateAPI', error);
-      },
+        this.showToaster(
+          { isError: true },
+          'Failed to add widget. Please try again.'
+        );
+      }
     );
   }
 
+  showToaster(toasterData: any, title: string) {
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        title: title,
+        ...toasterData,
+      },
+    });
+  }
   viewMapHelperFunction(viewMap: any, canvasKey: string, viewObj: any) {
     if (viewMap !== undefined) {
       for (let obj in viewMap) {
@@ -427,7 +487,7 @@ export class AddWidgetModalComponent {
           !isNotPresent(viewMap[obj].childs) &&
           viewMap[obj].childs !== undefined
         ) {
-          this.viewMapHelperFunction(viewMap[obj].childs, canvasKey, obj);
+          this.viewMapHelperFunction(viewMap[obj].childs, canvasKey, viewObj);
         }
       }
     }

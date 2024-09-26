@@ -3,7 +3,7 @@
   [ngClass]="[
     autoHeight ? '' : 'fullHeight',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
-    inlinePadding > 0 ? 'scroll' : '',
+    inlinePadding > 0 ? 'scroll' : ''
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -36,10 +36,10 @@
       id == "filters"
         ? " Filters"
         : id == "groupBy"
-          ? " Groups"
-          : id == "saved"
-            ? " Saved Searches"
-            : " Data"
+        ? " Groups"
+        : id == "saved"
+        ? " Saved Searches"
+        : " Data"
     }}
   </div>
 
@@ -69,10 +69,7 @@
             : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
 
         'padding-inline': inlinePadding + 'rem',
-        height:
-          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
-            ? '100%'
-            : 'auto',
+
       }"
     >
       <ng-container *ngIf="item.value && item.value['1240']">
@@ -85,7 +82,7 @@
             !item.value['1240'].visible.isVisible &&
             showHiddenElements
               ? 'hiddenElement'
-              : '',
+              : ''
           ]"
           *ngIf="
             item.value['1240'].layout !== undefined &&
@@ -121,6 +118,7 @@
           <app-button
             [element]="item.value['1240']"
             [resourceId]="resourceId"
+            [canvasId]="canvasId"
           ></app-button>
         </div>
         <div

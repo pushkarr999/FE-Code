@@ -134,4 +134,5 @@ export default interface FieldInterface {
   systemField?: boolean;
   defaultView?: number;
   resourceId?: string;
+  canvasId?: string;
 }

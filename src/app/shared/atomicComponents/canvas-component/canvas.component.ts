@@ -48,15 +48,27 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   };
   settingElement: FieldInterface = {
     fValue: 'kebab',
+    theme: {
+      width: '16px',
+    },
     childs: {
       addBtn: {
         valRepresentation: 2,
         label: 'Add',
         isVisible: true,
+
         1240: {
           label: 'Add',
           valRepresentation: 2,
           visible: { isVisible: true },
+          cta: {
+            click: {
+              type: 0,
+              detail: {
+                url: 'addWidgetModalInDetail',
+              },
+            },
+          },
           layout: {
             x: 0,
             y: 0,
@@ -109,11 +121,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
-    console.log(
-      'These are the policies',
-      this.widgetPolicies,
-      this.element.childs
-    );
 
     this.ctaSubscription = this.commonService
       .getCtaListener()
@@ -317,7 +324,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  toggleEditWidgetHeader(toggleElement: FieldInterface) {
+  toggleEditWidgetHeader(element: FieldInterface) {
     this.grid.enable();
   }
 

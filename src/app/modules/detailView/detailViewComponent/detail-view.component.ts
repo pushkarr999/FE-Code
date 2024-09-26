@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, ElementRef } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
@@ -11,6 +12,7 @@ import { GridItemHTMLElement, GridStack, GridStackOptions } from 'gridstack';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidgetModal/add-widget-modal.component';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   convertArrayToObject,
@@ -23,6 +25,8 @@ import {
   isNotPresent,
   makeGridsterPolicy,
   newGETFormat,
+  removeFromViewMap,
+  returnFieldPresentInViewMap,
   showAPIStatus,
   unflattenObject,
 } from 'src/app/utilities/helpers';
@@ -55,7 +59,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   fields!: FieldInterface[];
   fieldViews!: FieldInterface[];
   data: any;
-
+  entireCommonViewMap: any;
+  entireTypeViewMap: any;
   genericFields!: any[];
   genericFieldViews!: FieldInterface[];
   genericdata: any;
@@ -92,6 +97,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   magicListener!: Subscription;
   canvasKeysInCommon: any;
   widgetViewMapsInCommon: any = [];
+  widgetDataPerCanvasKeyInCommon: any = {};
+  widgetDataPerCanvasKeyInType: any = {};
   getTriggerGetViewMapSubscription!: Subscription;
   commonViewMapSubscription!: Subscription;
   gridstackOptions: GridStackOptions = {
@@ -124,10 +131,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   canvasKeysInType: any;
   widgetFieldsInType: any;
   widgetViewMaps: any = [];
-
+  widgetDeleteSubscription!: Subscription;
   ngOnInit(): void {
     console.log('Detail View is not init');
 
+    this.widgetDeleteSubscription = this.commonService
+      .getWidgetDeleteListener()
+      .subscribe((policy: any) => {
+        console.log('Delete this widget ', policy);
+        this.deleteWidgetField(policy);
+      });
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
     }
@@ -242,6 +255,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     if (this.subscription) this.subscription.unsubscribe();
+    if (this.widgetDeleteSubscription)
+      this.widgetDeleteSubscription.unsubscribe();
 
     if (this.pageListener) this.pageListener.unsubscribe();
 
@@ -260,6 +275,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         const functionName: string = element.cta['click'].detail?.url;
 
         switch (functionName) {
+          case 'addWidgetModalInDetail':
+            this.addWidgetModal(element);
+            break;
           case 'updateAPI':
             this.updateAPI(element);
             break;
@@ -281,7 +299,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private route: Router,
     private activatedRoute: ActivatedRoute,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private dialog: MatDialog
   ) {}
 
   getViewMap(
@@ -342,12 +361,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             completeViewMap = data;
             this.viewMapId = data._id;
             this.viewMapType = data.type;
-
+            this.entireTypeViewMap = structuredClone(data);
             this.viewMapTypes[1] = { _id: data.type };
           } else if (data.type == '00000000' && data.viewType != 4) {
             this.viewMapTypes[0] = { _id: '00000000' };
             genericData = data;
             fetchGenericViewMap = true;
+            this.entireCommonViewMap = structuredClone(data);
           } else if (data.viewType == 4) {
             this.widgetViewMaps.push(structuredClone(data));
           }
@@ -599,6 +619,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 } else {
                   h0 += layout.rows;
                 }
+
+                if (layout.cols == 2) {
+                  h1 += layout.rows;
+                }
               } else if (layout.x == 1) {
                 if (
                   commonContainer.childs[key]['1240'].valRepresentation == 27
@@ -662,10 +686,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           console.log(
             'These are canvas childs',
             canvasChilds,
-            this.canvasKeysInCommon[0],
+            this.canvasKeysInCommon,
             this.genericGridsterPolicy['body']
           );
 
+          //get all canvas keys and store their data
+          this.canvasKeysInCommon.forEach((key: string) => {
+            this.widgetDataPerCanvasKeyInCommon[key] = {};
+            this.widgetDataPerCanvasKeyInCommon[key] = result.result.data[key];
+          });
           //get all widget cards and save their viewMap
           let canvasChildKeys = Object.keys(canvasChilds || {});
           canvasChildKeys.forEach((widgetCardKey: string) => {
@@ -794,6 +823,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             });
           });
 
+          //get all canvas keys and store their data
+          this.canvasKeysInType.forEach((key: string) => {
+            this.widgetDataPerCanvasKeyInType[key] = {};
+            this.widgetDataPerCanvasKeyInType[key] = result.result.data[key];
+          });
           let viewMapIds = Object.keys(this.widgetsViewMapPerCardInType);
           let widgetInsideFields: any = [];
           result.result.fields.forEach((field: any) => {
@@ -939,6 +973,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               options
             );
             this.isBodyLoading = false;
+            this.commonService.setWidgetDataListener(widgetCard._id);
             console.log('This is output of mock second read', read, options);
           });
         }
@@ -1016,6 +1051,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               options
             );
             this.isBodyLoading = false;
+            this.commonService.setWidgetDataListener(widgetCard._id);
             console.log('This is output of mock second read', read, options);
           });
         }
@@ -1266,6 +1302,89 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
   }
 
+  addWidgetModal(element: any) {
+    if (!this.isMagicModeEnabled) {
+      let canvasFoundInCommon: any = undefined;
+      let canvasFoundInType: any = undefined;
+
+      let modalData = {};
+      //Check where the clicked canvas is present-------------
+      if (this.genericGridsterPolicy !== undefined) {
+        //This function checks if that canvas is present in given viewMap
+        let foundInCommon = returnFieldPresentInViewMap(
+          element.resourceId,
+          this.genericGridsterPolicy['body']
+        );
+        if (foundInCommon !== undefined) {
+          canvasFoundInCommon = foundInCommon;
+        }
+      }
+
+      if (this.gridsterPolicy !== undefined && !this.noViewMapFound) {
+        let foundInType = returnFieldPresentInViewMap(
+          element.resourceId,
+          this.gridsterPolicy['body']
+        );
+        if (foundInType !== undefined) {
+          canvasFoundInType = foundInType;
+        }
+      }
+
+      if (canvasFoundInCommon !== undefined && canvasFoundInType == undefined) {
+        let widgetDimensions: any = [];
+
+        let canvasChilds = Object.keys(canvasFoundInCommon.childs);
+        canvasChilds.forEach((key: string) => {
+          widgetDimensions.push(canvasFoundInCommon.childs[key]['1240'].layout);
+        });
+        modalData = {
+          widgets: structuredClone(Object.values(canvasFoundInCommon.childs)),
+          dashboard: {
+            _id: this.resourceId,
+            canvasKey: canvasFoundInCommon.key,
+            viewMapId: this.entireCommonViewMap['_id'],
+            viewMap: this.entireCommonViewMap,
+          },
+          collection: this.collection,
+          typeId: this.viewMapType,
+          existingWidgetDimension: widgetDimensions,
+        };
+      } else if (
+        canvasFoundInCommon == undefined &&
+        canvasFoundInType !== undefined
+      ) {
+        let widgetDimensions: any = [];
+
+        let canvasChilds = Object.keys(canvasFoundInType.childs);
+        canvasChilds.forEach((key: string) => {
+          widgetDimensions.push(canvasFoundInType.childs[key]['1240'].layout);
+        });
+
+        modalData = {
+          widgets: structuredClone(Object.values(canvasFoundInType.childs)),
+          dashboard: {
+            _id: this.resourceId,
+            canvasKey: canvasFoundInType.key,
+            viewMapId: this.entireTypeViewMap['_id'],
+            viewMap: this.entireTypeViewMap,
+          },
+          collection: this.collection,
+          typeId: this.viewMapType,
+          existingWidgetDimension: widgetDimensions,
+        };
+      } else {
+        console.error('No Canvas Found');
+      }
+      //-------------------------------------------------------
+
+      const addWidgetDialog = this.dialog.open(AddWidgetModalComponent, {
+        height: '75vh',
+        width: '60vw',
+        data: modalData,
+      });
+    }
+  }
+
   globalSubmit(element: FieldInterface) {
     console.log(
       'Global Submit has been called',
@@ -1322,5 +1441,200 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         );
       }
     );
+  }
+
+  deleteWidgetField(policy: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      collection: 'fields',
+      // query: [
+      //   ['_id', 'in', [policy._id]],
+      //   // more array can be added
+      // ],
+      resourceIds: [policy._id],
+    };
+    this.isBodyLoading = true;
+    this.backendService.delete(data).subscribe(
+      (result) => {
+        console.log('!! response from delete', result);
+        this.deleteWidgetFieldView(policy);
+      },
+      (error: any) => {
+        console.log('!! error from delete', error);
+      }
+    );
+  }
+
+  deleteWidgetFieldView(policy: FieldInterface) {
+    const userCredentials = this.commonService.getUserCredentials();
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      collection: 'fieldviews',
+      // query: [
+      //   ['_id', 'in', [policy.fieldviews_id]],
+      //   // more array can be added
+      // ],
+      resourceIds: [policy.fieldviews_id],
+    };
+
+    this.backendService.delete(data).subscribe(
+      (result) => {
+        console.log('!! response from delete', result);
+        this.removeWidgetFromViewMap(policy);
+      },
+      (error: any) => {
+        console.log('!! error from delete', error);
+      }
+    );
+  }
+
+  removeWidgetFromViewMap(policy: FieldInterface) {
+    let removedFieldViewId = false;
+    let updatedViewMap: any = undefined;
+    if (policy.fieldviews_id) {
+      let presentInCommon = this.checkIfFieldViewIsPresentInViewMap(
+        this.entireCommonViewMap.view.body,
+        policy.fieldviews_id
+      );
+
+      let presentInType = this.checkIfFieldViewIsPresentInViewMap(
+        this.entireTypeViewMap.view.body,
+        policy.fieldviews_id
+      );
+
+      //field view could be present in either of the viewMaps
+      if (presentInCommon && !presentInType) {
+        removedFieldViewId = removeFromViewMap(
+          this.entireCommonViewMap.view['body'],
+          policy.fieldviews_id
+        );
+        updatedViewMap = this.entireCommonViewMap;
+      } else if (!presentInCommon && presentInType) {
+        removedFieldViewId = removeFromViewMap(
+          this.entireTypeViewMap.view['body'],
+          policy.fieldviews_id
+        );
+        updatedViewMap = this.entireTypeViewMap;
+      }
+
+      if (removedFieldViewId) {
+        const userCredentials = this.commonService.getUserCredentials();
+        let data = {
+          _id: updatedViewMap._id,
+          view: updatedViewMap.view,
+        };
+        const viewMapToBeUpdated = {
+          orgs_id: userCredentials.orgId,
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          data: [data],
+          action: 1,
+          collection: 'viewmaps',
+        };
+        // update viewMap
+        this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
+          (result) => {
+            console.log('!! response from updateAPI', result);
+            this.updateResource(
+              policy,
+              updatedViewMap,
+              presentInCommon,
+              presentInType
+            );
+          },
+          (error: any) => {
+            console.log('!! error from updateAPI', error);
+          }
+        );
+      }
+    }
+  }
+
+  updateResource(
+    policy: any,
+    viewMap: any,
+    presentInCommon: boolean,
+    presentInType: boolean
+  ) {
+    let widgetIds: any = [];
+    let widgetCardFields: any = [];
+    let widgetData: any;
+    if (presentInCommon && !presentInType) {
+      widgetCardFields = structuredClone(this.widgetCardFieldsInCommon);
+      widgetData = this.widgetDataPerCanvasKeyInCommon;
+    } else if (!presentInCommon && presentInType) {
+      widgetCardFields = structuredClone(this.widgetCardFieldsInType);
+      widgetData = this.widgetDataPerCanvasKeyInType;
+    }
+
+    let data: any = {};
+
+    if (widgetData[policy.canvasId] !== undefined) {
+      widgetData[policy.canvasId].forEach((widgets: any) => {
+        if (widgets._id !== policy.resourceId) {
+          widgetIds.push(widgets._id);
+        }
+      });
+    }
+
+    data['_id'] = this.resourceId;
+    data[policy.canvasId] = widgetIds;
+    const userCredentials = this.commonService.getUserCredentials();
+    const updateData: any = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: [data],
+      collection: this.collection,
+      viewMapId: viewMap._id,
+      action: 1,
+    };
+
+    if (this.viewMapType !== undefined) {
+      updateData['typeId'] = this.viewMapType;
+    }
+    this.backendService.updateAPI(updateData).subscribe(
+      (result) => {
+        console.log('!! response from updateAPI', result);
+        // this.mockGetViewMap();
+        this.isBodyLoading = false;
+      },
+      (error) => {
+        console.log('!! error from updateAPI', error);
+      }
+    );
+  }
+
+  checkIfFieldViewIsPresentInViewMap(
+    viewMap: any,
+    fieldviews_id: string
+  ): boolean {
+    for (let key in viewMap) {
+      if (viewMap.hasOwnProperty(key)) {
+        // Check if the object has the 'fieldviews_id'
+        if (viewMap[key].fieldviews_id === fieldviews_id) {
+          return true;
+        }
+
+        // Recursively search in 'childs' if it exists
+        if (viewMap[key].childs) {
+          const result = this.checkIfFieldViewIsPresentInViewMap(
+            viewMap[key].childs,
+            fieldviews_id
+          );
+          if (result) {
+            return true; // Return true if found in recursion
+          }
+        }
+      }
+    }
+
+    // Return false if no match is found at any level
+    return false;
   }
 }

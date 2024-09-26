@@ -831,7 +831,7 @@ export const NEW_COMPONENT_DATA: DataInterface = {
           isVisible: true,
         },
         layout: {
-          rows: 10,
+          rows: 17,
           cols: 2,
         },
       },

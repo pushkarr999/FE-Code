@@ -78,12 +78,13 @@ export class CommonService {
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
+  private widgetDataListener = new BehaviorSubject<any>(null);
 
   private groupbyPaginationListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
-  private graphicViewLoader = new Subject<boolean>();
+  private graphicViewData = new Subject<{ isLoading: boolean; data: any }>();
   //this listener is used to re-init magic-accordions
   private gridstackInit = new Subject<any>();
   private breadCrumbMargin = new Subject<number>();
@@ -170,11 +171,11 @@ export class CommonService {
     this.selectedGroupBy = value;
   }
 
-  setGraphicLoader(value: boolean) {
-    this.graphicViewLoader.next(value);
+  setGraphicData(value: { isLoading: boolean; data: any }) {
+    this.graphicViewData.next(value);
   }
-  getGraphicLoader() {
-    return this.graphicViewLoader.asObservable();
+  getGraphicData() {
+    return this.graphicViewData.asObservable();
   }
 
   getWidgetResized() {
@@ -290,6 +291,13 @@ export class CommonService {
   }
   getTempFieldsAndFieldViews() {
     return this.tempFieldsAndFieldViews;
+  }
+
+  setWidgetDataListener(element: any) {
+    this.widgetDataListener.next(element);
+  }
+  getWidgetDataListener() {
+    return this.widgetDataListener.asObservable();
   }
 
   setUpdate(element: any) {
