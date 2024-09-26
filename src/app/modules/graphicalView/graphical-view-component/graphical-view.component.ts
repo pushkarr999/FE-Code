@@ -4,6 +4,7 @@ import viewMapInterface, {
 } from './../../../utilities/interfaces/viewMap.interface';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { DisplayGrid } from 'angular-gridster2';
 import * as echarts from 'echarts';
@@ -11,6 +12,7 @@ import { Subject, Subscription, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidgetModal/add-widget-modal.component';
+import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
   getFieldViewsOfCanvas,
   getKeysFromViewMap,
@@ -928,6 +930,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     private _backendService: BackendService,
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
+    private snackBar: MatSnackBar,
   ) {}
   ngOnInit() {
     this.widgetDeleteSubscription = this.commonService
@@ -961,7 +964,12 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             view.view = data.data.resourceViewMapView;
           }
         });
-        console.log('CALLING API ', structuredClone(this.allViewmaps));
+        this.allViewmaps.push(...data.data['widgetViewMaps']);
+        console.log(
+          'CALLING API ',
+          data.data,
+          structuredClone(this.allViewmaps),
+        );
         this.processViewmaps(this.allViewmaps);
         // this.mockFirstRead(readData);
       } else {
@@ -1039,6 +1047,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         this.deleteWidgetFieldView(policy);
       },
       (error: any) => {
+        this.showToaster(
+          { isError: true },
+          'Failed to remove widget. Please try again.',
+        );
         console.log('!! error from delete', error);
       },
     );
@@ -1064,6 +1076,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         this.removeWidgetFromViewMap(policy);
       },
       (error: any) => {
+        this.showToaster(
+          { isError: true },
+          'Failed to remove widget. Please try again.',
+        );
         console.log('!! error from delete', error);
       },
     );
@@ -1099,6 +1115,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           this.updateDashboard(policy);
         },
         (error: any) => {
+          this.showToaster(
+            { isError: true },
+            'Failed to remove widget. Please try again.',
+          );
           console.log('!! error from updateAPI', error);
         },
       );
@@ -1168,13 +1188,30 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           this.graphicData,
         );
         this.isBodyLoading = false;
+        this.showToaster({ isSuccess: true }, 'Widget removed successfully.');
+        //
       },
       (error) => {
+        this.showToaster(
+          { isError: true },
+          'Failed to remove widget. Please try again.',
+        );
+
         console.log('!! error from updateAPI', error);
       },
     );
   }
-
+  showToaster(toasterData: any, title: string) {
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        title: title,
+        ...toasterData,
+      },
+    });
+  }
   addWidgetModal(element: any) {
     if (!this.isMagicModeEnabled) {
       let modalData = {

@@ -6,6 +6,8 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { insertRectangles, isNotPresent } from 'src/app/utilities/helpers';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-add-widget-modal',
@@ -16,6 +18,7 @@ export class AddWidgetModalComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
+    private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
@@ -175,6 +178,10 @@ export class AddWidgetModalComponent {
         },
         (error) => {
           console.log('!! error from updateAPI', error);
+          this.showToaster(
+            { isError: true },
+            'Failed to add widget. Please try again.',
+          );
         },
       );
     }
@@ -207,9 +214,7 @@ export class AddWidgetModalComponent {
           );
           fetchedViewMaps++;
           viewMaps[widgetId] = result.result.viewmaps[0];
-          this.dataToBeUpdated['widgetViewMaps'].push({
-            [widgetId]: viewMaps[widgetId],
-          });
+          this.dataToBeUpdated['widgetViewMaps'].push(viewMaps[widgetId]);
           console.log(
             'These are the total viewMaps',
             viewMaps,
@@ -223,7 +228,10 @@ export class AddWidgetModalComponent {
         },
         (err) => {
           this.isLoading = false;
-
+          this.showToaster(
+            { isError: true },
+            'Failed to add widget. Please try again.',
+          );
           console.log('!! error from getViewMap', err);
         },
       );
@@ -276,6 +284,10 @@ export class AddWidgetModalComponent {
         this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
       },
       (error) => {
+        this.showToaster(
+          { isError: true },
+          'Failed to add widget. Please try again.',
+        );
         console.log('!! error from write', error);
       },
     );
@@ -377,6 +389,10 @@ export class AddWidgetModalComponent {
         console.log('!! response from write', result.data, viewMapObjects);
       },
       (error) => {
+        this.showToaster(
+          { isError: true },
+          'Failed to add widget. Please try again.',
+        );
         console.log('!! error from write', error);
       },
     );
@@ -418,13 +434,29 @@ export class AddWidgetModalComponent {
           isLoading: false,
           data: this.dataToBeUpdated,
         });
+        this.showToaster({ isSuccess: true }, 'Widget added successfully!');
       },
       (error) => {
         console.log('!! error from updateAPI', error);
+        this.showToaster(
+          { isError: true },
+          'Failed to add widget. Please try again.',
+        );
       },
     );
   }
 
+  showToaster(toasterData: any, title: string) {
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        title: title,
+        ...toasterData,
+      },
+    });
+  }
   viewMapHelperFunction(viewMap: any, canvasKey: string, viewObj: any) {
     if (viewMap !== undefined) {
       for (let obj in viewMap) {
