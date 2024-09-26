@@ -74,6 +74,8 @@
           "
           [element]="item['1240']"
         ></app-textarea>
+
+        <!-- ! DROPDOWN  -->
         <app-dropdown
           [formControlName]="item['1240'].key"
           [element]="item"
@@ -83,6 +85,21 @@
             item['1240'].valRepresentation &&
             item.isVisible &&
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
+          "
+        ></app-dropdown>
+        <!-- ! ICON DROPDOWN  -->
+
+        <app-dropdown
+          [element]="item"
+          [resourceId]="widgetId"
+          [magicModeEnabled]="magicModeEnabled"
+          [isIcon]="true"
+          *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+              'ICON_DROPDOWN'
           "
         ></app-dropdown>
         <app-checkbox
@@ -163,6 +180,7 @@
         >
           <app-widget-builder
             class="widgetBuilder"
+            [resourceId]="widgetId"
             [widgetData]="item"
             [widgetCardId]="policy._id"
           ></app-widget-builder>

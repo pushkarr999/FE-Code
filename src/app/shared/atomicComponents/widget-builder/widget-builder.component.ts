@@ -13,6 +13,10 @@ import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { RESIZE_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
+import { insertOptionsAndDataIntoWidget } from 'src/app/utilities/helpers';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { ToasterComponent } from '../toaster/toaster.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-widget-builder',
@@ -23,15 +27,21 @@ export class WidgetBuilderComponent
   implements OnInit, OnDestroy, AfterViewInit
 {
   @Input() option: EChartsOption = {};
+  @Input() resourceId: string = '';
   widgetHTMLElement!: HTMLElement;
   widget!: echarts.ECharts;
   @Input() widgetCardId: string = '';
   @Input() widgetData!: any;
+
+  isError: boolean = false;
+  widgetInformation!: any;
   resizeTimeout!: ReturnType<typeof setTimeout>;
   widgetTypeId: string = '';
+  ctaListener!: Subscription;
   widgetResizeListener!: Subscription;
   widgetDataListener!: Subscription;
 
+  isLoading!: boolean;
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     clearTimeout(this.resizeTimeout);
@@ -43,13 +53,36 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
+    private snackBar: MatSnackBar,
   ) {}
   ngOnInit(): void {
-    let widgetData = this.commonService.getWidgetData()[this.widgetCardId];
-    if (widgetData) {
-      this.widgetTypeId = widgetData['widgettypes_id'];
-    }
+    console.log('This is the matchWIDGTE ', this.widgetData);
+    console.log(
+      '$widgetBuilder Init This is the matchWIDGTE ',
+      this.widgetData,
+      this.widgetCardId,
+      this.option,
+      this.commonService.getWidgetData(),
+    );
 
+    this.widgetInformation =
+      this.commonService.getWidgetData()[this.widgetCardId];
+    if (this.widgetInformation) {
+      this.widgetTypeId = this.widgetInformation['widgettypes_id'];
+    }
+    this.ctaListener = this.commonService
+      .getCtaListener()
+      .subscribe((ctaData: any) => {
+        console.log('CTA DATA ', ctaData);
+        if (ctaData.cta) {
+          if (ctaData.cta['click']?.type == 0) {
+            this.ctaFunctionCaller(ctaData);
+          }
+        }
+      });
+    // setTimeout(() => {
+    //   this.fetchData();
+    // }, 5000);
     this.widgetResizeListener = this.commonService
       .getWidgetResized()
       .subscribe((id: string) => {
@@ -74,7 +107,22 @@ export class WidgetBuilderComponent
   }
   ngOnDestroy(): void {
     this.widgetResizeListener?.unsubscribe();
-    this.widgetDataListener?.unsubscribe();
+    this.ctaListener?.unsubscribe();
+this.widgetDataListener?.unsubscribe();
+  }
+
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+        console.log('FUNCTION: ', functionName);
+        switch (functionName) {
+          case 'changeTimeRange':
+            this.fetchData(element);
+            break;
+        }
+      }
+    }
   }
 
   ngAfterViewInit(): void {
@@ -85,14 +133,82 @@ export class WidgetBuilderComponent
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
     setTimeout(() => {
       if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
-        this.widget = echarts.init(this.widgetHTMLElement);
-        this.option = this.widgetData.options;
-
-        if (this.option) this.widget.setOption(this.option);
-        else {
-          console.log('This is getWidget data with value null');
+        try {
+          this.widget = echarts.init(this.widgetHTMLElement);
+          this.option = this.widgetData.options;
+          this.widget.setOption(this.option);
+        } catch (error) {
+          console.log('EROR:', error);
+          this.isError = true;
         }
       }
     }, 1000);
+  }
+
+  fetchData(ctaElement: FieldInterface) {
+    if (ctaElement['resourceId'] != this.resourceId) {
+      return;
+    }
+    this.isLoading = true;
+    const userCredentials = this.commonService.getUserCredentials();
+    this.widgetInformation.timeRange = ctaElement.fValue;
+    const matchingWidget: any = this.widgetInformation;
+    const readData: any = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      resourceId: matchingWidget?._id,
+      fields: {},
+    };
+
+    readData.fields[this.widgetData.key] = 1;
+
+    let parameter = `[${matchingWidget?.parameters
+      ?.map((item: any) => `'${item}'`)
+      .join(',')}]`;
+    let resourceId = `[${matchingWidget?.resourceId
+      .map((item: any) => `'${item}'`)
+      .join(',')}]`;
+    //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
+    readData.fields['query'] =
+      `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+    console.log('Second Read Mock Payload', readData, matchingWidget);
+
+    this._backendService.readWidget(readData).subscribe(
+      (read) => {
+        let options = matchingWidget.options;
+        options.series.data = read.body.result.data[this.widgetData.key];
+        console.log('$$ output of second read', read, options);
+        // insertOptionsAndDataIntoWidget(
+        //   widgetCardViewMap.view.body,
+        //   field.key,
+        //   options
+        // );
+
+        this.widget.setOption(options);
+        this.isLoading = false;
+        this.isError = false;
+        this.showToaster({ isSuccess: true }, 'Data fetched successfully');
+        // console.log('This is output of mock second read', read, options);
+      },
+      (err) => {
+        this.isLoading = false;
+        this.isError = true;
+        this.showToaster({ isError: true }, 'Something went wrong');
+        console.log('$$error while fetching data ', err);
+      },
+    );
+  }
+
+  showToaster(toasterData: any, title: string) {
+    this.snackBar.openFromComponent(ToasterComponent, {
+      duration: 5000,
+      horizontalPosition: 'start',
+      verticalPosition: 'bottom',
+      data: {
+        title: title,
+        ...toasterData,
+      },
+    });
   }
 }

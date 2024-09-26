@@ -183,6 +183,7 @@ export const makeGridsterPolicy = (
               data[policy[element].key || ''] !== undefined &&
               data[policy[element].key || ''] !== null
             ) {
+              console.log('$fvalue ', policy[element].key);
               policy[element].fValue = data[policy[element].key || ''].key;
               policy[element].valueOptions = [data[policy[element].key || '']];
             }
@@ -1379,7 +1380,7 @@ export function showAPIStatus(data: any, result: string): any {
     horizontalPosition: 'start',
     verticalPosition: 'bottom',
     data: {
-      title: 'Updated Successfully',
+      title: result,
     },
   };
 

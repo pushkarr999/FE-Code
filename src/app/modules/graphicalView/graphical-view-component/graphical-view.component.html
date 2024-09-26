@@ -16,7 +16,7 @@
 
   <div
     class="bodyListView"
-    *ngIf="widgetCardFields.length != 0 && !isBodyLoading"
+    *ngIf="widgetCardFields?.length != 0 && !isBodyLoading"
   >
     <app-ui-builder
       [bgColor]="'#fff'"
@@ -28,7 +28,7 @@
     ></app-ui-builder>
   </div>
   <mat-icon
-    *ngIf="widgetCardFields.length == 0 && !isBodyLoading"
+    *ngIf="widgetCardFields?.length == 0 && !isBodyLoading"
     [svgIcon]="'noData'"
     class="emptyPage"
   ></mat-icon>

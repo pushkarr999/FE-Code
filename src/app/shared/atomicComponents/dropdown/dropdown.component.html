@@ -1,5 +1,4 @@
-<!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
-<div class="dropdownContainer">
+<div class="dropdownContainer" *ngIf="!isIcon">
   <label
     class="dropdownLabel"
     *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
@@ -78,4 +77,24 @@
       ></mat-icon>
     </div>
   </mat-form-field>
+</div>
+<div *ngIf="isIcon" class="iconDropdown">
+  <div class="valueText">
+    {{ giveValueOptionsLabel(element.fValue) }}
+  </div>
+  <mat-icon
+    class="icon"
+    [svgIcon]="element['1240'].fIcon"
+    [matMenuTriggerFor]="menu"
+  >
+  </mat-icon>
+  <mat-menu #menu="matMenu" [xPosition]="'before'">
+    <button
+      mat-menu-item
+      (click)="setValue(item.key)"
+      *ngFor="let item of element.valueOptions"
+    >
+      {{ item.label }}
+    </button>
+  </mat-menu>
 </div>

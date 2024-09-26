@@ -73,6 +73,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   33: 'CANVAS',
   34: 'WIDGETS',
   35: 'WIDGET_CARD',
+  36: 'ICON_DROPDOWN',
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {

@@ -1,6 +1,6 @@
 <!-- <p>widget-builder works!</p> -->
 <div
-  *ngIf="widgetTypeId !== '' && widgetTypeId !== '00000003'"
+  *ngIf="widgetTypeId !== '' && widgetTypeId !== '00000003' && !isError"
   [id]="'widget' + widgetCardId"
   style="height: 100%; width: 100%"
 ></div>
@@ -18,4 +18,9 @@
   >
     {{ data.name }}:{{ data.value }}
   </div>
+</div>
+<div class="noDataFound" *ngIf="isError">No Data Found</div>
+
+<div *ngIf="isLoading" class="overlayContainer">
+  <div class="overlayLoader"></div>
 </div>
