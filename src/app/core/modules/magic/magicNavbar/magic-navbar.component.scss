@@ -206,6 +206,19 @@
   gap: 1.5rem;
 }
 
+.textMagicNavbar {
+  color: var(--magic-font-color);
+  font-family: Poppins;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.6px;
+  text-align: center;
+
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+}
 .componentsCards {
   display: flex !important;
   gap: 1rem;
@@ -292,8 +305,8 @@
     top: 50%;
     right: 39%;
     border-radius: 50%;
-    background:
-      radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px no-repeat,
+    background: radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px
+        no-repeat,
       conic-gradient(#0000 30%, #30d5c8);
     -webkit-mask: radial-gradient(
       farthest-side,

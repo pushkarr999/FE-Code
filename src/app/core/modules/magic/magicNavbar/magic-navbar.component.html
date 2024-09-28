@@ -4,7 +4,7 @@
       class="tab"
       [ngClass]="[
         tab.active ? 'activeTab' : '',
-        tab.disabled ? 'disabled' : '',
+        tab.disabled ? 'disabled' : ''
       ]"
       *ngFor="let tab of tabs; let index = index"
       (click)="selectTab(index, tab.disabled)"
@@ -21,6 +21,16 @@
     [ngStyle]="{ display: magicNavLoader ? 'none' : 'block' }"
     class="magicToolbarContent"
   >
+    <div
+      style="height: 95%"
+      *ngIf="
+        componentList.length == 0 &&
+        newFieldList.length == 0 &&
+        existingFieldList.length == 0
+      "
+    >
+      <p class="textMagicNavbar">Can't Add Field</p>
+    </div>
     <div [ngStyle]="{ display: activeTabIndex != 0 ? 'none' : null }">
       <div
         [ngStyle]="{

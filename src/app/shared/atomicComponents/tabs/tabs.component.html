@@ -1,9 +1,4 @@
-<div
-  class="tabsContainer"
-  *ngIf="element.elementType == 3"
-  [customStyle]="element"
-  [id]="element._id + 'tabs'"
->
+<div class="tabsContainer" [customStyle]="element" [id]="element._id + 'tabs'">
   <div #header class="tabsHeader">
     <div
       #scrollableTabHeader
@@ -14,7 +9,7 @@
       <div
         class="tab"
         [id]="tab.key + 'tab'"
-        *ngFor="let tab of cloneTabs | keyvalue: compareFn; let i = index"
+        *ngFor="let tab of cloneTabs | keyvalue : compareFn; let i = index"
         [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
         (click)="changeTab(tab, i)"
         (click)="selectItem(tab.key, $event)"
@@ -121,7 +116,7 @@
         [attr.gs-h]="1"
         [attr.gs-id]="tab.key"
         [id]="tab.key"
-        *ngFor="let tab of tabs | keyvalue: compareFn; let i = index"
+        *ngFor="let tab of tabs | keyvalue : compareFn; let i = index"
       >
         <div
           class="grid-stack-content grid-content"

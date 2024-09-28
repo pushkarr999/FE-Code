@@ -941,6 +941,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   ],
   search: [[], ['14'], [0, 7, 4]],
   navbar: [['3'], ['12'], [12]],
+  flow: [[], []],
 };
 
 export const COMPONENT_LIST: any = [

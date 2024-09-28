@@ -32,6 +32,11 @@ export class MagicNavigationComponent implements OnInit {
       url: 'search',
     },
     {
+      icon: 'flowView',
+      label: 'Flow View',
+      url: 'flow',
+    },
+    {
       icon: 'navbar',
       label: 'Nav View',
       url: 'navbar',
@@ -57,14 +62,30 @@ export class MagicNavigationComponent implements OnInit {
       },
     ],
   };
+
+  flowType: FieldInterface = {
+    key: 'flow',
+    // label: 'Types',
+    // valRepresentation: 20,
+    fValue: '00000000',
+    canEdit: false,
+    valueOptions: [
+      {
+        key: '00000000',
+        label: 'Common',
+      },
+    ],
+  };
+
   isLoading: boolean = false;
   collectionChangedFlag: boolean = false;
+  isWorkFlow: boolean = false;
 
   constructor(
     private router: Router,
     private commonService: CommonService,
     private activeRoute: ActivatedRoute,
-    private backendService: BackendService,
+    private backendService: BackendService
   ) {}
 
   ngOnInit(): void {
@@ -77,31 +98,50 @@ export class MagicNavigationComponent implements OnInit {
     this.activeRoute.queryParams.subscribe((params) => {
       console.log('$  params:', params);
       this.selectedCollection = params['collection'];
+
+      if (this.selectedCollection == 'workflows') {
+        this.getWorkflowList();
+      }
+
       this.navigationType.fValue = params['key'];
     });
     //this.router;
     console.log('route selected ', this.router.url);
-    if (this.router.url.includes('list')) {
+    if (this.router.url.includes('list?')) {
+      this.flowType.canEdit = false;
       this.activeViewIndex = 0;
-    } else if (this.router.url.includes('detail')) {
+    } else if (this.router.url.includes('detail?')) {
+      this.flowType.canEdit = true;
       this.activeViewIndex = 1;
-    } else if (this.router.url.includes('search')) {
+    } else if (this.router.url.includes('search?')) {
+      this.flowType.canEdit = false;
       this.activeViewIndex = 2;
-    } else {
+    } else if (this.router.url.includes('flow?')) {
+      this.flowType.canEdit = true;
       this.activeViewIndex = 3;
+    } else {
+      this.flowType.canEdit = false;
+      this.activeViewIndex = 4;
     }
 
-    this.router.events.subscribe((val) => {
+    this.router.events.subscribe((val: any) => {
       // see also
       if (val instanceof NavigationEnd) {
-        if (this.router.url.includes('list')) {
+        if (this.router.url.includes('list?')) {
+          this.flowType.canEdit = false;
           this.activeViewIndex = 0;
-        } else if (this.router.url.includes('detail')) {
+        } else if (this.router.url.includes('detail?')) {
+          this.flowType.canEdit = true;
           this.activeViewIndex = 1;
-        } else if (this.router.url.includes('search')) {
+        } else if (this.router.url.includes('search?')) {
+          this.flowType.canEdit = false;
           this.activeViewIndex = 2;
-        } else {
+        } else if (this.router.url.includes('flow?')) {
+          this.flowType.canEdit = true;
           this.activeViewIndex = 3;
+        } else {
+          this.flowType.canEdit = false;
+          this.activeViewIndex = 4;
         }
       }
     });
@@ -146,22 +186,10 @@ export class MagicNavigationComponent implements OnInit {
           if (typeof nav == 'object' && Object.keys(nav).length > 0)
             this.navbarPolicy = nav;
           this.populateNavigationType(navModels);
-        },
+        }
       );
   }
   selectView(index: number, url: string) {
-    console.log(
-      '$active view',
-      this.activeViewIndex,
-      'index',
-      index,
-      'navi',
-      this.navigationType,
-      'selec',
-      this.selectedCollection,
-      'url',
-      url,
-    );
     if (index === this.activeViewIndex && !this.collectionChangedFlag) return;
     console.log('navigationType ', this.navigationType);
     this.activeViewIndex = index;
@@ -170,6 +198,10 @@ export class MagicNavigationComponent implements OnInit {
       magic: true,
       key: this.navigationType.fValue,
     };
+
+    //!RESET SELECTED FLOW TO DEFAULT
+    this.flowType.fValue = '00000000';
+
     this.router
       .navigateByUrl('/loader', { skipLocationChange: true })
       .then(() => {
@@ -177,11 +209,12 @@ export class MagicNavigationComponent implements OnInit {
       });
     this.collectionChangedFlag = false;
   }
+
   collectionChanged(event: Event) {
     console.log('$event ', event);
     console.log(
       '$selectedCollection before',
-      structuredClone(this.selectedCollection),
+      structuredClone(this.selectedCollection)
     );
     this.selectedCollection = (event as any).value; //could cause problems
     console.log('$selectedCollection after', this.selectedCollection);
@@ -190,10 +223,12 @@ export class MagicNavigationComponent implements OnInit {
       this.activeViewIndex == 0
         ? 'list'
         : this.activeViewIndex == 1
-          ? 'detail'
-          : this.activeViewIndex == 2
-            ? 'search'
-            : 'navbar'; // ! IMPROVE THIS LOGIC
+        ? 'detail'
+        : this.activeViewIndex == 2
+        ? 'search'
+        : this.activeViewIndex == 3
+        ? 'flow'
+        : 'navbar'; // ! IMPROVE THIS LOGIC
     this.selectView(this.activeViewIndex, url);
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
@@ -202,11 +237,6 @@ export class MagicNavigationComponent implements OnInit {
       console.log('$NAVBAR: ', Keys);
       this.navigationType.valueOptions = [];
       Keys.forEach((key) => {
-        // {
-        //   key: 'type1',
-        //   label: 'ILM',
-        //   canEdit: false,
-        // },
         console.log('$NAVBAR:  ', navBar[key]);
         if (!!navBar[key] && !!navBar[key][1240]) {
           const newType: any = {
@@ -220,11 +250,84 @@ export class MagicNavigationComponent implements OnInit {
             'ACCORDION'
           ) {
             this.populateNavigationType(
-              navBar[key].childs as { [key: string]: FieldInterface },
+              navBar[key].childs as { [key: string]: FieldInterface }
             );
           }
         }
       });
+    }
+  }
+
+  getWorkflowList() {
+    const userCredentials = this.commonService.getUserCredentials();
+    let listPayload = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: {
+        listTable: {
+          _id: 1,
+          name: 1,
+          query: `orgs_id in ['${userCredentials.orgId}'] `, // !&& _id ne [${this.alreadyAddedWidgets}] backend is not ready for not in
+          sort: '',
+        },
+        query: '',
+      },
+      fieldViews: [],
+      collection: 'workflows',
+      showHidden: false,
+    };
+    this.isLoading = true;
+    this.backendService.readv4(listPayload).subscribe(
+      (result: any) => {
+        console.log('response from read in workflow', result);
+        let data = result.result.data.listTable;
+        let valOptions: any = [];
+        valOptions.push({
+          key: '00000000',
+          label: 'Common',
+        });
+        data.forEach((workflow: any) => {
+          valOptions.push({
+            key: workflow._id,
+            label: workflow.name,
+          });
+        });
+
+        this.flowType.valueOptions = valOptions;
+      },
+      (error: any) => {
+        console.log('!! error from read', error);
+      }
+    );
+  }
+
+  flowChanged(event: Event) {
+    let url =
+      this.activeViewIndex == 0
+        ? 'list'
+        : this.activeViewIndex == 1
+        ? 'detail'
+        : this.activeViewIndex == 2
+        ? 'search'
+        : this.activeViewIndex == 3
+        ? 'flow'
+        : 'navbar';
+    let queryParams = {
+      collection: this.selectedCollection,
+      magic: true,
+      resourceId: (event as any).value,
+      key: this.navigationType.fValue,
+    };
+
+    if (url == 'detail') {
+      this.router
+        .navigateByUrl('/loader', { skipLocationChange: true })
+        .then(() => {
+          this.router.navigate([url], { queryParams });
+        });
+    } else if (url == 'flow') {
+      this.commonService.setTriggerFlowChange(queryParams.resourceId);
     }
   }
 }

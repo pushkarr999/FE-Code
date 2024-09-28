@@ -111,6 +111,7 @@ export class CommonService {
   private getAccordionOpenEventListener = new Subject<any>();
   private addWidgetListener = new Subject<any>();
   private tableDataLoaderListener = new Subject<boolean>();
+  private triggerFlowChange = new Subject<string>();
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -178,6 +179,13 @@ export class CommonService {
     return this.graphicViewData.asObservable();
   }
 
+  getTriggerFlowChange() {
+    return this.triggerFlowChange.asObservable();
+  }
+  setTriggerFlowChange(id: string) {
+    this.triggerFlowChange.next(id);
+  }
+
   getWidgetResized() {
     return this.widgetResized.asObservable();
   }
@@ -243,7 +251,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -482,7 +490,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -669,7 +677,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem(
           'lastElement',
-          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1]),
+          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
         );
       }
     } catch (error) {

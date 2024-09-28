@@ -4,18 +4,38 @@
     [element]="navigationType"
     (selectEmitter)="collectionChanged($event)"
   ></app-magic-dropdown>
+
+  <app-magic-dropdown
+    *ngIf="selectedCollection == 'workflows' && activeViewIndex != 4"
+    class="flowType"
+    [element]="flowType"
+    (selectEmitter)="flowChanged($event)"
+  ></app-magic-dropdown>
+
   <div class="viewSwitcher">
-    <span
-      class="view"
+    <div
       *ngFor="let item of views; let index = index"
-      [ngClass]="index == activeViewIndex ? 'active' : ''"
-      (click)="selectView(index, item.url)"
+      [ngStyle]="{
+        'margin-left': index == views.length - 1 ? 'auto' : 'none'
+      }"
     >
-      <mat-icon
-        class="icon"
-        [customToolTip]="item.label"
-        [svgIcon]="item.icon"
-      ></mat-icon>
-    </span>
+      <span
+        class="view"
+        [ngStyle]="{
+          visibility:
+            selectedCollection != 'workflows' && index == 3
+              ? 'hidden'
+              : 'visible'
+        }"
+        [ngClass]="index == activeViewIndex ? 'active' : ''"
+        (click)="selectView(index, item.url)"
+      >
+        <mat-icon
+          class="icon"
+          [customToolTip]="item.label"
+          [svgIcon]="item.icon"
+        ></mat-icon>
+      </span>
+    </div>
   </div>
 </div>
