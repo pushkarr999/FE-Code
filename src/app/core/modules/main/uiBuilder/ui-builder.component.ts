@@ -849,7 +849,7 @@ export class UiBuilderComponent {
                 ? this.gridstackOptions !== undefined
                   ? this.gridstackOptions.acceptWidgets
                   : false
-                : true,
+                : false,
 
               draggable: {
                 handle: '.drag',
