@@ -412,7 +412,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.renderer.setStyle(widgetElement, 'height', `${newHeight}px`);
     }
 
-    return 1
+    return 1;
   }
 
   trackByFieldView(index: number, item: any): any {

@@ -218,7 +218,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     // Assuming each item has a unique fieldviews_id or key
     return item.key;
   }
-setValue(value: any) {
+  setValue(value: any) {
     this.element.fValue = value;
     if (this.element.cta) {
       this.element['resourceId'] = this.resourceId;
