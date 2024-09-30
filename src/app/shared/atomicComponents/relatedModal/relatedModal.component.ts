@@ -167,7 +167,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('this is new result', result);
-        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
+        result.result.data.listTable.forEach((field: FieldInterface) => {
           let existingField: any = {
             // ...field,
             // icon: TYPE_ENUM[field.type as number] || 'string',

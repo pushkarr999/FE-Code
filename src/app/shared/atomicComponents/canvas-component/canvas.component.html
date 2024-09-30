@@ -87,6 +87,7 @@
             [element]="widgetPolicies[item._id].view"
             [viewMapId]="item.viewMapId"
             *ngIf="
+              widgetPolicies &&
               widgetPolicies[item._id] &&
               widgetPolicies[item._id].view &&
               VAL_REPRESENTATION[item['1240'].valRepresentation] ==

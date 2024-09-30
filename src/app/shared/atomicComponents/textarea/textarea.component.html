@@ -46,7 +46,7 @@
       [disabled]="true"
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder || ''"
-      >{{ element.fValue }}</textarea
+      >{{ element.fValue | json }}</textarea
     >
     <textarea
     *ngIf="element['1240'].valRepresentation == 33"

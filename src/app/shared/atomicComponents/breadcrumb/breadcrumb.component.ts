@@ -47,12 +47,20 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     this.visibleCrumbs = this.commonService.visibleCrumb;
     this.hiddenCrumbs = this.commonService.hiddenCrumb;
 
-    console.log('breadcrumb init', this.breadcrumb);
+    console.log(
+      'breadcrumb init',
+      this.breadcrumb,
+      this.visibleCrumbs,
+      this.hiddenCrumbs,
+      this.router.url,
+    );
 
     if (this.breadcrumb && this.breadcrumb.length == 0) {
       const str = localStorage.getItem('lastElement');
 
       if (str != null) {
+        console.log('localstorage', str, this.visibleCrumbs);
+
         let obj = JSON.parse(str);
 
         // this.breadcrumb.push(obj);
@@ -82,6 +90,29 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
   }
   ngOnChanges(changes: SimpleChanges): void {
     console.log('changed...');
+  }
+
+  getIcon(item: any, i: number) {
+    let icon = '';
+    if (item.url == 'list') {
+      icon = 'listBreadcrumb';
+    }
+    if (item.url == 'list' && i === this.visibleCrumbs.length - 1) {
+      icon = 'listBreadcrumbBlue';
+    }
+    if (item.url == 'detail') {
+      icon = 'detailBreadcrumb';
+    }
+    if (item.url == 'detail' && i === this.visibleCrumbs.length - 1) {
+      icon = 'detailBreadcrumbBlue';
+    }
+    if (item.url == 'graphical') {
+      icon = 'canvasBreadcrumb';
+    }
+    if (item.url == 'graphical' && i === this.visibleCrumbs.length - 1) {
+      icon = 'canvasBreadcrumbBlue';
+    }
+    return icon;
   }
 
   onClick(item: BreadcrumbInterface) {

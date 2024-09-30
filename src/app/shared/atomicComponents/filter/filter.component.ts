@@ -50,8 +50,9 @@ export class FilterComponent {
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
-  @Input() element: FieldInterface = {
+  @Input() element: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
+    page_type: '',
     isVisible: {
       '1400': true,
     },
@@ -507,14 +508,18 @@ export class FilterComponent {
       structuredClone(this.savedFilter),
     );
     this.searchText = searchElement.fValue;
-    this.commonService.updateApplyFilterListener({
-      filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
-      completeQuery: this.savedFilter?.completeQuery || '',
-      saved_section: this.savedFilter?.saved_section || '',
-      searchText: this.searchText,
-      query: this.savedFilter?.query || '',
-      groupBy: this.savedFilter?.groupBy || '',
-    });
+    if (this.element.page_type == 'modal') {
+      this.commonService.setResourceModalSearchListener(this.searchText);
+    } else {
+      this.commonService.updateApplyFilterListener({
+        filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
+        completeQuery: this.savedFilter?.completeQuery || '',
+        saved_section: this.savedFilter?.saved_section || '',
+        searchText: this.searchText,
+        query: this.savedFilter?.query || '',
+        groupBy: this.savedFilter?.groupBy || '',
+      });
+    }
   }
   getViewMap(_id: string) {
     // const data = {

@@ -14,6 +14,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 
 import {
   addDataToFvalue,
+  addAffectee,
   getKeysFromViewMap,
   getProjectionFromKeys,
   makeGridsterPolicy,
@@ -552,22 +553,36 @@ export class ListViewComponent implements OnInit {
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
       .subscribe((data: { page: number; group: any }) => {
-        console.log('asdasd', data);
-        this.groupResourceCount = data.group.fValue;
-        console.log('updated fvalue', this.groupResourceCount);
+        if (data.group != null) {
+          console.log('asdasd', data);
+          this.groupResourceCount = data.group.fValue;
+          console.log('updated fvalue', this.groupResourceCount);
 
-        this.activeGroupbyPage = data.page;
-        this.isGroupPage = true;
-        let filteredObject: any = {
-          count: data.group.count,
-          value: data.group.value,
-          label: data.group.label,
-          groupby: data.group.groupby,
-          check: data.group.check,
-          paginator: data.group.paginator,
-        };
-        if (data.group.parent) {
-          filteredObject['parent'] = data.group.parent;
+          this.activeGroupbyPage = data.page;
+          this.isGroupPage = true;
+          let filteredObject: any = {
+            count: data.group.count,
+            value: data.group.value,
+            label: data.group.label,
+            groupby: data.group.groupby,
+            check: data.group.check,
+            paginator: data.group.paginator,
+          };
+          if (data.group.parent) {
+            filteredObject['parent'] = data.group.parent;
+          }
+
+          console.log(
+            this.activeGroupbyPage,
+            'fvalueee asdasd from getgroupby',
+            filteredObject,
+          );
+          // if (groupp.length != 0) this.currGrp = groupp[0];
+          this.commonService.setSelectedGroupBy(filteredObject);
+          this.commonService.setExpansionOpenGroupBy(filteredObject);
+          // this.filterObj = filteredObject;
+          // this.applyFilter(this.filterObj)
+          console.log('applying filter ffilterobj', this.filterObject);
         }
 
         console.log(
@@ -856,7 +871,8 @@ export class ListViewComponent implements OnInit {
 
         if (tableKeys !== undefined && tableKeys.length > 0) {
           // query = 'state eq 0'; //! DONT KNOW WHY THIS WAS THERE PLEASE CHECK
-          query = '';
+          query = `orgs_id in ['${userCredentials.orgId}']`; //To get data wrt to orgs id
+          // query = '';
           // [
           //   // [tableKeys[0], 'skip', this.activePage - 1],
           //   // [tableKeys[0], 'limit', this.resourcePerPage],

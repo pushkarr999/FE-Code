@@ -4,6 +4,12 @@
   padding-left: 24px;
 }
 
+.breadcrumbIcon {
+  width: 14px;
+  padding-bottom: 1px;
+  padding-right: 4px;
+}
+
 .crumbText {
   display: flex;
   align-items: center;
@@ -24,9 +30,25 @@
   line-height: 0.975rem;
 }
 
+.leadingCrumbicon {
+  fill: var(--primary-color);
+}
+.trailingCrumbicon {
+  fill: var(--text-body-5-color);
+}
+
 .trailingCrumb:hover {
   text-decoration: underline;
   cursor: pointer;
+}
+
+.frontArrowActive {
+  stroke: var(--primary-color) !important;
+}
+.frontArrow {
+  stroke: #adb5bd;
+  height: 12px;
+  padding-bottom: 12px;
 }
 
 .hiddenCrumbs {

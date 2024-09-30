@@ -23,9 +23,9 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 export class CommonService {
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
-  breadcrumb!: BreadcrumbInterface[];
-  visibleCrumb!: BreadcrumbInterface[];
-  hiddenCrumb!: BreadcrumbInterface[];
+  breadcrumb: BreadcrumbInterface[] = [];
+  visibleCrumb: BreadcrumbInterface[] = [];
+  hiddenCrumb: BreadcrumbInterface[] = [];
   tabIndexes: { [key: string]: number } = {};
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
@@ -82,6 +82,7 @@ export class CommonService {
   private updateListener = new Subject<any>();
   private fieldViewValRep = new Subject<any>();
   private groupbyPaginationListener = new Subject<any>();
+  private resourceModalSearchListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
@@ -318,6 +319,14 @@ export class CommonService {
     groupBy: string;
   }) {
     this.applyFilterListener.next(value);
+  }
+
+  getResourceModalSearchListener() {
+    return this.resourceModalSearchListener.asObservable();
+  }
+
+  setResourceModalSearchListener(searchText: string) {
+    this.resourceModalSearchListener.next(searchText);
   }
 
   getCommonViewMapSubscription() {
@@ -644,7 +653,7 @@ export class CommonService {
     // }
     this.breadcrumb = breadcrumb;
     this.visibleCrumb = this.breadcrumb;
-    if (breadcrumb.length > 6) {
+    if (breadcrumb.length > 10) {
       const someArray = modifyBreadcrumb(this.breadcrumb);
       this.visibleCrumb = someArray[0];
       this.hiddenCrumb = someArray[1];
