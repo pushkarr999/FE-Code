@@ -150,6 +150,11 @@ td {
   cursor: pointer;
 }
 
+::ng-deep .grid-stack-item > .ui-resizable-e {
+  right: -10px !important;
+  display: block;
+}
+
 .tableHeaderText {
   text-align: left;
   padding-left: 10px;
