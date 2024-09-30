@@ -14,6 +14,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 
 import {
   addDataToFvalue,
+  addAffectee,
   getKeysFromViewMap,
   getProjectionFromKeys,
   makeGridsterPolicy,
@@ -550,37 +551,37 @@ export class ListViewComponent implements OnInit {
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
       .subscribe((data: { page: number; group: any }) => {
-        if(data.group != null) {
-        console.log('asdasd', data);
-        this.groupResourceCount = data.group.fValue;
-        console.log('updated fvalue', this.groupResourceCount);
+        if (data.group != null) {
+          console.log('asdasd', data);
+          this.groupResourceCount = data.group.fValue;
+          console.log('updated fvalue', this.groupResourceCount);
 
-        this.activeGroupbyPage = data.page;
-        this.isGroupPage = true;
-        let filteredObject: any = {
-          count: data.group.count,
-          value: data.group.value,
-          label: data.group.label,
-          groupby: data.group.groupby,
-          check: data.group.check,
-          paginator: data.group.paginator,
-        };
-        if (data.group.parent) {
-          filteredObject['parent'] = data.group.parent;
+          this.activeGroupbyPage = data.page;
+          this.isGroupPage = true;
+          let filteredObject: any = {
+            count: data.group.count,
+            value: data.group.value,
+            label: data.group.label,
+            groupby: data.group.groupby,
+            check: data.group.check,
+            paginator: data.group.paginator,
+          };
+          if (data.group.parent) {
+            filteredObject['parent'] = data.group.parent;
+          }
+
+          console.log(
+            this.activeGroupbyPage,
+            'fvalueee asdasd from getgroupby',
+            filteredObject,
+          );
+          // if (groupp.length != 0) this.currGrp = groupp[0];
+          this.commonService.setSelectedGroupBy(filteredObject);
+          this.commonService.setExpansionOpenGroupBy(filteredObject);
+          // this.filterObj = filteredObject;
+          // this.applyFilter(this.filterObj)
+          console.log('applying filter ffilterobj', this.filterObject);
         }
-
-        console.log(
-          this.activeGroupbyPage,
-          'fvalueee asdasd from getgroupby',
-          filteredObject,
-        );
-        // if (groupp.length != 0) this.currGrp = groupp[0];
-        this.commonService.setSelectedGroupBy(filteredObject);
-        this.commonService.setExpansionOpenGroupBy(filteredObject);
-        // this.filterObj = filteredObject;
-        // this.applyFilter(this.filterObj)
-        console.log('applying filter ffilterobj', this.filterObject);
-      }
       });
 
     //! WRITE LOGIC TO CHANGE PAGE
@@ -856,7 +857,7 @@ export class ListViewComponent implements OnInit {
 
         if (tableKeys !== undefined && tableKeys.length > 0) {
           // query = 'state eq 0'; //! DONT KNOW WHY THIS WAS THERE PLEASE CHECK
-        query = `orgs_id in ['${userCredentials.orgId}']`; //To get data wrt to orgs id
+          query = `orgs_id in ['${userCredentials.orgId}']`; //To get data wrt to orgs id
           // query = '';
           // [
           //   // [tableKeys[0], 'skip', this.activePage - 1],
@@ -1152,6 +1153,8 @@ export class ListViewComponent implements OnInit {
         if (this.grpArr.length > 0) {
           this.createSfgData(this.gridsterPolicy['body']);
         }
+
+        addAffectee(this.gridsterPolicy);
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),
@@ -1202,6 +1205,7 @@ export class ListViewComponent implements OnInit {
   onPanelClosed(group: any) {
     console.log('Panel closed:', group);
   }
+
   groupByClicked(gb: any = '') {
     // this.groupByApplied = !this.groupByApplied;
     // console.log(
@@ -1342,7 +1346,9 @@ export class ListViewComponent implements OnInit {
       }
       if (obj.searchText != undefined && obj.searchText.length > 0) {
         // query = '';
-        this.filterObj.search = "name regex '" + obj.searchText + "'";
+        this.filterObj.search = `${
+          this.collection == 'fields' ? 'label' : 'name'
+        } regex '${obj.searchText}'`;
       } else if (obj.search != undefined && obj.search.length > 0) {
         this.filterObj.search = obj.search;
       } else {

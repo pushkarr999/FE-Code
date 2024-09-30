@@ -3,6 +3,7 @@ label: visibility != 0, -->
 <div class="labelContainer">
   <label
     [ngClass]="{
+      labelWithIcon: visibility == 0,
       label: visibility != 0,
       'disabled-label': !item.canEdit,
       cursor: item.canEdit,

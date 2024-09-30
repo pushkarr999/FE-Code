@@ -1329,8 +1329,8 @@ export class MainComponent {
       });
 
     this.makeFloatingWindow();
-    this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
-    this.commonService.setBreadcrumb(this.breadcrumb);
+    // this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
+    // this.commonService.setBreadcrumb(this.breadcrumb);
 
     if (this.router.url.includes('magic=true')) {
       console.log('URL has Magic');
@@ -1371,7 +1371,7 @@ export class MainComponent {
           queryParams = { ...queryParams, magic: true };
         }
         if (url.includes('list')) {
-          console.log('urlInCtaListener ', element.key);
+          console.log('urlInCtaListener ', element);
           queryParams = {
             ...queryParams,
             key: element.key,
@@ -2036,7 +2036,7 @@ export class MainComponent {
         if (key === navbarBody[bodyKey].key) {
           navbarBody[bodyKey]['1240'].selected = true;
           navbarBody[bodyKey]['1240'].stroke = true;
-          this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig)
+          this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
         } else {
           navbarBody[bodyKey]['1240'].selected = false;
         }
@@ -2335,7 +2335,21 @@ export class MainComponent {
                 urlView,
                 queryParams,
               );
+              if (this.firstElement._id) {
+                let elementKey = this.firstElement._id;
+                console.log('yes', this.firstElement, this.firstAccordion);
+
+                if (
+                  this.firstAccordion?.childs &&
+                  Object.keys(this.firstAccordion.childs).includes(elementKey)
+                ) {
+                  this.setBreadCrumb(this.firstAccordion, '', {});
+                  console.log('yes1');
+                }
+              }
               this.setBreadCrumb(this.firstElement, urlView, queryParam);
+              console.log('yes2');
+
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
                 .then(() => {
@@ -2454,8 +2468,16 @@ export class MainComponent {
           this.firstElement = currentChild;
         } else if (
           currentChild.valRepresentation === 14 &&
-          currentChild['childs']
+          currentChild['childs'] &&
+          Object.keys(currentChild['childs']).length > 0
         ) {
+          console.log(
+            'first obj',
+            navBarBody[nbody],
+            Object.keys(currentChild['childs']).length > 0,
+          );
+
+          this.firstAccordion = navBarBody[nbody];
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>
               currentChild['childs'][a]['1240'].layout.y -

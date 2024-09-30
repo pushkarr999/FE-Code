@@ -1,7 +1,7 @@
-<div *ngIf="element.fValue !== undefined">
+<div *ngIf="element.fValue !== undefined || element.fIcon !== undefined">
   <mat-icon
     *ngIf="element.childs"
-    [svgIcon]="element.fValue"
+    [svgIcon]="element.fValue || element.fIcon"
     [customStyle]="element"
     [matMenuTriggerFor]="menuIcon"
     (click)="callCta(element)"
@@ -9,7 +9,7 @@
   ></mat-icon>
   <mat-icon
     *ngIf="!element.childs"
-    [svgIcon]="element.fValue"
+    [svgIcon]="element.fValue || element.fIcon"
     [customStyle]="element"
     (click)="callCta(element)"
     [ngClass]="[
@@ -23,6 +23,7 @@
 
   <app-ui-builder
     [bgColor]="'white'"
+    [resourceId]="resourceId"
     *ngIf="element.childs != undefined && isMenuOpen"
     [gridsterOptions]="gridsterOptions"
     class="heightClass"

@@ -18,6 +18,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ButtonComponent {
   @Input() element!: FieldInterface;
   @Input() insideAccordion: boolean = false;
+  @Input() resourceId: string = '';
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
@@ -43,9 +44,9 @@ export class ButtonComponent {
   }
 
   callCta(item: FieldInterface, event: Event) {
-    console.log("Item in button ", item)
+    console.log('Item in button ', item);
     if (!this.isLoading) {
-      console.log('clicked..', item);
+      console.log('clicked..', item, this.resourceId);
 
       // this.isLoading = !this.isLoading;
 
@@ -59,8 +60,26 @@ export class ButtonComponent {
         item.cta['click'].detail.url == 'closeMagic'
       ) {
         this.commonService.callCta(item);
+      } else if (item.cta !== undefined && item.cta['click'].type == 1) {
+        if (this.resourceId != '') {
+          item.cta['click'].detail.url = this.resourceId;
+          item.cta['click'].detail.data.params.resourceId = this.resourceId;
+          this.commonService.callCta(item);
+        } else {
+          if (!isNotPresent(item.cta)) {
+            this.commonService.callCta(item);
+          }
+          this.submitEmitter.emit();
+        }
       }
-      if (!editMode) {
+      if (
+        item.cta !== undefined &&
+        item.cta['click'].detail.url == 'removeWidget'
+      ) {
+        item['resourceId'] = this.resourceId;
+        this.commonService.callCta(item);
+        console.log('Remove Widget Called');
+      } else {
         if (!isNotPresent(item.cta)) {
           this.commonService.callCta(item);
         }

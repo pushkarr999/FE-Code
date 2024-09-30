@@ -1603,12 +1603,18 @@ export class TableComponent implements OnChanges, AfterViewInit {
       let cta = column.cta;
 
       //this cta routes
-      if (cta !== undefined && column.key !== 'check') {
+      if (
+        cta !== undefined &&
+        column.key !== 'check' &&
+        column.key !== 'kebabMenu'
+      ) {
         column.label = row['_id'];
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
+        console.log('clicked key check');
+
         if (index == -1) {
           this.selectAllCheckBox = !this.selectAllCheckBox;
           this.element.fValue.forEach((value: any, index: number) => {
@@ -1652,7 +1658,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         }
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
-      } else {
+      } else if (column.key !== 'kebabMenu') {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         let idColumn = idCTAPolicy['1240'];
         let idCTA = idColumn.cta;

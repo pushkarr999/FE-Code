@@ -140,7 +140,6 @@
                     <div
                       *ngIf="column.value['1240'] !== undefined"
                       class="textRepresentation"
-                      style="padding-left: 10px !important; padding: 5px"
                       (click)="callCta(column.value['1240'], row, j)"
                     >
                       <ng-container
@@ -154,6 +153,7 @@
                         "
                       >
                         <div
+                          style="padding-left: 10px !important; padding: 5px"
                           [customStyle]="column.value['1240']"
                           class="ellipsisClass"
                         >
@@ -167,15 +167,31 @@
                             undefined &&
                           VAL_REPRESENTATION[
                             column.value['1240'].valRepresentation
+                          ] === 'ICON'
+                        "
+                      >
+                        <app-icon
+                          [element]="column.value['1240']"
+                          [resourceId]="row['_id']"
+                        ></app-icon>
+                      </div>
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
                           ] === 'BUTTON'
                         "
                       >
                         <app-button
                           [element]="column.value['1240']"
+                          [resourceId]="row['_id']"
                         ></app-button>
                       </div>
 
                       <div
+                        style="padding-left: 10px !important; padding: 5px"
                         *ngIf="
                           column.value.key !== undefined &&
                           column.value['1240'].valRepresentation !==

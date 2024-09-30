@@ -1,29 +1,30 @@
 <div class="checkboxWIthLabel">
-  <label
-    class="Label"
-    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
-    }}<span
+  <div class="Label">
+    <label
+      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      >{{ element.label
+      }}<span
+        *ngIf="
+          element.label &&
+          element.label.length > 0 &&
+          element.visibility != VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+        "
+      >
+        :
+      </span></label
+    ><mat-icon
       *ngIf="
         element.label &&
         element.label.length > 0 &&
+        element.help &&
         element.visibility != VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
       "
-    >
-      :
-    </span></label
-  ><mat-icon
-    *ngIf="
-      element.label &&
-      element.label.length > 0 &&
-      element.help &&
-      element.visibility != VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
-    "
-    [svgIcon]="'tooltip'"
-    style="width: 1rem; align-items: center"
-    [customToolTip]="element.help"
-  ></mat-icon>
+      [svgIcon]="'tooltip'"
+      style="width: 1rem; align-items: center"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
   <div
     class="checkboxContainer"
     *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"

@@ -1,0 +1,479 @@
+import { viewMapHelperInterface } from './../../../utilities/interfaces/viewMap.interface';
+import { DataInterface } from './../../../utilities/interfaces/common.interface';
+import { DEFAULT_WIDGET_DIMENSIONS } from './../../../utilities/constants/constants';
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
+import { BackendService } from 'src/app/core/commonServices/backend.service';
+import { CommonService } from 'src/app/core/commonServices/common.service';
+import { insertRectangles, isNotPresent } from 'src/app/utilities/helpers';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+@Component({
+  selector: 'app-add-widget-modal',
+  templateUrl: './add-widget-modal.component.html',
+  styleUrls: ['./add-widget-modal.component.scss'],
+})
+export class AddWidgetModalComponent {
+  groupByPaginationSubscription!: Subscription;
+  getSearchTextSubscription!: Subscription;
+  constructor(
+    private commonService: CommonService,
+    private backendService: BackendService,
+    public dialogRef: MatDialogRef<AddWidgetModalComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+  ) {}
+
+  activepage: number = 1;
+  searchText: string = '';
+  itemsPerpage: number = 12;
+
+  page_element!: FieldInterface & { page_type: string };
+
+  filterElement: FieldInterface & { page_type: string } = {
+    valRepresentation: 10,
+    placeHolder: 'Fields',
+    page_type: 'modal',
+  };
+
+  displayedColumns: string[] = ['check', 'name'];
+  addBtn = {
+    valRepresentation: 2,
+    fIcon: 'addIcon',
+    theme: {
+      border: '#326EE9 1px solid !important',
+      'margin-left': '24px',
+      width: '61px !important',
+      height: '32px !important',
+      'border-radius': '4px !important',
+      color: '#326EE9',
+      'font-family': 'Poppins',
+      stroke: '#326EE9 !important',
+    },
+    label: 'Add',
+    cta: {
+      click: {
+        type: 1,
+        detail: {
+          url: 'addResource',
+          view: 'detail',
+          data: {
+            params: {
+              resourceId: 'addResource',
+              collection: 'devices',
+            },
+          },
+        },
+      },
+    },
+    canEdit: true,
+    key: 'fields.addResource',
+    _id: '00000000',
+    fieldviews_id: '00000000',
+  };
+
+  closeButtonPolicy: { [key: string]: any } = {
+    theme: {
+      color: '#6C757D',
+      '--button-background-color': '#EAF1F8',
+      '--button-hover-color': '#F8F9FA',
+      '--button-click-color': '#E9ECEF',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    valRepresentation: 2,
+    fIcon: 'modalcross',
+    label: '',
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+    white: true,
+    elementType: 11,
+  };
+
+  isLoading: boolean = true;
+  alreadyAddedWidgets: any = [];
+  selectedWidgets: any = [];
+  selectedWidgetsTypeId: any = {};
+  dataSource = [];
+
+  ngOnInit() {
+    console.log('This is the data', this.data);
+    this.data.widgets.forEach((widget: any) => {
+      this.alreadyAddedWidgets.push(widget.value);
+    });
+    const userCredentials = this.commonService.getUserCredentials();
+    let listPayload = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: {
+        listTable: {
+          _id: 1,
+          name: 1,
+          check: 1,
+          widgettypes_id: 1,
+          query: `orgs_id in ['${userCredentials.orgId}']`,
+          sort: '',
+          limit: 'listTable limit 10',
+          skip: 'listTable skip 0',
+        },
+        query: '',
+      },
+      fieldViews: [],
+      collection: 'widgets',
+      showHidden: false,
+    };
+    this.isLoading = true;
+    this.backendService.readv4(listPayload).subscribe(
+      (result: any) => {
+        console.log('!! response from read', result);
+        let tableData = result.result.data.listTable;
+        tableData.forEach((element: any) => {
+          if (this.alreadyAddedWidgets.includes(element._id))
+            element['check'] = true;
+          else element['check'] = false;
+        });
+        this.dataSource = tableData;
+
+        console.log('This is the dataSource', this.dataSource);
+
+        this.isLoading = false;
+      },
+      (error: any) => {
+        console.log('!! error from read', error);
+      },
+    );
+  }
+
+  close() {
+    this.dialogRef.close();
+  }
+
+  onChecked(element: any) {
+    this.selectedWidgets.push(element._id);
+    this.selectedWidgetsTypeId[element._id] = element.widgettypes_id.key;
+  }
+
+  addBtnClicked(addBtn: any) {
+    if (this.selectedWidgets.length > 0) {
+      let dashboardData = this.data.dashboard;
+      let data: any = {};
+
+      data[dashboardData.canvasKey] = this.alreadyAddedWidgets.concat(
+        this.selectedWidgets,
+      );
+
+      //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
+      let widgetIds: any = [];
+
+      data[dashboardData.canvasKey].forEach((element: any) => {
+        if (typeof element == 'string') {
+          widgetIds.push(element);
+        } else if (Array.isArray(element)) {
+          element.forEach((id: string) => {
+            widgetIds.push(id);
+          });
+        }
+      });
+
+      data[dashboardData.canvasKey] = widgetIds;
+      data['_id'] = dashboardData['_id'];
+
+      console.log('This is the button', data, dashboardData);
+      const userCredentials = this.commonService.getUserCredentials();
+      const viewMapData = {
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: [data],
+        collection: 'dashboards',
+        viewMapId: dashboardData.viewMapId,
+        action: 1,
+      };
+
+      this.backendService.updateAPI(viewMapData).subscribe(
+        (result) => {
+          console.log('!! response from updateAPI', result);
+          this.callGetViewMaps(this.selectedWidgets);
+        },
+        (error) => {
+          console.log('!! error from updateAPI', error);
+        },
+      );
+    }
+  }
+
+  callGetViewMaps(selectedWidgets: any) {
+    console.log('These are selected widgets', selectedWidgets);
+    let viewMaps: any = {};
+    let fetchedViewMaps = -1;
+    selectedWidgets.forEach((widgetId: string, index: number) => {
+      const userCredentials = this.commonService.getUserCredentials();
+      const viewMapData = {
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        source: 'widgets',
+        resourceId: widgetId,
+        viewType: 4,
+      };
+
+      this.backendService.getViewMap(viewMapData).subscribe(
+        (result: any) => {
+          console.log(
+            '!! response from getView',
+            result,
+            this.alreadyAddedWidgets,
+          );
+          fetchedViewMaps++;
+          viewMaps[widgetId] = result.result.viewmaps[0];
+          console.log(
+            'These are the total viewMaps',
+            viewMaps,
+            selectedWidgets,
+            index,
+          );
+
+          if (fetchedViewMaps == selectedWidgets.length - 1) {
+            this.createFields(viewMaps);
+          }
+        },
+        (err) => {
+          this.isLoading = false;
+
+          console.log('!! error from getViewMap', err);
+        },
+      );
+    });
+  }
+
+  createFields(viewMaps: any) {
+    const userCredentials = this.commonService.getUserCredentials();
+
+    let fieldData = {
+      type: 15,
+      dbConfig: {
+        source: 'dashboards',
+        index: false,
+        dbType: 0,
+        primaryKey: '_id',
+      },
+    };
+    const data: any = {
+      orgs_id: userCredentials.orgId,
+      // departments_id: '00000001',
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: [],
+      collection: 'fields',
+      action: 1,
+    };
+
+    let widgetKeys = Object.keys(viewMaps);
+
+    widgetKeys.forEach((key: string) => {
+      let fData: any = structuredClone(fieldData);
+      fData['value'] = key;
+      data.data.push(fData);
+      console.log('These are fields data', key, fData, data.data, viewMaps);
+    });
+
+    let fieldToViewMapMapping: any = {};
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        console.log('!! response from write', result.data);
+        result.data.forEach((field: any) => {
+          if (viewMaps[field.data.value])
+            fieldToViewMapMapping[field.data._id] = viewMaps[field.data.value];
+        });
+
+        this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
+      },
+      (error) => {
+        console.log('!! error from write', error);
+      },
+    );
+  }
+
+  createFieldViews(viewMaps: any, fields: any, fieldToViewMapMapping: any) {
+    const userCredentials = this.commonService.getUserCredentials();
+
+    let fieldViewData: any = {
+      name: '',
+      fields_id: '',
+      view: {
+        '1240': {
+          valRepresentation: 35,
+          layout: {
+            rows: 1,
+            cols: 1,
+            x: 0,
+            y: 0,
+          },
+        },
+      },
+    };
+    let data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: [],
+      collection: 'fieldviews',
+      action: 1,
+    };
+
+    let fieldViewsData: any = [];
+
+    let objectKeys = Object.keys(viewMaps);
+    let newWidgets: any = [];
+    let viewMapObjects: any = {};
+    let occupiedWidgets = this.data.existingWidgetDimension;
+    objectKeys.forEach((key: string) => {
+      let defaultDimensions =
+        DEFAULT_WIDGET_DIMENSIONS[this.selectedWidgetsTypeId[key]];
+      newWidgets.push(defaultDimensions);
+    });
+
+    console.log('These are the new positions', occupiedWidgets, newWidgets);
+
+    let newPositions = insertRectangles(12, 100, occupiedWidgets, newWidgets);
+
+    objectKeys.forEach((key: string, index: number) => {
+      console.log(
+        'These are the object keys',
+        objectKeys,
+        key,
+        index,
+        fields[index],
+        fields,
+        newPositions[index],
+      );
+
+      if (fields[index] && newPositions[index]) {
+        let currentField = fields[index].data;
+        let currentPosition = newPositions[index];
+
+        let insertFieldView = structuredClone(fieldViewData);
+        insertFieldView.name = currentField._id;
+        insertFieldView.fields_id = currentField._id;
+
+        insertFieldView.view['1240'].layout = currentPosition;
+
+        fieldViewsData.push(insertFieldView);
+
+        console.log('These are the fieldViewsData', insertFieldView);
+        //construct the object to be inserted in viewMap
+        viewMapObjects[currentField._id] = {
+          key: currentField.key,
+        };
+      }
+    });
+
+    console.log('These are the fieldViewsData', fieldViewsData);
+
+    data.data = fieldViewsData;
+    this.backendService.write(data).subscribe(
+      (result: any) => {
+        result.data.forEach((fieldView: any) => {
+          console.log('These are the result', viewMapObjects, fieldView.data);
+
+          if (viewMapObjects[fieldView.data.fields_id]) {
+            viewMapObjects[fieldView.data.fields_id]['fieldviews_id'] =
+              fieldView.data._id;
+
+            if (fieldToViewMapMapping[fieldView.data.fields_id])
+              viewMapObjects[fieldView.data.fields_id]['viewMapId'] =
+                fieldToViewMapMapping[fieldView.data.fields_id]._id;
+          }
+        });
+
+        this.insertWidgetsIntoViewMap(viewMapObjects);
+        console.log('!! response from write', result.data, viewMapObjects);
+      },
+      (error) => {
+        console.log('!! error from write', error);
+      },
+    );
+
+    console.log('These are the new positions', newPositions);
+  }
+
+  insertWidgetsIntoViewMap(viewMapObjects: any) {
+    let viewMapUpdated = structuredClone(this.data.dashboard.viewMap.view);
+    this.viewMapHelperFunction(
+      viewMapUpdated.body,
+      this.data.dashboard.canvasKey,
+      viewMapObjects,
+    );
+
+    const userCredentials = this.commonService.getUserCredentials();
+    const viewMapData = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      data: [
+        {
+          view: viewMapUpdated,
+          _id: this.data.dashboard.viewMap['_id'],
+        },
+      ],
+      collection: 'viewmaps',
+      viewMapId: this.data.dashboard.viewMap['_id'],
+      action: 1,
+    };
+
+    this.backendService.updateAPI(viewMapData).subscribe(
+      (result) => {
+        console.log('!! response from updateAPI', result);
+        this.dialogRef.close();
+      },
+      (error) => {
+        console.log('!! error from updateAPI', error);
+      },
+    );
+  }
+
+  viewMapHelperFunction(viewMap: any, canvasKey: string, viewObj: any) {
+    if (viewMap !== undefined) {
+      for (let obj in viewMap) {
+        if (viewMap[obj].key == canvasKey) {
+          if (
+            !isNotPresent(viewMap[obj].childs) &&
+            viewMap[obj].childs !== undefined
+          ) {
+            let objKeys = Object.keys(viewObj);
+            objKeys.forEach((key: any) => {
+              viewMap[obj].childs[key] = viewObj[key];
+            });
+          } else {
+            viewMap[obj]['childs'] = {};
+            let objKeys = Object.keys(viewObj);
+            objKeys.forEach((key: any) => {
+              viewMap[obj].childs[key] = viewObj[key];
+            });
+          }
+        }
+        if (
+          !isNotPresent(viewMap[obj].childs) &&
+          viewMap[obj].childs !== undefined
+        ) {
+          this.viewMapHelperFunction(viewMap[obj].childs, canvasKey, obj);
+        }
+      }
+    }
+  }
+
+  ngonDestroy() {
+    this.groupByPaginationSubscription &&
+      this.groupByPaginationSubscription.unsubscribe();
+
+    this.getSearchTextSubscription &&
+      this.getSearchTextSubscription.unsubscribe();
+  }
+}

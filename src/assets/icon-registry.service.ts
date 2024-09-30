@@ -18,6 +18,48 @@ export class IconRegistryService {
         '../assets/images/circum_edit.svg', //svg resource
       ),
     );
+    this.iconRegistry.addSvgIcon(
+      'listBreadcrumb',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/listViewB.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'detailBreadcrumb',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/detailViewB.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'canvasBreadcrumb',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/canvasViewB.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'listBreadcrumbBlue',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/listViewblueB.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'detailBreadcrumbBlue',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/detailViewblueB.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'canvasBreadcrumbBlue',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/canvasViewblueB.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'frontArrowB',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/frontArrowB.svg', //svg resource
+      ),
+    );
 
     this.iconRegistry.addSvgIcon(
       'removeWhite',
@@ -293,6 +335,19 @@ export class IconRegistryService {
       'magicMenu',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicMenu.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'graph',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/graph.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'kebab',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/kebab.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(

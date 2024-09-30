@@ -13,6 +13,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class AddRecourceModalComponent {
   groupByPaginationSubscription!: Subscription;
   getSearchTextSubscription!: Subscription;
+  collectionTitle!: string;
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
@@ -23,52 +24,77 @@ export class AddRecourceModalComponent {
   displayedColumns: string[] = ['check', 'name'];
 
   activepage: number = 1;
-  searchText : string = '';
-  itemsPerpage : number =  10;
+  searchText: string = '';
+  itemsPerpage: number = 12;
 
   isLoading: boolean = true;
   singleSelected: boolean = false;
   singleSelectedID: string = '';
   typeCollection = '';
 
-  page_element!: FieldInterface & {page_type: string}
+  page_element!: FieldInterface & { page_type: string };
 
-  filterElement: FieldInterface & {page_type: string} = {
-    "valRepresentation": 10,
-    "label": "Devices",
-    "placeHolder": "Fields",
-    page_type:"modal"
-}
+  filterElement: FieldInterface & { page_type: string } = {
+    valRepresentation: 10,
+    placeHolder: 'Fields',
+    page_type: 'modal',
+  };
+  ffilterElement: FieldInterface & { page_type: string } = {
+    canEdit: true,
+    fIcon: 'search',
+    placeholder: 'Search',
+    page_type: 'modal',
+  };
 
-sample = {
-  "defaultView": 1,
-  "visible": {
-      "isVisible": true,
-      "condition": {
-          "dependentField": [],
-          "expr": ""
-      }
-  },
-  "valRepresentation": 24,
-  "visibility": 1,
-  "layout": {
-      "x": 10,
-      "y": 3,
-      "rows": 2,
-      "cols": 2
-  },
-  "label": "Devices",
-  "itemCount": 150,
-  "itemPerPage": 20,
-  "pageNumber": 1,
-  "fValue": 39,
-  "canEdit": false,
-  "key": "paginator",
-  "_id": "00002106",
-  "fieldviews_id": "00002230"
-}
+  closeButtonPolicy: { [key: string]: any } = {
+    theme: {
+      color: '#6C757D',
+      '--button-background-color': '#EAF1F8',
+      '--button-hover-color': '#F8F9FA',
+      '--button-click-color': '#E9ECEF',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    valRepresentation: 2,
+    fIcon: 'modalcross',
+    label: '',
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+    white: true,
+    elementType: 11,
+  };
 
-
+  sample = {
+    defaultView: 1,
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    valRepresentation: 24,
+    visibility: 1,
+    layout: {
+      x: 10,
+      y: 3,
+      rows: 2,
+      cols: 2,
+    },
+    label: 'Devices',
+    itemCount: 150,
+    itemPerPage: 20,
+    pageNumber: 1,
+    fValue: 39,
+    canEdit: false,
+    key: 'paginator',
+    _id: '00002106',
+    fieldviews_id: '00002230',
+  };
 
   addBtn = {
     valRepresentation: 2,
@@ -104,52 +130,60 @@ sample = {
     _id: '00000000',
     fieldviews_id: '00000000',
   };
-  dataSource = [
-    {
-      name: 'ILM 2',
-      check: false,
-    },
-    {
-      name: 'ILM 3',
-      check: false,
-    },
+  dataSource: any = [
+    // {
+    //   name: 'ILM 2',
+    //   check: false,
+    // },
+    // {
+    //   name: 'ILM 3',
+    //   check: false,
+    // },
   ];
 
   ngOnInit() {
     console.log('This is the data', this.data);
-    
-    this.getSearchTextSubscription = this.commonService.getResourceModalSearchListener().subscribe((result) => {
-      this.searchText = result
-      this.getTableData();
-      console.log('searchtext', this.searchText);
-      
-    })
+
+    this.getSearchTextSubscription = this.commonService
+      .getResourceModalSearchListener()
+      .subscribe((result) => {
+        this.searchText = result;
+        this.getTableData();
+        console.log('searchtext', this.searchText);
+      });
 
     this.getTableData();
 
-
-
-  this.groupByPaginationSubscription = this.commonService
-  .getGroupbyPagination()
-  .subscribe((data: { page: number; group: any }) => {
-    console.log("Pagination data in add resource modal ", data)
-    this.activepage = data.page;
-    this.getTableData();
-  })
+    this.groupByPaginationSubscription = this.commonService
+      .getGroupbyPagination()
+      .subscribe((data: { page: number; group: any }) => {
+        console.log('Pagination data in add resource modal ', data);
+        this.activepage = data.page;
+        this.getTableData();
+      });
   }
 
   ngAfterViewInit() {
     console.log('$ pag');
     // this.element = structuredClone(this.element);
-    
   }
-  ngOnChanges(changes: SimpleChanges){
+  ngOnChanges(changes: SimpleChanges) {
     console.log('$ pag');
-    
   }
 
-
-  getTableData(){
+  getTableData() {
+    this.collectionTitle = this.data['collection'];
+    this.collectionTitle =
+      this.collectionTitle.charAt(0).toUpperCase() +
+      this.collectionTitle.slice(1);
+    this.filterElement.placeHolder = this.collectionTitle;
+    if (this.collectionTitle.endsWith('s')) {
+      this.collectionTitle = this.collectionTitle.slice(
+        0,
+        this.collectionTitle.length - 1,
+      );
+    }
+    this.filterElement.label = this.collectionTitle;
     let collection = this.data['collection'];
     this.typeCollection =
       collection.substring(0, collection.length - 1) + 'types';
@@ -166,12 +200,12 @@ sample = {
           query: `orgs_id in ['${userCredentials.orgId}']`,
           sort: '',
           limit: `listTable limit ${this.itemsPerpage}`,
-          skip: `listTable skip ${(this.activepage> 0 ? this.activepage - 1: this.activepage) * this.itemsPerpage}`,
+          skip: `listTable skip ${(this.activepage > 0 ? this.activepage - 1 : this.activepage) * this.itemsPerpage}`,
         },
-        paginator:{
-          "sort": "state sort -1",
-          query: `orgs_id in ['${userCredentials.orgId}']`
-      },
+        paginator: {
+          sort: 'state sort -1',
+          query: `orgs_id in ['${userCredentials.orgId}']`,
+        },
         query: '',
       },
       fieldViews: [],
@@ -179,17 +213,26 @@ sample = {
       showHidden: false,
     };
     if (this.searchText && this.searchText.length > 0) {
-      listPayload.fields.listTable['search'] = `name regex '${this.searchText}'`;
+      listPayload.fields.listTable['search'] =
+        `name regex '${this.searchText}'`;
     }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
-        let tableData = result.result.data.listTable;
-        tableData.forEach((element: any) => {
-          element['check'] = false;
-        });
-        this.dataSource = tableData;
+        if (
+          result.result.data.listTable == null ||
+          result.result.data.listTable == undefined
+        ) {
+          this.dataSource = [];
+        } else {
+          let tableData = result.result.data.listTable;
+          tableData.forEach((element: any) => {
+            element['check'] = false;
+          });
+          // this.dataSource = [];
+          this.dataSource = tableData;
+        }
 
         this.page_element = {
           fValue: result.result.data.paginator,
@@ -198,8 +241,8 @@ sample = {
           page_type: 'modal',
         };
         // this.element.fValue = result.result.data.listTable.length;
-        console.log('response from readd:',result.result.data.listTable.length,this.page_element);
-        
+        console.log('response from readd:', this.page_element);
+
         this.isLoading = false;
       },
       (error: any) => {
@@ -246,11 +289,16 @@ sample = {
       this.dialogRef.close();
     }
   }
+
+  close() {
+    this.dialogRef.close();
+  }
+
   ngonDestroy() {
     this.groupByPaginationSubscription &&
-    this.groupByPaginationSubscription.unsubscribe();
+      this.groupByPaginationSubscription.unsubscribe();
 
-    this.getSearchTextSubscription && 
-    this.getSearchTextSubscription.unsubscribe();
+    this.getSearchTextSubscription &&
+      this.getSearchTextSubscription.unsubscribe();
   }
 }

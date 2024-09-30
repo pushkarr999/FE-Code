@@ -11,11 +11,7 @@
 >
   <div class="checkBoxAndLabel">
     <input
-      *ngIf="
-        element &&
-        element.visibility &&
-        element.visibility != VISIBILITY_ENUM['VALUE']
-      "
+      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
       [ngClass]="{
         disabled:
           (isMagicModeEnabled && section?.key === 'saved') ||
