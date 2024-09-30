@@ -1,4 +1,13 @@
-<div class="canvasContainer">
+<div
+  class="canvasContainer"
+  [ngClass]="
+    element !== undefined &&
+    (VISIBLITY_ENUM[element['1240'].visibility] == 'SHOW_ONLY_HEADER' ||
+      VISIBLITY_ENUM[element['1240'].visibility] == 'SHOW_BOTH_HEADER_AND_BODY')
+      ? 'canvasWithHeader'
+      : ''
+  "
+>
   <div
     *ngIf="
       element !== undefined &&

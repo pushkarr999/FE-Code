@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -23,8 +24,17 @@ export class ToggleComponent implements ControlValueAccessor {
 
   constructor(private commonService: CommonService) {}
 
+  ngOnInit(): void {
+    let toggleValue = this.commonService.getCanvasState(
+      this.element.key as string,
+    );
+    if (!isNotPresent(toggleValue)) {
+      this.element.fValue = toggleValue;
+    }
+  }
   valueChanged(value: boolean) {
     this.onChange(value);
+    this.commonService.setCanvasState(this.element.key as string, value);
   }
   writeValue(input: any) {
     this.element.fValue = input;

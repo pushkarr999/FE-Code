@@ -170,17 +170,21 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
         }
 
+        const isEditable = this.commonService.getCanvasState(this.element.key);
+
         let policyKeys = Object.keys(this.element.childs || {});
         this.rowOptions = {
           animate: false,
           handle: '.drag',
           disableDrag: false,
           disableResize: false,
+          staticGrid: false,
           cellHeight: 48,
           margin: '10px',
           minRow: 0,
           maxRow: 100,
           float: true,
+          alwaysShowResizeHandle: true,
           acceptWidgets: function (el) {
             let id = el.getAttribute('id') || '0';
             return (
@@ -200,10 +204,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         this.grid.disable();
 
         this.grid.column(12, 'none');
-        const isEditable = this.commonService.getCanvasState(this.element.key);
-        console.log('isEditable ', isEditable);
-        if (isEditable) this.grid.enable();
-        else this.grid.disable();
+        this.toggleEditWidget({
+          fValue: isEditable,
+        });
         this.gridstackEventListener();
         this.gridInitialized = true;
       }
@@ -281,16 +284,17 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       };
 
       console.log('Update this', fieldViewData);
-      this.isLoading = true;
+      this.commonService.setGraphicData({ isLoading: true, data: null });
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+            showAPIStatus(fieldViewResult.data, 'Widget updated successfully'),
           );
 
-          this.isLoading = false;
+          this.commonService.setGraphicData({ isLoading: false, data: null });
+
           // this.onAddContainerItems(mainChangedItem)
           console.log('field updated', fieldViewResult);
         },
@@ -299,7 +303,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message),
+            showAPIStatus([], 'Failed to add widget. Please try again.'),
           );
           console.log('error while updating', error);
         },
@@ -330,8 +334,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
   toggleEditWidget(toggleElement: FieldInterface) {
     console.log('This is toggleEditWidget', toggleElement);
-    if (toggleElement.fValue) this.grid.enable();
-    else this.grid.disable();
+    if (toggleElement.fValue) {
+      this.grid.enable();
+    } else {
+      this.grid.disable();
+    }
 
     this.commonService.setCanvasState(
       this.element.key as string,

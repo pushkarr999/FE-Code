@@ -1,4 +1,4 @@
-<div [id]="policy._id + 'header'" class="grid-stack">
+<div [id]="policy._id + 'header'" class="grid-stack widgetRendererHeader">
   <ng-container
     *ngFor="
       let item of getObjectValues(element.header);
@@ -89,6 +89,21 @@
             VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
           "
         ></app-dropdown>
+        <!-- ! ICON DROPDOWN  -->
+
+        <app-dropdown
+          [element]="item"
+          [resourceId]="widgetId"
+          [magicModeEnabled]="magicModeEnabled"
+          [isIcon]="true"
+          *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+              'ICON_DROPDOWN'
+          "
+        ></app-dropdown>
         <app-checkbox
           [formControlName]="item.key"
           *ngIf="
@@ -162,15 +177,29 @@
             item != undefined &&
             item['1240'] != undefined &&
             item.isVisible &&
-            item['1240'].layout != undefined
+            item['1240'].layout != undefined &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'WIDGETS'
           "
         >
           <app-widget-builder
             class="widgetBuilder"
+            [resourceId]="widgetId"
             [widgetData]="item"
             [widgetCardId]="policy._id"
           ></app-widget-builder>
         </div>
+
+        <app-icon
+          *ngIf="
+            item.key != undefined &&
+            item['1240'].valRepresentation != undefined &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
+          "
+          [resourceId]="widgetId"
+          [canvasId]="canvasId"
+          [element]="item['1240']"
+        ></app-icon>
       </div>
     </ng-container>
   </div>

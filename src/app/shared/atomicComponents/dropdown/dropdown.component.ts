@@ -30,6 +30,8 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
   @Input() isLoading: boolean = false;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+  @Input() isIcon: boolean = false;
+  @Input() resourceId: string = '';
   placeHolder!: string;
   isDropdownLoaded: boolean = false;
   selectedIds: string[] = [];
@@ -215,5 +217,23 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   trackByKey(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.key;
+  }
+setValue(value: any) {
+    this.element.fValue = value;
+    if (this.element.cta) {
+      this.element['resourceId'] = this.resourceId;
+      this.commonService.callCta(this.element);
+    }
+  }
+  giveValueOptionsLabel(value: string) {
+    let label: any = '';
+    if (this.element.valueOptions) {
+      this.element.valueOptions?.forEach((option: FieldInterface) => {
+        if (option.key == value) {
+          label = option.label;
+        }
+      });
+      return label;
+    }
   }
 }

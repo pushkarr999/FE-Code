@@ -28,7 +28,10 @@ export class ButtonComponent {
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   ELEMENT_TYPES: EnumInterface = ELEMENT_TYPES;
   elementType: number = -1;
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
 
   ngOnInit() {
     this.elementType = this.element.elementType || -1;

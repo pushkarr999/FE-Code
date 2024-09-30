@@ -370,6 +370,12 @@ export class IconRegistryService {
         '../assets/images/navbar.svg', //svg resource
       ),
     );
+this.iconRegistry.addSvgIcon(
+      'calender',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/calender.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'delete',
       this.sanitizer.bypassSecurityTrustResourceUrl(
