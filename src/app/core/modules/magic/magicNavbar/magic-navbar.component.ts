@@ -1671,7 +1671,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           type: 1,
           'dbConfig.source': 1,
           typeId: 1,
-          query: `dbConfig.source eq '${this.collection}' and type in  [${this.magicNavExistingFieldsQuery}] `,
+          query: `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`,
         },
       },
       fieldViews: [],
