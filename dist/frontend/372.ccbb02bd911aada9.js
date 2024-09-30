@@ -75200,14 +75200,12 @@
                           : "rect";
                     },
                   );
-                  e._brushController
-                    .setPanels(s)
-                    .enableBrush(
-                      !(!o || !s.length) && {
-                        brushType: "auto",
-                        brushStyle: i.getModel("brushStyle").getItemStyle(),
-                      },
-                    );
+                  e._brushController.setPanels(s).enableBrush(
+                    !(!o || !s.length) && {
+                      brushType: "auto",
+                      brushStyle: i.getModel("brushStyle").getItemStyle(),
+                    },
+                  );
                 })(e, n, this, o, r),
                 (function p9(i, t) {
                   i.setIconStatus(

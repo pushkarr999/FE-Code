@@ -12,6 +12,7 @@ export class IconComponent {
   @Input() element!: FieldInterface;
   @Input() selected: any;
   @Input() resourceId: string = '';
+  @Input() canvasId: string = '';
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
   gridsterOptions = {

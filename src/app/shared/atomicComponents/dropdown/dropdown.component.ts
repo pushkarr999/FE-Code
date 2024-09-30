@@ -211,4 +211,9 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
+
+  trackByKey(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.key;
+  }
 }

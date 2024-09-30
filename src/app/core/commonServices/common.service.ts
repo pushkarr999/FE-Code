@@ -43,20 +43,22 @@ export class CommonService {
   dbConfig!: any;
   accessToken!: string;
   resourceId!: string;
-  widgetData!: any;
+  widgetData: any = {};
   refreshToken!: string;
   authDetail!: any;
   orgList!: any[];
   loginToken!: string;
   loginTokenType!: string;
   rememberMe!: boolean;
-  widgetPolicies!: any;
+  widgetPolicies: any = {};
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   navigationKey!: string;
   tempFieldsAndFieldViews = {
     fields: {},
     fieldViews: {},
   };
+
+  canvasStates: { [key: string]: boolean } = {};
 
   // selectedOrgId!: string;
   // userId!: string;
@@ -81,12 +83,13 @@ export class CommonService {
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
   private fieldViewValRep = new Subject<any>();
+  private widgetDataListener = new BehaviorSubject<any>(null);
   private groupbyPaginationListener = new Subject<any>();
   private resourceModalSearchListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
-
+  private graphicViewData = new Subject<{ isLoading: boolean; data: any }>();
   //this listener is used to re-init magic-accordions
   private gridstackInit = new Subject<any>();
   private breadCrumbMargin = new Subject<number>();
@@ -113,6 +116,7 @@ export class CommonService {
   private getAccordionOpenEventListener = new Subject<any>();
   private addWidgetListener = new Subject<any>();
   private tableDataLoaderListener = new Subject<boolean>();
+  private triggerFlowChange = new Subject<string>();
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -129,15 +133,32 @@ export class CommonService {
   private filter!: IFilter;
 
   setWidgetPolicies(policies: any) {
-    this.widgetPolicies = policies;
+    for (let obj in policies) {
+      if (this.widgetPolicies[obj] == undefined) {
+        this.widgetPolicies[obj] = policies[obj];
+      }
+    }
   }
 
   getWidgetPolicies() {
     return this.widgetPolicies;
   }
 
+  setCanvasState(key: string, value: boolean) {
+    this.canvasStates[key] = value;
+    console.log('isEditable ', this.canvasStates);
+  }
+  getCanvasState(key: string) {
+    return this.canvasStates[key] || false;
+  }
+
   setWidgetData(data: any) {
-    this.widgetData = data;
+    for (let obj in data) {
+      if (this.widgetData[obj] == undefined) {
+        this.widgetData[obj] = data[obj];
+      }
+    }
+    // this.widgetData = data;
   }
 
   getWidgetData() {
@@ -155,6 +176,21 @@ export class CommonService {
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
   }
+
+  setGraphicData(value: { isLoading: boolean; data: any }) {
+    this.graphicViewData.next(value);
+  }
+  getGraphicData() {
+    return this.graphicViewData.asObservable();
+  }
+
+  getTriggerFlowChange() {
+    return this.triggerFlowChange.asObservable();
+  }
+  setTriggerFlowChange(id: string) {
+    this.triggerFlowChange.next(id);
+  }
+
   getWidgetResized() {
     return this.widgetResized.asObservable();
   }
@@ -272,6 +308,13 @@ export class CommonService {
   }
   getTempFieldsAndFieldViews() {
     return this.tempFieldsAndFieldViews;
+  }
+
+  setWidgetDataListener(element: any) {
+    this.widgetDataListener.next(element);
+  }
+  getWidgetDataListener() {
+    return this.widgetDataListener.asObservable();
   }
 
   setUpdate(element: any) {
@@ -493,13 +536,6 @@ export class CommonService {
     const rememberMe = localStorage.getItem('rememberMe');
     // const rememberMe = localStorage.getItem('rememberMe');
     let accessToken, refreshToken;
-    console.log(
-      'ACCESS ',
-      accessToken,
-      refreshToken,
-      rememberMe,
-      typeof rememberMe,
-    );
 
     if (rememberMe == 'true') {
       accessToken = localStorage.getItem('accessToken');
@@ -508,7 +544,6 @@ export class CommonService {
       accessToken = sessionStorage.getItem('accessToken');
       refreshToken = sessionStorage.getItem('refreshToken');
     }
-    console.log('ACCESS ', accessToken, refreshToken);
 
     return { accessToken, refreshToken };
   }

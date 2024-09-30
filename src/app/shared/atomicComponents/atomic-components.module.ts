@@ -65,6 +65,7 @@ import { CanvasComponent } from './canvas-component/canvas.component';
 import { WidgetBuilderComponent } from './widget-builder/widget-builder.component';
 import { WidgetRendererComponent } from './widget-renderer/widget-renderer.component';
 import { AddWidgetModalComponent } from './addWidgetModal/add-widget-modal.component';
+import { InviteModalComponent } from './invite-modal/invite-modal.component';
 
 @NgModule({
   declarations: [

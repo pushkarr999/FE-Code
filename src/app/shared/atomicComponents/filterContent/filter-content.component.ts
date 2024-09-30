@@ -1702,4 +1702,9 @@ export class FilterContentComponent implements OnChanges {
   compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
     return a.value[1240].layout.x - b.value[1240].layout.x;
   }
+
+  trackByKey(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.key;
+  }
 }

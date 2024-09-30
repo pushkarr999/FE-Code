@@ -585,17 +585,17 @@ export class ListViewComponent implements OnInit {
           console.log('applying filter ffilterobj', this.filterObject);
         }
 
-        console.log(
-          this.activeGroupbyPage,
-          'fvalueee asdasd from getgroupby',
-          filteredObject,
-        );
-        // if (groupp.length != 0) this.currGrp = groupp[0];
-        this.commonService.setSelectedGroupBy(filteredObject);
-        this.commonService.setExpansionOpenGroupBy(filteredObject);
-        // this.filterObj = filteredObject;
-        // this.applyFilter(this.filterObj)
-        console.log('applying filter ffilterobj', this.filterObject);
+        // console.log(
+        //   this.activeGroupbyPage,
+        //   'fvalueee asdasd from getgroupby',
+        //   filteredObject,
+        // );
+        // // if (groupp.length != 0) this.currGrp = groupp[0];
+        // this.commonService.setSelectedGroupBy(filteredObject);
+        // this.commonService.setExpansionOpenGroupBy(filteredObject);
+        // // this.filterObj = filteredObject;
+        // // this.applyFilter(this.filterObj)
+        // console.log('applying filter ffilterobj', this.filterObject);
       });
 
     //! WRITE LOGIC TO CHANGE PAGE
@@ -1196,7 +1196,7 @@ export class ListViewComponent implements OnInit {
             this.addResourceModal(element);
             break;
           case 'inviteModal':
-            this.inviteModal(element)
+            this.inviteModal(element);
             break;
           case 'getData':
             this.getData(element);
@@ -1305,8 +1305,8 @@ export class ListViewComponent implements OnInit {
   inviteModal(element: any) {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
-      console.log("element for invite popup",element);
-      
+      console.log('element for invite popup', element);
+
       const deleteDialog = this.dialog.open(InviteModalComponent, {
         height: '265px',
         width: '250px',

@@ -42,25 +42,20 @@ export class TextareaComponent implements ControlValueAccessor {
   @Output() chipAdded = new EventEmitter<string>();
   convertToChip(event: Event) {
     const keyboardEvent = event as KeyboardEvent;
-  
+
     if (keyboardEvent.key === 'Enter') {
       keyboardEvent.preventDefault(); // Prevent default behavior like newline
       const inputElement = keyboardEvent.target as HTMLTextAreaElement;
       const textValue = inputElement.value.trim();
-  
+
       if (textValue) {
         this.chipAdded.emit(textValue); // Assuming 'chips' is the array for chips
         inputElement.value = ''; // Clear the input after converting to chip
       }
-      console.log("chipssss",this.chips);
-      
+      console.log('chipssss', this.chips);
     }
   }
-  
-  
-  
-  
-  
+
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80%', // 55rem

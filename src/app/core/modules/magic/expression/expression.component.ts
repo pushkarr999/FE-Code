@@ -463,13 +463,8 @@ export class ExpressionComponent implements OnInit {
   printItem(item: any) {
     console.log('item ', item);
   }
+  trackByIndex(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return index;
+  }
 }
-
-const abc = [
-  'and',
-  ['', '', ''],
-  ['', '', ''],
-  ['or', 'b', 'c', ['and', 'x', 'y', 'z']],
-  ['', '', ''],
-  ['', '', ''],
-];

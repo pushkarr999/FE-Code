@@ -12,7 +12,10 @@
     widgetData?.options?.series?.data
   "
 >
-  <div *ngFor="let data of widgetData.options.series.data">
+  <div
+    *ngFor="let data of widgetData.options.series.data"
+    class="disable-select"
+  >
     {{ data.name }}:{{ data.value }}
   </div>
 </div>

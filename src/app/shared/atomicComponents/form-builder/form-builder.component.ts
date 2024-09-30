@@ -2110,9 +2110,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   updateAPI(item: FieldInterface, oldValue: any, newValue: any) {
     const userCredentials = this.commonService.getUserCredentials();
-    const selectedElementDbConfig=this.commonService.getDbConfig();
-    console.log("Selected element db config in updateApi", selectedElementDbConfig);
-    
+    const selectedElementDbConfig = this.commonService.getDbConfig();
+    console.log(
+      'Selected element db config in updateApi',
+      selectedElementDbConfig,
+    );
+
     let data = convertArrayToObject(item.fValue);
     data['_id'] = this.commonService.getResourceID();
     const updateData: any = {
@@ -2130,14 +2133,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   updateData.typeId = '00000001';
     //   updateData.viewMapId = this.viewMapId.substring(0, 8);
     // }
-    if(selectedElementDbConfig && selectedElementDbConfig.collectionType && selectedElementDbConfig.collectionType!=undefined){
-      if(selectedElementDbConfig.collectionType==true){
+    if (
+      selectedElementDbConfig &&
+      selectedElementDbConfig.collectionType &&
+      selectedElementDbConfig.collectionType != undefined
+    ) {
+      if (selectedElementDbConfig.collectionType == true) {
         updateData.typeId = '00000001';
         updateData.viewMapId = this.viewMapId.substring(0, 8);
+      } else if (selectedElementDbConfig.collectionType == false) {
+        updateData.viewMapId = this.viewMapId.substring(0, 8);
       }
-      else if(selectedElementDbConfig.collectionType==false){
-        updateData.viewMapId = this.viewMapId.substring(0,8);
-       }
     }
 
     console.log('This is the payload', updateData);
@@ -2176,5 +2182,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     console.log('Inside onrefresh');
 
     this.commonService.changePage(0);
+  }
+
+  trackById(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item._id;
   }
 }

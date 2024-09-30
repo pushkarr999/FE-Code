@@ -86,6 +86,7 @@ export class UiBuilderComponent {
   @Input() inlinePadding: number = 0;
   @Input() tabContainer: boolean = false;
   @Input() resourceId: string = '';
+  @Input() canvasId: string = '';
 
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
@@ -2332,5 +2333,10 @@ export class UiBuilderComponent {
         },
       );
     }
+  }
+
+  trackByFieldViewId(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.value.fieldviews_id || item.key;
   }
 }

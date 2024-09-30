@@ -31,7 +31,7 @@
     *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
   >
     <ng-container *ngIf="element.type == 4">
-      <div *ngFor="let child of element.valueOptions">
+      <div *ngFor="let child of element.valueOptions; trackBy: trackByKey">
         <div class="checkbox-container">
           <input
             [disabled]="!child.canEdit || magicModeEnabled"

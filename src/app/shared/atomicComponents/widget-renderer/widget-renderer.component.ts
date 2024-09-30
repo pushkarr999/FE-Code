@@ -25,6 +25,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() element: any;
   @Input() viewMapId: string = '';
   @Input() policy: any;
+  @Input() canvasId: any;
+
+  editMode!: boolean;
 
   ctaListener!: Subscription;
 
@@ -65,6 +68,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           }
         }
       });
+    this.editMode = this.commonService.getCanvasState(
+      this.policy.key as string,
+    );
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
@@ -79,6 +85,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           case 'removeWidget':
             this.removeWidget(element);
             break;
+          case 'toggleEditWidget':
+            this.toggleEditWidget(element);
+            break;
         }
       }
     }
@@ -86,6 +95,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.initializeGridStack();
+  }
+  toggleEditWidget(element: FieldInterface) {
+    this.editMode = element.fValue;
+
+    this.commonService.setCanvasState(
+      this.policy.key as string,
+      element.fValue,
+    );
   }
 
   private initializeGridStack(): void {
@@ -166,7 +183,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         staticGrid: false,
         disableDrag: true,
         disableResize: true,
-        // cellHeight: auto,
+        // cellHeight: 16,
         margin: 0,
         minRow: 0,
         maxRow: 100,
@@ -345,9 +362,16 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   removeWidget(element: FieldInterface) {
-    console.log('These are the info', element, this.widgetId);
-    if (element.resourceId == this.widgetId)
-      this.commonService.setWidgetDeleteListener(this.policy);
+    console.log('These are the info', element, this.widgetId, this.canvasId);
+    if (
+      element.resourceId == this.widgetId &&
+      element.canvasId == this.canvasId
+    ) {
+      let widgetCardObject = structuredClone(this.policy);
+      widgetCardObject['resourceId'] = this.widgetId;
+      widgetCardObject['canvasId'] = this.canvasId;
+      this.commonService.setWidgetDeleteListener(widgetCardObject);
+    }
   }
   calculateHeight(heightPercentage: number, id: string): number {
     // Get the body element which has the chart/widget
@@ -369,5 +393,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
 
     return Math.floor(newHeight / cellHeight);
+  }
+
+  trackByFieldView(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.fieldviews_id;
   }
 }

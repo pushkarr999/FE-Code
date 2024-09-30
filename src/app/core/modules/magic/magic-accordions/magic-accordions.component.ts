@@ -634,4 +634,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       );
     }
   }
+
+  trackById(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item._id;
+  }
 }

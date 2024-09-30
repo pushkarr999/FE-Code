@@ -8,6 +8,13 @@
   margin-inline: 1rem;
 }
 
+.canvasTitleNew {
+  font-size: 10.81px;
+  font-weight: 600;
+  line-height: 14.06px;
+  color: #212529;
+}
+
 .canvasIcons {
   display: flex;
 }
@@ -19,4 +26,53 @@
   left: 1rem;
   top: 1rem;
   position: relative;
+}
+.canvasContainer {
+  overflow-y: scroll;
+  position: relative;
+  height: 100%;
+  display: block;
+  width: 100%;
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1607843137);
+}
+.overlayContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  // z-index: 10;
+  background-color: #fff;
+}
+.overlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayLoader:before,
+.overlayLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+::ng-deep .grid-stack-placeholder > .placeholder-content {
+  background-color: #e7f5e9;
 }

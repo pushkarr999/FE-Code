@@ -19,6 +19,7 @@ export class ButtonComponent {
   @Input() element!: FieldInterface;
   @Input() insideAccordion: boolean = false;
   @Input() resourceId: string = '';
+  @Input() canvasId: string = '';
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
@@ -27,10 +28,7 @@ export class ButtonComponent {
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   ELEMENT_TYPES: EnumInterface = ELEMENT_TYPES;
   elementType: number = -1;
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
 
   ngOnInit() {
     this.elementType = this.element.elementType || -1;
@@ -71,6 +69,14 @@ export class ButtonComponent {
       if (
         item.cta !== undefined &&
         item.cta['click'].detail.url == 'removeWidget'
+      ) {
+        item['resourceId'] = this.resourceId;
+        item['canvasId'] = this.canvasId;
+        this.commonService.callCta(item);
+        console.log('Remove Widget Called');
+      } else if (
+        item.cta !== undefined &&
+        item.cta['click'].detail.url == 'addWidgetModalInDetail'
       ) {
         item['resourceId'] = this.resourceId;
         this.commonService.callCta(item);

@@ -350,6 +350,14 @@ export class IconRegistryService {
         '../assets/images/kebab.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'flowView',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/flowView.svg', //svg resource
+      ),
+    );
+
     this.iconRegistry.addSvgIcon(
       'modalcross',
       this.sanitizer.bypassSecurityTrustResourceUrl(

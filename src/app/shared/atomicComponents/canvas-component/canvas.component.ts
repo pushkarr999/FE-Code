@@ -38,6 +38,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
     label: 'Graphical Component',
   };
+  isLoading: boolean = false;
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
     DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS;
   VISIBLITY_ENUM: any = {
@@ -47,15 +48,27 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   };
   settingElement: FieldInterface = {
     fValue: 'kebab',
+    theme: {
+      width: '16px',
+    },
     childs: {
       addBtn: {
         valRepresentation: 2,
         label: 'Add',
         isVisible: true,
+
         1240: {
           label: 'Add',
           valRepresentation: 2,
           visible: { isVisible: true },
+          cta: {
+            click: {
+              type: 0,
+              detail: {
+                url: 'addWidgetModalInDetail',
+              },
+            },
+          },
           layout: {
             x: 0,
             y: 0,
@@ -78,6 +91,14 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             y: 2,
             rows: 2,
             cols: 1,
+          },
+          cta: {
+            click: {
+              type: 0,
+              detail: {
+                url: 'toggleEditWidgetHeader',
+              },
+            },
           },
         },
       },
@@ -179,7 +200,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         this.grid.disable();
 
         this.grid.column(12, 'none');
-
+        const isEditable = this.commonService.getCanvasState(this.element.key);
+        console.log('isEditable ', isEditable);
+        if (isEditable) this.grid.enable();
+        else this.grid.disable();
         this.gridstackEventListener();
         this.gridInitialized = true;
       }
@@ -211,8 +235,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     console.log('These are the changed keys', changedItem, changedKeys);
 
     changedKeys.forEach((key: string) => {
-      console.log('TRIGGER RESIZE');
-
+      console.log('TRIGGER RESIZE ', key);
       this.commonService.setWidgetResized(key);
       if (
         this.element.childs !== undefined &&
@@ -258,7 +281,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       };
 
       console.log('Update this', fieldViewData);
-
+      this.isLoading = true;
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
           console.log('!! response from updateAPI', fieldViewResult);
@@ -267,6 +290,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             showAPIStatus(fieldViewResult.data, fieldViewResult.message),
           );
 
+          this.isLoading = false;
           // this.onAddContainerItems(mainChangedItem)
           console.log('field updated', fieldViewResult);
         },
@@ -289,6 +313,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         const functionName: string = element.cta['click'].detail?.url;
 
         switch (functionName) {
+          case 'toggleEditWidgetHeader':
+            this.toggleEditWidgetHeader(element);
+            break;
           case 'toggleEditWidget':
             this.toggleEditWidget(element);
             break;
@@ -297,8 +324,23 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  toggleEditWidget(element: FieldInterface) {
-    if (element.fValue) this.grid.enable();
+  toggleEditWidgetHeader(element: FieldInterface) {
+    this.grid.enable();
+  }
+
+  toggleEditWidget(toggleElement: FieldInterface) {
+    console.log('This is toggleEditWidget', toggleElement);
+    if (toggleElement.fValue) this.grid.enable();
     else this.grid.disable();
+
+    this.commonService.setCanvasState(
+      this.element.key as string,
+      toggleElement.fValue,
+    );
+  }
+
+  trackByFieldViewId(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.fieldviews_id;
   }
 }

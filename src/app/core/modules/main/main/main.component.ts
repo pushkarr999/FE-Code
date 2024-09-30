@@ -85,6 +85,7 @@ export class MainComponent {
   activatedRouteSubscription!: Subscription;
   magicModeLoaderSubscription!: Subscription;
   firstElement: FieldInterface | null = null;
+  firstAccordion: FieldInterface | null = null;
 
   magicModePolicy: any = {
     header: {
@@ -2036,7 +2037,7 @@ export class MainComponent {
         if (key === navbarBody[bodyKey].key) {
           navbarBody[bodyKey]['1240'].selected = true;
           navbarBody[bodyKey]['1240'].stroke = true;
-          this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig)
+          this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
         } else {
           navbarBody[bodyKey]['1240'].selected = false;
         }
