@@ -527,13 +527,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (commonContainer) {
             let childKeys = Object.keys(commonContainer.childs);
             childKeys.forEach((key: string) => {
-              let layout = commonContainer.childs[key]['1240'].layout;
-              if (layout.x == 0) {
-                h0 += layout.rows - 2;
-              } else if (layout.x == 1) {
-                h1 += layout.rows - 2;
+              if (
+                commonContainer.childs[key] &&
+                commonContainer &&
+                commonContainer.childs[key]['1240'] &&
+                commonContainer.childs[key]['1240'].layout
+              ) {
+                let layout = commonContainer.childs[key]['1240'].layout;
+                if (layout.x == 0) {
+                  h0 += layout.rows - 2;
+                } else if (layout.x == 1) {
+                  h1 += layout.rows - 2;
+                }
+                this.genericContainerHeight = Math.max(h0, h1) + 1;
               }
-              this.genericContainerHeight = Math.max(h0, h1) + 1;
             });
           }
           this.genericContainerHeight = this.genericContainerHeight * 24;
@@ -691,6 +698,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let updateFields: any = {};
 
       let formValues = this.commonService.getGlobalSave();
+      console.log('Form value global ', formValues);
       let keys = Object.keys(formValues);
 
       if (keys.length > 0) {
@@ -717,7 +725,31 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isBodyLoading = true;
         this.backendService.write(updateData).subscribe(
           (result: any) => {
+            console.log('Result to add record ', result);
+            let error = false;
             this.isBodyLoading = false;
+            result.data.forEach((d: any) => {
+              if (d.status === 401) {
+                error = true;
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: { isError: true, title: d.message },
+                });
+              }
+            });
+
+            if (!error) {
+              this.commonService.clearGlobalSave();
+              const qParams = this.activatedRoute.snapshot.queryParams;
+              this.route.navigate(['/list'], {
+                queryParams: {
+                  collection: qParams['collection'],
+                  key: qParams['key'],
+                },
+              });
+            }
           },
           (error) => {
             console.log('!! error from updateAPI', error);
@@ -770,6 +802,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isBodyLoading = true;
         this.backendService.write(updateData).subscribe(
           (result: any) => {
+            console.log('Result of write ', result);
             this.isBodyLoading = false;
           },
           (error) => {

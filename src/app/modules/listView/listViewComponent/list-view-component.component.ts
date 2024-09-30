@@ -26,6 +26,7 @@ import { Subscription } from 'rxjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-recource-modal.component';
+import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
 
 @Component({
   selector: 'app-list-view-component',
@@ -1178,6 +1179,9 @@ export class ListViewComponent implements OnInit {
           case 'addResourceModal':
             this.addResourceModal(element);
             break;
+          case 'inviteModal':
+            this.inviteModal(element)
+            break;
           case 'getData':
             this.getData(element);
             break;
@@ -1224,7 +1228,7 @@ export class ListViewComponent implements OnInit {
           queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} exists false`;
         } else {
           queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} eq ${
-            typeof gb.value == 'string' ? `'` + gb.value + `'` : gb.value 
+            typeof gb.value == 'string' ? `'` + gb.value + `'` : gb.value
           }`;
         }
         // queryToBeExtended + ' and ' + this.currGrp + " eq " + Number(gb.value) + gb.value + "'";
@@ -1268,6 +1272,28 @@ export class ListViewComponent implements OnInit {
       const deleteDialog = this.dialog.open(AddRecourceModalComponent, {
         height: '75vh',
         width: '60vw',
+        data: element,
+      });
+
+      // deleteDialog.afterClosed().subscribe((result: any) => {
+      //   if (!!result && result.action === 'delete') {
+      //     console.log(
+      //       'query to be deleted...',
+      //       structuredClone(result.element)
+      //     );
+      //     this.commonService.updateDeleteFilterListener(result.element);
+      //   }
+      // });
+    }
+  }
+  inviteModal(element: any) {
+    if (!this.isMagicModeEnabled) {
+      element['collection'] = this.collection;
+      console.log("element for invite popup",element);
+      
+      const deleteDialog = this.dialog.open(InviteModalComponent, {
+        height: '265px',
+        width: '250px',
         data: element,
       });
 

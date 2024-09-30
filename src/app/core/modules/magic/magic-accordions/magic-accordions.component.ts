@@ -599,7 +599,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           el.setAttribute('key', field.key);
 
           let jsonString = JSON.stringify(field.typeId);
-          if(jsonString){
+          if (jsonString) {
             // Replace double quotes with single quotes to match the original format
             jsonString = jsonString.replace(/"/g, "'");
             el.setAttribute('typeId', jsonString);

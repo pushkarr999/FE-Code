@@ -1630,7 +1630,8 @@ export class AccordionComponent implements AfterViewInit {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
-      fieldViews['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       console.log(item, 'thisisitemman');
       if (id == '12') {
         this.openNavDialog(fields, fieldViews, id);
@@ -1649,7 +1650,7 @@ export class AccordionComponent implements AfterViewInit {
       item['layout'].y = itemComponent.y;
       item['layout'].cols = itemComponent.cols;
       item['layout'].rows = itemComponent.rows;
-      item['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+      item['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
       this.createExistingFieldViews(itemComponent, item);
     } else {

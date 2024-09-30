@@ -121,6 +121,7 @@ import { AddWidgetModalComponent } from './addWidgetModal/add-widget-modal.compo
     WidgetBuilderComponent,
     WidgetRendererComponent,
     AddWidgetModalComponent,
+    InviteModalComponent,
   ],
   imports: [
     CommonModule,

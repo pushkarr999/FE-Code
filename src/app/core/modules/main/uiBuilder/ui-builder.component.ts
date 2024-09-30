@@ -31,7 +31,10 @@ import {
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
-import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
+import {
+  EnumInterface,
+  IFilter,
+} from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
   CompactType,
@@ -140,14 +143,7 @@ export class UiBuilderComponent {
   draggedItem: any;
   numberOfChilds!: number;
 
-  keysWithOperators!: {
-    filterAndGroupBy: Array<string>;
-    completeQuery: string;
-    saved_section: string;
-    searchText: string;
-    query: string;
-    groupBy: string;
-  };
+  keysWithOperators!: IFilter;
   onMouseOverToggle: boolean = false;
   droppedElement: any;
 
@@ -200,6 +196,7 @@ export class UiBuilderComponent {
           query: string;
           groupBy: string;
         }) => {
+          console.log('Get apply filter in ui builder ', keysWithOperators);
           this.keysWithOperators = keysWithOperators;
         },
       );
@@ -1763,7 +1760,8 @@ export class UiBuilderComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
-      fieldViews['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       if (id == '3' && dropId == 'components') {
         fieldViews['1240']['layout'].rows = 2;
       }
@@ -1788,7 +1786,8 @@ export class UiBuilderComponent {
       droppedElement['1240']['layout'].y = itemComponent.y;
       droppedElement['1240']['layout'].rows = itemComponent.rows || 1;
       droppedElement['1240']['layout'].cols = itemComponent.cols || 1;
-      droppedElement['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+      droppedElement['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
       console.log(
         'calling createExistingFieldViews',
@@ -1971,7 +1970,7 @@ export class UiBuilderComponent {
       canEdit: item['1240'].canEdit,
       '1240': {
         fIcon: this.gridKey == 'navBarBody' ? 'devices' : '',
-        visibility: 1,
+        visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item['1240'].layout,
         theme: {
           'font-size': '12px !important',

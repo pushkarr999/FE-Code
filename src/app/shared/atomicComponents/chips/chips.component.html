@@ -5,7 +5,7 @@
     </div>
 </mat-chip> -->
 
-<div class="custom-chip">
+<div class="custom-chip" *ngIf="element.valRepresentation!=33">
   <mat-icon
     class="iconStyle"
     mat-icon-button
@@ -13,4 +13,10 @@
     *ngIf="element.fIcon"
   ></mat-icon>
   <p class="chipLabel">{{ element.label }}</p>
+</div>
+<div *ngIf="element.valRepresentation==33">
+<div class="custom-chip" *ngFor="let chip of chips">
+  <mat-icon class="iconStyle" mat-icon-button ></mat-icon>
+  <p class="chipLabel">{{ chip }}</p>
+</div>
 </div>

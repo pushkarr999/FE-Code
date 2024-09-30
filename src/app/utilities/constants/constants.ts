@@ -75,6 +75,45 @@ export const VAL_REPRESENTATION: EnumInterface = {
   35: 'WIDGET_CARD',
 };
 
+export const REV_VAL_REPRESENTATION = {
+  TEXT: 0,
+  DIVIDER: 1,
+  BUTTON: 2,
+  MODAL_BUTTON: 3,
+  TABLE: 4,
+  BREADCRUMB: 5,
+  CHECKBOX: 6,
+  ICON: 7,
+  CHIP: 8,
+  TOGGLE_CHIP: 9,
+  FILTER: 10,
+  TEXTBOX: 11,
+  TEXTAREA: 12,
+  RADIO: 13,
+  ACCORDION: 14,
+  TABS: 15,
+  DATE_PICKER: 16,
+  TIME_PICKER: 17,
+  DATE_TIME_PICKER: 18,
+  TOGGLE: 19,
+  DROPDOWN: 20,
+  FORM_WRAPPER: 21,
+  COLOR_PICKER: 22,
+  IMAGE: 23,
+  PAGINATOR: 24,
+  CARD: 25,
+  CONTAINER: 26,
+  FORM_BUILDER: 27,
+  CODE_EDITOR: 28,
+  PASSWORD_TEXTBOX: 29,
+  COPY_TEXTBOX: 30,
+  CUSTOM_CHECKBOX: 31,
+  VALUE_OPTION: 32,
+  CANVAS: 33,
+  WIDGETS: 34,
+  WIDGET_CARD: 35,
+};
+
 export const VALUE_TYPE_ENUM: EnumInterface = {
   0: 'boolean',
   1: 'integer',
@@ -1045,7 +1084,7 @@ export const NEW_FIELD_LIST: any = [
           visible: {
             isVisible: true,
           },
-          visibility: VISIBILITY_ENUM["LABEL_WITH_COLON_AND_VALUE"],
+          visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
           layout: {
             rows: 5,
             cols: 10,
@@ -1078,7 +1117,7 @@ export const NEW_FIELD_LIST: any = [
           visible: {
             isVisible: true,
           },
-          visibility: VISIBILITY_ENUM["LABEL_WITH_COLON_AND_VALUE"],
+          visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
           layout: {
             rows: 5,
             cols: 10,
@@ -1116,7 +1155,7 @@ export const NEW_FIELD_LIST: any = [
             cols: 10,
           },
           key: 'Text123',
-          visibility: VISIBILITY_ENUM["LABEL_WITH_COLON_AND_VALUE"]
+          visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         },
       },
     ],
@@ -1201,7 +1240,7 @@ export const NEW_FIELD_LIST: any = [
           visible: {
             isVisible: true,
           },
-          visibility: VISIBILITY_ENUM["VALUE"],
+          visibility: VISIBILITY_ENUM['VALUE'],
           layout: {
             rows: 1,
             cols: 1,

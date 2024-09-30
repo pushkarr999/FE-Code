@@ -1514,7 +1514,8 @@ export class ContainerComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = 4;
-      fieldViews['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
@@ -1522,7 +1523,8 @@ export class ContainerComponent {
     ) {
       item['1240']['layout'].x = itemComponent.x;
       item['1240']['layout'].y = itemComponent.y;
-      item['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+      item['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       this.createExistingFieldViews(itemComponent, item);
     } else {
       this.throwError('Cannot add same field twice');

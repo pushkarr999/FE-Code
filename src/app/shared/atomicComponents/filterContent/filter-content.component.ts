@@ -29,7 +29,9 @@ import {
   makeGridsterPolicy,
   showAPIStatus,
 } from 'src/app/utilities/helpers';
-import ViewMapInterface, { viewMapHelperInterface } from 'src/app/utilities/interfaces/viewMap.interface';
+import ViewMapInterface, {
+  viewMapHelperInterface,
+} from 'src/app/utilities/interfaces/viewMap.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { DeleteFilterModalComponent } from '../deleteFilterModal/delete-filter-modal.component';
 import { SaveFilterModalComponent } from '../saveFilterModal/save-filter-modal.component';
@@ -125,7 +127,7 @@ export class FilterContentComponent implements OnChanges {
   };
 
   saved_key!: string | undefined;
-  saveKeyInViewMap!:string
+  saveKeyInViewMap!: string;
   // completeViewMap!: any;
   // viewMap!: ViewMapInterface;
 
@@ -133,7 +135,7 @@ export class FilterContentComponent implements OnChanges {
     console.log(
       '...on init inside filter content',
       // structuredClone(this.filterPolicy),
-      structuredClone(this.savedFilter)
+      structuredClone(this.savedFilter),
     );
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
@@ -1294,7 +1296,7 @@ export class FilterContentComponent implements OnChanges {
             let body = this.filterPolicy['body'];
             for (const key in body) {
               if (body[key].key == 'saved') {
-                this.saveKeyInViewMap = key
+                this.saveKeyInViewMap = key;
                 let childs = body[key].childs;
                 if (childs != undefined) {
                   y = Object.keys(childs).length;
@@ -1376,7 +1378,8 @@ export class FilterContentComponent implements OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
-      fieldViews['1240']['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       console.log(
         '...input for create fields',
         structuredClone(fields),
@@ -1626,12 +1629,21 @@ export class FilterContentComponent implements OnChanges {
       structuredClone(action),
     );
     let id: string = field._id || '';
-    let savedChilds!: {[key: string ]: viewMapHelperInterface};
-    if(!!this.saveKeyInViewMap && !!this.viewMap.body[this.saveKeyInViewMap] && !this.viewMap.body[this.saveKeyInViewMap].childs){
-      this.viewMap.body[this.saveKeyInViewMap].childs = {}
+    let savedChilds!: { [key: string]: viewMapHelperInterface };
+    if (
+      !!this.saveKeyInViewMap &&
+      !!this.viewMap.body[this.saveKeyInViewMap] &&
+      !this.viewMap.body[this.saveKeyInViewMap].childs
+    ) {
+      this.viewMap.body[this.saveKeyInViewMap].childs = {};
     }
-    if (!!this.saveKeyInViewMap && this.viewMap.body[this.saveKeyInViewMap].childs) {
-      savedChilds = this.viewMap.body[this.saveKeyInViewMap].childs as {[key:string]: viewMapHelperInterface};
+    if (
+      !!this.saveKeyInViewMap &&
+      this.viewMap.body[this.saveKeyInViewMap].childs
+    ) {
+      savedChilds = this.viewMap.body[this.saveKeyInViewMap].childs as {
+        [key: string]: viewMapHelperInterface;
+      };
       savedChilds[id] = obj;
 
       console.log(
@@ -1686,7 +1698,7 @@ export class FilterContentComponent implements OnChanges {
       );
     }
   }
-  
+
   compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
     return a.value[1240].layout.x - b.value[1240].layout.x;
   }

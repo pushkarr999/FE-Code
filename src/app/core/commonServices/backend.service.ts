@@ -104,7 +104,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'createSchema', data, { headers });
+    }>(backendUrl + 'createModel', data, { headers });
   }
 
   write(data: any): Observable<any> {
@@ -233,7 +233,7 @@ export class BackendService {
     });
   }
 
-readWidget(data: any): Observable<any> {
+  readWidget(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{

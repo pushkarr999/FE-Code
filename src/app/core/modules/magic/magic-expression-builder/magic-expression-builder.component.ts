@@ -316,7 +316,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (result: any) => {
         console.log('getExistingFields success', result);
 
-        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
+        result.result.data.listTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
             icon: TYPE_ENUM_ICON[field.type as number] || 'string',

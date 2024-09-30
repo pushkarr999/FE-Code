@@ -7,7 +7,10 @@ import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
-import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
+import {
+  IFilter,
+  IGroupBy,
+} from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
@@ -37,6 +40,7 @@ export class CommonService {
   };
 
   dbConfigDetails!: any;
+  dbConfig!: any;
   accessToken!: string;
   resourceId!: string;
   widgetData!: any;
@@ -121,7 +125,7 @@ export class CommonService {
   private selectedGroupBy!: IGroupBy | null;
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
-  private filter!: { [key: string]: any };
+  private filter!: IFilter;
 
   setWidgetPolicies(policies: any) {
     this.widgetPolicies = policies;
@@ -233,18 +237,22 @@ export class CommonService {
     const orgId = userCredentials.orgId;
     const userId = userCredentials.userId;
     const roleId = userCredentials.roleId;
+    const emailId = userCredentials.emailId;
     localStorage.setItem('userId', userId as string);
     localStorage.setItem('orgId', orgId as string);
     localStorage.setItem('roleId', roleId as string);
+    localStorage.setItem('emailId', emailId as string);
   }
   getUserCredentials() {
     const orgId = localStorage.getItem('orgId') as string;
     const userId = localStorage.getItem('userId') as string;
     const roleId = localStorage.getItem('roleId') as string;
+    const emailId = localStorage.getItem('emailId') as string;
     this.userCredentials = {
       orgId,
       userId,
       roleId,
+      emailId,
     };
     return this.userCredentials;
   }
@@ -528,7 +536,13 @@ export class CommonService {
     this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
   }
-
+  setDbConfig(dbConfig: any) {
+    this.dbConfig = dbConfig;
+    console.log('setDbConfig in commonservice', dbConfig);
+  }
+  getDbConfig() {
+    return this.dbConfig;
+  }
   setDbConfigDetails(configDetails: any) {
     this.dbConfigDetails = configDetails;
   }
@@ -750,6 +764,10 @@ export class CommonService {
     return this.globalSaveForms;
   }
 
+  getGlobalSaveByKey(key: string) {
+    if (this.globalSaveForms[key]) return this.globalSaveForms[key];
+  }
+
   deleteGlobalSave(key: string) {
     if (!isNotPresent(this.globalSaveForms[key]))
       delete this.globalSaveForms[key];
@@ -774,7 +792,7 @@ export class CommonService {
     return this.expansionOpenedGroupBy.asObservable();
   }
 
-  setFilter(filter: { [key: string]: any }) {
+  setFilter(filter: IFilter) {
     this.filter = filter;
   }
 

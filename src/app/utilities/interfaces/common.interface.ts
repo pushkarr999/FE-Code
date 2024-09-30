@@ -16,3 +16,12 @@ export interface IGroupBy {
   groupby?: any;
   paginator?: any;
 }
+
+export interface IFilter {
+  filterAndGroupBy: Array<string>;
+  completeQuery: string;
+  saved_section: string;
+  searchText: string;
+  query: string;
+  groupBy: string;
+}
