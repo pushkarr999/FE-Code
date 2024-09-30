@@ -8,8 +8,6 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { insertRectangles, isNotPresent } from 'src/app/utilities/helpers';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ToasterComponent } from '../toaster/toaster.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-add-widget-modal',

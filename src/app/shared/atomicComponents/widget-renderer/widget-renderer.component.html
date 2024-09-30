@@ -1,4 +1,4 @@
-<div [id]="policy._id + 'header'" class="grid-stack">
+<div [id]="policy._id + 'header'" class="grid-stack widgetRendererHeader">
   <ng-container
     *ngFor="let item of getObjectValues(element.header); let i = index"
   >
@@ -175,7 +175,8 @@
             item != undefined &&
             item['1240'] != undefined &&
             item.isVisible &&
-            item['1240'].layout != undefined
+            item['1240'].layout != undefined &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'WIDGETS'
           "
         >
           <app-widget-builder
@@ -185,6 +186,18 @@
             [widgetCardId]="policy._id"
           ></app-widget-builder>
         </div>
+
+        <app-icon
+          *ngIf="
+            item.key != undefined &&
+            item['1240'].valRepresentation != undefined &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
+          "
+          [resourceId]="widgetId"
+          [canvasId]="canvasId"
+          [element]="item['1240']"
+        ></app-icon>
       </div>
     </ng-container>
   </div>

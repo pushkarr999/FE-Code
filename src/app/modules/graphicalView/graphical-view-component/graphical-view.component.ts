@@ -1335,8 +1335,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       this.getFieldViewIds.forEach((id: string) => {
         let fieldView = fieldViews.filter((obj: any) => obj._id == id)[0];
         console.log('This is the required fieldView', fieldView);
-        // if (fieldView)
-        this.getWidgetDimensions.push(fieldView.view['1240'].layout);
+        if (fieldView)
+          this.getWidgetDimensions.push(fieldView?.view['1240']?.layout);
       });
       //! ASSUMING WIDGET TYPE 109
       this.widgetFields = fields.filter((obj: any) => obj.type == 109);

@@ -29,8 +29,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
   editMode!: boolean;
 
-  editMode!: boolean;
-
   ctaListener!: Subscription;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION;
@@ -53,6 +51,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     // return policy as array
     if (obj != undefined) return Object.values(obj);
     else return [];
+  }
+
+  setBodyHeight() {
+    const bodyElement = document.getElementById(
+      this.policy._id + 'rendererBody',
+    ) as HTMLElement;
+
+    const bodyHeight = bodyElement.clientHeight;
+    console.log(
+      'setBodyHeight',
+      bodyHeight,
+      bodyHeight / 5,
+      this.gridBody.getColumn(),
+      this.gridBody.getRow(),
+    );
+    this.gridBody.cellHeight(bodyHeight / 5, true);
   }
 
   ngOnInit() {
@@ -132,10 +146,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         staticGrid: false,
         disableDrag: true,
         disableResize: true,
-        cellHeight: 48,
+        cellHeight: '48px',
         margin: 0,
-        minRow: 0,
-        maxRow: 100,
+        minRow: 1,
+        maxRow: 1,
         float: true,
         acceptWidgets: function (el) {
           let id = el.getAttribute('id') || '0';
@@ -188,10 +202,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         staticGrid: false,
         disableDrag: true,
         disableResize: true,
-        // cellHeight: 16,
+        cellHeight: 16,
         margin: 0,
-        minRow: 0,
-        maxRow: 100,
+        minRow: 5,
+        maxRow: 5,
         float: true,
         acceptWidgets: function (el) {
           let id = el.getAttribute('id') || '0';
@@ -303,6 +317,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   gridstackBodyEventListeners() {
     if (this.magicModeEnabled && this.gridBody) {
       console.log('Listening to events in form');
+      setTimeout(() => {
+        this.setBodyHeight();
+      }, 0);
+
       this.listeningGridEvents = true;
       this.gridBody.setStatic(false);
 
@@ -397,6 +415,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.renderer.setStyle(widgetElement, 'height', `${newHeight}px`);
     }
 
-    return Math.floor(newHeight / cellHeight);
+    // return Math.floor(newHeight / cellHeight);
+    return 1;
   }
 }

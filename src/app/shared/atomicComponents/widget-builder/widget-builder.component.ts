@@ -108,7 +108,7 @@ export class WidgetBuilderComponent
   ngOnDestroy(): void {
     this.widgetResizeListener?.unsubscribe();
     this.ctaListener?.unsubscribe();
-this.widgetDataListener?.unsubscribe();
+    this.widgetDataListener?.unsubscribe();
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -136,13 +136,41 @@ this.widgetDataListener?.unsubscribe();
         try {
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = this.widgetData.options;
-          this.widget.setOption(this.option);
+          this.option = this.unstringifyFormatter(this.option);
+          console.log('1727444159 ', this.option);
+          if (this.option) this.widget.setOption(this.option);
+          else {
+            throw new Error('Widget options undefined');
+          }
         } catch (error) {
           console.log('EROR:', error);
           this.isError = true;
         }
       }
     }, 1000);
+  }
+
+  unstringifyFormatter(obj: any): any {
+    // Iterate through the object keys
+    for (let key in obj) {
+      if (obj.hasOwnProperty(key)) {
+        // Check if the current key is 'formatter' and it's a string
+        if (key === 'formatter' && typeof obj[key] === 'string') {
+          try {
+            // Unstringify the formatter function using eval
+            obj[key] = eval(`(${obj[key]})`);
+          } catch (error) {
+            console.error('Error unstringifying formatter:', error);
+          }
+        }
+
+        // If the value is an object, call the function recursively
+        if (typeof obj[key] === 'object' && obj[key] !== null) {
+          this.unstringifyFormatter(obj[key]);
+        }
+      }
+    }
+    return obj;
   }
 
   fetchData(ctaElement: FieldInterface) {

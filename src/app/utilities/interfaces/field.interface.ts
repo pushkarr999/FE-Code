@@ -52,6 +52,7 @@ export default interface FieldInterface {
     fValue?: any;
     canEdit?: boolean;
   }>;
+  placeHolder?: string;
   placeholder?: string;
   sId?: string;
   dashId?: string;
