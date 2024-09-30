@@ -2325,4 +2325,9 @@ export class UiBuilderComponent {
       );
     }
   }
+
+  trackByFieldViewId(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.value.fieldviews_id || item.key;
+  }
 }

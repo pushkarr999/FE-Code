@@ -2737,4 +2737,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
       }
     }
   }
+
+  trackByColumn(index: number, item: any): any {
+    return item.key; // Assuming each column has a unique key
+  }
+
+  trackByRow(index: number, item: any): any {
+    return item._id; // Assuming each row has a unique _id
+  }
 }

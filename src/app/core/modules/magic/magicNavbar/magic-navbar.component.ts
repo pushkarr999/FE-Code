@@ -2335,4 +2335,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.queryParamsSubscription && this.queryParamsSubscription.unsubscribe();
     this.routerEventSubscription && this.routerEventSubscription.unsubscribe();
   }
+
+  trackByIndex(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return index;
+  }
+
+  trackByKey(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.key;
+  }
 }

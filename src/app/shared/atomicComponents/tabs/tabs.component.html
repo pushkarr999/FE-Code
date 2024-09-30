@@ -9,7 +9,11 @@
       <div
         class="tab"
         [id]="tab.key + 'tab'"
-        *ngFor="let tab of cloneTabs | keyvalue : compareFn; let i = index"
+        *ngFor="
+          let tab of cloneTabs | keyvalue : compareFn;
+          let i = index;
+          trackBy: trackByKey
+        "
         [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
         (click)="changeTab(tab, i)"
         (click)="selectItem(tab.key, $event)"
@@ -116,7 +120,11 @@
         [attr.gs-h]="1"
         [attr.gs-id]="tab.key"
         [id]="tab.key"
-        *ngFor="let tab of tabs | keyvalue : compareFn; let i = index"
+        *ngFor="
+          let tab of tabs | keyvalue : compareFn;
+          let i = index;
+          trackBy: trackByKey
+        "
       >
         <div
           class="grid-stack-content grid-content"

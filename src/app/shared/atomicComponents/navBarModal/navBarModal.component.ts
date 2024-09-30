@@ -49,7 +49,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     private commonService: CommonService,
     private snackBar: MatSnackBar,
     private backendService: BackendService,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
   labelField: FieldInterface = {
     label: 'Name',
@@ -141,7 +141,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.label.toLowerCase().includes(filterValue),
+      item.label.toLowerCase().includes(filterValue)
     );
   }
   valueChanged(event: any, key: string) {
@@ -216,7 +216,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
       'a',
       this.transformedKey,
       'a',
-      this.selectedDatabase,
+      this.selectedDatabase
     );
     if (
       this.currentMode == 2 &&
@@ -316,5 +316,10 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
         title: message,
       },
     });
+  }
+
+  trackById(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.id;
   }
 }

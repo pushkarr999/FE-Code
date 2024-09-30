@@ -41,7 +41,11 @@
     }"
   >
     <ng-container
-      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
+      *ngFor="
+        let item of getObjectValues(gridsterPolicy);
+        let i = index;
+        trackBy: trackById
+      "
     >
       <div
         class="grid-stack-item centerItem"

@@ -61,7 +61,7 @@
           >
         </mat-option>
         <div *ngIf="element.valueOptions">
-          <div *ngFor="let data of element.valueOptions">
+          <div *ngFor="let data of element.valueOptions; trackBy: trackByKey">
             <mat-option [value]="data.key" *ngIf="data.label != ''">{{
               data.label
             }}</mat-option>

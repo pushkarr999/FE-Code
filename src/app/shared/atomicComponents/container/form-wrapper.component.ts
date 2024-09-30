@@ -193,7 +193,7 @@ export class FormWrapperComponent
         returnGroup = this.formBuilder.group({
           [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.booleanValidator],
+            [this.booleanValidator]
           ),
         });
         break;
@@ -201,7 +201,7 @@ export class FormWrapperComponent
         returnGroup = this.formBuilder.group({
           [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.integerValidator],
+            [this.integerValidator]
           ),
         });
         break;
@@ -209,7 +209,7 @@ export class FormWrapperComponent
         returnGroup = this.formBuilder.group({
           [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.shortTextValidator],
+            [this.shortTextValidator]
           ),
         });
 
@@ -218,7 +218,7 @@ export class FormWrapperComponent
         returnGroup = this.formBuilder.group({
           [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.longTextValidator],
+            [this.longTextValidator]
           ),
         });
         break;
@@ -229,7 +229,7 @@ export class FormWrapperComponent
               value: item.fValue,
               disabled: !item?.canEdit,
             },
-            [],
+            []
           ),
         });
         break;
@@ -297,5 +297,10 @@ export class FormWrapperComponent
   onSubmit() {
     this.fieldsFormArray.markAllAsTouched();
     this.onChange(this.fieldsFormArray.value);
+  }
+
+  trackById(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item._id;
   }
 }

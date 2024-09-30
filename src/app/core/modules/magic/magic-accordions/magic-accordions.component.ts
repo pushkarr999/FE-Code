@@ -318,10 +318,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     },
   };
 
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {}
+  constructor(private commonService: CommonService, private router: Router) {}
 
   ngOnInit(): void {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
@@ -452,7 +449,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         'defaultViewDropdown',
         this.defaultViewDropdown1240.fValue,
         this.defaultViewDropdown1440.fValue,
-        this.defaultViewDropdown500,
+        this.defaultViewDropdown500
       );
       (this.stringDropdown1240.fValue =
         this.element['1240.valRepresentation'] + ''),
@@ -460,7 +457,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.element['1240.valRepresentation'] + ''),
         console.log(
           'valRepresentation element abc: ',
-          this.booleanDropdown1240.fValue,
+          this.booleanDropdown1240.fValue
         );
       (this.selectionDropdown1240.fValue =
         this.element['1240.valRepresentation'] + ''),
@@ -512,13 +509,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       tempList = this.existingFieldList;
     }
 
-    let hashmapResult = tempList.reduce(
-      (acc, item) => {
-        acc[item._id] = item;
-        return acc;
-      },
-      {} as { [key: string]: any },
-    );
+    let hashmapResult = tempList.reduce((acc, item) => {
+      acc[item._id] = item;
+      return acc;
+    }, {} as { [key: string]: any });
 
     this.gridExistingFields.batchUpdate(true);
     tempList.forEach((item: any, index) => {
@@ -555,24 +549,21 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
       let previousState = this.gridExistingFields.getGridItems();
 
-      this.hashmap = previousState.reduce(
-        (acc, item) => {
-          let contentElement = item.querySelector('.grid-stack-content');
-          let id: string = contentElement
-            ? contentElement.id.substring(0, 8)
-            : '';
-          acc[id] = item;
-          return acc;
-        },
-        {} as { [key: string]: any },
-      );
+      this.hashmap = previousState.reduce((acc, item) => {
+        let contentElement = item.querySelector('.grid-stack-content');
+        let id: string = contentElement
+          ? contentElement.id.substring(0, 8)
+          : '';
+        acc[id] = item;
+        return acc;
+      }, {} as { [key: string]: any });
       this.gridExistingFields.on(
         'change',
         (event: Event, items: GridStackNode[]) => {
           items.forEach((item: any) => {
             console.log('This is change', item);
           });
-        },
+        }
       );
 
       this.gridExistingFields.on(
@@ -617,7 +608,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           }
 
           this.commonService.setWidgetDragStart(event, el);
-        },
+        }
       );
 
       this.gridExistingFields.on(
@@ -630,8 +621,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
             h: 1,
           });
           this.commonService.setWidgetDragStop(event, el);
-        },
+        }
       );
     }
+  }
+
+  trackById(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item._id;
   }
 }

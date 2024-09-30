@@ -14,7 +14,11 @@
   >
     <div
       class="grid-stack-item headerItems"
-      *ngFor="let ele of filterPolicy['header'] | keyvalue; let i = index"
+      *ngFor="
+        let ele of filterPolicy['header'] | keyvalue;
+        let i = index;
+        trackBy: trackByKey
+      "
       [attr.gs-x]="ele.value['1240'].layout.x"
       [attr.gs-y]="ele.value['1240'].layout.y"
       [attr.gs-w]="ele.value['1240'].layout.cols"
@@ -52,8 +56,9 @@
     <div
       class="grid-stack-item sections"
       *ngFor="
-        let section of filterPolicy['body'] | keyvalue: compareFn;
-        let i = index
+        let section of filterPolicy['body'] | keyvalue : compareFn;
+        let i = index;
+        trackBy: trackByKey
       "
       [attr.gs-x]="section.value['1240'].layout.x"
       [attr.gs-y]="section.value['1240'].layout.y"
@@ -99,7 +104,11 @@
     >
       <div
         class="grid-stack-item"
-        *ngFor="let ele of filterPolicy['footer'] | keyvalue; let i = index"
+        *ngFor="
+          let ele of filterPolicy['footer'] | keyvalue;
+          let i = index;
+          trackBy: trackByKey
+        "
         [attr.gs-x]="ele.value['1240'].layout.x"
         [attr.gs-y]="ele.value['1240'].layout.y"
         [attr.gs-w]="ele.value['1240'].layout.cols"
