@@ -1,0 +1,145 @@
+.custom-table {
+  width: 100%;
+  .mat-mdc-header-cell {
+    border: none !important;
+    font-size: 12px !important;
+    font-family: "Poppins" !important;
+  }
+
+  .mat-mdc-cell {
+    border: none !important;
+    font-size: 12px !important;
+    font-family: "Poppins" !important;
+  }
+}
+
+/* Customize the header row */
+.custom-header-row,
+.custom-header-row .mat-header-cell {
+  background-color: var(
+    --table-header-color
+  ); /* Change the background color of the table header */
+  height: 32px; /* Set the height of the header row */
+  color: white; /* Set header text color */
+  font-size: 12px !important;
+  font-weight: bold;
+  border: none !important;
+}
+
+/* Customize the header cells */
+.custom-header-row .mat-header-cell {
+  font-size: 12px !important;
+  border: none !important;
+  text-align: center; /* Center the header content */
+  padding: 16px; /* Add some padding for aesthetics */
+}
+
+/* Customize the data rows */
+.custom-data-row {
+  height: 32px; /* Set the height of data rows */
+}
+
+.custom-data-row .mat-cell {
+  text-align: left; /* Align cell text to the left */
+  padding: 16px; /* Add padding for aesthetics */
+  font-size: 12px !important;
+}
+
+/* Style the checkbox in the header */
+th.mat-header-cell mat-checkbox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.check-column {
+  width: 10%; /* First column occupies 20% width */
+  text-align: center; /* Center the checkbox content */
+}
+
+.name-column {
+  width: 90%; /* Second column occupies the remaining 80% width */
+  text-align: left; /* Align cell text to the left */
+}
+
+/*These are for buttons*/
+
+.buttonStyle {
+  width: calc(100%);
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--button-background-color);
+  border: 0;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: poppins;
+}
+
+.buttonStyle:hover {
+  background-color: var(--button-hover-color);
+}
+
+.buttonStyle:active {
+  background-color: var(--button-click-color);
+}
+
+.buttonStyle:active {
+  background-color: var(--button-click-color);
+}
+.iconStyle {
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  display: flex;
+  height: 1rem;
+  width: 1rem;
+}
+.downArrow {
+  stroke: red;
+}
+.heightClass {
+  height: 200px;
+  display: block;
+}
+
+.labelButton {
+  margin: 0.25rem;
+  font-family: "Poppins";
+  color: inherit;
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: var(--button-line-height);
+}
+
+.strokeClass {
+  stroke: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.iconRegular {
+  stroke: var(--body-regular);
+}
+
+.buttonLoader {
+  width: 16px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
+    conic-gradient(#0000 30%, #326ee9);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
+  animation: l13 1s infinite linear;
+}
+
+@keyframes l13 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+.button-text-color {
+  color: #326ee9;
+}

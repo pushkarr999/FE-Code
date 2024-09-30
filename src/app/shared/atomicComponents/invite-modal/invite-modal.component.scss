@@ -1,217 +1,211 @@
-.inviteModalHeader{
-    display: flex;
-    height: 40px;
-    background-color: #EAF1F8;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0px 0px 4px 0px #00000040;
+.inviteModalHeader {
+  display: flex;
+  height: 40px;
+  background-color: #eaf1f8;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0px 0px 4px 0px #00000040;
 
-    /* border-bottom:1px solid #EAF1F8; */
-    
+  /* border-bottom:1px solid #EAF1F8; */
 }
-.wholeModal{
-    height: 264px;
-    width: 250px;
-    border-radius: 4px;
-    // display: block;
-   
-    box-shadow: 0px 0px 8px 0px #00000040;
+.wholeModal {
+  height: 264px;
+  width: 250px;
+  border-radius: 4px;
+  // display: block;
 
+  box-shadow: 0px 0px 8px 0px #00000040;
 }
-.headerLabel{
-    margin-left: 24px;
-    font-family: Poppins !important;
-    font-weight: 500;
+.headerLabel {
+  margin-left: 24px;
+  font-family: Poppins !important;
+  font-weight: 500;
 }
-.crossIcon{
-    // margin-right: 27px;
+.crossIcon {
+  // margin-right: 27px;
 }
-.inviteModalFooter{
-    height: 40px;
-    background-color: #ffffff;
-    display: flex;
-    justify-content: end;
-    align-items: center;
-    box-shadow: 0px 0px 4px 0px #00000040;
-
-    
-
+.inviteModalFooter {
+  height: 40px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  box-shadow: 0px 0px 4px 0px #00000040;
 }
-.crossIcon{
-    cursor: pointer;
-    width:1rem;
-    justify-content: center
-
+.crossIcon {
+  cursor: pointer;
+  width: 1rem;
+  justify-content: center;
 }
 .textArea {
-    width: 200px;
-    min-height: 72px; /* Ensure minimum height but can grow with content */
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center; /* Align items vertically in the middle */
-    border: 1px solid #ccc; /* Add border for visibility */
-    padding: 5px;
-    overflow: auto; /* Ensure content stays within the box */
+  width: 200px;
+  min-height: 72px; /* Ensure minimum height but can grow with content */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start; /* Align items vertically in the middle */
+  border: 1px solid #ccc; /* Add border for visibility */
+  padding: 5px;
+  overflow: auto; /* Ensure content stays within the box */
 }
 
 .chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 5px;
-    background-color: #ffffff;
-   border: 1px solid grey;
-    border-radius: 5px;
-    margin: 2px;
-    height: 16px;
-    font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  background-color: #ffffff;
+  border: 1px solid #adb5bd;
+  border-radius: 25px;
+  margin: 2px;
+  height: 24px;
+  font-size: 12px;
+  padding-inline-start: 8px;
 }
 .input-span.error {
-    border: 1px solid red;
-  }
-  
+  border: 1px solid red;
+}
 
 .input-span {
-    outline: none;
-    flex-grow: 1;
-    min-width: 10px;
-    border: none;
-    padding: 5px;
-    box-sizing: border-box;
-    width: auto; /* Let it grow based on the text */
+  outline: none;
+  flex-grow: 1;
+  min-width: 10px;
+  border: none;
+  padding: 5px;
+  box-sizing: border-box;
+  width: auto; /* Let it grow based on the text */
 }
 
-.button{
-    width: 200px;
-height: 24.45px;
-gap: 24px;
-opacity: 0px;
+.button {
+  width: 200px;
+  height: 24.45px;
+  gap: 24px;
+  opacity: 0px;
 }
-.inviteModalBody{
-    height: 183px;
-    display: grid;
-    align-items: center;
-    justify-content: center;
+.inviteModalBody {
+  height: 183px;
+  display: grid;
+  align-items: center;
+  justify-content: center;
 }
-.inviteButton{
-    height: 32px;
-    width: 48px;
-    background: transparent;
-    color: #326EE9;
-    border: 1px solid #326EE9;
-    border-radius: 4px;
-    margin-right: 16px
+.inviteButton {
+  height: 32px;
+  width: 48px;
+  background: transparent;
+  color: #326ee9;
+  border: 1px solid #326ee9;
+  border-radius: 4px;
+  margin-right: 16px;
 }
-.headerCross{
-    width: 1rem;
-    height: 1rem;
-    cursor: pointer;
-    margin-right:24px
+.headerCross {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  margin-right: 24px;
 }
 .dropDownOpen {
-    transform: rotate(180deg);
-  }
-  .dropDownClose {
-    transform: rotate(0deg);
-  }
+  transform: rotate(180deg);
+}
+.dropDownClose {
+  transform: rotate(0deg);
+}
+.dropdownIcon {
+  stroke: #495057;
+  width: 0.75rem;
+}
+.disabled {
   .dropdownIcon {
-    stroke: #495057;
-    width: 0.75rem;
+    stroke: #adb5bd;
   }
-  .disabled {
-    .dropdownIcon {
-      stroke: #adb5bd;
-    }
+}
+.labelAndIcon {
+  display: flex;
+  width: 17.6ch;
+  max-width: 23ch;
+}
+.maxWidth {
+  max-width: 12.5rem;
+}
+.dropdownContainer {
+  display: flex;
+  width: 100%;
+  height: 1.5rem;
+  max-width: 100%;
+  min-width: 100%;
+  justify-content: space-between;
+  // align-items: center;
+  .dropdownLabel {
+    // position: fixed;
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    // width: 23ch;
+    // max-width: 23ch;
+    // min-width: 23ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
   }
-  .labelAndIcon {
-    display: flex;
-    width: 17.6ch;
-    max-width: 23ch;
+}
+.dropdown {
+  display: flex;
+
+  justify-content: space-between;
+  width: 100%;
+}
+.dropDownInputField {
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding-top: 0 !important;
   }
-  .maxWidth {
-    max-width: 12.5rem;
-  }
-  .dropdownContainer {
-    display: flex;
+}
+.matOptions {
+  height: 2rem;
+  ::ng-deep .mdc-list-item__primary-text {
     width: 100%;
-    height: 1.5rem;
-    max-width: 100%;
-    min-width: 100%;
-    justify-content: space-between;
-    // align-items: center;
-    .dropdownLabel {
-      // position: fixed;
-      font-size: 0.75rem;
-      color: #6c757d;
-      margin-right: 4px;
-      white-space: nowrap;
-      // width: 23ch;
-      // max-width: 23ch;
-      // min-width: 23ch;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-  }
-  .dropdown {
     display: flex;
-  
-    justify-content: space-between;
-    width: 100%;
-  }
-  .dropDownInputField {
-    ::ng-deep
-      .mat-mdc-text-field-wrapper.mdc-text-field--outlined
-      .mat-mdc-form-field-infix {
-      padding-top: 0 !important;
-    }
-  }
-  .matOptions {
-    height: 2rem;
-    ::ng-deep .mdc-list-item__primary-text {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-  }
-  
-  ::ng-deep .mdc-text-field--outlined {
-    --mdc-outlined-text-field-focus-outline-color: var(
-      --textbox-border-active-color
-    );
-    --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
-    --mdc-outlined-text-field-hover-outline-color: var(
-      --textbox-border-hover-color
-    );
-    --mdc-outlined-text-field-disabled-outline-color: var(
-      --textbox-border-disabled-color
-    );
-  }
-  
-  .iconStyle {
     justify-content: center;
-    align-content: center;
-    flex-wrap: wrap;
-    display: flex;
-    height: 1rem;
-    width: 1rem;
   }
-  
-  .buttonLoader {
-    margin: 0 auto;
-    width: 30px;
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background:
-      radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px no-repeat,
-      conic-gradient(#0000 30%, #326ee9);
-    -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
-    animation: l13 1s infinite linear;
+}
+
+::ng-deep .mdc-text-field--outlined {
+  --mdc-outlined-text-field-focus-outline-color: var(
+    --textbox-border-active-color
+  );
+  --mdc-outlined-text-field-outline-color: var(--textbox-border-color);
+  --mdc-outlined-text-field-hover-outline-color: var(
+    --textbox-border-hover-color
+  );
+  --mdc-outlined-text-field-disabled-outline-color: var(
+    --textbox-border-disabled-color
+  );
+}
+
+.iconStyle {
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  display: flex;
+  height: 1rem;
+  width: 1rem;
+}
+
+.buttonLoader {
+  margin: 0 auto;
+  width: 30px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px no-repeat,
+    conic-gradient(#0000 30%, #326ee9);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
+  animation: l13 1s infinite linear;
+}
+
+@keyframes l13 {
+  100% {
+    transform: rotate(1turn);
   }
-  
-  @keyframes l13 {
-    100% {
-      transform: rotate(1turn);
-    }
-  }
-  
+}

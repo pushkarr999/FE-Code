@@ -103,7 +103,6 @@ export class LoginComponent implements OnInit {
           //   }
           // });
           // console.log('org ', structuredClone(orgs));
-          console.log('uniqueOrgList: ', uniqueOrgList);
           if (uniqueOrgList.length == 1) {
             this.getToken(
               response.headers.get('emailLogin'),
@@ -177,12 +176,12 @@ export class LoginComponent implements OnInit {
           const orgId = getTokenResult.body.result.orgs[0].orgs_id;
           const userId = getTokenResult.body.result._id;
           const roleId = getTokenResult.body.result.orgs[0].roles_id;
-          const emailId=getTokenResult.body.result.email;
+          const emailId = getTokenResult.body.result.email;
           const data = {
             orgId: orgId,
             userId: userId,
             roleId: roleId,
-            emailId: emailId
+            emailId: emailId,
           };
           this.commonService.setUserCredentials(data);
         }

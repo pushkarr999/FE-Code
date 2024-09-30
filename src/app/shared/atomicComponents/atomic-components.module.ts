@@ -61,6 +61,10 @@ import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-mo
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
 import { AddRecourceModalComponent } from './addResourceModal/add-recource-modal.component';
 import { LabelButtonComponent } from './label-button/label-button.component';
+import { CanvasComponent } from './canvas-component/canvas.component';
+import { WidgetBuilderComponent } from './widget-builder/widget-builder.component';
+import { WidgetRendererComponent } from './widget-renderer/widget-renderer.component';
+import { AddWidgetModalComponent } from './addWidgetModal/add-widget-modal.component';
 import { InviteModalComponent } from './invite-modal/invite-modal.component';
 
 @NgModule({
@@ -114,6 +118,10 @@ import { InviteModalComponent } from './invite-modal/invite-modal.component';
     SaveFilterModalComponent,
     AddRecourceModalComponent,
     LabelButtonComponent,
+    CanvasComponent,
+    WidgetBuilderComponent,
+    WidgetRendererComponent,
+    AddWidgetModalComponent,
     InviteModalComponent,
   ],
   imports: [
@@ -170,6 +178,7 @@ import { InviteModalComponent } from './invite-modal/invite-modal.component';
     // NavBarModalComponent,
     //RelatedModalComponent,
     TableGroupByComponent,
+    CanvasComponent,
   ],
 })
 export class AtomicComponentsModule {}

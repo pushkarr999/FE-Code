@@ -8,7 +8,7 @@ describe('InviteModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [InviteModalComponent]
+      declarations: [InviteModalComponent],
     });
     fixture = TestBed.createComponent(InviteModalComponent);
     component = fixture.componentInstance;

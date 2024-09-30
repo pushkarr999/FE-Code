@@ -46,6 +46,19 @@ export class BackendService {
       message: string;
     }>(backendUrl + 'read', data, { headers });
   }
+
+  getWidgetData(data: any): Observable<any> {
+    console.log('readv4', data);
+    // const accessToken = localStorage.getItem('accessToken') as string;
+    const accessToken = this.commonService.getToken().accessToken as string;
+
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    headers = headers.append('token', accessToken);
+    return this.http.post<{
+      message: string;
+    }>('http://192.168.0.116:3002/api/read', data, { headers });
+  }
   getAccessTokenFromRefresh(data: any): Observable<any> {
     console.log('GET TOKEN', data);
     // const accessToken = getObj('accessToken') as string;
@@ -198,6 +211,21 @@ export class BackendService {
     });
   }
 
+  register(data: any, params: any): Observable<any> {
+    console.log('dataaa in register', data, params);
+    const accessToken = params.token;
+    // const accessToken = getObj('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    headers = headers.append('Authorization', 'Bearer ' + accessToken);
+    return this.http.post<{
+      message: string;
+    }>('http://192.168.0.112:3005/api/' + 'auth/register', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
   sendLink(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
@@ -215,6 +243,17 @@ export class BackendService {
     return this.http.post<{
       message: string;
     }>(backendUrl + 'auth/forgotpassword', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  readWidget(data: any): Observable<any> {
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    return this.http.post<{
+      message: string;
+    }>(backendUrl + '/readWidget', data, {
       headers,
       observe: 'response',
     });

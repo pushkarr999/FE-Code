@@ -37,15 +37,19 @@ export class CommonService {
   };
 
   dbConfigDetails!: any;
-  dbConfig!:any;
+  dbConfig!: any;
   accessToken!: string;
   resourceId!: string;
+  verifyData!: string;
+  verifyParams!: string;
+  widgetData!: any;
   refreshToken!: string;
   authDetail!: any;
   orgList!: any[];
   loginToken!: string;
   loginTokenType!: string;
   rememberMe!: boolean;
+  widgetPolicies!: any;
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   navigationKey!: string;
   tempFieldsAndFieldViews = {
@@ -87,6 +91,7 @@ export class CommonService {
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
   private containerDragOver = new Subject<string>();
+  private widgetDeleteListener = new Subject<any>();
   private handleFormDrop = new Subject<string>();
   private handleFormDelete = new Subject<string>();
   private handleAccordionDrop = new Subject<string>();
@@ -101,8 +106,10 @@ export class CommonService {
     event: Event;
     element: GridHTMLElement;
   }>();
+  private widgetResized = new Subject<string>();
   private showHiddenELementListener = new BehaviorSubject<any>(undefined);
   private getAccordionOpenEventListener = new Subject<any>();
+  private addWidgetListener = new Subject<any>();
   private tableDataLoaderListener = new Subject<boolean>();
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
@@ -119,6 +126,30 @@ export class CommonService {
   private groupByArr!: Array<string>;
   private filter!: { [key: string]: any };
 
+  setWidgetPolicies(policies: any) {
+    this.widgetPolicies = policies;
+  }
+
+  getWidgetPolicies() {
+    return this.widgetPolicies;
+  }
+
+  setWidgetData(data: any) {
+    this.widgetData = data;
+  }
+
+  getWidgetData() {
+    return this.widgetData;
+  }
+  setVerifyData(data: any, params: any) {
+    this.verifyData = data;
+    this.verifyParams = params;
+    console.log('setverifydata', this.verifyData, data, params);
+  }
+  getVerifyData() {
+    return [this.verifyData, this.verifyParams];
+  }
+
   setResourceID(value: string) {
     this.resourceId = value;
   }
@@ -129,6 +160,12 @@ export class CommonService {
 
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
+  }
+  getWidgetResized() {
+    return this.widgetResized.asObservable();
+  }
+  setWidgetResized(id: string) {
+    this.widgetResized.next(id);
   }
 
   getSelectedGroupBy() {
@@ -166,6 +203,13 @@ export class CommonService {
     return this.magicModeLoaderListener.asObservable();
   }
 
+  setAddWidgetListener(value: any) {
+    this.addWidgetListener.next(value);
+  }
+
+  getAddWidgetListener() {
+    return this.addWidgetListener.asObservable();
+  }
   setFilterAndGroupByGridKey(value: string) {
     this.filterAndGroupByGridKey = value;
   }
@@ -215,7 +259,7 @@ export class CommonService {
       orgId,
       userId,
       roleId,
-      emailId
+      emailId,
     };
     return this.userCredentials;
   }
@@ -358,6 +402,14 @@ export class CommonService {
     this.loginTokenType = type;
   }
 
+  setWidgetDeleteListener(policy: any) {
+    this.widgetDeleteListener.next(policy);
+  }
+
+  getWidgetDeleteListener() {
+    return this.widgetDeleteListener.asObservable();
+  }
+
   getHandleFormDelete() {
     return this.handleFormDelete.asObservable();
   }
@@ -491,10 +543,9 @@ export class CommonService {
     this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
   }
-  setDbConfig(dbConfig:any){
+  setDbConfig(dbConfig: any) {
     this.dbConfig = dbConfig;
-    console.log("setDbConfig in commonservice",dbConfig);
-    
+    console.log('setDbConfig in commonservice', dbConfig);
   }
   getDbConfig() {
     return this.dbConfig;

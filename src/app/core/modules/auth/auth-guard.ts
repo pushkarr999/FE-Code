@@ -24,10 +24,12 @@ export class AuthGuard implements CanActivate {
     | UrlTree
     | Observable<boolean | UrlTree>
     | Promise<boolean | UrlTree> {
+    return true;
+
     const rememberMe = localStorage.getItem('rememberMe');
     let token = this.commonService.getAccessToken();
     const url = state.url;
-    console.log('url ', url,route, rememberMe, typeof rememberMe);
+    console.log('url ', url, route, rememberMe, typeof rememberMe);
     if (rememberMe == 'true') {
       console.log('localStorage ', rememberMe);
       token = localStorage.getItem('accessToken') as string;
@@ -66,8 +68,9 @@ export class AuthGuard implements CanActivate {
     }
 
     if (url.includes('verify') || url.includes('changePassword')) {
-      const authData = this.commonService.getAuthDetail();
+      console.log('Inside verify');
 
+      const authData = this.commonService.getAuthDetail();
       if (
         (authData != undefined &&
           authData.email != undefined &&

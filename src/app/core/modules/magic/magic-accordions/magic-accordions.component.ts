@@ -328,8 +328,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     if (this.element) {
       console.log('inside ngoninit element', this.element);
 
-      (this.stringDropdown1240.fValue =
-        this.element['1240.valRepresentation']),
+      (this.stringDropdown1240.fValue = this.element['1240.valRepresentation']),
         (this.booleanDropdown1240.fValue =
           this.element['1240.valRepresentation']),
         (this.selectionDropdown1240.fValue =
@@ -337,7 +336,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         (this.intFloatDropdown1240.fValue =
           this.element['1240.valRepresentation']),
         (this.dateTimeDropdown1240.fValue =
-          this.element['1240.valRepresentation'] ),
+          this.element['1240.valRepresentation']),
         (this.manyToOneDropdown1240.fValue =
           this.element['1240.valRepresentation']),
         (this.relatedDropdown1240.fValue =
@@ -595,6 +594,14 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           el.setAttribute('label', field.label);
           el.setAttribute('field_id', id);
           el.setAttribute('key', field.key);
+
+          let jsonString = JSON.stringify(field.typeId);
+
+          // Replace double quotes with single quotes to match the original format
+          if (jsonString && jsonString != undefined && jsonString != '') {
+            jsonString = jsonString.replace(/"/g, "'");
+          }
+          el.setAttribute('typeId', jsonString);
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }

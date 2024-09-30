@@ -28,9 +28,12 @@
 
   <div
     #scrollMe
-    [ngClass]="{ editing: editMode }"
     cdkDropList
-    [ngClass]="magicModeEnabled ? 'popupBody' : 'ucPopupBody'"
+    [ngClass]="{
+      editing: editMode,
+      popupBody: magicModeEnabled,
+      ucPopupBody: !magicModeEnabled,
+    }"
     (cdkDropListDropped)="drop($event)"
     #dropList="cdkDropList"
     [cdkDropListData]="labels"

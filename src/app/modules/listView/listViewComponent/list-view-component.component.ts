@@ -491,6 +491,7 @@ export class ListViewComponent implements OnInit {
   ]);
 
   columnWidth = 100;
+  groupId = 1;
   element = this.gridsterPolicy['body']['childs'];
   ngOnInit() {
     // this.collection = this.route;
@@ -499,8 +500,18 @@ export class ListViewComponent implements OnInit {
     } else {
       this.isMagicModeEnabled = false;
     }
+    this.commonService.setFilter({
+      filterAndGroupBy: [],
+      completeQuery: '',
+      saved_section: '',
+      searchText: '',
+      query: '',
+      groupBy: '',
+    });
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        console.log('change in list view route');
+
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
           this.viewMapKey = params['key'];
@@ -750,6 +761,18 @@ export class ListViewComponent implements OnInit {
     this.getViewMap('00000005');
     //   } else this.getViewMap('00000001');
     // }, 2000);
+  }
+
+  ngAfterViewInit() {
+    console.log('groupby check....');
+    //   this.commonService.updateApplyFilterListener({
+    //     filterAndGroupBy: [],
+    //     completeQuery: "",
+    //     saved_section: "",
+    //     searchText: "",
+    //     query: "",
+    //     groupBy: ""
+    // })
   }
 
   ngOnChanges(changes: SimpleChange) {}
@@ -1179,7 +1202,7 @@ export class ListViewComponent implements OnInit {
             this.addResourceModal(element);
             break;
           case 'inviteModal':
-            this.inviteModal(element)
+            this.inviteModal(element);
             break;
           case 'getData':
             this.getData(element);
@@ -1288,8 +1311,8 @@ export class ListViewComponent implements OnInit {
   inviteModal(element: any) {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
-      console.log("element for invite popup",element);
-      
+      console.log('element for invite popup', element);
+
       const deleteDialog = this.dialog.open(InviteModalComponent, {
         height: '265px',
         width: '250px',
@@ -1365,7 +1388,9 @@ export class ListViewComponent implements OnInit {
       }
       if (obj.searchText != undefined && obj.searchText.length > 0) {
         // query = '';
-        this.filterObj.search = "name regex '" + obj.searchText + "'";
+        this.filterObj.search = `${
+          this.collection == 'fields' ? 'label' : 'name'
+        } regex '${obj.searchText}'`;
       } else if (obj.search != undefined && obj.search.length > 0) {
         this.filterObj.search = obj.search;
       } else {

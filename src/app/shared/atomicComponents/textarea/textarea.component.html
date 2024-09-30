@@ -1,5 +1,8 @@
 <div class="textareaContainer">
-  <div class="labelAndIcon" *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']">
+  <div
+    class="labelAndIcon"
+    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+  >
     <label
       class="textAreaLabel"
       *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
@@ -32,7 +35,10 @@
     *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
   >
     <textarea
-      *ngIf="element['1240'].valRepresentation != 28 && element['1240'].valRepresentation !=33"
+      *ngIf="
+        element['1240'].valRepresentation != 28 &&
+        element['1240'].valRepresentation != 33
+      "
       matInput
       class="textArea"
       (input)="inputChanges($event)"
@@ -49,16 +55,13 @@
       >{{ element.fValue }}</textarea
     >
     <textarea
-    *ngIf="element['1240'].valRepresentation == 33"
-    matInput
-    (keydown.enter)="convertToChip($event)"
-    [placeholder]="element.placeHolder || ''"
-    class="textArea"
-  >{{ element.fValue }}</textarea>
-  
-  
-
-  
+      *ngIf="element['1240'].valRepresentation == 33"
+      matInput
+      (keydown.enter)="convertToChip($event)"
+      [placeholder]="element.placeHolder || ''"
+      class="textArea"
+      >{{ element.fValue }}</textarea
+    >
   </mat-form-field>
   <mat-icon
     class="textAreaIcon"
