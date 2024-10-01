@@ -43,6 +43,8 @@ export class CommonService {
   dbConfig!: any;
   accessToken!: string;
   resourceId!: string;
+  verifyData!: string;
+  verifyParams!: string;
   widgetData: any = {};
   refreshToken!: string;
   authDetail!: any;
@@ -163,6 +165,14 @@ export class CommonService {
 
   getWidgetData() {
     return this.widgetData;
+  }
+  setVerifyData(data: any, params: any) {
+    this.verifyData = data;
+    this.verifyParams = params;
+    console.log('setverifydata', this.verifyData, data, params);
+  }
+  getVerifyData() {
+    return [this.verifyData, this.verifyParams];
   }
 
   setResourceID(value: string) {

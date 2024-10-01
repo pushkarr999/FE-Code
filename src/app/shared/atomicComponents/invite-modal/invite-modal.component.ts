@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { ToasterComponent } from '../toaster/toaster.component';
 
 @Component({
   selector: 'app-invite-modal',
@@ -15,7 +18,18 @@ export class InviteModalComponent {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
+    public dialogRef: MatDialogRef<InviteModalComponent>,
+    private snackbar: MatSnackBar,
   ) {}
+  ngOnInit(): void {
+    setTimeout(() => {
+      const inputElement = document.getElementById(
+        '.input-span',
+      ) as HTMLInputElement;
+      inputElement?.focus(); // Focus the input field when the modal opens
+    }, 0);
+  }
+
   callAPI() {
     console.log('called callAPI in inviteModal');
     if (
@@ -193,7 +207,76 @@ export class InviteModalComponent {
     console.log('Api input for sendlink', apiInput);
     this.backendService.sendLink(apiInput).subscribe((data: any) => {
       console.log('Send link called', data);
+      for (let key in data.body.data) {
+        console.log('data from array', data.body.data[key]);
+        const statuses = data.body.data.map((item: any) => item.status);
+        const allSuccess = statuses.every(
+          (status: any) => status === 200 || status === 201,
+        );
+        const allFailure = statuses.every(
+          (status: any) =>
+            status === 400 ||
+            status === 401 ||
+            status === 403 ||
+            status === 404 ||
+            status === 500,
+        );
+        const failedCount = statuses.filter(
+          (status: any) => status !== 200 && status !== 201,
+        ).length;
+        const totalCount = data.body.data.length;
+
+        if (allSuccess) {
+          console.log('Sendlink api status: Total success', totalCount);
+          //logic for all success: Success Toaster and Close the Modal
+          this.snackbar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isSuccess: true,
+              message: 'E-Mails Sent Successfully',
+              title: 'Success!',
+            },
+          });
+          this.close();
+          return;
+        } else if (allFailure) {
+          console.log('Sendlink api status: Total failure', totalCount);
+          //logic for all fail: Error Toaster and Keep the Modal Opened
+          this.snackbar.openFromComponent(ToasterComponent, {
+            duration: 5000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              message: 'Failed to send emails',
+              title: 'Error!',
+            },
+          });
+          return;
+        } else {
+          console.log(
+            `Sendlink api status: Number of failed statuses: ${failedCount} ${totalCount}`,
+          );
+          //logic for partial success: Error Toaster and Close the Modal
+          this.snackbar.openFromComponent(ToasterComponent, {
+            duration: 500000,
+            horizontalPosition: 'start',
+            verticalPosition: 'bottom',
+            data: {
+              isError: true,
+              title: 'Partial Success',
+              message: `${failedCount} out of the ${totalCount} emails were sent successfully`,
+            },
+          });
+          this.close();
+          return;
+        }
+      }
     });
   }
-  close() {}
+  close() {
+    this.dialogRef.close();
+  }
 }

@@ -7,6 +7,10 @@ export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
+export const NAME_PATTERN = '^[a-zA-z ]{3,50}$';
+export const ORG_PATTERN = '^[a-zA-Z0-9. ]{3,25}$';
+export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$';
+export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
 
 export const VIEW_MAP_TYPE: EnumInterface = {
   0: 'NAVBAR',

@@ -17,10 +17,13 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class VerifyComponent implements OnInit {
   verifyType!: string;
+  isVerifyMail: boolean = false;
   verifyToken!: string;
+  paramsForOnboarding!: string;
   linkExpired: boolean = false;
   hasVerificationFailed: boolean = false;
   title = 'Verifying email';
+  invitationTitle = 'Email was verified';
   resendTimeInString: string = '15';
   resendTime: number = 15;
   isLoading: boolean = false;
@@ -49,10 +52,22 @@ export class VerifyComponent implements OnInit {
 
   ngOnInit(): void {
     history.pushState(null, '');
+    if (this.router.url.includes('/verifyMail')) {
+      this.isVerifyMail = true;
+    } else {
+      this.isVerifyMail = false;
+    }
     this.activatedRoute.queryParams.subscribe((params: any) => {
       console.log('params: ', params);
+
+      this.paramsForOnboarding = params;
       this.verifyType = params.type;
       this.verifyToken = params.token;
+      if (!this.isVerifyMail) {
+        this.isLoading = true;
+      } else if (this.isVerifyMail) {
+        this.isLoading = false;
+      }
       console.log('params: ', this.verifyType, this.verifyToken);
       if (this.verifyToken != undefined && this.verifyType != undefined) {
         this.callVerifyToken(this.verifyToken, this.verifyType);
@@ -103,7 +118,8 @@ export class VerifyComponent implements OnInit {
     this.backendService.verifyLink(data).subscribe(
       (result: any) => {
         console.log('RESULT', result);
-        this.commonService.setLoginToken(result.headers.get('Linklogin'));
+        // this.isLoading = false;
+        this.commonService.setLoginToken(result.headers.get('Linklogin'), type);
         this.commonService.setAuthDetail({
           email: result.body.result.email,
           type: 'forgot',
@@ -118,31 +134,75 @@ export class VerifyComponent implements OnInit {
             });
         } else {
           const orgs = result.body.result.orgs;
+          console.log('Orgs length', orgs.length, orgs);
+          //type invitation
+          if (type == 'invitation') {
+            if (result.body.result.state == 0) {
+              console.log(
+                'localstorage getitem status',
+                localStorage.getItem('accessToken'),
+              );
+              if (localStorage.getItem('rememberMe')) {
+                if (localStorage.getItem('rememberMe') == 'true') {
+                  if (localStorage.getItem('accessToken')) {
+                    console.log('uniqueOrgList: ', orgs);
+                    // link='/chooseOrg'
+                    this.commonService.setOrgList(orgs);
+                    this.router.navigateByUrl('chooseOrg'); //!Uncomment this
+                  } else {
+                    console.log('access token is not available');
+                    this.router.navigateByUrl('login');
+                  }
+                } else if (localStorage.getItem('rememberMe') == 'false') {
+                  if (sessionStorage.getItem('accessToken')) {
+                    console.log('uniqueOrgList: ', orgs);
+                    // link='/chooseOrg'
+                    this.commonService.setOrgList(orgs);
+                    this.router.navigateByUrl('chooseOrg');
+                  } else {
+                    console.log('access token is not available');
+                    this.router.navigateByUrl('login');
+                  }
+                }
+              } else {
+                console.log('RememberMe not found, redirecting to login page');
 
-          if (orgs.length == 1) {
-            this.getToken(
-              result.headers.get('linkLogin'),
-              'linkLogin',
-              orgs[0].orgs_id,
-              orgs[0].departments_id,
-            );
+                this.router.navigateByUrl('login');
+              }
+            } else if (result.body.result.state == 1) {
+              this.commonService.setVerifyData(
+                result,
+                this.paramsForOnboarding,
+              );
+              this.router.navigateByUrl('onboarding'); //!UNCOMMENT ONCE VERIFYPAGE IS DONE
+            }
           } else {
-            this.commonService.setLoginToken(
-              result.headers.get('linkLogin'),
-              'linkLogin',
-            );
-            this.commonService.setOrgList(orgs);
-            this.router.navigateByUrl('chooseOrg');
+            if (orgs.length == 1) {
+              this.getToken(
+                result.headers.get('linkLogin'),
+                'linkLogin',
+                orgs[0].orgs_id,
+                orgs[0].departments_id,
+              );
+            } else {
+              this.commonService.setLoginToken(
+                result.headers.get('linkLogin'),
+                'linkLogin',
+              );
+              this.commonService.setOrgList(orgs);
+              this.router.navigateByUrl('chooseOrg');
+            }
           }
         }
-        this.router
-          .navigateByUrl('/loader', { skipLocationChange: true })
-          .then(() => {
-            this.router.navigateByUrl(link);
-          });
+        // this.router
+        //   .navigateByUrl('/loader', { skipLocationChange: true })
+        //   .then(() => {
+        //     this.router.navigateByUrl(link);
+        //   });
       },
       (error: any) => {
         this.hasVerificationFailed = true;
+        this.isLoading = false;
       },
     );
   }
@@ -159,6 +219,7 @@ export class VerifyComponent implements OnInit {
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
           this.isLoading = false;
+          this.isLoading = false;
           console.log('!! response from sendLink', result);
           this.resendButton.canEdit = false;
           this.startResendTimer();
@@ -172,7 +233,7 @@ export class VerifyComponent implements OnInit {
               title: result.body.message,
             },
           });
-          this.router.navigateByUrl('/verify');
+          this.router.navigateByUrl('/verifyMail');
         },
         (error: any) => {
           this.isLoading = false;

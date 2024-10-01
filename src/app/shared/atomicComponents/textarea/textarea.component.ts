@@ -399,6 +399,9 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.isExpression) {
       this.openExpressionBuilder();
     } else if (this.isCode) {
+      if (!this.element.fValue) {
+        this.element.fValue = '';
+      }
       this.openCodeEditor();
     } else if (this.isCss) {
       this.openCssEditor();

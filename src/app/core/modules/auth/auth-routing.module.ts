@@ -8,6 +8,7 @@ import { ForgotPasswordComponent } from './forgot-password/forgot-password.compo
 import { VerifyComponent } from './verify/verify.component';
 import { ChooseOrgComponent } from './choose-org/choose-org.component';
 import { AuthGuard } from './auth-guard';
+import { OnboardingComponent } from './onboarding/onboarding.component';
 
 const routes: Routes = [
   {
@@ -39,6 +40,16 @@ const routes: Routes = [
         path: 'verify',
         canActivate: [AuthGuard],
         component: VerifyComponent,
+      },
+      {
+        path: 'verifyMail',
+        canActivate: [AuthGuard],
+        component: VerifyComponent,
+      },
+      {
+        path: 'onboarding',
+        canActivate: [AuthGuard],
+        component: OnboardingComponent,
       },
     ],
   },
