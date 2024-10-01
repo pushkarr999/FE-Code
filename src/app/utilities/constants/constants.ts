@@ -1053,7 +1053,7 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000001': {
     rows: 5,
     cols: 5,
-    minCols: 2,
+    minCols: 4,
     maxCols: 12,
     minRows: 4,
     maxRows: 12,
@@ -1065,6 +1065,10 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000003': {
     rows: 3,
     cols: 3,
+    minCols: 4,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
   },
 };
 
@@ -1304,7 +1308,7 @@ export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
 export const API_SUCCESS = [200, 201, 202, 204, 205, 206, 207];
 export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429];
 export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
-  minCols: 2,
+  minCols: 4,
   maxCols: 12,
   minRows: 4,
   maxRows: 12,

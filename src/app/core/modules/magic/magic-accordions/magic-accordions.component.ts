@@ -328,20 +328,19 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     if (this.element) {
       console.log('inside ngoninit element', this.element);
 
-      (this.stringDropdown1240.fValue =
-        this.element['1240.valRepresentation'] + ''),
+      (this.stringDropdown1240.fValue = this.element['1240.valRepresentation']),
         (this.booleanDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.selectionDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.intFloatDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.dateTimeDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.manyToOneDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + ''),
+          this.element['1240.valRepresentation']),
         (this.relatedDropdown1240.fValue =
-          this.element['1240.valRepresentation'] + '');
+          this.element['1240.valRepresentation']);
     }
     this.filteredList = structuredClone(this.existingFieldList);
 

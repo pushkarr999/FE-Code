@@ -116,7 +116,9 @@ export class AddWidgetModalComponent {
     console.log('This is the data', this.data);
     this.collection = this.data.collection;
     this.data.widgets.forEach((widget: any) => {
-      this.alreadyAddedWidgets.push(...widget.value);
+      if (Array.isArray(widget.value)) {
+        this.alreadyAddedWidgets.push(...widget.value);
+      }
     });
     const userCredentials = this.commonService.getUserCredentials();
     let listPayload = {
@@ -147,11 +149,11 @@ export class AddWidgetModalComponent {
         let tableData = result.result.data.listTable;
         this.dataSource = [];
         tableData.forEach((element: any) => {
-          if (this.alreadyAddedWidgets.includes(element._id))
-            element['check'] = true;
-          else element['check'] = false;
+          if (!this.alreadyAddedWidgets.includes(element._id)) {
+            this.dataSource.push(element);
+          }
         });
-        this.dataSource = tableData;
+        // this.dataSource = tableData;
 
         console.log('This is the dataSource', this.dataSource);
 
@@ -308,24 +310,40 @@ export class AddWidgetModalComponent {
 
     widgetKeys.forEach((key: string) => {
       let fData: any = structuredClone(fieldData);
-      fData['value'] = key;
+      fData['value'] = [key];
       data.data.push(fData);
       console.log('These are fields data', key, fData, data.data, viewMaps);
     });
 
     let fieldToViewMapMapping: any = {};
+
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result.data);
+        let isError = false;
+
         result.data.forEach((field: any) => {
           if (viewMaps[field.data.value]) {
             fieldToViewMapMapping[field.data._id] = viewMaps[field.data.value];
           }
-
+          if (field.status > 300) {
+            isError = true;
+          }
           this.dataToBeUpdated['fields'].push(field.data);
         });
 
-        this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
+        if (isError) {
+          this.showToaster(
+            { isError: true },
+            'Failed to add widget. Please try again.',
+          );
+          this.commonService.setGraphicData({
+            isLoading: false,
+            data: null,
+          });
+        } else {
+          this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
+        }
       },
       (error) => {
         this.showToaster(

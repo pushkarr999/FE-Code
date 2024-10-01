@@ -120,7 +120,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'delete', data, { headers });
+    }>(backendUrl + 'v2/delete', data, { headers });
   }
 
   getToken(data: any): Observable<any> {

@@ -1451,7 +1451,7 @@ export function showAPIStatus(data: any, result: string): any {
     horizontalPosition: 'start',
     verticalPosition: 'bottom',
     data: {
-      title: 'Updated Successfully',
+      title: result,
     },
   };
 

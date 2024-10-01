@@ -1342,7 +1342,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       this.widgetFields = fields.filter((obj: any) => obj.type == 109);
 
       this.widgetCardFields = fields.filter((obj: any) => obj.type == 15);
-      console.log('$widget Fields ', this.widgetFields, this.widgetCardFields);
 
       //!THIS SHOULD BE OPTIMIZED LATER
       let canvasChilds = this.getCanvasChilds(
@@ -1506,7 +1505,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             .join(',')}]`;
           //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
           readData.fields['query'] =
-            `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+            `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+          if (!isNotPresent(matchingWidget.timeRange)) {
+            readData.fields['query'] +=
+              ` and timeRange eq ${matchingWidget?.timeRange} `;
+          }
           console.log('Second Read Mock Payload', readData, matchingWidget);
 
           this._backendService.readWidget(readData).subscribe(
