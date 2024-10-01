@@ -1,6 +1,10 @@
 <div [id]="policy._id + 'header'" class="grid-stack widgetRendererHeader">
   <ng-container
-    *ngFor="let item of getObjectValues(element.header); let i = index"
+    *ngFor="
+      let item of getObjectValues(element.header);
+      let i = index;
+      trackBy: trackByFieldView
+    "
   >
     <div
       class="grid-stack-item"

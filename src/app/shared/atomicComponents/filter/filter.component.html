@@ -2,12 +2,22 @@
 <mat-form-field
   class="filterBox"
   appearance="outline"
-  [ngClass]="{ filterBoxMagic: isMagicModeEnabled }"
+  [ngClass]="{
+    filterBoxMagic: isMagicModeEnabled,
+    modalSearchbox: element.page_type == 'modal',
+  }"
   *ngIf="!isMagicModeEnabled"
 >
-  <div class="filterDiv">
+  <div
+    class="filterDiv"
+    [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }"
+  >
     <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->
-    <mat-icon class="searchIcon" svgIcon="search"></mat-icon>
+    <mat-icon
+      class="searchIcon"
+      svgIcon="search"
+      [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
+    ></mat-icon>
     <input
       matInput
       [placeholder]="element.placeHolder || ''"

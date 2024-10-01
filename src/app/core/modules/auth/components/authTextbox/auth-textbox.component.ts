@@ -5,7 +5,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
@@ -26,7 +26,7 @@ export class AuthTextboxComponent {
 
   constructor(
     private backendService: BackendService,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   @Input() element: any = {
@@ -39,19 +39,22 @@ export class AuthTextboxComponent {
   textboxFormField!: FormControl;
   passControl: any;
   hide: boolean = true;
+  getPassErrorSubscription!: Subscription;
   @Output() input = new EventEmitter<any>();
   @Output() value = new EventEmitter<any>();
   @Output() fieldStatus = new EventEmitter<any>();
 
   ngOnInit() {
     // getting error if got pattern errors from api - reset password
-    this.commonService.getPassError().subscribe((error: any) => {
-      console.log(
-        'pass error from reset password',
-        error,
-        structuredClone(this.element),
-      );
-    });
+    this.getPassErrorSubscription = this.commonService
+      .getPassError()
+      .subscribe((error: any) => {
+        console.log(
+          'pass error from reset password',
+          error,
+          structuredClone(this.element)
+        );
+      });
     if (this.element.type == 'password') {
       this.hide = true;
     } else {
@@ -63,7 +66,7 @@ export class AuthTextboxComponent {
       console.log('first........');
       this.textboxFormField = new FormControl(
         { value: this.element.fValue, disabled: !this.element.canEdit },
-        [Validators.required, this.equalValidator.bind(this)],
+        [Validators.required, this.equalValidator.bind(this)]
       );
       this.textboxFormField.statusChanges.subscribe((status: any) => {
         this.element.status = status;
@@ -72,7 +75,7 @@ export class AuthTextboxComponent {
     } else if (this.element.error) {
       this.textboxFormField = new FormControl(
         { value: this.element.fValue, disabled: !this.element.canEdit },
-        [Validators.required, Validators.pattern(this.element.pattern)],
+        [Validators.required, Validators.pattern(this.element.pattern)]
       );
       // this.textboxFormField.markAsTouched()
 
@@ -81,6 +84,11 @@ export class AuthTextboxComponent {
         console.log('status..', status, this.newPassword);
       });
     }
+  }
+
+  ngOnDestroy() {
+    if (this.getPassErrorSubscription)
+      this.getPassErrorSubscription.unsubscribe();
   }
   // getErrors(control: any, errorKey: string) {
   //   return control.controls[errorKey]?.errors?.customError;

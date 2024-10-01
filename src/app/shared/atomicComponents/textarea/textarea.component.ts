@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
@@ -22,6 +22,7 @@ import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
   ],
 })
 export class TextareaComponent implements ControlValueAccessor {
+  isObject: boolean = false;
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
@@ -29,6 +30,7 @@ export class TextareaComponent implements ControlValueAccessor {
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
+  chips: string[] = [];
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   valOptions: any[] = [];
   newDataSubscription!: Subscription;
@@ -37,6 +39,23 @@ export class TextareaComponent implements ControlValueAccessor {
   isCss: boolean = false;
   isCode: boolean = false;
   @Input() activeTab!: number;
+  @Output() chipAdded = new EventEmitter<string>();
+  convertToChip(event: Event) {
+    const keyboardEvent = event as KeyboardEvent;
+
+    if (keyboardEvent.key === 'Enter') {
+      keyboardEvent.preventDefault(); // Prevent default behavior like newline
+      const inputElement = keyboardEvent.target as HTMLTextAreaElement;
+      const textValue = inputElement.value.trim();
+
+      if (textValue) {
+        this.chipAdded.emit(textValue); // Assuming 'chips' is the array for chips
+        inputElement.value = ''; // Clear the input after converting to chip
+      }
+      console.log('chipssss', this.chips);
+    }
+  }
+
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80%', // 55rem
@@ -62,7 +81,31 @@ export class TextareaComponent implements ControlValueAccessor {
           height: '2rem !important',
           width: '5rem !important',
           color: '#30D5C8',
-
+          position: 'absolute',
+          right: '1.5rem',
+        },
+        modalPolicy: this.codeModalPolicy,
+        // toBeUpdated: this.selectedElement['1240.theme'],
+      },
+    });
+  }
+  openJsonEditor() {
+    this.dialog.open(PopupComponent, {
+      height: '55rem', // 55rem
+      width: '35rem', // 35rem
+      data: {
+        buttonLabel: 'Save',
+        buttonIcon: 'save',
+        key: this.element.label,
+        aceType: 'json',
+        // theme: '{xyz:abcd}',
+        theme: this.element.fValue,
+        elementType: 6,
+        buttonStyle: {
+          'background-color': '#282B2E !important',
+          height: '2rem !important',
+          width: '5rem !important',
+          color: '#30D5C8',
           position: 'absolute',
           right: '1.5rem',
         },
@@ -90,10 +133,12 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isExpression = true;
         this.isCode = false;
         this.isCss = false;
+        this.isObject = false;
       } else if (this.selectedElement.key == '1240.theme') {
         this.isCode = false;
         this.isCss = true;
         this.isExpression = false;
+        this.isObject = false;
       } else if (
         /^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
           this.selectedElement.key,
@@ -102,7 +147,13 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isCode = true;
         this.isCss = false;
         this.isExpression = false;
+        this.isObject = false;
         console.log('IScode is true', this.isCode);
+      } else if (/^view$/.test(this.selectedElement.key)) {
+        this.isObject = true;
+        this.isCss = false;
+        this.isExpression = false;
+        this.isCode = false;
       }
     }
     // this.selectedValRepresentation = this.selectedElement[1240].valRepresentation ? this.selectedElement[1240].valRepresentation :
@@ -304,14 +355,18 @@ export class TextareaComponent implements ControlValueAccessor {
           );
           // this.element.fValue = JSON.stringify(structuredClone(newCode));
           this.element.fValue = newCode;
-          // newCode=this.cssStringToJson(newCode)
-          console.log('Stringify log', this.element.fValue, newCode);
-
-          this.selectedElement = {
-            ...this.selectedElement,
-            [`${this.element.key}`]: {},
-          };
-          this.selectedElement[`${this.element.key}`] = newCode;
+          if (this.isObject) {
+            console.log('it is object');
+            this.element.fValue = JSON.parse(newCode);
+          } else {
+            // newCode=this.cssStringToJson(newCode)
+            this.selectedElement = {
+              ...this.selectedElement,
+              [`${this.element.key}`]: {},
+            };
+            this.selectedElement[`${this.element.key}`] = newCode;
+            console.log('Stringify log', this.element.fValue, newCode);
+          }
           // newCode=JSON.parse(newCode);
           console.log(
             'THEMEEE',
@@ -344,9 +399,14 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.isExpression) {
       this.openExpressionBuilder();
     } else if (this.isCode) {
+      if (!this.element.fValue) {
+        this.element.fValue = '';
+      }
       this.openCodeEditor();
     } else if (this.isCss) {
       this.openCssEditor();
+    } else if (this.isObject) {
+      this.openJsonEditor();
     } else {
       console.log('callFunction ');
       if (this.element.fValue == undefined) {

@@ -31,7 +31,10 @@ import {
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
-import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
+import {
+  EnumInterface,
+  IFilter,
+} from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
   CompactType,
@@ -141,14 +144,7 @@ export class UiBuilderComponent {
   draggedItem: any;
   numberOfChilds!: number;
 
-  keysWithOperators!: {
-    filterAndGroupBy: Array<string>;
-    completeQuery: string;
-    saved_section: string;
-    searchText: string;
-    query: string;
-    groupBy: string;
-  };
+  keysWithOperators!: IFilter;
   onMouseOverToggle: boolean = false;
   droppedElement: any;
 
@@ -1649,6 +1645,14 @@ export class UiBuilderComponent {
   }
 
   ngOnDestroy() {
+    if (this.widgetDeleteSubscription)
+      this.widgetDeleteSubscription.unsubscribe();
+    if (this.widgetDragStartSubscription)
+      this.widgetDragStartSubscription.unsubscribe();
+    if (this.widgetDragStopSubscription)
+      this.widgetDragStopSubscription.unsubscribe();
+    if (this.applyFilterSubscription)
+      this.applyFilterSubscription.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.magicModeToggleSubscription)
       this.magicModeToggleSubscription.unsubscribe();
@@ -1968,7 +1972,7 @@ export class UiBuilderComponent {
       canEdit: item['1240'].canEdit,
       '1240': {
         fIcon: this.gridKey == 'navBarBody' ? 'devices' : '',
-        visibility: 1,
+        visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item['1240'].layout,
         theme: {
           'font-size': '12px !important',
@@ -2330,5 +2334,10 @@ export class UiBuilderComponent {
         },
       );
     }
+  }
+
+  trackByFieldViewId(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.value.fieldviews_id || item.key;
   }
 }

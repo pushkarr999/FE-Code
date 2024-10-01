@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { TYPE_ENUM_ICON } from 'src/app/utilities/constants/constants';
@@ -20,6 +21,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
   isLoading: boolean = false;
   existingFieldList: any[] = [];
   collection!: string;
+  toggledExpressionBuilderOperatorSubscription!: Subscription;
   // expression: any = ['deviceListTable', 'limit', 1];
   // expression: any = [
   //   'and',
@@ -81,6 +83,51 @@ export class MagicExpressionBuilderComponent implements OnInit {
     // ],
   };
 
+  footerPolicy: { [key: string]: any } = {
+    layout: {
+      x: 0,
+      y: 0,
+      rows: 1,
+      cols: 1,
+    },
+    theme: {
+      '--button-background-color': '#282B2E',
+      '--button-hover-color': '#3D3D3D',
+      '--button-click-color': '#181A1C',
+      '--button-disabled-color': '#636363',
+      color: '#30D5C8',
+      'border-radius': '4px !important',
+      'padding-inline': '8px',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    valRepresentation: 2,
+    fIcon: 'magicSave',
+    label: 'Save',
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: '',
+          view: '',
+        },
+      },
+    },
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+  };
+
   // expression: any = ['or', ['activity', 'eq', 1], ['location', 'eq', 'mumbai']];
 
   constructor(
@@ -91,6 +138,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
   ) {}
 
+  ngOnDestroy() {
+    if (this.toggledExpressionBuilderOperatorSubscription)
+      this.toggledExpressionBuilderOperatorSubscription.unsubscribe();
+  }
   ngOnInit(): void {
     console.log('elementData ', this.elementData);
     // this.expressionBuilderArray = transformExpression(this.expression);
@@ -316,7 +367,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (result: any) => {
         console.log('getExistingFields success', result);
 
-        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
+        result.result.data.listTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
             icon: TYPE_ENUM_ICON[field.type as number] || 'string',

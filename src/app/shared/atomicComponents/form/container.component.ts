@@ -2146,4 +2146,9 @@ export class ContainerComponent {
         });
     }
   }
+
+  trackByKey(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.key;
+  }
 }

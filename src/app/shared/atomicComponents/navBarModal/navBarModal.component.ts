@@ -317,4 +317,9 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
       },
     });
   }
+
+  trackById(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.id;
+  }
 }

@@ -45,12 +45,18 @@
 
   <mat-icon
     *ngIf="
-      numberOfChilds == 0 && !onMouseOverToggle && !magicModeEnabled && !id
+      numberOfChilds == 0 &&
+      !onMouseOverToggle &&
+      !magicModeEnabled &&
+      !id &&
+      this.gridKey != 'header'
     "
     [svgIcon]="'noData'"
     class="emptyPage"
   ></mat-icon>
-  <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
+  <ng-container
+    *ngFor="let item of gridsterPolicy | keyvalue; trackBy: trackByFieldViewId"
+  >
     <div
       class="grid-stack-item"
       *ngIf="item && item.value && item.value['1240']"
@@ -69,6 +75,10 @@
             : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
 
         'padding-inline': inlinePadding + 'rem',
+        height:
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
+            ? '100%'
+            : 'auto',
       }"
     >
       <ng-container *ngIf="item.value && item.value['1240']">

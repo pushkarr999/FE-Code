@@ -3,9 +3,11 @@ import { DataInterface } from './../../../utilities/interfaces/common.interface'
 import { DEFAULT_WIDGET_DIMENSIONS } from './../../../utilities/constants/constants';
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { insertRectangles, isNotPresent } from 'src/app/utilities/helpers';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
@@ -15,13 +17,27 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrls: ['./add-widget-modal.component.scss'],
 })
 export class AddWidgetModalComponent {
+  groupByPaginationSubscription!: Subscription;
+  getSearchTextSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
+
+  activepage: number = 1;
+  searchText: string = '';
+  itemsPerpage: number = 12;
+
+  page_element!: FieldInterface & { page_type: string };
+
+  filterElement: FieldInterface & { page_type: string } = {
+    valRepresentation: 10,
+    placeHolder: 'Fields',
+    page_type: 'modal',
+  };
 
   displayedColumns: string[] = ['check', 'name'];
   addBtn = {
@@ -58,6 +74,29 @@ export class AddWidgetModalComponent {
     _id: '00000000',
     fieldviews_id: '00000000',
   };
+
+  closeButtonPolicy: { [key: string]: any } = {
+    theme: {
+      color: '#6C757D',
+      '--button-background-color': '#EAF1F8',
+      '--button-hover-color': '#F8F9FA',
+      '--button-click-color': '#E9ECEF',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    valRepresentation: 2,
+    fIcon: 'modalcross',
+    label: '',
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+    white: true,
+    elementType: 11,
+  };
+
   isLoading: boolean = true;
   alreadyAddedWidgets: any = [];
   selectedWidgets: any = [];
@@ -77,7 +116,9 @@ export class AddWidgetModalComponent {
     console.log('This is the data', this.data);
     this.collection = this.data.collection;
     this.data.widgets.forEach((widget: any) => {
-      this.alreadyAddedWidgets.push(...widget.value);
+      if (Array.isArray(widget.value)) {
+        this.alreadyAddedWidgets.push(...widget.value);
+      }
     });
     const userCredentials = this.commonService.getUserCredentials();
     let listPayload = {
@@ -120,12 +161,17 @@ export class AddWidgetModalComponent {
       },
       (error: any) => {
         console.log('!! error from read', error);
-      },
+      }
     );
+  }
+
+  close() {
+    this.dialogRef.close();
   }
 
   onChecked(element: any) {
     this.selectedWidgets.push(element._id);
+    console.log('abcd ', this.selectedWidgetsTypeId, element);
     this.selectedWidgetsTypeId[element._id] = element.widgettypes_id.key;
   }
 
@@ -135,7 +181,7 @@ export class AddWidgetModalComponent {
       let data: any = {};
 
       data[dashboardData.canvasKey] = this.alreadyAddedWidgets.concat(
-        this.selectedWidgets,
+        this.selectedWidgets
       );
 
       //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
@@ -181,9 +227,9 @@ export class AddWidgetModalComponent {
           console.log('!! error from updateAPI', error);
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.',
+            'Failed to add widget. Please try again.'
           );
-        },
+        }
       );
     }
   }
@@ -211,7 +257,7 @@ export class AddWidgetModalComponent {
           console.log(
             '!! response from getView',
             result,
-            this.alreadyAddedWidgets,
+            this.alreadyAddedWidgets
           );
           fetchedViewMaps++;
           viewMaps[widgetId] = result.result.viewmaps[0];
@@ -220,7 +266,7 @@ export class AddWidgetModalComponent {
             'These are the total viewMaps',
             viewMaps,
             selectedWidgets,
-            index,
+            index
           );
 
           if (fetchedViewMaps == selectedWidgets.length - 1) {
@@ -231,10 +277,10 @@ export class AddWidgetModalComponent {
           this.isLoading = false;
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.',
+            'Failed to add widget. Please try again.'
           );
           console.log('!! error from getViewMap', err);
-        },
+        }
       );
     });
   }
@@ -265,32 +311,48 @@ export class AddWidgetModalComponent {
 
     widgetKeys.forEach((key: string) => {
       let fData: any = structuredClone(fieldData);
-      fData['value'] = key;
+      fData['value'] = [key];
       data.data.push(fData);
       console.log('These are fields data', key, fData, data.data, viewMaps);
     });
 
     let fieldToViewMapMapping: any = {};
+
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result.data);
+        let isError = false;
+
         result.data.forEach((field: any) => {
           if (viewMaps[field.data.value]) {
             fieldToViewMapMapping[field.data._id] = viewMaps[field.data.value];
           }
-
+          if (field.status > 300) {
+            isError = true;
+          }
           this.dataToBeUpdated['fields'].push(field.data);
         });
 
-        this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
+        if (isError) {
+          this.showToaster(
+            { isError: true },
+            'Failed to add widget. Please try again.'
+          );
+          this.commonService.setGraphicData({
+            isLoading: false,
+            data: null,
+          });
+        } else {
+          this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
+        }
       },
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         console.log('!! error from write', error);
-      },
+      }
     );
   }
 
@@ -345,7 +407,7 @@ export class AddWidgetModalComponent {
         index,
         fields[index],
         fields,
-        newPositions[index],
+        newPositions[index]
       );
 
       if (fields[index] && newPositions[index]) {
@@ -392,10 +454,10 @@ export class AddWidgetModalComponent {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         console.log('!! error from write', error);
-      },
+      }
     );
 
     console.log('These are the new positions', newPositions);
@@ -406,7 +468,7 @@ export class AddWidgetModalComponent {
     this.viewMapHelperFunction(
       viewMapUpdated.body,
       this.data.dashboard.canvasKey,
-      viewMapObjects,
+      viewMapObjects
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -441,9 +503,9 @@ export class AddWidgetModalComponent {
         console.log('!! error from updateAPI', error);
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
-      },
+      }
     );
   }
 
@@ -486,5 +548,13 @@ export class AddWidgetModalComponent {
         }
       }
     }
+  }
+
+  ngonDestroy() {
+    this.groupByPaginationSubscription &&
+      this.groupByPaginationSubscription.unsubscribe();
+
+    this.getSearchTextSubscription &&
+      this.getSearchTextSubscription.unsubscribe();
   }
 }

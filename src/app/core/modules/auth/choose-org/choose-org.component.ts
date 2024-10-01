@@ -143,7 +143,7 @@ export class ChooseOrgComponent implements OnInit {
     const orgs = this.commonService.getOrgList();
     console.log('ORGLIST', structuredClone(orgs));
     this.orgList = [];
-    orgs.forEach((org) => {
+    orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
         (savedOrg) => savedOrg.orgs_id == org.orgs_id,
       );

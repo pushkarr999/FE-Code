@@ -38,7 +38,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
     label: 'Graphical Component',
   };
-
   isLoading: boolean = false;
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
     DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS;
@@ -152,7 +151,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ngAfterViewInit(): void {
     this.initializeGridStack();
   }
-
   onSubmit(): void {}
   getObjectValues(obj: FieldInterface): any[] {
     // return policy as array
@@ -161,7 +159,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private initializeGridStack(): void {
-    console.log('initializeGridStack in CNAVAS ', this.element);
+    console.log('initializeGridStack ', this.element);
     if (this.element.key !== undefined) {
       let element = document.getElementById(this.element.key);
 
@@ -346,5 +344,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       this.element.key as string,
       toggleElement.fValue,
     );
+  }
+
+  trackByFieldViewId(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.fieldviews_id;
   }
 }

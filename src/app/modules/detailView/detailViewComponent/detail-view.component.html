@@ -14,9 +14,7 @@
   </div>
 
   <div class="bodydetailView">
-    <!-- <div class="overlayLoader" *ngIf="isBodyLoading">
-      <app-loader class="loader"></app-loader>
-    </div> -->
+    <!-- This is for common viewMap -->
     <app-ui-builder
       [ngStyle]="{
         height: isMagicModeEnabled ? 'auto' : genericContainerHeight + 'px',
@@ -36,6 +34,7 @@
       [gridstackOptions]="gridstackOptions"
     ></app-ui-builder>
 
+    <!-- This is for type viewMap -->
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
       [gridsterPolicy]="gridsterPolicy['body']"
@@ -48,20 +47,6 @@
       [totalColumns]="12"
       [gridstackOptions]="gridstackOptions"
     ></app-ui-builder>
-    <!-- <img
-      *ngIf="noViewMapFound && !isBodyLoading"
-      src="assets/images/pageNotFound.svg"
-    /> -->
   </div>
-  <!-- <div class="footerdetailView">
-    <app-ui-builder
-      [bgColor]="'#fff'"
-      [gridsterPolicy]="gridsterPolicy['footer']"
-      [viewMap]="viewMap"
-      [viewMapId]="viewMapId + 'body'"
-      [gridKey]="'footer'"
-      [gridstackOptions]="gridstackOptions"
-    ></app-ui-builder>
-  </div> -->
 </div>
 <div *ngIf="isBodyLoading" class="overlayDetailLoader"></div>

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ElementRef } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {
@@ -45,7 +45,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   viewMapId: string = '';
   genericViewMap!: ViewMapInterface;
   genericViewMapId: string = '';
-  viewMapTypes!: any;
+  viewMapTypes: any = [];
   resourceType!: string;
   isGenericSelected: boolean = true;
   resourceId!: string;
@@ -61,6 +61,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   data: any;
   entireCommonViewMap: any;
   entireTypeViewMap: any;
+  entireWorkFlowResourceViewMap: any;
   genericFields!: any[];
   genericFieldViews!: FieldInterface[];
   genericdata: any;
@@ -92,6 +93,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     },
   };
   isLoading: Boolean = true;
+  isWorkflow: boolean = false;
   subscription!: Subscription;
   pageListener!: Subscription;
   magicListener!: Subscription;
@@ -212,20 +214,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
         this.commonService.setResourceID(this.resourceId);
       } else if (params['magic'] != 'true') {
-        console.log(
-          'route parameter ',
-          params,
-          params['magic'],
-          typeof params['magic'],
-          this.route.url,
-        );
-
         const url = this.route.url.replace('detail', 'list');
         this.route.navigateByUrl(url);
       }
 
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
+
+        //!HARDCODE FOR WORKFLOW DETAIL VIEW
+        if (this.collection == 'workflows') {
+          this.isWorkflow = true;
+        }
       }
       this.commonService.setNavigationKey(params['key']);
     });
@@ -237,9 +236,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapTypes = data;
         if (data.length > 0 && this.resourceId == undefined) {
           this.getViewMap(data[0]._id, true);
-          if (data[1] !== undefined) {
-            this.getViewMap(data[1]._id);
-          }
+          // if (data[1] !== undefined) {
+          //   this.getViewMap(data[1]._id);
+          // }
         }
       });
 
@@ -357,19 +356,41 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
 
         result.result.viewmaps.forEach((data: any) => {
-          if (data.type !== '00000000' && data.viewType != 4) {
+          //include only common viewMaps and in case of workflows include viewMap with resourceId 00000000
+          if (
+            data.type !== '00000000' &&
+            data.viewType != 4 &&
+            data.resourceId == undefined
+          ) {
             completeViewMap = data;
             this.viewMapId = data._id;
             this.viewMapType = data.type;
             this.entireTypeViewMap = structuredClone(data);
             this.viewMapTypes[1] = { _id: data.type };
-          } else if (data.type == '00000000' && data.viewType != 4) {
+          } else if (
+            data.type == '00000000' &&
+            data.viewType != 4 &&
+            (data.resourceId == undefined ||
+              (data.resourceId && data.resourceId == '00000000'))
+          ) {
             this.viewMapTypes[0] = { _id: '00000000' };
             genericData = data;
             fetchGenericViewMap = true;
             this.entireCommonViewMap = structuredClone(data);
           } else if (data.viewType == 4) {
             this.widgetViewMaps.push(structuredClone(data));
+          } else if (
+            data.viewType == 2 &&
+            data.resourceId &&
+            data.resourceId != '00000000'
+          ) {
+            completeViewMap = data;
+            this.viewMapId = data._id;
+            this.entireTypeViewMap = structuredClone(data);
+            this.viewMapType = data.resourceId;
+            this.viewMapTypes[1] = {
+              _id: data.resourceId,
+            };
           }
         });
 
@@ -678,38 +699,38 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           );
 
           //!THIS SHOULD BE OPTIMIZED LATER
-          let canvasChilds = this.getCanvasChilds(
-            this.genericGridsterPolicy['body'],
-            this.canvasKeysInCommon[0],
-          );
 
-          console.log(
-            'These are canvas childs',
-            canvasChilds,
-            this.canvasKeysInCommon,
-            this.genericGridsterPolicy['body'],
-          );
+          if (
+            this.canvasKeysInCommon !== undefined &&
+            this.canvasKeysInCommon.length > 0
+          ) {
+            let canvasChilds = this.getCanvasChilds(
+              this.genericGridsterPolicy['body'],
+              this.canvasKeysInCommon[0],
+            );
 
-          //get all canvas keys and store their data
-          this.canvasKeysInCommon.forEach((key: string) => {
-            this.widgetDataPerCanvasKeyInCommon[key] = {};
-            this.widgetDataPerCanvasKeyInCommon[key] = result.result.data[key];
-          });
-          //get all widget cards and save their viewMap
-          let canvasChildKeys = Object.keys(canvasChilds || {});
-          canvasChildKeys.forEach((widgetCardKey: string) => {
-            let widgetViewMapIds = Object.keys(this.widgetViewMapsInCommon);
-
-            widgetViewMapIds.forEach((viewMapId: string) => {
-              if (
-                this.widgetViewMapsInCommon[viewMapId]._id ==
-                canvasChilds[widgetCardKey].viewMapId
-              ) {
-                this.widgetsViewMapPerCardInCommon[widgetCardKey] =
-                  structuredClone(this.widgetViewMapsInCommon[viewMapId]);
-              }
+            //get all canvas keys and store their data
+            this.canvasKeysInCommon.forEach((key: string) => {
+              this.widgetDataPerCanvasKeyInCommon[key] = {};
+              this.widgetDataPerCanvasKeyInCommon[key] =
+                result.result.data[key];
             });
-          });
+            //get all widget cards and save their viewMap
+            let canvasChildKeys = Object.keys(canvasChilds || {});
+            canvasChildKeys.forEach((widgetCardKey: string) => {
+              let widgetViewMapIds = Object.keys(this.widgetViewMapsInCommon);
+
+              widgetViewMapIds.forEach((viewMapId: string) => {
+                if (
+                  this.widgetViewMapsInCommon[viewMapId]._id ==
+                  canvasChilds[widgetCardKey].viewMapId
+                ) {
+                  this.widgetsViewMapPerCardInCommon[widgetCardKey] =
+                    structuredClone(this.widgetViewMapsInCommon[viewMapId]);
+                }
+              });
+            });
+          }
 
           let viewMapIds = Object.keys(this.widgetsViewMapPerCardInCommon);
           let widgetInsideFields: any = [];
@@ -791,43 +812,46 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           );
 
           //!THIS SHOULD BE OPTIMIZED LATER
-          let canvasChilds: any = {};
-          for (let key of this.canvasKeysInType) {
-            console.log('These are the canvas keys in type', key);
-            let individualCanvasChilds = this.getCanvasChilds(
+
+          if (this.canvasKeysInType && this.canvasKeysInType.length > 0) {
+            let canvasChilds: any = {};
+            for (let key of this.canvasKeysInType) {
+              console.log('These are the canvas keys in type', key);
+              let individualCanvasChilds = this.getCanvasChilds(
+                this.gridsterPolicy['body'],
+                key,
+              );
+              canvasChilds = { ...canvasChilds, ...individualCanvasChilds };
+            }
+
+            console.log(
+              'These are the canvas keys in type',
+              canvasChilds,
               this.gridsterPolicy['body'],
-              key,
             );
-            canvasChilds = { ...canvasChilds, ...individualCanvasChilds };
-          }
 
-          console.log(
-            'These are the canvas keys in type',
-            canvasChilds,
-            this.gridsterPolicy['body'],
-          );
+            //get all widget cards and save their viewMap
+            let canvasChildKeys = Object.keys(canvasChilds || {});
+            canvasChildKeys.forEach((widgetCardKey: string) => {
+              let widgetViewMapIds = Object.keys(this.widgetViewMapsInType);
 
-          //get all widget cards and save their viewMap
-          let canvasChildKeys = Object.keys(canvasChilds || {});
-          canvasChildKeys.forEach((widgetCardKey: string) => {
-            let widgetViewMapIds = Object.keys(this.widgetViewMapsInType);
-
-            widgetViewMapIds.forEach((viewMapId: string) => {
-              if (
-                this.widgetViewMapsInType[viewMapId]._id ==
-                canvasChilds[widgetCardKey].viewMapId
-              ) {
-                this.widgetsViewMapPerCardInType[widgetCardKey] =
-                  structuredClone(this.widgetViewMapsInType[viewMapId]);
-              }
+              widgetViewMapIds.forEach((viewMapId: string) => {
+                if (
+                  this.widgetViewMapsInType[viewMapId]._id ==
+                  canvasChilds[widgetCardKey].viewMapId
+                ) {
+                  this.widgetsViewMapPerCardInType[widgetCardKey] =
+                    structuredClone(this.widgetViewMapsInType[viewMapId]);
+                }
+              });
             });
-          });
 
-          //get all canvas keys and store their data
-          this.canvasKeysInType.forEach((key: string) => {
-            this.widgetDataPerCanvasKeyInType[key] = {};
-            this.widgetDataPerCanvasKeyInType[key] = result.result.data[key];
-          });
+            //get all canvas keys and store their data
+            this.canvasKeysInType.forEach((key: string) => {
+              this.widgetDataPerCanvasKeyInType[key] = {};
+              this.widgetDataPerCanvasKeyInType[key] = result.result.data[key];
+            });
+          }
           let viewMapIds = Object.keys(this.widgetsViewMapPerCardInType);
           let widgetInsideFields: any = [];
           result.result.fields.forEach((field: any) => {
@@ -1204,6 +1228,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let updateFields: any = {};
 
       let formValues = this.commonService.getGlobalSave();
+      console.log('Form value global ', formValues);
       let keys = Object.keys(formValues);
 
       if (keys.length > 0) {
@@ -1230,7 +1255,30 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.isBodyLoading = true;
         this.backendService.write(updateData).subscribe(
           (result: any) => {
+            let error = false;
             this.isBodyLoading = false;
+            result.data.forEach((d: any) => {
+              if (d.status === 401) {
+                error = true;
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: { isError: true, title: d.message },
+                });
+              }
+            });
+
+            if (!error) {
+              this.commonService.clearGlobalSave();
+              const qParams = this.activatedRoute.snapshot.queryParams;
+              this.route.navigate(['/list'], {
+                queryParams: {
+                  collection: qParams['collection'],
+                  key: qParams['key'],
+                },
+              });
+            }
           },
           (error) => {
             console.log('!! error from updateAPI', error);
@@ -1411,7 +1459,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       data: [updateFields],
       collection: this.collection,
       typeId: this.viewMapType,
-      viewMapId: this.viewMapId,
+      viewMapId: this.viewMapId || this.genericViewMapId,
       action: 1,
       // query: [['_id', 'in', [this.resourceId]]],
     };

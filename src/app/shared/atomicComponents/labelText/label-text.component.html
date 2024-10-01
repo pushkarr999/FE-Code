@@ -1,22 +1,31 @@
+<!-- labelWithIcon: visibility == 0,
+label: visibility != 0, -->
 <div class="labelContainer">
-  <label
-    [ngClass]="{
-      labelWithIcon: visibility == 0,
-      label: visibility != 0,
-      'disabled-label': !item.canEdit,
-      cursor: item.canEdit,
-    }"
-    *ngIf="item.visibility != VISIBILITY_ENUM['VALUE']"
-    [customStyle]="item"
-    >{{ item.label
-    }}<span
-      *ngIf="
-        item.label &&
-        item.label.length > 0 &&
-        item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
-      "
-    >
-      : </span
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      item.visibility == VISIBILITY_ENUM['LABEL'] ||
+      item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+    "
+  >
+    <label
+      [ngClass]="{
+        label: visibility != 0,
+        'disabled-label': !item.canEdit,
+        cursor: item.canEdit,
+      }"
+      *ngIf="item.visibility != VISIBILITY_ENUM['VALUE']"
+      [customStyle]="item"
+      >{{ item.label
+      }}<span
+        *ngIf="
+          item.label &&
+          item.label.length > 0 &&
+          item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+        "
+      >
+        :
+      </span></label
     ><mat-icon
       *ngIf="
         element &&
@@ -26,10 +35,10 @@
         element.visibility != VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
       "
       [svgIcon]="'tooltip'"
-      style="width: 1rem; align-items: center"
+      style="width: 1rem; height: 1.1rem; align-items: center"
       [customToolTip]="element.help"
     ></mat-icon>
-  </label>
+  </div>
   <label
     *ngIf="item.visibility != VISIBILITY_ENUM['LABEL']"
     [customStyle]="item"

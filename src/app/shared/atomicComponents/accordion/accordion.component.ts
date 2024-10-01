@@ -131,6 +131,7 @@ export class AccordionComponent implements AfterViewInit {
   onMouseOverToggle: boolean = false;
   accordionInitialzed = false;
   droppedElement: any;
+  getMagicModeToggleSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -266,9 +267,11 @@ export class AccordionComponent implements AfterViewInit {
         }
       });
 
-    this.commonService.getMagicModeToggle().subscribe((mode) => {
-      this.magicModeEnabled = mode['isMagicEnabled'] as boolean;
-    });
+    this.getMagicModeToggleSubscription = this.commonService
+      .getMagicModeToggle()
+      .subscribe((mode) => {
+        this.magicModeEnabled = mode['isMagicEnabled'] as boolean;
+      });
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
@@ -679,6 +682,12 @@ export class AccordionComponent implements AfterViewInit {
     }
   }
   ngOnDestroy() {
+    if (this.widgetDragStopSubscription)
+      this.widgetDragStopSubscription.unsubscribe();
+    if (this.widgetDragStartSubscription)
+      this.widgetDragStartSubscription.unsubscribe();
+    if (this.getMagicModeToggleSubscription)
+      this.getMagicModeToggleSubscription.unsubscribe();
     if (this.widgetDeleteSubscription)
       this.widgetDeleteSubscription.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
@@ -1803,5 +1812,10 @@ export class AccordionComponent implements AfterViewInit {
       if (this.element._id)
         this.commonService.setAccordionOpenEvent(this.element._id, 'close');
     }
+  }
+
+  trackByFieldViewId(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.value.fieldviews_id || item.key;
   }
 }

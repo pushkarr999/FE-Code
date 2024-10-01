@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { CommonService } from './common.service';
+
 const backendUrl = environment.backendUrl;
 @Injectable({
   providedIn: 'root',
@@ -17,6 +18,7 @@ export class BackendService {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
     const accessToken = this.commonService.getToken().accessToken as string;
+
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
     headers = headers.append('token', accessToken);
@@ -24,17 +26,7 @@ export class BackendService {
       message: string;
     }>(backendUrl + 'read', data, { headers });
   }
-  getWidgetData(data: any): Observable<any> {
-    console.log('readv4', data);
-    // const accessToken = localStorage.getItem('accessToken') as string;
-    const accessToken = this.commonService.getToken().accessToken as string;
-    let headers: HttpHeaders = new HttpHeaders();
-    headers = headers.append('Content-Type', 'application/json');
-    headers = headers.append('token', accessToken);
-    return this.http.post<{
-      message: string;
-    }>('http://192.168.0.116:3002/api/read', data, { headers });
-  }
+
   getAccessTokenFromRefresh(data: any): Observable<any> {
     console.log('GET TOKEN', data);
     // const accessToken = getObj('accessToken') as string;
@@ -75,7 +67,7 @@ export class BackendService {
     headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'createSchema', data, { headers });
+    }>(backendUrl + 'createModel', data, { headers });
   }
   write(data: any): Observable<any> {
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -170,6 +162,22 @@ export class BackendService {
       observe: 'response',
     });
   }
+
+  register(data: any, params: any): Observable<any> {
+    console.log('dataaa in register', data, params);
+    const accessToken = params.token;
+    // const accessToken = getObj('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    headers = headers.append('Authorization', 'Bearer ' + accessToken);
+    return this.http.post<{
+      message: string;
+    }>('http://192.168.0.112:3005/api/' + 'auth/register', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
   sendLink(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');

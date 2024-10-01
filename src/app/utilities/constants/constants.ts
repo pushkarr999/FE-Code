@@ -7,6 +7,10 @@ export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
+export const NAME_PATTERN = '^[a-zA-z ]{3,50}$';
+export const ORG_PATTERN = '^[a-zA-Z0-9. ]{3,25}$';
+export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$';
+export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
 
 export const VIEW_MAP_TYPE: EnumInterface = {
   0: 'NAVBAR',
@@ -74,6 +78,46 @@ export const VAL_REPRESENTATION: EnumInterface = {
   34: 'WIDGETS',
   35: 'WIDGET_CARD',
   36: 'ICON_DROPDOWN',
+};
+
+export const REV_VAL_REPRESENTATION = {
+  TEXT: 0,
+  DIVIDER: 1,
+  BUTTON: 2,
+  MODAL_BUTTON: 3,
+  TABLE: 4,
+  BREADCRUMB: 5,
+  CHECKBOX: 6,
+  ICON: 7,
+  CHIP: 8,
+  TOGGLE_CHIP: 9,
+  FILTER: 10,
+  TEXTBOX: 11,
+  TEXTAREA: 12,
+  RADIO: 13,
+  ACCORDION: 14,
+  TABS: 15,
+  DATE_PICKER: 16,
+  TIME_PICKER: 17,
+  DATE_TIME_PICKER: 18,
+  TOGGLE: 19,
+  DROPDOWN: 20,
+  FORM_WRAPPER: 21,
+  COLOR_PICKER: 22,
+  IMAGE: 23,
+  PAGINATOR: 24,
+  CARD: 25,
+  CONTAINER: 26,
+  FORM_BUILDER: 27,
+  CODE_EDITOR: 28,
+  PASSWORD_TEXTBOX: 29,
+  COPY_TEXTBOX: 30,
+  CUSTOM_CHECKBOX: 31,
+  VALUE_OPTION: 32,
+  CANVAS: 33,
+  WIDGETS: 34,
+  WIDGET_CARD: 35,
+  ICON_DROPDOWN: 36,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -942,6 +986,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   ],
   search: [[], ['14'], [0, 7, 4]],
   navbar: [['3'], ['12'], [12]],
+  flow: [[], []],
 };
 
 export const COMPONENT_LIST: any = [
@@ -1008,7 +1053,7 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000001': {
     rows: 5,
     cols: 5,
-    minCols: 2,
+    minCols: 4,
     maxCols: 12,
     minRows: 4,
     maxRows: 12,
@@ -1020,6 +1065,10 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000003': {
     rows: 3,
     cols: 3,
+    minCols: 4,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
   },
 };
 
@@ -1259,7 +1308,7 @@ export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
 export const API_SUCCESS = [200, 201, 202, 204, 205, 206, 207];
 export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429];
 export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
-  minCols: 2,
+  minCols: 4,
   maxCols: 12,
   minRows: 4,
   maxRows: 12,

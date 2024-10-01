@@ -22,10 +22,10 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
   const arr1 = [
     breadcrumb[0],
     { label: '...', url: '/dummy' },
-    ...breadcrumb.slice(-4),
+    ...breadcrumb.slice(-9),
   ];
 
-  const arr2 = breadcrumb.slice(1, -4);
+  const arr2 = breadcrumb.slice(1, -9);
 
   // this.visibleCrumbs = arr1;
   // this.hiddenCrumbs = arr2;
@@ -69,7 +69,7 @@ export const makeGridsterPolicy = (
   type: string | null = null,
   currentGroup: any = null,
 ) => {
-  console.log('Policy before updating ', structuredClone(policy), type);
+  console.log('Policy before updating ', policy, type);
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -125,7 +125,6 @@ export const makeGridsterPolicy = (
           );
         }
       }
-
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
@@ -183,7 +182,6 @@ export const makeGridsterPolicy = (
               data[policy[element].key || ''] !== undefined &&
               data[policy[element].key || ''] !== null
             ) {
-              console.log('$fvalue ', policy[element].key);
               policy[element].fValue = data[policy[element].key || ''].key;
               policy[element].valueOptions = [data[policy[element].key || '']];
             }
@@ -351,6 +349,75 @@ export const addDataToFvalue = (
   return fValue;
 };
 
+export const addAffectee = (policy: any) => {
+  // Helper function to recursively traverse policy object
+  function traverseFields(fields: any, parentKey: string | null = null) {
+    Object.keys(fields).forEach((fieldId) => {
+      const field = fields[fieldId];
+
+      // Check the visible condition for dependentField
+      if (field.visible?.condition?.dependentField?.length > 0) {
+        field.visible.condition.dependentField.forEach(
+          (dependentKey: string) => {
+            // Find the matching key in the whole policy
+            addAffecteeToMatchingFields(policy, dependentKey, field.key);
+          },
+        );
+      }
+
+      // Check the edit condition for dependentField
+      if (field.edit?.condition?.dependentField?.length > 0) {
+        field.edit.condition.dependentField.forEach((dependentKey: string) => {
+          // Find the matching key in the whole policy
+          addAffecteeToMatchingFields(policy, dependentKey, field.key);
+        });
+      }
+
+      // Recursively check childs
+      if (field.childs) {
+        traverseFields(field.childs, field.key);
+      }
+    });
+  }
+
+  // Function to add or update the 'affectee' property
+  function addAffecteeToMatchingFields(
+    policy: any,
+    dependentKey: string,
+    affecteeKey: string,
+  ) {
+    function searchAndAddAffectee(obj: any) {
+      Object.keys(obj).forEach((fieldId) => {
+        const field = obj[fieldId];
+
+        // Check if the key matches the dependentKey
+        if (field.key === dependentKey) {
+          if (!field.affectee) {
+            field.affectee = []; // Initialize if not present
+          }
+          // Add the affecteeKey if not already present
+          if (!field.affectee.includes(affecteeKey)) {
+            field.affectee.push(affecteeKey);
+          }
+        }
+
+        // Recursively check in childs if present
+        if (field.childs) {
+          searchAndAddAffectee(field.childs);
+        }
+      });
+    }
+
+    // Start searching for the matching key in policy.body and policy.header
+    searchAndAddAffectee(policy.body);
+    searchAndAddAffectee(policy.header);
+  }
+
+  // Start the traversal for body and header
+  traverseFields(policy.body);
+  traverseFields(policy.header);
+};
+
 export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
   console.log('EVALUATING CONDITION', field, data);
   if (field.edit !== undefined && field.edit.condition !== undefined) {
@@ -396,9 +463,10 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
       field.visible.condition.expr,
       newData,
     );
-    console.log('EVALUATING visible CONDITION', functionExpression);
-
-    field.isVisible = field?.edit?.isEditable && functionExpression;
+    console.log('EVALUATING visible CONDITIONss', functionExpression);
+    // field?.edit?.isEditable &&
+    // field.visible.isVisible = functionExpression //temporarily commented
+    field.isVisible = functionExpression;
   }
   return field;
 };
@@ -410,7 +478,7 @@ export function evaluateFunction(func: any, data: any) {
     //console.log('New data after expr ', newData);
     return newData;
   } catch {
-    return data;
+    return false;
   }
 }
 
@@ -776,6 +844,8 @@ export const getKeysFromObject = (
               canvasKeys,
             );
           } else if (mapObject[obj].elementType == 3) {
+            console.log('Found a canvas key', mapObject);
+
             if (
               canvasKeys !== undefined &&
               !canvasKeys.includes(mapObject[obj].key)
@@ -1497,6 +1567,7 @@ export function insertRectangles(
     markOccupied(grid, child.x, child.y, child.cols, child.rows);
   }
   const placedRectangles: (widgetLayout | null)[] = [];
+  console.log('newRectangles', placedRectangles, newRectangles);
   // Insert new rectangles using binary search to find available positions
   for (const newRect of newRectangles) {
     const {

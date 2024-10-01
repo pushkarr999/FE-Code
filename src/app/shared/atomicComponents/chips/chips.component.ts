@@ -8,6 +8,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class ChipsComponent {
   @Input() element!: FieldInterface;
+  @Input() chips: string[] = [];
   iconElement!: FieldInterface;
 
   ngOnInit() {

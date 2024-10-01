@@ -35,4 +35,9 @@ export class RadioButtonComponent {
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
+
+  trackByKey(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.key;
+  }
 }

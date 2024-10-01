@@ -8,7 +8,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./paginator.component.scss'],
 })
 export class PaginatorComponent implements AfterViewInit {
-  @Input() element!: FieldInterface;
+  @Input() element!: FieldInterface & { page_type: string };
   itemPerPage: number = 10;
   itemCount: number = 20;
   pageNumber: number = 1;
@@ -36,18 +36,29 @@ export class PaginatorComponent implements AfterViewInit {
     if (this.startItemNo > this.endItemNo) this.startItemNo = this.endItemNo;
   }
 
-  ngAfterViewInit() {}
+  ngAfterViewInit() {
+    console.log('$ pagg');
+
+    this.element = structuredClone(this.element);
+  }
 
   goNextPage(event: MouseEvent, shouldNotNavigate: boolean) {
     event.stopPropagation();
     if (!shouldNotNavigate) {
       if (
-        typeof this.element.type === 'string' &&
-        this.element.type === 'group'
+        typeof this.element.page_type === 'string' &&
+        this.element.page_type === 'group'
       ) {
         let data = { page: this.pageNumber + 1, group: this.element };
         console.log('setting page number to ' + +this.pageNumber);
 
+        this.commonService.setGroupbyPagination(data);
+      } else if (
+        typeof this.element.page_type === 'string' &&
+        this.element.page_type === 'modal'
+      ) {
+        let data = { page: this.pageNumber + 1, group: null };
+        console.log('setting resourceModal page number to :', this.pageNumber);
         this.commonService.setGroupbyPagination(data);
       } else {
         this.commonService.changePage(this.pageNumber + 1);
@@ -58,12 +69,19 @@ export class PaginatorComponent implements AfterViewInit {
     event.stopPropagation();
     if (!shouldNotNavigate) {
       if (
-        typeof this.element.type == 'string' &&
-        this.element.type == 'group'
+        typeof this.element.page_type == 'string' &&
+        this.element.page_type == 'group'
       ) {
         console.log('it is a group');
 
         let data = { page: this.pageNumber - 1, group: this.element };
+        this.commonService.setGroupbyPagination(data);
+      } else if (
+        typeof this.element.page_type === 'string' &&
+        this.element.page_type === 'modal'
+      ) {
+        let data = { page: this.pageNumber - 1, group: null };
+        console.log('setting resourceModal page number to :', this.pageNumber);
         this.commonService.setGroupbyPagination(data);
       } else {
         this.commonService.changePage(this.pageNumber - 1);

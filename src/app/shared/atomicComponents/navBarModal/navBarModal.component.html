@@ -93,7 +93,13 @@
       </div>
     </div>
     <div *ngIf="currentMode == 3" class="displayModel">
-      <div *ngFor="let oneLabel of filteredLabels; let i = index">
+      <div
+        *ngFor="
+          let oneLabel of filteredLabels;
+          let i = index;
+          trackBy: trackById
+        "
+      >
         <div
           class="popupLabels"
           (click)="selectModel(oneLabel.id)"

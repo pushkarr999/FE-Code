@@ -17,7 +17,8 @@
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
     [ngStyle]="{
       'overflow-y': emptyTable || isLoading ? 'hidden' : 'auto',
-      'overflow-x': isLoading ? 'hidden' : 'auto',
+      'overflow-x':
+        isLoading || element.fValue[0].groupId > 0 ? 'hidden' : 'auto',
     }"
   >
     <div
@@ -31,14 +32,13 @@
       }"
       #header
     >
-      <div id="emptyColumn" class="emptyColumn" *ngIf="printHeader"></div>
       <div
         id="emptyTableSpace"
         class="emptyTableSpace"
         [ngStyle]="{ width: magicModeEnabled ? '' : '0px' }"
       ></div>
       <div
-        class="grid-stack-item"
+        class="grid-stack-item tableColumns"
         [ngClass]="
           magicModeEnabled && column.value.key !== 'check' && !itemSelected
             ? 'hoverClass'

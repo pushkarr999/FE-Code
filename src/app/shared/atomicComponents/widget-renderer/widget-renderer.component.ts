@@ -75,11 +75,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       console.log('$widgetData ', widgetData);
       this.widgetId = widgetData['_id'];
     }
-    console.log('$widget-renderer', this.element, this.policy);
     this.ctaListener = this.commonService
       .getCtaListener()
       .subscribe((ctaData: any) => {
-        console.log('CTA DATA ', ctaData);
         if (ctaData.cta) {
           if (ctaData.cta['click']?.type == 0) {
             this.ctaFunctionCaller(ctaData);
@@ -89,7 +87,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.editMode = this.commonService.getCanvasState(
       this.policy.key as string,
     );
-    console.log('isEditable ', this.editMode);
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
@@ -417,5 +414,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     // return Math.floor(newHeight / cellHeight);
     return 1;
+  }
+
+  trackByFieldView(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.fieldviews_id;
   }
 }

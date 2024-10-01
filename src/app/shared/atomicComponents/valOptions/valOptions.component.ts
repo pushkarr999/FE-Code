@@ -348,14 +348,38 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     } else {
       this.magicModeEnabled = false;
     }
-    const exisitingLabels = this.elementData.valOptions?.map(
-      (item: { label: string; key: string }, index: number) => ({
-        id: index + 1, // Assign a count-numbered id starting from 1
-        label: item.label, // Keep the existing label
-        key: item.key, // Keep the existing key
-        edit: false, // Add the edit property with value false
-      }),
-    );
+    const exisitingLabels: Array<{
+      label: string;
+      id: number;
+      key: string;
+      edit: boolean;
+    }> = [];
+    for (
+      let valOpt = 0;
+      valOpt < this.elementData.valOptions.length;
+      valOpt++
+    ) {
+      if (Object.keys(this.elementData.valOptions[valOpt]).length != 0) {
+        exisitingLabels.push({
+          id: valOpt + 1, // Assign a count-numbered id starting from 1
+          label: this.elementData.valOptions[valOpt].label, // Keep the existing label
+          key: this.elementData.valOptions[valOpt].key, // Keep the existing key
+          edit: false, // Add the edit property with value false
+        });
+      }
+    }
+    // const exisitingLabels = this.elementData.valOptions?.map(
+    //   (item: { label: string; key: string }, index: number) => {
+    //     // if (Object.keys(item).length != 0) {
+    //     return {
+    //       id: index + 1, // Assign a count-numbered id starting from 1
+    //       label: item.label, // Keep the existing label
+    //       key: item.key, // Keep the existing key
+    //       edit: false, // Add the edit property with value false
+    //     };
+    //     // }
+    //   }
+    // );
     this.labels = exisitingLabels ? exisitingLabels : [];
     console.log(
       'element data in pop up component',
@@ -627,6 +651,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       //     console.log(item.label,this.label)
       //   }
       // }
+      console.log('Labels on add Label ', this.labels);
+      console.log('Labels in some');
 
       if (
         this.labels.some(

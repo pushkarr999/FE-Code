@@ -370,6 +370,12 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             );
             // newCode=JSON.parse(newCode);
             console.log(
+              'Setting to selected element ',
+              newCode,
+              typeof JSON.stringify(structuredClone(newCode)),
+              this.selectedElement[`${this.element.key}`],
+            );
+            console.log(
               'THEMEEE',
               newCode,
               this.selectedElement[`${this.element.key}`],
@@ -417,14 +423,18 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         width: '35rem', // 35rem
         data: {
           buttonLabel: 'Save',
-          buttonIcon: 'save',
+          buttonIcon: 'magicSave',
           key: this.element.label,
           theme: theme,
           aceType: 'scss',
           // theme: this.element.fValue,
           elementType: 6,
           buttonStyle: {
-            'background-color': '#282B2E !important',
+            '--button-background-color': '#282B2E',
+            '--button-hover-color': '#3D3D3D',
+            '--button-click-color': '#181A1C',
+            '--button-disabled-color': '#636363',
+            'border-radius': '4px !important',
             height: '2rem !important',
             width: '5rem !important',
             color: '#30D5C8',

@@ -5,23 +5,23 @@
 -->
 
 <div class="radioContainer">
-  <div class="mainLabel">
+  <div class="labelAndIcon">
     <label class="Label" *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
       >{{ element.label
       }}<span class="Label" *ngIf="element.label && element.label.length > 0">
-        : </span
-      ><mat-icon
-        *ngIf="
-          element.label &&
-          element.label.length > 0 &&
-          element.help &&
-          element.visibility != VISIBILITY_ENUM['VALUE']
-        "
-        [svgIcon]="'tooltip'"
-        style="width: 1rem; align-items: center"
-        [customToolTip]="element.help"
-      ></mat-icon
-    ></label>
+        :
+      </span></label
+    ><mat-icon
+      *ngIf="
+        element.label &&
+        element.label.length > 0 &&
+        element.help &&
+        element.visibility != VISIBILITY_ENUM['VALUE']
+      "
+      [svgIcon]="'tooltip'"
+      style="width: 1rem; height: 1.1rem; align-items: center"
+      [customToolTip]="element.help"
+    ></mat-icon>
   </div>
   <div>
     <!-- <div *ngFor="let option of element.valueOptions">
@@ -38,10 +38,10 @@
       <mat-radio-button
         class="unitOption"
         [value]="option.key"
-        *ngFor="let option of element.valueOptions"
+        *ngFor="let option of element.valueOptions; trackBy: trackByKey"
         >{{ option.label }}</mat-radio-button
       >
     </mat-radio-group>
-    {{ element.fValue }}
+    <!-- {{ element.fValue }} -->
   </div>
 </div>

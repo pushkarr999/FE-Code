@@ -201,10 +201,12 @@ export class WidgetBuilderComponent
     readData.fields['query'] =
       `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
     console.log('Second Read Mock Payload', readData, matchingWidget);
-
+    let options = matchingWidget.options;
+    console.log('$$ output of second read', options);
+    this.widget.dispose();
+    this.isError = false;
     this._backendService.readWidget(readData).subscribe(
       (read) => {
-        let options = matchingWidget.options;
         options.series.data = read.body.result.data[this.widgetData.key];
         console.log('$$ output of second read', read, options);
         // insertOptionsAndDataIntoWidget(
@@ -212,8 +214,23 @@ export class WidgetBuilderComponent
         //   field.key,
         //   options
         // );
+        try {
+          this.widget = echarts.init(this.widgetHTMLElement);
+          this.option = this.widgetData.options;
+          this.option = this.unstringifyFormatter(this.option);
+          console.log('1727444159 ', this.option);
+          if (this.option) this.widget.setOption(this.option);
+          else {
+            throw new Error('Widget options undefined');
+          }
+        } catch (error) {
+          console.log('EROR:', error);
+          this.isError = true;
+        }
 
-        this.widget.setOption(options);
+        this.widget.setOption(options, true);
+        // this.widget.resize();
+        console.log('widgetCardView ', options, this.widget);
         this.isLoading = false;
         this.isError = false;
         this.showToaster({ isSuccess: true }, 'Data fetched successfully');

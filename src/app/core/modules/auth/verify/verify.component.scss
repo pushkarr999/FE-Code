@@ -114,3 +114,107 @@
     }
   }
 }
+.verifyContainer {
+  // position: relative;
+  .verifyingInvitation {
+    // padding-top: 3rem;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    // margin-top:75%;
+    padding-inline: 2%;
+    .header {
+      //styleName: title;
+      font-family: Poppins;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 21px;
+      text-align: left;
+      color: #212529;
+      margin-bottom: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .subtitle {
+      //styleName: body-regular;
+      font-family: Poppins;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 130%;
+      text-align: left;
+      color: #6c757d;
+      margin-bottom: 1.5rem;
+    }
+  }
+}
+.verifcationFailed {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding-inline: 2%;
+
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+
+  .couldntVerify {
+    //styleName: title;
+    font-family: Poppins;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+    text-align: center;
+    color: #212529;
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+  }
+  .errorMessage {
+    //styleName: body-regular;
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 130%;
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+  }
+  .goBack {
+    //styleName: body-bold;
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 130%;
+    text-align: left;
+    color: #326ee9;
+  }
+}
+.navbarLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 45%;
+  // left: 43%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: absolute;
+  animation: l24 1s infinite linear;
+}
+.navbarLoader:before,
+.navbarLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.navbarLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
+}

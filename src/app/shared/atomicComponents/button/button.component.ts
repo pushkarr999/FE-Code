@@ -2,7 +2,10 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  ELEMENT_TYPES,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -23,12 +26,16 @@ export class ButtonComponent {
   isMagicMode: boolean = false;
   isLoading: boolean = false;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
+  ELEMENT_TYPES: EnumInterface = ELEMENT_TYPES;
+  elementType: number = -1;
   constructor(
     private commonService: CommonService,
     private router: Router,
   ) {}
 
   ngOnInit() {
+    this.elementType = this.element.elementType || -1;
+
     if (this.router.url.includes('magic')) {
       this.isMagicMode = true;
     }

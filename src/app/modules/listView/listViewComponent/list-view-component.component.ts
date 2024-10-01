@@ -14,6 +14,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 
 import {
   addDataToFvalue,
+  addAffectee,
   getKeysFromViewMap,
   getProjectionFromKeys,
   makeGridsterPolicy,
@@ -26,6 +27,7 @@ import { Subscription } from 'rxjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-recource-modal.component';
+import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
 
 @Component({
   selector: 'app-list-view-component',
@@ -499,6 +501,14 @@ export class ListViewComponent implements OnInit {
     } else {
       this.isMagicModeEnabled = false;
     }
+    this.commonService.setFilter({
+      filterAndGroupBy: [],
+      completeQuery: '',
+      saved_section: '',
+      searchText: '',
+      query: '',
+      groupBy: '',
+    });
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
@@ -529,15 +539,15 @@ export class ListViewComponent implements OnInit {
         this.applyFilter(obj);
       });
 
-    this.commonService
-      .getHiddenELementListener()
-      .subscribe((hidden: boolean | unknown) => {
-        console.log('showHiddenElement ', hidden);
-        if (hidden != undefined) {
-          this.showHiddenElement = hidden as boolean;
-          this.getViewMap('000');
-        }
-      });
+    // this.commonService
+    //   .getHiddenELementListener()
+    //   .subscribe((hidden: boolean | unknown) => {
+    //     console.log('showHiddenElement ', hidden);
+    //     if (hidden != undefined) {
+    //       this.showHiddenElement = hidden as boolean;
+    //       this.getViewMap('000');
+    //     }
+    //   });
 
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
@@ -551,35 +561,49 @@ export class ListViewComponent implements OnInit {
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
       .subscribe((data: { page: number; group: any }) => {
-        console.log('asdasd', data);
-        this.groupResourceCount = data.group.fValue;
-        console.log('updated fvalue', this.groupResourceCount);
+        if (data.group != null) {
+          console.log('asdasd', data);
+          this.groupResourceCount = data.group.fValue;
+          console.log('updated fvalue', this.groupResourceCount);
 
-        this.activeGroupbyPage = data.page;
-        this.isGroupPage = true;
-        let filteredObject: any = {
-          count: data.group.count,
-          value: data.group.value,
-          label: data.group.label,
-          groupby: data.group.groupby,
-          check: data.group.check,
-          paginator: data.group.paginator,
-        };
-        if (data.group.parent) {
-          filteredObject['parent'] = data.group.parent;
+          this.activeGroupbyPage = data.page;
+          this.isGroupPage = true;
+          let filteredObject: any = {
+            count: data.group.count,
+            value: data.group.value,
+            label: data.group.label,
+            groupby: data.group.groupby,
+            check: data.group.check,
+            paginator: data.group.paginator,
+          };
+          if (data.group.parent) {
+            filteredObject['parent'] = data.group.parent;
+          }
+
+          console.log(
+            this.activeGroupbyPage,
+            'fvalueee asdasd from getgroupby',
+            filteredObject,
+          );
+          // if (groupp.length != 0) this.currGrp = groupp[0];
+          this.commonService.setSelectedGroupBy(filteredObject);
+          this.commonService.setExpansionOpenGroupBy(filteredObject);
+          // this.filterObj = filteredObject;
+          // this.applyFilter(this.filterObj)
+          console.log('applying filter ffilterobj', this.filterObject);
         }
 
-        console.log(
-          this.activeGroupbyPage,
-          'fvalueee asdasd from getgroupby',
-          filteredObject,
-        );
-        // if (groupp.length != 0) this.currGrp = groupp[0];
-        this.commonService.setSelectedGroupBy(filteredObject);
-        this.commonService.setExpansionOpenGroupBy(filteredObject);
-        // this.filterObj = filteredObject;
-        // this.applyFilter(this.filterObj)
-        console.log('applying filter ffilterobj', this.filterObject);
+        // console.log(
+        //   this.activeGroupbyPage,
+        //   'fvalueee asdasd from getgroupby',
+        //   filteredObject,
+        // );
+        // // if (groupp.length != 0) this.currGrp = groupp[0];
+        // this.commonService.setSelectedGroupBy(filteredObject);
+        // this.commonService.setExpansionOpenGroupBy(filteredObject);
+        // // this.filterObj = filteredObject;
+        // // this.applyFilter(this.filterObj)
+        // console.log('applying filter ffilterobj', this.filterObject);
       });
 
     //! WRITE LOGIC TO CHANGE PAGE
@@ -855,7 +879,8 @@ export class ListViewComponent implements OnInit {
 
         if (tableKeys !== undefined && tableKeys.length > 0) {
           // query = 'state eq 0'; //! DONT KNOW WHY THIS WAS THERE PLEASE CHECK
-          query = '';
+          // query = `orgs_id in ['${userCredentials.orgId}']`; //To get data wrt to orgs id
+          // query = '';
           // [
           //   // [tableKeys[0], 'skip', this.activePage - 1],
           //   // [tableKeys[0], 'limit', this.resourcePerPage],
@@ -1079,7 +1104,6 @@ export class ListViewComponent implements OnInit {
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         console.log('list view data...', structuredClone(this.viewMap.body));
-
         if (this.sfgData.type === 'list') {
           // Global field and fieldviews
           this.commonService.setTempFieldsAndFieldViews({
@@ -1179,6 +1203,9 @@ export class ListViewComponent implements OnInit {
           case 'addResourceModal':
             this.addResourceModal(element);
             break;
+          case 'inviteModal':
+            this.inviteModal(element);
+            break;
           case 'getData':
             this.getData(element);
             break;
@@ -1269,6 +1296,28 @@ export class ListViewComponent implements OnInit {
       const deleteDialog = this.dialog.open(AddRecourceModalComponent, {
         height: '75vh',
         width: '60vw',
+        data: element,
+      });
+
+      // deleteDialog.afterClosed().subscribe((result: any) => {
+      //   if (!!result && result.action === 'delete') {
+      //     console.log(
+      //       'query to be deleted...',
+      //       structuredClone(result.element)
+      //     );
+      //     this.commonService.updateDeleteFilterListener(result.element);
+      //   }
+      // });
+    }
+  }
+  inviteModal(element: any) {
+    if (!this.isMagicModeEnabled) {
+      element['collection'] = this.collection;
+      console.log('element for invite popup', element);
+
+      const deleteDialog = this.dialog.open(InviteModalComponent, {
+        height: '265px',
+        width: '250px',
         data: element,
       });
 
