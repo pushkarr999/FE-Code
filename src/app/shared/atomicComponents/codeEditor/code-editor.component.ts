@@ -46,7 +46,11 @@ export class CodeEditorComponent implements AfterViewInit {
       this.inputValue = JSON.parse(this.inputValue);
     }
     console.log('is stringified?', this.inputValue);
-    this.inputValue = this.convertObjectToCssString(this.inputValue);
+    if (this.type == 'json') {
+      this.inputValue = JSON.stringify(this.inputValue, null, 2);
+    } else {
+      this.inputValue = this.convertObjectToCssString(this.inputValue);
+    }
     // this.inputValue = JSON.stringify(this.inputValue, null, 3);
     console.log('is stringified?', this.inputValue);
   }

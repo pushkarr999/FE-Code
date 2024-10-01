@@ -85,7 +85,7 @@ export class MagicNavigationComponent implements OnInit {
     private router: Router,
     private commonService: CommonService,
     private activeRoute: ActivatedRoute,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
 
   ngOnInit(): void {
@@ -186,7 +186,7 @@ export class MagicNavigationComponent implements OnInit {
           if (typeof nav == 'object' && Object.keys(nav).length > 0)
             this.navbarPolicy = nav;
           this.populateNavigationType(navModels);
-        }
+        },
       );
   }
   selectView(index: number, url: string) {
@@ -214,7 +214,7 @@ export class MagicNavigationComponent implements OnInit {
     console.log('$event ', event);
     console.log(
       '$selectedCollection before',
-      structuredClone(this.selectedCollection)
+      structuredClone(this.selectedCollection),
     );
     this.selectedCollection = (event as any).value; //could cause problems
     console.log('$selectedCollection after', this.selectedCollection);
@@ -223,12 +223,12 @@ export class MagicNavigationComponent implements OnInit {
       this.activeViewIndex == 0
         ? 'list'
         : this.activeViewIndex == 1
-        ? 'detail'
-        : this.activeViewIndex == 2
-        ? 'search'
-        : this.activeViewIndex == 3
-        ? 'flow'
-        : 'navbar'; // ! IMPROVE THIS LOGIC
+          ? 'detail'
+          : this.activeViewIndex == 2
+            ? 'search'
+            : this.activeViewIndex == 3
+              ? 'flow'
+              : 'navbar'; // ! IMPROVE THIS LOGIC
     this.selectView(this.activeViewIndex, url);
   }
   populateNavigationType(navBar: { [key: string]: FieldInterface }) {
@@ -250,7 +250,7 @@ export class MagicNavigationComponent implements OnInit {
             'ACCORDION'
           ) {
             this.populateNavigationType(
-              navBar[key].childs as { [key: string]: FieldInterface }
+              navBar[key].childs as { [key: string]: FieldInterface },
             );
           }
         }
@@ -298,7 +298,7 @@ export class MagicNavigationComponent implements OnInit {
       },
       (error: any) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -307,12 +307,12 @@ export class MagicNavigationComponent implements OnInit {
       this.activeViewIndex == 0
         ? 'list'
         : this.activeViewIndex == 1
-        ? 'detail'
-        : this.activeViewIndex == 2
-        ? 'search'
-        : this.activeViewIndex == 3
-        ? 'flow'
-        : 'navbar';
+          ? 'detail'
+          : this.activeViewIndex == 2
+            ? 'search'
+            : this.activeViewIndex == 3
+              ? 'flow'
+              : 'navbar';
     let queryParams = {
       collection: this.selectedCollection,
       magic: true,

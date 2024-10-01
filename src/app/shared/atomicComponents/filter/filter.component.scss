@@ -114,7 +114,7 @@
 }
 
 //this is for mat menu
-::ng-deep .mat-mdc-menu-content {
+.customMenu ::ng-deep .mat-mdc-menu-content {
   padding: 0 !important;
   width: 100%;
   box-shadow: none;

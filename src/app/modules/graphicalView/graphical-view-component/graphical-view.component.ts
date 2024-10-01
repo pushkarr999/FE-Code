@@ -945,8 +945,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         }
       });
 
-    // this.graphicLoaderListener =
-
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];

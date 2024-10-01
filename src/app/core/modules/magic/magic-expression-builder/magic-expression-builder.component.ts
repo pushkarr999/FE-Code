@@ -83,6 +83,51 @@ export class MagicExpressionBuilderComponent implements OnInit {
     // ],
   };
 
+  footerPolicy: { [key: string]: any } = {
+    layout: {
+      x: 0,
+      y: 0,
+      rows: 1,
+      cols: 1,
+    },
+    theme: {
+      '--button-background-color': '#282B2E',
+      '--button-hover-color': '#3D3D3D',
+      '--button-click-color': '#181A1C',
+      '--button-disabled-color': '#636363',
+      color: '#30D5C8',
+      'border-radius': '4px !important',
+      'padding-inline': '8px',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    valRepresentation: 2,
+    fIcon: 'magicSave',
+    label: 'Save',
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: '',
+          view: '',
+        },
+      },
+    },
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+  };
+
   // expression: any = ['or', ['activity', 'eq', 1], ['location', 'eq', 'mumbai']];
 
   constructor(
@@ -90,7 +135,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   ngOnDestroy() {
@@ -123,25 +168,25 @@ export class MagicExpressionBuilderComponent implements OnInit {
           console.log(
             'toggleed  ',
             this.expressionBuilderArray,
-            tempExpression
+            tempExpression,
           );
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray)
+            structuredClone(this.expressionBuilderArray),
           );
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           this.expressionBuilderArray = [];
 
           this.expressionBuilderArray = structuredClone(tempExpressionBuilder);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray)
+            structuredClone(this.expressionBuilderArray),
           );
         }
       });
@@ -212,7 +257,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     console.log(
       'expressionBuilder ',
       this.expressionBuilderArray,
-      expressionBuilderKeys
+      expressionBuilderKeys,
     );
     if (
       this.expressionBuilderArray.expression != undefined &&
@@ -322,7 +367,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (result: any) => {
         console.log('getExistingFields success', result);
 
-        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
+        result.result.data.listTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
             icon: TYPE_ENUM_ICON[field.type as number] || 'string',
@@ -342,7 +387,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         console.log(
           'transformExpression(this.expression) ',
           this.expressionBuilderArray,
-          this.expression
+          this.expression,
         );
 
         // console.log(
@@ -350,7 +395,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         //   transformBuilderToExpression(this.expressionBuilderArray)
         // );
         console.log(
-          'reverese      convertJSONToPrefix(this.expression) '
+          'reverese      convertJSONToPrefix(this.expression) ',
           // convertJSONToPrefix(this.expressionBuilderArray)
         );
 
@@ -359,7 +404,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
 }

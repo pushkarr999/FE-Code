@@ -25,7 +25,10 @@ import {
   makeGridsterPolicy,
   newGETFormat,
 } from 'src/app/utilities/helpers';
-import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
+import {
+  EnumInterface,
+  IFilter,
+} from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
@@ -43,12 +46,13 @@ export class FilterComponent {
     @Inject(DOCUMENT) private document: Document,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
-  @Input() element: FieldInterface = {
+  @Input() element: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
+    page_type: '',
     isVisible: {
       '1400': true,
     },
@@ -296,7 +300,7 @@ export class FilterComponent {
   activatedRouteSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
   loading: boolean = false;
-  filter!: { [key: string]: any };
+  filter!: IFilter;
 
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -311,7 +315,7 @@ export class FilterComponent {
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      }
+      },
     );
 
     console.log('on init', structuredClone(this.element));
@@ -335,7 +339,7 @@ export class FilterComponent {
     if (!!this.filter && this.filter['searchText'] != undefined) {
       this.element.fValue = this.filter['searchText'];
     }
-
+    this.savedFilter = this.filter;
     console.log('Filter value in component ', this.filter);
   }
   ngOnDestroy() {
@@ -347,7 +351,7 @@ export class FilterComponent {
     console.log(
       'on changes',
       structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap)
+      structuredClone(this.viewMap),
     );
     if (this.filterIcon) this.filterIcon.closeMenu();
   }
@@ -424,7 +428,7 @@ export class FilterComponent {
   }
   private updateOverlayZIndex() {
     const overlayContainer = this.document.querySelector(
-      '.cdk-overlay-container'
+      '.cdk-overlay-container',
     );
     if (overlayContainer) {
       const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
@@ -463,13 +467,13 @@ export class FilterComponent {
       console.log(
         'grid init in body..',
         structuredClone(this.filterPolicy),
-        sections
+        sections,
       );
 
       console.log(
         '...check',
         structuredClone(sections),
-        structuredClone(filterBody)
+        structuredClone(filterBody),
       );
       sections.forEach((section: any, i: any) => {
         let currentGrid!: GridStack;
@@ -502,17 +506,21 @@ export class FilterComponent {
     console.log(
       'searching...',
       structuredClone(searchElement),
-      structuredClone(this.savedFilter)
+      structuredClone(this.savedFilter),
     );
     this.searchText = searchElement.fValue;
-    this.commonService.updateApplyFilterListener({
-      filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
-      completeQuery: this.savedFilter?.completeQuery || '',
-      saved_section: this.savedFilter?.saved_section || '',
-      searchText: this.searchText,
-      query: this.savedFilter?.query || '',
-      groupBy: this.savedFilter?.groupBy || '',
-    });
+    if (this.element.page_type == 'modal') {
+      this.commonService.setResourceModalSearchListener(this.searchText);
+    } else {
+      this.commonService.updateApplyFilterListener({
+        filterAndGroupBy: this.savedFilter?.filterAndGroupBy || [],
+        completeQuery: this.savedFilter?.completeQuery || '',
+        saved_section: this.savedFilter?.saved_section || '',
+        searchText: this.searchText,
+        query: this.savedFilter?.query || '',
+        groupBy: this.savedFilter?.groupBy || '',
+      });
+    }
   }
   getViewMap(_id: string) {
     // const data = {
@@ -578,7 +586,7 @@ export class FilterComponent {
         this.loading = false;
 
         console.log('!! error from read', error);
-      }
+      },
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
@@ -586,7 +594,7 @@ export class FilterComponent {
       'getviewdata...',
       structuredClone(projection),
       fieldviews_id,
-      query
+      query,
     );
 
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
@@ -621,7 +629,7 @@ export class FilterComponent {
         console.log('!! response from read', result);
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
-          this.viewMap.header
+          this.viewMap.header,
         ) as any;
         result.result.fields.forEach((field: FieldInterface) => {
           if (field.edit) field.edit.isEditable = true;
@@ -630,7 +638,7 @@ export class FilterComponent {
           this.filterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -638,17 +646,17 @@ export class FilterComponent {
           this.filterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         this.filterPolicy['footer'] = structuredClone(
-          this.viewMap.footer
+          this.viewMap.footer,
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
         );
 
         // this.dataPack.completeViewMap = this.completeViewMap;
@@ -679,7 +687,7 @@ export class FilterComponent {
           this.loading = false;
         }, 200);
         console.log('!! error from read', error);
-      }
+      },
     );
   }
   // showFilterMenu() {
@@ -727,7 +735,7 @@ export class FilterComponent {
         parent.fValue.push(child);
       } else {
         const index = parent.fValue.findIndex(
-          (obj: any) => obj.key === child.key
+          (obj: any) => obj.key === child.key,
         );
 
         if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {

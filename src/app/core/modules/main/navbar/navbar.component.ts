@@ -27,7 +27,10 @@ import { Subscription } from 'rxjs';
 })
 export class NavbarComponent implements AfterViewInit {
   getMagicToggleSubscription!: Subscription;
-  constructor(private commonService: CommonService, private router: Router) {}
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {}
 
   hideSideNav: boolean = false;
   sideNavHover: boolean = false;
@@ -99,7 +102,7 @@ export class NavbarComponent implements AfterViewInit {
       this.policy,
       this.router.url,
       'viewMap ',
-      this.viewMap
+      this.viewMap,
     );
     const editMode = this.commonService.getEditMode();
     if (editMode) {
@@ -253,7 +256,7 @@ export class NavbarComponent implements AfterViewInit {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
       )
       .join('&');
   }

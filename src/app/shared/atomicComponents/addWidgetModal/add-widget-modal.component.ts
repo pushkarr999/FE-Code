@@ -3,9 +3,11 @@ import { DataInterface } from './../../../utilities/interfaces/common.interface'
 import { DEFAULT_WIDGET_DIMENSIONS } from './../../../utilities/constants/constants';
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { insertRectangles, isNotPresent } from 'src/app/utilities/helpers';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
@@ -15,6 +17,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrls: ['./add-widget-modal.component.scss'],
 })
 export class AddWidgetModalComponent {
+  groupByPaginationSubscription!: Subscription;
+  getSearchTextSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -22,6 +26,18 @@ export class AddWidgetModalComponent {
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
+
+  activepage: number = 1;
+  searchText: string = '';
+  itemsPerpage: number = 12;
+
+  page_element!: FieldInterface & { page_type: string };
+
+  filterElement: FieldInterface & { page_type: string } = {
+    valRepresentation: 10,
+    placeHolder: 'Fields',
+    page_type: 'modal',
+  };
 
   displayedColumns: string[] = ['check', 'name'];
   addBtn = {
@@ -58,6 +74,29 @@ export class AddWidgetModalComponent {
     _id: '00000000',
     fieldviews_id: '00000000',
   };
+
+  closeButtonPolicy: { [key: string]: any } = {
+    theme: {
+      color: '#6C757D',
+      '--button-background-color': '#EAF1F8',
+      '--button-hover-color': '#F8F9FA',
+      '--button-click-color': '#E9ECEF',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    valRepresentation: 2,
+    fIcon: 'modalcross',
+    label: '',
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+    white: true,
+    elementType: 11,
+  };
+
   isLoading: boolean = true;
   alreadyAddedWidgets: any = [];
   selectedWidgets: any = [];
@@ -108,11 +147,11 @@ export class AddWidgetModalComponent {
         let tableData = result.result.data.listTable;
         this.dataSource = [];
         tableData.forEach((element: any) => {
-          if (!this.alreadyAddedWidgets.includes(element._id)) {
-            this.dataSource.push(element);
-          }
+          if (this.alreadyAddedWidgets.includes(element._id))
+            element['check'] = true;
+          else element['check'] = false;
         });
-        // this.dataSource = tableData;
+        this.dataSource = tableData;
 
         console.log('This is the dataSource', this.dataSource);
 
@@ -122,6 +161,10 @@ export class AddWidgetModalComponent {
         console.log('!! error from read', error);
       },
     );
+  }
+
+  close() {
+    this.dialogRef.close();
   }
 
   onChecked(element: any) {
@@ -155,6 +198,7 @@ export class AddWidgetModalComponent {
       data['_id'] = dashboardData['_id'];
       this.dataToBeUpdated['resource'] = data;
 
+      console.log('This is the button', data, dashboardData);
       const userCredentials = this.commonService.getUserCredentials();
       const viewMapData: any = {
         orgs_id: userCredentials.orgId,
@@ -402,12 +446,6 @@ export class AddWidgetModalComponent {
 
   insertWidgetsIntoViewMap(viewMapObjects: any) {
     let viewMapUpdated = structuredClone(this.data.dashboard.viewMap.view);
-    console.log(
-      'This is insert into viewMap object',
-      viewMapObjects,
-      viewMapUpdated.body,
-      this.data.dashboard.canvasKey,
-    );
     this.viewMapHelperFunction(
       viewMapUpdated.body,
       this.data.dashboard.canvasKey,
@@ -491,5 +529,13 @@ export class AddWidgetModalComponent {
         }
       }
     }
+  }
+
+  ngonDestroy() {
+    this.groupByPaginationSubscription &&
+      this.groupByPaginationSubscription.unsubscribe();
+
+    this.getSearchTextSubscription &&
+      this.getSearchTextSubscription.unsubscribe();
   }
 }

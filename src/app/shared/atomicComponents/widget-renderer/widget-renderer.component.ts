@@ -45,12 +45,28 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   listeningGridEvents!: boolean;
   constructor(
     private commonService: CommonService,
-    private renderer: Renderer2
+    private renderer: Renderer2,
   ) {}
   getObjectValues(obj: any): any[] {
     // return policy as array
     if (obj != undefined) return Object.values(obj);
     else return [];
+  }
+
+  setBodyHeight() {
+    const bodyElement = document.getElementById(
+      this.policy._id + 'rendererBody',
+    ) as HTMLElement;
+
+    const bodyHeight = bodyElement.clientHeight;
+    console.log(
+      'setBodyHeight',
+      bodyHeight,
+      bodyHeight / 5,
+      this.gridBody.getColumn(),
+      this.gridBody.getRow(),
+    );
+    this.gridBody.cellHeight(bodyHeight / 5, true);
   }
 
   ngOnInit() {
@@ -69,7 +85,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         }
       });
     this.editMode = this.commonService.getCanvasState(
-      this.policy.key as string
+      this.policy.key as string,
     );
   }
   ngOnDestroy(): void {
@@ -101,7 +117,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     this.commonService.setCanvasState(
       this.policy.key as string,
-      element.fValue
+      element.fValue,
     );
   }
 
@@ -112,7 +128,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     console.log(
       'This is the gridstack initializeGridStack in widget',
-      headerElement
+      headerElement,
     );
 
     if (headerElement) {
@@ -127,10 +143,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         staticGrid: false,
         disableDrag: true,
         disableResize: true,
-        cellHeight: 48,
+        cellHeight: '48px',
         margin: 0,
-        minRow: 0,
-        maxRow: 100,
+        minRow: 1,
+        maxRow: 1,
         float: true,
         acceptWidgets: function (el) {
           let id = el.getAttribute('id') || '0';
@@ -160,7 +176,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       // );
       console.log(
         'Initializing gridstack initializeGridStack',
-        this.gridHeader
+        this.gridHeader,
       );
 
       // // if (this.magicModeEnabled && !this.listeningGridEvents) {
@@ -183,10 +199,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         staticGrid: false,
         disableDrag: true,
         disableResize: true,
-        // cellHeight: 16,
+        cellHeight: 16,
         margin: 0,
-        minRow: 0,
-        maxRow: 100,
+        minRow: 5,
+        maxRow: 5,
         float: true,
         acceptWidgets: function (el) {
           let id = el.getAttribute('id') || '0';
@@ -252,8 +268,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
-        ) => {}
+          newWidget: GridStackNode,
+        ) => {},
       );
       this.gridHeader.on(
         'dragstart',
@@ -277,7 +293,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
           this.dynamicallyAddedStyle = styleElement;
           // this.commonService.setWidgetDragStart(event, el);
-        }
+        },
       );
       this.gridHeader.on(
         'dragstop',
@@ -291,13 +307,17 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           //   this.dynamicallyAddedStyle = null; // Reset reference
           //   console.log('removed reorder placeholder');
           // }
-        }
+        },
       );
     }
   }
   gridstackBodyEventListeners() {
     if (this.magicModeEnabled && this.gridBody) {
       console.log('Listening to events in form');
+      setTimeout(() => {
+        this.setBodyHeight();
+      }, 0);
+
       this.listeningGridEvents = true;
       this.gridBody.setStatic(false);
 
@@ -323,8 +343,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         (
           event: Event,
           previousWidget: GridStackNode,
-          newWidget: GridStackNode
-        ) => {}
+          newWidget: GridStackNode,
+        ) => {},
       );
       this.gridBody.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
@@ -376,7 +396,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   calculateHeight(heightPercentage: number, id: string): number {
     // Get the body element which has the chart/widget
     const bodyElement = document.getElementById(
-      this.policy._id + 'rendererBody'
+      this.policy._id + 'rendererBody',
     );
     // Get the widget element whose height has to be fixed.
     const widgetElement = document.querySelector(`[widgetId="${id}"]`);
@@ -392,7 +412,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.renderer.setStyle(widgetElement, 'height', `${newHeight}px`);
     }
 
-    return Math.floor(newHeight / cellHeight);
+    return 1;
   }
 
   trackByFieldView(index: number, item: any): any {

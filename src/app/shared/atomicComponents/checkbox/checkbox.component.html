@@ -1,6 +1,7 @@
 <div class="checkboxWIthLabel">
-  <div class="Label">
+  <div class="labelAndIcon">
     <label
+      class="Label"
       *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
       [ngClass]="{ 'disabled-label': !element.canEdit }"
       >{{ element.label
@@ -21,7 +22,7 @@
         element.visibility != VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
       "
       [svgIcon]="'tooltip'"
-      style="width: 1rem; align-items: center"
+      style="width: 1rem; height: 1.1rem; align-items: center"
       [customToolTip]="element.help"
     ></mat-icon>
   </div>

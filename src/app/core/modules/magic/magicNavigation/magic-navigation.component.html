@@ -16,7 +16,7 @@
     <div
       *ngFor="let item of views; let index = index"
       [ngStyle]="{
-        'margin-left': index == views.length - 1 ? 'auto' : 'none'
+        'margin-left': index == views.length - 1 ? 'auto' : 'none',
       }"
     >
       <span
@@ -25,7 +25,7 @@
           visibility:
             selectedCollection != 'workflows' && index == 3
               ? 'hidden'
-              : 'visible'
+              : 'visible',
         }"
         [ngClass]="index == activeViewIndex ? 'active' : ''"
         (click)="selectView(index, item.url)"

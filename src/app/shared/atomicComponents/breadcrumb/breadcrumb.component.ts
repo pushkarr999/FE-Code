@@ -28,7 +28,10 @@ export interface BreadCrumb {
 export class BreadcrumbComponent implements OnInit, OnChanges {
   breadCrumbSubscription!: Subscription;
   breadCrumbMarginSubscription!: Subscription;
-  constructor(private commonService: CommonService, private router: Router) {
+  constructor(
+    private commonService: CommonService,
+    private router: Router,
+  ) {
     console.log('breadcrumb constructor');
   }
 
@@ -89,12 +92,35 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     console.log('changed...');
   }
 
+  getIcon(item: any, i: number) {
+    let icon = '';
+    if (item.url == 'list') {
+      icon = 'listBreadcrumb';
+    }
+    if (item.url == 'list' && i === this.visibleCrumbs.length - 1) {
+      icon = 'listBreadcrumbBlue';
+    }
+    if (item.url == 'detail') {
+      icon = 'detailBreadcrumb';
+    }
+    if (item.url == 'detail' && i === this.visibleCrumbs.length - 1) {
+      icon = 'detailBreadcrumbBlue';
+    }
+    if (item.url == 'graphical') {
+      icon = 'canvasBreadcrumb';
+    }
+    if (item.url == 'graphical' && i === this.visibleCrumbs.length - 1) {
+      icon = 'canvasBreadcrumbBlue';
+    }
+    return icon;
+  }
+
   onClick(item: BreadcrumbInterface) {
     console.log('onclick...', this.lastCrumb, '>>>>', item);
     console.log(
       'current url:',
       item.url,
-      !areObjectsEqual(this.lastCrumb.params, item.params)
+      !areObjectsEqual(this.lastCrumb.params, item.params),
     );
     if (
       item.label != '...' &&

@@ -7,7 +7,10 @@ import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
-import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
+import {
+  IFilter,
+  IGroupBy,
+} from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
@@ -20,9 +23,9 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 export class CommonService {
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
-  breadcrumb!: BreadcrumbInterface[];
-  visibleCrumb!: BreadcrumbInterface[];
-  hiddenCrumb!: BreadcrumbInterface[];
+  breadcrumb: BreadcrumbInterface[] = [];
+  visibleCrumb: BreadcrumbInterface[] = [];
+  hiddenCrumb: BreadcrumbInterface[] = [];
   tabIndexes: { [key: string]: number } = {};
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
@@ -37,6 +40,7 @@ export class CommonService {
   };
 
   dbConfigDetails!: any;
+  dbConfig!: any;
   accessToken!: string;
   resourceId!: string;
   widgetData: any = {};
@@ -81,6 +85,7 @@ export class CommonService {
   private fieldViewValRep = new Subject<any>();
   private widgetDataListener = new BehaviorSubject<any>(null);
   private groupbyPaginationListener = new Subject<any>();
+  private resourceModalSearchListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
@@ -125,7 +130,7 @@ export class CommonService {
   private selectedGroupBy!: IGroupBy | null;
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
-  private filter!: { [key: string]: any };
+  private filter!: IFilter;
 
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
@@ -251,7 +256,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -269,18 +274,22 @@ export class CommonService {
     const orgId = userCredentials.orgId;
     const userId = userCredentials.userId;
     const roleId = userCredentials.roleId;
+    const emailId = userCredentials.emailId;
     localStorage.setItem('userId', userId as string);
     localStorage.setItem('orgId', orgId as string);
     localStorage.setItem('roleId', roleId as string);
+    localStorage.setItem('emailId', emailId as string);
   }
   getUserCredentials() {
     const orgId = localStorage.getItem('orgId') as string;
     const userId = localStorage.getItem('userId') as string;
     const roleId = localStorage.getItem('roleId') as string;
+    const emailId = localStorage.getItem('emailId') as string;
     this.userCredentials = {
       orgId,
       userId,
       roleId,
+      emailId,
     };
     return this.userCredentials;
   }
@@ -353,6 +362,14 @@ export class CommonService {
     groupBy: string;
   }) {
     this.applyFilterListener.next(value);
+  }
+
+  getResourceModalSearchListener() {
+    return this.resourceModalSearchListener.asObservable();
+  }
+
+  setResourceModalSearchListener(searchText: string) {
+    this.resourceModalSearchListener.next(searchText);
   }
 
   getCommonViewMapSubscription() {
@@ -490,7 +507,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean
+    rememberMe: boolean,
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -527,7 +544,6 @@ export class CommonService {
       accessToken = sessionStorage.getItem('accessToken');
       refreshToken = sessionStorage.getItem('refreshToken');
     }
-    // console.log('ACCESS ', accessToken, refreshToken);
 
     return { accessToken, refreshToken };
   }
@@ -564,7 +580,13 @@ export class CommonService {
     this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
   }
-
+  setDbConfig(dbConfig: any) {
+    this.dbConfig = dbConfig;
+    console.log('setDbConfig in commonservice', dbConfig);
+  }
+  getDbConfig() {
+    return this.dbConfig;
+  }
   setDbConfigDetails(configDetails: any) {
     this.dbConfigDetails = configDetails;
   }
@@ -666,7 +688,7 @@ export class CommonService {
     // }
     this.breadcrumb = breadcrumb;
     this.visibleCrumb = this.breadcrumb;
-    if (breadcrumb.length > 6) {
+    if (breadcrumb.length > 10) {
       const someArray = modifyBreadcrumb(this.breadcrumb);
       this.visibleCrumb = someArray[0];
       this.hiddenCrumb = someArray[1];
@@ -677,7 +699,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem(
           'lastElement',
-          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
+          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1]),
         );
       }
     } catch (error) {
@@ -786,6 +808,10 @@ export class CommonService {
     return this.globalSaveForms;
   }
 
+  getGlobalSaveByKey(key: string) {
+    if (this.globalSaveForms[key]) return this.globalSaveForms[key];
+  }
+
   deleteGlobalSave(key: string) {
     if (!isNotPresent(this.globalSaveForms[key]))
       delete this.globalSaveForms[key];
@@ -810,7 +836,7 @@ export class CommonService {
     return this.expansionOpenedGroupBy.asObservable();
   }
 
-  setFilter(filter: { [key: string]: any }) {
+  setFilter(filter: IFilter) {
     this.filter = filter;
   }
 

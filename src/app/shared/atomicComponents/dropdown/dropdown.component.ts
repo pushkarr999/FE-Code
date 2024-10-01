@@ -24,12 +24,14 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class DropdownComponent implements OnInit, ControlValueAccessor {
   constructor(
     private backendService: BackendService,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @Input() element: FieldInterface = {};
   @Input() magicModeEnabled!: boolean;
   @Input() isLoading: boolean = false;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+  @Input() isIcon: boolean = false;
+  @Input() resourceId: string = '';
   placeHolder!: string;
   isDropdownLoaded: boolean = false;
   selectedIds: string[] = [];
@@ -42,13 +44,13 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     console.log(
       'DROPDOWN INIT ',
       this.element,
-      structuredClone(this.element.fValue)
+      structuredClone(this.element.fValue),
     );
     if (Array.isArray(this.element.fValue)) {
       this.idFvalue = structuredClone(this.element.fValue).map(
         (item: { _id: any }) => {
           return item._id;
-        }
+        },
       );
     } else {
       this.idFvalue = structuredClone(this.element.fValue);
@@ -64,7 +66,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     console.log(
       'MULTISELECT OF DROPDOWN: ',
       this.element['isMultiSelect'],
-      this.element
+      this.element,
     );
     if (this.element.type != 6 && this.element.type != 8) {
       this.placeHolder = VALUE_TYPE_ENUM[this.element.fValue];
@@ -81,7 +83,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       console.log('placeHolder in dropdown component: ', this.placeHolder);
       if (Array.isArray(this.element.fValue)) {
         this.getModel = this.element.fValue.map(
-          (item: { _id: any }) => item._id
+          (item: { _id: any }) => item._id,
         );
       } else if (typeof this.element.fValue == 'string') {
         this.getModel = this.element.fValue;
@@ -95,12 +97,13 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       (element.type == 6 ||
         element.type == 3 ||
         element.type == 8 ||
-        element.type == 7)
+        element.type == 7 ||
+        element.type == 9)
     ) {
       console.log(
         'element in dropdown callAPI',
         element,
-        element.relation?.projectionKey
+        element.relation?.projectionKey,
       );
 
       const userCredentials = this.commonService.getUserCredentials();
@@ -119,11 +122,15 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         apiInput.fields['listTable'][element.relation.projectionKey] = 1;
       }
 
-      if (element.relation?.expr && element.dbConfig?.source) {
-        apiInput.fields['listTable']['query'] = element.relation.expr.replace(
-          '${dbConfig.source}',
-          `'${element.dbConfig.source}'`
-        );
+      if (element.relation?.expr) {
+        if (element.dbConfig?.source) {
+          apiInput.fields['listTable']['query'] = element.relation.expr.replace(
+            '${dbConfig.source}',
+            `'${element.dbConfig.source}'`,
+          );
+        } else {
+          apiInput.fields['listTable']['query'] = element.relation.expr;
+        }
       }
 
       if (element.relation?.queryKey) {
@@ -141,7 +148,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
             } else {
               return item;
             }
-          }
+          },
         );
         element.valueOptions = result.result.data.listTable;
         this.ids = result.result.data.listTable.map((item: { key: any }) => {
@@ -150,7 +157,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         console.log(
           'valueOptions from dropdown API',
           result.result.data.listTable,
-          this.ids
+          this.ids,
         );
         this.isDropdownLoaded = true;
       });
@@ -161,41 +168,44 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       'callDropdownCta fvalue for dropdown',
       this.element,
       event.value,
-      this.ids
+      'getmodel ',
+      this.getModel,
+      this.ids,
     );
     this.idFvalue = event.value;
     console.log(
       '$dropdownd after getobjectbyid',
       structuredClone(this.idFvalue),
-      this.element.fValue
+      this.element.fValue,
     );
     if (Array.isArray(this.idFvalue)) {
       this.idFvalue = this.idFvalue.map((key: any) => {
         return this.getObjectById(key)?.key;
       });
     }
-
+    this.element.fValue = this.idFvalue;
     this.onChange(this.idFvalue);
   }
   getObjectById(id: string) {
     console.log(
       '$dropdown ',
       this.element.valueOptions?.find(
-        (option: { key: string }) => option.key === id
-      )
+        (option: { key: string }) => option.key === id,
+      ),
     );
 
     return this.element.valueOptions?.find(
-      (option: { key: string }) => option.key === id
+      (option: { key: string }) => option.key === id,
     );
   }
   writeValue(input: any) {
     this.element.fValue = input;
+    this.getModel = input;
     // console.log("$dropdownd writeValue fvalue", this.element.fValue, input);
   }
 
   onChange = (input: any) => {
-    // console.log('$dropdownd WRx  ITE VALUE', input);
+    console.log('$dropdownd VALUE onchange', input);
   };
 
   registerOnChange(onChange: any) {
@@ -206,5 +216,23 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   trackByKey(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.key;
+  }
+  setValue(value: any) {
+    this.element.fValue = value;
+    if (this.element.cta) {
+      this.element['resourceId'] = this.resourceId;
+      this.commonService.callCta(this.element);
+    }
+  }
+  giveValueOptionsLabel(value: string) {
+    let label: any = '';
+    if (this.element.valueOptions) {
+      this.element.valueOptions?.forEach((option: FieldInterface) => {
+        if (option.key == value) {
+          label = option.label;
+        }
+      });
+      return label;
+    }
   }
 }
