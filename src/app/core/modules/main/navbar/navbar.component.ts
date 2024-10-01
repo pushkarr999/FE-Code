@@ -18,6 +18,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { Router } from '@angular/router';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { GridStackOptions } from 'gridstack';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -25,6 +26,7 @@ import { GridStackOptions } from 'gridstack';
   styleUrls: ['./navbar.component.scss'],
 })
 export class NavbarComponent implements AfterViewInit {
+  getMagicToggleSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private router: Router,
@@ -240,7 +242,7 @@ export class NavbarComponent implements AfterViewInit {
     // this.magicMode = this.commonService.getMagicMode();
     // console.log('Updated Magic Mode', this.magicMode);
 
-    this.commonService
+    this.getMagicToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         console.log('MAHIC Toggle ', element);
@@ -257,6 +259,11 @@ export class NavbarComponent implements AfterViewInit {
         (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
       )
       .join('&');
+  }
+
+  ngOnDestroy() {
+    if (this.getMagicToggleSubscription)
+      this.getMagicToggleSubscription.unsubscribe();
   }
 
   ngAfterViewInit() {

@@ -344,7 +344,8 @@ export class FilterComponent {
   }
   ngOnDestroy() {
     this.updateSubscription && this.updateSubscription.unsubscribe();
-    // this.pageListenerSubscription && this.pageListenerSubscription.unsubscribe()
+    this.pageListenerSubscription &&
+      this.pageListenerSubscription.unsubscribe();
   }
   ngOnChanges(changes: SimpleChanges) {
     console.log(

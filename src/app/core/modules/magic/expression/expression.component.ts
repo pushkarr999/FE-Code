@@ -116,6 +116,11 @@ export class ExpressionComponent implements OnInit {
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
   ) {}
+
+  ngOnDestroy() {
+    if (this.activatedRouteSubscription)
+      this.activatedRouteSubscription.unsubscribe();
+  }
   ngOnChanges(changes: SimpleChanges): void {
     if (this.expression.expression) {
       this.expression.expression.forEach((exp: any) => {

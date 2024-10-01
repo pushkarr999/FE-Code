@@ -1653,6 +1653,14 @@ export class UiBuilderComponent {
   }
 
   ngOnDestroy() {
+    if (this.widgetDeleteSubscription)
+      this.widgetDeleteSubscription.unsubscribe();
+    if (this.widgetDragStartSubscription)
+      this.widgetDragStartSubscription.unsubscribe();
+    if (this.widgetDragStopSubscription)
+      this.widgetDragStopSubscription.unsubscribe();
+    if (this.applyFilterSubscription)
+      this.applyFilterSubscription.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.magicModeToggleSubscription)
       this.magicModeToggleSubscription.unsubscribe();

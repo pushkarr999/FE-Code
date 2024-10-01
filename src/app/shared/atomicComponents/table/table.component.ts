@@ -1607,6 +1607,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnDestroy() {
+    if (this.tableDataLoader) this.tableDataLoader.unsubscribe();
     this.selectedSubscription && this.selectedSubscription.unsubscribe();
     this.widgetDragStartSubscription &&
       this.widgetDragStartSubscription.unsubscribe();

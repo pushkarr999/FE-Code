@@ -53,7 +53,7 @@ import { LoginComponent } from '../../auth/login/login.component';
   styleUrls: ['./main.component.scss'],
 })
 export class MainComponent {
-  pageListener: any;
+  pageListener!: Subscription;
   constructor(
     private commonService: CommonService,
     private activatedRoute: ActivatedRoute,
@@ -77,6 +77,8 @@ export class MainComponent {
   selectedElement!: FloatingWindowInterface;
   isLoading: Boolean = false;
   magicModeLoader: boolean = false;
+  magicModeToggleSubscription!: Subscription;
+  getSelectSubscription!: Subscription;
   editMode: boolean = false;
   viewMap!: ViewMapInterface;
   fieldViewIds: string[] = [];
@@ -1105,7 +1107,7 @@ export class MainComponent {
     body: {},
     footer: {},
   };
-
+  getCtaSubscription!: Subscription;
   magicModeTopNavGridsterOptions: GridsterConfig = {
     gridType: GridType.Fixed,
     compactType: CompactType.None,
@@ -1304,6 +1306,12 @@ export class MainComponent {
   }
 
   ngOnDestroy() {
+    if (this.getSelectSubscription) this.getSelectSubscription.unsubscribe();
+    if (this.magicModeToggleSubscription)
+      this.magicModeToggleSubscription.unsubscribe();
+    if (this.getCtaSubscription) this.getCtaSubscription.unsubscribe();
+    if (this.pageListener) this.pageListener.unsubscribe();
+
     if (this.magicModeLoaderSubscription)
       this.magicModeLoaderSubscription.unsubscribe();
   }
@@ -1354,7 +1362,7 @@ export class MainComponent {
     this.breadcrumb = this.commonService.breadcrumb;
     console.log('Breadcrumb in the start', this.breadcrumb);
 
-    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
+    this.getCtaSubscription = this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       const editMode = this.commonService.getEditMode();
       if (
         element.cta &&
@@ -1457,7 +1465,7 @@ export class MainComponent {
       }
     });
 
-    this.commonService
+    this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean') {
@@ -1469,7 +1477,7 @@ export class MainComponent {
           this.sourceCollection = element['source'];
       });
 
-    this.commonService
+    this.getSelectSubscription = this.commonService
       .getSelectListener()
       .subscribe((element: { field: FieldInterface; action: string }) => {
         this.selectedElement = element;

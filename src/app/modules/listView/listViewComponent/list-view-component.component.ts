@@ -539,15 +539,15 @@ export class ListViewComponent implements OnInit {
         this.applyFilter(obj);
       });
 
-    this.commonService
-      .getHiddenELementListener()
-      .subscribe((hidden: boolean | unknown) => {
-        console.log('showHiddenElement ', hidden);
-        if (hidden != undefined) {
-          this.showHiddenElement = hidden as boolean;
-          this.getViewMap('000');
-        }
-      });
+    // this.commonService
+    //   .getHiddenELementListener()
+    //   .subscribe((hidden: boolean | unknown) => {
+    //     console.log('showHiddenElement ', hidden);
+    //     if (hidden != undefined) {
+    //       this.showHiddenElement = hidden as boolean;
+    //       this.getViewMap('000');
+    //     }
+    //   });
 
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
