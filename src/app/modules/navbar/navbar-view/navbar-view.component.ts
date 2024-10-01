@@ -9,6 +9,7 @@ import {
   newGETFormat,
 } from 'src/app/utilities/helpers';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-navbar-view',
   templateUrl: './navbar-view.component.html',
@@ -21,10 +22,11 @@ export class NavbarViewComponent {
   magicModeEnabled: any;
   isLoading: boolean = false;
   viewMapId: string = '';
+  pageListenerSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private route: Router,
+    private route: Router
   ) {}
 
   navbarPolicy: any = {
@@ -34,6 +36,11 @@ export class NavbarViewComponent {
   };
   // { [key: string]: { [key: string]: FieldInterface; }; }
   viewMap!: ViewMapInterface;
+
+  ngOnDestroy() {
+    if (this.pageListenerSubscription)
+      this.pageListenerSubscription.unsubscribe();
+  }
   ngOnInit() {
     // this.commonService.getNavbarPolicyListener().subscribe((data)=>{
     //   console.log("DATA ",data);
@@ -48,9 +55,11 @@ export class NavbarViewComponent {
     if (this.route.url.includes('magic=true')) this.magicModeEnabled = true;
     else this.magicModeEnabled = false;
     this.getViewMap();
-    this.commonService.getPageListener().subscribe((data) => {
-      this.getViewMap();
-    });
+    this.pageListenerSubscription = this.commonService
+      .getPageListener()
+      .subscribe((data) => {
+        this.getViewMap();
+      });
     // this.commonService.getNavbarViewMapSubscription().subscribe((data:any)=>{
     //   console.log("VIEWMAP in NAVBARVIEW ",data);
 
@@ -80,7 +89,7 @@ export class NavbarViewComponent {
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
         this.commonService.setNavbarViewMap(
-          structuredClone(result.result.viewmaps[0]),
+          structuredClone(result.result.viewmaps[0])
         );
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
 
@@ -105,7 +114,7 @@ export class NavbarViewComponent {
         this.isLoading = false;
 
         console.log('!! error from getViewMap', err);
-      },
+      }
     );
   }
 
@@ -157,14 +166,14 @@ export class NavbarViewComponent {
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
-          this.viewMap.header,
+          this.viewMap.header
         ) as any;
 
         makeGridsterPolicy(
           this.navbarPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -172,17 +181,17 @@ export class NavbarViewComponent {
           this.navbarPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.navbarPolicy['footer'] = structuredClone(
-          this.viewMap.footer,
+          this.viewMap.footer
         ) as any;
         makeGridsterPolicy(
           this.navbarPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
         this.navbarPolicy = structuredClone(this.navbarPolicy);
         this.commonService.setNavbarPolicy(this.navbarPolicy);
@@ -192,7 +201,7 @@ export class NavbarViewComponent {
         this.isLoading = false;
 
         console.log('!! error from read', error);
-      },
+      }
     );
   }
   openMagicMode() {

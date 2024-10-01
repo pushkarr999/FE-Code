@@ -367,6 +367,7 @@ input[type="checkbox"]:disabled {
 
 ::ng-deep .grid-stack-item > .ui-resizable-e {
   right: -10px !important;
+  display: block;
 }
 
 .tableClass {

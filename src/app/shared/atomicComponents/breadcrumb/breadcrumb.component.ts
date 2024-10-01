@@ -9,7 +9,7 @@ import {
 import { BreadcrumbService } from './breadcrumb.service';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { distinctUntilChanged, every, filter, map } from 'rxjs';
+import { Subscription, distinctUntilChanged, every, filter, map } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import { areObjectsEqual } from 'src/app/utilities/helpers';
@@ -26,10 +26,9 @@ export interface BreadCrumb {
   encapsulation: ViewEncapsulation.None, //! should not be used, figure out some other way to apply css
 })
 export class BreadcrumbComponent implements OnInit, OnChanges {
-  constructor(
-    private commonService: CommonService,
-    private router: Router,
-  ) {
+  breadCrumbSubscription!: Subscription;
+  breadCrumbMarginSubscription!: Subscription;
+  constructor(private commonService: CommonService, private router: Router) {
     console.log('breadcrumb constructor');
   }
 
@@ -41,6 +40,12 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
   lastCrumb!: BreadcrumbInterface;
   margin: number = 0;
   dummy: any;
+
+  ngOnDestroy() {
+    if (this.breadCrumbSubscription) this.breadCrumbSubscription.unsubscribe();
+    if (this.breadCrumbMarginSubscription)
+      this.breadCrumbMarginSubscription.unsubscribe();
+  }
 
   ngOnInit(): void {
     this.breadcrumb = this.commonService.breadcrumb;
@@ -62,7 +67,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
 
     this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
 
-    this.commonService
+    this.breadCrumbSubscription = this.commonService
       .getBreadcrumbListener()
       .subscribe((breadcrumb: BreadcrumbInterface[]) => {
         this.breadcrumb = this.commonService.breadcrumb;
@@ -71,7 +76,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         this.lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
       });
 
-    this.commonService
+    this.breadCrumbMarginSubscription = this.commonService
       .getBreadCrumbMarginListener()
       .subscribe((margin: number) => {
         console.log('Margin Loaded', margin);
@@ -89,7 +94,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
     console.log(
       'current url:',
       item.url,
-      !areObjectsEqual(this.lastCrumb.params, item.params),
+      !areObjectsEqual(this.lastCrumb.params, item.params)
     );
     if (
       item.label != '...' &&

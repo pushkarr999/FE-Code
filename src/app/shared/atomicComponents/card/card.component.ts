@@ -11,6 +11,7 @@ import {
   GridType,
   GridsterConfig,
 } from 'angular-gridster2';
+import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -23,6 +24,7 @@ export class CardComponent implements AfterViewInit {
   @Input() element!: FieldInterface;
   @ViewChild('cardContainer') cardContainer!: ElementRef;
   @Input() magicModeEnabled!: boolean;
+  magicModeToggleSubscription!: Subscription;
 
   constructor(private commonService: CommonService) {}
 
@@ -70,8 +72,13 @@ export class CardComponent implements AfterViewInit {
     scrollToNewItems: false,
   };
 
+  ngOndestroy() {
+    if (this.magicModeToggleSubscription)
+      this.magicModeToggleSubscription.unsubscribe();
+  }
+
   ngOnInit() {
-    this.commonService
+    this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')

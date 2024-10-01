@@ -45,11 +45,7 @@
         "
         (click)="selectItem(column.key, $event)"
         [id]="column.value.fieldviews_id + column.key"
-        *ngFor="
-          let column of columns | keyvalue : compareFn;
-          let i = index;
-          trackBy: trackByColumn
-        "
+        *ngFor="let column of columns | keyvalue : compareFn; let i = index"
         [attr.gs-x]="column.value['1240'].layout.x"
         [attr.gs-y]="column.value['1240'].layout.y"
         [attr.gs-w]="column.value['1240'].layout.cols"
@@ -108,11 +104,7 @@
               "
             >
               <div
-                *ngFor="
-                  let row of dataSource?.data;
-                  let j = index;
-                  trackBy: trackByRow
-                "
+                *ngFor="let row of dataSource?.data; let j = index"
                 class="tableRow bgColors"
                 [ngClass]="{
                   hoveredRow: !magicModeEnabled && hoveredRowIndex === j,
@@ -270,11 +262,7 @@
     *ngIf="sfgData.type == 'list'"
   >
     <ng-container
-      *ngFor="
-        let column of columns | keyvalue : compareFn;
-        let i = index;
-        trackBy: trackByColumn
-      "
+      *ngFor="let column of columns | keyvalue : compareFn; let i = index"
     >
       <div
         *ngIf="column.value.key !== 'check'"

@@ -50,9 +50,7 @@
     [svgIcon]="'noData'"
     class="emptyPage"
   ></mat-icon>
-  <ng-container
-    *ngFor="let item of gridsterPolicy | keyvalue; trackBy: trackByFieldViewId"
-  >
+  <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div
       class="grid-stack-item"
       *ngIf="item && item.value && item.value['1240']"

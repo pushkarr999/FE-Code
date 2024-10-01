@@ -254,7 +254,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           disableDrag: true,
           disableResize: false,
           cellHeight: height + 'px',
-          margin: 0,
+          margin: '24px',
           float: true,
           minRow: 1,
           maxRow: 1,
@@ -900,11 +900,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
     });
 
-    this.commonService
-      .getHiddenELementListener()
-      .subscribe((hidden: boolean) => {
-        this.showHiddenElements = hidden;
-      });
+    // this.commonService
+    //   .getHiddenELementListener()
+    //   .subscribe((hidden: boolean) => {
+    //     this.showHiddenElements = hidden;
+    //   });
     this.commonService.setTableColums(tableCol);
     if (
       this.element.fValue == undefined ||
@@ -1601,6 +1601,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnDestroy() {
+    if (this.tableDataLoader) this.tableDataLoader.unsubscribe();
     this.selectedSubscription && this.selectedSubscription.unsubscribe();
     this.widgetDragStartSubscription &&
       this.widgetDragStartSubscription.unsubscribe();
@@ -2736,13 +2737,5 @@ export class TableComponent implements OnChanges, AfterViewInit {
         );
       }
     }
-  }
-
-  trackByColumn(index: number, item: any): any {
-    return item.key; // Assuming each column has a unique key
-  }
-
-  trackByRow(index: number, item: any): any {
-    return item._id; // Assuming each row has a unique _id
   }
 }

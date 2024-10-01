@@ -17,7 +17,7 @@ export class AppComponent {
   constructor(
     private iconRegistryService: IconRegistryService,
     private commonService: CommonService,
-    private router: Router,
+    private router: Router
   ) {
     // localStorage.setItem('breadcrumb', '');
     // this.subscription =router.events.subscribe((event)=>{
@@ -28,6 +28,12 @@ export class AppComponent {
     //   }
     // })
   }
+
+  ngOnDestroy() {
+    if (this.magicToggleSubscription)
+      this.magicToggleSubscription.unsubscribe();
+  }
+
   ngOnInit() {
     this.iconRegistryService.registerIconsFromSVG();
 

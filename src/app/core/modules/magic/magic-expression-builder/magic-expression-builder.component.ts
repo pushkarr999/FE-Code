@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { TYPE_ENUM_ICON } from 'src/app/utilities/constants/constants';
@@ -20,6 +21,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
   isLoading: boolean = false;
   existingFieldList: any[] = [];
   collection!: string;
+  toggledExpressionBuilderOperatorSubscription!: Subscription;
   // expression: any = ['deviceListTable', 'limit', 1];
   // expression: any = [
   //   'and',
@@ -88,9 +90,13 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
+  ngOnDestroy() {
+    if (this.toggledExpressionBuilderOperatorSubscription)
+      this.toggledExpressionBuilderOperatorSubscription.unsubscribe();
+  }
   ngOnInit(): void {
     console.log('elementData ', this.elementData);
     // this.expressionBuilderArray = transformExpression(this.expression);
@@ -117,25 +123,25 @@ export class MagicExpressionBuilderComponent implements OnInit {
           console.log(
             'toggleed  ',
             this.expressionBuilderArray,
-            tempExpression,
+            tempExpression
           );
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray),
+            structuredClone(this.expressionBuilderArray)
           );
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           this.expressionBuilderArray = [];
 
           this.expressionBuilderArray = structuredClone(tempExpressionBuilder);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray),
+            structuredClone(this.expressionBuilderArray)
           );
         }
       });
@@ -206,7 +212,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     console.log(
       'expressionBuilder ',
       this.expressionBuilderArray,
-      expressionBuilderKeys,
+      expressionBuilderKeys
     );
     if (
       this.expressionBuilderArray.expression != undefined &&
@@ -336,7 +342,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         console.log(
           'transformExpression(this.expression) ',
           this.expressionBuilderArray,
-          this.expression,
+          this.expression
         );
 
         // console.log(
@@ -344,7 +350,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         //   transformBuilderToExpression(this.expressionBuilderArray)
         // );
         console.log(
-          'reverese      convertJSONToPrefix(this.expression) ',
+          'reverese      convertJSONToPrefix(this.expression) '
           // convertJSONToPrefix(this.expressionBuilderArray)
         );
 
@@ -353,7 +359,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      },
+      }
     );
   }
 }
