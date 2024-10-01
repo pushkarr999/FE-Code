@@ -116,8 +116,8 @@
               theme: {
                 color: '#30D5C8',
                 'background-color': 'transparent',
-                '--magic-button-hover-color': '#0000001F',
-                '--magic-button-click-color': '#0000003D',
+                '--magic-button-hover-color': '#D5DAE3',
+                '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
               },
             }"
@@ -157,8 +157,8 @@
               theme: {
                 color: '#30D5C8',
                 'background-color': 'transparent',
-                '--magic-button-hover-color': '#0000001F',
-                '--magic-button-click-color': '#0000003D',
+                '--magic-button-hover-color': '#D5DAE3',
+                '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
               },
             }"
@@ -171,7 +171,25 @@
         ></mat-icon> -->
 
           <app-magic-button
-            *ngIf="oneLabel.edit"
+            *ngIf="oneLabel.edit && !magicModeEnabled"
+            (click)="addLabel(oneLabel)"
+            [element]="{
+              elementType: 9,
+              label: '',
+              fIcon: 'tickMark',
+              canEdit: true,
+              theme: {
+                color: '#30D5C8',
+                'background-color': 'transparent',
+                '--magic-button-hover-color': '#D5DAE3',
+                '--magic-button-click-color': '#C4CAD6',
+                '--magic-button-disabled-color': '#636363',
+                stroke:'#6C757D'
+              },
+            }"
+          ></app-magic-button>
+          <app-magic-button
+            *ngIf="oneLabel.edit && magicModeEnabled"
             (click)="addLabel(oneLabel)"
             [element]="{
               elementType: 9,
@@ -184,6 +202,7 @@
                 '--magic-button-hover-color': '#0000001F',
                 '--magic-button-click-color': '#0000003D',
                 '--magic-button-disabled-color': '#636363',
+                stroke:'#E3E6E8'
               },
             }"
           ></app-magic-button>
@@ -222,8 +241,8 @@
               theme: {
                 color: '#30D5C8',
                 'background-color': 'transparent',
-                '--magic-button-hover-color': '#0000001F',
-                '--magic-button-click-color': '#0000003D',
+                '--magic-button-hover-color': '#D5DAE3',
+                '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
               },
             }"
@@ -293,8 +312,8 @@
             theme: {
               color: '#30D5C8',
               'background-color': 'transparent',
-              '--magic-button-hover-color': '#0000001F',
-              '--magic-button-click-color': '#0000003D',
+              '--magic-button-hover-color': '#D5DAE3',
+              '--magic-button-click-color': '#C4CAD6',
               '--magic-button-disabled-color': '#636363',
               stroke: '#6C757D',
             },
@@ -333,8 +352,8 @@
             theme: {
               color: '#30D5C8',
               'background-color': 'transparent',
-              '--magic-button-hover-color': '#0000001F',
-              '--magic-button-click-color': '#0000003D',
+              '--magic-button-hover-color': '#D5DAE3',
+              '--magic-button-click-color': '#C4CAD6',
               '--magic-button-disabled-color': '#636363',
             },
           }"

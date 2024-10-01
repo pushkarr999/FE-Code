@@ -19,7 +19,7 @@
         element.visibility != VISIBILITY_ENUM['VALUE']
       "
       [svgIcon]="'tooltip'"
-      style="width: 1rem; align-items: center"
+      style="width: 1rem; height:1.1rem; align-items: center"
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
@@ -42,6 +42,6 @@
         >{{ option.label }}</mat-radio-button
       >
     </mat-radio-group>
-    {{ element.fValue }}
+    <!-- {{ element.fValue }} -->
   </div>
 </div>

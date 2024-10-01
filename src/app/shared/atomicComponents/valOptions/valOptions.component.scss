@@ -157,8 +157,8 @@
       border-bottom: 1px solid #eaf1f8;
     }
     .popupLabels.editing {
-      background-color: #0000004d;
-      box-shadow: inset 0 0 0 1px #30d5c8; /* Inward shadow effect */
+      background-color: #E9ECEF;
+      box-shadow: inset 0 0 0 1px #EAF1F8; /* Inward shadow effect */
     }
     .popupLabels {
       background-color: #ffffff;
@@ -234,7 +234,7 @@
   }
   .ucPopupFooter {
     label {
-      color: #e3e6e8;
+      color: #6C757D;
       font-size: 0.75rem;
       font-family: Poppins;
       font-weight: 400;
@@ -253,9 +253,9 @@
       gap: 0.8125rem;
       align-items: center;
       input[type="text"] {
-        border: 1px solid #6b7076;
-        color: #e3e6e8;
-        background-color: #4c4d50;
+        border: 1px solid #ADB5BD;
+        color: #6C757D;
+        background-color: #FFFFFF;
         outline: 0;
         width: 12.5rem;
         height: 1.5rem;

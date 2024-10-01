@@ -9,11 +9,12 @@
       (!isMagicModeEnabled && completeElement.canEdit),
   }"
 >
+<!-- element && -->
+<!-- element.visibility && -->
   <div class="checkBoxAndLabel">
     <input
       *ngIf="
-        element &&
-        element.visibility &&
+        
         element.visibility != VISIBILITY_ENUM['VALUE']
       "
       [ngClass]="{
