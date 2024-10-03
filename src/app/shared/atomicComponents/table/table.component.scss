@@ -352,8 +352,9 @@ input[type="checkbox"]:disabled {
   display: block !important;
   padding-inline: 1rem;
   padding-block: 0.1rem;
-  overflow: hidden;
+  overflow: auto;
   cursor: pointer;
+  max-height: 230px !important;
 
   font-size: var(--tabs-header-font-size);
   font-weight: var(--tabs-header-font-weight);

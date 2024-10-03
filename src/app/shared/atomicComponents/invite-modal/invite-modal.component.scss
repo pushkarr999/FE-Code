@@ -42,7 +42,8 @@
   min-height: 72px; /* Ensure minimum height but can grow with content */
   display: flex;
   flex-wrap: wrap;
-  align-items: center; /* Align items vertically in the middle */
+  align-items: flex-start;
+  justify-content: flex-start; /* Align items vertically in the middle */
   border: 1px solid #ccc; /* Add border for visibility */
   padding: 5px;
   overflow: auto; /* Ensure content stays within the box */
@@ -53,11 +54,12 @@
   align-items: center;
   padding: 2px 5px;
   background-color: #ffffff;
-  border: 1px solid grey;
-  border-radius: 5px;
+  border: 1px solid #adb5bd;
+  border-radius: 25px;
   margin: 2px;
-  height: 16px;
+  height: 24px;
   font-size: 12px;
+  padding-inline-start: 8px;
 }
 .input-span.error {
   border: 1px solid red;
