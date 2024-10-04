@@ -102,8 +102,8 @@ td {
   height: 100%;
   width: 100%;
 
-  top: 20%;
-  left: 25%;
+  top: 25%;
+  left: 30%;
   position: relative;
   height: 40%;
   width: 40%;
@@ -387,6 +387,9 @@ input[type="checkbox"]:disabled {
     position: absolute;
     width: auto;
   }
+}
+.tableHeaderCheckbox {
+  padding-left: 20px;
 }
 
 .dragIcon {

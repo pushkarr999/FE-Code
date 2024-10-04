@@ -1,63 +1,33 @@
 <div class="overlayLoader" *ngIf="loading && isMagicModeEnabled"></div>
-<mat-form-field
-  class="filterBox"
-  appearance="outline"
-  [ngClass]="{
+<mat-form-field class="filterBox" appearance="outline" [ngClass]="{
     filterBoxMagic: isMagicModeEnabled,
     modalSearchbox: element.page_type == 'modal',
-  }"
-  *ngIf="!isMagicModeEnabled"
->
-  <div
-    class="filterDiv"
-    [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }"
-  >
+  }" *ngIf="!isMagicModeEnabled">
+  <div class="filterDiv" [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }">
     <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->
-    <mat-icon
-      class="searchIcon"
-      svgIcon="search"
-      [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
-    ></mat-icon>
-    <input
-      matInput
-      [placeholder]="element.placeHolder || ''"
-      [disabled]="isMagicModeEnabled"
-      [(ngModel)]="element.fValue"
-      (keyup.enter)="search(element)"
-    />
+    <mat-icon class="searchIcon" svgIcon="searchBar"
+      [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"></mat-icon>
+    <input matInput [placeholder]="element.placeHolder || ''" [disabled]="isMagicModeEnabled"
+      [(ngModel)]="element.fValue" (keyup.enter)="search(element)" />
 
-    <mat-icon
-      (menuOpened)="menuOpened()"
-      (menuClosed)="menuClosed()"
-      class="filterIconMenu"
-      *ngIf="element.fIcon !== undefined"
-      [svgIcon]="'filter'"
-      [matMenuTriggerFor]="menu"
-      #filterIcon="matMenuTrigger"
-    ></mat-icon>
+    <mat-icon (menuOpened)="menuOpened()" (menuClosed)="menuClosed()" class="filterIconMenu"
+      *ngIf="element.fIcon !== undefined" [svgIcon]="'filter'" [matMenuTriggerFor]="menu"
+      #filterIcon="matMenuTrigger"></mat-icon>
     <span class="applied-filter" *ngIf="showFilterDot()"></span>
   </div>
 </mat-form-field>
 
 <mat-menu class="customMenu" #menu="matMenu" xPosition="before">
   <div class="loaderContainer" *ngIf="loading">
-    <mat-icon
-      class="iconStyle buttonLoader"
-      [svgIcon]="'buttonLoader'"
-    ></mat-icon>
+    <mat-icon class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
   </div>
-  <app-filter-content
-    *ngIf="testFlag && !loading"
-    [completeViewMap]="completeViewMap"
-    [filterPolicy]="filterPolicy"
-    [savedFilter]="savedFilter"
-    [isMagicModeEnabled]="isMagicModeEnabled"
-  ></app-filter-content>
+  <app-filter-content *ngIf="testFlag && !loading && !noDataFound" [completeViewMap]="completeViewMap"
+    [filterPolicy]="filterPolicy" [savedFilter]="savedFilter"
+    [isMagicModeEnabled]="isMagicModeEnabled"></app-filter-content>
+  <div class="loaderContainer font-size-12_px" *ngIf="!loading && noDataFound">
+    <div>No Data Found</div>
+  </div>
 </mat-menu>
 
-<app-filter-content
-  [completeViewMap]="completeViewMap"
-  [filterPolicy]="filterPolicy"
-  *ngIf="isMagicModeEnabled"
-  [isMagicModeEnabled]="isMagicModeEnabled"
-></app-filter-content>
+<app-filter-content [completeViewMap]="completeViewMap" [filterPolicy]="filterPolicy" *ngIf="isMagicModeEnabled"
+  [isMagicModeEnabled]="isMagicModeEnabled"></app-filter-content>
