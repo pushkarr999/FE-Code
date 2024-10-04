@@ -16,7 +16,7 @@ import {
 } from '@angular/router';
 import { Event as NavigationEvent } from '@angular/router';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import { distinctUntilChanged, every, filter, map } from 'rxjs';
+import { distinctUntilChanged, every, filter, map, Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import { areObjectsEqual } from 'src/app/utilities/helpers';
