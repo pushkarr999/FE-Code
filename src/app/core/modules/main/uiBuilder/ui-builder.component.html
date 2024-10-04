@@ -50,7 +50,9 @@
     [svgIcon]="'noData'"
     class="emptyPage"
   ></mat-icon>
-  <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
+  <ng-container
+    *ngFor="let item of gridsterPolicy | keyvalue; trackBy: trackByFieldViewId"
+  >
     <div
       class="grid-stack-item"
       *ngIf="item && item.value && item.value['1240']"
@@ -69,10 +71,6 @@
             : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
 
         'padding-inline': inlinePadding + 'rem',
-        height:
-          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
-            ? '100%'
-            : 'auto',
       }"
     >
       <ng-container *ngIf="item.value && item.value['1240']">
@@ -121,6 +119,7 @@
           <app-button
             [element]="item.value['1240']"
             [resourceId]="resourceId"
+            [canvasId]="canvasId"
           ></app-button>
         </div>
         <div
@@ -617,13 +616,3 @@
     </div>
   </ng-container>
 </div>
-<!-- <div
-    class="grid-stack-item"
-    *ngFor="let item of [0, 1, 2, 3, 4, 5]"
-    [attr.gs-x]="0"
-    [attr.gs-y]="item * 5"
-    [attr.gs-w]="5"
-    [attr.gs-h]="2"
-  >
-    <div class="grid-stack-content">{{ item * 5 }}</div>
-  </div> -->

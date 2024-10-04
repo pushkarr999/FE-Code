@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
@@ -30,6 +30,7 @@ export class TextareaComponent implements ControlValueAccessor {
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
+  chips: string[] = [];
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   valOptions: any[] = [];
   newDataSubscription!: Subscription;
@@ -38,6 +39,23 @@ export class TextareaComponent implements ControlValueAccessor {
   isCss: boolean = false;
   isCode: boolean = false;
   @Input() activeTab!: number;
+  @Output() chipAdded = new EventEmitter<string>();
+  convertToChip(event: Event) {
+    const keyboardEvent = event as KeyboardEvent;
+
+    if (keyboardEvent.key === 'Enter') {
+      keyboardEvent.preventDefault(); // Prevent default behavior like newline
+      const inputElement = keyboardEvent.target as HTMLTextAreaElement;
+      const textValue = inputElement.value.trim();
+
+      if (textValue) {
+        this.chipAdded.emit(textValue); // Assuming 'chips' is the array for chips
+        inputElement.value = ''; // Clear the input after converting to chip
+      }
+      console.log('chipssss', this.chips);
+    }
+  }
+
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80%', // 55rem

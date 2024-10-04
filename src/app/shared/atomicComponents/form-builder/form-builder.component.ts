@@ -31,9 +31,11 @@ import {
   GRID_TYPES,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
+  REV_VAL_REPRESENTATION,
   TYPE_ENUM_ICON,
   VALUE_TYPE_ENUM,
   VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import {
   convertArrayToObject,
@@ -275,12 +277,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     //this emits event for every value change for global save
     this.fieldsFormArray.valueChanges.subscribe((value) => {
+      console.log('Value in valueChanges ', value);
       if (this.element.key !== undefined) {
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
-        if (Object.keys(returnValue).length > 0)
-          this.commonService.pushGlobalSave(returnValue, this.element.key);
+        if (Object.keys(returnValue).length > 0) {
+          const existingSaveValue = this.commonService.getGlobalSaveByKey(
+            this.element.key,
+          );
+          if (existingSaveValue) {
+            this.commonService.pushGlobalSave(
+              { ...existingSaveValue, ...returnValue },
+              this.element.key,
+            );
+          } else {
+            this.commonService.pushGlobalSave(returnValue, this.element.key);
+          }
+        }
       }
     });
     this.fieldViewValRepSubscription = this.commonService
@@ -714,8 +728,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     if (this.grid) {
       this.grid.destroy(false);
     }
-    if (this.element !== undefined && this.element.key !== undefined)
-      this.commonService.deleteGlobalSave(this.element.key);
+    // if (this.element !== undefined && this.element.key !== undefined)
+    // this.commonService.deleteGlobalSave(this.element.key);
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -1110,7 +1124,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   addControls() {
     // function which adds controls to form.
     this.fieldsFormArray = this.formBuilder.array([]);
-
+    console.log('Gridster policy in addControls ', this.gridsterPolicy);
     Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
       const item: FieldInterface = this.gridsterPolicy[gridKey];
 
@@ -1118,7 +1132,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.fieldsFormArray.push(tempFormGroup);
       console.log('fieldsFormArray after pushing', this.fieldsFormArray);
     });
-    console.log('Add controls form array after ', this.fieldsFormArray.value);
+    console.log(
+      'Add controls form array after ',
+      this.fieldsFormArray.value,
+      this.fieldsFormArray,
+    );
     this.oldValue = structuredClone(this.fieldsFormArray.value || {});
   }
 
@@ -1434,6 +1452,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
       if (id == '5') this.openValOptionsDialog(fields, fieldViews, item.action);
       else if (id == '6' || id == '7' || id == '8' || id == '9') {
@@ -1452,6 +1472,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item['layout'].y = itemComponent.y;
       item['layout'].cols = itemComponent.cols;
       item['layout'].rows = itemComponent.rows;
+      item['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
       this.createExistingFieldViews(itemComponent, item);
     } else {
@@ -1524,11 +1545,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
-      valRepresentation: 0,
       label: item.label,
       '1240': {
-        valRepresentation: 0,
-        visibility: 1,
+        valRepresentation: REV_VAL_REPRESENTATION['TEXTBOX'],
+        visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item.layout,
         theme: {
           'font-size': '12px !important',
@@ -1759,7 +1779,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   selectItem(item: any, event?: any): void {
     // function called when clicked on element in magic mode.
-    console.log('Calling Set');
+    console.log('Calling Set ', item, this.magicModeEnabled);
     if (event != undefined) event.stopPropagation();
     if (this.magicModeEnabled) {
       if (item !== undefined)
@@ -1808,27 +1828,27 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           ),
         });
         break;
+      case 1:
+        returnGroup = this.formBuilder.group({
+          [item.key]: new FormControl(
+            { value: item.fValue, disabled: !item?.canEdit },
+            [this.integerValidator],
+          ),
+        });
+        break;
+      case 2:
+        returnGroup = this.formBuilder.group({
+          [item.key]: new FormControl(
+            { value: item.fValue, disabled: !item?.canEdit },
+            [this.floatValidator],
+          ),
+        });
+        break;
       case 3:
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            // [this.integerValidator]
-          ),
-        });
-        break;
-      case 5:
-        returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
-            { value: item.fValue, disabled: !item?.canEdit },
             [this.shortTextValidator],
-          ),
-        });
-        break;
-      case 6:
-        returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
-            { value: item.fValue, disabled: !item?.canEdit },
-            [this.longTextValidator],
           ),
         });
         break;
@@ -1840,10 +1860,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           item.type,
         );
         if (item.type === 8 && /^access.(view|control)$/g.test(item.key)) {
+          console.log('Item key hereeeeeeeee ', item.key);
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
               {
-                value: item.fValue.map((val: any) => val._id),
+                value: Array.isArray(item.fValue)
+                  ? item.fValue.map((val: any) => val._id)
+                  : [],
                 disabled: !item?.canEdit,
               },
               [],
@@ -1900,6 +1923,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const valid = numberRegex.test(control.value);
     return valid ? null : { customError: 'Should be an integer value' };
   }
+
+  floatValidator(control: AbstractControl): ValidationErrors | null {
+    const floatRegex = /^-?\d+(\.\d+)?$/;
+    let value = control.value;
+    if (!value.includes('.')) value = value + '.0';
+    return floatRegex.test(value)
+      ? null
+      : { customError: 'Value should be float value' };
+  }
   longTextValidator(control: AbstractControl): ValidationErrors | null {
     let valid;
     if (
@@ -1923,7 +1955,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     if (!this.magicModeEnabled) {
       item = structuredClone(item);
       let errorMsg = '';
-
       for (let item of this.fieldsFormArray.value) {
         let currKey;
         currKey = Object.keys(item)[0];
@@ -1934,7 +1965,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           item,
           item[currKey],
         );
-        if (currKey && item[currKey] !== undefined) {
+        if (currKey && item[currKey] != undefined) {
           for (const policyKey in this.gridsterPolicy) {
             if (this.gridsterPolicy[policyKey].key === currKey) {
               const policyItem = this.gridsterPolicy[policyKey];
@@ -2039,9 +2070,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
 
       const editMode = this.commonService.getEditMode();
+      const setOldValue = structuredClone(this.fieldsFormArray.value);
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
       );
+      console.log('Old value of form ', this.oldValue);
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
       console.log(
@@ -2069,15 +2102,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         !editMode &&
         !errorMsg
       ) {
-        this.updateAPI(item);
+        this.updateAPI(item, oldValue, setOldValue);
       }
       this.fieldsFormArray.markAllAsTouched();
     }
   }
 
-  updateAPI(item: FieldInterface) {
+  updateAPI(item: FieldInterface, oldValue: any, newValue: any) {
     const userCredentials = this.commonService.getUserCredentials();
-    const dbConfig = this.commonService.getDbConfig();
+    const selectedElementDbConfig = this.commonService.getDbConfig();
+    console.log(
+      'Selected element db config in updateApi',
+      selectedElementDbConfig,
+    );
+
     let data = convertArrayToObject(item.fValue);
     data['_id'] = this.commonService.getResourceID();
     const updateData: any = {
@@ -2096,14 +2134,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   updateData.viewMapId = this.viewMapId.substring(0, 8);
     // }
     if (
-      dbConfig &&
-      dbConfig.collectionType &&
-      dbConfig.collectionType.length > 0
+      selectedElementDbConfig &&
+      selectedElementDbConfig.collectionType &&
+      selectedElementDbConfig.collectionType != undefined
     ) {
-      if (dbConfig.collectionType == true) {
+      if (selectedElementDbConfig.collectionType == true) {
         updateData.typeId = '00000001';
         updateData.viewMapId = this.viewMapId.substring(0, 8);
-      } else if (dbConfig.collectionType == false) {
+      } else if (selectedElementDbConfig.collectionType == false) {
         updateData.viewMapId = this.viewMapId.substring(0, 8);
       }
     }
@@ -2115,6 +2153,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         console.log('UPDATE API RESULTS ', result);
         console.log('UPDATE API RESULTS ', result);
         const updatedData = flattenObj(result.data);
+        this.oldValue = newValue;
         this.isLoading = false;
 
         // this.data = { ...this.data, ...updatedData };
@@ -2143,5 +2182,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     console.log('Inside onrefresh');
 
     this.commonService.changePage(0);
+  }
+
+  trackById(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item._id;
   }
 }

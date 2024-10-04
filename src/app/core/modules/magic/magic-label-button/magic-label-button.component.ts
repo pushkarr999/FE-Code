@@ -31,13 +31,13 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     // this.element=structuredClone(this.element)
-    // this.valOptions =structuredClone( this.element.fValue || []);
-    this.valOptions = [
-      // { label: 'test11', key: 'test11' },
-      // { label: 'test12', key: 'test12' },
-      // { label: 'test13', key: 'test13' },
-      // { label: 'test14', key: 'test14' },
-    ];
+    this.valOptions = structuredClone(this.element.fValue || []);
+    // this.valOptions = [
+    //   // { label: 'test11', key: 'test11' },
+    //   // { label: 'test12', key: 'test12' },
+    //   // { label: 'test13', key: 'test13' },
+    //   // { label: 'test14', key: 'test14' },
+    // ];
     console.log(
       'elementss',
       this.element,

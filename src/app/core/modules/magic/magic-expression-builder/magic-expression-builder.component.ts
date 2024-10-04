@@ -332,7 +332,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: {
-        fieldListTable: {
+        listTable: {
           label: 1,
           key: 1,
           type: 1,
@@ -361,7 +361,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (result: any) => {
         console.log('getExistingFields success', result);
 
-        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
+        result.result.data.listTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
             icon: TYPE_ENUM_ICON[field.type as number] || 'string',

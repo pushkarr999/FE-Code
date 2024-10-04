@@ -426,6 +426,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           buttonIcon: 'magicSave',
           key: this.element.label,
           theme: theme,
+          aceType: 'scss',
           // theme: this.element.fValue,
           elementType: 6,
           buttonStyle: {

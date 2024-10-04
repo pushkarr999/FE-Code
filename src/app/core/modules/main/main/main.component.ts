@@ -85,6 +85,7 @@ export class MainComponent {
   activatedRouteSubscription!: Subscription;
   magicModeLoaderSubscription!: Subscription;
   firstElement: FieldInterface | null = null;
+  firstAccordion: FieldInterface | null = null;
 
   magicModePolicy: any = {
     header: {
@@ -1412,10 +1413,68 @@ export class MainComponent {
             this.router.navigate([url], { queryParams });
           });
         // this.router.navigateByUrl(url);
-        console.log('for setbreadcrumb', element, url, queryParams);
+        console.log(
+          'for setbreadcrumb',
+          this.navbarPolicy,
+          element,
+          this.breadcrumb,
+          url,
+          queryParams,
+          this.commonService?.poppedItem[0]
+        );
 
-        this.setBreadCrumb(element, url, queryParams);
-        element['stroke'] = true;
+        //resetting breadcrumb and also checking for accordion parent then adding
+        if (element.type == 12) {
+
+          console.log('setbready',url,  (this.commonService.poppedItem));
+          
+          if(this.commonService.poppedItem.length != 0 &&
+             queryParams.collection == this.commonService?.poppedItem[this.commonService.poppedItem.length -1]?.params.collection &&
+             url == this.commonService?.poppedItem[this.commonService.poppedItem.length -1].url
+             ){console.log('for setbreadyaaaay');
+              let poppeditems : BreadcrumbInterface [] = this.breadcrumb
+              this.commonService.poppedItem = poppeditems;
+              console.log('modelresetstore', this.breadcrumb, this.commonService.poppedItem);
+          }
+
+          this.breadcrumb = [];
+          this.commonService.breadcrumb = this.breadcrumb;
+          console.log(
+            'for setbreadcrumb model reset and store popped',
+            element,
+            this.commonService.poppedItem,
+            structuredClone(this.commonService.breadcrumb),
+          );
+          if (element.parent && element.type == 12) {
+            let accordionElement = { label: element.parent };
+            this.setBreadCrumb(accordionElement, '', {});
+            console.log(
+              element,
+              'setting from cta bread',
+              structuredClone(this.commonService.breadcrumb),
+            );
+          }
+
+          this.setBreadCrumb(element, url, queryParams);
+          element['stroke'] = true;
+        }
+        else{
+          let poppedItems : BreadcrumbInterface []= [];
+          this.setBreadCrumb(element, url, queryParams, poppedItems);
+          element['stroke'] = true;
+        }
+        // if (element.parent && element.type == 12) {
+        //   let accordionElement = { label: element.parent };
+        //   this.setBreadCrumb(accordionElement, '', {});
+        //   console.log(
+        //     element,
+        //     'setting from cta bread',
+        //     structuredClone(this.commonService.breadcrumb),
+        //   );
+        // }
+        
+        // this.setBreadCrumb(element, url, queryParams);
+        // element['stroke'] = true;
       }
 
       if (element.cta) {
@@ -1481,17 +1540,23 @@ export class MainComponent {
     //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar
     // }, 100);
   }
-  setBreadCrumb(element: any, url: any, queryParams: any) {
+  setBreadCrumb(element: any, url: any, queryParams: any, popped?: BreadcrumbInterface []) {
     const crumb = { label: element.label, url: url, params: queryParams };
 
     this.breadcrumb = this.commonService.breadcrumb;
-    console.log('breadcrumb in main init', this.breadcrumb);
+    console.log(
+      'breadcrumb in main init',
+      structuredClone(this.breadcrumb),
+      element,
+    );
 
     const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
+    // let poppedItems : BreadcrumbInterface [] = []
 
     if (!this.breadcrumb.length || crumb.url != lastCrumb.url) {
       this.breadcrumb.push(crumb);
-      this.commonService.setBreadcrumb(this.breadcrumb);
+      console.log('breadcrumb init', structuredClone(this.breadcrumb));
+      this.commonService.setBreadcrumb(this.breadcrumb,popped);
     }
   }
   serialize(obj: any): string {
@@ -2280,7 +2345,12 @@ export class MainComponent {
             //   }
             // }
             this.getFirstModel(this.navbarPolicy['body']);
-            console.log('First object in navbarpolicy', this.firstElement);
+            console.log(
+              'First object in navbarpolicy',
+              this.firstElement,
+              this.navbarPolicy,
+              this.firstAccordion,
+            );
             if (this.firstElement != null) {
               let urlView: string =
                 VIEW_URL_ENUM[this.firstElement.defaultView as number];
@@ -2335,6 +2405,11 @@ export class MainComponent {
                 urlView,
                 queryParams,
               );
+
+              let poppeditem :BreadcrumbInterface[] = []
+              this.breadcrumb=[]
+              this.commonService.setBreadcrumb(this.breadcrumb,poppeditem)
+
               if (this.firstElement._id) {
                 let elementKey = this.firstElement._id;
                 console.log('yes', this.firstElement, this.firstAccordion);
@@ -2463,7 +2538,7 @@ export class MainComponent {
                   cols: number;
                 }
               ).y &&
-            currentChild.valRepresentation != 14) // CHECK IF ACCORDION
+            currentChild.valRepresentation != 14) // CHECK IF ACCORDION && currentChild.valRepresentation != 14
         ) {
           this.firstElement = currentChild;
         } else if (

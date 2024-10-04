@@ -30,6 +30,8 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
   @Input() isLoading: boolean = false;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+  @Input() isIcon: boolean = false;
+  @Input() resourceId: string = '';
   placeHolder!: string;
   isDropdownLoaded: boolean = false;
   selectedIds: string[] = [];
@@ -95,7 +97,8 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       (element.type == 6 ||
         element.type == 3 ||
         element.type == 8 ||
-        element.type == 7)
+        element.type == 7 ||
+        element.type == 9)
     ) {
       console.log(
         'element in dropdown callAPI',
@@ -119,11 +122,15 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         apiInput.fields['listTable'][element.relation.projectionKey] = 1;
       }
 
-      if (element.relation?.expr && element.dbConfig?.source) {
-        apiInput.fields['listTable']['query'] = element.relation.expr.replace(
-          '${dbConfig.source}',
-          `'${element.dbConfig.source}'`,
-        );
+      if (element.relation?.expr) {
+        if (element.dbConfig?.source) {
+          apiInput.fields['listTable']['query'] = element.relation.expr.replace(
+            '${dbConfig.source}',
+            `'${element.dbConfig.source}'`,
+          );
+        } else {
+          apiInput.fields['listTable']['query'] = element.relation.expr;
+        }
       }
 
       if (element.relation?.queryKey) {
@@ -161,6 +168,8 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       'callDropdownCta fvalue for dropdown',
       this.element,
       event.value,
+      'getmodel ',
+      this.getModel,
       this.ids,
     );
     this.idFvalue = event.value;
@@ -174,7 +183,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         return this.getObjectById(key)?.key;
       });
     }
-
+    this.element.fValue = this.idFvalue;
     this.onChange(this.idFvalue);
   }
   getObjectById(id: string) {
@@ -190,16 +199,41 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     );
   }
   writeValue(input: any) {
+    console.log('Write value in form ', input);
     this.element.fValue = input;
+    this.getModel = input;
     // console.log("$dropdownd writeValue fvalue", this.element.fValue, input);
   }
 
   onChange = (input: any) => {
-    // console.log('$dropdownd WRx  ITE VALUE', input);
+    console.log('$dropdownd VALUE onchange', input);
   };
 
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
+
+  trackByKey(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.key;
+  }
+  setValue(value: any) {
+    this.element.fValue = value;
+    if (this.element.cta) {
+      this.element['resourceId'] = this.resourceId;
+      this.commonService.callCta(this.element);
+    }
+  }
+  giveValueOptionsLabel(value: string) {
+    let label: any = '';
+    if (this.element.valueOptions) {
+      this.element.valueOptions?.forEach((option: FieldInterface) => {
+        if (option.key == value) {
+          label = option.label;
+        }
+      });
+      return label;
+    }
+  }
 }

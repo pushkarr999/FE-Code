@@ -41,7 +41,11 @@
     }"
   >
     <ng-container
-      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
+      *ngFor="
+        let item of getObjectValues(gridsterPolicy);
+        let i = index;
+        trackBy: trackById
+      "
     >
       <div
         class="grid-stack-item centerItem"
@@ -125,7 +129,8 @@
                   'DROPDOWN' &&
                 item.type != 6 &&
                 item.type != 7 &&
-                item.type != 8
+                item.type != 8 &&
+                item.type != 9
               "
             ></app-dropdown>
             <app-dropdown
@@ -138,7 +143,10 @@
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DROPDOWN' &&
-                (item.type == 6 || item.type == 7 || item.type == 8)
+                (item.type == 6 ||
+                  item.type == 7 ||
+                  item.type == 8 ||
+                  item.type == 9)
               "
             ></app-dropdown>
             <app-checkbox

@@ -1,4 +1,13 @@
-<div class="canvasContainer">
+<div
+  class="canvasContainer"
+  [ngClass]="
+    element !== undefined &&
+    (VISIBLITY_ENUM[element['1240'].visibility] == 'SHOW_ONLY_HEADER' ||
+      VISIBLITY_ENUM[element['1240'].visibility] == 'SHOW_BOTH_HEADER_AND_BODY')
+      ? 'canvasWithHeader'
+      : ''
+  "
+>
   <div
     *ngIf="
       element !== undefined &&
@@ -14,18 +23,24 @@
       <!-- [customStyle]="canvasTheme" -->
       <mat-icon
         [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        style="width: 16px"
         [svgIcon]="'save'"
         (click)="onSubmit()"
         class="buttonState"
       ></mat-icon>
       <mat-icon
         [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        style="width: 16px"
         [svgIcon]="'refresh'"
         class="buttonState"
       ></mat-icon>
       <!-- <mat-icon [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }" [svgIcon]="'kebab'"
       class="buttonState"></mat-icon> -->
-      <app-icon [element]="settingElement"></app-icon>
+      <app-icon
+        [resourceId]="element._id || ''"
+        style="width: 16px"
+        [element]="settingElement"
+      ></app-icon>
       <!-- [customStyle]="canvasTheme" -->
     </div>
   </div>
@@ -44,7 +59,11 @@
       {{index}} {{item.value.label}}
     </ng-container> -->
     <ng-container
-      *ngFor="let item of getObjectValues(element.childs); let i = index"
+      *ngFor="
+        let item of getObjectValues(element.childs);
+        let i = index;
+        trackBy: trackByFieldViewId
+      "
     >
       <div
         class="grid-stack-item widget"
@@ -84,6 +103,7 @@
         >
           <app-widget-renderer
             [policy]="item"
+            [canvasId]="element.key"
             [element]="widgetPolicies[item._id].view"
             [viewMapId]="item.viewMapId"
             *ngIf="
@@ -97,5 +117,8 @@
         </div>
       </div>
     </ng-container>
+  </div>
+  <div *ngIf="isLoading" class="overlayContainer">
+    <div class="overlayLoader"></div>
   </div>
 </div>

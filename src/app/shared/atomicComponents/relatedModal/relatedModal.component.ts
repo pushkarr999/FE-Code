@@ -142,7 +142,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: {
-        fieldListTable: {
+        listTable: {
           label: 1,
           key: 1,
           type: 1,
@@ -167,7 +167,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('this is new result', result);
-        result.result.data.fieldListTable.forEach((field: FieldInterface) => {
+        result.result.data.listTable.forEach((field: FieldInterface) => {
           let existingField: any = {
             // ...field,
             // icon: TYPE_ENUM[field.type as number] || 'string',
@@ -311,5 +311,10 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (!isNotPresent(item.cta) && !editMode) {
       this.commonService.callCta(item);
     }
+  }
+
+  trackById(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item._id;
   }
 }

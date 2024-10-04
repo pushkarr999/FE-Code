@@ -8,9 +8,9 @@
       ></mat-icon>
       <a
         [ngClass]="
-          i === visibleCrumbs.length - 1 ? 'leadingCrumb' : 'trailingCrumb'
+          i === visibleCrumbs.length - 1 ? 'leadingCrumb' : item.url != ''? 'trailingCrumb': 'accordionCrumb'
         "
-        (click)="onClick(item)"
+        (click)="onClick(item, i, 'visible')"
         [matMenuTriggerFor]="item.label == '...' ? menu : null"
         >{{
           item.label && item.label.length > 25
@@ -29,9 +29,13 @@
       <mat-menu class="matMenu" #menu="matMenu">
         <div
           class="menuItem"
-          *ngFor="let element of hiddenCrumbs"
-          (click)="onClick(element)"
+          *ngFor="let element of hiddenCrumbs; let j = index"
+          (click)="onClick(element, j, 'hidden')"
         >
+        <mat-icon
+        class="breadcrumbIcon"
+        [svgIcon]="getIcon(element, 0)"
+      ></mat-icon>
           <a class="hiddenCrumbs">{{
             element.label && element.label.length > 25
               ? (element.label | slice: 0 : 22) + "..."

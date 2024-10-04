@@ -34,7 +34,6 @@ export class PaginatorComponent implements AfterViewInit {
       this.endItemNo = this.itemCount;
     }
     if (this.startItemNo > this.endItemNo) this.startItemNo = this.endItemNo;
-    console.log('itemss', this.startItemNo, this.endItemNo);
   }
 
   ngAfterViewInit() {

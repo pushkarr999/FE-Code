@@ -3,16 +3,30 @@
   *ngIf="widgetTypeId !== '' && widgetTypeId !== '00000003'"
   [id]="'widget' + widgetCardId"
   style="height: 100%; width: 100%"
+  [ngClass]="isError ? 'shiftUp' : ''"
 ></div>
-
 <div
+  class="cardData"
   *ngIf="
     widgetTypeId == '00000003' &&
     widgetData?.options?.series &&
     widgetData?.options?.series?.data
   "
 >
-  <div *ngFor="let data of widgetData.options.series.data">
-    {{ data.name }}:{{ data.value }}
+  <div
+    *ngFor="let data of widgetData.options.series.data"
+    class="disable-select value"
+    [customStyle]="widgetData"
+  >
+    {{ data.value }}
   </div>
+</div>
+<!-- <ng-template #elseBlock>
+  <div>
+    NA
+  </div>
+</ng-template> -->
+<div class="noDataFound" *ngIf="isError">No Data Found</div>
+<div *ngIf="isLoading" class="overlayContainer">
+  <div class="overlayLoader"></div>
 </div>

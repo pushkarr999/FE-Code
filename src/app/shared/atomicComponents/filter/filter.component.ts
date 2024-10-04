@@ -25,7 +25,10 @@ import {
   makeGridsterPolicy,
   newGETFormat,
 } from 'src/app/utilities/helpers';
-import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
+import {
+  EnumInterface,
+  IFilter,
+} from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
@@ -297,7 +300,7 @@ export class FilterComponent {
   activatedRouteSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
   loading: boolean = false;
-  filter!: { [key: string]: any };
+  filter!: IFilter;
 
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -315,7 +318,7 @@ export class FilterComponent {
       },
     );
 
-    console.log('on initt', structuredClone(this.element));
+    console.log('on init', structuredClone(this.element));
     //! Do not remove this
     // this.getViewMap('00000009');
     this.pageListenerSubscription = this.commonService
@@ -336,7 +339,7 @@ export class FilterComponent {
     if (!!this.filter && this.filter['searchText'] != undefined) {
       this.element.fValue = this.filter['searchText'];
     }
-
+    this.savedFilter = this.filter;
     console.log('Filter value in component ', this.filter);
   }
   ngOnDestroy() {
@@ -539,7 +542,10 @@ export class FilterComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       actionType: 3,
-      key: this.viewMapKey,
+      key:
+        this.element.key != 'FILTER123'
+          ? this.element.key
+          : `searchBox${this.collection}`,
       source: this.collection,
       viewType: 3,
     };

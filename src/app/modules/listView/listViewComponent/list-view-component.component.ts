@@ -27,6 +27,7 @@ import { Subscription } from 'rxjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-recource-modal.component';
+import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
 
 @Component({
   selector: 'app-list-view-component',
@@ -389,7 +390,7 @@ export class ListViewComponent implements OnInit {
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
   collection!: string;
   viewMapKey!: string;
@@ -491,6 +492,7 @@ export class ListViewComponent implements OnInit {
   ]);
 
   columnWidth = 100;
+  groupId = 1;
   element = this.gridsterPolicy['body']['childs'];
   ngOnInit() {
     // this.collection = this.route;
@@ -509,7 +511,7 @@ export class ListViewComponent implements OnInit {
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      },
+      }
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
@@ -573,7 +575,7 @@ export class ListViewComponent implements OnInit {
           console.log(
             this.activeGroupbyPage,
             'fvalueee asdasd from getgroupby',
-            filteredObject,
+            filteredObject
           );
           // if (groupp.length != 0) this.currGrp = groupp[0];
           this.commonService.setSelectedGroupBy(filteredObject);
@@ -582,6 +584,18 @@ export class ListViewComponent implements OnInit {
           // this.applyFilter(this.filterObj)
           console.log('applying filter ffilterobj', this.filterObject);
         }
+
+        // console.log(
+        //   this.activeGroupbyPage,
+        //   'fvalueee asdasd from getgroupby',
+        //   filteredObject,
+        // );
+        // // if (groupp.length != 0) this.currGrp = groupp[0];
+        // this.commonService.setSelectedGroupBy(filteredObject);
+        // this.commonService.setExpansionOpenGroupBy(filteredObject);
+        // // this.filterObj = filteredObject;
+        // // this.applyFilter(this.filterObj)
+        // console.log('applying filter ffilterobj', this.filterObject);
       });
 
     //! WRITE LOGIC TO CHANGE PAGE
@@ -718,20 +732,20 @@ export class ListViewComponent implements OnInit {
           'Value in get Expansion open groupby ',
           structuredClone(value),
           ' curr group ',
-          this.currGrp,
+          this.currGrp
         );
         const previousSelectedGroupBy = this.commonService.getSelectedGroupBy();
         console.log('Previous selected groupby ', previousSelectedGroupBy);
         if (previousSelectedGroupBy != undefined) {
           this.commonService.setPreviousSelectedGroupBy(
-            previousSelectedGroupBy,
+            previousSelectedGroupBy
           );
         }
         // else {
         //   this.commonService.setPreviousSelectedGroupBy(value);
         // }
         this.gridsterPolicy['body'] = structuredClone(
-          this.gridsterPolicy['body'],
+          this.gridsterPolicy['body']
         );
         this.filterObj = value.groupby;
         const groupp = value.groupby.groupBy.split(' ');
@@ -857,7 +871,7 @@ export class ListViewComponent implements OnInit {
 
         if (tableKeys !== undefined && tableKeys.length > 0) {
           // query = 'state eq 0'; //! DONT KNOW WHY THIS WAS THERE PLEASE CHECK
-          query = `orgs_id in ['${userCredentials.orgId}']`; //To get data wrt to orgs id
+          // query = `orgs_id in ['${userCredentials.orgId}']`; //To get data wrt to orgs id
           // query = '';
           // [
           //   // [tableKeys[0], 'skip', this.activePage - 1],
@@ -895,7 +909,7 @@ export class ListViewComponent implements OnInit {
       },
       (error) => {
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -905,13 +919,13 @@ export class ListViewComponent implements OnInit {
     fieldviews_id: string[],
     skip: string,
     limit: string,
-    sort: string,
+    sort: string
   ) {
     console.log(
       'input in get view data....',
       structuredClone(skip),
       structuredClone(limit),
-      this.tableKeys,
+      this.tableKeys
     );
 
     let projectionTemp = projection;
@@ -923,12 +937,12 @@ export class ListViewComponent implements OnInit {
       '',
       skip,
       limit,
-      sort,
+      sort
     );
     console.log(
       'newFIELDDATA IN GETVIEWDATA',
       newFieldFormat,
-      structuredClone(this.filterObj),
+      structuredClone(this.filterObj)
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -958,7 +972,7 @@ export class ListViewComponent implements OnInit {
       console.log(
         'group......',
         // structuredClone(newFieldFormat[this.tableKeys[0]]['groupBy']),
-        structuredClone(this.grpArr),
+        structuredClone(this.grpArr)
       );
     } else {
       this.grpArr = [];
@@ -980,7 +994,7 @@ export class ListViewComponent implements OnInit {
       structuredClone(newFieldFormat),
       structuredClone(this.tableKeys),
       'filterObj>>',
-      structuredClone(this.filterObj),
+      structuredClone(this.filterObj)
     );
 
     const data = {
@@ -1020,7 +1034,7 @@ export class ListViewComponent implements OnInit {
             '$DATA ',
             result.result.data,
             this.isGroupPage,
-            this.isPageChange,
+            this.isPageChange
           );
           // if (result.result.data['deviceCount']) {
           //   this.resourceCount = result.result.data['deviceCount'];
@@ -1031,7 +1045,7 @@ export class ListViewComponent implements OnInit {
         }
         if (!this.isPageChange && !this.isGroupPage) {
           this.gridsterPolicy['header'] = structuredClone(
-            this.viewMap.header,
+            this.viewMap.header
           ) as any;
           makeGridsterPolicy(
             this.gridsterPolicy['header'],
@@ -1040,7 +1054,7 @@ export class ListViewComponent implements OnInit {
             result.result.data,
             this.resourceCount, //pass deviceCount here
             this.resourcePerPage, //pass items per page hardcode 50
-            this.activePage, //always first page is 1 while init
+            this.activePage //always first page is 1 while init
           );
         } else {
           for (let headerKey in this.gridsterPolicy['header']) {
@@ -1103,7 +1117,7 @@ export class ListViewComponent implements OnInit {
           this.activePage, //always first page is 1 while init
           this.commonService,
           this.sfgData.type,
-          this.filterObj,
+          this.filterObj
         );
         // console.log("to be added in groupby element", result);
 
@@ -1136,13 +1150,13 @@ export class ListViewComponent implements OnInit {
               this.sfgData.type,
               this.filterObj,
               this.activeGroupbyPage,
-              this.groupResourceCount,
+              this.groupResourceCount
             );
             console.log(
               'Updated fValue in getViewData ',
               updatedFValue,
               this.activeGroupbyPage,
-              this.groupResourceCount,
+              this.groupResourceCount
             );
             this.gridsterPolicy['body'][bd].fValue = updatedFValue;
           }
@@ -1158,7 +1172,7 @@ export class ListViewComponent implements OnInit {
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),
-          structuredClone(this.groupByElements),
+          structuredClone(this.groupByElements)
         );
         this.commonService.setMagicModeLoaderListener(false);
         this.commonService.setTableDataLoader(false);
@@ -1170,7 +1184,7 @@ export class ListViewComponent implements OnInit {
         this.commonService.setTableDataLoader(false);
 
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -1182,6 +1196,9 @@ export class ListViewComponent implements OnInit {
         switch (functionName) {
           case 'addResourceModal':
             this.addResourceModal(element);
+            break;
+          case 'inviteModal':
+            this.inviteModal(element);
             break;
           case 'getData':
             this.getData(element);
@@ -1205,7 +1222,6 @@ export class ListViewComponent implements OnInit {
   onPanelClosed(group: any) {
     console.log('Panel closed:', group);
   }
-
   groupByClicked(gb: any = '') {
     // this.groupByApplied = !this.groupByApplied;
     // console.log(
@@ -1220,7 +1236,7 @@ export class ListViewComponent implements OnInit {
       'Apply filter in groupby clicked ',
       this.applyFilterObj,
       this.currGrp,
-      structuredClone(this.grpArr),
+      structuredClone(this.grpArr)
     );
     if (this.currGrp !== undefined) {
       let queryToBeExtended = secondLevelObj.query;
@@ -1230,7 +1246,7 @@ export class ListViewComponent implements OnInit {
           queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} exists false`;
         } else {
           queryToBeExtended = `(${queryToBeExtended}) and ${this.currGrp} eq ${
-            Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+            typeof gb.value == 'string' ? `'` + gb.value + `'` : gb.value
           }`;
         }
         // queryToBeExtended + ' and ' + this.currGrp + " eq " + Number(gb.value) + gb.value + "'";
@@ -1239,7 +1255,7 @@ export class ListViewComponent implements OnInit {
           queryToBeExtended = `${this.currGrp} exists false`;
         } else {
           queryToBeExtended = `${this.currGrp} eq ${
-            Number.isInteger(gb.value) ? gb.value : `'` + gb.value + `'`
+            typeof gb.value === 'string' ? `'` + gb.value + `'` : gb.value
           }`;
         }
         // this.currGrp + " eq '" + gb.value + "'";
@@ -1288,6 +1304,28 @@ export class ListViewComponent implements OnInit {
       // });
     }
   }
+  inviteModal(element: any) {
+    if (!this.isMagicModeEnabled) {
+      element['collection'] = this.collection;
+      console.log('element for invite popup', element);
+
+      const deleteDialog = this.dialog.open(InviteModalComponent, {
+        height: '265px',
+        width: '250px',
+        data: element,
+      });
+
+      // deleteDialog.afterClosed().subscribe((result: any) => {
+      //   if (!!result && result.action === 'delete') {
+      //     console.log(
+      //       'query to be deleted...',
+      //       structuredClone(result.element)
+      //     );
+      //     this.commonService.updateDeleteFilterListener(result.element);
+      //   }
+      // });
+    }
+  }
 
   getData(element: FieldInterface) {
     this.tableData = structuredClone(this.groupByData);
@@ -1297,7 +1335,7 @@ export class ListViewComponent implements OnInit {
     console.log(
       'apply filter in list view',
       structuredClone(obj),
-      structuredClone(this.filterObj),
+      structuredClone(this.filterObj)
     );
     if (!this.applyFilterObj) this.applyFilterObj = obj;
 
@@ -1415,7 +1453,7 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      },
+      }
     );
   }
 
@@ -1458,7 +1496,7 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      },
+      }
     );
   }
 }

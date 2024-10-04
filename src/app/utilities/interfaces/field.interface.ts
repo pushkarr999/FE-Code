@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+  parent?: string;
   gridKey?: string;
   allowedView?: string[];
   type?: number;
@@ -140,4 +141,5 @@ export default interface FieldInterface {
   systemField?: boolean;
   defaultView?: number;
   resourceId?: string;
+  canvasId?: string;
 }

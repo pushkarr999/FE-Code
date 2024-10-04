@@ -1,4 +1,8 @@
 .labelContainer {
+  min-width: 100%;
+  max-width: 100%;
+  justify-content: space-between;
+  display: flex;
   .label,
   .labelValue {
     // position: fixed;
@@ -6,9 +10,9 @@
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
-    width: 23ch;
-    max-width: 23ch;
-    min-width: 23ch;
+    // width: 23ch;
+    // max-width: 23ch;
+    // min-width: 23ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
@@ -27,6 +31,12 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+  }
+
+  .labelAndIcon {
+    display: flex;
+    max-width: 23ch;
+    width: 17.6ch;
   }
 
   .copyContainer {

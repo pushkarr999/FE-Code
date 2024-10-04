@@ -19,6 +19,7 @@ export class ButtonComponent {
   @Input() element!: FieldInterface;
   @Input() insideAccordion: boolean = false;
   @Input() resourceId: string = '';
+  @Input() canvasId: string = '';
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
@@ -44,18 +45,14 @@ export class ButtonComponent {
   }
 
   callCta(item: FieldInterface, event: Event) {
-    console.log('Item in button ', item);
     if (!this.isLoading) {
       console.log('clicked..', item, this.resourceId);
 
       // this.isLoading = !this.isLoading;
 
-      const editMode = this.commonService.getEditMode();
-
       this.isMenuOpen = !this.isMenuOpen;
 
       if (
-        editMode &&
         item.cta !== undefined &&
         item.cta['click'].detail.url == 'closeMagic'
       ) {
@@ -75,6 +72,14 @@ export class ButtonComponent {
       if (
         item.cta !== undefined &&
         item.cta['click'].detail.url == 'removeWidget'
+      ) {
+        item['resourceId'] = this.resourceId;
+        item['canvasId'] = this.canvasId;
+        this.commonService.callCta(item);
+        console.log('Remove Widget Called');
+      } else if (
+        item.cta !== undefined &&
+        item.cta['click'].detail.url == 'addWidgetModalInDetail'
       ) {
         item['resourceId'] = this.resourceId;
         this.commonService.callCta(item);

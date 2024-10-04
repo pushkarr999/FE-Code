@@ -350,6 +350,14 @@ export class IconRegistryService {
         '../assets/images/kebab.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'flowView',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/flowView.svg', //svg resource
+      ),
+    );
+
     this.iconRegistry.addSvgIcon(
       'modalcross',
       this.sanitizer.bypassSecurityTrustResourceUrl(
@@ -360,6 +368,12 @@ export class IconRegistryService {
       'navbar',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/navbar.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'calender',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/calender.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(
@@ -738,6 +752,55 @@ export class IconRegistryService {
       'move',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/move.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'dashboards',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/dashboards.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'fieldviews',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fieldviews.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'orgs',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/orgs.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'devicetypes',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/devicetypes.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'widgets',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/widgets.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'widgettypes',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/widgettypes.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'viewmaps',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/viewmaps.svg', //svg resource
       ),
     );
   }

@@ -22,10 +22,10 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
   const arr1 = [
     breadcrumb[0],
     { label: '...', url: '/dummy' },
-    ...breadcrumb.slice(-9),
+    ...breadcrumb.slice(-7),
   ];
 
-  const arr2 = breadcrumb.slice(1, -9);
+  const arr2 = breadcrumb.slice(1, -7);
 
   // this.visibleCrumbs = arr1;
   // this.hiddenCrumbs = arr2;
@@ -44,7 +44,7 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
           key,
           structuredClone(obj),
           structuredClone(obj[key]),
-          !isNotPresent(obj[key])
+          !isNotPresent(obj[key]),
         );
       }
       if (!isNotPresent(obj[key])) {
@@ -68,8 +68,9 @@ export const makeGridsterPolicy = (
   commonService?: CommonService,
   type: string | null = null,
   currentGroup: any = null,
+  parent: any = null,
 ) => {
-  console.log('Policy before updating ', structuredClone(policy), type);
+  console.log('Policy before updating ', structuredClone(policy), type, parent);
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -77,13 +78,17 @@ export const makeGridsterPolicy = (
     const fieldViewIndex = fieldViews.findIndex((fieldView: FieldInterface) => {
       return fieldView._id == policy[element].fieldviews_id;
     });
-    if (fieldViewIndex != -1 && fieldIndex != -1 ) {
+    if (fieldViewIndex != -1 && fieldIndex != -1) {
       policy[element] = {
         ...policy[element],
         ...fieldViews[fieldViewIndex].view,
       };
     }
     if (fieldIndex != -1) {
+      if (parent != null) {
+        fields[fieldIndex].parent = parent;
+        console.log('added parent', parent, fields[fieldIndex]);
+      } // adding parent label if available
       // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
       if (
         fields[fieldIndex].edit?.isEditable &&
@@ -201,6 +206,9 @@ export const makeGridsterPolicy = (
     }
     policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
     if (policy[element].childs) {
+      // console.log('added parent present',policy[element]);
+
+      let parent = policy[element].label;
       makeGridsterPolicy(
         policy[element].childs || {},
         fields,
@@ -210,6 +218,9 @@ export const makeGridsterPolicy = (
         resourceCount,
         activePage,
         commonService,
+        null,
+        null,
+        parent,
       );
     }
     if (fields[fieldIndex] !== undefined && fields[fieldIndex].type == 7) {
@@ -350,8 +361,6 @@ export const addDataToFvalue = (
   return fValue;
 };
 
-
-
 export const addAffectee = (policy: any) => {
   // Helper function to recursively traverse policy object
   function traverseFields(fields: any, parentKey: string | null = null) {
@@ -360,10 +369,12 @@ export const addAffectee = (policy: any) => {
 
       // Check the visible condition for dependentField
       if (field.visible?.condition?.dependentField?.length > 0) {
-        field.visible.condition.dependentField.forEach((dependentKey: string) => {
-          // Find the matching key in the whole policy
-          addAffecteeToMatchingFields(policy, dependentKey, field.key);
-        });
+        field.visible.condition.dependentField.forEach(
+          (dependentKey: string) => {
+            // Find the matching key in the whole policy
+            addAffecteeToMatchingFields(policy, dependentKey, field.key);
+          },
+        );
       }
 
       // Check the edit condition for dependentField
@@ -382,11 +393,15 @@ export const addAffectee = (policy: any) => {
   }
 
   // Function to add or update the 'affectee' property
-  function addAffecteeToMatchingFields(policy: any, dependentKey: string, affecteeKey: string) {
+  function addAffecteeToMatchingFields(
+    policy: any,
+    dependentKey: string,
+    affecteeKey: string,
+  ) {
     function searchAndAddAffectee(obj: any) {
       Object.keys(obj).forEach((fieldId) => {
         const field = obj[fieldId];
-        
+
         // Check if the key matches the dependentKey
         if (field.key === dependentKey) {
           if (!field.affectee) {
@@ -413,9 +428,7 @@ export const addAffectee = (policy: any) => {
   // Start the traversal for body and header
   traverseFields(policy.body);
   traverseFields(policy.header);
-}
-
-
+};
 
 export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
   console.log('EVALUATING CONDITION', field, data);
@@ -429,7 +442,7 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
       field.edit.condition.expr,
       newData,
     );
-    console.log('EVALUATING edit CONDITION', functionExpression,newData);
+    console.log('EVALUATING edit CONDITION', functionExpression, newData);
 
     field.canEdit = field?.edit?.isEditable && functionExpression;
   }
@@ -463,7 +476,7 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
       newData,
     );
     console.log('EVALUATING visible CONDITIONss', functionExpression);
-    // field?.edit?.isEditable && 
+    // field?.edit?.isEditable &&
     // field.visible.isVisible = functionExpression //temporarily commented
     field.isVisible = functionExpression;
   }
@@ -473,7 +486,7 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
 export function evaluateFunction(func: any, data: any) {
   try {
     console.log('evaluating function in helper ', func, data);
-    const newData =  new Function(`return ${func}`)()(data);
+    const newData = new Function(`return ${func}`)()(data);
     return newData;
   } catch {
     return false;
@@ -796,8 +809,7 @@ export const getKeysFromObject = (
   tableElementKey?: string,
   tableKeys?: { key: string; elementType: number }[] | undefined,
   tableViewIds?: string[],
-  tableProjection?: any,
-  canvasKeys?: any
+  canvasKeys?: any,
 ) => {
   if (mapObject !== undefined) {
     for (let obj in mapObject) {
@@ -840,7 +852,7 @@ export const getKeysFromObject = (
               mapObject[obj].key,
               tableKeys,
               tableViewIds,
-              canvasKeys
+              canvasKeys,
             );
           } else if (mapObject[obj].elementType == 3) {
             console.log('Found a canvas key', mapObject);
@@ -850,6 +862,10 @@ export const getKeysFromObject = (
               !canvasKeys.includes(mapObject[obj].key)
             )
               canvasKeys.push(mapObject[obj].key);
+            if (canvasKeys == undefined) {
+              canvasKeys = [];
+              canvasKeys.push(mapObject[obj].key);
+            }
             keys[mapObject[obj].key] = 1;
             getKeysFromObject(
               mapObject[obj].childs,
@@ -858,7 +874,7 @@ export const getKeysFromObject = (
               '',
               tableKeys,
               tableViewIds,
-              canvasKeys
+              canvasKeys,
             );
           } else {
             keys[mapObject[obj].key] = 1;
@@ -869,7 +885,7 @@ export const getKeysFromObject = (
               '',
               tableKeys,
               tableViewIds,
-              canvasKeys
+              canvasKeys,
             );
           }
         } else {
@@ -880,7 +896,7 @@ export const getKeysFromObject = (
             '',
             tableKeys,
             tableViewIds,
-            canvasKeys
+            canvasKeys,
           );
         }
       } else {
@@ -888,7 +904,6 @@ export const getKeysFromObject = (
           !isNotPresent(mapObject[obj].elementType) &&
           mapObject[obj].elementType == 1
         ) {
-          console.log('TABLEKEYS ', mapObject[obj]);
           keys[mapObject[obj].key] = {};
           tableKeys?.push({
             key: mapObject[obj].key,
@@ -903,7 +918,7 @@ export const getKeysFromObject = (
 export const getFieldViewsOfCanvas = (
   viewMap: any,
   canvasKey: string,
-  fieldViewsId: any
+  fieldViewsId: any,
 ) => {
   if (viewMap !== undefined) {
     for (let obj in viewMap) {
@@ -934,7 +949,7 @@ export const getKeysFromViewMap = (
   tableKeys?: { key: string; elementType: string }[] | any,
   tableViewIds?: string[],
   tableProjection?: any,
-  canvasKeys?: any
+  canvasKeys?: any,
 ) => {
   if (!isNotPresent(viewMap['header'])) {
     let header: { [key: string]: viewMapHelperInterface } = viewMap['header'];
@@ -945,8 +960,7 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
-      canvasKeys
+      canvasKeys,
     );
   }
   if (!isNotPresent(viewMap['body'])) {
@@ -958,8 +972,7 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
-      canvasKeys
+      canvasKeys,
     );
   }
   if (!isNotPresent(viewMap['footer'])) {
@@ -971,8 +984,7 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
-      canvasKeys
+      canvasKeys,
     );
   }
   return [keys, fieldviews, tableKeys, tableViewIds, canvasKeys];
@@ -1059,7 +1071,7 @@ export const insertIntoViewMap = (
 export const insertOptionsAndDataIntoWidget = (
   policy: any,
   widgetKey: string,
-  options: any
+  options: any,
 ) => {
   if (policy !== undefined) {
     let keys = Object.keys(policy);
@@ -1512,7 +1524,7 @@ function canFit(
   cols: number,
   rows: number,
   parentWidth: number,
-  parentHeight: number
+  parentHeight: number,
 ): boolean {
   // Check if the rectangle goes out of bounds
   if (x + cols > parentWidth || y + rows > parentHeight) return false;
@@ -1535,7 +1547,7 @@ function markOccupied(
   x: number,
   y: number,
   cols: number,
-  rows: number
+  rows: number,
 ) {
   for (let i = y; i < y + rows; i++) {
     for (let j = x; j < x + cols; j++) {
@@ -1555,11 +1567,11 @@ export function insertRectangles(
     maxCols: number;
     minRows: number;
     maxRows: number;
-  }[]
+  }[],
 ): (widgetLayout | null)[] {
   // Initialize a grid to keep track of occupied cells
   const grid: boolean[][] = Array.from({ length: parentHeight }, () =>
-    Array(parentWidth).fill(false)
+    Array(parentWidth).fill(false),
   );
   // Mark existing children rectangles as occupied in the grid
   for (const child of children) {
@@ -1597,7 +1609,7 @@ export function insertRectangles(
             newWidth,
             newHeight,
             parentWidth,
-            parentHeight
+            parentHeight,
           )
         ) {
           foundPosition = {
@@ -1630,4 +1642,50 @@ export function insertRectangles(
     }
   }
   return placedRectangles;
+}
+
+export function findAndInsertWidgetViewMaps(
+  widgetViewMaps: any,
+  completeViewMap: any,
+  result: any,
+) {
+  for (let key in completeViewMap) {
+    if (completeViewMap.hasOwnProperty(key)) {
+      // If the object has a 'viewMapId', push it to the array
+      if (completeViewMap[key] && completeViewMap[key].viewMapId) {
+        result.push(completeViewMap[key].viewMapId);
+      }
+
+      // Recursively search the 'childs' property if it exists
+      if (completeViewMap[key] && completeViewMap[key].childs) {
+        findAndInsertWidgetViewMaps(
+          widgetViewMaps,
+          completeViewMap[key].childs,
+          result,
+        );
+      }
+    }
+  }
+}
+
+export function returnFieldPresentInViewMap(fieldId: string, policy: any): any {
+  for (let key in policy) {
+    if (policy.hasOwnProperty(key)) {
+      // If the object has the 'fieldId', return it
+      if (key === fieldId) {
+        return policy[key];
+      }
+
+      // Recursively search the 'childs' property if it exists
+      if (policy[key] && policy[key].childs) {
+        const result = returnFieldPresentInViewMap(fieldId, policy[key].childs);
+        if (result !== undefined) {
+          return result; // Return only if the field is found in the recursive call
+        }
+      }
+    }
+  }
+
+  // Return undefined if no match is found after checking all levels
+  return undefined;
 }

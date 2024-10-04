@@ -3,6 +3,13 @@
   class="listView"
   [ngStyle]="{
     visibility: gridInitialized ? 'visible' : 'hidden',
+    height:
+      (emptyTable && !magicModeEnabled) || isLoading
+        ? '32px'
+        : sfgData.type == 'group'
+          ? 'stretch'
+          : (dataSource.data.length + 1) * 32 + 8 + 'px',
+    'max-height': magicModeEnabled ? '87vh' : '85vh',
   }"
 >
   <!-- height:
@@ -32,14 +39,14 @@
       }"
       #header
     >
-      <div id="emptyColumn" class="emptyColumn" *ngIf="printHeader"></div>
+      <!-- <div id="emptyColumn" class="emptyColumn" *ngIf="printHeader"></div> -->
       <div
         id="emptyTableSpace"
         class="emptyTableSpace"
         [ngStyle]="{ width: magicModeEnabled ? '' : '0px' }"
       ></div>
       <div
-        class="grid-stack-item"
+        class="grid-stack-item tableColumns"
         [ngClass]="
           magicModeEnabled && column.value.key !== 'check' && !itemSelected
             ? 'hoverClass'

@@ -1,0 +1,78 @@
+.disable-select {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard */
+}
+.overlayContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+}
+.overlayLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: calc(50% - 50px);
+  left: calc(50% - 50px);
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.overlayLoader:before,
+.overlayLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+.noDataFound {
+  color: #adb5bd;
+  font-family: Poppins;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 130%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  top: -100%;
+}
+.cardData {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  height: 100%;
+  flex-direction: column;
+}
+.value {
+  white-space: nowrap;
+  width: 100%;
+  max-width: 8ch;
+  min-width: 8ch;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: flex;
+  justify-content: flex-end;
+}
+.shiftUp {
+  top: -100%;
+  z-index: -1;
+}

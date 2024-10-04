@@ -12,6 +12,7 @@ export class IconComponent {
   @Input() element!: FieldInterface;
   @Input() selected: any;
   @Input() resourceId: string = '';
+  @Input() canvasId: string = '';
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
   gridsterOptions = {
@@ -70,8 +71,6 @@ export class IconComponent {
 
   constructor(private commonService: CommonService) {}
   ngOnInit() {
-    console.log('iconlivin', this.element);
-
     if (this.element.hasOwnProperty('childs')) {
       for (let childs in this.element['childs']) {
         if (this.element['childs'][childs] !== undefined) {
