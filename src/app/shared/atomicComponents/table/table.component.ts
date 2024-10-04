@@ -1744,7 +1744,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.key !== 'check' &&
         column.key !== 'kebabMenu'
       ) {
-        column.label = row['_id'];
+        column.label = row['name'];
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
         this.commonService.callCta(column);

@@ -26,6 +26,7 @@ export class CommonService {
   breadcrumb: BreadcrumbInterface[] = [];
   visibleCrumb: BreadcrumbInterface[] = [];
   hiddenCrumb: BreadcrumbInterface[] = [];
+  poppedItem: BreadcrumbInterface[] = [];
   tabIndexes: { [key: string]: number } = {};
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
@@ -692,25 +693,32 @@ export class CommonService {
     return this.breadcrumbListener.asObservable();
   }
 
-  setBreadcrumb(breadcrumb: BreadcrumbInterface[]) {
+  setBreadcrumb(
+    breadcrumb: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[],
+  ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].label === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
     // }
+    console.log('local entered set', breadcrumb);
+
     this.breadcrumb = breadcrumb;
     this.visibleCrumb = this.breadcrumb;
-    if (breadcrumb.length > 10) {
+    if (poppedItemArr) this.poppedItem = poppedItemArr;
+    if (breadcrumb.length > 8) {
       const someArray = modifyBreadcrumb(this.breadcrumb);
       this.visibleCrumb = someArray[0];
       this.hiddenCrumb = someArray[1];
     }
+    console.log('local final state', this.breadcrumb, this.visibleCrumb);
 
     try {
       console.log('got some solution..', structuredClone(this.breadcrumb));
       if (this.breadcrumb.length > 0) {
-        localStorage.setItem(
-          'lastElement',
-          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1]),
-        );
+        localStorage.setItem('lastBreadcrumb', JSON.stringify(this.breadcrumb));
+      }
+      if (this.poppedItem.length > 0) {
+        localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
       }
     } catch (error) {
       console.log('got an error..');

@@ -209,7 +209,6 @@ export class MagicNavigationComponent implements OnInit {
       });
     this.collectionChangedFlag = false;
   }
-
   collectionChanged(event: Event) {
     console.log('$event ', event);
     console.log(

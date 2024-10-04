@@ -284,9 +284,11 @@ export const keysToInsertInsideScreen: string[] = [
   'childs',
   'fValue',
   'canEdit',
+  'type',
   'key',
   '_id',
   'fieldviews_id',
+  'parent',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -411,6 +413,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   8: 'DROPDOWN_WITH_MULTISELECT',
   9: 'MAGIC_ICON_BUTTON',
   10: 'SINGLE_CHECKBOX',
+  11: 'ICON_BUTTON',
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
@@ -462,12 +465,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visible: {
           isVisible: true,
         },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-        },
+        theme:
+          '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\n}',
         layout: {
           rows: 1,
           cols: 1,
@@ -746,14 +745,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
           cols: 1,
         },
         fIcon: 'devices',
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'padding-left': '0.5rem',
-          gap: '0.5rem',
-        },
+        theme:
+          '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\nmargin:0px;\n}',
       },
       '900': {
         defaultView: 1,
@@ -845,14 +838,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visible: {
           isVisible: true,
         },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'padding-left': '0.5rem',
-          gap: '0.5rem',
-        },
+        theme:
+          '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\n}',
         layout: {
           rows: 1,
           cols: 1,

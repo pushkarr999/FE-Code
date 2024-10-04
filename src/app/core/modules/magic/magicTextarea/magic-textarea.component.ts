@@ -438,7 +438,6 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             height: '2rem !important',
             width: '5rem !important',
             color: '#30D5C8',
-
             position: 'absolute',
             right: '1.5rem',
           },

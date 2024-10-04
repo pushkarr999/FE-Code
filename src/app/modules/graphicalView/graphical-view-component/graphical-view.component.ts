@@ -1401,11 +1401,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       });
       console.log('$WIDGET FIELDVIEWS ', fieldViews);
 
-      console.log(
-        '$widget Viewmpa ',
-        structuredClone(this.widgetsViewMapPerCard),
-        structuredClone(this.widgetCardFields),
-      );
       //construct viewMap of widgets according to data
       viewMapIds.forEach((widgetCardId: any, index: number) => {
         let widgetCardField = this.widgetCardFields.filter(
