@@ -256,7 +256,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -435,12 +435,12 @@ export class CommonService {
   getWidgetDragStart() {
     return this.widgetDragStart.asObservable();
   }
-  getPassError() {
-    return this.passwordError.asObservable();
-  }
-
   setWidgetDragStart(event: Event, el: GridHTMLElement) {
     this.widgetDragStart.next({ event: event, element: el });
+  }
+
+  getPassError() {
+    return this.passwordError.asObservable();
   }
   setLoginToken(token: string, type: string = 'emailLogin') {
     this.loginToken = token;
@@ -507,7 +507,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -699,7 +699,7 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem(
           'lastElement',
-          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1]),
+          JSON.stringify(this.breadcrumb[this.breadcrumb.length - 1])
         );
       }
     } catch (error) {
