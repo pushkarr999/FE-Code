@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { TYPE_ENUM_ICON } from 'src/app/utilities/constants/constants';
@@ -20,6 +21,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
   isLoading: boolean = false;
   existingFieldList: any[] = [];
   collection!: string;
+  toggledExpressionBuilderOperatorSubscription!: Subscription;
   // expression: any = ['deviceListTable', 'limit', 1];
   // expression: any = [
   //   'and',
@@ -136,6 +138,10 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
   ) {}
 
+  ngOnDestroy() {
+    if (this.toggledExpressionBuilderOperatorSubscription)
+      this.toggledExpressionBuilderOperatorSubscription.unsubscribe();
+  }
   ngOnInit(): void {
     console.log('elementData ', this.elementData);
     // this.expressionBuilderArray = transformExpression(this.expression);

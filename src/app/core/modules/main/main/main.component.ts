@@ -53,7 +53,7 @@ import { LoginComponent } from '../../auth/login/login.component';
   styleUrls: ['./main.component.scss'],
 })
 export class MainComponent {
-  pageListener: any;
+  pageListener!: Subscription;
   constructor(
     private commonService: CommonService,
     private activatedRoute: ActivatedRoute,
@@ -77,6 +77,8 @@ export class MainComponent {
   selectedElement!: FloatingWindowInterface;
   isLoading: Boolean = false;
   magicModeLoader: boolean = false;
+  magicModeToggleSubscription!: Subscription;
+  getSelectSubscription!: Subscription;
   editMode: boolean = false;
   viewMap!: ViewMapInterface;
   fieldViewIds: string[] = [];
@@ -1105,7 +1107,7 @@ export class MainComponent {
     body: {},
     footer: {},
   };
-
+  getCtaSubscription!: Subscription;
   magicModeTopNavGridsterOptions: GridsterConfig = {
     gridType: GridType.Fixed,
     compactType: CompactType.None,
@@ -1304,6 +1306,12 @@ export class MainComponent {
   }
 
   ngOnDestroy() {
+    if (this.getSelectSubscription) this.getSelectSubscription.unsubscribe();
+    if (this.magicModeToggleSubscription)
+      this.magicModeToggleSubscription.unsubscribe();
+    if (this.getCtaSubscription) this.getCtaSubscription.unsubscribe();
+    if (this.pageListener) this.pageListener.unsubscribe();
+
     if (this.magicModeLoaderSubscription)
       this.magicModeLoaderSubscription.unsubscribe();
   }
@@ -1354,7 +1362,7 @@ export class MainComponent {
     this.breadcrumb = this.commonService.breadcrumb;
     console.log('Breadcrumb in the start', this.breadcrumb);
 
-    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
+    this.getCtaSubscription = this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       const editMode = this.commonService.getEditMode();
       if (
         element.cta &&
@@ -1420,21 +1428,33 @@ export class MainComponent {
           this.breadcrumb,
           url,
           queryParams,
-          this.commonService?.poppedItem[0]
+          this.commonService?.poppedItem[0],
         );
 
         //resetting breadcrumb and also checking for accordion parent then adding
         if (element.type == 12) {
+          console.log('setbready', url, this.commonService.poppedItem);
 
-          console.log('setbready',url,  (this.commonService.poppedItem));
-          
-          if(this.commonService.poppedItem.length != 0 &&
-             queryParams.collection == this.commonService?.poppedItem[this.commonService.poppedItem.length -1]?.params.collection &&
-             url == this.commonService?.poppedItem[this.commonService.poppedItem.length -1].url
-             ){console.log('for setbreadyaaaay');
-              let poppeditems : BreadcrumbInterface [] = this.breadcrumb
-              this.commonService.poppedItem = poppeditems;
-              console.log('modelresetstore', this.breadcrumb, this.commonService.poppedItem);
+          if (
+            this.commonService.poppedItem == undefined ||
+            this.commonService.poppedItem.length == 0 ||
+            (queryParams.collection !=
+              this.commonService?.poppedItem[
+                this.commonService.poppedItem.length - 1
+              ]?.params.collection &&
+              url !=
+                this.commonService?.poppedItem[
+                  this.commonService.poppedItem.length - 1
+                ].url)
+          ) {
+            console.log('for setbreadyaaaay');
+            let poppeditems: BreadcrumbInterface[] = this.breadcrumb;
+            this.commonService.poppedItem = poppeditems;
+            console.log(
+              'modelresetstore',
+              this.breadcrumb,
+              this.commonService.poppedItem,
+            );
           }
 
           this.breadcrumb = [];
@@ -1457,9 +1477,8 @@ export class MainComponent {
 
           this.setBreadCrumb(element, url, queryParams);
           element['stroke'] = true;
-        }
-        else{
-          let poppedItems : BreadcrumbInterface []= [];
+        } else {
+          let poppedItems: BreadcrumbInterface[] = [];
           this.setBreadCrumb(element, url, queryParams, poppedItems);
           element['stroke'] = true;
         }
@@ -1472,7 +1491,7 @@ export class MainComponent {
         //     structuredClone(this.commonService.breadcrumb),
         //   );
         // }
-        
+
         // this.setBreadCrumb(element, url, queryParams);
         // element['stroke'] = true;
       }
@@ -1515,7 +1534,7 @@ export class MainComponent {
       }
     });
 
-    this.commonService
+	this.magicModeToggleSubscription =    this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean') {
@@ -1527,7 +1546,7 @@ export class MainComponent {
           this.sourceCollection = element['source'];
       });
 
-    this.commonService
+    this.getSelectSubscription = this.commonService
       .getSelectListener()
       .subscribe((element: { field: FieldInterface; action: string }) => {
         this.selectedElement = element;
@@ -1540,7 +1559,12 @@ export class MainComponent {
     //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar
     // }, 100);
   }
-  setBreadCrumb(element: any, url: any, queryParams: any, popped?: BreadcrumbInterface []) {
+  setBreadCrumb(
+    element: any,
+    url: any,
+    queryParams: any,
+    popped?: BreadcrumbInterface[],
+  ) {
     const crumb = { label: element.label, url: url, params: queryParams };
 
     this.breadcrumb = this.commonService.breadcrumb;
@@ -1556,7 +1580,7 @@ export class MainComponent {
     if (!this.breadcrumb.length || crumb.url != lastCrumb.url) {
       this.breadcrumb.push(crumb);
       console.log('breadcrumb init', structuredClone(this.breadcrumb));
-      this.commonService.setBreadcrumb(this.breadcrumb,popped);
+      this.commonService.setBreadcrumb(this.breadcrumb, popped);
     }
   }
   serialize(obj: any): string {
@@ -2406,9 +2430,9 @@ export class MainComponent {
                 queryParams,
               );
 
-              let poppeditem :BreadcrumbInterface[] = []
-              this.breadcrumb=[]
-              this.commonService.setBreadcrumb(this.breadcrumb,poppeditem)
+              let poppeditem: BreadcrumbInterface[] = [];
+              this.breadcrumb = [];
+              this.commonService.setBreadcrumb(this.breadcrumb, poppeditem);
 
               if (this.firstElement._id) {
                 let elementKey = this.firstElement._id;

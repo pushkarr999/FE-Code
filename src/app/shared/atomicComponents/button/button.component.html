@@ -30,6 +30,7 @@
     [svgIcon]="element.fIcon"
     *ngIf="element.fIcon && !isLoading"
     [ngClass]="{
+      'strokeClasss' : element.selected ,
       'save-button-color': element.key === 'saveCurrentFilter',
       closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     }"

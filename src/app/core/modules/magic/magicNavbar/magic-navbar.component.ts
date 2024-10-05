@@ -1452,6 +1452,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     }
     this.getExistingFields();
+
     if (this.checkTypeExist() && !this.router.url.includes('navbar'))
       this.getTypes();
     this.loadNavGrid();

@@ -28,6 +28,12 @@ export class AppComponent {
     //   }
     // })
   }
+
+  ngOnDestroy() {
+    if (this.magicToggleSubscription)
+      this.magicToggleSubscription.unsubscribe();
+  }
+
   ngOnInit() {
     this.iconRegistryService.registerIconsFromSVG();
 

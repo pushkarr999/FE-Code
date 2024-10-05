@@ -64,6 +64,39 @@
     justify-content: center;
   }
 }
+.no-data {
+  height: 5rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: Poppins;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(173, 181, 189, 1);
+}
+::ng-deep .no-data .mat-pseudo-checkbox {
+  display: none; /* Hide the checkbox for the empty option */
+}
+::ng-deep .mdc-list-item__primary-text {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-wrap: nowrap !important;
+}
+::ng-deep.mat-mdc-select-placeholder {
+  width: 20ch;
+  display: inline-block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--body-light) !important;
+  font-family: Poppins;
+  font-size: 0.75rem;
+  line-height: 130% !important;
+  text-align: left;
+}
+::ng-deep .mat-mdc-select-value {
+  display: flex;
+}
 
 ::ng-deep .mdc-text-field--outlined {
   --mdc-outlined-text-field-focus-outline-color: var(
@@ -93,8 +126,8 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px no-repeat,
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px
+      no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
   animation: l13 1s infinite linear;
@@ -126,4 +159,62 @@
 .icon {
   width: 1.5rem;
   cursor: pointer;
+}
+
+.overlayContainer {
+  position: relative;
+  // top: -36px;
+  background: #fff;
+  width: 100%;
+  height: calc(15rem - 48px);
+}
+.hideOption {
+  display: none;
+}
+
+.buttonLoader {
+  position: absolute;
+  top: calc(50% - 8px);
+  left: calc(50% - 8px);
+
+  width: 1rem;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px
+      no-repeat,
+    conic-gradient(#0000 30%, #326ee9);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
+  animation: l13 1s infinite linear;
+}
+
+@keyframes l13 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+::ng-deep {
+  .mat-pseudo-checkbox {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+    border-radius: 3px !important;
+    margin-bottom: 3px !important;
+  }
+  .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
+  .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+    background: #326ee9;
+  }
+  .mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked::after {
+    position: absolute;
+    content: "";
+    width: 0.5rem !important;
+    height: 0.2rem !important;
+    top: 0px !important;
+    transform: rotate(-45deg);
+    left: 1px !important;
+    border: 2px solid white;
+    border-right: none;
+    border-top: none;
+  }
 }

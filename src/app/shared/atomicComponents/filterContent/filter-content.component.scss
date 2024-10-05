@@ -117,11 +117,11 @@
   box-shadow: 0px 2px 4px 0px #0000001f;
   padding-left: 1rem;
 }
-
+//! Don't know why width was given, for now commenting
 .filterContainerInMagicMode {
   // border: 1px solid grey;
-  width: 640px !important; //calculate this dynamically
-  max-width: 640px !important;
+  // width: 640px !important; //calculate this dynamically
+  // max-width: 640px !important;
   display: flex;
   flex-direction: column;
 }
@@ -365,11 +365,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0px 2px 4px 0px #0000001f;
+  box-shadow: 0px 10px 10px -10px #0000001f;
 }
 
 .sections {
-  border: 1px solid #eaf1f8;
+  border-right: 1px solid #eaf1f8;
 }
 
 .chipsContainer {
@@ -429,3 +429,9 @@
 .footerGrid {
   box-shadow: 0px -1px 4px 0px #0000001f;
 }
+
+// .headerIconSave{
+//   width: 0.9rem;
+//   height: 0.9rem;
+//   margin-top: 3px;
+// }

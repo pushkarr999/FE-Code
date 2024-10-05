@@ -48,6 +48,22 @@ export class TableGroupByComponent {
       structuredClone($group),
     );
     console.log('Group while panel opened not structuredclone ', $group);
+    // this.panelOpenedEvent.emit(group);
+
+    // $group['paginator'] = {
+    //   fValue: $group.count,
+    //   itemPerPage: 5,
+    //   pageNumber: 1,
+    //   type: 'group',
+    // };
+    // if (!$group.check) {
+    //   if ($group.parent == undefined) {
+    //     this.commonService.setSelectedGroupBy(null);
+    //     this.commonService.setPreviousSelectedGroupBy(null);
+    //   }
+    //   this.commonService.setExpansionOpenGroupBy($group);
+    //   // this.expanded = true;
+    // }
   }
 
   panelClosed(group: any) {
@@ -165,11 +181,12 @@ export class TableGroupByComponent {
     $event.stopPropagation();
     $group['paginator'] = {
       fValue: $group.count,
-      itemPerPage: 4,
+      itemPerPage: 5,
       pageNumber: 1,
       type: 'group',
     };
     console.log('$group by', structuredClone($group.check));
+    this.updateAllHeights(false, null);
     if (!$group.check) {
       // $group.check=structuredClone($group.check)
       if ($group.parent == undefined) {

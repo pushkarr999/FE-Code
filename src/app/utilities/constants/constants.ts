@@ -7,6 +7,10 @@ export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
+export const NAME_PATTERN = '^[a-zA-z ]{3,50}$';
+export const ORG_PATTERN = '^[a-zA-Z0-9. ]{3,25}$';
+export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$';
+export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
 
 export const VIEW_MAP_TYPE: EnumInterface = {
   0: 'NAVBAR',
@@ -284,7 +288,7 @@ export const keysToInsertInsideScreen: string[] = [
   'key',
   '_id',
   'fieldviews_id',
-  'parent'
+  'parent',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -1036,7 +1040,7 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000001': {
     rows: 5,
     cols: 5,
-    minCols: 2,
+    minCols: 4,
     maxCols: 12,
     minRows: 4,
     maxRows: 12,
@@ -1048,6 +1052,10 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000003': {
     rows: 3,
     cols: 3,
+    minCols: 4,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
   },
 };
 
@@ -1287,7 +1295,7 @@ export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
 export const API_SUCCESS = [200, 201, 202, 204, 205, 206, 207];
 export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429];
 export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
-  minCols: 2,
+  minCols: 4,
   maxCols: 12,
   minRows: 4,
   maxRows: 12,

@@ -120,7 +120,7 @@ export class BackendService {
 
     return this.http.post<{
       message: string;
-    }>(backendUrl + 'delete', data, { headers });
+    }>(backendUrl + 'v2/delete', data, { headers });
   }
 
   getToken(data: any): Observable<any> {
@@ -174,6 +174,21 @@ export class BackendService {
     return this.http.post<{
       message: string;
     }>(backendUrl + 'auth/login', data, {
+      headers,
+      observe: 'response',
+    });
+  }
+
+  register(data: any, params: any): Observable<any> {
+    console.log('dataaa in register', data, params);
+    const accessToken = params.token;
+    // const accessToken = getObj('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+    headers = headers.append('Authorization', 'Bearer ' + accessToken);
+    return this.http.post<{
+      message: string;
+    }>(backendUrl + 'auth/register', data, {
       headers,
       observe: 'response',
     });

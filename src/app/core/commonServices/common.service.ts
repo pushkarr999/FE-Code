@@ -44,6 +44,8 @@ export class CommonService {
   dbConfig!: any;
   accessToken!: string;
   resourceId!: string;
+  verifyData!: string;
+  verifyParams!: string;
   widgetData: any = {};
   refreshToken!: string;
   authDetail!: any;
@@ -164,6 +166,14 @@ export class CommonService {
 
   getWidgetData() {
     return this.widgetData;
+  }
+  setVerifyData(data: any, params: any) {
+    this.verifyData = data;
+    this.verifyParams = params;
+    console.log('setverifydata', this.verifyData, data, params);
+  }
+  getVerifyData() {
+    return [this.verifyData, this.verifyParams];
   }
 
   setResourceID(value: string) {
@@ -683,33 +693,31 @@ export class CommonService {
     return this.breadcrumbListener.asObservable();
   }
 
-  setBreadcrumb(breadcrumb: BreadcrumbInterface[], poppedItemArr?: BreadcrumbInterface[]) {
+  setBreadcrumb(
+    breadcrumb: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[],
+  ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].label === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
     // }
     console.log('local entered set', breadcrumb);
-    
+
     this.breadcrumb = breadcrumb;
     this.visibleCrumb = this.breadcrumb;
-    if(poppedItemArr)
-    this.poppedItem = poppedItemArr
+    if (poppedItemArr) this.poppedItem = poppedItemArr;
     if (breadcrumb.length > 8) {
       const someArray = modifyBreadcrumb(this.breadcrumb);
       this.visibleCrumb = someArray[0];
       this.hiddenCrumb = someArray[1];
     }
-    console.log('local final state',this.breadcrumb,this.visibleCrumb);
-    
+    console.log('local final state', this.breadcrumb, this.visibleCrumb);
 
     try {
       console.log('got some solution..', structuredClone(this.breadcrumb));
       if (this.breadcrumb.length > 0) {
-        localStorage.setItem(
-          'lastBreadcrumb',
-          JSON.stringify(this.breadcrumb),
-        );
+        localStorage.setItem('lastBreadcrumb', JSON.stringify(this.breadcrumb));
       }
-      if(this.poppedItem.length > 0){
+      if (this.poppedItem.length > 0) {
         localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
       }
     } catch (error) {

@@ -18,7 +18,7 @@ export class FlowViewComponent implements OnInit, OnDestroy {
   constructor(
     private sanitizer: DomSanitizer,
     private commonService: CommonService,
-    private cdr: ChangeDetectorRef // Inject ChangeDetectorRef
+    private cdr: ChangeDetectorRef, // Inject ChangeDetectorRef
   ) {}
 
   // Function to sanitize the URL

@@ -171,12 +171,6 @@ export class UiBuilderComponent {
   >();
 
   ngOnInit(): void {
-    console.log(
-      '...inside init',
-      this.gridsterPolicy,
-      this.gridKey,
-      structuredClone(this.element)
-    );
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -197,7 +191,6 @@ export class UiBuilderComponent {
           query: string;
           groupBy: string;
         }) => {
-          console.log('Get apply filter in ui builder ', keysWithOperators);
           this.keysWithOperators = keysWithOperators;
         }
       );
@@ -820,7 +813,6 @@ export class UiBuilderComponent {
         // structuredClone(this.rowOptions),
         structuredClone(this.gridKey)
       );
-      console.log('Is magic mode ', this.isMagic);
       if (this.unitOptions !== undefined) {
         this.unitOptions.acceptWidgets = this.isMagic;
       }
@@ -1647,6 +1639,14 @@ export class UiBuilderComponent {
   }
 
   ngOnDestroy() {
+    if (this.widgetDeleteSubscription)
+      this.widgetDeleteSubscription.unsubscribe();
+    if (this.widgetDragStartSubscription)
+      this.widgetDragStartSubscription.unsubscribe();
+    if (this.widgetDragStopSubscription)
+      this.widgetDragStopSubscription.unsubscribe();
+    if (this.applyFilterSubscription)
+      this.applyFilterSubscription.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.magicModeToggleSubscription)
       this.magicModeToggleSubscription.unsubscribe();

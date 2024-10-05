@@ -64,7 +64,7 @@ export class ForgotPasswordComponent {
               title: result.body.message,
             },
           });
-          this.router.navigateByUrl('/verify');
+          this.router.navigateByUrl('/verifyMail');
         },
         (error: any) => {
           this.isLoading = false;

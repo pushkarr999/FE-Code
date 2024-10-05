@@ -485,7 +485,6 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
 
 export function evaluateFunction(func: any, data: any) {
   try {
-    console.log('evaluating function in helper ', func, data);
     const newData = new Function(`return ${func}`)()(data);
     return newData;
   } catch {

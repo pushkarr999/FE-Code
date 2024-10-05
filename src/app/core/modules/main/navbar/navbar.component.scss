@@ -18,7 +18,10 @@
 }
 
 .body {
-  height: calc(100% - 192px);
+  height: calc(100% - 214px);
+  padding-top: 20px;
+  background: #ffffff;
+  overflow: scroll !important;
 }
 .magicBody {
   height: 100%;
@@ -35,5 +38,5 @@
 }
 
 .navbarBody {
-  overflow: hidden;
+  overflow: scroll !important;
 }
