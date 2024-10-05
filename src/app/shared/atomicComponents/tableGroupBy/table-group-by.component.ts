@@ -273,6 +273,7 @@ export class TableGroupByComponent {
       type: 'group',
     };
     console.log('$group by', structuredClone($group.check));
+    this.updateAllHeights(false, null);
     if (!$group.check) {
       // $group.check=structuredClone($group.check)
       if ($group.parent == undefined) {

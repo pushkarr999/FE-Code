@@ -1668,6 +1668,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnChanges(changes: SimpleChanges) {
+    console.log('CHANgE IN TABLEDATA ', changes);
     this.setGridsterOptions();
     if (changes['columnData']) {
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
@@ -1744,7 +1745,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.key !== 'check' &&
         column.key !== 'kebabMenu'
       ) {
-        column.label = row['_id'];
+        column.label = row['name'];
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
         this.commonService.callCta(column);

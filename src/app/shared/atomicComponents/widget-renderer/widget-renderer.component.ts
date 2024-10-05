@@ -412,7 +412,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.renderer.setStyle(widgetElement, 'height', `${newHeight}px`);
     }
 
-    // return Math.floor(newHeight / cellHeight);
     return 1;
   }
 

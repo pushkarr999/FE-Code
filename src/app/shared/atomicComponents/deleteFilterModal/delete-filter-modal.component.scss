@@ -19,6 +19,17 @@
       width: 0.5rem;
       height: 1rem;
       cursor: pointer;
+      padding: 4px;
+    }
+
+    .close-icon:hover {
+      background-color: #dee2e6;
+      border-radius: 4px;
+    }
+
+    .close-icon:active {
+      background-color: #ced4da;
+      border-radius: 4px;
     }
   }
   .modalBody {

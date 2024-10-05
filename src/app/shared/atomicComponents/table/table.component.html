@@ -18,7 +18,9 @@
     [ngStyle]="{
       'overflow-y': emptyTable || isLoading ? 'hidden' : 'auto',
       'overflow-x':
-        isLoading || element.fValue[0].groupId > 0 ? 'hidden' : 'auto',
+        isLoading || element.fValue[0].groupId > 0 || emptyTable
+          ? 'hidden'
+          : 'auto',
     }"
   >
     <div
@@ -86,7 +88,7 @@
             >
               <div
                 [customStyle]="element"
-                class="tableHeaderText"
+                class="tableHeaderText tableHeaderCheckbox"
                 (click)="callCta(column.value['1240'], [], -1)"
               >
                 <input
@@ -190,7 +192,7 @@
                       </div>
 
                       <div
-                        style="padding-left: 10px !important; padding: 5px"
+                        style="padding-left: 20px !important; padding: 5px"
                         *ngIf="
                           column.value.key !== undefined &&
                           column.value['1240'].valRepresentation !==

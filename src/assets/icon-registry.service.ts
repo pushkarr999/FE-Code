@@ -803,5 +803,32 @@ export class IconRegistryService {
         '../assets/images/viewmaps.svg', //svg resource
       ),
     );
+
+    this.iconRegistry.addSvgIcon(
+      'saved_search',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/saveSearch.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'filterHeader',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/filterHeader.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'searchBar',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/searchBar.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'searchbar_filter',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/searchbar_filter.svg', //svg resource
+      ),
+    );
   }
 }

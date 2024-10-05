@@ -22,10 +22,10 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
   const arr1 = [
     breadcrumb[0],
     { label: '...', url: '/dummy' },
-    ...breadcrumb.slice(-9),
+    ...breadcrumb.slice(-7),
   ];
 
-  const arr2 = breadcrumb.slice(1, -9);
+  const arr2 = breadcrumb.slice(1, -7);
 
   // this.visibleCrumbs = arr1;
   // this.hiddenCrumbs = arr2;
@@ -68,6 +68,7 @@ export const makeGridsterPolicy = (
   commonService?: CommonService,
   type: string | null = null,
   currentGroup: any = null,
+  parent: any = null,
 ) => {
   console.log('Policy before updating ', policy, type);
   for (let element in policy) {
@@ -84,6 +85,10 @@ export const makeGridsterPolicy = (
       };
     }
     if (fieldIndex != -1) {
+      if (parent != null) {
+        fields[fieldIndex].parent = parent;
+        console.log('added parent', parent, fields[fieldIndex]);
+      } // adding parent label if available
       // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
       if (
         fields[fieldIndex].edit?.isEditable &&
@@ -201,6 +206,9 @@ export const makeGridsterPolicy = (
     }
     policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
     if (policy[element].childs) {
+      // console.log('added parent present',policy[element]);
+
+      let parent = policy[element].label;
       makeGridsterPolicy(
         policy[element].childs || {},
         fields,
@@ -210,6 +218,9 @@ export const makeGridsterPolicy = (
         resourceCount,
         activePage,
         commonService,
+        null,
+        null,
+        parent,
       );
     }
     if (fields[fieldIndex] !== undefined && fields[fieldIndex].type == 7) {
@@ -430,7 +441,7 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
       field.edit.condition.expr,
       newData,
     );
-    console.log('EVALUATING edit CONDITION', functionExpression);
+    console.log('EVALUATING edit CONDITION', functionExpression, newData);
 
     field.canEdit = field?.edit?.isEditable && functionExpression;
   }
@@ -473,9 +484,7 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
 
 export function evaluateFunction(func: any, data: any) {
   try {
-    //console.log('evaluating function in helper ', func, data);
     const newData = new Function(`return ${func}`)()(data);
-    //console.log('New data after expr ', newData);
     return newData;
   } catch {
     return false;
@@ -1443,6 +1452,24 @@ export function findFieldInPolicy(nestedObj: any, targetKey: string): any {
 
   return null;
 }
+export function findObjectByKey(data: any, searchKey: string) {
+  for (const key in data) {
+    if (data[key].key === searchKey) {
+      return data[key];
+    }
+    // If there are nested objects under 'childs', recurse into them
+    if (data[key].childs) {
+      const result: FieldInterface = findObjectByKey(
+        data[key].childs,
+        searchKey,
+      );
+      if (result) {
+        return result;
+      }
+    }
+  }
+  return null; // Return null if no match is found
+}
 
 export function showAPIStatus(data: any, result: string): any {
   let msg: any = {
@@ -1567,7 +1594,6 @@ export function insertRectangles(
     markOccupied(grid, child.x, child.y, child.cols, child.rows);
   }
   const placedRectangles: (widgetLayout | null)[] = [];
-  console.log('newRectangles', placedRectangles, newRectangles);
   // Insert new rectangles using binary search to find available positions
   for (const newRect of newRectangles) {
     const {

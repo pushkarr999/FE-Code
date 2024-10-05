@@ -301,6 +301,7 @@ export class FilterComponent {
   pageListenerSubscription!: Subscription;
   loading: boolean = false;
   filter!: IFilter;
+  noDataFound = false;
 
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -578,13 +579,16 @@ export class FilterComponent {
 
         // setTimeout(() => {
         this.commonService.setCompleteViewMap(this.completeViewMap);
-
+        this.noDataFound = false;
         this.getViewData(query, projection, fieldviews_id);
         // }, 2000);
       },
       (error) => {
+        console.log('Error status ', error.s);
         this.loading = false;
-
+        if (error.status === 404) {
+          this.noDataFound = true;
+        }
         console.log('!! error from read', error);
       },
     );
@@ -681,11 +685,15 @@ export class FilterComponent {
         //     }
         //   }
         // });
+        this.noDataFound = false;
       },
       (error) => {
         setTimeout(() => {
           this.loading = false;
         }, 200);
+        if (error.status === 404) {
+          this.noDataFound = true;
+        }
         console.log('!! error from read', error);
       },
     );

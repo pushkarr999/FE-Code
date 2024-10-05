@@ -32,6 +32,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   @Input() isIcon: boolean = false;
   @Input() resourceId: string = '';
+  isError: boolean = false;
   placeHolder!: string;
   isDropdownLoaded: boolean = false;
   selectedIds: string[] = [];
@@ -63,6 +64,13 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     } else {
       this.element['isMultiSelect'] = false;
     }
+    if (
+      this.element.type != 9 &&
+      this.element.type != 6 &&
+      this.element.type != 8
+    ) {
+      this.isDropdownLoaded = true;
+    }
     console.log(
       'MULTISELECT OF DROPDOWN: ',
       this.element['isMultiSelect'],
@@ -92,14 +100,16 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     }
   }
   callAPI(element: FieldInterface) {
+    console.log('CALLING API ', this.element);
     if (
-      !this.isDropdownLoaded &&
+      (this.isError || !this.isDropdownLoaded) &&
       (element.type == 6 ||
         element.type == 3 ||
         element.type == 8 ||
         element.type == 7 ||
         element.type == 9)
     ) {
+      this.isDropdownLoaded = false;
       console.log(
         'element in dropdown callAPI',
         element,
@@ -136,32 +146,75 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       if (element.relation?.queryKey) {
         apiInput.fields['listTable'][element.relation.queryKey] = 1;
       }
+      this.isError = false;
+      this.backendService.readv4(apiInput).subscribe(
+        (result: any) => {
+          console.log('result from dropdown API', result.result.data.listTable);
+          result.result.data.listTable = result.result.data.listTable.map(
+            (item: { _id: any; name: any; key: any; label: any }) => {
+              if (item._id && item.name) {
+                return { key: item._id, label: item.name };
+              } else if (item.key && item.label) {
+                return item;
+              } else {
+                return item;
+              }
+            },
+          );
+          element.valueOptions = result.result.data.listTable;
 
-      this.backendService.readv4(apiInput).subscribe((result: any) => {
-        console.log('result from dropdown API', result.result.data.listTable);
-        result.result.data.listTable = result.result.data.listTable.map(
-          (item: { _id: any; name: any; key: any; label: any }) => {
-            if (item._id && item.name) {
-              return { key: item._id, label: item.name };
-            } else if (item.key && item.label) {
-              return item;
-            } else {
-              return item;
-            }
-          },
-        );
-        element.valueOptions = result.result.data.listTable;
-        this.ids = result.result.data.listTable.map((item: { key: any }) => {
-          return item.key;
-        });
-        console.log(
-          'valueOptions from dropdown API',
-          result.result.data.listTable,
-          this.ids,
-        );
-        this.isDropdownLoaded = true;
-      });
+          this.ids = result.result.data.listTable.map((item: { key: any }) => {
+            return item.key;
+          });
+          console.log(
+            'valueOptions from dropdown API',
+            result.result.data.listTable,
+            this.ids,
+          );
+          this.isDropdownLoaded = true;
+        },
+        (err) => {
+          this.isDropdownLoaded = true;
+          this.isError = true;
+          this.element.valueOptions = [];
+        },
+      );
+    } else {
+      // this.element.valueOptions = this.sortValueOptions(
+      //   this.element.valueOptions,
+      //   this.element.fValue
+      // );
+      console.log(
+        'element.valueOptions ',
+        this.element.type,
+        this.element.valueOptions,
+      );
     }
+  }
+  sortValueOptions(valueOptions: any, fValue: string[]): any {
+    valueOptions = structuredClone(valueOptions);
+    return valueOptions.slice().sort((a: any, b: any) => {
+      const indexA = fValue.indexOf(a.key);
+      const indexB = fValue.indexOf(b.key);
+
+      // If both are in fvalue, maintain their relative order in fvalue
+      if (indexA !== -1 && indexB !== -1) {
+        return indexA - indexB;
+      }
+
+      // If only a is in fvalue, it comes first
+      if (indexA !== -1) {
+        return -1;
+      }
+
+      // If only b is in fvalue, it comes first
+      if (indexB !== -1) {
+        return 1;
+      }
+
+      // Otherwise, maintain original order
+      return 0;
+    });
   }
   callDropDownCta(event: MatSelectChange, dropdown: FieldInterface) {
     console.log(
@@ -206,7 +259,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   }
 
   onChange = (input: any) => {
-    // console.log('$dropdownd WRx  ITE VALUE', input);
+    console.log('$dropdownd VALUE onchange', input);
   };
 
   registerOnChange(onChange: any) {

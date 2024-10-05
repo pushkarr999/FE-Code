@@ -8,17 +8,19 @@
       class="dropdownLabel"
       *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
       [ngClass]="{ 'disabled-label': !element.canEdit || magicModeEnabled }"
-      >{{ element.label
-      }}<span
-        *ngIf="
-          element.label &&
-          element.label.length > 0 &&
-          element.visibility != VISIBILITY_ENUM['VALUE']
-        "
-      >
-        :
-      </span></label
-    ><mat-icon
+      >{{ element.label }}</label
+    >
+    <span
+      class="colon"
+      *ngIf="
+        element.label &&
+        element.label.length > 0 &&
+        element.visibility != VISIBILITY_ENUM['VALUE']
+      "
+    >
+      :
+    </span>
+    <mat-icon
       *ngIf="
         element.visibility != VISIBILITY_ENUM['VALUE'] &&
         element.help &&
@@ -41,18 +43,23 @@
   >
     <div class="dropdown">
       <mat-select
+        panelClass="userConsoleDropdown"
         #dropdown
         [disabled]="!element.canEdit || magicModeEnabled"
         [(ngModel)]="getModel"
-        (openedChange)="!isDropdownLoaded && callAPI(element)"
+        (opened)="callAPI(element)"
         (selectionChange)="callDropDownCta($event, element)"
-        [placeholder]="placeHolder"
+        [placeholder]="placeHolder ? placeHolder : element.placeHolder + ''"
         [multiple]="element.type == 6 || element.type == 8"
+        disableRipple
       >
         <mat-option
-          *ngIf="element?.valueOptions?.length == 0 && !isLoading"
+          *ngIf="
+            isDropdownLoaded && element?.valueOptions?.length == 0 && !isLoading
+          "
           value="null"
-          class="matOptions"
+          class="matOptions no-data"
+          disabled
         >
           <mat-icon
             *ngIf="isLoading"
@@ -65,12 +72,19 @@
             >No Data</span
           >
         </mat-option>
-        <div *ngIf="element.valueOptions">
+        <div
+          *ngIf="element.valueOptions"
+          [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
+        >
           <div *ngFor="let data of element.valueOptions; trackBy: trackByKey">
             <mat-option [value]="data.key" *ngIf="data.label != ''">{{
               data.label
             }}</mat-option>
           </div>
+        </div>
+
+        <div class="overlayContainer" *ngIf="!isDropdownLoaded">
+          <mat-icon class="buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
         </div>
       </mat-select>
       <mat-icon
@@ -84,6 +98,7 @@
     </div>
   </mat-form-field>
 </div>
+
 <div *ngIf="isIcon" class="iconDropdown">
   <div class="valueText">
     {{ giveValueOptionsLabel(element.fValue) }}

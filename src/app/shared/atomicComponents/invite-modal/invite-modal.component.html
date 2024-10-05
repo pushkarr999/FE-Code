@@ -15,11 +15,7 @@
         ></app-textarea>
     <app-chips *ngIf="chips && chips.length > 0"
     [chips]="chips"[element]="element"></app-chips> -->
-    <div
-      class="textArea"
-      contenteditable="true"
-      (keydown.enter)="convertToChip($event)"
-    >
+    <div class="textArea">
       <div class="chip" *ngFor="let chip of chips">
         <span>{{ chip }}</span>
         <mat-icon
@@ -28,11 +24,12 @@
           class="crossIcon"
         ></mat-icon>
       </div>
+
       <input
         [(ngModel)]="inputValue"
         (keydown.enter)="convertToChip($event)"
         class="input-span"
-        placeholder="Type and press Enter"
+        placeholder="Type email and press Enter"
         [ngClass]="{ error: !emailValid }"
       />
     </div>

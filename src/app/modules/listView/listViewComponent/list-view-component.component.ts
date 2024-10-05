@@ -1175,6 +1175,8 @@ export class ListViewComponent implements OnInit {
         if (this.grpArr.length > 0) {
           this.createSfgData(this.gridsterPolicy['body']);
         }
+
+        addAffectee(this.gridsterPolicy);
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),

@@ -18,6 +18,8 @@ import {
   convertArrayToObject,
   deepMerge,
   findAndInsertWidgetViewMaps,
+  findFieldInPolicy,
+  findObjectByKey,
   flattenObj,
   getFieldViewsOfCanvas,
   getKeysFromViewMap,
@@ -47,6 +49,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   genericViewMapId: string = '';
   viewMapTypes: any = [];
   resourceType!: string;
+  navigationKey!: string;
   isGenericSelected: boolean = true;
   resourceId!: string;
   viewMapKey!: string;
@@ -226,7 +229,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isWorkflow = true;
         }
       }
-      this.commonService.setNavigationKey(params['key']);
+      if (params['key'] !== undefined) {
+        this.navigationKey = params['key'];
+        this.commonService.setNavigationKey(params['key']);
+      }
     });
 
     this.getTriggerGetViewMapSubscription = this.commonService
@@ -578,7 +584,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.fieldViews = result.result.fieldView;
           this.data = result.result.data || {};
         }
-        console.log('search result: ', result, 'viewMap ', this.viewMap);
+        console.log(
+          'search result: ',
+          result,
+          'viewMap ',
+          this.viewMap,
+          this.genericdata,
+        );
+
         // makeGridsterPolicy()
         // ! softCode this later
         if (isGeneric) {
@@ -677,6 +690,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         );
         this.commonService.setMagicModeLoaderListener(false);
         if (isGeneric) {
+          if (this.resourceId == 'addRecord') {
+            const navbarPolicyBody =
+              this.commonService.getNavbarPolicy()['body'];
+            const field = findObjectByKey(navbarPolicyBody, this.navigationKey);
+            this.genericdata['label'] = 'Add ' + field.label;
+            this.genericdata['name'] = 'Add ' + field.label;
+            console.log(
+              'NAVIGATION KEY: ',
+              field,
+              this.resourceId,
+              this.genericdata,
+            );
+          }
           this.makeGenericPolicy();
         } else this.makePolicy();
 

@@ -24,18 +24,18 @@ export class AddWidgetModalComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 12;
+  itemsPerpage: number = 20;
 
   page_element!: FieldInterface & { page_type: string };
 
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
-    placeHolder: 'Fields',
+    placeHolder: 'Search Widgets',
     page_type: 'modal',
   };
 
@@ -120,7 +120,12 @@ export class AddWidgetModalComponent {
         this.alreadyAddedWidgets.push(...widget.value);
       }
     });
+    this.getData();
+  }
+
+  getData() {
     const userCredentials = this.commonService.getUserCredentials();
+
     let listPayload = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
@@ -131,10 +136,18 @@ export class AddWidgetModalComponent {
           name: 1,
           check: 1,
           widgettypes_id: 1,
-          query: `orgs_id in ['${userCredentials.orgId}'] `, // !&& _id ne [${this.alreadyAddedWidgets}] backend is not ready for not in
+          query: `orgs_id in ['${userCredentials.orgId}'] `, // !&& _id nin [${this.alreadyAddedWidgets}] backend is not ready for not in
           sort: '',
-          limit: 'listTable limit 10',
-          skip: 'listTable skip 0',
+          // limit: 'listTable limit 10',
+          // skip: 'listTable skip 0',
+          limit: `listTable limit ${this.itemsPerpage}`,
+          skip: `listTable skip ${
+            (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+            this.itemsPerpage
+          }`,
+        },
+        paginator: {
+          query: `orgs_id in ['${userCredentials.orgId}']`,
         },
         query: '',
       },
@@ -148,6 +161,12 @@ export class AddWidgetModalComponent {
         console.log('!! response from read', result);
         let tableData = result.result.data.listTable;
         this.dataSource = [];
+        this.page_element = {
+          fValue: result.result.data.paginator,
+          itemPerPage: this.itemsPerpage,
+          pageNumber: this.activepage,
+          page_type: 'modal',
+        };
         tableData.forEach((element: any) => {
           if (!this.alreadyAddedWidgets.includes(element._id)) {
             this.dataSource.push(element);
@@ -161,8 +180,12 @@ export class AddWidgetModalComponent {
       },
       (error: any) => {
         console.log('!! error from read', error);
-      }
+      },
     );
+  }
+  triggerPageChange() {
+    this.activepage = +1;
+    this.getData();
   }
 
   close() {
@@ -181,7 +204,7 @@ export class AddWidgetModalComponent {
       let data: any = {};
 
       data[dashboardData.canvasKey] = this.alreadyAddedWidgets.concat(
-        this.selectedWidgets
+        this.selectedWidgets,
       );
 
       //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
@@ -227,9 +250,9 @@ export class AddWidgetModalComponent {
           console.log('!! error from updateAPI', error);
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.'
+            'Failed to add widget. Please try again.',
           );
-        }
+        },
       );
     }
   }
@@ -257,7 +280,7 @@ export class AddWidgetModalComponent {
           console.log(
             '!! response from getView',
             result,
-            this.alreadyAddedWidgets
+            this.alreadyAddedWidgets,
           );
           fetchedViewMaps++;
           viewMaps[widgetId] = result.result.viewmaps[0];
@@ -266,7 +289,7 @@ export class AddWidgetModalComponent {
             'These are the total viewMaps',
             viewMaps,
             selectedWidgets,
-            index
+            index,
           );
 
           if (fetchedViewMaps == selectedWidgets.length - 1) {
@@ -277,10 +300,10 @@ export class AddWidgetModalComponent {
           this.isLoading = false;
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.'
+            'Failed to add widget. Please try again.',
           );
           console.log('!! error from getViewMap', err);
-        }
+        },
       );
     });
   }
@@ -336,7 +359,7 @@ export class AddWidgetModalComponent {
         if (isError) {
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.'
+            'Failed to add widget. Please try again.',
           );
           this.commonService.setGraphicData({
             isLoading: false,
@@ -349,10 +372,10 @@ export class AddWidgetModalComponent {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.'
+          'Failed to add widget. Please try again.',
         );
         console.log('!! error from write', error);
-      }
+      },
     );
   }
 
@@ -407,7 +430,7 @@ export class AddWidgetModalComponent {
         index,
         fields[index],
         fields,
-        newPositions[index]
+        newPositions[index],
       );
 
       if (fields[index] && newPositions[index]) {
@@ -454,10 +477,10 @@ export class AddWidgetModalComponent {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.'
+          'Failed to add widget. Please try again.',
         );
         console.log('!! error from write', error);
-      }
+      },
     );
 
     console.log('These are the new positions', newPositions);
@@ -468,7 +491,7 @@ export class AddWidgetModalComponent {
     this.viewMapHelperFunction(
       viewMapUpdated.body,
       this.data.dashboard.canvasKey,
-      viewMapObjects
+      viewMapObjects,
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -503,9 +526,9 @@ export class AddWidgetModalComponent {
         console.log('!! error from updateAPI', error);
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.'
+          'Failed to add widget. Please try again.',
         );
-      }
+      },
     );
   }
 

@@ -38,10 +38,10 @@
 }
 
 .formTitleNew {
-  font-size: 10.81px;
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 14.06px;
-  color: #212529;
+  line-height: 130%;
+  color: var(--body-title, #212529);
 }
 
 .formIcons {

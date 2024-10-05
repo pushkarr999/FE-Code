@@ -25,7 +25,7 @@ export class AddRecourceModalComponent {
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 12;
+  itemsPerpage: number = 20;
 
   isLoading: boolean = true;
   singleSelected: boolean = false;
@@ -200,7 +200,10 @@ export class AddRecourceModalComponent {
           query: `orgs_id in ['${userCredentials.orgId}']`,
           sort: '',
           limit: `listTable limit ${this.itemsPerpage}`,
-          skip: `listTable skip ${(this.activepage > 0 ? this.activepage - 1 : this.activepage) * this.itemsPerpage}`,
+          skip: `listTable skip ${
+            (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+            this.itemsPerpage
+          }`,
         },
         paginator: {
           sort: 'state sort -1',

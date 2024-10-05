@@ -33,7 +33,7 @@
           class="headerIcon"
           *ngIf="ele.value.label == 'Filter'"
           mat-icon-button
-          svgIcon="filter"
+          svgIcon="filterHeader"
         ></mat-icon>
         <mat-icon
           class="headerIcon"
@@ -43,9 +43,9 @@
         ></mat-icon>
         <mat-icon
           class="headerIcon"
-          *ngIf="ele.value.label == 'Saved'"
+          *ngIf="ele.value.label == 'Saved Search'"
           mat-icon-button
-          svgIcon="save"
+          svgIcon="saved_search"
         ></mat-icon>
         <label style="margin-top: 0.1rem">{{ ele.value.label }}</label>
       </div>
@@ -139,6 +139,8 @@
                       label: filter.label,
                       visibility: 1,
                       canEdit: true,
+                      skipValidation: true,
+                      key: ele.value.key,
                     }"
                   ></app-label-text>
                   <mat-icon
@@ -171,6 +173,8 @@
                       label: group.label,
                       visibility: 1,
                       canEdit: true,
+                      skipValidation: true,
+                      key: ele.value.key,
                     }"
                   ></app-label-text>
                   <mat-icon

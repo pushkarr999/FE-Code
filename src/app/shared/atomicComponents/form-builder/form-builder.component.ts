@@ -95,7 +95,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   formFieldChangeDueToIncorrectDrop: boolean = false;
   numberOfChilds!: number;
   onMouseOverToggle: boolean = false;
-
+  resourceId!: string;
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
   selectedItem: string = ''; // which item is selected in magic mode while editing
@@ -219,6 +219,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private debounceTimeout: any;
 
   ngOnInit(): void {
+    this.resourceId = this.commonService.getResourceID();
+
     if (
       this.element['1240'].childs !== undefined &&
       this.element['1240'].childs !== null

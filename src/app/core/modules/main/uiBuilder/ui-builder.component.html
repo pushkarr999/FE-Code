@@ -78,9 +78,17 @@
         height:
           VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
             ? '100%'
-            : 'auto',
+            : VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                  'MODAL_BUTTON' ||
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                  'ACCORDION'
+              ? ''
+              : 'auto',
       }"
     >
+      <!-- VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'MODAL_BUTTON'? '':'auto' ||
+      VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'ACCORDION' ? '' : 'auto' -->
+
       <ng-container *ngIf="item.value && item.value['1240']">
         <div
           [id]="item.key + gridKey + 'ui'"
