@@ -19,6 +19,12 @@ export class IconRegistryService {
       )
     );
     this.iconRegistry.addSvgIcon(
+      'listViewFail',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/listViewFail.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
       'listBreadcrumb',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/listViewB.svg' //svg resource
