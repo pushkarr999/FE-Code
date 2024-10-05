@@ -37,6 +37,14 @@ const routes: Routes = [
       },
       {
         canActivate: [AuthGuard],
+        path: 'flow',
+        loadChildren: () =>
+          import('../../../modules/flowView/flow-view.module').then(
+            (m) => m.FlowViewModule,
+          ),
+      },
+      {
+        canActivate: [AuthGuard],
         path: 'search',
         loadChildren: () =>
           import('../../../modules/searchView/search-view.module').then(

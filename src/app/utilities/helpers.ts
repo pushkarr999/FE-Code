@@ -22,10 +22,10 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
   const arr1 = [
     breadcrumb[0],
     { label: '...', url: '/dummy' },
-    ...breadcrumb.slice(-4),
+    ...breadcrumb.slice(-9),
   ];
 
-  const arr2 = breadcrumb.slice(1, -4);
+  const arr2 = breadcrumb.slice(1, -9);
 
   // this.visibleCrumbs = arr1;
   // this.hiddenCrumbs = arr2;
@@ -350,6 +350,75 @@ export const addDataToFvalue = (
   return fValue;
 };
 
+export const addAffectee = (policy: any) => {
+  // Helper function to recursively traverse policy object
+  function traverseFields(fields: any, parentKey: string | null = null) {
+    Object.keys(fields).forEach((fieldId) => {
+      const field = fields[fieldId];
+
+      // Check the visible condition for dependentField
+      if (field.visible?.condition?.dependentField?.length > 0) {
+        field.visible.condition.dependentField.forEach(
+          (dependentKey: string) => {
+            // Find the matching key in the whole policy
+            addAffecteeToMatchingFields(policy, dependentKey, field.key);
+          },
+        );
+      }
+
+      // Check the edit condition for dependentField
+      if (field.edit?.condition?.dependentField?.length > 0) {
+        field.edit.condition.dependentField.forEach((dependentKey: string) => {
+          // Find the matching key in the whole policy
+          addAffecteeToMatchingFields(policy, dependentKey, field.key);
+        });
+      }
+
+      // Recursively check childs
+      if (field.childs) {
+        traverseFields(field.childs, field.key);
+      }
+    });
+  }
+
+  // Function to add or update the 'affectee' property
+  function addAffecteeToMatchingFields(
+    policy: any,
+    dependentKey: string,
+    affecteeKey: string,
+  ) {
+    function searchAndAddAffectee(obj: any) {
+      Object.keys(obj).forEach((fieldId) => {
+        const field = obj[fieldId];
+
+        // Check if the key matches the dependentKey
+        if (field.key === dependentKey) {
+          if (!field.affectee) {
+            field.affectee = []; // Initialize if not present
+          }
+          // Add the affecteeKey if not already present
+          if (!field.affectee.includes(affecteeKey)) {
+            field.affectee.push(affecteeKey);
+          }
+        }
+
+        // Recursively check in childs if present
+        if (field.childs) {
+          searchAndAddAffectee(field.childs);
+        }
+      });
+    }
+
+    // Start searching for the matching key in policy.body and policy.header
+    searchAndAddAffectee(policy.body);
+    searchAndAddAffectee(policy.header);
+  }
+
+  // Start the traversal for body and header
+  traverseFields(policy.body);
+  traverseFields(policy.header);
+};
+
 export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
   console.log('EVALUATING CONDITION', field, data);
   if (field.edit !== undefined && field.edit.condition !== undefined) {
@@ -395,9 +464,10 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
       field.visible.condition.expr,
       newData,
     );
-    console.log('EVALUATING visible CONDITION', functionExpression);
-
-    field.isVisible = field?.edit?.isEditable && functionExpression;
+    console.log('EVALUATING visible CONDITIONss', functionExpression);
+    // field?.edit?.isEditable &&
+    // field.visible.isVisible = functionExpression //temporarily commented
+    field.isVisible = functionExpression;
   }
   return field;
 };
@@ -409,7 +479,7 @@ export function evaluateFunction(func: any, data: any) {
     //console.log('New data after expr ', newData);
     return newData;
   } catch {
-    return data;
+    return false;
   }
 }
 
@@ -729,7 +799,6 @@ export const getKeysFromObject = (
   tableElementKey?: string,
   tableKeys?: { key: string; elementType: number }[] | undefined,
   tableViewIds?: string[],
-  tableProjection?: any,
   canvasKeys?: any,
 ) => {
   if (mapObject !== undefined) {
@@ -783,6 +852,10 @@ export const getKeysFromObject = (
               !canvasKeys.includes(mapObject[obj].key)
             )
               canvasKeys.push(mapObject[obj].key);
+            if (canvasKeys == undefined) {
+              canvasKeys = [];
+              canvasKeys.push(mapObject[obj].key);
+            }
             keys[mapObject[obj].key] = 1;
             getKeysFromObject(
               mapObject[obj].childs,
@@ -821,7 +894,6 @@ export const getKeysFromObject = (
           !isNotPresent(mapObject[obj].elementType) &&
           mapObject[obj].elementType == 1
         ) {
-          console.log('TABLEKEYS ', mapObject[obj]);
           keys[mapObject[obj].key] = {};
           tableKeys?.push({
             key: mapObject[obj].key,
@@ -878,7 +950,6 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
       canvasKeys,
     );
   }
@@ -891,7 +962,6 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
       canvasKeys,
     );
   }
@@ -904,7 +974,6 @@ export const getKeysFromViewMap = (
       '',
       tableKeys,
       tableViewIds,
-      tableProjection,
       canvasKeys,
     );
   }
@@ -1563,4 +1632,50 @@ export function insertRectangles(
     }
   }
   return placedRectangles;
+}
+
+export function findAndInsertWidgetViewMaps(
+  widgetViewMaps: any,
+  completeViewMap: any,
+  result: any,
+) {
+  for (let key in completeViewMap) {
+    if (completeViewMap.hasOwnProperty(key)) {
+      // If the object has a 'viewMapId', push it to the array
+      if (completeViewMap[key] && completeViewMap[key].viewMapId) {
+        result.push(completeViewMap[key].viewMapId);
+      }
+
+      // Recursively search the 'childs' property if it exists
+      if (completeViewMap[key] && completeViewMap[key].childs) {
+        findAndInsertWidgetViewMaps(
+          widgetViewMaps,
+          completeViewMap[key].childs,
+          result,
+        );
+      }
+    }
+  }
+}
+
+export function returnFieldPresentInViewMap(fieldId: string, policy: any): any {
+  for (let key in policy) {
+    if (policy.hasOwnProperty(key)) {
+      // If the object has the 'fieldId', return it
+      if (key === fieldId) {
+        return policy[key];
+      }
+
+      // Recursively search the 'childs' property if it exists
+      if (policy[key] && policy[key].childs) {
+        const result = returnFieldPresentInViewMap(fieldId, policy[key].childs);
+        if (result !== undefined) {
+          return result; // Return only if the field is found in the recursive call
+        }
+      }
+    }
+  }
+
+  // Return undefined if no match is found after checking all levels
+  return undefined;
 }

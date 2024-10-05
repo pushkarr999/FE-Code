@@ -147,6 +147,11 @@ td {
   cursor: pointer;
 }
 
+::ng-deep .grid-stack-item > .ui-resizable-e {
+  right: -10px !important;
+  display: block;
+}
+
 .tableHeaderText {
   text-align: left;
   padding-left: 10px;
@@ -297,6 +302,10 @@ input[type="checkbox"]:disabled {
   }
 }
 
+.tableColumns {
+  box-sizing: border-box;
+}
+
 .emptyTableSpace {
   position: absolute;
   margin-top: -34px;
@@ -316,7 +325,7 @@ input[type="checkbox"]:disabled {
   height: auto !important;
   max-height: 15rem !important;
   display: block !important;
-  overflow: hidden !important;
+  overflow-x: hidden !important;
 
   ::ng-deep.cdk-overlay-container {
     z-index: 998 !important;
@@ -361,6 +370,11 @@ input[type="checkbox"]:disabled {
 
 ::ng-deep .grid-stack > .grid-stack-item {
   min-width: 0 !important;
+}
+
+::ng-deep .grid-stack-item > .ui-resizable-e {
+  right: -10px !important;
+  display: block;
 }
 
 .tableClass {

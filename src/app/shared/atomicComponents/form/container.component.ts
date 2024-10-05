@@ -34,6 +34,7 @@ import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
   VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -724,16 +725,9 @@ export class ContainerComponent {
 
       this.containerWidgets = this.grid.getGridItems();
       this.gridInitialized = true;
-      // this.renderer.setStyle(
-      //   element,
-      //   'background-size',
-      //   `100px 62px, calc(${
-      //     100 / (this.grid.getColumn() as number)
-      //   }% + 0px) 100px, 20px 20px, 20px 20px`
-      // );
+
       console.log('Initializing gridstack', this.grid);
-      // if (this.magicModeEnabled && !this.listeningGridEvents) {
-      //   setTimeout(() => {
+
       this.gridstackEventListeners();
 
       if (!this.magicModeEnabled) this.updateGridItems();
@@ -923,16 +917,20 @@ export class ContainerComponent {
         if (h !== null) {
           h = parseInt(h);
         }
-        console.log('Changed Items', widget, x, y);
-        if (y == '0') {
+        console.log('Changed Items In Update Grid Items', widget, x, y);
+        let childElement = this.child[widget.id];
+        if (y == '0' && childElement['1240'].valRepresentation == 27) {
           this.grid.update(widget, { h: h + 2 });
-        } else {
+        } else if (childElement['1240'].valRepresentation == 27) {
           this.grid.update(widget, { h: h + 2, y: y + 2 });
+        } else {
+          this.grid.update(widget, { y: y + 2 });
         }
       });
       this.grid.batchUpdate(false);
     } else {
       this.containerFieldChangeDueMagicModeToggle = true;
+      let minusY = false;
       this.containerWidgets.forEach((widget: GridItemHTMLElement) => {
         let x = widget.getAttribute('gs-x');
         let y: any = widget.getAttribute('gs-y');
@@ -943,10 +941,14 @@ export class ContainerComponent {
         if (h !== null) {
           h = parseInt(h);
         }
-        if (y == '0') {
+        let childElement = this.child[widget.id];
+        if (y == '0' && childElement['1240'].valRepresentation == 27) {
           this.grid.update(widget, { h: h - 2 });
-        } else {
+          minusY = true;
+        } else if (y != '0' && childElement['1240'].valRepresentation == 27) {
           this.grid.update(widget, { h: h - 2, y: y - 2 });
+        } else {
+          this.grid.update(widget, { y: y - 2 });
         }
       });
     }
@@ -1513,6 +1515,8 @@ export class ContainerComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = 4;
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       this.createFields(fields, fieldViews);
     } else if (
       action === 'existingField' &&
@@ -1520,7 +1524,8 @@ export class ContainerComponent {
     ) {
       item['1240']['layout'].x = itemComponent.x;
       item['1240']['layout'].y = itemComponent.y;
-
+      item['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       this.createExistingFieldViews(itemComponent, item);
     } else {
       this.throwError('Cannot add same field twice');
@@ -1596,7 +1601,7 @@ export class ContainerComponent {
       '1240': {
         layout: item['1240'].layout,
         theme: {
-          'font-size': '12px !important',
+          // 'font-size': '12px !important',
           'font-weight': '400',
         },
       },
@@ -1687,6 +1692,9 @@ export class ContainerComponent {
           key: fieldKey,
           fieldviews_id: result.data[0].data._id,
         };
+        if (result.data[0].data.view['1240'].valRepresentation == 33) {
+          viewMapObj['elementType'] = 3;
+        }
 
         this.insertInViewMap(viewMapObj, field, result.data[0].data);
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -2137,5 +2145,10 @@ export class ContainerComponent {
           gridKey: this.gridKey,
         });
     }
+  }
+
+  trackByKey(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.key;
   }
 }

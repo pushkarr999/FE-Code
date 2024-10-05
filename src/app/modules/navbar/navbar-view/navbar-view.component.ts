@@ -9,6 +9,7 @@ import {
   newGETFormat,
 } from 'src/app/utilities/helpers';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-navbar-view',
   templateUrl: './navbar-view.component.html',
@@ -21,6 +22,7 @@ export class NavbarViewComponent {
   magicModeEnabled: any;
   isLoading: boolean = false;
   viewMapId: string = '';
+  pageListenerSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
@@ -34,6 +36,11 @@ export class NavbarViewComponent {
   };
   // { [key: string]: { [key: string]: FieldInterface; }; }
   viewMap!: ViewMapInterface;
+
+  ngOnDestroy() {
+    if (this.pageListenerSubscription)
+      this.pageListenerSubscription.unsubscribe();
+  }
   ngOnInit() {
     // this.commonService.getNavbarPolicyListener().subscribe((data)=>{
     //   console.log("DATA ",data);
@@ -48,9 +55,11 @@ export class NavbarViewComponent {
     if (this.route.url.includes('magic=true')) this.magicModeEnabled = true;
     else this.magicModeEnabled = false;
     this.getViewMap();
-    this.commonService.getPageListener().subscribe((data) => {
-      this.getViewMap();
-    });
+    this.pageListenerSubscription = this.commonService
+      .getPageListener()
+      .subscribe((data) => {
+        this.getViewMap();
+      });
     // this.commonService.getNavbarViewMapSubscription().subscribe((data:any)=>{
     //   console.log("VIEWMAP in NAVBARVIEW ",data);
 

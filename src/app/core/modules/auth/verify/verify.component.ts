@@ -208,7 +208,6 @@ export class VerifyComponent implements OnInit {
   }
   resendMail() {
     const data = this.commonService.getAuthDetail();
-    console.log('inside resend mail', data, this.isLoading);
 
     if (
       data.email &&

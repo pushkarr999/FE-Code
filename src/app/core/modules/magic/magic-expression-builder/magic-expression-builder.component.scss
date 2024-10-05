@@ -12,6 +12,7 @@
     }
     .matIcon {
       cursor: pointer;
+      font-size: 12px;
     }
     .childExpression {
       margin-left: 2rem;
@@ -36,6 +37,11 @@
     }
     .closeModal {
       cursor: pointer;
+      stroke: #e3e6e8;
+      display: flex;
+    }
+    .modalcross {
+      width: 0.75rem;
     }
   }
   .footer {
@@ -46,6 +52,7 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      font-size: 12px;
     }
   }
 }

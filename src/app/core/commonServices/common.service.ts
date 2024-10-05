@@ -7,7 +7,10 @@ import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
 import UserCredentials from 'src/app/utilities/interfaces/UserCredentials.interface';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
-import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
+import {
+  IFilter,
+  IGroupBy,
+} from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
@@ -20,9 +23,9 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 export class CommonService {
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
-  breadcrumb!: BreadcrumbInterface[];
-  visibleCrumb!: BreadcrumbInterface[];
-  hiddenCrumb!: BreadcrumbInterface[];
+  breadcrumb: BreadcrumbInterface[] = [];
+  visibleCrumb: BreadcrumbInterface[] = [];
+  hiddenCrumb: BreadcrumbInterface[] = [];
   tabIndexes: { [key: string]: number } = {};
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
@@ -42,20 +45,22 @@ export class CommonService {
   resourceId!: string;
   verifyData!: string;
   verifyParams!: string;
-  widgetData!: any;
+  widgetData: any = {};
   refreshToken!: string;
   authDetail!: any;
   orgList!: any[];
   loginToken!: string;
   loginTokenType!: string;
   rememberMe!: boolean;
-  widgetPolicies!: any;
+  widgetPolicies: any = {};
   navbarPolicy!: { [key: string]: { [key: string]: FieldInterface } };
   navigationKey!: string;
   tempFieldsAndFieldViews = {
     fields: {},
     fieldViews: {},
   };
+
+  canvasStates: { [key: string]: boolean } = {};
 
   // selectedOrgId!: string;
   // userId!: string;
@@ -80,11 +85,13 @@ export class CommonService {
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
   private fieldViewValRep = new Subject<any>();
+  private widgetDataListener = new BehaviorSubject<any>(null);
   private groupbyPaginationListener = new Subject<any>();
+  private resourceModalSearchListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
   private selectListener = new Subject<FloatingWindowInterface | any>();
-
+  private graphicViewData = new Subject<{ isLoading: boolean; data: any }>();
   //this listener is used to re-init magic-accordions
   private gridstackInit = new Subject<any>();
   private breadCrumbMargin = new Subject<number>();
@@ -111,6 +118,7 @@ export class CommonService {
   private getAccordionOpenEventListener = new Subject<any>();
   private addWidgetListener = new Subject<any>();
   private tableDataLoaderListener = new Subject<boolean>();
+  private triggerFlowChange = new Subject<string>();
   private navigationKeyListener = new BehaviorSubject<string>('');
   private navbarViewMapListener = new BehaviorSubject<any>('');
   private toggledExpressionBuilderOperatorSubscription =
@@ -124,18 +132,35 @@ export class CommonService {
   private selectedGroupBy!: IGroupBy | null;
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
-  private filter!: { [key: string]: any };
+  private filter!: IFilter;
 
   setWidgetPolicies(policies: any) {
-    this.widgetPolicies = policies;
+    for (let obj in policies) {
+      if (this.widgetPolicies[obj] == undefined) {
+        this.widgetPolicies[obj] = policies[obj];
+      }
+    }
   }
 
   getWidgetPolicies() {
     return this.widgetPolicies;
   }
 
+  setCanvasState(key: string, value: boolean) {
+    this.canvasStates[key] = value;
+    console.log('isEditable ', this.canvasStates);
+  }
+  getCanvasState(key: string) {
+    return this.canvasStates[key] || false;
+  }
+
   setWidgetData(data: any) {
-    this.widgetData = data;
+    for (let obj in data) {
+      if (this.widgetData[obj] == undefined) {
+        this.widgetData[obj] = data[obj];
+      }
+    }
+    // this.widgetData = data;
   }
 
   getWidgetData() {
@@ -161,6 +186,21 @@ export class CommonService {
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
   }
+
+  setGraphicData(value: { isLoading: boolean; data: any }) {
+    this.graphicViewData.next(value);
+  }
+  getGraphicData() {
+    return this.graphicViewData.asObservable();
+  }
+
+  getTriggerFlowChange() {
+    return this.triggerFlowChange.asObservable();
+  }
+  setTriggerFlowChange(id: string) {
+    this.triggerFlowChange.next(id);
+  }
+
   getWidgetResized() {
     return this.widgetResized.asObservable();
   }
@@ -280,6 +320,13 @@ export class CommonService {
     return this.tempFieldsAndFieldViews;
   }
 
+  setWidgetDataListener(element: any) {
+    this.widgetDataListener.next(element);
+  }
+  getWidgetDataListener() {
+    return this.widgetDataListener.asObservable();
+  }
+
   setUpdate(element: any) {
     this.updateListener.next(element);
   }
@@ -325,6 +372,14 @@ export class CommonService {
     groupBy: string;
   }) {
     this.applyFilterListener.next(value);
+  }
+
+  getResourceModalSearchListener() {
+    return this.resourceModalSearchListener.asObservable();
+  }
+
+  setResourceModalSearchListener(searchText: string) {
+    this.resourceModalSearchListener.next(searchText);
   }
 
   getCommonViewMapSubscription() {
@@ -491,13 +546,6 @@ export class CommonService {
     const rememberMe = localStorage.getItem('rememberMe');
     // const rememberMe = localStorage.getItem('rememberMe');
     let accessToken, refreshToken;
-    console.log(
-      'ACCESS ',
-      accessToken,
-      refreshToken,
-      rememberMe,
-      typeof rememberMe,
-    );
 
     if (rememberMe == 'true') {
       accessToken = localStorage.getItem('accessToken');
@@ -506,7 +554,6 @@ export class CommonService {
       accessToken = sessionStorage.getItem('accessToken');
       refreshToken = sessionStorage.getItem('refreshToken');
     }
-    console.log('ACCESS ', accessToken, refreshToken);
 
     return { accessToken, refreshToken };
   }
@@ -651,7 +698,7 @@ export class CommonService {
     // }
     this.breadcrumb = breadcrumb;
     this.visibleCrumb = this.breadcrumb;
-    if (breadcrumb.length > 6) {
+    if (breadcrumb.length > 10) {
       const someArray = modifyBreadcrumb(this.breadcrumb);
       this.visibleCrumb = someArray[0];
       this.hiddenCrumb = someArray[1];
@@ -771,6 +818,10 @@ export class CommonService {
     return this.globalSaveForms;
   }
 
+  getGlobalSaveByKey(key: string) {
+    if (this.globalSaveForms[key]) return this.globalSaveForms[key];
+  }
+
   deleteGlobalSave(key: string) {
     if (!isNotPresent(this.globalSaveForms[key]))
       delete this.globalSaveForms[key];
@@ -795,7 +846,7 @@ export class CommonService {
     return this.expansionOpenedGroupBy.asObservable();
   }
 
-  setFilter(filter: { [key: string]: any }) {
+  setFilter(filter: IFilter) {
     this.filter = filter;
   }
 

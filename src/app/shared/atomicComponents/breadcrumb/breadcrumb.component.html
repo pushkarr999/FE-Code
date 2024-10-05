@@ -1,6 +1,11 @@
 <div class="breadcrumb" [ngStyle]="{ 'margin-inline': margin + 'px' }">
   <span class="crumbText" *ngFor="let item of visibleCrumbs; let i = index">
     <span class="crumbText">
+      <mat-icon
+        class="breadcrumbIcon"
+        *ngIf="item.label != '...' && item.url != ''"
+        [svgIcon]="getIcon(item, i)"
+      ></mat-icon>
       <a
         [ngClass]="
           i === visibleCrumbs.length - 1 ? 'leadingCrumb' : 'trailingCrumb'
@@ -13,8 +18,14 @@
             : item.label
         }}</a
       >
-      <mat-icon *ngIf="i != visibleCrumbs.length - 1" svgIcon="frontArrow">
+      <mat-icon
+        *ngIf="i != visibleCrumbs.length - 1"
+        class="frontArrow"
+        svgIcon="frontArrowB"
+        [ngClass]="i === visibleCrumbs.length - 2 ? 'frontArrowActive' : ''"
+      >
       </mat-icon>
+
       <mat-menu class="matMenu" #menu="matMenu">
         <div
           class="menuItem"

@@ -12,8 +12,6 @@ export class ChipsComponent {
   iconElement!: FieldInterface;
 
   ngOnInit() {
-    console.log('chipsss', this.chips);
-
     // this.iconElement = {
     //   key: this.element.key + 'icon' || '',
     //   fValue: this.element.fIcon,

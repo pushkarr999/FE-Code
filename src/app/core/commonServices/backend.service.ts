@@ -14,26 +14,6 @@ export class BackendService {
     private commonService: CommonService,
   ) {}
 
-  // read(data: any): Observable<any> {
-  //   // const accessToken = localStorage.getItem('accessToken') as string;
-  //   let headers: HttpHeaders = new HttpHeaders();
-  //   headers = headers.append('Content-Type', 'application/json');
-  //   // headers = headers.append('token', accessToken);
-
-  //   return this.http.post<{
-  //     message: string;
-  //   }>(backendUrl + 'read', data, { headers });
-  // }
-  // readv2(data: any): Observable<any> {
-  //   // const accessToken = localStorage.getItem('accessToken') as string;
-  //   let headers: HttpHeaders = new HttpHeaders();
-  //   headers = headers.append('Content-Type', 'application/json');
-  //   // headers = headers.append('token', accessToken);
-
-  //   return this.http.post<{
-  //     message: string;
-  //   }>(backendUrl + 'newread', data, { headers });
-  // }
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -47,18 +27,6 @@ export class BackendService {
     }>(backendUrl + 'read', data, { headers });
   }
 
-  getWidgetData(data: any): Observable<any> {
-    console.log('readv4', data);
-    // const accessToken = localStorage.getItem('accessToken') as string;
-    const accessToken = this.commonService.getToken().accessToken as string;
-
-    let headers: HttpHeaders = new HttpHeaders();
-    headers = headers.append('Content-Type', 'application/json');
-    headers = headers.append('token', accessToken);
-    return this.http.post<{
-      message: string;
-    }>('http://192.168.0.116:3002/api/read', data, { headers });
-  }
   getAccessTokenFromRefresh(data: any): Observable<any> {
     console.log('GET TOKEN', data);
     // const accessToken = getObj('accessToken') as string;
@@ -220,7 +188,7 @@ export class BackendService {
     headers = headers.append('Authorization', 'Bearer ' + accessToken);
     return this.http.post<{
       message: string;
-    }>('http://192.168.0.112:3005/api/' + 'auth/register', data, {
+    }>(backendUrl + 'auth/register', data, {
       headers,
       observe: 'response',
     });

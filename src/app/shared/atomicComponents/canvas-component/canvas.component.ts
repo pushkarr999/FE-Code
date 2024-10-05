@@ -38,6 +38,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
     label: 'Graphical Component',
   };
+  isLoading: boolean = false;
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
     DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS;
   VISIBLITY_ENUM: any = {
@@ -47,15 +48,27 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   };
   settingElement: FieldInterface = {
     fValue: 'kebab',
+    theme: {
+      width: '16px',
+    },
     childs: {
       addBtn: {
         valRepresentation: 2,
         label: 'Add',
         isVisible: true,
+
         1240: {
           label: 'Add',
           valRepresentation: 2,
           visible: { isVisible: true },
+          cta: {
+            click: {
+              type: 0,
+              detail: {
+                url: 'addWidgetModalInDetail',
+              },
+            },
+          },
           layout: {
             x: 0,
             y: 0,
@@ -78,6 +91,14 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             y: 2,
             rows: 2,
             cols: 1,
+          },
+          cta: {
+            click: {
+              type: 0,
+              detail: {
+                url: 'toggleEditWidgetHeader',
+              },
+            },
           },
         },
       },
@@ -149,17 +170,21 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
         }
 
+        const isEditable = this.commonService.getCanvasState(this.element.key);
+
         let policyKeys = Object.keys(this.element.childs || {});
         this.rowOptions = {
           animate: false,
           handle: '.drag',
           disableDrag: false,
           disableResize: false,
+          staticGrid: false,
           cellHeight: 48,
           margin: '10px',
           minRow: 0,
           maxRow: 100,
           float: true,
+          alwaysShowResizeHandle: true,
           acceptWidgets: function (el) {
             let id = el.getAttribute('id') || '0';
             return (
@@ -179,7 +204,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         this.grid.disable();
 
         this.grid.column(12, 'none');
-
+        this.toggleEditWidget({
+          fValue: isEditable,
+        });
         this.gridstackEventListener();
         this.gridInitialized = true;
       }
@@ -211,8 +238,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     console.log('These are the changed keys', changedItem, changedKeys);
 
     changedKeys.forEach((key: string) => {
-      console.log('TRIGGER RESIZE');
-
+      console.log('TRIGGER RESIZE ', key);
       this.commonService.setWidgetResized(key);
       if (
         this.element.childs !== undefined &&
@@ -258,14 +284,16 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       };
 
       console.log('Update this', fieldViewData);
-
+      this.commonService.setGraphicData({ isLoading: true, data: null });
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, fieldViewResult.message),
+            showAPIStatus(fieldViewResult.data, 'Widget updated successfully'),
           );
+
+          this.commonService.setGraphicData({ isLoading: false, data: null });
 
           // this.onAddContainerItems(mainChangedItem)
           console.log('field updated', fieldViewResult);
@@ -275,7 +303,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message),
+            showAPIStatus([], 'Failed to add widget. Please try again.'),
           );
           console.log('error while updating', error);
         },
@@ -289,6 +317,9 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         const functionName: string = element.cta['click'].detail?.url;
 
         switch (functionName) {
+          case 'toggleEditWidgetHeader':
+            this.toggleEditWidgetHeader(element);
+            break;
           case 'toggleEditWidget':
             this.toggleEditWidget(element);
             break;
@@ -297,8 +328,26 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  toggleEditWidget(element: FieldInterface) {
-    if (element.fValue) this.grid.enable();
-    else this.grid.disable();
+  toggleEditWidgetHeader(element: FieldInterface) {
+    this.grid.enable();
+  }
+
+  toggleEditWidget(toggleElement: FieldInterface) {
+    console.log('This is toggleEditWidget', toggleElement);
+    if (toggleElement.fValue) {
+      this.grid.enable();
+    } else {
+      this.grid.disable();
+    }
+
+    this.commonService.setCanvasState(
+      this.element.key as string,
+      toggleElement.fValue,
+    );
+  }
+
+  trackByFieldViewId(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.fieldviews_id;
   }
 }

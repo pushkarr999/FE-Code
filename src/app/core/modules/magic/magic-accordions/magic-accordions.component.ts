@@ -252,7 +252,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: 1,
+        key: 20,
         label: 'Relation',
         canEdit: true,
       },
@@ -596,12 +596,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           el.setAttribute('key', field.key);
 
           let jsonString = JSON.stringify(field.typeId);
-
-          // Replace double quotes with single quotes to match the original format
-          if (jsonString && jsonString != undefined && jsonString != '') {
+          if (jsonString) {
+            // Replace double quotes with single quotes to match the original format
             jsonString = jsonString.replace(/"/g, "'");
+            el.setAttribute('typeId', jsonString);
           }
-          el.setAttribute('typeId', jsonString);
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }
@@ -631,5 +630,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         },
       );
     }
+  }
+
+  trackById(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item._id;
   }
 }

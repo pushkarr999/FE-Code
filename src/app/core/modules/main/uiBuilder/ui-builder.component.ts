@@ -29,8 +29,12 @@ import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
   VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
-import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
+import {
+  EnumInterface,
+  IFilter,
+} from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import {
   CompactType,
@@ -82,6 +86,7 @@ export class UiBuilderComponent {
   @Input() inlinePadding: number = 0;
   @Input() tabContainer: boolean = false;
   @Input() resourceId: string = '';
+  @Input() canvasId: string = '';
 
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
@@ -98,7 +103,7 @@ export class UiBuilderComponent {
   @Input() isFilter: boolean = false;
   @Input() isGroupBy: boolean = false;
   @Input() isSaved: boolean = false;
-  isMagic: boolean = false;
+  @Input() isMagic: boolean = false;
   child: { [key: string]: FieldInterface } = {};
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;
@@ -139,14 +144,7 @@ export class UiBuilderComponent {
   draggedItem: any;
   numberOfChilds!: number;
 
-  keysWithOperators!: {
-    filterAndGroupBy: Array<string>;
-    completeQuery: string;
-    saved_section: string;
-    searchText: string;
-    query: string;
-    groupBy: string;
-  };
+  keysWithOperators!: IFilter;
   onMouseOverToggle: boolean = false;
   droppedElement: any;
 
@@ -461,11 +459,9 @@ export class UiBuilderComponent {
         }
         console.log(
           'Applying error styles now ',
-          // styleElement.innerHTML,
-          // this.gridKey,
+          styleElement.innerHTML,
+          this.gridKey,
           this.viewMapType,
-          this.grid.el,
-          styleElement,
         );
 
         // Create a <style> element and append it to the grid.el
@@ -1655,6 +1651,14 @@ export class UiBuilderComponent {
   }
 
   ngOnDestroy() {
+    if (this.widgetDeleteSubscription)
+      this.widgetDeleteSubscription.unsubscribe();
+    if (this.widgetDragStartSubscription)
+      this.widgetDragStartSubscription.unsubscribe();
+    if (this.widgetDragStopSubscription)
+      this.widgetDragStopSubscription.unsubscribe();
+    if (this.applyFilterSubscription)
+      this.applyFilterSubscription.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
     if (this.magicModeToggleSubscription)
       this.magicModeToggleSubscription.unsubscribe();
@@ -1764,6 +1768,8 @@ export class UiBuilderComponent {
       fieldViews['1240']['layout'].y = itemComponent.y;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['layout'].cols = itemComponent.cols;
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       if (id == '3' && dropId == 'components') {
         fieldViews['1240']['layout'].rows = 2;
       }
@@ -1788,6 +1794,8 @@ export class UiBuilderComponent {
       droppedElement['1240']['layout'].y = itemComponent.y;
       droppedElement['1240']['layout'].rows = itemComponent.rows || 1;
       droppedElement['1240']['layout'].cols = itemComponent.cols || 1;
+      droppedElement['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
       console.log(
         'calling createExistingFieldViews',
@@ -1970,10 +1978,10 @@ export class UiBuilderComponent {
       canEdit: item['1240'].canEdit,
       '1240': {
         fIcon: this.gridKey == 'navBarBody' ? 'devices' : '',
-        visibility: 1,
+        visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item['1240'].layout,
         theme: {
-          'font-size': '12px !important',
+          // 'font-size': '12px !important',
           'font-weight': '400',
         },
       },
@@ -2332,5 +2340,10 @@ export class UiBuilderComponent {
         },
       );
     }
+  }
+
+  trackByFieldViewId(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.value.fieldviews_id || item.key;
   }
 }

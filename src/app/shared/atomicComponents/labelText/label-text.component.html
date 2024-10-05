@@ -1,7 +1,13 @@
 <!-- labelWithIcon: visibility == 0,
 label: visibility != 0, -->
 <div class="labelContainer">
-  <div class="labelAndIcon">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      item.visibility == VISIBILITY_ENUM['LABEL'] ||
+      item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+    "
+  >
     <label
       [ngClass]="{
         label: visibility != 0,
@@ -29,7 +35,7 @@ label: visibility != 0, -->
         element.visibility != VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
       "
       [svgIcon]="'tooltip'"
-      style="width: 1rem; height: 1.1rem; align-items: center"
+      style="height: 18px; width: 12px; align-items:center; display: flex"
       [customToolTip]="element.help"
     ></mat-icon>
   </div>

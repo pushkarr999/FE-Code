@@ -24,15 +24,13 @@
           class="crossIcon"
         ></mat-icon>
       </div>
-
       <input
         [(ngModel)]="inputValue"
         (keydown.enter)="convertToChip($event)"
         class="input-span"
-        placeholder="Type email and press Enter"
+        placeholder="Type and press Enter"
         [ngClass]="{ error: !emailValid }"
       />
-      <!-- <span *ngIf="!emailValid" class="error-message">Invalid email format</span> -->
     </div>
 
     <!-- <app-dropdown

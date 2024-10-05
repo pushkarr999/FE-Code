@@ -25,6 +25,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() element: any;
   @Input() viewMapId: string = '';
   @Input() policy: any;
+  @Input() canvasId: any;
+
+  editMode!: boolean;
 
   ctaListener!: Subscription;
 
@@ -50,6 +53,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     else return [];
   }
 
+  setBodyHeight() {
+    const bodyElement = document.getElementById(
+      this.policy._id + 'rendererBody',
+    ) as HTMLElement;
+
+    const bodyHeight = bodyElement.clientHeight;
+    console.log(
+      'setBodyHeight',
+      bodyHeight,
+      bodyHeight / 5,
+      this.gridBody.getColumn(),
+      this.gridBody.getRow(),
+    );
+    this.gridBody.cellHeight(bodyHeight / 5, true);
+  }
+
   ngOnInit() {
     let widgetData = this.commonService.getWidgetData()[this.policy._id];
     if (widgetData) {
@@ -65,6 +84,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           }
         }
       });
+    this.editMode = this.commonService.getCanvasState(
+      this.policy.key as string,
+    );
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
@@ -79,6 +101,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           case 'removeWidget':
             this.removeWidget(element);
             break;
+          case 'toggleEditWidget':
+            this.toggleEditWidget(element);
+            break;
         }
       }
     }
@@ -86,6 +111,14 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.initializeGridStack();
+  }
+  toggleEditWidget(element: FieldInterface) {
+    this.editMode = element.fValue;
+
+    this.commonService.setCanvasState(
+      this.policy.key as string,
+      element.fValue,
+    );
   }
 
   private initializeGridStack(): void {
@@ -110,10 +143,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         staticGrid: false,
         disableDrag: true,
         disableResize: true,
-        cellHeight: 48,
+        cellHeight: '48px',
         margin: 0,
-        minRow: 0,
-        maxRow: 100,
+        minRow: 1,
+        maxRow: 1,
         float: true,
         acceptWidgets: function (el) {
           let id = el.getAttribute('id') || '0';
@@ -166,10 +199,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         staticGrid: false,
         disableDrag: true,
         disableResize: true,
-        // cellHeight: auto,
+        cellHeight: 16,
         margin: 0,
-        minRow: 0,
-        maxRow: 100,
+        minRow: 5,
+        maxRow: 5,
         float: true,
         acceptWidgets: function (el) {
           let id = el.getAttribute('id') || '0';
@@ -281,6 +314,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   gridstackBodyEventListeners() {
     if (this.magicModeEnabled && this.gridBody) {
       console.log('Listening to events in form');
+      setTimeout(() => {
+        this.setBodyHeight();
+      }, 0);
+
       this.listeningGridEvents = true;
       this.gridBody.setStatic(false);
 
@@ -345,9 +382,16 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   removeWidget(element: FieldInterface) {
-    console.log('These are the info', element, this.widgetId);
-    if (element.resourceId == this.widgetId)
-      this.commonService.setWidgetDeleteListener(this.policy);
+    console.log('These are the info', element, this.widgetId, this.canvasId);
+    if (
+      element.resourceId == this.widgetId &&
+      element.canvasId == this.canvasId
+    ) {
+      let widgetCardObject = structuredClone(this.policy);
+      widgetCardObject['resourceId'] = this.widgetId;
+      widgetCardObject['canvasId'] = this.canvasId;
+      this.commonService.setWidgetDeleteListener(widgetCardObject);
+    }
   }
   calculateHeight(heightPercentage: number, id: string): number {
     // Get the body element which has the chart/widget
@@ -368,6 +412,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       this.renderer.setStyle(widgetElement, 'height', `${newHeight}px`);
     }
 
-    return Math.floor(newHeight / cellHeight);
+    return 1;
+  }
+
+  trackByFieldView(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.fieldviews_id;
   }
 }

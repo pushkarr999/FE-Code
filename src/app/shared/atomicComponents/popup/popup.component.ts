@@ -119,6 +119,29 @@ export class PopupComponent implements OnInit, AfterViewInit {
     //   key: 'close'
     //    }
   };
+
+  closePolicy: { [key: string]: any } = {
+    theme: {
+      color: '#30D5C8',
+      '--button-background-color': '#282B2E',
+      '--button-hover-color': '#3D3D3D',
+      '--button-click-color': '#181A1C',
+      '--button-disabled-color': '#636363',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    valRepresentation: 2,
+    fIcon: 'modalcross',
+    label: '',
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+    elementType: 11,
+  };
+
   footerPolicy: { [key: string]: any } = {
     layout: {
       x: 0,

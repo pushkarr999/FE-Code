@@ -53,7 +53,7 @@ import { LoginComponent } from '../../auth/login/login.component';
   styleUrls: ['./main.component.scss'],
 })
 export class MainComponent {
-  pageListener: any;
+  pageListener!: Subscription;
   constructor(
     private commonService: CommonService,
     private activatedRoute: ActivatedRoute,
@@ -77,6 +77,8 @@ export class MainComponent {
   selectedElement!: FloatingWindowInterface;
   isLoading: Boolean = false;
   magicModeLoader: boolean = false;
+  magicModeToggleSubscription!: Subscription;
+  getSelectSubscription!: Subscription;
   editMode: boolean = false;
   viewMap!: ViewMapInterface;
   fieldViewIds: string[] = [];
@@ -85,6 +87,7 @@ export class MainComponent {
   activatedRouteSubscription!: Subscription;
   magicModeLoaderSubscription!: Subscription;
   firstElement: FieldInterface | null = null;
+  firstAccordion: FieldInterface | null = null;
 
   magicModePolicy: any = {
     header: {
@@ -1104,7 +1107,7 @@ export class MainComponent {
     body: {},
     footer: {},
   };
-
+  getCtaSubscription!: Subscription;
   magicModeTopNavGridsterOptions: GridsterConfig = {
     gridType: GridType.Fixed,
     compactType: CompactType.None,
@@ -1303,6 +1306,12 @@ export class MainComponent {
   }
 
   ngOnDestroy() {
+    if (this.getSelectSubscription) this.getSelectSubscription.unsubscribe();
+    if (this.magicModeToggleSubscription)
+      this.magicModeToggleSubscription.unsubscribe();
+    if (this.getCtaSubscription) this.getCtaSubscription.unsubscribe();
+    if (this.pageListener) this.pageListener.unsubscribe();
+
     if (this.magicModeLoaderSubscription)
       this.magicModeLoaderSubscription.unsubscribe();
   }
@@ -1329,8 +1338,8 @@ export class MainComponent {
       });
 
     this.makeFloatingWindow();
-    this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
-    this.commonService.setBreadcrumb(this.breadcrumb);
+    // this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
+    // this.commonService.setBreadcrumb(this.breadcrumb);
 
     if (this.router.url.includes('magic=true')) {
       console.log('URL has Magic');
@@ -1353,7 +1362,7 @@ export class MainComponent {
     this.breadcrumb = this.commonService.breadcrumb;
     console.log('Breadcrumb in the start', this.breadcrumb);
 
-    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
+    this.getCtaSubscription = this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
       const editMode = this.commonService.getEditMode();
       if (
         element.cta &&
@@ -1456,7 +1465,7 @@ export class MainComponent {
       }
     });
 
-    this.commonService
+    this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean') {
@@ -1468,7 +1477,7 @@ export class MainComponent {
           this.sourceCollection = element['source'];
       });
 
-    this.commonService
+    this.getSelectSubscription = this.commonService
       .getSelectListener()
       .subscribe((element: { field: FieldInterface; action: string }) => {
         this.selectedElement = element;
@@ -2335,6 +2344,18 @@ export class MainComponent {
                 urlView,
                 queryParams,
               );
+              if (this.firstElement._id) {
+                let elementKey = this.firstElement._id;
+                console.log('yes', this.firstElement, this.firstAccordion);
+
+                if (
+                  this.firstAccordion?.childs &&
+                  Object.keys(this.firstAccordion.childs).includes(elementKey)
+                ) {
+                  this.setBreadCrumb(this.firstAccordion, '', {});
+                  console.log('yes1');
+                }
+              }
               this.setBreadCrumb(this.firstElement, urlView, queryParam);
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
@@ -2454,7 +2475,8 @@ export class MainComponent {
           this.firstElement = currentChild;
         } else if (
           currentChild.valRepresentation === 14 &&
-          currentChild['childs']
+          currentChild['childs'] &&
+          Object.keys(currentChild['childs']).length > 0
         ) {
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>

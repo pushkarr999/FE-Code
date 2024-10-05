@@ -27,6 +27,7 @@ import {
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
   VAL_REPRESENTATION,
+  VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import {
   insertIntoViewMap,
@@ -130,6 +131,7 @@ export class AccordionComponent implements AfterViewInit {
   onMouseOverToggle: boolean = false;
   accordionInitialzed = false;
   droppedElement: any;
+  getMagicModeToggleSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -265,9 +267,11 @@ export class AccordionComponent implements AfterViewInit {
         }
       });
 
-    this.commonService.getMagicModeToggle().subscribe((mode) => {
-      this.magicModeEnabled = mode['isMagicEnabled'] as boolean;
-    });
+    this.getMagicModeToggleSubscription = this.commonService
+      .getMagicModeToggle()
+      .subscribe((mode) => {
+        this.magicModeEnabled = mode['isMagicEnabled'] as boolean;
+      });
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
@@ -678,6 +682,12 @@ export class AccordionComponent implements AfterViewInit {
     }
   }
   ngOnDestroy() {
+    if (this.widgetDragStopSubscription)
+      this.widgetDragStopSubscription.unsubscribe();
+    if (this.widgetDragStartSubscription)
+      this.widgetDragStartSubscription.unsubscribe();
+    if (this.getMagicModeToggleSubscription)
+      this.getMagicModeToggleSubscription.unsubscribe();
     if (this.widgetDeleteSubscription)
       this.widgetDeleteSubscription.unsubscribe();
     if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
@@ -1629,6 +1639,8 @@ export class AccordionComponent implements AfterViewInit {
       fieldViews['1240']['layout'].cols = itemComponent.cols;
       fieldViews['1240']['layout'].rows = itemComponent.rows;
       fieldViews['1240']['canEdit'] = true;
+      fieldViews['1240']['visibility'] =
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       console.log(item, 'thisisitemman');
       if (id == '12') {
         this.openNavDialog(fields, fieldViews, id);
@@ -1647,6 +1659,7 @@ export class AccordionComponent implements AfterViewInit {
       item['layout'].y = itemComponent.y;
       item['layout'].cols = itemComponent.cols;
       item['layout'].rows = itemComponent.rows;
+      item['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
       this.createExistingFieldViews(itemComponent, item);
     } else {
@@ -1677,7 +1690,7 @@ export class AccordionComponent implements AfterViewInit {
 
         layout: item.layout,
         theme: {
-          'font-size': '12px !important',
+          // 'font-size': '12px !important',
           'font-weight': '400',
         },
         canEdit: true,
@@ -1799,5 +1812,10 @@ export class AccordionComponent implements AfterViewInit {
       if (this.element._id)
         this.commonService.setAccordionOpenEvent(this.element._id, 'close');
     }
+  }
+
+  trackByFieldViewId(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.value.fieldviews_id || item.key;
   }
 }
