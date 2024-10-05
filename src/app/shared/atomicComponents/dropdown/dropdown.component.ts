@@ -67,7 +67,8 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     if (
       this.element.type != 9 &&
       this.element.type != 6 &&
-      this.element.type != 8
+      this.element.type != 8 &&
+      this.element.type != 7
     ) {
       this.isDropdownLoaded = true;
     }
@@ -100,7 +101,12 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     }
   }
   callAPI(element: FieldInterface) {
-    console.log('CALLING API ', this.element);
+    console.log(
+      'CALLING API ',
+      this.element,
+      this.isError,
+      this.isDropdownLoaded
+    );
     if (
       (this.isError || !this.isDropdownLoaded) &&
       (element.type == 6 ||

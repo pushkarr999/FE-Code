@@ -62,6 +62,7 @@ export class PaginatorComponent implements AfterViewInit {
         this.commonService.setGroupbyPagination(data);
       } else {
         this.commonService.changePage(this.pageNumber + 1);
+        console.log('paginator else condition :', this.pageNumber + 1);
       }
     }
   }

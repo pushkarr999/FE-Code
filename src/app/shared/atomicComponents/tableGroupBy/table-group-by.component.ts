@@ -32,7 +32,7 @@ export class TableGroupByComponent {
   ngOnInit() {
     console.log(
       'Data source in table groupby ',
-      structuredClone(this.dataSource),
+      structuredClone(this.dataSource)
     );
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
@@ -45,7 +45,7 @@ export class TableGroupByComponent {
 
     console.log(
       '$tablegroup Group while panel opened ',
-      structuredClone($group),
+      structuredClone($group)
     );
     console.log('Group while panel opened not structuredclone ', $group);
     // this.panelOpenedEvent.emit(group);
@@ -252,7 +252,7 @@ export class TableGroupByComponent {
   callCta(element: any) {}
 
   getGroupElement(group: any) {
-    return { ...group, ...group.paginator };
+    return { ...group, ...group.paginator, page_type: 'group' };
   }
 
   openPanel($event: Event, $group: any) {
@@ -263,7 +263,7 @@ export class TableGroupByComponent {
     }
     console.log(
       '$tablegroup closingpanel emitting from tablegb ',
-      $group.check,
+      $group.check
     );
     $event.stopPropagation();
     $group['paginator'] = {

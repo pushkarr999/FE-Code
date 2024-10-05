@@ -2,6 +2,7 @@
     autoHeight ? '' : 'fullHeight',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
     inlinePadding > 0 ? 'scroll' : '',
+    isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : '' 
   ]" *ngIf="gridsterPolicy" [id]="element && element.key ? element.key : viewMapId" #gridster [ngStyle]="{
     'background-color': bgColor,
     visibility: gridInitialized ? 'visible' : 'hidden',
@@ -36,7 +37,8 @@
       !id &&
       this.gridKey != 'header'
     " [svgIcon]="'noData'" class="emptyPage"></mat-icon>
-  <ng-container *ngFor="let item of gridsterPolicy | keyvalue; trackBy: trackByFieldViewId">
+  <!-- trackBy: trackByFieldViewId -->
+  <ng-container *ngFor="let item of gridsterPolicy | keyvalue;">
     <div class="grid-stack-item" *ngIf="item && item.value && item.value['1240']"
       [attr.gs-x]="item.value['1240'].layout.x" [attr.gs-y]="item.value['1240'].layout.y"
       [attr.gs-w]="item.value['1240'].layout.cols" [attr.gs-h]="item.value['1240'].layout.rows"
@@ -126,7 +128,8 @@
           <!-- {{ item.value["1240"].layout.y }} -->
           <app-table [element]="item.value['1240']" [columnData]="tableData" [columns]="item.value['1240'].childs"
             [columnWidth]="columnWidth" [printHeader]="true" [viewMap]="viewMap" [gridKey]="item.key"
-            [viewMapId]="viewMapId" [sfgData]="sfgData" [fullData]="item.value.fValue"></app-table>
+            [viewMapId]="viewMapId" [sfgData]="sfgData" [fullData]="item.value.fValue"
+            [appliedGroup]="sfgData.type === 'group'"></app-table>
         </div>
 
         <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="

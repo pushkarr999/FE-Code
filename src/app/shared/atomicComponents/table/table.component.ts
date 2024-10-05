@@ -50,7 +50,6 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./table.component.scss'],
 })
 export class TableComponent implements OnChanges, AfterViewInit {
-  @Input() fullData: any;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   dataSource!: MatTableDataSource<any>;
   magicModeEnabled: boolean = false;
@@ -98,9 +97,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() element!: FieldInterface;
   @Input() sfgData!: any;
   @Input() gridKey!: string;
+  @Input() columns: { [key: string]: FieldInterface } = {};
+  @Input() fullData: any;
+  @Input() appliedGroup = false;
+
   showHiddenElements: boolean = false;
   resizeClone!: FieldInterface;
-  @Input() columns: { [key: string]: FieldInterface } = {};
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
   checkKey: string = '00000122';
   resizeTimeout!: ReturnType<typeof setTimeout>;
@@ -856,6 +858,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   };
 
   ngOnInit() {
+    console.log('init of tableComponent', this.element, this.columnData);
     this.selectIcon = {
       key: 'selectIcon' + this.element.key,
       fValue: 'select',
@@ -1664,6 +1667,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ngOnChanges(changes: SimpleChanges) {
     this.setGridsterOptions();
     if (changes['columnData']) {
+      console.log('Change detected in columnData', changes['columnData']);
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];
       setTimeout(() => {
@@ -1738,9 +1742,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.key !== 'check' &&
         column.key !== 'kebabMenu'
       ) {
-        column.label = row['name'];
+        column.label = row['name'] != undefined ? row['name'] : row['label'];
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
+        console.log('Column name ', column);
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
         if (index == -1) {
@@ -1789,9 +1794,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
       } else if (column.key !== 'kebabMenu') {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         let idColumn = idCTAPolicy['1240'];
+        idColumn.label = row['name'] != undefined ? row['name'] : row['label'];
         let idCTA = idColumn.cta;
         idCTA['click'].detail.url = row['_id'];
         idCTA['click'].detail.data.params.resourceId = row['_id'];
+        console.log('Column name idCTA ', idColumn);
         this.commonService.callCta(idColumn);
       }
 

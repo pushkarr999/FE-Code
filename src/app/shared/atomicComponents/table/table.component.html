@@ -15,7 +15,7 @@
       'overflow-x':
         isLoading || element.fValue[0].groupId > 0 || emptyTable? 'hidden' : 'auto',
     }">
-    <div *ngIf="!loading" [id]="element._id + gridKey + 'table'" class="grid-stack editable tableClass"
+    <div *ngIf="!isLoading" [id]="element._id + gridKey + 'table'" class="grid-stack editable tableClass"
       onMouseDown="event.stopPropagation();" click="event.stopPropagation();" [ngStyle]="{
         cursor: magicModeEnabled ? 'pointer' : 'default',
       }" #header>
@@ -129,7 +129,8 @@
           </div>
         </ng-container>
       </div>
-      <div *ngIf="sfgData.type == 'group'" style="position: relative; z-index: 0">
+      <div *ngIf="sfgData.type == 'group'" style="position: relative; z-index: 0"
+        [ngClass]="{'top-30-px': appliedGroup}">
         <app-table-group-by [dataSource]="dataSource.data" [type]="sfgData.type" [element]="element"
           [columnWidth]="columnWidth" [groupId]="columnData['groupId']" [fullData]="fullData"></app-table-group-by>
       </div>

@@ -28,12 +28,13 @@
         (opened)=" callAPI(element)" (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="placeHolder?placeHolder:element.placeHolder+''"
         [multiple]="(element.type == 6 || element.type == 8) ">
-        <mat-option *ngIf="isDropdownLoaded && element?.valueOptions?.length == 0 && !isLoading" value="null"
-          class="matOptions no-data" disabled>
+        <mat-option *ngIf=" element?.valueOptions?.length == 0 && !isLoading" value="null" class="matOptions no-data"
+          disabled>
           <mat-icon *ngIf="isLoading" class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
           <span *ngIf="element?.valueOptions?.length == 0 && !isLoading" class="no-data">No Data</span>
         </mat-option>
-        <div *ngIf="element.valueOptions " [ngClass]="!isDropdownLoaded?'hideOption':''">
+        <!-- <mat-option>abcd</mat-option> -->
+        <div *ngIf="element.valueOptions " [ngClass]="!isDropdownLoaded?'':''">
           <div *ngFor="let data of element.valueOptions; trackBy: trackByKey">
             <mat-option [value]="data.key" *ngIf=" data.label != ''">{{
               data.label

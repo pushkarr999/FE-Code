@@ -1,35 +1,23 @@
-<div class="listViewComponent" *ngIf="!isListViewLoading">
+<div class="listViewComponent" *ngIf="!isListViewLoading" [ngClass]="{'height-unset': tableLoading}">
   <div class="headerListView" *ngIf="!isMagicModeEnabled">
     <app-breadcrumb></app-breadcrumb>
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
-    <app-ui-builder
-      style="height: 97px; display: block"
-      [bgColor]="'#fff'"
-      [gridstackOptions]="gridstackHeaderOptions"
-      [gridsterOptions]="gridsterOptions"
-      [gridsterPolicy]="gridsterPolicy['header']"
-      [gridKey]="'header'"
-      [viewMap]="viewMap"
-      [viewMapId]="viewMapId + 'header'"
-      [totalColumns]="12"
-    ></app-ui-builder>
+    <app-ui-builder style="height: 97px; display: block" [bgColor]="'#fff'" [gridstackOptions]="gridstackHeaderOptions"
+      [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['header']" [gridKey]="'header'"
+      [viewMap]="viewMap" [viewMapId]="viewMapId + 'header'" [totalColumns]="12"></app-ui-builder>
   </div>
 
-  <div class="bodyListView">
-    <app-ui-builder
-      [bgColor]="'#FFFFFF'"
-      [gridsterOptions]="gridsterOptions"
-      [gridsterPolicy]="gridsterPolicy['body']"
-      [tableData]="tableData"
-      [gridKey]="'body'"
-      [viewMap]="viewMap"
-      [viewMapId]="viewMapId + 'body'"
-      [totalColumns]="12"
-      [sfgData]="sfgData"
-    ></app-ui-builder>
+  <div class="bodyListView" *ngIf="!tableLoading">
+    <app-ui-builder [bgColor]="'#FFFFFF'" [gridsterOptions]="gridsterOptions" [gridsterPolicy]="gridsterPolicy['body']"
+      [tableData]="tableData" [gridKey]="'body'" [viewMap]="viewMap" [viewMapId]="viewMapId + 'body'"
+      [totalColumns]="12" [sfgData]="sfgData"></app-ui-builder>
   </div>
 </div>
 
-<div *ngIf="isListViewLoading" class="overlayLoader"></div>
+<div class="loaderContainer" *ngIf="tableLoading">
+  <mat-icon class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+</div>
+<div *ngIf="isListViewLoading && !tableLoading" class="overlayLoader"></div>
+<mat-icon *ngIf="!isListViewLoading && !viewApiSuccess" [svgIcon]="'listViewFail'" class="listViewFail"></mat-icon>
 <!-- <app-form></app-form> -->
 <!-- <app-form-builder></app-form-builder> -->

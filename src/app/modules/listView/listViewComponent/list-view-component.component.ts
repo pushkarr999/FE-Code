@@ -46,6 +46,7 @@ export class ListViewComponent implements OnInit {
   limitFromViewMap: number = 10;
   isListViewLoading: boolean = true;
   isGroupPage: boolean = false;
+  viewApiSuccess: boolean = true;
 
   showHiddenElement: boolean = false;
   tableKeys: { key: string; elementType: number }[] = [];
@@ -383,6 +384,7 @@ export class ListViewComponent implements OnInit {
 
   isPageChange = false;
   groupResourceCount: any;
+  tableLoading = false;
 
   constructor(
     private commonService: CommonService,
@@ -390,7 +392,7 @@ export class ListViewComponent implements OnInit {
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
   collection!: string;
   viewMapKey!: string;
@@ -494,8 +496,8 @@ export class ListViewComponent implements OnInit {
   columnWidth = 100;
   groupId = 1;
   element = this.gridsterPolicy['body']['childs'];
+  navigation!: any;
   ngOnInit() {
-    // this.collection = this.route;
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
     } else {
@@ -519,7 +521,7 @@ export class ListViewComponent implements OnInit {
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      },
+      }
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
@@ -583,7 +585,7 @@ export class ListViewComponent implements OnInit {
           console.log(
             this.activeGroupbyPage,
             'fvalueee asdasd from getgroupby',
-            filteredObject,
+            filteredObject
           );
           // if (groupp.length != 0) this.currGrp = groupp[0];
           this.commonService.setSelectedGroupBy(filteredObject);
@@ -610,7 +612,7 @@ export class ListViewComponent implements OnInit {
     this.paginatorSubscription = this.commonService
       .getPageListener()
       .subscribe((page: number) => {
-        console.log('....inside page listener', page);
+        console.log('....inside page listener', this.filterObject);
         this.activePage = page;
         this.isGroupPage = false;
         this.isPageChange = true;
@@ -740,20 +742,20 @@ export class ListViewComponent implements OnInit {
           'Value in get Expansion open groupby ',
           structuredClone(value),
           ' curr group ',
-          this.currGrp,
+          this.currGrp
         );
         const previousSelectedGroupBy = this.commonService.getSelectedGroupBy();
         console.log('Previous selected groupby ', previousSelectedGroupBy);
         if (previousSelectedGroupBy != undefined) {
           this.commonService.setPreviousSelectedGroupBy(
-            previousSelectedGroupBy,
+            previousSelectedGroupBy
           );
         }
         // else {
         //   this.commonService.setPreviousSelectedGroupBy(value);
         // }
         this.gridsterPolicy['body'] = structuredClone(
-          this.gridsterPolicy['body'],
+          this.gridsterPolicy['body']
         );
         this.filterObj = value.groupby;
         const groupp = value.groupby.groupBy.split(' ');
@@ -765,6 +767,7 @@ export class ListViewComponent implements OnInit {
         this.resourcePerPage = value.paginator.itemPerPage;
         this.activePage = value.paginator.pageNumber;
         this.commonService.setSelectedGroupBy(value);
+        this.tableLoading = true;
         this.groupByClicked(value);
       });
 
@@ -912,12 +915,18 @@ export class ListViewComponent implements OnInit {
             sort = '';
           }
         }
-
+        // const navigation = this.route.getCurrentNavigation();
+        console.log('Navigation for hidden data', this.navigation);
+        // const stateData = navigation?.extras?.state?.['actionData'];
+        // if (stateData.action && stateData.action == 'add') {
+        // }
         this.getViewData(query, projection, fieldviews_id, skip, limit, sort); //! PLEASE ADD QUERY OBJECT AGAIn
       },
       (error) => {
         console.log('!! error from read', error);
-      },
+        this.isListViewLoading = false;
+        this.viewApiSuccess = false;
+      }
     );
   }
 
@@ -927,13 +936,14 @@ export class ListViewComponent implements OnInit {
     fieldviews_id: string[],
     skip: string,
     limit: string,
-    sort: string,
+    sort: string
   ) {
     console.log(
       'input in get view data....',
       structuredClone(skip),
       structuredClone(limit),
       this.tableKeys,
+      query
     );
 
     let projectionTemp = projection;
@@ -945,12 +955,12 @@ export class ListViewComponent implements OnInit {
       '',
       skip,
       limit,
-      sort,
+      sort
     );
     console.log(
       'newFIELDDATA IN GETVIEWDATA',
       newFieldFormat,
-      structuredClone(this.filterObj),
+      structuredClone(this.filterObj)
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -980,7 +990,7 @@ export class ListViewComponent implements OnInit {
       console.log(
         'group......',
         // structuredClone(newFieldFormat[this.tableKeys[0]]['groupBy']),
-        structuredClone(this.grpArr),
+        structuredClone(this.grpArr)
       );
     } else {
       this.grpArr = [];
@@ -1002,8 +1012,29 @@ export class ListViewComponent implements OnInit {
       structuredClone(newFieldFormat),
       structuredClone(this.tableKeys),
       'filterObj>>',
-      structuredClone(this.filterObj),
+      structuredClone(this.filterObj)
     );
+    if (this.tableKeys.length === 1) {
+      const tableKey = this.tableKeys[0].key;
+      console.log(
+        'input for filter... ',
+        tableKey,
+        ' paginator ',
+        !!newFieldFormat.paginator,
+        ' table key ',
+        !!newFieldFormat[tableKey]
+      );
+      if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
+        console.log('input for filter... updatedd');
+        newFieldFormat.paginator = { _id: 1 };
+        if (newFieldFormat[tableKey].query)
+          newFieldFormat.paginator.query = newFieldFormat[tableKey].query;
+        if (newFieldFormat[tableKey].search)
+          newFieldFormat.paginator.search = newFieldFormat[tableKey].search;
+        if (newFieldFormat[tableKey].groupBy)
+          newFieldFormat.paginator.groupBy = newFieldFormat[tableKey].groupBy;
+      }
+    }
 
     const data = {
       orgs_id: userCredentials.orgId,
@@ -1043,6 +1074,8 @@ export class ListViewComponent implements OnInit {
             result.result.data,
             this.isGroupPage,
             this.isPageChange,
+            this.resourceCount,
+            this.activePage
           );
           // if (result.result.data['deviceCount']) {
           //   this.resourceCount = result.result.data['deviceCount'];
@@ -1053,7 +1086,7 @@ export class ListViewComponent implements OnInit {
         }
         if (!this.isPageChange && !this.isGroupPage) {
           this.gridsterPolicy['header'] = structuredClone(
-            this.viewMap.header,
+            this.viewMap.header
           ) as any;
           makeGridsterPolicy(
             this.gridsterPolicy['header'],
@@ -1062,7 +1095,7 @@ export class ListViewComponent implements OnInit {
             result.result.data,
             this.resourceCount, //pass deviceCount here
             this.resourcePerPage, //pass items per page hardcode 50
-            this.activePage, //always first page is 1 while init
+            this.activePage //always first page is 1 while init
           );
         } else {
           for (let headerKey in this.gridsterPolicy['header']) {
@@ -1111,6 +1144,11 @@ export class ListViewComponent implements OnInit {
             fieldViews: result.result.fieldView,
           });
         }
+        console.log(
+          'sending this in makeGridsterPolicy: ',
+          this.resourceCount,
+          this.activePage
+        );
         makeGridsterPolicy(
           this.gridsterPolicy['body'],
           this.sfgData.type == 'list'
@@ -1125,7 +1163,11 @@ export class ListViewComponent implements OnInit {
           this.activePage, //always first page is 1 while init
           this.commonService,
           this.sfgData.type,
-          this.filterObj,
+          this.filterObj
+        );
+        console.log(
+          'Printing gridsterpolicy for checking',
+          this.gridsterPolicy
         );
         // console.log("to be added in groupby element", result);
 
@@ -1134,6 +1176,8 @@ export class ListViewComponent implements OnInit {
         });
         Object.keys(this.gridsterPolicy['body']).forEach((bd: any) => {
           if (!!this.gridsterPolicy['body'][bd].groupChild) {
+            console.log('bddddddd', bd);
+
             // const selectedGroup = this.commonService.getSelectedGroupBy();
             // const fValue = this.gridsterPolicy['body'][bd].fValue;
             // const selectedGroupByIndex = fValue.findIndex(
@@ -1158,13 +1202,13 @@ export class ListViewComponent implements OnInit {
               this.sfgData.type,
               this.filterObj,
               this.activeGroupbyPage,
-              this.groupResourceCount,
+              this.groupResourceCount
             );
             console.log(
               'Updated fValue in getViewData ',
               updatedFValue,
               this.activeGroupbyPage,
-              this.groupResourceCount,
+              this.groupResourceCount
             );
             this.gridsterPolicy['body'][bd].fValue = updatedFValue;
           }
@@ -1180,19 +1224,23 @@ export class ListViewComponent implements OnInit {
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),
-          structuredClone(this.groupByElements),
+          structuredClone(this.groupByElements)
         );
+
         this.commonService.setMagicModeLoaderListener(false);
         this.commonService.setTableDataLoader(false);
+        this.tableLoading = false;
         this.isListViewLoading = false;
         this.isGroupPage = false;
         this.activeGroupbyPage = 1;
+        // this.commonService.changePage(this.activePage);
       },
       (error: any) => {
+        this.tableLoading = false;
         this.commonService.setTableDataLoader(false);
-
+        this.isListViewLoading = false;
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -1244,7 +1292,7 @@ export class ListViewComponent implements OnInit {
       'Apply filter in groupby clicked ',
       this.applyFilterObj,
       this.currGrp,
-      structuredClone(this.grpArr),
+      structuredClone(this.grpArr)
     );
     if (this.currGrp !== undefined) {
       let queryToBeExtended = secondLevelObj.query;
@@ -1336,6 +1384,7 @@ export class ListViewComponent implements OnInit {
   }
 
   getData(element: FieldInterface) {
+    console.log('tableData for table', this.groupByData);
     this.tableData = structuredClone(this.groupByData);
   }
 
@@ -1343,7 +1392,7 @@ export class ListViewComponent implements OnInit {
     console.log(
       'apply filter in list view',
       structuredClone(obj),
-      structuredClone(this.filterObj),
+      structuredClone(this.filterObj)
     );
     if (!this.applyFilterObj) this.applyFilterObj = obj;
 
@@ -1363,9 +1412,16 @@ export class ListViewComponent implements OnInit {
     let tablekey = tableKeys.find((tablekey: any) => {
       return tablekey.elementType == 0;
     });
+    console.log(
+      'aaactivegroupage',
+      this.activeGroupbyPage,
+      tablekey,
+      tablekey.key,
+      this.isGroupPage,
+      this.activePage
+    );
 
     limit = `${tablekey.key} limit ${this.resourcePerPage}`;
-    console.log('aaactivegroupage', this.activeGroupbyPage);
 
     skip = `${tablekey.key} skip ${
       this.isGroupPage
@@ -1461,7 +1517,7 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      },
+      }
     );
   }
 
@@ -1504,7 +1560,7 @@ export class ListViewComponent implements OnInit {
             title: error.error.message,
           },
         });
-      },
+      }
     );
   }
 }

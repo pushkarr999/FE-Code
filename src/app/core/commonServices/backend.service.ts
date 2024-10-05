@@ -9,10 +9,7 @@ const backendUrl = environment.backendUrl;
   providedIn: 'root',
 })
 export class BackendService {
-  constructor(
-    private http: HttpClient,
-    private commonService: CommonService,
-  ) {}
+  constructor(private http: HttpClient, private commonService: CommonService) {}
 
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
@@ -46,7 +43,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -118,6 +115,9 @@ export class BackendService {
     const accessToken = this.commonService.getToken().accessToken as string;
     headers = headers.append('token', accessToken);
 
+    // return this.http.post<{
+    //   message: string;
+    // }>(backendUrl + 'delete', data, { headers });
     return this.http.post<{
       message: string;
     }>(backendUrl + 'v2/delete', data, { headers });
@@ -142,7 +142,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 
@@ -163,7 +163,7 @@ export class BackendService {
       {
         headers,
         observe: 'response',
-      },
+      }
     );
   }
 

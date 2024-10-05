@@ -510,6 +510,7 @@ export class FilterComponent {
       structuredClone(this.savedFilter)
     );
     this.searchText = searchElement.fValue;
+    console.log('Type of page of element', this.element.page_type);
     if (this.element.page_type == 'modal') {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
