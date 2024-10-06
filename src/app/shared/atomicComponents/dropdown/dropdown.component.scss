@@ -35,12 +35,18 @@
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
-    // width: 23ch;
-    // max-width: 23ch;
-    // min-width: 23ch;
+    width: 21ch;
+    max-width: 21ch;
+    min-width: 21ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+  }
+  .colon {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
   }
 }
 .dropdown {
@@ -75,6 +81,7 @@
   font-weight: 400;
   color: rgba(173, 181, 189, 1);
 }
+// .userConsoleDropdown {
 ::ng-deep .no-data .mat-pseudo-checkbox {
   display: none; /* Hide the checkbox for the empty option */
 }
@@ -93,6 +100,13 @@
   font-size: 0.75rem;
   line-height: 130% !important;
   text-align: left;
+  position: relative;
+  top: -2px;
+}
+
+::ng-deep .mat-mdc-select-value-text {
+  position: relative;
+  top: -2px;
 }
 ::ng-deep .mat-mdc-select-value {
   display: flex;
@@ -110,7 +124,10 @@
     --textbox-border-disabled-color
   );
 }
-
+::ng-deep .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  background-color: transparent !important;
+}
+// }
 .iconStyle {
   justify-content: center;
   align-content: center;
@@ -126,8 +143,8 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px
-      no-repeat,
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
   animation: l13 1s infinite linear;
@@ -163,7 +180,7 @@
 
 .overlayContainer {
   position: relative;
-  top: -48px;
+  // top: -36px;
   background: #fff;
   width: 100%;
   height: calc(15rem - 48px);
@@ -181,8 +198,8 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px
-      no-repeat,
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;

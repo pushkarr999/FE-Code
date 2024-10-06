@@ -21,6 +21,7 @@
       <app-paginator
         *ngIf="!isLoading"
         [element]="page_element"
+        (emitPage)="triggerPageChange()"
       ></app-paginator>
     </div>
     <div class="fullTable" *ngIf="!isLoading">

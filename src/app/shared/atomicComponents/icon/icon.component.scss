@@ -7,6 +7,34 @@
   display: block;
 }
 
+.hoverIcon {
+  // background: red;
+  position: relative;
+  height: 24px;
+  width: 24px;
+  z-index: 1;
+}
+.hoverIcon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1; /* Place it behind the content */
+}
+
+.hoverIcon:hover::before {
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  transform: translate(0px, 8px);
+}
+.hoverIcon:active:before {
+  background-color: #e9ecef;
+  border-radius: 4px;
+  transform: translate(0px, 8px);
+}
+
 //this is for mat menu
 ::ng-deep .mat-mdc-menu-content {
   padding: 0 !important;

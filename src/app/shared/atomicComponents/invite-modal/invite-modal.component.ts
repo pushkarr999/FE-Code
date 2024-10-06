@@ -22,7 +22,7 @@ export class InviteModalComponent {
     private commonService: CommonService,
     private backendService: BackendService,
     public dialogRef: MatDialogRef<InviteModalComponent>,
-    private snackbar: MatSnackBar
+    private snackbar: MatSnackBar,
   ) {}
   ngOnInit(): void {
     if (this.router.url.includes('magic')) {
@@ -32,7 +32,7 @@ export class InviteModalComponent {
     }
     setTimeout(() => {
       const inputElement = document.getElementById(
-        '.input-span'
+        '.input-span',
       ) as HTMLInputElement;
       inputElement?.focus(); // Focus the input field when the modal opens
     }, 0);
@@ -48,7 +48,7 @@ export class InviteModalComponent {
     ) {
       console.log(
         'element in dropdown callAPI',
-        this.element
+        this.element,
         // this.element.relation?.projectionKey,
       );
 
@@ -86,7 +86,7 @@ export class InviteModalComponent {
             } else {
               return item;
             }
-          }
+          },
         );
         this.element.valueOptions = result.result.data.listTable;
         // this.ids = result.result.data.listTable.map((item: { key: any }) => {
@@ -94,7 +94,7 @@ export class InviteModalComponent {
         // });
         console.log(
           'valueOptions from dropdown API',
-          result.result.data.listTable
+          result.result.data.listTable,
           // this.ids,
         );
       });
@@ -208,7 +208,7 @@ export class InviteModalComponent {
         console.log('data from array', data.body.data[key]);
         const statuses = data.body.data.map((item: any) => item.status);
         const allSuccess = statuses.every(
-          (status: any) => status === 200 || status === 201
+          (status: any) => status === 200 || status === 201,
         );
         const allFailure = statuses.every(
           (status: any) =>
@@ -216,10 +216,10 @@ export class InviteModalComponent {
             status === 401 ||
             status === 403 ||
             status === 404 ||
-            status === 500
+            status === 500,
         );
         const failedCount = statuses.filter(
-          (status: any) => status !== 200 && status !== 201
+          (status: any) => status !== 200 && status !== 201,
         ).length;
         const totalCount = data.body.data.length;
 
@@ -254,7 +254,7 @@ export class InviteModalComponent {
           return;
         } else {
           console.log(
-            `Sendlink api status: Number of failed statuses: ${failedCount} ${totalCount}`
+            `Sendlink api status: Number of failed statuses: ${failedCount} ${totalCount}`,
           );
           //logic for partial success: Error Toaster and Close the Modal
           this.snackbar.openFromComponent(ToasterComponent, {

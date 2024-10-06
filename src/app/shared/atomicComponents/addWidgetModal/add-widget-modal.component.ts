@@ -29,13 +29,13 @@ export class AddWidgetModalComponent {
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 12;
+  itemsPerpage: number = 20;
 
   page_element!: FieldInterface & { page_type: string };
 
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
-    placeHolder: 'Fields',
+    placeHolder: 'Search Widgets',
     page_type: 'modal',
   };
 
@@ -120,7 +120,12 @@ export class AddWidgetModalComponent {
         this.alreadyAddedWidgets.push(...widget.value);
       }
     });
+    this.getData();
+  }
+
+  getData() {
     const userCredentials = this.commonService.getUserCredentials();
+
     let listPayload = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
@@ -131,10 +136,18 @@ export class AddWidgetModalComponent {
           name: 1,
           check: 1,
           widgettypes_id: 1,
-          query: `orgs_id in ['${userCredentials.orgId}'] `, // !&& _id ne [${this.alreadyAddedWidgets}] backend is not ready for not in
+          query: `orgs_id in ['${userCredentials.orgId}'] `, // !&& _id nin [${this.alreadyAddedWidgets}] backend is not ready for not in
           sort: '',
-          limit: 'listTable limit 10',
-          skip: 'listTable skip 0',
+          // limit: 'listTable limit 10',
+          // skip: 'listTable skip 0',
+          limit: `listTable limit ${this.itemsPerpage}`,
+          skip: `listTable skip ${
+            (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+            this.itemsPerpage
+          }`,
+        },
+        paginator: {
+          query: `orgs_id in ['${userCredentials.orgId}']`,
         },
         query: '',
       },
@@ -148,6 +161,12 @@ export class AddWidgetModalComponent {
         console.log('!! response from read', result);
         let tableData = result.result.data.listTable;
         this.dataSource = [];
+        this.page_element = {
+          fValue: result.result.data.paginator,
+          itemPerPage: this.itemsPerpage,
+          pageNumber: this.activepage,
+          page_type: 'modal',
+        };
         tableData.forEach((element: any) => {
           if (!this.alreadyAddedWidgets.includes(element._id)) {
             this.dataSource.push(element);
@@ -164,6 +183,10 @@ export class AddWidgetModalComponent {
       },
     );
   }
+  triggerPageChange() {
+    this.activepage = +1;
+    this.getData();
+  }
 
   close() {
     this.dialogRef.close();
@@ -171,6 +194,7 @@ export class AddWidgetModalComponent {
 
   onChecked(element: any) {
     this.selectedWidgets.push(element._id);
+    console.log('abcd ', this.selectedWidgetsTypeId, element);
     this.selectedWidgetsTypeId[element._id] = element.widgettypes_id.key;
   }
 

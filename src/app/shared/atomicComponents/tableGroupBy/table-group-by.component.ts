@@ -32,7 +32,7 @@ export class TableGroupByComponent {
   ngOnInit() {
     console.log(
       'Data source in table groupby ',
-      structuredClone(this.dataSource)
+      structuredClone(this.dataSource),
     );
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
@@ -45,7 +45,7 @@ export class TableGroupByComponent {
 
     console.log(
       '$tablegroup Group while panel opened ',
-      structuredClone($group)
+      structuredClone($group),
     );
     console.log('Group while panel opened not structuredclone ', $group);
     // this.panelOpenedEvent.emit(group);
@@ -90,94 +90,6 @@ export class TableGroupByComponent {
       this.updateTableHeight(node, isClosing, group);
     }
   }
-
-  //   console.log('updated fvalue started updating table height');
-  //   let baseHeight = node.childs?.type === 'group' ? 55 : node.childs?.type === 'list' ? 64 : 55;
-
-  // updateTableHeight(node: any, isClosing: boolean, group: any): number {
-  //   // let baseHeight = node.childs?.type === 'group' ? 55 : node.childs?.type === 'list' ? 64 : 55;
-  //   let baseHeight = 55
-
-  //   // If the node has no children or child data is empty
-  //   if (!node.childs || node.childs.data.length === 0) {
-  //     node.parentHeight = baseHeight;
-  //     return node.parentHeight;
-  //   }
-
-  //   let totalHeight = 0;
-
-  //   for (let child of node.childs.data) {
-  //     console.log('baase before', structuredClone(group), structuredClone(child),);
-
-  //     if (group && group.value === child.value && group.parent === child.parent) {
-  //       // If the group being closed is found, set its height to base height
-  //       child.parentHeight = baseHeight;
-  //       totalHeight += baseHeight;  // Add base height to parent's total height
-  //       console.log('baase', structuredClone(group), structuredClone(child), baseHeight,'increasing by:'+baseHeight);
-  //     } else {
-  //       // For other children, recursively calculate the height
-  //       totalHeight += this.updateTableHeight(child, isClosing, group);
-  //       console.log('baase accumulator',totalHeight);
-
-  //     }
-  //   }
-
-  //   // Update the parent's height by summing the children's heights
-  //   node.parentHeight = totalHeight;
-  // console.log('baase final height: ' + node.parentHeight );
-
-  //   return node.parentHeight + 55; // Add padding/buffer (55) to the parent's height
-  // }
-
-  // updateTableHeight(node: any, isClosing: boolean, group: any): number {
-  //   let baseHeight = 55;
-
-  //   // If the node has no children or child data is empty
-  //   if (!node.childs || node.childs.data.length === 0) {
-  //     node.parentHeight = baseHeight;
-  //     return node.parentHeight;
-  //   }
-
-  //   let totalHeight = 0;
-
-  //   for (let child of node.childs.data) {
-  //     console.log('baase before', structuredClone(group), structuredClone(child));
-
-  //     if (group && group.value === child.value && group.parent === child.parent) {
-  //       // If the group being closed is found, set its height to base height and its child's height to 0
-  //       child.parentHeight = baseHeight;
-  //       totalHeight += baseHeight;
-  //       console.log('baase', structuredClone(group), structuredClone(child), baseHeight,'increasing by:'+baseHeight);
-
-  //       // Recursively set the height of all child elements to 0
-  //       if (isClosing) {
-  //         this.setChildHeightsToZero(child);
-  //         console.log('baasechild height 0');
-
-  //       }
-  //     } else {
-  //       // For other children, recursively calculate the height
-  //       totalHeight += this.updateTableHeight(child, isClosing, group);
-  //       console.log('baase accumulator',totalHeight);
-
-  //     }
-  //   }
-
-  //   // Update the parent's height by summing the children's heights
-  //   node.parentHeight = totalHeight;
-  // console.log('baase final height: ' + node.parentHeight );
-
-  //   return node.parentHeight + 55; // Add padding/buffer (55) to the parent's height
-  // }
-
-  // setChildHeightsToZero(node: any) {
-  //   if (node.childs && node.childs.data.length > 0) {
-  //     for (let child of node.childs.data) {
-  //       child.parentHeight = 0; // Set child height to 0
-  //       this.setChildHeightsToZero(child); // Recursively set height of nested children to 0
-  //     }
-  //   }
-  // }
 
   updateTableHeight(node: any, isClosing: boolean, group: any): number {
     const baseHeight = 55;
@@ -263,7 +175,7 @@ export class TableGroupByComponent {
     }
     console.log(
       '$tablegroup closingpanel emitting from tablegb ',
-      $group.check
+      $group.check,
     );
     $event.stopPropagation();
     $group['paginator'] = {

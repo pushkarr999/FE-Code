@@ -1,7 +1,11 @@
 <div class="wholeModal">
   <div class="inviteModalHeader">
     <label class="headerLabel">Invite Users </label>
-    <mat-icon class="headerCross" svgIcon="removeUC" (click)="close()"></mat-icon>
+    <mat-icon
+      class="headerCross"
+      svgIcon="removeUC"
+      (click)="close()"
+    ></mat-icon>
   </div>
   <div class="inviteModalBody">
     <!-- <app-textarea
@@ -14,11 +18,20 @@
     <div class="textArea">
       <div class="chip" *ngFor="let chip of chips">
         <span>{{ chip }}</span>
-        <mat-icon [svgIcon]="'removeUC'" (click)="removeChip(chip)" class="crossIcon"></mat-icon>
+        <mat-icon
+          [svgIcon]="'removeUC'"
+          (click)="removeChip(chip)"
+          class="crossIcon"
+        ></mat-icon>
       </div>
 
-      <input [(ngModel)]="inputValue" (keydown.enter)="convertToChip($event)" class="input-span"
-        placeholder="Type email and press Enter" [ngClass]="{ error: !emailValid }" />
+      <input
+        [(ngModel)]="inputValue"
+        (keydown.enter)="convertToChip($event)"
+        class="input-span"
+        placeholder="Type email and press Enter"
+        [ngClass]="{ error: !emailValid }"
+      />
     </div>
 
     <!-- <app-dropdown
@@ -52,11 +65,18 @@
         </div>
       </mat-form-field> -->
       <!-- [formControlName]="element['1240'].key" -->
-      <app-dropdown [element]="element" [magicModeEnabled]="magicModeEnabled"></app-dropdown>
+      <app-dropdown
+        [element]="element"
+        [magicModeEnabled]="magicModeEnabled"
+      ></app-dropdown>
     </div>
   </div>
   <div class="inviteModalFooter">
     <!-- <button class="inviteButton">Invite</button> -->
-    <app-button [element]="inviteBtn" (submitEmitter)="inviteClicked()" class="inviteButton"></app-button>
+    <app-button
+      [element]="inviteBtn"
+      (submitEmitter)="inviteClicked()"
+      class="inviteButton"
+    ></app-button>
   </div>
 </div>

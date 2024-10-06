@@ -96,3 +96,8 @@
   padding-left: 0.75rem !important;
   padding-right: 0.5rem !important;
 }
+.mdc-text-field--no-label:not(.mdc-text-field--textarea)
+  .mat-mdc-form-field-input-control.mdc-text-field__input,
+.mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+  padding-top: 2px !important;
+}

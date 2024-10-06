@@ -95,7 +95,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   formFieldChangeDueToIncorrectDrop: boolean = false;
   numberOfChilds!: number;
   onMouseOverToggle: boolean = false;
-
+  resourceId!: string;
   VAL_REPRESENTATION = VAL_REPRESENTATION; // ENUM containing all the valRepresentation
   screenSize: number = 1400; // screen size of window
   selectedItem: string = ''; // which item is selected in magic mode while editing
@@ -219,6 +219,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   private debounceTimeout: any;
 
   ngOnInit(): void {
+    this.resourceId = this.commonService.getResourceID();
+
     if (
       this.element['1240'].childs !== undefined &&
       this.element['1240'].childs !== null
@@ -1124,7 +1126,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   addControls() {
     // function which adds controls to form.
     this.fieldsFormArray = this.formBuilder.array([]);
-    console.log('Gridster policy in addControls ', this.gridsterPolicy);
+
     Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
       const item: FieldInterface = this.gridsterPolicy[gridKey];
 
@@ -1132,11 +1134,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.fieldsFormArray.push(tempFormGroup);
       console.log('fieldsFormArray after pushing', this.fieldsFormArray);
     });
-    console.log(
-      'Add controls form array after ',
-      this.fieldsFormArray.value,
-      this.fieldsFormArray,
-    );
+
     this.oldValue = structuredClone(this.fieldsFormArray.value || {});
   }
 
