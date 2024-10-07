@@ -150,7 +150,6 @@ td {
   cursor: pointer;
 }
 
-
 .tableHeaderText {
   text-align: left;
   padding-left: 10px;
@@ -367,11 +366,6 @@ input[type="checkbox"]:disabled {
 
 ::ng-deep .grid-stack > .grid-stack-item {
   min-width: 0 !important;
-}
-
-::ng-deep .grid-stack-item > .ui-resizable-e {
-  right: -10px !important;
-  display: block;
 }
 
 .tableClass {

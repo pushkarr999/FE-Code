@@ -18,7 +18,7 @@
     [ngStyle]="{
       'overflow-y': emptyTable || isLoading ? 'hidden' : 'auto',
       'overflow-x':
-        isLoading || element.fValue[0].groupId > 0 ? 'hidden' : 'auto',
+        isLoading || (element.fValue && element.fValue[0] && element.fValue[0].groupId) > 0 ? 'hidden' : 'auto',
     }"
   >
     <div
@@ -46,7 +46,7 @@
         "
         (click)="selectItem(column.key, $event)"
         [id]="column.value.fieldviews_id + column.key"
-        *ngFor="let column of columns | keyvalue: compareFn; let i = index"
+        *ngFor="let column of columns | keyvalue : compareFn; let i = index"
         [attr.gs-x]="column.value['1240'].layout.x"
         [attr.gs-y]="column.value['1240'].layout.y"
         [attr.gs-w]="column.value['1240'].layout.cols"
@@ -263,7 +263,7 @@
     *ngIf="sfgData.type == 'list'"
   >
     <ng-container
-      *ngFor="let column of columns | keyvalue: compareFn; let i = index"
+      *ngFor="let column of columns | keyvalue : compareFn; let i = index"
     >
       <div
         *ngIf="column.value.key !== 'check'"
