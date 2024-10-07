@@ -222,6 +222,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isWorkflow = true;
         }
       }
+
+      //re-init flag when route params are changed
+      if (params['magic'] != undefined) {
+        this.isMagicModeEnabled = params['magic'];
+      }
       this.commonService.setNavigationKey(params['key']);
     });
 
