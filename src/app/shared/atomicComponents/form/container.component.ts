@@ -1601,7 +1601,7 @@ export class ContainerComponent {
       '1240': {
         layout: item['1240'].layout,
         theme: {
-          'font-size': '12px !important',
+          // 'font-size': '12px !important',
           'font-weight': '400',
         },
       },

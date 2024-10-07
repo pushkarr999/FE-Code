@@ -2003,7 +2003,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       '1240': {
         layout: item.layout,
         theme: {
-          'font-size': '12px !important',
+          // 'font-size': '12px !important',
           'font-weight': '400',
           color: '#5B6885',
           cursor: 'pointer',

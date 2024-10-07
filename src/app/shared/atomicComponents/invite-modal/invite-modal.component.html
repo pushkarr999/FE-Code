@@ -1,21 +1,11 @@
 <div class="wholeModal">
   <div class="inviteModalHeader">
     <label class="headerLabel">Invite Users </label>
-    <mat-icon
-      class="headerCross"
-      svgIcon="removeUC"
-      (click)="close()"
-    ></mat-icon>
+    <mat-icon class="headerCross" svgIcon="removeUC" (click)="close()"></mat-icon>
   </div>
   <div class="inviteModalBody">
-    <!-- <app-textarea
-        class="textArea"
-        (chipAdded)="handleChipAdded($event)"
-        [element]="element"
-        ></app-textarea>
-    <app-chips *ngIf="chips && chips.length > 0"
-    [chips]="chips"[element]="element"></app-chips> -->
-    <div class="textArea">
+
+    <!-- <div class="textArea">
       <div class="chip" *ngFor="let chip of chips">
         <span>{{ chip }}</span>
         <mat-icon
@@ -32,7 +22,17 @@
         placeholder="Type email and press Enter"
         [ngClass]="{ error: !emailValid }"
       />
-    </div>
+    </div> -->
+    <app-textarea [element]="element"></app-textarea>
+
+
+    <!-- <app-textarea
+        class="textArea"
+        (chipAdded)="handleChipAdded($event)"
+        [element]="element"
+        ></app-textarea>
+    <app-chips *ngIf="chips && chips.length > 0"
+    [chips]="chips"[element]="element"></app-chips> -->
 
     <!-- <app-dropdown
         class="button"
@@ -65,18 +65,11 @@
         </div>
       </mat-form-field> -->
       <!-- [formControlName]="element['1240'].key" -->
-      <app-dropdown
-        [element]="element"
-        [magicModeEnabled]="magicModeEnabled"
-      ></app-dropdown>
+      <app-dropdown [element]="element" [magicModeEnabled]="magicModeEnabled"></app-dropdown>
     </div>
   </div>
   <div class="inviteModalFooter">
     <!-- <button class="inviteButton">Invite</button> -->
-    <app-button
-      [element]="inviteBtn"
-      (submitEmitter)="inviteClicked()"
-      class="inviteButton"
-    ></app-button>
+    <app-button [element]="inviteBtn" (submitEmitter)="inviteClicked()" class="inviteButton"></app-button>
   </div>
 </div>

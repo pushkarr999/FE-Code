@@ -1549,7 +1549,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item.layout,
         theme: {
-          'font-size': '12px !important',
+          // 'font-size': '12px !important',
           'font-weight': '400',
         },
         canEdit: true,

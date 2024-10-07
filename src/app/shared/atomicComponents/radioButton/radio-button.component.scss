@@ -156,7 +156,15 @@
     width: 16px;
     height: 16px;
   }
-  ::ng-deep .mdc-radio__inner-circle {
-    position: relative !important;
+  ::ng-deep .mat-mdc-radio-button {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center the radio button within its container */
   }
+  ::ng-deep .mdc-radio__inner-circle {
+    border-width: 8px;
+  }
+  // ::ng-deep .mdc-radio__inner-circle {
+  //   position: relative !important;
+  // }
 }

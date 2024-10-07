@@ -78,6 +78,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   34: 'WIDGETS',
   35: 'WIDGET_CARD',
   36: 'ICON_DROPDOWN',
+  37: 'TEXTAREA_WITH_CHIP',
 };
 
 export const REV_VAL_REPRESENTATION = {
@@ -289,6 +290,7 @@ export const keysToInsertInsideScreen: string[] = [
   '_id',
   'fieldviews_id',
   'parent',
+  'disabled',
 ];
 
 export const screenSizes: string[] = ['1240'];

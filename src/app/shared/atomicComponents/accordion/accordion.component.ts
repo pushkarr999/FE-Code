@@ -1690,7 +1690,7 @@ export class AccordionComponent implements AfterViewInit {
 
         layout: item.layout,
         theme: {
-          'font-size': '12px !important',
+          // 'font-size': '12px !important',
           'font-weight': '400',
         },
         canEdit: true,

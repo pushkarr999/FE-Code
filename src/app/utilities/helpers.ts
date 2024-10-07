@@ -3,6 +3,7 @@ import {
   API_SUCCESS,
   DEFAULT_VALUE_OF_TYPES,
   keysToInsertInsideScreen,
+  REV_VAL_REPRESENTATION,
   screenSizes,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
@@ -35,7 +36,7 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
 
 export const insertFieldViewsIntoScreenSize = (obj: any) => {
   let keys: string[] = keysToInsertInsideScreen;
-
+  console.log('Object in insertFieldView ', obj);
   for (let key of keys) {
     if (!isNotPresent(obj['1240'])) {
       if (obj.key == 'listTable' && key == 'fValue') {
@@ -406,10 +407,12 @@ export const addAffectee = (policy: any) => {
         if (field.key === dependentKey) {
           if (!field.affectee) {
             field.affectee = []; // Initialize if not present
+            if (!!field['1240']) field['1240'].affectee = [];
           }
           // Add the affecteeKey if not already present
           if (!field.affectee.includes(affecteeKey)) {
             field.affectee.push(affecteeKey);
+            field['1240'].affectee.push(affecteeKey);
           }
         }
 
@@ -445,6 +448,7 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
     console.log('EVALUATING edit CONDITION', functionExpression, newData);
 
     field.canEdit = field?.edit?.isEditable && functionExpression;
+    field.disabled = !field.canEdit;
   }
   return field;
 };
