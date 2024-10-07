@@ -4,9 +4,9 @@
       class="tab"
       [ngClass]="[
         tab.active ? 'activeTab' : '',
-        tab.disabled ? 'disabled' : '',
+        tab.disabled ? 'disabled' : ''
       ]"
-      *ngFor="let tab of tabs; let index = index; trackBy: trackByIndex"
+      *ngFor="let tab of tabs; let index = index"
       (click)="selectTab(index, tab.disabled)"
     >
       <mat-icon
@@ -50,11 +50,7 @@
       >
         <div
           id="components"
-          *ngFor="
-            let item of allComponentList;
-            index as i;
-            trackBy: trackByIndex
-          "
+          *ngFor="let item of allComponentList; index as i"
           class="grid-stack-item componentsCards"
           [attr.gs-x]="(i % 4) * 3"
           [attr.gs-y]="((i - (i % 4)) / 4) * 2"
@@ -97,7 +93,7 @@
         >
           <div
             id="newFields"
-            *ngFor="let item of allNewFields; index as i; trackBy: trackByIndex"
+            *ngFor="let item of allNewFields; index as i"
             class="grid-stack-item componentsCards"
             [attr.gs-x]="(i % 4) * 3"
             [attr.gs-y]="((i - (i % 4)) / 4) * 2"
@@ -123,9 +119,7 @@
     </div>
 
     <div *ngIf="activeTabIndex == 1" class="viewMapTabArea">
-      <ng-container
-        *ngFor="let item of viewMapTabProperties; trackBy: trackByKey"
-      >
+      <ng-container *ngFor="let item of viewMapTabProperties">
         <app-magic-checkbox
           (emitClick)="showHiddenElements($event, item.key)"
           *ngIf="item.valRepresentation == 6 && item.isVisible"

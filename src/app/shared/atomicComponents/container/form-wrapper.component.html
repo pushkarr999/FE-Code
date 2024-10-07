@@ -6,11 +6,7 @@
     class="gridsterPolicy"
   >
     <ng-container
-      *ngFor="
-        let item of getObjectValues(gridsterPolicy);
-        let i = index;
-        trackBy: trackById
-      "
+      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
     >
       <gridster-item
         *ngIf="item && item.isVisible && item['1240'].layout"

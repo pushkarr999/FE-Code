@@ -16,11 +16,7 @@
   </div>
   <div class="expressionsBuilder">
     <div
-      *ngFor="
-        let item of expression.expression;
-        let index = index;
-        trackBy: trackByIndex
-      "
+      *ngFor="let item of expression.expression; let index = index"
       class="expression"
     >
       <app-magic-dropdown
