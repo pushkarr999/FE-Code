@@ -788,10 +788,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  getFieldValue() {
-    console.log('FIELD VALUE ', this.fieldsTabProperties);
-  }
-
   getTypes() {
     // const typeKey=this.collection - 's'+'types_id';
     const typeKey = this.collection.slice(0, -1);
@@ -854,9 +850,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             console.log('$property property ', structuredClone(property));
           }
         });
-        console.log('$viewmap ', result.result.data, key);
         const typeData = result.result.data.listTable.slice(0, 2);
-        // const typeData = ['00000000', '00000001'];
 
         if (this.resourceId == undefined) {
           this.commonService.setTriggerGetViewMap(typeData);
@@ -1031,12 +1025,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
         console.log('!! response from read viewMap in ');
-        console.log('COMPLETE VIEW_MAP', completeViewMap);
         let sort = completeViewMap.sort;
         // Split the string by spaces
         let sortBy = '';
         let sortOrder = '';
-        if (sort) {
+        if (sort && sort != undefined) {
           let parts = sort.split(' ');
 
           // Extract the left part and the right part
@@ -1159,6 +1152,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           } else {
             console.log('selectedElement ', element);
             this.selectedElement = element.field;
+            let parentGridKey = this.selectedElement['parentGridKey'];
             if (this.selectedElement && this.selectedElement['field_id']) {
               this.selectedElement._id = this.selectedElement['field_id'];
             }
@@ -1229,8 +1223,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   fieldviews_id: structuredClone(data.result.fieldView[0]._id),
                 };
 
-                console.log('SELECTEDELEMENTMag', this.selectedElement);
-                console.log('FIEDLVIEW ', structuredClone(editingFieldView));
+                this.selectedElement['parentGridKey'] = parentGridKey;
+                console.log(
+                  'SELECTEDELEMENTMag',
+                  structuredClone(this.selectedElement),
+                );
+                console.log('FIEDLVIEW ', structuredClone(editingField));
 
                 if (this.selectedElement.systemField) {
                   this.disableFieldDeleteBtn = true;
@@ -1517,7 +1515,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   checkTypeExist() {
     let typeexists = false;
-    console.log('Param key ', this.paramsKey);
     for (let navbarKey in this.navBarBodyPolicy) {
       if (
         this.navBarBodyPolicy[navbarKey].key == this.paramsKey &&
@@ -1532,12 +1529,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     } else {
       this.isTypeCollection = false;
     }
-    console.log(
-      'Param key isTypeCollection ',
-      this.isTypeCollection,
-      ' typeexists ',
-      typeexists,
-    );
     return typeexists;
   }
 
@@ -2203,12 +2194,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           console.log('This is the dragged item', this.draggedItem);
 
           let isCanvas = false;
-          console.log('drag starttttt ', el.getAttribute('id'));
           if (el.getAttribute('id') == 'components') {
-            console.log(
-              'drag starttttt  ',
-              (el.childNodes[0] as HTMLElement).getAttribute('id'),
-            );
             const componentId = (el.childNodes[0] as HTMLElement).getAttribute(
               'id',
             );
@@ -2216,7 +2202,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               isCanvas = true;
             }
           }
-          console.log('This is the dragged item', this.draggedItem, node);
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }
@@ -2277,7 +2262,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             w: node.w,
             h: node.h,
           };
-          console.log('drag starttttt ', el.getAttribute('id'));
+
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }

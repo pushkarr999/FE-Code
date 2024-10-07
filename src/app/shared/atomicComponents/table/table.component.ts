@@ -908,11 +908,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
     });
 
-    this.commonService
-      .getHiddenELementListener()
-      .subscribe((hidden: boolean) => {
-        this.showHiddenElements = hidden;
-      });
+    // this.commonService
+    //   .getHiddenELementListener()
+    //   .subscribe((hidden: boolean) => {
+    //     this.showHiddenElements = hidden;
+    //   });
     this.commonService.setTableColums(tableCol);
     if (
       this.element.fValue == undefined ||
@@ -1672,7 +1672,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ngOnChanges(changes: SimpleChanges) {
     this.setGridsterOptions();
     if (changes['columnData']) {
-      console.log('Change detected in columnData', changes['columnData']);
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
       this.dataType = this.columnData['type'];
       setTimeout(() => {
@@ -1750,7 +1749,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.label = row['name'] != undefined ? row['name'] : row['label'];
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
-        console.log('Column name ', column);
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
         if (index == -1) {
@@ -2744,13 +2742,5 @@ export class TableComponent implements OnChanges, AfterViewInit {
         );
       }
     }
-  }
-
-  trackByColumn(index: number, item: any): any {
-    return item.key; // Assuming each column has a unique key
-  }
-
-  trackByRow(index: number, item: any): any {
-    return item._id; // Assuming each row has a unique _id
   }
 }

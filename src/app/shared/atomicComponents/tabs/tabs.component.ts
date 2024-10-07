@@ -39,7 +39,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import { GRID_TYPES } from 'src/app/utilities/constants/constants';
-import { Subscription } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 import { KeyValue } from '@angular/common';
 import {
@@ -255,14 +255,20 @@ export class TabsComponent implements AfterViewInit {
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
       .getSelectedElement()
+      .pipe(
+        filter((elementKey: GridTypeInterface) => {
+          const preSelectedElement = this.commonService.getSelectedElementKey();
+
+          const isMatchingKey =
+            elementKey.gridKey === this.gridKey ||
+            this.tabs[preSelectedElement.key] !== undefined ||
+            preSelectedElement.grid == 'tabs';
+
+          return isMatchingKey; // Return true or false based on the condition
+        }),
+      )
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
-        console.log(
-          'Selected Element',
-          elementKey,
-          preSelectedElement,
-          this.tabs,
-        );
 
         if (
           this.magicModeEnabled &&
@@ -475,18 +481,13 @@ export class TabsComponent implements AfterViewInit {
 
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
+      .pipe(
+        filter((element: any) => element.parentGridKey === this.gridKey), // Filter based on the instance ID
+      )
       .subscribe((element: any) => {
         let tabKeys = Object.keys(this.tabs);
-        console.log('This is matched fieldview Reached Here', tabKeys);
-
         tabKeys.forEach((key: any) => {
           if (this.tabs[key].fieldviews_id == element.fieldviews_id) {
-            console.log(
-              'This is matched fieldview',
-              this.tabs[key],
-              tabKeys,
-              element,
-            );
             const userCredentials = this.commonService.getUserCredentials();
             let fieldType = element['fieldType'];
             let data = {};
@@ -529,7 +530,6 @@ export class TabsComponent implements AfterViewInit {
                     },
                   });
                   // this.completeViewMap = this.commonService.getCompleteViewMap();
-                  console.log(' this.completeViewMap ', this.viewMap);
                   // this.getViewMap();
                   if (this.viewMap != undefined) {
                     removedFieldViewId = removeFromViewMap(
@@ -617,7 +617,11 @@ export class TabsComponent implements AfterViewInit {
           }
         });
       });
-    console.log('Last tab value ', this.lastTabValue);
+
+    //this code sets parentGridKey to body if it is undefined assuming that it is the first element of policy and has no parent
+    if (this.element['parentGridKey'] == undefined) {
+      this.element['parentGridKey'] = 'body';
+    }
   }
 
   ngOnChanges() {}

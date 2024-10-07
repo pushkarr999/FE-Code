@@ -52,7 +52,7 @@
         <ng-container *ngIf="child">
           <div
             class="grid-stack-item forLoop"
-            *ngFor="let i of child | keyvalue; trackBy: trackByFieldViewId"
+            *ngFor="let i of child | keyvalue"
             style="align-content: center !important"
             [attr.gs-x]="i.value['1240'].layout.x"
             [attr.gs-y]="i.value['1240'].layout.y"

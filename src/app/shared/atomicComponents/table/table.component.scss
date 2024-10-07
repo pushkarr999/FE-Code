@@ -374,11 +374,6 @@ input[type="checkbox"]:disabled {
   min-width: 0 !important;
 }
 
-::ng-deep .grid-stack-item > .ui-resizable-e {
-  right: -10px !important;
-  display: block;
-}
-
 .tableClass {
   border: 0ch;
   .grid-stack-placeholder > .placeholder-content {

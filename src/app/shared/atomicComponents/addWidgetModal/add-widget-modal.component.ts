@@ -194,7 +194,6 @@ export class AddWidgetModalComponent {
 
   onChecked(element: any) {
     this.selectedWidgets.push(element._id);
-    console.log('abcd ', this.selectedWidgetsTypeId, element);
     this.selectedWidgetsTypeId[element._id] = element.widgettypes_id.key;
   }
 

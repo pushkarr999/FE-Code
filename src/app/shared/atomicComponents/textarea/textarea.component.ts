@@ -38,21 +38,29 @@ export class TextareaComponent implements ControlValueAccessor {
   isSelection: boolean = false;
   isCss: boolean = false;
   isCode: boolean = false;
+  inputValue: string = '';
+  emailValid: boolean = true;
   @Input() activeTab!: number;
   @Output() chipAdded = new EventEmitter<string>();
   convertToChip(event: Event) {
     const keyboardEvent = event as KeyboardEvent;
-
     if (keyboardEvent.key === 'Enter') {
-      keyboardEvent.preventDefault(); // Prevent default behavior like newline
-      const inputElement = keyboardEvent.target as HTMLTextAreaElement;
+      keyboardEvent.preventDefault();
+
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      const inputElement = keyboardEvent.target as HTMLInputElement;
       const textValue = inputElement.value.trim();
 
-      if (textValue) {
-        this.chipAdded.emit(textValue); // Assuming 'chips' is the array for chips
-        inputElement.value = ''; // Clear the input after converting to chip
+      // Check if input matches email format
+      if (emailPattern.test(textValue)) {
+        this.chips.push(textValue);
+        this.inputValue = ''; // Clear input after adding valid email
+        this.emailValid = true; // Email is valid
+      } else {
+        // Handle invalid email
+        this.emailValid = false; // Flag for error style in template
+        console.log('Invalid email address');
       }
-      console.log('chipssss', this.chips);
     }
   }
 

@@ -694,8 +694,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             const navbarPolicyBody =
               this.commonService.getNavbarPolicy()['body'];
             const field = findObjectByKey(navbarPolicyBody, this.navigationKey);
-            this.genericdata['label'] = 'Add ' + field.label;
-            this.genericdata['name'] = 'Add ' + field.label;
+            // this.genericdata['label'] = 'Add ' + field.label;
+            // this.genericdata['name'] = 'Add ' + field.label;
+            this.genericdata['name'] = 'Add Record';
+            this.genericdata['label'] = 'Add Record ';
+
             console.log(
               'NAVIGATION KEY: ',
               field,

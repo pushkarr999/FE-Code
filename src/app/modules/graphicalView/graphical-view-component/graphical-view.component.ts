@@ -981,6 +981,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         this.collection = params['collection'];
         this.resourceId = params['resourceId'];
       }
+
+      //re-init flag when route params are changed
+      if (params['magic'] != undefined) {
+        this.isMagicModeEnabled = params['magic'];
+      }
     });
     this.mockGetViewMap();
   }
@@ -1126,7 +1131,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   }
 
   updateDashboard(policy: any) {
-    console.log('$policy in updateDashboared ', policy);
     let widgetIds: any = [];
     this.widgetCardFields.forEach((widgets: any) => {
       console.log('Widgets Deleting', widgets.value, widgetIds);
@@ -1319,7 +1323,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     console.log('This is the read of second mock', readData);
   }
   mockFirstRead(apiData: any) {
-    console.log('$widget Viewmpa ', this.widgetsViewMap);
     this._backendService.readv4(apiData).subscribe((read) => {
       console.log('This is the result of first read', read);
       this.allFields = read.result.fields;

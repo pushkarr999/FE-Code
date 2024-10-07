@@ -1,37 +1,74 @@
 <div class="textareaContainer">
-  <div class="labelAndIcon" *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']">
-    <label class="textAreaLabel" *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
-      [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
-      }}<span *ngIf="
+  <div
+    class="labelAndIcon"
+    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+  >
+    <label
+      class="textAreaLabel"
+      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      >{{ element.label
+      }}<span
+        *ngIf="
           element.label &&
           element.label.length > 0 &&
           element.visibility != VISIBILITY_ENUM['VALUE']
-        ">
+        "
+      >
         :
-      </span></label><mat-icon *ngIf="
+      </span></label
+    ><mat-icon
+      *ngIf="
         element.help &&
         element.label &&
         element.visibility != VISIBILITY_ENUM['VALUE'] &&
         element.label.length > 0
-      " [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
-      [customToolTip]="element.help"></mat-icon>
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
   </div>
-  <mat-form-field class="textAreaFormField" appearance="outline" *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']">
-    <textarea *ngIf="
+  <mat-form-field
+    class="textAreaFormField"
+    appearance="outline"
+    *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
+  >
+    <textarea
+      *ngIf="
         element['1240'].valRepresentation != 28 &&
         element['1240'].valRepresentation != 37
-      " matInput class="textArea" (input)="inputChanges($event)"
-      [placeholder]="element.placeHolder || ''">{{ element.fValue }}</textarea>
-    <textarea *ngIf="element['1240'].valRepresentation == 28" matInput class="textArea" [disabled]="true"
-      (input)="inputChanges($event)" [placeholder]="element.placeHolder || ''">{{ element.fValue | json }}</textarea>
+      "
+      matInput
+      class="textArea"
+      (input)="inputChanges($event)"
+      [placeholder]="element.placeHolder || ''"
+      >{{ element.fValue }}</textarea
+    >
+    <textarea
+      *ngIf="element['1240'].valRepresentation == 28"
+      matInput
+      class="textArea"
+      [disabled]="true"
+      (input)="inputChanges($event)"
+      [placeholder]="element.placeHolder || ''"
+      >{{ element.fValue | json }}</textarea
+    >
 
-
-    <textarea *ngIf="element['1240'].valRepresentation == 37" matInput (keydown.enter)="convertToChip($event)"
-      [placeholder]="element.placeHolder || ''" class="textArea">{{ element.fValue }}</textarea>
-
-
+    <textarea
+      *ngIf="element['1240'].valRepresentation == 37"
+      matInput
+      (keydown.enter)="convertToChip($event)"
+      [placeholder]="'Enter Email and press enter'"
+      class="textArea"
+      >{{ element.fValue }}abc</textarea
+    >
   </mat-form-field>
-  <mat-icon class="textAreaIcon" *ngIf="element['1240'].valRepresentation == 28" [svgIcon]="'fullscreen'"
-    (click)="openModal()"></mat-icon>
+  <mat-icon
+    class="textAreaIcon"
+    *ngIf="element['1240'].valRepresentation == 28"
+    [svgIcon]="'fullscreen'"
+    (click)="openModal()"
+  ></mat-icon>
   <!-- [svgIcon]="element.fIcon" -->
 </div>

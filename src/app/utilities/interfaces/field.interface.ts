@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+  parentGridKey?: string;
   parent?: string;
   gridKey?: string;
   allowedView?: string[];

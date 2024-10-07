@@ -64,7 +64,7 @@ export class MainComponent {
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private backendService: BackendService,
-    private location: Location,
+    private location: Location
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
@@ -1400,7 +1400,7 @@ export class MainComponent {
               // }
               this.navbarPolicy['body'] = this.setSelectedModel(
                 navbarBody,
-                element.key,
+                element.key
               );
             }
             this.commonService.setNavigationKey(element.key as string);
@@ -1408,7 +1408,7 @@ export class MainComponent {
             console.log(
               'urlInCtaListener ',
               element,
-              this.commonService.getNavigationKey(),
+              this.commonService.getNavigationKey()
             );
 
             queryParams = {
@@ -1430,7 +1430,7 @@ export class MainComponent {
             this.breadcrumb,
             url,
             queryParams,
-            this.commonService?.poppedItem[0],
+            this.commonService?.poppedItem[0]
           );
 
           //resetting breadcrumb and also checking for accordion parent then adding
@@ -1454,7 +1454,7 @@ export class MainComponent {
               console.log(
                 'modelresetstore',
                 this.breadcrumb,
-                this.commonService.poppedItem,
+                this.commonService.poppedItem
               );
             }
 
@@ -1464,7 +1464,7 @@ export class MainComponent {
               'for setbreadcrumb model reset and store popped',
               element,
               this.commonService.poppedItem,
-              structuredClone(this.commonService.breadcrumb),
+              structuredClone(this.commonService.breadcrumb)
             );
             if (element.parent && element.type == 12) {
               let accordionElement = { label: element.parent };
@@ -1472,12 +1472,15 @@ export class MainComponent {
               console.log(
                 element,
                 'setting from cta bread',
-                structuredClone(this.commonService.breadcrumb),
+                structuredClone(this.commonService.breadcrumb)
               );
             }
 
             this.setBreadCrumb(element, url, queryParams);
             element['stroke'] = true;
+          } else if (element.cta['click'].detail.url == 'addRecord') {
+            //push 'Add Record' to breadcrumb
+            this.setBreadCrumb({ label: 'Add Record' }, url, queryParams);
           } else {
             let poppedItems: BreadcrumbInterface[] = [];
             this.setBreadCrumb(element, url, queryParams, poppedItems);
@@ -1567,7 +1570,7 @@ export class MainComponent {
     element: any,
     url: any,
     queryParams: any,
-    popped?: BreadcrumbInterface[],
+    popped?: BreadcrumbInterface[]
   ) {
     const crumb = { label: element.label, url: url, params: queryParams };
 
@@ -1575,7 +1578,7 @@ export class MainComponent {
     console.log(
       'breadcrumb in main init',
       structuredClone(this.breadcrumb),
-      element,
+      element
     );
 
     const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
@@ -1590,7 +1593,7 @@ export class MainComponent {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
       )
       .join('&');
   }
@@ -2122,7 +2125,7 @@ export class MainComponent {
 
   setSelectedModel(
     navbarBody: { [key: string]: FieldInterface },
-    key?: string,
+    key?: string
   ) {
     for (let bodyKey in navbarBody) {
       if (navbarBody[bodyKey].type === 12) {
@@ -2137,7 +2140,7 @@ export class MainComponent {
         if (!!navbarBody[bodyKey].childs) {
           this.setSelectedModel(
             navbarBody[bodyKey].childs as { [key: string]: FieldInterface },
-            key,
+            key
           );
           let childSelected = false;
           for (let nbodychilds in navbarBody[bodyKey].childs) {
@@ -2153,7 +2156,7 @@ export class MainComponent {
           console.log(
             'Child selected flag after loop ',
             childSelected,
-            structuredClone(navbarBody),
+            structuredClone(navbarBody)
           );
           if (!childSelected) navbarBody[bodyKey]['1240'].selected = false;
         }
@@ -2214,7 +2217,7 @@ export class MainComponent {
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
         this.commonService.setNavbarViewMap(
-          structuredClone(result.result.viewmaps[0]),
+          structuredClone(result.result.viewmaps[0])
         );
 
         const [
@@ -2251,7 +2254,7 @@ export class MainComponent {
           },
         });
         // this.redirectToChooseOrg();
-      },
+      }
     );
   }
 
@@ -2303,14 +2306,14 @@ export class MainComponent {
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
-          this.viewMap.header,
+          this.viewMap.header
         ) as any;
 
         makeGridsterPolicy(
           this.navbarPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -2318,17 +2321,17 @@ export class MainComponent {
           this.navbarPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.navbarPolicy['footer'] = structuredClone(
-          this.viewMap.footer,
+          this.viewMap.footer
         ) as any;
         makeGridsterPolicy(
           this.navbarPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         let firstObj = Object.values(this.navbarPolicy.body)[0];
@@ -2336,7 +2339,7 @@ export class MainComponent {
           'NAVBARPOLICY...',
           this.navbarPolicy,
           typeof this.navbarPolicy,
-          firstObj,
+          firstObj
         );
         console.log('url inside main', this.router.url);
 
@@ -2346,7 +2349,7 @@ export class MainComponent {
             let lowestYChild: any | null = null;
             console.log(
               'Navbar body ',
-              structuredClone(this.navbarPolicy.body),
+              structuredClone(this.navbarPolicy.body)
             );
             // for (const key in this.navbarPolicy.body) {
             //   console.log(
@@ -2373,12 +2376,6 @@ export class MainComponent {
             //   }
             // }
             this.getFirstModel(this.navbarPolicy['body']);
-            console.log(
-              'First object in navbarpolicy',
-              this.firstElement,
-              this.navbarPolicy,
-              this.firstAccordion,
-            );
             if (this.firstElement != null) {
               let urlView: string =
                 VIEW_URL_ENUM[this.firstElement.defaultView as number];
@@ -2398,7 +2395,7 @@ export class MainComponent {
               // this.commonService.callCta(lowestYChild);
               this.navbarPolicy['body'] = this.setSelectedModel(
                 this.navbarPolicy['body'],
-                queryParams['key'] as string,
+                queryParams['key'] as string
               );
               let queryParam: any =
                 this.firstElement?.cta?.['click']?.detail?.data?.params;
@@ -2412,13 +2409,13 @@ export class MainComponent {
                   key: this.firstElement.key,
                 };
                 this.commonService.setNavigationKey(
-                  this.firstElement.key as string,
+                  this.firstElement.key as string
                 );
               } else {
                 console.log(
                   'urlInCtaListener ',
                   this.firstElement,
-                  this.commonService.getNavigationKey(),
+                  this.commonService.getNavigationKey()
                 );
 
                 queryParam = {
@@ -2431,7 +2428,7 @@ export class MainComponent {
                 'for setbreadcrumb lowestchild',
                 this.firstElement,
                 urlView,
-                queryParams,
+                queryParams
               );
 
               let poppeditem: BreadcrumbInterface[] = [];
@@ -2451,8 +2448,6 @@ export class MainComponent {
                 }
               }
               this.setBreadCrumb(this.firstElement, urlView, queryParam);
-              console.log('yes2');
-
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
                 .then(() => {
@@ -2474,7 +2469,7 @@ export class MainComponent {
             const key = this.route.snapshot.queryParams['key'];
             this.navbarPolicy['body'] = this.setSelectedModel(
               this.navbarPolicy['body'],
-              key,
+              key
             );
             // for (let bodyKey in this.navbarPolicy['body']) {
             //   if (this.navbarPolicy['body'][bodyKey].type === 12) {
@@ -2523,7 +2518,7 @@ export class MainComponent {
             title: 'Something went wrong',
           },
         });
-      },
+      }
     );
   }
 
@@ -2533,7 +2528,7 @@ export class MainComponent {
       if (!!navBody[bKey]) {
         if (navBody[bKey].type === 105) {
           found = this.checkModelExist(
-            navBody[bKey].childs as { [key: string]: FieldInterface },
+            navBody[bKey].childs as { [key: string]: FieldInterface }
           );
           if (found) return found;
         } else if (navBody[bKey].type === 12) {
@@ -2577,14 +2572,14 @@ export class MainComponent {
           console.log(
             'first obj',
             navBarBody[nbody],
-            Object.keys(currentChild['childs']).length > 0,
+            Object.keys(currentChild['childs']).length > 0
           );
 
           this.firstAccordion = navBarBody[nbody];
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>
               currentChild['childs'][a]['1240'].layout.y -
-              currentChild['childs'][b]['1240'].layout.y,
+              currentChild['childs'][b]['1240'].layout.y
           );
           for (let i = 0; i < sortedChildY.length; i++) {
             if (i == 0) {
@@ -2880,7 +2875,7 @@ export class MainComponent {
         '1240'
       ].childs,
       this.existingFields,
-      element.fValue,
+      element.fValue
     );
   }
 
@@ -2922,7 +2917,7 @@ export class MainComponent {
       // Check if 'navbar' is in the URL segments and replace it with 'list'
       if (
         urlTree.root.children['primary'].segments.some(
-          (segment) => segment.path === 'navbar',
+          (segment) => segment.path === 'navbar'
         )
       ) {
         urlTree.root.children['primary'].segments.forEach((segment) => {
@@ -2991,7 +2986,7 @@ export class MainComponent {
   createDynamicCard(
     policy: { [key: string]: FieldInterface },
     resultData: Array<{ [key: string]: string }>,
-    searchField?: string,
+    searchField?: string
   ) {
     if (searchField != undefined && searchField.length > 0) {
       resultData = resultData.filter((data) => {

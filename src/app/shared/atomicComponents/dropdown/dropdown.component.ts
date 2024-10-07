@@ -101,12 +101,6 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     }
   }
   callAPI(element: FieldInterface) {
-    console.log(
-      'CALLING API ',
-      this.element,
-      this.isError,
-      this.isDropdownLoaded,
-    );
     if (
       (this.isError || !this.isDropdownLoaded) &&
       (element.type == 6 ||
@@ -258,7 +252,6 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     );
   }
   writeValue(input: any) {
-    console.log('Write value in form ', input);
     this.element.fValue = input;
     this.getModel = input;
     // console.log("$dropdownd writeValue fvalue", this.element.fValue, input);

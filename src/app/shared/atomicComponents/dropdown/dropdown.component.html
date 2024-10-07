@@ -76,7 +76,7 @@
           *ngIf="element.valueOptions"
           [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
         >
-          <div *ngFor="let data of element.valueOptions; trackBy: trackByKey">
+          <div *ngFor="let data of element.valueOptions">
             <mat-option [value]="data.key" *ngIf="data.label != ''">{{
               data.label
             }}</mat-option>

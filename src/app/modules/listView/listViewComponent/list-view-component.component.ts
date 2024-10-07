@@ -1,4 +1,10 @@
-import { Component, Input, OnInit, SimpleChange } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  OnInit,
+  SimpleChange,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
@@ -521,6 +527,11 @@ export class ListViewComponent implements OnInit {
         if (params['key'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
+
+        //re-init flag when route params are changed
+        if (params['magic'] != undefined) {
+          this.isMagicModeEnabled = params['magic'];
+        }
       },
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
@@ -915,11 +926,7 @@ export class ListViewComponent implements OnInit {
             sort = '';
           }
         }
-        // const navigation = this.route.getCurrentNavigation();
-        console.log('Navigation for hidden data', this.navigation);
-        // const stateData = navigation?.extras?.state?.['actionData'];
-        // if (stateData.action && stateData.action == 'add') {
-        // }
+
         this.getViewData(query, projection, fieldviews_id, skip, limit, sort); //! PLEASE ADD QUERY OBJECT AGAIn
       },
       (error) => {
@@ -1144,11 +1151,6 @@ export class ListViewComponent implements OnInit {
             fieldViews: result.result.fieldView,
           });
         }
-        console.log(
-          'sending this in makeGridsterPolicy: ',
-          this.resourceCount,
-          this.activePage,
-        );
         makeGridsterPolicy(
           this.gridsterPolicy['body'],
           this.sfgData.type == 'list'
@@ -1165,10 +1167,6 @@ export class ListViewComponent implements OnInit {
           this.sfgData.type,
           this.filterObj,
         );
-        console.log(
-          'Printing gridsterpolicy for checking',
-          this.gridsterPolicy,
-        );
         // console.log("to be added in groupby element", result);
 
         this.tableKeys.forEach((tableKey) => {
@@ -1176,8 +1174,6 @@ export class ListViewComponent implements OnInit {
         });
         Object.keys(this.gridsterPolicy['body']).forEach((bd: any) => {
           if (!!this.gridsterPolicy['body'][bd].groupChild) {
-            console.log('bddddddd', bd);
-
             // const selectedGroup = this.commonService.getSelectedGroupBy();
             // const fValue = this.gridsterPolicy['body'][bd].fValue;
             // const selectedGroupByIndex = fValue.findIndex(
@@ -1384,7 +1380,6 @@ export class ListViewComponent implements OnInit {
   }
 
   getData(element: FieldInterface) {
-    console.log('tableData for table', this.groupByData);
     this.tableData = structuredClone(this.groupByData);
   }
 
@@ -1412,16 +1407,9 @@ export class ListViewComponent implements OnInit {
     let tablekey = tableKeys.find((tablekey: any) => {
       return tablekey.elementType == 0;
     });
-    console.log(
-      'aaactivegroupage',
-      this.activeGroupbyPage,
-      tablekey,
-      tablekey.key,
-      this.isGroupPage,
-      this.activePage,
-    );
 
     limit = `${tablekey.key} limit ${this.resourcePerPage}`;
+    console.log('aaactivegroupage', this.activeGroupbyPage);
 
     skip = `${tablekey.key} skip ${
       this.isGroupPage

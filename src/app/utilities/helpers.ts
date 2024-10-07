@@ -70,6 +70,7 @@ export const makeGridsterPolicy = (
   type: string | null = null,
   currentGroup: any = null,
   parent: any = null,
+  parentGridKey?: string,
 ) => {
   console.log('Policy before updating ', structuredClone(policy), type, parent);
   for (let element in policy) {
@@ -91,6 +92,9 @@ export const makeGridsterPolicy = (
         console.log('added parent', parent, fields[fieldIndex]);
       } // adding parent label if available
       // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
+      console.log('This is my fields', policy, fields[fieldIndex]);
+
+      fields[fieldIndex].parentGridKey = parentGridKey;
       if (
         fields[fieldIndex].edit?.isEditable &&
         fields[fieldIndex].edit != undefined &&
@@ -207,8 +211,6 @@ export const makeGridsterPolicy = (
     }
     policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
     if (policy[element].childs) {
-      // console.log('added parent present',policy[element]);
-
       let parent = policy[element].label;
       makeGridsterPolicy(
         policy[element].childs || {},
@@ -222,6 +224,7 @@ export const makeGridsterPolicy = (
         null,
         null,
         parent,
+        policy[element]._id,
       );
     }
     if (fields[fieldIndex] !== undefined && fields[fieldIndex].type == 7) {
@@ -859,8 +862,6 @@ export const getKeysFromObject = (
               canvasKeys,
             );
           } else if (mapObject[obj].elementType == 3) {
-            console.log('Found a canvas key', mapObject);
-
             if (
               canvasKeys !== undefined &&
               !canvasKeys.includes(mapObject[obj].key)

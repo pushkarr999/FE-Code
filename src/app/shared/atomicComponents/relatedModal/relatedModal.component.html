@@ -53,13 +53,7 @@
       </div>
     </div>
     <div class="displayModel">
-      <div
-        *ngFor="
-          let oneLabel of filteredLabels;
-          let i = index;
-          trackBy: trackById
-        "
-      >
+      <div *ngFor="let oneLabel of filteredLabels; let i = index">
         <div
           class="labelContainer"
           [class.no-icon]="{

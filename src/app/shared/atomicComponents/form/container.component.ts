@@ -43,7 +43,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
-import { Subscription, debounceTime, fromEvent } from 'rxjs';
+import { Subscription, debounceTime, filter, fromEvent } from 'rxjs';
 import {
   GridItemHTMLElement,
   GridStack,
@@ -253,14 +253,19 @@ export class ContainerComponent {
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
       .getSelectedElement()
+      .pipe(
+        filter((elementKey: GridTypeInterface) => {
+          const preSelectedElement = this.commonService.getSelectedElementKey();
+
+          const isMatchingKey =
+            elementKey.gridKey === this.gridKey ||
+            this.child[preSelectedElement.key] !== undefined;
+
+          return isMatchingKey; // Return true or false based on the condition
+        }),
+      )
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
-        console.log(
-          'Selected Element',
-          elementKey,
-          preSelectedElement,
-          this.child,
-        );
 
         if (
           this.magicModeEnabled &&
@@ -364,21 +369,13 @@ export class ContainerComponent {
 
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
+      .pipe(
+        filter((element: any) => element.parentGridKey === this.gridKey), // Filter based on the instance ID
+      )
       .subscribe((element: any) => {
         let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
-
         widgets.forEach((widget: any) => {
-          console.log(
-            'This is deleted',
-            widget,
-
-            element.fieldviews_id,
-          );
-          console.log('This is the node', widget.gridstackNode.id);
-
           if (widget.gridstackNode.id == element.fieldviews_id) {
-            console.log('This is matched fieldview', widget);
-
             const userCredentials = this.commonService.getUserCredentials();
             let fieldType = element['fieldType'];
             let data = {};
@@ -422,7 +419,6 @@ export class ContainerComponent {
                   },
                 });
                 // this.completeViewMap = this.commonService.getCompleteViewMap();
-                console.log(' this.completeViewMap ', this.viewMap);
                 // this.getViewMap();
                 if (this.viewMap != undefined) {
                   removedFieldViewId = removeFromViewMap(
@@ -469,7 +465,6 @@ export class ContainerComponent {
                       this.grid.removeWidget(widget);
                       this.commonService.setCompleteViewMap(result.data);
                       //delete space from container
-                      console.log('deleting space from container : ', element);
                       this.onDeleteContainerItems(element._id);
                       this.commonService.changePage(0);
                       // this.notifyMain();
@@ -1229,7 +1224,7 @@ export class ContainerComponent {
           showAPIStatus(fieldViewResult.data, fieldViewResult.message),
         );
         this.updateContainerHeight(-3);
-        this.commonService.changePage(0);
+        // this.commonService.changePage(0);
         console.log(
           'fieldView updated',
           fieldViewResult,

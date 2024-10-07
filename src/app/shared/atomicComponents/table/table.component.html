@@ -18,7 +18,8 @@
     [ngStyle]="{
       'overflow-y': emptyTable || isLoading ? 'hidden' : 'auto',
       'overflow-x':
-        isLoading || element.fValue[0].groupId > 0 || emptyTable
+        isLoading ||
+        (element.fValue && element.fValue[0] && element.fValue[0].groupId) > 0
           ? 'hidden'
           : 'auto',
     }"

@@ -5,25 +5,16 @@
   </div>
   <div class="inviteModalBody">
 
-    <!-- <div class="textArea">
+    <div class="textArea">
       <div class="chip" *ngFor="let chip of chips">
         <span>{{ chip }}</span>
-        <mat-icon
-          [svgIcon]="'removeUC'"
-          (click)="removeChip(chip)"
-          class="crossIcon"
-        ></mat-icon>
+        <mat-icon [svgIcon]="'removeUC'" (click)="removeChip(chip)" class="crossIcon"></mat-icon>
       </div>
 
-      <input
-        [(ngModel)]="inputValue"
-        (keydown.enter)="convertToChip($event)"
-        class="input-span"
-        placeholder="Type email and press Enter"
-        [ngClass]="{ error: !emailValid }"
-      />
-    </div> -->
-    <app-textarea [element]="element"></app-textarea>
+      <input [(ngModel)]="inputValue" (keydown.enter)="convertToChip($event)" class="input-span"
+        placeholder="Type email and press Enter" [ngClass]="{ error: !emailValid }" />
+    </div>
+    <!-- <app-textarea [element]="element"></app-textarea> -->
 
 
     <!-- <app-textarea

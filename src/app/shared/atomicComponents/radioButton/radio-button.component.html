@@ -38,7 +38,7 @@
       <mat-radio-button
         class="unitOption"
         [value]="option.key"
-        *ngFor="let option of element.valueOptions; trackBy: trackByKey"
+        *ngFor="let option of element.valueOptions"
         >{{ option.label }}</mat-radio-button
       >
     </mat-radio-group>

@@ -52,7 +52,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
-import { Subscription } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import {
   GridItemHTMLElement,
   GridStack,
@@ -345,12 +345,10 @@ export class UiBuilderComponent {
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
         // if (id == '12') {
-        console.log(' DRAG START OF COLLECTION ', id);
         this.modelWidgetDropped = true;
         // }
 
         let element: any = document.getElementById(this.element?.key || '');
-        console.log('aaelement in ui-builder: ', element, this.element);
 
         if (element) {
           //Mouse over/leave event
@@ -451,12 +449,6 @@ export class UiBuilderComponent {
         } else {
           styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
         }
-        console.log(
-          'Applying error styles now ',
-          styleElement.innerHTML,
-          this.gridKey,
-          this.viewMapType,
-        );
 
         // Create a <style> element and append it to the grid.el
         if (this.grid) this.renderer.appendChild(this.grid.el, styleElement);
@@ -469,24 +461,18 @@ export class UiBuilderComponent {
           el: item,
         }));
       });
+
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
+      .pipe(
+        filter((element: any) => element.parentGridKey === this.gridKey), // Filter based on the instance ID
+      )
       .subscribe((element: any) => {
         if (this.grid && this.grid.opts) {
-          console.log('ELEMENTTTT ', element, this.grid, this.gridsterPolicy);
           let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
 
           widgets.forEach((widget: any) => {
-            console.log(
-              'This is deleted',
-              widget,
-
-              element.fieldviews_id,
-            );
-            console.log('This is the node', widget.gridstackNode);
-
             if (widget.gridstackNode.id == element.fieldviews_id) {
-              console.log('This is matched fieldview', widget);
               this.uiFieldChangeDueToDelete = true;
 
               //handle a case where there are no change events
@@ -524,7 +510,6 @@ export class UiBuilderComponent {
               }
               this.backendService.delete(data).subscribe(
                 (result) => {
-                  console.log('!! response from delete', result);
                   let removedFieldViewId = false;
                   this.commonService.setFilterAndGroupByGridKey(this.gridKey);
                   this.snackBar.openFromComponent(ToasterComponent, {
@@ -537,7 +522,6 @@ export class UiBuilderComponent {
                     },
                   });
                   // this.completeViewMap = this.commonService.getCompleteViewMap();
-                  console.log(' this.completeViewMap ', this.viewMap);
                   // this.getViewMap();
                   if (this.viewMap != undefined) {
                     removedFieldViewId = removeFromViewMap(
@@ -642,15 +626,21 @@ export class UiBuilderComponent {
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
       .getSelectedElement()
+      .pipe(
+        filter((elementKey: GridTypeInterface) => {
+          const preSelectedElement = this.commonService.getSelectedElementKey();
+
+          const isMatchingKey =
+            elementKey.gridKey === this.gridKey ||
+            this.gridsterPolicy[preSelectedElement.key] !== undefined;
+
+          return isMatchingKey; // Return true or false based on the condition
+        }),
+      )
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
         // console.log('This is selected element', elementKey);
-        console.log(
-          'Selected Element',
-          elementKey,
-          preSelectedElement,
-          this.gridsterPolicy,
-        );
+
         if (
           this.magicModeEnabled &&
           elementKey.grid == GRID_TYPES[0] &&

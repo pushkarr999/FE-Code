@@ -23,7 +23,7 @@ import {
   FormGroup,
   ValidationErrors,
 } from '@angular/forms';
-import { Subscription } from 'rxjs';
+import { Subscription, filter, shareReplay } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
@@ -436,14 +436,19 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //This listener is for editing field and fieldView of selected element
     this.selectedSubscription = this.commonService
       .getSelectedElement()
+      .pipe(
+        filter((elementKey: GridTypeInterface) => {
+          const preSelectedElement = this.commonService.getSelectedElementKey();
+
+          const isMatchingKey =
+            elementKey.gridKey === this.gridKey ||
+            this.gridsterPolicy[preSelectedElement.key] !== undefined;
+
+          return isMatchingKey; // Return true or false based on the condition
+        }),
+      )
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
-        console.log(
-          'Selected Element',
-          elementKey,
-          preSelectedElement,
-          this.gridsterPolicy,
-        );
 
         if (
           this.magicModeEnabled &&
@@ -547,20 +552,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
+      .pipe(
+        filter((element: any) => element.parentGridKey === this.gridKey), // Filter based on the instance ID
+      )
       .subscribe((element: any) => {
         let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
 
         widgets.forEach((widget: any) => {
-          console.log(
-            'This is deleted',
-            widget,
-
-            element.fieldviews_id,
-          );
-          console.log('This is the node', widget.gridstackNode.id);
-
           if (widget.gridstackNode.id == element.fieldviews_id) {
-            console.log('This is matched fieldview', widget);
             this.formFieldChangeDueToDelete = true;
             let fieldType = element['fieldType'];
             //handle a case where there are no change events
@@ -611,8 +610,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       title: 'Deleted Successfully',
                     },
                   });
-                  // this.completeViewMap = this.commonService.getCompleteViewMap();
-                  console.log(' this.completeViewMap ', this.viewMap);
                   // this.getViewMap();
                   if (this.viewMap != undefined) {
                     removedFieldViewId = removeFromViewMap(
@@ -655,18 +652,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     // update viewMap
                     this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                       (result) => {
-                        console.log(
-                          '!! response from updateAPI',
-                          result,
-                          element._id,
-                          objectKeys[objectKeys.length - 1],
-                          this.element._id,
-                        );
                         this.commonService.setCompleteViewMap(result.data);
                         this.grid.removeWidget(widget);
                         if (element._id == objectKeys[objectKeys.length - 1]) {
-                          console.log('Inside first if');
-
                           if (this.element._id)
                             this.commonService.setHandleFormDelete(
                               this.element._id,
@@ -1969,10 +1957,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               const policyItem = this.gridsterPolicy[policyKey];
               if (policyItem.valueType != undefined) {
                 let inputValue = item[currKey];
-                console.log(
-                  'policyItem for testing Integer validation',
-                  policyItem,
-                );
 
                 if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
@@ -1991,7 +1975,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     // this.throwError(`not a number ${policyItem.label}`);
                   } else {
                     item[currKey] = parseInt(item[currKey]);
-                    console.log('item currKey for integer: ', item[currKey]);
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
@@ -2075,13 +2058,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       console.log('Old value of form ', this.oldValue);
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      console.log(
-        'Old valuee ',
-        structuredClone(this.fieldsFormArray.value),
-        oldValue,
-        newValue,
-        returnValue,
-      );
 
       item.fValue = returnValue;
 

@@ -59,11 +59,7 @@
       {{index}} {{item.value.label}}
     </ng-container> -->
     <ng-container
-      *ngFor="
-        let item of getObjectValues(element.childs);
-        let i = index;
-        trackBy: trackByFieldViewId
-      "
+      *ngFor="let item of getObjectValues(element.childs); let i = index"
     >
       <div
         class="grid-stack-item widget"
