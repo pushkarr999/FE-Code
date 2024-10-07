@@ -1139,7 +1139,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         0,
         0,
         0,
-        this.commonService
+        this.commonService,
+        null,
+        null,
+        'body'
       );
     console.log('New gridster', structuredClone(this.gridsterPolicy));
     this.isBodyLoading = false;

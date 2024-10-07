@@ -261,7 +261,8 @@ export class TabsComponent implements AfterViewInit {
 
           const isMatchingKey =
             elementKey.gridKey === this.gridKey ||
-            this.tabs[preSelectedElement.key] !== undefined;
+            this.tabs[preSelectedElement.key] !== undefined ||
+            preSelectedElement.grid == 'tabs';
 
           return isMatchingKey; // Return true or false based on the condition
         })
@@ -617,6 +618,11 @@ export class TabsComponent implements AfterViewInit {
           }
         });
       });
+
+    //this code sets parentGridKey to body if it is undefined assuming that it is the first element of policy and has no parent
+    if (this.element['parentGridKey'] == undefined) {
+      this.element['parentGridKey'] = 'body';
+    }
   }
 
   ngOnChanges() {}

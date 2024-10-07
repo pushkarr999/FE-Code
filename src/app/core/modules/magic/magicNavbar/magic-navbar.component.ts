@@ -1024,12 +1024,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
         console.log('!! response from read viewMap in ');
-        console.log('COMPLETE VIEW_MAP', completeViewMap);
         let sort = completeViewMap.sort;
         // Split the string by spaces
         let sortBy = '';
         let sortOrder = '';
-        if (sort) {
+        if (sort && sort != undefined) {
           let parts = sort.split(' ');
 
           // Extract the left part and the right part
