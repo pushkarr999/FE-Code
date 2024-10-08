@@ -1,7 +1,16 @@
-import { group } from '@angular/animations';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  QueryList,
+  ViewChildren,
+} from '@angular/core';
+import { MatExpansionPanel } from '@angular/material/expansion';
 import { MatTableDataSource } from '@angular/material/table';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -24,6 +33,9 @@ export class TableGroupByComponent {
   @Output() panelOpenedEvent = new EventEmitter<any>();
   @Output() panelClosedEvent = new EventEmitter<any>();
 
+  @ViewChildren('groupByPanel')
+  expansionPanels!: QueryList<ElementRef>;
+
   parentHeight = 0;
   expanded = false;
   isPanelClosing = false;
@@ -33,6 +45,7 @@ export class TableGroupByComponent {
     console.log(
       'Data source in table groupby ',
       structuredClone(this.dataSource),
+      this.expansionPanels
     );
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
@@ -45,8 +58,13 @@ export class TableGroupByComponent {
 
     console.log(
       '$tablegroup Group while panel opened ',
-      structuredClone($group),
+      structuredClone($group)
     );
+
+    if ($group.check) {
+      this.setAutoScroll($group);
+    }
+
     console.log('Group while panel opened not structuredclone ', $group);
     // this.panelOpenedEvent.emit(group);
 
@@ -167,7 +185,7 @@ export class TableGroupByComponent {
     return { ...group, ...group.paginator, page_type: 'group' };
   }
 
-  openPanel($event: Event, $group: any) {
+  openPanel($event: Event, $group: any, index: number) {
     if (this.isPanelClosing) {
       // Prevent the click event from firing if the panel is closing
       this.isPanelClosing = false;
@@ -175,17 +193,20 @@ export class TableGroupByComponent {
     }
     console.log(
       '$tablegroup closingpanel emitting from tablegb ',
-      $group.check,
+      $group.check
     );
     $event.stopPropagation();
     $group['paginator'] = {
       fValue: $group.count,
-      itemPerPage: 5,
+      itemPerPage:
+        this.commonService.getItemsPerPage() != undefined
+          ? this.commonService.getItemsPerPage()
+          : 10,
       pageNumber: 1,
       type: 'group',
     };
     console.log('$group by', structuredClone($group.check));
-    this.updateAllHeights(false, null);
+    // this.updateAllHeights(false, null);
     if (!$group.check) {
       // $group.check=structuredClone($group.check)
       if ($group.parent == undefined) {
@@ -193,11 +214,30 @@ export class TableGroupByComponent {
         this.commonService.setPreviousSelectedGroupBy(null);
       }
       console.log('setting expansion group', $group);
-
+      this.setAutoScroll($group);
       this.commonService.setExpansionOpenGroupBy($group);
 
       // }
       // this.expanded = true;
+    }
+  }
+
+  setAutoScroll($group: IGroupBy) {
+    setTimeout(() => {
+      // const panel = this.expansionPanels.toArray()[index].nativeElement;
+      const panel = document.getElementById($group.g_id);
+      this.scrollToPanel(panel as HTMLElement);
+      console.log('Panel open clicked ', panel);
+
+      if (panel) {
+        panel.focus();
+      }
+    }, 500);
+  }
+
+  scrollToPanel(panel: HTMLElement) {
+    if (panel) {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 }

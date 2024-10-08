@@ -183,6 +183,17 @@ export const TYPE_ENUM_ICON: EnumInterface = {
 // 11 - count
 // 12 - collection
 // 13 - searchField
+// 14 - filter
+// LIST 100
+// TABS 101
+// SINGLE TAB 102
+// FORM 103
+// CONTAINER 104
+// ACCORDION 105
+// BUTTON 106
+// DUMMY 107
+// CANVAS COMPONENT 108
+// WIDGET 109
 
 export const valTypeData: { [key: number]: any } = {
   0: [
@@ -1305,4 +1316,28 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   y: 0,
   cols: 2,
   rows: 4,
+};
+
+export const KEYS_WITH_BINDING_ON_KEY = {
+  viewmaps: ['source'],
+  fields: [
+    '    create.condition.dependentField',
+    'edit.condition.dependentField',
+    'visible.condition.dependentField',
+    'update.condition.dependentField',
+    'parsing.db2ui.dependentField',
+    'parsing.ui2db.dependentField',
+    'parsing.device2db.dependentField',
+    'parsing.db2device.dependentField',
+    'read.condition.dependentField',
+    'relation.source',
+    'relation.queryKey',
+    'relation.projectionKey',
+    'relation.localKey',
+    'dbConfig.source',
+    'default.condition.dependentField',
+    'required.condition.dependentField',
+    'check.condition.dependentField',
+    'unique.condition.dependentField',
+  ],
 };

@@ -34,6 +34,12 @@ export class CommonService {
   editMode: boolean = false;
   currentUrl: any;
   globalSaveForms: { [key: string]: any } = {};
+
+  globalFormValue: any = {
+    oldValue: {},
+    newValue: {},
+  };
+
   selectedElement: GridTypeInterface = {
     key: '',
     grid: '',
@@ -134,6 +140,7 @@ export class CommonService {
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
   private filter!: IFilter;
+  private itemsPerPage: number | null = null;
 
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
@@ -186,6 +193,17 @@ export class CommonService {
 
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
+  }
+
+  getGlobalFormValue() {
+    return this.globalFormValue;
+  }
+  setGlobalFormOldValue(formKey: string, value: any) {
+    this.globalFormValue.oldValue[formKey] = value;
+  }
+
+  setGlobalFormNewValue(formKey: string, value: any) {
+    this.globalFormValue.newValue[formKey] = value;
   }
 
   setGraphicData(value: { isLoading: boolean; data: any }) {
@@ -267,7 +285,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -518,7 +536,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -695,7 +713,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].label === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -860,5 +878,13 @@ export class CommonService {
 
   getFilter() {
     return this.filter;
+  }
+
+  setItemsPerPage(itemsPerPage: number | null) {
+    this.itemsPerPage = itemsPerPage;
+  }
+
+  getItemsPerPage() {
+    return this.itemsPerPage;
   }
 }

@@ -49,6 +49,8 @@ export default interface FieldInterface {
   isLoading?: boolean;
   valueOptions?: Array<{
     // deviceTypeId?: any;
+    _id?: string;
+    name?: string;
     key: any;
     label?: string;
     fValue?: any;

@@ -20,6 +20,7 @@
   margin-left: 24px;
   font-family: Poppins !important;
   font-weight: 500;
+  color: #212529;
 }
 .crossIcon {
   // margin-right: 27px;
@@ -39,16 +40,24 @@
 }
 .textArea {
   width: 200px;
-  min-height: 72px; /* Ensure minimum height but can grow with content */
+  height: 72px; /* Ensure minimum height but can grow with content */
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: flex-start; /* Align items vertically in the middle */
-  border: 1px solid #ccc; /* Add border for visibility */
+  border: 1px solid #adb5bd; /* Add border for visibility */
+  border-radius: 4px;
   padding: 5px;
   overflow: auto; /* Ensure content stays within the box */
+  position: relative;
 }
 
+.textArea ::-webkit-scrollbar-thumb {
+  margin-right: 14px; /* Push the thumb away from the right edge */
+}
+.textArea:has(.input-span:focus) {
+  border: 2px solid #326ee9;
+}
 .chip {
   display: inline-flex;
   align-items: center;
@@ -63,18 +72,31 @@
 }
 .input-span.error {
   border: 1px solid red;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.dropdownElement {
+  width: 100%;
 }
 
 .input-span {
   outline: none;
+  height: 100%;
+  resize: none;
+  font-size: 0.75rem;
   flex-grow: 1;
   min-width: 10px;
   border: none;
   padding: 5px;
   box-sizing: border-box;
   width: auto; /* Let it grow based on the text */
+  color: #6c757d;
+  height: 100%;
 }
-
+.input-span:hover {
+  background-color: #f8f9fa;
+}
 .button {
   width: 200px;
   height: 24.45px;
@@ -89,7 +111,7 @@
 }
 .inviteButton {
   height: 32px;
-  width: 48px;
+  width: 52px;
   background: transparent;
   color: #326ee9;
   border: 1px solid #326ee9;
@@ -100,7 +122,15 @@
   width: 1rem;
   height: 1rem;
   cursor: pointer;
-  margin-right: 24px;
+  margin-right: 16px;
+  border-radius: 4px;
+  display: flex;
+}
+.headerCross:hover {
+  background-color: #dee2e6;
+}
+.headerCross:active {
+  background-color: #ced4da;
 }
 .dropDownOpen {
   transform: rotate(180deg);
@@ -131,7 +161,7 @@
   height: 1.5rem;
   max-width: 100%;
   min-width: 100%;
-  justify-content: space-between;
+  justify-content: center;
   // align-items: center;
   .dropdownLabel {
     // position: fixed;
@@ -197,11 +227,14 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px no-repeat,
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px
+      no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
   animation: l13 1s infinite linear;
+}
+.input-span::placeholder {
+  color: #adb5bd;
 }
 
 @keyframes l13 {

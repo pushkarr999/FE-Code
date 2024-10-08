@@ -150,11 +150,6 @@ td {
   cursor: pointer;
 }
 
-::ng-deep .grid-stack-item > .ui-resizable-e {
-  right: -10px !important;
-  display: block;
-}
-
 .tableHeaderText {
   text-align: left;
   padding-left: 10px;
@@ -431,4 +426,12 @@ input[type="checkbox"]:disabled {
 
 .top-30-px {
   top: 30px;
+}
+
+.max-height-87vh {
+  max-height: 87vh !important;
+}
+
+.max-height-85vh {
+  max-height: 85vh !important;
 }

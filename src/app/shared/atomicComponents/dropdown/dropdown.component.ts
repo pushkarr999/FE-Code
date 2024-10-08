@@ -1,11 +1,13 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
+import { ActivatedRoute } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   VALUE_TYPE_ENUM,
   VISIBILITY_ENUM,
+  KEYS_WITH_BINDING_ON_KEY,
 } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -25,6 +27,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
+    private activatedRoute: ActivatedRoute
   ) {}
   @Input() element: FieldInterface = {};
   @Input() magicModeEnabled!: boolean;
@@ -36,22 +39,29 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   placeHolder!: string;
   isDropdownLoaded: boolean = false;
   selectedIds: string[] = [];
-  getModel: any;
+  // getModel: any = ['brand1'];
+  dropdownValue: any = [];
   ids: any;
   idFvalue: any;
+  selectedCollection!: string;
 
   @ViewChild('dropdown') dropdown!: MatSelect;
   ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((params: any) => {
+      if (params['collection']) {
+        this.selectedCollection = params['collection'];
+      }
+    });
     console.log(
       'DROPDOWN INIT ',
       this.element,
-      structuredClone(this.element.fValue),
+      structuredClone(this.element.fValue)
     );
     if (Array.isArray(this.element.fValue)) {
       this.idFvalue = structuredClone(this.element.fValue).map(
         (item: { _id: any }) => {
           return item._id;
-        },
+        }
       );
     } else {
       this.idFvalue = structuredClone(this.element.fValue);
@@ -60,6 +70,8 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     console.log('idFvalue in dropdown: ', this.idFvalue), this.element.key;
 
     if (this.element.type == 6 || this.element.type == 8) {
+      this.element.valueOptions = structuredClone(this.element.fValue) || [];
+
       this.element['isMultiSelect'] = true;
     } else {
       this.element['isMultiSelect'] = false;
@@ -75,33 +87,56 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     console.log(
       'MULTISELECT OF DROPDOWN: ',
       this.element['isMultiSelect'],
-      this.element,
+      this.element
     );
     if (this.element.type != 6 && this.element.type != 8) {
       this.placeHolder = VALUE_TYPE_ENUM[this.element.fValue];
-      this.getModel = this.element.fValue;
+
+      // this.getModel = this.element.fValue;
+      this.dropdownValue = this.element.fValue;
     }
     if (this.element.type == 6 || this.element.type == 8) {
+      console.log(
+        'dropdown vlue set ',
+        this.element.label,
+        this.element.fValue
+      );
+
       if (Array.isArray(this.element.fValue)) {
-        this.placeHolder = this.element.fValue
-          .map((item: { name: any }) => item.name)
-          .join(', ');
+        this.placeHolder = this.element.placeHolder + '';
+
+        console.log('DORPDMWON getModel', this.element.label);
       } else if (typeof this.placeHolder == 'string') {
         this.placeHolder = this.element.placeHolder + '';
       }
       console.log('placeHolder in dropdown component: ', this.placeHolder);
       if (Array.isArray(this.element.fValue)) {
-        this.getModel = this.element.fValue.map(
-          (item: { _id: any }) => item._id,
+        let keyToMap: string = '_id';
+        const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
+        if (keyArray[this.selectedCollection].includes(this.element.key)) {
+          keyToMap = 'key';
+        }
+        this.dropdownValue = this.element.fValue.map(
+          (item: any) => item[keyToMap]
         );
-      } else if (typeof this.element.fValue == 'string') {
-        this.getModel = this.element.fValue;
+        // this.dropdownValue.push('sarvesh');
       }
-      console.log('getmodel in dropdown component: ', this.getModel);
+      console.log(
+        'getmodel in dropdown component: ',
+        this.dropdownValue,
+        this.element.label,
+        this.element.valueOptions
+      );
     }
   }
+  print() {
+    console.log('ELELE ', this.element, this.dropdownValue);
+  }
   callAPI(element: FieldInterface) {
+    // return;
+    // this.isDropdownLoaded = true;
     if (
+      // false &&
       (this.isError || !this.isDropdownLoaded) &&
       (element.type == 6 ||
         element.type == 3 ||
@@ -113,7 +148,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       console.log(
         'element in dropdown callAPI',
         element,
-        element.relation?.projectionKey,
+        element.relation?.projectionKey
       );
 
       const userCredentials = this.commonService.getUserCredentials();
@@ -136,7 +171,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         if (element.dbConfig?.source) {
           apiInput.fields['listTable']['query'] = element.relation.expr.replace(
             '${dbConfig.source}',
-            `'${element.dbConfig.source}'`,
+            `'${element.dbConfig.source}'`
           );
         } else {
           apiInput.fields['listTable']['query'] = element.relation.expr;
@@ -147,8 +182,10 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         apiInput.fields['listTable'][element.relation.queryKey] = 1;
       }
       this.isError = false;
+      this.isLoading = true;
       this.backendService.readv4(apiInput).subscribe(
         (result: any) => {
+          this.isLoading = false;
           console.log('result from dropdown API', result.result.data.listTable);
           result.result.data.listTable = result.result.data.listTable.map(
             (item: { _id: any; name: any; key: any; label: any }) => {
@@ -159,7 +196,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
               } else {
                 return item;
               }
-            },
+            }
           );
           element.valueOptions = result.result.data.listTable;
 
@@ -169,7 +206,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
           console.log(
             'valueOptions from dropdown API',
             result.result.data.listTable,
-            this.ids,
+            this.ids
           );
           this.isDropdownLoaded = true;
         },
@@ -177,7 +214,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
           this.isDropdownLoaded = true;
           this.isError = true;
           this.element.valueOptions = [];
-        },
+        }
       );
     } else {
       // this.element.valueOptions = this.sortValueOptions(
@@ -187,7 +224,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       console.log(
         'element.valueOptions ',
         this.element.type,
-        this.element.valueOptions,
+        this.element.valueOptions
       );
     }
   }
@@ -222,14 +259,13 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       this.element,
       event.value,
       'getmodel ',
-      this.getModel,
-      this.ids,
+      this.ids
     );
     this.idFvalue = event.value;
     console.log(
       '$dropdownd after getobjectbyid',
       structuredClone(this.idFvalue),
-      this.element.fValue,
+      this.element.fValue
     );
     if (Array.isArray(this.idFvalue)) {
       this.idFvalue = this.idFvalue.map((key: any) => {
@@ -243,18 +279,18 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     console.log(
       '$dropdown ',
       this.element.valueOptions?.find(
-        (option: { key: string }) => option.key === id,
-      ),
+        (option: { key: string }) => option.key === id
+      )
     );
 
     return this.element.valueOptions?.find(
-      (option: { key: string }) => option.key === id,
+      (option: { key: string }) => option.key === id
     );
   }
   writeValue(input: any) {
     this.element.fValue = input;
-    this.getModel = input;
-    // console.log("$dropdownd writeValue fvalue", this.element.fValue, input);
+    // this.dropdownValue = input;
+    console.log('$dropdownd writeValue fvalue', this.dropdownValue);
   }
 
   onChange = (input: any) => {

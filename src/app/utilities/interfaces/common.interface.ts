@@ -11,6 +11,8 @@ export interface IGroupBy {
   value: number | string;
   label: string | number;
   check: boolean;
+  g_id: string;
+  index: number;
   groupId?: number;
   parent?: string;
   groupby?: any;

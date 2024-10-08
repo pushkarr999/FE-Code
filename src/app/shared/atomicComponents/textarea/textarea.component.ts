@@ -26,8 +26,9 @@ export class TextareaComponent implements ControlValueAccessor {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
+  @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
   chips: string[] = [];
@@ -65,15 +66,15 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   openExpressionBuilder() {
-    this.dialog.open(MagicExpressionBuilderComponent, {
+    this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80%', // 55rem
       width: '79%', // 35rem
       panelClass: 'custom-panel-class',
       data: { element: this.selectedElement },
-    });
+    }) as any;
   }
   openCodeEditor() {
-    this.dialog.open(PopupComponent, {
+    this.dialogRef = this.dialog.open(PopupComponent, {
       height: '55rem', // 55rem
       width: '35rem', // 35rem
       data: {
@@ -98,7 +99,7 @@ export class TextareaComponent implements ControlValueAccessor {
     });
   }
   openJsonEditor() {
-    this.dialog.open(PopupComponent, {
+    this.dialogRef = this.dialog.open(PopupComponent, {
       height: '55rem', // 55rem
       width: '35rem', // 35rem
       data: {
@@ -149,7 +150,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       } else if (
         /^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key,
+          this.selectedElement.key
         )
       ) {
         this.isCode = true;
@@ -169,7 +170,7 @@ export class TextareaComponent implements ControlValueAccessor {
       'CELEMENT',
       this.selectedElement,
       this.selectedElement[1240],
-      this.selectedElement['1240'],
+      this.selectedElement['1240']
     );
     // if (
     //   this.selectedElement['1240']?.valRepresentation ||
@@ -333,6 +334,7 @@ export class TextareaComponent implements ControlValueAccessor {
     this.newDataSubscription = this.commonService
       .getCodeUpdate()
       .subscribe((newCode: any) => {
+        console.log('this.dialogRef = ', this.dialogRef);
         console.log('Code update...', structuredClone(newCode), typeof newCode);
 
         // this.selectedElement['1240.theme'] = JSON.parse(newCode);
@@ -359,7 +361,7 @@ export class TextareaComponent implements ControlValueAccessor {
           console.log(
             'New code before ',
             structuredClone(newCode),
-            typeof newCode,
+            typeof newCode
           );
           // this.element.fValue = JSON.stringify(structuredClone(newCode));
           this.element.fValue = newCode;
@@ -383,7 +385,7 @@ export class TextareaComponent implements ControlValueAccessor {
             this.selectedElement[`${this.element.key}`],
             this.element.key,
             this.element,
-            this.selectedElement,
+            this.selectedElement
           );
           console.log('ONCHHHHHHHHHHHH ', typeof this.element.fValue);
 
@@ -422,7 +424,7 @@ export class TextareaComponent implements ControlValueAccessor {
       }
       console.log(
         'openModal for theme',
-        structuredClone(this.element),
+        structuredClone(this.element)
         // structuredClone(this.selectedElement)
       );
       let theme = structuredClone(this.element.fValue);
@@ -430,7 +432,7 @@ export class TextareaComponent implements ControlValueAccessor {
         // theme = JSON.stringify(theme);
       }
 
-      const openDialog = this.dialog.open(PopupComponent, {
+      this.dialogRef = this.dialog.open(PopupComponent, {
         height: '55rem', // 55rem
         width: '35rem', // 35rem
         data: {
@@ -504,9 +506,12 @@ export class TextareaComponent implements ControlValueAccessor {
 
     // })
     // }
+    this.dialogRef.afterClosed().subscribe(() => {
+      this.newDataSubscription?.unsubscribe();
+    });
   }
   openCssEditor() {
-    this.dialog.open(PopupComponent, {
+    this.dialogRef = this.dialog.open(PopupComponent, {
       height: '55rem', // 55rem
       width: '35rem', // 35rem
       data: {

@@ -204,3 +204,12 @@
 .setButton:hover {
   background-color: var(--date-picker-hover-color);
 }
+
+input:disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
+
+.iconStyle.disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+  color: #adb5bd;
+}

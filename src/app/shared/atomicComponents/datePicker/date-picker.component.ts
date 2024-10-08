@@ -37,10 +37,15 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   ngOnInit() {
     this.dateTimeInput = structuredClone(
-      this.element.fValue || this.element.value,
+      this.element.fValue || this.element.value
     );
     this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
-    console.log('on date input ', this.element, this.dateTimeInput);
+    console.log(
+      'on date input ',
+      this.magicModeEnabled,
+      this.element,
+      this.dateTimeInput
+    );
   }
 
   openMatMenu() {
@@ -53,7 +58,7 @@ export class DatePickerComponent implements ControlValueAccessor {
     console.log(
       'hii',
       this.dateTimePicker,
-      Math.floor((this.dateTimePicker as any) / 1000),
+      Math.floor((this.dateTimePicker as any) / 1000)
     );
     this.dateTimeInput = this.dateTimePicker;
     this.showDatepicker = false;

@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -8,6 +9,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./radio-button.component.scss'],
 })
 export class RadioButtonComponent {
+  @Input() magicModeEnabled!: boolean;
   @Input() element: FieldInterface = {
     label: 'mainLabel',
     canEdit: true,
@@ -18,6 +20,9 @@ export class RadioButtonComponent {
     ],
     visibility: 1,
   };
+
+  constructor(private commonService: CommonService) {}
+
   VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   valueChanged(event: any): void {
@@ -39,5 +44,10 @@ export class RadioButtonComponent {
   trackByKey(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.key;
+  }
+
+  ngOnInit() {
+    this.magicModeEnabled = this.commonService.getMagicMode();
+    console.log('magiccheck', this.magicModeEnabled);
   }
 }

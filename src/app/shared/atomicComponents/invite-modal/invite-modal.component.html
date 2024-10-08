@@ -6,13 +6,15 @@
   <div class="inviteModalBody">
 
     <div class="textArea">
-      <div class="chip" *ngFor="let chip of chips">
-        <span>{{ chip }}</span>
-        <mat-icon [svgIcon]="'removeUC'" (click)="removeChip(chip)" class="crossIcon"></mat-icon>
-      </div>
+      <!-- <div class="chip" *ngFor="let chip of chips"> -->
+      <!-- <span>{{ chip }}</span>
+        <mat-icon [svgIcon]="'removeUC'" (click)="removeChip(chip)" class="crossIcon"></mat-icon> -->
+      <app-chips [chips]="chips" *ngIf="chips.length>0" [element]="element"
+        (chipRemoved)="handleChipRemoved($event)"></app-chips>
+      <!-- </div> -->
 
-      <input [(ngModel)]="inputValue" (keydown.enter)="convertToChip($event)" class="input-span"
-        placeholder="Type email and press Enter" [ngClass]="{ error: !emailValid }" />
+      <textarea [(ngModel)]="inputValue" (keydown.enter)="convertToChip($event)" class="input-span"
+        [placeholder]="chips.length>0? '':'Type Email and Press Enter'" [ngClass]="{ error: !emailValid }"></textarea>
     </div>
     <!-- <app-textarea [element]="element"></app-textarea> -->
 
@@ -56,7 +58,7 @@
         </div>
       </mat-form-field> -->
       <!-- [formControlName]="element['1240'].key" -->
-      <app-dropdown [element]="element" [magicModeEnabled]="magicModeEnabled"></app-dropdown>
+      <app-dropdown [element]="element" [magicModeEnabled]="magicModeEnabled" class="dropdownElement"></app-dropdown>
     </div>
   </div>
   <div class="inviteModalFooter">

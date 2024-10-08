@@ -10,8 +10,8 @@
   color: #6c757d;
   margin-right: 4px;
   white-space: nowrap;
-  width: 23ch;
-  max-width: 23ch;
+  width: 24ch;
+  max-width: 26ch;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
@@ -107,4 +107,8 @@ input + .slider {
   // color: #ccc;
   cursor: not-allowed !important;
   pointer-events: none;
+}
+
+.colonSpace {
+  padding-left: 4px;
 }

@@ -25,8 +25,12 @@ export class ToggleComponent implements ControlValueAccessor {
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
+    // if (!this.element.label?.endsWith(' ')) {
+    //   this.element.label += ' ';
+    //   console.log('yesse', this.element.label);
+    // }
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string,
+      this.element.key as string
     );
     if (!isNotPresent(toggleValue)) {
       this.element.fValue = toggleValue;

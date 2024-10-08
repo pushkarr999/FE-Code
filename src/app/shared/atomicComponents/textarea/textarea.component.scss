@@ -11,7 +11,7 @@ textarea {
 .labelAndIcon {
   display: flex;
   max-width: 23ch;
-  width: 17.6ch;
+  width: 19ch;
 }
 .textAreaFormField {
   height: 4.5rem !important;
@@ -76,6 +76,13 @@ textarea {
 
   ::ng-deep .mat-mdc-text-field-wrapper:hover {
     background-color: var(--textbox-background-hover-color);
+  }
+
+  ::ng-deep
+    .mdc-text-field--no-label:not(.mdc-text-field--textarea)
+    .mat-mdc-form-field-input-control.mdc-text-field__input,
+  .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+    height: calc(100% - 12px) !important;
   }
 
   ::ng-deep .mdc-notched-outline {

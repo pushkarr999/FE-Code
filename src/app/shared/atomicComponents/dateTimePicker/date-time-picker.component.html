@@ -1,69 +1,34 @@
 <div class="dateTimeContainer">
-  <label
-    class="dateTimeLabel"
-    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
-    }}<span
-      *ngIf="
+  <label class="dateTimeLabel" *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+    [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
+    }}<span *ngIf="
         element.label &&
         element.label.length > 0 &&
         element.visibility != VISIBILITY_ENUM['VALUE']
-      "
-    >
-      : </span
-    ><mat-icon
-      *ngIf="
+      ">
+      : </span><mat-icon *ngIf="
         element.label &&
         element.label.length > 0 &&
+        element.help &&
         element.visibility != VISIBILITY_ENUM['VALUE']
-      "
-      [svgIcon]="'tooltip'"
-      style="width: 1rem; align-items: center"
-      [customToolTip]="element.help"
-    ></mat-icon
-  ></label>
-  <mat-form-field
-    ngModel
-    class="inputBoxDate small"
-    appearance="outline"
-    [ngClass]="{ maxWidth: element.visibility != VISIBILITY_ENUM['VALUE'] }"
-  >
-    <input
-      maxlength="25"
-      [(ngModel)]="dateTimeInput"
-      matInput
-      [placeholder]="element.placeHolder || ''"
-      [disabled]="magicModeEnabled"
-    />
-    <mat-icon
-      matSuffix
-      class="iconStyle"
-      mat-icon-button
-      svgIcon="frontArrow"
-      (click)="openMatMenu()"
-      [matMenuTriggerFor]="dateDialog"
-      [ngClass]="{ disabled: magicModeEnabled }"
-    ></mat-icon>
+      " [svgIcon]="'tooltip'" style="width: 1rem; align-items: center"
+      [customToolTip]="element.help"></mat-icon></label>
+  <mat-form-field ngModel class="inputBoxDate" appearance="outline" [ngClass]="{ maxWidth: element.visibility != VISIBILITY_ENUM['VALUE'],
+      'disabled-input': element.canEdit == false || magicModeEnabled
+     }">
+    <input maxlength="25" [(ngModel)]="dateTimeInput" matInput [placeholder]="element.placeHolder || ''"
+      [disabled]="magicModeEnabled || element.canEdit == false" />
+    <mat-icon matSuffix class="iconStyle" mat-icon-button svgIcon="frontArrow" (click)="openMatMenu()" [ngClass]="{
+      'disabled-input': element.canEdit == false || magicModeEnabled
+      }" [matMenuTriggerFor]="dateDialog"
+      [ngClass]="{ disabled: magicModeEnabled || element.canEdit == false }"></mat-icon>
   </mat-form-field>
 
-  <mat-menu
-    class="dateTimeDialog"
-    #dateDialog="matMenu"
-    xPosition="after"
-    (close)="closeMenu()"
-  >
+  <mat-menu class="dateTimeDialog" #dateDialog="matMenu" xPosition="after" (close)="closeMenu()">
     <div class="datePickerContainer" (click)="stopPropagation($event)">
-      <owl-date-time-inline
-        *ngIf="showDatepicker"
-        [(ngModel)]="dateTimePicker"
-        [pickerType]="'calendar'"
-        #dt1
-      ></owl-date-time-inline>
-      <app-timepicker
-        class="timePicker"
-        [element]="timePicker"
-      ></app-timepicker>
+      <owl-date-time-inline *ngIf="showDatepicker" [(ngModel)]="dateTimePicker" [pickerType]="'calendar'"
+        #dt1></owl-date-time-inline>
+      <app-timepicker class="timePicker" [element]="timePicker"></app-timepicker>
       <button mat-button class="setButton">Set</button>
     </div>
   </mat-menu>
