@@ -321,170 +321,8 @@ export class ListViewComponent implements OnInit {
     ],
   };
 
-  alertModalPolicy = {
-    '00000123': {
-      '1240': {
-        layout: {
-          x: 0,
-          y: 0,
-          rows: 7,
-          cols: 30,
-        },
-        theme: {
-          'background-color': '#484C50',
-          'font-family': 'poppins',
-          color: 'white !important',
-          'font-weight': '500',
-          'font-size': '0.75rem !important',
-          'line-height': '0.975rem',
-        },
-        elementType: 7,
-        visible: {
-          isVisible: true,
-          condition: {
-            dependentField: [],
-            expr: '',
-          },
-        },
-        valRepresentation: 0,
-        fIcon: 'devices',
-        label: 'Devices',
-        cta: {
-          click: {
-            type: 1,
-            detail: {
-              url: '',
-              view: '',
-              data: {
-                params: {
-                  collection: '',
-                },
-              },
-            },
-          },
-        },
-        visibility: 1,
-        canEdit: false,
-        key: 'devices',
-        _id: '00000303',
-        fieldviews_id: '00001303',
-        stroke: false,
-      },
-      key: 'devices',
-      fieldviews_id: '00001303',
-      cta: {
-        click: {
-          type: 1,
-          detail: {
-            url: '',
-            view: '',
-            data: {
-              params: {
-                collection: '',
-              },
-            },
-          },
-        },
-      },
-      _id: '00000303',
-      label: 'Devices',
-      placeholder: '',
-      valueType: 0,
-      valueOptions: [{}],
-      create: {
-        canStore: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      edit: {
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-        isEditable: true,
-      },
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      update: {
-        updateSource: 0,
-        sendToDevice: false,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      onDelete: {
-        type: 0,
-        value: null,
-      },
-      parsing: {
-        db2ui: {
-          dependentField: [],
-          parsing: '',
-        },
-        ui2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        device2db: {
-          dependentField: [],
-          parsing: '',
-        },
-        db2device: {
-          dependentField: [],
-          parsing: '',
-        },
-      },
-      validation: [],
-      query: {
-        userQuery: [],
-        defaultQuery: [],
-      },
-      realTimeUpdate: true,
-      getSource: 0,
-      type: 0,
-      copyValue: true,
-      help: 'This is code',
-      relation: {},
-      dbConfig: {
-        dbType: 0,
-        source: 'some source',
-        index: false,
-      },
-      orgs: [
-        {
-          orgs_id: '00000002',
-          departments_id: '00000001',
-        },
-      ],
-      group: [],
-      systemField: true,
-      logChanges: true,
-      createdBy: '00000001',
-      modifiedBy: '00000002',
-      state: 0,
-      accessControl: true,
-      access: {
-        view: ['00000001'],
-        control: ['00000001'],
-      },
-      dependent: [],
-      parentId: [],
-      visibility: 1,
-      canEdit: false,
-      isVisible: true,
-    },
-  };
-
   sfgData: any = {
-    type: 'list', // 'list' 'group'
+    sfg_type: 'list', // 'list' 'group'
   };
 
   groupBy: Array<FieldInterface> = [];
@@ -681,6 +519,7 @@ export class ListViewComponent implements OnInit {
       query: '',
       groupBy: '',
     });
+    this.commonService.setDeleteTableItems([]);
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
@@ -704,8 +543,8 @@ export class ListViewComponent implements OnInit {
       .getApplyFilterListener()
       .subscribe((obj) => {
         obj.groupBy.length > 0
-          ? (this.sfgData.type = 'group')
-          : (this.sfgData.type = 'list');
+          ? (this.sfgData.sfg_type = 'group')
+          : (this.sfgData.sfg_type = 'list');
         this.isListViewLoading = true;
         console.log('groupby check....', structuredClone(obj));
         this.commonService.setFilter(obj);
@@ -1231,7 +1070,7 @@ export class ListViewComponent implements OnInit {
     //   collection: this.collection,
     // };
     console.log('input in read...', structuredClone(data));
-
+    this.commonService.setDeleteTableItems([]);
     this.commonService.setTableDataLoader(true);
     this.backendService.readv4(data).subscribe(
       (result: any) => {
@@ -1271,6 +1110,11 @@ export class ListViewComponent implements OnInit {
           );
         } else {
           for (let headerKey in this.gridsterPolicy['header']) {
+            console.log(
+              'CHANGE PAGE ',
+              headerKey,
+              this.gridsterPolicy['header'][headerKey]
+            );
             if (
               this.gridsterPolicy['header'][headerKey]['1240']
                 .valRepresentation == 24
@@ -1302,14 +1146,14 @@ export class ListViewComponent implements OnInit {
         this.gridsterPolicy['body'] =
           !!this.gridsterPolicy['body'] &&
           Object.keys(this.gridsterPolicy['body']).length != 0 &&
-          this.sfgData.type === 'group' &&
+          this.sfgData.sfg_type === 'group' &&
           !this.isFilterApply &&
           Array.isArray(result.result.data.listTable) &&
           result.result.data.listTable.length > 0
             ? this.gridsterPolicy['body']
             : (structuredClone(this.viewMap.body) as any);
         console.log('list view data...', structuredClone(this.viewMap.body));
-        if (this.sfgData.type === 'list') {
+        if (this.sfgData.sfg_type === 'list') {
           // Global field and fieldviews
           this.commonService.setTempFieldsAndFieldViews({
             fields: result.result.fields,
@@ -1318,10 +1162,10 @@ export class ListViewComponent implements OnInit {
         }
         makeGridsterPolicy(
           this.gridsterPolicy['body'],
-          this.sfgData.type == 'list'
+          this.sfgData.sfg_type == 'list'
             ? result.result.fields
             : this.commonService.getTempFieldsAndFieldViews().fields,
-          this.sfgData.type == 'list'
+          this.sfgData.sfg_type == 'list'
             ? result.result.fieldView
             : this.commonService.getTempFieldsAndFieldViews().fieldViews,
           result.result.data,
@@ -1329,13 +1173,15 @@ export class ListViewComponent implements OnInit {
           this.resourcePerPage, //pass items per page hardcode 50
           this.activePage, //always first page is 1 while init
           this.commonService,
-          this.sfgData.type,
+          this.sfgData.sfg_type,
           this.filterObj
         );
         // console.log("to be added in groupby element", result);
 
         this.tableKeys.forEach((tableKey) => {
-          this.groupByElements = result.result.data[tableKey.key];
+          this.groupByElements = result.result?.data
+            ? result.result?.data[tableKey.key]
+            : [];
         });
         Object.keys(this.gridsterPolicy['body']).forEach((bd: any) => {
           if (!!this.gridsterPolicy['body'][bd].groupChild) {
@@ -1360,7 +1206,7 @@ export class ListViewComponent implements OnInit {
               this.gridsterPolicy['body'][bd].fValue,
               this.commonService,
               this.gridsterPolicy['body'][bd].groupChild,
-              this.sfgData.type,
+              this.sfgData.sfg_type,
               this.filterObj,
               this.activeGroupbyPage,
               this.groupResourceCount
@@ -1418,10 +1264,10 @@ export class ListViewComponent implements OnInit {
             this.inviteModal(element);
             break;
           case 'remove':
-            this.RemoveClicked();
+            this.actionClicked('Remove');
             break;
           case 'archive':
-            this.openArchiveModal();
+            this.actionClicked('Archive');
             break;
           case 'getData':
             this.getData(element);
@@ -1550,73 +1396,128 @@ export class ListViewComponent implements OnInit {
     }
   }
 
-  openRemoveModal() {
-    this.dialog.open(PopupComponent, {
-      height: '12rem', // 55rem
-      width: '35rem', // 35rem
-      data: {
-        key: 'Delete Record',
-        theme: {
-          color: 'red',
-          height: '2rem',
-        },
-        elementType: 7,
-        buttonLabel: 'delete',
-        buttonStyle: {
-          'background-color': '#282B2E !important',
-          width: '5rem !important',
-          height: '2rem !important',
-          color: '#F36565',
+  // openRemoveModal() {
+  //   this.dialog.open(PopupComponent, {
+  //     height: '12rem', // 55rem
+  //     width: '35rem', // 35rem
+  //     data: {
+  //       key: 'Delete Record',
+  //       theme: {
+  //         color: 'red',
+  //         height: '2rem',
+  //       },
+  //       elementType: 7,
+  //       buttonLabel: 'delete',
+  //       buttonStyle: {
+  //         'background-color': '#282B2E !important',
+  //         width: '5rem !important',
+  //         height: '2rem !important',
+  //         color: '#F36565',
 
-          position: 'absolute',
-          right: '0.75rem',
-        },
-        modalPolicy: {},
-      },
-    });
-  }
+  //         position: 'absolute',
+  //         right: '0.75rem',
+  //       },
+  //       modalPolicy: {},
+  //     },
+  //   });
+  // }
 
-  openArchiveModal() {
-    this.dialog.open(PopupComponent, {
-      height: '12rem', // 55rem
-      width: '35rem', // 35rem
-      data: {
-        key: 'Archive Record',
-        theme: {
-          color: 'red',
-          height: '2rem',
-        },
-        elementType: 7,
-        buttonLabel: 'delete',
-        buttonStyle: {
-          'background-color': '#282B2E !important',
-          width: '5rem !important',
-          height: '2rem !important',
-          color: '#F36565',
+  // openArchiveModal() {
+  //   this.dialog.open(PopupComponent, {
+  //     height: '12rem', // 55rem
+  //     width: '35rem', // 35rem
+  //     data: {
+  //       key: 'Archive Record',
+  //       theme: {
+  //         color: 'red',
+  //         height: '2rem',
+  //       },
+  //       elementType: 7,
+  //       buttonLabel: 'delete',
+  //       buttonStyle: {
+  //         'background-color': '#282B2E !important',
+  //         width: '5rem !important',
+  //         height: '2rem !important',
+  //         color: '#F36565',
 
-          position: 'absolute',
-          right: '0.75rem',
-        },
-        modalPolicy: this.alertModalPolicy,
-      },
-    });
-  }
+  //         position: 'absolute',
+  //         right: '0.75rem',
+  //       },
+  //       modalPolicy: {}
+  //     },
+  //   });
+  // }
 
-  RemoveClicked() {
+  actionClicked(modalType: string) {
+    let data: any = {};
+    if (modalType == 'Remove') {
+      data = { modalType: modalType };
+    }
+    if (modalType == 'Archive') {
+      data = { modalType: modalType };
+    }
     if (!this.isMagicModeEnabled) {
       const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
         height: '10rem',
         width: '25rem',
-        data: {},
+        data: { data },
       });
 
       deleteDialog.afterClosed().subscribe((result: any) => {
-        if (!!result && result.action === 'delete') {
-          console.log(
-            'query to be deleted...',
-            structuredClone(result.element)
-          );
-          this.commonService.updateDeleteFilterListener(result.element);
+        let resourceIds = this.commonService.getDeleteTableItems();
+        console.log('table items', resourceIds);
+        const userCredentials = this.commonService.getUserCredentials();
+        if (!!result && result.element.data.modalType === 'Remove') {
+          console.log('table items delete...', structuredClone(result));
+          let tableItemstobeDeleted = {
+            orgs_id: userCredentials.orgId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            collection: this.collection,
+            resourceIds: resourceIds,
+          };
+          this.backendService
+            .delete(tableItemstobeDeleted)
+            .subscribe((deleteResult) => {
+              console.log('deleted successfully?????', result);
+            });
+        }
+        if (!!result && result.element.data.modalType === 'Archive') {
+          console.log('table items archive...', structuredClone(result));
+          const selectedElementDbConfig = this.commonService.getDbConfig();
+          const updateData = resourceIds.map((resourceId) => ({
+            state: 4,
+            _id: resourceId,
+          }));
+          console.log('archivedata', updateData);
+
+          const tableItemstobeArchived: any = {
+            orgs_id: userCredentials.orgId,
+            action: 1,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            data: updateData,
+            collection: this.collection,
+          };
+
+          if (
+            selectedElementDbConfig &&
+            selectedElementDbConfig.collectionType &&
+            selectedElementDbConfig.collectionType != undefined
+          ) {
+            if (selectedElementDbConfig.collectionType == true) {
+              tableItemstobeArchived.typeId = '00000001';
+              tableItemstobeArchived.viewMapId = this.viewMapId.substring(0, 8);
+            } else if (selectedElementDbConfig.collectionType == false) {
+              tableItemstobeArchived.viewMapId = this.viewMapId.substring(0, 8);
+            }
+          }
+
+          this.backendService
+            .updateAPI(tableItemstobeArchived)
+            .subscribe((archiveResult: any) => {
+              console.log('archived successfully?????', archiveResult);
+            });
         }
       });
     }

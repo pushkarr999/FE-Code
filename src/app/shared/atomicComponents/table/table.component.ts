@@ -100,6 +100,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() columns: { [key: string]: FieldInterface } = {};
   @Input() fullData: any;
   @Input() appliedGroup = false;
+  @Input() calledFromTableGroupby = false;
 
   showHiddenElements: boolean = false;
   resizeClone!: FieldInterface;
@@ -1626,7 +1627,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // this.initializeGridStack();
     }, 100);
     // console.log("Last column before ", this.lastColumn)
-    if (this.sfgData.type == 'list') {
+    if (this.sfgData.sfg_type == 'list') {
       this.getLastColumn();
     }
 
@@ -1790,6 +1791,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         }
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+        const filteredIds = this.clickedCheckBoxes.map(
+          (index) => this.element.fValue[index]._id
+        );
+        console.log('Filtered ids ', filteredIds);
+        this.commonService.setDeleteTableItems(filteredIds);
       } else if (column.key !== 'kebabMenu') {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         let idColumn = idCTAPolicy['1240'];
@@ -1803,7 +1809,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       // !dangerous hardcode for checkbox
 
-      console.log('Clicked in checkbox', index, cta);
+      console.log(
+        'Clicked in checkbox',
+        index,
+        cta,
+        this.clickedCheckBoxes,
+        this.element.fValue
+      );
     }
   }
 
@@ -1821,10 +1833,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         collection: 'fieldviews',
-        query: [
-          ['_id', 'in', [element.fieldviews_id]],
-          // more array can be added
-        ],
+        // query: [
+        //   ['_id', 'in', [element.fieldviews_id]],
+        //   // more array can be added
+        // ],
+        resourceIds: [element.fieldviews_id],
       };
     } else if (fieldType == 'field') {
       data = {
@@ -1832,10 +1845,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         collection: 'fields',
-        query: [
-          ['_id', 'in', [element._id]],
-          // more array can be added
-        ],
+        // query: [
+        //   ['_id', 'in', [element._id]],
+        //   // more array can be added
+        // ],
+        resourceIds: [element._id],
       };
     }
     this.commonService.setMagicModeLoaderListener(true);

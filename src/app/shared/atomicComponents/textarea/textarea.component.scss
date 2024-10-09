@@ -35,6 +35,11 @@ textarea {
   /* Set the height of the scrollbar thumb */
   height: 6px; /* Adjust this value as needed */
 }
+.code {
+  ::ng-deep .mdc-text-field--outlined {
+    --mdc-outlined-text-field-disabled-outline-color: #adb5bd !important;
+  }
+}
 
 .textAreaFormField {
   ::ng-deep.mdc-text-field--outlined {
@@ -115,7 +120,7 @@ textarea {
   left: -6%;
   width: 16px;
   cursor: pointer;
-  top: 3rem;
+  top: 2.813rem;
 }
 // .textAreaIcon.expression {
 //   left: 78%;

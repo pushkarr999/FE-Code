@@ -3,10 +3,11 @@
     <p class="formTitleNew">{{ element.label }}</p>
 
     <div class="formIcons">
-      <mat-icon [ngStyle]="{
+      <mat-icon *ngIf="!isLoading" [ngStyle]="{
           cursor: magicModeEnabled ? 'default' : 'pointer',
           stroke: magicModeEnabled ? '#6C757D' : '#6C757D',
         }" [svgIcon]="'save'" [customStyle]="formTheme" (click)="onSubmit(formSubmit)" class="buttonState"></mat-icon>
+      <mat-icon [svgIcon]="'smallLoader'" class="saveLoader" *ngIf="isLoading"></mat-icon>
       <mat-icon [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }" [svgIcon]="'refresh'"
         [customStyle]="formTheme" (click)="onRefresh()" class="buttonState"></mat-icon>
     </div>

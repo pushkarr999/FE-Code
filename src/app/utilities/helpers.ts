@@ -72,7 +72,13 @@ export const makeGridsterPolicy = (
   parent: any = null,
   parentGridKey?: string
 ) => {
-  console.log('Policy before updating ', structuredClone(policy), type, parent);
+  console.log(
+    'Policy before updating ',
+    structuredClone(policy),
+    data,
+    fields,
+    fieldViews
+  );
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -180,7 +186,7 @@ export const makeGridsterPolicy = (
                   ...d1,
                   groupby: structuredClone(currentGroup),
                   groupId: 0,
-                  type: type,
+                  sfg_type: type,
                   g_id: `${Math.floor(Math.random() * 10000000)}`,
                 };
               });
@@ -222,8 +228,8 @@ export const makeGridsterPolicy = (
         resourceCount,
         activePage,
         commonService,
-        null,
-        null,
+        type,
+        currentGroup,
         parent,
         policy[element]._id
       );
@@ -258,7 +264,7 @@ export const addChildsForGroupBy = (
     console.log('Selected GroupIndex addChilds ', selectedGroupIndex);
     if (selectedGroupIndex != -1) {
       policy[element].groupChild = {
-        type: commonService?.getGroupByArr().length == 0 ? 'list' : 'group',
+        sfg_type: commonService?.getGroupByArr().length == 0 ? 'list' : 'group',
         data: Array.isArray(data[policy[element].key || ''])
           ? data[policy[element].key || '']
           : [data[policy[element].key || '']],
@@ -339,7 +345,7 @@ export const addDataToFvalue = (
               ...dt,
               groupby: structuredClone(filter),
               groupId: level,
-              type: groupByChild.type,
+              sfg_type: groupByChild.sfg_type,
             };
           }
           return dt;
@@ -1155,7 +1161,36 @@ export function getPartialEditValue(
     // Check if the key exists in the second object
     if (validationValue.hasOwnProperty(key)) {
       // If the values for the matching key are different, store in the third object
-      if (formFields[key] != validationValue[key]) {
+      console.log(
+        '$changedValue ',
+        key,
+        validationValue[key],
+        typeof validationValue[key],
+        Array.isArray(validationValue[key])
+      );
+      if (
+        typeof validationValue[key] == 'object' &&
+        Array.isArray(validationValue[key])
+      ) {
+        //check for array
+        if (arraysAreDifferent(formFields[key], validationValue[key])) {
+          returnValue[key] = formFields[key];
+        }
+      } else if (
+        validationValue[key] &&
+        typeof validationValue[key] == 'object' &&
+        !Array.isArray(validationValue[key])
+      ) {
+        //check for object
+        if (
+          objectsAreDifferentRecursively(
+            formFields[key] || {},
+            validationValue[key]
+          )
+        ) {
+          returnValue[key] = formFields[key];
+        }
+      } else if (formFields[key] != validationValue[key]) {
         returnValue[key] = formFields[key];
       }
     } else if (
@@ -1165,8 +1200,67 @@ export function getPartialEditValue(
       returnValue[key] = formFields[key];
     }
   }
+  console.log('$changed ', returnValue);
   return returnValue;
 }
+
+function arraysAreDifferent(arr1: Array<any>, arr2: Array<any>): boolean {
+  // If the arrays are not the same length, they are different
+  if (arr1.length !== arr2.length) return true;
+
+  // Helper function to compare objects or strings
+  function isEqual(item1: any, item2: any) {
+    if (typeof item1 === 'object' && typeof item2 === 'object') {
+      // Compare objects by their JSON string representation
+      return JSON.stringify(item1) === JSON.stringify(item2);
+    }
+    // For non-objects (like strings), compare directly
+    return item1 === item2;
+  }
+
+  // Compare each element in both arrays
+  for (let i = 0; i < arr1.length; i++) {
+    if (!isEqual(arr1[i], arr2[i])) {
+      return true; // Return true if any element is different
+    }
+  }
+
+  // Return false if no differences are found
+  return false;
+}
+
+function objectsAreDifferentRecursively(obj1: any, obj2: any) {
+  // If both are not objects, directly compare their values
+  if (
+    typeof obj1 !== 'object' ||
+    typeof obj2 !== 'object' ||
+    obj1 === null ||
+    obj2 === null
+  ) {
+    return obj1 !== obj2;
+  }
+
+  // If both are objects, check the number of keys
+  const keys1 = Object.keys(obj1);
+  const keys2 = Object.keys(obj2);
+
+  if (keys1.length !== keys2.length) return true;
+
+  // Recursively compare each key and its value
+  for (let key of keys1) {
+    // If the key doesn't exist in obj2 or the values are different, return true
+    if (
+      !obj2.hasOwnProperty(key) ||
+      objectsAreDifferentRecursively(obj1[key], obj2[key])
+    ) {
+      return true;
+    }
+  }
+
+  // If no differences found, return false
+  return false;
+}
+
 export const areObjectsEqual = (obj1: any, obj2: any) => {
   const keys1 = Object.keys(obj1);
   const keys2 = Object.keys(obj2);
@@ -1719,7 +1813,7 @@ export function returnFieldPresentInViewMap(fieldId: string, policy: any): any {
 }
 
 export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
-  const differingKeys: any = {};
+  let differingKeys: any = {};
 
   function compareObjects(oldObj: any, newObj: any, path = '') {
     // Loop through all keys in the old and new objects
@@ -1736,7 +1830,11 @@ export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
           !Array.isArray(oldObj[key])
         ) {
           // Recursively compare nested objects
-          compareObjects(oldObj[key], newObj[key], fullPath);
+          // compareObjects(oldObj[key], newObj[key], fullPath);
+          // if()
+          const returnValue = getPartialEditValue(newObj[key], oldObj[key]);
+          differingKeys = { ...differingKeys, ...returnValue };
+          console.log('$object ', oldObj[key], newObj[key], returnValue);
         } else if (oldObj[key] !== newObj[key]) {
           // If the values are different, store the new value
           differingKeys[fullPath] = newObj[key];
@@ -1759,3 +1857,35 @@ export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
 
   return differingKeys;
 }
+
+// export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
+//   const differingKeys: any = {};
+
+//   function compareObjects(oldObj: any, newObj: any) {
+//     const diff: any = {};
+
+//     // Loop through keys in the new object (since we only care about keys present in newValue)
+//     for (let key in newObj) {
+//       if (oldObj.hasOwnProperty(key)) {
+//         if (typeof oldObj[key] === 'object' && oldObj[key] !== null) {
+//           // If the value is an object, perform a deep comparison
+//           const nestedDiff = compareObjects(oldObj[key], newObj[key]);
+//           if (Object.keys(nestedDiff).length > 0) {
+//             diff[key] = nestedDiff;
+//           }
+//         } else if (oldObj[key] !== newObj[key]) {
+//           // If values are different, store the new value
+//           diff[key] = newObj[key];
+//         }
+//       } else {
+//         // If the key is new and only in newObj, add it
+//         diff[key] = newObj[key];
+//       }
+//     }
+
+//     return diff;
+//   }
+
+//   // Compare the old and new values and merge all differences
+//   return compareObjects(oldValue, newValue);
+// }

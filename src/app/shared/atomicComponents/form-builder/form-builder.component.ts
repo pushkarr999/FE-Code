@@ -279,11 +279,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     //this emits event for every value change for global save
     this.fieldsFormArray.valueChanges.subscribe((value) => {
-      console.log('Value in valueChanges ', value);
       if (this.element.key !== undefined) {
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
+        console.log('Value in valueChanges ', oldValue, newValue, returnValue);
         if (Object.keys(returnValue).length > 0) {
           //NEW PROCESS
           this.commonService.setGlobalFormNewValue(
@@ -1139,6 +1139,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.element.key + '',
       mergeArrayOfObjects(structuredClone(this.fieldsFormArray.value))
     );
+    this.commonService.setGlobalFormNewValue(this.element.key + '', {});
     this.oldValue = structuredClone(this.fieldsFormArray.value || {});
   }
 
@@ -2090,6 +2091,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         !errorMsg
       ) {
         this.updateAPI(item, oldValue, setOldValue);
+      } else {
+        // showAPIStatus()
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 2000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isInfo: true,
+            title: 'No changes to save',
+          },
+        });
       }
       this.fieldsFormArray.markAllAsTouched();
     }
@@ -2100,7 +2112,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const selectedElementDbConfig = this.commonService.getDbConfig();
     console.log(
       'Selected element db config in updateApi',
-      selectedElementDbConfig
+      selectedElementDbConfig,
+      item
     );
 
     let data = convertArrayToObject(item.fValue);
@@ -2142,6 +2155,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         const updatedData = flattenObj(result.data);
         this.oldValue = newValue;
         this.isLoading = false;
+        console.log(
+          'formValue ',
+          this.oldValue,
+          this.commonService.getGlobalFormValue()
+        );
+        const oldValueObject = mergeArrayOfObjects(this.oldValue);
+        this.commonService.setGlobalFormOldValue(
+          this.element.key + '',
+          structuredClone(oldValueObject)
+        );
+        this.commonService.setGlobalFormNewValue(this.element.key + '', {});
 
         // this.data = { ...this.data, ...updatedData };
         // this.makePolicy();

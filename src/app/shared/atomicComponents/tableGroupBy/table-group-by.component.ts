@@ -5,6 +5,7 @@ import {
   Input,
   Output,
   QueryList,
+  ViewChild,
   ViewChildren,
 } from '@angular/core';
 import { MatExpansionPanel } from '@angular/material/expansion';
@@ -12,6 +13,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { TableComponent } from '../table/table.component';
 
 @Component({
   selector: 'app-table-group-by',
@@ -91,7 +93,7 @@ export class TableGroupByComponent {
 
     this.updateAllHeights(true, group);
     console.log('dataaa', this.dataSource);
-
+    if (group.childs) delete group.childs;
     // // this.updateParentHeights(group);
     // console.log('closedd');
 
@@ -113,10 +115,10 @@ export class TableGroupByComponent {
     const baseHeight = 55;
 
     if (!node.childs || node.childs.data.length === 0) {
-      if (node.type == 'group') {
+      if (node.sfg_type == 'group') {
         node.parentHeight = baseHeight;
-      } else if (node.type == 'list') {
-        node.parentHeight = 35;
+      } else if (node.sfg_type == 'list') {
+        node.parentHeight = 33;
         console.log('baaseeeeeeeee', node);
       } else {
         node.parentHeight = baseHeight;
@@ -150,7 +152,7 @@ export class TableGroupByComponent {
     node.parentHeight = totalHeight;
     console.log('baase final height: ' + node.parentHeight);
     // If not closing, add the base height, otherwise use only the totalHeight
-    if (node.type == 'group') return totalHeight + baseHeight;
+    if (node.sfg_type == 'group') return totalHeight + baseHeight;
     else return totalHeight;
   }
 
@@ -214,7 +216,6 @@ export class TableGroupByComponent {
         this.commonService.setPreviousSelectedGroupBy(null);
       }
       console.log('setting expansion group', $group);
-      this.setAutoScroll($group);
       this.commonService.setExpansionOpenGroupBy($group);
 
       // }

@@ -9,9 +9,10 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class DeleteFilterModalComponent {
   constructor(
     public dialogRef: MatDialogRef<DeleteFilterModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
   // @Input() element!:any;
+  modalType!: string;
 
   btnElement = {
     label: 'Delete',
@@ -28,6 +29,21 @@ export class DeleteFilterModalComponent {
     fIcon: 'magicDelete',
     valRepresentation: 2,
   };
+
+  ngOnInit() {
+    console.log(
+      'this.data',
+      structuredClone(this.data),
+      structuredClone(this.modalType)
+    );
+    this.modalType = this.data.data.modalType;
+    console.log(
+      'this.datapart2',
+      structuredClone(this.data),
+      structuredClone(this.data.data.modalType),
+      structuredClone(this.modalType)
+    );
+  }
 
   modalClose() {
     this.dialogRef.close();

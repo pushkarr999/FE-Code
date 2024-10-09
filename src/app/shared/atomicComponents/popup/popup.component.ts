@@ -29,11 +29,12 @@ export class PopupComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
     private commonService: CommonService,
-    private backendService: BackendService,
+    private backendService: BackendService
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
   headerFooterRowHeight: number = 40;
+  magicModeEnabled: boolean = false;
 
   inputValue = this.elementData.theme;
   currentInputValue = structuredClone(this.inputValue);
@@ -119,6 +120,82 @@ export class PopupComponent implements OnInit, AfterViewInit {
     //   key: 'close'
     //    }
   };
+  headerPolicyUC: { [key: string]: any } = {
+    layout: {
+      x: 2,
+      y: 2,
+      rows: 20,
+      cols: 20,
+    },
+    theme: {
+      color: '#6c757d !important',
+      'font-weight': '600',
+      cursor: 'default',
+    },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    valRepresentation: 28,
+    fIcon: 'edit theme',
+    label: this.title,
+    cta: {
+      click: {
+        type: 1,
+        detail: {
+          url: '',
+          view: '',
+          data: {
+            params: {
+              collection: '',
+            },
+          },
+        },
+      },
+    },
+    visibility: 1,
+    canEdit: false,
+    key: 'devices',
+    _id: '00000303',
+    fieldviews_id: '00001303',
+    stroke: false,
+    // TEXT2: {
+    //   valRepresentation: 0,
+    //   visible: {
+    //     isVisible: true,
+    //   },
+    //   layout: {
+    //     x: 0,
+    //     y: 0,
+    //     rows: 1,
+    //     cols: 2,
+    //   },
+    //   label: 'Text',
+    //   key: 'Text123',
+    //   theme: {
+    //     display: 'flex',
+    //     'align-items': 'center',
+    //     height: '100%',
+    //   },
+    // },
+    // "close": {
+    //   valRepresentation: 7,
+    //   isVisible: {
+    //     '1400': true
+    //   },
+    //   fValue:'modalcross',
+    //   layout:{
+    //     x:8,
+    //     y:0,
+    //     rows:1,
+    //     cols:2
+    //   },
+    //   key: 'close'
+    //    }
+  };
 
   closePolicy: { [key: string]: any } = {
     theme: {
@@ -126,6 +203,27 @@ export class PopupComponent implements OnInit, AfterViewInit {
       '--button-background-color': '#282B2E',
       '--button-hover-color': '#3D3D3D',
       '--button-click-color': '#181A1C',
+      '--button-disabled-color': '#636363',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    valRepresentation: 2,
+    fIcon: 'modalcross',
+    label: '',
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+    elementType: 11,
+  };
+  closePolicyUC: { [key: string]: any } = {
+    theme: {
+      color: '#6C757D',
+      '--button-background-color': '#EAF1F8',
+      '--button-hover-color': '#DEE2E6',
+      '--button-click-color': '#CED4DA',
       '--button-disabled-color': '#636363',
     },
     // theme: {
@@ -313,8 +411,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
     console.log(
       'element data in pop up component',
       this.headerPolicy,
-      this.elementData,
+      this.elementData
     );
+    this.magicModeEnabled = this.commonService.getMagicMode();
   }
   ngAfterViewInit(): void {
     setTimeout(() => {

@@ -74,34 +74,63 @@ export class TextareaComponent implements ControlValueAccessor {
     }) as any;
   }
   openCodeEditor() {
-    this.dialogRef = this.dialog.open(PopupComponent, {
-      height: '55rem', // 55rem
-      width: '35rem', // 35rem
-      data: {
-        buttonLabel: 'Save',
-        buttonIcon: 'save',
-        key: this.element.label,
-        aceType: 'javascript',
-        // theme: '{xyz:abcd}',
-        theme: this.element.fValue,
-        elementType: 6,
-        buttonStyle: {
-          'background-color': '#282B2E !important',
-          height: '2rem !important',
-          width: '5rem !important',
-          color: '#30D5C8',
-          position: 'absolute',
-          right: '1.5rem',
+    if (this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(PopupComponent, {
+        height: '55rem', // 55rem
+        width: '35rem', // 35rem
+        data: {
+          buttonLabel: 'Save',
+          buttonIcon: 'save',
+          key: this.element.label,
+          aceType: 'javascript',
+          // theme: '{xyz:abcd}',
+          theme: this.element.fValue,
+          elementType: 6,
+          buttonStyle: {
+            'background-color': '#282B2E !important',
+            height: '2rem !important',
+            width: '5rem !important',
+            color: '#30D5C8',
+            position: 'absolute',
+            right: '1.5rem',
+          },
+          modalPolicy: this.codeModalPolicy,
+          // toBeUpdated: this.selectedElement['1240.theme'],
         },
-        modalPolicy: this.codeModalPolicy,
-        // toBeUpdated: this.selectedElement['1240.theme'],
-      },
-    });
+      });
+    } else if (!this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(PopupComponent, {
+        height: '44.18rem', // 55rem
+        width: '49rem', // 35rem
+        data: {
+          buttonLabel: 'Save',
+          buttonIcon: 'save',
+          key: this.element.label,
+          aceType: 'javascript',
+          // theme: '{xyz:abcd}',
+          theme: this.element.fValue,
+          elementType: 6,
+          buttonStyle: {
+            '--button-background-color': '#FFFFFF ',
+            '--button-hover-color': '#F8F9FA',
+            '--button-active-color': '#E9ECEF',
+            height: '2rem !important',
+            width: '5rem !important',
+            color: '#326EE9',
+            position: 'absolute',
+            right: '1.5rem',
+            '--body-regular': '#326EE9',
+          },
+          modalPolicy: this.codeModalPolicy,
+          // toBeUpdated: this.selectedElement['1240.theme'],
+        },
+      });
+    }
   }
   openJsonEditor() {
     this.dialogRef = this.dialog.open(PopupComponent, {
-      height: '55rem', // 55rem
-      width: '35rem', // 35rem
+      height: '44.18rem', // 55rem
+      width: '49rem', // 35rem
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
@@ -111,12 +140,15 @@ export class TextareaComponent implements ControlValueAccessor {
         theme: this.element.fValue,
         elementType: 6,
         buttonStyle: {
-          'background-color': '#282B2E !important',
+          '--button-background-color': '#FFFFFF ',
+          '--button-hover-color': '#F8F9FA',
+          '--button-active-color': '#E9ECEF',
           height: '2rem !important',
           width: '5rem !important',
-          color: '#30D5C8',
+          color: '#326EE9',
           position: 'absolute',
           right: '1.5rem',
+          '--body-regular': '#326EE9',
         },
         modalPolicy: this.codeModalPolicy,
         // toBeUpdated: this.selectedElement['1240.theme'],
@@ -331,6 +363,7 @@ export class TextareaComponent implements ControlValueAccessor {
   };
 
   openModal() {
+    console.log('Modal opened');
     this.newDataSubscription = this.commonService
       .getCodeUpdate()
       .subscribe((newCode: any) => {
@@ -448,7 +481,7 @@ export class TextareaComponent implements ControlValueAccessor {
             height: '2rem !important',
             width: '5rem !important',
             color: '#30D5C8',
-
+            theme: 'color:red',
             position: 'absolute',
             right: '1.5rem',
           },

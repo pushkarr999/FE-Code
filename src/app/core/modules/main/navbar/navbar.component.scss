@@ -20,9 +20,14 @@
 .body {
   height: calc(100% - 214px);
   padding-top: 20px;
+  padding-right: 3px;
   background: #ffffff;
-  overflow: scroll !important;
+  overflow: auto !important;
 }
+.body::-webkit-scrollbar {
+  width: 3px !important;
+}
+
 .magicBody {
   height: 100%;
 }
@@ -38,5 +43,5 @@
 }
 
 .navbarBody {
-  overflow: scroll !important;
+  // overflow: scroll !important;
 }

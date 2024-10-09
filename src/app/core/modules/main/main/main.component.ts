@@ -1479,13 +1479,15 @@ export class MainComponent {
             this.setBreadCrumb(element, url, queryParams);
             element['stroke'] = true;
           } else if (element.cta['click'].detail.url == 'addRecord') {
+            let poppedItems: BreadcrumbInterface[] = [];
             //push 'Add Record' to breadcrumb
             this.setBreadCrumb(
               { label: 'Add Record' },
               url,
               queryParams,
-              {} as BreadcrumbInterface[]
+              poppedItems
             );
+            // {} as BreadcrumbInterface[]
           } else {
             let poppedItems: BreadcrumbInterface[] = [];
             this.setBreadCrumb(element, url, queryParams, poppedItems);

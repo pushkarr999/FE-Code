@@ -1,6 +1,7 @@
 <div class="toggleContainer" [customStyle]="element">
   <label class="toggleLabel" for="element.label" [ngClass]="{ 'disabled-label': !element.canEdit }" for="element.label"
-    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']">{{ element.label
+    *ngIf="(element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
+  element.visibility != VISIBILITY_ENUM['VALUE']))">{{ element.label
     }}<span class="colonSpace" *ngIf="element.label && element.label.length > 0"> : </span><mat-icon
       *ngIf="element.label && element.help && element.label.length > 0" [svgIcon]="'tooltip'"
       style="width: 1rem; align-items: center" [customToolTip]="element.help"></mat-icon></label>

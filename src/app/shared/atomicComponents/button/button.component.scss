@@ -152,6 +152,16 @@
 .closeButtonSize {
   width: 0.75rem;
 }
+
+.margin-top-8px
+  .cdk-overlay-connected-position-bounding-box
+  .cdk-overlay-pane
+  .mat-mdc-menu-panel {
+  // ::ng-deep .mat-elevation-z8 {
+  margin-top: 8px !important;
+  // }
+}
+
 // ::ng-deep .matmenuContent .mat-mdc-menu-panel {
 //   margin-top: 5px !important;
 // }apply proper margin later

@@ -62,13 +62,13 @@
   (click)="callCta(element, $event)" [customStyle]="element" [disabled]="element.disabled" color="primary">
   <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
   <p *ngIf="element.label !== undefined && !isLoading" class="labelButton"
-    [ngClass]="insideAccordion ? 'accordionButton' : ''">
+    [ngClass]="insideAccordion ? 'accordionButton' : ''" (menuOpened)="setContainerStyle($event)">
     {{ element.label }}
   </p>
   <mat-icon class="downArrow" mat-icon-button [svgIcon]="'downArrow'" *ngIf="element.fIcon"></mat-icon>
 </button>
 <div class="matmenuContent">
-  <mat-menu #menu="matMenu" (close)="closeMenu()">
+  <mat-menu #menu="matMenu" (close)="closeMenu()" class="margin-top-8px">
     <!-- changes have occurred -->
 
     <app-ui-builder *ngIf="element.childs != undefined && isMenuOpen" style="height: 64px; width: 112px;"

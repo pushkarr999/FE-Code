@@ -1,28 +1,34 @@
 <!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
 <div class="dropdownContainer" *ngIf="!isIcon">
-  <div class="labelAndIcon" *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']">
-    <label class="dropdownLabel" *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+  <div class="labelAndIcon" *ngIf="(element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
+  element.visibility != VISIBILITY_ENUM['VALUE']))">
+    <label class="dropdownLabel" *ngIf="(element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
+  element.visibility != VISIBILITY_ENUM['VALUE']))"
       [ngClass]="{ 'disabled-label': !element.canEdit || magicModeEnabled }"
       [customToolTip]="element.label!.length > 25 ? element.label+'' : ''">{{ element.label }}</label>
     <span class="colon" *ngIf="
         element.label &&
         element.label.length > 0 &&
-        element.visibility != VISIBILITY_ENUM['VALUE']
+        (element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
+  element.visibility != VISIBILITY_ENUM['VALUE']))
       ">
       :
     </span>
     <mat-icon *ngIf="
-        element.visibility != VISIBILITY_ENUM['VALUE'] &&
+        (element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
+        element.visibility != VISIBILITY_ENUM['VALUE'])) &&
         element.help &&
         element.label &&
         element.label.length > 0
       " [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
       [customToolTip]="element.help"></mat-icon>
   </div>
-  <mat-form-field [customStyle]="element['1240']" *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
+  <mat-form-field [customStyle]="element['1240']" *ngIf="(element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['LABEL']) || 
+      element.visibility != VISIBILITY_ENUM['LABEL']))"
     appearance="outline" class="dropDownInputField" [ngClass]="{
       disabled: !element.canEdit || magicModeEnabled,
-      maxWidth: element.visibility != VISIBILITY_ENUM['VALUE'],
+      maxWidth: (element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
+      element.visibility != VISIBILITY_ENUM['VALUE'])),
     }" (click)="print()">
     <div class="dropdown">
 

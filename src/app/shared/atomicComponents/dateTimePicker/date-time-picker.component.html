@@ -1,19 +1,22 @@
 <div class="dateTimeContainer">
-  <label class="dateTimeLabel" *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
-    [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
+  <label class="dateTimeLabel" *ngIf="(element && ((element[1240] && element[1240].visibility === VISIBILITY_ENUM['VALUE']) || 
+  element.visibility ===VISIBILITY_ENUM['VALUE']))" [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
     }}<span *ngIf="
         element.label &&
         element.label.length > 0 &&
-        element.visibility != VISIBILITY_ENUM['VALUE']
+        (element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
+  element.visibility !=VISIBILITY_ENUM['VALUE']))
       ">
       : </span><mat-icon *ngIf="
         element.label &&
         element.label.length > 0 &&
         element.help &&
-        element.visibility != VISIBILITY_ENUM['VALUE']
+        (element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
+  element.visibility != VISIBILITY_ENUM['VALUE']))
       " [svgIcon]="'tooltip'" style="width: 1rem; align-items: center"
       [customToolTip]="element.help"></mat-icon></label>
-  <mat-form-field ngModel class="inputBoxDate" appearance="outline" [ngClass]="{ maxWidth: element.visibility != VISIBILITY_ENUM['VALUE'],
+  <mat-form-field ngModel class="inputBoxDate" appearance="outline" [ngClass]="{ maxWidth: (element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
+  element.visibility !=VISIBILITY_ENUM['VALUE'])),
       'disabled-input': element.canEdit == false || magicModeEnabled
      }">
     <input maxlength="25" [(ngModel)]="dateTimeInput" matInput [placeholder]="element.placeHolder || ''"

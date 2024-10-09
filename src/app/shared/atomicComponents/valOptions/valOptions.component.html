@@ -7,18 +7,14 @@
   <div class="popupHeader">
     <div [ngClass]="magicModeEnabled ? 'headerContainer' : 'ucHeaderContainer'">
       <!-- <app-label-text [item]="headerPolicy"></app-label-text> -->
-      <span [ngClass]="magicModeEnabled ? 'popup-title' : 'uc-popup-title'"
-        >Selection</span
-      >
+      <span [ngClass]="magicModeEnabled ? 'popup-title' : 'uc-popup-title'">Selection</span>
       <!-- <mat-icon
         *ngIf="magicModeEnabled"
         class="headerCross"
         svgIcon="removeWhite"
         (click)="close()"
       ></mat-icon> -->
-      <app-magic-button
-        (click)="close()"
-        [element]="{
+      <app-magic-button *ngIf="magicModeEnabled" (click)="close()" [element]="{
           elementType: 9,
           label: '',
           fIcon: 'removeWhite',
@@ -30,84 +26,65 @@
             '--magic-button-click-color': '#0000003D',
             '--magic-button-disabled-color': '#636363',
           },
-        }"
-      ></app-magic-button>
-      <mat-icon
+        }"></app-magic-button>
+      <app-button (click)="close()" [element]="{
+          theme: {
+      color: '#6C757D',
+      '--button-background-color': '#EAF1F8',
+      '--button-hover-color': '#DEE2E6',
+      '--button-click-color': '#CED4DA',
+      '--button-disabled-color': '#636363',
+    },
+    valRepresentation: 2,
+    fIcon: 'modalcross',
+    label: '',
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+    elementType: 11,
+        }"></app-button>
+      <!-- <mat-icon
         *ngIf="!magicModeEnabled"
         class="headerCross"
         svgIcon="removeUC"
         (click)="close()"
-      ></mat-icon>
+      ></mat-icon> -->
     </div>
     <!-- X -->
   </div>
 
-  <div
-    #scrollMe
-    cdkDropList
-    [ngClass]="{
+  <div #scrollMe cdkDropList [ngClass]="{
       editing: editMode,
       popupBody: magicModeEnabled,
       ucPopupBody: !magicModeEnabled,
-    }"
-    (cdkDropListDropped)="drop($event)"
-    #dropList="cdkDropList"
-    [cdkDropListData]="labels"
-  >
+    }" (cdkDropListDropped)="drop($event)" #dropList="cdkDropList" [cdkDropListData]="labels">
     <!-- <app-ui-builder #popupBody [bgColor]="'#484C50'" [gridsterOptions]="bodyGridsterOptions"
       [gridsterPolicy]="bodyPolicy" [inputValue]="inputValue"></app-ui-builder> -->
 
     <div *ngFor="let oneLabel of labels; let i = index">
-      <div
-        [ngClass]="{ editing: oneLabel.edit && editCount == 1 }"
-        class="popupLabels"
-        *ngIf="labels.length > 0"
-        cdkDragLockAxis="y"
-        cdkDrag
-        [cdkDragDisabled]="oneLabel.edit"
-      >
-        <div
-          *cdkDragPreview
-          [ngClass]="
+      <div [ngClass]="{ editing: oneLabel.edit && editCount == 1 }" class="popupLabels" *ngIf="labels.length > 0"
+        cdkDragLockAxis="y" cdkDrag [cdkDragDisabled]="oneLabel.edit">
+        <div *cdkDragPreview [ngClass]="
             magicModeEnabled ? 'drag-preview-magic' : 'drag-preview-normal'
-          "
-        >
-          <span
-            [ngClass]="
+          ">
+          <span [ngClass]="
               magicModeEnabled ? 'dragPreviewLabel' : 'dragPreviewLabelNormal'
-            "
-          >
+            ">
             {{ oneLabel.label }}
           </span>
         </div>
-        <div
-          [ngClass]="
+        <div [ngClass]="
             magicModeEnabled
               ? 'example-custom-placeholder'
               : 'example-custom-placeholder-uc'
-          "
-          *cdkDragPlaceholder
-        ></div>
-        <mat-icon
-          *ngIf="magicModeEnabled"
-          class="dragItem"
-          svgIcon="dragItem"
-          cdkDragHandle
-        ></mat-icon>
-        <mat-icon
-          *ngIf="!magicModeEnabled"
-          class="dragItem"
-          svgIcon="dragItemBlue"
-          cdkDragHandle
-        ></mat-icon>
+          " *cdkDragPlaceholder></div>
+        <mat-icon *ngIf="magicModeEnabled" class="dragItem" svgIcon="dragItem" cdkDragHandle></mat-icon>
+        <mat-icon *ngIf="!magicModeEnabled" class="dragItem" svgIcon="dragItemBlue" cdkDragHandle></mat-icon>
         <div [ngClass]="magicModeEnabled ? 'labelText' : 'ucLabelText'">
           {{ oneLabel.label }}
         </div>
         <div class="allButtons">
-          <app-magic-button
-            *ngIf="!oneLabel.edit && magicModeEnabled"
-            (click)="editLabel(oneLabel)"
-            [element]="{
+          <app-magic-button *ngIf="!oneLabel.edit && magicModeEnabled" (click)="editLabel(oneLabel)" [element]="{
               elementType: 9,
               label: '',
               fIcon: 'edit',
@@ -119,12 +96,8 @@
                 '--magic-button-click-color': '#0000003D',
                 '--magic-button-disabled-color': '#636363',
               },
-            }"
-          ></app-magic-button>
-          <app-magic-button
-            *ngIf="!oneLabel.edit && !magicModeEnabled"
-            (click)="editLabel(oneLabel)"
-            [element]="{
+            }"></app-magic-button>
+          <app-magic-button *ngIf="!oneLabel.edit && !magicModeEnabled" (click)="editLabel(oneLabel)" [element]="{
               elementType: 9,
               label: '',
               fIcon: 'editWhite',
@@ -136,8 +109,7 @@
                 '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
               },
-            }"
-          ></app-magic-button>
+            }"></app-magic-button>
           <!-- <mat-icon
           *ngIf="!oneLabel.edit"
           class="editIcon"
@@ -145,10 +117,7 @@
           (click)="editLabel(oneLabel)"
         ></mat-icon> -->
 
-          <app-magic-button
-            *ngIf="!oneLabel.edit && magicModeEnabled"
-            (click)="deleteLabel(oneLabel.id)"
-            [element]="{
+          <app-magic-button *ngIf="!oneLabel.edit && magicModeEnabled" (click)="deleteLabel(oneLabel.id)" [element]="{
               elementType: 9,
               label: '',
               fIcon: 'valOptionDelete',
@@ -160,12 +129,8 @@
                 '--magic-button-click-color': '#0000003D',
                 '--magic-button-disabled-color': '#636363',
               },
-            }"
-          ></app-magic-button>
-          <app-magic-button
-            *ngIf="!oneLabel.edit && !magicModeEnabled"
-            (click)="deleteLabel(oneLabel.id)"
-            [element]="{
+            }"></app-magic-button>
+          <app-magic-button *ngIf="!oneLabel.edit && !magicModeEnabled" (click)="deleteLabel(oneLabel.id)" [element]="{
               elementType: 9,
               label: '',
               fIcon: 'valOptionDeleteUC',
@@ -177,8 +142,7 @@
                 '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
               },
-            }"
-          ></app-magic-button>
+            }"></app-magic-button>
           <!-- <mat-icon
           *ngIf="!oneLabel.edit"
           class="deleteIcon"
@@ -186,10 +150,7 @@
           (click)="deleteLabel(oneLabel.id)"
         ></mat-icon> -->
 
-          <app-magic-button
-            *ngIf="oneLabel.edit && !magicModeEnabled"
-            (click)="addLabel(oneLabel)"
-            [element]="{
+          <app-magic-button *ngIf="oneLabel.edit && !magicModeEnabled" (click)="addLabel(oneLabel)" [element]="{
               elementType: 9,
               label: '',
               fIcon: 'tickMark',
@@ -202,12 +163,8 @@
                 '--magic-button-disabled-color': '#636363',
                 stroke: '#6C757D',
               },
-            }"
-          ></app-magic-button>
-          <app-magic-button
-            *ngIf="oneLabel.edit && magicModeEnabled"
-            (click)="addLabel(oneLabel)"
-            [element]="{
+            }"></app-magic-button>
+          <app-magic-button *ngIf="oneLabel.edit && magicModeEnabled" (click)="addLabel(oneLabel)" [element]="{
               elementType: 9,
               label: '',
               fIcon: 'tickMark',
@@ -220,8 +177,7 @@
                 '--magic-button-disabled-color': '#636363',
                 stroke: '#E3E6E8',
               },
-            }"
-          ></app-magic-button>
+            }"></app-magic-button>
           <!-- <mat-icon
           *ngIf="oneLabel.edit"
           class="modalCross"
@@ -229,10 +185,7 @@
           (click)="addLabel(oneLabel)"
         ></mat-icon> -->
 
-          <app-magic-button
-            *ngIf="oneLabel.edit && magicModeEnabled"
-            (click)="cancel(oneLabel)"
-            [element]="{
+          <app-magic-button *ngIf="oneLabel.edit && magicModeEnabled" (click)="cancel(oneLabel)" [element]="{
               elementType: 9,
               label: '',
               fIcon: 'removeWhite',
@@ -244,12 +197,8 @@
                 '--magic-button-click-color': '#0000003D',
                 '--magic-button-disabled-color': '#636363',
               },
-            }"
-          ></app-magic-button>
-          <app-magic-button
-            *ngIf="oneLabel.edit && !magicModeEnabled"
-            (click)="cancel(oneLabel)"
-            [element]="{
+            }"></app-magic-button>
+          <app-magic-button *ngIf="oneLabel.edit && !magicModeEnabled" (click)="cancel(oneLabel)" [element]="{
               elementType: 9,
               label: '',
               fIcon: 'removeUC',
@@ -261,8 +210,7 @@
                 '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
               },
-            }"
-          ></app-magic-button>
+            }"></app-magic-button>
         </div>
         <!-- <mat-icon
           *ngIf="oneLabel.edit"
@@ -273,36 +221,13 @@
       </div>
     </div>
 
-    <div
-      class="popupInput"
-      [ngClass]="{ invalid: isInvalidInput, invalidInput: invalidLabel }"
-    >
-      <mat-icon
-        *ngIf="magicModeEnabled"
-        class="dragItem"
-        svgIcon="dragItem"
-        cdkDragHandle
-      ></mat-icon>
-      <mat-icon
-        *ngIf="!magicModeEnabled"
-        class="dragItem"
-        svgIcon="dragItemBlue"
-        cdkDragHandle
-      ></mat-icon>
-      <input
-        type="text"
-        id="labelInput"
-        (click)="clickInput()"
-        (keyup.enter)="addLabel(null)"
-        [(ngModel)]="label"
-        placeholder="Enter label"
-        [ngClass]="magicModeEnabled ? 'placeholder' : 'ucPlaceholder'"
-      />
+    <div class="popupInput" [ngClass]="{ invalid: isInvalidInput, invalidInput: invalidLabel }">
+      <mat-icon *ngIf="magicModeEnabled" class="dragItem" svgIcon="dragItem" cdkDragHandle></mat-icon>
+      <mat-icon *ngIf="!magicModeEnabled" class="dragItem" svgIcon="dragItemBlue" cdkDragHandle></mat-icon>
+      <input type="text" id="labelInput" (click)="clickInput()" (keyup.enter)="addLabel(null)" [(ngModel)]="label"
+        placeholder="Enter label" [ngClass]="magicModeEnabled ? 'placeholder' : 'ucPlaceholder'" />
       <div class="allButtons">
-        <app-magic-button
-          *ngIf="magicModeEnabled"
-          (click)="addLabel(null)"
-          [element]="{
+        <app-magic-button *ngIf="magicModeEnabled" (click)="addLabel(null)" [element]="{
             elementType: 9,
             label: '',
             fIcon: 'tickMark',
@@ -315,12 +240,8 @@
               '--magic-button-disabled-color': '#636363',
               stroke: '#E3E6E8',
             },
-          }"
-        ></app-magic-button>
-        <app-magic-button
-          *ngIf="!magicModeEnabled"
-          (click)="addLabel(null)"
-          [element]="{
+          }"></app-magic-button>
+        <app-magic-button *ngIf="!magicModeEnabled" (click)="addLabel(null)" [element]="{
             elementType: 9,
             label: '',
             fIcon: 'tickMark',
@@ -333,17 +254,13 @@
               '--magic-button-disabled-color': '#636363',
               stroke: '#6C757D',
             },
-          }"
-        ></app-magic-button>
+          }"></app-magic-button>
         <!-- <mat-icon
         class="modalCross"
         svgIcon="tickMark"
         (click)="addLabel(null)"
       ></mat-icon> -->
-        <app-magic-button
-          *ngIf="magicModeEnabled"
-          (click)="cancel(null)"
-          [element]="{
+        <app-magic-button *ngIf="magicModeEnabled" (click)="cancel(null)" [element]="{
             elementType: 9,
             label: '',
             fIcon: 'removeWhite',
@@ -355,12 +272,8 @@
               '--magic-button-click-color': '#0000003D',
               '--magic-button-disabled-color': '#636363',
             },
-          }"
-        ></app-magic-button>
-        <app-magic-button
-          *ngIf="!magicModeEnabled"
-          (click)="cancel(null)"
-          [element]="{
+          }"></app-magic-button>
+        <app-magic-button *ngIf="!magicModeEnabled" (click)="cancel(null)" [element]="{
             elementType: 9,
             label: '',
             fIcon: 'removeUC',
@@ -372,8 +285,7 @@
               '--magic-button-click-color': '#C4CAD6',
               '--magic-button-disabled-color': '#636363',
             },
-          }"
-        ></app-magic-button>
+          }"></app-magic-button>
       </div>
       <!-- <mat-icon
         class="modalCross"
@@ -389,21 +301,11 @@
         <div class="label-wrapper">
           <label for="label-input">Label:</label>
         </div>
-        <input
-          type="text"
-          class="labelEdit"
-          [(ngModel)]="labelEdit"
-          [ngClass]="{ invalidLabel: invalidEditLabel }"
-        />
+        <input type="text" class="labelEdit" [(ngModel)]="labelEdit" [ngClass]="{ invalidLabel: invalidEditLabel }" />
         <div class="label-wrapper">
           <label for="key-input">Key:</label>
         </div>
-        <input
-          type="text"
-          class="keyEdit"
-          [(ngModel)]="keyEdit"
-          [ngClass]="{ invalidKey: invalidEditKey }"
-        />
+        <input type="text" class="keyEdit" [(ngModel)]="keyEdit" [ngClass]="{ invalidKey: invalidEditKey }" />
       </div>
     </div>
     <div [ngClass]="magicModeEnabled ? 'footerContainer' : 'ucFooterContainer'">
@@ -415,10 +317,7 @@
         <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
         <span class="save">Save</span>
       </div> -->
-      <app-magic-button
-        *ngIf="magicModeEnabled"
-        (click)="action()"
-        [element]="{
+      <app-magic-button *ngIf="magicModeEnabled" (click)="action()" [element]="{
           label: 'Save',
           fIcon: 'magicSave',
           canEdit: true,
@@ -430,12 +329,8 @@
             '--magic-button-disabled-color': '#636363',
             stroke: '30D5C8',
           },
-        }"
-      ></app-magic-button>
-      <app-magic-button
-        *ngIf="!magicModeEnabled"
-        (click)="action()"
-        [element]="{
+        }"></app-magic-button>
+      <app-magic-button *ngIf="!magicModeEnabled" (click)="action()" [element]="{
           label: 'Save',
           fIcon: 'save',
           canEdit: true,
@@ -447,8 +342,7 @@
             '--magic-button-disabled-color': '#ffffff',
             stroke: '#326ee9 ',
           },
-        }"
-      ></app-magic-button>
+        }"></app-magic-button>
     </div>
     <!-- <app-button [element]="footerPolicy"></app-button> -->
   </div>

@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { OverlayContainer } from '@angular/cdk/overlay';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  Renderer2,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -31,6 +38,8 @@ export class ButtonComponent {
   constructor(
     private commonService: CommonService,
     private router: Router,
+    private overlayContainer: OverlayContainer,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit() {
@@ -45,8 +54,26 @@ export class ButtonComponent {
   }
 
   callCta(item: FieldInterface, event: Event) {
+    console.log(
+      'Overlay container ',
+      this.overlayContainer.getContainerElement()
+    );
     if (!this.isLoading) {
       console.log('clicked..', item, this.resourceId);
+      if (
+        this.overlayContainer &&
+        this.overlayContainer.getContainerElement()
+      ) {
+        this.overlayContainer
+          .getContainerElement()
+          .classList.add('margin-top-8px');
+        // const matPanel =
+        //   overlayContainer.getElementsByClassName('mat-mdc-menu-panel');
+        // console.log('Mat panel element ', matPanel);
+        // if (matPanel && matPanel.length == 1) {
+        //   this.renderer.addClass(matPanel[0], 'margin-top-8px');
+        // }
+      }
 
       // this.isLoading = !this.isLoading;
 
@@ -96,6 +123,16 @@ export class ButtonComponent {
     //   this.isLoading = !this.isLoading;
     // }, 3000);
   }
+
+  setContainerStyle($event: any) {
+    console.log(
+      'Button component style \n',
+      $event,
+      ' \n ',
+      this.overlayContainer
+    );
+  }
+
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }

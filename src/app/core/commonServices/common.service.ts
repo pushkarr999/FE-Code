@@ -28,6 +28,7 @@ export class CommonService {
   hiddenCrumb: BreadcrumbInterface[] = [];
   poppedItem: BreadcrumbInterface[] = [];
   tabIndexes: { [key: string]: number } = {};
+  deleteTableItems: string[] = [];
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
   magicMode: boolean = false;
@@ -199,11 +200,12 @@ export class CommonService {
     return this.globalFormValue;
   }
   setGlobalFormOldValue(formKey: string, value: any) {
-    this.globalFormValue.oldValue[formKey] = value;
+    console.log('setting global form value ', formKey, value);
+    this.globalFormValue.oldValue[formKey] = structuredClone(value);
   }
 
   setGlobalFormNewValue(formKey: string, value: any) {
-    this.globalFormValue.newValue[formKey] = value;
+    this.globalFormValue.newValue[formKey] = structuredClone(value);
   }
 
   setGraphicData(value: { isLoading: boolean; data: any }) {
@@ -670,6 +672,14 @@ export class CommonService {
 
   setEditMode(mode: boolean) {
     this.editMode = mode;
+  }
+
+  getDeleteTableItems() {
+    return this.deleteTableItems;
+  }
+
+  setDeleteTableItems(deleteTableItem: string[]) {
+    this.deleteTableItems = deleteTableItem;
   }
 
   getFieldViewsId() {
