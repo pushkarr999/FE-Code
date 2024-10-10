@@ -1,4 +1,5 @@
 import {
+  applyAffectee,
   flattenObj,
   flattenObject2,
   getBifurcatedDataFromField,
@@ -197,6 +198,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     HTMLElement,
     { mouseover: any; mouseleave: any }
   >();
+  gridsterPolicy!: { [key: string]: FieldInterface };
   isTextEllipsis(element: HTMLElement): boolean {
     return element.offsetWidth < element.scrollWidth;
   }
@@ -1795,6 +1797,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
           (index) => this.element.fValue[index]._id
         );
         console.log('Filtered ids ', filteredIds);
+        if (column.affectee) {
+          applyAffectee(column.affectee as Array<string>, this.commonService);
+        }
         this.commonService.setDeleteTableItems(filteredIds);
       } else if (column.key !== 'kebabMenu') {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);

@@ -464,10 +464,16 @@ export class UiBuilderComponent {
 
     this.widgetDeleteSubscription = this.commonService
       .getWidgetDeleted()
-      .pipe(
-        filter((element: any) => element.parentGridKey === this.gridKey) // Filter based on the instance ID
-      )
+      // ! element does not have parentGridKey
+      // .pipe(
+      //   filter((element: any) => element.parentGridKey === this.gridKey) // Filter based on the instance ID
+      // )
       .subscribe((element: any) => {
+        console.log(
+          '$widget deleted in uibuilder ',
+          element.parentGridKey,
+          this.gridKey
+        );
         if (this.grid && this.grid.opts) {
           let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
 
@@ -491,10 +497,11 @@ export class UiBuilderComponent {
                   users_id: userCredentials.userId,
                   roles_id: userCredentials.roleId,
                   collection: 'fieldviews',
-                  query: [
-                    ['_id', 'in', [element.fieldviews_id]],
-                    // more array can be added
-                  ],
+                  // query: [
+                  //   ['_id', 'in', [element.fieldviews_id]],
+                  //   // more array can be added
+                  // ],
+                  resourceIds: [element._id],
                 };
               } else if (fieldType == 'field') {
                 data = {
@@ -502,10 +509,11 @@ export class UiBuilderComponent {
                   users_id: userCredentials.userId,
                   roles_id: userCredentials.roleId,
                   collection: 'fields',
-                  query: [
-                    ['_id', 'in', [element._id]],
-                    // more array can be added
-                  ],
+                  // query: [
+                  //   ['_id', 'in', [element._id]],
+                  //   // more array can be added
+                  // ],
+                  resourceIds: [element._id],
                 };
               }
               this.backendService.delete(data).subscribe(

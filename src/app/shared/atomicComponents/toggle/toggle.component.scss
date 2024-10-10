@@ -10,7 +10,6 @@
   color: #6c757d;
   margin-right: 4px;
   white-space: nowrap;
-  width: 24ch;
   max-width: 26ch;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -28,6 +27,13 @@ input[type="checkbox"]:disabled {
   margin-left: 0.25rem;
 }
 .toggleContainer {
+  display: flex;
+  min-width: 23ch;
+  max-width: 23ch;
+  justify-content: space-between;
+  align-items: center;
+}
+.labelAndIcon {
   display: flex;
 }
 

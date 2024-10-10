@@ -36,6 +36,8 @@ import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addRe
 import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 import { DeleteFilterModalComponent } from 'src/app/shared/atomicComponents/deleteFilterModal/delete-filter-modal.component';
+import { API_SUCCESS } from 'src/app/utilities/constants/constants';
+import { IToaster } from 'src/app/utilities/interfaces/common.interface';
 
 @Component({
   selector: 'app-list-view-component',
@@ -476,6 +478,7 @@ export class ListViewComponent implements OnInit {
   grpArr: string[] = [];
   currGrp: string | undefined = '';
   isFilterApply = false;
+  sortInViewMap!: string;
   // dataSource!: any;
 
   dataSource = new MatTableDataSource<any>([
@@ -863,6 +866,7 @@ export class ListViewComponent implements OnInit {
         this.limitFromViewMap = result.result.viewmaps[0].limit || 10;
         this.resourcePerPage = this.limitFromViewMap;
         let sortFromViewMap = result.result.viewmaps[0].sort;
+        this.sortInViewMap = sortFromViewMap;
         this.commonService.setItemsPerPage(this.limitFromViewMap);
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
 
@@ -1228,6 +1232,7 @@ export class ListViewComponent implements OnInit {
         }
 
         addAffectee(this.gridsterPolicy);
+        this.commonService.emitGridster(this.gridsterPolicy);
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),
@@ -1264,10 +1269,8 @@ export class ListViewComponent implements OnInit {
             this.inviteModal(element);
             break;
           case 'remove':
-            this.actionClicked('Remove');
-            break;
           case 'archive':
-            this.actionClicked('Archive');
+            this.actionClicked(element);
             break;
           case 'getData':
             this.getData(element);
@@ -1448,76 +1451,174 @@ export class ListViewComponent implements OnInit {
   //   });
   // }
 
-  actionClicked(modalType: string) {
-    let data: any = {};
-    if (modalType == 'Remove') {
-      data = { modalType: modalType };
-    }
-    if (modalType == 'Archive') {
-      data = { modalType: modalType };
-    }
+  actionClicked(element: FieldInterface) {
     if (!this.isMagicModeEnabled) {
       const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
         height: '10rem',
         width: '25rem',
-        data: { data },
+        data: element,
       });
 
       deleteDialog.afterClosed().subscribe((result: any) => {
         let resourceIds = this.commonService.getDeleteTableItems();
-        console.log('table items', resourceIds);
-        const userCredentials = this.commonService.getUserCredentials();
-        if (!!result && result.element.data.modalType === 'Remove') {
-          console.log('table items delete...', structuredClone(result));
-          let tableItemstobeDeleted = {
-            orgs_id: userCredentials.orgId,
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            collection: this.collection,
-            resourceIds: resourceIds,
-          };
-          this.backendService
-            .delete(tableItemstobeDeleted)
-            .subscribe((deleteResult) => {
-              console.log('deleted successfully?????', result);
-            });
-        }
-        if (!!result && result.element.data.modalType === 'Archive') {
-          console.log('table items archive...', structuredClone(result));
-          const selectedElementDbConfig = this.commonService.getDbConfig();
-          const updateData = resourceIds.map((resourceId) => ({
-            state: 4,
-            _id: resourceId,
-          }));
-          console.log('archivedata', updateData);
+        if (!!result && resourceIds.length != 0) {
+          console.log('table items', resourceIds, ' result ', result);
+          const userCredentials = this.commonService.getUserCredentials();
+          if (result.element.key === 'removeAction') {
+            let tableItemstobeDeleted = {
+              orgs_id: userCredentials.orgId,
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              collection: this.collection,
+              resourceIds: resourceIds,
+            };
+            this.backendService.delete(tableItemstobeDeleted).subscribe(
+              (deleteResult) => {
+                let errorCount = 0;
+                let toasterData: IToaster = {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {},
+                };
+                deleteResult.data.forEach((d: any) => {
+                  if (!API_SUCCESS.includes(d.status)) {
+                    errorCount++;
+                  }
+                });
+                if (errorCount > 0) {
+                  if (errorCount === resourceIds.length) {
+                    toasterData.data['isError'] = true;
+                    toasterData.data['title'] = `Failed to delete records`;
+                  } else {
+                    toasterData.data['isSuccess'] = true;
+                    toasterData.data['title'] = `${
+                      resourceIds.length - errorCount
+                    } out of the ${
+                      resourceIds.length
+                    } records deleted successfully`;
+                    this.applyFilter(this.filterObject);
+                  }
+                } else {
+                  toasterData.data['isSuccess'] = true;
+                  toasterData.data['title'] = `Record${
+                    errorCount > 1 ? 's' : ''
+                  } deleted successfully`;
+                  this.applyFilter(this.filterObject);
+                }
+                this.snackBar.openFromComponent(ToasterComponent, toasterData);
+              },
+              (error) => {
+                console.log('Error while deleting');
+                console.log(error);
+                let toasterData: IToaster = {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {},
+                };
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  ...toasterData,
+                  data: {
+                    ...toasterData.data,
+                    isError: true,
+                    title: error.error.message,
+                  },
+                });
+              }
+            );
+          } else if (result.element.key === 'archiveAction') {
+            console.log('table items archive...', structuredClone(result));
+            const selectedElementDbConfig = this.commonService.getDbConfig();
+            const updateData = resourceIds.map((resourceId) => ({
+              state: 4,
+              _id: resourceId,
+            }));
+            console.log('archivedata', updateData);
 
-          const tableItemstobeArchived: any = {
-            orgs_id: userCredentials.orgId,
-            action: 1,
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            data: updateData,
-            collection: this.collection,
-          };
+            const tableItemstobeArchived: any = {
+              orgs_id: userCredentials.orgId,
+              action: 1,
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              data: updateData,
+              collection: this.collection,
+            };
 
-          if (
-            selectedElementDbConfig &&
-            selectedElementDbConfig.collectionType &&
-            selectedElementDbConfig.collectionType != undefined
-          ) {
-            if (selectedElementDbConfig.collectionType == true) {
-              tableItemstobeArchived.typeId = '00000001';
-              tableItemstobeArchived.viewMapId = this.viewMapId.substring(0, 8);
-            } else if (selectedElementDbConfig.collectionType == false) {
-              tableItemstobeArchived.viewMapId = this.viewMapId.substring(0, 8);
+            if (
+              selectedElementDbConfig &&
+              selectedElementDbConfig.collectionType &&
+              selectedElementDbConfig.collectionType != undefined
+            ) {
+              if (selectedElementDbConfig.collectionType == true) {
+                tableItemstobeArchived.typeId = '00000001';
+                tableItemstobeArchived.viewMapId = this.viewMapId.substring(
+                  0,
+                  8
+                );
+              } else if (selectedElementDbConfig.collectionType == false) {
+                tableItemstobeArchived.viewMapId = this.viewMapId.substring(
+                  0,
+                  8
+                );
+              }
             }
-          }
 
-          this.backendService
-            .updateAPI(tableItemstobeArchived)
-            .subscribe((archiveResult: any) => {
-              console.log('archived successfully?????', archiveResult);
-            });
+            this.backendService.updateAPI(tableItemstobeArchived).subscribe(
+              (archiveResult: any) => {
+                let errorCount = 0;
+                let toasterData: IToaster = {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {},
+                };
+                archiveResult.data.forEach((d: any) => {
+                  if (!API_SUCCESS.includes(d)) {
+                    errorCount++;
+                  }
+                });
+                if (errorCount > 0) {
+                  toasterData.data['isError'] = true;
+                  if (errorCount === resourceIds.length) {
+                    toasterData.data['title'] = `Failed to update records`;
+                  } else {
+                    toasterData.data['title'] = `${
+                      resourceIds.length - errorCount
+                    } out of the ${
+                      resourceIds.length
+                    } records updated successfully`;
+                    this.applyFilter(this.filterObject);
+                  }
+                } else {
+                  toasterData.data['isSuccess'] = true;
+                  toasterData.data['title'] = `Record${
+                    errorCount > 1 ? 's' : ''
+                  } updated successfully`;
+                  this.applyFilter(this.filterObject);
+                }
+                this.snackBar.openFromComponent(ToasterComponent, toasterData);
+              },
+              (error) => {
+                console.log('Error while updating');
+                console.log(error);
+                let toasterData: IToaster = {
+                  duration: 5000,
+                  horizontalPosition: 'start',
+                  verticalPosition: 'bottom',
+                  data: {},
+                };
+                this.snackBar.openFromComponent(ToasterComponent, {
+                  ...toasterData,
+                  data: {
+                    ...toasterData.data,
+                    isError: true,
+                    title: error.error.message,
+                  },
+                });
+              }
+            );
+          }
         }
       });
     }
@@ -1563,6 +1664,10 @@ export class ListViewComponent implements OnInit {
         : (this.activePage > 0 ? this.activePage - 1 : this.activePage) *
           this.resourcePerPage
     }`;
+
+    if (this.sortInViewMap != undefined) {
+      sort = this.sortInViewMap;
+    }
     // limit = `${tablekey.key} limit ${this.resourcePerPage}`;
     // skip = `${tablekey.key} skip ${this.activePage - 1}`;
 

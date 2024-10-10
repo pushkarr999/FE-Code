@@ -31,18 +31,8 @@ export class DeleteFilterModalComponent {
   };
 
   ngOnInit() {
-    console.log(
-      'this.data',
-      structuredClone(this.data),
-      structuredClone(this.modalType)
-    );
-    this.modalType = this.data.data.modalType;
-    console.log(
-      'this.datapart2',
-      structuredClone(this.data),
-      structuredClone(this.data.data.modalType),
-      structuredClone(this.modalType)
-    );
+    console.log('this.data', structuredClone(this.data));
+    console.log('this.datapart2', structuredClone(this.data));
   }
 
   modalClose() {

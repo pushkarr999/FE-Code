@@ -7,10 +7,14 @@ label: visibility != 0, -->
         item.key === 'filterChipsContainer' ||
         item.key === 'groupByChipsContainer',
     }" *ngIf="
-      (item && ((item[1240] && item[1240].visibility == VISIBILITY_ENUM['LABEL']) || 
-      item.visibility == VISIBILITY_ENUM['LABEL'])) ||
-      (item && ((item[1240] && item[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) || 
-  item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+    item && (
+      (item[1240] && item[1240].visibility !== undefined && item[1240].visibility == VISIBILITY_ENUM['LABEL']) ||
+      (item.visibility !== undefined && item.visibility == VISIBILITY_ENUM['LABEL'])
+    ) ||
+    item && (
+      (item[1240] && item[1240].visibility == undefined && item[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+      (item.visibility == undefined && item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
+    )
     ">
     <label [ngClass]="{
         label: visibility != 0,
@@ -20,8 +24,10 @@ label: visibility != 0, -->
         chipsLabel:
           item.key === 'filterChipsContainer' ||
           item.key === 'groupByChipsContainer',
-      }" *ngIf="(item && ((item[1240] && item[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
-  item.visibility != VISIBILITY_ENUM['VALUE']))" [customStyle]="item" [customToolTip]="
+      }" *ngIf="item && (
+      (item[1240] && item[1240].visibility !== undefined && item[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+      (item.visibility !== undefined && item.visibility != VISIBILITY_ENUM['VALUE'])
+    )" [customStyle]="item" [customToolTip]="
         showToolTip &&
         item.label &&
         (item.label.length > 25 ||
@@ -32,8 +38,10 @@ label: visibility != 0, -->
       }}<span *ngIf="
           item.label &&
           item.label.length > 0 &&
-          (item && ((item[1240] && item[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) || 
-  item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+          item && (
+      (item[1240] && item[1240].visibility !== undefined && item[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+      (item.visibility !== undefined && item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
+    )
         ">
         :
       </span></label><mat-icon *ngIf="
@@ -41,13 +49,17 @@ label: visibility != 0, -->
         element.label &&
         element.label.length > 0 &&
         element.help &&
-        (element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) || 
-  element.visibility != VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+        element && (
+      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+      (element.visibility !== undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
+    )
       " [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
       [customToolTip]="element.help"></mat-icon>
   </div>
-  <label *ngIf="(item && ((item[1240] && item[1240].visibility != VISIBILITY_ENUM['LABEL']) || 
-      item.visibility != VISIBILITY_ENUM['LABEL']))" [customStyle]="item" [matTooltip]="item.fValue" [ngClass]="{
+  <label *ngIf="item && (
+    (item[1240] && item[1240].visibility !== undefined && item[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+    (item.visibility !== undefined && item.visibility != VISIBILITY_ENUM['LABEL'])
+  )" [customStyle]="item" [matTooltip]="item.fValue" [ngClass]="{
       labelWithIcon: visibility == 0,
       labelValue: visibility != 0,
       'disabled-label': !item.canEdit,

@@ -145,4 +145,5 @@ export default interface FieldInterface {
   defaultView?: number;
   resourceId?: string;
   canvasId?: string;
+  affectee?: Array<string>;
 }

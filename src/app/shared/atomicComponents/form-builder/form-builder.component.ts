@@ -590,10 +590,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 users_id: userCredentials.userId,
                 roles_id: userCredentials.roleId,
                 collection: 'fieldviews',
-                query: [
-                  ['_id', 'in', [element.fieldviews_id]],
-                  // more array can be added
-                ],
+                // query: [
+                //   ['_id', 'in', [element.fieldviews_id]],
+                //   // more array can be added
+                // ],
+                resourceIds: [element._id],
               };
             } else if (fieldType == 'field') {
               data = {
@@ -601,10 +602,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 users_id: userCredentials.userId,
                 roles_id: userCredentials.roleId,
                 collection: 'fields',
-                query: [
-                  ['_id', 'in', [element._id]],
-                  // more array can be added
-                ],
+                // query: [
+                //   ['_id', 'in', [element._id]],
+                //   // more array can be added
+                // ],
+                resourceIds: [element._id],
               };
             }
 
@@ -2150,7 +2152,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.isLoading = true;
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
-        console.log('UPDATE API RESULTS ', result);
         console.log('UPDATE API RESULTS ', result);
         const updatedData = flattenObj(result.data);
         this.oldValue = newValue;

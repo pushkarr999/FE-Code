@@ -7,9 +7,10 @@
       style="height: 18px;margin-top: -1px; width: 12px; align-items: center; display: flex"
       [customToolTip]="element.help"></mat-icon>
   </div>
-  <div class="iconAndText" (click)="onClickAction()">
-    <!-- *ngIf="element.fIcon" -->
-    <mat-icon class="buttonIcon" [svgIcon]="'edit'"></mat-icon>
-    <p class="text">Edit</p>
-  </div>
+  <!-- <div class="iconAndText" (click)="onClickAction()"> -->
+  <!-- *ngIf="element.fIcon" -->
+  <!-- <mat-icon class="buttonIcon" [svgIcon]="'edit'"></mat-icon>
+    <p class="text">Edit</p> -->
+  <app-button [element]="buttonElement" (click)="onClickAction()"></app-button>
+  <!-- </div> -->
 </div>

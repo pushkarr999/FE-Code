@@ -1,6 +1,6 @@
 <button *ngIf="
     element.childs == undefined && !isMagicMode && element.valRepresentation
-  " class="buttonStyle" mat-flat-button (click)="callCta(element, $event)" [customStyle]="element"
+  " class="buttonStyle" mat-flat-button (click)="callCta(element, $event, 'button')" [customStyle]="element"
   [disabled]="element.disabled" color="primary" [ngClass]="[
     ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonStroke' : '',
     ELEMENT_TYPES[elementType] === 'ICON_BUTTON' && !element.stroke
@@ -16,11 +16,14 @@
       ? 'modalButton'
       : '',
   ]">
-  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon && !isLoading" [ngClass]="{
+
+  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon && !isLoading"
+    [ngStyle]="{'fill': element.theme?.fill ? element.theme?.fill:''}" [ngClass]="{
       strokeClasss: element.selected,
       'save-button-color': element.key === 'saveCurrentFilter',
       closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     }"></mat-icon>
+
   <p *ngIf="element.label !== undefined && !isLoading" class="labelButton" [ngClass]="[
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       element.selected ? 'strokeClass' : 'iconRegular',
@@ -59,7 +62,8 @@
   <mat-icon *ngIf="isLoading" class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
 </label>
 <button *ngIf="element.childs != undefined" [matMenuTriggerFor]="menu" class="buttonStyle" mat-flat-button
-  (click)="callCta(element, $event)" [customStyle]="element" [disabled]="element.disabled" color="primary">
+  (click)="callCta(element, $event, 'menu')" [customStyle]="element" [disabled]="element.disabled" color="primary"
+  #menuTrigger="matMenuTrigger">
   <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
   <p *ngIf="element.label !== undefined && !isLoading" class="labelButton"
     [ngClass]="insideAccordion ? 'accordionButton' : ''" (menuOpened)="setContainerStyle($event)">

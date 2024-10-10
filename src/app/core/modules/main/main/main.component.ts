@@ -2320,7 +2320,15 @@ export class MainComponent {
           this.navbarPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
+          0,
+          0,
+          0,
+          this.commonService,
+          null,
+          null,
+          null,
+          'navbarHeader'
         );
 
         this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -2328,7 +2336,15 @@ export class MainComponent {
           this.navbarPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
+          0,
+          0,
+          0,
+          this.commonService,
+          null,
+          null,
+          null,
+          'navBarBody'
         );
 
         this.navbarPolicy['footer'] = structuredClone(
@@ -2338,7 +2354,15 @@ export class MainComponent {
           this.navbarPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {}
+          {},
+          0,
+          0,
+          0,
+          this.commonService,
+          null,
+          null,
+          null,
+          'navbarFooter'
         );
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         let firstObj = Object.values(this.navbarPolicy.body)[0];

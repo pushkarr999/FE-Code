@@ -6,20 +6,30 @@
 
 <div class="radioContainer">
   <div class="labelAndIcon">
-    <label class="Label" *ngIf="(element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
-  element.visibility != VISIBILITY_ENUM['VALUE']))">{{ element.label
-      }}<span class="Label" *ngIf="element.label && element.label.length > 0">
+    <label class="Label" *ngIf="element && (
+      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+      (element.visibility !== undefined && element.visibility !== VISIBILITY_ENUM['VALUE'])
+    )">{{ element.label
+      }}<span class="Label" *ngIf="element.label && element.label.length > 0 && element && (
+      (element[1240] && element[1240].visibility == undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+      (element.visibility == undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
+    )">
         :
       </span></label><mat-icon *ngIf="
         element.label &&
         element.label.length > 0 &&
         element.help &&
-        (element && ((element[1240] && element[1240].visibility != VISIBILITY_ENUM['VALUE']) || 
-  element.visibility != VISIBILITY_ENUM['VALUE']))
+        element && (
+      (element[1240] && element[1240].visibility == undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+      (element.visibility == undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
+    )
       " [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
       [customToolTip]="element.help"></mat-icon>
   </div>
-  <div>
+  <div *ngIf="element && (
+    (element[1240] && element[1240].visibility !== undefined && element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
+    (element.visibility !== undefined && element.visibility !== VISIBILITY_ENUM['LABEL'])
+  )">
     <!-- <div *ngFor="let option of element.valueOptions">
             <input class="optionInput" (change)="valueChanged(element.fValue)" *ngIf="element.label" type="radio"
                 [id]="option.key" [name]="element.label" [value]="option.key" [(ngModel)]="element.fValue"

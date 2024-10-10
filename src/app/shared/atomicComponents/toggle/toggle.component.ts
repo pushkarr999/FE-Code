@@ -29,6 +29,7 @@ export class ToggleComponent implements ControlValueAccessor {
     //   this.element.label += ' ';
     //   console.log('yesse', this.element.label);
     // }
+    console.log('$toggle element ', this.element);
     let toggleValue = this.commonService.getCanvasState(
       this.element.key as string
     );

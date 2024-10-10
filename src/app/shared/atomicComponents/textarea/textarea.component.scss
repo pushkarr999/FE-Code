@@ -42,6 +42,7 @@ textarea {
 }
 
 .textAreaFormField {
+  --mdc-outlined-text-field-disabled-input-text-color: #6c757d;
   ::ng-deep.mdc-text-field--outlined {
     --mdc-outlined-text-field-focus-outline-color: var(
       --textbox-border-active-color

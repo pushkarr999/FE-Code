@@ -403,7 +403,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           (data.resourceId && data.resourceId == '00000000'))
       ) {
         console.log('$complete VIewmap ', data);
-        completeViewMap = data;
+        // completeViewMap = data;
 
         this.viewMapTypes[0] = { _id: '00000000' };
         genericData = data;
@@ -702,8 +702,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             const field = findObjectByKey(navbarPolicyBody, this.navigationKey);
             // this.genericdata['label'] = 'Add ' + field.label;
             // this.genericdata['name'] = 'Add ' + field.label;
-            this.genericdata['name'] = 'Add Record';
-            this.genericdata['label'] = 'Add Record ';
+            // this.genericdata['name'] = 'Add Record';
+            // this.genericdata['label'] = 'Add Record ';
 
             console.log(
               'NAVIGATION KEY: ',
@@ -1538,7 +1538,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.data = { ...this.data, ...updatedData };
         this.genericdata = { ...this.genericdata, ...updatedData };
         console.log('$updated data ', this.data, updatedData);
-        this.makePolicy(); //!Need to check
+        if (this.viewMap) {
+          this.makePolicy(); //!Need to check
+        }
         this.makeGenericPolicy();
         this.commonService.clearGlobalSave();
         this.isBodyLoading = false;

@@ -1,6 +1,7 @@
 import { viewMapHelperInterface } from './../../utilities/interfaces/viewMap.interface';
 import { Injectable } from '@angular/core';
 import { FormArray } from '@angular/forms';
+import { MatMenuTrigger } from '@angular/material/menu';
 import { GridsterConfig } from 'angular-gridster2';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
@@ -142,6 +143,9 @@ export class CommonService {
   private groupByArr!: Array<string>;
   private filter!: IFilter;
   private itemsPerPage: number | null = null;
+  private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
+  private menuOpen = false;
+  private matMenuTrigger: MatMenuTrigger | null = null;
 
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
@@ -798,12 +802,17 @@ export class CommonService {
     return this.magicModeAction.asObservable();
   }
 
-  emitGridster(gridsterPolicy: GridsterConfig) {
+  emitGridster(gridsterPolicy: { [key: string]: FieldInterface }) {
+    this.gridsterPolicy = gridsterPolicy;
     this.gridsterListener.next(gridsterPolicy);
   }
 
   getGridsterListener() {
     return this.gridsterListener.asObservable();
+  }
+
+  getGridsterPolicy() {
+    return this.gridsterPolicy;
   }
 
   getPageListener() {
@@ -896,5 +905,14 @@ export class CommonService {
 
   getItemsPerPage() {
     return this.itemsPerPage;
+  }
+
+  setMenuOpen(open: boolean, matMenuTrigger: MatMenuTrigger | null) {
+    this.menuOpen = open;
+    this.matMenuTrigger = matMenuTrigger;
+  }
+
+  getMenuOpen() {
+    return { open: this.menuOpen, matMenuTrigger: this.matMenuTrigger };
   }
 }

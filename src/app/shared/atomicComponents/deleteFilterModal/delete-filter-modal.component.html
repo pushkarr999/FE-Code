@@ -1,13 +1,12 @@
 <div class="modalContainer">
   <div class="modalHeader">
-    <p *ngIf="modalType == undefined">Delete Search</p>
-    <p *ngIf="modalType == 'Remove'">Delete Record</p>
-    <p *ngIf="modalType == 'Archive'">Archive Record</p>
+    <p>{{ data.key != "archiveAction" ? 'Delete ' : 'Archive '}} {{data.key == 'archiveAction' || data.key ==
+      'removeAction' ? 'Record' : 'Search'}}</p>
     <mat-icon class="authBackArrow close-icon" (click)="modalClose()" [svgIcon]="'chipCross'"></mat-icon>
   </div>
   <div class="modalBody">
-    <p *ngIf="modalType == undefined">Are you sure you want to delete this Search?</p>
-    <p *ngIf="modalType">Are you sure you want to&nbsp;{{modalType}} this Record? </p>
+    <p>Are you sure you want to {{data.key == 'archiveAction' ? 'archive': 'delete'}} this {{data.key == 'archiveAction'
+      || data.key == 'removeAction' ? 'Record': 'Search'}}?</p>
   </div>
   <div class="modalFooter">
     <!-- <button (click)="deleteClicked()">Delete</button> -->

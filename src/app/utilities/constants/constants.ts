@@ -302,6 +302,7 @@ export const keysToInsertInsideScreen: string[] = [
   'fieldviews_id',
   'parent',
   'disabled',
+  'parentGridKey',
 ];
 
 export const screenSizes: string[] = ['1240'];

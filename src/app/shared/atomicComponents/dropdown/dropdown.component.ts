@@ -129,12 +129,12 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       );
     }
   }
-  print() {
-    console.log('ELELE ', this.element, this.dropdownValue);
-  }
+
   callAPI(element: FieldInterface) {
     // return;
     // this.isDropdownLoaded = true;
+    // return
+
     if (
       // false &&
       (this.isError || !this.isDropdownLoaded) &&
@@ -185,7 +185,6 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       this.isLoading = true;
       this.backendService.readv4(apiInput).subscribe(
         (result: any) => {
-          this.isLoading = false;
           console.log('result from dropdown API', result.result.data.listTable);
           result.result.data.listTable = result.result.data.listTable.map(
             (item: { _id: any; name: any; key: any; label: any }) => {
@@ -208,9 +207,13 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
             result.result.data.listTable,
             this.ids
           );
+          this.isLoading = false;
+
           this.isDropdownLoaded = true;
         },
         (err) => {
+          this.isLoading = false;
+
           this.isDropdownLoaded = true;
           this.isError = true;
           this.element.valueOptions = [];

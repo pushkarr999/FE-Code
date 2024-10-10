@@ -41,6 +41,7 @@ export class TextareaComponent implements ControlValueAccessor {
   isCode: boolean = false;
   inputValue: string = '';
   emailValid: boolean = true;
+  getModel: string = '';
   @Input() activeTab!: number;
   @Output() chipAdded = new EventEmitter<string>();
   convertToChip(event: Event) {
@@ -157,6 +158,7 @@ export class TextareaComponent implements ControlValueAccessor {
   }
   openValOptions(valOptions: any) {
     let action = 'edit';
+
     this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
       width: '20rem',
@@ -164,6 +166,15 @@ export class TextareaComponent implements ControlValueAccessor {
     });
   }
   ngOnInit() {
+    if (this.element.fValue) {
+      if (typeof this.element.fValue == 'string') {
+        this.getModel = this.element.fValue;
+      } else if (typeof this.element.fValue == 'object') {
+        this.getModel = JSON.stringify(this.element.fValue, null, 2);
+      }
+    } else if (!this.element.fValue) {
+      // this.getModel = this.element.placeHolder + '';
+    }
     if (this.element) {
       this.selectedElement = structuredClone(this.element);
     }
@@ -190,7 +201,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isExpression = false;
         this.isObject = false;
         console.log('IScode is true', this.isCode);
-      } else if (/^view$/.test(this.selectedElement.key)) {
+      } else if (/^(view|access)$/.test(this.selectedElement.key)) {
         this.isObject = true;
         this.isCss = false;
         this.isExpression = false;
@@ -466,8 +477,8 @@ export class TextareaComponent implements ControlValueAccessor {
       }
 
       this.dialogRef = this.dialog.open(PopupComponent, {
-        height: '55rem', // 55rem
-        width: '35rem', // 35rem
+        height: '44.18rem', // 55rem
+        width: '49rem', // 35rem
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
@@ -477,13 +488,15 @@ export class TextareaComponent implements ControlValueAccessor {
           theme: this.element.fValue,
           elementType: 6,
           buttonStyle: {
-            'background-color': '#282B2E !important',
+            '--button-background-color': '#FFFFFF ',
+            '--button-hover-color': '#F8F9FA',
+            '--button-active-color': '#E9ECEF',
             height: '2rem !important',
             width: '5rem !important',
-            color: '#30D5C8',
-            theme: 'color:red',
+            color: '#326EE9',
             position: 'absolute',
             right: '1.5rem',
+            '--body-regular': '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
           // toBeUpdated: this.selectedElement['1240.theme'],
@@ -578,6 +591,7 @@ export class TextareaComponent implements ControlValueAccessor {
   valueChanged(value: any) {
     this.onChange(value);
     this.element.fValue = value;
+    this.getModel = this.element.fValue;
   }
 
   writeValue(input: any) {

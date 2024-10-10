@@ -72,13 +72,7 @@ export const makeGridsterPolicy = (
   parent: any = null,
   parentGridKey?: string
 ) => {
-  console.log(
-    'Policy before updating ',
-    structuredClone(policy),
-    data,
-    fields,
-    fieldViews
-  );
+  console.log('Policy before updating ', parentGridKey);
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -98,7 +92,7 @@ export const makeGridsterPolicy = (
         console.log('added parent', parent, fields[fieldIndex]);
       } // adding parent label if available
       // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
-      console.log('This is my fields', policy, fields[fieldIndex]);
+      console.log('This is my fields', fields[fieldIndex], parentGridKey);
 
       fields[fieldIndex].parentGridKey = parentGridKey;
       if (
@@ -462,7 +456,7 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
     console.log('EVALUATING edit CONDITION', functionExpression, newData);
 
     field.canEdit = field?.edit?.isEditable && functionExpression;
-    // field.disabled = !field.canEdit; // temporarily commenting this
+    field.disabled = !field.canEdit; // temporarily commenting this
   }
   return field;
 };
@@ -496,7 +490,9 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
     console.log('EVALUATING visible CONDITIONss', functionExpression);
     // field?.edit?.isEditable &&
     // field.visible.isVisible = functionExpression //temporarily commented
-    field.isVisible = functionExpression;
+    field.isVisible = field?.visible.isVisible && functionExpression;
+    field.visible.isVisible = field.isVisible;
+    // if (field['1240']) field['1240'].visible.isVisible = functionExpression;
   }
   return field;
 };
@@ -1584,6 +1580,7 @@ export function showAPIStatus(data: any, result: string): any {
     verticalPosition: 'bottom',
     data: {
       title: result,
+      message: result,
     },
   };
 
@@ -1602,6 +1599,10 @@ export function showAPIStatus(data: any, result: string): any {
       msg.data.title = `${failedCount} out of ${dataLength} update failed`;
     } else {
       msg.data['isSuccess'] = true;
+      msg.data.title = 'Success';
+      if (msg.data.message.startsWith('Success')) {
+        msg.data.message = msg.data.message.slice(9);
+      }
     }
   } else {
     msg.data['isError'] = true;
@@ -1856,6 +1857,123 @@ export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
   compareObjects(oldValue, newValue);
 
   return differingKeys;
+}
+
+export function applyAffectee(
+  affectee: Array<string>,
+  commonService: CommonService
+) {
+  const gridsterPolicy = commonService.getGridsterPolicy() as any;
+  console.log(
+    'Inside apply affectee ',
+    affectee,
+    ' gridster policy ',
+    gridsterPolicy
+  );
+  for (let aff of affectee) {
+    if (!!gridsterPolicy['header'])
+      expressionEvalution(gridsterPolicy, gridsterPolicy['header'], aff);
+    if (!!gridsterPolicy['body'])
+      expressionEvalution(gridsterPolicy, gridsterPolicy['body'], aff);
+    if (!!gridsterPolicy['footer'])
+      expressionEvalution(gridsterPolicy, gridsterPolicy['footer'], aff);
+  }
+}
+
+export function expressionEvalution(
+  gridsterPolicy: { [key: string]: FieldInterface },
+  contentGridsterPolicy: { [key: string]: FieldInterface },
+  affectee: string
+) {
+  for (let gridPolicy in contentGridsterPolicy) {
+    if (affectee === contentGridsterPolicy[gridPolicy].key) {
+      //get dependent data
+      const matchedPolicy = contentGridsterPolicy[gridPolicy];
+      if (
+        matchedPolicy.edit?.condition &&
+        matchedPolicy.edit.condition.dependentField?.length != 0 &&
+        matchedPolicy.edit.condition.expr &&
+        matchedPolicy.edit.condition.expr.length > 0
+      ) {
+        const editDependentData = getDependentFieldData(
+          gridsterPolicy,
+          matchedPolicy.edit?.condition?.dependentField as Array<string>
+        );
+        console.log(
+          'Expression evaluation edit ',
+          editDependentData,
+          ' expression ',
+          matchedPolicy.edit.condition.expr
+        );
+        const resultEdit = evaluateFunction(
+          matchedPolicy.edit.condition.expr,
+          editDependentData
+        );
+        console.log('Expression evaluation editResult ', resultEdit);
+        matchedPolicy.canEdit = resultEdit;
+        matchedPolicy.disabled = !resultEdit;
+        matchedPolicy['1240'].canEdit = resultEdit;
+        matchedPolicy['1240'].disabled = !resultEdit;
+      }
+      if (
+        matchedPolicy.visible?.condition &&
+        matchedPolicy.visible.condition.dependentField?.length != 0 &&
+        matchedPolicy.visible.condition.expr &&
+        matchedPolicy.visible.condition.expr.length > 0
+      ) {
+        const visibleDependentData = getDependentFieldData(
+          gridsterPolicy,
+          matchedPolicy.visible?.condition?.dependentField as Array<string>
+        );
+        console.log('Expression evaluation visible ', visibleDependentData);
+        const resultVisible = evaluateFunction(
+          matchedPolicy.visible.condition.expr,
+          visibleDependentData
+        );
+        console.log('Expression evaluation resultVisible ', resultVisible);
+        matchedPolicy['1240'].visible.isVisible = resultVisible;
+        matchedPolicy.isVisible = resultVisible;
+      }
+      //evalute condition
+    } else {
+      if (contentGridsterPolicy[gridPolicy].childs) {
+        expressionEvalution(
+          gridsterPolicy,
+          contentGridsterPolicy[gridPolicy]?.childs as {
+            [key: string]: FieldInterface;
+          },
+          affectee
+        );
+      }
+    }
+  }
+}
+
+export function getDependentFieldData(
+  gridsterPolicy: any,
+  dependentFields: Array<string>
+) {
+  let result: any = {};
+
+  function traverseFields(fields: { [key: string]: FieldInterface }) {
+    for (const fieldId in fields) {
+      const field = fields[fieldId];
+
+      if (dependentFields.includes(field.key as string)) {
+        result[field.key as string] = field.fValue;
+      }
+
+      if (field.childs) {
+        traverseFields(field.childs);
+      }
+    }
+  }
+
+  if (gridsterPolicy['header']) traverseFields(gridsterPolicy['header']);
+  if (gridsterPolicy['body']) traverseFields(gridsterPolicy['body']);
+  if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['header']);
+
+  return result;
 }
 
 // export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {

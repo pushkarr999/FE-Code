@@ -5,7 +5,9 @@ import {
   Input,
   Output,
   Renderer2,
+  ViewChild,
 } from '@angular/core';
+import { MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -28,6 +30,7 @@ export class ButtonComponent {
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
+  @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
   isMagicMode: boolean = false;
@@ -53,7 +56,7 @@ export class ButtonComponent {
     }
   }
 
-  callCta(item: FieldInterface, event: Event) {
+  callCta(item: FieldInterface, event: Event, type: string) {
     console.log(
       'Overlay container ',
       this.overlayContainer.getContainerElement()
@@ -78,7 +81,17 @@ export class ButtonComponent {
       // this.isLoading = !this.isLoading;
 
       this.isMenuOpen = !this.isMenuOpen;
-
+      if (type === 'menu') {
+        this.commonService.setMenuOpen(true, this.menuTrigger);
+      } else {
+        const menuOpen = this.commonService.getMenuOpen();
+        if (menuOpen.open && menuOpen.matMenuTrigger) {
+          menuOpen.matMenuTrigger.closeMenu();
+          this.commonService.setMenuOpen(false, null);
+        }
+      }
+      console.log('Menu trigger callCta isMenuOpen ', this.isMenuOpen);
+      console.log('Menu trigger callCta', this.menuTrigger);
       if (
         item.cta !== undefined &&
         item.cta['click'].detail.url == 'closeMagic'
@@ -135,5 +148,6 @@ export class ButtonComponent {
 
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;
+    console.log('Menu trigger closeMenu', this.isMenuOpen);
   }
 }
