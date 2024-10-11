@@ -389,7 +389,7 @@ export class ContainerComponent {
                 //   ['_id', 'in', [element.fieldviews_id]],
                 //   // more array can be added
                 // ],
-                resourceIds: [element._id],
+                resourceIds: [element.fieldviews_id],
               };
             } else if (fieldType == 'field') {
               data = {
@@ -411,15 +411,14 @@ export class ContainerComponent {
                 console.log('!! response from delete', result);
                 let removedFieldViewId = false;
 
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isSuccess: true,
-                    title: 'Deleted Successfully',
-                  },
-                });
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    result.data || [{ isSuccess: true }],
+                    'Deleted Successfully',
+                    'Delete'
+                  )
+                );
                 // this.completeViewMap = this.commonService.getCompleteViewMap();
                 // this.getViewMap();
                 if (this.viewMap != undefined) {
@@ -472,7 +471,10 @@ export class ContainerComponent {
                       // this.notifyMain();
                       this.snackBar.openFromComponent(
                         ToasterComponent,
-                        showAPIStatus(result.data, result.message)
+                        showAPIStatus(
+                          result.data || [{ isSuccess: true }],
+                          result.message
+                        )
                       );
                     },
                     (error: any) => {
@@ -487,15 +489,10 @@ export class ContainerComponent {
               },
               (error: any) => {
                 console.log('!! error from delete', error);
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isError: true,
-                    title: error.error.message,
-                  },
-                });
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], error.error.message, 'Delete')
+                );
               }
             );
           }
@@ -1019,7 +1016,11 @@ export class ContainerComponent {
             console.log('!! response from updateAPI', fieldViewResult);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                fieldViewResult.message,
+                'Update'
+              )
             );
             console.log(
               'fieldView updated',
@@ -1114,7 +1115,11 @@ export class ContainerComponent {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+            showAPIStatus(
+              fieldViewResult.data || [{ isSuccess: true }],
+              fieldViewResult.message,
+              'Update'
+            )
           );
           console.log(
             'fieldView updated',
@@ -1169,7 +1174,11 @@ export class ContainerComponent {
         console.log('!! response from updateAPI', fieldViewResult);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+          showAPIStatus(
+            fieldViewResult.data || [{ isSuccess: true }],
+            fieldViewResult.message,
+            'Update'
+          )
         );
         this.updateContainerHeight(3);
         console.log(
@@ -1223,7 +1232,11 @@ export class ContainerComponent {
         console.log('!! response from updateAPI', fieldViewResult);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+          showAPIStatus(
+            fieldViewResult.data || [{ isSuccess: true }],
+            fieldViewResult.message,
+            'Update'
+          )
         );
         this.updateContainerHeight(-3);
         // this.commonService.changePage(0);
@@ -1473,7 +1486,11 @@ export class ContainerComponent {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+            showAPIStatus(
+              fieldViewResult.data || [{ isSuccess: true }],
+              fieldViewResult.message,
+              'Update'
+            )
           );
           //increase/decrease the height of container when reordering
           console.log(maxHeight, 'maxheight');
@@ -1526,15 +1543,10 @@ export class ContainerComponent {
     }
   }
   throwError(message: string) {
-    this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 5000,
-      horizontalPosition: 'start',
-      verticalPosition: 'bottom',
-      data: {
-        isError: true,
-        title: message,
-      },
-    });
+    this.snackBar.openFromComponent(
+      ToasterComponent,
+      showAPIStatus([], message)
+    );
   }
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
@@ -1556,28 +1568,22 @@ export class ContainerComponent {
       (result: any) => {
         console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.data[0].data); //! ONLY HANDLING FOR SINGLE CREATE
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Create'
+          )
+        );
       },
       (error) => {
         console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Create')
+        );
         console.log('search error: ', error);
       }
     );
@@ -1632,27 +1638,21 @@ export class ContainerComponent {
         };
 
         this.insertInViewMap(viewMapObj, fieldObj, result.savedData);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Create'
+          )
+        );
       },
       (error) => {
         console.log('!! error from write', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Create')
+        );
       }
     );
   }
@@ -1691,28 +1691,22 @@ export class ContainerComponent {
         }
 
         this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Create'
+          )
+        );
       },
       (error) => {
         console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Create')
+        );
       }
     );
   }
@@ -1777,7 +1771,11 @@ export class ContainerComponent {
         // window.dispatchEvent(new Event('resize'));
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(result.data, result.message)
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Update'
+          )
         );
       },
       (error) => {
@@ -2009,7 +2007,11 @@ export class ContainerComponent {
         console.log('!! response from updateAPI', fieldViewResult);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+          showAPIStatus(
+            fieldViewResult.data || [{ isSuccess: true }],
+            fieldViewResult.message,
+            'Update'
+          )
         );
         this.commonService.changePage(0);
         console.log(
@@ -2063,7 +2065,11 @@ export class ContainerComponent {
         console.log('!! response from updateAPI', fieldViewResult);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+          showAPIStatus(
+            fieldViewResult.data || [{ isSuccess: true }],
+            fieldViewResult.message,
+            'Update'
+          )
         );
         this.commonService.changePage(0);
         console.log(

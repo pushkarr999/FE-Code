@@ -9,6 +9,7 @@ import {
   VISIBILITY_ENUM,
   KEYS_WITH_BINDING_ON_KEY,
 } from 'src/app/utilities/constants/constants';
+import IValueOptions from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -35,6 +36,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   @Input() isIcon: boolean = false;
   @Input() resourceId: string = '';
+  keyToMap: keyof IValueOptions = 'key';
   isError: boolean = false;
   placeHolder!: string;
   isDropdownLoaded: boolean = false;
@@ -110,15 +112,28 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         this.placeHolder = this.element.placeHolder + '';
       }
       console.log('placeHolder in dropdown component: ', this.placeHolder);
+      this.keyToMap = '_id';
+      const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
+
+      if (
+        keyArray[this.selectedCollection] &&
+        keyArray[this.selectedCollection].includes(this.element.key)
+      ) {
+        console.log('element for key is mapped ', this.element);
+        this.keyToMap = 'key';
+      }
+      console.log(
+        'element for key is mapped ',
+        this.element.key,
+        this.keyToMap
+      );
+
       if (Array.isArray(this.element.fValue)) {
-        let keyToMap: string = '_id';
-        const keyArray: any = KEYS_WITH_BINDING_ON_KEY;
-        if (keyArray[this.selectedCollection].includes(this.element.key)) {
-          keyToMap = 'key';
-        }
         this.dropdownValue = this.element.fValue.map(
-          (item: any) => item[keyToMap]
+          (item: any) => item[this.keyToMap]
         );
+        console.log('dropdown valueSetting ', this.element, this.dropdownValue);
+
         // this.dropdownValue.push('sarvesh');
       }
       console.log(
@@ -147,8 +162,9 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       this.isDropdownLoaded = false;
       console.log(
         'element in dropdown callAPI',
+
         element,
-        element.relation?.projectionKey
+        this.keyToMap
       );
 
       const userCredentials = this.commonService.getUserCredentials();
@@ -199,8 +215,8 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
           );
           element.valueOptions = result.result.data.listTable;
 
-          this.ids = result.result.data.listTable.map((item: { key: any }) => {
-            return item.key;
+          this.ids = result.result.data.listTable.map((item: any) => {
+            return item[this.keyToMap];
           });
           console.log(
             'valueOptions from dropdown API',
@@ -272,22 +288,25 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     );
     if (Array.isArray(this.idFvalue)) {
       this.idFvalue = this.idFvalue.map((key: any) => {
-        return this.getObjectById(key)?.key;
+        console.log('this.getObjectById(key) ', this.getObjectById(key));
+        const value: any = this.getObjectById(key);
+        return value[this.keyToMap];
       });
     }
     this.element.fValue = this.idFvalue;
+    console.log('element fvalue ', this.element.fValue);
     this.onChange(this.idFvalue);
   }
   getObjectById(id: string) {
     console.log(
       '$dropdown ',
       this.element.valueOptions?.find(
-        (option: { key: string }) => option.key === id
+        (option: IValueOptions) => option[this.keyToMap] === id
       )
     );
 
     return this.element.valueOptions?.find(
-      (option: { key: string }) => option.key === id
+      (option: IValueOptions) => option[this.keyToMap] === id
     );
   }
   writeValue(input: any) {

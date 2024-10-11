@@ -79,6 +79,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   35: 'WIDGET_CARD',
   36: 'ICON_DROPDOWN',
   37: 'TEXTAREA_WITH_CHIP',
+  38: 'LABEL_WITH_MULTI_CHECKBOX',
 };
 
 export const REV_VAL_REPRESENTATION = {
@@ -1322,7 +1323,7 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
 export const KEYS_WITH_BINDING_ON_KEY = {
   viewmaps: ['source'],
   fields: [
-    '    create.condition.dependentField',
+    'create.condition.dependentField',
     'edit.condition.dependentField',
     'visible.condition.dependentField',
     'update.condition.dependentField',

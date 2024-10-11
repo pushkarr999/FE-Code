@@ -29,22 +29,22 @@
     (element[1240] && element[1240].visibility !== undefined && element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
     (element.visibility !== undefined && element.visibility != VISIBILITY_ENUM['LABEL'])
   )">
-    <ng-container *ngIf="element.type == 4">
+    <!-- <ng-container *ngIf="element.type == 4">
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
           <input [disabled]="!child.canEdit || magicModeEnabled" class="checkboxInput" type="checkbox" [id]="child.key"
             (click)="toggleCheckbox(child.key)" [(ngModel)]="child.fValue" />
           <label [for]="child.key" class="checkbox" [ngClass]="!child.canEdit ? 'disabled' : ''"></label>
         </div>
-        <!-- <label
+        <label
         [for]="child.key"
         class="checkboxLabel"
         [ngClass]="!child.canEdit ? 'disabled' : ''"
       >
         {{ child.label }}
-      </label> -->
+      </label>
       </div>
-    </ng-container>
+    </ng-container> -->
     <ng-container *ngIf="element.type == 0">
       <div class="checkbox-container">
         <input [disabled]="!element.canEdit || magicModeEnabled" class="checkboxInput" type="checkbox"

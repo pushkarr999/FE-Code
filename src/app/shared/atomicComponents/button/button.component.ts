@@ -63,26 +63,33 @@ export class ButtonComponent {
     );
     if (!this.isLoading) {
       console.log('clicked..', item, this.resourceId);
-      if (
-        this.overlayContainer &&
-        this.overlayContainer.getContainerElement()
-      ) {
-        this.overlayContainer
-          .getContainerElement()
-          .classList.add('margin-top-8px');
-        // const matPanel =
-        //   overlayContainer.getElementsByClassName('mat-mdc-menu-panel');
-        // console.log('Mat panel element ', matPanel);
-        // if (matPanel && matPanel.length == 1) {
-        //   this.renderer.addClass(matPanel[0], 'margin-top-8px');
-        // }
-      }
+      // if (
+      //   this.overlayContainer &&
+      //   this.overlayContainer.getContainerElement()
+      // ) {
+      //   const overlayContainer = this.overlayContainer.getContainerElement();
+      //   const matPanel = this.renderer.selectRootElement(
+      //     '.mat-mdc-menu-panel',
+      //     true
+      //   );
+      //   console.log('Mat panel element ', matPanel);
+      //   if (matPanel) {
+      //     this.renderer.addClass(matPanel, 'margin-top-8px');
+      //   }
+      // }
 
       // this.isLoading = !this.isLoading;
 
       this.isMenuOpen = !this.isMenuOpen;
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
+        const overlayPane = document.querySelector(
+          '.cdk-overlay-pane .mat-mdc-menu-panel'
+        );
+        console.log('Menu trigger ', overlayPane);
+        if (overlayPane) {
+          (overlayPane as HTMLElement).style.marginTop = '8px';
+        }
       } else {
         const menuOpen = this.commonService.getMenuOpen();
         if (menuOpen.open && menuOpen.matMenuTrigger) {

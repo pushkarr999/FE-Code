@@ -298,6 +298,18 @@
           <app-checkbox [element]="item.value['1240']" [magicModeEnabled]="magicModeEnabled"></app-checkbox>
         </div>
 
+        <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content" *ngIf="
+            item.value['1240'].layout !== undefined &&
+            item.value['1240'].valRepresentation !== undefined &&
+            item.value['1240'].visible !== undefined &&
+            item.value['1240'].visible.isVisible &&
+            item.value.isVisible &&
+            VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+              'LABEL_WITH_MULTI_CHECKBOX'
+          ">
+          <app-multiCheckbox [element]="item.value['1240']" [magicModeEnabled]="magicModeEnabled"></app-multiCheckbox>
+        </div>
+
         <div [id]="item.key + gridKey + 'ui'" gs-autoPosition="false" class="grid-stack-content width-200" *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&

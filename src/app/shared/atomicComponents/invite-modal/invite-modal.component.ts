@@ -284,9 +284,11 @@ export class InviteModalComponent {
             horizontalPosition: 'start',
             verticalPosition: 'bottom',
             data: {
-              isError: true,
-              title: 'Partial Success',
-              message: `${failedCount} out of the ${totalCount} emails were sent successfully`,
+              isSuccess: true,
+              title: 'Success',
+              message: `${
+                totalCount - failedCount
+              } out of the ${totalCount} emails were sent successfully`,
             },
           });
           this.close();

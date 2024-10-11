@@ -594,7 +594,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 //   ['_id', 'in', [element.fieldviews_id]],
                 //   // more array can be added
                 // ],
-                resourceIds: [element._id],
+                resourceIds: [element.fieldviews_id],
               };
             } else if (fieldType == 'field') {
               data = {
@@ -616,15 +616,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   console.log('!! response from delete', result);
                   let removedFieldViewId = false;
 
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isSuccess: true,
-                      title: 'Deleted Successfully',
-                    },
-                  });
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(
+                      result.data || [{ isSuccess: true }],
+                      result.message,
+                      'delete'
+                    )
+                  );
                   // this.getViewMap();
                   if (this.viewMap != undefined) {
                     removedFieldViewId = removeFromViewMap(
@@ -678,7 +677,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         // this.notifyMain();
                         this.snackBar.openFromComponent(
                           ToasterComponent,
-                          showAPIStatus(result.data, result.message)
+                          showAPIStatus(
+                            result.data || [{ isSuccess: true }],
+                            result.message,
+                            'Update'
+                          )
                         );
                       },
                       (error: any) => {
@@ -693,15 +696,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 },
                 (error: any) => {
                   console.log('!! error from delete', error);
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isError: true,
-                      title: error?.error?.message || 'An Error Occurred',
-                    },
-                  });
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], error.error.message, 'delete')
+                  );
                 }
               );
             }
@@ -827,6 +825,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       console.log('This is the gridstack', element, this.gridsterPolicy);
       Object.keys(this.gridsterPolicy).forEach((key) => {
+        console.log('this.gridsterPolicy[key] ', this.gridsterPolicy[key]);
         totalHeight = totalHeight + this.gridsterPolicy[key][1240].layout.rows;
       });
       console.log('total height', totalHeight);
@@ -1112,7 +1111,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(result.data, result.message)
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Update'
+            )
           );
         },
         (error) => {
@@ -1296,7 +1299,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+            showAPIStatus(
+              fieldViewResult.data || [{ isSuccess: true }],
+              fieldViewResult.message,
+              'update'
+            )
           );
 
           if (!this.formFieldChangeDueToDelete) {
@@ -1483,15 +1490,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   throwError(message: string) {
-    this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 5000,
-      horizontalPosition: 'start',
-      verticalPosition: 'bottom',
-      data: {
-        isError: true,
-        title: message,
-      },
-    });
+    this.snackBar.openFromComponent(
+      ToasterComponent,
+      showAPIStatus([], message)
+    );
   }
 
   // This creates fields on drag and drop of new fields
@@ -1514,28 +1516,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       (result: any) => {
         console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.data[0].data);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(result.data, result.message, 'Create')
+        );
       },
       (error) => {
         console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Create')
+        );
       }
     );
   }
@@ -1597,27 +1589,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           result.data[0].data,
           'existingField'
         );
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(result.data, result.message, 'Create')
+        );
       },
       (error) => {
         console.log('!! error from write', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Create')
+        );
       }
     );
   }
@@ -1653,28 +1635,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         };
 
         this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'create'
+          )
+        );
       },
       (error) => {
         console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Create')
+        );
       }
     );
   }
@@ -1763,7 +1739,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         this.setGridStackOptions();
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(result.data, result.message)
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Update'
+          )
         );
       },
       (error) => {
@@ -2172,21 +2152,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.makePolicy();
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(result.data, result.message)
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Update'
+          )
         );
       },
       (error) => {
         console.log('!! error from updateAPI', error);
         this.isLoading = false;
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 2000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'An error occurred',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], 'An error occured', 'Update')
+        );
       }
     );
   }

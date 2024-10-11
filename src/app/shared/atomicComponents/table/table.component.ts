@@ -567,7 +567,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+            showAPIStatus(
+              fieldViewResult.data || [{ isSuccess: true }],
+              fieldViewResult.message,
+              'Update'
+            )
           );
 
           //re-render when all api calls are completed
@@ -764,15 +768,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 this.gridstackItemStartWidth = currentWidth; // Update previous width
               } else {
                 if (!this.tableFullToasterShown) {
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isError: true,
-                      title: 'Table full, cannot resize further',
-                    },
-                  });
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], 'Table full, cannot resize further')
+                  );
                   this.tableFullToasterShown = true;
                 }
 
@@ -1196,15 +1195,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.maxColumnsInTable - this.defaultCols - this.emptyColumnsInTable
           ) {
             console.log('No Empty spaces in table available');
-            this.snackBar.openFromComponent(ToasterComponent, {
-              duration: 5000,
-              horizontalPosition: 'start',
-              verticalPosition: 'bottom',
-              data: {
-                isError: true,
-                title: 'Table full, cannot drop',
-              },
-            });
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], 'Table full, cannot drop')
+            );
           } else {
             let contentElement = obj.element.querySelector(
               '.grid-stack-content'
@@ -1863,15 +1857,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
         console.log('!! response from delete', result);
         let removedFieldViewId = false;
 
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Deleted Successfully',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            'Deleted Successfully',
+            ' Delete'
+          )
+        );
         // this.completeViewMap = this.commonService.getCompleteViewMap();
         console.log(' this.completeViewMap ', this.viewMap);
         // this.getViewMap();
@@ -1944,15 +1937,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
       },
       (error: any) => {
         console.log('!! error from delete', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Delete')
+        );
       }
     );
   }
@@ -1992,15 +1980,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   throwError(message: string) {
-    this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 5000,
-      horizontalPosition: 'start',
-      verticalPosition: 'bottom',
-      data: {
-        isError: true,
-        title: message,
-      },
-    });
+    this.snackBar.openFromComponent(
+      ToasterComponent,
+      showAPIStatus([], message)
+    );
   }
 
   //This is for existing fields
@@ -2221,7 +2204,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 console.log('!! response from updateAPI', fieldViewResult);
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+                  showAPIStatus(
+                    fieldViewResult.data || [{ isSuccess: true }],
+                    fieldViewResult.message,
+                    'Update'
+                  )
                 );
                 this.commonService.changePage(0);
 
@@ -2311,7 +2298,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
             console.log('!! response from updateAPI', fieldViewResult);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                fieldViewResult.message,
+                'Update'
+              )
             );
 
             this.commonService.changePage(0);
@@ -2408,7 +2399,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
             console.log('!! response from updateAPI', fieldViewResult);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus(fieldViewResult.data, fieldViewResult.data)
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                fieldViewResult.data,
+                'Update'
+              )
             );
 
             totalUpdateCalls == 0;
@@ -2741,7 +2736,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                fieldViewResult.message,
+                'Update'
+              )
             );
 
             console.log('field updated', fieldViewResult);

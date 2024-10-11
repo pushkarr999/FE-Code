@@ -48,7 +48,6 @@ export default interface FieldInterface {
   isVisible?: any;
   isLoading?: boolean;
   valueOptions?: Array<{
-    // deviceTypeId?: any;
     _id?: string;
     name?: string;
     key: any;

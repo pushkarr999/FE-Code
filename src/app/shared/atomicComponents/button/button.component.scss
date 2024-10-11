@@ -34,6 +34,11 @@
   background-color: black !important;
 }
 
+.disabledButton {
+  color: #86a5e5 !important;
+  cursor: not-allowed;
+}
+
 .buttonStyle:disabled {
   stroke: var(--button-disabled-color);
 }
@@ -151,15 +156,6 @@
 
 .closeButtonSize {
   width: 0.75rem;
-}
-
-.margin-top-8px
-  .cdk-overlay-connected-position-bounding-box
-  .cdk-overlay-pane
-  .mat-mdc-menu-panel {
-  // ::ng-deep .mat-elevation-z8 {
-  margin-top: 8px !important;
-  // }
 }
 
 // ::ng-deep .matmenuContent .mat-mdc-menu-panel {

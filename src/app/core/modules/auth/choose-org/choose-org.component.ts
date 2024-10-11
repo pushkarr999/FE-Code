@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { showAPIStatus } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-choose-org',
@@ -128,7 +129,7 @@ export class ChooseOrgComponent implements OnInit {
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
   searchOrg() {
     console.log('searchOrgElement ', this.searchOrgElement);
@@ -145,7 +146,7 @@ export class ChooseOrgComponent implements OnInit {
     this.orgList = [];
     orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
-        (savedOrg) => savedOrg.orgs_id == org.orgs_id,
+        (savedOrg) => savedOrg.orgs_id == org.orgs_id
       );
       if (indexOf == -1) {
         this.orgList.push({
@@ -171,7 +172,7 @@ export class ChooseOrgComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string,
+    departments_id: string
   ) {
     const tokenData = {
       token: token,
@@ -214,16 +215,11 @@ export class ChooseOrgComponent implements OnInit {
           });
       },
       (error: any) => {
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'Error while generating token',
-          },
-        });
-      },
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'chooseOrg')
+        );
+      }
     );
   }
 }

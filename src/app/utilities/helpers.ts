@@ -457,6 +457,7 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
 
     field.canEdit = field?.edit?.isEditable && functionExpression;
     field.disabled = !field.canEdit; // temporarily commenting this
+    console.log('feildres', field);
   }
   return field;
 };
@@ -1573,7 +1574,7 @@ export function findObjectByKey(data: any, searchKey: string) {
   return null; // Return null if no match is found
 }
 
-export function showAPIStatus(data: any, result: string): any {
+export function showAPIStatus(data: any, result: string, api?: string): any {
   let msg: any = {
     duration: 5000,
     horizontalPosition: 'start',
@@ -1583,30 +1584,70 @@ export function showAPIStatus(data: any, result: string): any {
       message: result,
     },
   };
+  if (!api) {
+    api = 'update';
+  }
 
-  if (data.length > 0) {
+  // console.log('Total data length: ', data.length);
+  if (data && data.length && data.length > 0) {
     let failedCount = 0;
+    let successCount = 0;
     let dataLength = data.length;
     data.forEach((item: any) => {
       if (!API_SUCCESS.includes(item.status)) {
         failedCount++;
       }
-      // console.log('This is the failedcount', item);
+      if (API_SUCCESS.includes(item.status)) {
+        successCount++;
+      }
+      console.log('This is the failedcount', item, failedCount, successCount);
     });
 
-    if (failedCount > 0) {
-      msg.data['isError'] = true;
-      msg.data.title = `${failedCount} out of ${dataLength} update failed`;
+    if (successCount > 0 && successCount != dataLength) {
+      msg.data['isSuccess'] = true;
+      msg.data.title = 'Success';
+      if (api == 'login') {
+        msg.data.message = `Logged in successfully`;
+      } else if (api == 'changePassword') {
+        msg.data.message = `Password changed successfully`;
+      } else if (api == 'mail') {
+        msg.data.message = `${successCount} out of ${dataLength} emails sent successfully`;
+      } else {
+        msg.data.message = `${successCount} out of ${dataLength} ${
+          api + 'd'
+        } successfully`;
+      }
     } else {
       msg.data['isSuccess'] = true;
       msg.data.title = 'Success';
-      if (msg.data.message.startsWith('Success')) {
+      if (
+        msg &&
+        msg.data &&
+        msg.data.message &&
+        msg.data.message.startsWith('Success')
+      ) {
         msg.data.message = msg.data.message.slice(9);
       }
     }
   } else {
     msg.data['isError'] = true;
-    msg.data.title = "Couldn't update data";
+    if (api == 'chooseOrg') {
+      msg.data.message = 'Error while generating token';
+      msg.data.title = 'Error';
+    } else if (
+      api == 'login' ||
+      api == 'forgotPassword' ||
+      api == 'register' ||
+      api == 'mail'
+    ) {
+      msg.data.title = 'Error';
+    } else {
+      if (api) {
+        msg.data.title = `Failed to ${api} data`;
+      } else {
+        msg.data.title = 'Error';
+      }
+    }
   }
 
   return msg;

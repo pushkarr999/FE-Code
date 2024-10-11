@@ -501,7 +501,7 @@ export class TabsComponent implements AfterViewInit {
                 //   ['_id', 'in', [element.fieldviews_id]],
                 //   // more array can be added
                 // ],
-                resourceIds: [element._id],
+                resourceIds: [element.fieldviews_id],
               };
             } else if (fieldType == 'field') {
               data = {
@@ -522,15 +522,14 @@ export class TabsComponent implements AfterViewInit {
                 (result) => {
                   console.log('!! response from delete', result);
                   let removedFieldViewId = false;
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isSuccess: true,
-                      title: 'Deleted Successfully',
-                    },
-                  });
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus(
+                      result.data || [{ isSuccess: true }],
+                      'Deleted Successfully',
+                      'Delete'
+                    )
+                  );
                   // this.completeViewMap = this.commonService.getCompleteViewMap();
                   // this.getViewMap();
                   if (this.viewMap != undefined) {
@@ -579,7 +578,11 @@ export class TabsComponent implements AfterViewInit {
                         this.updateCorrespondingPositionOfTabs(element);
                         this.snackBar.openFromComponent(
                           ToasterComponent,
-                          showAPIStatus(result.data, result.result.message)
+                          showAPIStatus(
+                            result.data || [{ isSuccess: true }],
+                            result.result.message,
+                            'Update'
+                          )
                         );
                       },
                       (error: any) => {
@@ -594,27 +597,17 @@ export class TabsComponent implements AfterViewInit {
                 },
                 (error: any) => {
                   console.log('!! error from delete', error);
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isError: true,
-                      title: error.error.message,
-                    },
-                  });
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], error.error.message)
+                  );
                 }
               );
             } else {
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isError: true,
-                  title: 'Cannot delete last tab',
-                },
-              });
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], 'Cannot delete last tab', 'Delete')
+              );
             }
           }
         });
@@ -697,7 +690,11 @@ export class TabsComponent implements AfterViewInit {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+            showAPIStatus(
+              fieldViewResult.data || [{ isSuccess: true }],
+              fieldViewResult.message,
+              'Update'
+            )
           );
 
           this.commonService.changePage(0);
@@ -913,29 +910,23 @@ export class TabsComponent implements AfterViewInit {
       (result: any) => {
         console.log('Field data created', result, type);
         if (result.data != undefined) {
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: 'Successfully created field',
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create'
+            )
+          );
           console.log('Field saved data ', result.data[0].data);
           this.fieldData.push(result.data[0].data);
           this.addFieldViewForNewTab(result.data[0].data, type);
         } else if ('error' in result) {
           this.commonService.setMagicModeLoaderListener(false);
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: 'Some error occured while creating field',
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], 'Some error occured while creating field')
+          );
         }
       },
       (err) => {
@@ -1092,7 +1083,11 @@ export class TabsComponent implements AfterViewInit {
         });
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(result.data, result.message)
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Update'
+          )
         );
       },
       (err) => {
@@ -1349,7 +1344,11 @@ export class TabsComponent implements AfterViewInit {
               this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+                showAPIStatus(
+                  fieldViewResult.data || [{ isSuccess: true }],
+                  fieldViewResult.message,
+                  'Update'
+                )
               );
 
               console.log('field updated', fieldViewResult);

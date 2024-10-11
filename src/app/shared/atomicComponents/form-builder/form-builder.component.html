@@ -90,6 +90,14 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
               "></app-checkbox>
 
+            <app-multiCheckbox [formControlName]="item.key" [magicModeEnabled]="magicModeEnabled" [element]="item"
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                item.isVisible &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] == 'LABEL_WITH_MULTI_CHECKBOX'
+            "></app-multiCheckbox>
+
             <app-radio-button [formControlName]="item.key" [magicModeEnabled]="magicModeEnabled" [element]="item" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&

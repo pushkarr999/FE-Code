@@ -47,15 +47,18 @@ export class LabelButtonComponent implements ControlValueAccessor {
       this.selectedElement
     );
     this.buttonElement = {
+      disabled: this.element.disabled,
       label: this.element.value[0],
       key: 'edit',
       theme: {
         stroke: 'none !important',
         color: '#326ee9',
         fill: '#326ee9 ',
+        disabledFill: '#86A5E5',
+        '--disabled-color': '',
         '--button-hover-color': '#F8F9FA',
         '--button-click-color': '#E9ECEF',
-        '--button-disabled-color': '#000000',
+        '--button-disabled-color': '#DEE2E6',
         'font-family': 'poppins',
         'font-weight': '500',
         width: '70px !important',

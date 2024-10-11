@@ -1,4 +1,4 @@
-import { removeFromViewMap } from './../../../utilities/helpers';
+import { removeFromViewMap, showAPIStatus } from './../../../utilities/helpers';
 import viewMapInterface, {
   viewMapHelperInterface,
 } from './../../../utilities/interfaces/viewMap.interface';
@@ -1207,15 +1207,27 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     );
   }
   showToaster(toasterData: any, title: string) {
-    this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 5000,
-      horizontalPosition: 'start',
-      verticalPosition: 'bottom',
-      data: {
-        title: title,
-        ...toasterData,
-      },
-    });
+    if (toasterData.isSuccess) {
+      this.snackBar.openFromComponent(
+        ToasterComponent,
+        showAPIStatus([toasterData], title)
+      );
+    } else if (toasterData.isError) {
+      this.snackBar.openFromComponent(
+        ToasterComponent,
+        showAPIStatus([], title)
+      );
+    } else {
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          title: title,
+          ...toasterData,
+        },
+      });
+    }
   }
   addWidgetModal(element: any) {
     if (!this.isMagicModeEnabled) {

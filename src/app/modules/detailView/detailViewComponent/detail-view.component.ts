@@ -147,14 +147,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     }
     setTimeout(() => {
       //! HARDCODE FOR ADD RECORD
-      if (this.resourceId == 'addRecord') {
-        this.getViewMap('00000000', true, false);
-      } else if (this.resourceId == 'addResource') {
-        this.getViewMap('00000000', true, false, true);
-        this.getViewMap(this.resourceType, false, false, true);
-      } else {
-        this.getViewMap();
-      }
+      // if (this.resourceId == 'addRecord') {
+      //   this.getViewMap('00000000', true, false);
+      // } else if (this.resourceId == 'addResource') {
+      //   this.getViewMap('00000000', true, false, true);
+      //   this.getViewMap(this.resourceType, false, false, true);
+      // } else {
+      //   this.getViewMap();
+      // }
     }, 2000);
 
     this.pageListener = this.commonService
@@ -234,6 +234,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.navigationKey = params['key'];
         this.commonService.setNavigationKey(params['key']);
       }
+      if (!this.isMagicModeEnabled || this.resourceId != undefined) {
+        if (this.resourceId == 'addRecord') {
+          this.getViewMap('00000000', true, false);
+        } else if (this.resourceId == 'addResource') {
+          this.getViewMap('00000000', true, false, true);
+          this.getViewMap(this.resourceType, false, false, true);
+        } else {
+          this.getViewMap();
+        }
+      }
     });
 
     this.getTriggerGetViewMapSubscription = this.commonService
@@ -243,9 +253,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapTypes = data;
         if (data.length > 0 && this.resourceId == undefined) {
           this.getViewMap(data[0]._id, true);
-          // if (data[1] !== undefined) {
-          //   this.getViewMap(data[1]._id);
-          // }
+          if (data[1] !== undefined) {
+            this.getViewMap(data[1]._id, false);
+          }
+        }
+        if (data.length == 1) {
+          // !DOING THIS FOR TIMEBEING
+          // this.noViewMapFound = true;
         }
       });
 
@@ -268,8 +282,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     if (this.magicListener) this.magicListener.unsubscribe();
 
-    if (this.getTriggerGetViewMapSubscription)
+    if (this.getTriggerGetViewMapSubscription) {
       this.getTriggerGetViewMapSubscription.unsubscribe();
+      this.commonService.setTriggerGetViewMap([]);
+    }
 
     if (this.commonViewMapSubscription)
       this.commonViewMapSubscription.unsubscribe();
@@ -378,7 +394,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         numberOfDetailViewMaps += 1;
       }
     });
-    if (numberOfDetailViewMaps == 1 && addResource == undefined) {
+
+    //! commenting this for now need to come with better logic this is interfering in magic Mode.
+
+    if (
+      !this.isMagicModeEnabled &&
+      numberOfDetailViewMaps == 1 &&
+      addResource == undefined
+    ) {
       this.noViewMapFound = true;
     }
 
@@ -1312,12 +1335,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             result.data.forEach((d: any) => {
               if (d.status === 401) {
                 error = true;
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: { isError: true, title: d.message },
-                });
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], d.error.message, 'write')
+                );
               }
             });
 

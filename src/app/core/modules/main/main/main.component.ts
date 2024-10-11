@@ -39,6 +39,7 @@ import {
   isNotPresent,
   makeGridsterPolicy,
   newGETFormat,
+  showAPIStatus,
   unflattenObject,
 } from 'src/app/utilities/helpers';
 
@@ -2248,18 +2249,14 @@ export class MainComponent {
         console.log('!! error from getViewMap', err);
         this.logout();
         this.isLoading = false;
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title:
-              err.error && err.error.message
-                ? err.error.message
-                : 'Something went wrong',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            [],
+            err.error & err.error.message ? err.error.message : 'abcd',
+            'main'
+          )
+        );
         // this.redirectToChooseOrg();
       }
     );
@@ -2485,15 +2482,10 @@ export class MainComponent {
                   this.router.navigate([urlView], { queryParams });
                 });
             } else {
-              this.snackBar.openFromComponent(ToasterComponent, {
-                duration: 5000,
-                horizontalPosition: 'start',
-                verticalPosition: 'bottom',
-                data: {
-                  isError: true,
-                  title: 'No model to redirect',
-                },
-              });
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], 'No model to redirect', 'main')
+              );
               this.logout();
             }
           } else {
@@ -2525,30 +2517,20 @@ export class MainComponent {
             }
           });
         } else {
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: 'Model does not exist',
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], 'Model does not exist', 'main')
+          );
           this.logout();
         }
       },
       (error) => {
         console.log('!! error from read', error);
         this.logout();
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'Something went wrong',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], 'Something went wrong', 'main')
+        );
       }
     );
   }

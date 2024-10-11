@@ -225,7 +225,8 @@
       <mat-icon *ngIf="magicModeEnabled" class="dragItem" svgIcon="dragItem" cdkDragHandle></mat-icon>
       <mat-icon *ngIf="!magicModeEnabled" class="dragItem" svgIcon="dragItemBlue" cdkDragHandle></mat-icon>
       <input type="text" id="labelInput" (click)="clickInput()" (keyup.enter)="addLabel(null)" [(ngModel)]="label"
-        [placeholder]="elementData.placeHolder" [ngClass]="magicModeEnabled ? 'placeholder' : 'ucPlaceholder'" />
+        [placeholder]="elementData.placeHolder||'Enter Label'"
+        [ngClass]="magicModeEnabled ? 'placeholder' : 'ucPlaceholder'" />
       <div class="allButtons">
         <app-magic-button *ngIf="magicModeEnabled" (click)="addLabel(null)" [element]="{
             elementType: 9,

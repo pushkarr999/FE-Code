@@ -43,3 +43,13 @@ export interface IToaster {
     title?: string;
   };
 }
+
+export default interface IValueOptions {
+  // deviceTypeId?: any;
+  _id?: string;
+  name?: string;
+  key: any;
+  label?: string;
+  fValue?: any;
+  canEdit?: boolean;
+}
