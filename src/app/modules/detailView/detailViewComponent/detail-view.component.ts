@@ -259,7 +259,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         }
         if (data.length == 1) {
           // !DOING THIS FOR TIMEBEING
-          // this.noViewMapFound = true;
+          this.noViewMapFound = true;
         }
       });
 
