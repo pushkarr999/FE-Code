@@ -36,7 +36,8 @@
 
 
   <mat-form-field ngModel class="inputBoxDate small" appearance="outline">
-    <input maxlength="25" [(ngModel)]="formattedDateTime" matInput [placeholder]="element.placeHolder || ''"
+    <!-- [(ngModel)]="formattedDateTime" //commenting because not defined in ts -->
+    <input maxlength="25" matInput [placeholder]="element.placeHolder || ''"
       [disabled]="magicModeEnabled || !element.canEdit" />
     <mat-icon matSuffix class="iconStyle" mat-icon-button svgIcon="frontArrow" (click)="openMatMenu()"
       [ngClass]="{disabled: magicModeEnabled || !element.canEdit}" [matMenuTriggerFor]="dateDialog"></mat-icon>
