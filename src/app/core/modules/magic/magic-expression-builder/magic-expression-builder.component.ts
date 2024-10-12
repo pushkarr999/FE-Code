@@ -127,6 +127,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     canEdit: false,
     stroke: false,
   };
+  isMagicMode = false;
 
   // expression: any = ['or', ['activity', 'eq', 1], ['location', 'eq', 'mumbai']];
 
@@ -135,7 +136,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnDestroy() {
@@ -152,6 +153,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
         // this.viewMapKey =
         this.commonService.setNavigationKey(params['key']);
       }
+
+      if (params['magic'] != undefined) this.isMagicMode = true;
     });
     this.getExistingFields();
     this.commonService
@@ -168,25 +171,25 @@ export class MagicExpressionBuilderComponent implements OnInit {
           console.log(
             'toggleed  ',
             this.expressionBuilderArray,
-            tempExpression,
+            tempExpression
           );
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray),
+            structuredClone(this.expressionBuilderArray)
           );
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray,
+            this.expressionBuilderArray
           );
           this.expressionBuilderArray = [];
 
           this.expressionBuilderArray = structuredClone(tempExpressionBuilder);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray),
+            structuredClone(this.expressionBuilderArray)
           );
         }
       });
@@ -237,7 +240,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //> this.expression=this.elementData['query.userQuery']
     this.expression = jsonToInfix(this.expressionBuilderArray);
     console.log(' saveExpression ', this.expression, this.elementData);
-    this.elementData.element['expr.user'] = this.expression;
+    if (this.isMagicMode) {
+      this.elementData.element['expr.user'] = this.expression;
+    } else {
+      this.elementData.element.fValue = this.expression;
+    }
     this.commonService.setCodeUpdate(this.expression);
     this.dialogRef.close();
     // console.log(
@@ -257,7 +264,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     console.log(
       'expressionBuilder ',
       this.expressionBuilderArray,
-      expressionBuilderKeys,
+      expressionBuilderKeys
     );
     if (
       this.expressionBuilderArray.expression != undefined &&
@@ -342,6 +349,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           label: 1,
           key: 1,
           type: 1,
+          valueType: 1,
           'dbConfig.source': 1,
           query: `dbConfig.source eq ${
             `'` + this.collection + `'`
@@ -381,13 +389,15 @@ export class MagicExpressionBuilderComponent implements OnInit {
         });
         this.isLoading = false;
         // this.expression = this.expression.replaceAll(/\s/g, '');
-        this.expression = this.elementData.element['expr.user'];
+        this.expression = this.isMagicMode
+          ? this.elementData.element['expr.user']
+          : this.elementData.element.fValue;
         console.log('expression', this.expression, this.elementData);
         this.expressionBuilderArray = parseInfixToJSON(this.expression);
         console.log(
           'transformExpression(this.expression) ',
           this.expressionBuilderArray,
-          this.expression,
+          this.expression
         );
 
         // console.log(
@@ -395,7 +405,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         //   transformBuilderToExpression(this.expressionBuilderArray)
         // );
         console.log(
-          'reverese      convertJSONToPrefix(this.expression) ',
+          'reverese      convertJSONToPrefix(this.expression) '
           // convertJSONToPrefix(this.expressionBuilderArray)
         );
 
@@ -404,7 +414,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      },
+      }
     );
   }
 }

@@ -7,7 +7,7 @@
     'background-color': bgColor,
     visibility: gridInitialized ? 'visible' : 'hidden',
     overflow:
-      gridKey == 'canvasBody' || gridKey == 'navBarBody' ? 'auto' : 'hidden',
+      gridKey == 'canvasBody' ? 'auto' : gridKey == 'navBarBody' ? 'visible' : 'hidden',
   }">
   <div class="emptyState" [ngClass]="{ sfg: id == 'filters' || id == 'groupBy' }" *ngIf="
       numberOfChilds == 0 &&

@@ -204,6 +204,7 @@
   display: flex;
   height: 100%;
   cursor: pointer;
+  padding: 0;
 }
 
 //mat-menu css
@@ -248,4 +249,9 @@
 
 .timePicker {
   margin-inline: 0.5rem;
+}
+
+.inputBoxValue {
+  font-size: 0.75rem;
+  color: #6c757d !important;
 }

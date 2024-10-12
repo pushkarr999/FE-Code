@@ -1819,13 +1819,24 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         break;
       case 2:
-        returnGroup = this.formBuilder.group({
-          [item.key]: new FormControl(
-            { value: item.fValue, disabled: !item?.canEdit },
-            [this.floatValidator]
-          ),
-        });
-        break;
+        console.log('Form group for float value', item.fValue);
+        if (item && item.fValue && Number.isInteger(item.fValue)) {
+          returnGroup = this.formBuilder.group({
+            [item.key]: new FormControl(
+              { value: item.fValue.toFixed(1), disabled: !item?.canEdit },
+              [this.floatValidator]
+            ),
+          });
+          break;
+        } else {
+          returnGroup = this.formBuilder.group({
+            [item.key]: new FormControl(
+              { value: item.fValue, disabled: !item?.canEdit },
+              [this.floatValidator]
+            ),
+          });
+          break;
+        }
       case 3:
         returnGroup = this.formBuilder.group({
           [item.key]: new FormControl(
@@ -1909,7 +1920,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   floatValidator(control: AbstractControl): ValidationErrors | null {
     const floatRegex = /^-?\d+(\.\d+)?$/;
     let value = control.value;
-    if (!value.includes('.')) value = value + '.0';
+    if (value && !value.includes('.')) value = value + '.0';
     return floatRegex.test(value)
       ? null
       : { customError: 'Value should be float value' };
@@ -1982,11 +1993,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   }
                   if (Number.isInteger(parseFloat(inputValue))) {
                     item[currKey] = parseFloat(item[currKey]).toFixed(1);
-                    console.log(
-                      'converting to float',
-                      typeof item[currKey],
-                      parseFloat(item[currKey]).toFixed(1)
-                    );
+                    console.log('converting to float', typeof item[currKey]);
                   } else if (
                     typeof inputValue == 'boolean' ||
                     typeof inputValue == 'string'

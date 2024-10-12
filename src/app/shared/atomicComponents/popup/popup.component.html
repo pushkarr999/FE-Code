@@ -2,7 +2,7 @@
   <div [ngClass]="magicModeEnabled? 'popupHeader':'popupHeaderUC'">
     <div class="headerContainer">
       <app-label-text [item]="magicModeEnabled? headerPolicy:headerPolicyUC"></app-label-text>
-      <app-button (click)="action()" [element]="magicModeEnabled? closePolicy:closePolicyUC"></app-button>
+      <app-button (click)="close()" [element]="magicModeEnabled? closePolicy:closePolicyUC"></app-button>
     </div>
   </div>
 

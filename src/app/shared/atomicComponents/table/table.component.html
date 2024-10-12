@@ -9,7 +9,7 @@
         ? 'stretch'
         : (dataSource.data.length + 1) * 32 + 8 + 'px',
   }"
-  [ngClass]="{'max-height-87vh': sfgData.sfg_type != 'group' && magicModeEnabled && !calledFromTableGroupby, 'max-height-85vh': sfgData.sfg_type != 'group' && !magicModeEnabled && !calledFromTableGroupby}">
+  [ngClass]="{'max-height-87vh': sfgData.sfg_type != 'group' && magicModeEnabled && !calledFromTableGroupby, 'max-height-85vh': sfgData.sfg_type != 'group' && !magicModeEnabled && !calledFromTableGroupby && devicePixelRatio == 1, 'max-height-81vh': sfgData.sfg_type != 'group' && !magicModeEnabled && !calledFromTableGroupby && devicePixelRatio > 1}">
   <div [id]="element._id + gridKey + 'tableBorder'"
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'" [ngStyle]="{
       'overflow-y': emptyTable || isLoading ? 'hidden' : sfgData.sfg_type != 'group' || appliedGroup ? 'auto' : 'hidden',

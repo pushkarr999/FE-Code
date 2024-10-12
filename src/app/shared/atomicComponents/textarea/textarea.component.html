@@ -41,9 +41,11 @@
     <textarea *ngIf="element['1240'].valRepresentation == 28 && element && (
         (element[1240] && element[1240].visibility !== undefined && element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
         (element.visibility !== undefined && element.visibility != VISIBILITY_ENUM['LABEL'])
-      )" matInput class="textArea" [disabled]="true" [(ngModel)]="getModel" (click)="openModal()"
-      (input)="inputChanges($event)" [placeholder]="element.placeHolder +''"></textarea>
+      )" matInput class="textArea" [disabled]="true" (click)="openModal()" (input)="inputChanges($event)"
+      [placeholder]="element.placeHolder +''" style="overflow:hidden !important" [(ngModel)]="getModel"></textarea>
     <!-- </div> -->
+    <!-- {{element.fValue | json}} -->
+    <!-- [(ngModel)]="getModel"  -->
     <textarea *ngIf="element['1240'].valRepresentation == 37" matInput (keydown.enter)="convertToChip($event)"
       [placeholder]="element.placeHolder || ''" class="textArea">{{ element.fValue }}</textarea>
   </mat-form-field>

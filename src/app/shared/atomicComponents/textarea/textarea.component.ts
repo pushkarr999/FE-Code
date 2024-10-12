@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
@@ -410,8 +416,9 @@ export class TextareaComponent implements ControlValueAccessor {
           // this.element.fValue = JSON.stringify(structuredClone(newCode));
           this.element.fValue = newCode;
           if (this.isObject) {
-            console.log('it is object');
             this.element.fValue = JSON.parse(newCode);
+            console.log('it is object', typeof newCode);
+            // this.getModel = newCode;
           } else {
             // newCode=this.cssStringToJson(newCode)
             this.selectedElement = {
@@ -591,7 +598,11 @@ export class TextareaComponent implements ControlValueAccessor {
   valueChanged(value: any) {
     this.onChange(value);
     this.element.fValue = value;
-    this.getModel = this.element.fValue;
+    if (typeof this.element.fValue == 'object') {
+      this.getModel = JSON.stringify(this.element.fValue, null, 2);
+    } else {
+      this.getModel = this.element.fValue;
+    }
   }
 
   writeValue(input: any) {

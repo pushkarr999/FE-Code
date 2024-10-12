@@ -458,6 +458,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'System Field',
       valRepresentation: 19,
       canEdit: true,
+      visibility: 2,
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
     //below code can temporarily be commented in case of wrong data passed due to expression builder

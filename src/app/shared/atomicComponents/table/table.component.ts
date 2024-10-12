@@ -199,6 +199,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     { mouseover: any; mouseleave: any }
   >();
   gridsterPolicy!: { [key: string]: FieldInterface };
+  devicePixelRatio = 1;
   isTextEllipsis(element: HTMLElement): boolean {
     return element.offsetWidth < element.scrollWidth;
   }
@@ -873,6 +874,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     };
 
     this.numberOfRows = Object.keys(this.columnData).length;
+    this.devicePixelRatio = window.devicePixelRatio;
     // this.element.fValue = [];
     this.hamburgerItems = structuredClone(this.columns) || {};
 
@@ -1806,7 +1808,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.commonService.callCta(idColumn);
       }
 
-      // !dangerous hardcode for checkbox
+      //! dangerous hardcode for checkbox
 
       console.log(
         'Clicked in checkbox',

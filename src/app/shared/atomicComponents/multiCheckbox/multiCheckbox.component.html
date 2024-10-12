@@ -30,6 +30,7 @@
       (element.visibility !== undefined && element.visibility != VISIBILITY_ENUM['LABEL'])
     )">
     <ng-container *ngIf="element.type == 4">
+      <!-- verify with type enum -->
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
           <input [disabled]="!child.canEdit || magicModeEnabled" class="checkboxInput" type="checkbox" [id]="child.key"

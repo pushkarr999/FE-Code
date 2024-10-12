@@ -30,8 +30,9 @@
   ),
       'disabled-input': element.canEdit == false || magicModeEnabled
      }">
-    <input maxlength="25" [(ngModel)]="dateTimeInput" matInput [placeholder]="element.placeHolder || ''"
-      [disabled]="magicModeEnabled || element.canEdit == false" />
+    <input maxlength="25" class="inputBoxValue" [ngModel]="formatDateTime(dateTimeInput)"
+      (ngModelChange)="onDateTimeInputChange($event)" matInput (input)="inputChanges($event)"
+      [placeholder]="element.placeHolder || ''" [disabled]="magicModeEnabled || element.canEdit == false" />
     <mat-icon matSuffix class="iconStyle" mat-icon-button svgIcon="frontArrow" (click)="openMatMenu()" [ngClass]="{
       'disabled-input': element.canEdit == false || magicModeEnabled
       }" [matMenuTriggerFor]="dateDialog"
