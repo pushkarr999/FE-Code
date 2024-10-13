@@ -283,7 +283,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
-        console.log('Value in valueChanges ', oldValue, newValue, returnValue);
+        console.log(
+          'Value in valueChanges ',
+          oldValue,
+          newValue,
+          returnValue,
+          ' element ',
+          this.element
+        );
+        this.updateFValueInElement(newValue);
         if (Object.keys(returnValue).length > 0) {
           //NEW PROCESS
           this.commonService.setGlobalFormNewValue(
@@ -2185,5 +2193,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   trackById(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item._id;
+  }
+
+  updateFValueInElement(newValue: { [key: string]: any }) {
+    if (!!this.element.childs) {
+      for (let ch in this.element.childs) {
+        if (this.element.childs[ch].key != undefined) {
+          this.element.childs[ch].fValue =
+            newValue[this.element.childs[ch].key as string];
+        }
+      }
+    }
   }
 }

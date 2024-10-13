@@ -15,6 +15,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidgetModal/add-widget-modal.component';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
+  addAffectee,
   convertArrayToObject,
   deepMerge,
   findAndInsertWidgetViewMaps,
@@ -736,10 +737,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
           }
           this.makeGenericPolicy();
+          addAffectee(this.genericGridsterPolicy);
+          this.commonService.emitGridster(this.genericGridsterPolicy);
         } else {
           console.log('$IS GENERIC ', isGeneric, this.viewMap);
 
           this.makePolicy();
+          addAffectee(this.gridsterPolicy);
+          this.commonService.emitGridster(this.gridsterPolicy);
         }
 
         //!THIS IS NOW FOR WIDGETS AND CANVAS

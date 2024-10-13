@@ -3,6 +3,7 @@ import {
   API_SUCCESS,
   DEFAULT_VALUE_OF_TYPES,
   keysToInsertInsideScreen,
+  REV_TYPE_ENUM,
   REV_VAL_REPRESENTATION,
   screenSizes,
 } from './constants/constants';
@@ -2015,6 +2016,43 @@ export function getDependentFieldData(
   if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['header']);
 
   return result;
+}
+
+export function parseTypeSelectionAndM2MField(
+  element: FieldInterface,
+  value: any | null = null
+) {
+  console.log('Parse type selection and m2m field element ', element);
+  console.log('Parse type selection and m2m field value ', value);
+  if (
+    element[1240] != undefined &&
+    element[1240].valRepresentation != undefined
+  ) {
+    if (
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXT'] ||
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTBOX'] ||
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTAREA']
+    ) {
+      switch (element.type) {
+        case REV_TYPE_ENUM['SELECTION']:
+          const keyValue = value[element.key as string];
+          const valOpValue = element.valueOptions?.find(
+            (vop) => vop.key === keyValue
+          )?.label;
+          return valOpValue != undefined ? valOpValue : '--';
+        case REV_TYPE_ENUM['MANY2ONE']:
+          return value[element.key as string] != undefined &&
+            value[element.key as string].label != undefined
+            ? value[element.key as string].label
+            : '--';
+
+        default:
+          return value[element.key as string] != undefined
+            ? value[element.key as string]
+            : '--';
+      }
+    }
+  }
 }
 
 // export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {

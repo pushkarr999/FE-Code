@@ -1343,3 +1343,16 @@ export const KEYS_WITH_BINDING_ON_KEY = {
     'unique.condition.dependentField',
   ],
 };
+
+export const REV_TYPE_ENUM = {
+  BOOLEAN: 0,
+  INTEGER: 1,
+  FLOAT: 2,
+  STRING: 3,
+  SELECTION: 4,
+  DATETIME: 5,
+  ONE2MANY: 6,
+  MANY2ONE: 7,
+  MANY2MANY: 8,
+  LINK: 9,
+};

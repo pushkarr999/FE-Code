@@ -3,6 +3,7 @@ import {
   flattenObj,
   flattenObject2,
   getBifurcatedDataFromField,
+  parseTypeSelectionAndM2MField,
   removeFromViewMap,
   showAPIStatus,
   unflattenObject,
@@ -1318,7 +1319,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
 
-    if (this.element.fValue)
+    if (this.element.fValue) {
       this.element.fValue.forEach((value: any, index: number) => {
         // !Need to check side effect this commented for now for groupby
         // this.element.fValue[index] = flattenObject2(value);
@@ -1326,6 +1327,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (this.element.fValue[index]['check'] == undefined)
           this.element.fValue[index]['check'] = false;
       });
+      this.element.fValue.forEach((fV: any) => {
+        Object.values(this.columns).forEach((col) => {
+          const valueReturn = parseTypeSelectionAndM2MField(col, fV);
+          fV[col.key as string] = valueReturn;
+        });
+      });
+    }
+
     console.log('Flatten object after ', structuredClone(this.element));
     this.columnData = this.element.fValue;
 

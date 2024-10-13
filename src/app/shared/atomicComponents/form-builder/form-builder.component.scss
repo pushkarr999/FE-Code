@@ -10,7 +10,7 @@
 .formBuilderGridster {
   width: calc(100% - 2rem);
   margin-inline: 1rem !important;
-  height: 0 !important;
+  // height: 0 !important; //! Don't know why this height is added due to which drop in form-builder is stopped
 }
 .formbuilderFloatingWindow {
   margin-inline: 1rem !important;
