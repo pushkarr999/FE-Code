@@ -2,27 +2,51 @@
 <div class="detailViewComponent" *ngIf="!isBodyLoading">
   <div class="headerdetailView" *ngIf="!isMagicModeEnabled">
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
-    <app-ui-builder [bgColor]="'#fff'" [gridstackOptions]="gridstackHeaderOptions"
-      [gridsterPolicy]="genericGridsterPolicy['header']" [gridKey]="'header'" [viewMap]="viewMap"
-      [viewMapId]="genericViewMapId" [totalColumns]="12"></app-ui-builder>
+    <app-ui-builder
+      [bgColor]="'#fff'"
+      [gridstackOptions]="gridstackHeaderOptions"
+      [gridsterPolicy]="genericGridsterPolicy['header']"
+      [gridKey]="'header'"
+      [viewMap]="viewMap"
+      [viewMapId]="genericViewMapId"
+      [totalColumns]="12"
+    ></app-ui-builder>
   </div>
 
   <div class="bodydetailView">
     <!-- This is for common viewMap -->
-    <app-ui-builder [ngStyle]="{
+    <app-ui-builder
+      [ngStyle]="{
         height: isMagicModeEnabled ? 'auto' : genericContainerHeight + 'px',
         display: 'block',
-      }" class="unselectedOverlay" [autoHeight]="true" [bgColor]="'#FFFFFF'" [tabContainer]="true"
-      [gridsterPolicy]="genericGridsterPolicy['body']" *ngIf="!isBodyLoading && genericGridsterPolicy['body']"
-      [gridKey]="'genericBody'" [viewMap]="genericViewMap" [viewMapType]="viewMapType"
-      [viewMapId]="genericViewMapId + 'genericHeader'" [totalColumns]="12"
-      [gridstackOptions]="gridstackOptions"></app-ui-builder>
+      }"
+      class="unselectedOverlay"
+      [autoHeight]="true"
+      [bgColor]="'#FFFFFF'"
+      [tabContainer]="true"
+      [gridsterPolicy]="genericGridsterPolicy['body']"
+      *ngIf="!isBodyLoading && genericGridsterPolicy['body']"
+      [gridKey]="'genericBody'"
+      [viewMap]="genericViewMap"
+      [viewMapType]="viewMapType"
+      [viewMapId]="genericViewMapId + 'genericHeader'"
+      [totalColumns]="12"
+      [gridstackOptions]="gridstackOptions"
+    ></app-ui-builder>
 
     <!-- This is for type viewMap -->
-    <app-ui-builder [bgColor]="'#F9FAFA'" [gridsterPolicy]="gridsterPolicy['body']"
-      *ngIf="!isBodyLoading && !noViewMapFound" [gridKey]="'body'" [viewMap]="viewMap" [tabContainer]="true"
-      [viewMapType]="viewMapType" [viewMapId]="viewMapId + 'header'" [totalColumns]="12"
-      [gridstackOptions]="gridstackOptions"></app-ui-builder>
+    <app-ui-builder
+      [bgColor]="'#F9FAFA'"
+      [gridsterPolicy]="gridsterPolicy['body']"
+      *ngIf="!isBodyLoading && !noViewMapFound"
+      [gridKey]="'body'"
+      [viewMap]="viewMap"
+      [tabContainer]="true"
+      [viewMapType]="viewMapType"
+      [viewMapId]="viewMapId + 'header'"
+      [totalColumns]="12"
+      [gridstackOptions]="gridstackOptions"
+    ></app-ui-builder>
   </div>
 </div>
 <div *ngIf="isBodyLoading" class="overlayDetailLoader"></div>

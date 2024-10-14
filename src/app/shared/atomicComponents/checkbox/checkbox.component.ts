@@ -29,7 +29,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     console.log(
       'log for checkbox init, checking visibility',
       this.element.visibility,
-      this.element
+      this.element,
     );
 
     this.element = structuredClone(this.element);
@@ -79,7 +79,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         'in togglecheckbox',
         this.element.fValue,
         ' element value ',
-        this.element
+        this.element,
       );
 
       this.onChange(this.element.fValue);

@@ -38,6 +38,7 @@
   .form-control {
     width: 2rem !important;
     margin-left: 0.5rem !important;
+    color: #6c757d;
     // color: var(--filter-header-font-color);
     // max-width: 4rem !important;
     // min-width: 4rem !important;
@@ -46,11 +47,14 @@
 
 .marginLeft {
   margin-left: 0.5rem;
+  color: #6c757d !important;
   // color: var(--filter-header-font-color) !important;
 }
 
 .timeContainer {
   display: flex;
+  height: 24px;
+  justify-content: center;
 
   .timeLabel {
     // position: fixed;
@@ -65,5 +69,23 @@
     white-space: nowrap;
     overflow: hidden;
     align-content: center;
+  }
+}
+
+.component {
+  .mat-mdc-form-field-input-control.mdc-text-field__input,
+  .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+    // height: 10px !important;
+    color: #6c757d;
+  }
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 24px !important;
+  }
+  .form-control {
+    width: 4rem !important;
+    margin-left: 0.25rem !important;
+    // color: var(--filter-header-font-color);
+    // max-width: 4rem !important;
+    // min-width: 4rem !important;
   }
 }

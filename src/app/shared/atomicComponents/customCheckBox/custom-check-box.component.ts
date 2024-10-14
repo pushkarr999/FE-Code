@@ -26,7 +26,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private backendService: BackendService,
     private route: ActivatedRoute,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
   @Input() element!: FieldInterface;
   @Input() completeElement!: FieldInterface;
@@ -47,7 +47,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
     console.log(
       'custom checkbox init...',
       structuredClone(this.element),
-      structuredClone(this.completeElement)
+      structuredClone(this.completeElement),
     );
     this.route.queryParams.subscribe((params) => {
       if (params['magic'] != undefined) {
@@ -85,7 +85,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
     console.log(
       'checked...',
       structuredClone(this.element),
-      structuredClone(this.completeElement)
+      structuredClone(this.completeElement),
     );
     return true;
   }
@@ -102,7 +102,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
         if (!!result && result.action === 'delete') {
           console.log(
             'query to be deleted...',
-            structuredClone(result.element)
+            structuredClone(result.element),
           );
           this.commonService.updateDeleteFilterListener(result.element);
         }

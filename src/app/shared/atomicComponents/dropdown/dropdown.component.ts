@@ -28,7 +28,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
   constructor(
     private backendService: BackendService,
     private commonService: CommonService,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
   @Input() element: FieldInterface = {};
   @Input() magicModeEnabled!: boolean;
@@ -57,13 +57,13 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     console.log(
       'DROPDOWN INIT ',
       this.element,
-      structuredClone(this.element.fValue)
+      structuredClone(this.element.fValue),
     );
     if (Array.isArray(this.element.fValue)) {
       this.idFvalue = structuredClone(this.element.fValue).map(
         (item: { _id: any }) => {
           return item._id;
-        }
+        },
       );
     } else {
       this.idFvalue = structuredClone(this.element.fValue);
@@ -89,7 +89,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     console.log(
       'MULTISELECT OF DROPDOWN: ',
       this.element['isMultiSelect'],
-      this.element
+      this.element,
     );
     if (this.element.type != 6 && this.element.type != 8) {
       this.placeHolder = VALUE_TYPE_ENUM[this.element.fValue];
@@ -101,7 +101,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       console.log(
         'dropdown vlue set ',
         this.element.label,
-        this.element.fValue
+        this.element.fValue,
       );
 
       if (Array.isArray(this.element.fValue)) {
@@ -125,12 +125,12 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       console.log(
         'element for key is mapped ',
         this.element.key,
-        this.keyToMap
+        this.keyToMap,
       );
 
       if (Array.isArray(this.element.fValue)) {
         this.dropdownValue = this.element.fValue.map(
-          (item: any) => item[this.keyToMap]
+          (item: any) => item[this.keyToMap],
         );
         console.log('dropdown valueSetting ', this.element, this.dropdownValue);
 
@@ -140,7 +140,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         'getmodel in dropdown component: ',
         this.dropdownValue,
         this.element.label,
-        this.element.valueOptions
+        this.element.valueOptions,
       );
     }
   }
@@ -164,7 +164,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         'element in dropdown callAPI',
 
         element,
-        this.keyToMap
+        this.keyToMap,
       );
 
       const userCredentials = this.commonService.getUserCredentials();
@@ -187,7 +187,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
         if (element.dbConfig?.source) {
           apiInput.fields['listTable']['query'] = element.relation.expr.replace(
             '${dbConfig.source}',
-            `'${element.dbConfig.source}'`
+            `'${element.dbConfig.source}'`,
           );
         } else {
           apiInput.fields['listTable']['query'] = element.relation.expr;
@@ -211,7 +211,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
               } else {
                 return item;
               }
-            }
+            },
           );
           element.valueOptions = result.result.data.listTable;
 
@@ -221,7 +221,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
           console.log(
             'valueOptions from dropdown API',
             result.result.data.listTable,
-            this.ids
+            this.ids,
           );
           this.isLoading = false;
 
@@ -233,7 +233,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
           this.isDropdownLoaded = true;
           this.isError = true;
           this.element.valueOptions = [];
-        }
+        },
       );
     } else {
       // this.element.valueOptions = this.sortValueOptions(
@@ -243,7 +243,7 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       console.log(
         'element.valueOptions ',
         this.element.type,
-        this.element.valueOptions
+        this.element.valueOptions,
       );
     }
   }
@@ -278,13 +278,13 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
       this.element,
       event.value,
       'getmodel ',
-      this.ids
+      this.ids,
     );
     this.idFvalue = event.value;
     console.log(
       '$dropdownd after getobjectbyid',
       structuredClone(this.idFvalue),
-      this.element.fValue
+      this.element.fValue,
     );
     if (Array.isArray(this.idFvalue)) {
       this.idFvalue = this.idFvalue.map((key: any) => {
@@ -301,12 +301,12 @@ export class DropdownComponent implements OnInit, ControlValueAccessor {
     console.log(
       '$dropdown ',
       this.element.valueOptions?.find(
-        (option: IValueOptions) => option[this.keyToMap] === id
-      )
+        (option: IValueOptions) => option[this.keyToMap] === id,
+      ),
     );
 
     return this.element.valueOptions?.find(
-      (option: IValueOptions) => option[this.keyToMap] === id
+      (option: IValueOptions) => option[this.keyToMap] === id,
     );
   }
   writeValue(input: any) {

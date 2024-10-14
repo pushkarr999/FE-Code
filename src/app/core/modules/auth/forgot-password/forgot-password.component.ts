@@ -18,7 +18,7 @@ export class ForgotPasswordComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   emailElement: any = {
@@ -61,8 +61,8 @@ export class ForgotPasswordComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'mail'
-            )
+              'mail',
+            ),
           );
           this.router.navigateByUrl('/verifyMail');
         },
@@ -71,9 +71,9 @@ export class ForgotPasswordComponent {
           console.log('!! error from sendLink', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'mail')
+            showAPIStatus([], error.error.message, 'mail'),
           );
-        }
+        },
       );
     }
   }

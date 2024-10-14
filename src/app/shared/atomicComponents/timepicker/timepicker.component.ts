@@ -1,4 +1,11 @@
-import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 
@@ -25,6 +32,23 @@ export class TimepickerComponent implements ControlValueAccessor {
   @ViewChild('secondsInput') secondsInput!: ElementRef;
   @ViewChild('meridianInput') meridianInput!: ElementRef;
 
+  selectedTime: any; // This will store the selected time
+
+  @Output() timeSelected = new EventEmitter<any>(); // Event emitter to send time to parent
+
+  // Function to emit the selected time
+  onTimeSelect(time: any) {
+    this.selectedTime = time;
+  }
+  getSelectedTime() {
+    return {
+      hours: this.hours,
+      minutes: this.minutes,
+      seconds: this.secs,
+      meridian: this.meridian,
+    };
+  }
+
   VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   hours: string = '';
@@ -33,11 +57,26 @@ export class TimepickerComponent implements ControlValueAccessor {
   meridian: string = 'AM';
 
   ngOnInit() {
-    // this.element.fValue = 79340;
+    if (!this.element.fValue || this.element.fValue == null) {
+      this.element.fValue = new Date();
+      console.log('Updated elementdtb', structuredClone(this.element));
+    }
 
-    this.hours = Math.floor(parseInt(this.element.fValue) / 3600)
-      .toString()
-      .padStart(2, '0');
+    // this.element.fValue = 79340;
+    console.log(
+      'timee',
+      structuredClone(this.element.fValue),
+      typeof this.element.fValue,
+    );
+    // const date = new Date(this.element.fValue)
+    let unixTimestamp = Math.floor(this.element.fValue.getTime() / 1000);
+    unixTimestamp += 5 * 3600 + 30 * 60;
+    this.element.fValue = unixTimestamp;
+    console.log('utimee', this.element.fValue, typeof this.element.fValue);
+    let date = new Date(this.element.fValue * 1000);
+    // this.hours = Math.floor(parseInt(this.element.fValue) / 3600)
+    this.hours = (date.getHours() - 6).toString().padStart(2, '0');
+
     this.minutes = Math.floor((parseInt(this.element.fValue) % 3600) / 60)
       .toString()
       .padStart(2, '0');
@@ -50,7 +89,7 @@ export class TimepickerComponent implements ControlValueAccessor {
 
     // Adjust hours for AM/PM format
     if (parseInt(this.hours) > 12) {
-      this.hours = (parseInt(this.hours) % 12).toString();
+      this.hours = (parseInt(this.hours) % 12).toString().padStart(2, '0');
     }
 
     // this.hours = (parseInt(this.hours) % 12 || 12).toString().padStart(2, '0');
@@ -151,43 +190,24 @@ export class TimepickerComponent implements ControlValueAccessor {
   }
 
   validateAM(event: any) {
-    const key = event.key;
+    const value = event.target.value.toUpperCase(); // Convert the whole input value to uppercase
 
-    // Convert input to uppercase
-    const value = event.target.value;
-
-    // Prevent input if the length exceeds 2
+    // Prevent input if the length exceeds 2 or the value is not valid
     if (
       value.length > 2 ||
-      (value !== 'A' &&
-        value !== 'P' &&
-        value !== 'AM' &&
-        value !== 'PM' &&
-        value !== 'a' &&
-        value !== 'p' &&
-        value !== 'aM' &&
-        value !== 'pM' &&
-        value !== 'am' &&
-        value !== 'pm')
+      (value !== 'A' && value !== 'P' && value !== 'AM' && value !== 'PM')
     ) {
-      event.target.value = value.substring(0, value.length - 1);
-      if (value == 'PM' || value == 'pM' || value == 'pm') {
-        this.element.fValue += 12 * 3600;
-      }
+      event.target.value = value.substring(0, value.length - 1); // Truncate the last character
       return;
     }
 
-    // Only allow 'A', 'M', 'P'
-    if (!/^[AMP]+$/.test(key.toUpperCase())) {
-      // event.preventDefault();
-      return;
+    // Handle PM addition to fValue
+    if (value === 'PM') {
+      this.element.fValue += 12 * 3600; // Add 12 hours
     }
 
-    // Only allow 'AM' or 'PM'
-    if (value !== 'AM' && value !== 'PM') {
-      // event.preventDefault();
-      return;
-    }
+    // Log the valid value (you can remove this if not needed)
+    console.log('Validated value:', value);
   }
 
   focusInput(event: any): void {

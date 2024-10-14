@@ -136,7 +136,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     private backendService: BackendService,
     public dialogRef: MatDialogRef<MagicExpressionBuilderComponent>,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   ngOnDestroy() {
@@ -171,25 +171,25 @@ export class MagicExpressionBuilderComponent implements OnInit {
           console.log(
             'toggleed  ',
             this.expressionBuilderArray,
-            tempExpression
+            tempExpression,
           );
           this.expressionBuilderArray = parseInfixToJSON(tempExpression);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray)
+            structuredClone(this.expressionBuilderArray),
           );
           this.expressionBuilderArray = flattenExpression(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           const tempExpressionBuilder = structuredClone(
-            this.expressionBuilderArray
+            this.expressionBuilderArray,
           );
           this.expressionBuilderArray = [];
 
           this.expressionBuilderArray = structuredClone(tempExpressionBuilder);
           console.log(
             'toggleed ',
-            structuredClone(this.expressionBuilderArray)
+            structuredClone(this.expressionBuilderArray),
           );
         }
       });
@@ -264,7 +264,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     console.log(
       'expressionBuilder ',
       this.expressionBuilderArray,
-      expressionBuilderKeys
+      expressionBuilderKeys,
     );
     if (
       this.expressionBuilderArray.expression != undefined &&
@@ -350,6 +350,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
           key: 1,
           type: 1,
           valueType: 1,
+          valueOptions: 1,
           'dbConfig.source': 1,
           query: `dbConfig.source eq ${
             `'` + this.collection + `'`
@@ -397,7 +398,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         console.log(
           'transformExpression(this.expression) ',
           this.expressionBuilderArray,
-          this.expression
+          this.expression,
         );
 
         // console.log(
@@ -405,7 +406,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         //   transformBuilderToExpression(this.expressionBuilderArray)
         // );
         console.log(
-          'reverese      convertJSONToPrefix(this.expression) '
+          'reverese      convertJSONToPrefix(this.expression) ',
           // convertJSONToPrefix(this.expressionBuilderArray)
         );
 
@@ -414,7 +415,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
       (err: any) => {
         this.isLoading = false;
         console.log('getExistingFields error: ', err);
-      }
+      },
     );
   }
 }

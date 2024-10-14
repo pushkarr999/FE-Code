@@ -1,15 +1,35 @@
 <div class="modalContainer">
   <div class="modalHeader">
-    <p>{{ data.key != "archiveAction" ? 'Delete ' : 'Archive '}} {{data.key == 'archiveAction' || data.key ==
-      'removeAction' ? 'Record' : 'Search'}}</p>
-    <mat-icon class="authBackArrow close-icon" (click)="modalClose()" [svgIcon]="'chipCross'"></mat-icon>
+    <p>
+      {{ data.key != "archiveAction" ? "Delete " : "Archive " }}
+      {{
+        data.key == "archiveAction" || data.key == "removeAction"
+          ? "Record"
+          : "Search"
+      }}
+    </p>
+    <mat-icon
+      class="authBackArrow close-icon"
+      (click)="modalClose()"
+      [svgIcon]="'chipCross'"
+    ></mat-icon>
   </div>
   <div class="modalBody">
-    <p>Are you sure you want to {{data.key == 'archiveAction' ? 'archive': 'delete'}} this {{data.key == 'archiveAction'
-      || data.key == 'removeAction' ? 'Record': 'Search'}}?</p>
+    <p>
+      Are you sure you want to
+      {{ data.key == "archiveAction" ? "archive" : "delete" }} this
+      {{
+        data.key == "archiveAction" || data.key == "removeAction"
+          ? "Record"
+          : "Search"
+      }}?
+    </p>
   </div>
   <div class="modalFooter">
     <!-- <button (click)="deleteClicked()">Delete</button> -->
-    <app-button [element]="btnElement" (submitEmitter)="deleteClicked()"></app-button>
+    <app-button
+      [element]="btnElement"
+      (submitEmitter)="deleteClicked()"
+    ></app-button>
   </div>
 </div>

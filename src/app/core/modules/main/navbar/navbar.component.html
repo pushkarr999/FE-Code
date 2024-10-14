@@ -1,17 +1,37 @@
 <!-- <div class="navbarContainer"> -->
 <div [ngClass]="!magicMode ? 'navbarContainer' : 'magicNavContainer'">
   <div #header class="header" *ngIf="!magicMode">
-    <app-ui-builder [gridsterPolicy]="policy['header']" [gridstackOptions]="gridstackHeaderOptions" class="navbarHeader"
-      [bgColor]="'white'" [gridKey]="'navBarHeader'"></app-ui-builder>
+    <app-ui-builder
+      [gridsterPolicy]="policy['header']"
+      [gridstackOptions]="gridstackHeaderOptions"
+      class="navbarHeader"
+      [bgColor]="'white'"
+      [gridKey]="'navBarHeader'"
+    ></app-ui-builder>
   </div>
   <!-- <div class="body"> -->
   <div [ngClass]="!magicMode ? 'body' : 'magicBody'">
-    <app-ui-builder [inlinePadding]="0.5" class="navbarBody" [viewMapId]="viewMapId"
-      [gridstackOptions]="gridstackOptions" [bgColor]="'white'" [viewMap]="viewMap" [gridsterPolicy]="policy['body']"
-      [gridKey]="'navBarBody'" [totalColumns]="1" [isMagic]="magicMode"></app-ui-builder>
+    <app-ui-builder
+      [inlinePadding]="0.5"
+      class="navbarBody"
+      [viewMapId]="viewMapId"
+      [gridstackOptions]="gridstackOptions"
+      [bgColor]="'white'"
+      [viewMap]="viewMap"
+      [gridsterPolicy]="policy['body']"
+      [gridKey]="'navBarBody'"
+      [totalColumns]="1"
+      [isMagic]="magicMode"
+    ></app-ui-builder>
   </div>
   <div class="footer" #footer *ngIf="!magicMode">
-    <app-ui-builder [gridsterPolicy]="policy['footer']" [gridstackOptions]="gridstackFooterOptions" class="navbarFooter"
-      [bgColor]="'white'" [gridKey]="'navBarFooter'" [totalColumns]="12"></app-ui-builder>
+    <app-ui-builder
+      [gridsterPolicy]="policy['footer']"
+      [gridstackOptions]="gridstackFooterOptions"
+      class="navbarFooter"
+      [bgColor]="'white'"
+      [gridKey]="'navBarFooter'"
+      [totalColumns]="12"
+    ></app-ui-builder>
   </div>
 </div>

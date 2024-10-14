@@ -1,11 +1,26 @@
 <div class="magicLabelButtonContainer">
   <div class="labelAndIcon">
-    <label class="magicLabel" *ngIf="element.label && element.label.length > 0"
-      [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
-      }}<span *ngIf="element.label && element.label.length > 0" class="magicLabel"></span></label><mat-icon
-      *ngIf="element.label && element.label.length > 0 && element.help" [svgIcon]="'tooltip'"
-      style="height: 18px;margin-top: -1px; width: 12px; align-items: center; display: flex"
-      [customToolTip]="element.help"></mat-icon>
+    <label
+      class="magicLabel"
+      *ngIf="element.label && element.label.length > 0"
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      >{{ element.label
+      }}<span
+        *ngIf="element.label && element.label.length > 0"
+        class="magicLabel"
+      ></span></label
+    ><mat-icon
+      *ngIf="element.label && element.label.length > 0 && element.help"
+      [svgIcon]="'tooltip'"
+      style="
+        height: 18px;
+        margin-top: -1px;
+        width: 12px;
+        align-items: center;
+        display: flex;
+      "
+      [customToolTip]="element.help"
+    ></mat-icon>
   </div>
   <!-- <div class="iconAndText" (click)="onClickAction()"> -->
   <!-- *ngIf="element.fIcon" -->
