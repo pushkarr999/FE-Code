@@ -1,3 +1,8 @@
+import {
+  MatSnackBarHorizontalPosition,
+  MatSnackBarVerticalPosition,
+} from '@angular/material/snack-bar';
+
 export interface EnumInterface {
   [key: number]: string;
 }
@@ -11,6 +16,8 @@ export interface IGroupBy {
   value: number | string;
   label: string | number;
   check: boolean;
+  g_id: string;
+  index: number;
   groupId?: number;
   parent?: string;
   groupby?: any;
@@ -24,4 +31,25 @@ export interface IFilter {
   searchText: string;
   query: string;
   groupBy: string;
+}
+
+export interface IToaster {
+  duration: number;
+  horizontalPosition: MatSnackBarHorizontalPosition;
+  verticalPosition: MatSnackBarVerticalPosition;
+  data: {
+    isError?: boolean;
+    isSuccess?: boolean;
+    title?: string;
+  };
+}
+
+export default interface IValueOptions {
+  // deviceTypeId?: any;
+  _id?: string;
+  name?: string;
+  key: any;
+  label?: string;
+  fValue?: any;
+  canEdit?: boolean;
 }

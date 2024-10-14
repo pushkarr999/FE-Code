@@ -510,6 +510,7 @@ export class FilterComponent {
       structuredClone(this.savedFilter)
     );
     this.searchText = searchElement.fValue;
+    console.log('Type of page of element', this.element.page_type);
     if (this.element.page_type == 'modal') {
       this.commonService.setResourceModalSearchListener(this.searchText);
     } else {
@@ -706,6 +707,12 @@ export class FilterComponent {
   menuOpened() {
     this.testFlag = true;
     console.log('... menu opened');
+    const overlayPane = document.querySelector(
+      '.cdk-overlay-pane .mat-mdc-menu-panel'
+    );
+    if (overlayPane) {
+      (overlayPane as HTMLElement).style.marginTop = '20px';
+    }
     // this.commonService.setFilterMenuOpen();
     if (!this.isMagicModeEnabled) this.getViewMap('');
     // this.filterIcon.openMenu();

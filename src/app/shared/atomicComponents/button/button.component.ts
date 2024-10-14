@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { OverlayContainer } from '@angular/cdk/overlay';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  Renderer2,
+  ViewChild,
+} from '@angular/core';
+import { MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -21,6 +30,7 @@ export class ButtonComponent {
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
+  @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
   isMenuOpen: boolean = false;
   isLinkActive: boolean = false;
   isMagicMode: boolean = false;
@@ -31,6 +41,8 @@ export class ButtonComponent {
   constructor(
     private commonService: CommonService,
     private router: Router,
+    private overlayContainer: OverlayContainer,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit() {
@@ -44,14 +56,49 @@ export class ButtonComponent {
     }
   }
 
-  callCta(item: FieldInterface, event: Event) {
+  callCta(item: FieldInterface, event: Event, type: string) {
+    console.log(
+      'Overlay container ',
+      this.overlayContainer.getContainerElement()
+    );
     if (!this.isLoading) {
       console.log('clicked..', item, this.resourceId);
+      // if (
+      //   this.overlayContainer &&
+      //   this.overlayContainer.getContainerElement()
+      // ) {
+      //   const overlayContainer = this.overlayContainer.getContainerElement();
+      //   const matPanel = this.renderer.selectRootElement(
+      //     '.mat-mdc-menu-panel',
+      //     true
+      //   );
+      //   console.log('Mat panel element ', matPanel);
+      //   if (matPanel) {
+      //     this.renderer.addClass(matPanel, 'margin-top-8px');
+      //   }
+      // }
 
       // this.isLoading = !this.isLoading;
 
       this.isMenuOpen = !this.isMenuOpen;
-
+      if (type === 'menu') {
+        this.commonService.setMenuOpen(true, this.menuTrigger);
+        const overlayPane = document.querySelector(
+          '.cdk-overlay-pane .mat-mdc-menu-panel'
+        );
+        console.log('Menu trigger ', overlayPane);
+        if (overlayPane) {
+          (overlayPane as HTMLElement).style.marginTop = '8px';
+        }
+      } else {
+        const menuOpen = this.commonService.getMenuOpen();
+        if (menuOpen.open && menuOpen.matMenuTrigger) {
+          menuOpen.matMenuTrigger.closeMenu();
+          this.commonService.setMenuOpen(false, null);
+        }
+      }
+      console.log('Menu trigger callCta isMenuOpen ', this.isMenuOpen);
+      console.log('Menu trigger callCta', this.menuTrigger);
       if (
         item.cta !== undefined &&
         item.cta['click'].detail.url == 'closeMagic'
@@ -96,7 +143,18 @@ export class ButtonComponent {
     //   this.isLoading = !this.isLoading;
     // }, 3000);
   }
+
+  setContainerStyle($event: any) {
+    console.log(
+      'Button component style \n',
+      $event,
+      ' \n ',
+      this.overlayContainer
+    );
+  }
+
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;
+    console.log('Menu trigger closeMenu', this.isMenuOpen);
   }
 }

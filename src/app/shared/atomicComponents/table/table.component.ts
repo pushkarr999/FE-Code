@@ -1,4 +1,5 @@
 import {
+  applyAffectee,
   flattenObj,
   flattenObject2,
   getBifurcatedDataFromField,
@@ -50,7 +51,6 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./table.component.scss'],
 })
 export class TableComponent implements OnChanges, AfterViewInit {
-  @Input() fullData: any;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   dataSource!: MatTableDataSource<any>;
   magicModeEnabled: boolean = false;
@@ -98,9 +98,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() element!: FieldInterface;
   @Input() sfgData!: any;
   @Input() gridKey!: string;
+  @Input() columns: { [key: string]: FieldInterface } = {};
+  @Input() fullData: any;
+  @Input() appliedGroup = false;
+  @Input() calledFromTableGroupby = false;
+
   showHiddenElements: boolean = false;
   resizeClone!: FieldInterface;
-  @Input() columns: { [key: string]: FieldInterface } = {};
   cloneColumns!: { [key: string]: FieldInterface } | undefined;
   checkKey: string = '00000122';
   resizeTimeout!: ReturnType<typeof setTimeout>;
@@ -194,7 +198,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
     HTMLElement,
     { mouseover: any; mouseleave: any }
   >();
-
+  gridsterPolicy!: { [key: string]: FieldInterface };
+  devicePixelRatio = 1;
+  isTextEllipsis(element: HTMLElement): boolean {
+    return element.offsetWidth < element.scrollWidth;
+  }
   compareFn(a: KeyValue<string, any>, b: KeyValue<string, any>): number {
     return a.value[1240].layout.x - b.value[1240].layout.x;
   }
@@ -560,7 +568,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+            showAPIStatus(
+              fieldViewResult.data || [{ isSuccess: true }],
+              fieldViewResult.message,
+              'Update'
+            )
           );
 
           //re-render when all api calls are completed
@@ -757,15 +769,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 this.gridstackItemStartWidth = currentWidth; // Update previous width
               } else {
                 if (!this.tableFullToasterShown) {
-                  this.snackBar.openFromComponent(ToasterComponent, {
-                    duration: 5000,
-                    horizontalPosition: 'start',
-                    verticalPosition: 'bottom',
-                    data: {
-                      isError: true,
-                      title: 'Table full, cannot resize further',
-                    },
-                  });
+                  this.snackBar.openFromComponent(
+                    ToasterComponent,
+                    showAPIStatus([], 'Table full, cannot resize further')
+                  );
                   this.tableFullToasterShown = true;
                 }
 
@@ -867,6 +874,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     };
 
     this.numberOfRows = Object.keys(this.columnData).length;
+    this.devicePixelRatio = window.devicePixelRatio;
     // this.element.fValue = [];
     this.hamburgerItems = structuredClone(this.columns) || {};
 
@@ -900,11 +908,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
     });
 
-    this.commonService
-      .getHiddenELementListener()
-      .subscribe((hidden: boolean) => {
-        this.showHiddenElements = hidden;
-      });
+    // this.commonService
+    //   .getHiddenELementListener()
+    //   .subscribe((hidden: boolean) => {
+    //     this.showHiddenElements = hidden;
+    //   });
     this.commonService.setTableColums(tableCol);
     if (
       this.element.fValue == undefined ||
@@ -1189,15 +1197,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.maxColumnsInTable - this.defaultCols - this.emptyColumnsInTable
           ) {
             console.log('No Empty spaces in table available');
-            this.snackBar.openFromComponent(ToasterComponent, {
-              duration: 5000,
-              horizontalPosition: 'start',
-              verticalPosition: 'bottom',
-              data: {
-                isError: true,
-                title: 'Table full, cannot drop',
-              },
-            });
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus([], 'Table full, cannot drop')
+            );
           } else {
             let contentElement = obj.element.querySelector(
               '.grid-stack-content'
@@ -1622,7 +1625,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // this.initializeGridStack();
     }, 100);
     // console.log("Last column before ", this.lastColumn)
-    if (this.sfgData.type == 'list') {
+    if (this.sfgData.sfg_type == 'list') {
       this.getLastColumn();
     }
 
@@ -1738,7 +1741,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.key !== 'check' &&
         column.key !== 'kebabMenu'
       ) {
-        column.label = row['name'];
+        column.label = row['name'] != undefined ? row['name'] : row['label'];
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
         this.commonService.callCta(column);
@@ -1786,18 +1789,34 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         }
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+        const filteredIds = this.clickedCheckBoxes.map(
+          (index) => this.element.fValue[index]._id
+        );
+        console.log('Filtered ids ', filteredIds,column.affectee);
+        if (column.affectee) {
+          applyAffectee(column.affectee as Array<string>, this.commonService);
+        }
+        this.commonService.setDeleteTableItems(filteredIds);
       } else if (column.key !== 'kebabMenu') {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         let idColumn = idCTAPolicy['1240'];
+        idColumn.label = row['name'] != undefined ? row['name'] : row['label'];
         let idCTA = idColumn.cta;
         idCTA['click'].detail.url = row['_id'];
         idCTA['click'].detail.data.params.resourceId = row['_id'];
+        console.log('Column name idCTA ', idColumn);
         this.commonService.callCta(idColumn);
       }
 
-      // !dangerous hardcode for checkbox
+      //! dangerous hardcode for checkbox
 
-      console.log('Clicked in checkbox', index, cta);
+      console.log(
+        'Clicked in checkbox',
+        index,
+        cta,
+        this.clickedCheckBoxes,
+        this.element.fValue
+      );
     }
   }
 
@@ -1815,10 +1834,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         collection: 'fieldviews',
-        query: [
-          ['_id', 'in', [element.fieldviews_id]],
-          // more array can be added
-        ],
+        // query: [
+        //   ['_id', 'in', [element.fieldviews_id]],
+        //   // more array can be added
+        // ],
+        resourceIds: [element.fieldviews_id],
       };
     } else if (fieldType == 'field') {
       data = {
@@ -1826,10 +1846,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         collection: 'fields',
-        query: [
-          ['_id', 'in', [element._id]],
-          // more array can be added
-        ],
+        // query: [
+        //   ['_id', 'in', [element._id]],
+        //   // more array can be added
+        // ],
+        resourceIds: [element._id],
       };
     }
     this.commonService.setMagicModeLoaderListener(true);
@@ -1838,15 +1859,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
         console.log('!! response from delete', result);
         let removedFieldViewId = false;
 
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: 'Deleted Successfully',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            'Deleted Successfully',
+            ' Delete'
+          )
+        );
         // this.completeViewMap = this.commonService.getCompleteViewMap();
         console.log(' this.completeViewMap ', this.viewMap);
         // this.getViewMap();
@@ -1919,15 +1939,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
       },
       (error: any) => {
         console.log('!! error from delete', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Delete')
+        );
       }
     );
   }
@@ -1967,15 +1982,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   throwError(message: string) {
-    this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 5000,
-      horizontalPosition: 'start',
-      verticalPosition: 'bottom',
-      data: {
-        isError: true,
-        title: message,
-      },
-    });
+    this.snackBar.openFromComponent(
+      ToasterComponent,
+      showAPIStatus([], message)
+    );
   }
 
   //This is for existing fields
@@ -1991,7 +2001,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       '1240': {
         layout: item.layout,
         theme: {
-          'font-size': '12px !important',
+          // 'font-size': '12px !important',
           'font-weight': '400',
           color: '#5B6885',
           cursor: 'pointer',
@@ -2196,7 +2206,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 console.log('!! response from updateAPI', fieldViewResult);
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+                  showAPIStatus(
+                    fieldViewResult.data || [{ isSuccess: true }],
+                    fieldViewResult.message,
+                    'Update'
+                  )
                 );
                 this.commonService.changePage(0);
 
@@ -2286,7 +2300,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
             console.log('!! response from updateAPI', fieldViewResult);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                fieldViewResult.message,
+                'Update'
+              )
             );
 
             this.commonService.changePage(0);
@@ -2383,7 +2401,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
             console.log('!! response from updateAPI', fieldViewResult);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus(fieldViewResult.data, fieldViewResult.data)
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                fieldViewResult.data,
+                'Update'
+              )
             );
 
             totalUpdateCalls == 0;
@@ -2716,7 +2738,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+              showAPIStatus(
+                fieldViewResult.data || [{ isSuccess: true }],
+                fieldViewResult.message,
+                'Update'
+              )
             );
 
             console.log('field updated', fieldViewResult);
@@ -2732,13 +2758,5 @@ export class TableComponent implements OnChanges, AfterViewInit {
         );
       }
     }
-  }
-
-  trackByColumn(index: number, item: any): any {
-    return item.key; // Assuming each column has a unique key
-  }
-
-  trackByRow(index: number, item: any): any {
-    return item._id; // Assuming each row has a unique _id
   }
 }

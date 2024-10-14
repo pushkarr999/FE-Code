@@ -1,6 +1,7 @@
 import { viewMapHelperInterface } from './../../utilities/interfaces/viewMap.interface';
 import { Injectable } from '@angular/core';
 import { FormArray } from '@angular/forms';
+import { MatMenuTrigger } from '@angular/material/menu';
 import { GridsterConfig } from 'angular-gridster2';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
@@ -28,12 +29,19 @@ export class CommonService {
   hiddenCrumb: BreadcrumbInterface[] = [];
   poppedItem: BreadcrumbInterface[] = [];
   tabIndexes: { [key: string]: number } = {};
+  deleteTableItems: string[] = [];
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
   magicMode: boolean = false;
   editMode: boolean = false;
   currentUrl: any;
   globalSaveForms: { [key: string]: any } = {};
+
+  globalFormValue: any = {
+    oldValue: {},
+    newValue: {},
+  };
+
   selectedElement: GridTypeInterface = {
     key: '',
     grid: '',
@@ -134,6 +142,10 @@ export class CommonService {
   private previousSelectedGroupBy!: IGroupBy | null;
   private groupByArr!: Array<string>;
   private filter!: IFilter;
+  private itemsPerPage: number | null = null;
+  private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
+  private menuOpen = false;
+  private matMenuTrigger: MatMenuTrigger | null = null;
 
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
@@ -186,6 +198,18 @@ export class CommonService {
 
   setSelectedGroupBy(value: IGroupBy | null) {
     this.selectedGroupBy = value;
+  }
+
+  getGlobalFormValue() {
+    return this.globalFormValue;
+  }
+  setGlobalFormOldValue(formKey: string, value: any) {
+    console.log('setting global form value ', formKey, value);
+    this.globalFormValue.oldValue[formKey] = structuredClone(value);
+  }
+
+  setGlobalFormNewValue(formKey: string, value: any) {
+    this.globalFormValue.newValue[formKey] = structuredClone(value);
   }
 
   setGraphicData(value: { isLoading: boolean; data: any }) {
@@ -267,7 +291,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -518,7 +542,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -654,6 +678,14 @@ export class CommonService {
     this.editMode = mode;
   }
 
+  getDeleteTableItems() {
+    return this.deleteTableItems;
+  }
+
+  setDeleteTableItems(deleteTableItem: string[]) {
+    this.deleteTableItems = deleteTableItem;
+  }
+
   getFieldViewsId() {
     return this.fieldViewIds;
   }
@@ -695,7 +727,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].label === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -770,12 +802,17 @@ export class CommonService {
     return this.magicModeAction.asObservable();
   }
 
-  emitGridster(gridsterPolicy: GridsterConfig) {
+  emitGridster(gridsterPolicy: { [key: string]: FieldInterface }) {
+    this.gridsterPolicy = gridsterPolicy;
     this.gridsterListener.next(gridsterPolicy);
   }
 
   getGridsterListener() {
     return this.gridsterListener.asObservable();
+  }
+
+  getGridsterPolicy() {
+    return this.gridsterPolicy;
   }
 
   getPageListener() {
@@ -860,5 +897,22 @@ export class CommonService {
 
   getFilter() {
     return this.filter;
+  }
+
+  setItemsPerPage(itemsPerPage: number | null) {
+    this.itemsPerPage = itemsPerPage;
+  }
+
+  getItemsPerPage() {
+    return this.itemsPerPage;
+  }
+
+  setMenuOpen(open: boolean, matMenuTrigger: MatMenuTrigger | null) {
+    this.menuOpen = open;
+    this.matMenuTrigger = matMenuTrigger;
+  }
+
+  getMenuOpen() {
+    return { open: this.menuOpen, matMenuTrigger: this.matMenuTrigger };
   }
 }

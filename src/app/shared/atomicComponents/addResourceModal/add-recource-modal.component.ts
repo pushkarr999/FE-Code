@@ -18,14 +18,14 @@ export class AddRecourceModalComponent {
     private backendService: BackendService,
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   displayedColumns: string[] = ['check', 'name'];
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 12;
+  itemsPerpage: number = 20;
 
   isLoading: boolean = true;
   singleSelected: boolean = false;
@@ -50,8 +50,8 @@ export class AddRecourceModalComponent {
     theme: {
       color: '#6C757D',
       '--button-background-color': '#EAF1F8',
-      '--button-hover-color': '#F8F9FA',
-      '--button-click-color': '#E9ECEF',
+      '--button-hover-color': '#DEE2E6',
+      '--button-click-color': '#CED4DA',
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -180,7 +180,7 @@ export class AddRecourceModalComponent {
     if (this.collectionTitle.endsWith('s')) {
       this.collectionTitle = this.collectionTitle.slice(
         0,
-        this.collectionTitle.length - 1,
+        this.collectionTitle.length - 1
       );
     }
     this.filterElement.label = this.collectionTitle;
@@ -197,14 +197,17 @@ export class AddRecourceModalComponent {
           _id: 1,
           name: 1,
           check: 1,
-          query: `orgs_id in ['${userCredentials.orgId}']`,
+          query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`,
           sort: '',
           limit: `listTable limit ${this.itemsPerpage}`,
-          skip: `listTable skip ${(this.activepage > 0 ? this.activepage - 1 : this.activepage) * this.itemsPerpage}`,
+          skip: `listTable skip ${
+            (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+            this.itemsPerpage
+          }`,
         },
         paginator: {
           sort: 'state sort -1',
-          query: `orgs_id in ['${userCredentials.orgId}']`,
+          query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`,
         },
         query: '',
       },
@@ -213,8 +216,9 @@ export class AddRecourceModalComponent {
       showHidden: false,
     };
     if (this.searchText && this.searchText.length > 0) {
-      listPayload.fields.listTable['search'] =
-        `name regex '${this.searchText}'`;
+      listPayload.fields.listTable[
+        'search'
+      ] = `name regex '${this.searchText}'`;
     }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
@@ -247,7 +251,7 @@ export class AddRecourceModalComponent {
       },
       (error: any) => {
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 

@@ -252,7 +252,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: 1,
+        key: 20,
         label: 'Relation',
         canEdit: true,
       },

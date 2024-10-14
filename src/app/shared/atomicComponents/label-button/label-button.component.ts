@@ -27,7 +27,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
@@ -42,9 +42,31 @@ export class LabelButtonComponent implements ControlValueAccessor {
     console.log(
       'elementss',
       this.element,
+      this.element['1240'].fIcon,
       this.valOptions,
-      this.selectedElement,
+      this.selectedElement
     );
+    this.buttonElement = {
+      disabled: this.element.disabled,
+      label: this.element.value[0],
+      key: 'edit',
+      theme: {
+        stroke: 'none !important',
+        color: '#326ee9',
+        fill: '#326ee9 ',
+        disabledFill: '#86A5E5',
+        '--disabled-color': '',
+        '--button-hover-color': '#F8F9FA',
+        '--button-click-color': '#E9ECEF',
+        '--button-disabled-color': '#DEE2E6',
+        'font-family': 'poppins',
+        'font-weight': '500',
+        width: '70px !important',
+        'justify-content': 'space-around !important',
+      },
+      fIcon: this.element['1240'].fIcon + '',
+      valRepresentation: 2,
+    };
   }
   ngOnChanges(changes: SimpleChanges) {
     // console.log();
@@ -53,7 +75,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
       'elementss',
       this.element,
       this.valOptions,
-      this.selectedElement,
+      this.selectedElement
     );
   }
   ngOnDestroy(): void {
@@ -62,12 +84,12 @@ export class LabelButtonComponent implements ControlValueAccessor {
     }
   }
 
-  openValOptions(valOptions: any) {
+  openValOptions(valOptions: any, placeHolder: string) {
     let action = 'edit';
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
       width: '20rem',
-      data: { action, valOptions },
+      data: { action, valOptions, placeHolder },
     });
   }
   onClickAction() {
@@ -94,7 +116,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
           console.log(
             'updated array in label button',
             updatedArray,
-            this.element.fValue,
+            this.element.fValue
           );
           this.dataEmitted.emit({
             value: this.element.fValue,
@@ -103,9 +125,27 @@ export class LabelButtonComponent implements ControlValueAccessor {
           this.newDataSubscription && this.newDataSubscription.unsubscribe();
         }
       });
-    this.openValOptions(this.valOptions);
+    this.openValOptions(this.valOptions, this.element.placeHolder + '');
     this.onChange(this.element.fValue);
   }
+  buttonElement = {
+    // label: 'edit',
+    // key: 'edit',
+    // theme: {
+    //   stroke: 'none !important',
+    //   color: '#326ee9',
+    //   fill: '#326ee9 ',
+    //   '--button-hover-color': '#F8F9FA',
+    //   '--button-click-color': '#E9ECEF',
+    //   '--button-disabled-color': '#000000',
+    //   'font-family': 'poppins',
+    //   'font-weight': '500',
+    //   width: '70px !important',
+    //   'justify-content': 'space-around !important',
+    // },
+    // fIcon: this.element['1240'].fIcon + '',
+    // valRepresentation: 2,
+  };
   writeValue(input: any) {
     this.element.fValue = input;
   }

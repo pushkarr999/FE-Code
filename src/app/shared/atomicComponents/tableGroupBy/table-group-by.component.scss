@@ -25,6 +25,14 @@
   border-bottom: 1px solid var(--table-border-color);
 }
 
+.groupByHeader:hover {
+  background: #f8f9fa !important;
+}
+
+.groupByHeader:active {
+  background: #e9ecef !important;
+}
+
 .expansionPanelBody {
   padding-bottom: 0;
 }
@@ -41,6 +49,22 @@
 
 .expansionPanel {
   overflow: revert;
+}
+
+.transform-0deg {
+  .groupByHeader {
+    ::ng-deep .mat-expansion-indicator {
+      transform: rotate(0deg) !important;
+    }
+  }
+}
+
+.transform-270deg {
+  .groupByHeader {
+    ::ng-deep .mat-expansion-indicator {
+      transform: rotate(270deg) !important;
+    }
+  }
 }
 
 .paginator {

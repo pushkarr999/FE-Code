@@ -34,6 +34,11 @@
   background-color: black !important;
 }
 
+.disabledButton {
+  color: #86a5e5 !important;
+  cursor: not-allowed;
+}
+
 .buttonStyle:disabled {
   stroke: var(--button-disabled-color);
 }
@@ -51,13 +56,11 @@
   fill: var(--body-regular);
 }
 
-
 .strokeClasss {
   stroke: var(--primary-color) !important;
   fill: var(--primary-color) !important;
   color: var(--primary-color) !important;
 }
-
 
 .downArrow {
   stroke: red;
@@ -87,17 +90,15 @@
   stroke: var(--body-regular);
 }
 
-
-
-.iconStyle.icon-fill{
+.iconStyle.icon-fill {
   ::ng-deep svg {
     ::ng-deep path {
       stroke: yellow;
     }
   }
 }
-.iconStyle.icon-stroke{
-  stroke:blue;
+.iconStyle.icon-stroke {
+  stroke: blue;
 }
 
 .buttonLoader {
@@ -156,3 +157,7 @@
 .closeButtonSize {
   width: 0.75rem;
 }
+
+// ::ng-deep .matmenuContent .mat-mdc-menu-panel {
+//   margin-top: 5px !important;
+// }apply proper margin later

@@ -1,66 +1,50 @@
 <div class="textboxContainer" [customStyle]="element">
   <!-- {{element.key}} -->
   <div class="labelAndIcon">
-    <label
-      class="toggleLabel"
-      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
-      >{{ element.label }}
+    <label class="toggleLabel" *ngIf="element && (
+      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+      (element.visibility !== undefined && element.visibility !== VISIBILITY_ENUM['VALUE'])
+    )" [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
+      }}
       <span style="width: 1rem; align-items: end; position: relative"> </span>
-      <span
-        *ngIf="
+      <span *ngIf="
           element.label &&
           element.label.length > 0 &&
-          element.visibility != VISIBILITY_ENUM['VALUE']
-        "
-      >
+          element && (
+      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+      (element.visibility !== undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
+    )
+        ">
         :
-      </span></label
-    >
-    <mat-icon
-      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE'] && element.help"
-      [svgIcon]="'tooltip'"
-      style="width: 1rem; height: 1.1rem; align-items: end"
-      [customToolTip]="element.help"
-    ></mat-icon>
+      </span></label>
+    <mat-icon *ngIf="element && (
+      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+      (element.visibility !== undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
+    ) && element.help" [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"></mat-icon>
   </div>
-  <mat-form-field
-    [ngClass]="{ maxWidth: element.visibility != VISIBILITY_ENUM['VALUE'] }"
-    class="textBox small"
-    appearance="outline"
-    *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
-  >
-    <input
-      maxlength="25"
-      [type]="element.valRepresentation == 29 && hide ? 'password' : 'text'"
-      (input)="inputChanges($event)"
-      [(ngModel)]="element.fValue"
-      [disabled]="!element.canEdit"
-      matInput
-      [disabled]="!element.canEdit || magicModeEnabled"
-      [placeholder]="
+  <mat-form-field [ngClass]="{ maxWidth: element && (
+      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+      (element.visibility !== undefined && element.visibility !== VISIBILITY_ENUM['VALUE'])
+    ) }" class="textBox small" appearance="outline" *ngIf="element && (
+      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+      (element.visibility !== undefined && element.visibility != VISIBILITY_ENUM['LABEL'])
+    )">
+    <input maxlength="25" [type]="element.valRepresentation == 29 && hide ? 'password' : 'text'"
+      (input)="inputChanges($event)" [(ngModel)]="element.fValue" [disabled]="!element.canEdit" matInput
+      [disabled]="!element.canEdit || magicModeEnabled" [placeholder]="
         element.valRepresentation == 29 ? '*****' : element.placeHolder || ''
-      "
-      (change)="valueChanged(element.fValue)"
-    />
+      " (change)="valueChanged(element.fValue)" />
     <!-- <mat-icon
       *ngIf="element['1240'].valRepresentation == 11 && element.fIcon"
       [svgIcon]="element.fIcon"
       style="width: 1rem"
     ></mat-icon> -->
 
-    <mat-icon
-      *ngIf="element.valRepresentation == 29"
-      class="iconInTextBox"
-      [svgIcon]="hide ? 'visibilityOff' : 'visibilityOn'"
-      (click)="toggleVisibility()"
-    ></mat-icon>
+    <mat-icon *ngIf="element.valRepresentation == 29" class="iconInTextBox"
+      [svgIcon]="hide ? 'visibilityOff' : 'visibilityOn'" (click)="toggleVisibility()"></mat-icon>
 
-    <mat-icon
-      *ngIf="element.valRepresentation == 30"
-      class="iconInTextBox"
-      [svgIcon]="'copy'"
-      (click)="copyClicked(element)"
-    ></mat-icon>
+    <mat-icon *ngIf="element.valRepresentation == 30" class="iconInTextBox" [svgIcon]="'copy'"
+      (click)="copyClicked(element)"></mat-icon>
   </mat-form-field>
 </div>

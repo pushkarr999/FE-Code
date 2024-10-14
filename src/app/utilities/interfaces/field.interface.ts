@@ -1,4 +1,5 @@
 export default interface FieldInterface {
+  parentGridKey?: string;
   parent?: string;
   gridKey?: string;
   allowedView?: string[];
@@ -47,7 +48,8 @@ export default interface FieldInterface {
   isVisible?: any;
   isLoading?: boolean;
   valueOptions?: Array<{
-    // deviceTypeId?: any;
+    _id?: string;
+    name?: string;
     key: any;
     label?: string;
     fValue?: any;
@@ -142,4 +144,5 @@ export default interface FieldInterface {
   defaultView?: number;
   resourceId?: string;
   canvasId?: string;
+  affectee?: Array<string>;
 }

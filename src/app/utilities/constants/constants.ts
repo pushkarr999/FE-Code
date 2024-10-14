@@ -78,6 +78,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   34: 'WIDGETS',
   35: 'WIDGET_CARD',
   36: 'ICON_DROPDOWN',
+  37: 'TEXTAREA_WITH_CHIP',
+  38: 'LABEL_WITH_MULTI_CHECKBOX',
 };
 
 export const REV_VAL_REPRESENTATION = {
@@ -182,6 +184,17 @@ export const TYPE_ENUM_ICON: EnumInterface = {
 // 11 - count
 // 12 - collection
 // 13 - searchField
+// 14 - filter
+// LIST 100
+// TABS 101
+// SINGLE TAB 102
+// FORM 103
+// CONTAINER 104
+// ACCORDION 105
+// BUTTON 106
+// DUMMY 107
+// CANVAS COMPONENT 108
+// WIDGET 109
 
 export const valTypeData: { [key: number]: any } = {
   0: [
@@ -289,6 +302,8 @@ export const keysToInsertInsideScreen: string[] = [
   '_id',
   'fieldviews_id',
   'parent',
+  'disabled',
+  'parentGridKey',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -965,11 +980,11 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
+  list: [[], [], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
     ['0', '1', '4'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
-    [0, 1, 3, 4, 5, 6, 7, 8, 9],
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['14'], [0, 7, 4]],
   navbar: [['3'], ['12'], [12]],
@@ -1303,4 +1318,28 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   y: 0,
   cols: 2,
   rows: 4,
+};
+
+export const KEYS_WITH_BINDING_ON_KEY = {
+  viewmaps: ['source'],
+  fields: [
+    'create.condition.dependentField',
+    'edit.condition.dependentField',
+    'visible.condition.dependentField',
+    'update.condition.dependentField',
+    'parsing.db2ui.dependentField',
+    'parsing.ui2db.dependentField',
+    'parsing.device2db.dependentField',
+    'parsing.db2device.dependentField',
+    'read.condition.dependentField',
+    'relation.source',
+    'relation.queryKey',
+    'relation.projectionKey',
+    'relation.localKey',
+    'dbConfig.source',
+    'default.condition.dependentField',
+    'required.condition.dependentField',
+    'check.condition.dependentField',
+    'unique.condition.dependentField',
+  ],
 };

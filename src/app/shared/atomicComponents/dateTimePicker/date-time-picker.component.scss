@@ -7,9 +7,9 @@
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
-    width: 23ch;
-    max-width: 23ch;
-    min-width: 23ch;
+    width: 25ch;
+    max-width: 25ch;
+    min-width: 25ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
@@ -159,9 +159,21 @@
     height: inherit;
   }
 
+  // ::ng-deep
+  //   .mat-mdc-text-field-wrapper:not(
+  //     .mat-mdc-text-field-wrapper[disabled]
+  //   ):hover {
+  //   background-color: initial;
+  // }
+
   ::ng-deep .mat-mdc-text-field-wrapper:hover {
     background-color: var(--textbox-background-hover-color);
   }
+
+  // ::ng-deep .mat-mdc-text-field-wrapper .mat-icon.disabled:hover {
+  //   background-color: transparent !important; /* No hover effect on disabled icon */
+  //   cursor: not-allowed; /* Optional: change cursor style when disabled */
+  // }
 
   ::ng-deep .mdc-notched-outline {
     height: 100% !important;
@@ -192,6 +204,7 @@
   display: flex;
   height: 100%;
   cursor: pointer;
+  padding: 0;
 }
 
 //mat-menu css
@@ -236,4 +249,9 @@
 
 .timePicker {
   margin-inline: 0.5rem;
+}
+
+.inputBoxValue {
+  font-size: 0.75rem;
+  color: #6c757d !important;
 }

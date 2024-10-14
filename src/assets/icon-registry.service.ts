@@ -13,34 +13,46 @@ export class IconRegistryService {
   ) {}
   registerIconsFromSVG() {
     this.iconRegistry.addSvgIcon(
-      'defaultIcon',
+      'edit',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/EZCubeFinal.svg', //svg resource
-      ),
+        '../assets/images/circum_edit.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'listViewFail',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/listViewFail.svg' //svg resource
+      )
     );
     this.iconRegistry.addSvgIcon(
       'defaultIcon',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/EZCubeFinal.svg', //svg resource
-      ),
+        '../assets/images/EZCubeFinal.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'defaultIcon',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/EZCubeFinal.svg' //svg resource
+      )
     );
     this.iconRegistry.addSvgIcon(
       'energyParameters',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/EnergyParameters.svg', //svg resource
-      ),
+        '../assets/images/EnergyParameters.svg' //svg resource
+      )
     );
     this.iconRegistry.addSvgIcon(
       'users',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/Users.svg', //svg resource
-      ),
+        '../assets/images/Users.svg' //svg resource
+      )
     );
     this.iconRegistry.addSvgIcon(
       'roles',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/Roles.svg', //svg resource
-      ),
+        '../assets/images/Roles.svg' //svg resource
+      )
     );
     this.iconRegistry.addSvgIcon(
       'edit',
@@ -858,6 +870,12 @@ export class IconRegistryService {
       'searchbar_filter',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/searchbar_filter.svg' //svg resource
+      )
+    );
+    this.iconRegistry.addSvgIcon(
+      'smallLoader',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/smallLoader.svg' //svg resource
       )
     );
   }

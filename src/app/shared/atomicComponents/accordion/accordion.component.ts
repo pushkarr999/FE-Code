@@ -470,10 +470,11 @@ export class AccordionComponent implements AfterViewInit {
                 users_id: userCredentials.userId,
                 roles_id: userCredentials.roleId,
                 collection: 'fieldviews',
-                query: [
-                  ['_id', 'in', [element.fieldviews_id]],
-                  // more array can be added
-                ],
+                // query: [
+                //   ['_id', 'in', [element.fieldviews_id]],
+                //   // more array can be added
+                // ],
+                resourceIds: [element.fieldviews_id],
               };
             } else if (fieldType == 'field') {
               data = {
@@ -481,10 +482,11 @@ export class AccordionComponent implements AfterViewInit {
                 users_id: userCredentials.userId,
                 roles_id: userCredentials.roleId,
                 collection: 'fields',
-                query: [
-                  ['_id', 'in', [element._id]],
-                  // more array can be added
-                ],
+                // query: [
+                //   ['_id', 'in', [element._id]],
+                //   // more array can be added
+                // ],
+                resourceIds: [element._id],
               };
             }
             this.backendService.delete(data).subscribe(
@@ -492,15 +494,14 @@ export class AccordionComponent implements AfterViewInit {
                 console.log('!! response from delete', result);
                 let removedFieldViewId = false;
 
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isSuccess: true,
-                    title: 'Deleted Successfully',
-                  },
-                });
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    result.data || [{ isSuccess: true }],
+                    'Deleted Successfully',
+                    'Delete'
+                  )
+                );
                 // this.completeViewMap = this.commonService.getCompleteViewMap();
                 console.log(' this.completeViewMap ', this.viewMap);
                 // this.getViewMap();
@@ -562,7 +563,11 @@ export class AccordionComponent implements AfterViewInit {
                       // this.notifyMain();
                       this.snackBar.openFromComponent(
                         ToasterComponent,
-                        showAPIStatus(result.data, result.message)
+                        showAPIStatus(
+                          result.data || [{ isSuccess: true }],
+                          result.message || result.body.message,
+                          'Update'
+                        )
                       );
                     },
                     (error: any) => {
@@ -577,15 +582,10 @@ export class AccordionComponent implements AfterViewInit {
               },
               (error: any) => {
                 console.log('!! error from delete', error);
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isError: true,
-                    title: error.error.message,
-                  },
-                });
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], error.error.message, 'Delete')
+                );
               }
             );
           }
@@ -961,7 +961,10 @@ export class AccordionComponent implements AfterViewInit {
         console.log('!! response from updateAPI', fieldViewResult);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus(fieldViewResult.data, fieldViewResult.message)
+          showAPIStatus(
+            fieldViewResult.data || [{ isSuccess: true }],
+            fieldViewResult.message
+          )
         );
       },
       (error: any) => {
@@ -1027,15 +1030,14 @@ export class AccordionComponent implements AfterViewInit {
     this.backendService.createSchema(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'create'
+          )
+        );
         // let fields_id=result.result.modal[0]._id;
         // fieldViews={...fieldViews,fields_id: fields_id}
         console.log('FIELDVIEW IN CREATEFIELDVIEW', fieldViews);
@@ -1044,15 +1046,10 @@ export class AccordionComponent implements AfterViewInit {
       (error) => {
         console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'create')
+        );
         console.log('search error: ', error);
       }
     );
@@ -1308,15 +1305,14 @@ export class AccordionComponent implements AfterViewInit {
             this.backendService.updateAPI(fieldViewData).subscribe(
               (fieldViewResult: any) => {
                 console.log('!! response from updateAPI', fieldViewResult);
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isSuccess: true,
-                    title: fieldViewResult.message,
-                  },
-                });
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    fieldViewResult.data || [{ isSuccess: true }],
+                    fieldViewResult.message,
+                    'Update'
+                  )
+                );
                 if (this.accordionChangeDueToDelete) {
                   this.totalChangeEventsAfterAccordionDelete--;
                   if (this.totalChangeEventsAfterAccordionDelete == 0) {
@@ -1335,15 +1331,10 @@ export class AccordionComponent implements AfterViewInit {
               (error: any) => {
                 console.log('!! error from updateAPI', error);
                 this.commonService.setMagicModeLoaderListener(false);
-                this.snackBar.openFromComponent(ToasterComponent, {
-                  duration: 5000,
-                  horizontalPosition: 'start',
-                  verticalPosition: 'bottom',
-                  data: {
-                    isError: true,
-                    title: error.error.message,
-                  },
-                });
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], error.error.message, 'Update')
+                );
                 console.log('error while updating', error);
               }
             );
@@ -1408,28 +1399,22 @@ export class AccordionComponent implements AfterViewInit {
         };
 
         this.insertInViewMap(viewMapObj, field, result.data[0].data);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Create'
+          )
+        );
       },
       (error) => {
         console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Create')
+        );
       }
     );
   }
@@ -1534,28 +1519,22 @@ export class AccordionComponent implements AfterViewInit {
           this.modelWidgetDropped = false;
           this.accordionChanged(this.changedItems);
         }
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Update'
+          )
+        );
       },
       (error) => {
         console.log('!! error from updateAPI', error);
         this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Update')
+        );
       }
     );
 
@@ -1592,28 +1571,22 @@ export class AccordionComponent implements AfterViewInit {
       (result: any) => {
         console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.data[0].data);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Create'
+          )
+        );
       },
       (error) => {
         console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Create')
+        );
       }
     );
   }
@@ -1664,15 +1637,10 @@ export class AccordionComponent implements AfterViewInit {
     }
   }
   throwError(message: string) {
-    this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 5000,
-      horizontalPosition: 'start',
-      verticalPosition: 'bottom',
-      data: {
-        isError: true,
-        title: message,
-      },
-    });
+    this.snackBar.openFromComponent(
+      ToasterComponent,
+      showAPIStatus([], message)
+    );
   }
   createExistingFieldViews(itemComponent: any, item: any) {
     let fieldId: string = item.key;
@@ -1687,7 +1655,7 @@ export class AccordionComponent implements AfterViewInit {
 
         layout: item.layout,
         theme: {
-          'font-size': '12px !important',
+          // 'font-size': '12px !important',
           'font-weight': '400',
         },
         canEdit: true,
@@ -1739,27 +1707,21 @@ export class AccordionComponent implements AfterViewInit {
           result.savedData,
           'existingField'
         );
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isSuccess: true,
-            title: result.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus(
+            result.data || [{ isSuccess: true }],
+            result.message,
+            'Create'
+          )
+        );
       },
       (error) => {
         console.log('!! error from write', error);
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: error.error.message,
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'Create')
+        );
       }
     );
   }

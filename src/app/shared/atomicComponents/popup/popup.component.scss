@@ -10,6 +10,10 @@
     height: 2.5rem;
     // border-bottom: 1px solid var(--Colors-Outlines-divider, #eaf1f8);
   }
+  .popupHeaderUC {
+    background-color: #eaf1f8;
+    height: 2.5rem;
+  }
   .popupBody {
     flex-grow: 2;
   }
@@ -19,6 +23,11 @@
     background-color: #282b2e;
 
     // border-top: 1px solid var(--Colors-Outlines-divider, #eaf1f8);
+  }
+  .popupFooterUC {
+    height: 2.5rem;
+    background-color: #ffffff;
+    border-top: 1px solid #eaf1f8;
   }
 }
 

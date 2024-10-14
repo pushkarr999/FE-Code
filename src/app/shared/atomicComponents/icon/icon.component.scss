@@ -7,15 +7,15 @@
   display: block;
 }
 
-.hoverIcon{
+.hoverIcon {
   // background: red;
   position: relative;
   height: 24px;
   width: 24px;
   z-index: 1;
 }
-.hoverIcon::before{
-  content: '';
+.hoverIcon::before {
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -25,14 +25,14 @@
 }
 
 .hoverIcon:hover::before {
-  background-color: #F8F9FA;
+  background-color: #f8f9fa;
   border-radius: 4px;
-  transform: translate(0px, 8px)
+  transform: translate(0px, 8px);
 }
 .hoverIcon:active:before {
-  background-color: #E9ECEF;
+  background-color: #e9ecef;
   border-radius: 4px;
-  transform: translate(0px, 8px)
+  transform: translate(0px, 8px);
 }
 
 //this is for mat menu
@@ -53,8 +53,6 @@
       stroke: #326ee9 !important;
       transform-origin: center;
       transform: rotate(180deg);
-      transition: transform 0.3s ease; 
-
     }
   }
 }

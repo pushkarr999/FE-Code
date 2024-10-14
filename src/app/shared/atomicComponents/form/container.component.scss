@@ -4,7 +4,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 1rem;
+  margin: 1.5rem;
   background-color: #ffffff;
 
   // gap: 1rem;
@@ -39,7 +39,7 @@
 
 .fillElement {
   height: calc(100% - 1rem);
-  width: calc(100% - 2rem);
+  width: calc(100% - 1.5rem);
 }
 
 ::ng-deep .grid-stack-placeholder > .placeholder-content {

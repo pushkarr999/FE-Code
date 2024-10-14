@@ -1,4 +1,10 @@
-import { AfterViewInit, Component, Input } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from '@angular/core';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -9,6 +15,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class PaginatorComponent implements AfterViewInit {
   @Input() element!: FieldInterface & { page_type: string };
+  @Output() emitPage: EventEmitter<number> = new EventEmitter<number>();
+
   itemPerPage: number = 10;
   itemCount: number = 20;
   pageNumber: number = 1;
@@ -63,6 +71,7 @@ export class PaginatorComponent implements AfterViewInit {
       } else {
         this.commonService.changePage(this.pageNumber + 1);
       }
+      this.emitPage.emit(+1);
     }
   }
   goPreviousPage(event: MouseEvent, shouldNotNavigate: boolean) {
@@ -86,6 +95,7 @@ export class PaginatorComponent implements AfterViewInit {
       } else {
         this.commonService.changePage(this.pageNumber - 1);
       }
+      this.emitPage.emit(-1);
     }
   }
 }
