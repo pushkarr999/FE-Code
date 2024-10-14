@@ -231,6 +231,11 @@ export class ExpressionComponent implements OnInit {
     if (valueOptions) {
       valueOption = valueOption;
     }
+    if((field.label=='Field'||field.label=='Operator')&&field.type==undefined){
+      console.log("inside this if in expression comp",field.type);
+      field.type=4
+      
+    }
     if (type !== undefined && field.valueOptions && field.label == 'Operator') {
       valueOption = field.valueOptions?.filter((value: any, index: number) => {
         if (value.types && value.types.length > 0) {
@@ -239,15 +244,15 @@ export class ExpressionComponent implements OnInit {
           } else {
             return false;
           }
-
+          
           // const typeIndex = value.types.findIndex((valueType: any) => {
-          //   // [0,1,2,3]
-          //   return valueType == type;
-          // });
-          // if (typeIndex == -1) {
-          //   valueOption?.splice(index, 1);
-          // }
-        } else {
+            //   // [0,1,2,3]
+            //   return valueType == type;
+            // });
+            // if (typeIndex == -1) {
+              //   valueOption?.splice(index, 1);
+              // }
+            } else {
           return true;
         }
       });
@@ -257,8 +262,12 @@ export class ExpressionComponent implements OnInit {
       item.operator = fValue;
     }
 
-    return { ...field, valueOptions: valueOption, fValue: fValue, type: type };
+    return { ...field, valueOptions: valueOption, fValue: fValue, type: type , visibility: 2, theme:this.dropdownStyle};
   }
+  dropdownStyle: any = {
+    'flex-direction': 'column',
+    'gap': '0.5rem'
+  };
 
   findMatchingKey(array: any, fvalue: string): string {
     // for (let obj of structuredClone(array)) {

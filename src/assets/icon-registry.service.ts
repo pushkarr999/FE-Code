@@ -566,7 +566,12 @@ export class IconRegistryService {
         '../assets/images/boolean.svg' //svg resource
       )
     );
-
+    this.iconRegistry.addSvgIcon(
+      'ucExprAdd',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/mm-icon-add.svg' //svg resource
+      )
+    );
     this.iconRegistry.addSvgIcon(
       'magicAdd',
       this.sanitizer.bypassSecurityTrustResourceUrl(

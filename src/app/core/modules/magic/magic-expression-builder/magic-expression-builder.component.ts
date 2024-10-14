@@ -344,7 +344,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         field: '_id',
         operator: 'eq',
         value: '0000001',
-        valRepresentation: 11,
+        valRepresentation: 11
       };
     }
     this.expressionBuilderArray = structuredClone(this.expressionBuilderArray); //this is to trigger ngOnCHanges in expression component

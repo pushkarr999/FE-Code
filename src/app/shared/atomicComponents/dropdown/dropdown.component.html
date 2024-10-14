@@ -1,5 +1,5 @@
 <!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
-<div class="dropdownContainer" *ngIf="!isIcon">
+<div class="dropdownContainer" [customStyle]="element" *ngIf="!isIcon">
   <div class="labelAndIcon" *ngIf="element && (
       (element[1240] && element[1240].visibility !== undefined && element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
       (element.visibility !== undefined && element.visibility !== VISIBILITY_ENUM['VALUE'])

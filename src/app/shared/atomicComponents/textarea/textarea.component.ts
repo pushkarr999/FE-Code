@@ -83,9 +83,9 @@ export class TextareaComponent implements ControlValueAccessor {
   }
   else if(!this.magicModeEnabled){
     this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
-      height: '48.813rem', // 55rem
-      width: '74.75rem', // 35rem
-      panelClass: 'custom-panel-class',
+      height: '79.53%', // 55rem
+      width: '79.1%', // 35rem
+      panelClass: '',
       data: { element: this.selectedElement },
     }) as any;
   }

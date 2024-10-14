@@ -110,3 +110,41 @@
     background-color: #26292b;
   }
 }
+.expressionIconUC {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  align-items: center;
+
+  .matIcon {
+    height: 0.875rem;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  .matIcon:hover {
+    background-color: #F8F9FA;
+  }
+  .matIcon:active {
+    background-color: #E9ECEF;
+  }
+  .childExpressionAdd {
+    height: 1.5rem;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .childExpressionAdd:hover {
+    background-color: #F8F9FA;
+  }
+  .childExpressionAdd:active {
+    background-color: #E9ECEF;
+  }
+  .childExpressionUC {
+   
+  }
+  .childExpressionUC:hover {
+    background-color: #F8F9FA;
+  }
+  .childExpressionUC:active {
+    background-color: #E9ECEF;
+  }
+}
