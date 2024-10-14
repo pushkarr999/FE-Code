@@ -5,6 +5,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
+import { showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -17,7 +18,7 @@ export class SignInWithLinkComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   emailElement: FieldInterface = {
@@ -60,37 +61,31 @@ export class SignInWithLinkComponent {
         'inside sign in with link',
         emailElement,
         isEmailInvalid,
-        data,
+        data
       );
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
           this.isLoading = false;
           console.log('!! response from sendLink', result);
           this.commonService.setAuthDetail(data);
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: result.body.message,
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.body.message,
+              'sendMail'
+            )
+          );
           this.router.navigateByUrl('verifyMail');
         },
         (error: any) => {
           this.isLoading = false;
           console.log('!! error from sendLink', error);
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: error.error.message,
-            },
-          });
-        },
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message, 'sendMail')
+          );
+        }
       );
     }
   }

@@ -209,7 +209,6 @@ export class MagicNavigationComponent implements OnInit {
       });
     this.collectionChangedFlag = false;
   }
-
   collectionChanged(event: Event) {
     console.log('$event ', event);
     console.log(
@@ -237,11 +236,6 @@ export class MagicNavigationComponent implements OnInit {
       console.log('$NAVBAR: ', Keys);
       this.navigationType.valueOptions = [];
       Keys.forEach((key) => {
-        // {
-        //   key: 'type1',
-        //   label: 'ILM',
-        //   canEdit: false,
-        // },
         console.log('$NAVBAR:  ', navBar[key]);
         if (!!navBar[key] && !!navBar[key][1240]) {
           const newType: any = {

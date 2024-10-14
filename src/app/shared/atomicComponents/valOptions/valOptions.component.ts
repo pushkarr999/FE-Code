@@ -33,7 +33,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-popup',
+  selector: 'app-valOptions',
   templateUrl: './valOptions.component.html',
   styleUrls: ['./valOptions.component.scss'],
 })
@@ -45,7 +45,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
     private commonService: CommonService,
-    private backendService: BackendService,
+    private backendService: BackendService
   ) {}
 
   labels: { id: number; label: string; key: string; edit: boolean }[] = [
@@ -63,6 +63,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     // { id:12, label: 'Option 12', key: 'key12', edit: false },
   ];
 
+  valueType: string = 'integer';
   isBodyLoading!: boolean;
   isLoading: Boolean = true;
   @ViewChild('scrollMe') private scrollMe!: ElementRef;
@@ -326,6 +327,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   };
 
   ngOnInit(): void {
+    console.log('elementdata', this.elementData);
     //get labels from localstorage
     // const storedLabels = localStorage.getItem('labels');
     // if (storedLabels) {
@@ -384,7 +386,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     console.log(
       'element data in pop up component',
       exisitingLabels,
-      this.labels,
+      this.labels
     );
   }
   ngAfterViewInit(): void {
@@ -523,7 +525,14 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     this.currentEditLabel.edit = false;
     this.editMode = false;
     this.editCount = 0;
-    localStorage.setItem('labels', JSON.stringify(this.labels));
+
+    if (this.valueType == 'string') {
+    }
+    if (this.valueType == 'integer') {
+    }
+    if (this.valueType == 'boolean') {
+    }
+    // localStorage.setItem('labels', JSON.stringify(this.labels));
     if (this.labels.length > 0) {
       this.commonService.setCodeUpdate(this.labels);
       this.dialogRef.close({
@@ -580,18 +589,24 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       let excludingSelf = this.labels.filter((item) => item.key !== label.key);
 
       if (
-        excludingSelf.some(
-          (item) => item.label.toLowerCase() === this.labelEdit.toLowerCase(),
-        ) ||
-        excludingSelf.some(
-          (item) => item.key.toLowerCase() === this.labelEdit.toLowerCase(),
-        )
+        excludingSelf.some((item) => {
+          const labelString = item.label != null ? String(item.label) : '';
+          return (
+            labelString.toLowerCase() === String(this.labelEdit).toLowerCase()
+          );
+        }) ||
+        excludingSelf.some((item) => {
+          const keyString = item.key != null ? String(item.key) : '';
+          return (
+            keyString.toLowerCase() === String(this.labelEdit).toLowerCase()
+          );
+        })
       ) {
         this.invalidEditLabel = true;
         this.invalidEditKey = false;
         console.log(
           'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel,
+          this.invalidEditLabel
         );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -606,12 +621,17 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           },
         });
       } else if (
-        excludingSelf.some(
-          (item) => item.key.toLowerCase() === this.keyEdit.toLowerCase(),
-        ) ||
-        excludingSelf.some(
-          (item) => item.label.toLowerCase() === this.keyEdit.toLowerCase(),
-        )
+        excludingSelf.some((item) => {
+          const keyString = item.key != null ? String(item.key) : '';
+          return keyString.toLowerCase() === String(this.keyEdit).toLowerCase();
+        }) ||
+        excludingSelf.some((item) => {
+          const labelString = item.label != null ? String(item.label) : '';
+          console.log('labelString', labelString);
+          return (
+            labelString.toLowerCase() === String(this.keyEdit).toLowerCase()
+          );
+        })
       ) {
         console.log('duplicate edit key');
         this.invalidEditKey = true;
@@ -655,9 +675,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       console.log('Labels in some');
 
       if (
-        this.labels.some(
-          (item) => item.label.toLowerCase() === this.label.toLowerCase(),
-        )
+        this.labels.some((item) => {
+          const labelString = item.label != null ? String(item.label) : '';
+          return labelString.toLowerCase() === String(this.label).toLowerCase();
+        })
       ) {
         console.log('duplicate inputlabel matching label');
         this.invalidLabel = true;
@@ -674,9 +695,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           },
         });
       } else if (
-        this.labels.some(
-          (item) => item.key.toLowerCase() === this.label.toLowerCase(),
-        )
+        this.labels.some((item) => {
+          const keyString = item.key != null ? String(item.key) : '';
+          return keyString.toLowerCase() === String(this.label).toLowerCase();
+        })
       ) {
         console.log('duplicate inputlabel matching key');
         this.invalidLabel = true;
@@ -743,7 +765,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   drop(
     event: CdkDragDrop<
       { id: number; label: string; key: string; edit: boolean }[]
-    >,
+    >
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }

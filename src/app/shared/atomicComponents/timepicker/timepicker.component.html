@@ -1,56 +1,45 @@
-<mat-form-field
-  [(ngModel)]="element.fValue"
-  class="timePicker"
-  appearance="outline"
->
-  <input
-    id="hours"
-    matInput
-    #hoursInput
-    [(ngModel)]="hours"
-    type="text"
-    class="form-control"
-    placeholder="HH"
-    (input)="validateInput('hours', $event)"
-    (click)="focusInput($event)"
-    [disabled]="magicModeEnabled"
-  />
-  :
-  <input
-    id="minutes"
-    matInput
-    #minutesInput
-    [(ngModel)]="minutes"
-    type="text"
-    class="form-control"
-    placeholder="MM"
-    (input)="validateInput('minutes', $event)"
-    (click)="focusInput($event)"
-    (keydown)="backSpace('minutes', $event)"
-  />
-  :
-  <input
-    id="seconds"
-    matInput
-    #secondsInput
-    [(ngModel)]="secs"
-    type="text"
-    class="form-control"
-    placeholder="SS"
-    (input)="validateInput('secs', $event)"
-    (click)="focusInput($event)"
-    (keydown)="backSpace('secs', $event)"
-  />
-  <input
-    id="meridian"
-    matInput
-    #meridianInput
-    [(ngModel)]="meridian"
-    type="text"
-    placeholder="AM/PM"
-    class="marginLeft"
-    (input)="validateAM($event); validateInput('meridian', $event)"
-    (click)="focusInput($event)"
-    (keydown)="backSpace('meridian', $event)"
-  />
-</mat-form-field>
+<div class="timeContainer">
+
+
+  <label class="timeLabel" *ngIf="  element && (
+    (element[1240] && element[1240].visibility !== undefined && element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+    (element.visibility !== undefined && element.visibility != VISIBILITY_ENUM['VALUE'])
+  )" [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
+    }}<span *ngIf="
+      element.label &&
+      element.label.length > 0 &&
+      element && (
+    (element[1240] && element[1240].visibility !== undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+    (element.visibility !== undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
+  )
+    ">
+      : </span><mat-icon *ngIf="
+      element.label &&
+      element.label.length > 0 &&
+      element.help &&
+      element && (
+    (element[1240] && element[1240].visibility !== undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+    (element.visibility !== undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
+  )
+    " [svgIcon]="'tooltip'" style="width: 1rem; align-items: center" [customToolTip]="element.help"></mat-icon></label>
+
+
+  <mat-form-field [(ngModel)]="element.fValue" class="timePicker" appearance="outline">
+    <input id="hours" matInput #hoursInput [(ngModel)]="hours" type="text" class="form-control" placeholder="HH"
+      (input)="validateInput('hours', $event)" (click)="focusInput($event)"
+      [disabled]="magicModeEnabled || !element.canEdit" />
+    :
+    <input id="minutes" matInput #minutesInput [(ngModel)]="minutes" type="text" class="form-control" placeholder="MM"
+      (input)="validateInput('minutes', $event)" (click)="focusInput($event)" (keydown)="backSpace('minutes', $event)"
+      [disabled]="magicModeEnabled || !element.canEdit" />
+    :
+    <input id="seconds" matInput #secondsInput [(ngModel)]="secs" type="text" class="form-control" placeholder="SS"
+      (input)="validateInput('secs', $event)" (click)="focusInput($event)" (keydown)="backSpace('secs', $event)"
+      [disabled]="magicModeEnabled || !element.canEdit" />
+    <input id="meridian" matInput #meridianInput [(ngModel)]="meridian" type="text" placeholder="AM/PM"
+      class="marginLeft" (input)="validateAM($event); validateInput('meridian', $event)" (click)="focusInput($event)"
+      (keydown)="backSpace('meridian', $event)" [disabled]="magicModeEnabled || !element.canEdit" />
+  </mat-form-field>
+
+
+</div>

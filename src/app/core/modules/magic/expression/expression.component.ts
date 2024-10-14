@@ -30,6 +30,7 @@ export class ExpressionComponent implements OnInit {
   @Input() isParent: boolean = true;
   collection!: string;
   activatedRouteSubscription!: Subscription;
+  isMagicMode:boolean=false;
   operator: FieldInterface = {
     label: 'And / &',
     data: [
@@ -114,7 +115,7 @@ export class ExpressionComponent implements OnInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   ngOnDestroy() {
@@ -131,7 +132,7 @@ export class ExpressionComponent implements OnInit {
             },
             exp,
             'field',
-            true,
+            true
           );
       });
     } else {
@@ -141,11 +142,12 @@ export class ExpressionComponent implements OnInit {
         },
         this.expression,
         'field',
-        true,
+        true
       );
     }
   }
   ngOnInit(): void {
+    this.isMagicMode=this.commonService.getMagicMode()
     this.fieldELement.valueOptions = this.existingFields;
     console.log('EXPRESSIONCOMPON ', this.expression);
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -153,7 +155,7 @@ export class ExpressionComponent implements OnInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      },
+      }
     );
     // if (!Array.isArray(this.expression[1])) {
     //   // this.showParentOperator = false;
@@ -176,7 +178,7 @@ export class ExpressionComponent implements OnInit {
             },
             exp,
             'field',
-            true,
+            true
           );
       });
     } else {
@@ -186,7 +188,7 @@ export class ExpressionComponent implements OnInit {
         },
         this.expression,
         'field',
-        true,
+        true
       );
     }
   }
@@ -201,7 +203,7 @@ export class ExpressionComponent implements OnInit {
       this.expression.expression.length > 0
     ) {
       const currentIndex = element.data.findIndex(
-        (option: any) => option.value === element.value,
+        (option: any) => option.value === element.value
       );
       const nextIndex = (currentIndex + 1) % element.data.length; // Calculate the next index in a circular manner
 
@@ -218,9 +220,9 @@ export class ExpressionComponent implements OnInit {
     fValue: string,
     valueOptions?: any[],
     type?: string,
-    item?: any,
+    item?: any
   ): any {
-    // console.log('fiedl ', field, fValue, valueOptions, type);
+    console.log('return field fiedl ', field, fValue, valueOptions, type);
     // const newField = structuredClone(field);
     if (valueOptions && valueOptions?.length > 0) {
       field['valueOptions'] = valueOptions;
@@ -374,7 +376,7 @@ export class ExpressionComponent implements OnInit {
       'isParent ',
       this.isParent,
       index,
-      structuredClone(this.expression),
+      structuredClone(this.expression)
     );
 
     if (this.isParent) {

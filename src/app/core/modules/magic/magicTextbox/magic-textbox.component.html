@@ -1,12 +1,12 @@
-<div class="magictextboxContainer">
+<div [ngClass]="isMagicMode?'magictextboxContainer':'magictextboxContainerUC'">
   <label
-    class="magicTexboxLabel"
+    
     *ngIf="element.label && element.label.length > 0"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
+    [ngClass]="{ 'disabled-label': !element.canEdit, 'magicTexboxLabel': isMagicMode, 'magicTexboxLabelUC':!isMagicMode}"
     >{{ element.label
     }}<span
       *ngIf="element.label && element.label.length > 0"
-      class="magicTexboxLabel"
+     [ngClass]="isMagicMode?'magicTexboxLabel':'magicTexboxLabelUC'"
       >:</span
     ></label
   >
@@ -14,8 +14,10 @@
     [ngClass]="{
       maxWidth: element.visibility != 3,
       disabled: !element.canEdit,
+      'textBox':isMagicMode,
+      'textBoxUC':!isMagicMode 
     }"
-    class="textBox small"
+    class="small"
     appearance="outline"
   >
     <mat-icon
@@ -23,8 +25,8 @@
       [svgIcon]="element.fIcon"
       style="width: 1rem"
     ></mat-icon>
+    <!-- REMOVED 25 chaaracter limitation , limitation will be from backend -->
     <input
-      maxlength="25"
       [type]="element.type === 1 || element.type === 2 ? 'number' : 'text'"
       (keydown)="onKeyDown($event)"
       [ngClass]="{ disabled: !element.canEdit }"

@@ -1,8 +1,19 @@
-import { group } from '@angular/animations';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  QueryList,
+  ViewChild,
+  ViewChildren,
+} from '@angular/core';
+import { MatExpansionPanel } from '@angular/material/expansion';
 import { MatTableDataSource } from '@angular/material/table';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { IGroupBy } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { TableComponent } from '../table/table.component';
 
 @Component({
   selector: 'app-table-group-by',
@@ -24,6 +35,9 @@ export class TableGroupByComponent {
   @Output() panelOpenedEvent = new EventEmitter<any>();
   @Output() panelClosedEvent = new EventEmitter<any>();
 
+  @ViewChildren('groupByPanel')
+  expansionPanels!: QueryList<ElementRef>;
+
   parentHeight = 0;
   expanded = false;
   isPanelClosing = false;
@@ -33,6 +47,7 @@ export class TableGroupByComponent {
     console.log(
       'Data source in table groupby ',
       structuredClone(this.dataSource),
+      this.expansionPanels
     );
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
@@ -45,8 +60,13 @@ export class TableGroupByComponent {
 
     console.log(
       '$tablegroup Group while panel opened ',
-      structuredClone($group),
+      structuredClone($group)
     );
+
+    if ($group.check) {
+      this.setAutoScroll($group);
+    }
+
     console.log('Group while panel opened not structuredclone ', $group);
     // this.panelOpenedEvent.emit(group);
 
@@ -73,7 +93,7 @@ export class TableGroupByComponent {
 
     this.updateAllHeights(true, group);
     console.log('dataaa', this.dataSource);
-
+    if (group.childs) delete group.childs;
     // // this.updateParentHeights(group);
     // console.log('closedd');
 
@@ -91,102 +111,14 @@ export class TableGroupByComponent {
     }
   }
 
-  //   console.log('updated fvalue started updating table height');
-  //   let baseHeight = node.childs?.type === 'group' ? 55 : node.childs?.type === 'list' ? 64 : 55;
-
-  // updateTableHeight(node: any, isClosing: boolean, group: any): number {
-  //   // let baseHeight = node.childs?.type === 'group' ? 55 : node.childs?.type === 'list' ? 64 : 55;
-  //   let baseHeight = 55
-
-  //   // If the node has no children or child data is empty
-  //   if (!node.childs || node.childs.data.length === 0) {
-  //     node.parentHeight = baseHeight;
-  //     return node.parentHeight;
-  //   }
-
-  //   let totalHeight = 0;
-
-  //   for (let child of node.childs.data) {
-  //     console.log('baase before', structuredClone(group), structuredClone(child),);
-
-  //     if (group && group.value === child.value && group.parent === child.parent) {
-  //       // If the group being closed is found, set its height to base height
-  //       child.parentHeight = baseHeight;
-  //       totalHeight += baseHeight;  // Add base height to parent's total height
-  //       console.log('baase', structuredClone(group), structuredClone(child), baseHeight,'increasing by:'+baseHeight);
-  //     } else {
-  //       // For other children, recursively calculate the height
-  //       totalHeight += this.updateTableHeight(child, isClosing, group);
-  //       console.log('baase accumulator',totalHeight);
-
-  //     }
-  //   }
-
-  //   // Update the parent's height by summing the children's heights
-  //   node.parentHeight = totalHeight;
-  // console.log('baase final height: ' + node.parentHeight );
-
-  //   return node.parentHeight + 55; // Add padding/buffer (55) to the parent's height
-  // }
-
-  // updateTableHeight(node: any, isClosing: boolean, group: any): number {
-  //   let baseHeight = 55;
-
-  //   // If the node has no children or child data is empty
-  //   if (!node.childs || node.childs.data.length === 0) {
-  //     node.parentHeight = baseHeight;
-  //     return node.parentHeight;
-  //   }
-
-  //   let totalHeight = 0;
-
-  //   for (let child of node.childs.data) {
-  //     console.log('baase before', structuredClone(group), structuredClone(child));
-
-  //     if (group && group.value === child.value && group.parent === child.parent) {
-  //       // If the group being closed is found, set its height to base height and its child's height to 0
-  //       child.parentHeight = baseHeight;
-  //       totalHeight += baseHeight;
-  //       console.log('baase', structuredClone(group), structuredClone(child), baseHeight,'increasing by:'+baseHeight);
-
-  //       // Recursively set the height of all child elements to 0
-  //       if (isClosing) {
-  //         this.setChildHeightsToZero(child);
-  //         console.log('baasechild height 0');
-
-  //       }
-  //     } else {
-  //       // For other children, recursively calculate the height
-  //       totalHeight += this.updateTableHeight(child, isClosing, group);
-  //       console.log('baase accumulator',totalHeight);
-
-  //     }
-  //   }
-
-  //   // Update the parent's height by summing the children's heights
-  //   node.parentHeight = totalHeight;
-  // console.log('baase final height: ' + node.parentHeight );
-
-  //   return node.parentHeight + 55; // Add padding/buffer (55) to the parent's height
-  // }
-
-  // setChildHeightsToZero(node: any) {
-  //   if (node.childs && node.childs.data.length > 0) {
-  //     for (let child of node.childs.data) {
-  //       child.parentHeight = 0; // Set child height to 0
-  //       this.setChildHeightsToZero(child); // Recursively set height of nested children to 0
-  //     }
-  //   }
-  // }
-
   updateTableHeight(node: any, isClosing: boolean, group: any): number {
     const baseHeight = 55;
 
     if (!node.childs || node.childs.data.length === 0) {
-      if (node.type == 'group') {
+      if (node.sfg_type == 'group') {
         node.parentHeight = baseHeight;
-      } else if (node.type == 'list') {
-        node.parentHeight = 35;
+      } else if (node.sfg_type == 'list') {
+        node.parentHeight = 33;
         console.log('baaseeeeeeeee', node);
       } else {
         node.parentHeight = baseHeight;
@@ -220,7 +152,7 @@ export class TableGroupByComponent {
     node.parentHeight = totalHeight;
     console.log('baase final height: ' + node.parentHeight);
     // If not closing, add the base height, otherwise use only the totalHeight
-    if (node.type == 'group') return totalHeight + baseHeight;
+    if (node.sfg_type == 'group') return totalHeight + baseHeight;
     else return totalHeight;
   }
 
@@ -252,10 +184,10 @@ export class TableGroupByComponent {
   callCta(element: any) {}
 
   getGroupElement(group: any) {
-    return { ...group, ...group.paginator };
+    return { ...group, ...group.paginator, page_type: 'group' };
   }
 
-  openPanel($event: Event, $group: any) {
+  openPanel($event: Event, $group: any, index: number) {
     if (this.isPanelClosing) {
       // Prevent the click event from firing if the panel is closing
       this.isPanelClosing = false;
@@ -263,16 +195,20 @@ export class TableGroupByComponent {
     }
     console.log(
       '$tablegroup closingpanel emitting from tablegb ',
-      $group.check,
+      $group.check
     );
     $event.stopPropagation();
     $group['paginator'] = {
       fValue: $group.count,
-      itemPerPage: 5,
+      itemPerPage:
+        this.commonService.getItemsPerPage() != undefined
+          ? this.commonService.getItemsPerPage()
+          : 10,
       pageNumber: 1,
       type: 'group',
     };
     console.log('$group by', structuredClone($group.check));
+    // this.updateAllHeights(false, null);
     if (!$group.check) {
       // $group.check=structuredClone($group.check)
       if ($group.parent == undefined) {
@@ -280,11 +216,29 @@ export class TableGroupByComponent {
         this.commonService.setPreviousSelectedGroupBy(null);
       }
       console.log('setting expansion group', $group);
-
       this.commonService.setExpansionOpenGroupBy($group);
 
       // }
       // this.expanded = true;
+    }
+  }
+
+  setAutoScroll($group: IGroupBy) {
+    setTimeout(() => {
+      // const panel = this.expansionPanels.toArray()[index].nativeElement;
+      const panel = document.getElementById($group.g_id);
+      this.scrollToPanel(panel as HTMLElement);
+      console.log('Panel open clicked ', panel);
+
+      if (panel) {
+        panel.focus();
+      }
+    }, 500);
+  }
+
+  scrollToPanel(panel: HTMLElement) {
+    if (panel) {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 }

@@ -6,6 +6,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
+import { showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -46,7 +47,7 @@ export class LoginComponent implements OnInit {
     private snackbar: MatSnackBar,
     private router: Router,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     // this.callLoginApi();
@@ -103,43 +104,38 @@ export class LoginComponent implements OnInit {
           //   }
           // });
           // console.log('org ', structuredClone(orgs));
+          console.log('uniqueOrgList: ', uniqueOrgList);
           if (uniqueOrgList.length == 1) {
             this.getToken(
               response.headers.get('emailLogin'),
               'emailLogin',
               uniqueOrgList[0].orgs_id,
-              uniqueOrgList[0].departments_id,
+              uniqueOrgList[0].departments_id
             );
           } else {
             this.commonService.setLoginToken(
-              response.headers.get('emailLogin'),
+              response.headers.get('emailLogin')
             );
             this.commonService.setRememberMe(this.rememberMeElement.fValue);
             this.commonService.setOrgList(uniqueOrgList);
             this.router.navigateByUrl('chooseOrg');
           }
-          this.snackbar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: response.body.message,
-            },
-          });
+          this.snackbar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              response.data || [{ isSuccess: true }],
+              response.body.message,
+              'login'
+            )
+          );
         },
         (error) => {
           this.isLoading = false;
-          this.snackbar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: error.error.message,
-            },
-          });
-        },
+          this.snackbar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message, 'login')
+          );
+        }
       );
     }
   }
@@ -148,7 +144,7 @@ export class LoginComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string,
+    departments_id: string
   ) {
     const tokenData = {
       token: token,
@@ -193,16 +189,11 @@ export class LoginComponent implements OnInit {
           });
       },
       (error: any) => {
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'Error while generating token',
-          },
-        });
-      },
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'login')
+        );
+      }
     );
   }
 }

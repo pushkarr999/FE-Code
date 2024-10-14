@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -32,15 +33,21 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   public dateTimeInput!: Date;
   public dateTimePicker!: Date;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   @ViewChild('dateDialog') menu: any;
 
   ngOnInit() {
     this.dateTimeInput = structuredClone(
-      this.element.fValue || this.element.value,
+      this.element.fValue || this.element.value
     );
     this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
-    console.log('on date input ', this.element, this.dateTimeInput);
+    console.log(
+      'on date input ',
+      this.magicModeEnabled,
+      this.element,
+      this.dateTimeInput
+    );
   }
 
   openMatMenu() {
@@ -53,7 +60,7 @@ export class DatePickerComponent implements ControlValueAccessor {
     console.log(
       'hii',
       this.dateTimePicker,
-      Math.floor((this.dateTimePicker as any) / 1000),
+      Math.floor((this.dateTimePicker as any) / 1000)
     );
     this.dateTimeInput = this.dateTimePicker;
     this.showDatepicker = false;
@@ -87,4 +94,22 @@ export class DatePickerComponent implements ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
+
+  // get formattedDateTime(): string {
+  //   return this.dateTimeInput
+  //     ? new Intl.DateTimeFormat('en-GB', {
+  //         year: 'numeric',
+  //         month: '2-digit',
+  //         day: '2-digit',
+  //       }).format(this.dateTimeInput)
+  //     : '';
+  // }
+
+  // // Setter to update the Date object when the user edits the field
+  // set formattedDateTime(value: string) {
+  //   const [datePart, timePart, period] = value.split(' ');
+  //   const [day, month, year] = datePart.split('/');
+
+  //   this.dateTimeInput = new Date(+year, +month - 1, +day);
+  // }
 }

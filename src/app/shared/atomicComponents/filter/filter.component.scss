@@ -96,6 +96,13 @@
 
   ::ng-deep .mdc-notched-outline {
     height: 100% !important;
+    .mdc-notched-outline__leading {
+      border-width: 2px !important;
+    }
+
+    .mdc-notched-outline__trailing {
+      border-width: 2px !important;
+    }
   }
 
   ::ng-deep .mdc-text-field {
@@ -358,8 +365,8 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
+  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px
+      no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
@@ -417,3 +424,53 @@
   right: 20px;
   top: 5px;
 }
+
+//css for searchbar in addresourceModal
+
+.modalSearchbox {
+  width: 200px !important;
+  height: 1.5rem;
+  font-size: var(--textbox-font-size) !important;
+  line-height: var(--textbox-line-height) !important;
+  font-weight: var(--textbox-font-weight) !important;
+  margin-inline: 20px;
+  align-items: center;
+}
+.modalSearchDiv {
+  display: flex;
+  width: 12.5rem !important;
+  height: 1.5rem;
+  align-items: center;
+  width: 100%;
+  margin-left: 1rem;
+  justify-content: center;
+}
+.modalSearchIcon {
+  width: 1rem !important;
+  height: 12px !important;
+  padding-right: 0.5rem !important;
+}
+
+::ng-deep .mat-mdc-menu-content {
+  padding: 0 !important;
+  width: 100%;
+  box-shadow: none;
+}
+
+// ::ng-deep .mat-mdc-menu-panel {
+//   margin-top: 20px;
+// }
+
+.font-size-12_px {
+  font-size: 12px;
+}
+
+// .filterDiv.modalSearchDiv {
+//   display: flex;
+//   width: 1rem !important;
+//   height: 1.5rem;
+//   align-items: center;
+//   width: 100%;
+//   margin-left: 1rem;
+//   justify-content: center;
+// }

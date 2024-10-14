@@ -4,6 +4,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from '../toaster/toaster.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
+import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-invite-modal',
@@ -15,16 +18,24 @@ export class InviteModalComponent {
   inputValue: string = '';
   emailValid: boolean = true;
   selectedRole: string = '';
+  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
+  magicModeEnabled: boolean = false;
   constructor(
+    private router: Router,
     private commonService: CommonService,
     private backendService: BackendService,
     public dialogRef: MatDialogRef<InviteModalComponent>,
-    private snackbar: MatSnackBar,
+    private snackbar: MatSnackBar
   ) {}
   ngOnInit(): void {
+    if (this.router.url.includes('magic')) {
+      this.magicModeEnabled = true;
+    } else {
+      this.magicModeEnabled = false;
+    }
     setTimeout(() => {
       const inputElement = document.getElementById(
-        '.input-span',
+        '.input-span'
       ) as HTMLInputElement;
       inputElement?.focus(); // Focus the input field when the modal opens
     }, 0);
@@ -40,7 +51,7 @@ export class InviteModalComponent {
     ) {
       console.log(
         'element in dropdown callAPI',
-        this.element,
+        this.element
         // this.element.relation?.projectionKey,
       );
 
@@ -78,7 +89,7 @@ export class InviteModalComponent {
             } else {
               return item;
             }
-          },
+          }
         );
         this.element.valueOptions = result.result.data.listTable;
         // this.ids = result.result.data.listTable.map((item: { key: any }) => {
@@ -86,7 +97,7 @@ export class InviteModalComponent {
         // });
         console.log(
           'valueOptions from dropdown API',
-          result.result.data.listTable,
+          result.result.data.listTable
           // this.ids,
         );
       });
@@ -94,7 +105,6 @@ export class InviteModalComponent {
   }
   callDropDownCta(element: any) {
     console.log('call dropdown cta called', element);
-    this.selectedRole = element.fValue;
   }
   convertToChip(event: Event) {
     const keyboardEvent = event as KeyboardEvent;
@@ -110,6 +120,12 @@ export class InviteModalComponent {
         this.chips.push(textValue);
         this.inputValue = ''; // Clear input after adding valid email
         this.emailValid = true; // Email is valid
+        const textareaElement = document.querySelector(
+          '.textArea'
+        ) as HTMLTextAreaElement;
+        if (textareaElement) {
+          textareaElement.scrollTop = textareaElement.scrollHeight;
+        }
       } else {
         // Handle invalid email
         this.emailValid = false; // Flag for error style in template
@@ -126,32 +142,34 @@ export class InviteModalComponent {
     this.chips.push(newChip);
     console.log('chipssss', this.chips);
   }
+  handleChipRemoved(chip: string): void {
+    this.chips = this.chips.filter((c) => c !== chip); // Remove chip from the array
+  }
   element = {
     '1240': {
-      valRepresentation: 33,
+      valRepresentation: 37,
+      layout: {
+        x: 0,
+        y: 0,
+        rows: 3,
+        cols: 3,
+      },
+      theme: {
+        width: '100%',
+      },
     },
     visibility: 3,
     canEdit: true,
-    fValue: 'abc',
+    fValue: '',
+    fIcon: 'removeUC',
+    relation: {
+      source: 'roles',
+      projectionKey: 'name',
+      queryKey: '_id',
+    },
     type: 7,
-    valueOptions: [
-      {
-        key: '0',
-        label: 'boolean',
-      },
-      {
-        key: '1',
-        label: 'integer',
-      },
-      {
-        key: '2',
-        label: 'float',
-      },
-      {
-        key: '3',
-        label: 'string',
-      },
-    ],
+    placeHolder: 'Select a role',
+    valueOptions: [],
   };
   inviteBtn = {
     label: 'Invite',
@@ -169,7 +187,8 @@ export class InviteModalComponent {
     valRepresentation: 2,
   };
   inviteClicked() {
-    console.log('Invite clicked');
+    this.selectedRole = this.element.fValue;
+    console.log('Invite clicked', this.element.fValue);
     //   {
     //     "orgs_id": "00000001",
     //     "users_id": "00000001",
@@ -211,7 +230,7 @@ export class InviteModalComponent {
         console.log('data from array', data.body.data[key]);
         const statuses = data.body.data.map((item: any) => item.status);
         const allSuccess = statuses.every(
-          (status: any) => status === 200 || status === 201,
+          (status: any) => status === 200 || status === 201
         );
         const allFailure = statuses.every(
           (status: any) =>
@@ -219,10 +238,10 @@ export class InviteModalComponent {
             status === 401 ||
             status === 403 ||
             status === 404 ||
-            status === 500,
+            status === 500
         );
         const failedCount = statuses.filter(
-          (status: any) => status !== 200 && status !== 201,
+          (status: any) => status !== 200 && status !== 201
         ).length;
         const totalCount = data.body.data.length;
 
@@ -257,7 +276,7 @@ export class InviteModalComponent {
           return;
         } else {
           console.log(
-            `Sendlink api status: Number of failed statuses: ${failedCount} ${totalCount}`,
+            `Sendlink api status: Number of failed statuses: ${failedCount} ${totalCount}`
           );
           //logic for partial success: Error Toaster and Close the Modal
           this.snackbar.openFromComponent(ToasterComponent, {
@@ -265,9 +284,11 @@ export class InviteModalComponent {
             horizontalPosition: 'start',
             verticalPosition: 'bottom',
             data: {
-              isError: true,
-              title: 'Partial Success',
-              message: `${failedCount} out of the ${totalCount} emails were sent successfully`,
+              isSuccess: true,
+              title: 'Success',
+              message: `${
+                totalCount - failedCount
+              } out of the ${totalCount} emails were sent successfully`,
             },
           });
           this.close();

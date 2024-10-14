@@ -65,6 +65,9 @@ td {
 
 .checkBoxTable {
   border-spacing: 0.25rem !important;
+  //padding-left: 1rem !important;
+  //padding-right: 0px !important;
+  //min-width: 77px !important;
   max-width: 77px !important;
   padding-inline-start: 1rem;
 }
@@ -99,8 +102,8 @@ td {
   height: 100%;
   width: 100%;
 
-  top: 20%;
-  left: 25%;
+  top: 25%;
+  left: 30%;
   position: relative;
   height: 40%;
   width: 40%;
@@ -145,11 +148,6 @@ td {
 
 .clickable {
   cursor: pointer;
-}
-
-::ng-deep .grid-stack-item > .ui-resizable-e {
-  right: -10px !important;
-  display: block;
 }
 
 .tableHeaderText {
@@ -308,7 +306,6 @@ input[type="checkbox"]:disabled {
 
 .emptyTableSpace {
   position: absolute;
-  margin-top: -34px;
   right: 0;
   height: 100%;
   background: repeating-linear-gradient(
@@ -372,11 +369,6 @@ input[type="checkbox"]:disabled {
   min-width: 0 !important;
 }
 
-::ng-deep .grid-stack-item > .ui-resizable-e {
-  right: -10px !important;
-  display: block;
-}
-
 .tableClass {
   border: 0ch;
   .grid-stack-placeholder > .placeholder-content {
@@ -385,6 +377,9 @@ input[type="checkbox"]:disabled {
     position: absolute;
     width: auto;
   }
+}
+.tableHeaderCheckbox {
+  padding-left: 20px;
 }
 
 .dragIcon {
@@ -427,4 +422,26 @@ input[type="checkbox"]:disabled {
   100% {
     transform: rotate(1turn);
   }
+}
+
+.top-30-px {
+  top: 30px;
+}
+
+.max-height-87vh {
+  max-height: 87vh !important;
+}
+
+.max-height-85vh {
+  max-height: 85vh !important;
+}
+
+.max-height-81vh {
+  max-height: 81vh !important;
+}
+
+.position-fixed__groupby {
+  position: fixed !important;
+  top: 8.1rem !important;
+  width: 100%;
 }

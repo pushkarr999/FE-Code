@@ -7,6 +7,7 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { MatSelectChange } from '@angular/material/select';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -17,7 +18,10 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class MagicDropdownComponent implements OnChanges {
   @Input() element!: FieldInterface;
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
+  isMagicMode:boolean=false;
+  constructor(private commonService:CommonService){}
   ngOnInit() {
+    this.isMagicMode=this.commonService.getMagicMode()
     console.log(
       'property property of accordion ',
       structuredClone(this.element),

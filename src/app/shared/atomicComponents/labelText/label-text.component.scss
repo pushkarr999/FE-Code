@@ -8,11 +8,11 @@
     // position: fixed;
     font-size: 0.75rem;
     color: #6c757d;
-    margin-right: 4px;
+    margin-right: 22px;
     white-space: nowrap;
-    // width: 23ch;
-    // max-width: 23ch;
-    // min-width: 23ch;
+    // width: 26ch;
+    // max-width: 26ch;
+    // min-width: 26ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
@@ -35,8 +35,27 @@
 
   .labelAndIcon {
     display: flex;
-    max-width: 23ch;
-    width: 17.6ch;
+    max-width: 26ch;
+    width: 26ch;
+  }
+
+  .savedlabelIcon {
+    max-width: 19ch;
+    width: 19ch;
+  }
+
+  .chipsWidthTo0 {
+    max-width: unset;
+    width: unset;
+  }
+
+  .savelabel {
+    @extend .label;
+    margin-right: 0px;
+  }
+
+  .chipsLabel {
+    margin-right: 5px;
   }
 
   .copyContainer {

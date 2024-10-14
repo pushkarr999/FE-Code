@@ -370,12 +370,6 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             );
             // newCode=JSON.parse(newCode);
             console.log(
-              'Setting to selected element ',
-              newCode,
-              typeof JSON.stringify(structuredClone(newCode)),
-              this.selectedElement[`${this.element.key}`],
-            );
-            console.log(
               'THEMEEE',
               newCode,
               this.selectedElement[`${this.element.key}`],
@@ -438,7 +432,6 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
             height: '2rem !important',
             width: '5rem !important',
             color: '#30D5C8',
-
             position: 'absolute',
             right: '1.5rem',
           },

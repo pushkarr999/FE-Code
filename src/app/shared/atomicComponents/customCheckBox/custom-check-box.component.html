@@ -1,71 +1,52 @@
-<div
-  class="customcheckboxContainer"
-  [ngClass]="{
+<div class="customcheckboxContainer" [ngClass]="{
     disabled:
       (isMagicModeEnabled && section?.key === 'saved') ||
       (!isMagicModeEnabled && !completeElement.canEdit),
     checkbox:
       (isMagicModeEnabled && section?.key !== 'saved') ||
       (!isMagicModeEnabled && completeElement.canEdit),
-  }"
->
+  }">
   <div class="checkBoxAndLabel">
     <!-- element && -->
     <!-- element.visibility && -->
-    <input
-      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
-      [ngClass]="{
+    <input *ngIf="element && (
+      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+      (element.visibility !== undefined && element.visibility !== VISIBILITY_ENUM['VALUE'])
+    )" [ngClass]="{
         disabled:
           (isMagicModeEnabled && section?.key === 'saved') ||
           (!isMagicModeEnabled && !completeElement.canEdit),
         checkbox:
           (isMagicModeEnabled && section?.key !== 'saved') ||
           (!isMagicModeEnabled && completeElement.canEdit),
-      }"
-      type="checkbox"
-      [id]="completeElement.key"
-      [checked]="
+      }" type="checkbox" [id]="completeElement.key" [checked]="
         completeElement.fValue != undefined ? completeElement.fValue : false
-      "
-      [name]="completeElement.label"
-      [disabled]="
+      " [name]="completeElement.label" [disabled]="
         isMagicModeEnabled || (!isMagicModeEnabled && !completeElement.canEdit)
-      "
-      class="checkboxInput"
-      (change)="selectedElement($event)"
-    />
+      " class="checkboxInput" (change)="selectedElement($event)" />
     <!-- <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label> -->
-    <app-label-text
-      class="fontClass"
-      [visibility]="element.visibility"
-      [item]="{
+    <app-label-text class="fontClass" [visibility]="element.visibility" [item]="{
         valRepresentation: 0,
         visibility: 1,
         label: completeElement.label,
+        key: section.key,
+        skipValidation: true,
         canEdit:
           (isMagicModeEnabled && section?.key !== 'saved') ||
           (!isMagicModeEnabled && completeElement.canEdit),
-      }"
-      [isMagicModeEnabled]="isMagicModeEnabled"
-      [ngClass]="{
+      }" [isMagicModeEnabled]="isMagicModeEnabled" [ngClass]="{
         disabled:
           (isMagicModeEnabled && section?.key === 'saved') ||
           (!isMagicModeEnabled && !completeElement.canEdit),
         checkbox:
           (isMagicModeEnabled && section?.key !== 'saved') ||
           (!isMagicModeEnabled && completeElement.canEdit),
-      }"
-      (click)="!isMagicModeEnabled ? selectedElement($event) : ''"
-      type="checkbox"
-    ></app-label-text>
+      }" (click)="!isMagicModeEnabled ? selectedElement($event) : ''" type="checkbox"
+      [showToolTip]="true"></app-label-text>
   </div>
 
   <div class="actionIcon" *ngIf="element.visibility == 0">
-    <mat-icon
-      class="deleteIcon"
-      (click)="deleteClicked()"
-      [svgIcon]="'delete'"
-      [ngClass]="{ 'disabled-icon': isMagicModeEnabled }"
-    ></mat-icon>
+    <mat-icon class="deleteIcon" (click)="deleteClicked()" [svgIcon]="'delete'"
+      [ngClass]="{ 'disabled-icon': isMagicModeEnabled }"></mat-icon>
   </div>
 </div>

@@ -12,6 +12,20 @@
   font-weight: 500;
   color: var(--magic-toolbar-title-color);
 }
+.magicDropdownLabelUC {
+  font-size: 0.75rem;
+  margin-right: 4px;
+  white-space: nowrap;
+  width: 23ch;
+  max-width: 23ch;
+  min-width: 23ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: Poppins;
+  font-weight: 500;
+  color: #6c757d;
+}
 
 .matOption {
   ::ng-deep .mat-pseudo-checkbox-checked {
@@ -73,6 +87,59 @@
     --mdc-outlined-text-field-hover-outline-color: #30d5c8;
     --mdc-outlined-text-field-disabled-outline-color: #63666a;
     background-color: var(--magic-textbox-background-color);
+  }
+
+  ::ng-deep
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+    .mat-mdc-form-field-infix {
+    padding: 0 !important;
+  }
+
+  ::ng-deep .mdc-notched-outline {
+    height: 100% !important;
+  }
+
+  //   ::ng-deep .mat-mdc-select-panel { // search in material.scss
+  //     max-height: 10rem !important;
+  //   }
+  //   ::ng-deep div.mat-mdc-select-panel {
+  //     background-color: #535456 !important;
+  //   }
+}
+.dropDownInputFieldUC {
+  --magic-textbox-background-color:#ffffff !important;
+  ::ng-deep .mat-mdc-select-min-line,
+  .mat-mdc-select-placeholder,
+  .mat-mdc-select-value {
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 130%;
+    color: #6C757D !important;
+    top: -2px;
+    position: relative;
+  }
+
+  ::ng-deep .mat-mdc-select-placeholder {
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 130%;
+    color: #adb5bd !important;
+    top: -2px;
+    position: relative;
+  }
+
+  ::ng-deep .mdc-text-field--focused {
+    background-color: #181a1c !important;
+  }
+
+  ::ng-deep .mdc-text-field--outlined {
+    --mdc-outlined-text-field-focus-outline-color: #326EE9;
+    --mdc-outlined-text-field-outline-color: #63666a;
+    --mdc-outlined-text-field-hover-outline-color: #326EE9;
+    --mdc-outlined-text-field-disabled-outline-color: #63666a;
+    background-color: #ffffff !important
   }
 
   ::ng-deep

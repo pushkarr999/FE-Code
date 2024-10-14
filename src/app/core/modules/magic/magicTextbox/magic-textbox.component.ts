@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -7,10 +8,15 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./magic-textbox.component.scss'],
 })
 export class MagicTextboxComponent {
+  constructor(private commonService:CommonService){}  
   @Input() element!: FieldInterface;
   @Output() change = new EventEmitter<any>();
   @Output() input = new EventEmitter<any>();
   @Output() enterPress = new EventEmitter<any>();
+  isMagicMode:boolean=false;
+  ngOnInit(){
+    this.isMagicMode=this.commonService.getMagicMode()
+  }
   inputChanges(event: Event) {
     // console.log('INPUT CHANGED', event);
     this.change.emit(event);

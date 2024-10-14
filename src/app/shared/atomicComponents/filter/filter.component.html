@@ -15,7 +15,7 @@
     <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->
     <mat-icon
       class="searchIcon"
-      svgIcon="search"
+      svgIcon="searchBar"
       [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
     ></mat-icon>
     <input
@@ -47,12 +47,15 @@
     ></mat-icon>
   </div>
   <app-filter-content
-    *ngIf="testFlag && !loading"
+    *ngIf="testFlag && !loading && !noDataFound"
     [completeViewMap]="completeViewMap"
     [filterPolicy]="filterPolicy"
     [savedFilter]="savedFilter"
     [isMagicModeEnabled]="isMagicModeEnabled"
   ></app-filter-content>
+  <div class="loaderContainer font-size-12_px" *ngIf="!loading && noDataFound">
+    <div>No Data Found</div>
+  </div>
 </mat-menu>
 
 <app-filter-content

@@ -1,4 +1,8 @@
-<div class="listViewComponent" *ngIf="!isListViewLoading">
+<div
+  class="listViewComponent"
+  *ngIf="!isListViewLoading"
+  [ngClass]="{ 'height-unset': tableLoading }"
+>
   <div class="headerListView" *ngIf="!isMagicModeEnabled">
     <app-breadcrumb></app-breadcrumb>
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
@@ -15,7 +19,7 @@
     ></app-ui-builder>
   </div>
 
-  <div class="bodyListView">
+  <div class="bodyListView" *ngIf="!tableLoading">
     <app-ui-builder
       [bgColor]="'#FFFFFF'"
       [gridsterOptions]="gridsterOptions"
@@ -30,6 +34,17 @@
   </div>
 </div>
 
-<div *ngIf="isListViewLoading" class="overlayLoader"></div>
+<div class="loaderContainer" *ngIf="tableLoading">
+  <mat-icon
+    class="iconStyle buttonLoader"
+    [svgIcon]="'buttonLoader'"
+  ></mat-icon>
+</div>
+<div *ngIf="isListViewLoading && !tableLoading" class="overlayLoader"></div>
+<mat-icon
+  *ngIf="!isListViewLoading && !viewApiSuccess"
+  [svgIcon]="'listViewFail'"
+  class="listViewFail"
+></mat-icon>
 <!-- <app-form></app-form> -->
 <!-- <app-form-builder></app-form-builder> -->

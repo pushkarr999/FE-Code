@@ -1,5 +1,6 @@
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -23,6 +24,8 @@ export class TimepickerComponent implements ControlValueAccessor {
   @ViewChild('minutesInput') minutesInput!: ElementRef;
   @ViewChild('secondsInput') secondsInput!: ElementRef;
   @ViewChild('meridianInput') meridianInput!: ElementRef;
+
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   hours: string = '';
   minutes: string = '';

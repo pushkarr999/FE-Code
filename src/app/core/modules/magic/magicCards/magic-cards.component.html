@@ -7,7 +7,7 @@
 
 <div
   class="magicCardsContainer"
-  [customToolTip]="element.help || element.label"
+  [customToolTip]="element.help"
   #cardContainer
   [ngClass]="[
     (element.label && element.label.length > 0) || element.type != null
