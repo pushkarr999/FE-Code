@@ -96,6 +96,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       this.element.fValue = structuredClone(this.dateTimeInput);
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
       console.log('updating fvalue', this.element.fValue,this.dateTimeInput,this.dateTimePicker);
+      this.valueChanged(this.formattedDateTime)
     } else {
       event.stopPropagation();
     }
@@ -110,6 +111,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   };
 
   inputChanges(event: any) {
+    console.log('inputchanges')
     this.valueChanged(event?.target?.value);
   }
 
@@ -164,21 +166,21 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       day: '2-digit',
       hour: '2-digit',
       minute: '2-digit',
-      // second: '2-digit',
+      second: '2-digit',
       hour12: true,
     };
   
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(validDate);
   
     // Replace comma with hyphen (leave AM/PM as uppercase)
-      formattedDate = formattedDate.replace(',', ' -').replace('am', 'AM').replace('pm', 'PM');
+      formattedDate = formattedDate.replace('am', 'AM').replace('pm', 'PM');
   
     return formattedDate;
   }
 
   onDateTimeInputChange(value: string): void {
     console.log('onDateTimeInputChange');
-    
+    this.valueChanged(value);
     // Ensure the input has both date and time parts
     const [datePart, timePart, period] = value.split(' ');
     if (!datePart || !timePart || !period) {
@@ -187,13 +189,13 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     }
   
     const [day, month, year] = datePart.split('/');
-    const [hours, minutes] = timePart.split(':');
+    const [hours, minutes,seconds] = timePart.split(':');
   
     // Default seconds to 00 if not provided
-    let seconds = '00';
+    // let seconds = '00';
   
     // Validate date and time parts
-    if (!day || !month || !year || !hours || !minutes) {
+    if (!day || !month || !year || !hours || !minutes || !seconds) {
       console.error('Incomplete date or time values');
       return;
     }

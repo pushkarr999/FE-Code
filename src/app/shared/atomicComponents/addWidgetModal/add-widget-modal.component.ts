@@ -29,7 +29,7 @@ export class AddWidgetModalComponent {
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 20;
+  itemsPerpage: number =1;
 
   page_element!: FieldInterface & { page_type: string };
 

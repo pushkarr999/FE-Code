@@ -58,23 +58,26 @@ export class TimepickerComponent implements ControlValueAccessor {
   unixTimestamp += 5 * 3600 + 30 * 60;
   this.element.fValue = unixTimestamp
     console.log('utimee',this.element.fValue,typeof(this.element.fValue),);
-
-    this.hours = Math.floor(parseInt(this.element.fValue) / 3600)
+    let date = new Date(this.element.fValue * 1000)
+    // this.hours = Math.floor(parseInt(this.element.fValue) / 3600)
+    this.hours = (date.getHours()-6)
       .toString()
       .padStart(2, '0');
+
     this.minutes = Math.floor((parseInt(this.element.fValue) % 3600) / 60)
       .toString()
       .padStart(2, '0');
     this.secs = (parseInt(this.element.fValue) % 60)
       .toString()
       .padStart(2, '0');
+
+      // Determine AM or PM
+      this.meridian = parseInt(this.hours) >= 12 ? 'PM' : 'AM';
       
       // Adjust hours for AM/PM format
       if (parseInt(this.hours) > 12) {
-        this.hours = (parseInt(this.hours) % 12).toString();
+        this.hours = (parseInt(this.hours) % 12).toString().padStart(2, '0');
       }
-      // Determine AM or PM
-      this.meridian = parseInt(this.hours) >= 12 ? 'PM' : 'AM';
 
       console.log('timeeh',parseInt(this.hours));
 

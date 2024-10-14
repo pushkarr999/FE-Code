@@ -40,7 +40,7 @@
     <input maxlength="25" class="inputBoxValue" matInput [placeholder]="element.placeHolder || ''"
       [disabled]="magicModeEnabled || !element.canEdit" [ngModel]="formattedDateTime"
       (ngModelChange)="onDateTimeInputChange($event)" matInput (input)="inputChanges($event)" />
-    <mat-icon matSuffix class="iconStyle" mat-icon-button svgIcon="frontArrow" (click)="openMatMenu()"
+    <mat-icon matSuffix class="iconStyle" mat-icon-button svgIcon="calender" (click)="openMatMenu()"
       [ngClass]="{disabled: magicModeEnabled || !element.canEdit}" [matMenuTriggerFor]="dateDialog"></mat-icon>
   </mat-form-field>
 
