@@ -127,6 +127,51 @@ export class MagicExpressionBuilderComponent implements OnInit {
     canEdit: false,
     stroke: false,
   };
+  footerPolicyUC: { [key: string]: any } = {
+    layout: {
+      x: 0,
+      y: 0,
+      rows: 1,
+      cols: 1,
+    },
+    theme: {
+      '--button-click-color': '#181A1C',
+      '--button-disabled-color': '#636363',
+      '--button-background-color': '#FFFFFF ',
+      '--button-hover-color': '#F8F9FA',
+      '--button-active-color': '#E9ECEF',
+      color: '#326EE9',
+      'border-radius': '4px !important',
+      'padding-inline': '8px',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    valRepresentation: 2,
+    fIcon: 'saveBlue',
+    label: 'Save',
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: '',
+          view: '',
+        },
+      },
+    },
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+  };
   isMagicMode = false;
 
   // expression: any = ['or', ['activity', 'eq', 1], ['location', 'eq', 'mumbai']];

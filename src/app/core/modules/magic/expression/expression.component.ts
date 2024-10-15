@@ -34,6 +34,7 @@ export class ExpressionComponent implements OnInit {
   @Input() isParent: boolean = true;
   collection!: string;
   activatedRouteSubscription!: Subscription;
+  isMagicMode: boolean = false;
   operator: FieldInterface = {
     label: 'And / &',
     data: [
@@ -162,6 +163,7 @@ export class ExpressionComponent implements OnInit {
     }
   }
   ngOnInit(): void {
+    this.isMagicMode = this.commonService.getMagicMode();
     this.fieldELement.valueOptions = this.existingFields;
     console.log('EXPRESSIONCOMPON ', this.expression);
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -316,6 +318,8 @@ export class ExpressionComponent implements OnInit {
       valueOptions: valueOption,
       fValue: fValue,
       type: type,
+      visibility: 2,
+      theme: this.dropdownStyle,
     };
     if (fValueObj != undefined) {
       returnField = { ...returnField, fValueObj: fValueObj };
@@ -323,6 +327,10 @@ export class ExpressionComponent implements OnInit {
     console.log('Return field at last ', structuredClone(returnField));
     return returnField;
   }
+  dropdownStyle: any = {
+    'flex-direction': 'column',
+    gap: '0.5rem',
+  };
 
   findMatchingKey(
     array: any,

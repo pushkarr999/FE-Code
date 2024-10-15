@@ -19,6 +19,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'ucSelectedAdd',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/ucSelectedAdd.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'listViewFail',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/listViewFail.svg', //svg resource
@@ -560,11 +566,22 @@ export class IconRegistryService {
         '../assets/images/boolean.svg', //svg resource
       ),
     );
-
+    this.iconRegistry.addSvgIcon(
+      'ucExprAdd',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/mm-icon-add.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'magicAdd',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicAdd.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'childExpressionUC',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/childExpressionUC.svg', //svg resource
       ),
     );
 

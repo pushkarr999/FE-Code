@@ -1754,7 +1754,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
       if (
         cta !== undefined &&
         column.key !== 'check' &&
-        column.key !== 'kebabMenu'
+        column.key !== 'kebabMenu' &&
+        this.clickedCheckBoxes.length == 0
       ) {
         column.label = row['name'] != undefined ? row['name'] : row['label'];
         cta['click'].detail.url = row['_id'];
@@ -1812,7 +1813,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
           applyAffectee(column.affectee as Array<string>, this.commonService);
         }
         this.commonService.setDeleteTableItems(filteredIds);
-      } else if (column.key !== 'kebabMenu') {
+      } else if (
+        column.key !== 'kebabMenu' &&
+        this.clickedCheckBoxes.length == 0
+      ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         let idColumn = idCTAPolicy['1240'];
         idColumn.label = row['name'] != undefined ? row['name'] : row['label'];

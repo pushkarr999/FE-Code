@@ -24,12 +24,12 @@ export class AddWidgetModalComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<AddWidgetModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 20;
+  itemsPerpage: number = 1;
 
   page_element!: FieldInterface & { page_type: string };
 
@@ -117,16 +117,32 @@ export class AddWidgetModalComponent {
     this.collection = this.data.collection;
     this.data.widgets.forEach((widget: any) => {
       if (Array.isArray(widget.value)) {
-        this.alreadyAddedWidgets.push(...widget.value);
+        // this.alreadyAddedWidgets.push(...widget.value);
       }
     });
     this.getData();
+
+    this.getSearchTextSubscription = this.commonService
+      .getResourceModalSearchListener()
+      .subscribe((result) => {
+        this.searchText = result;
+        this.getData();
+        console.log('searchtext', this.searchText);
+      });
+
+    this.groupByPaginationSubscription = this.commonService
+      .getGroupbyPagination()
+      .subscribe((data: { page: number; group: any }) => {
+        console.log('Pagination data in add resource modal ', data);
+        this.activepage = data.page;
+        this.getData();
+      });
   }
 
   getData() {
     const userCredentials = this.commonService.getUserCredentials();
 
-    let listPayload = {
+    let listPayload: any = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
@@ -155,6 +171,11 @@ export class AddWidgetModalComponent {
       collection: 'widgets',
       showHidden: false,
     };
+    if (this.searchText && this.searchText.length > 0) {
+      listPayload.fields.listTable[
+        'search'
+      ] = `name regex '${this.searchText}'`;
+    }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
       (result: any) => {
@@ -167,20 +188,21 @@ export class AddWidgetModalComponent {
           pageNumber: this.activepage,
           page_type: 'modal',
         };
-        tableData.forEach((element: any) => {
-          if (!this.alreadyAddedWidgets.includes(element._id)) {
-            this.dataSource.push(element);
-          }
-        });
-        // this.dataSource = tableData;
-
+        if (tableData && tableData.length > 0) {
+          tableData.forEach((element: any) => {
+            if (!this.alreadyAddedWidgets.includes(element._id)) {
+              this.dataSource.push(element);
+            }
+          });
+          // this.dataSource = tableData;
+        }
         console.log('This is the dataSource', this.dataSource);
 
         this.isLoading = false;
       },
       (error: any) => {
         console.log('!! error from read', error);
-      },
+      }
     );
   }
   triggerPageChange() {
@@ -203,7 +225,7 @@ export class AddWidgetModalComponent {
       let data: any = {};
 
       data[dashboardData.canvasKey] = this.alreadyAddedWidgets.concat(
-        this.selectedWidgets,
+        this.selectedWidgets
       );
 
       //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
@@ -249,9 +271,9 @@ export class AddWidgetModalComponent {
           console.log('!! error from updateAPI', error);
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.',
+            'Failed to add widget. Please try again.'
           );
-        },
+        }
       );
     }
   }
@@ -279,7 +301,7 @@ export class AddWidgetModalComponent {
           console.log(
             '!! response from getView',
             result,
-            this.alreadyAddedWidgets,
+            this.alreadyAddedWidgets
           );
           fetchedViewMaps++;
           viewMaps[widgetId] = result.result.viewmaps[0];
@@ -288,7 +310,7 @@ export class AddWidgetModalComponent {
             'These are the total viewMaps',
             viewMaps,
             selectedWidgets,
-            index,
+            index
           );
 
           if (fetchedViewMaps == selectedWidgets.length - 1) {
@@ -299,10 +321,10 @@ export class AddWidgetModalComponent {
           this.isLoading = false;
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.',
+            'Failed to add widget. Please try again.'
           );
           console.log('!! error from getViewMap', err);
-        },
+        }
       );
     });
   }
@@ -358,7 +380,7 @@ export class AddWidgetModalComponent {
         if (isError) {
           this.showToaster(
             { isError: true },
-            'Failed to add widget. Please try again.',
+            'Failed to add widget. Please try again.'
           );
           this.commonService.setGraphicData({
             isLoading: false,
@@ -371,10 +393,10 @@ export class AddWidgetModalComponent {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         console.log('!! error from write', error);
-      },
+      }
     );
   }
 
@@ -429,7 +451,7 @@ export class AddWidgetModalComponent {
         index,
         fields[index],
         fields,
-        newPositions[index],
+        newPositions[index]
       );
 
       if (fields[index] && newPositions[index]) {
@@ -476,10 +498,10 @@ export class AddWidgetModalComponent {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
         console.log('!! error from write', error);
-      },
+      }
     );
 
     console.log('These are the new positions', newPositions);
@@ -490,7 +512,7 @@ export class AddWidgetModalComponent {
     this.viewMapHelperFunction(
       viewMapUpdated.body,
       this.data.dashboard.canvasKey,
-      viewMapObjects,
+      viewMapObjects
     );
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -525,9 +547,9 @@ export class AddWidgetModalComponent {
         console.log('!! error from updateAPI', error);
         this.showToaster(
           { isError: true },
-          'Failed to add widget. Please try again.',
+          'Failed to add widget. Please try again.'
         );
-      },
+      }
     );
   }
 

@@ -98,7 +98,9 @@ label: visibility != 0, -->
           item.visibility != VISIBILITY_ENUM['LABEL']))
     "
     [customStyle]="item"
-    [matTooltip]="item.fValue"
+    [customToolTip]="
+      showToolTip && item.label && item.label.length > 25 ? item.label : ''
+    "
     [ngClass]="{
       labelWithIcon: visibility == 0,
       labelValue: visibility != 0,

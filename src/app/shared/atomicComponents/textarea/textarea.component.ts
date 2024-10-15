@@ -73,12 +73,21 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   openExpressionBuilder() {
-    this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
-      height: '80%', // 55rem
-      width: '79%', // 35rem
-      panelClass: 'custom-panel-class',
-      data: { element: this.selectedElement },
-    }) as any;
+    if (this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
+        height: '80%', // 55rem
+        width: '79%', // 35rem
+        panelClass: 'custom-panel-class',
+        data: { element: this.selectedElement },
+      }) as any;
+    } else if (!this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
+        height: '79.53%', // 55rem
+        width: '79.1%', // 35rem
+        panelClass: '',
+        data: { element: this.selectedElement },
+      }) as any;
+    }
   }
   openCodeEditor() {
     if (this.magicModeEnabled) {
