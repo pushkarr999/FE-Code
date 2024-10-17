@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { localToUtc, utcToLocal } from 'src/app/utilities/helpers';
 
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -32,14 +33,12 @@ export class TimepickerComponent implements ControlValueAccessor {
   @ViewChild('secondsInput') secondsInput!: ElementRef;
   @ViewChild('meridianInput') meridianInput!: ElementRef;
 
-  selectedTime: any; // This will store the selected time
+  timeOffset = new Date().getTimezoneOffset();
 
-  @Output() timeSelected = new EventEmitter<any>(); // Event emitter to send time to parent
+  // selectedTime: any; // This will store the selected time
 
-  // Function to emit the selected time
-  onTimeSelect(time: any) {
-    this.selectedTime = time;
-  }
+  // @Output() timeSelected = new EventEmitter<any>(); // Event emitter to send time to parent
+
   getSelectedTime() {
     return {
       hours: this.hours,
@@ -61,10 +60,10 @@ export class TimepickerComponent implements ControlValueAccessor {
   ngOnInit() {
     console.log('timeeeeeee', typeof this.element.fValue);
     if (!this.element.fValue || this.element.fValue == null) {
-      this.element.fValue = new Date().toISOString();
+      this.element.fValue = new Date();
       console.log('Updated elementdtb', structuredClone(this.element));
     } else {
-      this.element.fValue = new Date(this.element.fValue).toISOString();
+      // this.element.fValue = new Date(this.element.fValue).toISOString();
     }
     // this.element.fValue = 79340;
     console.log(
@@ -73,17 +72,19 @@ export class TimepickerComponent implements ControlValueAccessor {
       typeof this.element.fValue
     );
     // const date = new Date(this.element.fValue)
-    let date = new Date(this.element.fValue);
-    this.timeInput = Math.floor(date.getTime() / 1000);
+    // let date = new Date(this.element.fValue);
+
+    this.timeInput = this.utcToEpoch(this.element.fValue);
+    this.timeInput -= this.timeOffset * 60;
     // if (this.element[1240].valRepresentation !== 17)
-    this.timeInput += 5 * 3600 + 30 * 60;
+    // this.timeInput += 5 * 3600 + 30 * 60;
     // this.element.fValue = unixTimestamp;
     console.log(
       'utimee',
+      this.timeOffset,
       this.element.fValue,
       typeof this.element.fValue,
-      this.timeInput,
-      date
+      this.timeInput
     );
 
     this.hours = Math.floor(this.timeInput / 3600)
@@ -123,6 +124,14 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.element.fValue,
       typeof this.element.fValue
     );
+  }
+
+  utcToEpoch(dateString: string) {
+    // Create a Date object
+    const date = new Date(dateString);
+
+    // Get the epoch time (in seconds)
+    return Math.floor(date.getTime() / 1000);
   }
 
   validateInput(field: string, event: any) {
@@ -203,7 +212,10 @@ export class TimepickerComponent implements ControlValueAccessor {
       parseInt(this.hours) * 3600 +
       parseInt(this.minutes) * 60 +
       parseInt(this.secs);
+    timeinSeconds -= this.timeOffset * 60 - 3600;
+
     this.element.fValue = this.updateTime(this.element.fValue, timeinSeconds);
+    this.element.fValue = localToUtc(this.element.fValue);
     console.log(
       this.timeInput,
       this.element.fValue,
@@ -296,14 +308,14 @@ export class TimepickerComponent implements ControlValueAccessor {
     let minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
 
-    hours += 6;
-    minutes += 30;
+    // hours += 6;
+    // minutes += 30;
 
     // Update the time part of the date object in UTC
     dateObj.setUTCHours(hours);
     dateObj.setUTCMinutes(minutes);
     dateObj.setUTCSeconds(seconds);
 
-    return dateObj.toISOString();
+    return dateObj;
   }
 }

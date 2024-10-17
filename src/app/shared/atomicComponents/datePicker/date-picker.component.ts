@@ -10,6 +10,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { localToUtc } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -40,7 +41,7 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   ngOnInit() {
     if (!this.element.fValue || this.element.fValue == null) {
-      this.element.fValue = new Date().toISOString();
+      this.element.fValue = new Date();
       this.valueChanged(this.element.fValue);
       console.log('Updated elementdtb', structuredClone(this.element));
     }
@@ -103,7 +104,7 @@ export class DatePickerComponent implements ControlValueAccessor {
 
       // this.dateTimeInput = structuredClone(this.dateTimePicker);
       this.showDatepicker = false;
-      this.element.fValue = structuredClone(this.dateTimeInput).toISOString();
+      this.element.fValue = localToUtc(structuredClone(this.dateTimeInput));
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
       this.valueChanged(this.element.fValue);
     } else {

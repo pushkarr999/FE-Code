@@ -1982,15 +1982,30 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     'in validation of integer',
                     inputValue.includes('.')
                   );
+                  if (policyItem.type == 5) {
+                    inputValue = this.utcToEpoch(inputValue);
+                    item[currKey] = inputValue;
+                    console.log(
+                      'inside epoch conversion',
+                      typeof inputValue,
+                      inputValue,
+                      item[currKey]
+                    );
+                  }
                   if (!this.isNumeric(inputValue || inputValue.includes('.'))) {
                     if (errorMsg.length > 0) {
-                      errorMsg += `, ${policyItem.label} should be an integer`;
+                      errorMsg += `, ${policyItem.label} , should be an integer`;
                     } else {
                       errorMsg += `${policyItem.label} should be an integer`;
                     }
                     // this.throwError(`not a number ${policyItem.label}`);
                   } else {
                     item[currKey] = parseInt(item[currKey]);
+                    console.log(
+                      'epoch valid integer ',
+                      inputValue,
+                      item[currKey]
+                    );
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
@@ -2067,6 +2082,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       'in validation of DateTime',
                       policyItem[1240].valRepresentation
                     );
+
+                    // const dateTimeRegex =
+                    //   /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
+                    // if (!inputValue.match(dateTimeRegex)) {
+                    //   if (errorMsg.length > 0) {
+                    //     errorMsg += `, ${policyItem.label} : invalid Format `;
+                    //   } else {
+                    //     errorMsg += `${policyItem.label} should be a boolean`;
+                    //   }
+                    // }
                   } else if (
                     policyItem.type == REV_TYPE_ENUM['DATETIME'] &&
                     policyItem[1240].valRepresentation ==
@@ -2249,5 +2274,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
       }
     }
+  }
+  utcToEpoch(datestring: Date) {
+    const date = new Date(datestring);
+    return Math.floor(date.getTime() / 1000);
   }
 }

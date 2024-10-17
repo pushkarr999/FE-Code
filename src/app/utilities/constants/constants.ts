@@ -1355,4 +1355,5 @@ export const REV_TYPE_ENUM = {
   MANY2ONE: 7,
   MANY2MANY: 8,
   LINK: 9,
+  PARENT_TAB: 101,
 };

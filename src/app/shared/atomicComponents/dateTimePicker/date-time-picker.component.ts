@@ -50,8 +50,39 @@ export class DateTimePickerComponent implements ControlValueAccessor {
 
   ngOnInit() {
     console.log('initiallll', structuredClone(this.element.fValue));
+    console.log('selectedTimee', new Date().getTimezoneOffset());
+    const epochTime = Math.floor(Date.now() / 1000);
+
+    console.log(
+      'timeeeeeeeeeeeeeee',
+      new Date(new Date().toUTCString()),
+      new Date()
+    );
+
+    //db to ui(epoch to utc)
+    console.log('timeeeeeeeeeeeeeee', this.epochToUtc(epochTime), epochTime);
+    //frontend to ui (utc to local)
+    console.log(
+      'timeeeeeeeeeeeeeee',
+      this.utcToLocal(this.epochToUtc(epochTime))
+    );
+    //ui to frontend (local to utc)
+    console.log(
+      'timeeeeeeeeeeeeeee',
+      this.localToUtc(this.utcToLocal(this.epochToUtc(epochTime)))
+    );
+    //ui to db(utc to epoch)
+    console.log(
+      'timeeeeeeeeeeeeeee',
+      this.utcToEpoch(
+        this.localToUtc(this.utcToLocal(this.epochToUtc(epochTime)))
+      )
+    );
+
     if (!this.element.fValue || this.element.fValue == null) {
-      this.element.fValue = new Date().toISOString();
+      // this.element.fValue = new Date().toISOString();
+      this.element.fValue = new Date();
+
       this.valueChanged(this.element.fValue);
       console.log('Updated elementdtb', structuredClone(this.element));
     } else {
@@ -61,9 +92,46 @@ export class DateTimePickerComponent implements ControlValueAccessor {
 
       console.log('Updated elementdtbbb', structuredClone(this.element));
     }
-    this.dateTimeInput = new Date(structuredClone(this.element.fValue));
+    this.dateTimeInput = this.utcToLocal(structuredClone(this.element.fValue));
     this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
     console.log('Updated elementdt:', structuredClone(this.element));
+  }
+
+  //db to ui(epoch to utc)
+  epochToUtc(epoch: any) {
+    let epochVal = parseInt(epoch, 10);
+    const utcDate = new Date(epochVal * 1000).toUTCString();
+    return utcDate;
+  }
+
+  //frontend to ui (utc to local)
+  utcToLocal(utcDateString: string): Date {
+    // Parse the input UTC date string
+    const utcDate = new Date(utcDateString);
+    // Calculate the local time by adjusting the UTC time by the timezone offset (convert to milliseconds)
+    const localTime = new Date(utcDate.getTime());
+    // Return the Date object representing the local time
+    return localTime;
+  }
+
+  //ui to frontend (local to utc)
+  localToUtc(localDateTimeString: any) {
+    // Parse the local date-time string directly into a Date object
+    const localDate = new Date(localDateTimeString); // This automatically converts to UTC based on the time zone in the string
+
+    // Format the UTC date in the desired "Thu, 17 Oct 2024 05:59:57 GMT" format
+    const utcString = localDate.toUTCString(); // Converts date to UTC and formats it in the required format
+
+    return utcString;
+  }
+
+  //ui to db(utc to epoch)
+  utcToEpoch(dateString: string) {
+    // Create a Date object
+    const date = new Date(dateString);
+
+    // Get the epoch time (in seconds)
+    return Math.floor(date.getTime() / 1000);
   }
 
   openMatMenu() {
@@ -94,7 +162,9 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       }
       this.dateTimeInput = structuredClone(this.dateTimePicker);
       this.showDatepicker = false;
-      this.element.fValue = structuredClone(this.dateTimeInput).toISOString();
+      this.element.fValue = this.localToUtc(
+        structuredClone(this.dateTimeInput)
+      );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
       console.log(
         'updating fvalue',
@@ -137,7 +207,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     const validDate = new Date(date);
     if (isNaN(validDate.getTime())) {
       console.error('Invalid date');
-      return 'Invalid Date';
+      // return 'Invalid Date';
     }
 
     // Format the date without comma and with uppercase AM/PM
@@ -211,7 +281,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         +seconds
       );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-      this.element.fValue = this.dateTimeInput.toISOString();
+      this.element.fValue = this.localToUtc(this.dateTimeInput);
     } else {
       console.error(
         'Invalid numeric values in date or time',

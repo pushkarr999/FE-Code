@@ -146,6 +146,7 @@ export class CommonService {
   private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
+  private changeTabHeight = new Subject<FieldInterface>();
 
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
@@ -291,7 +292,7 @@ export class CommonService {
     label: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -542,7 +543,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -727,7 +728,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].label === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -914,5 +915,13 @@ export class CommonService {
 
   getMenuOpen() {
     return { open: this.menuOpen, matMenuTrigger: this.matMenuTrigger };
+  }
+
+  setChangetabHeight(element: FieldInterface) {
+    this.changeTabHeight.next(element);
+  }
+
+  getChangetabHeight() {
+    return this.changeTabHeight.asObservable();
   }
 }

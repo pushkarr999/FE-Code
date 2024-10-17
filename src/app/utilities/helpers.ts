@@ -2069,12 +2069,39 @@ export function parseTypeSelectionAndM2MField(
             return data;
           }
         default:
+          console.log(
+            'Element value in parse type selection ',
+            structuredClone(value),
+            ' element ',
+            element.key
+          );
           return value[element.key as string] != undefined
             ? value[element.key as string]
             : '--';
       }
+    } else {
+      return value[element.key as string];
     }
+  } else {
+    return value[element.key as string];
   }
+}
+
+//frontend to ui (utc to local)
+export function utcToLocal(utcDateString: string): Date {
+  // Parse the input UTC date string
+  const utcDate = new Date(utcDateString);
+  // Calculate the local time by adjusting the UTC time by the timezone offset (convert to milliseconds)
+  const localTime = new Date(utcDate.getTime());
+  // Return the Date object representing the local time
+  return localTime;
+}
+
+//ui to frontend (local to utc)
+export function localToUtc(localDateTimeString: any) {
+  const localDate = new Date(localDateTimeString);
+  const utcString = localDate.toUTCString(); // Converts date to UTC and formats it in the required format
+  return utcString;
 }
 
 // export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
