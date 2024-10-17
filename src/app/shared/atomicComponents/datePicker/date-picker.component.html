@@ -9,20 +9,16 @@
 <!-- <button (click)="closeMenu()">Click Me</button> -->
 
 <div class="dateContainer">
-  <label
-    class="dateLabel"
-    *ngIf="
+  <div class="labelAndIcon">
+    <label class="dateLabel" *ngIf="
       element &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
         element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
         (element.visibility !== undefined &&
           element.visibility != VISIBILITY_ENUM['VALUE']))
-    "
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
-    }}<span
-      *ngIf="
+    " [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
+      }}<span *ngIf="
         element.label &&
         element.label.length > 0 &&
         element &&
@@ -33,11 +29,8 @@
           (element.visibility !== undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
-      "
-    >
-      : </span
-    ><mat-icon
-      *ngIf="
+      ">
+        : </span><mat-icon *ngIf="
         element.label &&
         element.label.length > 0 &&
         element.help &&
@@ -49,50 +42,23 @@
           (element.visibility !== undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
-      "
-      [svgIcon]="'tooltip'"
-      style="width: 1rem; align-items: center"
-      [customToolTip]="element.help"
-    ></mat-icon
-  ></label>
+      " [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
+        [customToolTip]="element.help"></mat-icon></label>
+  </div>
 
   <mat-form-field ngModel class="inputBoxDate small" appearance="outline">
     <!-- [(ngModel)]="formattedDateTime" //commenting because not defined in ts -->
-    <input
-      maxlength="25"
-      class="inputBoxValue"
-      matInput
-      [placeholder]="element.placeHolder || ''"
-      [disabled]="magicModeEnabled || !element.canEdit"
-      [ngModel]="formattedDateTime"
-      (ngModelChange)="onDateTimeInputChange($event)"
-      matInput
-      (input)="inputChanges($event)"
-    />
-    <mat-icon
-      matSuffix
-      class="iconStyle"
-      mat-icon-button
-      svgIcon="calender"
-      (click)="openMatMenu()"
-      [ngClass]="{ disabled: magicModeEnabled || !element.canEdit }"
-      [matMenuTriggerFor]="dateDialog"
-    ></mat-icon>
+    <input maxlength="25" class="inputBoxValue" matInput [placeholder]="element.placeHolder || ''"
+      [disabled]="magicModeEnabled || !element.canEdit" [ngModel]="formattedDateTime"
+      (ngModelChange)="onDateTimeInputChange($event)" matInput (input)="inputChanges($event)" />
+    <mat-icon matSuffix class="iconStyle" mat-icon-button svgIcon="calender" (click)="openMatMenu()"
+      [ngClass]="{ disabled: magicModeEnabled || !element.canEdit }" [matMenuTriggerFor]="dateDialog"></mat-icon>
   </mat-form-field>
 
-  <mat-menu
-    class="dateDialog"
-    #dateDialog="matMenu"
-    xPosition="after"
-    (close)="closeMenu()"
-  >
+  <mat-menu class="dateDialog" #dateDialog="matMenu" xPosition="after" (close)="closeMenu()">
     <div class="datePickerContainer" (click)="stopPropagation($event)">
-      <owl-date-time-inline
-        *ngIf="showDatepicker"
-        [(ngModel)]="dateTimePicker"
-        [pickerType]="'calendar'"
-        #dt1
-      ></owl-date-time-inline>
+      <owl-date-time-inline *ngIf="showDatepicker" [(ngModel)]="dateTimePicker" [pickerType]="'calendar'"
+        #dt1></owl-date-time-inline>
       <button mat-button class="setButton">Set</button>
     </div>
   </mat-menu>

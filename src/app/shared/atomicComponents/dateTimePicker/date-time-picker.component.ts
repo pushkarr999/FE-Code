@@ -48,20 +48,22 @@ export class DateTimePickerComponent implements ControlValueAccessor {
 
   selectedTime: any;
 
-  // This method will be called when the time is selected in the time picker
-  // onTimePicked(time: any) {
-  //   this.selectedTime = time;
-  //   console.log('Time selected from the time picker: ', this.selectedTime);
-  // }
-
   ngOnInit() {
+    console.log('initiallll', structuredClone(this.element.fValue));
     if (!this.element.fValue || this.element.fValue == null) {
-      this.element.fValue = new Date();
+      this.element.fValue = new Date().toISOString();
+      this.valueChanged(this.element.fValue);
       console.log('Updated elementdtb', structuredClone(this.element));
+    } else {
+      // this.element.fValue = this.parseCustomDate(this.element.fValue);
+      // this.onDateTimeInputChange(this.element.fValue);
+      // this.element.fValue = this.dateTimeInput;
+
+      console.log('Updated elementdtbbb', structuredClone(this.element));
     }
-    this.dateTimeInput = structuredClone(this.element.fValue);
-    console.log('Updated elementdt:', structuredClone(this.element));
+    this.dateTimeInput = new Date(structuredClone(this.element.fValue));
     this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+    console.log('Updated elementdt:', structuredClone(this.element));
   }
 
   openMatMenu() {
@@ -84,7 +86,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
           'Selected time from time picker:',
           this.selectedTime,
           this.dateTimePicker,
-          a,
+          a
         );
         // You can now use the selected time as needed
       } else {
@@ -92,15 +94,15 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       }
       this.dateTimeInput = structuredClone(this.dateTimePicker);
       this.showDatepicker = false;
-      this.element.fValue = structuredClone(this.dateTimeInput);
+      this.element.fValue = structuredClone(this.dateTimeInput).toISOString();
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
       console.log(
         'updating fvalue',
         this.element.fValue,
         this.dateTimeInput,
-        this.dateTimePicker,
+        this.dateTimePicker
       );
-      this.valueChanged(this.formattedDateTime);
+      this.valueChanged(this.element.fValue);
     } else {
       event.stopPropagation();
     }
@@ -114,7 +116,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   };
 
   inputChanges(event: any) {
-    console.log('inputchanges');
+    console.log('inputchanges', event, event?.target?.value);
     this.valueChanged(event?.target?.value);
   }
 
@@ -127,30 +129,6 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
-
-  // get formattedDateTime(): string {
-  //   return this.dateTimeInput
-  //     ? new Intl.DateTimeFormat('en-GB', {
-  //         year: 'numeric',
-  //         month: '2-digit',
-  //         day: '2-digit',
-  //         hour: '2-digit',
-  //         minute: '2-digit',
-  //         hour12: true,
-  //       }).format(this.dateTimeInput)
-  //     : '';
-  // }
-
-  // // Setter to update the Date object when the user edits the field
-  // set formattedDateTime(value: string) {
-  //   const [datePart, timePart, period] = value.split(' ');
-  //   const [day, month, year] = datePart.split('/');
-  //   const [hours, minutes, seconds] = timePart.split(':');
-
-  //   const hours24 = period === 'PM' && +hours < 12 ? +hours + 12 : +hours;
-
-  //   this.dateTimeInput = new Date(+year, +month - 1, +day, hours24, +minutes);
-  // }
 
   formatDateTime(date: any): string {
     console.log('formatDateTime', date);
@@ -174,7 +152,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate,
+      validDate
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -184,7 +162,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   }
 
   onDateTimeInputChange(value: string): void {
-    console.log('onDateTimeInputChange');
+    console.log('onDateTimeInputChange', value);
     this.valueChanged(value);
     // Ensure the input has both date and time parts
     const [datePart, timePart, period] = value.split(' ');
@@ -230,11 +208,20 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         +day,
         hours24,
         +minutes,
-        +seconds,
+        +seconds
       );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+      this.element.fValue = this.dateTimeInput.toISOString();
     } else {
-      console.error('Invalid numeric values in date or time');
+      console.error(
+        'Invalid numeric values in date or time',
+        year,
+        month,
+        day,
+        hours24,
+        minutes,
+        seconds
+      );
     }
   }
 
@@ -246,7 +233,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       minutes: string;
       seconds: string;
       meridian: string;
-    },
+    }
   ): Date | null {
     if (!dateObj) {
       console.log('Invalid date object');
@@ -275,7 +262,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       day,
       hours24,
       parseInt(minutes, 10),
-      parseInt(seconds, 10),
+      parseInt(seconds, 10)
     );
 
     return updatedDate;

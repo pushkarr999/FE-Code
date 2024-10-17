@@ -56,33 +56,43 @@ export class TimepickerComponent implements ControlValueAccessor {
   secs: string = '';
   meridian: string = 'AM';
 
-  ngOnInit() {
-    if (!this.element.fValue || this.element.fValue == null) {
-      this.element.fValue = new Date();
-      console.log('Updated elementdtb', structuredClone(this.element));
-    }
+  timeInput!: number;
 
+  ngOnInit() {
+    console.log('timeeeeeee', typeof this.element.fValue);
+    if (!this.element.fValue || this.element.fValue == null) {
+      this.element.fValue = new Date().toISOString();
+      console.log('Updated elementdtb', structuredClone(this.element));
+    } else {
+      this.element.fValue = new Date(this.element.fValue).toISOString();
+    }
     // this.element.fValue = 79340;
     console.log(
       'timee',
       structuredClone(this.element.fValue),
-      typeof this.element.fValue,
+      typeof this.element.fValue
     );
     // const date = new Date(this.element.fValue)
-    let unixTimestamp = Math.floor(this.element.fValue.getTime() / 1000);
-    unixTimestamp += 5 * 3600 + 30 * 60;
-    this.element.fValue = unixTimestamp;
-    console.log('utimee', this.element.fValue, typeof this.element.fValue);
-    let date = new Date(this.element.fValue * 1000);
-    // this.hours = Math.floor(parseInt(this.element.fValue) / 3600)
-    this.hours = (date.getHours() - 6).toString().padStart(2, '0');
+    let date = new Date(this.element.fValue);
+    this.timeInput = Math.floor(date.getTime() / 1000);
+    // if (this.element[1240].valRepresentation !== 17)
+    this.timeInput += 5 * 3600 + 30 * 60;
+    // this.element.fValue = unixTimestamp;
+    console.log(
+      'utimee',
+      this.element.fValue,
+      typeof this.element.fValue,
+      this.timeInput,
+      date
+    );
 
-    this.minutes = Math.floor((parseInt(this.element.fValue) % 3600) / 60)
+    this.hours = Math.floor(this.timeInput / 3600)
       .toString()
       .padStart(2, '0');
-    this.secs = (parseInt(this.element.fValue) % 60)
+    this.minutes = Math.floor((this.timeInput % 3600) / 60)
       .toString()
       .padStart(2, '0');
+    this.secs = (this.timeInput % 60).toString().padStart(2, '0');
 
     // Determine AM or PM
     this.meridian = parseInt(this.hours) >= 12 ? 'PM' : 'AM';
@@ -106,6 +116,13 @@ export class TimepickerComponent implements ControlValueAccessor {
     if (this.meridian == 'NaN') {
       this.meridian = 'AM';
     }
+
+    // this.element.fValue = this.updateTime(this.element.fValue, this.timeInput);
+    console.log(
+      'utimeeupdate',
+      this.element.fValue,
+      typeof this.element.fValue
+    );
   }
 
   validateInput(field: string, event: any) {
@@ -182,10 +199,17 @@ export class TimepickerComponent implements ControlValueAccessor {
           break;
       }
     }
-    this.element.fValue =
+    let timeinSeconds =
       parseInt(this.hours) * 3600 +
       parseInt(this.minutes) * 60 +
       parseInt(this.secs);
+    this.element.fValue = this.updateTime(this.element.fValue, timeinSeconds);
+    console.log(
+      this.timeInput,
+      this.element.fValue,
+      'herrrrrrre',
+      this.element.fValue
+    );
     this.onChange(this.element.fValue);
   }
 
@@ -251,4 +275,35 @@ export class TimepickerComponent implements ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
+
+  updateTime(dateString: string, totalSeconds: number) {
+    // Convert the string to a Date object
+    const dateObj = new Date(dateString);
+
+    // Check if the date is valid
+    if (isNaN(dateObj.getTime())) {
+      console.log('Invalid date string', dateObj);
+    }
+
+    let hours = Math.floor(totalSeconds / 3600);
+    if (this.meridian.toUpperCase() == 'PM' && hours < 12) {
+      hours += 12;
+    }
+    if (this.meridian.toUpperCase() == 'AM' && hours == 12) {
+      hours = 0;
+    }
+    // Calculate hours, minutes, and seconds
+    let minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    hours += 6;
+    minutes += 30;
+
+    // Update the time part of the date object in UTC
+    dateObj.setUTCHours(hours);
+    dateObj.setUTCMinutes(minutes);
+    dateObj.setUTCSeconds(seconds);
+
+    return dateObj.toISOString();
+  }
 }
