@@ -1991,6 +1991,44 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       inputValue,
                       item[currKey]
                     );
+                    if (
+                      policyItem.type == REV_TYPE_ENUM['DATETIME'] &&
+                      policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+                    ) {
+                      console.log(
+                        'in validation of DateTime',
+                        policyItem[1240].valRepresentation
+                      );
+
+                      // const dateTimeRegex =
+                      //   /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
+                      // if (!inputValue.match(dateTimeRegex)) {
+                      //   if (errorMsg.length > 0) {
+                      //     errorMsg += `, ${policyItem.label} : invalid Format `;
+                      //   } else {
+                      //     errorMsg += `${policyItem.label} should be a boolean`;
+                      //   }
+                      // }
+                    } else if (
+                      policyItem.type == REV_TYPE_ENUM['DATETIME'] &&
+                      policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['DATE_PICKER']
+                    ) {
+                      console.log(
+                        'in validation of Date',
+                        policyItem[1240].valRepresentation
+                      );
+                    } else if (
+                      policyItem.type == REV_TYPE_ENUM['DATETIME'] &&
+                      policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['TIME_PICKER']
+                    ) {
+                      console.log(
+                        'in validation of Time',
+                        policyItem[1240].valRepresentation
+                      );
+                    }
                   }
                   if (!this.isNumeric(inputValue || inputValue.includes('.'))) {
                     if (errorMsg.length > 0) {
