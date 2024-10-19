@@ -18,7 +18,7 @@ export class AddRecourceModalComponent {
     private backendService: BackendService,
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   displayedColumns: string[] = ['check', 'name'];
@@ -183,7 +183,7 @@ export class AddRecourceModalComponent {
     if (this.collectionTitle.endsWith('s')) {
       this.collectionTitle = this.collectionTitle.slice(
         0,
-        this.collectionTitle.length - 1
+        this.collectionTitle.length - 1,
       );
     }
     this.filterElement.label = this.collectionTitle;
@@ -219,9 +219,8 @@ export class AddRecourceModalComponent {
       showHidden: false,
     };
     if (this.searchText && this.searchText.length > 0) {
-      listPayload.fields.listTable[
-        'search'
-      ] = `name regex '${this.searchText}'`;
+      listPayload.fields.listTable['search'] =
+        `name regex '${this.searchText}'`;
     }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
@@ -252,14 +251,14 @@ export class AddRecourceModalComponent {
         console.log(
           'response from readd:',
           this.page_element,
-          this.filterElement
+          this.filterElement,
         );
 
         this.isLoading = false;
       },
       (error: any) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 

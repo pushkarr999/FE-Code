@@ -145,4 +145,5 @@ export default interface FieldInterface {
   resourceId?: string;
   canvasId?: string;
   affectee?: Array<string>;
+  partialEdit?: boolean;
 }

@@ -73,7 +73,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'timee',
       structuredClone(this.element.fValue),
-      typeof this.element.fValue
+      typeof this.element.fValue,
     );
     // const date = new Date(this.element.fValue)
     // let date = new Date(this.element.fValue);
@@ -89,7 +89,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeOffset,
       this.element.fValue,
       typeof this.element.fValue,
-      this.timeInput
+      this.timeInput,
     );
 
     this.hours = Math.floor(this.timeInput / 3600)
@@ -127,7 +127,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'utimeeupdate',
       this.element.fValue,
-      typeof this.element.fValue
+      typeof this.element.fValue,
     );
   }
 
@@ -225,7 +225,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeInput,
       this.element.fValue,
       'herrrrrrre',
-      this.element.fValue
+      this.element.fValue,
     );
     let timeString = `${this.hours}:${this.minutes}:${this.secs} ${this.meridian}`;
     const [time, period] = timeString.split(' '); // Split into time and period (AM/PM)
