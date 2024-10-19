@@ -52,9 +52,9 @@
             element.visibility != VISIBILITY_ENUM['VALUE'])),
       'disabled-input': element.canEdit == false || magicModeEnabled,
     }">
-    <input maxlength="25" class="inputBoxValue" [ngModel]="formattedDateTime"
-      (ngModelChange)="onDateTimeInputChange($event)" matInput (input)="inputChanges($event)"
-      [placeholder]="element.placeHolder || ''" [disabled]="magicModeEnabled || element.canEdit == false" />
+    <input maxlength="25" class="inputBoxValue" [ngModel]="formattedDateTime" (ngModelChange)="{}" matInput
+      (input)="inputChanges($event)" [placeholder]="element.placeHolder || ''"
+      [disabled]="magicModeEnabled || element.canEdit == false" />
     <mat-icon matSuffix class="iconStyle" mat-icon-button svgIcon="calender" (click)="openMatMenu()" [ngClass]="{
         'disabled-input': element.canEdit == false || magicModeEnabled,
       }" [matMenuTriggerFor]="dateDialog"

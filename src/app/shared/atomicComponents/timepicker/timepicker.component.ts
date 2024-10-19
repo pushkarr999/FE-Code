@@ -58,12 +58,16 @@ export class TimepickerComponent implements ControlValueAccessor {
   timeInput!: number;
 
   ngOnInit() {
-    console.log('timeeeeeee', typeof this.element.fValue);
+    console.log('timeeeeeee', this.element.fValue, typeof this.element.fValue);
     if (!this.element.fValue || this.element.fValue == null) {
-      this.element.fValue = new Date();
+      this.element.fValue = 0;
       console.log('Updated elementdtb', structuredClone(this.element));
-    } else {
+    } else if (
+      this.element.fValue instanceof Date ||
+      typeof this.element.fValue == 'string'
+    ) {
       // this.element.fValue = new Date(this.element.fValue).toISOString();
+      this.element.fValue = 0;
     }
     // this.element.fValue = 79340;
     console.log(
@@ -74,8 +78,9 @@ export class TimepickerComponent implements ControlValueAccessor {
     // const date = new Date(this.element.fValue)
     // let date = new Date(this.element.fValue);
 
-    this.timeInput = this.utcToEpoch(this.element.fValue);
-    this.timeInput -= this.timeOffset * 60;
+    // this.timeInput = this.utcToEpoch(this.element.fValue);
+    this.timeInput = this.element.fValue;
+    // this.timeInput -= this.timeOffset * 60;
     // if (this.element[1240].valRepresentation !== 17)
     // this.timeInput += 5 * 3600 + 30 * 60;
     // this.element.fValue = unixTimestamp;
@@ -222,7 +227,14 @@ export class TimepickerComponent implements ControlValueAccessor {
       'herrrrrrre',
       this.element.fValue
     );
-    this.onChange(this.element.fValue);
+    let timeString = `${this.hours}:${this.minutes}:${this.secs} ${this.meridian}`;
+    const [time, period] = timeString.split(' '); // Split into time and period (AM/PM)
+    const formattedTime = time
+      .split(':')
+      .map((part) => String(part).padStart(2, '0'))
+      .join(':');
+    const formattedTimestring = `${formattedTime} ${period}`;
+    this.onChange(formattedTimestring);
   }
 
   validateAM(event: any) {

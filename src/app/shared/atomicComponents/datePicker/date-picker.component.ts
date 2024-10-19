@@ -42,12 +42,11 @@ export class DatePickerComponent implements ControlValueAccessor {
   ngOnInit() {
     if (!this.element.fValue || this.element.fValue == null) {
       this.element.fValue = new Date();
-      this.valueChanged(this.element.fValue);
+      // this.valueChanged(this.element.fValue);
       console.log('Updated elementdtb', structuredClone(this.element));
     }
-    this.dateTimeInput = new Date(
-      structuredClone(this.element.fValue || this.element.value)
-    );
+    this.dateTimeInput = new Date(structuredClone(this.element.fValue));
+    this.dateTimeInput.setHours(0, 0, 0, 0);
     // this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
     this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
 
@@ -106,7 +105,7 @@ export class DatePickerComponent implements ControlValueAccessor {
       this.showDatepicker = false;
       this.element.fValue = localToUtc(structuredClone(this.dateTimeInput));
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-      this.valueChanged(this.element.fValue);
+      this.valueChanged(this.formattedDateTime);
     } else {
       event.stopPropagation();
     }

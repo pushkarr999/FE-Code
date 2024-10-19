@@ -257,10 +257,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (data[1] !== undefined) {
             this.getViewMap(data[1]._id, false);
           }
-        }
-        if (data.length == 1 && this.collection != 'workflows') {
-          // !DOING THIS FOR TIMEBEING
-          this.noViewMapFound = true;
+          if (data.length == 1 && this.collection != 'workflows') {
+            // !DOING THIS FOR TIMEBEING
+            this.noViewMapFound = true;
+          }
         }
       });
 
@@ -282,8 +282,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.pageListener) this.pageListener.unsubscribe();
 
     if (this.magicListener) this.magicListener.unsubscribe();
-
+    console.log('trgigger getViewMap destory before');
     if (this.getTriggerGetViewMapSubscription) {
+      console.log('trgigger getViewMap destory after');
       this.getTriggerGetViewMapSubscription.unsubscribe();
       this.commonService.setTriggerGetViewMap([]);
     }
@@ -397,7 +398,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     });
 
     //! commenting this for now need to come with better logic this is interfering in magic Mode.
-
+    console.log('Number of detail view map ', numberOfDetailViewMaps);
     if (
       !this.isMagicModeEnabled &&
       this.collection != 'workflows' &&

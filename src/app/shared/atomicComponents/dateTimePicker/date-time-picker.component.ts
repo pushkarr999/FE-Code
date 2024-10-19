@@ -82,9 +82,13 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     if (!this.element.fValue || this.element.fValue == null) {
       // this.element.fValue = new Date().toISOString();
       this.element.fValue = new Date();
+      this.element.fValue.setHours(0, 0, 0, 0);
 
       this.valueChanged(this.element.fValue);
       console.log('Updated elementdtb', structuredClone(this.element));
+    } else if (parseInt(this.element.fValue) <= 86401) {
+      this.element.fValue = new Date();
+      this.element.fValue.setHours(0, 0, 0, 0);
     } else {
       // this.element.fValue = this.parseCustomDate(this.element.fValue);
       // this.onDateTimeInputChange(this.element.fValue);
@@ -172,7 +176,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         this.dateTimeInput,
         this.dateTimePicker
       );
-      this.valueChanged(this.element.fValue);
+      this.valueChanged(this.formattedDateTime);
     } else {
       event.stopPropagation();
     }
@@ -188,6 +192,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   inputChanges(event: any) {
     console.log('inputchanges', event, event?.target?.value);
     this.valueChanged(event?.target?.value);
+    // this.onDateTimeInputChange(event?.target?.value);
   }
 
   valueChanged(value: any): void {
@@ -231,69 +236,193 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     return formattedDate;
   }
 
-  onDateTimeInputChange(value: string): void {
-    console.log('onDateTimeInputChange', value);
-    this.valueChanged(value);
-    // Ensure the input has both date and time parts
-    const [datePart, timePart, period] = value.split(' ');
-    if (!datePart || !timePart || !period) {
-      console.error('Invalid input format');
-      return;
-    }
+  // onDateTimeInputChange(value: string): void {
+  //   console.log('onDateTimeInputChange', value);
+  //   // this.valueChanged(value);?
+  //   // Ensure the input has both date and time parts
+  //   const [datePart, timePartWithPeriod] = value.split(', '); // Split by comma and space
+  //   if (!datePart || !timePartWithPeriod) {
+  //     console.error('Invalid input format');
+  //     return;
+  //   }
 
-    const [day, month, year] = datePart.split('/');
-    const [hours, minutes, seconds] = timePart.split(':');
+  //   const [day, month, year] = datePart.split('/');
+  //   const [timePart, period] = timePartWithPeriod.split(' '); // Split time and period
+  //   const [hours, minutes, seconds] = timePart.split(':');
 
-    // Default seconds to 00 if not provided
-    // let seconds = '00';
+  //   // Default seconds to 00 if not provided
+  //   // let seconds = '00';
 
-    // Validate date and time parts
-    if (!day || !month || !year || !hours || !minutes || !seconds) {
-      console.error('Incomplete date or time values');
-      return;
-    }
+  //   // Validate date and time parts
+  //   if (!day || !month || !year || !hours || !minutes || !seconds) {
+  //     console.error('Incomplete date or time values');
+  //     return;
+  //   }
 
-    let hours24 = parseInt(hours, 10);
+  //   let hours24 = parseInt(hours, 10);
 
-    // Handle AM/PM conversion
-    if (period.toLowerCase() === 'pm' && hours24 < 12) {
-      hours24 += 12;
-    } else if (period.toLowerCase() === 'am' && hours24 === 12) {
-      hours24 = 0; // Midnight case
-    }
+  //   // Handle AM/PM conversion
+  //   if (period.toLowerCase() === 'pm' && hours24 < 12) {
+  //     hours24 += 12;
+  //   } else if (period.toLowerCase() === 'am' && hours24 === 12) {
+  //     hours24 = 0; // Midnight case
+  //   }
 
-    // Ensure that all parts are valid numbers
-    if (
-      !isNaN(+year) &&
-      !isNaN(+month) &&
-      !isNaN(+day) &&
-      !isNaN(hours24) &&
-      !isNaN(+minutes) &&
-      !isNaN(+seconds)
-    ) {
-      // Construct the new date object, preserving seconds
-      this.dateTimeInput = new Date(
-        +year,
-        +month - 1,
-        +day,
-        hours24,
-        +minutes,
-        +seconds
-      );
-      this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-      this.element.fValue = this.localToUtc(this.dateTimeInput);
-    } else {
-      console.error(
-        'Invalid numeric values in date or time',
-        year,
-        month,
-        day,
-        hours24,
-        minutes,
-        seconds
-      );
-    }
-  }
+  //   // Ensure that all parts are valid numbers
+  //   if (
+  //     !isNaN(+year) &&
+  //     !isNaN(+month) &&
+  //     !isNaN(+day) &&
+  //     !isNaN(+hours24) &&
+  //     !isNaN(+minutes) &&
+  //     !isNaN(+seconds)
+  //   ) {
+  //     // Construct the new date object, preserving seconds
+  //     this.dateTimeInput = new Date(
+  //       +year,
+  //       +month - 1,
+  //       +day,
+  //       +hours24,
+  //       +minutes,
+  //       +seconds
+  //     );
+  //     // this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+  //     this.element.fValue = this.localToUtc(this.dateTimeInput);
+  //     this.valueChanged(this.element.fValue);
+  //     console.log(this.element.fValue, 'successfully changed and saved');
+  //   } else {
+  //     console.error(
+  //       'Invalid numeric values in date or time',
+  //       year,
+  //       +month,
+  //       +day,
+  //       hours24,
+  //       +minutes,
+  //       +seconds
+  //     );
+  //   }
+  // }
+
+  // onDateTimeInputChange(value: string): void {
+  //   console.log('onDateTimeInputChange', value);
+
+  //   // Regular expression to match the expected format: dd/mm/yyyy, hh:mm:ss AM/PM
+  //   const dateTimeRegex = /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} (AM|PM)$/;
+
+  //   // Validate the format first using regex
+  //   if (!dateTimeRegex.test(value)) {
+  //     console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
+  //     return;
+  //   }
+
+  //   // Ensure the input has both date and time parts
+  //   const [datePart, timePartWithPeriod] = value.split(', '); // Split by comma and space
+  //   if (!datePart || !timePartWithPeriod) {
+  //     console.error('Invalid input format: missing date or time part');
+  //     return;
+  //   }
+
+  //   const [day, month, year] = datePart.split('/'); // Keep these as strings for now
+  //   const [timePart, period] = timePartWithPeriod.split(' '); // Split time and period (AM/PM)
+  //   const [hours, minutes, seconds] = timePart.split(':'); // Keep these as strings for now
+
+  //   // Ensure all parts are present
+  //   if (!day || !month || !year || !hours || !minutes || !seconds || !period) {
+  //     console.error('Incomplete date or time values');
+  //     return;
+  //   }
+
+  //   // Convert day, month, year, hours, minutes, and seconds to numbers
+  //   const dayNum = parseInt(day, 10);
+  //   const monthNum = parseInt(month, 10);
+  //   const yearNum = parseInt(year, 10);
+  //   const hoursNum = parseInt(hours, 10);
+  //   const minutesNum = parseInt(minutes, 10);
+  //   const secondsNum = parseInt(seconds, 10);
+
+  //   // Validate month range
+  //   if (monthNum < 1 || monthNum > 12) {
+  //     console.error('Invalid month: must be between 1 and 12');
+  //     return;
+  //   }
+
+  //   // Validate day range (considering leap years)
+  //   const isLeapYear = (year: number) =>
+  //     (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  //   const daysInMonth = [
+  //     31,
+  //     isLeapYear(yearNum) ? 29 : 28,
+  //     31,
+  //     30,
+  //     31,
+  //     30,
+  //     31,
+  //     31,
+  //     30,
+  //     31,
+  //     30,
+  //     31,
+  //   ];
+
+  //   if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
+  //     console.error(
+  //       `Invalid day: must be between 1 and ${
+  //         daysInMonth[monthNum - 1]
+  //       } for month ${monthNum}`
+  //     );
+  //     return;
+  //   }
+
+  //   // Validate year range (optional, modify as per your requirement)
+  //   if (yearNum < 1900 || yearNum > 2100) {
+  //     console.error('Invalid year: must be between 1900 and 2100');
+  //     return;
+  //   }
+
+  //   // Validate hours, minutes, and seconds range
+  //   if (hoursNum < 1 || hoursNum > 12) {
+  //     console.error('Invalid hours: must be between 1 and 12');
+  //     return;
+  //   }
+  //   if (minutesNum < 0 || minutesNum >= 60) {
+  //     console.error('Invalid minutes: must be between 0 and 59');
+  //     return;
+  //   }
+  //   if (secondsNum < 0 || secondsNum >= 60) {
+  //     console.error('Invalid seconds: must be between 0 and 59');
+  //     return;
+  //   }
+
+  //   // Validate AM/PM
+  //   if (period.toLowerCase() !== 'am' && period.toLowerCase() !== 'pm') {
+  //     console.error('Invalid period: must be AM or PM');
+  //     return;
+  //   }
+
+  //   // Convert to 24-hour format based on AM/PM
+  //   let hours24 = hoursNum;
+  //   if (period.toLowerCase() === 'pm' && hoursNum < 12) {
+  //     hours24 += 12;
+  //   } else if (period.toLowerCase() === 'am' && hoursNum === 12) {
+  //     hours24 = 0; // Midnight case
+  //   }
+
+  //   // If all validations pass, create the Date object
+  //   this.dateTimeInput = new Date(
+  //     yearNum,
+  //     monthNum - 1,
+  //     dayNum,
+  //     hours24,
+  //     minutesNum,
+  //     secondsNum
+  //   );
+
+  //   // Convert the date to UTC or use as needed
+  //   this.element.fValue = this.localToUtc(this.dateTimeInput);
+  //   // this.valueChanged(this.element.fValue);
+
+  //   console.log(this.element.fValue, 'successfully changed and saved');
+  // }
 
   //to update only time without affecting date
   updateTime(

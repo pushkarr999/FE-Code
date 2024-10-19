@@ -46,6 +46,7 @@ import {
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
+  localToUtc,
   mergeArrayOfObjects,
   removeFromViewMap,
   showAPIStatus,
@@ -101,6 +102,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   screenSize: number = 1400; // screen size of window
   selectedItem: string = ''; // which item is selected in magic mode while editing
   magicModeEnabled: boolean = false; // whether magic mode is enabled
+  resultDate!: any;
 
   formTheme: any = {
     key: 'icon123',
@@ -1982,19 +1984,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     'in validation of integer',
                     inputValue.includes('.')
                   );
-                  if (policyItem.type == 5) {
-                    inputValue = this.utcToEpoch(inputValue);
-                    item[currKey] = inputValue;
-                    console.log(
-                      'inside epoch conversion',
-                      typeof inputValue,
-                      inputValue,
-                      item[currKey]
-                    );
+                  if (policyItem.type == REV_TYPE_ENUM['DATETIME']) {
+                    //checking datetime format
                     if (
-                      policyItem.type == REV_TYPE_ENUM['DATETIME'] &&
                       policyItem[1240].valRepresentation ==
-                        REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+                      REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
                     ) {
                       console.log(
                         'in validation of DateTime',
@@ -2002,40 +1996,322 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       );
 
                       // const dateTimeRegex =
+                      //   /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} (AM|PM)$/;
+                      const dateTimeRegex =
+                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d (AM|PM)$/;
+
+                      // Validate the format first using regex
+                      if (!dateTimeRegex.test(inputValue)) {
+                        // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
+                        errorMsg = `${policyItem.label}: Invalid format`;
+                      }
+
+                      // Ensure the input has both date and time parts
+                      const [datePart, timePartWithPeriod] =
+                        inputValue.split(', '); // Split by comma and space
+                      if (!datePart || !timePartWithPeriod) {
+                        // console.error('Invalid input format: missing date or time part');
+                        errorMsg = `${policyItem.label}: Invalid format`;
+                      }
+
+                      const [day, month, year] = datePart.split('/'); // Keep these as strings for now
+                      const [timePart, period] = timePartWithPeriod.split(' '); // Split time and period (AM/PM)
+                      const [hours, minutes, seconds] = timePart.split(':'); // Keep these as strings for now
+
+                      // Ensure all parts are present
+                      if (
+                        !day ||
+                        !month ||
+                        !year ||
+                        !hours ||
+                        !minutes ||
+                        !seconds ||
+                        !period
+                      ) {
+                        // console.error('Incomplete date or time values');
+                        errorMsg = `${policyItem.label}: Incomplete/Invalid date or time values`;
+                      }
+
+                      // Convert day, month, year, hours, minutes, and seconds to numbers
+                      const dayNum = parseInt(day, 10);
+                      const monthNum = parseInt(month, 10);
+                      const yearNum = parseInt(year, 10);
+                      const hoursNum = parseInt(hours, 10);
+                      const minutesNum = parseInt(minutes, 10);
+                      const secondsNum = parseInt(seconds, 10);
+
+                      // Validate month range
+                      if (monthNum < 1 || monthNum > 12) {
+                        // console.error('Invalid month: must be between 1 and 12');
+                        errorMsg = `${policyItem.label}: Invalid Date and Time`;
+                      }
+
+                      // Validate day range (considering leap years)
+                      const isLeapYear = (year: number) =>
+                        (year % 4 === 0 && year % 100 !== 0) ||
+                        year % 400 === 0;
+                      const daysInMonth = [
+                        31,
+                        isLeapYear(yearNum) ? 29 : 28,
+                        31,
+                        30,
+                        31,
+                        30,
+                        31,
+                        31,
+                        30,
+                        31,
+                        30,
+                        31,
+                      ];
+
+                      if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
+                        // console.error(
+                        //   `Day must be between 1 and ${
+                        //     daysInMonth[monthNum - 1]
+                        //   } for month ${monthNum}`
+                        // );
+                        errorMsg = `${policyItem.label}: Invalid Date and Time`;
+                      }
+
+                      // Validate year range (optional, modify as per your requirement)
+                      if (yearNum < 1900 || yearNum > 2500) {
+                        // console.error('Invalid year');
+                        errorMsg = `${policyItem.label}: Invalid Date`;
+                      }
+
+                      // Validate hours, minutes, and seconds range
+                      if (hoursNum < 1 || hoursNum > 12) {
+                        // console.error('Invalid hours: must be between 1 and 12');
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+                      if (minutesNum < 0 || minutesNum >= 60) {
+                        // console.error('Invalid minutes: must be between 0 and 59');
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+                      if (secondsNum < 0 || secondsNum >= 60) {
+                        // console.error('Invalid seconds: must be between 0 and 59');
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      // Validate AM/PM
+                      if (
+                        period.toLowerCase() !== 'am' &&
+                        period.toLowerCase() !== 'pm'
+                      ) {
+                        // console.error('Invalid period: must be AM or PM');
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      // Convert to 24-hour format based on AM/PM
+                      let hours24 = hoursNum;
+                      if (period.toLowerCase() === 'pm' && hoursNum < 12) {
+                        hours24 += 12;
+                      } else if (
+                        period.toLowerCase() === 'am' &&
+                        hoursNum === 12
+                      ) {
+                        hours24 = 0; // Midnight case
+                      }
+
+                      // If all validations pass, create the Date object
+                      let newDate = new Date(
+                        yearNum,
+                        monthNum - 1,
+                        dayNum,
+                        hours24,
+                        minutesNum,
+                        secondsNum
+                      );
+
+                      // Convert the date to UTC or use as needed
+                      inputValue = localToUtc(newDate);
+                      if (inputValue === undefined || inputValue === null)
+                        errorMsg = `${policyItem.label}: Invalid Date and Time`;
+                      // this.valueChanged(this.element.fValue);
+                      console.log(inputValue, 'successfully changed and saved');
+
+                      // const dateTimeRegex =
                       //   /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
-                      // if (!inputValue.match(dateTimeRegex)) {
+                      // const dateTimeRegex =
+                      //   /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} GMT$/;
+
+                      // if (1) {
                       //   if (errorMsg.length > 0) {
                       //     errorMsg += `, ${policyItem.label} : invalid Format `;
                       //   } else {
-                      //     errorMsg += `${policyItem.label} should be a boolean`;
+                      //     errorMsg += `${policyItem.label}: invalid Format`;
                       //   }
                       // }
                     } else if (
-                      policyItem.type == REV_TYPE_ENUM['DATETIME'] &&
                       policyItem[1240].valRepresentation ==
-                        REV_VAL_REPRESENTATION['DATE_PICKER']
+                      REV_VAL_REPRESENTATION['DATE_PICKER']
                     ) {
                       console.log(
                         'in validation of Date',
                         policyItem[1240].valRepresentation
                       );
+                      const dateRegex =
+                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+
+                      if (!dateRegex.test(inputValue)) {
+                        errorMsg = `${policyItem.label}: Invalid format`;
+                      }
+
+                      // Split the date part
+                      const [day, month, year] = inputValue.split('/'); // Keep these as strings for now
+
+                      // Ensure all parts are present
+                      if (!day || !month || !year) {
+                        errorMsg = `${policyItem.label}: Incomplete/Invalid Date`;
+                      }
+
+                      // Convert day, month, and year to numbers
+                      const dayNum = parseInt(day, 10);
+                      const monthNum = parseInt(month, 10);
+                      const yearNum = parseInt(year, 10);
+
+                      // Validate month range
+                      if (monthNum < 1 || monthNum > 12) {
+                        errorMsg = `${policyItem.label}: Invalid Date`;
+                      }
+
+                      // Validate day range (considering leap years)
+                      const isLeapYear = (year: number) =>
+                        (year % 4 === 0 && year % 100 !== 0) ||
+                        year % 400 === 0;
+                      const daysInMonth = [
+                        31,
+                        isLeapYear(yearNum) ? 29 : 28,
+                        31,
+                        30,
+                        31,
+                        30,
+                        31,
+                        31,
+                        30,
+                        31,
+                        30,
+                        31,
+                      ];
+
+                      if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
+                        errorMsg = `${policyItem.label}: Invalid Date`;
+                      }
+
+                      // Validate year range (optional, modify as per your requirement)
+                      if (yearNum < 1900 || yearNum > 2500) {
+                        errorMsg = `${policyItem.label}: Invalid year`;
+                      }
+
+                      // If all validations pass, create the Date object
+                      let newDate = new Date(yearNum, monthNum - 1, dayNum);
+
+                      // Convert the date to UTC or use as needed
+                      inputValue = localToUtc(newDate);
+                      if (inputValue === undefined || inputValue === null)
+                        errorMsg = `${policyItem.label}: Invalid Date`;
+                      // this.valueChanged(this.element.fValue);
+                      console.log(inputValue, 'successfully changed and saved');
                     } else if (
-                      policyItem.type == REV_TYPE_ENUM['DATETIME'] &&
                       policyItem[1240].valRepresentation ==
-                        REV_VAL_REPRESENTATION['TIME_PICKER']
+                      REV_VAL_REPRESENTATION['TIME_PICKER']
                     ) {
                       console.log(
                         'in validation of Time',
                         policyItem[1240].valRepresentation
                       );
+
+                      const timeRegex =
+                        /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
+
+                      if (!timeRegex.test(inputValue)) {
+                        errorMsg = `${policyItem.label}: Invalid format`;
+                      }
+
+                      // Split the time into parts
+                      const [time, period] = inputValue.split(' ');
+                      const [hours, minutes, seconds] = time.split(':');
+
+                      // Ensure all parts are present
+                      if (!hours || !minutes || !seconds || !period) {
+                        errorMsg = `${policyItem.label}: Incomplete/Invalid Time`;
+                      }
+
+                      // Convert hours, minutes, and seconds to numbers
+                      const hoursNum = parseInt(hours, 10);
+                      const minutesNum = parseInt(minutes, 10);
+                      const secondsNum = parseInt(seconds, 10);
+
+                      // Validate hour range (01-12 for 12-hour format)
+                      if (hoursNum < 1 || hoursNum > 12) {
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      // Validate minute and second range (0-59)
+                      if (minutesNum < 0 || minutesNum > 59) {
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      if (secondsNum < 0 || secondsNum > 59) {
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      // Additional check for invalid characters like alphanumerics
+                      if (
+                        isNaN(hoursNum) ||
+                        isNaN(minutesNum) ||
+                        isNaN(secondsNum)
+                      ) {
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      // Apply AM/PM conversion to 24-hour format
+                      let adjustedHours = hoursNum;
+
+                      if (period === 'PM' && hoursNum !== 12) {
+                        adjustedHours = hoursNum + 12; // Convert PM hours to 24-hour format
+                      } else if (period === 'AM' && hoursNum === 12) {
+                        adjustedHours = 0; // Midnight case (12 AM)
+                      }
+
+                      // If all validations pass, convert the time into seconds
+                      if (!errorMsg) {
+                        inputValue =
+                          adjustedHours * 3600 + minutesNum * 60 + secondsNum;
+
+                        // Use the validated time as needed
+                        console.log(
+                          inputValue,
+                          'successfully changed and saved'
+                        );
+                      } else {
+                        console.error(errorMsg);
+                      }
                     }
+                    if (
+                      policyItem[1240].valRepresentation !=
+                      REV_VAL_REPRESENTATION['TIME_PICKER']
+                    ) {
+                      inputValue = this.utcToEpoch(inputValue);
+                    }
+                    item[currKey] = inputValue;
+                    console.log(
+                      'inside epoch conversion',
+                      typeof inputValue,
+                      inputValue,
+                      item[currKey]
+                    );
                   }
-                  if (!this.isNumeric(inputValue || inputValue.includes('.'))) {
-                    if (errorMsg.length > 0) {
-                      errorMsg += `, ${policyItem.label} , should be an integer`;
-                    } else {
-                      errorMsg += `${policyItem.label} should be an integer`;
-                    }
+                  if (!this.isNumeric(inputValue)) {
+                    if (!Number.isNaN(inputValue))
+                      if (inputValue.includes('.')) {
+                        if (errorMsg.length > 0) {
+                          errorMsg += `, ${policyItem.label} , should be an integer`;
+                        } else {
+                          errorMsg += `${policyItem.label} should be an integer`;
+                        }
+                      }
                     // this.throwError(`not a number ${policyItem.label}`);
                   } else {
                     item[currKey] = parseInt(item[currKey]);
@@ -2120,16 +2396,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       'in validation of DateTime',
                       policyItem[1240].valRepresentation
                     );
-
-                    // const dateTimeRegex =
-                    //   /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
-                    // if (!inputValue.match(dateTimeRegex)) {
-                    //   if (errorMsg.length > 0) {
-                    //     errorMsg += `, ${policyItem.label} : invalid Format `;
-                    //   } else {
-                    //     errorMsg += `${policyItem.label} should be a boolean`;
-                    //   }
-                    // }
                   } else if (
                     policyItem.type == REV_TYPE_ENUM['DATETIME'] &&
                     policyItem[1240].valRepresentation ==
