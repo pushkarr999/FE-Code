@@ -65,7 +65,7 @@
 ::ng-deep
   .owl-dt-calendar-table
   .owl-dt-calendar-cell-today:not(.owl-dt-calendar-cell-selected)::after {
-  content: ""; /* Required for the pseudo-element */
+  content: ''; /* Required for the pseudo-element */
   display: block; /* Make the pseudo-element a block */
   width: 4px; /* Adjust the width of the dot */
   height: 4px; /* Adjust the height of the dot */

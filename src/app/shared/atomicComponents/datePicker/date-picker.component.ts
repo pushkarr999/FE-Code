@@ -10,7 +10,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
-import { localToUtc } from 'src/app/utilities/helpers';
+import { epochToUtc, localToUtc } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -38,6 +38,7 @@ export class DatePickerComponent implements ControlValueAccessor {
   VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   @ViewChild('dateDialog') menu: any;
+  validDate: boolean = true;
 
   ngOnInit() {
     if (!this.element.fValue || this.element.fValue == null) {
@@ -45,10 +46,14 @@ export class DatePickerComponent implements ControlValueAccessor {
       // this.valueChanged(this.element.fValue);
       console.log('Updated elementdtb', structuredClone(this.element));
     }
+    this.element.fValue = epochToUtc(this.element.fValue);
     this.dateTimeInput = new Date(structuredClone(this.element.fValue));
     this.dateTimeInput.setHours(0, 0, 0, 0);
     // this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
     this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+    setTimeout(() => {
+      this.valueChanged(this.formattedDateTime);
+    }, 100);
 
     console.log(
       'on date input ',
@@ -60,7 +65,7 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   openMatMenu() {
     this.dateTimePicker = structuredClone(this.dateTimeInput);
-    this.showDatepicker = true;
+    if (this.validDate) this.showDatepicker = true;
     // this.dateTimePicker.open();
   }
 
@@ -128,6 +133,21 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   inputChanges(event: any) {
     this.valueChanged(event?.target?.value);
+    let date = event?.target?.value;
+    console.log('inputchanges', event.target.value);
+
+    const expectedLength = 10;
+    const formatRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+    if (date.length == expectedLength && formatRegex.test(date)) {
+      // Split the date and time components
+      let [day, month, year] = date.split('/').map(Number);
+      let localDate = new Date(year, month - 1, day, 0, 0, 0);
+      const timezoneOffset = localDate.getTimezoneOffset(); // in minutes
+      localDate = new Date(localDate.getTime());
+      console.log('finaldate', localDate, date, this.element.fValue);
+      this.dateTimeInput = localDate;
+      this.element.fValue = localDate;
+    }
   }
 
   formatDateTime(date: any): string {

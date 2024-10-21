@@ -75,7 +75,7 @@
       maxlength="25"
       class="inputBoxValue"
       [ngModel]="formattedDateTime"
-      (ngModelChange)="({})"
+      (ngModelChange)="onValueChanged()"
       matInput
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder || ''"

@@ -1,11 +1,11 @@
 <div class="modalContainer">
   <div class="modalHeader">
     <p>
-      {{ data.key != "archiveAction" ? "Delete " : "Archive " }}
+      {{ data.key != 'archiveAction' ? 'Delete ' : 'Archive ' }}
       {{
-        data.key == "archiveAction" || data.key == "removeAction"
-          ? "Record"
-          : "Search"
+        data.key == 'archiveAction' || data.key == 'removeAction'
+          ? 'Record'
+          : 'Search'
       }}
     </p>
     <mat-icon
@@ -17,11 +17,11 @@
   <div class="modalBody">
     <p>
       Are you sure you want to
-      {{ data.key == "archiveAction" ? "archive" : "delete" }} this
+      {{ data.key == 'archiveAction' ? 'archive' : 'delete' }} this
       {{
-        data.key == "archiveAction" || data.key == "removeAction"
-          ? "Record"
-          : "Search"
+        data.key == 'archiveAction' || data.key == 'removeAction'
+          ? 'Record'
+          : 'Search'
       }}?
     </p>
   </div>

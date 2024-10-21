@@ -194,11 +194,17 @@ export const makeGridsterPolicy = (
               data[policy[element].key || ''] !== undefined &&
               data[policy[element].key || ''] !== null
             ) {
-              policy[element].fValue = data[policy[element].key || ''].key;
+              policy[element].fValue = parseTypeSelectionAndM2MField(
+                policy[element],
+                data,
+              );
               policy[element].valueOptions = [data[policy[element].key || '']];
             }
           } else if (policy[element].key !== undefined)
-            policy[element].fValue = data[policy[element].key || ''];
+            policy[element].fValue = parseTypeSelectionAndM2MField(
+              policy[element],
+              data,
+            );
         }
       }
     }
@@ -2046,10 +2052,32 @@ export function parseTypeSelectionAndM2MField(
           )?.label;
           return valOpValue != undefined ? valOpValue : '--';
         case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
-          return value[element.key as string] != undefined &&
-            value[element.key as string].label != undefined
-            ? value[element.key as string].label
-            : '--';
+          if (
+            value[element.key as string] != undefined &&
+            value[element.key as string].value != undefined &&
+            value[element.key as string].time != undefined
+          ) {
+            const $time = new Date(value[element.key as string].time);
+            let hours = $time.getHours();
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            const ist_time = `${String($time.getDate()).padStart(
+              2,
+              '0',
+            )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
+              $time.getFullYear(),
+            ).padStart(2, '0')}, ${String(
+              hours % 12 ? hours % 12 : 12,
+            ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
+              2,
+              '0',
+            )} ${ampm}`;
+            return ` ${value[element.key as string].value} \n \n ${ist_time} `;
+          } else {
+            return value[element.key as string] != undefined &&
+              value[element.key as string].label != undefined
+              ? value[element.key as string].label
+              : '--';
+          }
 
         case REV_TYPE_ENUM['MANY2MANY']:
           const data = value[element.key as string];
@@ -2079,6 +2107,20 @@ export function parseTypeSelectionAndM2MField(
             ? value[element.key as string]
             : '--';
       }
+    } else if (
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
+    ) {
+      switch (element.type) {
+        case REV_TYPE_ENUM['MANY2ONE']:
+          return value[element.key as string] != undefined
+            ? value[element.key as string].key
+            : null;
+
+        default:
+          return value[element.key as string] != undefined
+            ? value[element.key as string]
+            : null;
+      }
     } else {
       return value[element.key as string];
     }
@@ -2102,6 +2144,12 @@ export function localToUtc(localDateTimeString: any) {
   const localDate = new Date(localDateTimeString);
   const utcString = localDate.toUTCString(); // Converts date to UTC and formats it in the required format
   return utcString;
+}
+
+export function epochToUtc(epoch: any) {
+  let epochVal = parseInt(epoch, 10);
+  const utcDate = new Date(epochVal * 1000).toUTCString();
+  return utcDate;
 }
 
 // export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
@@ -2152,7 +2200,7 @@ export function fixLayoutWithScreenSize(
     1: 0,
   };
   // Recursive function to process parent or child elements
-  function processElement(element: any, parentKey?: string): number {
+  function processElement(element: any): number {
     let totalRows = 0;
     let currentY = 0;
 
@@ -2232,7 +2280,7 @@ export function fixLayoutWithScreenSize(
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
 
     if (element && element.layout) {
-      const childRows = processElement(layoutData[elementKey], element.label); // Process each parent element
+      const childRows = processElement(layoutData[elementKey]); // Process each parent element
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
@@ -2326,4 +2374,24 @@ export function findObjectWithValRepresentation(
 
   // If no object with valRepresentation is found, return null
   return containers;
+}
+
+export function mergeOldandNewValue(oldValue: any, newValue: any) {
+  const newObject: any = {};
+  const oldValueKeys = Object.keys(oldValue);
+  oldValueKeys.forEach((key) => {
+    const fieldKeys = Object.keys(oldValue[key]);
+    fieldKeys.forEach((fieldKey) => {
+      newObject[fieldKey] = oldValue[key][fieldKey];
+    });
+  });
+
+  const newValueKeys = Object.keys(newValue);
+  newValueKeys.forEach((key) => {
+    const fieldKeys = Object.keys(newValue[key]);
+    fieldKeys.forEach((fieldKey) => {
+      newObject[fieldKey] = newValue[key][fieldKey];
+    });
+  });
+  return newObject;
 }

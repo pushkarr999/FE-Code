@@ -479,7 +479,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 20,
       canEdit: true,
       elementType: 8,
-      placeholder: 'Select Role',
+      placeHolder: 'Select a Role',
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
     {
@@ -489,7 +489,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 20,
       canEdit: true,
       elementType: 8,
-      placeholder: 'Select Role',
+      placeHolder: 'Select a Role',
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
   ];
@@ -1564,7 +1564,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       roles_id: userCredentials.roleId,
       fields: {
         // projection: {
-        roleListTable: {
+        listTable: {
           // label: 1,
           _id: 1,
           name: 1,
@@ -1604,7 +1604,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       (result: any) => {
         console.log('getROLES success', result);
         this.isLoading = false;
-        this.roleList = result.result.data.roleListTable;
+        this.roleList = result.result.data.listTable;
       },
       (err: any) => {
         this.isLoading = false;

@@ -3,6 +3,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { TimepickerComponent } from '../timepicker/timepicker.component';
+import { time } from 'echarts';
 
 @Component({
   selector: 'app-date-time-picker',
@@ -84,7 +85,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       this.element.fValue = new Date();
       this.element.fValue.setHours(0, 0, 0, 0);
 
-      this.valueChanged(this.element.fValue);
+      // this.valueChanged(this.element.fValue);
       console.log('Updated elementdtb', structuredClone(this.element));
     } else if (parseInt(this.element.fValue) <= 86401) {
       this.element.fValue = new Date();
@@ -94,10 +95,15 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       // this.onDateTimeInputChange(this.element.fValue);
       // this.element.fValue = this.dateTimeInput;
 
+      this.element.fValue = this.epochToUtc(this.element.fValue);
+
       console.log('Updated elementdtbbb', structuredClone(this.element));
     }
     this.dateTimeInput = this.utcToLocal(structuredClone(this.element.fValue));
     this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+    setTimeout(() => {
+      this.valueChanged(this.formattedDateTime);
+    }, 100);
     console.log('Updated elementdt:', structuredClone(this.element));
   }
 
@@ -192,12 +198,45 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   inputChanges(event: any) {
     console.log('inputchanges', event, event?.target?.value);
     this.valueChanged(event?.target?.value);
-    // this.onDateTimeInputChange(event?.target?.value);
+    let date = event?.target?.value;
+
+    const expectedLength = 23;
+    const formatRegex =
+      /^(\d{2})\/(\d{2})\/(\d{4}), (\d{2}):(\d{2}):(\d{2}) (AM|PM)$/;
+    if (date.length == expectedLength && formatRegex.test(date)) {
+      // Split the date and time components
+      let [datePart, timePart] = date.split(', ');
+      let [day, month, year] = datePart.split('/').map(Number);
+      let [time, period] = timePart.split(' ');
+      let [hours, minutes, seconds] = time.split(':').map(Number);
+      if (period === 'PM' && hours < 12) {
+        hours += 12;
+      } else if (period === 'AM' && hours === 12) {
+        hours = 0;
+      }
+      let localDate = new Date(year, month - 1, day, hours, minutes, seconds);
+      const timezoneOffset = localDate.getTimezoneOffset(); // in minutes
+      localDate = new Date(localDate.getTime());
+      console.log(
+        'finaldate',
+        localDate,
+        datePart,
+        timePart,
+        this.element.fValue,
+      );
+      this.dateTimeInput = localDate;
+      this.element.fValue = localDate;
+    }
   }
 
   valueChanged(value: any): void {
     this.onChange(value);
     this.element.fValue = value;
+  }
+
+  //for triggering change for upadting element in time compoenet
+  onValueChanged() {
+    this.element = { ...this.element };
   }
 
   registerOnChange(onChange: any) {
@@ -465,5 +504,51 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     );
 
     return updatedDate;
+  }
+
+  checkDateFormatAndLength(dateString: string) {
+    // Define the expected length of the date string for the format "dd/mm/yyyy, hh:mm:ss AM/PM"
+    const expectedLength = 22;
+
+    // Regular expression for the date format "dd/mm/yyyy, hh:mm:ss AM/PM"
+    const formatRegex =
+      /^(\d{2})\/(\d{2})\/(\d{4}), (\d{2}):(\d{2}):(\d{2}) (AM|PM)$/;
+
+    // Check the length
+    if (dateString.length !== expectedLength) {
+      return null; // Invalid length
+    }
+
+    // Check the format
+    const match = dateString.match(formatRegex);
+    if (!match) {
+      return null; // Invalid format
+    }
+
+    // Extract the date components
+    const [_, day, month, year, hours, minutes, seconds, period] = match;
+
+    // Convert to 24-hour format based on AM/PM
+    let hour24 = parseInt(hours, 10);
+    if (period === 'PM' && hour24 !== 12) {
+      hour24 += 12;
+    } else if (period === 'AM' && hour24 === 12) {
+      hour24 = 0;
+    }
+
+    // Create a UTC Date object
+    const dateObject = new Date(
+      Date.UTC(
+        parseInt(year, 10),
+        parseInt(month, 10) - 1, // JavaScript months are 0-based
+        parseInt(day, 10),
+        hour24,
+        parseInt(minutes, 10),
+        parseInt(seconds, 10),
+      ),
+    );
+
+    // Return the UTC Date object if valid, otherwise null
+    return isNaN(dateObject.getTime()) ? null : dateObject;
   }
 }

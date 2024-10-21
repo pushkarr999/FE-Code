@@ -37,6 +37,7 @@
         [element]="addIcon"
       ></app-icon>
       <mat-icon
+        *ngIf="hamburger"
         [svgIcon]="hamburger.fValue"
         class="iconStyle buttonState"
         (menuOpened)="opened()"

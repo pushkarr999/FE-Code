@@ -304,6 +304,8 @@ export const keysToInsertInsideScreen: string[] = [
   'parent',
   'disabled',
   'parentGridKey',
+  'readSource',
+  'partialEdit',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -888,6 +890,8 @@ export const NEW_COMPONENT_DATA: DataInterface = {
           cols: 1,
         },
       },
+      partialEdit: true,
+      readSource: 0,
     },
   ],
   3: [

@@ -1,6 +1,7 @@
 <button
   *ngIf="
-    element.childs == undefined && !isMagicMode && element.valRepresentation
+    element.childs == undefined &&
+    (element.valRepresentation || element['1240'].valRepresentation)
   "
   class="buttonStyle"
   mat-flat-button
@@ -19,7 +20,9 @@
       : element.key == 'saveCurrentFilter'
         ? 'save-current-filter'
         : '',
-    VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON'
+    VAL_REPRESENTATION[
+      element.valRepresentation || element['1240'].valRepresentation
+    ] == 'MODAL_BUTTON'
       ? 'modalButton'
       : '',
   ]"

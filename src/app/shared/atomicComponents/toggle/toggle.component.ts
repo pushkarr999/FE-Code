@@ -38,9 +38,11 @@ export class ToggleComponent implements ControlValueAccessor {
     }
   }
   valueChanged(value: boolean) {
+    this.element.fValue = value;
     this.onChange(value);
     this.commonService.setCanvasState(this.element.key as string, value);
   }
+
   writeValue(input: any) {
     this.element.fValue = input;
   }

@@ -4,7 +4,7 @@
   flex-direction: column;
   // padding: 20px;
 }
-input[type="checkbox"]:disabled {
+input[type='checkbox']:disabled {
   pointer-events: none; /* Prevent the checkbox from blocking clicks */
 }
 .labelAndIcon {
@@ -43,7 +43,7 @@ input {
 }
 
 /* Hide the default checkbox */
-.checkbox-container input[type="checkbox"] {
+.checkbox-container input[type='checkbox'] {
   opacity: 0;
 }
 
@@ -69,21 +69,21 @@ input {
 }
 
 /* Styling the custom checkbox when checked */
-.checkbox-container input[type="checkbox"]:checked + .checkbox {
+.checkbox-container input[type='checkbox']:checked + .checkbox {
   background-color: #326ee9; /* Change color as desired */
 }
-.checkbox-container input[type="checkbox"]:checked:disabled + .checkbox {
+.checkbox-container input[type='checkbox']:checked:disabled + .checkbox {
   background-color: #86a5e5;
 }
 /* Styling the custom checkbox when checked with a checkmark */
-.checkbox-container input[type="checkbox"]:checked + .checkbox::after {
+.checkbox-container input[type='checkbox']:checked + .checkbox::after {
   // content: "\2713"; /* Unicode character for checkmark */
   // font-size: 12px; /* Adjust size of checkmark */
   // color: white; /* Change color of checkmark */
   position: absolute;
   // top: 50%;
   // left: 50%;
-  content: "";
+  content: '';
   width: 0.5rem;
   height: 0.2rem;
   top: 0.3rem;

@@ -962,7 +962,7 @@ export class TabsComponent implements AfterViewInit {
                 rows: 200,
                 cols: 60,
               },
-        valRepresentation: 15,
+        valRepresentation: type == 'tab' ? 15 : 26,
         fValue: 2,
       },
     };

@@ -38,7 +38,11 @@
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
       [gridsterPolicy]="gridsterPolicy['body']"
-      *ngIf="!isBodyLoading && !noViewMapFound"
+      *ngIf="
+        !isBodyLoading &&
+        !noViewMapFound &&
+        returnChilds(gridsterPolicy['body']).length > 0
+      "
       [gridKey]="'body'"
       [viewMap]="viewMap"
       [tabContainer]="true"
