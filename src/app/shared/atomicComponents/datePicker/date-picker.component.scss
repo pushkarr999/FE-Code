@@ -218,6 +218,7 @@ input:disabled {
 .iconStyle.disabled {
   pointer-events: none; /* Prevent the checkbox from blocking clicks */
   color: #adb5bd;
+  opacity: 0.4;
 }
 
 .dateContainer {
@@ -235,11 +236,19 @@ input:disabled {
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
-    align-content: center;
+    gap: 3px;
+    height: 24px;
+    display: flex;
   }
 }
 
 .inputBoxValue {
   font-size: 0.75rem;
   color: #6c757d !important;
+}
+
+.labelAndIcon {
+  display: flex;
+  width: 348px;
+  max-width: 23ch;
 }

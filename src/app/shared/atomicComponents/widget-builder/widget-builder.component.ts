@@ -13,7 +13,10 @@ import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { RESIZE_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
-import { insertOptionsAndDataIntoWidget } from 'src/app/utilities/helpers';
+import {
+  insertOptionsAndDataIntoWidget,
+  isNotPresent,
+} from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -53,7 +56,7 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ', this.widgetData);
@@ -62,7 +65,7 @@ export class WidgetBuilderComponent
       this.widgetData,
       this.widgetCardId,
       this.option,
-      this.commonService.getWidgetData(),
+      this.commonService.getWidgetData()
     );
 
     this.widgetInformation =
@@ -127,7 +130,7 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + this.widgetCardId,
+      'widget' + this.widgetCardId
     ) as HTMLElement;
 
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
@@ -136,8 +139,10 @@ export class WidgetBuilderComponent
         try {
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = this.widgetData.options;
+          console.log('$widget options ', this.widgetCardId, this.option);
+
           this.option = this.unstringifyFormatter(this.option);
-          console.log('1727444159 ', this.option);
+          console.log('$widget options ', this.widgetCardId, this.option);
           if (this.option) this.widget.setOption(this.option);
           else {
             throw new Error('Widget options undefined');
@@ -198,8 +203,9 @@ export class WidgetBuilderComponent
       .map((item: any) => `'${item}'`)
       .join(',')}]`;
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-    readData.fields['query'] =
-      `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+    readData.fields[
+      'query'
+    ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
     console.log('Second Read Mock Payload', readData, matchingWidget);
     let options = matchingWidget.options;
     console.log('$$ output of second read', options);
@@ -207,6 +213,9 @@ export class WidgetBuilderComponent
     this.isError = false;
     this._backendService.readWidget(readData).subscribe(
       (read) => {
+        if (isNotPresent(options.series)) {
+          options = { ...options, series: { data: {} } };
+        }
         options.series.data = read.body.result.data[this.widgetData.key];
         console.log('$$ output of second read', read, options);
         // insertOptionsAndDataIntoWidget(
@@ -241,7 +250,7 @@ export class WidgetBuilderComponent
         this.isError = true;
         this.showToaster({ isError: true }, 'Something went wrong');
         console.log('$$error while fetching data ', err);
-      },
+      }
     );
   }
 

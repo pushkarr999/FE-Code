@@ -29,7 +29,7 @@ export class TextboxComponent implements ControlValueAccessor {
 
   constructor(
     private commonService: CommonService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnInit() {
     console.log('element in textbox', this.element, this.element.help);
@@ -66,8 +66,8 @@ export class TextboxComponent implements ControlValueAccessor {
       ToasterComponent,
       showAPIStatus(
         [{ isSuccess: true }],
-        element.label + ' copied to clipboard!!'
-      )
+        element.label + ' copied to clipboard!!',
+      ),
     );
   }
 

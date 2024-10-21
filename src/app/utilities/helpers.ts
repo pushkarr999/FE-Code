@@ -3,6 +3,7 @@ import {
   API_SUCCESS,
   DEFAULT_VALUE_OF_TYPES,
   keysToInsertInsideScreen,
+  REV_TYPE_ENUM,
   REV_VAL_REPRESENTATION,
   screenSizes,
 } from './constants/constants';
@@ -1179,6 +1180,7 @@ export function getPartialEditValue(
         !Array.isArray(validationValue[key])
       ) {
         //check for object
+        console.log('CHECKING DIFFERNETOBJ', key);
         if (
           objectsAreDifferentRecursively(
             formFields[key] || {},
@@ -1354,7 +1356,7 @@ export function newGETFormat(
   return projection;
 }
 type Operator = 'and' | 'or';
-type Comparison = 'eq' | 'ne' | 'gt' | 'lt' | 'gte' | 'lte';
+type Comparison = 'eq' | 'ne' | 'gt' | 'lt' | 'gte' | 'lte' | 'in' | 'nin';
 
 interface Expression {
   operator: Operator | Comparison;
@@ -1430,6 +1432,10 @@ function convertOperator(op: string): Comparison {
       return 'gte';
     case 'lte':
       return 'lte';
+    case 'in':
+      return 'in';
+    case 'nin':
+      return 'nin';
     default:
       throw new Error(`Unknown operator: ${op}`);
   }
@@ -2015,6 +2021,93 @@ export function getDependentFieldData(
   if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['header']);
 
   return result;
+}
+
+export function parseTypeSelectionAndM2MField(
+  element: FieldInterface,
+  value: any | null = null
+) {
+  console.log('Parse type selection and m2m field element ', element);
+  console.log('Parse type selection and m2m field value ', value);
+  if (
+    element[1240] != undefined &&
+    element[1240].valRepresentation != undefined
+  ) {
+    if (
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXT'] ||
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTBOX'] ||
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTAREA']
+    ) {
+      switch (element.type) {
+        case REV_TYPE_ENUM['SELECTION']:
+          const keyValue = value[element.key as string];
+          const valOpValue = element.valueOptions?.find(
+            (vop) => vop.key === keyValue
+          )?.label;
+          return valOpValue != undefined ? valOpValue : '--';
+        case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
+          return value[element.key as string] != undefined &&
+            value[element.key as string].label != undefined
+            ? value[element.key as string].label
+            : '--';
+
+        case REV_TYPE_ENUM['MANY2MANY']:
+          const data = value[element.key as string];
+          let fValue = '';
+          if (!!data && Array.isArray(data)) {
+            data.forEach((d: any, index: number) => {
+              if (index == 0) {
+                if (d.label) fValue += d.label;
+                else if (d.name) fValue += d.name;
+              } else {
+                if (d.label) fValue += `,${d.label}`;
+                else if (d.name) fValue += `,${d.name}`;
+              }
+            });
+            return fValue;
+          } else {
+            return data;
+          }
+        default:
+          console.log(
+            'Element value in parse type selection ',
+            structuredClone(value),
+            ' element ',
+            element.key
+          );
+          return value[element.key as string] != undefined
+            ? value[element.key as string]
+            : '--';
+      }
+    } else {
+      return value[element.key as string];
+    }
+  } else {
+    return value[element.key as string];
+  }
+}
+
+//frontend to ui (utc to local)
+export function utcToLocal(utcDateString: string): Date {
+  // Parse the input UTC date string
+  const utcDate = new Date(utcDateString);
+  // Calculate the local time by adjusting the UTC time by the timezone offset (convert to milliseconds)
+  const localTime = new Date(utcDate.getTime());
+  // Return the Date object representing the local time
+  return localTime;
+}
+
+//ui to frontend (local to utc)
+export function localToUtc(localDateTimeString: any) {
+  const localDate = new Date(localDateTimeString);
+  const utcString = localDate.toUTCString(); // Converts date to UTC and formats it in the required format
+  return utcString;
+}
+
+export function epochToUtc(epoch: any) {
+  let epochVal = parseInt(epoch, 10);
+  const utcDate = new Date(epochVal * 1000).toUTCString();
+  return utcDate;
 }
 
 // export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {

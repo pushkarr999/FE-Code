@@ -2,7 +2,7 @@
   display: flex;
 
   .dateTimeLabel {
-    // position: fixed;
+    gap: 3px;
     font-size: 0.75rem;
     color: #6c757d;
     margin-right: 4px;
@@ -13,7 +13,16 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+    height: 24px;
+    display: flex;
+    // align-items: center;
   }
+}
+
+.labelAndIcon {
+  display: flex;
+  width: 19ch;
+  max-width: 23ch;
 }
 
 .maxWidth {
@@ -128,6 +137,7 @@
 
 .inputBoxDate {
   width: 100%;
+  max-width: 200px;
   height: 1.5rem;
 }
 
@@ -251,7 +261,7 @@
   background-color: var(--date-picker-hover-color);
 }
 .setButton:active {
-  background-color: #E9ECEF
+  background-color: #e9ecef;
 }
 
 .timePicker {

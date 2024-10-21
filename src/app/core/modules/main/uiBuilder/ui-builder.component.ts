@@ -17,8 +17,10 @@ import {
   Input,
   Output,
   Renderer2,
+  RendererStyleFlags2,
   SimpleChanges,
   ViewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import {
   FILTER_FIELDS,
@@ -28,6 +30,7 @@ import {
   NAVBAR_FIELDS,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
+  REV_TYPE_ENUM,
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
@@ -71,6 +74,7 @@ import { MatDialog } from '@angular/material/dialog';
   selector: 'app-ui-builder',
   templateUrl: './ui-builder.component.html',
   styleUrls: ['./ui-builder.component.scss'],
+  // encapsulation: ViewEncapsulation.None,
 })
 export class UiBuilderComponent {
   /**
@@ -119,6 +123,7 @@ export class UiBuilderComponent {
   widgetDragStopSubscription!: Subscription;
   widgetDroppedSubscription!: Subscription;
   applyFilterSubscription!: Subscription;
+  changeTabHeightSubscription!: Subscription;
   numberOfCols: number = 60;
   uiFieldDragStop: boolean = false;
   uiFieldResizeStop: boolean = false;
@@ -765,6 +770,29 @@ export class UiBuilderComponent {
           }
         }
       });
+
+    //! Code to handle dynamic height of tabs, need to implement when tabs are changing
+    this.changeTabHeightSubscription = this.commonService
+      .getChangetabHeight()
+      .subscribe((telement) => {
+        if (this.gridKey === 'body' && !!telement) {
+          console.log('Element in change tab height ', telement);
+          this.changeTabHeight(telement);
+        }
+      });
+    // setTimeout(() => {
+    //   console.log(
+    //     'Gridster policyy is here ',
+    //     this.gridsterPolicy,
+    //     this.gridKey
+    //   );
+    //   if (this.gridKey === 'body') {
+    //     const gridEl = document.getElementById('00000058header');
+    //     if (gridEl) {
+    //       this.renderer.setStyle(gridEl, 'height', '912px');
+    //     }
+    //   }
+    // }, 5000);
   }
 
   grid!: GridStack;
@@ -1633,6 +1661,34 @@ export class UiBuilderComponent {
     if (this.viewMapId == undefined) {
       this.viewMapId = Math.random().toString();
     }
+    setTimeout(() => {
+      if (this.gridKey === 'body') {
+        console.log(
+          'Gridster policy for body in ui-builder ',
+          this.gridsterPolicy
+        );
+        const tabsKey = Object.keys(this.gridsterPolicy);
+        if (tabsKey.length === 1) {
+          const tabsPolicy = this.gridsterPolicy[tabsKey[0]];
+          if (tabsPolicy.type === REV_TYPE_ENUM['PARENT_TAB']) {
+            //parent tabs
+            if (!!tabsPolicy.childs) {
+              const childTabs = Object.keys(
+                tabsPolicy.childs as { [key: string]: FieldInterface }
+              );
+              if (childTabs.length > 0) {
+                const subtabPolicy = tabsPolicy.childs[childTabs[0]];
+                console.log(
+                  'Gridster policy for body in ui-builder child tab',
+                  subtabPolicy
+                );
+                this.changeTabHeight(subtabPolicy);
+              }
+            }
+          }
+        }
+      }
+    }, 500);
 
     // this.initializeGridStack();
     // this.applyCustomColumnStyles(60);
@@ -1665,6 +1721,8 @@ export class UiBuilderComponent {
     if (this.getHandleAccordionDrop) this.getHandleAccordionDrop.unsubscribe();
     if (this.getAccordionEvent) this.getAccordionEvent.unsubscribe();
     if (this.getHiddenElement) this.getHiddenElement.unsubscribe();
+    if (this.changeTabHeightSubscription)
+      this.changeTabHeightSubscription.unsubscribe();
     if (this.grid) {
       this.grid.destroy(false);
     }
@@ -2322,5 +2380,53 @@ export class UiBuilderComponent {
   trackByFieldViewId(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.value.fieldviews_id || item.key;
+  }
+
+  changeTabHeight(telement: FieldInterface) {
+    if (this.element) {
+      let docEl = document.getElementById(this.element.key as string);
+      if (!!docEl) {
+        if (!!telement.childs) {
+          const childKey = Object.keys(telement.childs);
+          if (childKey.length == 1) {
+            const containerRow = telement.childs[childKey[0]][1240].layout.rows;
+            const tabHeight = containerRow * 16; //16 is cell height of gridstack
+            this.renderer.setStyle(
+              docEl,
+              'height',
+              `${tabHeight}px`,
+              RendererStyleFlags2.Important
+            );
+          }
+        }
+      }
+    } else {
+      let docEl = document.getElementById(this.viewMapId);
+      console.log('Documents from viewMapId ', docEl);
+      if (!!docEl) {
+        if (!!telement.childs) {
+          const childKey = Object.keys(telement.childs);
+          console.log('Tab height in change bat height ', childKey);
+          if (childKey.length == 1) {
+            const containerRow = telement.childs[childKey[0]][1240].layout.rows;
+            console.log(
+              'Tab height in change bat height container row',
+              containerRow
+            );
+            const tabHeight = containerRow * 16; //16 is cell height of gridstack
+            console.log(
+              'Tab height in change bat height tab height ',
+              tabHeight
+            );
+            this.renderer.setStyle(
+              docEl,
+              'height',
+              `${tabHeight}px`,
+              RendererStyleFlags2.Important
+            );
+          }
+        }
+      }
+    }
   }
 }

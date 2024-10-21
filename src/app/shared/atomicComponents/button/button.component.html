@@ -1,7 +1,14 @@
-<button *ngIf="
+<button
+  *ngIf="
     element.childs == undefined && !isMagicMode && element.valRepresentation
-  " class="buttonStyle" mat-flat-button (click)="callCta(element, $event, 'button')" [customStyle]="element"
-  [disabled]="element.disabled" color="primary" [ngClass]="[
+  "
+  class="buttonStyle"
+  mat-flat-button
+  (click)="callCta(element, $event, 'button')"
+  [customStyle]="element"
+  [disabled]="element.disabled"
+  color="primary"
+  [ngClass]="[
     ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonStroke' : '',
     ELEMENT_TYPES[elementType] === 'ICON_BUTTON' && !element.stroke
       ? 'noStroke'
@@ -15,69 +22,137 @@
     VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON'
       ? 'modalButton'
       : '',
-  ]">
-
-  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon && !isLoading"
-    [ngStyle]="{'fill': element.theme?.fill && !element.disabled ? element.theme?.fill: element.disabled ? element.theme?.disabledFill : ''}"
+  ]"
+>
+  <mat-icon
+    class="iconStyle"
+    mat-icon-button
+    [svgIcon]="element.fIcon"
+    *ngIf="element.fIcon && !isLoading"
+    [ngStyle]="{
+      fill:
+        element.theme?.fill && !element.disabled
+          ? element.theme?.fill
+          : element.disabled
+            ? element.theme?.disabledFill
+            : '',
+    }"
     [ngClass]="{
       strokeClasss: element.selected,
       'save-button-color': element.key === 'saveCurrentFilter',
       closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
-    }"></mat-icon>
+    }"
+  ></mat-icon>
 
-  <p *ngIf="element.label !== undefined && !isLoading" class="labelButton" [ngClass]="[
+  <p
+    *ngIf="element.label !== undefined && !isLoading"
+    class="labelButton"
+    [ngClass]="[
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       element.selected ? 'strokeClass' : 'iconRegular',
       element.key === 'applyFilter' || element.key === 'saveCurrentFilter'
         ? 'button-text-color'
         : '',
       insideAccordion && !element.selected ? 'accordionButton' : '',
-      element.disabled ? 'disabledButton' : ''
-    ]">
+      element.disabled ? 'disabledButton' : '',
+    ]"
+  >
     {{ element.label }}
   </p>
-  <mat-icon *ngIf="isLoading" class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+  <mat-icon
+    *ngIf="isLoading"
+    class="iconStyle buttonLoader"
+    [svgIcon]="'buttonLoader'"
+  ></mat-icon>
 </button>
-<label *ngIf="
+<label
+  *ngIf="
     element.childs == undefined && isMagicMode && element.valRepresentation
-  " class="buttonStyle" style="border-radius: 0%; width: auto" mat-flat-buttonSelected Element [customStyle]="element"
-  color="primary" [ngClass]="{
+  "
+  class="buttonStyle"
+  style="border-radius: 0%; width: auto"
+  mat-flat-buttonSelected
+  Element
+  [customStyle]="element"
+  color="primary"
+  [ngClass]="{
     strokeClass: element.stroke,
     iconRegular: !element.stroke,
     closeButtonStroke: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     noStroke: !element.stroke,
     modalButton:
       VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON',
-  }">
-  <mat-icon class="iconStyle" [ngClass]="[
+  }"
+>
+  <mat-icon
+    class="iconStyle"
+    [ngClass]="[
       insideAccordion ? 'accordionButton' : '',
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonSize' : '',
-    ]" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon && !isLoading"></mat-icon>
-  <p *ngIf="element.label !== undefined && !isLoading" class="labelButton" [ngClass]="[
+    ]"
+    mat-icon-button
+    [svgIcon]="element.fIcon"
+    *ngIf="element.fIcon && !isLoading"
+  ></mat-icon>
+  <p
+    *ngIf="element.label !== undefined && !isLoading"
+    class="labelButton"
+    [ngClass]="[
       element.stroke ? 'strokeClass' : 'iconRegular',
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       insideAccordion ? 'accordionButton' : '',
-    ]">
+    ]"
+  >
     {{ element.label }}
   </p>
 
-  <mat-icon *ngIf="isLoading" class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+  <mat-icon
+    *ngIf="isLoading"
+    class="iconStyle buttonLoader"
+    [svgIcon]="'buttonLoader'"
+  ></mat-icon>
 </label>
-<button *ngIf="element.childs != undefined" [matMenuTriggerFor]="menu" class="buttonStyle" mat-flat-button
-  (click)="callCta(element, $event, 'menu')" [customStyle]="element" [disabled]="element.disabled" color="primary"
-  #menuTrigger="matMenuTrigger">
-  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
-  <p *ngIf="element.label !== undefined && !isLoading" class="labelButton"
-    [ngClass]="insideAccordion ? 'accordionButton' : ''" (menuOpened)="setContainerStyle($event)">
+<button
+  *ngIf="element.childs != undefined"
+  [matMenuTriggerFor]="menu"
+  class="buttonStyle"
+  mat-flat-button
+  (click)="callCta(element, $event, 'menu')"
+  [customStyle]="element"
+  [disabled]="element.disabled"
+  color="primary"
+  #menuTrigger="matMenuTrigger"
+>
+  <mat-icon
+    class="iconStyle"
+    mat-icon-button
+    [svgIcon]="element.fIcon"
+    *ngIf="element.fIcon"
+  ></mat-icon>
+  <p
+    *ngIf="element.label !== undefined && !isLoading"
+    class="labelButton"
+    [ngClass]="insideAccordion ? 'accordionButton' : ''"
+    (menuOpened)="setContainerStyle($event)"
+  >
     {{ element.label }}
   </p>
-  <mat-icon class="downArrow" mat-icon-button [svgIcon]="'downArrow'" *ngIf="element.fIcon"></mat-icon>
+  <mat-icon
+    class="downArrow"
+    mat-icon-button
+    [svgIcon]="'downArrow'"
+    *ngIf="element.fIcon"
+  ></mat-icon>
 </button>
 <div class="matmenuContent">
   <mat-menu #menu="matMenu" (close)="closeMenu()">
     <!-- changes have occurred -->
 
-    <app-ui-builder *ngIf="element.childs != undefined && isMenuOpen" style="height: 32px; width: 112px;"
-      class="heightClass" [gridsterPolicy]="element.childs"></app-ui-builder>
+    <app-ui-builder
+      *ngIf="element.childs != undefined && isMenuOpen"
+      style="height: 32px; width: 112px"
+      class="heightClass"
+      [gridsterPolicy]="element.childs"
+    ></app-ui-builder>
   </mat-menu>
 </div>

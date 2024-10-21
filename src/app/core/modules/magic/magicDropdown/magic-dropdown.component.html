@@ -26,7 +26,9 @@
         [(ngModel)]="element.fValue"
         (selectionChange)="selectionChange($event)"
         (openedChange)="(dropdown.toggle)"
-        [placeholder]="element.placeholder + ''"
+        [placeholder]="
+          element.placeHolder != undefined ? element.placeholder + '' : ''
+        "
         [multiple]="element.elementType == 8"
         (valueChange)="changeViewType()"
       >

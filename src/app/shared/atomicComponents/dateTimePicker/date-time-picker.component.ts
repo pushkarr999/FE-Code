@@ -3,6 +3,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { TimepickerComponent } from '../timepicker/timepicker.component';
+import { time } from 'echarts';
 
 @Component({
   selector: 'app-date-time-picker',
@@ -21,7 +22,6 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   @Input() magicModeEnabled: boolean = false;
   @ViewChild(TimepickerComponent) timePickerData!: TimepickerComponent;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
-
 
   showDatepicker: boolean = true;
 
@@ -47,26 +47,101 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     key: 'DATE123',
   };
 
-
   selectedTime: any;
 
-  // This method will be called when the time is selected in the time picker
-  // onTimePicked(time: any) {
-  //   this.selectedTime = time;
-  //   console.log('Time selected from the time picker: ', this.selectedTime);
-  // }
-
-
-
   ngOnInit() {
-    if(!this.element.fValue || this.element.fValue == null ){
-      this.element.fValue = new Date()
-      console.log('Updated elementdtb',structuredClone(this.element));
-    } 
-    this.dateTimeInput = structuredClone(this.element.fValue);
-    console.log('Updated elementdt:',structuredClone(this.element));
+    console.log('initiallll', structuredClone(this.element.fValue));
+    console.log('selectedTimee', new Date().getTimezoneOffset());
+    const epochTime = Math.floor(Date.now() / 1000);
+
+    console.log(
+      'timeeeeeeeeeeeeeee',
+      new Date(new Date().toUTCString()),
+      new Date()
+    );
+
+    //db to ui(epoch to utc)
+    console.log('timeeeeeeeeeeeeeee', this.epochToUtc(epochTime), epochTime);
+    //frontend to ui (utc to local)
+    console.log(
+      'timeeeeeeeeeeeeeee',
+      this.utcToLocal(this.epochToUtc(epochTime))
+    );
+    //ui to frontend (local to utc)
+    console.log(
+      'timeeeeeeeeeeeeeee',
+      this.localToUtc(this.utcToLocal(this.epochToUtc(epochTime)))
+    );
+    //ui to db(utc to epoch)
+    console.log(
+      'timeeeeeeeeeeeeeee',
+      this.utcToEpoch(
+        this.localToUtc(this.utcToLocal(this.epochToUtc(epochTime)))
+      )
+    );
+
+    if (!this.element.fValue || this.element.fValue == null) {
+      // this.element.fValue = new Date().toISOString();
+      this.element.fValue = new Date();
+      this.element.fValue.setHours(0, 0, 0, 0);
+
+      // this.valueChanged(this.element.fValue);
+      console.log('Updated elementdtb', structuredClone(this.element));
+    } else if (parseInt(this.element.fValue) <= 86401) {
+      this.element.fValue = new Date();
+      this.element.fValue.setHours(0, 0, 0, 0);
+    } else {
+      // this.element.fValue = this.parseCustomDate(this.element.fValue);
+      // this.onDateTimeInputChange(this.element.fValue);
+      // this.element.fValue = this.dateTimeInput;
+
+      this.element.fValue = this.epochToUtc(this.element.fValue)
+
+      console.log('Updated elementdtbbb', structuredClone(this.element));
+    }
+    this.dateTimeInput = this.utcToLocal(structuredClone(this.element.fValue));
     this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-    
+    setTimeout(() => {
+      this.valueChanged(this.formattedDateTime)      
+    }, 100);
+    console.log('Updated elementdt:', structuredClone(this.element));
+  }
+
+  //db to ui(epoch to utc)
+  epochToUtc(epoch: any) {
+    let epochVal = parseInt(epoch, 10);
+    const utcDate = new Date(epochVal * 1000).toUTCString();
+    return utcDate;
+  }
+
+  //frontend to ui (utc to local)
+  utcToLocal(utcDateString: string): Date {
+    // Parse the input UTC date string
+    const utcDate = new Date(utcDateString);
+    // Calculate the local time by adjusting the UTC time by the timezone offset (convert to milliseconds)
+    const localTime = new Date(utcDate.getTime());
+    // Return the Date object representing the local time
+    return localTime;
+  }
+
+  //ui to frontend (local to utc)
+  localToUtc(localDateTimeString: any) {
+    // Parse the local date-time string directly into a Date object
+    const localDate = new Date(localDateTimeString); // This automatically converts to UTC based on the time zone in the string
+
+    // Format the UTC date in the desired "Thu, 17 Oct 2024 05:59:57 GMT" format
+    const utcString = localDate.toUTCString(); // Converts date to UTC and formats it in the required format
+
+    return utcString;
+  }
+
+  //ui to db(utc to epoch)
+  utcToEpoch(dateString: string) {
+    // Create a Date object
+    const date = new Date(dateString);
+
+    // Get the epoch time (in seconds)
+    return Math.floor(date.getTime() / 1000);
   }
 
   openMatMenu() {
@@ -81,29 +156,39 @@ export class DateTimePickerComponent implements ControlValueAccessor {
 
   stopPropagation(event: any) {
     if (event.target !== null && event.target.className == 'setButton') {
-
       if (this.timePickerData) {
         this.selectedTime = this.timePickerData.getSelectedTime();
-        let a : any = this.updateTime(this.dateTimePicker,this.selectedTime)
-        this.dateTimePicker = a
-        console.log('Selected time from time picker:', this.selectedTime,this.dateTimePicker,a);
+        let a: any = this.updateTime(this.dateTimePicker, this.selectedTime);
+        this.dateTimePicker = a;
+        console.log(
+          'Selected time from time picker:',
+          this.selectedTime,
+          this.dateTimePicker,
+          a
+        );
         // You can now use the selected time as needed
       } else {
         console.log('Timepicker component not found');
-      } 
+      }
       this.dateTimeInput = structuredClone(this.dateTimePicker);
       this.showDatepicker = false;
-      this.element.fValue = structuredClone(this.dateTimeInput);
+      this.element.fValue = this.localToUtc(
+        structuredClone(this.dateTimeInput)
+      );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-      console.log('updating fvalue', this.element.fValue,this.dateTimeInput,this.dateTimePicker);
-      this.valueChanged(this.formattedDateTime)
+      console.log(
+        'updating fvalue',
+        this.element.fValue,
+        this.dateTimeInput,
+        this.dateTimePicker
+      );
+      this.valueChanged(this.formattedDateTime);
     } else {
       event.stopPropagation();
     }
   }
   writeValue(input: any) {
-    if(input)
-    this.element.fValue = input;
+    if (input) this.element.fValue = input;
   }
 
   onChange = (input: any) => {
@@ -111,8 +196,32 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   };
 
   inputChanges(event: any) {
-    console.log('inputchanges')
+    console.log('inputchanges', event, event?.target?.value);
     this.valueChanged(event?.target?.value);
+    let date = event?.target?.value
+
+
+    const expectedLength = 23;
+    const formatRegex = /^(\d{2})\/(\d{2})\/(\d{4}), (\d{2}):(\d{2}):(\d{2}) (AM|PM)$/;
+    if(date.length == expectedLength && formatRegex.test(date)){
+    // Split the date and time components
+    let [datePart, timePart] = date.split(', ');
+    let [day, month, year] = datePart.split('/').map(Number);
+    let [time, period] = timePart.split(' ');
+    let [hours, minutes, seconds] = time.split(':').map(Number);
+    if (period === 'PM' && hours < 12) {
+      hours += 12;
+    } else if (period === 'AM' && hours === 12) {
+      hours = 0;
+    }
+    let localDate = new Date(year, month - 1, day, hours, minutes, seconds);
+    const timezoneOffset = localDate.getTimezoneOffset(); // in minutes
+    localDate = new Date(localDate.getTime() );
+    console.log('finaldate',localDate,datePart,timePart,this.element.fValue);
+    this.dateTimeInput = localDate;
+    this.element.fValue = localDate
+  }
+    
   }
 
   valueChanged(value: any): void {
@@ -120,45 +229,26 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     this.element.fValue = value;
   }
 
+  //for triggering change for upadting element in time compoenet
+  onValueChanged(){
+    this.element={...this.element}
+  }
+
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
 
-  // get formattedDateTime(): string {
-  //   return this.dateTimeInput
-  //     ? new Intl.DateTimeFormat('en-GB', {
-  //         year: 'numeric',
-  //         month: '2-digit',
-  //         day: '2-digit',
-  //         hour: '2-digit',
-  //         minute: '2-digit',
-  //         hour12: true,
-  //       }).format(this.dateTimeInput)
-  //     : '';
-  // }
-
-  // // Setter to update the Date object when the user edits the field
-  // set formattedDateTime(value: string) {
-  //   const [datePart, timePart, period] = value.split(' ');
-  //   const [day, month, year] = datePart.split('/');
-  //   const [hours, minutes, seconds] = timePart.split(':');
-
-  //   const hours24 = period === 'PM' && +hours < 12 ? +hours + 12 : +hours;
-
-  //   this.dateTimeInput = new Date(+year, +month - 1, +day, hours24, +minutes);
-  // }
-
   formatDateTime(date: any): string {
     console.log('formatDateTime', date);
-  
+
     // Ensure the date is valid
     const validDate = new Date(date);
     if (isNaN(validDate.getTime())) {
       console.error('Invalid date');
-      return 'Invalid Date';
+      // return 'Invalid Date';
     }
-  
+
     // Format the date without comma and with uppercase AM/PM
     const options: Intl.DateTimeFormatOptions = {
       year: 'numeric',
@@ -169,91 +259,290 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       second: '2-digit',
       hour12: true,
     };
-  
-    let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(validDate);
-  
+
+    let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
+      validDate
+    );
+
     // Replace comma with hyphen (leave AM/PM as uppercase)
-      formattedDate = formattedDate.replace('am', 'AM').replace('pm', 'PM');
-  
+    formattedDate = formattedDate.replace('am', 'AM').replace('pm', 'PM');
+
     return formattedDate;
   }
 
-  onDateTimeInputChange(value: string): void {
-    console.log('onDateTimeInputChange');
-    this.valueChanged(value);
-    // Ensure the input has both date and time parts
-    const [datePart, timePart, period] = value.split(' ');
-    if (!datePart || !timePart || !period) {
-      console.error('Invalid input format');
-      return;
-    }
-  
-    const [day, month, year] = datePart.split('/');
-    const [hours, minutes,seconds] = timePart.split(':');
-  
-    // Default seconds to 00 if not provided
-    // let seconds = '00';
-  
-    // Validate date and time parts
-    if (!day || !month || !year || !hours || !minutes || !seconds) {
-      console.error('Incomplete date or time values');
-      return;
-    }
-  
-    let hours24 = parseInt(hours, 10);
-  
-    // Handle AM/PM conversion
-    if (period.toLowerCase() === 'pm' && hours24 < 12) {
-      hours24 += 12;
-    } else if (period.toLowerCase() === 'am' && hours24 === 12) {
-      hours24 = 0; // Midnight case
-    }
-  
-    // Ensure that all parts are valid numbers
-    if (
-      !isNaN(+year) &&
-      !isNaN(+month) &&
-      !isNaN(+day) &&
-      !isNaN(hours24) &&
-      !isNaN(+minutes) &&
-      !isNaN(+seconds)
-    ) {
-      // Construct the new date object, preserving seconds
-      this.dateTimeInput = new Date(+year, +month - 1, +day, hours24, +minutes, +seconds);
-      this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-    } else {
-      console.error('Invalid numeric values in date or time');
-    }
-  }
-  
+  // onDateTimeInputChange(value: string): void {
+  //   console.log('onDateTimeInputChange', value);
+  //   // this.valueChanged(value);?
+  //   // Ensure the input has both date and time parts
+  //   const [datePart, timePartWithPeriod] = value.split(', '); // Split by comma and space
+  //   if (!datePart || !timePartWithPeriod) {
+  //     console.error('Invalid input format');
+  //     return;
+  //   }
 
+  //   const [day, month, year] = datePart.split('/');
+  //   const [timePart, period] = timePartWithPeriod.split(' '); // Split time and period
+  //   const [hours, minutes, seconds] = timePart.split(':');
+
+  //   // Default seconds to 00 if not provided
+  //   // let seconds = '00';
+
+  //   // Validate date and time parts
+  //   if (!day || !month || !year || !hours || !minutes || !seconds) {
+  //     console.error('Incomplete date or time values');
+  //     return;
+  //   }
+
+  //   let hours24 = parseInt(hours, 10);
+
+  //   // Handle AM/PM conversion
+  //   if (period.toLowerCase() === 'pm' && hours24 < 12) {
+  //     hours24 += 12;
+  //   } else if (period.toLowerCase() === 'am' && hours24 === 12) {
+  //     hours24 = 0; // Midnight case
+  //   }
+
+  //   // Ensure that all parts are valid numbers
+  //   if (
+  //     !isNaN(+year) &&
+  //     !isNaN(+month) &&
+  //     !isNaN(+day) &&
+  //     !isNaN(+hours24) &&
+  //     !isNaN(+minutes) &&
+  //     !isNaN(+seconds)
+  //   ) {
+  //     // Construct the new date object, preserving seconds
+  //     this.dateTimeInput = new Date(
+  //       +year,
+  //       +month - 1,
+  //       +day,
+  //       +hours24,
+  //       +minutes,
+  //       +seconds
+  //     );
+  //     // this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+  //     this.element.fValue = this.localToUtc(this.dateTimeInput);
+  //     this.valueChanged(this.element.fValue);
+  //     console.log(this.element.fValue, 'successfully changed and saved');
+  //   } else {
+  //     console.error(
+  //       'Invalid numeric values in date or time',
+  //       year,
+  //       +month,
+  //       +day,
+  //       hours24,
+  //       +minutes,
+  //       +seconds
+  //     );
+  //   }
+  // }
+
+  // onDateTimeInputChange(value: string): void {
+  //   console.log('onDateTimeInputChange', value);
+
+  //   // Regular expression to match the expected format: dd/mm/yyyy, hh:mm:ss AM/PM
+  //   const dateTimeRegex = /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} (AM|PM)$/;
+
+  //   // Validate the format first using regex
+  //   if (!dateTimeRegex.test(value)) {
+  //     console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
+  //     return;
+  //   }
+
+  //   // Ensure the input has both date and time parts
+  //   const [datePart, timePartWithPeriod] = value.split(', '); // Split by comma and space
+  //   if (!datePart || !timePartWithPeriod) {
+  //     console.error('Invalid input format: missing date or time part');
+  //     return;
+  //   }
+
+  //   const [day, month, year] = datePart.split('/'); // Keep these as strings for now
+  //   const [timePart, period] = timePartWithPeriod.split(' '); // Split time and period (AM/PM)
+  //   const [hours, minutes, seconds] = timePart.split(':'); // Keep these as strings for now
+
+  //   // Ensure all parts are present
+  //   if (!day || !month || !year || !hours || !minutes || !seconds || !period) {
+  //     console.error('Incomplete date or time values');
+  //     return;
+  //   }
+
+  //   // Convert day, month, year, hours, minutes, and seconds to numbers
+  //   const dayNum = parseInt(day, 10);
+  //   const monthNum = parseInt(month, 10);
+  //   const yearNum = parseInt(year, 10);
+  //   const hoursNum = parseInt(hours, 10);
+  //   const minutesNum = parseInt(minutes, 10);
+  //   const secondsNum = parseInt(seconds, 10);
+
+  //   // Validate month range
+  //   if (monthNum < 1 || monthNum > 12) {
+  //     console.error('Invalid month: must be between 1 and 12');
+  //     return;
+  //   }
+
+  //   // Validate day range (considering leap years)
+  //   const isLeapYear = (year: number) =>
+  //     (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  //   const daysInMonth = [
+  //     31,
+  //     isLeapYear(yearNum) ? 29 : 28,
+  //     31,
+  //     30,
+  //     31,
+  //     30,
+  //     31,
+  //     31,
+  //     30,
+  //     31,
+  //     30,
+  //     31,
+  //   ];
+
+  //   if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
+  //     console.error(
+  //       `Invalid day: must be between 1 and ${
+  //         daysInMonth[monthNum - 1]
+  //       } for month ${monthNum}`
+  //     );
+  //     return;
+  //   }
+
+  //   // Validate year range (optional, modify as per your requirement)
+  //   if (yearNum < 1900 || yearNum > 2100) {
+  //     console.error('Invalid year: must be between 1900 and 2100');
+  //     return;
+  //   }
+
+  //   // Validate hours, minutes, and seconds range
+  //   if (hoursNum < 1 || hoursNum > 12) {
+  //     console.error('Invalid hours: must be between 1 and 12');
+  //     return;
+  //   }
+  //   if (minutesNum < 0 || minutesNum >= 60) {
+  //     console.error('Invalid minutes: must be between 0 and 59');
+  //     return;
+  //   }
+  //   if (secondsNum < 0 || secondsNum >= 60) {
+  //     console.error('Invalid seconds: must be between 0 and 59');
+  //     return;
+  //   }
+
+  //   // Validate AM/PM
+  //   if (period.toLowerCase() !== 'am' && period.toLowerCase() !== 'pm') {
+  //     console.error('Invalid period: must be AM or PM');
+  //     return;
+  //   }
+
+  //   // Convert to 24-hour format based on AM/PM
+  //   let hours24 = hoursNum;
+  //   if (period.toLowerCase() === 'pm' && hoursNum < 12) {
+  //     hours24 += 12;
+  //   } else if (period.toLowerCase() === 'am' && hoursNum === 12) {
+  //     hours24 = 0; // Midnight case
+  //   }
+
+  //   // If all validations pass, create the Date object
+  //   this.dateTimeInput = new Date(
+  //     yearNum,
+  //     monthNum - 1,
+  //     dayNum,
+  //     hours24,
+  //     minutesNum,
+  //     secondsNum
+  //   );
+
+  //   // Convert the date to UTC or use as needed
+  //   this.element.fValue = this.localToUtc(this.dateTimeInput);
+  //   // this.valueChanged(this.element.fValue);
+
+  //   console.log(this.element.fValue, 'successfully changed and saved');
+  // }
 
   //to update only time without affecting date
-updateTime(dateObj: Date | null, timeInput: { hours: string, minutes: string, seconds: string, meridian: string }): Date | null {
-  if (!dateObj) {
-    console.log('Invalid date object');
-    return null;
+  updateTime(
+    dateObj: Date | null,
+    timeInput: {
+      hours: string;
+      minutes: string;
+      seconds: string;
+      meridian: string;
+    }
+  ): Date | null {
+    if (!dateObj) {
+      console.log('Invalid date object');
+      return null;
+    }
+
+    const { hours, minutes, seconds, meridian } = timeInput;
+
+    // Convert the hours to a 24-hour format based on the meridian (AM/PM)
+    let hours24 = parseInt(hours, 10);
+    if (meridian === 'PM' && hours24 !== 12) {
+      hours24 += 12;
+    } else if (meridian === 'AM' && hours24 === 12) {
+      hours24 = 0; // Midnight case
+    }
+
+    // Get the current date parts (local time)
+    const year = dateObj.getFullYear();
+    const month = dateObj.getMonth(); // 0-indexed (0 = January)
+    const day = dateObj.getDate();
+
+    // Create a new date object with the updated time (in local time zone)
+    const updatedDate = new Date(
+      year,
+      month,
+      day,
+      hours24,
+      parseInt(minutes, 10),
+      parseInt(seconds, 10)
+    );
+
+    return updatedDate;
   }
 
-  const { hours, minutes, seconds, meridian } = timeInput;
-
-  // Convert the hours to a 24-hour format based on the meridian (AM/PM)
-  let hours24 = parseInt(hours, 10);
-  if (meridian === 'PM' && hours24 !== 12) {
-    hours24 += 12;
-  } else if (meridian === 'AM' && hours24 === 12) {
-    hours24 = 0; // Midnight case
-  }
-
-  // Get the current date parts (local time)
-  const year = dateObj.getFullYear();
-  const month = dateObj.getMonth(); // 0-indexed (0 = January)
-  const day = dateObj.getDate();
-
-  // Create a new date object with the updated time (in local time zone)
-  const updatedDate = new Date(year, month, day, hours24, parseInt(minutes, 10), parseInt(seconds, 10));
-
-  return updatedDate;
-}
   
+
+  checkDateFormatAndLength(dateString: string) {
+    // Define the expected length of the date string for the format "dd/mm/yyyy, hh:mm:ss AM/PM"
+    const expectedLength = 22;
+
+    // Regular expression for the date format "dd/mm/yyyy, hh:mm:ss AM/PM"
+    const formatRegex = /^(\d{2})\/(\d{2})\/(\d{4}), (\d{2}):(\d{2}):(\d{2}) (AM|PM)$/;
+
+    // Check the length
+    if (dateString.length !== expectedLength) {
+        return null; // Invalid length
+    }
+
+    // Check the format
+    const match = dateString.match(formatRegex);
+    if (!match) {
+        return null; // Invalid format
+    }
+
+    // Extract the date components
+    const [_, day, month, year, hours, minutes, seconds, period] = match;
+
+    // Convert to 24-hour format based on AM/PM
+    let hour24 = parseInt(hours, 10);
+    if (period === "PM" && hour24 !== 12) {
+        hour24 += 12;
+    } else if (period === "AM" && hour24 === 12) {
+        hour24 = 0;
+    }
+
+    // Create a UTC Date object
+    const dateObject = new Date(Date.UTC(
+        parseInt(year, 10),
+        parseInt(month, 10) - 1,  // JavaScript months are 0-based
+        parseInt(day, 10),
+        hour24,
+        parseInt(minutes, 10),
+        parseInt(seconds, 10)
+    ));
+
+    // Return the UTC Date object if valid, otherwise null
+    return isNaN(dateObject.getTime()) ? null : dateObject;
+}
 }

@@ -9,31 +9,42 @@
 <!-- <button (click)="closeMenu()">Click Me</button> -->
 
 <div class="dateContainer">
-
-  <label class="dateLabel" *ngIf="  element && (
-      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
-      (element.visibility !== undefined && element.visibility != VISIBILITY_ENUM['VALUE'])
-    )" [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
-    }}<span *ngIf="
+  <div class="labelAndIcon">
+    <label class="dateLabel" *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['VALUE']))
+    " [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.label
+      }}<span *ngIf="
         element.label &&
         element.label.length > 0 &&
-        element && (
-      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-      (element.visibility !== undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
-    )
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       ">
-      : </span><mat-icon *ngIf="
+        : </span><mat-icon *ngIf="
         element.label &&
         element.label.length > 0 &&
         element.help &&
-        element && (
-      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-      (element.visibility !== undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
-    )
-      " [svgIcon]="'tooltip'" style="width: 1rem; align-items: center"
-      [customToolTip]="element.help"></mat-icon></label>
-
-
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      " [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
+        [customToolTip]="element.help"></mat-icon></label>
+  </div>
 
   <mat-form-field ngModel class="inputBoxDate small" appearance="outline">
     <!-- [(ngModel)]="formattedDateTime" //commenting because not defined in ts -->
@@ -41,7 +52,7 @@
       [disabled]="magicModeEnabled || !element.canEdit" [ngModel]="formattedDateTime"
       (ngModelChange)="onDateTimeInputChange($event)" matInput (input)="inputChanges($event)" />
     <mat-icon matSuffix class="iconStyle" mat-icon-button svgIcon="calender" (click)="openMatMenu()"
-      [ngClass]="{disabled: magicModeEnabled || !element.canEdit}" [matMenuTriggerFor]="dateDialog"></mat-icon>
+      [ngClass]="{ disabled: magicModeEnabled || !element.canEdit }" [matMenuTriggerFor]="dateDialog"></mat-icon>
   </mat-form-field>
 
   <mat-menu class="dateDialog" #dateDialog="matMenu" xPosition="after" (close)="closeMenu()">

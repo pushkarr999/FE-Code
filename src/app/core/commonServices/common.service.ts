@@ -146,6 +146,7 @@ export class CommonService {
   private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
+  private changeTabHeight = new Subject<FieldInterface>();
 
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
@@ -914,5 +915,13 @@ export class CommonService {
 
   getMenuOpen() {
     return { open: this.menuOpen, matMenuTrigger: this.matMenuTrigger };
+  }
+
+  setChangetabHeight(element: FieldInterface) {
+    this.changeTabHeight.next(element);
+  }
+
+  getChangetabHeight() {
+    return this.changeTabHeight.asObservable();
   }
 }

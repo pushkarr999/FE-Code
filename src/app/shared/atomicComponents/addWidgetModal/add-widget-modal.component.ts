@@ -29,7 +29,7 @@ export class AddWidgetModalComponent {
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number =1;
+  itemsPerpage: number = 20;
 
   page_element!: FieldInterface & { page_type: string };
 
@@ -37,6 +37,7 @@ export class AddWidgetModalComponent {
     valRepresentation: 10,
     placeHolder: 'Search Widgets',
     page_type: 'modal',
+    fValue: '',
   };
 
   displayedColumns: string[] = ['check', 'name'];
@@ -98,7 +99,8 @@ export class AddWidgetModalComponent {
   };
 
   isLoading: boolean = true;
-  alreadyAddedWidgets: any = [];
+  alreadyAddedWidgets: any = '';
+  alreadyAddedWidgetsInArray: any = [];
   selectedWidgets: any = [];
   selectedWidgetsTypeId: any = {};
   dataSource: any = [];
@@ -117,16 +119,37 @@ export class AddWidgetModalComponent {
     this.collection = this.data.collection;
     this.data.widgets.forEach((widget: any) => {
       if (Array.isArray(widget.value)) {
-        this.alreadyAddedWidgets.push(...widget.value);
+        this.alreadyAddedWidgets += "'" + widget.value + "', ";
+        this.alreadyAddedWidgetsInArray.push(...widget.value);
       }
     });
     this.getData();
+
+    this.getSearchTextSubscription = this.commonService
+      .getResourceModalSearchListener()
+      .subscribe((result) => {
+        this.searchText = result;
+        this.getData();
+        console.log('searchtext', this.searchText);
+      });
+
+    this.groupByPaginationSubscription = this.commonService
+      .getGroupbyPagination()
+      .subscribe((data: { page: number; group: any }) => {
+        console.log('Pagination data in add widget modal ', data);
+        this.activepage = data.page;
+        this.getData();
+      });
   }
 
   getData() {
     const userCredentials = this.commonService.getUserCredentials();
-
-    let listPayload = {
+    console.log('ALREADY ADDEDS ', this.alreadyAddedWidgets);
+    let query = `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`;
+    if (this.alreadyAddedWidgetsInArray.length > 0) {
+      query += `and _id nin [${this.alreadyAddedWidgets}]`;
+    }
+    let listPayload: any = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
@@ -136,7 +159,7 @@ export class AddWidgetModalComponent {
           name: 1,
           check: 1,
           widgettypes_id: 1,
-          query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`, // !&& _id nin [${this.alreadyAddedWidgets}] backend is not ready for not in
+          query: query,
           sort: '',
           // limit: 'listTable limit 10',
           // skip: 'listTable skip 0',
@@ -147,7 +170,7 @@ export class AddWidgetModalComponent {
           }`,
         },
         paginator: {
-          query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`,
+          query: query,
         },
         query: '',
       },
@@ -155,6 +178,11 @@ export class AddWidgetModalComponent {
       collection: 'widgets',
       showHidden: false,
     };
+    if (this.searchText && this.searchText.length > 0) {
+      listPayload.fields.listTable[
+        'search'
+      ] = `name regex '${this.searchText}'`;
+    }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
       (result: any) => {
@@ -167,13 +195,15 @@ export class AddWidgetModalComponent {
           pageNumber: this.activepage,
           page_type: 'modal',
         };
-        tableData.forEach((element: any) => {
-          if (!this.alreadyAddedWidgets.includes(element._id)) {
+        this.filterElement.fValue = this.searchText;
+        if (tableData && tableData.length > 0) {
+          tableData.forEach((element: any) => {
+            // if (!this.alreadyAddedWidgets.includes(element._id)) {
             this.dataSource.push(element);
-          }
-        });
-        // this.dataSource = tableData;
-
+            // }
+          });
+          // this.dataSource = tableData;
+        }
         console.log('This is the dataSource', this.dataSource);
 
         this.isLoading = false;
@@ -183,10 +213,10 @@ export class AddWidgetModalComponent {
       }
     );
   }
-  triggerPageChange() {
-    this.activepage = +1;
-    this.getData();
-  }
+  // triggerPageChange() {
+  //   this.activepage = +1;
+  //   this.getData();
+  // }
 
   close() {
     this.dialogRef.close();
@@ -202,13 +232,14 @@ export class AddWidgetModalComponent {
       let dashboardData = this.data.dashboard;
       let data: any = {};
 
-      data[dashboardData.canvasKey] = this.alreadyAddedWidgets.concat(
+      data[dashboardData.canvasKey] = this.alreadyAddedWidgetsInArray.concat(
         this.selectedWidgets
       );
 
       //!TEMPORARY FIX OF ARRAY OF ARRAY INSERTING IN CANVAS KEY IN DASHBOARD
       let widgetIds: any = [];
 
+      console.log('DATA ', data, dashboardData.canvasKey);
       data[dashboardData.canvasKey].forEach((element: any) => {
         if (typeof element == 'string') {
           widgetIds.push(element);
@@ -572,7 +603,7 @@ export class AddWidgetModalComponent {
     }
   }
 
-  ngonDestroy() {
+  ngOnDestroy() {
     this.groupByPaginationSubscription &&
       this.groupByPaginationSubscription.unsubscribe();
 

@@ -6,7 +6,10 @@
   ></app-magic-dropdown>
 
   <app-magic-dropdown
-    *ngIf="selectedCollection == 'workflows' && activeViewIndex != 4"
+    *ngIf="
+      selectedCollection == 'workflows' &&
+      (activeViewIndex == 1 || activeViewIndex == 3)
+    "
     class="flowType"
     [element]="flowType"
     (selectEmitter)="flowChanged($event)"

@@ -31,7 +31,7 @@ export class ToggleComponent implements ControlValueAccessor {
     // }
     console.log('$toggle element ', this.element);
     let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string
+      this.element.key as string,
     );
     if (!isNotPresent(toggleValue)) {
       this.element.fValue = toggleValue;

@@ -812,7 +812,11 @@ export class TabsComponent implements AfterViewInit {
     this.activeTabKey = tab._id;
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
-    if (cta) this.commonService.callCta(tab);
+    this.commonService.setChangetabHeight(tab.value);
+    if (cta) {
+      console.log('Change bat cta present ', tab);
+      this.commonService.callCta(tab);
+    }
   }
 
   changeTabPolicy() {
@@ -958,7 +962,7 @@ export class TabsComponent implements AfterViewInit {
                 rows: 200,
                 cols: 60,
               },
-        valRepresentation: 26,
+        valRepresentation: 15,
         fValue: 2,
       },
     };

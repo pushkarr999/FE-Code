@@ -29,7 +29,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -411,7 +411,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     console.log(
       'element data in pop up component',
       this.headerPolicy,
-      this.elementData
+      this.elementData,
     );
     this.magicModeEnabled = this.commonService.getMagicMode();
   }

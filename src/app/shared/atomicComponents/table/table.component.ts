@@ -3,6 +3,7 @@ import {
   flattenObj,
   flattenObject2,
   getBifurcatedDataFromField,
+  parseTypeSelectionAndM2MField,
   removeFromViewMap,
   showAPIStatus,
   unflattenObject,
@@ -1318,7 +1319,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
 
-    if (this.element.fValue)
+    if (this.element.fValue) {
       this.element.fValue.forEach((value: any, index: number) => {
         // !Need to check side effect this commented for now for groupby
         // this.element.fValue[index] = flattenObject2(value);
@@ -1326,6 +1327,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (this.element.fValue[index]['check'] == undefined)
           this.element.fValue[index]['check'] = false;
       });
+      this.element.fValue.forEach((fV: any) => {
+        Object.values(this.columns).forEach((col) => {
+          const valueReturn = parseTypeSelectionAndM2MField(col, fV);
+          fV[col.key as string] = valueReturn;
+        });
+      });
+    }
+
     console.log('Flatten object after ', structuredClone(this.element));
     this.columnData = this.element.fValue;
 
@@ -1739,7 +1748,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
       if (
         cta !== undefined &&
         column.key !== 'check' &&
-        column.key !== 'kebabMenu'
+        column.key !== 'kebabMenu' &&
+        this.clickedCheckBoxes.length == 0
       ) {
         column.label = row['name'] != undefined ? row['name'] : row['label'];
         cta['click'].detail.url = row['_id'];
@@ -1792,12 +1802,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
         const filteredIds = this.clickedCheckBoxes.map(
           (index) => this.element.fValue[index]._id
         );
-        console.log('Filtered ids ', filteredIds,column.affectee);
+        console.log('Filtered ids ', filteredIds);
         if (column.affectee) {
           applyAffectee(column.affectee as Array<string>, this.commonService);
         }
         this.commonService.setDeleteTableItems(filteredIds);
-      } else if (column.key !== 'kebabMenu') {
+      } else if (
+        column.key !== 'kebabMenu' &&
+        this.clickedCheckBoxes.length == 0
+      ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         let idColumn = idCTAPolicy['1240'];
         idColumn.label = row['name'] != undefined ? row['name'] : row['label'];

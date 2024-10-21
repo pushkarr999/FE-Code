@@ -1,5 +1,6 @@
+<!-- autoHeight ? '' : 'fullHeight', !!Need to check why this condition is added-->
 <div class="grid-stack editable overlayHidden" [ngClass]="[
-    autoHeight ? '' : 'fullHeight',
+  autoHeight ? '' : 'fullHeight',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
     inlinePadding > 0 ? 'scroll' : '',
     isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : '',
@@ -7,7 +8,11 @@
     'background-color': bgColor,
     visibility: gridInitialized ? 'visible' : 'hidden',
     overflow:
-      gridKey == 'canvasBody' ? 'auto' : gridKey == 'navBarBody' ? 'visible' : 'hidden',
+      gridKey == 'canvasBody'
+        ? 'auto'
+        : gridKey == 'navBarBody'
+          ? 'visible'
+          : 'hidden',
   }">
   <div class="emptyState" [ngClass]="{ sfg: id == 'filters' || id == 'groupBy' }" *ngIf="
       numberOfChilds == 0 &&
@@ -61,6 +66,7 @@
               ? ''
               : 'auto',
       }">
+      <!-- Was 'auto' in above height need for now removed it, need to check for it-->
       <!-- VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'MODAL_BUTTON'? '':'auto' ||
       VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'ACCORDION' ? '' : 'auto' -->
 

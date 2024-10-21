@@ -10,7 +10,7 @@
     </div>
     <div *ngIf="!isLoading" class="pageSearchDiv">
       <app-filter *ngIf="!isLoading" [element]="filterElement"></app-filter>
-      <app-paginator *ngIf="!isLoading" [element]="page_element" (emitPage)="triggerPageChange()"></app-paginator>
+      <app-paginator *ngIf="!isLoading" [element]="page_element"></app-paginator>
     </div>
     <div class="fullTable" *ngIf="!isLoading">
       <table mat-table [dataSource]="dataSource" class="custom-table" *ngIf="!isLoading" style="overflow: auto">

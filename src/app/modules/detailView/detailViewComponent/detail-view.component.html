@@ -21,7 +21,7 @@
     <!-- This is for type viewMap -->
     <app-ui-builder [bgColor]="'#F9FAFA'" [gridsterPolicy]="gridsterPolicy['body']"
       *ngIf="!isBodyLoading && !noViewMapFound" [gridKey]="'body'" [viewMap]="viewMap" [tabContainer]="true"
-      [viewMapType]="viewMapType" [viewMapId]="viewMapId + 'header'" [totalColumns]="12"
+      [viewMapType]="viewMapType" [viewMapId]="viewMapId + 'header'" [totalColumns]="12" [autoHeight]="false"
       [gridstackOptions]="gridstackOptions"></app-ui-builder>
   </div>
 </div>

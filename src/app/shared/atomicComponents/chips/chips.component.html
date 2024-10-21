@@ -6,7 +6,12 @@
 </mat-chip> -->
 
 <div class="custom-chip" *ngIf="element['1240'].valRepresentation != 37">
-  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
+  <mat-icon
+    class="iconStyle"
+    mat-icon-button
+    [svgIcon]="element.fIcon"
+    *ngIf="element.fIcon"
+  ></mat-icon>
   <p class="chipLabel">{{ element.label }}</p>
 </div>
 <!-- <div *ngIf="element.valRepresentation == 37">
@@ -16,11 +21,22 @@
     <p class="chipLabel">{{ chip }}</p>
   </div>
 </div> -->
-<div *ngIf="element['1240'].valRepresentation==37 &&chips!=undefined && chips.length>0">
+<div
+  *ngIf="
+    element['1240'].valRepresentation == 37 &&
+    chips != undefined &&
+    chips.length > 0
+  "
+>
   <div *ngFor="let chip of chips" class="custom-chips">
     <p class="chipLabel">{{ chip }}</p>
-    <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"
-      (click)="removeChip(chip)">
+    <mat-icon
+      class="iconStyle"
+      mat-icon-button
+      [svgIcon]="element.fIcon"
+      *ngIf="element.fIcon"
+      (click)="removeChip(chip)"
+    >
     </mat-icon>
   </div>
 </div>

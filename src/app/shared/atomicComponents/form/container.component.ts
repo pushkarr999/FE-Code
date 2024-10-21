@@ -373,6 +373,7 @@ export class ContainerComponent {
         filter((element: any) => element.parentGridKey === this.gridKey) // Filter based on the instance ID
       )
       .subscribe((element: any) => {
+        console.log('Element in container ', element);
         let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
         widgets.forEach((widget: any) => {
           if (widget.gridstackNode.id == element.fieldviews_id) {

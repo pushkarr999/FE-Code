@@ -1,132 +1,251 @@
 <!-- ! i have removed *ngIf="columnData['type'] === 'list'" to only show list view now -->
 <!-- 'max-height': sfgData.type != 'group' ? magicModeEnabled ? '87vh' : '85vh' : 'unset', -->
-<div class="listView" [ngStyle]="{
-  visibility: gridInitialized ? 'visible' : 'hidden',
-  height:
-    (emptyTable && !magicModeEnabled) || isLoading
-      ? '32px'
-      : sfgData.sfg_type == 'group'
-        ? 'stretch'
-        : (dataSource.data.length + 1) * 32 + 8 + 'px',
+<div
+  class="listView"
+  [ngStyle]="{
+    visibility: gridInitialized ? 'visible' : 'hidden',
+    height:
+      (emptyTable && !magicModeEnabled) || isLoading
+        ? '32px'
+        : sfgData.sfg_type == 'group'
+          ? 'stretch'
+          : (dataSource.data.length + 1) * 32 + 8 + 'px',
   }"
-  [ngClass]="{'max-height-87vh': sfgData.sfg_type != 'group' && magicModeEnabled && !calledFromTableGroupby, 'max-height-85vh': sfgData.sfg_type != 'group' && !magicModeEnabled && !calledFromTableGroupby && devicePixelRatio == 1, 'max-height-81vh': sfgData.sfg_type != 'group' && !magicModeEnabled && !calledFromTableGroupby && devicePixelRatio > 1}">
-  <div [id]="element._id + gridKey + 'tableBorder'"
-    [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'" [ngStyle]="{
-      'overflow-y': emptyTable || isLoading ? 'hidden' : sfgData.sfg_type != 'group' || appliedGroup ? 'auto' : 'hidden',
+  [ngClass]="{
+    'max-height-87vh':
+      sfgData.sfg_type != 'group' &&
+      magicModeEnabled &&
+      !calledFromTableGroupby,
+    'max-height-85vh':
+      sfgData.sfg_type != 'group' &&
+      !magicModeEnabled &&
+      !calledFromTableGroupby &&
+      devicePixelRatio == 1,
+    'max-height-81vh':
+      sfgData.sfg_type != 'group' &&
+      !magicModeEnabled &&
+      !calledFromTableGroupby &&
+      devicePixelRatio > 1,
+  }"
+>
+  <div
+    [id]="element._id + gridKey + 'tableBorder'"
+    [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
+    [ngStyle]="{
+      'overflow-y':
+        emptyTable || isLoading
+          ? 'hidden'
+          : sfgData.sfg_type != 'group' || appliedGroup
+            ? 'auto'
+            : 'hidden',
       'overflow-x':
         isLoading ||
         (element.fValue && element.fValue[0] && element.fValue[0].groupId) > 0
           ? 'hidden'
           : 'auto',
-    }">
-    <div *ngIf="!isLoading" [id]="element._id + gridKey + 'table'" class="grid-stack editable tableClass"
-      onMouseDown="event.stopPropagation();" click="event.stopPropagation();" [ngStyle]="{
+    }"
+  >
+    <div
+      *ngIf="!isLoading"
+      [id]="element._id + gridKey + 'table'"
+      class="grid-stack editable tableClass"
+      onMouseDown="event.stopPropagation();"
+      click="event.stopPropagation();"
+      [ngStyle]="{
         cursor: magicModeEnabled ? 'pointer' : 'default',
-      }" #header>
-      <div id="emptyTableSpace" class="emptyTableSpace" [ngStyle]="{ width: magicModeEnabled ? '' : '0px' }"></div>
-      <div class="grid-stack-item tableColumns" [ngClass]="
-            magicModeEnabled && column.value.key !== 'check' && !itemSelected
-              ? 'hoverClass'
-              : ''
-          " (click)="selectItem(column.key, $event)" [id]="column.value.fieldviews_id + column.key"
-        *ngFor="let column of columns | keyvalue: compareFn; let i = index" [attr.gs-x]="column.value['1240'].layout.x"
-        [attr.gs-y]="column.value['1240'].layout.y" [attr.gs-w]="column.value['1240'].layout.cols"
-        [attr.gs-h]="column.value['1240'].layout.rows" [attr.gs-id]="column.value.fieldviews_id"
-        [attr.gs-min-w]="column.value.key !== 'check' ? minWidthOfTable : 3" [attr.gs-max-w]="maxWidthOfTable">
+      }"
+      #header
+    >
+      <div
+        id="emptyTableSpace"
+        class="emptyTableSpace"
+        [ngStyle]="{ width: magicModeEnabled ? '' : '0px' }"
+      ></div>
+      <div
+        class="grid-stack-item tableColumns"
+        [ngClass]="
+          magicModeEnabled && column.value.key !== 'check' && !itemSelected
+            ? 'hoverClass'
+            : ''
+        "
+        (click)="selectItem(column.key, $event)"
+        [id]="column.value.fieldviews_id + column.key"
+        *ngFor="let column of columns | keyvalue: compareFn; let i = index"
+        [attr.gs-x]="column.value['1240'].layout.x"
+        [attr.gs-y]="column.value['1240'].layout.y"
+        [attr.gs-w]="column.value['1240'].layout.cols"
+        [attr.gs-h]="column.value['1240'].layout.rows"
+        [attr.gs-id]="column.value.fieldviews_id"
+        [attr.gs-min-w]="column.value.key !== 'check' ? minWidthOfTable : 3"
+        [attr.gs-max-w]="maxWidthOfTable"
+      >
         <ng-container *ngIf="column.value">
-          <div [id]="column.key + gridKey + 'column'" *ngIf="
-                column.value['1240'].layout !== undefined &&
-                column.value.isVisible &&
-                column.value['1240'].valRepresentation !== undefined
-              " class="grid-stack-content" [ngClass]="magicModeEnabled ? 'disable-select' : ''">
+          <div
+            [id]="column.key + gridKey + 'column'"
+            *ngIf="
+              column.value['1240'].layout !== undefined &&
+              column.value.isVisible &&
+              column.value['1240'].valRepresentation !== undefined
+            "
+            class="grid-stack-content"
+            [ngClass]="magicModeEnabled ? 'disable-select' : ''"
+          >
             <!-- Make column headers -->
-            <div class="tableHeader tableHeaderCell" *ngIf="
-                  printHeader && column.value['1240'].valRepresentation !== 6
-                ">
+            <div
+              class="tableHeader tableHeaderCell"
+              *ngIf="
+                printHeader && column.value['1240'].valRepresentation !== 6
+              "
+            >
               <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
-              <div [customStyle]="element" #tableHeaderText class="tableHeaderText"
-                [customToolTip]="isTextEllipsis(tableHeaderText) ? column.value['1240']?.label+'' : ''">
+              <div
+                [customStyle]="element"
+                #tableHeaderText
+                class="tableHeaderText"
+                [customToolTip]="
+                  isTextEllipsis(tableHeaderText)
+                    ? column.value['1240']?.label + ''
+                    : ''
+                "
+              >
                 {{ column.value["1240"].label }}
               </div>
             </div>
 
-            <div class="tableHeader tableHeaderCell" *ngIf="
-                  printHeader && column.value['1240'].valRepresentation === 6
-                ">
+            <div
+              class="tableHeader tableHeaderCell"
+              *ngIf="
+                printHeader && column.value['1240'].valRepresentation === 6
+              "
+            >
               <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
-              <div [customStyle]="element" class="tableHeaderText tableHeaderCheckbox"
-                (click)="callCta(column.value['1240'], [], -1)">
-                <input [disabled]="!column.value.canEdit || magicModeEnabled" class="checkBoxInput" type="checkbox"
-                  [(ngModel)]="selectAllCheckBox" />
+              <div
+                [customStyle]="element"
+                class="tableHeaderText tableHeaderCheckbox"
+                (click)="callCta(column.value['1240'], [], -1)"
+              >
+                <input
+                  [disabled]="!column.value.canEdit || magicModeEnabled"
+                  class="checkBoxInput"
+                  type="checkbox"
+                  [(ngModel)]="selectAllCheckBox"
+                />
               </div>
             </div>
 
-            <ng-container class="tableBody" *ngIf="
-                  sfgData.sfg_type == 'list' || (!emptyTable && !magicModeEnabled)
-                ">
-              <div *ngFor="let row of dataSource?.data; let j = index" class="tableRow bgColors" [ngClass]="{
-                    hoveredRow: !magicModeEnabled && hoveredRowIndex === j,
-                    clickedRow:
-                      (clickedRowIndex === j || clickedCheckBoxes.includes(j)) &&
-                      !magicModeEnabled,
-                  }" [ngStyle]="{
-                    cursor: magicModeEnabled ? 'default' : 'pointer',
-                  }" (mouseover)="hoveredRowIndex = j" (mouseout)="hoveredRowIndex = null"
-                (mousedown)="clickedRowIndex = j" (mouseup)="clickedRowIndex = null">
-                <div class="width-100" [ngClass]="{
-                      check: column.value['1240'].valRepresentation == 12,
-                      checkBoxTable: column.value['1240'].valRepresentation == 7,
-                    }">
-                  <span [ngClass]="
-                        column.value.clickable && !column.value.disabled
-                          ? 'clickable'
-                          : ''
-                      " class="tableData">
-                    <div *ngIf="column.value['1240'] !== undefined" class="textRepresentation"
-                      (click)="callCta(column.value['1240'], row, j)">
-                      <ng-container *ngIf="
-                            column.value.key !== undefined &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'TEXT'
-                          ">
-                        <div style="padding-left: 10px !important; padding: 5px" [customStyle]="column.value['1240']"
-                          class="ellipsisClass" [customToolTip]="element.label!.length >= 25 ? element.label+'' : ''">
+            <ng-container
+              class="tableBody"
+              *ngIf="
+                sfgData.sfg_type == 'list' || (!emptyTable && !magicModeEnabled)
+              "
+            >
+              <div
+                *ngFor="let row of dataSource?.data; let j = index"
+                class="tableRow bgColors"
+                [ngClass]="{
+                  hoveredRow: !magicModeEnabled && hoveredRowIndex === j,
+                  clickedRow:
+                    (clickedRowIndex === j || clickedCheckBoxes.includes(j)) &&
+                    !magicModeEnabled,
+                }"
+                [ngStyle]="{
+                  cursor: magicModeEnabled ? 'default' : 'pointer',
+                }"
+                (mouseover)="hoveredRowIndex = j"
+                (mouseout)="hoveredRowIndex = null"
+                (mousedown)="clickedRowIndex = j"
+                (mouseup)="clickedRowIndex = null"
+              >
+                <div
+                  class="width-100"
+                  [ngClass]="{
+                    check: column.value['1240'].valRepresentation == 12,
+                    checkBoxTable: column.value['1240'].valRepresentation == 7,
+                  }"
+                >
+                  <span
+                    [ngClass]="
+                      column.value.clickable && !column.value.disabled
+                        ? 'clickable'
+                        : ''
+                    "
+                    class="tableData"
+                  >
+                    <div
+                      *ngIf="column.value['1240'] !== undefined"
+                      class="textRepresentation"
+                      (click)="callCta(column.value['1240'], row, j)"
+                    >
+                      <ng-container
+                        *ngIf="
+                          column.value.key !== undefined &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'TEXT'
+                        "
+                      >
+                        <div
+                          style="padding-left: 10px !important; padding: 5px"
+                          [customStyle]="column.value['1240']"
+                          class="ellipsisClass"
+                          [customToolTip]="
+                            element.label!.length >= 25
+                              ? element.label + ''
+                              : ''
+                          "
+                        >
                           {{ row[column.value.key] }}
                         </div>
                       </ng-container>
 
-                      <div *ngIf="
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'ICON'
-                          ">
-                        <app-icon [element]="column.value['1240']" [resourceId]="row['_id']"></app-icon>
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'ICON'
+                        "
+                      >
+                        <app-icon
+                          [element]="column.value['1240']"
+                          [resourceId]="row['_id']"
+                        ></app-icon>
                       </div>
-                      <div *ngIf="
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'BUTTON'
-                          ">
-                        <app-button [element]="column.value['1240']" [resourceId]="row['_id']"></app-button>
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'BUTTON'
+                        "
+                      >
+                        <app-button
+                          [element]="column.value['1240']"
+                          [resourceId]="row['_id']"
+                        ></app-button>
                       </div>
 
-                      <div style="padding-left: 20px !important; padding: 5px" *ngIf="
-                            column.value.key !== undefined &&
-                            column.value['1240'].valRepresentation !==
-                              undefined &&
-                            VAL_REPRESENTATION[
-                              column.value['1240'].valRepresentation
-                            ] === 'CHECKBOX'
-                          ">
-                        <input [disabled]="!column.value.canEdit || magicModeEnabled" class="checkBoxInput"
-                          type="checkbox" [(ngModel)]="row[column.value.key]" />
+                      <div
+                        style="padding-left: 20px !important; padding: 5px"
+                        *ngIf="
+                          column.value.key !== undefined &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'CHECKBOX'
+                        "
+                      >
+                        <input
+                          [disabled]="!column.value.canEdit || magicModeEnabled"
+                          class="checkBoxInput"
+                          type="checkbox"
+                          [(ngModel)]="row[column.value.key]"
+                        />
                       </div>
                     </div>
                   </span>
@@ -136,10 +255,19 @@
           </div>
         </ng-container>
       </div>
-      <div *ngIf="sfgData.sfg_type == 'group'" style="position: relative; z-index: 0"
-        [ngClass]="{ 'top-30-px': appliedGroup }">
-        <app-table-group-by [dataSource]="dataSource.data" [type]="sfgData.sfg_type" [element]="element"
-          [columnWidth]="columnWidth" [groupId]="columnData['groupId']" [fullData]="fullData"></app-table-group-by>
+      <div
+        *ngIf="sfgData.sfg_type == 'group'"
+        style="position: relative; z-index: 0"
+        [ngClass]="{ 'top-30-px': appliedGroup }"
+      >
+        <app-table-group-by
+          [dataSource]="dataSource.data"
+          [type]="sfgData.sfg_type"
+          [element]="element"
+          [columnWidth]="columnWidth"
+          [groupId]="columnData['groupId']"
+          [fullData]="fullData"
+        ></app-table-group-by>
       </div>
     </div>
   </div>
@@ -151,22 +279,51 @@
       (click)="selectItemTable(element._id, $event)"
       [svgIcon]="'select'"
     ></mat-icon> -->
-    <mat-icon [svgIcon]="hamburger.fValue" class="listViewSelect buttonState" (menuOpened)="opened()"
-      [customStyle]="hamburger" [matMenuTriggerFor]="hamburgerMenu"></mat-icon>
-    <mat-icon *ngIf="magicModeEnabled" class="iconStyle buttonState" [svgIcon]="'select'"
+    <mat-icon
+      [svgIcon]="hamburger.fValue"
+      class="listViewSelect buttonState"
+      (menuOpened)="opened()"
+      [customStyle]="hamburger"
+      [matMenuTriggerFor]="hamburgerMenu"
+    ></mat-icon>
+    <mat-icon
+      *ngIf="magicModeEnabled"
+      class="iconStyle buttonState"
+      [svgIcon]="'select'"
       (click)="selectItemTable(element._id || '', $event)"
-      [ngStyle]="{ 'background-color': tableSelected ? '#e9ecef' : '' }" [customStyle]="selectIcon"></mat-icon>
+      [ngStyle]="{ 'background-color': tableSelected ? '#e9ecef' : '' }"
+      [customStyle]="selectIcon"
+    ></mat-icon>
   </div>
 </div>
 
 <mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
-  <div class="hamburgerOptions grid-stack editable" id="hamburger" *ngIf="sfgData.sfg_type == 'list'">
-    <ng-container *ngFor="let column of columns | keyvalue: compareFn; let i = index">
-      <div *ngIf="column.value.key !== 'check'" class="grid-stack-item lockAxis" [attr.gs-x]="0" [attr.gs-y]="i - 1"
-        [attr.gs-w]="12" [attr.gs-h]="1" [attr.gs-id]="column.value.fieldviews_id" [id]="column.key">
+  <div
+    class="hamburgerOptions grid-stack editable"
+    id="hamburger"
+    *ngIf="sfgData.sfg_type == 'list'"
+  >
+    <ng-container
+      *ngFor="let column of columns | keyvalue: compareFn; let i = index"
+    >
+      <div
+        *ngIf="column.value.key !== 'check'"
+        class="grid-stack-item lockAxis"
+        [attr.gs-x]="0"
+        [attr.gs-y]="i - 1"
+        [attr.gs-w]="12"
+        [attr.gs-h]="1"
+        [attr.gs-id]="column.value.fieldviews_id"
+        [id]="column.key"
+      >
         <div class="grid-stack-content grid-content" gs-autoPosition="false">
           {{ column.value["1240"].label }}
-          <mat-icon *ngIf="magicModeEnabled" class="dragIcon" [svgIcon]="'move'" [customStyle]="moveIcon"></mat-icon>
+          <mat-icon
+            *ngIf="magicModeEnabled"
+            class="dragIcon"
+            [svgIcon]="'move'"
+            [customStyle]="moveIcon"
+          ></mat-icon>
         </div>
       </div>
     </ng-container>
@@ -175,4 +332,8 @@
 
 <div *ngIf="isLoading" class="overlayLoader"></div>
 
-<mat-icon *ngIf="emptyTable && !magicModeEnabled" [svgIcon]="'noData'" class="emptyPage"></mat-icon>
+<mat-icon
+  *ngIf="emptyTable && !magicModeEnabled"
+  [svgIcon]="'noData'"
+  class="emptyPage"
+></mat-icon>
