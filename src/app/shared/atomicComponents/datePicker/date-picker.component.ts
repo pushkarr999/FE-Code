@@ -42,24 +42,27 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   ngOnInit() {
     if (!this.element.fValue || this.element.fValue == null) {
-      this.element.fValue = new Date();
+      // this.element.fValue = new Date();
       // this.valueChanged(this.element.fValue);
+      this.formattedDateTime = '';
+      this.dateTimeInput = new Date();
       console.log('Updated elementdtb', structuredClone(this.element));
+    } else {
+      this.element.fValue = epochToUtc(this.element.fValue);
+      this.dateTimeInput = new Date(structuredClone(this.element.fValue));
+      // this.dateTimeInput.setHours(0, 0, 0, 0);
+      // this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
+      this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+      setTimeout(() => {
+        this.valueChanged(this.formattedDateTime);
+      }, 100);
     }
-    this.element.fValue = epochToUtc(this.element.fValue);
-    this.dateTimeInput = new Date(structuredClone(this.element.fValue));
-    this.dateTimeInput.setHours(0, 0, 0, 0);
-    // this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
-    this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-    setTimeout(() => {
-      this.valueChanged(this.formattedDateTime);
-    }, 100);
 
     console.log(
       'on date input ',
       this.magicModeEnabled,
       this.element,
-      this.dateTimeInput,
+      this.dateTimeInput
     );
   }
 
@@ -88,14 +91,14 @@ export class DatePickerComponent implements ControlValueAccessor {
       console.log(
         'clicked date',
         this.dateTimePicker,
-        structuredClone(this.dateTimeInput),
+        structuredClone(this.dateTimeInput)
       );
 
       //setting only the date without affecting original time
       this.dateTimeInput.setFullYear(
         this.dateTimePicker.getFullYear(),
         this.dateTimePicker.getMonth(),
-        this.dateTimePicker.getDate(),
+        this.dateTimePicker.getDate()
       );
 
       this.dateTimePicker = this.dateTimeInput;
@@ -103,7 +106,7 @@ export class DatePickerComponent implements ControlValueAccessor {
       console.log(
         'date changed',
         this.dateTimePicker,
-        structuredClone(this.dateTimeInput),
+        structuredClone(this.dateTimeInput)
       );
 
       // this.dateTimeInput = structuredClone(this.dateTimePicker);
@@ -172,7 +175,7 @@ export class DatePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate,
+      validDate
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -231,7 +234,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         +day,
         hours24,
         +minutes,
-        +seconds,
+        +seconds
       );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
     } else {

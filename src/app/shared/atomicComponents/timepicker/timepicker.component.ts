@@ -61,7 +61,8 @@ export class TimepickerComponent implements ControlValueAccessor {
   ngOnInit() {
     console.log('timeeeeeee', this.element.fValue, typeof this.element.fValue);
     if (!this.element.fValue || this.element.fValue == null) {
-      this.element.fValue = 0;
+      // this.element.fValue = '';
+      this.hours, this.minutes, this.secs, (this.meridian = '');
       console.log('Updated elementdtb', structuredClone(this.element));
     } else if (
       this.element.fValue instanceof Date ||
@@ -75,7 +76,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       console.log(
         'timeeeeeee2',
         this.element.fValue,
-        typeof this.element.fValue,
+        typeof this.element.fValue
       );
       // this.element.fValue = 0;
     } else if (this.element.fValue > 86401) {
@@ -90,7 +91,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'timee',
       structuredClone(this.element.fValue),
-      typeof this.element.fValue,
+      typeof this.element.fValue
     );
     // const date = new Date(this.element.fValue)
     // let date = new Date(this.element.fValue);
@@ -106,16 +107,21 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeOffset,
       this.element.fValue,
       typeof this.element.fValue,
-      this.timeInput,
+      this.timeInput
     );
 
     this.calcTime();
-
+    if (this.element.fValue == null) {
+      this.hours = '';
+      this.minutes = '';
+      this.secs = '';
+      this.meridian = '';
+    }
     // this.element.fValue = this.updateTime(this.element.fValue, this.timeInput);
     console.log(
       'utimeeupdate',
       this.element.fValue,
-      typeof this.element.fValue,
+      typeof this.element.fValue
     );
   }
 
@@ -235,7 +241,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeInput,
       this.element.fValue,
       'herrrrrrre',
-      this.element.fValue,
+      this.element.fValue
     );
     let timeString = `${this.hours}:${this.minutes}:${this.secs} ${this.meridian}`;
     const [time, period] = timeString.split(' '); // Split into time and period (AM/PM)
@@ -395,5 +401,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     if (this.meridian == 'NaN') {
       this.meridian = 'AM';
     }
+
+    // this.element.fValue = '';
   }
 }

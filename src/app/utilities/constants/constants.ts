@@ -81,6 +81,13 @@ export const VAL_REPRESENTATION: EnumInterface = {
   37: 'TEXTAREA_WITH_CHIP',
   38: 'LABEL_WITH_MULTI_CHECKBOX',
 };
+export const VALREP_FOR_TYPE = {
+  4: 20,
+  6: 20,
+  7: 20,
+  8: 20,
+  5: 18,
+};
 
 export const REV_VAL_REPRESENTATION = {
   TEXT: 0,

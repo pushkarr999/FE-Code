@@ -68,8 +68,9 @@
   }
 
   .cursor {
-    cursor: pointer;
+    cursor: pointer !important;
   }
+
   .message {
     font-size: 0.75rem;
     color: #6c757d;
@@ -83,7 +84,9 @@
     overflow: hidden;
   }
 }
-
+.cursor {
+  cursor: pointer;
+}
 .disabled-label {
   cursor: not-allowed;
 }

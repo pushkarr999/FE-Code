@@ -57,7 +57,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     console.log(
       'timeeeeeeeeeeeeeee',
       new Date(new Date().toUTCString()),
-      new Date(),
+      new Date()
     );
 
     //db to ui(epoch to utc)
@@ -65,26 +65,26 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     //frontend to ui (utc to local)
     console.log(
       'timeeeeeeeeeeeeeee',
-      this.utcToLocal(this.epochToUtc(epochTime)),
+      this.utcToLocal(this.epochToUtc(epochTime))
     );
     //ui to frontend (local to utc)
     console.log(
       'timeeeeeeeeeeeeeee',
-      this.localToUtc(this.utcToLocal(this.epochToUtc(epochTime))),
+      this.localToUtc(this.utcToLocal(this.epochToUtc(epochTime)))
     );
     //ui to db(utc to epoch)
     console.log(
       'timeeeeeeeeeeeeeee',
       this.utcToEpoch(
-        this.localToUtc(this.utcToLocal(this.epochToUtc(epochTime))),
-      ),
+        this.localToUtc(this.utcToLocal(this.epochToUtc(epochTime)))
+      )
     );
 
     if (!this.element.fValue || this.element.fValue == null) {
       // this.element.fValue = new Date().toISOString();
-      this.element.fValue = new Date();
-      this.element.fValue.setHours(0, 0, 0, 0);
-
+      // this.element.fValue = new Date();
+      // this.element.fValue.setHours(0, 0, 0, 0);
+      this.formattedDateTime = '';
       // this.valueChanged(this.element.fValue);
       console.log('Updated elementdtb', structuredClone(this.element));
     } else if (parseInt(this.element.fValue) <= 86401) {
@@ -98,12 +98,14 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       this.element.fValue = this.epochToUtc(this.element.fValue);
 
       console.log('Updated elementdtbbb', structuredClone(this.element));
+      this.dateTimeInput = this.utcToLocal(
+        structuredClone(this.element.fValue)
+      );
+      this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
+      setTimeout(() => {
+        this.valueChanged(this.formattedDateTime);
+      }, 100);
     }
-    this.dateTimeInput = this.utcToLocal(structuredClone(this.element.fValue));
-    this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-    setTimeout(() => {
-      this.valueChanged(this.formattedDateTime);
-    }, 100);
     console.log('Updated elementdt:', structuredClone(this.element));
   }
 
@@ -164,7 +166,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
           'Selected time from time picker:',
           this.selectedTime,
           this.dateTimePicker,
-          a,
+          a
         );
         // You can now use the selected time as needed
       } else {
@@ -173,14 +175,14 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       this.dateTimeInput = structuredClone(this.dateTimePicker);
       this.showDatepicker = false;
       this.element.fValue = this.localToUtc(
-        structuredClone(this.dateTimeInput),
+        structuredClone(this.dateTimeInput)
       );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
       console.log(
         'updating fvalue',
         this.element.fValue,
         this.dateTimeInput,
-        this.dateTimePicker,
+        this.dateTimePicker
       );
       this.valueChanged(this.formattedDateTime);
     } else {
@@ -222,7 +224,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         localDate,
         datePart,
         timePart,
-        this.element.fValue,
+        this.element.fValue
       );
       this.dateTimeInput = localDate;
       this.element.fValue = localDate;
@@ -266,7 +268,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate,
+      validDate
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -471,7 +473,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       minutes: string;
       seconds: string;
       meridian: string;
-    },
+    }
   ): Date | null {
     if (!dateObj) {
       console.log('Invalid date object');
@@ -500,7 +502,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       day,
       hours24,
       parseInt(minutes, 10),
-      parseInt(seconds, 10),
+      parseInt(seconds, 10)
     );
 
     return updatedDate;
@@ -544,8 +546,8 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         parseInt(day, 10),
         hour24,
         parseInt(minutes, 10),
-        parseInt(seconds, 10),
-      ),
+        parseInt(seconds, 10)
+      )
     );
 
     // Return the UTC Date object if valid, otherwise null
