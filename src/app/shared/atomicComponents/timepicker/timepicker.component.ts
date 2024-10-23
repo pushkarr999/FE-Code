@@ -4,10 +4,12 @@ import {
   EventEmitter,
   Input,
   Output,
+  SimpleChanges,
   ViewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { epochToUtc, localToUtc, utcToLocal } from 'src/app/utilities/helpers';
 
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -32,14 +34,12 @@ export class TimepickerComponent implements ControlValueAccessor {
   @ViewChild('secondsInput') secondsInput!: ElementRef;
   @ViewChild('meridianInput') meridianInput!: ElementRef;
 
-  selectedTime: any; // This will store the selected time
+  timeOffset = new Date().getTimezoneOffset();
 
-  @Output() timeSelected = new EventEmitter<any>(); // Event emitter to send time to parent
+  // selectedTime: any; // This will store the selected time
 
-  // Function to emit the selected time
-  onTimeSelect(time: any) {
-    this.selectedTime = time;
-  }
+  // @Output() timeSelected = new EventEmitter<any>(); // Event emitter to send time to parent
+
   getSelectedTime() {
     return {
       hours: this.hours,
@@ -56,12 +56,37 @@ export class TimepickerComponent implements ControlValueAccessor {
   secs: string = '';
   meridian: string = 'AM';
 
-  ngOnInit() {
-    if (!this.element.fValue || this.element.fValue == null) {
-      this.element.fValue = new Date();
-      console.log('Updated elementdtb', structuredClone(this.element));
-    }
+  timeInput!: number;
 
+  ngOnInit() {
+    console.log('timeeeeeee', this.element.fValue, typeof this.element.fValue);
+    if (!this.element.fValue || this.element.fValue == null) {
+      // this.element.fValue = '';
+      this.hours, this.minutes, this.secs, (this.meridian = '');
+      console.log('Updated elementdtb', structuredClone(this.element));
+    } else if (
+      this.element.fValue instanceof Date ||
+      typeof this.element.fValue == 'string'
+    ) {
+      this.element.fValue = utcToLocal(this.element.fValue.toString());
+      this.element.fValue =
+        this.element.fValue.getHours() * 3600 +
+        this.element.fValue.getMinutes() * 60 +
+        this.element.fValue.getSeconds();
+      console.log(
+        'timeeeeeee2',
+        this.element.fValue,
+        typeof this.element.fValue,
+      );
+      // this.element.fValue = 0;
+    } else if (this.element.fValue > 86401) {
+      this.element.fValue = epochToUtc(this.element.fValue);
+      this.element.fValue = utcToLocal(this.element.fValue.toString());
+      this.element.fValue =
+        this.element.fValue.getHours() * 3600 +
+        this.element.fValue.getMinutes() * 60 +
+        this.element.fValue.getSeconds();
+    }
     // this.element.fValue = 79340;
     console.log(
       'timee',
@@ -69,43 +94,65 @@ export class TimepickerComponent implements ControlValueAccessor {
       typeof this.element.fValue,
     );
     // const date = new Date(this.element.fValue)
-    let unixTimestamp = Math.floor(this.element.fValue.getTime() / 1000);
-    unixTimestamp += 5 * 3600 + 30 * 60;
-    this.element.fValue = unixTimestamp;
-    console.log('utimee', this.element.fValue, typeof this.element.fValue);
-    let date = new Date(this.element.fValue * 1000);
-    // this.hours = Math.floor(parseInt(this.element.fValue) / 3600)
-    this.hours = (date.getHours() - 6).toString().padStart(2, '0');
+    // let date = new Date(this.element.fValue);
 
-    this.minutes = Math.floor((parseInt(this.element.fValue) % 3600) / 60)
-      .toString()
-      .padStart(2, '0');
-    this.secs = (parseInt(this.element.fValue) % 60)
-      .toString()
-      .padStart(2, '0');
+    // this.timeInput = this.utcToEpoch(this.element.fValue);
+    this.timeInput = this.element.fValue;
+    // this.timeInput -= this.timeOffset * 60;
+    // if (this.element[1240].valRepresentation !== 17)
+    // this.timeInput += 5 * 3600 + 30 * 60;
+    // this.element.fValue = unixTimestamp;
+    console.log(
+      'utimee',
+      this.timeOffset,
+      this.element.fValue,
+      typeof this.element.fValue,
+      this.timeInput,
+    );
 
-    // Determine AM or PM
-    this.meridian = parseInt(this.hours) >= 12 ? 'PM' : 'AM';
+    this.calcTime();
+    if (this.element.fValue == null) {
+      this.hours = '';
+      this.minutes = '';
+      this.secs = '';
+      this.meridian = '';
+    }
+    // this.element.fValue = this.updateTime(this.element.fValue, this.timeInput);
+    console.log(
+      'utimeeupdate',
+      this.element.fValue,
+      typeof this.element.fValue,
+    );
+  }
 
-    // Adjust hours for AM/PM format
-    if (parseInt(this.hours) > 12) {
-      this.hours = (parseInt(this.hours) % 12).toString().padStart(2, '0');
-    }
+  ngOnChanges(changes: SimpleChanges) {
+    console.log('Input element changed');
 
-    // this.hours = (parseInt(this.hours) % 12 || 12).toString().padStart(2, '0');
-    //converting seconds to hh mm ss
-    if (this.hours == 'NaN') {
-      this.hours = '00';
+    if (changes['element']) {
+      console.log('Input element changed:', changes['element'].currentValue);
+      // Handle the change as needed
+      if (
+        this.element.fValue instanceof Date ||
+        typeof this.element.fValue == 'string'
+      ) {
+        this.element.fValue = utcToLocal(this.element.fValue.toString());
+        this.element.fValue =
+          this.element.fValue.getHours() * 3600 +
+          this.element.fValue.getMinutes() * 60 +
+          this.element.fValue.getSeconds();
+        this.timeInput = this.element.fValue;
+        this.calcTime();
+        console.log('calculatedTime', this.timeInput, this.hours);
+      }
     }
-    if (this.minutes == 'NaN') {
-      this.minutes = '00';
-    }
-    if (this.secs == 'NaN') {
-      this.secs = '00';
-    }
-    if (this.meridian == 'NaN') {
-      this.meridian = 'AM';
-    }
+  }
+
+  utcToEpoch(dateString: string) {
+    // Create a Date object
+    const date = new Date(dateString);
+
+    // Get the epoch time (in seconds)
+    return Math.floor(date.getTime() / 1000);
   }
 
   validateInput(field: string, event: any) {
@@ -182,11 +229,28 @@ export class TimepickerComponent implements ControlValueAccessor {
           break;
       }
     }
-    this.element.fValue =
+    let timeinSeconds =
       parseInt(this.hours) * 3600 +
       parseInt(this.minutes) * 60 +
       parseInt(this.secs);
-    this.onChange(this.element.fValue);
+    timeinSeconds -= this.timeOffset * 60 - 3600;
+
+    this.element.fValue = this.updateTime(this.element.fValue, timeinSeconds);
+    this.element.fValue = localToUtc(this.element.fValue);
+    console.log(
+      this.timeInput,
+      this.element.fValue,
+      'herrrrrrre',
+      this.element.fValue,
+    );
+    let timeString = `${this.hours}:${this.minutes}:${this.secs} ${this.meridian}`;
+    const [time, period] = timeString.split(' '); // Split into time and period (AM/PM)
+    const formattedTime = time
+      .split(':')
+      .map((part) => String(part).padStart(2, '0'))
+      .join(':');
+    const formattedTimestring = `${formattedTime} ${period}`;
+    this.onChange(formattedTimestring);
   }
 
   validateAM(event: any) {
@@ -251,4 +315,93 @@ export class TimepickerComponent implements ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
+
+  updateTime(dateString: string, totalSeconds: number) {
+    // Convert the string to a Date object
+    const dateObj = new Date(dateString);
+
+    // Check if the date is valid
+    if (isNaN(dateObj.getTime())) {
+      console.log('Invalid date string', dateObj);
+    }
+
+    let hours = Math.floor(totalSeconds / 3600);
+    if (this.meridian.toUpperCase() == 'PM' && hours < 12) {
+      hours += 12;
+    }
+    if (this.meridian.toUpperCase() == 'AM' && hours == 12) {
+      hours = 0;
+    }
+    // Calculate hours, minutes, and seconds
+    let minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    // hours += 6;
+    // minutes += 30;
+
+    // Update the time part of the date object in UTC
+    dateObj.setUTCHours(hours);
+    dateObj.setUTCMinutes(minutes);
+    dateObj.setUTCSeconds(seconds);
+
+    return dateObj;
+  }
+
+  parseTime(dateString: string) {
+    const date = new Date(dateString);
+
+    let hours = date.getUTCHours();
+    const minutes = date.getUTCMinutes();
+    const seconds = date.getUTCSeconds();
+
+    const meridian = hours >= 12 ? 'PM' : 'AM';
+
+    // Convert to 12-hour format
+    hours = hours % 12 || 12; // Convert '0' hour to '12'
+
+    return {
+      hours: hours,
+      minutes: minutes,
+      seconds: seconds,
+      meridian: meridian,
+    };
+  }
+
+  calcTime() {
+    this.hours = Math.floor(this.timeInput / 3600)
+      .toString()
+      .padStart(2, '0');
+    this.minutes = Math.floor((this.timeInput % 3600) / 60)
+      .toString()
+      .padStart(2, '0');
+    this.secs = (this.timeInput % 60).toString().padStart(2, '0');
+
+    // Determine AM or PM
+    this.meridian = parseInt(this.hours) >= 12 ? 'PM' : 'AM';
+
+    // Adjust hours for AM/PM format
+    if (parseInt(this.hours) > 12) {
+      this.hours = (parseInt(this.hours) % 12).toString().padStart(2, '0');
+    }
+
+    // this.hours = (parseInt(this.hours) % 12 || 12).toString().padStart(2, '0');
+    //converting seconds to hh mm ss
+    if (this.hours == 'NaN') {
+      this.hours = '00';
+    }
+    if (this.hours == '00') {
+      this.hours = '12';
+    }
+    if (this.minutes == 'NaN') {
+      this.minutes = '00';
+    }
+    if (this.secs == 'NaN') {
+      this.secs = '00';
+    }
+    if (this.meridian == 'NaN') {
+      this.meridian = 'AM';
+    }
+
+    // this.element.fValue = '';
+  }
 }

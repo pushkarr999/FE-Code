@@ -18,18 +18,18 @@ label: visibility != 0, -->
             item.visibility == VISIBILITY_ENUM['LABEL']))) ||
       (item &&
         ((item[1240] &&
-          item[1240].visibility == undefined &&
+          item[1240].visibility !== undefined &&
           item[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          (item.visibility == undefined &&
+          (item.visibility !== undefined &&
             item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])))
     "
   >
     <label
       [ngClass]="{
         label: visibility != 0,
-        'disabled-label': !item.canEdit,
-        cursor: item.canEdit,
+        'disabled-label': !item.canEdit && item.type && item.type == 0,
+        cursor: item.canEdit && item.type == 0,
         savelabel: visibility === 0 && item.key === 'saved',
         chipsLabel:
           item.key === 'filterChipsContainer' ||
@@ -39,9 +39,9 @@ label: visibility != 0, -->
         item &&
         ((item[1240] &&
           item[1240].visibility !== undefined &&
-          item[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+          item[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
           (item.visibility !== undefined &&
-            item.visibility != VISIBILITY_ENUM['VALUE']))
+            item.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       [customStyle]="item"
       [customToolTip]="
@@ -52,8 +52,8 @@ label: visibility != 0, -->
           ? item.label
           : ''
       "
-      >{{ item.label
-      }}<span
+      >{{ item.label }}
+      <span
         *ngIf="
           item.label &&
           item.label.length > 0 &&
@@ -104,7 +104,7 @@ label: visibility != 0, -->
     [ngClass]="{
       labelWithIcon: visibility == 0,
       labelValue: visibility != 0,
-      'disabled-label': !item.canEdit,
+      'disabled-label': !item.canEdit && item.type && item.type == 0,
     }"
     >{{ item.fValue }}</label
   >

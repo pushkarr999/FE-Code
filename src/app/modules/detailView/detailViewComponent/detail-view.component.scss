@@ -79,6 +79,7 @@
   border-right-color: #326ee9;
   position: relative;
   animation: l24 1s infinite linear;
+  z-index: 1000000000;
 }
 .overlayDetailLoader:before,
 .overlayDetailLoader:after {

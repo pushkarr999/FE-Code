@@ -1,6 +1,7 @@
 .timePicker {
   height: 2rem !important;
   width: 94% !important;
+  max-width: 200px !important;
 
   ::ng-deep .mat-mdc-form-field-infix {
     display: flex;
@@ -68,7 +69,9 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
-    align-content: center;
+    gap: 3px;
+    height: 24px;
+    display: flex;
   }
 }
 
@@ -82,10 +85,16 @@
     height: 24px !important;
   }
   .form-control {
-    width: 4rem !important;
-    margin-left: 0.25rem !important;
+    width: 2rem !important;
+    margin-left: 2px !important;
     // color: var(--filter-header-font-color);
     // max-width: 4rem !important;
     // min-width: 4rem !important;
   }
+}
+
+.labelAndIcon {
+  display: flex;
+  width: 19ch;
+  max-width: 23ch;
 }

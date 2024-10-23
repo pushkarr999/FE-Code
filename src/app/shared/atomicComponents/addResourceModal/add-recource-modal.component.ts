@@ -38,6 +38,7 @@ export class AddRecourceModalComponent {
     valRepresentation: 10,
     placeHolder: 'Fields',
     page_type: 'modal',
+    fValue: '',
   };
   ffilterElement: FieldInterface & { page_type: string } = {
     canEdit: true,
@@ -148,6 +149,7 @@ export class AddRecourceModalComponent {
       .getResourceModalSearchListener()
       .subscribe((result) => {
         this.searchText = result;
+        this.filterElement['fValue'] = this.searchText;
         this.getTableData();
         console.log('searchtext', this.searchText);
       });
@@ -166,6 +168,7 @@ export class AddRecourceModalComponent {
   ngAfterViewInit() {
     console.log('$ pag');
     // this.element = structuredClone(this.element);
+    // this.filterElement.fValue = this.searchText;
   }
   ngOnChanges(changes: SimpleChanges) {
     console.log('$ pag');
@@ -236,6 +239,7 @@ export class AddRecourceModalComponent {
           // this.dataSource = [];
           this.dataSource = tableData;
         }
+        // this.filterElement.fValue = 'sad';
 
         this.page_element = {
           fValue: result.result.data.paginator,
@@ -244,7 +248,11 @@ export class AddRecourceModalComponent {
           page_type: 'modal',
         };
         // this.element.fValue = result.result.data.listTable.length;
-        console.log('response from readd:', this.page_element);
+        console.log(
+          'response from readd:',
+          this.page_element,
+          this.filterElement,
+        );
 
         this.isLoading = false;
       },
@@ -297,7 +305,7 @@ export class AddRecourceModalComponent {
     this.dialogRef.close();
   }
 
-  ngonDestroy() {
+  ngOnDestroy() {
     this.groupByPaginationSubscription &&
       this.groupByPaginationSubscription.unsubscribe();
 

@@ -373,6 +373,7 @@ export class ContainerComponent {
         filter((element: any) => element.parentGridKey === this.gridKey), // Filter based on the instance ID
       )
       .subscribe((element: any) => {
+        console.log('Element in container ', element);
         let widgets: GridItemHTMLElement[] = this.grid.getGridItems();
         widgets.forEach((widget: any) => {
           if (widget.gridstackNode.id == element.fieldviews_id) {
@@ -937,12 +938,12 @@ export class ContainerComponent {
         }
         let childElement = this.child[widget.id];
         if (y == '0' && childElement['1240'].valRepresentation == 27) {
-          this.grid.update(widget, { h: h - 2 });
+          // this.grid.update(widget, { h: h - 2 });
           minusY = true;
         } else if (y != '0' && childElement['1240'].valRepresentation == 27) {
-          this.grid.update(widget, { h: h - 2, y: y - 2 });
+          // this.grid.update(widget, { h: h - 2, y: y - 2 });
         } else {
-          this.grid.update(widget, { y: y - 2 });
+          // this.grid.update(widget, { y: y - 2 });
         }
       });
     }

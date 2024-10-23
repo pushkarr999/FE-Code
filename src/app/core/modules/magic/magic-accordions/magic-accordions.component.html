@@ -23,7 +23,11 @@
           [attr.gs-h]="1"
           [attr.gs-no-resize]="false"
         >
-          <div class="grid-stack-content" [id]="item._id">
+          <div
+            class="grid-stack-content"
+            [id]="item._id"
+            [attr.field-type]="item.type"
+          >
             <app-magic-cards
               style="flex-grow: 2"
               [element]="item"

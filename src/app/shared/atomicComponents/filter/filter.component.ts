@@ -357,7 +357,7 @@ export class FilterComponent {
     if (this.filterIcon) this.filterIcon.closeMenu();
   }
   ngAfterViewInit() {
-    console.log('after view init');
+    console.log('after view init', this.element);
   }
 
   setGridStackOptions() {

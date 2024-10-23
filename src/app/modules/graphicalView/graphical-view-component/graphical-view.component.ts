@@ -1337,7 +1337,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   }
   mockFirstRead(apiData: any) {
     this._backendService.readv4(apiData).subscribe((read) => {
-      console.log('This is the result of first read', read);
+      console.log('This is the result of first read', structuredClone(read));
       this.allFields = read.result.fields;
       this.allFieldViews = read.result.fieldView;
       this.graphicData = read.result.data;
@@ -1474,88 +1474,110 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     );
 
     this.widgetCardFields.forEach((widgetCard: any) => {
-      console.log('This is the widgetCard ', widgetCard);
+      console.log(
+        'This is the widgetCard ',
+        widgetCard,
+        this.widgetsViewMapPerCard,
+      );
 
       //Get the keys of current viewMap and match the fields received in second API (can there be duplicate keys?)
       let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCard._id];
-      const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
-        getKeysFromViewMap(widgetCardViewMap.view, {}, []);
-      let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);
-      this.widgetFields.forEach((field: any) => {
-        if (
-          fieldKeyInCurrentViewMap.includes(field.key) &&
-          !this.widgetDataFetched.includes(widgetCard._id)
-        ) {
-          console.log('This is the viewMap', field);
-          let widgetValueInField = widgetCard.value;
-          //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
-          let matchingWidgetInData: any = [];
-          this.canvasKeys.forEach((key: string) => {
-            matchingWidgetInData = data[key].filter(
-              (obj: any) => obj._id == widgetValueInField,
-            );
-          });
-          let matchingWidget = matchingWidgetInData[0];
-          console.log('This is the matchWIDGTE', matchingWidget, field);
-          const userCredentials = this.commonService.getUserCredentials();
-          const readData: any = {
-            orgs_id: userCredentials.orgId,
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            resourceId: matchingWidget?._id,
-            fields: {},
-          };
-
-          readData.fields[field.key] = 1;
-
-          let parameter = `[${matchingWidget?.parameters
-            ?.map((item: any) => `'${item}'`)
-            .join(',')}]`;
-          let resourceId = `[${matchingWidget?.resourceId
-            .map((item: any) => `'${item}'`)
-            .join(',')}]`;
-          //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-          readData.fields['query'] =
-            `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
-          if (!isNotPresent(matchingWidget.timeRange)) {
-            readData.fields['query'] +=
-              ` and timeRange eq ${matchingWidget?.timeRange} `;
-          }
-          console.log('Second Read Mock Payload', readData, matchingWidget);
-
-          this._backendService.readWidget(readData).subscribe(
-            (read) => {
-              console.log('$$ output of second read', read, field);
-              this.widgetDataFetched.push(widgetCard._id);
-              let options = matchingWidget.options;
-              options.series.data = read.body.result.data[field.key];
-              this.widgetData[widgetCard._id] = options;
-              insertOptionsAndDataIntoWidget(
-                widgetCardViewMap.view.body,
-                field.key,
-                options,
+      if (widgetCardViewMap) {
+        const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
+          getKeysFromViewMap(widgetCardViewMap.view, {}, []);
+        let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);
+        this.widgetFields.forEach((field: any) => {
+          if (
+            fieldKeyInCurrentViewMap.includes(field.key) &&
+            !this.widgetDataFetched.includes(widgetCard._id)
+          ) {
+            console.log('This is the viewMap', field);
+            let widgetValueInField = widgetCard.value;
+            //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
+            let matchingWidgetInData: any = [];
+            this.canvasKeys.forEach((key: string) => {
+              matchingWidgetInData = data[key].filter(
+                (obj: any) => obj._id == widgetValueInField,
               );
-              this.isHeaderLoading = false;
+            });
+            let matchingWidget = matchingWidgetInData[0];
+            console.log('This is the matchWIDGTE', matchingWidget, field);
+            const userCredentials = this.commonService.getUserCredentials();
+            const readData: any = {
+              orgs_id: userCredentials.orgId,
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              resourceId: matchingWidget?._id,
+              fields: {},
+            };
 
-              this.isBodyLoading = false;
-              console.log('This is output of mock second read', read, options);
-            },
-            (err) => {
-              this.widgetDataFetched.push(widgetCard._id);
+            readData.fields[field.key] = 1;
 
-              this.isHeaderLoading = false;
+            let parameter = `[${matchingWidget?.parameters
+              ?.map((item: any) => `'${item}'`)
+              .join(',')}]`;
+            let resourceId = `[${matchingWidget?.resourceId
+              ?.map((item: any) => `'${item}'`)
+              .join(',')}]`;
+            //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
+            readData.fields['query'] =
+              `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
+            if (!isNotPresent(matchingWidget.timeRange)) {
+              readData.fields['query'] +=
+                ` and timeRange eq ${matchingWidget?.timeRange} `;
+            }
+            if (!isNotPresent(matchingWidget?.mathOperation)) {
+              readData.fields['query'] +=
+                ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
+            }
+            console.log('Second Read Mock Payload', readData, matchingWidget);
 
-              this.isBodyLoading = false;
-            },
-          );
-        } else if (this.widgetData[widgetCard._id]) {
-          insertOptionsAndDataIntoWidget(
-            widgetCardViewMap.view.body,
-            field.key,
-            this.widgetData[widgetCard._id],
-          );
-        }
-      });
+            this._backendService.readWidget(readData).subscribe(
+              (read) => {
+                this.widgetDataFetched.push(widgetCard._id);
+                let options = matchingWidget.options;
+                if (isNotPresent(options.series)) {
+                  options = { ...options, series: { data: {} } };
+                }
+                console.log(
+                  '$$ output of second read',
+                  matchingWidget.options,
+                  read,
+                  field,
+                );
+                options.series.data = read.body.result.data[field.key];
+                this.widgetData[widgetCard._id] = options;
+                insertOptionsAndDataIntoWidget(
+                  widgetCardViewMap.view.body,
+                  field.key,
+                  options,
+                );
+                this.isHeaderLoading = false;
+
+                this.isBodyLoading = false;
+                console.log(
+                  'This is output of mock second read',
+                  read,
+                  options,
+                );
+              },
+              (err) => {
+                this.widgetDataFetched.push(widgetCard._id);
+
+                this.isHeaderLoading = false;
+
+                this.isBodyLoading = false;
+              },
+            );
+          } else if (this.widgetData[widgetCard._id]) {
+            insertOptionsAndDataIntoWidget(
+              widgetCardViewMap.view.body,
+              field.key,
+              this.widgetData[widgetCard._id],
+            );
+          }
+        });
+      }
     });
   }
 

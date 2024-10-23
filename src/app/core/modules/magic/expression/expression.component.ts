@@ -346,10 +346,11 @@ export class ExpressionComponent implements OnInit {
       const index = array.findIndex(
         (obj: { key: string }) => obj.key === fvalue,
       );
-      if (index == -1) {
+      if (index != -1) {
+        fvalue = array[index].key;
+      } else {
         fvalue = array[0].key;
       }
-      if (fvalue == undefined) fvalue = array[0].key;
       console.log('val opt ', fvalue, index);
     } else {
       console.log(
@@ -416,6 +417,13 @@ export class ExpressionComponent implements OnInit {
     if (field?.valueOptions) {
       item.valueOptions = field.valueOptions;
       console.log('CHANGE ITEM field ', field, item);
+    }
+    if (
+      item.type == REV_TYPE_ENUM['SELECTION'] &&
+      (item.valueType == REV_TYPE_ENUM['INTEGER'] ||
+        item.valueType == REV_TYPE_ENUM['FLOAT'])
+    ) {
+      item.value = parseInt(item.value);
     }
     // item.value = '';
     console.log('CHANGE ITEM field', field, item);

@@ -1,3 +1,4 @@
+<!-- autoHeight ? '' : 'fullHeight', !!Need to check why this condition is added-->
 <div
   class="grid-stack editable overlayHidden"
   [ngClass]="[
@@ -13,7 +14,11 @@
     'background-color': bgColor,
     visibility: gridInitialized ? 'visible' : 'hidden',
     overflow:
-      gridKey == 'canvasBody' || gridKey == 'navBarBody' ? 'auto' : 'hidden',
+      gridKey == 'canvasBody'
+        ? 'auto'
+        : gridKey == 'navBarBody'
+          ? 'visible'
+          : 'hidden',
   }"
 >
   <div
@@ -87,6 +92,7 @@
               : 'auto',
       }"
     >
+      <!-- Was 'auto' in above height need for now removed it, need to check for it-->
       <!-- VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'MODAL_BUTTON'? '':'auto' ||
       VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'ACCORDION' ? '' : 'auto' -->
 

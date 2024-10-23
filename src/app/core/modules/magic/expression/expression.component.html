@@ -283,17 +283,12 @@
           )
         "
       ></app-dropdown>
-      <app-magic-dropdown
-        (selectEmitter)="changeValue($event, expression, 'value')"
-        *ngIf="
-          isMagicMode &&
-          expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
+      <!-- <app-magic-dropdown (selectEmitter)="changeValue($event, expression, 'value')" *ngIf="
+          isMagicMode && expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           (expression.type == REV_TYPE_ENUM['ONE2MANY'] ||
             expression.type == REV_TYPE_ENUM['MANY2ONE'] ||
             expression.type == REV_TYPE_ENUM['MANY2MANY'])
-        "
-        (click)="getValueOptionsFromApi(expression)"
-        [element]="
+        " (click)="getValueOptionsFromApi(expression)" [element]="
           returnField(
             booleanElement,
             expression.value,
@@ -301,14 +296,12 @@
             expression.type,
             expression
           )
-        "
-      ></app-magic-dropdown>
+        "></app-magic-dropdown> -->
       <app-dropdown
         (selectEmitter)="changeValue($event, expression, 'value')"
         *ngIf="
-          isMagicMode &&
-          expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           !isMagicMode &&
+          expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           (expression.type == REV_TYPE_ENUM['ONE2MANY'] ||
             expression.type == REV_TYPE_ENUM['MANY2ONE'] ||
             expression.type == REV_TYPE_ENUM['MANY2MANY'])

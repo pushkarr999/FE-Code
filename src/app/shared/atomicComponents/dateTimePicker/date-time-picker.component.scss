@@ -2,7 +2,7 @@
   display: flex;
 
   .dateTimeLabel {
-    // position: fixed;
+    gap: 3px;
     font-size: 0.75rem;
     color: #6c757d;
     margin-right: 4px;
@@ -13,7 +13,16 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+    height: 24px;
+    display: flex;
+    // align-items: center;
   }
+}
+
+.labelAndIcon {
+  display: flex;
+  width: 19ch;
+  max-width: 23ch;
 }
 
 .maxWidth {
@@ -128,6 +137,7 @@
 
 .inputBoxDate {
   width: 100%;
+  max-width: 200px;
   height: 1.5rem;
 }
 
@@ -190,6 +200,10 @@
     padding-top: 11px;
     padding-bottom: 0px;
     font-size: var(--textbox-font-size) !important;
+  }
+  ::ng-deep .mdc-text-field--outlined {
+    --mdc-outlined-text-field-input-text-placeholder-color: #adb5bd !important 
+    ;
   }
 }
 
@@ -263,4 +277,14 @@
 .inputBoxValue {
   font-size: 0.75rem;
   color: #6c757d !important;
+}
+
+.mat-mdc-input-element
+  inputBoxValue
+  mat-mdc-form-field-input-control
+  mdc-text-field__input {
+  color: blue !important;
+}
+.inputBoxValue.placeholder {
+  color: red !important;
 }

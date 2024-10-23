@@ -2,6 +2,7 @@
   height: 100%;
   width: 100%;
   box-shadow: 0px 0px 4px 0px #00000029;
+  position: relative;
 }
 .expansionClass {
   height: 15rem;
@@ -150,4 +151,42 @@
   100% {
     transform: rotate(1turn);
   }
+}
+
+.overlayDetailLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: calc(50% - 25px);
+  left: calc(50% - 25px);
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: absolute;
+  animation: l24 1s infinite linear;
+}
+.overlayDetailLoader:before,
+.overlayDetailLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayDetailLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  background-color: #fff;
 }

@@ -51,7 +51,6 @@
 
   <label
     class="switch"
-    (click)="valueChanged(!element.fValue)"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -65,6 +64,7 @@
     <input
       type="checkbox"
       [(ngModel)]="element.fValue"
+      (ngModelChange)="valueChanged($event)"
       [disabled]="!element.canEdit || magicModeEnabled"
     />
     <span

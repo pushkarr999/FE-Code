@@ -1,50 +1,52 @@
 <div class="timeContainer">
-  <label
-    class="timeLabel"
-    *ngIf="
-      element[1240].valRepresentation == 17 &&
-      ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
-        (element.visibility !== undefined &&
-          element.visibility != VISIBILITY_ENUM['VALUE']))
-    "
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
-    }}<span
+  <div class="labelAndIcon" *ngIf="element[1240].valRepresentation == 17">
+    <label
+      class="timeLabel"
       *ngIf="
-        element.label &&
-        element.label.length > 0 &&
-        element &&
+        element[1240].valRepresentation == 17 &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
-          element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
           (element.visibility !== undefined &&
-            element.visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+            element.visibility != VISIBILITY_ENUM['VALUE']))
       "
-    >
-      : </span
-    ><mat-icon
-      *ngIf="
-        element.label &&
-        element.label.length > 0 &&
-        element.help &&
-        element &&
-        ((element[1240] &&
-          element[1240].visibility !== undefined &&
-          element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          (element.visibility !== undefined &&
-            element.visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
-      "
-      [svgIcon]="'tooltip'"
-      style="width: 1rem; align-items: center"
-      [customToolTip]="element.help"
-    ></mat-icon
-  ></label>
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      >{{ element.label
+      }}<span
+        *ngIf="
+          element.label &&
+          element.label.length > 0 &&
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility ==
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+        "
+      >
+        : </span
+      ><mat-icon
+        *ngIf="
+          element.label &&
+          element.label.length > 0 &&
+          element.help &&
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility ==
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+        "
+        [svgIcon]="'tooltip'"
+        style="height: 18px; width: 12px; align-items: center; display: flex"
+        [customToolTip]="element.help"
+      ></mat-icon
+    ></label>
+  </div>
 
   <mat-form-field
     [(ngModel)]="element.fValue"

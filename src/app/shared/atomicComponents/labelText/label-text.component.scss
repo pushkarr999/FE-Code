@@ -35,8 +35,8 @@
 
   .labelAndIcon {
     display: flex;
-    max-width: 26ch;
-    width: 26ch;
+    max-width: 19ch;
+    width: 19ch;
   }
 
   .savedlabelIcon {
@@ -68,8 +68,9 @@
   }
 
   .cursor {
-    cursor: pointer;
+    cursor: pointer !important;
   }
+
   .message {
     font-size: 0.75rem;
     color: #6c757d;
@@ -83,7 +84,9 @@
     overflow: hidden;
   }
 }
-
+.cursor {
+  cursor: pointer;
+}
 .disabled-label {
   cursor: not-allowed;
 }

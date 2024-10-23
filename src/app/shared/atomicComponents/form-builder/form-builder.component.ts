@@ -31,13 +31,16 @@ import {
   GRID_TYPES,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
+  REV_TYPE_ENUM,
   REV_VAL_REPRESENTATION,
   TYPE_ENUM_ICON,
+  VALREP_FOR_TYPE,
   VALUE_TYPE_ENUM,
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
 import {
+  applyAffectee,
   convertArrayToObject,
   flattenObj,
   getBifurcatedDataFromField,
@@ -45,6 +48,7 @@ import {
   insertFieldViewsIntoScreenSize,
   insertIntoViewMap,
   isNotPresent,
+  localToUtc,
   mergeArrayOfObjects,
   removeFromViewMap,
   showAPIStatus,
@@ -87,6 +91,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   oldValue: any;
   gridInitialized: boolean = false;
   isLoading: boolean = false;
+  isBodyLoading: boolean = false;
   showHiddenElements: boolean = false;
   listeningGridEvents: boolean = false;
   totalChangeEventsAfterFormFieldDelete: number = 0;
@@ -100,6 +105,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   screenSize: number = 1400; // screen size of window
   selectedItem: string = ''; // which item is selected in magic mode while editing
   magicModeEnabled: boolean = false; // whether magic mode is enabled
+  resultDate!: any;
 
   formTheme: any = {
     key: 'icon123',
@@ -230,7 +236,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.numberOfChilds = 0;
     }
     this.magicModeEnabled = this.commonService.getMagicMode();
-    console.log('Received this element', this.element);
+    ////console.log('Received this element', this.element);
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
@@ -269,7 +275,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             const element = document.getElementById(
               preSelectedElement.key + this.gridKey + 'form',
             );
-            console.log('Inside third if', element);
+            ////console.log('Inside third if', element);
             if (element !== undefined && element !== null)
               this.renderer.setStyle(element, 'border', 'none');
           }
@@ -280,12 +286,26 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //this emits event for every value change for global save
     this.fieldsFormArray.valueChanges.subscribe((value) => {
       if (this.element.key !== undefined) {
+        console.log('APPPKY AFFECTEE ', this.gridsterPolicy, value);
+        const policyKeys = Object.keys(this.gridsterPolicy);
+        policyKeys.forEach((key) => {
+          const affectee = this.gridsterPolicy[key];
+          if (affectee.affectee) {
+            applyAffectee(
+              affectee.affectee as Array<string>,
+              this.commonService,
+            );
+          }
+        });
+        console.log('FORM RAW VALUIE ', structuredClone(value));
+
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
         console.log(
           'Value in valueChanges ',
           oldValue,
+
           newValue,
           returnValue,
           ' element ',
@@ -308,13 +328,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               { ...existingSaveValue, ...returnValue },
               this.element.key,
             );
-            console.log(
-              'new saved value ',
-              { ...existingSaveValue, ...returnValue },
-              this.element.key,
-            );
+            // //console.log(
+            //   'new saved value ',
+            //   { ...existingSaveValue, ...returnValue },
+            //   this.element.key,
+            // );
           } else {
-            console.log('new saved value ', returnValue, this.element.key);
+            //console.log('new saved value ', returnValue, this.element.key);
             this.commonService.pushGlobalSave(returnValue, this.element.key);
           }
         }
@@ -326,19 +346,19 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let policyKeys = Object.keys(this.gridsterPolicy);
         policyKeys.forEach((key: string) => {
           if (this.gridsterPolicy[key].key == data.oldValue.key) {
-            console.log(
-              'got data from magic-navbar in formbuilder',
-              data,
-              this.element,
-              this.gridsterPolicy,
-              data.oldValue.key,
-              Object.keys(this.gridsterPolicy),
-            );
+            // //console.log(
+            //   'got data from magic-navbar in formbuilder',
+            //   data,
+            //   this.element,
+            //   this.gridsterPolicy,
+            //   data.oldValue.key,
+            //   Object.keys(this.gridsterPolicy),
+            // );
             if (
               data.newValue['1240'].layout.rows >
               data.oldValue['1240'].layout.rows
             ) {
-              console.log('form drop called');
+              //console.log('form drop called');
 
               this.commonService.setHandleFormDrop(this.element._id || '');
             } else if (
@@ -354,11 +374,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       .getWidgetDragStart()
       .subscribe((obj: any) => {
         let contentElement = obj.element.querySelector('.grid-stack-content');
+        console.log('Content Element for checking type', contentElement);
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
           : '';
+        let type: string = contentElement
+          ? contentElement.type.substring(0, 8)
+          : '';
         let element: any = document.getElementById(this.element.key || '');
-        console.log('Applying styles now', id, obj.element.id);
+        //console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
 
@@ -424,12 +448,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
-        console.log('Cleared event handlers get drag stop', this.eventHandlers);
+        //console.log('Cleared event handlers get drag stop', this.eventHandlers);
         let element: any = document.getElementById(this.element.key || '');
         if (element) {
           // Remove all event listeners
           this.eventHandlers.forEach((handlers, element) => {
-            console.log('These are the events', handlers.mouseover);
+            //console.log('These are the events', handlers.mouseover);
 
             element.removeEventListener('mouseover', handlers.mouseover);
             element.removeEventListener('mouseleave', handlers.mouseleave);
@@ -478,7 +502,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           elementKey.gridKey == this.gridKey &&
           this.gridsterPolicy[elementKey.key] !== undefined
         ) {
-          console.log('Inside first if');
+          //console.log('Inside first if');
           this.commonService.handleSelect({
             field: this.gridsterPolicy[elementKey.key],
             action: 'edit',
@@ -503,11 +527,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           const element = document.getElementById(
             preSelectedElement.key + this.gridKey + 'form',
           );
-          console.log('Inside third if', element);
+          //console.log('Inside third if', element);
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
-        // console.log('Before third if', preSelectedElement, this.gridsterPolicy);
+        // //console.log('Before third if', preSelectedElement, this.gridsterPolicy);
         if (
           preSelectedElement.key !== '' &&
           preSelectedElement.grid == GRID_TYPES[1] &&
@@ -517,7 +541,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           const element = document.getElementById(
             preSelectedElement.key + this.gridKey + 'form',
           );
-          console.log('Inside third if', element);
+          //console.log('Inside third if', element);
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -543,7 +567,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               gridKey: '',
             });
           }, 100);
-          console.log('Inside fourth if', element);
+          //console.log('Inside fourth if', element);
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -565,7 +589,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               gridKey: '',
             });
           }, 100);
-          // console.log('add tab if', element);
+          // //console.log('add tab if', element);
           if (element !== undefined && element !== null)
             this.renderer.setStyle(element, 'border', 'none');
         }
@@ -621,7 +645,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             if (Object.keys(data).length > 0) {
               this.backendService.delete(data).subscribe(
                 (result) => {
-                  console.log('!! response from delete', result);
+                  //console.log('!! response from delete', result);
                   let removedFieldViewId = false;
 
                   this.snackBar.openFromComponent(
@@ -693,7 +717,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         );
                       },
                       (error: any) => {
-                        console.log('!! error from updateAPI', error);
+                        //console.log('!! error from updateAPI', error);
                         this.snackBar.openFromComponent(
                           ToasterComponent,
                           showAPIStatus([], error.error.message),
@@ -703,7 +727,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   }
                 },
                 (error: any) => {
-                  console.log('!! error from delete', error);
+                  //console.log('!! error from delete', error);
                   this.snackBar.openFromComponent(
                     ToasterComponent,
                     showAPIStatus([], error.error.message, 'delete'),
@@ -761,7 +785,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     // this.calculate(window.innerWidth);
     // // this.gridsterPolicy=ele
     if (changes['gridsterPolicy'] && this.gridsterPolicy) {
-      console.log('A change has happened in form', changes);
+      //console.log('A change has happened in form', changes);
       setTimeout(() => {
         this.initializeGridStack();
       }, 100);
@@ -789,12 +813,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   onMouseOver(event: MouseEvent, target: HTMLElement) {
-    console.log('entered mouseover event');
+    //console.log('entered mouseover event');
     this.onMouseOverToggle = true;
   }
 
   onMouseLeave(event: MouseEvent, target: HTMLElement) {
-    console.log('entered mouseleave event');
+    //console.log('entered mouseleave event');
     this.onMouseOverToggle = false;
   }
 
@@ -831,12 +855,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       let element = document.getElementById(this.element.key);
       let totalHeight = 0;
 
-      console.log('This is the gridstack', element, this.gridsterPolicy);
+      //console.log('This is the gridstack', element, this.gridsterPolicy);
       Object.keys(this.gridsterPolicy).forEach((key) => {
-        console.log('this.gridsterPolicy[key] ', this.gridsterPolicy[key]);
+        //console.log('this.gridsterPolicy[key] ', this.gridsterPolicy[key]);
         totalHeight = totalHeight + this.gridsterPolicy[key][1240].layout.rows;
       });
-      console.log('total height', totalHeight);
+      //console.log('total height', totalHeight);
 
       if (element) {
         if (this.grid) {
@@ -882,7 +906,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             100 / (this.grid.getColumn() as number)
           }% + 0px) 100px, 20px 20px, 20px 20px`,
         );
-        console.log('Initializing gridstack', this.grid);
+        //console.log('Initializing gridstack', this.grid);
 
         // if (this.magicModeEnabled && !this.listeningGridEvents) {
         //   setTimeout(() => {
@@ -896,7 +920,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   gridstackBlockEventListeners() {
     if (!this.magicModeEnabled && this.grid) {
-      console.log('Blocking events');
+      //console.log('Blocking events');
       this.listeningGridEvents = false;
       this.grid.setStatic(true);
     }
@@ -904,7 +928,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   gridstackEventListeners() {
     if (this.magicModeEnabled && this.grid) {
-      console.log('Listening to events in form');
+      //console.log('Listening to events in form');
       this.listeningGridEvents = true;
       this.grid.setStatic(false);
 
@@ -913,7 +937,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         items.forEach((item: GridStackNode) => {
-          console.log('This is change', item);
+          //console.log('This is change', item);
 
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
           let contentElement = item.el?.querySelector('.grid-stack-content');
@@ -922,7 +946,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             : '';
           changedItems[id] = node;
         });
-        console.log('These are changed items', changedItems);
+        //console.log('These are changed items', changedItems);
         if (this.formFieldChangeDueToDelete) {
           this.totalChangeEventsAfterFormFieldDelete =
             Object.keys(changedItems).length;
@@ -942,12 +966,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           //delete dropped widget
 
           let elementN: any = document.getElementById(this.element.key || '');
-          console.log('Cleared event handlers', this.eventHandlers, elementN);
+          //console.log('Cleared event handlers', this.eventHandlers, elementN);
           if (elementN) {
             this.onMouseOverToggle = false;
             // Remove all event listeners
             this.eventHandlers.forEach((handlers, elementN) => {
-              console.log('These are the events', handlers.mouseover);
+              //console.log('These are the events', handlers.mouseover);
               elementN.removeEventListener('mouseover', handlers.mouseover);
               elementN.removeEventListener('mouseleave', handlers.mouseleave);
             });
@@ -959,13 +983,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           let elementDelete: any = newWidget.el;
           this.grid.removeWidget(elementDelete);
 
-          console.log('This is dropped', previousWidget.el);
+          //console.log('This is dropped', previousWidget.el);
 
-          console.log('All grid items', this.grid.save());
+          //console.log('All grid items', this.grid.save());
           let contentElement = previousWidget.el?.querySelector(
             '.grid-stack-content',
           );
+          console.log('Content element for checking type', contentElement);
           let id: string = contentElement ? contentElement.id : '';
+          let type: number | null = contentElement
+            ? Number(contentElement.getAttribute('field-type'))
+            : null;
+
           let dropId = previousWidget.el?.id || '';
 
           if (FORM_FIELDS[dropId][id] || FORM_FIELDS[dropId] == true) {
@@ -1021,11 +1050,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
             if (data.length > 0 || item.key != undefined) {
               this.formFieldChangeDueToDrop = true;
-              this.onEmptyCellForm(item, layout, id);
+              this.onEmptyCellForm(item, layout, id, type || 0);
             }
             this.setGridStackOptions();
           } else {
-            console.log('Ineligible item dropped onto grid; reverting...');
+            //console.log('Ineligible item dropped onto grid; reverting...');
             if (newWidget.el) {
               this.grid.removeAll();
 
@@ -1039,7 +1068,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         },
       );
       this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
-        console.log('entered grid dragstart', event, el);
+        //console.log('entered grid dragstart', event, el);
 
         let node: GridStackNode = el.gridstackNode || {};
         let newClassStyles = '';
@@ -1052,7 +1081,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         const styleElement = this.renderer.createElement('style');
         styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
 
-        console.log('This is the grid', this.grid.el);
+        //console.log('This is the grid', this.grid.el);
 
         this.renderer.appendChild(this.grid.el, styleElement);
 
@@ -1060,21 +1089,21 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.commonService.setWidgetDragStart(event, el);
       });
       this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
-        console.log('entered dragstop placeholder');
+        //console.log('entered dragstop placeholder');
         if (
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
         ) {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
-          console.log('removed reorder placeholder');
+          //console.log('removed reorder placeholder');
         }
       });
     }
   }
 
   updateField(typeId: any, id: string, remove: boolean) {
-    console.log('This is the typeId', typeId);
+    //console.log('This is the typeId', typeId);
     const validJsonStr = typeId.replace(/'/g, '"');
 
     // Parse the modified string using JSON.parse
@@ -1115,7 +1144,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
-          console.log('!! response from updateAPI', result);
+          //console.log('!! response from updateAPI', result);
 
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -1127,7 +1156,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           );
         },
         (error) => {
-          console.log('!! error from updateAPI', error);
+          //console.log('!! error from updateAPI', error);
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
@@ -1146,7 +1175,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       const tempFormGroup = this.addFormGroup(item);
       this.fieldsFormArray.push(tempFormGroup);
-      console.log('fieldsFormArray after pushing', this.fieldsFormArray);
+      //console.log('fieldsFormArray after pushing', this.fieldsFormArray);
     });
     this.commonService.setGlobalFormOldValue(
       this.element.key + '',
@@ -1287,7 +1316,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             _id: this.gridsterPolicy[key].fieldviews_id,
           });
         }
-        console.log('This is the changed fieldview', fieldViews);
+        //console.log('This is the changed fieldview', fieldViews);
       }
     });
 
@@ -1307,7 +1336,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
-          console.log('!! response from updateAPI', fieldViewResult);
+          //console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(
@@ -1325,19 +1354,19 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.totalChangeEventsAfterFormFieldDelete = 0;
             if (this.element._id) {
               this.commonService.setHandleFormDelete(this.element._id);
-              console.log('Change form now');
+              //console.log('Change form now');
             }
           }
-          console.log('field updated', fieldViewResult);
+          //console.log('field updated', fieldViewResult);
         },
         (error: any) => {
-          console.log('!! error from updateAPI', error);
+          //console.log('!! error from updateAPI', error);
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], error.error.message),
           );
-          console.log('error while updating', error);
+          //console.log('error while updating', error);
         },
       );
     }
@@ -1356,22 +1385,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     dialogRef.afterClosed().subscribe((result) => {
       // this.createFields(fields, fieldViews);
-      console.log(
-        result.action.action,
-        'bro this is the action for modal',
-        result,
-      );
+      // //console.log(
+      //   result.action.action,
+      //   'bro this is the action for modal',
+      //   result,
+      // );
 
       if (result.action == 'create') {
-        console.log(result.action, 'bro this is the action for modal');
+        //console.log(result.action, 'bro this is the action for modal');
         const valOptions = result.labels.map(
           (r: { id: number; label: string; key: string; edit: boolean }) => ({
             label: r.label,
             key: r.key,
           }),
         );
-        console.log('Fields ', fields, 'fieldViews', fieldViews);
-        console.log(valOptions, 'The valoptions dialog was closed');
+        //console.log('Fields ', fields, 'fieldViews', fieldViews);
+        //console.log(valOptions, 'The valoptions dialog was closed');
         fields = { ...fields, valueOptions: valOptions };
         this.createFields(fields, fieldViews);
       }
@@ -1390,12 +1419,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      console.log(
-        'helo',
-        result,
-        'The RelatedModal dialog was closed breadcrumb:',
-        result.breadcrumb,
-      );
+      // //console.log(
+      //   'helo',
+      //   result,
+      //   'The RelatedModal dialog was closed breadcrumb:',
+      //   result.breadcrumb,
+      // );
       if (result.buttonId == '6') {
         const relations = {
           source: result.object['relation.source'],
@@ -1438,7 +1467,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           fields = { ...fields, relation: relations };
         }
         if (result.breadcrumb.length > 1 && result.object.type != '7') {
-          console.log('level 0 field updated ');
+          //console.log('level 0 field updated ');
           const relations = {
             source: result.object['dbConfig.source'],
             projectionKey: result.object.key,
@@ -1448,19 +1477,20 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           fields = { ...fields, relation: relations };
         }
       }
-      console.log('helloooo', fields);
+      //console.log('helloooo', fields);
       this.createFields(fields, fieldViews);
     });
   }
 
-  onEmptyCellForm(item: any, itemComponent: any, id: string) {
+  onEmptyCellForm(item: any, itemComponent: any, id: string, type: number) {
     const keysInPolicy = Object.keys(
       structuredClone(this.gridsterPolicy) || {},
     );
+    console.log('Type in onemptycellform', type);
 
     let action = item['action'];
 
-    console.log('existing fieldview to be created ', itemComponent);
+    //console.log('existing fieldview to be created ', itemComponent);
     if (action === 'create' && item.data !== undefined) {
       // droppedElement = droppedElement['1240'];
       let fieldViews = item.data[1];
@@ -1474,7 +1504,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['canEdit'] = true;
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
-      console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
+      //console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
       if (id == '5') this.openValOptionsDialog(fields, fieldViews, item.action);
       else if (id == '6' || id == '7' || id == '8' || id == '9') {
         this.openRelatedDialog(fields, fieldViews, id);
@@ -1492,6 +1522,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item['layout'].y = itemComponent.y;
       item['layout'].cols = itemComponent.cols;
       item['layout'].rows = itemComponent.rows;
+      item['type'] = type;
+      // item['type'] = id;
       item['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
       this.createExistingFieldViews(itemComponent, item);
@@ -1525,7 +1557,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('!! response from write', result);
+        //console.log('!! response from write', result);
         this.createFieldViews(fieldViews, result.data[0].data);
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -1533,7 +1565,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         );
       },
       (error) => {
-        console.log('!! error from write', error);
+        //console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -1545,6 +1577,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   // This creates field views on drag and drop of existing fields
   createExistingFieldViews(itemComponent: any, item: any) {
+    console.log(
+      'Creating an existing field view on drag and drop',
+      itemComponent,
+      item,
+    );
     let fieldId: string = item.key;
     let fieldKey: string = item.field_key;
 
@@ -1552,7 +1589,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let fieldViews: FieldInterface = {
       label: item.label,
       '1240': {
-        valRepresentation: REV_VAL_REPRESENTATION['TEXTBOX'],
+        valRepresentation:
+          VALREP_FOR_TYPE[item.type as keyof typeof VALREP_FOR_TYPE] || 11,
         visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item.layout,
         theme: {
@@ -1582,7 +1620,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('!! response from write', result, item);
+        //console.log('!! response from write', result, item);
         let fieldviews_id = result.data[0].data._id;
         let viewMapObj: any = {
           key: item.key,
@@ -1606,7 +1644,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         );
       },
       (error) => {
-        console.log('!! error from write', error);
+        //console.log('!! error from write', error);
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message, 'Create'),
@@ -1639,7 +1677,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     this.backendService.write(data).subscribe(
       (result: any) => {
-        console.log('!! response from write', result);
+        //console.log('!! response from write', result);
         let viewMapObj: any = {
           key: fieldKey,
           fieldviews_id: result.data[0].data._id,
@@ -1656,7 +1694,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         );
       },
       (error) => {
-        console.log('!! error from write', error);
+        //console.log('!! error from write', error);
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -1692,7 +1730,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   view: this.viewMap,
     // };
 
-    console.log('View Map ID ', this.viewMapId);
+    //console.log('View Map ID ', this.viewMapId);
 
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
@@ -1721,7 +1759,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     }
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
-        console.log('!! response from updateAPI', result);
+        //console.log('!! response from updateAPI', result);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         if (this.gridsterPolicy !== undefined) {
           this.gridsterPolicy[id] = newField;
@@ -1733,8 +1771,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           this.gridsterPolicy = structuredClone(this.gridsterPolicy);
           this.addControls();
         }
-        console.log('Gridster Policy after update ', this.gridsterPolicy);
-        console.log('Element after update ', this.element);
+        //console.log('Gridster Policy after update ', this.gridsterPolicy);
+        //console.log('Element after update ', this.element);
         this.tempGridsterPolicy = structuredClone(this.gridsterPolicy);
         let floatingWindow = structuredClone(newField);
         floatingWindow['fieldviews_id'] = fieldView._id;
@@ -1758,7 +1796,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         );
       },
       (error) => {
-        console.log('!! error from updateAPI', error);
+        //console.log('!! error from updateAPI', error);
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -1772,7 +1810,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   selectItem(item: any, event?: any): void {
     // function called when clicked on element in magic mode.
-    console.log('Calling Set ', item, this.magicModeEnabled);
+    //console.log('Calling Set ', item, this.magicModeEnabled);
     if (event != undefined) event.stopPropagation();
     if (this.magicModeEnabled) {
       if (item !== undefined)
@@ -1830,7 +1868,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         break;
       case 2:
-        console.log('Form group for float value', item.fValue);
+        //console.log('Form group for float value', item.fValue);
         if (item && item.fValue && Number.isInteger(item.fValue)) {
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
@@ -1857,14 +1895,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         });
         break;
       default:
-        console.log(
-          'Default case for valueType',
-          item.fValue,
-          item.key,
-          item.type,
-        );
+        // //console.log(
+        //   'Default case for valueType',
+        //   item.fValue,
+        //   item.key,
+        //   item.type,
+        // );
         if (item.type === 8 && /^access.(view|control)$/g.test(item.key)) {
-          console.log('Item key hereeeeeeeee ', item.key);
+          //console.log('Item key hereeeeeeeee ', item.key);
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
               {
@@ -1962,13 +2000,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       for (let item of this.fieldsFormArray.value) {
         let currKey;
         currKey = Object.keys(item)[0];
-        console.log(
-          'Current key ',
-          currKey,
-          ' items key ',
-          item,
-          item[currKey],
-        );
+        // //console.log(
+        //   'Current key ',
+        //   currKey,
+        //   ' items key ',
+        //   item,
+        //   item[currKey],
+        // );
         if (currKey && item[currKey] != undefined) {
           for (const policyKey in this.gridsterPolicy) {
             if (this.gridsterPolicy[policyKey].key === currKey) {
@@ -1980,19 +2018,355 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'integer' &&
                   inputValue.length > 0
                 ) {
-                  console.log(
-                    'in validation of integer',
-                    inputValue.includes('.'),
-                  );
-                  if (!this.isNumeric(inputValue || inputValue.includes('.'))) {
-                    if (errorMsg.length > 0) {
-                      errorMsg += `, ${policyItem.label} should be an integer`;
-                    } else {
-                      errorMsg += `${policyItem.label} should be an integer`;
+                  // //console.log(
+                  //   'in validation of integer',
+                  //   inputValue.includes('.'),
+                  // );
+                  if (policyItem.type == REV_TYPE_ENUM['DATETIME']) {
+                    //checking datetime format
+                    if (
+                      policyItem[1240].valRepresentation ==
+                      REV_VAL_REPRESENTATION['DATE_TIME_PICKER']
+                    ) {
+                      // //console.log(
+                      //   'in validation of DateTime',
+                      //   policyItem[1240].valRepresentation,
+                      // );
+
+                      // const dateTimeRegex =
+                      //   /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} (AM|PM)$/;
+                      const dateTimeRegex =
+                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d (AM|PM)$/;
+
+                      // Validate the format first using regex
+                      if (
+                        !dateTimeRegex.test(inputValue) &&
+                        inputValue.length !== 23
+                      ) {
+                        // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
+                        errorMsg = `${policyItem.label}: Invalid format`;
+                      } else {
+                        // Ensure the input has both date and time parts
+                        const [datePart, timePartWithPeriod] =
+                          inputValue.split(', '); // Split by comma and space
+                        if (!datePart || !timePartWithPeriod) {
+                          // console.error('Invalid input format: missing date or time part');
+                          errorMsg = `${policyItem.label}: Invalid format`;
+                        }
+
+                        const [day, month, year] = datePart.split('/'); // Keep these as strings for now
+                        const [timePart, period] =
+                          timePartWithPeriod.split(' '); // Split time and period (AM/PM)
+                        const [hours, minutes, seconds] = timePart.split(':'); // Keep these as strings for now
+
+                        // Ensure all parts are present
+                        if (
+                          !day ||
+                          !month ||
+                          !year ||
+                          !hours ||
+                          !minutes ||
+                          !seconds ||
+                          !period
+                        ) {
+                          // console.error('Incomplete date or time values');
+                          errorMsg = `${policyItem.label}: Incomplete/Invalid date or time values`;
+                        }
+
+                        // Convert day, month, year, hours, minutes, and seconds to numbers
+                        const dayNum = parseInt(day, 10);
+                        const monthNum = parseInt(month, 10);
+                        const yearNum = parseInt(year, 10);
+                        const hoursNum = parseInt(hours, 10);
+                        const minutesNum = parseInt(minutes, 10);
+                        const secondsNum = parseInt(seconds, 10);
+
+                        // Validate month range
+                        if (monthNum < 1 || monthNum > 12) {
+                          // console.error('Invalid month: must be between 1 and 12');
+                          errorMsg = `${policyItem.label}: Invalid Date and Time`;
+                        }
+
+                        // Validate day range (considering leap years)
+                        const isLeapYear = (year: number) =>
+                          (year % 4 === 0 && year % 100 !== 0) ||
+                          year % 400 === 0;
+                        const daysInMonth = [
+                          31,
+                          isLeapYear(yearNum) ? 29 : 28,
+                          31,
+                          30,
+                          31,
+                          30,
+                          31,
+                          31,
+                          30,
+                          31,
+                          30,
+                          31,
+                        ];
+
+                        if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
+                          // console.error(
+                          //   `Day must be between 1 and ${
+                          //     daysInMonth[monthNum - 1]
+                          //   } for month ${monthNum}`
+                          // );
+                          errorMsg = `${policyItem.label}: Invalid Date and Time`;
+                        }
+
+                        // Validate year range (optional, modify as per your requirement)
+                        if (yearNum < 1900 || yearNum > 2500) {
+                          // console.error('Invalid year');
+                          errorMsg = `${policyItem.label}: Invalid Date`;
+                        }
+
+                        // Validate hours, minutes, and seconds range
+                        if (hoursNum < 1 || hoursNum > 12) {
+                          // console.error('Invalid hours: must be between 1 and 12');
+                          errorMsg = `${policyItem.label}: Invalid Time`;
+                        }
+                        if (minutesNum < 0 || minutesNum >= 60) {
+                          // console.error('Invalid minutes: must be between 0 and 59');
+                          errorMsg = `${policyItem.label}: Invalid Time`;
+                        }
+                        if (secondsNum < 0 || secondsNum >= 60) {
+                          // console.error('Invalid seconds: must be between 0 and 59');
+                          errorMsg = `${policyItem.label}: Invalid Time`;
+                        }
+
+                        // Validate AM/PM
+                        if (
+                          period.toLowerCase() !== 'am' &&
+                          period.toLowerCase() !== 'pm'
+                        ) {
+                          // console.error('Invalid period: must be AM or PM');
+                          errorMsg = `${policyItem.label}: Invalid Time`;
+                        }
+
+                        // Convert to 24-hour format based on AM/PM
+                        let hours24 = hoursNum;
+                        if (period.toLowerCase() === 'pm' && hoursNum < 12) {
+                          hours24 += 12;
+                        } else if (
+                          period.toLowerCase() === 'am' &&
+                          hoursNum === 12
+                        ) {
+                          hours24 = 0; // Midnight case
+                        }
+
+                        // If all validations pass, create the Date object
+                        let newDate = new Date(
+                          yearNum,
+                          monthNum - 1,
+                          dayNum,
+                          hours24,
+                          minutesNum,
+                          secondsNum,
+                        );
+
+                        // Convert the date to UTC or use as needed
+                        inputValue = localToUtc(newDate);
+                      }
+                      if (inputValue === undefined || inputValue === null)
+                        errorMsg = `${policyItem.label}: Invalid Date and Time`;
+                      // this.valueChanged(this.element.fValue);
+                      //console.log(inputValue, 'successfully changed and saved');
+
+                      // const dateTimeRegex =
+                      //   /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
+                      // const dateTimeRegex =
+                      //   /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} GMT$/;
+
+                      // if (1) {
+                      //   if (errorMsg.length > 0) {
+                      //     errorMsg += `, ${policyItem.label} : invalid Format `;
+                      //   } else {
+                      //     errorMsg += `${policyItem.label}: invalid Format`;
+                      //   }
+                      // }
+                    } else if (
+                      policyItem[1240].valRepresentation ==
+                      REV_VAL_REPRESENTATION['DATE_PICKER']
+                    ) {
+                      // //console.log(
+                      //   'in validation of Date',
+                      //   policyItem[1240].valRepresentation,
+                      // );
+                      const dateRegex =
+                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+
+                      if (
+                        !dateRegex.test(inputValue) &&
+                        inputValue.length !== 10
+                      ) {
+                        errorMsg = `${policyItem.label}: Invalid format`;
+                      } else {
+                        // Split the date part
+                        const [day, month, year] = inputValue.split('/'); // Keep these as strings for now
+
+                        // Ensure all parts are present
+                        if (!day || !month || !year) {
+                          errorMsg = `${policyItem.label}: Incomplete/Invalid Date`;
+                        }
+
+                        // Convert day, month, and year to numbers
+                        const dayNum = parseInt(day, 10);
+                        const monthNum = parseInt(month, 10);
+                        const yearNum = parseInt(year, 10);
+
+                        // Validate month range
+                        if (monthNum < 1 || monthNum > 12) {
+                          errorMsg = `${policyItem.label}: Invalid Date`;
+                        }
+
+                        // Validate day range (considering leap years)
+                        const isLeapYear = (year: number) =>
+                          (year % 4 === 0 && year % 100 !== 0) ||
+                          year % 400 === 0;
+                        const daysInMonth = [
+                          31,
+                          isLeapYear(yearNum) ? 29 : 28,
+                          31,
+                          30,
+                          31,
+                          30,
+                          31,
+                          31,
+                          30,
+                          31,
+                          30,
+                          31,
+                        ];
+
+                        if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
+                          errorMsg = `${policyItem.label}: Invalid Date`;
+                        }
+
+                        // Validate year range (optional, modify as per your requirement)
+                        if (yearNum < 1900 || yearNum > 2500) {
+                          errorMsg = `${policyItem.label}: Invalid year`;
+                        }
+
+                        // If all validations pass, create the Date object
+                        let newDate = new Date(yearNum, monthNum - 1, dayNum);
+
+                        // Convert the date to UTC or use as needed
+                        inputValue = localToUtc(newDate);
+                      }
+                      if (inputValue === undefined || inputValue === null)
+                        errorMsg = `${policyItem.label}: Invalid Date`;
+                      // this.valueChanged(this.element.fValue);
+                      //console.log(inputValue, 'successfully changed and saved');
+                    } else if (
+                      policyItem[1240].valRepresentation ==
+                      REV_VAL_REPRESENTATION['TIME_PICKER']
+                    ) {
+                      // //console.log(
+                      //   'in validation of Time',
+                      //   policyItem[1240].valRepresentation,
+                      // );
+
+                      const timeRegex =
+                        /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
+
+                      if (!timeRegex.test(inputValue)) {
+                        errorMsg = `${policyItem.label}: Invalid format`;
+                      }
+
+                      // Split the time into parts
+                      const [time, period] = inputValue.split(' ');
+                      const [hours, minutes, seconds] = time.split(':');
+
+                      // Ensure all parts are present
+                      if (!hours || !minutes || !seconds || !period) {
+                        errorMsg = `${policyItem.label}: Incomplete/Invalid Time`;
+                      }
+
+                      // Convert hours, minutes, and seconds to numbers
+                      const hoursNum = parseInt(hours, 10);
+                      const minutesNum = parseInt(minutes, 10);
+                      const secondsNum = parseInt(seconds, 10);
+
+                      // Validate hour range (01-12 for 12-hour format)
+                      if (hoursNum < 1 || hoursNum > 12) {
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      // Validate minute and second range (0-59)
+                      if (minutesNum < 0 || minutesNum > 59) {
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      if (secondsNum < 0 || secondsNum > 59) {
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      // Additional check for invalid characters like alphanumerics
+                      if (
+                        isNaN(hoursNum) ||
+                        isNaN(minutesNum) ||
+                        isNaN(secondsNum)
+                      ) {
+                        errorMsg = `${policyItem.label}: Invalid Time`;
+                      }
+
+                      // Apply AM/PM conversion to 24-hour format
+                      let adjustedHours = hoursNum;
+
+                      if (period === 'PM' && hoursNum !== 12) {
+                        adjustedHours = hoursNum + 12; // Convert PM hours to 24-hour format
+                      } else if (period === 'AM' && hoursNum === 12) {
+                        adjustedHours = 0; // Midnight case (12 AM)
+                      }
+
+                      // If all validations pass, convert the time into seconds
+                      if (!errorMsg) {
+                        inputValue =
+                          adjustedHours * 3600 + minutesNum * 60 + secondsNum;
+
+                        // Use the validated time as needed
+                        // //console.log(
+                        //   inputValue,
+                        //   'successfully changed and saved',
+                        // );
+                      } else {
+                        console.error(errorMsg);
+                      }
                     }
+                    if (
+                      policyItem[1240].valRepresentation !=
+                      REV_VAL_REPRESENTATION['TIME_PICKER']
+                    ) {
+                      inputValue = this.utcToEpoch(inputValue);
+                    }
+                    if (!(errorMsg.length > 0)) {
+                      item[currKey] = inputValue;
+                    }
+                    console.log(
+                      'inside epoch conversion',
+                      typeof inputValue,
+                      inputValue,
+                      item[currKey],
+                    );
+                  }
+                  if (!this.isNumeric(inputValue)) {
+                    if (!Number.isNaN(inputValue))
+                      if (inputValue.includes('.')) {
+                        if (errorMsg.length > 0) {
+                          errorMsg += `, ${policyItem.label} , should be an integer`;
+                        } else {
+                          errorMsg += `${policyItem.label} should be an integer`;
+                        }
+                      }
                     // this.throwError(`not a number ${policyItem.label}`);
                   } else {
                     item[currKey] = parseInt(item[currKey]);
+                    // //console.log(
+                    //   'epoch valid integer ',
+                    //   inputValue,
+                    //   item[currKey],
+                    // );
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&
@@ -2004,19 +2378,22 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   }
                   if (Number.isInteger(parseFloat(inputValue))) {
                     // item[currKey] = parseFloat(item[currKey]).toFixed(1);
-                    console.log('converting to float', typeof item[currKey]);
+                    //console.log('converting to float', typeof item[currKey]);
                   } else if (
                     typeof inputValue == 'boolean' ||
                     typeof inputValue == 'string'
                   ) {
-                    console.log(
-                      'entered value is a string/boolean',
-                      typeof +inputValue,
-                    );
+                    // //console.log(
+                    //   'entered value is a string/boolean',
+                    //   typeof +inputValue,
+                    // );
                     if (typeof inputValue == 'string') {
                       if (!isNaN(+inputValue)) {
                         item[currKey] = +inputValue;
                       } else {
+                        if (!inputValue.includes('.')) {
+                          console.log('invalidfloat');
+                        }
                         if (errorMsg.length > 0) {
                           errorMsg += `, ${policyItem.label} should be a float`;
                         } else {
@@ -2046,7 +2423,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   inputValue !== null &&
                   inputValue.length > 0
                 ) {
-                  console.log('in validation of boolean', typeof inputValue);
+                  //console.log('in validation of boolean', typeof inputValue);
                   if (inputValue !== 'true' && inputValue !== 'false') {
                     if (errorMsg.length > 0) {
                       errorMsg += `, ${policyItem.label} should be a boolean`;
@@ -2061,17 +2438,18 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   console.log('in validation of string', typeof inputValue);
                   item[currKey] = inputValue;
                 }
+                console.log('matching value type...', errorMsg);
 
                 if (errorMsg && errorMsg.length > 0) {
                   this.throwError(errorMsg);
                   return;
                 }
-                console.log(
-                  'matching value type...',
-                  TYPE_ENUM_ICON[policyItem.valueType],
-                  typeof inputValue,
-                  item[currKey],
-                );
+                // //console.log(
+                //   'matching value type...',
+                //   TYPE_ENUM_ICON[policyItem.valueType],
+                //   typeof inputValue,
+                //   item[currKey],
+                // );
               }
             }
           }
@@ -2083,7 +2461,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
       );
-      console.log('Old value of form ', this.oldValue);
+      //console.log('Old value of form ', this.oldValue);
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
 
@@ -2128,9 +2506,23 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       'Selected element db config in updateApi',
       selectedElementDbConfig,
       item,
+      oldValue,
+      newValue,
+      this.element,
     );
-
-    let data = convertArrayToObject(item.fValue);
+    let data: any = {};
+    if (isNotPresent(this.element.partialEdit) || this.element.partialEdit) {
+      data = convertArrayToObject(item.fValue);
+    } else {
+      data = { ...oldValue, ...convertArrayToObject(newValue) };
+    }
+    console.log('Selected element db config in updateApi ', data);
+    const dataKeys = Object.keys(data);
+    dataKeys.forEach((key) => {
+      if (isNotPresent(data[key])) {
+        delete data[key];
+      }
+    });
     data['_id'] = this.commonService.getResourceID();
     const updateData: any = {
       orgs_id: userCredentials.orgId,
@@ -2202,9 +2594,54 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     );
   }
   onRefresh() {
-    console.log('Inside onrefresh');
+    //console.log('Inside onrefresh');
+    // this.commonService.changePage(0);
+    const fieldKeys: any = {};
+    Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
+      console.log(
+        'refressing form  ',
+        this.element.readSource,
+        gridKey,
+        this.gridsterPolicy[gridKey].label,
+      );
+      fieldKeys[this.gridsterPolicy[gridKey].key + ''] = 1;
+    });
+    this.getViewData(fieldKeys);
+  }
+  getViewData(fieldKeys: any) {
+    const userCredentials = this.commonService.getUserCredentials();
+    const readSource = isNotPresent(this.element.readSource)
+      ? 0
+      : this.element.readSource;
+    const data = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      fields: { ...fieldKeys, query: `_id eq '${this.resourceId}' ` },
+      fieldViews: [],
+      conditionSource: `getSource eq ${readSource}`,
+      collection: this.collection,
+    };
 
-    this.commonService.changePage(0);
+    this.isBodyLoading = true;
+    this.backendService.readv4(data).subscribe(
+      (result: any) => {
+        console.log('OUTPUT OF FETCH  ', result);
+        this.isBodyLoading = false;
+
+        Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
+          this.gridsterPolicy[gridKey].fValue =
+            result.result.data[this.gridsterPolicy[gridKey].key + ''];
+        });
+
+        this.addControls();
+      },
+      (error) => {
+        console.log('!! error from read', error);
+        this.commonService.setMagicModeLoaderListener(false);
+        this.isBodyLoading = false;
+      },
+    );
   }
 
   trackById(index: number, item: any): any {
@@ -2221,5 +2658,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
       }
     }
+  }
+  utcToEpoch(datestring: Date) {
+    const date = new Date(datestring);
+    return Math.floor(date.getTime() / 1000);
   }
 }
