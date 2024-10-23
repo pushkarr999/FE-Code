@@ -102,8 +102,8 @@ td {
   height: 100%;
   width: 100%;
 
-  top: 20%;
-  left: 25%;
+  top: 25%;
+  left: 30%;
   position: relative;
   height: 40%;
   width: 40%;
@@ -347,8 +347,9 @@ input[type="checkbox"]:disabled {
   display: block !important;
   padding-inline: 1rem;
   padding-block: 0.1rem;
-  overflow: hidden;
+  overflow: auto;
   cursor: pointer;
+  max-height: 230px !important;
 
   font-size: var(--tabs-header-font-size);
   font-weight: var(--tabs-header-font-weight);
@@ -376,6 +377,9 @@ input[type="checkbox"]:disabled {
     position: absolute;
     width: auto;
   }
+}
+.tableHeaderCheckbox {
+  padding-left: 20px;
 }
 
 .dragIcon {
@@ -418,4 +422,26 @@ input[type="checkbox"]:disabled {
   100% {
     transform: rotate(1turn);
   }
+}
+
+.top-30-px {
+  top: 30px;
+}
+
+.max-height-87vh {
+  max-height: 87vh !important;
+}
+
+.max-height-85vh {
+  max-height: 85vh !important;
+}
+
+.max-height-81vh {
+  max-height: 81vh !important;
+}
+
+.position-fixed__groupby {
+  position: fixed !important;
+  top: 8.1rem !important;
+  width: 100%;
 }

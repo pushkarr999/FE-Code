@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
+import { showAPIStatus } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-choose-org',
@@ -143,7 +144,7 @@ export class ChooseOrgComponent implements OnInit {
     const orgs = this.commonService.getOrgList();
     console.log('ORGLIST', structuredClone(orgs));
     this.orgList = [];
-    orgs.forEach((org) => {
+    orgs?.forEach((org) => {
       const indexOf = this.orgList.findIndex(
         (savedOrg) => savedOrg.orgs_id == org.orgs_id,
       );
@@ -214,15 +215,10 @@ export class ChooseOrgComponent implements OnInit {
           });
       },
       (error: any) => {
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'Error while generating token',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'chooseOrg'),
+        );
       },
     );
   }

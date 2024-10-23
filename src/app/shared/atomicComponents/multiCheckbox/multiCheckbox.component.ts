@@ -1,0 +1,98 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  TYPE_ENUM_ICON,
+  VISIBILITY_ENUM,
+} from 'src/app/utilities/constants/constants';
+import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+
+@Component({
+  selector: 'app-multiCheckbox',
+  templateUrl: './multiCheckbox.component.html',
+  styleUrls: ['./multiCheckbox.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: MultiCheckboxComponent,
+    },
+  ],
+})
+export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
+  @Input() element!: FieldInterface;
+  @Input() rowValue!: any;
+  @Input() magicModeEnabled!: boolean;
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
+  TYPE_ENUM = TYPE_ENUM_ICON;
+
+  ngOnInit(): void {
+    console.log(
+      'log for checkbox init, checking visibility',
+      this.element.visibility,
+      this.element,
+    );
+
+    this.element = structuredClone(this.element);
+    if (this.rowValue !== undefined) {
+      if (this.element.valueOptions !== undefined)
+        this.element.valueOptions[0].key =
+          this.element.valueOptions[0].key + this.rowValue['_id'];
+    }
+  }
+  toggleCheckbox(key: string): void {
+    console.log('toggle checkbox ', key, this.element);
+
+    // Check element type before proceeding
+    if (this.element['1240'].elementType != 10) {
+      if (this.element.canEdit) {
+        // Initialize fValue properly as an array or boolean
+        if (Array.isArray(this.element.fValue)) {
+          const index = this.element.fValue.indexOf(key);
+
+          // Toggle the presence of the key in the array
+          if (index === -1) {
+            this.element.fValue.push(key);
+          } else {
+            this.element.fValue.splice(index, 1);
+          }
+        } else if (typeof this.element.fValue === 'boolean') {
+          // Toggle boolean value
+          this.element.fValue = !this.element.fValue;
+        } else {
+          // Set fValue to default if undefined or another type
+          this.element.fValue = false;
+        }
+        this.onChange(this.element.fValue);
+      }
+    } else {
+      if (this.element.fValue == undefined) {
+        this.element.fValue == false;
+      }
+      this.element.fValue = !this.element.fValue;
+      console.log(
+        'Fvalue of ',
+        this.element.key,
+        'in togglecheckbox',
+        this.element.fValue,
+      );
+
+      this.onChange(this.element.fValue);
+    }
+  }
+
+  writeValue(input: any) {
+    this.element.fValue = input;
+  }
+
+  onChange = (input: any) => {};
+
+  registerOnChange(onChange: any) {
+    this.onChange = onChange;
+  }
+  registerOnTouched(onTouched: any) {}
+
+  trackByKey(index: number, item: any): any {
+    // Assuming each item has a unique fieldviews_id or key
+    return item.key;
+  }
+}

@@ -6,6 +6,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
+import { showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -119,27 +120,21 @@ export class LoginComponent implements OnInit {
             this.commonService.setOrgList(uniqueOrgList);
             this.router.navigateByUrl('chooseOrg');
           }
-          this.snackbar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: response.body.message,
-            },
-          });
+          this.snackbar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              response.data || [{ isSuccess: true }],
+              response.body.message,
+              'login',
+            ),
+          );
         },
         (error) => {
           this.isLoading = false;
-          this.snackbar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: error.error.message,
-            },
-          });
+          this.snackbar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message, 'login'),
+          );
         },
       );
     }
@@ -194,15 +189,10 @@ export class LoginComponent implements OnInit {
           });
       },
       (error: any) => {
-        this.snackBar.openFromComponent(ToasterComponent, {
-          duration: 5000,
-          horizontalPosition: 'start',
-          verticalPosition: 'bottom',
-          data: {
-            isError: true,
-            title: 'Error while generating token',
-          },
-        });
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], error.error.message, 'login'),
+        );
       },
     );
   }

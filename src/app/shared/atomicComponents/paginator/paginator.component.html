@@ -1,4 +1,7 @@
-<div class="paginator">
+<div
+  class="paginator"
+  [ngClass]="{ 'margin-top-unset': element.page_type === 'group' }"
+>
   {{ startItemNo }}-{{ endItemNo }} / {{ itemCount }}
   <mat-icon
     (click)="goPreviousPage($event, startItemNo == 1)"

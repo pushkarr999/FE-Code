@@ -123,6 +123,7 @@
   }
   ::ng-deep .mat-mdc-form-field-flex {
     height: inherit !important;
+    max-width: 200px !important;
   }
 
   ::ng-deep
@@ -130,10 +131,12 @@
     .mat-mdc-form-field-infix {
     padding: 0 !important;
     height: inherit !important;
+    max-width: 200px !important;
   }
 
   ::ng-deep .mat-mdc-text-field-wrapper {
     height: inherit;
+    max-width: 200px;
   }
 
   ::ng-deep .mat-mdc-text-field-wrapper:hover {
@@ -142,6 +145,7 @@
 
   ::ng-deep .mdc-notched-outline {
     height: 100% !important;
+    max-width: 200px !important;
   }
 }
 
@@ -160,8 +164,10 @@
   align-content: center;
   flex-wrap: wrap;
   display: flex;
-  height: 100%;
+  // height: 100%;
+  width: 20px !important;
   cursor: pointer;
+  padding: 0;
 }
 
 //mat-menu css
@@ -203,4 +209,37 @@
 
 .setButton:hover {
   background-color: var(--date-picker-hover-color);
+}
+
+input:disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+}
+
+.iconStyle.disabled {
+  pointer-events: none; /* Prevent the checkbox from blocking clicks */
+  color: #adb5bd;
+}
+
+.dateContainer {
+  display: flex;
+
+  .dateLabel {
+    // position: fixed;
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    width: 25ch;
+    max-width: 25ch;
+    min-width: 25ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    align-content: center;
+  }
+}
+
+.inputBoxValue {
+  font-size: 0.75rem;
+  color: #6c757d !important;
 }

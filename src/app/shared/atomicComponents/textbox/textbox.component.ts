@@ -5,6 +5,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { showAPIStatus } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-textbox',
@@ -61,15 +62,13 @@ export class TextboxComponent implements ControlValueAccessor {
   }
 
   copyClicked(element: FieldInterface) {
-    this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 5000,
-      horizontalPosition: 'end',
-      verticalPosition: 'top',
-      data: {
-        isSuccess: true,
-        title: element.label + ' copied to clipboard!!',
-      },
-    });
+    this.snackBar.openFromComponent(
+      ToasterComponent,
+      showAPIStatus(
+        [{ isSuccess: true }],
+        element.label + ' copied to clipboard!!',
+      ),
+    );
   }
 
   toggleVisibility() {

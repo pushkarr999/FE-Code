@@ -21,6 +21,7 @@
       <app-paginator
         *ngIf="!isLoading"
         [element]="page_element"
+        (emitPage)="triggerPageChange()"
       ></app-paginator>
     </div>
     <div class="fullTable" *ngIf="!isLoading">
@@ -94,7 +95,7 @@
 </div>
 
 <!-- <app-button [element]="addBtn"></app-button> -->
-<button
+<!-- <button
   class="buttonStyle"
   mat-flat-button
   (click)="addBtnClicked(addBtn)"
@@ -115,4 +116,4 @@
     class="iconStyle buttonLoader"
     [svgIcon]="'buttonLoader'"
   ></mat-icon>
-</button>
+</button> -->

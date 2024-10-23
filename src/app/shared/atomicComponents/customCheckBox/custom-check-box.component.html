@@ -13,7 +13,14 @@
     <!-- element && -->
     <!-- element.visibility && -->
     <input
-      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
       [ngClass]="{
         disabled:
           (isMagicModeEnabled && section?.key === 'saved') ||
@@ -42,6 +49,8 @@
         valRepresentation: 0,
         visibility: 1,
         label: completeElement.label,
+        key: section.key,
+        skipValidation: true,
         canEdit:
           (isMagicModeEnabled && section?.key !== 'saved') ||
           (!isMagicModeEnabled && completeElement.canEdit),
@@ -57,6 +66,7 @@
       }"
       (click)="!isMagicModeEnabled ? selectedElement($event) : ''"
       type="checkbox"
+      [showToolTip]="true"
     ></app-label-text>
   </div>
 

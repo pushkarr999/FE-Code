@@ -19,6 +19,54 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'ucSelectedAdd',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/ucSelectedAdd.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'listViewFail',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/listViewFail.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'defaultIcon',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/EZCubeFinal.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'defaultIcon',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/EZCubeFinal.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'energyParameters',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/EnergyParameters.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'users',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Users.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'roles',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Roles.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'edit',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/circum_edit.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'listBreadcrumb',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/listViewB.svg', //svg resource
@@ -480,7 +528,7 @@ export class IconRegistryService {
     this.iconRegistry.addSvgIcon(
       'settings',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/settings.svg', //svg resource
+        '../assets/images/setting.svg', //svg resource
       ),
     );
 
@@ -518,11 +566,22 @@ export class IconRegistryService {
         '../assets/images/boolean.svg', //svg resource
       ),
     );
-
+    this.iconRegistry.addSvgIcon(
+      'ucExprAdd',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/mm-icon-add.svg', //svg resource
+      ),
+    );
     this.iconRegistry.addSvgIcon(
       'magicAdd',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/magicAdd.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'childExpressionUC',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/childExpressionUC.svg', //svg resource
       ),
     );
 
@@ -779,7 +838,7 @@ export class IconRegistryService {
     this.iconRegistry.addSvgIcon(
       'devicetypes',
       this.sanitizer.bypassSecurityTrustResourceUrl(
-        '../assets/images/devicetypes.svg', //svg resource
+        '../assets/images/devicetype.svg', //svg resource
       ),
     );
 
@@ -801,6 +860,39 @@ export class IconRegistryService {
       'viewmaps',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/viewmaps.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'saved_search',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/saveSearch.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'filterHeader',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/filterHeader.svg', //svg resource
+      ),
+    );
+
+    this.iconRegistry.addSvgIcon(
+      'searchBar',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/searchBar.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'searchbar_filter',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/searchbar_filter.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'smallLoader',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/smallLoader.svg', //svg resource
       ),
     );
   }

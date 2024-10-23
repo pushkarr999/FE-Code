@@ -23,8 +23,8 @@
       [svgIcon]="element.fIcon"
       style="width: 1rem"
     ></mat-icon>
+    <!-- REMOVED 25 chaaracter limitation , limitation will be from backend -->
     <input
-      maxlength="25"
       [type]="element.type === 1 || element.type === 2 ? 'number' : 'text'"
       (keydown)="onKeyDown($event)"
       [ngClass]="{ disabled: !element.canEdit }"

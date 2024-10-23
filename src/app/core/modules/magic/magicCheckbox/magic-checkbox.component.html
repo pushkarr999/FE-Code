@@ -1,21 +1,40 @@
 <div class="checkboxWIthLabel" *ngIf="element.valueOptions != undefined">
   <label
     class="Label"
-    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
     [ngClass]="{ 'disabled-label': !element.canEdit }"
     >{{ element.label
     }}<span
       *ngIf="
         element.label &&
         element.label.length > 0 &&
-        element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']
+        element &&
+        ((element[1240] &&
+          element[1240].visibility == undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility == undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       >:</span
     ></label
   >
   <div
     class="checkboxContainer"
-    *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        element.visibility != VISIBILITY_ENUM['LABEL'])
+    "
   >
     <div
       *ngFor="let child of element.valueOptions; let index = index"

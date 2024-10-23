@@ -3,7 +3,8 @@
   [ngClass]="[
     autoHeight ? '' : 'fullHeight',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
-    inlinePadding > 0 ? 'scroll' : ''
+    inlinePadding > 0 ? 'scroll' : '',
+    isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : '',
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -11,7 +12,8 @@
   [ngStyle]="{
     'background-color': bgColor,
     visibility: gridInitialized ? 'visible' : 'hidden',
-    overflow: gridKey == 'canvasBody' ? 'auto' : 'hidden',
+    overflow:
+      gridKey == 'canvasBody' || gridKey == 'navBarBody' ? 'auto' : 'hidden',
   }"
 >
   <div
@@ -36,20 +38,25 @@
       id == "filters"
         ? " Filters"
         : id == "groupBy"
-        ? " Groups"
-        : id == "saved"
-        ? " Saved Searches"
-        : " Data"
+          ? " Groups"
+          : id == "saved"
+            ? " Saved Searches"
+            : " Data"
     }}
   </div>
 
   <mat-icon
     *ngIf="
-      numberOfChilds == 0 && !onMouseOverToggle && !magicModeEnabled && !id
+      numberOfChilds == 0 &&
+      !onMouseOverToggle &&
+      !magicModeEnabled &&
+      !id &&
+      this.gridKey != 'header'
     "
     [svgIcon]="'noData'"
     class="emptyPage"
   ></mat-icon>
+  <!-- trackBy: trackByFieldViewId -->
   <ng-container *ngFor="let item of gridsterPolicy | keyvalue">
     <div
       class="grid-stack-item"
@@ -69,8 +76,20 @@
             : 'calc(100% - ' + 2 * inlinePadding + 'rem) ',
 
         'padding-inline': inlinePadding + 'rem',
+        height:
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
+            ? '100%'
+            : VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                  'MODAL_BUTTON' ||
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                  'ACCORDION'
+              ? ''
+              : 'auto',
       }"
     >
+      <!-- VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'MODAL_BUTTON'? '':'auto' ||
+      VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'ACCORDION' ? '' : 'auto' -->
+
       <ng-container *ngIf="item.value && item.value['1240']">
         <div
           [id]="item.key + gridKey + 'ui'"
@@ -81,7 +100,7 @@
             !item.value['1240'].visible.isVisible &&
             showHiddenElements
               ? 'hiddenElement'
-              : ''
+              : '',
           ]"
           *ngIf="
             item.value['1240'].layout !== undefined &&
@@ -182,6 +201,7 @@
             [viewMapId]="viewMapId"
             [sfgData]="sfgData"
             [fullData]="item.value.fValue"
+            [appliedGroup]="sfgData.sfg_type === 'group'"
           ></app-table>
         </div>
 
@@ -232,7 +252,6 @@
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'IMAGE'
           "
         >
-          <!-- {{ item.value["1240"].layout.y }} -->
           <app-image
             class="fillContent"
             [element]="item.value['1240']"
@@ -253,7 +272,6 @@
               'TOGGLE_CHIP'
           "
         >
-          <!-- {{ item.value["1240"].layout.y }} -->
           <app-toggle-chip
             class="chips"
             [element]="item.value['1240']"
@@ -274,7 +292,6 @@
               'FILTER'
           "
         >
-          <!-- {{ item.value["1240"].layout.y }} -->
           <app-filter
             class="filterHeight"
             [element]="item.value['1240']"
@@ -445,6 +462,26 @@
             [element]="item.value['1240']"
             [magicModeEnabled]="magicModeEnabled"
           ></app-checkbox>
+        </div>
+
+        <div
+          [id]="item.key + gridKey + 'ui'"
+          gs-autoPosition="false"
+          class="grid-stack-content"
+          *ngIf="
+            item.value['1240'].layout !== undefined &&
+            item.value['1240'].valRepresentation !== undefined &&
+            item.value['1240'].visible !== undefined &&
+            item.value['1240'].visible.isVisible &&
+            item.value.isVisible &&
+            VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+              'LABEL_WITH_MULTI_CHECKBOX'
+          "
+        >
+          <app-multiCheckbox
+            [element]="item.value['1240']"
+            [magicModeEnabled]="magicModeEnabled"
+          ></app-multiCheckbox>
         </div>
 
         <div

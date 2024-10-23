@@ -47,7 +47,7 @@ export class NavbarComponent implements AfterViewInit {
     handle: '.drag',
     disableDrag: false,
     disableResize: true,
-    cellHeight: 38,
+    cellHeight: 44,
     margin: 0,
     float: false,
     minRow: 10,

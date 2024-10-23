@@ -17,7 +17,7 @@ import {
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
-import { isNotPresent } from 'src/app/utilities/helpers';
+import { isNotPresent, showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 import {
@@ -307,15 +307,10 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   }
 
   throwError(message: string) {
-    this.snackBar.openFromComponent(ToasterComponent, {
-      duration: 5000,
-      horizontalPosition: 'start',
-      verticalPosition: 'bottom',
-      data: {
-        isError: true,
-        title: message,
-      },
-    });
+    this.snackBar.openFromComponent(
+      ToasterComponent,
+      showAPIStatus([], message),
+    );
   }
 
   trackById(index: number, item: any): any {

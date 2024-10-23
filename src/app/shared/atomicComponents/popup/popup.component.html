@@ -1,15 +1,20 @@
 <div #popupContainer class="popupContainer">
-  <div class="popupHeader">
+  <div [ngClass]="magicModeEnabled ? 'popupHeader' : 'popupHeaderUC'">
     <div class="headerContainer">
-      <app-label-text [item]="headerPolicy"></app-label-text>
-      <app-button (click)="action()" [element]="closePolicy"></app-button>
+      <app-label-text
+        [item]="magicModeEnabled ? headerPolicy : headerPolicyUC"
+      ></app-label-text>
+      <app-button
+        (click)="close()"
+        [element]="magicModeEnabled ? closePolicy : closePolicyUC"
+      ></app-button>
     </div>
   </div>
 
   <div class="popupBody">
     <app-ui-builder
       #popupBody
-      [bgColor]="'#484C50'"
+      [bgColor]="magicModeEnabled ? '#484C50' : '#FFFFFF'"
       [gridsterOptions]="bodyGridsterOptions"
       [gridsterPolicy]="bodyPolicy"
       [inputValue]="inputValue"
@@ -17,7 +22,7 @@
     ></app-ui-builder>
   </div>
 
-  <div class="popupFooter">
+  <div [ngClass]="magicModeEnabled ? 'popupFooter' : 'popupFooterUC'">
     <div class="footerContainer">
       <app-button (click)="action()" [element]="footerPolicy"></app-button>
     </div>

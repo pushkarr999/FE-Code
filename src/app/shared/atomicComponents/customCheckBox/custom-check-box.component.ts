@@ -90,6 +90,7 @@ export class CustomCheckBoxComponent implements OnInit, OnDestroy {
     return true;
   }
   deleteClicked() {
+    console.log('delete clicked...', this.completeElement);
     if (!this.isMagicModeEnabled) {
       const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
         height: '10rem',

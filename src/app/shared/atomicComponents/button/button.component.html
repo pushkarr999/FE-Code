@@ -4,7 +4,7 @@
   "
   class="buttonStyle"
   mat-flat-button
-  (click)="callCta(element, $event)"
+  (click)="callCta(element, $event, 'button')"
   [customStyle]="element"
   [disabled]="element.disabled"
   color="primary"
@@ -29,11 +29,21 @@
     mat-icon-button
     [svgIcon]="element.fIcon"
     *ngIf="element.fIcon && !isLoading"
+    [ngStyle]="{
+      fill:
+        element.theme?.fill && !element.disabled
+          ? element.theme?.fill
+          : element.disabled
+            ? element.theme?.disabledFill
+            : '',
+    }"
     [ngClass]="{
+      strokeClasss: element.selected,
       'save-button-color': element.key === 'saveCurrentFilter',
       closeButtonSize: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
     }"
   ></mat-icon>
+
   <p
     *ngIf="element.label !== undefined && !isLoading"
     class="labelButton"
@@ -44,6 +54,7 @@
         ? 'button-text-color'
         : '',
       insideAccordion && !element.selected ? 'accordionButton' : '',
+      element.disabled ? 'disabledButton' : '',
     ]"
   >
     {{ element.label }}
@@ -106,10 +117,11 @@
   [matMenuTriggerFor]="menu"
   class="buttonStyle"
   mat-flat-button
-  (click)="callCta(element, $event)"
+  (click)="callCta(element, $event, 'menu')"
   [customStyle]="element"
   [disabled]="element.disabled"
   color="primary"
+  #menuTrigger="matMenuTrigger"
 >
   <mat-icon
     class="iconStyle"
@@ -121,6 +133,7 @@
     *ngIf="element.label !== undefined && !isLoading"
     class="labelButton"
     [ngClass]="insideAccordion ? 'accordionButton' : ''"
+    (menuOpened)="setContainerStyle($event)"
   >
     {{ element.label }}
   </p>
@@ -131,13 +144,15 @@
     *ngIf="element.fIcon"
   ></mat-icon>
 </button>
-<mat-menu #menu="matMenu" (close)="closeMenu()">
-  <!-- changes have occurred -->
+<div class="matmenuContent">
+  <mat-menu #menu="matMenu" (close)="closeMenu()">
+    <!-- changes have occurred -->
 
-  <app-ui-builder
-    *ngIf="element.childs != undefined && isMenuOpen"
-    style="height: 64px; width: 104px"
-    class="heightClass"
-    [gridsterPolicy]="element.childs"
-  ></app-ui-builder>
-</mat-menu>
+    <app-ui-builder
+      *ngIf="element.childs != undefined && isMenuOpen"
+      style="height: 32px; width: 112px"
+      class="heightClass"
+      [gridsterPolicy]="element.childs"
+    ></app-ui-builder>
+  </mat-menu>
+</div>

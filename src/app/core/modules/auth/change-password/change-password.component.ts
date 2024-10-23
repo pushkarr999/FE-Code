@@ -5,6 +5,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
+import { showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -81,15 +82,14 @@ export class ChangePasswordComponent implements OnInit {
           this.isLoading = false;
           console.log('change password result', result);
 
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isSuccess: true,
-              title: result.body.message,
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.body.message,
+              'changePassword',
+            ),
+          );
           this.router.navigateByUrl('/login');
         },
         (error) => {
@@ -100,15 +100,10 @@ export class ChangePasswordComponent implements OnInit {
           }
 
           console.log('!! error from change password', error);
-          this.snackBar.openFromComponent(ToasterComponent, {
-            duration: 5000,
-            horizontalPosition: 'start',
-            verticalPosition: 'bottom',
-            data: {
-              isError: true,
-              title: error.error.message,
-            },
-          });
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message, 'changePassword'),
+          );
         },
       );
     }

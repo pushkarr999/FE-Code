@@ -25,7 +25,7 @@ function commentConsoleLogs(filePath) {
   // Regular expression to match console.log lines
   const updatedContent = fileContent.replace(
     /(console\.log\(.*?\);?)/g,
-    (match) => `// ${match}`
+    (match) => `// ${match}`,
   );
 
   fs.writeFileSync(filePath, updatedContent, "utf-8");

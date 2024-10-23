@@ -29,13 +29,13 @@ export class AddWidgetModalComponent {
 
   activepage: number = 1;
   searchText: string = '';
-  itemsPerpage: number = 12;
+  itemsPerpage: number = 1;
 
   page_element!: FieldInterface & { page_type: string };
 
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
-    placeHolder: 'Fields',
+    placeHolder: 'Search Widgets',
     page_type: 'modal',
   };
 
@@ -79,8 +79,8 @@ export class AddWidgetModalComponent {
     theme: {
       color: '#6C757D',
       '--button-background-color': '#EAF1F8',
-      '--button-hover-color': '#F8F9FA',
-      '--button-click-color': '#E9ECEF',
+      '--button-hover-color': '#DEE2E6',
+      '--button-click-color': '#CED4DA',
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -116,10 +116,33 @@ export class AddWidgetModalComponent {
     console.log('This is the data', this.data);
     this.collection = this.data.collection;
     this.data.widgets.forEach((widget: any) => {
-      this.alreadyAddedWidgets.push(...widget.value);
+      if (Array.isArray(widget.value)) {
+        // this.alreadyAddedWidgets.push(...widget.value);
+      }
     });
+    this.getData();
+
+    this.getSearchTextSubscription = this.commonService
+      .getResourceModalSearchListener()
+      .subscribe((result) => {
+        this.searchText = result;
+        this.getData();
+        console.log('searchtext', this.searchText);
+      });
+
+    this.groupByPaginationSubscription = this.commonService
+      .getGroupbyPagination()
+      .subscribe((data: { page: number; group: any }) => {
+        console.log('Pagination data in add resource modal ', data);
+        this.activepage = data.page;
+        this.getData();
+      });
+  }
+
+  getData() {
     const userCredentials = this.commonService.getUserCredentials();
-    let listPayload = {
+
+    let listPayload: any = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
@@ -129,10 +152,18 @@ export class AddWidgetModalComponent {
           name: 1,
           check: 1,
           widgettypes_id: 1,
-          query: `orgs_id in ['${userCredentials.orgId}'] `, // !&& _id ne [${this.alreadyAddedWidgets}] backend is not ready for not in
+          query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`, // !&& _id nin [${this.alreadyAddedWidgets}] backend is not ready for not in
           sort: '',
-          limit: 'listTable limit 10',
-          skip: 'listTable skip 0',
+          // limit: 'listTable limit 10',
+          // skip: 'listTable skip 0',
+          limit: `listTable limit ${this.itemsPerpage}`,
+          skip: `listTable skip ${
+            (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
+            this.itemsPerpage
+          }`,
+        },
+        paginator: {
+          query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`,
         },
         query: '',
       },
@@ -140,19 +171,30 @@ export class AddWidgetModalComponent {
       collection: 'widgets',
       showHidden: false,
     };
+    if (this.searchText && this.searchText.length > 0) {
+      listPayload.fields.listTable['search'] =
+        `name regex '${this.searchText}'`;
+    }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
         let tableData = result.result.data.listTable;
         this.dataSource = [];
-        tableData.forEach((element: any) => {
-          if (this.alreadyAddedWidgets.includes(element._id))
-            element['check'] = true;
-          else element['check'] = false;
-        });
-        this.dataSource = tableData;
-
+        this.page_element = {
+          fValue: result.result.data.paginator,
+          itemPerPage: this.itemsPerpage,
+          pageNumber: this.activepage,
+          page_type: 'modal',
+        };
+        if (tableData && tableData.length > 0) {
+          tableData.forEach((element: any) => {
+            if (!this.alreadyAddedWidgets.includes(element._id)) {
+              this.dataSource.push(element);
+            }
+          });
+          // this.dataSource = tableData;
+        }
         console.log('This is the dataSource', this.dataSource);
 
         this.isLoading = false;
@@ -161,6 +203,10 @@ export class AddWidgetModalComponent {
         console.log('!! error from read', error);
       },
     );
+  }
+  triggerPageChange() {
+    this.activepage = +1;
+    this.getData();
   }
 
   close() {
@@ -308,24 +354,40 @@ export class AddWidgetModalComponent {
 
     widgetKeys.forEach((key: string) => {
       let fData: any = structuredClone(fieldData);
-      fData['value'] = key;
+      fData['value'] = [key];
       data.data.push(fData);
       console.log('These are fields data', key, fData, data.data, viewMaps);
     });
 
     let fieldToViewMapMapping: any = {};
+
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result.data);
+        let isError = false;
+
         result.data.forEach((field: any) => {
           if (viewMaps[field.data.value]) {
             fieldToViewMapMapping[field.data._id] = viewMaps[field.data.value];
           }
-
+          if (field.status > 300) {
+            isError = true;
+          }
           this.dataToBeUpdated['fields'].push(field.data);
         });
 
-        this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
+        if (isError) {
+          this.showToaster(
+            { isError: true },
+            'Failed to add widget. Please try again.',
+          );
+          this.commonService.setGraphicData({
+            isLoading: false,
+            data: null,
+          });
+        } else {
+          this.createFieldViews(viewMaps, result.data, fieldToViewMapMapping);
+        }
       },
       (error) => {
         this.showToaster(

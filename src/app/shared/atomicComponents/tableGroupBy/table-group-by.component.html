@@ -1,4 +1,4 @@
-<div *ngFor="let group of dataSource" class="zIndex">
+<div *ngFor="let group of dataSource; let i = index" class="zIndex">
   <mat-accordion>
     <mat-expansion-panel
       (opened)="panelOpened(group)"
@@ -6,6 +6,12 @@
       togglePosition="before"
       class="expansionPanel"
       [expanded]="group.check"
+      [id]="group.g_id"
+      #groupByPanel
+      [ngClass]="{
+        'transform-0deg': group.check,
+        'transform-270deg': !group.check,
+      }"
     >
       <mat-expansion-panel-header
         class="groupByHeader"
@@ -13,7 +19,7 @@
           'padding-left':
             group.groupId == 0 ? '' : group.groupId * 40 + 10 + 'px',
         }"
-        (click)="openPanel($event, group)"
+        (click)="openPanel($event, group, i)"
       >
         <mat-panel-title>
           <div (click)="callCta(group)" class="alignGroup">
@@ -46,6 +52,7 @@
           [columnWidth]="columnWidth"
           [sfgData]="group.childs"
           [fullData]="fullData"
+          [calledFromTableGroupby]="true"
         ></app-table>
       </div>
     </mat-expansion-panel>

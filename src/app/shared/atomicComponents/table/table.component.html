@@ -1,4 +1,5 @@
 <!-- ! i have removed *ngIf="columnData['type'] === 'list'" to only show list view now -->
+<!-- 'max-height': sfgData.type != 'group' ? magicModeEnabled ? '87vh' : '85vh' : 'unset', -->
 <div
   class="listView"
   [ngStyle]="{
@@ -6,23 +7,46 @@
     height:
       (emptyTable && !magicModeEnabled) || isLoading
         ? '32px'
-        : sfgData.type == 'group'
+        : sfgData.sfg_type == 'group'
           ? 'stretch'
           : (dataSource.data.length + 1) * 32 + 8 + 'px',
-    'max-height': magicModeEnabled ? '87vh' : '85vh',
+  }"
+  [ngClass]="{
+    'max-height-87vh':
+      sfgData.sfg_type != 'group' &&
+      magicModeEnabled &&
+      !calledFromTableGroupby,
+    'max-height-85vh':
+      sfgData.sfg_type != 'group' &&
+      !magicModeEnabled &&
+      !calledFromTableGroupby &&
+      devicePixelRatio == 1,
+    'max-height-81vh':
+      sfgData.sfg_type != 'group' &&
+      !magicModeEnabled &&
+      !calledFromTableGroupby &&
+      devicePixelRatio > 1,
   }"
 >
   <div
     [id]="element._id + gridKey + 'tableBorder'"
     [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
     [ngStyle]="{
-      'overflow-y': emptyTable || isLoading ? 'hidden' : 'auto',
+      'overflow-y':
+        emptyTable || isLoading
+          ? 'hidden'
+          : sfgData.sfg_type != 'group' || appliedGroup
+            ? 'auto'
+            : 'hidden',
       'overflow-x':
-        isLoading || (element.fValue && element.fValue[0] && element.fValue[0].groupId) > 0 ? 'hidden' : 'auto',
+        isLoading ||
+        (element.fValue && element.fValue[0] && element.fValue[0].groupId) > 0
+          ? 'hidden'
+          : 'auto',
     }"
   >
     <div
-      *ngIf="!loading"
+      *ngIf="!isLoading"
       [id]="element._id + gridKey + 'table'"
       class="grid-stack editable tableClass"
       onMouseDown="event.stopPropagation();"
@@ -46,7 +70,7 @@
         "
         (click)="selectItem(column.key, $event)"
         [id]="column.value.fieldviews_id + column.key"
-        *ngFor="let column of columns | keyvalue : compareFn; let i = index"
+        *ngFor="let column of columns | keyvalue: compareFn; let i = index"
         [attr.gs-x]="column.value['1240'].layout.x"
         [attr.gs-y]="column.value['1240'].layout.y"
         [attr.gs-w]="column.value['1240'].layout.cols"
@@ -73,7 +97,17 @@
                 printHeader && column.value['1240'].valRepresentation !== 6
               "
             >
-              <div [customStyle]="element" class="tableHeaderText">
+              <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
+              <div
+                [customStyle]="element"
+                #tableHeaderText
+                class="tableHeaderText"
+                [customToolTip]="
+                  isTextEllipsis(tableHeaderText)
+                    ? column.value['1240']?.label + ''
+                    : ''
+                "
+              >
                 {{ column.value["1240"].label }}
               </div>
             </div>
@@ -84,9 +118,10 @@
                 printHeader && column.value['1240'].valRepresentation === 6
               "
             >
+              <!-- [ngClass]="{'position-fixed__groupby': sfgData.sfg_type === 'group' && !magicModeEnabled}" -->
               <div
                 [customStyle]="element"
-                class="tableHeaderText"
+                class="tableHeaderText tableHeaderCheckbox"
                 (click)="callCta(column.value['1240'], [], -1)"
               >
                 <input
@@ -101,7 +136,7 @@
             <ng-container
               class="tableBody"
               *ngIf="
-                sfgData.type == 'list' || (!emptyTable && !magicModeEnabled)
+                sfgData.sfg_type == 'list' || (!emptyTable && !magicModeEnabled)
               "
             >
               <div
@@ -155,6 +190,11 @@
                           style="padding-left: 10px !important; padding: 5px"
                           [customStyle]="column.value['1240']"
                           class="ellipsisClass"
+                          [customToolTip]="
+                            element.label!.length >= 25
+                              ? element.label + ''
+                              : ''
+                          "
                         >
                           {{ row[column.value.key] }}
                         </div>
@@ -190,7 +230,7 @@
                       </div>
 
                       <div
-                        style="padding-left: 10px !important; padding: 5px"
+                        style="padding-left: 20px !important; padding: 5px"
                         *ngIf="
                           column.value.key !== undefined &&
                           column.value['1240'].valRepresentation !==
@@ -216,12 +256,13 @@
         </ng-container>
       </div>
       <div
-        *ngIf="sfgData.type == 'group'"
+        *ngIf="sfgData.sfg_type == 'group'"
         style="position: relative; z-index: 0"
+        [ngClass]="{ 'top-30-px': appliedGroup }"
       >
         <app-table-group-by
           [dataSource]="dataSource.data"
-          [type]="sfgData.type"
+          [type]="sfgData.sfg_type"
           [element]="element"
           [columnWidth]="columnWidth"
           [groupId]="columnData['groupId']"
@@ -260,10 +301,10 @@
   <div
     class="hamburgerOptions grid-stack editable"
     id="hamburger"
-    *ngIf="sfgData.type == 'list'"
+    *ngIf="sfgData.sfg_type == 'list'"
   >
     <ng-container
-      *ngFor="let column of columns | keyvalue : compareFn; let i = index"
+      *ngFor="let column of columns | keyvalue: compareFn; let i = index"
     >
       <div
         *ngIf="column.value.key !== 'check'"

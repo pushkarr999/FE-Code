@@ -96,27 +96,3 @@
     </button>
   </div>
 </div>
-
-<!-- <app-button [element]="addBtn"></app-button> -->
-<button
-  class="buttonStyle"
-  mat-flat-button
-  (click)="addBtnClicked(addBtn)"
-  [customStyle]="addBtn"
-  color="primary"
->
-  <mat-icon
-    class="iconStyle"
-    mat-icon-button
-    [svgIcon]="addBtn.fIcon"
-    *ngIf="addBtn.fIcon && !isLoading"
-  ></mat-icon>
-  <p *ngIf="addBtn.label !== undefined && !isLoading" class="labelButton">
-    {{ addBtn.label }}
-  </p>
-  <mat-icon
-    *ngIf="isLoading"
-    class="iconStyle buttonLoader"
-    [svgIcon]="'buttonLoader'"
-  ></mat-icon>
-</button>

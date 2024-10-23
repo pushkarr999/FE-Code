@@ -13,6 +13,7 @@
 >
   <mat-icon
     class="iconStyle"
+    [ngStyle]="{ fill: element.theme?.fill ? element.theme?.fill : '#E3E6E8' }"
     mat-icon-button
     [svgIcon]="element.fIcon"
     *ngIf="element.fIcon"

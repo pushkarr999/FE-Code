@@ -3,6 +3,8 @@ import {
   API_SUCCESS,
   DEFAULT_VALUE_OF_TYPES,
   keysToInsertInsideScreen,
+  REV_TYPE_ENUM,
+  REV_VAL_REPRESENTATION,
   screenSizes,
 } from './constants/constants';
 import { FIELDVIEW_PROPERTIES, FIELD_PROPERTIES } from './constants/constants';
@@ -22,10 +24,10 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
   const arr1 = [
     breadcrumb[0],
     { label: '...', url: '/dummy' },
-    ...breadcrumb.slice(-9),
+    ...breadcrumb.slice(-7),
   ];
 
-  const arr2 = breadcrumb.slice(1, -9);
+  const arr2 = breadcrumb.slice(1, -7);
 
   // this.visibleCrumbs = arr1;
   // this.hiddenCrumbs = arr2;
@@ -35,7 +37,7 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
 
 export const insertFieldViewsIntoScreenSize = (obj: any) => {
   let keys: string[] = keysToInsertInsideScreen;
-
+  console.log('Object in insertFieldView ', obj);
   for (let key of keys) {
     if (!isNotPresent(obj['1240'])) {
       if (obj.key == 'listTable' && key == 'fValue') {
@@ -57,7 +59,6 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
   return obj;
 };
 
-//!ADDED PARENT GRID KEY LOGIC FOR OBSERVABLE OPTIMIZATION
 export const makeGridsterPolicy = (
   policy: { [key: string]: FieldInterface },
   fields: FieldInterface[] = [],
@@ -69,9 +70,10 @@ export const makeGridsterPolicy = (
   commonService?: CommonService,
   type: string | null = null,
   currentGroup: any = null,
+  parent: any = null,
   parentGridKey?: string
 ) => {
-  console.log('Policy before updating ', structuredClone(policy), type);
+  console.log('Policy before updating ', parentGridKey);
   for (let element in policy) {
     const fieldIndex = fields.findIndex((field: FieldInterface) => {
       return field.key == policy[element].key;
@@ -86,8 +88,12 @@ export const makeGridsterPolicy = (
       };
     }
     if (fieldIndex != -1) {
+      if (parent != null) {
+        fields[fieldIndex].parent = parent;
+        console.log('added parent', parent, fields[fieldIndex]);
+      } // adding parent label if available
       // console.log('EVALUATING CONDITION ', fields[fieldIndex]);
-      console.log('This is my fields', policy, fields[fieldIndex]);
+      console.log('This is my fields', fields[fieldIndex], parentGridKey);
 
       fields[fieldIndex].parentGridKey = parentGridKey;
       if (
@@ -130,7 +136,6 @@ export const makeGridsterPolicy = (
           );
         }
       }
-
       policy[element] = {
         ...policy[element],
         ...fields[fieldIndex],
@@ -176,7 +181,8 @@ export const makeGridsterPolicy = (
                   ...d1,
                   groupby: structuredClone(currentGroup),
                   groupId: 0,
-                  type: type,
+                  sfg_type: type,
+                  g_id: `${Math.floor(Math.random() * 10000000)}`,
                 };
               });
             }
@@ -207,6 +213,7 @@ export const makeGridsterPolicy = (
     }
     policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
     if (policy[element].childs) {
+      let parent = policy[element].label;
       makeGridsterPolicy(
         policy[element].childs || {},
         fields,
@@ -216,8 +223,9 @@ export const makeGridsterPolicy = (
         resourceCount,
         activePage,
         commonService,
-        null,
-        null,
+        type,
+        currentGroup,
+        parent,
         policy[element]._id
       );
     }
@@ -251,7 +259,7 @@ export const addChildsForGroupBy = (
     console.log('Selected GroupIndex addChilds ', selectedGroupIndex);
     if (selectedGroupIndex != -1) {
       policy[element].groupChild = {
-        type: commonService?.getGroupByArr().length == 0 ? 'list' : 'group',
+        sfg_type: commonService?.getGroupByArr().length == 0 ? 'list' : 'group',
         data: Array.isArray(data[policy[element].key || ''])
           ? data[policy[element].key || '']
           : [data[policy[element].key || '']],
@@ -322,13 +330,17 @@ export const addDataToFvalue = (
         selectedGroup.parent === fV.parent
       ) {
         groupByChild.data = groupByChild.data.map((dt: any) => {
-          dt = { ...dt, parent: groupByChild.parent };
+          dt = {
+            ...dt,
+            parent: groupByChild.parent,
+            g_id: `${Math.floor(Math.random() * 10000000)}`,
+          };
           if (type === 'group' && filter != null) {
             dt = {
               ...dt,
               groupby: structuredClone(filter),
               groupId: level,
-              type: groupByChild.type,
+              sfg_type: groupByChild.sfg_type,
             };
           }
           return dt;
@@ -404,10 +416,12 @@ export const addAffectee = (policy: any) => {
         if (field.key === dependentKey) {
           if (!field.affectee) {
             field.affectee = []; // Initialize if not present
+            if (!!field['1240']) field['1240'].affectee = [];
           }
           // Add the affecteeKey if not already present
           if (!field.affectee.includes(affecteeKey)) {
             field.affectee.push(affecteeKey);
+            field['1240'].affectee.push(affecteeKey);
           }
         }
 
@@ -440,9 +454,11 @@ export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
       field.edit.condition.expr,
       newData
     );
-    console.log('EVALUATING edit CONDITION', functionExpression);
+    console.log('EVALUATING edit CONDITION', functionExpression, newData);
 
     field.canEdit = field?.edit?.isEditable && functionExpression;
+    field.disabled = !field.canEdit; // temporarily commenting this
+    console.log('feildres', field);
   }
   return field;
 };
@@ -476,16 +492,16 @@ export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
     console.log('EVALUATING visible CONDITIONss', functionExpression);
     // field?.edit?.isEditable &&
     // field.visible.isVisible = functionExpression //temporarily commented
-    field.isVisible = functionExpression;
+    field.isVisible = field?.visible.isVisible && functionExpression;
+    field.visible.isVisible = field.isVisible;
+    // if (field['1240']) field['1240'].visible.isVisible = functionExpression;
   }
   return field;
 };
 
 export function evaluateFunction(func: any, data: any) {
   try {
-    //console.log('evaluating function in helper ', func, data);
     const newData = new Function(`return ${func}`)()(data);
-    //console.log('New data after expr ', newData);
     return newData;
   } catch {
     return false;
@@ -810,6 +826,7 @@ export const getKeysFromObject = (
   tableViewIds?: string[],
   canvasKeys?: any
 ) => {
+  console.log('Map object in getKeys from object ', mapObject);
   if (mapObject !== undefined) {
     for (let obj in mapObject) {
       //this block of if is used for tables, it pushes key normally if not a table but if its a child inside table it pushes with a dot
@@ -842,7 +859,7 @@ export const getKeysFromObject = (
             tableViewIds?.push(mapObject[obj].fieldviews_id);
             tableKeys?.push({
               key: mapObject[obj].key,
-              elementType: mapObject[obj].elementType,
+              elementType: mapObject[obj].elementType || 0,
             });
             getKeysFromObject(
               mapObject[obj].childs,
@@ -904,7 +921,7 @@ export const getKeysFromObject = (
           keys[mapObject[obj].key] = {};
           tableKeys?.push({
             key: mapObject[obj].key,
-            elementType: mapObject[obj].elementType,
+            elementType: mapObject[obj].elementType || 0,
           });
         }
       }
@@ -1142,7 +1159,36 @@ export function getPartialEditValue(
     // Check if the key exists in the second object
     if (validationValue.hasOwnProperty(key)) {
       // If the values for the matching key are different, store in the third object
-      if (formFields[key] != validationValue[key]) {
+      console.log(
+        '$changedValue ',
+        key,
+        validationValue[key],
+        typeof validationValue[key],
+        Array.isArray(validationValue[key])
+      );
+      if (
+        typeof validationValue[key] == 'object' &&
+        Array.isArray(validationValue[key])
+      ) {
+        //check for array
+        if (arraysAreDifferent(formFields[key], validationValue[key])) {
+          returnValue[key] = formFields[key];
+        }
+      } else if (
+        validationValue[key] &&
+        typeof validationValue[key] == 'object' &&
+        !Array.isArray(validationValue[key])
+      ) {
+        //check for object
+        if (
+          objectsAreDifferentRecursively(
+            formFields[key] || {},
+            validationValue[key]
+          )
+        ) {
+          returnValue[key] = formFields[key];
+        }
+      } else if (formFields[key] != validationValue[key]) {
         returnValue[key] = formFields[key];
       }
     } else if (
@@ -1152,8 +1198,67 @@ export function getPartialEditValue(
       returnValue[key] = formFields[key];
     }
   }
+  console.log('$changed ', returnValue);
   return returnValue;
 }
+
+function arraysAreDifferent(arr1: Array<any>, arr2: Array<any>): boolean {
+  // If the arrays are not the same length, they are different
+  if (arr1.length !== arr2.length) return true;
+
+  // Helper function to compare objects or strings
+  function isEqual(item1: any, item2: any) {
+    if (typeof item1 === 'object' && typeof item2 === 'object') {
+      // Compare objects by their JSON string representation
+      return JSON.stringify(item1) === JSON.stringify(item2);
+    }
+    // For non-objects (like strings), compare directly
+    return item1 === item2;
+  }
+
+  // Compare each element in both arrays
+  for (let i = 0; i < arr1.length; i++) {
+    if (!isEqual(arr1[i], arr2[i])) {
+      return true; // Return true if any element is different
+    }
+  }
+
+  // Return false if no differences are found
+  return false;
+}
+
+function objectsAreDifferentRecursively(obj1: any, obj2: any) {
+  // If both are not objects, directly compare their values
+  if (
+    typeof obj1 !== 'object' ||
+    typeof obj2 !== 'object' ||
+    obj1 === null ||
+    obj2 === null
+  ) {
+    return obj1 !== obj2;
+  }
+
+  // If both are objects, check the number of keys
+  const keys1 = Object.keys(obj1);
+  const keys2 = Object.keys(obj2);
+
+  if (keys1.length !== keys2.length) return true;
+
+  // Recursively compare each key and its value
+  for (let key of keys1) {
+    // If the key doesn't exist in obj2 or the values are different, return true
+    if (
+      !obj2.hasOwnProperty(key) ||
+      objectsAreDifferentRecursively(obj1[key], obj2[key])
+    ) {
+      return true;
+    }
+  }
+
+  // If no differences found, return false
+  return false;
+}
+
 export const areObjectsEqual = (obj1: any, obj2: any) => {
   const keys1 = Object.keys(obj1);
   const keys2 = Object.keys(obj2);
@@ -1250,7 +1355,7 @@ export function newGETFormat(
   return projection;
 }
 type Operator = 'and' | 'or';
-type Comparison = 'eq' | 'ne' | 'gt' | 'lt' | 'gte' | 'lte';
+type Comparison = 'eq' | 'ne' | 'gt' | 'lt' | 'gte' | 'lte' | 'in' | 'nin';
 
 interface Expression {
   operator: Operator | Comparison;
@@ -1326,6 +1431,10 @@ function convertOperator(op: string): Comparison {
       return 'gte';
     case 'lte':
       return 'lte';
+    case 'in':
+      return 'in';
+    case 'nin':
+      return 'nin';
     default:
       throw new Error(`Unknown operator: ${op}`);
   }
@@ -1451,36 +1560,99 @@ export function findFieldInPolicy(nestedObj: any, targetKey: string): any {
 
   return null;
 }
+export function findObjectByKey(data: any, searchKey: string) {
+  for (const key in data) {
+    if (data[key].key === searchKey) {
+      return data[key];
+    }
+    // If there are nested objects under 'childs', recurse into them
+    if (data[key].childs) {
+      const result: FieldInterface = findObjectByKey(
+        data[key].childs,
+        searchKey
+      );
+      if (result) {
+        return result;
+      }
+    }
+  }
+  return null; // Return null if no match is found
+}
 
-export function showAPIStatus(data: any, result: string): any {
+export function showAPIStatus(data: any, result: string, api?: string): any {
   let msg: any = {
     duration: 5000,
     horizontalPosition: 'start',
     verticalPosition: 'bottom',
     data: {
-      title: 'Updated Successfully',
+      title: result,
+      message: result,
     },
   };
+  if (!api) {
+    api = 'update';
+  }
 
-  if (data.length > 0) {
+  // console.log('Total data length: ', data.length);
+  if (data && data.length && data.length > 0) {
     let failedCount = 0;
+    let successCount = 0;
     let dataLength = data.length;
     data.forEach((item: any) => {
       if (!API_SUCCESS.includes(item.status)) {
         failedCount++;
       }
-      // console.log('This is the failedcount', item);
+      if (API_SUCCESS.includes(item.status)) {
+        successCount++;
+      }
+      console.log('This is the failedcount', item, failedCount, successCount);
     });
 
-    if (failedCount > 0) {
-      msg.data['isError'] = true;
-      msg.data.title = `${failedCount} out of ${dataLength} update failed`;
+    if (successCount > 0 && successCount != dataLength) {
+      msg.data['isSuccess'] = true;
+      msg.data.title = 'Success';
+      if (api == 'login') {
+        msg.data.message = `Logged in successfully`;
+      } else if (api == 'changePassword') {
+        msg.data.message = `Password changed successfully`;
+      } else if (api == 'mail') {
+        msg.data.message = `${successCount} out of ${dataLength} emails sent successfully`;
+      } else {
+        msg.data.message = `${successCount} out of ${dataLength} ${
+          api + 'd'
+        } successfully`;
+      }
     } else {
       msg.data['isSuccess'] = true;
+      msg.data.title = 'Success';
+      if (
+        msg &&
+        msg.data &&
+        msg.data.message &&
+        msg.data.message.startsWith('Success')
+      ) {
+        msg.data.message = msg.data.message.slice(9);
+      }
     }
   } else {
     msg.data['isError'] = true;
-    msg.data.title = "Couldn't update data";
+    if (api == 'chooseOrg') {
+      msg.data.message = 'Error while generating token';
+      msg.data.title = 'Error';
+    } else if (
+      api == 'login' ||
+      api == 'forgotPassword' ||
+      api == 'register' ||
+      api == 'mail'
+    ) {
+      msg.data.title = 'Error';
+    } else {
+      if (api) {
+        msg.data.title = `Failed to ${api} data`;
+      } else {
+        msg.data.title = 'Error';
+      }
+    }
   }
 
   return msg;
@@ -1686,3 +1858,235 @@ export function returnFieldPresentInViewMap(fieldId: string, policy: any): any {
   // Return undefined if no match is found after checking all levels
   return undefined;
 }
+
+export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
+  let differingKeys: any = {};
+
+  function compareObjects(oldObj: any, newObj: any, path = '') {
+    // Loop through all keys in the old and new objects
+    for (let key in oldObj) {
+      // Construct the full path for nested objects
+      // const fullPath = path ? `${path}.${key}` : key;
+      const fullPath = key;
+
+      // If the key exists in both old and new objects
+      if (newObj.hasOwnProperty(key)) {
+        if (
+          typeof oldObj[key] === 'object' &&
+          oldObj[key] !== null &&
+          !Array.isArray(oldObj[key])
+        ) {
+          // Recursively compare nested objects
+          // compareObjects(oldObj[key], newObj[key], fullPath);
+          // if()
+          const returnValue = getPartialEditValue(newObj[key], oldObj[key]);
+          differingKeys = { ...differingKeys, ...returnValue };
+          console.log('$object ', oldObj[key], newObj[key], returnValue);
+        } else if (oldObj[key] !== newObj[key]) {
+          // If the values are different, store the new value
+          differingKeys[fullPath] = newObj[key];
+        }
+      }
+    }
+
+    // Loop through keys that are only in the new object (for added keys)
+    for (let key in newObj) {
+      const fullPath = key;
+      // const fullPath = path ? `${path}.${key}` : key;
+      if (!oldObj.hasOwnProperty(key)) {
+        differingKeys[fullPath] = newObj[key];
+      }
+    }
+  }
+
+  // Start comparison
+  compareObjects(oldValue, newValue);
+
+  return differingKeys;
+}
+
+export function applyAffectee(
+  affectee: Array<string>,
+  commonService: CommonService
+) {
+  const gridsterPolicy = commonService.getGridsterPolicy() as any;
+  console.log(
+    'Inside apply affectee ',
+    affectee,
+    ' gridster policy ',
+    gridsterPolicy
+  );
+  for (let aff of affectee) {
+    if (!!gridsterPolicy['header'])
+      expressionEvalution(gridsterPolicy, gridsterPolicy['header'], aff);
+    if (!!gridsterPolicy['body'])
+      expressionEvalution(gridsterPolicy, gridsterPolicy['body'], aff);
+    if (!!gridsterPolicy['footer'])
+      expressionEvalution(gridsterPolicy, gridsterPolicy['footer'], aff);
+  }
+}
+
+export function expressionEvalution(
+  gridsterPolicy: { [key: string]: FieldInterface },
+  contentGridsterPolicy: { [key: string]: FieldInterface },
+  affectee: string
+) {
+  for (let gridPolicy in contentGridsterPolicy) {
+    if (affectee === contentGridsterPolicy[gridPolicy].key) {
+      //get dependent data
+      const matchedPolicy = contentGridsterPolicy[gridPolicy];
+      if (
+        matchedPolicy.edit?.condition &&
+        matchedPolicy.edit.condition.dependentField?.length != 0 &&
+        matchedPolicy.edit.condition.expr &&
+        matchedPolicy.edit.condition.expr.length > 0
+      ) {
+        const editDependentData = getDependentFieldData(
+          gridsterPolicy,
+          matchedPolicy.edit?.condition?.dependentField as Array<string>
+        );
+        console.log(
+          'Expression evaluation edit ',
+          editDependentData,
+          ' expression ',
+          matchedPolicy.edit.condition.expr
+        );
+        const resultEdit = evaluateFunction(
+          matchedPolicy.edit.condition.expr,
+          editDependentData
+        );
+        console.log('Expression evaluation editResult ', resultEdit);
+        matchedPolicy.canEdit = resultEdit;
+        matchedPolicy.disabled = !resultEdit;
+        matchedPolicy['1240'].canEdit = resultEdit;
+        matchedPolicy['1240'].disabled = !resultEdit;
+      }
+      if (
+        matchedPolicy.visible?.condition &&
+        matchedPolicy.visible.condition.dependentField?.length != 0 &&
+        matchedPolicy.visible.condition.expr &&
+        matchedPolicy.visible.condition.expr.length > 0
+      ) {
+        const visibleDependentData = getDependentFieldData(
+          gridsterPolicy,
+          matchedPolicy.visible?.condition?.dependentField as Array<string>
+        );
+        console.log('Expression evaluation visible ', visibleDependentData);
+        const resultVisible = evaluateFunction(
+          matchedPolicy.visible.condition.expr,
+          visibleDependentData
+        );
+        console.log('Expression evaluation resultVisible ', resultVisible);
+        matchedPolicy['1240'].visible.isVisible = resultVisible;
+        matchedPolicy.isVisible = resultVisible;
+      }
+      //evalute condition
+    } else {
+      if (contentGridsterPolicy[gridPolicy].childs) {
+        expressionEvalution(
+          gridsterPolicy,
+          contentGridsterPolicy[gridPolicy]?.childs as {
+            [key: string]: FieldInterface;
+          },
+          affectee
+        );
+      }
+    }
+  }
+}
+
+export function getDependentFieldData(
+  gridsterPolicy: any,
+  dependentFields: Array<string>
+) {
+  let result: any = {};
+
+  function traverseFields(fields: { [key: string]: FieldInterface }) {
+    for (const fieldId in fields) {
+      const field = fields[fieldId];
+
+      if (dependentFields.includes(field.key as string)) {
+        result[field.key as string] = field.fValue;
+      }
+
+      if (field.childs) {
+        traverseFields(field.childs);
+      }
+    }
+  }
+
+  if (gridsterPolicy['header']) traverseFields(gridsterPolicy['header']);
+  if (gridsterPolicy['body']) traverseFields(gridsterPolicy['body']);
+  if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['header']);
+
+  return result;
+}
+
+export function parseTypeSelectionAndM2MField(
+  element: FieldInterface,
+  value: any | null = null
+) {
+  console.log('Parse type selection and m2m field element ', element);
+  console.log('Parse type selection and m2m field value ', value);
+  if (
+    element[1240] != undefined &&
+    element[1240].valRepresentation != undefined
+  ) {
+    if (
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXT'] ||
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTBOX'] ||
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTAREA']
+    ) {
+      switch (element.type) {
+        case REV_TYPE_ENUM['SELECTION']:
+          const keyValue = value[element.key as string];
+          const valOpValue = element.valueOptions?.find(
+            (vop) => vop.key === keyValue
+          )?.label;
+          return valOpValue != undefined ? valOpValue : '--';
+        case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
+          return value[element.key as string] != undefined &&
+            value[element.key as string].label != undefined
+            ? value[element.key as string].label
+            : '--';
+
+        default:
+          return value[element.key as string] != undefined
+            ? value[element.key as string]
+            : '--';
+      }
+    }
+  }
+}
+
+// export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
+//   const differingKeys: any = {};
+
+//   function compareObjects(oldObj: any, newObj: any) {
+//     const diff: any = {};
+
+//     // Loop through keys in the new object (since we only care about keys present in newValue)
+//     for (let key in newObj) {
+//       if (oldObj.hasOwnProperty(key)) {
+//         if (typeof oldObj[key] === 'object' && oldObj[key] !== null) {
+//           // If the value is an object, perform a deep comparison
+//           const nestedDiff = compareObjects(oldObj[key], newObj[key]);
+//           if (Object.keys(nestedDiff).length > 0) {
+//             diff[key] = nestedDiff;
+//           }
+//         } else if (oldObj[key] !== newObj[key]) {
+//           // If values are different, store the new value
+//           diff[key] = newObj[key];
+//         }
+//       } else {
+//         // If the key is new and only in newObj, add it
+//         diff[key] = newObj[key];
+//       }
+//     }
+
+//     return diff;
+//   }
+
+//   // Compare the old and new values and merge all differences
+//   return compareObjects(oldValue, newValue);
+// }

@@ -1,6 +1,6 @@
 <div class="graphicalViewComponent">
   <div class="headerListView" *ngIf="!isHeaderLoading && !isMagicModeEnabled">
-    <app-breadcrumb style="display: block; height: 3.5rem"></app-breadcrumb>
+    <app-breadcrumb style="display: block"></app-breadcrumb>
     <!-- <app-loader style="margin: 50%" *ngIf="isLoading"></app-loader> -->
     <app-ui-builder
       style="height: 97px; display: block"
@@ -16,7 +16,7 @@
 
   <div
     class="bodyListView"
-    *ngIf="widgetCardFields.length != 0 && !isBodyLoading"
+    *ngIf="widgetCardFields?.length != 0 && !isBodyLoading"
   >
     <app-ui-builder
       [bgColor]="'#fff'"
@@ -28,7 +28,7 @@
     ></app-ui-builder>
   </div>
   <mat-icon
-    *ngIf="widgetCardFields.length == 0 && !isBodyLoading"
+    *ngIf="widgetCardFields?.length == 0 && !isBodyLoading"
     [svgIcon]="'noData'"
     class="emptyPage"
   ></mat-icon>

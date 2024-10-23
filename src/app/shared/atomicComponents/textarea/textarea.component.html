@@ -1,18 +1,39 @@
 <div class="textareaContainer">
   <div
     class="labelAndIcon"
-    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
   >
     <label
       class="textAreaLabel"
-      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
       >{{ element.label
       }}<span
         *ngIf="
           element.label &&
           element.label.length > 0 &&
-          element.visibility != VISIBILITY_ENUM['VALUE']
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility ==
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
         "
       >
         :
@@ -21,41 +42,72 @@
       *ngIf="
         element.help &&
         element.label &&
-        element.visibility != VISIBILITY_ENUM['VALUE'] &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])) &&
         element.label.length > 0
       "
       [svgIcon]="'tooltip'"
-      style="width: 1rem; height: 1.1rem; align-items: center"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
   <mat-form-field
     class="textAreaFormField"
+    [ngClass]="element['1240'].valRepresentation == 28 ? 'code' : ''"
     appearance="outline"
-    *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
   >
     <textarea
+      rows="4"
       *ngIf="
         element['1240'].valRepresentation != 28 &&
-        element['1240'].valRepresentation != 33
+        element['1240'].valRepresentation != 37
       "
       matInput
       class="textArea"
       (input)="inputChanges($event)"
+      [disabled]="magicModeEnabled || !element.canEdit"
       [placeholder]="element.placeHolder || ''"
       >{{ element.fValue }}</textarea
     >
+    <!-- <div *ngIf="element['1240'].valRepresentation==28" class="textArea abc" (click)="openModal()"> -->
     <textarea
-      *ngIf="element['1240'].valRepresentation == 28"
+      *ngIf="
+        element['1240'].valRepresentation == 28 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility != VISIBILITY_ENUM['LABEL']))
+      "
       matInput
       class="textArea"
       [disabled]="true"
+      (click)="openModal()"
       (input)="inputChanges($event)"
-      [placeholder]="element.placeHolder || ''"
-      >{{ element.fValue | json }}</textarea
-    >
+      [placeholder]="element.placeHolder + ''"
+      style="overflow: hidden !important"
+      [(ngModel)]="getModel"
+    ></textarea>
+    <!-- </div> -->
+    <!-- {{element.fValue | json}} -->
+    <!-- [(ngModel)]="getModel"  -->
     <textarea
-      *ngIf="element['1240'].valRepresentation == 33"
+      *ngIf="element['1240'].valRepresentation == 37"
       matInput
       (keydown.enter)="convertToChip($event)"
       [placeholder]="element.placeHolder || ''"
@@ -65,8 +117,19 @@
   </mat-form-field>
   <mat-icon
     class="textAreaIcon"
-    *ngIf="element['1240'].valRepresentation == 28"
+    *ngIf="
+      element['1240'].valRepresentation == 28 &&
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
     [svgIcon]="'fullscreen'"
+    [ngStyle]="{
+      fill: magicModeEnabled || !element.canEdit ? '#D9D9D9' : '#adb5bd',
+    }"
     (click)="openModal()"
   ></mat-icon>
   <!-- [svgIcon]="element.fIcon" -->

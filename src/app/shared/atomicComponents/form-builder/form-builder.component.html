@@ -4,6 +4,7 @@
 
     <div class="formIcons">
       <mat-icon
+        *ngIf="!isLoading"
         [ngStyle]="{
           cursor: magicModeEnabled ? 'default' : 'pointer',
           stroke: magicModeEnabled ? '#6C757D' : '#6C757D',
@@ -12,6 +13,11 @@
         [customStyle]="formTheme"
         (click)="onSubmit(formSubmit)"
         class="buttonState"
+      ></mat-icon>
+      <mat-icon
+        [svgIcon]="'smallLoader'"
+        class="saveLoader"
+        *ngIf="isLoading"
       ></mat-icon>
       <mat-icon
         [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
@@ -65,7 +71,7 @@
           [id]="item._id + gridKey + 'form'"
         >
           <div
-            style="height: 100%"
+            style="height: 100%; width: 100%"
             [formGroup]="$any(fieldsFormArray.controls[i])"
             class="form-group-controls"
           >
@@ -104,6 +110,7 @@
             ></app-textbox>
             <app-textarea
               [formControlName]="item.key"
+              [magicModeEnabled]="magicModeEnabled"
               *ngIf="
                 item['1240'].key !== undefined &&
                 item['1240'].valRepresentation !== undefined &&
@@ -157,8 +164,22 @@
               "
             ></app-checkbox>
 
+            <app-multiCheckbox
+              [formControlName]="item.key"
+              [magicModeEnabled]="magicModeEnabled"
+              [element]="item"
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                item.isVisible &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'LABEL_WITH_MULTI_CHECKBOX'
+              "
+            ></app-multiCheckbox>
+
             <app-radio-button
               [formControlName]="item.key"
+              [magicModeEnabled]="magicModeEnabled"
               [element]="item"
               *ngIf="
                 item.key &&

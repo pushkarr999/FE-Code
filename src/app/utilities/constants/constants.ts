@@ -7,6 +7,10 @@ export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
+export const NAME_PATTERN = '^[a-zA-z ]{3,50}$';
+export const ORG_PATTERN = '^[a-zA-Z0-9. ]{3,25}$';
+export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$';
+export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
 
 export const VIEW_MAP_TYPE: EnumInterface = {
   0: 'NAVBAR',
@@ -74,6 +78,8 @@ export const VAL_REPRESENTATION: EnumInterface = {
   34: 'WIDGETS',
   35: 'WIDGET_CARD',
   36: 'ICON_DROPDOWN',
+  37: 'TEXTAREA_WITH_CHIP',
+  38: 'LABEL_WITH_MULTI_CHECKBOX',
 };
 
 export const REV_VAL_REPRESENTATION = {
@@ -178,6 +184,17 @@ export const TYPE_ENUM_ICON: EnumInterface = {
 // 11 - count
 // 12 - collection
 // 13 - searchField
+// 14 - filter
+// LIST 100
+// TABS 101
+// SINGLE TAB 102
+// FORM 103
+// CONTAINER 104
+// ACCORDION 105
+// BUTTON 106
+// DUMMY 107
+// CANVAS COMPONENT 108
+// WIDGET 109
 
 export const valTypeData: { [key: number]: any } = {
   0: [
@@ -280,9 +297,13 @@ export const keysToInsertInsideScreen: string[] = [
   'childs',
   'fValue',
   'canEdit',
+  'type',
   'key',
   '_id',
   'fieldviews_id',
+  'parent',
+  'disabled',
+  'parentGridKey',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -407,6 +428,7 @@ export const ELEMENT_TYPES: EnumInterface = {
   8: 'DROPDOWN_WITH_MULTISELECT',
   9: 'MAGIC_ICON_BUTTON',
   10: 'SINGLE_CHECKBOX',
+  11: 'ICON_BUTTON',
 };
 
 export const NEW_FIELDS_DATA: DataInterface = {
@@ -458,12 +480,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visible: {
           isVisible: true,
         },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-        },
+        theme:
+          '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\n}',
         layout: {
           rows: 1,
           cols: 1,
@@ -742,14 +760,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
           cols: 1,
         },
         fIcon: 'devices',
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'padding-left': '0.5rem',
-          gap: '0.5rem',
-        },
+        theme:
+          '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\nmargin:0px;\n}',
       },
       '900': {
         defaultView: 1,
@@ -841,14 +853,8 @@ export const NEW_FIELDS_DATA: DataInterface = {
         visible: {
           isVisible: true,
         },
-        theme: {
-          color: 'var(--body-regular)',
-          display: 'flex !important',
-          'align-items': 'center !important',
-          'justify-content': 'flex-start !important',
-          'padding-left': '0.5rem',
-          gap: '0.5rem',
-        },
+        theme:
+          '{\ncolor: var(--body-regular);\ndisplay: flex !important;\nalign-items: center !important;\njustify-content: flex-start !important;\npadding-left: 0.5rem;\ngap: 0.5rem\n}',
         layout: {
           rows: 1,
           cols: 1,
@@ -880,6 +886,31 @@ export const NEW_COMPONENT_DATA: DataInterface = {
         layout: {
           rows: 5,
           cols: 1,
+        },
+      },
+    },
+  ],
+  1: [
+    {
+      type: 101,
+      // key: 'FORM1' + Math.random() * 10000000,
+      dbConfig: {
+        source: 'navbars',
+        index: false,
+        primaryKey: '_id',
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 15,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 20,
+          cols: 12,
         },
       },
     },
@@ -943,6 +974,13 @@ export const NAVBAR_FIELDS: DataInterface = {
   components: ['3'],
   existingField: true,
 };
+
+export const UI_BUILDER_FIELDS: DataInterface = {
+  newFields: [],
+  components: ['1'],
+  existingField: false,
+};
+
 export const ACCORDION_FIELDS: DataInterface = {
   newFields: ['0', '12'],
   components: [],
@@ -974,11 +1012,11 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], [], [0, 1, 3, 4, 5, 6, 7, 8, 9]],
+  list: [[], [], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
     ['0', '1', '4'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
-    [0, 1, 3, 4, 5, 6, 7, 8, 9],
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
   ],
   search: [[], ['14'], [0, 7, 4]],
   navbar: [['3'], ['12'], [12]],
@@ -1049,7 +1087,7 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000001': {
     rows: 5,
     cols: 5,
-    minCols: 2,
+    minCols: 4,
     maxCols: 12,
     minRows: 4,
     maxRows: 12,
@@ -1061,6 +1099,10 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000003': {
     rows: 3,
     cols: 3,
+    minCols: 4,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
   },
 };
 
@@ -1300,7 +1342,7 @@ export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
 export const API_SUCCESS = [200, 201, 202, 204, 205, 206, 207];
 export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429];
 export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
-  minCols: 2,
+  minCols: 4,
   maxCols: 12,
   minRows: 4,
   maxRows: 12,
@@ -1308,4 +1350,41 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   y: 0,
   cols: 2,
   rows: 4,
+};
+
+export const KEYS_WITH_BINDING_ON_KEY = {
+  viewmaps: ['source'],
+  fields: [
+    'create.condition.dependentField',
+    'edit.condition.dependentField',
+    'visible.condition.dependentField',
+    'update.condition.dependentField',
+    'parsing.db2ui.dependentField',
+    'parsing.ui2db.dependentField',
+    'parsing.device2db.dependentField',
+    'parsing.db2device.dependentField',
+    'read.condition.dependentField',
+    'relation.source',
+    'relation.queryKey',
+    'relation.projectionKey',
+    'relation.localKey',
+    'dbConfig.source',
+    'default.condition.dependentField',
+    'required.condition.dependentField',
+    'check.condition.dependentField',
+    'unique.condition.dependentField',
+  ],
+};
+
+export const REV_TYPE_ENUM = {
+  BOOLEAN: 0,
+  INTEGER: 1,
+  FLOAT: 2,
+  STRING: 3,
+  SELECTION: 4,
+  DATETIME: 5,
+  ONE2MANY: 6,
+  MANY2ONE: 7,
+  MANY2MANY: 8,
+  LINK: 9,
 };

@@ -25,7 +25,7 @@ function removeCommentedConsoleLogs(filePath) {
   // Regular expression to match commented console.log lines
   const updatedContent = fileContent.replace(
     /\/\/\s*console\.log\(.*?\);?/g,
-    ""
+    "",
   );
 
   fs.writeFileSync(filePath, updatedContent, "utf-8");

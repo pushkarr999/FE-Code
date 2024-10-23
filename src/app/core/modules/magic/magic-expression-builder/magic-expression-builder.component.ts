@@ -127,6 +127,52 @@ export class MagicExpressionBuilderComponent implements OnInit {
     canEdit: false,
     stroke: false,
   };
+  footerPolicyUC: { [key: string]: any } = {
+    layout: {
+      x: 0,
+      y: 0,
+      rows: 1,
+      cols: 1,
+    },
+    theme: {
+      '--button-click-color': '#181A1C',
+      '--button-disabled-color': '#636363',
+      '--button-background-color': '#FFFFFF ',
+      '--button-hover-color': '#F8F9FA',
+      '--button-active-color': '#E9ECEF',
+      color: '#326EE9',
+      'border-radius': '4px !important',
+      'padding-inline': '8px',
+    },
+    // theme: {
+    //   'background-color': '#282B2E',
+    //   color: 'red',
+    //   'margin-right': '1rem',
+    // },
+    visible: {
+      isVisible: true,
+      condition: {
+        dependentField: [],
+        expr: '',
+      },
+    },
+    valRepresentation: 2,
+    fIcon: 'saveBlue',
+    label: 'Save',
+    cta: {
+      click: {
+        type: 0,
+        detail: {
+          url: '',
+          view: '',
+        },
+      },
+    },
+    visibility: 1,
+    canEdit: false,
+    stroke: false,
+  };
+  isMagicMode = false;
 
   // expression: any = ['or', ['activity', 'eq', 1], ['location', 'eq', 'mumbai']];
 
@@ -152,6 +198,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
         // this.viewMapKey =
         this.commonService.setNavigationKey(params['key']);
       }
+
+      if (params['magic'] != undefined) this.isMagicMode = true;
     });
     this.getExistingFields();
     this.commonService
@@ -237,7 +285,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //> this.expression=this.elementData['query.userQuery']
     this.expression = jsonToInfix(this.expressionBuilderArray);
     console.log(' saveExpression ', this.expression, this.elementData);
-    this.elementData.element['expr.user'] = this.expression;
+    if (this.isMagicMode) {
+      this.elementData.element['expr.user'] = this.expression;
+    } else {
+      this.elementData.element.fValue = this.expression;
+    }
     this.commonService.setCodeUpdate(this.expression);
     this.dialogRef.close();
     // console.log(
@@ -342,6 +394,8 @@ export class MagicExpressionBuilderComponent implements OnInit {
           label: 1,
           key: 1,
           type: 1,
+          valueType: 1,
+          valueOptions: 1,
           'dbConfig.source': 1,
           query: `dbConfig.source eq ${
             `'` + this.collection + `'`
@@ -381,7 +435,9 @@ export class MagicExpressionBuilderComponent implements OnInit {
         });
         this.isLoading = false;
         // this.expression = this.expression.replaceAll(/\s/g, '');
-        this.expression = this.elementData.element['expr.user'];
+        this.expression = this.isMagicMode
+          ? this.elementData.element['expr.user']
+          : this.elementData.element.fValue;
         console.log('expression', this.expression, this.elementData);
         this.expressionBuilderArray = parseInfixToJSON(this.expression);
         console.log(

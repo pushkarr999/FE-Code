@@ -17,6 +17,7 @@
         (click)="close()"
       ></mat-icon> -->
       <app-magic-button
+        *ngIf="magicModeEnabled"
         (click)="close()"
         [element]="{
           elementType: 9,
@@ -32,21 +33,44 @@
           },
         }"
       ></app-magic-button>
-      <mat-icon
+      <app-button
+        *ngIf="!magicModeEnabled"
+        (click)="close()"
+        [element]="{
+          theme: {
+            color: '#6C757D',
+            '--button-background-color': '#EAF1F8',
+            '--button-hover-color': '#DEE2E6',
+            '--button-click-color': '#CED4DA',
+            '--button-disabled-color': '#636363',
+          },
+          valRepresentation: 2,
+          fIcon: 'modalcross',
+          label: '',
+          visibility: 1,
+          canEdit: false,
+          stroke: false,
+          elementType: 11,
+        }"
+      ></app-button>
+      <!-- <mat-icon
         *ngIf="!magicModeEnabled"
         class="headerCross"
         svgIcon="removeUC"
         (click)="close()"
-      ></mat-icon>
+      ></mat-icon> -->
     </div>
     <!-- X -->
   </div>
 
   <div
     #scrollMe
-    [ngClass]="{ editing: editMode }"
     cdkDropList
-    [ngClass]="magicModeEnabled ? 'popupBody' : 'ucPopupBody'"
+    [ngClass]="{
+      editing: editMode,
+      popupBody: magicModeEnabled,
+      ucPopupBody: !magicModeEnabled,
+    }"
     (cdkDropListDropped)="drop($event)"
     #dropList="cdkDropList"
     [cdkDropListData]="labels"
@@ -129,8 +153,8 @@
               theme: {
                 color: '#30D5C8',
                 'background-color': 'transparent',
-                '--magic-button-hover-color': '#0000001F',
-                '--magic-button-click-color': '#0000003D',
+                '--magic-button-hover-color': '#D5DAE3',
+                '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
               },
             }"
@@ -170,8 +194,8 @@
               theme: {
                 color: '#30D5C8',
                 'background-color': 'transparent',
-                '--magic-button-hover-color': '#0000001F',
-                '--magic-button-click-color': '#0000003D',
+                '--magic-button-hover-color': '#D5DAE3',
+                '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
               },
             }"
@@ -184,7 +208,25 @@
         ></mat-icon> -->
 
           <app-magic-button
-            *ngIf="oneLabel.edit"
+            *ngIf="oneLabel.edit && !magicModeEnabled"
+            (click)="addLabel(oneLabel)"
+            [element]="{
+              elementType: 9,
+              label: '',
+              fIcon: 'tickMark',
+              canEdit: true,
+              theme: {
+                color: '#30D5C8',
+                'background-color': 'transparent',
+                '--magic-button-hover-color': '#D5DAE3',
+                '--magic-button-click-color': '#C4CAD6',
+                '--magic-button-disabled-color': '#636363',
+                stroke: '#6C757D',
+              },
+            }"
+          ></app-magic-button>
+          <app-magic-button
+            *ngIf="oneLabel.edit && magicModeEnabled"
             (click)="addLabel(oneLabel)"
             [element]="{
               elementType: 9,
@@ -197,6 +239,7 @@
                 '--magic-button-hover-color': '#0000001F',
                 '--magic-button-click-color': '#0000003D',
                 '--magic-button-disabled-color': '#636363',
+                stroke: '#E3E6E8',
               },
             }"
           ></app-magic-button>
@@ -235,8 +278,8 @@
               theme: {
                 color: '#30D5C8',
                 'background-color': 'transparent',
-                '--magic-button-hover-color': '#0000001F',
-                '--magic-button-click-color': '#0000003D',
+                '--magic-button-hover-color': '#D5DAE3',
+                '--magic-button-click-color': '#C4CAD6',
                 '--magic-button-disabled-color': '#636363',
               },
             }"
@@ -273,7 +316,7 @@
         (click)="clickInput()"
         (keyup.enter)="addLabel(null)"
         [(ngModel)]="label"
-        placeholder="Enter label"
+        [placeholder]="elementData.placeHolder || 'Enter Label'"
         [ngClass]="magicModeEnabled ? 'placeholder' : 'ucPlaceholder'"
       />
       <div class="allButtons">
@@ -306,8 +349,8 @@
             theme: {
               color: '#30D5C8',
               'background-color': 'transparent',
-              '--magic-button-hover-color': '#0000001F',
-              '--magic-button-click-color': '#0000003D',
+              '--magic-button-hover-color': '#D5DAE3',
+              '--magic-button-click-color': '#C4CAD6',
               '--magic-button-disabled-color': '#636363',
               stroke: '#6C757D',
             },
@@ -346,8 +389,8 @@
             theme: {
               color: '#30D5C8',
               'background-color': 'transparent',
-              '--magic-button-hover-color': '#0000001F',
-              '--magic-button-click-color': '#0000003D',
+              '--magic-button-hover-color': '#D5DAE3',
+              '--magic-button-click-color': '#C4CAD6',
               '--magic-button-disabled-color': '#636363',
             },
           }"

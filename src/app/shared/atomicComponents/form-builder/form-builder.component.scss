@@ -10,6 +10,7 @@
 .formBuilderGridster {
   width: calc(100% - 2rem);
   margin-inline: 1rem !important;
+  // height: 0 !important; //! Don't know why this height is added due to which drop in form-builder is stopped
 }
 .formbuilderFloatingWindow {
   margin-inline: 1rem !important;
@@ -38,10 +39,10 @@
 }
 
 .formTitleNew {
-  font-size: 10.81px;
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 14.06px;
-  color: #212529;
+  line-height: 130%;
+  color: var(--body-title, #212529);
 }
 
 .formIcons {
@@ -122,6 +123,30 @@
   animation-duration: 4s;
 }
 @keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+// .buttonLoader {
+//   margin: 0 auto;
+//   width: 30px;
+//   height: auto;
+//   aspect-ratio: 1;
+//   border-radius: 50%;
+//   background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px
+//       no-repeat,
+//     conic-gradient(#0000 30%, #326ee9);
+//   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
+//   animation: l13 1s infinite linear;
+// }
+
+.saveLoader {
+  width: 12px;
+
+  animation: l13 1s infinite linear;
+}
+@keyframes l13 {
   100% {
     transform: rotate(1turn);
   }

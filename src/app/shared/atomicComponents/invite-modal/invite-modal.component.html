@@ -8,6 +8,28 @@
     ></mat-icon>
   </div>
   <div class="inviteModalBody">
+    <div class="textArea">
+      <!-- <div class="chip" *ngFor="let chip of chips"> -->
+      <!-- <span>{{ chip }}</span>
+        <mat-icon [svgIcon]="'removeUC'" (click)="removeChip(chip)" class="crossIcon"></mat-icon> -->
+      <app-chips
+        [chips]="chips"
+        *ngIf="chips.length > 0"
+        [element]="element"
+        (chipRemoved)="handleChipRemoved($event)"
+      ></app-chips>
+      <!-- </div> -->
+
+      <textarea
+        [(ngModel)]="inputValue"
+        (keydown.enter)="convertToChip($event)"
+        class="input-span"
+        [placeholder]="chips.length > 0 ? '' : 'Type Email and Press Enter'"
+        [ngClass]="{ error: !emailValid }"
+      ></textarea>
+    </div>
+    <!-- <app-textarea [element]="element"></app-textarea> -->
+
     <!-- <app-textarea
         class="textArea"
         (chipAdded)="handleChipAdded($event)"
@@ -15,27 +37,6 @@
         ></app-textarea>
     <app-chips *ngIf="chips && chips.length > 0"
     [chips]="chips"[element]="element"></app-chips> -->
-    <div
-      class="textArea"
-      contenteditable="true"
-      (keydown.enter)="convertToChip($event)"
-    >
-      <div class="chip" *ngFor="let chip of chips">
-        <span>{{ chip }}</span>
-        <mat-icon
-          [svgIcon]="'removeUC'"
-          (click)="removeChip(chip)"
-          class="crossIcon"
-        ></mat-icon>
-      </div>
-      <input
-        [(ngModel)]="inputValue"
-        (keydown.enter)="convertToChip($event)"
-        class="input-span"
-        placeholder="Type and press Enter"
-        [ngClass]="{ error: !emailValid }"
-      />
-    </div>
 
     <!-- <app-dropdown
         class="button"
@@ -43,53 +44,36 @@
               [element]="element"
             ></app-dropdown> -->
     <div class="dropdownContainer">
-      <mat-form-field
-        appearance="outline"
-        class="dropDownInputField"
-        [ngClass]="{
+      <!-- <mat-form-field appearance="outline" class="dropDownInputField" [ngClass]="{
           disabled: !element.canEdit,
-        }"
-      >
+        }">
         <div class="dropdown">
-          <mat-select
-            #dropdown
-            [disabled]="!element.canEdit"
-            [(ngModel)]="element.fValue"
-            (openedChange)="callAPI()"
-            (selectionChange)="callDropDownCta(element)"
-            [placeholder]="'Select a role'"
-          >
-            <mat-option
-              *ngIf="element?.valueOptions?.length == 0"
-              value="null"
-              class="matOptions"
-            >
-              <mat-icon
-                class="iconStyle buttonLoader"
-                [svgIcon]="'buttonLoader'"
-              ></mat-icon>
-              <span *ngIf="element?.valueOptions?.length == 0" class="no-data"
-                >No Data</span
-              >
+          <mat-select #dropdown [disabled]="!element.canEdit" [(ngModel)]="element.fValue" (openedChange)="callAPI()"
+            (selectionChange)="callDropDownCta(element)" [placeholder]="'Select a role'">
+            <mat-option *ngIf="element?.valueOptions?.length == 0" value="null" class="matOptions">
+              <mat-icon class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
+              <span *ngIf="element?.valueOptions?.length == 0" class="no-data">No Data</span>
             </mat-option>
             <div *ngIf="element.valueOptions">
               <div *ngFor="let data of element.valueOptions">
                 <mat-option [value]="data.key" *ngIf="data.label != ''">{{
                   data.label
-                }}</mat-option>
+                  }}</mat-option>
               </div>
             </div>
           </mat-select>
-          <mat-icon
-            class="dropdownIcon"
-            [ngClass]="{
+          <mat-icon class="dropdownIcon" [ngClass]="{
               dropDownOpen: !dropdown.panelOpen,
               dropDownClose: dropdown.panelOpen,
-            }"
-            [svgIcon]="'down'"
-          ></mat-icon>
+            }" [svgIcon]="'down'"></mat-icon>
         </div>
-      </mat-form-field>
+      </mat-form-field> -->
+      <!-- [formControlName]="element['1240'].key" -->
+      <app-dropdown
+        [element]="element"
+        [magicModeEnabled]="magicModeEnabled"
+        class="dropdownElement"
+      ></app-dropdown>
     </div>
   </div>
   <div class="inviteModalFooter">

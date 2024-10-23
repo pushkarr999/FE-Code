@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
@@ -28,6 +34,7 @@ export class TextareaComponent implements ControlValueAccessor {
     private dialog: MatDialog,
     private commonService: CommonService,
   ) {}
+  @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
   chips: string[] = [];
@@ -38,61 +45,108 @@ export class TextareaComponent implements ControlValueAccessor {
   isSelection: boolean = false;
   isCss: boolean = false;
   isCode: boolean = false;
+  inputValue: string = '';
+  emailValid: boolean = true;
+  getModel: string = '';
   @Input() activeTab!: number;
   @Output() chipAdded = new EventEmitter<string>();
   convertToChip(event: Event) {
     const keyboardEvent = event as KeyboardEvent;
-
     if (keyboardEvent.key === 'Enter') {
-      keyboardEvent.preventDefault(); // Prevent default behavior like newline
-      const inputElement = keyboardEvent.target as HTMLTextAreaElement;
+      keyboardEvent.preventDefault();
+
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      const inputElement = keyboardEvent.target as HTMLInputElement;
       const textValue = inputElement.value.trim();
 
-      if (textValue) {
-        this.chipAdded.emit(textValue); // Assuming 'chips' is the array for chips
-        inputElement.value = ''; // Clear the input after converting to chip
+      // Check if input matches email format
+      if (emailPattern.test(textValue)) {
+        this.chips.push(textValue);
+        this.inputValue = ''; // Clear input after adding valid email
+        this.emailValid = true; // Email is valid
+      } else {
+        // Handle invalid email
+        this.emailValid = false; // Flag for error style in template
+        console.log('Invalid email address');
       }
-      console.log('chipssss', this.chips);
     }
   }
 
   openExpressionBuilder() {
-    this.dialog.open(MagicExpressionBuilderComponent, {
-      height: '80%', // 55rem
-      width: '79%', // 35rem
-      panelClass: 'custom-panel-class',
-      data: { element: this.selectedElement },
-    });
+    if (this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
+        height: '80%', // 55rem
+        width: '79%', // 35rem
+        panelClass: 'custom-panel-class',
+        data: { element: this.selectedElement },
+      }) as any;
+    } else if (!this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
+        height: '79.53%', // 55rem
+        width: '79.1%', // 35rem
+        panelClass: '',
+        data: { element: this.selectedElement },
+      }) as any;
+    }
   }
   openCodeEditor() {
-    this.dialog.open(PopupComponent, {
-      height: '55rem', // 55rem
-      width: '35rem', // 35rem
-      data: {
-        buttonLabel: 'Save',
-        buttonIcon: 'save',
-        key: this.element.label,
-        aceType: 'javascript',
-        // theme: '{xyz:abcd}',
-        theme: this.element.fValue,
-        elementType: 6,
-        buttonStyle: {
-          'background-color': '#282B2E !important',
-          height: '2rem !important',
-          width: '5rem !important',
-          color: '#30D5C8',
-          position: 'absolute',
-          right: '1.5rem',
+    if (this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(PopupComponent, {
+        height: '55rem', // 55rem
+        width: '35rem', // 35rem
+        data: {
+          buttonLabel: 'Save',
+          buttonIcon: 'save',
+          key: this.element.label,
+          aceType: 'javascript',
+          // theme: '{xyz:abcd}',
+          theme: this.element.fValue,
+          elementType: 6,
+          buttonStyle: {
+            'background-color': '#282B2E !important',
+            height: '2rem !important',
+            width: '5rem !important',
+            color: '#30D5C8',
+            position: 'absolute',
+            right: '1.5rem',
+          },
+          modalPolicy: this.codeModalPolicy,
+          // toBeUpdated: this.selectedElement['1240.theme'],
         },
-        modalPolicy: this.codeModalPolicy,
-        // toBeUpdated: this.selectedElement['1240.theme'],
-      },
-    });
+      });
+    } else if (!this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(PopupComponent, {
+        height: '44.18rem', // 55rem
+        width: '49rem', // 35rem
+        data: {
+          buttonLabel: 'Save',
+          buttonIcon: 'save',
+          key: this.element.label,
+          aceType: 'javascript',
+          // theme: '{xyz:abcd}',
+          theme: this.element.fValue,
+          elementType: 6,
+          buttonStyle: {
+            '--button-background-color': '#FFFFFF ',
+            '--button-hover-color': '#F8F9FA',
+            '--button-active-color': '#E9ECEF',
+            height: '2rem !important',
+            width: '5rem !important',
+            color: '#326EE9',
+            position: 'absolute',
+            right: '1.5rem',
+            '--body-regular': '#326EE9',
+          },
+          modalPolicy: this.codeModalPolicy,
+          // toBeUpdated: this.selectedElement['1240.theme'],
+        },
+      });
+    }
   }
   openJsonEditor() {
-    this.dialog.open(PopupComponent, {
-      height: '55rem', // 55rem
-      width: '35rem', // 35rem
+    this.dialogRef = this.dialog.open(PopupComponent, {
+      height: '44.18rem', // 55rem
+      width: '49rem', // 35rem
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
@@ -102,12 +156,15 @@ export class TextareaComponent implements ControlValueAccessor {
         theme: this.element.fValue,
         elementType: 6,
         buttonStyle: {
-          'background-color': '#282B2E !important',
+          '--button-background-color': '#FFFFFF ',
+          '--button-hover-color': '#F8F9FA',
+          '--button-active-color': '#E9ECEF',
           height: '2rem !important',
           width: '5rem !important',
-          color: '#30D5C8',
+          color: '#326EE9',
           position: 'absolute',
           right: '1.5rem',
+          '--body-regular': '#326EE9',
         },
         modalPolicy: this.codeModalPolicy,
         // toBeUpdated: this.selectedElement['1240.theme'],
@@ -116,6 +173,7 @@ export class TextareaComponent implements ControlValueAccessor {
   }
   openValOptions(valOptions: any) {
     let action = 'edit';
+
     this.dialog.open(ValOptionsComponent, {
       height: '41.32rem',
       width: '20rem',
@@ -123,6 +181,15 @@ export class TextareaComponent implements ControlValueAccessor {
     });
   }
   ngOnInit() {
+    if (this.element.fValue) {
+      if (typeof this.element.fValue == 'string') {
+        this.getModel = this.element.fValue;
+      } else if (typeof this.element.fValue == 'object') {
+        this.getModel = JSON.stringify(this.element.fValue, null, 2);
+      }
+    } else if (!this.element.fValue) {
+      // this.getModel = this.element.placeHolder + '';
+    }
     if (this.element) {
       this.selectedElement = structuredClone(this.element);
     }
@@ -149,7 +216,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isExpression = false;
         this.isObject = false;
         console.log('IScode is true', this.isCode);
-      } else if (/^view$/.test(this.selectedElement.key)) {
+      } else if (/^(view|access)$/.test(this.selectedElement.key)) {
         this.isObject = true;
         this.isCss = false;
         this.isExpression = false;
@@ -322,9 +389,11 @@ export class TextareaComponent implements ControlValueAccessor {
   };
 
   openModal() {
+    console.log('Modal opened');
     this.newDataSubscription = this.commonService
       .getCodeUpdate()
       .subscribe((newCode: any) => {
+        console.log('this.dialogRef = ', this.dialogRef);
         console.log('Code update...', structuredClone(newCode), typeof newCode);
 
         // this.selectedElement['1240.theme'] = JSON.parse(newCode);
@@ -356,8 +425,9 @@ export class TextareaComponent implements ControlValueAccessor {
           // this.element.fValue = JSON.stringify(structuredClone(newCode));
           this.element.fValue = newCode;
           if (this.isObject) {
-            console.log('it is object');
             this.element.fValue = JSON.parse(newCode);
+            console.log('it is object', typeof newCode);
+            // this.getModel = newCode;
           } else {
             // newCode=this.cssStringToJson(newCode)
             this.selectedElement = {
@@ -399,6 +469,9 @@ export class TextareaComponent implements ControlValueAccessor {
     if (this.isExpression) {
       this.openExpressionBuilder();
     } else if (this.isCode) {
+      if (!this.element.fValue) {
+        this.element.fValue = '';
+      }
       this.openCodeEditor();
     } else if (this.isCss) {
       this.openCssEditor();
@@ -419,9 +492,9 @@ export class TextareaComponent implements ControlValueAccessor {
         // theme = JSON.stringify(theme);
       }
 
-      const openDialog = this.dialog.open(PopupComponent, {
-        height: '55rem', // 55rem
-        width: '35rem', // 35rem
+      this.dialogRef = this.dialog.open(PopupComponent, {
+        height: '44.18rem', // 55rem
+        width: '49rem', // 35rem
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
@@ -431,13 +504,15 @@ export class TextareaComponent implements ControlValueAccessor {
           theme: this.element.fValue,
           elementType: 6,
           buttonStyle: {
-            'background-color': '#282B2E !important',
+            '--button-background-color': '#FFFFFF ',
+            '--button-hover-color': '#F8F9FA',
+            '--button-active-color': '#E9ECEF',
             height: '2rem !important',
             width: '5rem !important',
-            color: '#30D5C8',
-
+            color: '#326EE9',
             position: 'absolute',
             right: '1.5rem',
+            '--body-regular': '#326EE9',
           },
           modalPolicy: this.codeModalPolicy,
           // toBeUpdated: this.selectedElement['1240.theme'],
@@ -493,9 +568,12 @@ export class TextareaComponent implements ControlValueAccessor {
 
     // })
     // }
+    this.dialogRef.afterClosed().subscribe(() => {
+      this.newDataSubscription?.unsubscribe();
+    });
   }
   openCssEditor() {
-    this.dialog.open(PopupComponent, {
+    this.dialogRef = this.dialog.open(PopupComponent, {
       height: '55rem', // 55rem
       width: '35rem', // 35rem
       data: {
@@ -529,6 +607,11 @@ export class TextareaComponent implements ControlValueAccessor {
   valueChanged(value: any) {
     this.onChange(value);
     this.element.fValue = value;
+    if (typeof this.element.fValue == 'object') {
+      this.getModel = JSON.stringify(this.element.fValue, null, 2);
+    } else {
+      this.getModel = this.element.fValue;
+    }
   }
 
   writeValue(input: any) {

@@ -290,7 +290,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           console.log('!! response from updateAPI', fieldViewResult);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(fieldViewResult.data, 'Widget updated successfully'),
+            showAPIStatus(
+              fieldViewResult.data || [{ isSuccess: true }],
+              'Widget updated successfully',
+              'Update',
+            ),
           );
 
           this.commonService.setGraphicData({ isLoading: false, data: null });
@@ -303,7 +307,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Failed to add widget. Please try again.'),
+            showAPIStatus(
+              [],
+              'Failed to add widget. Please try again.',
+              'Update',
+            ),
           );
           console.log('error while updating', error);
         },

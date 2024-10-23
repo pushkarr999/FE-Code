@@ -4,6 +4,9 @@
   flex-wrap: wrap;
   display: flex;
   height: 100%;
+  cursor: pointer;
+  width: 1rem;
+  justify-content: center;
 }
 
 .custom-chip {
@@ -17,4 +20,29 @@
   font-size: var(--chip-font-size);
   font-weight: var(--chip-font-weight);
   line-height: var(--chip-line-height);
+}
+.custom-chips {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  background-color: #ffffff;
+  border: 1px solid #adb5bd;
+  border-radius: 25px;
+  margin: 2px;
+  height: 24px;
+  font-size: 12px;
+  padding-inline-start: 8px;
+}
+.custom-chips:hover {
+  background-color: #f8f9fa;
+}
+.custom-chips:active {
+  background-color: #adb5bd;
+}
+.chipLabel {
+  width: auto;
+  color: #6c757d;
+  max-width: 21ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

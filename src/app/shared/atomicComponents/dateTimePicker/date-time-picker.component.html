@@ -1,22 +1,45 @@
 <div class="dateTimeContainer">
   <label
     class="dateTimeLabel"
-    *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['VALUE']))
+    "
     [ngClass]="{ 'disabled-label': !element.canEdit }"
     >{{ element.label
     }}<span
       *ngIf="
         element.label &&
         element.label.length > 0 &&
-        element.visibility != VISIBILITY_ENUM['VALUE']
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
     >
       : </span
     ><mat-icon
+      class="calenderIcon"
       *ngIf="
         element.label &&
         element.label.length > 0 &&
-        element.visibility != VISIBILITY_ENUM['VALUE']
+        element.help &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "
       [svgIcon]="'tooltip'"
       style="width: 1rem; align-items: center"
@@ -25,25 +48,48 @@
   ></label>
   <mat-form-field
     ngModel
-    class="inputBoxDate small"
+    class="inputBoxDate"
     appearance="outline"
-    [ngClass]="{ maxWidth: element.visibility != VISIBILITY_ENUM['VALUE'] }"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
+    [ngClass]="{
+      maxWidth:
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility != VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility != VISIBILITY_ENUM['VALUE'])),
+      'disabled-input': element.canEdit == false || magicModeEnabled,
+    }"
   >
     <input
       maxlength="25"
-      [(ngModel)]="dateTimeInput"
+      class="inputBoxValue"
+      [ngModel]="formattedDateTime"
+      (ngModelChange)="onDateTimeInputChange($event)"
       matInput
+      (input)="inputChanges($event)"
       [placeholder]="element.placeHolder || ''"
-      [disabled]="magicModeEnabled"
+      [disabled]="magicModeEnabled || element.canEdit == false"
     />
     <mat-icon
       matSuffix
       class="iconStyle"
       mat-icon-button
-      svgIcon="frontArrow"
+      svgIcon="calender"
       (click)="openMatMenu()"
+      [ngClass]="{
+        'disabled-input': element.canEdit == false || magicModeEnabled,
+      }"
       [matMenuTriggerFor]="dateDialog"
-      [ngClass]="{ disabled: magicModeEnabled }"
+      [ngClass]="{ disabled: magicModeEnabled || element.canEdit == false }"
     ></mat-icon>
   </mat-form-field>
 
@@ -60,10 +106,7 @@
         [pickerType]="'calendar'"
         #dt1
       ></owl-date-time-inline>
-      <app-timepicker
-        class="timePicker"
-        [element]="timePicker"
-      ></app-timepicker>
+      <app-timepicker class="timePicker" [element]="element"></app-timepicker>
       <button mat-button class="setButton">Set</button>
     </div>
   </mat-menu>

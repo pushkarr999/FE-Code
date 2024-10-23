@@ -1,12 +1,14 @@
 <div *ngIf="element.fValue !== undefined || element.fIcon !== undefined">
-  <mat-icon
-    *ngIf="element.childs"
-    [svgIcon]="element.fValue || element.fIcon"
-    [customStyle]="element"
-    [matMenuTriggerFor]="menuIcon"
-    (click)="callCta(element)"
-    [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
-  ></mat-icon>
+  <div class="hoverIcon" *ngIf="element.childs">
+    <mat-icon
+      *ngIf="element.childs"
+      [svgIcon]="element.fValue || element.fIcon"
+      [customStyle]="element"
+      [matMenuTriggerFor]="menuIcon"
+      (click)="callCta(element)"
+      [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
+    ></mat-icon>
+  </div>
   <mat-icon
     *ngIf="!element.childs"
     [svgIcon]="element.fValue || element.fIcon"

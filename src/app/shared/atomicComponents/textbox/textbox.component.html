@@ -3,7 +3,14 @@
   <div class="labelAndIcon">
     <label
       class="toggleLabel"
-      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE']"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
       >{{ element.label }}
       <span style="width: 1rem; align-items: end; position: relative"> </span>
@@ -11,24 +18,56 @@
         *ngIf="
           element.label &&
           element.label.length > 0 &&
-          element.visibility != VISIBILITY_ENUM['VALUE']
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility ==
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
         "
       >
         :
       </span></label
     >
     <mat-icon
-      *ngIf="element.visibility != VISIBILITY_ENUM['VALUE'] && element.help"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])) &&
+        element.help
+      "
       [svgIcon]="'tooltip'"
-      style="width: 1rem; height: 1.1rem; align-items: end"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
   <mat-form-field
-    [ngClass]="{ maxWidth: element.visibility != VISIBILITY_ENUM['VALUE'] }"
+    [ngClass]="{
+      maxWidth:
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE'])),
+    }"
     class="textBox small"
     appearance="outline"
-    *ngIf="element.visibility != VISIBILITY_ENUM['LABEL']"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
   >
     <input
       maxlength="25"

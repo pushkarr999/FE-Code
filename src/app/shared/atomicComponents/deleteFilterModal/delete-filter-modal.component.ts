@@ -12,6 +12,7 @@ export class DeleteFilterModalComponent {
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
   // @Input() element!:any;
+  modalType!: string;
 
   btnElement = {
     label: 'Delete',
@@ -28,6 +29,11 @@ export class DeleteFilterModalComponent {
     fIcon: 'magicDelete',
     valRepresentation: 2,
   };
+
+  ngOnInit() {
+    console.log('this.data', structuredClone(this.data));
+    console.log('this.datapart2', structuredClone(this.data));
+  }
 
   modalClose() {
     this.dialogRef.close();

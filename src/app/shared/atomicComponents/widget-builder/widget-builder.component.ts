@@ -137,7 +137,7 @@ export class WidgetBuilderComponent
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = this.widgetData.options;
           this.option = this.unstringifyFormatter(this.option);
-          console.log('1727444159 ', this.option);
+          console.log('$widget options ', this.widgetCardId, this.option);
           if (this.option) this.widget.setOption(this.option);
           else {
             throw new Error('Widget options undefined');
