@@ -82,6 +82,14 @@ export const VAL_REPRESENTATION: EnumInterface = {
   38: 'LABEL_WITH_MULTI_CHECKBOX',
 };
 export const VALREP_FOR_TYPE = {
+  0: 19,
+  1: 11,
+  2: 11,
+  3: 11,
+
+  9: 20,
+  // 10: 'self field',
+  11: 11,
   4: 20,
   6: 20,
   7: 20,
@@ -425,6 +433,8 @@ export const FIELDVIEW_PROPERTIES = [
   'elementType',
   '_id',
   'allowedView',
+  'readSource',
+  'partialEdit',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',

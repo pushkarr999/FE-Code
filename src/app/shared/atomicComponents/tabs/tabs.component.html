@@ -123,6 +123,7 @@
         <div
           class="grid-stack-content grid-content"
           *ngIf="tab.key"
+          id="tab-{{ tab.key }}"
           gs-autoPosition="false"
           (click)="changeTab(tabs[tab.key], tabs[tab.key]['1240'].layout.x)"
           [ngStyle]="{

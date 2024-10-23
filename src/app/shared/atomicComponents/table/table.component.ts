@@ -1335,7 +1335,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
       this.element.fValue.forEach((fV: any) => {
         Object.values(this.columns).forEach((col) => {
-          const valueReturn = parseTypeSelectionAndM2MField(col, fV);
+          const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
           fV[col.key as string] = valueReturn;
         });
       });

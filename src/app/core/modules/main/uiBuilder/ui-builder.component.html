@@ -16,9 +16,11 @@
     overflow:
       gridKey == 'canvasBody'
         ? 'auto'
-        : gridKey == 'navBarBody'
+        : gridKey == 'navBarBody' && !magicModeEnabled
           ? 'visible'
-          : 'hidden',
+          : gridKey == 'navBarBody' && magicModeEnabled
+            ? 'auto'
+            : 'hidden',
   }"
 >
   <div
@@ -40,13 +42,13 @@
   >
     No
     {{
-      id == 'filters'
-        ? ' Filters'
-        : id == 'groupBy'
-          ? ' Groups'
-          : id == 'saved'
-            ? ' Saved Searches'
-            : ' Data'
+      id == "filters"
+        ? " Filters"
+        : id == "groupBy"
+          ? " Groups"
+          : id == "saved"
+            ? " Saved Searches"
+            : " Data"
     }}
   </div>
 

@@ -1047,6 +1047,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       .subscribe((completeViewMap: any) => {
         console.log('!! response from read viewMap in ');
         let sort = completeViewMap.sort;
+        console.log('sort for complete view map', sort);
         // Split the string by spaces
         let sortBy = '';
         let sortOrder = '';
@@ -1694,7 +1695,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           type: 1,
           'dbConfig.source': 1,
           typeId: 1,
-          query: `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`,
+          query: `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}] and state eq 0`,
+          // and relation.source eq 'energyparameters'
         },
       },
       fieldViews: [],

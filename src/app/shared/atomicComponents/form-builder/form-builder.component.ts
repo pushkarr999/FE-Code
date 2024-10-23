@@ -50,6 +50,7 @@ import {
   isNotPresent,
   localToUtc,
   mergeArrayOfObjects,
+  parseTypeSelectionAndM2MField,
   removeFromViewMap,
   showAPIStatus,
   unflattenObject,
@@ -226,7 +227,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.resourceId = this.commonService.getResourceID();
-
+    // console.log(
+    //   'Gridster policy ycilop form-builder ',
+    //   structuredClone(this.gridsterPolicy),
+    // );
     if (
       this.element['1240'].childs !== undefined &&
       this.element['1240'].childs !== null
@@ -379,13 +383,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           ? contentElement.id.substring(0, 8)
           : '';
         let type: string = contentElement
-          ? contentElement.type.substring(0, 8)
+          ? contentElement.type?.substring(0, 8)
           : '';
         let element: any = document.getElementById(this.element.key || '');
         //console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
 
+        console.log('New class stylesss?');
         if (element) {
           //Mouse over/leave event
           const mouseOverHandler = (event: MouseEvent) =>
@@ -402,7 +407,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             mouseleave: mouseLeaveHandler,
           });
         }
-
+        console.log(
+          'Object element id for checking formfieldchangeduetoincorrectdrop',
+          obj.element.id,
+          FORM_FIELDS[obj.element.id],
+          typeof id
+        );
         if (
           FORM_FIELDS[obj.element.id] == true ||
           FORM_FIELDS[obj.element.id].includes(id)
@@ -418,7 +428,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               attributeFilter: ['class'],
             });
           }
-
+          this.formFieldChangeDueToIncorrectDrop = false;
           // Define a new CSS class
           newClassStyles = `
             background: #E7F5E9;
@@ -1073,6 +1083,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let node: GridStackNode = el.gridstackNode || {};
         let newClassStyles = '';
         const newClassName = 'grid-stack-placeholder';
+        this.formFieldChangeDueToIncorrectDrop = false;
         newClassStyles = `
             background: #E7F5E9;
             border: none;
@@ -1081,7 +1092,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         const styleElement = this.renderer.createElement('style');
         styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
 
-        //console.log('This is the grid', this.grid.el);
+        console.log('This is the grid', this.grid.el);
 
         this.renderer.appendChild(this.grid.el, styleElement);
 
@@ -1089,7 +1100,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.commonService.setWidgetDragStart(event, el);
       });
       this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
-        //console.log('entered dragstop placeholder');
+        console.log('entered dragstop placeholder');
         if (
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
@@ -2033,7 +2044,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       // const dateTimeRegex =
                       //   /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} (AM|PM)$/;
                       const dateTimeRegex =
-                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d (AM|PM)$/;
+                        /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d ([Aa][Mm]|[Pp][Mm])$/;
 
                       // Validate the format first using regex
                       if (
@@ -2113,7 +2124,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         }
 
                         // Validate year range (optional, modify as per your requirement)
-                        if (yearNum < 1900 || yearNum > 2500) {
+                        if (yearNum < 1000 || yearNum > 3500) {
                           // console.error('Invalid year');
                           errorMsg = `${policyItem.label}: Invalid Date`;
                         }
@@ -2241,9 +2252,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         }
 
                         // Validate year range (optional, modify as per your requirement)
-                        if (yearNum < 1900 || yearNum > 2500) {
-                          errorMsg = `${policyItem.label}: Invalid year`;
-                        }
+                        // if (yearNum < 900 || yearNum > 2500) {
+                        //   errorMsg = `${policyItem.label}: Invalid year`;
+                        // }
 
                         // If all validations pass, create the Date object
                         let newDate = new Date(yearNum, monthNum - 1, dayNum);
@@ -2265,7 +2276,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       // );
 
                       const timeRegex =
-                        /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
+                        /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
 
                       if (!timeRegex.test(inputValue)) {
                         errorMsg = `${policyItem.label}: Invalid format`;
@@ -2311,9 +2322,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       // Apply AM/PM conversion to 24-hour format
                       let adjustedHours = hoursNum;
 
-                      if (period === 'PM' && hoursNum !== 12) {
+                      if (period.toUpperCase() === 'PM' && hoursNum !== 12) {
                         adjustedHours = hoursNum + 12; // Convert PM hours to 24-hour format
-                      } else if (period === 'AM' && hoursNum === 12) {
+                      } else if (
+                        period.toUpperCase() == 'AM' &&
+                        hoursNum === 12
+                      ) {
                         adjustedHours = 0; // Midnight case (12 AM)
                       }
 
@@ -2332,8 +2346,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       }
                     }
                     if (
-                      policyItem[1240].valRepresentation !=
-                      REV_VAL_REPRESENTATION['TIME_PICKER']
+                      policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['DATE_TIME_PICKER'] ||
+                      policyItem[1240].valRepresentation ==
+                        REV_VAL_REPRESENTATION['DATE_PICKER']
                     ) {
                       inputValue = this.utcToEpoch(inputValue);
                     }
@@ -2349,13 +2365,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   }
                   if (!this.isNumeric(inputValue)) {
                     if (!Number.isNaN(inputValue))
-                      if (inputValue.includes('.')) {
-                        if (errorMsg.length > 0) {
-                          errorMsg += `, ${policyItem.label} , should be an integer`;
-                        } else {
-                          errorMsg += `${policyItem.label} should be an integer`;
+                      if (policyItem.type != 5)
+                        if (inputValue.includes('.')) {
+                          if (errorMsg.length > 0) {
+                            errorMsg += `, ${policyItem.label} , should be an integer`;
+                          } else {
+                            errorMsg += `${policyItem.label} should be an integer`;
+                          }
                         }
-                      }
                     // this.throwError(`not a number ${policyItem.label}`);
                   } else {
                     item[currKey] = parseInt(item[currKey]);
@@ -2542,7 +2559,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       selectedElementDbConfig.collectionType != undefined
     ) {
       if (selectedElementDbConfig.collectionType == true) {
-        updateData.typeId = '00000001';
+        console.log('VIEWMAP TYPE ', this.viewMapType);
+        updateData.typeId = this.viewMapType;
         updateData.viewMapId = this.viewMapId.substring(0, 8);
       } else if (selectedElementDbConfig.collectionType == false) {
         updateData.viewMapId = this.viewMapId.substring(0, 8);
@@ -2624,14 +2642,17 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('OUTPUT OF FETCH  ', result);
-        this.isBodyLoading = false;
 
         Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
-          this.gridsterPolicy[gridKey].fValue =
-            result.result.data[this.gridsterPolicy[gridKey].key + ''];
+          this.gridsterPolicy[gridKey].fValue = parseTypeSelectionAndM2MField(
+            this.gridsterPolicy[gridKey],
+            result.result.data
+          );
+          // result.result.data[this.gridsterPolicy[gridKey].key + ''];
         });
 
         this.addControls();
+        this.isBodyLoading = false;
       },
       (error) => {
         console.log('!! error from read', error);

@@ -196,20 +196,20 @@ $animation_speed: 0.3s !default;
 }
 
 // make those more unique as to not conflict with side panel items, but apply to all column layouts (so not in loop below)
-.grid-stack > .grid-stack-item[gs-y='0'] {
+.grid-stack > .grid-stack-item[gs-y="0"] {
   top: 0px;
 }
-.grid-stack > .grid-stack-item[gs-x='0'] {
+.grid-stack > .grid-stack-item[gs-x="0"] {
   left: 0%;
 }
 
 .gs-#{$columns} > .grid-stack-item {
   width: fixed(calc(100% / $columns));
   @for $i from 1 through ($columns - 1) {
-    &[gs-x='#{$i}'] {
+    &[gs-x="#{$i}"] {
       left: fixed(calc(100% / $columns) * $i);
     }
-    &[gs-w='#{$i + 1}'] {
+    &[gs-w="#{$i + 1}"] {
       width: fixed(calc(100% / $columns) * ($i + 1));
     }
   }

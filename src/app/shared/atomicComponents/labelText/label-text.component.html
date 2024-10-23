@@ -1,12 +1,15 @@
 <!-- labelWithIcon: visibility == 0,
 label: visibility != 0, -->
 <div class="labelContainer">
-  <div class="labelAndIcon" [ngClass]="{
+  <div
+    class="labelAndIcon"
+    [ngClass]="{
       savedlabelIcon: item.key === 'saved',
       chipsWidthTo0:
         item.key === 'filterChipsContainer' ||
         item.key === 'groupByChipsContainer',
-    }" *ngIf="
+    }"
+    *ngIf="
       (item &&
         ((item[1240] &&
           item[1240].visibility !== undefined &&
@@ -20,31 +23,38 @@ label: visibility != 0, -->
             VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
           (item.visibility !== undefined &&
             item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])))
-    ">
-    <label [ngClass]="{
+    "
+  >
+    <label
+      [ngClass]="{
         label: visibility != 0,
-        'disabled-label': !item.canEdit && item.type && item.type==0,
-        cursor: item.canEdit && item.type==0,
+        'disabled-label': !item.canEdit && item.type && item.type == 0,
+        cursor: item.canEdit && item.type == 0,
         savelabel: visibility === 0 && item.key === 'saved',
         chipsLabel:
           item.key === 'filterChipsContainer' ||
           item.key === 'groupByChipsContainer',
-      }" *ngIf="
+      }"
+      *ngIf="
         item &&
         ((item[1240] &&
           item[1240].visibility !== undefined &&
           item[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
           (item.visibility !== undefined &&
             item.visibility !== VISIBILITY_ENUM['VALUE']))
-      " [customStyle]="item" [customToolTip]="
+      "
+      [customStyle]="item"
+      [customToolTip]="
         showToolTip &&
         item.label &&
         (item.label.length > 25 ||
           (item.key === 'saved' && item.label.length > 20))
           ? item.label
           : ''
-      ">{{ item.label
-      }} <span *ngIf="
+      "
+      >{{ item.label }}
+      <span
+        *ngIf="
           item.label &&
           item.label.length > 0 &&
           item &&
@@ -54,9 +64,12 @@ label: visibility != 0, -->
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
             (item.visibility !== undefined &&
               item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
-        ">
+        "
+      >
         :
-      </span></label><mat-icon *ngIf="
+      </span></label
+    ><mat-icon
+      *ngIf="
         element &&
         element.label &&
         element.label.length > 0 &&
@@ -69,25 +82,39 @@ label: visibility != 0, -->
           (element.visibility !== undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
-      " [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
-      [customToolTip]="element.help"></mat-icon>
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
   </div>
-  <label *ngIf="
+  <label
+    *ngIf="
       item &&
       ((item[1240] &&
         item[1240].visibility !== undefined &&
         item[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
         (item.visibility !== undefined &&
           item.visibility != VISIBILITY_ENUM['LABEL']))
-    " [customStyle]="item" [customToolTip]="
+    "
+    [customStyle]="item"
+    [customToolTip]="
       showToolTip && item.label && item.label.length > 25 ? item.label : ''
-    " [ngClass]="{
+    "
+    [ngClass]="{
       labelWithIcon: visibility == 0,
       labelValue: visibility != 0,
-      'disabled-label': !item.canEdit && item.type && item.type==0,
-    }">{{ item.fValue }}</label>
+      'disabled-label': !item.canEdit && item.type && item.type == 0,
+    }"
+    >{{ item.fValue }}</label
+  >
   <span class="copyContainer">
-    <mat-icon (click)="copyClicked(item.label)" *ngIf="item.canBeCopied" class="copyIcon buttonState"
-      [cdkCopyToClipboard]="item.fValue" [svgIcon]="'copy'"></mat-icon>
+    <mat-icon
+      (click)="copyClicked(item.label)"
+      *ngIf="item.canBeCopied"
+      class="copyIcon buttonState"
+      [cdkCopyToClipboard]="item.fValue"
+      [svgIcon]="'copy'"
+    ></mat-icon>
   </span>
 </div>

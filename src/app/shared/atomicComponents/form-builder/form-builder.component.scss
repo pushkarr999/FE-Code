@@ -112,7 +112,7 @@
 }
 .overlayLoader:before,
 .overlayLoader:after {
-  content: '';
+  content: "";
   position: absolute;
   inset: -8px;
   border-radius: 50%;
@@ -152,32 +152,15 @@
     transform: rotate(1turn);
   }
 }
+.fetchLoader {
+  width: 1.5rem;
+  position: absolute;
+  top: calc(50% - 0.75rem);
+  left: calc(50% - 0.75rem);
 
-.overlayDetailLoader {
-  width: 50px;
-  aspect-ratio: 1;
-  top: calc(50% - 25px);
-  left: calc(50% - 25px);
-  border-radius: 50%;
-  border: 8px solid #0000;
-  border-right-color: #326ee9;
-  position: absolute;
-  animation: l24 1s infinite linear;
+  animation: l13 1s infinite linear;
 }
-.overlayDetailLoader:before,
-.overlayDetailLoader:after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  border: inherit;
-  animation: inherit;
-  animation-duration: 2s;
-}
-.overlayDetailLoader:after {
-  animation-duration: 4s;
-}
-@keyframes l24 {
+@keyframes l13 {
   100% {
     transform: rotate(1turn);
   }

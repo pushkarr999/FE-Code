@@ -1232,8 +1232,8 @@ export class ListViewComponent implements OnInit {
           this.createSfgData(this.gridsterPolicy['body']);
         }
 
-        addAffectee(this.gridsterPolicy);
         this.commonService.emitGridster(this.gridsterPolicy);
+        addAffectee(this.commonService);
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),

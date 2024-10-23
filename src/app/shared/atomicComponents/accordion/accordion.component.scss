@@ -27,7 +27,7 @@ spacer {
   background: #e9ecef !important;
 }
 
-.mat-expansion-panel:not([class*='mat-elevation-z']) {
+.mat-expansion-panel:not([class*="mat-elevation-z"]) {
   box-shadow: none;
   border: none;
   border-radius: 0;
@@ -42,7 +42,7 @@ spacer {
 }
 
 .panelTitle {
-  font-family: 'Poppins';
+  font-family: "Poppins";
   font-size: var(--accordion-header-font-size);
   line-height: var(--accordion-header-line-height);
   font-weight: var(--accordion-header-font-weight);

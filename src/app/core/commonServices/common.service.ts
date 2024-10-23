@@ -144,6 +144,8 @@ export class CommonService {
   private filter!: IFilter;
   private itemsPerPage: number | null = null;
   private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
+  private genericGridsterPolicy: { [key: string]: FieldInterface } | null =
+    null;
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
@@ -807,9 +809,14 @@ export class CommonService {
     this.gridsterPolicy = gridsterPolicy;
     this.gridsterListener.next(gridsterPolicy);
   }
-
+  emitGenericGridster(gridsterPolicy: { [key: string]: FieldInterface }) {
+    this.genericGridsterPolicy = gridsterPolicy;
+  }
   getGridsterListener() {
     return this.gridsterListener.asObservable();
+  }
+  getGenericGridsterPolicy() {
+    return this.genericGridsterPolicy;
   }
 
   getGridsterPolicy() {

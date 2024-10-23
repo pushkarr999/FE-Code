@@ -6,7 +6,7 @@
   //   padding-top: 1rem;
   //   padding-left: 1rem;
 }
-input[type='checkbox']:disabled {
+input[type="checkbox"]:disabled {
   pointer-events: none; /* Prevent the checkbox from blocking clicks */
 }
 .checkbox {
@@ -61,7 +61,7 @@ input[type='checkbox']:disabled {
   cursor: pointer;
 }
 
-input[type='checkbox']:hover {
+input[type="checkbox"]:hover {
   background-color: red;
   color: rebeccapurple;
 }

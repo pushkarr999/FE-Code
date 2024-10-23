@@ -37,7 +37,7 @@ export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
 
 export const insertFieldViewsIntoScreenSize = (obj: any) => {
   let keys: string[] = keysToInsertInsideScreen;
-  console.log('Object in insertFieldView ', obj);
+  // console.log('Object in insertFieldView before loop ', structuredClone(obj));
   for (let key of keys) {
     if (!isNotPresent(obj['1240'])) {
       if (obj.key == 'listTable' && key == 'fValue') {
@@ -49,6 +49,14 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
           !isNotPresent(obj[key])
         );
       }
+      if (key == 'childs') {
+        // console.log(
+        //   'Child in fieldview into screen size ',
+        //   obj[key],
+        //   ' structureClone ',
+        //   structuredClone(obj[key])
+        // );
+      }
       if (!isNotPresent(obj[key])) {
         obj['1240'][key] = obj[key];
       } else if (key == 'fValue' && obj['1240'].valRepresentation == 4) {
@@ -56,6 +64,7 @@ export const insertFieldViewsIntoScreenSize = (obj: any) => {
       }
     }
   }
+  console.log('Object in insertFieldView after loop ', structuredClone(obj));
   return obj;
 };
 
@@ -218,6 +227,10 @@ export const makeGridsterPolicy = (
       policy[element].pageNumber = activePage;
     }
     policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
+    // console.log(
+    //   ' fieldview obj in policy update ',
+    //   structuredClone(policy[element])
+    // );
     if (policy[element].childs) {
       let parent = policy[element].label;
       makeGridsterPolicy(
@@ -377,7 +390,10 @@ export const addDataToFvalue = (
   return fValue;
 };
 
-export const addAffectee = (policy: any) => {
+export const addAffectee = (commonService: CommonService) => {
+  const policy: any = commonService.getGridsterPolicy();
+  const genericPolicy: any = commonService.getGenericGridsterPolicy();
+  // console.log('AFFEDT ', policy, genericPolicy);
   // Helper function to recursively traverse policy object
   function traverseFields(fields: any, parentKey: string | null = null) {
     Object.keys(fields).forEach((fieldId) => {
@@ -389,6 +405,13 @@ export const addAffectee = (policy: any) => {
           (dependentKey: string) => {
             // Find the matching key in the whole policy
             addAffecteeToMatchingFields(policy, dependentKey, field.key);
+            if (genericPolicy) {
+              addAffecteeToMatchingFields(
+                genericPolicy,
+                dependentKey,
+                field.key
+              );
+            }
           }
         );
       }
@@ -398,6 +421,9 @@ export const addAffectee = (policy: any) => {
         field.edit.condition.dependentField.forEach((dependentKey: string) => {
           // Find the matching key in the whole policy
           addAffecteeToMatchingFields(policy, dependentKey, field.key);
+          if (genericPolicy) {
+            addAffecteeToMatchingFields(genericPolicy, dependentKey, field.key);
+          }
         });
       }
 
@@ -415,9 +441,10 @@ export const addAffectee = (policy: any) => {
     affecteeKey: string
   ) {
     function searchAndAddAffectee(obj: any) {
+      // console.log('AFFECTEEE key ', affecteeKey, dependentKey, policy);
       Object.keys(obj).forEach((fieldId) => {
         const field = obj[fieldId];
-
+        // console.log('AFFeTCEE code ', field.key, affecteeKey);
         // Check if the key matches the dependentKey
         if (field.key === dependentKey) {
           if (!field.affectee) {
@@ -1917,11 +1944,14 @@ export function applyAffectee(
   commonService: CommonService
 ) {
   const gridsterPolicy = commonService.getGridsterPolicy() as any;
+  const genericGridtserPolicy = commonService.getGenericGridsterPolicy() as any;
   console.log(
     'Inside apply affectee ',
     affectee,
     ' gridster policy ',
-    gridsterPolicy
+    gridsterPolicy,
+    ' generic gridtser policy ',
+    genericGridtserPolicy
   );
   for (let aff of affectee) {
     if (!!gridsterPolicy['header'])
@@ -1930,6 +1960,31 @@ export function applyAffectee(
       expressionEvalution(gridsterPolicy, gridsterPolicy['body'], aff);
     if (!!gridsterPolicy['footer'])
       expressionEvalution(gridsterPolicy, gridsterPolicy['footer'], aff);
+
+    if (genericGridtserPolicy) {
+      console.log(
+        'checking in generic gridtser policy ',
+        genericGridtserPolicy
+      );
+      if (!!genericGridtserPolicy['header'])
+        expressionEvalution(
+          genericGridtserPolicy,
+          genericGridtserPolicy['header'],
+          aff
+        );
+      if (!!genericGridtserPolicy['body'])
+        expressionEvalution(
+          genericGridtserPolicy,
+          genericGridtserPolicy['body'],
+          aff
+        );
+      if (!!genericGridtserPolicy['footer'])
+        expressionEvalution(
+          genericGridtserPolicy,
+          genericGridtserPolicy['footer'],
+          aff
+        );
+    }
   }
 }
 
@@ -2036,6 +2091,7 @@ export function parseTypeSelectionAndM2MField(
 ) {
   console.log('Parse type selection and m2m field element ', element);
   console.log('Parse type selection and m2m field value ', value);
+  console.log('Parse type selection and m2m field table ', table);
   if (
     element[1240] != undefined &&
     element[1240].valRepresentation != undefined
@@ -2403,4 +2459,23 @@ export function mergeOldandNewValue(oldValue: any, newValue: any) {
     });
   });
   return newObject;
+}
+
+export function changeDataInPolicy(obj: any, data: any) {
+  const policyKeys = Object.keys(obj);
+  const dataKeys = Object.keys(data);
+  console.log('$socket keys ', policyKeys, dataKeys);
+
+  policyKeys.forEach((policyKey) => {
+    const field = obj[policyKey];
+    if (dataKeys.includes(field.key)) {
+      // obj[policyKey].fValue=data[obj[policyKey]key];
+      console.log('$socket fvalue ', field.key);
+      field.fValue = data[field.key];
+      field['1240'].fValue = data[field.key];
+    }
+    if (field.hasOwnProperty('childs')) {
+      changeDataInPolicy(field.childs, data);
+    }
+  });
 }

@@ -329,7 +329,9 @@
     </ng-container>
   </div>
   <div *ngIf="isBodyLoading" class="overlay">
-    <div class="overlayDetailLoader"></div>
-    <!-- <mat-icon class="iconStyle buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon> -->
+    <!-- <div class="overlayDetailLoader"></div> -->
+    <!-- <mat-icon class="overlayDetailLoader" [svgIcon]="'buttonLoader'"></mat-icon> -->
+
+    <mat-icon [svgIcon]="'smallLoader'" class="fetchLoader"></mat-icon>
   </div>
 </form>

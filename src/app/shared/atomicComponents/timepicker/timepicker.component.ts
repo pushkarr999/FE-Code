@@ -76,7 +76,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       console.log(
         'timeeeeeee2',
         this.element.fValue,
-        typeof this.element.fValue
+        typeof this.element.fValue,
       );
       // this.element.fValue = 0;
     } else if (this.element.fValue > 86401) {
@@ -91,7 +91,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'timee',
       structuredClone(this.element.fValue),
-      typeof this.element.fValue
+      typeof this.element.fValue,
     );
     // const date = new Date(this.element.fValue)
     // let date = new Date(this.element.fValue);
@@ -107,7 +107,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeOffset,
       this.element.fValue,
       typeof this.element.fValue,
-      this.timeInput
+      this.timeInput,
     );
 
     this.calcTime();
@@ -121,7 +121,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'utimeeupdate',
       this.element.fValue,
-      typeof this.element.fValue
+      typeof this.element.fValue,
     );
   }
 
@@ -129,7 +129,13 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log('Input element changed');
 
     if (changes['element']) {
-      console.log('Input element changed:', changes['element'].currentValue);
+      console.log(
+        'Input element changed:',
+        changes['element'].currentValue,
+        this.element.fValue,
+        typeof this.element.fValue,
+        this.timeInput,
+      );
       // Handle the change as needed
       if (
         this.element.fValue instanceof Date ||
@@ -241,7 +247,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeInput,
       this.element.fValue,
       'herrrrrrre',
-      this.element.fValue
+      this.element.fValue,
     );
     let timeString = `${this.hours}:${this.minutes}:${this.secs} ${this.meridian}`;
     const [time, period] = timeString.split(' '); // Split into time and period (AM/PM)
@@ -249,12 +255,13 @@ export class TimepickerComponent implements ControlValueAccessor {
       .split(':')
       .map((part) => String(part).padStart(2, '0'))
       .join(':');
-    const formattedTimestring = `${formattedTime} ${period}`;
+    const formattedTimestring = `${formattedTime} ${period.toUpperCase()}`;
     this.onChange(formattedTimestring);
   }
 
   validateAM(event: any) {
     const value = event.target.value.toUpperCase(); // Convert the whole input value to uppercase
+    // this.meridian = value;
 
     // Prevent input if the length exceeds 2 or the value is not valid
     if (
