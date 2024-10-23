@@ -2264,43 +2264,35 @@ export function fixLayoutWithScreenSize(
   function processElement(element: any): number {
     let totalRows = 0;
     let currentY = 0;
-
     // Check visibility of the current element
     if (element.visible && !element.visible.isVisible) {
       return totalRows; // Skip hidden elements
     }
-
     // Fetch rowConfig based on valRepresentation
     const rowConfig =
       rowsBasedOnValRepresentation[
         element[screenSize]?.valRepresentation || element.valRepresentation
       ];
-
-    // If `useChilds` is true, calculate rows based on children
+    // If useChilds is true, calculate rows based on children
     if (rowConfig?.useChilds && element.childs) {
       let childRows = 0;
-
       // Recursively process child elements if they exist
       for (const childKey in element.childs) {
         const child = element.childs[childKey];
         const childRowCount = processElement(child); // Process child recursively
-
         // Ensure the screen size object exists before updating the layout
         if (!child[screenSize]) {
           child[screenSize] = { layout: {} };
         }
-
         // Update child's y position
         child[screenSize].layout.y = currentY;
         currentY += childRowCount;
         childRows += childRowCount;
       }
-
       totalRows = childRows; // Set parent's totalRows to the sum of its children's rows
     } else {
-      // Adjust rows based on valRepresentation or valueOptions if `useChilds` is false
+      // Adjust rows based on valRepresentation or valueOptions if useChilds is false
       let newRowValue = element[screenSize]?.layout.rows;
-
       if (rowConfig && !isNotPresent(newRowValue)) {
         if (
           rowConfig.useValOptions &&
@@ -2312,7 +2304,6 @@ export function fixLayoutWithScreenSize(
           newRowValue = rowConfig.rows; // Use the pre-defined rows from the config
         }
       }
-
       // Update rows only if different, and add to changedElements
       if (typeof newRowValue == 'object') {
         if (element[screenSize]?.layout.rows !== newRowValue.rows) {
@@ -2325,35 +2316,67 @@ export function fixLayoutWithScreenSize(
           changedElements.push(element);
         }
       }
-
       totalRows += newRowValue; // Add the element's rows to the total if it has no children
     }
-
     return totalRows;
   }
-
   let currentY: any = {
     0: 0,
     1: 0,
   };
-  // Process each element in the layout for the given screen size
+  //sort according to y
+  let elementWithX0: any = {};
+  let elementWithX1: any = {};
   for (const elementKey in layoutData) {
+    const element = layoutData[elementKey][screenSize];
+    if (element.layout.x == 0) {
+      elementWithX0[elementKey] = element;
+    } else if (element.layout.x == 1) {
+      elementWithX1[elementKey] = element;
+    }
+  }
+  let objectKeys0 = Object.keys(elementWithX0).sort((a, b) => {
+    const valueA = elementWithX0[a].layout.y;
+    const valueB = elementWithX0[b].layout.y;
+    return valueA - valueB;
+  });
+  let objectKeys1 = Object.keys(elementWithX1).sort((a, b) => {
+    const valueA = elementWithX1[a].layout.y;
+    const valueB = elementWithX1[b].layout.y;
+    return valueA - valueB;
+  });
+  // Process each element in the layout for the given screen size
+  for (const elementKey of objectKeys1) {
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
-
     if (element && element.layout) {
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
       const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
-
       // Update parent's rows based on children or valRepresentation
       if (element.layout.rows != totalRows) {
         changedElements.push(element);
-
         element.layout.rows = totalRows;
       }
-
+      element.layout.y = currentY[element.layout.x];
+      maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
+      currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+    }
+  }
+  for (const elementKey of objectKeys0) {
+    const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
+    if (element && element.layout) {
+      const childRows = processElement(layoutData[elementKey]); // Process each parent element
+      // const childKeys = Object.keys(element.childs);
+      // const childKeyLength = childKeys?.length || 1;
+      let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
+      const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
+      // Update parent's rows based on children or valRepresentation
+      if (element.layout.rows != totalRows) {
+        changedElements.push(element);
+        element.layout.rows = totalRows;
+      }
       element.layout.y = currentY[element.layout.x];
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
       currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
