@@ -71,6 +71,16 @@ export class CommonService {
 
   canvasStates: { [key: string]: boolean } = {};
 
+  genericViewInformation: any = {
+    fields: [],
+    fieldViews: [],
+    data: {},
+  };
+  typeSpecificViewInformation: any = {
+    fields: [],
+    fieldViews: [],
+    data: {},
+  };
   // selectedOrgId!: string;
   // userId!: string;
   // roleId!: string;
@@ -161,6 +171,32 @@ export class CommonService {
   getWidgetPolicies() {
     return this.widgetPolicies;
   }
+  setViewInformation(
+    fields: FieldInterface[],
+    fieldView: FieldInterface[],
+    data: any,
+    isGeneric: boolean,
+  ) {
+    if (isGeneric) {
+      this.genericViewInformation = {
+        fields: fields,
+        fieldViews: fieldView,
+        data: data,
+      };
+    } else {
+      this.typeSpecificViewInformation = {
+        fields: fields,
+        fieldViews: fieldView,
+        data: data,
+      };
+    }
+  }
+  getAllViewInformation() {
+    return {
+      generic: this.genericViewInformation,
+      typeSpecific: this.typeSpecificViewInformation,
+    };
+  }
 
   setCanvasState(key: string, value: boolean) {
     this.canvasStates[key] = value;
@@ -213,6 +249,13 @@ export class CommonService {
 
   setGlobalFormNewValue(formKey: string, value: any) {
     this.globalFormValue.newValue[formKey] = structuredClone(value);
+  }
+
+  resetGlobalFormValue() {
+    this.globalFormValue = {
+      oldValue: {},
+      newValue: {},
+    };
   }
 
   setGraphicData(value: { isLoading: boolean; data: any }) {

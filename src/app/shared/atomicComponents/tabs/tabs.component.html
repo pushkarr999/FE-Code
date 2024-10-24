@@ -107,7 +107,11 @@
   ></app-form-builder>
 </div>
 
-<mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
+<mat-menu
+  class="hamburgerMenu"
+  #hamburgerMenu="matMenu"
+  (closed)="handleClose()"
+>
   <div class="scrollbar">
     <div class="hamburgerOptions grid-stack editable" id="hamburger">
       <div

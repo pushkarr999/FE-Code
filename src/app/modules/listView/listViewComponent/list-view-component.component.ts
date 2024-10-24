@@ -1121,6 +1121,7 @@ export class ListViewComponent implements OnInit {
               this.gridsterPolicy['header'][headerKey],
             );
             if (
+              this.gridsterPolicy['header'][headerKey]['1240'] != undefined &&
               this.gridsterPolicy['header'][headerKey]['1240']
                 .valRepresentation == 24
             ) {
@@ -1360,21 +1361,11 @@ export class ListViewComponent implements OnInit {
   addResourceModal(element: any) {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
-      const deleteDialog = this.dialog.open(AddRecourceModalComponent, {
+      const openDialog = this.dialog.open(AddRecourceModalComponent, {
         height: '75vh',
         width: '60vw',
         data: element,
       });
-
-      // deleteDialog.afterClosed().subscribe((result: any) => {
-      //   if (!!result && result.action === 'delete') {
-      //     console.log(
-      //       'query to be deleted...',
-      //       structuredClone(result.element)
-      //     );
-      //     this.commonService.updateDeleteFilterListener(result.element);
-      //   }
-      // });
     }
   }
   inviteModal(element: any) {

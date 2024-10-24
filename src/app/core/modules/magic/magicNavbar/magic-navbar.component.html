@@ -70,7 +70,7 @@
         }"
         class="title"
       >
-        New Field
+        Fields
       </div>
 
       <div
@@ -110,11 +110,11 @@
 
       <div class="existingfieldArea">
         <!-- <div class="title">Existing Fields</div> -->
-        <app-magic-accordions
+        <!-- <app-magic-accordions
           [label]="'Existing Fields'"
           *ngIf="!isLoading && existingFieldList.length > 0"
           [existingFieldList]="existingFieldList"
-        ></app-magic-accordions>
+        ></app-magic-accordions> -->
       </div>
     </div>
 
@@ -130,17 +130,9 @@
           [element]="item"
           (input)="viewNameChange($event)"
         ></app-magic-textbox>
+
         <app-magic-dropdown
-          *ngIf="
-            item.valRepresentation == 20 && item.isVisible && isTypeCollection
-          "
-          (selectEmitter)="changeType($event, item.key + '')"
-          [element]="item"
-        ></app-magic-dropdown>
-        <app-magic-dropdown
-          *ngIf="
-            item.valRepresentation == 20 && item.isVisible && !isTypeCollection
-          "
+          *ngIf="item.valRepresentation == 20 && item.isVisible"
           (selectEmitter)="changeType($event, item.key + '')"
           [element]="item"
         ></app-magic-dropdown>

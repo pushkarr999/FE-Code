@@ -643,6 +643,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'fieldsDefault',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fieldsDefault.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'fields',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/fields.svg', //svg resource

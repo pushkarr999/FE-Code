@@ -45,6 +45,8 @@ import {
 } from 'gridstack';
 import { KeyValue } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { AddRecourceModalComponent } from '../addResourceModal/add-recource-modal.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-table',
@@ -78,6 +80,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
   autoResizeSubscription!: Subscription;
+  subscription!: Subscription;
   tableDataLoader!: Subscription;
   widgetDeletedSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
@@ -134,6 +137,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
+    private dialog: MatDialog,
   ) {}
 
   dynamicallyAddedStyle!: any;
@@ -966,6 +970,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.setGridsterOptions();
     this.magicModeEnabled = this.commonService.getMagicMode();
 
+    this.subscription = this.commonService
+      .getCtaListener()
+      .subscribe((element: FieldInterface) => {
+        if (element.cta) {
+          if (element.cta['click']?.type == 0) {
+            this.ctaFunctionCaller(element);
+          }
+        }
+      });
+
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
@@ -1238,47 +1252,64 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 action: 'create',
               };
             } else if (dropId == 'newFields') {
-              data = NEW_FIELDS_DATA[id];
-              data[0].dbConfig.source = this.collection;
-              item = {
-                data: data,
-                action: 'create',
-              };
-            } else if (dropId == 'existingField') {
-              let label = obj.element.getAttribute('label');
-              let key = obj.element.getAttribute('key');
-              let id = obj.element.getAttribute('field_id');
-              item = {
-                label,
-                action: 'existingFields',
-                key,
-                _id: id,
-                field_id: id,
-              };
+              if (id != '15') {
+                data = NEW_FIELDS_DATA[id];
+                data[0].dbConfig.source = this.collection;
+                item = {
+                  data: data,
+                  action: 'create',
+                };
+
+                let itemComponent = {
+                  x:
+                    parseInt(droppedOver.x) +
+                    parseInt(droppedOver.w) -
+                    emptySpaces * this.emptyColumnsInTable,
+                  y: parseInt(droppedOver.y),
+                  cols: 5,
+                  rows: 1,
+                };
+
+                console.log('This is the itemcomponent', itemComponent);
+
+                if (data.length > 0 || item.key !== undefined) {
+                  this.onEmptyCellTable(item, itemComponent);
+                  this.fieldDropped = true;
+                }
+              } else {
+                data = NEW_FIELDS_DATA[id][0];
+                data['collection'] = this.collection;
+                data['isFieldList'] = true;
+
+                data['gridKey'] = this.gridKey;
+                data['layout'] = {
+                  x:
+                    parseInt(droppedOver.x) +
+                    parseInt(droppedOver.w) -
+                    emptySpaces * this.emptyColumnsInTable,
+                  y: parseInt(droppedOver.y),
+                  cols: 5,
+                  rows: 1,
+                };
+                const openDialog = this.dialog.open(AddRecourceModalComponent, {
+                  height: '75vh',
+                  width: '60vw',
+                  data: data,
+                });
+              }
             }
-
-            console.log(
-              'Dropped over this',
-              this.sortedPreviousStateOfGridHashMapForResize,
-              droppedOver.id,
-              emptySpaces,
-            );
-            let itemComponent = {
-              x:
-                parseInt(droppedOver.x) +
-                parseInt(droppedOver.w) -
-                emptySpaces * this.emptyColumnsInTable,
-              y: parseInt(droppedOver.y),
-              cols: 5,
-              rows: 1,
-            };
-
-            console.log('This is the itemcomponent', itemComponent);
-
-            if (data.length > 0 || item.key !== undefined) {
-              this.onEmptyCellTable(item, itemComponent);
-              this.fieldDropped = true;
-            }
+            // } else if (dropId == 'existingField') {
+            //   let label = obj.element.getAttribute('label');
+            //   let key = obj.element.getAttribute('key');
+            //   let id = obj.element.getAttribute('field_id');
+            //   item = {
+            //     label,
+            //     action: 'existingFields',
+            //     key,
+            //     _id: id,
+            //     field_id: id,
+            //   };
+            // }
 
             // console.log('Removed widget that was dragged out of grid:', id);
             // console.log('Added widget in dropped grid:', previousWidget.el?.id);
@@ -1311,16 +1342,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
-        // if (element) {
-        //   //Minus 6 because the vertical scroll is of that width
-        //   let width = this.originalWidthBeforeStart;
-        //   let widthScroll = Math.ceil(
-        //     (this.totalColumnsInTable * width) / this.viewPortColumns
-        //   );
-        //   this.renderer.setStyle(element, 'width', `${widthScroll}px`);
-        // }
-        // this.grid.column(this.totalColumnsInTable, 'none');
-        // this.grid.compact();
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
@@ -1630,6 +1651,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.widgetDeletedSubscription.unsubscribe();
     this.magicModeToggleSubscription &&
       this.magicModeToggleSubscription.unsubscribe();
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
     if (this.grid) {
       this.grid.destroy(false);
     }
@@ -2422,7 +2446,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               ToasterComponent,
               showAPIStatus(
                 fieldViewResult.data || [{ isSuccess: true }],
-                fieldViewResult.data,
+                fieldViewResult.message,
                 'Update',
               ),
             );
@@ -2776,6 +2800,40 @@ export class TableComponent implements OnChanges, AfterViewInit {
           },
         );
       }
+    }
+  }
+
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+
+        switch (functionName) {
+          case 'addExistingField':
+            this.addExistingField(element);
+            break;
+        }
+      }
+    }
+  }
+
+  addExistingField(element: any) {
+    let cta = element.cta;
+    let gridKey = cta?.click?.detail?.gridKey;
+    let layout = cta?.click?.detail?.layout;
+
+    if (gridKey == this.gridKey) {
+      console.log('This is the field', element);
+      let data = cta?.click?.detail?.data;
+      let item = {
+        label: data.label,
+        action: 'existingFields',
+        key: data.key,
+        _id: data._id,
+        field_id: data._id,
+      };
+      this.onEmptyCellTable(item, layout);
+      this.fieldDropped = true;
     }
   }
 }

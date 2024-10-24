@@ -388,7 +388,7 @@ export class DropdownComponent
   }
   writeValue(input: any) {
     this.element.fValue = input;
-    // this.dropdownValue = input;
+    this.dropdownValue = input;
     console.log('$dropdownd writeValue fvalue', this.dropdownValue);
   }
 

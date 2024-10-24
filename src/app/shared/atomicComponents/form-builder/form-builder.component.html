@@ -6,8 +6,14 @@
       <mat-icon
         *ngIf="!isLoading"
         [ngStyle]="{
-          cursor: magicModeEnabled ? 'default' : 'pointer',
-          stroke: magicModeEnabled ? '#6C757D' : '#6C757D',
+          cursor:
+            magicModeEnabled || resourceId == 'addRecord'
+              ? 'not-allowed'
+              : 'pointer',
+          stroke:
+            magicModeEnabled || resourceId == 'addRecord'
+              ? '#DEE2E6'
+              : '#6C757D',
         }"
         [svgIcon]="'save'"
         [customStyle]="formTheme"

@@ -881,6 +881,22 @@ export const NEW_FIELDS_DATA: DataInterface = {
       },
     },
   ],
+
+  15: [
+    {
+      isVisible: true,
+      '1240': {
+        visibility: 1,
+
+        valRepresentation: 11,
+
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
 };
 
 export const NEW_COMPONENT_DATA: DataInterface = {
@@ -909,6 +925,31 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
       partialEdit: true,
       readSource: 0,
+    },
+  ],
+  1: [
+    {
+      type: 101,
+      // key: 'FORM1' + Math.random() * 10000000,
+      dbConfig: {
+        source: 'navbars',
+        index: false,
+        primaryKey: '_id',
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 15,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 20,
+          cols: 12,
+        },
+      },
     },
   ],
   3: [
@@ -970,13 +1011,20 @@ export const NAVBAR_FIELDS: DataInterface = {
   components: ['3'],
   existingField: true,
 };
+
+export const UI_BUILDER_FIELDS: DataInterface = {
+  newFields: [],
+  components: ['1'],
+  existingField: false,
+};
+
 export const ACCORDION_FIELDS: DataInterface = {
   newFields: ['0', '12'],
   components: [],
   existingField: true,
 };
 export const FORM_FIELDS: DataInterface = {
-  newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+  newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15'],
   components: [],
   existingField: true,
 };
@@ -994,21 +1042,21 @@ export const FILTER_FIELDS: DataInterface = {
 };
 
 export const GROUPBY_FIELDS: DataInterface = {
-  newFields: [],
+  newFields: ['15'],
   components: [],
   existingField: true,
 };
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], [], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
+  list: [[], ['15'], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
   detail: [
     ['0', '1', '4'],
-    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
   ],
-  search: [[], ['14'], [0, 7, 4]],
-  navbar: [['3'], ['12'], [12]],
+  search: [[], ['14', '15'], [0, 7, 4]],
+  navbar: [['3'], ['12', '15'], [12]],
   flow: [[], []],
 };
 
@@ -1323,6 +1371,12 @@ export const NEW_FIELD_LIST: any = [
     help: 'Filter',
     defaultDisabled: true,
     id: 14,
+  },
+  {
+    icon: 'expressionAdd',
+    help: 'Existing Fields',
+    defaultDisabled: true,
+    id: 15,
   },
 ];
 

@@ -98,7 +98,7 @@
   <mat-menu
     class="dateTimeDialog"
     #dateDialog="matMenu"
-    xPosition="after"
+    xPosition="before"
     (close)="closeMenu()"
   >
     <div
@@ -111,7 +111,10 @@
         [pickerType]="'calendar'"
         #dt1
       ></owl-date-time-inline>
-      <app-timepicker class="timePicker" [element]="element"></app-timepicker>
+      <app-timepicker
+        class="timePicker"
+        [element]="timeElement"
+      ></app-timepicker>
       <button mat-button class="setButton">Set</button>
     </div>
   </mat-menu>

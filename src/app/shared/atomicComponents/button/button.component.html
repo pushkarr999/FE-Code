@@ -1,5 +1,6 @@
 <button
   *ngIf="
+    !isMagicMode &&
     element.childs == undefined &&
     (element.valRepresentation || element['1240'].valRepresentation)
   "
@@ -68,9 +69,10 @@
     [svgIcon]="'buttonLoader'"
   ></mat-icon>
 </button>
+<!-- {{element.stroke}} -->
 <label
   *ngIf="
-    element.childs == undefined && isMagicMode && element.valRepresentation
+    isMagicMode && element.childs == undefined && element.valRepresentation
   "
   class="buttonStyle"
   style="border-radius: 0%; width: auto"
@@ -82,11 +84,11 @@
     strokeClass: element.stroke,
     iconRegular: !element.stroke,
     closeButtonStroke: ELEMENT_TYPES[elementType] === 'ICON_BUTTON',
-    noStroke: !element.stroke,
     modalButton:
       VAL_REPRESENTATION[element.valRepresentation] == 'MODAL_BUTTON',
   }"
 >
+  <!-- noStroke: !element.stroke, -->
   <mat-icon
     class="iconStyle"
     [ngClass]="[
