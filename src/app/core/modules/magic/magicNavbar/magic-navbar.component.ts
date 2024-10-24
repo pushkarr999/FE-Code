@@ -856,16 +856,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
         if (this.resourceId == undefined) {
           typeData.unshift({ _id: '00000000' });
-          console.log('typeData ', typeData);
           this.commonService.setTriggerGetViewMap(typeData);
         }
-        // value.isLoading = false;
       },
       (err: any) => {
-        console.log('$PROPERTY: ', this.viewMapTabProperties);
-
         this.viewMapTabProperties.forEach((property) => {
-          console.log('$PROPERTY: ', property);
           if (property.key == 'type') {
             property.isVisible = false;
           }
@@ -873,6 +868,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     );
   }
+
   changeType(event: any, key: string) {
     console.log('event:', event);
     if (key == 'type') {
@@ -1060,10 +1056,11 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.completeViewMap = completeViewMap;
         this.ViewMapArray.push(completeViewMap);
         this.viewMapTabProperties.forEach((field) => {
-          // if (field.key == 'name') {
-          //   field.fValue = completeViewMap.name;
-          // } else if (field.key == 'type') {
-          // field.fValue = completeViewMap[field.key as string];
+          if (field.key == 'name') {
+            field.fValue = completeViewMap.name;
+          }
+          // else if (field.key == 'type') {
+          // // field.fValue = completeViewMap[field.key as string];
 
           if (field.key == 'sortBy') {
             field.fValue = sortBy;
