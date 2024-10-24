@@ -631,7 +631,7 @@ export class UiBuilderComponent {
                         // this.commonService.setUpdate(this.viewMap);
 
                         this.grid.removeWidget(widget);
-
+                        this.commonService.changePage(0);
                         // if (element._id == objectKeys[objectKeys.length - 1]) {
                         //   if (this.element._id)
                         //     this.commonService.setHandleFormDelete(

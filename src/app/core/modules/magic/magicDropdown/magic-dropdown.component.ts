@@ -17,6 +17,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class MagicDropdownComponent implements OnChanges {
   @Input() element!: FieldInterface;
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
+
   ngOnInit() {
     console.log(
       'property property of accordion ',

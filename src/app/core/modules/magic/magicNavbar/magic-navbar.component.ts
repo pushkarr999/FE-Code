@@ -522,7 +522,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       placeholder: 'Sort by',
       valRepresentation: 20,
       canEdit: true,
-      isVisible: this.isDetailPage,
+      isVisible: this.isListPage,
       valueOptions: [],
     },
     {
@@ -532,7 +532,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'Sort Order',
       valRepresentation: 20,
       canEdit: true,
-      isVisible: this.isDetailPage,
+      isVisible: this.isListPage,
       valueOptions: [
         {
           key: '1',
@@ -950,6 +950,26 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       });
     this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        this.isDetailPage = this.router.url.includes('detail?');
+        this.isNavBarPage = this.router.url.includes('navbar?');
+        this.isListPage = this.router.url.includes('list?');
+
+        if (this.isDetailPage) {
+          if (this.isTypeCollection) {
+            this.viewMapTabProperties[0].isVisible = true;
+          } else {
+            this.viewMapTabProperties[0].isVisible = false;
+          }
+          this.viewMapTabProperties[2].isVisible = false;
+          this.viewMapTabProperties[3].isVisible = false;
+        }
+
+        if (this.isListPage) {
+          this.viewMapTabProperties[0].isVisible = false;
+          this.viewMapTabProperties[2].isVisible = true;
+          this.viewMapTabProperties[3].isVisible = true;
+        }
+
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
           if (this.router.url.includes('navbar')) {
@@ -1041,8 +1061,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.getCompleteViewMapSubscription = this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
-        console.log('!! response from read viewMap in ');
         let sort = completeViewMap.sort;
+        console.log('!! response from read viewMap in ', sort);
         // Split the string by spaces
         let sortBy = '';
         let sortOrder = '';

@@ -130,12 +130,9 @@
           [element]="item"
           (input)="viewNameChange($event)"
         ></app-magic-textbox>
+
         <app-magic-dropdown
-          *ngIf="
-            item.valRepresentation == 20 &&
-            item.isVisible &&
-            (isTypeCollection || item.key != 'type')
-          "
+          *ngIf="item.valRepresentation == 20 && item.isVisible"
           (selectEmitter)="changeType($event, item.key + '')"
           [element]="item"
         ></app-magic-dropdown>
