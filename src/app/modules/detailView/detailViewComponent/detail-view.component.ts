@@ -167,6 +167,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   widgetDeleteSubscription!: Subscription;
 
   getViewMapResult!: any;
+  viewMapDataArray: any = [];
 
   ngOnInit(): void {
     console.log('Detail View is not init');
@@ -174,17 +175,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
     }
-    setTimeout(() => {
-      //! HARDCODE FOR ADD RECORD
-      // if (this.resourceId == 'addRecord') {
-      //   this.getViewMap('00000000', true, false);
-      // } else if (this.resourceId == 'addResource') {
-      //   this.getViewMap('00000000', true, false, true);
-      //   this.getViewMap(this.resourceType, false, false, true);
-      // } else {
-      //   this.getViewMap();
-      // }
-    }, 2000);
 
     this.pageListener = this.commonService
       .getPageListener()
@@ -278,18 +268,42 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.getTriggerGetViewMapSubscription = this.commonService
       .getTriggerGetViewMap()
       .subscribe((data: any) => {
-        console.log('trgigger getViewMap', data, this.resourceId);
-        this.viewMapTypes = data;
-        if (data.length > 0 && this.resourceId == undefined) {
-          this.getViewMap(data[0]._id, true);
-          if (data[1] !== undefined) {
-            this.getViewMap(data[1]._id, false);
-          }
-          if (data.length == 1 && this.collection != 'workflows') {
-            // !DOING THIS FOR TIMEBEING
-            console.log('Setting noviewmapfound');
+        if (data.length > 0) {
+          this.viewMapTypes = data;
+          let currentDataArray: any = [];
+          //this extra logic is to avoid unnecessary API calls
+          data.forEach((dataPoint: any) => {
+            currentDataArray.push(dataPoint._id);
+          });
 
-            this.noViewMapFound = true;
+          if (
+            JSON.stringify(currentDataArray) !=
+            JSON.stringify(this.viewMapDataArray)
+          ) {
+            console.log(
+              'trgigger getViewMap',
+              currentDataArray,
+              this.viewMapDataArray
+            );
+            this.viewMapDataArray = currentDataArray;
+            if (this.resourceId == undefined) {
+              this.getViewMap(data[0]._id, true);
+              if (data[1] !== undefined) {
+                this.getViewMap(data[1]._id, false);
+              }
+              if (data.length == 1 && this.collection != 'workflows') {
+                // !DOING THIS FOR TIMEBEING
+                console.log('Setting noviewmapfound');
+
+                this.noViewMapFound = true;
+              }
+            }
+          } else {
+            console.log(
+              'trgigger getViewMap in else',
+              currentDataArray,
+              this.viewMapDataArray
+            );
           }
         }
       });

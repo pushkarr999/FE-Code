@@ -1439,7 +1439,6 @@ export class ContainerComponent {
           //increase/decrease the height of container when reordering
           console.log(maxHeight, 'maxheight');
           this.onChangeContainerItems(maxHeight);
-          this.commonService.changePage(0);
 
           console.log('field updated', fieldViewResult);
         },
@@ -1916,6 +1915,8 @@ export class ContainerComponent {
         conversion
       );
       this.updateContainerHeight(conversion - containerHeight);
+    } else {
+      this.commonService.changePage(0);
     }
   }
 
