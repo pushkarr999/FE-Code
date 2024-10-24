@@ -1645,6 +1645,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.widgetDeletedSubscription.unsubscribe();
     this.magicModeToggleSubscription &&
       this.magicModeToggleSubscription.unsubscribe();
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
     if (this.grid) {
       this.grid.destroy(false);
     }

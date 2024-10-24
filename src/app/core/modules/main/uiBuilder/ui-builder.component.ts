@@ -70,6 +70,7 @@ import { GridstackComponent } from 'gridstack/dist/angular';
 import { NgStyle } from '@angular/common';
 import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
 import { MatDialog } from '@angular/material/dialog';
+import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-recource-modal.component';
 
 @Component({
   selector: 'app-ui-builder',
@@ -124,6 +125,7 @@ export class UiBuilderComponent {
   widgetDragStopSubscription!: Subscription;
   widgetDroppedSubscription!: Subscription;
   applyFilterSubscription!: Subscription;
+  subscription!: Subscription;
   changeTabHeightSubscription!: Subscription;
   numberOfCols: number = 60;
   uiFieldDragStop: boolean = false;
@@ -186,6 +188,16 @@ export class UiBuilderComponent {
         this.collection = 'navbars';
       }
     });
+
+    this.subscription = this.commonService
+      .getCtaListener()
+      .subscribe((element: FieldInterface) => {
+        if (element.cta) {
+          if (element.cta['click']?.type == 0) {
+            this.ctaFunctionCaller(element);
+          }
+        }
+      });
 
     this.applyFilterSubscription = this.commonService
       .getApplyFilterListener()
@@ -456,7 +468,7 @@ export class UiBuilderComponent {
         // Create a <style> element and append it to the grid.el
         const styleElement = this.renderer.createElement('style');
         if (this.isGroupBy) {
-          if (obj.element.id == 'newFields') {
+          if (obj.element.id == 'newFields' && id != '15') {
             console.log('Applying error styles now ', this.gridKey);
             this.uiFieldChangeDueToIncorrectDrop = true;
             newClassStyles = `
@@ -473,7 +485,10 @@ export class UiBuilderComponent {
           styleElement.innerHTML = `.group > .${newClassName} { ${newClassStyles} }`;
         } else if (this.isFilter) {
           console.log('Applying error styles now ', this.gridKey);
-          if (obj.element.id == 'existingField') {
+          if (
+            obj.element.id == 'existingField' ||
+            (obj.element.id == 'newFields' && id == '15')
+          ) {
             this.uiFieldChangeDueToIncorrectDrop = true;
             newClassStyles = `
           background: #F5E7E7;
@@ -1122,12 +1137,6 @@ export class UiBuilderComponent {
           const fieldVIewId = newWidget.el?.getAttribute('gs-id');
           const fieldId = newWidget.el?.getAttribute('fieldId');
           const fieldKey = newWidget.el?.getAttribute('fieldKey');
-          console.log(
-            'DROPPED ID OF NEWWIDGET',
-            newWidget.el,
-            fieldId,
-            fieldVIewId
-          );
 
           let view = '';
           const str = this.router.url;
@@ -1200,15 +1209,15 @@ export class UiBuilderComponent {
             !!FILTER_FIELDS[dropId] &&
             Array.isArray(FILTER_FIELDS[dropId]) &&
             FILTER_FIELDS[dropId].includes(id) &&
-            view == 'navbar'
+            view == 'search'
           ) {
             //Add Widget
             this.addWidget(id, dropId, previousWidget, newWidget);
           } else if (
             this.isGroupBy &&
-            !!GROUPBY_FIELDS[dropId] &&
-            GROUPBY_FIELDS[dropId] == true &&
-            view == 'navbar'
+            Array.isArray(GROUPBY_FIELDS[dropId]) &&
+            GROUPBY_FIELDS[dropId].includes(id) &&
+            view == 'search'
           ) {
             // Add Widget
             this.addWidget(id, dropId, previousWidget, newWidget);
@@ -1320,6 +1329,8 @@ export class UiBuilderComponent {
     let data = [];
     let item: any = {};
     let shouldAdd = true;
+    console.log('This is the log', inputId);
+
     if (dropId == 'components') {
       data = NEW_COMPONENT_DATA[inputId];
       data[0].dbConfig.source = this.collection;
@@ -1331,42 +1342,66 @@ export class UiBuilderComponent {
         action: 'create',
       };
     } else if (dropId == 'newFields') {
-      data = NEW_FIELDS_DATA[inputId];
-      data[0].dbConfig.source = this.collection;
-      if (this.viewMapType !== undefined) {
-        data[0]['typeId'] = [this.viewMapType];
-      }
-      item = {
-        data: data,
-        action: 'create',
-      };
-    } else if (dropId == 'existingField') {
-      console.log('inside existing field ', inputId, this.gridsterPolicy);
-      const fieldIdKeys = Object.keys(this.gridsterPolicy);
-      if (fieldIdKeys.length > 0 && fieldIdKeys.includes(inputId)) {
-        this.showToaster('Field already exists ', { isError: true });
-        shouldAdd = false;
-        return;
-      } else {
-        let label = previousWidget.el?.getAttribute('label');
-        let key = previousWidget.el?.getAttribute('key');
-        let id = previousWidget.el?.getAttribute('field_id');
+      if (inputId != '15') {
+        data = NEW_FIELDS_DATA[inputId];
+        data[0].dbConfig.source = this.collection;
+        if (this.viewMapType !== undefined) {
+          data[0]['typeId'] = [this.viewMapType];
+        }
         item = {
-          label,
-          action: 'existingField',
-          key,
-          _id: id,
-          field_id: id,
+          data: data,
+          action: 'create',
         };
+      } else {
+        data = NEW_FIELDS_DATA[inputId][0];
+        data['collection'] = this.collection;
+        data['isFieldList'] = true;
+        data['layout'] = {
+          x: newWidget.x,
+          y: newWidget.y,
+          cols: newWidget.w,
+          rows: newWidget.h,
+        };
+        data['gridKey'] = this.gridKey;
+
+        const openDialog = this.dialog.open(AddRecourceModalComponent, {
+          height: '75vh',
+          width: '60vw',
+          data: data,
+        });
       }
     }
+    // } else if (dropId == 'existingField') {
+    //   console.log('inside existing field ', inputId, this.gridsterPolicy);
+    //   const fieldIdKeys = Object.keys(this.gridsterPolicy);
+    //   if (fieldIdKeys.length > 0 && fieldIdKeys.includes(inputId)) {
+    //     this.showToaster('Field already exists ', { isError: true });
+    //     shouldAdd = false;
+    //     return;
+    //   } else {
+    //     let label = previousWidget.el?.getAttribute('label');
+    //     let key = previousWidget.el?.getAttribute('key');
+    //     let id = previousWidget.el?.getAttribute('field_id');
+    //     item = {
+    //       label,
+    //       action: 'existingField',
+    //       key,
+    //       _id: id,
+    //       field_id: id,
+    //     };
+    //   }
+    // }
     let itemComponent = {
       x: newWidget.x,
       y: newWidget.y,
       cols: newWidget.w,
       rows: newWidget.h,
     };
-    if (this.gridKey == 'navBarBody' && item['action'] == 'existingField') {
+    if (
+      this.gridKey == 'navBarBody' &&
+      item['action'] == 'existingField' &&
+      inputId != '15'
+    ) {
       let fieldViews = {
         isVisible: true,
         allowedView: ['1', '2', '3'],
@@ -1394,7 +1429,11 @@ export class UiBuilderComponent {
       let key = previousWidget.el?.getAttribute('key') as string;
       let id = previousWidget.el?.getAttribute('field_id') as string;
       this.createFieldViews(fieldViews, { _id: id, key: key });
-    } else if ((data.length > 0 || item.key !== undefined) && shouldAdd) {
+    } else if (
+      (data.length > 0 || item.key !== undefined) &&
+      shouldAdd &&
+      inputId != '15'
+    ) {
       console.log('DEFAULT FIELVIEW OnEmptyCell ', this.gridKey);
       this.onEmptyCell(item, itemComponent, inputId, dropId);
     }
@@ -2071,6 +2110,7 @@ export class UiBuilderComponent {
     if (this.getHiddenElement) this.getHiddenElement.unsubscribe();
     if (this.changeTabHeightSubscription)
       this.changeTabHeightSubscription.unsubscribe();
+    if (this.subscription) this.subscription.unsubscribe();
     if (this.grid) {
       this.grid.destroy(false);
     }
@@ -2180,8 +2220,8 @@ export class UiBuilderComponent {
       action === 'existingField' &&
       !keysInPolicy.includes(
         droppedElement['1240'] != undefined
-          ? droppedElement['1240'].key
-          : droppedElement.key
+          ? droppedElement['1240'].field_id
+          : droppedElement.field_id
       )
     ) {
       droppedElement['1240'] = {
@@ -2768,6 +2808,42 @@ export class UiBuilderComponent {
           }
         }
       }
+    }
+  }
+
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+
+        switch (functionName) {
+          case 'addExistingField':
+            this.addExistingField(element);
+            break;
+        }
+      }
+    }
+  }
+
+  addExistingField(element: any) {
+    let cta = element.cta;
+    let gridKey = cta?.click?.detail?.gridKey;
+    let layout = cta?.click?.detail?.layout;
+
+    if (gridKey == this.gridKey) {
+      console.log('This is the field', element);
+      let data = cta?.click?.detail?.data;
+      let item = {
+        label: data.label,
+        action: 'existingField',
+        key: data.key,
+        _id: data._id,
+        field_id: data._id,
+      };
+
+      this.onEmptyCell(item, layout, '15', 'existingField');
+      // this.onEmptyCellTable(item, layout);
+      // this.fieldDropped = true;
     }
   }
 }

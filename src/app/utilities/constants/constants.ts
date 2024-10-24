@@ -1363,7 +1363,7 @@ export const NEW_FIELD_LIST: any = [
     id: 14,
   },
   {
-    icon: 'delete',
+    icon: 'expressionAdd',
     help: 'Existing Fields',
     defaultDisabled: true,
     id: 15,
