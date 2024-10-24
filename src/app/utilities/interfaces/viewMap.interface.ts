@@ -7,6 +7,6 @@ export default interface ViewMapInterface {
 export interface viewMapHelperInterface {
   key: string;
   fieldviews_id: string;
-  elementType?: number;
+  elementType: number;
   childs?: { [key: string]: viewMapHelperInterface };
 }
