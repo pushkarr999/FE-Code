@@ -121,7 +121,8 @@ export class DropdownComponent
     );
     if (this.element.type != 6 && this.element.type != 8) {
       this.placeHolder = VALUE_TYPE_ENUM[this.element.fValue];
-
+      if (this.element.key == 'parameters')
+        console.log('$settingDropdown !=68');
       // this.getModel = this.element.fValue;
       this.dropdownValue = this.element.fValue;
     }
@@ -170,6 +171,9 @@ export class DropdownComponent
       );
 
       if (Array.isArray(this.element.fValue)) {
+        if (this.element.key == 'parameters')
+          console.log('$settingDropdown =8 and array');
+
         this.dropdownValue = this.element.fValue.map(
           (item: any) => item[this.keyToMap],
         );
@@ -196,8 +200,11 @@ export class DropdownComponent
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('On changes in dropdown ', changes);
+    console.log('On changes in dropdown ', changes, this.dropdownValue);
     if (changes['element']) {
+      if (this.element.key == 'parameters')
+        console.log('$settingDropdown ngonchanges');
+
       this.dropdownValue = this.element.fValue;
     }
   }
@@ -388,8 +395,22 @@ export class DropdownComponent
   }
   writeValue(input: any) {
     this.element.fValue = input;
-    this.dropdownValue = input;
-    console.log('$dropdownd writeValue fvalue', this.dropdownValue);
+    console.log('$settingDropdown writeValue ', input);
+    if (Array.isArray(input)) {
+      // this.element = {...this.element, valueOptions: this.element.valueOptions?.map((vOp) => )}
+      this.dropdownValue = input.map((i) => i['_id']);
+    } else if (typeof input === 'object') {
+      // this.element = { ...this.element, valueOptions:  };
+      this.dropdownValue = input.key;
+    } else {
+      this.dropdownValue = input;
+    }
+    console.log(
+      '$dropdownd writeValue fvalue',
+      this.dropdownValue,
+      ' element ',
+      this.element,
+    );
   }
 
   onChange = (input: any) => {

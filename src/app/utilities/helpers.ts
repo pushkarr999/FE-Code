@@ -179,17 +179,25 @@ export const makeGridsterPolicy = (
               data[policy[element].key || ''] !== undefined &&
               data[policy[element].key || ''] !== null
             ) {
+              policy[element].tempfValue = structuredClone(
+                data[policy[element].key + ''],
+              );
               policy[element].fValue = parseTypeSelectionAndM2MField(
                 policy[element],
                 data,
               );
+              policy[element].fValue = data[data[policy[element].key || '']];
               policy[element].valueOptions = [data[policy[element].key || '']];
             }
           } else if (policy[element].key !== undefined)
-            policy[element].fValue = parseTypeSelectionAndM2MField(
-              policy[element],
-              data,
+            policy[element].tempfValue = structuredClone(
+              data[policy[element].key + ''],
             );
+
+          policy[element].fValue = parseTypeSelectionAndM2MField(
+            policy[element],
+            data,
+          );
         }
       }
     }
@@ -434,8 +442,10 @@ export const addAffectee = (commonService: CommonService) => {
   }
 
   // Start the traversal for body and header
-  traverseFields(policy.body);
-  traverseFields(policy.header);
+  if (policy) {
+    traverseFields(policy?.body);
+    traverseFields(policy?.header);
+  }
 };
 
 export const evaluateEditCondtions = (field: FieldInterface, data: any) => {
@@ -2117,7 +2127,10 @@ export function parseTypeSelectionAndM2MField(
           return value[element.key as string] != undefined
             ? value[element.key as string].key
             : null;
-
+        case REV_TYPE_ENUM['MANY2MANY']:
+          // return ['00001392', '00001393'];
+          return value[element.key as string];
+          return;
         default:
           return value[element.key as string] != undefined
             ? value[element.key as string]
@@ -2308,6 +2321,11 @@ export function fixLayoutWithScreenSize(
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
 
     if (element && element.layout) {
+      console.log('This is the layoutData', layoutData[elementKey]);
+      layoutData[elementKey].childs = sortChildsBasedOnY(
+        layoutData[elementKey],
+        screenSize,
+      );
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
@@ -2331,6 +2349,10 @@ export function fixLayoutWithScreenSize(
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
 
     if (element && element.layout) {
+      layoutData[elementKey].childs = sortChildsBasedOnY(
+        layoutData[elementKey],
+        screenSize,
+      );
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
@@ -2461,20 +2483,37 @@ export function changeDataInPolicy(
   console.log('$socket keys ', policyKeys, dataKeys);
 
   policyKeys.forEach((policyKey) => {
-    const field = obj[policyKey];
+    let field = obj[policyKey];
     if (dataKeys.includes(field.key)) {
       // obj[policyKey].fValue=data[obj[policyKey]key];
-      console.log('$socket fvalue ', field.key);
       field.fValue = parseTypeSelectionAndM2MField(field, data);
       // data[field.key];
       field['1240'].fValue = parseTypeSelectionAndM2MField(field, data);
+      console.log('$socket fvalue ', field);
       //  data[field.key];
       if (field.affectee) {
-        applyAffectee(field.affectee as Array<string>, commonService);
+        // applyAffectee(field.affectee as Array<string>, commonService);
       }
+      field = structuredClone(field);
     }
     if (field.hasOwnProperty('childs')) {
       changeDataInPolicy(field.childs, data, commonService);
     }
   });
+}
+
+export function sortChildsBasedOnY(element: any, screenSize: any) {
+  // Sorting based on the "age" property
+  let sortedData = {};
+  if (element.childs) {
+    sortedData = Object.fromEntries(
+      Object.entries(element.childs).sort(
+        ([, objA], [, objB]) =>
+          (objA as any)[screenSize].layout.y -
+          (objB as any)[screenSize].layout.y,
+      ),
+    );
+  }
+
+  return sortedData;
 }

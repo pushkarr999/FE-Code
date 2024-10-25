@@ -1139,17 +1139,17 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       if (widgets.value !== policy.value) {
         if (Array.isArray(widgets.value)) {
           widgets.value.forEach((id: string) => {
-            widgetIds.push(id);
+            if (id) widgetIds.push(id);
           });
         } else {
-          widgetIds.push(widgets.value);
+          if (widgets.value) widgetIds.push(widgets.value);
         }
       }
     });
 
     let data: any = {};
     data[this.canvasKeys[0]] = widgetIds;
-    console.log('Widgets Deleting', data);
+    console.log('Widgets Deleting', data, widgetIds);
     data['_id'] = this.resourceId;
 
     const userCredentials = this.commonService.getUserCredentials();
@@ -1357,17 +1357,22 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //! ASSUMING WIDGET TYPE 109
       this.widgetFields = fields.filter((obj: any) => obj.type == 109);
 
-      this.widgetCardFields = fields.filter((obj: any) => obj.type == 15);
-
       //!THIS SHOULD BE OPTIMIZED LATER
       let canvasChilds = this.getCanvasChilds(
         this.dashBoardViewMap.view.body,
         this.canvasKeys[0],
       );
-      console.log('These are canvas childs', canvasChilds);
 
       //get all widget cards and save their viewMap
       let canvasChildKeys = Object.keys(canvasChilds || {});
+      this.widgetCardFields = fields.filter(
+        (obj: any) => obj.type == 15 && canvasChildKeys.includes(obj._id),
+      );
+      console.log(
+        'These are canvas childs',
+        canvasChilds,
+        this.widgetCardFields,
+      );
       this.isEmpty = false;
       if (canvasChildKeys.length == 0) {
         this.widgetCardFields = [];
@@ -1512,7 +1517,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             };
 
             readData.fields[field.key] = 1;
-
             let parameter = `[${matchingWidget?.parameters
               ?.map((item: any) => `'${item}'`)
               .join(',')}]`;
@@ -1520,6 +1524,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               ?.map((item: any) => `'${item}'`)
               .join(',')}]`;
             //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
+            console.log('MATCHING WIDGET: ', matchingWidget.name, resourceId);
             readData.fields['query'] =
               `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
             if (!isNotPresent(matchingWidget.timeRange)) {
@@ -1535,7 +1540,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             this._backendService.readWidget(readData).subscribe(
               (read) => {
                 this.widgetDataFetched.push(widgetCard._id);
-                let options = matchingWidget.options;
+                let options = read.body.result.data[field.key];
                 if (isNotPresent(options.series)) {
                   options = { ...options, series: { data: {} } };
                 }
@@ -1545,7 +1550,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                   read,
                   field,
                 );
-                options.series.data = read.body.result.data[field.key];
+                // options.series.data = read.body.result.data[field.key];
                 this.widgetData[widgetCard._id] = options;
                 insertOptionsAndDataIntoWidget(
                   widgetCardViewMap.view.body,

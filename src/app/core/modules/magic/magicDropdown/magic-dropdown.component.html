@@ -24,12 +24,12 @@
         #dropdown
         [disabled]="!element.canEdit"
         [(ngModel)]="element.fValue"
+        [multiple]="element.elementType == 8"
         (selectionChange)="selectionChange($event)"
         (openedChange)="(dropdown.toggle)"
         [placeholder]="
           element.placeHolder != undefined ? element.placeHolder + '' : ''
         "
-        [multiple]="element.elementType == 8"
         (valueChange)="changeViewType()"
       >
         <!-- <mat-option *ngIf="element?.valueOptions?.length == 0 " value="null" class="matOptions">

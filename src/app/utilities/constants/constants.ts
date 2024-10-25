@@ -321,6 +321,7 @@ export const keysToInsertInsideScreen: string[] = [
   'parentGridKey',
   'readSource',
   'partialEdit',
+  'tempfValue',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -435,6 +436,7 @@ export const FIELDVIEW_PROPERTIES = [
   'allowedView',
   'readSource',
   'partialEdit',
+  'fIcon',
 ];
 export const ELEMENT_TYPES: EnumInterface = {
   0: 'TABLE',
@@ -1136,6 +1138,14 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000003': {
     rows: 3,
     cols: 3,
+    minCols: 4,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
+  },
+  default: {
+    rows: 5,
+    cols: 5,
     minCols: 4,
     maxCols: 12,
     minRows: 4,

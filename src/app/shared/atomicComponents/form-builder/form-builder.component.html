@@ -7,11 +7,13 @@
         *ngIf="!isLoading"
         [ngStyle]="{
           cursor:
-            magicModeEnabled || resourceId == 'addRecord'
+            magicModeEnabled ||
+            resourceId == 'addRecord' || resourceId == 'addResource'
               ? 'not-allowed'
               : 'pointer',
           stroke:
-            magicModeEnabled || resourceId == 'addRecord'
+            magicModeEnabled ||
+            resourceId == 'addRecord' || resourceId == 'addResource'
               ? '#DEE2E6'
               : '#6C757D',
         }"
@@ -103,6 +105,16 @@
               [element]="item"
             ></app-divider>
 
+            <app-chips
+              *ngIf="
+                item['1240'].key &&
+                item['1240'].valRepresentation &&
+                item.isVisible &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHIP'
+              "
+              [element]="item"
+            ></app-chips>
+
             <app-textbox
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
@@ -126,6 +138,7 @@
               "
               [element]="item"
             ></app-textarea>
+
             <app-dropdown
               [formControlName]="item['1240'].key"
               [element]="item"

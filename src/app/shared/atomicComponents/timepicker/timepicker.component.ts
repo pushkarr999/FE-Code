@@ -323,37 +323,6 @@ export class TimepickerComponent implements ControlValueAccessor {
   }
   registerOnTouched(onTouched: any) {}
 
-  updateTime(dateString: string, totalSeconds: number) {
-    // Convert the string to a Date object
-    const dateObj = new Date(dateString);
-
-    // Check if the date is valid
-    if (isNaN(dateObj.getTime())) {
-      console.log('Invalid date string', dateObj);
-    }
-
-    let hours = Math.floor(totalSeconds / 3600);
-    if (this.meridian.toUpperCase() == 'PM' && hours < 12) {
-      hours += 12;
-    }
-    if (this.meridian.toUpperCase() == 'AM' && hours == 12) {
-      hours = 0;
-    }
-    // Calculate hours, minutes, and seconds
-    let minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-
-    // hours += 6;
-    // minutes += 30;
-
-    // Update the time part of the date object in UTC
-    dateObj.setUTCHours(hours);
-    dateObj.setUTCMinutes(minutes);
-    dateObj.setUTCSeconds(seconds);
-
-    return dateObj;
-  }
-
   calcTime() {
     this.hours = Math.floor(this.timeInput / 3600)
       .toString()
@@ -420,3 +389,34 @@ export class TimepickerComponent implements ControlValueAccessor {
   //   };
   // }
 }
+
+// updateTime(dateString: string, totalSeconds: number) {
+//   // Convert the string to a Date object
+//   const dateObj = new Date(dateString);
+
+//   // Check if the date is valid
+//   if (isNaN(dateObj.getTime())) {
+//     console.log('Invalid date string', dateObj);
+//   }
+
+//   let hours = Math.floor(totalSeconds / 3600);
+//   if (this.meridian.toUpperCase() == 'PM' && hours < 12) {
+//     hours += 12;
+//   }
+//   if (this.meridian.toUpperCase() == 'AM' && hours == 12) {
+//     hours = 0;
+//   }
+//   // Calculate hours, minutes, and seconds
+//   let minutes = Math.floor((totalSeconds % 3600) / 60);
+//   const seconds = totalSeconds % 60;
+
+//   // hours += 6;
+//   // minutes += 30;
+
+//   // Update the time part of the date object in UTC
+//   dateObj.setUTCHours(hours);
+//   dateObj.setUTCMinutes(minutes);
+//   dateObj.setUTCSeconds(seconds);
+
+//   return dateObj;
+// }

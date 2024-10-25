@@ -80,6 +80,7 @@ export class MagicNavigationComponent implements OnInit {
   isLoading: boolean = false;
   collectionChangedFlag: boolean = false;
   isWorkFlow: boolean = false;
+  workflowListFetched: boolean = false;
 
   constructor(
     private router: Router,
@@ -95,17 +96,20 @@ export class MagicNavigationComponent implements OnInit {
 
       this.populateNavigationType(this.navbarPolicy['body']);
     });
+
     this.activeRoute.queryParams.subscribe((params) => {
-      console.log('$  params:', params);
       this.selectedCollection = params['collection'];
 
-      // if (
-      //   this.selectedCollection == 'workflows' &&
-      //   (this.router.url.includes('detail?') ||
-      //     this.router.url.includes('flow?'))
-      // ) {
-      //   this.getWorkflowList();
-      // }
+      if (
+        this.selectedCollection == 'workflows' &&
+        (this.router.url.includes('detail?') ||
+          this.router.url.includes('flow?')) &&
+        !this.workflowListFetched
+      ) {
+        this.getWorkflowList();
+      } else {
+        this.workflowListFetched = false;
+      }
 
       this.navigationType.fValue = params['key'];
     });
@@ -216,13 +220,21 @@ export class MagicNavigationComponent implements OnInit {
     console.log('Query params in select view ', structuredClone(queryParams));
     if (
       this.selectedCollection == 'workflows' &&
-      (this.router.url.includes('detail?') || this.router.url.includes('flow?'))
+      (this.router.url.includes('detail?') ||
+        this.router.url.includes('flow?')) &&
+      !this.workflowListFetched
     ) {
       this.getWorkflowList();
     }
     this.router
       .navigateByUrl('/loader', { skipLocationChange: true })
       .then(() => {
+        console.log('Router navigated', queryParams, url);
+
+        //re-route to list view for other collections
+        if (queryParams.collection != 'workflows' && url == 'flow') {
+          url = 'list';
+        }
         this.router.navigate([url], { queryParams });
       });
     this.collectionChangedFlag = false;
@@ -300,6 +312,7 @@ export class MagicNavigationComponent implements OnInit {
         console.log('response from read in workflow', result);
         let data = result.result.data.listTable;
         let valOptions: any = [];
+        this.workflowListFetched = true;
         // valOptions.push({
         //   key: '00000000',
         //   label: 'Common',
@@ -311,8 +324,23 @@ export class MagicNavigationComponent implements OnInit {
           });
         });
 
+        let url =
+          this.activeViewIndex == 0
+            ? 'list'
+            : this.activeViewIndex == 1
+              ? 'detail'
+              : this.activeViewIndex == 2
+                ? 'search'
+                : this.activeViewIndex == 3
+                  ? 'flow'
+                  : 'navbar';
+
+        if (url == 'flow') {
+          this.commonService.setTriggerFlowChange(valOptions[0].key);
+        }
         this.flowType.valueOptions = valOptions;
         this.flowType.fValue = valOptions[0].key;
+        // this.commonService.setTriggerFlowChange(queryParams.resourceId);
       },
       (error: any) => {
         console.log('!! error from read', error);

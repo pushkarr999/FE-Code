@@ -90,7 +90,7 @@
       [ngClass]="{
         'disabled-input': element.canEdit == false || magicModeEnabled,
       }"
-      [matMenuTriggerFor]="dateDialog"
+      [matMenuTriggerFor]="validatedDate ? dateDialog : null"
       [ngClass]="{ disabled: magicModeEnabled || element.canEdit == false }"
     ></mat-icon>
   </mat-form-field>

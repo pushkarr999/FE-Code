@@ -143,7 +143,12 @@ export class WidgetBuilderComponent
 
           this.option = this.unstringifyFormatter(this.option);
           console.log('$widget options ', this.widgetCardId, this.option);
-          if (this.option) this.widget.setOption(this.option);
+          if (
+            this.option &&
+            this.option?.series &&
+            (this.option?.series as any)['data'].length > 0
+          )
+            this.widget.setOption(this.option);
           else {
             throw new Error('Widget options undefined');
           }
@@ -208,14 +213,16 @@ export class WidgetBuilderComponent
     console.log('Second Read Mock Payload', readData, matchingWidget);
     let options = matchingWidget.options;
     console.log('$$ output of second read', options);
-    this.widget.dispose();
+    this.widget?.dispose();
     this.isError = false;
     this._backendService.readWidget(readData).subscribe(
       (read) => {
         if (isNotPresent(options.series)) {
           options = { ...options, series: { data: {} } };
         }
-        options.series.data = read.body.result.data[this.widgetData.key];
+        // options.series.data = read.body.result.data[this.widgetData.key];
+        options = read.body.result.data[this.widgetData.key];
+
         console.log('$$ output of second read', read, options);
         // insertOptionsAndDataIntoWidget(
         //   widgetCardViewMap.view.body,
@@ -224,8 +231,8 @@ export class WidgetBuilderComponent
         // );
         try {
           this.widget = echarts.init(this.widgetHTMLElement);
-          this.option = this.widgetData.options;
-          this.option = this.unstringifyFormatter(this.option);
+          // this.option = this.widgetData.options;
+          this.option = this.unstringifyFormatter(options);
           console.log('1727444159 ', this.option);
           if (this.option) this.widget.setOption(this.option);
           else {

@@ -26,6 +26,7 @@ import {
 import { Subscription, filter, shareReplay } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 import {
   FORM_FIELDS,
   GRID_TYPES,
@@ -152,6 +153,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   widgetDragStopSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
   fieldViewValRepSubscription!: Subscription;
+  socketDataSubscription!: Subscription;
   @Output() ctaEmitter: EventEmitter<FieldInterface> =
     new EventEmitter<FieldInterface>(); // Output EventEmitter for formBuilder used to emit to parent.
   fieldsFormArray!: FormArray<any>; //
@@ -223,6 +225,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
+    private socketService: SocketService,
   ) {}
   private observer!: MutationObserver;
   private debounceTimeout: any;
@@ -235,6 +238,60 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     //   'Gridster policy ycilop form-builder ',
     //   structuredClone(this.gridsterPolicy),
     // );
+
+    this.socketDataSubscription = this.socketService
+      .getEmitDataListener()
+      .subscribe((socketData: any) => {
+        console.log(
+          'SOCKET DATA  ',
+          socketData,
+          this.oldValue,
+          this.fieldsFormArray,
+        );
+        const socketDataKeys = Object.keys(socketData);
+        this.oldValue.forEach((value: any) => {
+          const key = Object.keys(value)[0];
+          if (socketDataKeys.includes(key)) {
+            value[key] = socketData[key];
+          }
+          console.log('SOCKET DATA  ', value);
+        });
+        const newValue: any[] = [];
+        let isValueUpdated = false;
+        this.fieldsFormArray.controls.forEach((value: any, index: number) => {
+          console.log('Controls in fieldFormArray value ', value);
+          const key = Object.keys(value.controls)[0];
+          if (socketDataKeys.includes(key)) {
+            // value[key] = socketData[key];
+            // value.controls.setValue(socketData[key]);
+            value.controls[key].setValue(socketData[key]);
+            // value[key].setValue(socketData[key]);
+            // console.log('Value control key value ', value);
+            // console.log('Value control key before', value.controls[key]);
+            // if (value.controls[key] != undefined) {
+            //   console.log('Value control key after', value.controls[key]);
+            // }
+
+            // console.log(
+            //   'fields form array at index ',
+            //   key,
+            //   value.hasOwnProperty(key)
+            // );
+            isValueUpdated = true;
+          }
+          // newValue.push(value);
+          console.log('SOCKET DATA  ', value);
+        });
+        console.log(
+          'VALUE UPDATE fieldFormArray ',
+          newValue,
+          this.fieldsFormArray,
+        );
+        if (isValueUpdated) {
+          // this.fieldsFormArray.patchValue(newValue);
+        }
+      });
+
     if (
       this.element['1240'].childs !== undefined &&
       this.element['1240'].childs !== null
@@ -408,6 +465,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             mouseleave: mouseLeaveHandler,
           });
         }
+
         if (
           FORM_FIELDS[obj.element.id] == true ||
           FORM_FIELDS[obj.element.id].includes(id)
@@ -747,6 +805,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   ngOnDestroy() {
     if (this.subscription) this.subscription.unsubscribe();
+
+    if (this.socketDataSubscription) this.socketDataSubscription.unsubscribe();
 
     if (this.fieldViewValRepSubscription)
       this.fieldViewValRepSubscription.unsubscribe();
@@ -2051,7 +2111,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   // function called when form is submitted
   onSubmit(item: FieldInterface) {
-    if (!this.magicModeEnabled && this.resourceId != 'addRecord') {
+    if (
+      !this.magicModeEnabled &&
+      this.resourceId != 'addRecord' &&
+      this.resourceId != 'addResource'
+    ) {
       item = structuredClone(item);
       let errorMsg = '';
       for (let item of this.fieldsFormArray.value) {
@@ -2120,10 +2184,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d ([Aa][Mm]|[Pp][Mm])$/;
 
                       // Validate the format first using regex
-                      if (
-                        !dateTimeRegex.test(inputValue) &&
-                        inputValue.length !== 23
-                      ) {
+                      //&& inputValue.length !== 23  //! condition not met yet so keeping
+                      if (!dateTimeRegex.test(inputValue)) {
+                        console.log('not passed regex');
                         // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
                         errorMsg = `${policyItem.label}: Invalid format`;
                       } else {
@@ -2276,11 +2339,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       // );
                       const dateRegex =
                         /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
-
-                      if (
-                        !dateRegex.test(inputValue) &&
-                        inputValue.length !== 10
-                      ) {
+                      // &&
+                      // inputValue.length !== 10  //! reverify
+                      if (!dateRegex.test(inputValue)) {
                         errorMsg = `${policyItem.label}: Invalid format`;
                       } else {
                         // Split the date part
@@ -2548,7 +2609,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
       );
-      //console.log('Old value of form ', this.oldValue);
+      console.log('Old value of form ', this.oldValue);
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
 

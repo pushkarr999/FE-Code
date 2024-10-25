@@ -1,3 +1,4 @@
+import { ChangeDetectorRef } from '@angular/core';
 import {
   AfterViewInit,
   Component,
@@ -196,7 +197,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     {
       canBeDisabled: true,
-      defaultIcon: 'fields',
+      defaultIcon: 'fieldsDefault',
       selectedIcon: 'selectedFields',
       disabledIcon: 'disabledFields',
       icon: 'disabledFields',
@@ -486,7 +487,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     {
       key: 'access.control',
-      fValue: 'access.view',
+      fValue: 'access.control',
       label: 'Roles with control access:',
       valRepresentation: 20,
       canEdit: true,
@@ -955,15 +956,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.isNavBarPage = this.router.url.includes('navbar?');
         this.isListPage = this.router.url.includes('list?');
 
-        if (this.isDetailPage) {
-          if (this.isTypeCollection) {
-            this.viewMapTabProperties[0].isVisible = true;
-          } else {
-            this.viewMapTabProperties[0].isVisible = false;
+        setTimeout(() => {
+          if (this.isDetailPage) {
+            if (this.isTypeCollection) {
+              this.viewMapTabProperties[0].isVisible = true;
+            } else {
+              this.viewMapTabProperties[0].isVisible = false;
+            }
+            this.viewMapTabProperties[2].isVisible = false;
+            this.viewMapTabProperties[3].isVisible = false;
           }
-          this.viewMapTabProperties[2].isVisible = false;
-          this.viewMapTabProperties[3].isVisible = false;
-        }
+        }, 500);
 
         if (this.isListPage) {
           this.viewMapTabProperties[0].isVisible = false;
@@ -1194,10 +1197,21 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             if (this.selectedElement && this.selectedElement['field_id']) {
               this.selectedElement._id = this.selectedElement['field_id'];
             }
-            if (element.field.key == 'check') {
+            if (
+              element.field.key == 'check' &&
+              this.router.url.includes('list?')
+            ) {
               this.disableDelete = true;
             } else {
               this.disableDelete = false;
+            }
+
+            console.log('This is the field information', element);
+
+            if (element.field.systemField) {
+              this.disableFieldDeleteBtn = true;
+            } else {
+              this.disableFieldDeleteBtn = false;
             }
             //! OLD INPUT
             // const input = {

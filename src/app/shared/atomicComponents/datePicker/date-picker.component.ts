@@ -32,6 +32,7 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   showDatepicker: boolean = true;
   formattedDateTime: string = '';
+  validatedDate: boolean = true;
 
   public dateTimeInput!: Date;
   public dateTimePicker!: Date;
@@ -88,6 +89,10 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   stopPropagation(event: any) {
     if (event.target !== null && event.target.className == 'setButton') {
+      let error = false;
+      //Check date time is correct
+      //if not correct throw error
+      // else close menu and update value
       console.log(
         'clicked date',
         this.dateTimePicker,
@@ -142,6 +147,7 @@ export class DatePickerComponent implements ControlValueAccessor {
     const expectedLength = 10;
     const formatRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
     if (date.length == expectedLength && formatRegex.test(date)) {
+      this.validatedDate = true;
       // Split the date and time components
       let [day, month, year] = date.split('/').map(Number);
       let localDate = new Date(year, month - 1, day, 0, 0, 0);
@@ -150,6 +156,8 @@ export class DatePickerComponent implements ControlValueAccessor {
       console.log('finaldate', localDate, date, this.element.fValue);
       this.dateTimeInput = localDate;
       this.element.fValue = localDate;
+    } else {
+      this.validatedDate = false;
     }
   }
 

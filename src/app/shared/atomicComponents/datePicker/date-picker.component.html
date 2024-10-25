@@ -84,14 +84,14 @@
       svgIcon="calender"
       (click)="openMatMenu()"
       [ngClass]="{ disabled: magicModeEnabled || !element.canEdit }"
-      [matMenuTriggerFor]="dateDialog"
+      [matMenuTriggerFor]="validatedDate ? dateDialog : null"
     ></mat-icon>
   </mat-form-field>
 
   <mat-menu
     class="dateDialog"
     #dateDialog="matMenu"
-    xPosition="after"
+    xPosition="before"
     (close)="closeMenu()"
   >
     <div class="datePickerContainer" (click)="stopPropagation($event)">

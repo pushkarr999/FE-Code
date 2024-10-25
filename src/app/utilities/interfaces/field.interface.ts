@@ -45,6 +45,7 @@ export default interface FieldInterface {
   isTable?: string;
   fType?: number; //DEPRECATED
   fValue?: any;
+  tempfValue?: any;
   elementType?: number;
   isVisible?: any;
   isLoading?: boolean;

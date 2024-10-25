@@ -19,6 +19,12 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'onlineDot',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/onlineDot.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'ucSelectedAdd',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/ucSelectedAdd.svg', //svg resource
@@ -640,6 +646,12 @@ export class IconRegistryService {
       'tab',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/tab.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'fieldsDefault',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fieldsDefault.svg', //svg resource
       ),
     );
     this.iconRegistry.addSvgIcon(

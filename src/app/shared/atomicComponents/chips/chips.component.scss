@@ -1,3 +1,31 @@
+.chipsContainer {
+  display: flex;
+  min-width: 100%;
+  max-width: 100%;
+  justify-content: space-between;
+
+  .chipsLabel {
+    // position: fixed;
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    // width: 23ch;
+    // max-width: 23ch;
+    // min-width: 23ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+
+.labelAndIcon {
+  display: flex;
+  width: 19ch;
+  max-width: 23ch;
+  align-items: center;
+}
+
 .iconStyle {
   justify-content: center;
   align-content: center;
@@ -6,6 +34,18 @@
   height: 100%;
   cursor: pointer;
   width: 1rem;
+  justify-content: center;
+}
+
+.onlineIcon {
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  display: flex;
+  height: 100%;
+  cursor: pointer;
+  width: 8px;
+  padding-right: 6px;
   justify-content: center;
 }
 
@@ -24,11 +64,11 @@
 .custom-chips {
   display: inline-flex;
   align-items: center;
-  padding: 2px 5px;
+  padding: 0px 5px;
   background-color: #ffffff;
   border: 1px solid #adb5bd;
   border-radius: 25px;
-  margin: 2px;
+  margin: 0px 2px;
   height: 24px;
   font-size: 12px;
   padding-inline-start: 8px;
@@ -44,5 +84,12 @@
   color: #6c757d;
   max-width: 21ch;
   overflow: hidden;
+  padding-right: 2px;
   text-overflow: ellipsis;
+}
+.green {
+  fill: #36a84f;
+}
+.red {
+  fill: #aeb0b4;
 }

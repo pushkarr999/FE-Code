@@ -95,7 +95,7 @@
         panelClass="userConsoleDropdown"
         #dropdown
         [disabled]="!element.canEdit || magicModeEnabled"
-        [(ngModel)]="element.fValue"
+        [(ngModel)]="dropdownValue"
         (opened)="callAPI(element)"
         (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="
@@ -126,6 +126,7 @@
           [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
         >
           <div *ngFor="let data of element.valueOptions">
+            <!-- {{data[keyToMap]}} -->
             <mat-option [value]="data[keyToMap]" *ngIf="data.label != ''"
               >{{ data.label || data.name }}
             </mat-option>

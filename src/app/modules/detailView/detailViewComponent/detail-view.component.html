@@ -1,5 +1,4 @@
 <app-breadcrumb *ngIf="!isMagicModeEnabled"></app-breadcrumb>
-<button (click)="sendMsg()">SEND SOCKET</button>
 
 <div class="detailViewComponent" *ngIf="!isBodyLoading">
   <div class="headerdetailView" *ngIf="!isMagicModeEnabled">
@@ -40,11 +39,7 @@
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
       [gridsterPolicy]="gridsterPolicy['body']"
-      *ngIf="
-        !isBodyLoading &&
-        !noViewMapFound &&
-        returnChilds(gridsterPolicy['body']).length > 0
-      "
+      *ngIf="!isBodyLoading && !noViewMapFound"
       [gridKey]="'body'"
       [viewMap]="viewMap"
       [tabContainer]="true"

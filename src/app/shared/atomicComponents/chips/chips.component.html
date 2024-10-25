@@ -5,15 +5,10 @@
     </div>
 </mat-chip> -->
 
-<div class="custom-chip" *ngIf="element['1240'].valRepresentation != 37">
-  <mat-icon
-    class="iconStyle"
-    mat-icon-button
-    [svgIcon]="element.fIcon"
-    *ngIf="element.fIcon"
-  ></mat-icon>
+<!-- <div class="custom-chip" *ngIf="element['1240'].valRepresentation != 37">
+  <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
   <p class="chipLabel">{{ element.label }}</p>
-</div>
+</div> -->
 <!-- <div *ngIf="element.valRepresentation == 37">
   <div class="custom-chip" *ngFor="let chip of chips">
     <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"
@@ -21,22 +16,115 @@
     <p class="chipLabel">{{ chip }}</p>
   </div>
 </div> -->
-<div
-  *ngIf="
-    element['1240'].valRepresentation == 37 &&
-    chips != undefined &&
-    chips.length > 0
-  "
->
-  <div *ngFor="let chip of chips" class="custom-chips">
-    <p class="chipLabel">{{ chip }}</p>
-    <mat-icon
-      class="iconStyle"
-      mat-icon-button
-      [svgIcon]="element.fIcon"
-      *ngIf="element.fIcon"
-      (click)="removeChip(chip)"
+
+<div class="chipsContainer">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="chipsLabel"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      >{{ element.label }}
+      <span style="width: 1rem; align-items: end; position: relative"> </span>
+      <span
+        *ngIf="
+          element.label &&
+          element.label.length > 0 &&
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility ==
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+        "
+      >
+        :
+      </span></label
     >
-    </mat-icon>
+    <mat-icon
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])) &&
+        element.help
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+  <!-- <div class="custom-chip" *ngFor="let chip of chips">
+    <p class="chipLabel">{{ element.fValue }}</p>
+    <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"> </mat-icon>
+
+  </div> -->
+
+  <div
+    *ngIf="
+      (element['1240']?.valRepresentation == 37 ||
+        element['1240']?.valRepresentation == 8 ||
+        element.valRepresentation == 37 || element.valRepresentation == 8) &&
+      chips != undefined &&
+      chips.length > 0
+    "
+  >
+    <div *ngFor="let chip of chips" class="custom-chips">
+      <mat-icon
+        class="iconStyle onlineIcon"
+        mat-icon-button
+        [svgIcon]="element.fIcon"
+        *ngIf="
+          element &&
+          ((element['1240'] &&
+            element['1240'].valRepresentation &&
+            element['1240'].valRepresentation == 8) ||
+            (element &&
+              element.valRepresentation &&
+              element.valRepresentation == 8)) &&
+          element.fIcon
+        "
+        [ngClass]="
+          chip && chip == 'Online'
+            ? 'green'
+            : chip && chip == 'Offline'
+              ? 'red'
+              : ''
+        "
+      >
+      </mat-icon>
+      <p class="chipLabel">{{ chip }}</p>
+      <mat-icon
+        class="iconStyle"
+        mat-icon-button
+        [svgIcon]="element.fIcon"
+        *ngIf="element.fIcon && element['1240'].valRepresentation == 37"
+        (click)="removeChip(chip)"
+      >
+      </mat-icon>
+    </div>
   </div>
 </div>
+<!-- 'margin-left':element['1240'].valRepresentation==8?'0px':'2px', 'fill': chip && chip=='Online'? '#36A84F !important':'', 'fill': chip && chip=='Offline'?'#ea3939 !important':''} -->
