@@ -1141,6 +1141,14 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
     minRows: 4,
     maxRows: 12,
   },
+  default:{
+    rows: 5,
+    cols: 5,
+    minCols: 4,
+    maxCols: 12,
+    minRows: 4,
+    maxRows: 12,
+  }
 };
 
 export const NEW_FIELD_LIST: any = [

@@ -221,7 +221,7 @@ export class BackendService {
     headers = headers.append('Content-Type', 'application/json');
     return this.http.post<{
       message: string;
-    }>(backendUrl + '/readWidget', data, {
+    }>(backendUrl + '/v2/readWidget', data, {
       headers,
       observe: 'response',
     });

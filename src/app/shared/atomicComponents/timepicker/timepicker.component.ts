@@ -75,7 +75,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       console.log(
         'timeeeeeee2',
         this.element.fValue,
-        typeof this.element.fValue,
+        typeof this.element.fValue
       );
       // this.element.fValue = 0;
     } else if (
@@ -93,7 +93,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'timee',
       structuredClone(this.element.fValue),
-      typeof this.element.fValue,
+      typeof this.element.fValue
     );
     //! CHECK
     if (this.element[1240].valRepresentation == 17)
@@ -104,7 +104,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeOffset,
       this.element.fValue,
       typeof this.element.fValue,
-      this.timeInput,
+      this.timeInput
     );
 
     this.calcTime();
@@ -120,7 +120,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'utimeeupdate',
       this.element.fValue,
-      typeof this.element.fValue,
+      typeof this.element.fValue
     );
   }
 
@@ -133,7 +133,7 @@ export class TimepickerComponent implements ControlValueAccessor {
         changes['element'].currentValue,
         this.element.fValue,
         typeof this.element.fValue,
-        this.timeInput,
+        this.timeInput
       );
       // Handle the change as needed
       if (
@@ -247,7 +247,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeInput,
       this.element.fValue,
       'herrrrrrre',
-      this.element.fValue,
+      this.element.fValue
     );
     let timeString = `${this.hours}:${this.minutes}:${this.secs} ${this.meridian}`;
     const [time, period] = timeString.split(' '); // Split into time and period (AM/PM)
@@ -323,37 +323,6 @@ export class TimepickerComponent implements ControlValueAccessor {
   }
   registerOnTouched(onTouched: any) {}
 
-  updateTime(dateString: string, totalSeconds: number) {
-    // Convert the string to a Date object
-    const dateObj = new Date(dateString);
-
-    // Check if the date is valid
-    if (isNaN(dateObj.getTime())) {
-      console.log('Invalid date string', dateObj);
-    }
-
-    let hours = Math.floor(totalSeconds / 3600);
-    if (this.meridian.toUpperCase() == 'PM' && hours < 12) {
-      hours += 12;
-    }
-    if (this.meridian.toUpperCase() == 'AM' && hours == 12) {
-      hours = 0;
-    }
-    // Calculate hours, minutes, and seconds
-    let minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-
-    // hours += 6;
-    // minutes += 30;
-
-    // Update the time part of the date object in UTC
-    dateObj.setUTCHours(hours);
-    dateObj.setUTCMinutes(minutes);
-    dateObj.setUTCSeconds(seconds);
-
-    return dateObj;
-  }
-
   calcTime() {
     this.hours = Math.floor(this.timeInput / 3600)
       .toString()
@@ -420,3 +389,36 @@ export class TimepickerComponent implements ControlValueAccessor {
   //   };
   // }
 }
+
+
+
+  // updateTime(dateString: string, totalSeconds: number) {
+  //   // Convert the string to a Date object
+  //   const dateObj = new Date(dateString);
+
+  //   // Check if the date is valid
+  //   if (isNaN(dateObj.getTime())) {
+  //     console.log('Invalid date string', dateObj);
+  //   }
+
+  //   let hours = Math.floor(totalSeconds / 3600);
+  //   if (this.meridian.toUpperCase() == 'PM' && hours < 12) {
+  //     hours += 12;
+  //   }
+  //   if (this.meridian.toUpperCase() == 'AM' && hours == 12) {
+  //     hours = 0;
+  //   }
+  //   // Calculate hours, minutes, and seconds
+  //   let minutes = Math.floor((totalSeconds % 3600) / 60);
+  //   const seconds = totalSeconds % 60;
+
+  //   // hours += 6;
+  //   // minutes += 30;
+
+  //   // Update the time part of the date object in UTC
+  //   dateObj.setUTCHours(hours);
+  //   dateObj.setUTCMinutes(minutes);
+  //   dateObj.setUTCSeconds(seconds);
+
+  //   return dateObj;
+  // }

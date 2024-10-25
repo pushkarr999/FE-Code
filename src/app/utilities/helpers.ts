@@ -127,7 +127,12 @@ export const makeGridsterPolicy = (
       };
     }
     if (policy[element].key && data && policy[element].key) {
-      // console.log('Assign fValue', data, policy[element].key);
+      console.log(
+        'Assign fValue',
+        data,
+        policy[element].key,
+        data[policy[element].key + '']
+      );
       if (
         commonService?.getSelectedGroupBy() &&
         commonService?.getGroupByArr() &&
@@ -2454,14 +2459,14 @@ export function mergeOldandNewValue(oldValue: any, newValue: any) {
 export function changeDataInPolicy(
   obj: any,
   data: any,
-  commonService: CommonService,
+  commonService: CommonService
 ) {
   const policyKeys = Object.keys(obj);
   const dataKeys = Object.keys(data);
   console.log('$socket keys ', policyKeys, dataKeys);
 
   policyKeys.forEach((policyKey) => {
-    const field = obj[policyKey];
+    let field = obj[policyKey];
     if (dataKeys.includes(field.key)) {
       // obj[policyKey].fValue=data[obj[policyKey]key];
       console.log('$socket fvalue ', field.key);
@@ -2470,8 +2475,9 @@ export function changeDataInPolicy(
       field['1240'].fValue = parseTypeSelectionAndM2MField(field, data);
       //  data[field.key];
       if (field.affectee) {
-        applyAffectee(field.affectee as Array<string>, commonService);
+        // applyAffectee(field.affectee as Array<string>, commonService);
       }
+      field=structuredClone(field)
     }
     if (field.hasOwnProperty('childs')) {
       changeDataInPolicy(field.childs, data, commonService);

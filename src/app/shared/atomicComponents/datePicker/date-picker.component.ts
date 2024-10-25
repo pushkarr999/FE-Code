@@ -88,6 +88,10 @@ export class DatePickerComponent implements ControlValueAccessor {
 
   stopPropagation(event: any) {
     if (event.target !== null && event.target.className == 'setButton') {
+      let error = false
+      //Check date time is correct
+      //if not correct throw error
+      // else close menu and update value
       console.log(
         'clicked date',
         this.dateTimePicker,

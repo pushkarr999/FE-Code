@@ -215,7 +215,9 @@ export class WidgetBuilderComponent
         if (isNotPresent(options.series)) {
           options = { ...options, series: { data: {} } };
         }
-        options.series.data = read.body.result.data[this.widgetData.key];
+        // options.series.data = read.body.result.data[this.widgetData.key];
+        options=read.body.result.data[this.widgetData.key]
+
         console.log('$$ output of second read', read, options);
         // insertOptionsAndDataIntoWidget(
         //   widgetCardViewMap.view.body,
@@ -224,8 +226,8 @@ export class WidgetBuilderComponent
         // );
         try {
           this.widget = echarts.init(this.widgetHTMLElement);
-          this.option = this.widgetData.options;
-          this.option = this.unstringifyFormatter(this.option);
+          // this.option = this.widgetData.options;
+          this.option = this.unstringifyFormatter(options);
           console.log('1727444159 ', this.option);
           if (this.option) this.widget.setOption(this.option);
           else {

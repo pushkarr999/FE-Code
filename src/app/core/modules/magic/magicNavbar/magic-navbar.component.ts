@@ -1,3 +1,4 @@
+import { ChangeDetectorRef } from '@angular/core';
 import {
   AfterViewInit,
   Component,
@@ -196,7 +197,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     {
       canBeDisabled: true,
-      defaultIcon: 'fields',
+      defaultIcon: 'fieldsDefault',
       selectedIcon: 'selectedFields',
       disabledIcon: 'disabledFields',
       icon: 'disabledFields',
@@ -475,7 +476,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     {
       key: 'access.view',
-      fValue: 'access.view',
+      fValue: '',
       label: 'Roles with view access:',
       valRepresentation: 20,
       canEdit: true,
@@ -486,7 +487,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     },
     {
       key: 'access.control',
-      fValue: 'access.view',
+      fValue: '',
       label: 'Roles with control access:',
       valRepresentation: 20,
       canEdit: true,
@@ -753,6 +754,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isNavBarPage = this.router.url.includes('navbar');
 
   constructor(
+    private cdr: ChangeDetectorRef,
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
@@ -1275,13 +1277,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 }
 
                 const selectedKeys = Object.keys(this.selectedElement);
-                console.log('SELECTEDK EYS ', selectedKeys);
+                console.log('SELECTEDK EYS ', selectedKeys, this.selectedElement);
                 this.fieldsViewProperties.forEach((field: any) => {
                   if (
                     field.key != undefined &&
                     selectedKeys.includes(field.key as string)
                   ) {
                     field.fValue = (this.selectedElement as any)[field.key];
+                    console.log("Setting fvalue in magic-nav", field.fValue)
                   }
                   if (
                     field.visibleType &&
@@ -1299,11 +1302,22 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 });
                 this.fieldsTabProperties.forEach((field: FieldInterface) => {
                   // field.fValue = '';
+                  console.log("field in fieldsTabProperties", field)
                   if (
                     field.key != undefined &&
                     selectedKeys.includes(field.key as string)
                   ) {
-                    field.fValue = (this.selectedElement as any)[field.key];
+                    if(!Array.isArray((this.selectedElement as any)[field.key])){
+                      field.fValue = (this.selectedElement as any)[field.key]||'';
+                      console.log("Setting fvalue in magic-nav", field.fValue, typeof field.fValue)
+                      // this.cdr.detectChanges();
+                    }
+                    else if(Array.isArray((this.selectedElement as any)[field.key])){
+                     field.fValue= (this.selectedElement as any)[field.key].map((item:any) => item.name).join(', ');
+                     console.log("Setting fvalue in magic-nav", field.fValue, typeof field.fValue)
+                    //  this.cdr.detectChanges();
+                    }
+                 
                   }
                   if (
                     field.key != undefined &&
@@ -1344,8 +1358,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                       });
                     });
                     field.valueOptions = roles;
+                    console.log("Logging fvalue in fieldsTabProperties",field.fValue)
                   }
                 });
+                this.cdr.detectChanges();
                 this.magicNavLoader = false;
 
                 this.isLoading = false;

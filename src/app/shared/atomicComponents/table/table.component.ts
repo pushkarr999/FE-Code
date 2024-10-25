@@ -23,6 +23,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { GridsterComponent } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 import {
   GRID_TYPES,
   NEW_COMPONENT_DATA,
@@ -138,6 +139,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
+    private socketService: SocketService
   ) {}
 
   dynamicallyAddedStyle!: any;
@@ -167,6 +169,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   tableFieldResizeStop: boolean = false;
   tableFieldDelete: boolean = false;
   emptyColumnsInTable: number = 0;
+  socketsConnected:any[] = [];
 
   previousStateOfGridHashMapForResize: any = [];
   clonedPreviousStateOfGridHashMapForResize: any = [];
@@ -1356,9 +1359,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
       });
       this.element.fValue.forEach((fV: any) => {
         Object.values(this.columns).forEach((col) => {
+
           const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
           fV[col.key as string] = valueReturn;
+
         });
+        console.log('EAZH TABLE ROW ',fV);
+        const socket= this.socketService.connect(this.commonService,this.collection ,fV._id,fV,this.columns)
+        this.socketsConnected.push({socket:socket,_id:fV._id});
       });
     }
 
@@ -1640,6 +1648,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnDestroy() {
+
+    if(this.socketsConnected && this.socketsConnected.length>0){
+      this.socketsConnected.forEach((socket) => { 
+        this.socketService.leaveRoom(this.collection + socket._id, socket.socket)
+      })
+    }
     if (this.tableDataLoader) this.tableDataLoader.unsubscribe();
     this.selectedSubscription && this.selectedSubscription.unsubscribe();
     this.widgetDragStartSubscription &&

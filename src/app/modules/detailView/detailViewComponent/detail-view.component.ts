@@ -176,7 +176,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     console.log('RECEIVED MSG send');
 
     this.socketService.sendMessage(
-      'SARVESH',
+      this.resourceId,
       this.resourceId,
       this.socketConnected
     );
@@ -240,6 +240,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.resourceType = params['resourceType'];
       }
       if (params['resourceId'] != undefined) {
+        console.log(' $this.resourceId ',this.resourceId);
+        if(this.resourceId ){
+          this.socketService.leaveRoom(this.collection + this.resourceId,this.socketConnected)
+        }
         this.resourceId = params['resourceId'];
 
         this.commonService.setResourceID(this.resourceId);
@@ -256,11 +260,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isWorkflow = true;
         }
       }
-      this.socketConnected = this.socketService.connect(
-        this.commonService,
-        this.collection,
-        this.resourceId
-      );
+      if(!this.isMagicModeEnabled){
+
+        this.socketConnected = this.socketService.connect(
+          this.commonService,
+          this.collection,
+          this.resourceId
+        );
+      }
 
       //re-init flag when route params are changed
       if (params['magic'] != undefined) {
@@ -336,7 +343,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.socketService.leaveRoom(this.resourceId, this.socketConnected);
+    if(this.socketConnected)
+    this.socketService.leaveRoom(this.collection + this.resourceId, this.socketConnected);
 
     if (this.subscription) this.subscription.unsubscribe();
     if (this.widgetDeleteSubscription)
@@ -1632,9 +1640,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d ([Aa][Mm]|[Pp][Mm])$/;
 
                   // Validate the format first using regex
+                  // &&
+                  //   inputValue.length !== 23  //! reverify
                   if (
-                    !dateTimeRegex.test(inputValue) &&
-                    inputValue.length !== 23
+                    !dateTimeRegex.test(inputValue) 
                   ) {
                     // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
                     errorMsg = `${policyItem.label}: Invalid format`;
@@ -1786,8 +1795,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
                   const dateRegex =
                     /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
-
-                  if (!dateRegex.test(inputValue) && inputValue.length !== 10) {
+                  // && inputValue.length !== 10) //! reverify
+                  if (!dateRegex.test(inputValue) ) {
                     errorMsg = `${policyItem.label}: Invalid format`;
                   } else {
                     // Split the date part
