@@ -107,7 +107,11 @@
   ></app-form-builder>
 </div>
 
-<mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
+<mat-menu
+  class="hamburgerMenu"
+  #hamburgerMenu="matMenu"
+  (closed)="handleClose()"
+>
   <div class="scrollbar">
     <div class="hamburgerOptions grid-stack editable" id="hamburger">
       <div
@@ -123,6 +127,7 @@
         <div
           class="grid-stack-content grid-content"
           *ngIf="tab.key"
+          id="tab-{{ tab.key }}"
           gs-autoPosition="false"
           (click)="changeTab(tabs[tab.key], tabs[tab.key]['1240'].layout.x)"
           [ngStyle]="{

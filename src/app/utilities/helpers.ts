@@ -353,7 +353,10 @@ export const addDataToFvalue = (
   return fValue;
 };
 
-export const addAffectee = (policy: any) => {
+export const addAffectee = (commonService: CommonService) => {
+  const policy: any = commonService.getGridsterPolicy();
+  const genericPolicy: any = commonService.getGenericGridsterPolicy();
+  // console.log('AFFEDT ', policy, genericPolicy);
   // Helper function to recursively traverse policy object
   function traverseFields(fields: any, parentKey: string | null = null) {
     Object.keys(fields).forEach((fieldId) => {
@@ -365,6 +368,13 @@ export const addAffectee = (policy: any) => {
           (dependentKey: string) => {
             // Find the matching key in the whole policy
             addAffecteeToMatchingFields(policy, dependentKey, field.key);
+            if (genericPolicy) {
+              addAffecteeToMatchingFields(
+                genericPolicy,
+                dependentKey,
+                field.key
+              );
+            }
           }
         );
       }
@@ -374,6 +384,9 @@ export const addAffectee = (policy: any) => {
         field.edit.condition.dependentField.forEach((dependentKey: string) => {
           // Find the matching key in the whole policy
           addAffecteeToMatchingFields(policy, dependentKey, field.key);
+          if (genericPolicy) {
+            addAffecteeToMatchingFields(genericPolicy, dependentKey, field.key);
+          }
         });
       }
 
@@ -391,9 +404,10 @@ export const addAffectee = (policy: any) => {
     affecteeKey: string
   ) {
     function searchAndAddAffectee(obj: any) {
+      // console.log('AFFECTEEE key ', affecteeKey, dependentKey, policy);
       Object.keys(obj).forEach((fieldId) => {
         const field = obj[fieldId];
-
+        // console.log('AFFeTCEE code ', field.key, affecteeKey);
         // Check if the key matches the dependentKey
         if (field.key === dependentKey) {
           if (!field.affectee) {
@@ -1858,7 +1872,7 @@ export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
           // if()
           const returnValue = getPartialEditValue(newObj[key], oldObj[key]);
           differingKeys = { ...differingKeys, ...returnValue };
-          // console.log('$object ', oldObj[key], newObj[key], returnValue);
+          console.log('$object ', oldObj[key], newObj[key], returnValue);
         } else if (oldObj[key] !== newObj[key]) {
           // If the values are different, store the new value
           differingKeys[fullPath] = newObj[key];
@@ -1887,6 +1901,15 @@ export function applyAffectee(
   commonService: CommonService
 ) {
   const gridsterPolicy = commonService.getGridsterPolicy() as any;
+  const genericGridtserPolicy = commonService.getGenericGridsterPolicy() as any;
+  console.log(
+    'Inside apply affectee ',
+    affectee,
+    ' gridster policy ',
+    gridsterPolicy,
+    ' generic gridtser policy ',
+    genericGridtserPolicy
+  );
   for (let aff of affectee) {
     if (!!gridsterPolicy['header'])
       expressionEvalution(gridsterPolicy, gridsterPolicy['header'], aff);
@@ -1894,6 +1917,31 @@ export function applyAffectee(
       expressionEvalution(gridsterPolicy, gridsterPolicy['body'], aff);
     if (!!gridsterPolicy['footer'])
       expressionEvalution(gridsterPolicy, gridsterPolicy['footer'], aff);
+
+    if (genericGridtserPolicy) {
+      console.log(
+        'checking in generic gridtser policy ',
+        genericGridtserPolicy
+      );
+      if (!!genericGridtserPolicy['header'])
+        expressionEvalution(
+          genericGridtserPolicy,
+          genericGridtserPolicy['header'],
+          aff
+        );
+      if (!!genericGridtserPolicy['body'])
+        expressionEvalution(
+          genericGridtserPolicy,
+          genericGridtserPolicy['body'],
+          aff
+        );
+      if (!!genericGridtserPolicy['footer'])
+        expressionEvalution(
+          genericGridtserPolicy,
+          genericGridtserPolicy['footer'],
+          aff
+        );
+    }
   }
 }
 
@@ -2260,6 +2308,11 @@ export function fixLayoutWithScreenSize(
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
 
     if (element && element.layout) {
+      console.log('This is the layoutData', layoutData[elementKey]);
+      layoutData[elementKey].childs = sortChildsBasedOnY(
+        layoutData[elementKey],
+        screenSize
+      );
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
@@ -2283,6 +2336,10 @@ export function fixLayoutWithScreenSize(
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
 
     if (element && element.layout) {
+      layoutData[elementKey].childs = sortChildsBasedOnY(
+        layoutData[elementKey],
+        screenSize
+      );
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
@@ -2401,4 +2458,48 @@ export function mergeOldandNewValue(oldValue: any, newValue: any) {
     });
   });
   return newObject;
+}
+
+export function changeDataInPolicy(
+  obj: any,
+  data: any,
+  commonService: CommonService
+) {
+  const policyKeys = Object.keys(obj);
+  const dataKeys = Object.keys(data);
+  console.log('$socket keys ', policyKeys, dataKeys);
+
+  policyKeys.forEach((policyKey) => {
+    const field = obj[policyKey];
+    if (dataKeys.includes(field.key)) {
+      // obj[policyKey].fValue=data[obj[policyKey]key];
+      console.log('$socket fvalue ', field.key);
+      field.fValue = parseTypeSelectionAndM2MField(field, data);
+      // data[field.key];
+      field['1240'].fValue = parseTypeSelectionAndM2MField(field, data);
+      //  data[field.key];
+      if (field.affectee) {
+        applyAffectee(field.affectee as Array<string>, commonService);
+      }
+    }
+    if (field.hasOwnProperty('childs')) {
+      changeDataInPolicy(field.childs, data, commonService);
+    }
+  });
+}
+
+export function sortChildsBasedOnY(element: any, screenSize: any) {
+  // Sorting based on the "age" property
+  let sortedData = {};
+  if (element.childs) {
+    sortedData = Object.fromEntries(
+      Object.entries(element.childs).sort(
+        ([, objA], [, objB]) =>
+          (objA as any)[screenSize].layout.y -
+          (objB as any)[screenSize].layout.y
+      )
+    );
+  }
+
+  return sortedData;
 }

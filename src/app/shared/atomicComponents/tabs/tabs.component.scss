@@ -1,7 +1,7 @@
 .tabsContainer {
   height: 100%;
   width: 100%;
-
+  background: white;
   box-shadow: var(--tabs-box-shadow);
 
   .tabsHeader {
@@ -115,7 +115,7 @@
 ::ng-deep.hamburgerMenu {
   width: 12.5rem !important; //calculate this dynamically
   height: auto !important;
-  max-height: 15rem !important;
+  max-height: 16rem !important;
   display: block !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;

@@ -101,7 +101,6 @@ export default interface FieldInterface {
   dbOperator?: number;
   sourceCollection?: number;
   theme?: any; // check afterward
-
   // !change this later
   1240?: any;
   view?: FieldInterface;

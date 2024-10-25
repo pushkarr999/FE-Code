@@ -38,11 +38,7 @@
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
       [gridsterPolicy]="gridsterPolicy['body']"
-      *ngIf="
-        !isBodyLoading &&
-        !noViewMapFound &&
-        returnChilds(gridsterPolicy['body']).length > 0
-      "
+      *ngIf="!isBodyLoading && !noViewMapFound"
       [gridKey]="'body'"
       [viewMap]="viewMap"
       [tabContainer]="true"
@@ -50,7 +46,7 @@
       [viewMapId]="viewMapId + 'header'"
       [totalColumns]="12"
       [gridstackOptions]="gridstackBodyOptions"
-[autoHeight]="false"
+      [autoHeight]="false"
       [isMagic]="isMagicModeEnabled"
     ></app-ui-builder>
   </div>

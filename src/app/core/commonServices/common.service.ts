@@ -71,6 +71,16 @@ export class CommonService {
 
   canvasStates: { [key: string]: boolean } = {};
 
+  genericViewInformation: any = {
+    fields: [],
+    fieldViews: [],
+    data: {},
+  };
+  typeSpecificViewInformation: any = {
+    fields: [],
+    fieldViews: [],
+    data: {},
+  };
   // selectedOrgId!: string;
   // userId!: string;
   // roleId!: string;
@@ -144,6 +154,8 @@ export class CommonService {
   private filter!: IFilter;
   private itemsPerPage: number | null = null;
   private gridsterPolicy: { [key: string]: FieldInterface } | null = null;
+  private genericGridsterPolicy: { [key: string]: FieldInterface } | null =
+    null;
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
@@ -158,6 +170,32 @@ export class CommonService {
 
   getWidgetPolicies() {
     return this.widgetPolicies;
+  }
+  setViewInformation(
+    fields: FieldInterface[],
+    fieldView: FieldInterface[],
+    data: any,
+    isGeneric: boolean,
+  ) {
+    if (isGeneric) {
+      this.genericViewInformation = {
+        fields: fields,
+        fieldViews: fieldView,
+        data: data,
+      };
+    } else {
+      this.typeSpecificViewInformation = {
+        fields: fields,
+        fieldViews: fieldView,
+        data: data,
+      };
+    }
+  }
+  getAllViewInformation() {
+    return {
+      generic: this.genericViewInformation,
+      typeSpecific: this.typeSpecificViewInformation,
+    };
   }
 
   setCanvasState(key: string, value: boolean) {
@@ -211,6 +249,13 @@ export class CommonService {
 
   setGlobalFormNewValue(formKey: string, value: any) {
     this.globalFormValue.newValue[formKey] = structuredClone(value);
+  }
+
+  resetGlobalFormValue() {
+    this.globalFormValue = {
+      oldValue: {},
+      newValue: {},
+    };
   }
 
   setGraphicData(value: { isLoading: boolean; data: any }) {
@@ -807,9 +852,14 @@ export class CommonService {
     this.gridsterPolicy = gridsterPolicy;
     this.gridsterListener.next(gridsterPolicy);
   }
-
+  emitGenericGridster(gridsterPolicy: { [key: string]: FieldInterface }) {
+    this.genericGridsterPolicy = gridsterPolicy;
+  }
   getGridsterListener() {
     return this.gridsterListener.asObservable();
+  }
+  getGenericGridsterPolicy() {
+    return this.genericGridsterPolicy;
   }
 
   getGridsterPolicy() {

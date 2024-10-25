@@ -16,9 +16,11 @@
     overflow:
       gridKey == 'canvasBody'
         ? 'auto'
-        : gridKey == 'navBarBody'
+        : gridKey == 'navBarBody' && !magicModeEnabled
           ? 'visible'
-          : 'hidden',
+          : gridKey == 'navBarBody' && magicModeEnabled
+            ? 'auto'
+            : 'hidden',
   }"
 >
   <div

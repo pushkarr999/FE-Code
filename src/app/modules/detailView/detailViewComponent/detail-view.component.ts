@@ -12,6 +12,7 @@ import { GridItemHTMLElement, GridStack, GridStackOptions } from 'gridstack';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 import { AddWidgetModalComponent } from 'src/app/shared/atomicComponents/addWidgetModal/add-widget-modal.component';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import {
@@ -48,6 +49,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
   viewMapHelperInterface,
 } from 'src/app/utilities/interfaces/viewMap.interface';
+
+import { Socket } from 'socket.io-client';
 
 @Component({
   selector: 'app-detail-view',
@@ -167,10 +170,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   widgetDeleteSubscription!: Subscription;
 
   getViewMapResult!: any;
+  socketConnected: any;
   viewMapDataArray: any = [];
+  sendMsg() {
+    console.log('RECEIVED MSG send');
 
+    this.socketService.sendMessage(
+      'SARVESH',
+      this.resourceId,
+      this.socketConnected
+    );
+  }
   ngOnInit(): void {
-    console.log('Detail View is not init');
+    console.log('Detail View is not init ');
 
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
@@ -244,6 +256,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isWorkflow = true;
         }
       }
+
+      //!COMMENTED FOR NOW
+      // this.socketConnected = this.socketService.connect(
+      //   this.commonService,
+      //   this.collection,
+      //   this.resourceId,
+      // );
 
       //re-init flag when route params are changed
       if (params['magic'] != undefined) {
@@ -319,6 +338,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    // this.socketService.leaveRoom(this.resourceId, this.socketConnected);
+
     if (this.subscription) this.subscription.unsubscribe();
     if (this.widgetDeleteSubscription)
       this.widgetDeleteSubscription.unsubscribe();
@@ -335,6 +356,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     if (this.commonViewMapSubscription)
       this.commonViewMapSubscription.unsubscribe();
+    this.commonService.resetGlobalFormValue();
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -368,7 +390,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     private route: Router,
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private socketService: SocketService
   ) {}
 
   getViewMap(
@@ -677,10 +700,22 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.genericFields = result.result.fields;
           this.genericFieldViews = result.result.fieldView;
           this.genericdata = result.result.data || {};
+          this.commonService.setViewInformation(
+            this.genericFields,
+            this.genericFieldViews,
+            this.genericdata,
+            true
+          );
         } else {
           this.fields = result.result.fields;
           this.fieldViews = result.result.fieldView;
           this.data = result.result.data || {};
+          this.commonService.setViewInformation(
+            this.fields,
+            this.fieldViews,
+            this.data,
+            false
+          );
         }
         // makeGridsterPolicy()
         // ! softCode this later
@@ -693,14 +728,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.viewMap.header
           ) as any;
         }
-        makeGridsterPolicy(
-          isGeneric
-            ? this.genericGridsterPolicy['header']
-            : this.gridsterPolicy['header'],
-          result.result.fields,
-          result.result.fieldView,
-          result.result.data
-        );
+        // makeGridsterPolicy(
+        //   isGeneric
+        //     ? this.genericGridsterPolicy['header']
+        //     : this.gridsterPolicy['header'],
+        //   result.result.fields,
+        //   result.result.fieldView,
+        //   result.result.data
+        // );
         if (isGeneric) {
           this.genericGridsterPolicy['body'] = structuredClone(
             this.genericViewMap.body
@@ -710,14 +745,22 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.viewMap.body
           ) as any;
         }
-        makeGridsterPolicy(
-          isGeneric
-            ? this.genericGridsterPolicy['body']
-            : this.gridsterPolicy['body'],
-          result.result.fields,
-          result.result.fieldView,
-          result.result.data
-        );
+        // console.log(
+        //   'Gridster policy ycilop get view data before ',
+        //   structuredClone(this.gridsterPolicy),
+        // );
+        // makeGridsterPolicy(
+        //   isGeneric
+        //     ? this.genericGridsterPolicy['body']
+        //     : this.gridsterPolicy['body'],
+        //   result.result.fields,
+        //   result.result.fieldView,
+        //   result.result.data
+        // );
+        // console.log(
+        //   'Gridster policy ycilop get view data after ',
+        //   structuredClone(this.gridsterPolicy),
+        // );
 
         //This calculates the height of common container
 
@@ -725,12 +768,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.gridsterPolicy['footer'] = structuredClone(
             this.viewMap['footer']
           );
-          makeGridsterPolicy(
-            this.gridsterPolicy['footer'],
-            result.result.fields,
-            result.result.fieldView,
-            result.result.data
-          );
+          // makeGridsterPolicy(
+          //   this.gridsterPolicy['footer'],
+          //   result.result.fields,
+          //   result.result.fieldView,
+          //   result.result.data
+          // );
         }
         console.log(
           'New gridster after footer',
@@ -755,19 +798,20 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             );
           }
           this.makeGenericPolicy();
-          addAffectee(this.genericGridsterPolicy);
-          this.commonService.emitGridster(this.genericGridsterPolicy);
+          this.commonService.emitGenericGridster(this.genericGridsterPolicy);
+
           if (!this.viewMapType) {
+            this.commonService.emitGridster(this.genericGridsterPolicy);
             this.isBodyLoading = false;
           }
         } else {
           console.log('$IS GENERIC ', isGeneric, this.viewMap);
-
           this.makePolicy();
-          addAffectee(this.gridsterPolicy);
           this.commonService.emitGridster(this.gridsterPolicy);
           this.isBodyLoading = false;
         }
+        console.log('');
+        addAffectee(this.commonService);
 
         //!THIS IS NOW FOR WIDGETS AND CANVAS
         if (isGeneric) {
@@ -1589,7 +1633,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   // const dateTimeRegex =
                   //   /^\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}:\d{2} (AM|PM)$/;
                   const dateTimeRegex =
-                    /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d (AM|PM)$/;
+                    /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}, (0[1-9]|1[0-2]):[0-5]\d:[0-5]\d ([Aa][Mm]|[Pp][Mm])$/;
 
                   // Validate the format first using regex
                   if (
@@ -1667,7 +1711,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     }
 
                     // Validate year range (optional, modify as per your requirement)
-                    if (yearNum < 1900 || yearNum > 2500) {
+                    if (yearNum < 1000 || yearNum > 3500) {
                       // console.error('Invalid year');
                       errorMsg = `${policyItem.label}: Invalid Date`;
                     }
@@ -1791,7 +1835,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                     }
 
                     // Validate year range (optional, modify as per your requirement)
-                    if (yearNum < 1900 || yearNum > 2500) {
+                    if (yearNum < 1000 || yearNum > 3500) {
                       errorMsg = `${policyItem.label}: Invalid year`;
                     }
 
@@ -1819,7 +1863,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   );
 
                   const timeRegex =
-                    /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) (AM|PM)$/;
+                    /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
 
                   if (!timeRegex.test(inputValue)) {
                     errorMsg = `${policyItem.label}: Invalid format`;
@@ -1865,9 +1909,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                   // Apply AM/PM conversion to 24-hour format
                   let adjustedHours = hoursNum;
 
-                  if (period === 'PM' && hoursNum !== 12) {
+                  if (period.toUpperCase() === 'PM' && hoursNum !== 12) {
                     adjustedHours = hoursNum + 12; // Convert PM hours to 24-hour format
-                  } else if (period === 'AM' && hoursNum === 12) {
+                  } else if (period.toUpperCase() === 'AM' && hoursNum === 12) {
                     adjustedHours = 0; // Midnight case (12 AM)
                   }
 
@@ -1900,13 +1944,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               }
               if (!this.isNumeric(inputValue)) {
                 if (!Number.isNaN(inputValue))
-                  if (inputValue.includes('.')) {
-                    if (errorMsg.length > 0) {
-                      errorMsg += `, ${policyItem.label} , should be an integer`;
-                    } else {
-                      errorMsg += `${policyItem.label} should be an integer`;
+                  if (policyItem.type != 5)
+                    if (inputValue.includes('.')) {
+                      if (errorMsg.length > 0) {
+                        errorMsg += `, ${policyItem.label} , should be an integer`;
+                      } else {
+                        errorMsg += `${policyItem.label} should be an integer`;
+                      }
                     }
-                  }
                 // this.throwError(`not a number ${policyItem.label}`);
               } else {
                 differingValue[key] = parseInt(differingValue[key]);
@@ -2030,17 +2075,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const userCredentials = this.commonService.getUserCredentials();
 
       differingValue['_id'] = this.resourceId;
-      const updateData = {
+      let updateData = {
         orgs_id: userCredentials.orgId,
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         data: [value],
         collection: this.collection,
         typeId: this.viewMapType,
-        viewMapId: this.viewMapId || this.genericViewMapId,
+        viewMapId: [this.genericViewMapId],
         action: 1,
         // query: [['_id', 'in', [this.resourceId]]],
       };
+      if (this.viewMapId) updateData.viewMapId.push(this.viewMapId);
 
       console.log('updated data in global save', updateData);
       this.isBodyLoading = true;
@@ -2056,7 +2102,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.makePolicy(); //!Need to check
           }
           this.makeGenericPolicy();
-          this.commonService.clearGlobalSave();
+          this.commonService.resetGlobalFormValue();
           this.isBodyLoading = false;
           this.snackBar.openFromComponent(
             ToasterComponent,

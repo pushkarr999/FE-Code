@@ -78,7 +78,7 @@
       (ngModelChange)="onValueChanged()"
       matInput
       (input)="inputChanges($event)"
-      [placeholder]="element.placeHolder || 'DD/MM/YYYY, HH:MM:SS [AM/PM]'"
+      [placeholder]="element.placeHolder || 'DD/MM/YYYY, HH:MM:SS AM'"
       [disabled]="magicModeEnabled || element.canEdit == false"
     />
     <mat-icon
@@ -98,17 +98,23 @@
   <mat-menu
     class="dateTimeDialog"
     #dateDialog="matMenu"
-    xPosition="after"
+    xPosition="before"
     (close)="closeMenu()"
   >
-    <div class="datePickerContainer" (click)="stopPropagation($event)">
+    <div
+      class="datePickerContainer"
+      *ngIf="showDatepicker"
+      (click)="stopPropagation($event)"
+    >
       <owl-date-time-inline
-        *ngIf="showDatepicker"
         [(ngModel)]="dateTimePicker"
         [pickerType]="'calendar'"
         #dt1
       ></owl-date-time-inline>
-      <app-timepicker class="timePicker" [element]="element"></app-timepicker>
+      <app-timepicker
+        class="timePicker"
+        [element]="timeElement"
+      ></app-timepicker>
       <button mat-button class="setButton">Set</button>
     </div>
   </mat-menu>

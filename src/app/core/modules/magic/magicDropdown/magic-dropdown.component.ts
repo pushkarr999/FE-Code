@@ -21,7 +21,7 @@ export class MagicDropdownComponent implements OnChanges {
   ngOnInit() {
     console.log(
       'property property of accordion ',
-      structuredClone(this.element)
+      structuredClone(this.element),
     );
 
     // !TEMPORARILY DISABLING DEFAULTVIEW DROPDOWN

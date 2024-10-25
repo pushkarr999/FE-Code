@@ -479,6 +479,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'Roles with view access:',
       valRepresentation: 20,
       canEdit: true,
+      type: 8,
       elementType: 8,
       placeHolder: 'Select a Role',
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
@@ -489,6 +490,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       label: 'Roles with control access:',
       valRepresentation: 20,
       canEdit: true,
+      type: 8,
       elementType: 8,
       placeHolder: 'Select a Role',
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
@@ -954,15 +956,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         this.isNavBarPage = this.router.url.includes('navbar?');
         this.isListPage = this.router.url.includes('list?');
 
-        if (this.isDetailPage) {
-          if (this.isTypeCollection) {
-            this.viewMapTabProperties[0].isVisible = true;
-          } else {
-            this.viewMapTabProperties[0].isVisible = false;
+        setTimeout(() => {
+          if (this.isDetailPage) {
+            if (this.isTypeCollection) {
+              this.viewMapTabProperties[0].isVisible = true;
+            } else {
+              this.viewMapTabProperties[0].isVisible = false;
+            }
+            this.viewMapTabProperties[2].isVisible = false;
+            this.viewMapTabProperties[3].isVisible = false;
           }
-          this.viewMapTabProperties[2].isVisible = false;
-          this.viewMapTabProperties[3].isVisible = false;
-        }
+        }, 500);
 
         if (this.isListPage) {
           this.viewMapTabProperties[0].isVisible = false;

@@ -3,6 +3,7 @@ textarea {
   border: none;
   outline: none;
   padding-right: 1rem;
+  color: #6c757d;
   font-size: var(--textarea-font-size) !important;
   line-height: var(--textarea-line-height) !important;
   font-weight: var(--textarea-font-weight) !important;
@@ -89,6 +90,7 @@ textarea {
     .mat-mdc-form-field-input-control.mdc-text-field__input,
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
     height: calc(100% - 12px) !important;
+    color: #6c757d !important;
   }
 
   ::ng-deep .mdc-notched-outline {

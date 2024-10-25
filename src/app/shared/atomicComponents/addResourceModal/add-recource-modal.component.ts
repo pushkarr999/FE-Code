@@ -264,10 +264,17 @@ export class AddRecourceModalComponent {
       }
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
     }
+
     if (this.searchText && this.searchText.length > 0) {
-      listPayload.fields.listTable[
-        'search'
-      ] = `name regex '${this.searchText}'`;
+      if (!this.data['isFieldList']) {
+        listPayload.fields.listTable[
+          'search'
+        ] = `name regex '${this.searchText}'`;
+      } else {
+        listPayload.fields.listTable[
+          'search'
+        ] = `label regex '${this.searchText}'`;
+      }
     }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(

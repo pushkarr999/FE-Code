@@ -114,6 +114,7 @@ export class TabsComponent implements AfterViewInit {
   cloneTabs: any;
   collection!: string;
   @ViewChild('scrollableTabHeader') scrollableTabHeader!: ElementRef;
+  @ViewChild('hamburger', { static: false }) hamburgerElement!: ElementRef;
   @ViewChild('header') header!: ElementRef;
   activatedRouteSubscription!: Subscription;
   constructor(
@@ -164,7 +165,10 @@ export class TabsComponent implements AfterViewInit {
       })[0];
       this.commonService.setTabIndexes(this.element.key, 0);
     } else {
-      this.activeTabIndex = tabIndexes[this.element.key];
+      if (this.magicModeEnabled) {
+        this.activeTabIndex = tabIndexes[this.element.key];
+      }
+      console.log('Setting activetabindex', this.activeTabIndex);
       let keys = Object.keys(this.element.childs).sort((a, b) => {
         const valueA = this.element.childs[a][1240].layout.x;
         const valueB = this.element.childs[b][1240].layout.x;
@@ -780,43 +784,90 @@ export class TabsComponent implements AfterViewInit {
   }
 
   changeTabHamburger(tab: FieldInterface, index: number) {
+    console.log('Change tab triggereddd', tab);
+    const containerElement = this.scrollableTabHeader.nativeElement;
+
+    // Scroll to the right if the tab is beyond the visible range
     if (index > this.visibleTabEnd) {
-      const containerElement = this.scrollableTabHeader.nativeElement;
       containerElement.scrollBy({
-        left: (index - this.visibleTabEnd) * this.tabWidth, // Scroll by 50px horizontally
-        behavior: 'smooth', // Use smooth transition
-      }); // Scroll right by 50 pixels
+        left: (index - this.visibleTabEnd) * this.tabWidth,
+        behavior: 'smooth',
+      });
       this.visibleTabStart = index - this.noOfTabs + 1;
       this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
       this.checkPagination();
     }
+
+    // Scroll to the left if the tab is before the visible range
     if (index < this.visibleTabStart) {
-      const containerElement = this.scrollableTabHeader.nativeElement;
       containerElement.scrollBy({
-        left: -(index + this.visibleTabEnd) * this.tabWidth, // Scroll by 50px horizontally
-        behavior: 'smooth', // Use smooth transition
-      }); // Scroll right by 50 pixels
+        left: -(this.visibleTabStart - index) * this.tabWidth,
+        behavior: 'smooth',
+      });
       this.visibleTabStart = index;
       this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
-
       this.checkPagination();
     }
+
     this.activeTabIndex = index;
     this.activeTabKey = tab._id || '';
+    console.log('Active tab keyy', this.activeTabKey);
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
   }
 
   changeTab(tab: any, index: number, cta = true) {
-    this.activeTabIndex = index;
-    this.activeTabKey = tab._id;
-    this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
-    this.changeTabPolicy();
-    this.commonService.setChangetabHeight(tab.value);
-    if (cta) {
-      console.log('Change bat cta present ', tab);
-      this.commonService.callCta(tab);
-    }
+    //Setting timeout so that the close operation is done first
+    setTimeout(() => {
+      console.log('Change tab triggereddd', tab);
+      const containerElement = this.scrollableTabHeader.nativeElement;
+
+      // Scroll to the right if the tab is beyond the visible range
+      if (index > this.visibleTabEnd) {
+        containerElement.scrollBy({
+          left: (index - this.visibleTabEnd) * this.tabWidth,
+          behavior: 'smooth',
+        });
+        this.visibleTabStart = index - this.noOfTabs + 1;
+        this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
+        this.checkPagination();
+      }
+
+      // Scroll to the left if the tab is before the visible range
+      if (index < this.visibleTabStart) {
+        containerElement.scrollBy({
+          left: -(this.visibleTabStart - index) * this.tabWidth,
+          behavior: 'smooth',
+        });
+        this.visibleTabStart = index;
+        this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
+        this.checkPagination();
+      }
+
+      this.activeTabIndex = index;
+      if (tab[1240]) {
+        this.activeTabKey = tab._id || '';
+      } else if (tab.value && tab.value[1240]) {
+        this.activeTabKey = tab.value._id || '';
+      }
+      console.log('Active tab keyy', this.activeTabKey);
+      this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
+      this.changeTabPolicy();
+
+      if (tab && !tab[1240]) {
+        this.close();
+        console.log('calling close now');
+        this.commonService.setChangetabHeight(tab.value);
+      } else if (tab && tab[1240]) {
+        this.close();
+        console.log('calling close now');
+        this.commonService.setChangetabHeight(tab);
+      }
+
+      if (cta) {
+        // this.commonService.callCta(tab);
+      }
+    }, 0);
   }
 
   changeTabPolicy() {
@@ -828,11 +879,6 @@ export class TabsComponent implements AfterViewInit {
     });
     let key = objectKeys[this.activeTabIndex];
     this.gridsterPolicy = this.element.childs[key].childs || {};
-    console.log(
-      'New Child Policy',
-      structuredClone(this.gridsterPolicy),
-      this.activeTabIndex,
-    );
   }
 
   paginationPrevious() {
@@ -1182,6 +1228,22 @@ export class TabsComponent implements AfterViewInit {
 
     if (element) {
       console.log('This is the gridstack', this.grid);
+      setTimeout(() => {
+        // Scroll to the active tab if it exists
+        const activeElement = document.getElementById(
+          `tab-${this.activeTabKey}`,
+        );
+        if (activeElement) {
+          activeElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+          });
+        } else {
+          console.warn(
+            `No element found for activeTabKey: ${this.activeTabKey}`,
+          );
+        }
+      }, 100);
       if (this.grid) {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
       }
@@ -1210,8 +1272,15 @@ export class TabsComponent implements AfterViewInit {
       if (!this.magicModeEnabled) {
         this.grid.disable();
       }
+
+      // Scroll the hamburger menu to the active tab
+      setTimeout(() => {
+        console.log('Hamburger opened, activeTabKey:', this.activeTabKey);
+        this.scrollToActiveTab();
+      }, 500); // Adding a slight delay to ensure the grid is fully initialized
+
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
-        //restore condition for tabs
+        // Handle grid changes and layout restoration logic...
         let allGridItems = this.grid.getGridItems().reduce(
           (acc, item) => {
             const gridItem = {
@@ -1235,7 +1304,7 @@ export class TabsComponent implements AfterViewInit {
 
         let isOverLap = false;
 
-        //make sure the first element has y of 0
+        // Ensure the first element has y of 0
         let firstElementLayout = allGridItems[objectKeys[0]];
         if (firstElementLayout.y != 0) {
           isOverLap = true;
@@ -1251,6 +1320,7 @@ export class TabsComponent implements AfterViewInit {
           allGridItems[objectKeys[0]].w = 1;
           allGridItems[objectKeys[0]].h = firstElementLayout.h;
         }
+
         objectKeys.forEach((key: string, ind: number) => {
           if (ind != 0) {
             let currentLayout = allGridItems[key];
@@ -1269,7 +1339,7 @@ export class TabsComponent implements AfterViewInit {
                 h: currentLayout.h,
               };
               allGridItems[objectKeys[ind]].x = 0;
-              allGridItems[objectKeys[ind]].x =
+              allGridItems[objectKeys[ind]].y =
                 previousLayout.y + previousLayout.h;
               allGridItems[objectKeys[ind]].w = 1;
               allGridItems[objectKeys[ind]].h = currentLayout.h;
@@ -1317,25 +1387,16 @@ export class TabsComponent implements AfterViewInit {
           const userCredentials = this.commonService.getUserCredentials();
           const fieldViewData = {
             orgs_id: userCredentials.orgId,
-            // departments_id: '00000001',
             users_id: userCredentials.userId,
             roles_id: userCredentials.roleId,
             action: 1,
             data: changedData,
             collection: 'fieldviews',
-            // "viewMapId": "00000001",
-            // query: [['_id', 'in', [this.element.childs[key].fieldviews_id]]],
           };
 
           this.backendService.updateAPI(fieldViewData).subscribe(
             (fieldViewResult: any) => {
               console.log('!! response from updateAPI', fieldViewResult);
-              console.log(
-                'hello',
-                this.tabs,
-                structuredClone(this.element),
-                this.element.childs,
-              );
               this.cloneTabs = structuredClone(this.element.childs);
 
               let keys = Object.keys(this.cloneTabs).sort((a, b) => {
@@ -1375,6 +1436,39 @@ export class TabsComponent implements AfterViewInit {
     }
   }
 
+  scrollToActiveTab() {
+    const containerElement = document.querySelector('.hamburgerOptions'); // Hamburger menu container
+    const activeOption = document.getElementById(this.activeTabKey); // Find the highlighted tab in the menu
+
+    console.log('Active Tab Key:', this.activeTabKey);
+    console.log('Active Option Element:', activeOption);
+
+    if (activeOption && containerElement) {
+      const containerRect = containerElement.getBoundingClientRect();
+      const optionRect = activeOption.getBoundingClientRect();
+
+      console.log('ContainerRect:', containerRect);
+      console.log('OptionRect:', optionRect);
+
+      // Check if the highlighted option is out of view
+      if (
+        optionRect.top < containerRect.top ||
+        optionRect.bottom > containerRect.bottom
+      ) {
+        // Scroll to bring the active option into view
+        containerElement.scrollBy({
+          top: optionRect.top - containerRect.top, // Scroll based on the offset
+          behavior: 'smooth',
+        });
+      }
+    } else {
+      console.error('Active option or container not found!');
+    }
+  }
+  handleClose() {
+    console.log('Calling close now');
+    this.close();
+  }
   close() {
     if (this.grid) {
       setTimeout(() => {
