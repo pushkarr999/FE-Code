@@ -1,3 +1,4 @@
+import { ChangeDetectorRef } from '@angular/core';
 import {
   Component,
   EventEmitter,
@@ -15,12 +16,13 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./magic-dropdown.component.scss'],
 })
 export class MagicDropdownComponent implements OnChanges {
+  constructor(private cdr:ChangeDetectorRef){}
   @Input() element!: FieldInterface;
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
   ngOnInit() {
     console.log(
       'property property of accordion ',
-      structuredClone(this.element),
+      structuredClone(this.element)
     );
 
     // !TEMPORARILY DISABLING DEFAULTVIEW DROPDOWN
@@ -33,6 +35,7 @@ export class MagicDropdownComponent implements OnChanges {
     } else {
       this.element['isMultiSelect'] = false;
     }
+    console.log('fvalue for magic dropdown', this.element.fValue, typeof this.element.fValue);
     if (this.element.fValue) {
       // ! need for this is in expression builder
       // this.selectEmitter.emit({
@@ -42,11 +45,10 @@ export class MagicDropdownComponent implements OnChanges {
     }
     console.log('property property  ', structuredClone(this.element));
   }
-  ngOnChanges(changes: SimpleChanges): void {
-    // console.log(
-    //   'dropdown element changed  property property ',
-    //   structuredClone(this.element)
-    // );
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['element']) {
+      this.cdr.detectChanges();  // Ensure changes are reflected
+    }
   }
 
   changeViewType() {
