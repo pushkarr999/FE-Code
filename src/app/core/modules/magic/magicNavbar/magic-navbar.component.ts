@@ -1197,10 +1197,21 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             if (this.selectedElement && this.selectedElement['field_id']) {
               this.selectedElement._id = this.selectedElement['field_id'];
             }
-            if (element.field.key == 'check') {
+            if (
+              element.field.key == 'check' &&
+              this.router.url.includes('list?')
+            ) {
               this.disableDelete = true;
             } else {
               this.disableDelete = false;
+            }
+
+            console.log('This is the field information', element);
+
+            if (element.field.systemField) {
+              this.disableFieldDeleteBtn = true;
+            } else {
+              this.disableFieldDeleteBtn = false;
             }
             //! OLD INPUT
             // const input = {
