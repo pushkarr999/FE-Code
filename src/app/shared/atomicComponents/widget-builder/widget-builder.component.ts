@@ -56,7 +56,7 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ', this.widgetData);
@@ -65,7 +65,7 @@ export class WidgetBuilderComponent
       this.widgetData,
       this.widgetCardId,
       this.option,
-      this.commonService.getWidgetData(),
+      this.commonService.getWidgetData()
     );
 
     this.widgetInformation =
@@ -130,7 +130,7 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + this.widgetCardId,
+      'widget' + this.widgetCardId
     ) as HTMLElement;
 
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
@@ -143,12 +143,41 @@ export class WidgetBuilderComponent
 
           this.option = this.unstringifyFormatter(this.option);
           console.log('$widget options ', this.widgetCardId, this.option);
-          if (this.option) this.widget.setOption(this.option);
-          else {
+
+          if (this.option) {
+            const series = this.option.series;
+            if (Array.isArray(series)) {
+              if (
+                series.every(
+                  (seriesItem) =>
+                    seriesItem.data &&
+                    Array.isArray(seriesItem.data) &&
+                    seriesItem.data.length > 0
+                )
+              ) {
+                this.widget.setOption(this.option);
+              } else {
+                throw new Error(
+                  'Widget options undefined or one or more series data is empty'
+                );
+              }
+            } else if (
+              typeof series === 'object' &&
+              series.data &&
+              Array.isArray(series.data) &&
+              series.data.length > 0
+            ) {
+              this.widget.setOption(this.option);
+            } else {
+              throw new Error(
+                'Widget options undefined or series data is empty'
+              );
+            }
+          } else {
             throw new Error('Widget options undefined');
           }
         } catch (error) {
-          console.log('EROR:', error);
+          console.log('ERROR:', error);
           this.isError = true;
         }
       }
@@ -171,6 +200,7 @@ export class WidgetBuilderComponent
 
         // If the value is an object, call the function recursively
         if (typeof obj[key] === 'object' && obj[key] !== null) {
+          console.log('$data ', obj[key]);
           this.unstringifyFormatter(obj[key]);
         }
       }
@@ -203,19 +233,28 @@ export class WidgetBuilderComponent
       .map((item: any) => `'${item}'`)
       .join(',')}]`;
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-    readData.fields['query'] =
-      `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+    readData.fields[
+      'query'
+    ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+
+    if (!isNotPresent(matchingWidget?.interval)) {
+      readData.fields[
+        'query'
+      ] += ` and interval eq '${matchingWidget?.interval}'`;
+    }
     console.log('Second Read Mock Payload', readData, matchingWidget);
     let options = matchingWidget.options;
     console.log('$$ output of second read', options);
-    this.widget.dispose();
+    this.widget?.dispose();
     this.isError = false;
     this._backendService.readWidget(readData).subscribe(
       (read) => {
         if (isNotPresent(options.series)) {
           options = { ...options, series: { data: {} } };
         }
-        options.series.data = read.body.result.data[this.widgetData.key];
+        // options.series.data = read.body.result.data[this.widgetData.key];
+        options = read.body.result.data[this.widgetData.key];
+
         console.log('$$ output of second read', read, options);
         // insertOptionsAndDataIntoWidget(
         //   widgetCardViewMap.view.body,
@@ -224,15 +263,46 @@ export class WidgetBuilderComponent
         // );
         try {
           this.widget = echarts.init(this.widgetHTMLElement);
-          this.option = this.widgetData.options;
-          this.option = this.unstringifyFormatter(this.option);
+          // this.option = this.widgetData.options;
+          this.option = this.unstringifyFormatter(options);
           console.log('1727444159 ', this.option);
-          if (this.option) this.widget.setOption(this.option);
-          else {
+
+          if (this.option) {
+            const series = this.option.series;
+            if (Array.isArray(series)) {
+              if (
+                series.every(
+                  (seriesItem) =>
+                    seriesItem.data &&
+                    Array.isArray(seriesItem.data) &&
+                    seriesItem.data.length > 0
+                )
+              ) {
+                this.widget.setOption(this.option);
+              } else {
+                throw new Error(
+                  'Widget options undefined or one or more series data is empty'
+                );
+              }
+            } else if (
+              typeof series === 'object' &&
+              series.data &&
+              Array.isArray(series.data) &&
+              series.data.length > 0
+            ) {
+              this.widget.setOption(this.option);
+            } else {
+              this.isError = true;
+              throw new Error(
+                'Widget options undefined or series data is empty'
+              );
+            }
+          } else {
             throw new Error('Widget options undefined');
+            this.isError = true;
           }
         } catch (error) {
-          console.log('EROR:', error);
+          console.log('ERROR:', error);
           this.isError = true;
         }
 
@@ -249,7 +319,7 @@ export class WidgetBuilderComponent
         this.isError = true;
         this.showToaster({ isError: true }, 'Something went wrong');
         console.log('$$error while fetching data ', err);
-      },
+      }
     );
   }
 
