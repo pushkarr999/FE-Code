@@ -13,12 +13,12 @@ export class FlowViewComponent implements OnInit, OnDestroy {
   url: SafeResourceUrl = ''; // SafeResourceUrl to bind sanitized URLs
   triggerFlowChanged!: Subscription;
   flowId: string = '';
-  baseUrl = 'https://uatworkflow.eazyiot.in:1880/#flow/';
+  baseUrl = 'https://cms.eazyiot.in:1880/#flow/';
 
   constructor(
     private sanitizer: DomSanitizer,
     private commonService: CommonService,
-    private cdr: ChangeDetectorRef, // Inject ChangeDetectorRef
+    private cdr: ChangeDetectorRef // Inject ChangeDetectorRef
   ) {}
 
   // Function to sanitize the URL
