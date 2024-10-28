@@ -29,19 +29,20 @@
       *ngIf="!isBodyLoading && genericGridsterPolicy['body']"
       [gridKey]="'genericBody'"
       [viewMap]="genericViewMap"
-      [viewMapType]="'00000000'"
+      [viewMapType]="viewMapType"
       [viewMapId]="genericViewMapId + 'genericHeader'"
       [totalColumns]="12"
       [gridstackOptions]="gridstackOptions"
-      [sfgData]="sfgData"
+[sfgData]="sfgData"
       [tableData]="tableData"
+
     ></app-ui-builder>
 
     <!-- This is for type viewMap -->
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
       [gridsterPolicy]="gridsterPolicy['body']"
-      *ngIf="!isBodyLoading && !noViewMapFound && collectionType"
+      *ngIf="!isBodyLoading && !noViewMapFound"
       [gridKey]="'body'"
       [viewMap]="viewMap"
       [tabContainer]="true"

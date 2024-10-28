@@ -5,6 +5,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { EMAIL_PATTERN } from 'src/app/utilities/constants/constants';
+import { BAD_REQUEST } from 'src/app/utilities/constants/statusCode';
 import { showAPIStatus } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -94,7 +95,10 @@ export class ChangePasswordComponent implements OnInit {
         },
         (error) => {
           this.isLoading = false;
-          if (error.status == 400 && error.statusText == 'Bad Request') {
+          if (
+            error.status == BAD_REQUEST &&
+            error.statusText == 'Bad Request'
+          ) {
             // this.setError.next(error);
             this.commonService.setPassError(error);
           }

@@ -146,6 +146,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
           label: 1,
           key: 1,
           type: 1,
+          'relation.source': 1,
+          'dbConfig.source': 1,
           query: this.query,
           // [['fieldListTable', 'skip', 0]],
         },
@@ -233,8 +235,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   showSubModel(
     label: string,
     key: string,
-    relation: string,
-    dbConfig: string,
+    relation: { key: string; label: string },
+    dbConfig: { key: string; label: string },
     oneLabel: any,
   ) {
     console.log(oneLabel);
@@ -249,9 +251,9 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       this.query = [];
       // this.query.push(['fieldListTable', 'skip', 0]);
       console.log('relate', relation);
-      this.query = `dbConfig.source eq '${relation}'`;
+      this.query = `dbConfig.source eq '${relation.key}'`;
     }
-    this.getExistingFields(relation);
+    this.getExistingFields(relation.key);
 
     console.log(
       'flitered array after:',

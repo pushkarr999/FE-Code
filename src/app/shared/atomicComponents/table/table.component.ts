@@ -1806,9 +1806,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.key !== 'kebabMenu' &&
         this.clickedCheckBoxes.length == 0
       ) {
-        column.label = row['name'] != undefined ? row['name'] : row['label'];
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
+        column.label = row['name'] != undefined ? row['name'] : row['label'];
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
         if (index == -1) {
@@ -1868,10 +1868,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
       ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         let idColumn = idCTAPolicy['1240'];
-        idColumn.label = row['name'] != undefined ? row['name'] : row['label'];
         let idCTA = idColumn.cta;
         idCTA['click'].detail.url = row['_id'];
         idCTA['click'].detail.data.params.resourceId = row['_id'];
+        idColumn.label = row['name'] != undefined ? row['name'] : row['label'];
         console.log('Column name idCTA ', idColumn);
         this.commonService.callCta(idColumn);
       }

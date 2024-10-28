@@ -397,15 +397,11 @@ export class DropdownComponent
     this.element.fValue = input;
     console.log('$settingDropdown writeValue ', input);
     if (Array.isArray(input)) {
-      // this.element = {...this.element, valueOptions: this.element.valueOptions?.map((vOp) => )}
-      this.dropdownValue = input.map((i) => i['_id']);
-    } else if (
-      typeof input === 'object' &&
-      input?.key &&
-      input.key !== undefined &&
-      input.key !== null
-    ) {
-      // this.element = { ...this.element, valueOptions:  };
+      if (!this.isDropdownLoaded) this.element.valueOptions = [...input];
+      this.dropdownValue = input.map((i) => i[this.keyToMap]);
+    } else if (typeof input === 'object') {
+      if (!this.isDropdownLoaded)
+        this.element.valueOptions = [{ ...input, _id: input.key }];
       this.dropdownValue = input.key;
     } else {
       this.dropdownValue = input;

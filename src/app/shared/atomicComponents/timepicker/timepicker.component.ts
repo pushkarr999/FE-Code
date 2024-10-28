@@ -57,7 +57,7 @@ export class TimepickerComponent implements ControlValueAccessor {
   blankfValue: boolean = false;
 
   ngOnInit() {
-    if(typeof(this.element.fValue)=='string' && this.element.fValue == '' ){
+    if (typeof this.element.fValue == 'string' && this.element.fValue == '') {
       this.blankfValue = true;
     }
     console.log('timeeeeeee', this.element.fValue, typeof this.element.fValue);
@@ -154,12 +154,11 @@ export class TimepickerComponent implements ControlValueAccessor {
         this.timeInput = this.element.fValue;
         this.calcTime();
         console.log('calculatedTime', this.timeInput, this.hours);
+      } else {
+        this.timeInput = this.element.fValue;
+        this.calcTime();
       }
-      else{
-      this.timeInput = this.element.fValue;
-      this.calcTime();
     }
-  }
   }
 
   utcToEpoch(dateString: string) {
@@ -350,7 +349,10 @@ export class TimepickerComponent implements ControlValueAccessor {
 
     // this.hours = (parseInt(this.hours) % 12 || 12).toString().padStart(2, '0');
     //converting seconds to hh mm ss
-    if ((this.hours == 'NaN' || this.timeInput == undefined || !this.timeInput) && this.blankfValue ) {
+    if (
+      (this.hours == 'NaN' || this.timeInput == undefined || !this.timeInput) &&
+      this.blankfValue
+    ) {
       this.hours = '';
     }
     if (this.hours == '00') {
@@ -358,18 +360,23 @@ export class TimepickerComponent implements ControlValueAccessor {
     }
     if (
       (this.minutes == 'NaN' ||
-      this.timeInput == undefined ||
-      !this.timeInput) && this.blankfValue
+        this.timeInput == undefined ||
+        !this.timeInput) &&
+      this.blankfValue
     ) {
       this.minutes = '';
     }
-    if ((this.secs == 'NaN' || this.timeInput == undefined || !this.timeInput) && this.blankfValue) {
+    if (
+      (this.secs == 'NaN' || this.timeInput == undefined || !this.timeInput) &&
+      this.blankfValue
+    ) {
       this.secs = '';
     }
     if (
       (this.meridian == 'NaN' ||
-      this.timeInput == undefined ||
-      !this.timeInput) && this.blankfValue
+        this.timeInput == undefined ||
+        !this.timeInput) &&
+      this.blankfValue
     ) {
       this.meridian = '';
     }
