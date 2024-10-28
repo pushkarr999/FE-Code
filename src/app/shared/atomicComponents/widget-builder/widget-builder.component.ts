@@ -56,7 +56,7 @@ export class WidgetBuilderComponent
   constructor(
     private _backendService: BackendService,
     private commonService: CommonService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ', this.widgetData);
@@ -65,7 +65,7 @@ export class WidgetBuilderComponent
       this.widgetData,
       this.widgetCardId,
       this.option,
-      this.commonService.getWidgetData()
+      this.commonService.getWidgetData(),
     );
 
     this.widgetInformation =
@@ -130,7 +130,7 @@ export class WidgetBuilderComponent
 
   ngAfterViewInit(): void {
     this.widgetHTMLElement = document.getElementById(
-      'widget' + this.widgetCardId
+      'widget' + this.widgetCardId,
     ) as HTMLElement;
 
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
@@ -152,13 +152,13 @@ export class WidgetBuilderComponent
                   (seriesItem) =>
                     seriesItem.data &&
                     Array.isArray(seriesItem.data) &&
-                    seriesItem.data.length > 0
+                    seriesItem.data.length > 0,
                 )
               ) {
                 this.widget.setOption(this.option);
               } else {
                 throw new Error(
-                  'Widget options undefined or one or more series data is empty'
+                  'Widget options undefined or one or more series data is empty',
                 );
               }
             } else if (
@@ -170,7 +170,7 @@ export class WidgetBuilderComponent
               this.widget.setOption(this.option);
             } else {
               throw new Error(
-                'Widget options undefined or series data is empty'
+                'Widget options undefined or series data is empty',
               );
             }
           } else {
@@ -233,14 +233,12 @@ export class WidgetBuilderComponent
       .map((item: any) => `'${item}'`)
       .join(',')}]`;
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-    readData.fields[
-      'query'
-    ] = `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+    readData.fields['query'] =
+      `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
 
     if (!isNotPresent(matchingWidget?.interval)) {
-      readData.fields[
-        'query'
-      ] += ` and interval eq '${matchingWidget?.interval}'`;
+      readData.fields['query'] +=
+        ` and interval eq '${matchingWidget?.interval}'`;
     }
     console.log('Second Read Mock Payload', readData, matchingWidget);
     let options = matchingWidget.options;
@@ -275,13 +273,13 @@ export class WidgetBuilderComponent
                   (seriesItem) =>
                     seriesItem.data &&
                     Array.isArray(seriesItem.data) &&
-                    seriesItem.data.length > 0
+                    seriesItem.data.length > 0,
                 )
               ) {
                 this.widget.setOption(this.option);
               } else {
                 throw new Error(
-                  'Widget options undefined or one or more series data is empty'
+                  'Widget options undefined or one or more series data is empty',
                 );
               }
             } else if (
@@ -294,7 +292,7 @@ export class WidgetBuilderComponent
             } else {
               this.isError = true;
               throw new Error(
-                'Widget options undefined or series data is empty'
+                'Widget options undefined or series data is empty',
               );
             }
           } else {
@@ -319,7 +317,7 @@ export class WidgetBuilderComponent
         this.isError = true;
         this.showToaster({ isError: true }, 'Something went wrong');
         console.log('$$error while fetching data ', err);
-      }
+      },
     );
   }
 

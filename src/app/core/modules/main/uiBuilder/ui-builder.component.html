@@ -632,7 +632,7 @@
             [viewMap]="viewMap"
             [viewMapId]="viewMapId"
             [viewMapType]="viewMapType"
-            [gridKey]="item.key"
+            [gridKey]="item.value._id || ''"
             [gridFieldKey]="item.value.key || ''"
           ></app-container>
         </div>

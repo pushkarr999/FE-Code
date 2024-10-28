@@ -2930,11 +2930,15 @@ export class MainComponent {
       // Check if 'navbar' is in the URL segments and replace it with 'list'
       if (
         urlTree.root.children['primary'].segments.some(
-          (segment) => segment.path === 'navbar',
+          (segment) => segment.path === 'navbar' || segment.path === 'flow',
         )
       ) {
         urlTree.root.children['primary'].segments.forEach((segment) => {
           if (segment.path === 'navbar') {
+            segment.path = 'list';
+          }
+
+          if (segment.path === 'flow') {
             segment.path = 'list';
           }
         });
@@ -2963,16 +2967,6 @@ export class MainComponent {
       // Dispatch a resize event
       window.dispatchEvent(new Event('resize'));
 
-      this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: {
-          magic: null,
-        },
-        queryParamsHandling: 'merge',
-        // preserve the existing query params in the route
-        skipLocationChange: false,
-        // do not trigger navigation
-      });
       this.isLoading = true;
       this.editMode = false;
       this.commonService.setEditMode(false);

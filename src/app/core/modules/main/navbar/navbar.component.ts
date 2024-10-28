@@ -27,6 +27,7 @@ import { Subscription } from 'rxjs';
 })
 export class NavbarComponent implements AfterViewInit {
   getMagicToggleSubscription!: Subscription;
+  ctaSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private router: Router,
@@ -205,39 +206,75 @@ export class NavbarComponent implements AfterViewInit {
     }
 
     //this handles navigation link strokes
-    this.commonService.getCtaListener().subscribe((element: FieldInterface) => {
-      const editMode = this.commonService.getEditMode();
-      if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
-        const url: string = element?.cta['click']?.detail?.view as string;
-        //  +
-        // '/' +
-        // element?.cta['click']?.detail?.url;
-        const queryParams: any = element?.cta['click']?.detail?.data.params;
-        // this.router
-        //   .navigateByUrl('/loader', { skipLocationChange: true })
-        //   .then(() => {
-        //     this.router.navigate([url], { queryParams });
-        //   });
-        for (let link in this.policy['body']) {
-          let elementLink = this.policy['body'][link][1240];
+    this.ctaSubscription = this.commonService
+      .getCtaListener()
+      .subscribe((element: FieldInterface) => {
+        const editMode = this.commonService.getEditMode();
+        if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
+          console.log(
+            'THIS IS THE ELEMENT',
+            element.cta['click'],
+            this.commonService.getDbConfig(),
+          );
 
-          if (elementLink.key !== element.key) {
-            elementLink['stroke'] = false;
+          let currentNavKey = this.commonService.getNavigationKey();
+          let newCollection =
+            element.cta['click'].detail?.data?.params?.collection;
+          //this is to set the active collection to widget if we switch from graphical view to detail view from widget kebab
+          if (currentNavKey != newCollection) {
+            let policyBody = this.policy['body'];
+            let objectKeys = Object.keys(policyBody);
+            objectKeys.forEach((key: string) => {
+              if (policyBody[key].key == newCollection) {
+                this.commonService.setDbConfig(policyBody[key].dbConfig);
+                this.commonService.setNavigationKey(newCollection);
+                policyBody[key]['1240'].stroke = true;
+              }
+            });
           }
+          // if(element.key == 'widgetDetail'){
+          //   let policyBody = this.policy['body'];
+          //   let objectKeys = Object.keys(policyBody);
+          //   objectKeys.forEach((key:string) => {
+          //     if(policyBody[key].key == 'widgets'){
+          //       this.commonService.setDbConfig(policyBody[key].dbConfig)
+          //       this.commonService.setNavigationKey('widgets')
+          //       policyBody[key]['1240'].stroke = true;
 
-          //if any of the accordion childs is selected
-          if (elementLink.hasOwnProperty('childs')) {
-            for (let child in elementLink['childs']) {
-              if (elementLink['childs'][child][1240].key === element.key) {
-                elementLink['stroke'] = true;
-              } else {
-                elementLink['childs'][child]['stroke'] = false;
+          //     }
+          //   });
+          // }
+
+          const url: string = element?.cta['click']?.detail?.view as string;
+          //  +
+          // '/' +
+          // element?.cta['click']?.detail?.url;
+          const queryParams: any = element?.cta['click']?.detail?.data.params;
+          // this.router
+          //   .navigateByUrl('/loader', { skipLocationChange: true })
+          //   .then(() => {
+          //     this.router.navigate([url], { queryParams });
+          //   });
+          for (let link in this.policy['body']) {
+            let elementLink = this.policy['body'][link][1240];
+
+            if (elementLink.key !== element.key) {
+              elementLink['stroke'] = false;
+            }
+
+            //if any of the accordion childs is selected
+            if (elementLink.hasOwnProperty('childs')) {
+              for (let child in elementLink['childs']) {
+                if (elementLink['childs'][child][1240].key === element.key) {
+                  elementLink['stroke'] = true;
+                } else {
+                  elementLink['childs'][child]['stroke'] = false;
+                }
               }
             }
           }
         }
-      }
-    });
+      });
     // console.log('MAHIC Toggle MAHIC Toggle ', this.magicMode);
     // this.magicMode = this.commonService.getMagicMode();
     // console.log('Updated Magic Mode', this.magicMode);
@@ -262,6 +299,7 @@ export class NavbarComponent implements AfterViewInit {
   }
 
   ngOnDestroy() {
+    if (this.ctaSubscription) this.ctaSubscription.unsubscribe();
     if (this.getMagicToggleSubscription)
       this.getMagicToggleSubscription.unsubscribe();
   }
