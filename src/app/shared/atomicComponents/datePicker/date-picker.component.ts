@@ -4,13 +4,15 @@ import {
   ElementRef,
   EventEmitter,
   Input,
+  OnChanges,
   Output,
+  SimpleChanges,
   ViewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
-import { epochToUtc, localToUtc } from 'src/app/utilities/helpers';
+import { epochToUtc, localToUtc, utcToLocal } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -46,11 +48,11 @@ export class DatePickerComponent implements ControlValueAccessor {
       // this.element.fValue = new Date();
       // this.valueChanged(this.element.fValue);
       this.formattedDateTime = '';
-      this.dateTimeInput = new Date();
+      // this.dateTimeInput = new Date();
       console.log('Updated elementdtb', structuredClone(this.element));
     } else {
-      this.element.fValue = epochToUtc(this.element.fValue);
-      this.dateTimeInput = new Date(structuredClone(this.element.fValue));
+      // this.element.fValue = epochToUtc(this.element.fValue);
+      this.dateTimeInput = utcToLocal(epochToUtc(this.element.fValue));
       // this.dateTimeInput.setHours(0, 0, 0, 0);
       // this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
@@ -63,9 +65,18 @@ export class DatePickerComponent implements ControlValueAccessor {
       'on date input ',
       this.magicModeEnabled,
       this.element,
-      this.dateTimeInput
+      this.dateTimeInput,
     );
   }
+
+  // ngOnChanges(changes: SimpleChanges) {
+  //   if (changes['element']) {
+  //     // const previousValue = changes['element'].previousValue;
+  //     // const currentValue = changes['element'].currentValue;
+  //     // console.log('Element changedas:', { previousValue, currentValue });
+  //     // You can perform other actions here based on the new values
+  //   }
+  // }
 
   openMatMenu() {
     this.dateTimePicker = structuredClone(this.dateTimeInput);
@@ -96,14 +107,14 @@ export class DatePickerComponent implements ControlValueAccessor {
       console.log(
         'clicked date',
         this.dateTimePicker,
-        structuredClone(this.dateTimeInput)
+        structuredClone(this.dateTimeInput),
       );
 
       //setting only the date without affecting original time
       this.dateTimeInput.setFullYear(
         this.dateTimePicker.getFullYear(),
         this.dateTimePicker.getMonth(),
-        this.dateTimePicker.getDate()
+        this.dateTimePicker.getDate(),
       );
 
       this.dateTimePicker = this.dateTimeInput;
@@ -111,12 +122,12 @@ export class DatePickerComponent implements ControlValueAccessor {
       console.log(
         'date changed',
         this.dateTimePicker,
-        structuredClone(this.dateTimeInput)
+        structuredClone(this.dateTimeInput),
       );
 
       // this.dateTimeInput = structuredClone(this.dateTimePicker);
       this.showDatepicker = false;
-      this.element.fValue = localToUtc(structuredClone(this.dateTimeInput));
+      // this.element.fValue = localToUtc(structuredClone(this.dateTimeInput));
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
       this.valueChanged(this.formattedDateTime);
     } else {
@@ -129,7 +140,26 @@ export class DatePickerComponent implements ControlValueAccessor {
     this.element.fValue = value;
   }
   writeValue(input: any) {
+    console.log(
+      'writevaluedate',
+      this.formattedDateTime,
+      this.dateTimeInput,
+      this.element.fValue,
+      input,
+    );
     this.element.fValue = input;
+    if (
+      this.element.fValue &&
+      (this.element.fValue != null || this.element.fValue != undefined)
+    ) {
+      this.dateTimeInput = new Date(epochToUtc(this.element.fValue));
+      this.formattedDateTime = structuredClone(
+        this.formatDateTime(this.dateTimeInput),
+      );
+    } else {
+      this.formattedDateTime = '';
+    }
+    console.log('writevaluedatee', this.formattedDateTime, this.dateTimeInput);
   }
 
   onChange = (input: any) => {};
@@ -155,7 +185,7 @@ export class DatePickerComponent implements ControlValueAccessor {
       localDate = new Date(localDate.getTime());
       console.log('finaldate', localDate, date, this.element.fValue);
       this.dateTimeInput = localDate;
-      this.element.fValue = localDate;
+      // this.element.fValue = localDate;
     } else {
       this.validatedDate = false;
     }
@@ -183,7 +213,7 @@ export class DatePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate
+      validDate,
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -242,7 +272,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         +day,
         hours24,
         +minutes,
-        +seconds
+        +seconds,
       );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
     } else {

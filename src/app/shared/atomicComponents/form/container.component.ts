@@ -90,6 +90,7 @@ export class ContainerComponent {
   containerFieldChangeDueMagicModeToggle: boolean = false;
 
   @Input() totalColumns: number = 2;
+  @Input() tableData!: { [key: string]: any };
   grid!: GridStack;
   containerWidgets!: GridItemHTMLElement[];
   rowOptions: GridStackOptions = {
@@ -818,12 +819,20 @@ export class ContainerComponent {
             if (dropId == 'components') {
               data = NEW_COMPONENT_DATA[id];
               data[0].dbConfig.source = this.collection;
+
+              if (this.viewMapType !== undefined) {
+                data[0]['typeId'] = [this.viewMapType];
+              } else {
+                data[0]['typeId'] = ['00000000'];
+              }
             } else if (dropId == 'newFields') {
               data = NEW_FIELDS_DATA[id];
               data[0].dbConfig.source = this.collection;
             }
             if (this.viewMapType !== undefined) {
               data[0]['typeId'] = [this.viewMapType];
+            } else {
+              data[0]['typeId'] = ['00000000'];
             }
             let itemComponent = {
               x: newWidget.x,

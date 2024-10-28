@@ -167,29 +167,33 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('this is new result', result);
-        result.result.data.listTable.forEach((field: FieldInterface) => {
-          let existingField: any = {
-            // ...field,
-            // icon: TYPE_ENUM[field.type as number] || 'string',
-            // action: 'existingField',
-            // field_id: field['_id'],
-            // selected: false
-            // key: field['_id'],
-            // help: VALUE_TYPE_ENUM[field.valueType as number],
-          };
-          // existingField['_id'] = field['_id'];
-          // existingField['label'] = field.label;
-          // existingField['key'] = field.key;
-          // existingField['type'] = field.type;
-          // existingField['dbConfig.source'] = field.dbConfig?.source;
-          // existingField['relation.source'] = field.relation?.source;
-          existingField = field;
+        if (
+          result.result.data.listTable &&
+          result.result.data.listTable.length > 0
+        )
+          result.result.data.listTable.forEach((field: FieldInterface) => {
+            let existingField: any = {
+              // ...field,
+              // icon: TYPE_ENUM[field.type as number] || 'string',
+              // action: 'existingField',
+              // field_id: field['_id'],
+              // selected: false
+              // key: field['_id'],
+              // help: VALUE_TYPE_ENUM[field.valueType as number],
+            };
+            // existingField['_id'] = field['_id'];
+            // existingField['label'] = field.label;
+            // existingField['key'] = field.key;
+            // existingField['type'] = field.type;
+            // existingField['dbConfig.source'] = field.dbConfig?.source;
+            // existingField['relation.source'] = field.relation?.source;
+            existingField = field;
 
-          let updatedExistingField = { ...existingField, selected: false };
+            let updatedExistingField = { ...existingField, selected: false };
 
-          // this.existingFieldList.push(existingField);
-          this.labels.push(updatedExistingField);
-        });
+            // this.existingFieldList.push(existingField);
+            this.labels.push(updatedExistingField);
+          });
         this.filteredLabels = this.labels;
         console.log(this.filteredLabels, ' after map');
         this.isLoading = false;

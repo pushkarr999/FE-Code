@@ -1406,16 +1406,16 @@ export class MainComponent {
             }
             this.commonService.setNavigationKey(element.key as string);
           } else {
-            console.log(
-              'urlInCtaListener ',
-              element,
-              this.commonService.getNavigationKey(),
-            );
-
             queryParams = {
               ...queryParams,
               key: this.commonService.getNavigationKey(),
             };
+            // console.log(
+            //   'urlInCtaListener ',
+            //   element,
+            //   queryParams,
+            //   this.commonService.getNavigationKey(),
+            // );
           }
 
           this.router
@@ -1461,12 +1461,6 @@ export class MainComponent {
 
             this.breadcrumb = [];
             this.commonService.breadcrumb = this.breadcrumb;
-            console.log(
-              'for setbreadcrumb model reset and store popped',
-              element,
-              this.commonService.poppedItem,
-              structuredClone(this.commonService.breadcrumb),
-            );
             if (element.parent && element.type == 12) {
               let accordionElement = { label: element.parent };
               this.setBreadCrumb(accordionElement, '', {});

@@ -14,11 +14,19 @@
   "
 >
   <div
-    *ngFor="let data of widgetData.options.series.data"
+    *ngFor="let data of widgetData.options.series.data; let index = index"
     class="disable-select value"
     [customStyle]="widgetData"
   >
     {{ data.value }}
+    <div
+      *ngIf="
+        widgetData.options.series.data.length > 1 &&
+        index + 1 != widgetData.options.series.data.length
+      "
+    >
+      {{ widgetData.options.seperator }}
+    </div>
   </div>
 </div>
 <!-- <ng-template #elseBlock>

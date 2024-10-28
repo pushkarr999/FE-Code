@@ -179,6 +179,9 @@ export class UiBuilderComponent {
   >();
 
   ngOnInit(): void {
+    if (this.router.url.includes('magic=true')) {
+      this.isMagic = true;
+    }
     console.log('uiBUILDER GRIDKEY ', this.gridKey);
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
@@ -1474,6 +1477,10 @@ export class UiBuilderComponent {
         },
       ];
 
+      fieldData.forEach((data: any) => {
+        if (this.viewMapType !== undefined) data['typeId'] = [this.viewMapType];
+        else data['typeId'] = ['00000000'];
+      });
       //!FIX THIS LATER
       // if (this.viewMapType !== undefined) {
       //   fieldData.forEach((data: any) => {
@@ -1663,7 +1670,7 @@ export class UiBuilderComponent {
 
         //only allow if tab is dropped on body for now
         if (
-          this.gridKey == 'body' &&
+          (this.gridKey == 'body' || this.gridKey == 'genericBody') &&
           tabFieldView.length > 0 &&
           singleTabFieldView.length > 0 &&
           containerFieldView.length > 0

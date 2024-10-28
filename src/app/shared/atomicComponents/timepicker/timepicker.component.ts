@@ -54,7 +54,12 @@ export class TimepickerComponent implements ControlValueAccessor {
 
   timeInput!: number;
 
+  blankfValue: boolean = false;
+
   ngOnInit() {
+    if(typeof(this.element.fValue)=='string' && this.element.fValue == '' ){
+      this.blankfValue = true;
+    }
     console.log('timeeeeeee', this.element.fValue, typeof this.element.fValue);
     if (!this.element.fValue || this.element.fValue == null) {
       // this.element.fValue = '';
@@ -75,7 +80,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       console.log(
         'timeeeeeee2',
         this.element.fValue,
-        typeof this.element.fValue
+        typeof this.element.fValue,
       );
       // this.element.fValue = 0;
     } else if (
@@ -93,7 +98,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'timee',
       structuredClone(this.element.fValue),
-      typeof this.element.fValue
+      typeof this.element.fValue,
     );
     //! CHECK
     if (this.element[1240].valRepresentation == 17)
@@ -104,7 +109,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeOffset,
       this.element.fValue,
       typeof this.element.fValue,
-      this.timeInput
+      this.timeInput,
     );
 
     this.calcTime();
@@ -120,7 +125,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'utimeeupdate',
       this.element.fValue,
-      typeof this.element.fValue
+      typeof this.element.fValue,
     );
   }
 
@@ -133,7 +138,7 @@ export class TimepickerComponent implements ControlValueAccessor {
         changes['element'].currentValue,
         this.element.fValue,
         typeof this.element.fValue,
-        this.timeInput
+        this.timeInput,
       );
       // Handle the change as needed
       if (
@@ -150,9 +155,11 @@ export class TimepickerComponent implements ControlValueAccessor {
         this.calcTime();
         console.log('calculatedTime', this.timeInput, this.hours);
       }
+      else{
       this.timeInput = this.element.fValue;
       this.calcTime();
     }
+  }
   }
 
   utcToEpoch(dateString: string) {
@@ -247,7 +254,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeInput,
       this.element.fValue,
       'herrrrrrre',
-      this.element.fValue
+      this.element.fValue,
     );
     let timeString = `${this.hours}:${this.minutes}:${this.secs} ${this.meridian}`;
     const [time, period] = timeString.split(' '); // Split into time and period (AM/PM)
@@ -343,26 +350,26 @@ export class TimepickerComponent implements ControlValueAccessor {
 
     // this.hours = (parseInt(this.hours) % 12 || 12).toString().padStart(2, '0');
     //converting seconds to hh mm ss
-    if (this.hours == 'NaN' || this.timeInput == undefined || !this.timeInput) {
+    if ((this.hours == 'NaN' || this.timeInput == undefined || !this.timeInput) && this.blankfValue ) {
       this.hours = '';
     }
     if (this.hours == '00') {
       this.hours = '12';
     }
     if (
-      this.minutes == 'NaN' ||
+      (this.minutes == 'NaN' ||
       this.timeInput == undefined ||
-      !this.timeInput
+      !this.timeInput) && this.blankfValue
     ) {
       this.minutes = '';
     }
-    if (this.secs == 'NaN' || this.timeInput == undefined || !this.timeInput) {
+    if ((this.secs == 'NaN' || this.timeInput == undefined || !this.timeInput) && this.blankfValue) {
       this.secs = '';
     }
     if (
-      this.meridian == 'NaN' ||
+      (this.meridian == 'NaN' ||
       this.timeInput == undefined ||
-      !this.timeInput
+      !this.timeInput) && this.blankfValue
     ) {
       this.meridian = '';
     }
