@@ -131,7 +131,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     margin: 0,
     float: false,
     minRow: 10,
-    acceptWidgets: false,
+    acceptWidgets: true,
     draggable: {
       handle: '.drag',
       scroll: true,
