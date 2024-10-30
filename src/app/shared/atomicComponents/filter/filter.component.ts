@@ -20,6 +20,7 @@ import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import { NOT_FOUND } from 'src/app/utilities/constants/statusCode';
 import {
   getKeysFromViewMap,
   makeGridsterPolicy,
@@ -593,7 +594,7 @@ export class FilterComponent {
         console.log('Error status ', error.s);
         this.commonService.setMagicModeLoaderListener(false);
         this.loading = false;
-        if (error.status === 404) {
+        if (error.status === NOT_FOUND) {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);
@@ -701,7 +702,7 @@ export class FilterComponent {
           this.commonService.setMagicModeLoaderListener(false);
           this.loading = false;
         }, 200);
-        if (error.status === 404) {
+        if (error.status === NOT_FOUND) {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);

@@ -439,7 +439,11 @@ export class MagicExpressionBuilderComponent implements OnInit {
           ? this.elementData.element['expr.user']
           : this.elementData.element.fValue;
         console.log('expression', this.expression, this.elementData);
-        this.expressionBuilderArray = parseInfixToJSON(this.expression);
+        if (this.expression != null) {
+          this.expressionBuilderArray = parseInfixToJSON(this.expression);
+        } else {
+          this.addNewRule();
+        }
         console.log(
           'transformExpression(this.expression) ',
           this.expressionBuilderArray,

@@ -7,6 +7,15 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  BAD_REQUEST,
+  CREATED,
+  FORBIDDEN,
+  INTERNAL_SERVER_ERROR,
+  NOT_FOUND,
+  SUCCESSFUL,
+  UNAUTHORIZED,
+} from 'src/app/utilities/constants/statusCode';
 
 @Component({
   selector: 'app-invite-modal',
@@ -230,18 +239,18 @@ export class InviteModalComponent {
         console.log('data from array', data.body.data[key]);
         const statuses = data.body.data.map((item: any) => item.status);
         const allSuccess = statuses.every(
-          (status: any) => status === 200 || status === 201,
+          (status: any) => status === SUCCESSFUL || status === CREATED,
         );
         const allFailure = statuses.every(
           (status: any) =>
-            status === 400 ||
-            status === 401 ||
-            status === 403 ||
-            status === 404 ||
-            status === 500,
+            status === BAD_REQUEST ||
+            status === UNAUTHORIZED ||
+            status === FORBIDDEN ||
+            status === NOT_FOUND ||
+            status === INTERNAL_SERVER_ERROR,
         );
         const failedCount = statuses.filter(
-          (status: any) => status !== 200 && status !== 201,
+          (status: any) => status !== SUCCESSFUL && status !== CREATED,
         ).length;
         const totalCount = data.body.data.length;
 

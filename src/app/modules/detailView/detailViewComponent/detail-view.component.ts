@@ -51,6 +51,7 @@ import ViewMapInterface, {
 } from 'src/app/utilities/interfaces/viewMap.interface';
 
 import { Socket } from 'socket.io-client';
+import { UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
 
 @Component({
   selector: 'app-detail-view',
@@ -58,7 +59,7 @@ import { Socket } from 'socket.io-client';
   styleUrls: ['./detail-view.component.scss'],
 })
 export class DetailViewComponent implements OnInit, OnDestroy {
-  tableData: { [key: string]: any } = {};
+tableData: { [key: string]: any } = {};
   sfgData: any = {
     sfg_type: 'list', // 'list' 'group'
   };
@@ -68,7 +69,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   genericViewMap!: ViewMapInterface;
   genericViewMapId: string = '';
   viewMapTypes: any = [];
-  collectionType: boolean = false;
+collectionType: boolean = false;
   resourceType!: string;
   navigationKey!: string;
   isGenericSelected: boolean = true;
@@ -247,6 +248,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     // this.resourceId = this.route.url.split('/').at(-1) as string;
     this.activatedRoute.queryParams.subscribe((params) => {
+      this.commonService.resetGlobalFormValue();
       if (params['resourceType'] != undefined) {
         this.resourceType = params['resourceType'];
       }
@@ -1407,7 +1409,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             let error = false;
             this.isBodyLoading = false;
             result.data.forEach((d: any) => {
-              if (d.status === 401) {
+              if (d.status === UNAUTHORIZED) {
                 error = true;
                 this.snackBar.openFromComponent(
                   ToasterComponent,

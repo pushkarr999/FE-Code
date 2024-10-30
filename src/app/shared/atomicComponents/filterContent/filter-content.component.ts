@@ -38,6 +38,7 @@ import { DeleteFilterModalComponent } from '../deleteFilterModal/delete-filter-m
 import { SaveFilterModalComponent } from '../saveFilterModal/save-filter-modal.component';
 import { ActivatedRoute } from '@angular/router';
 import { KeyValue } from '@angular/common';
+import { CREATED } from 'src/app/utilities/constants/statusCode';
 
 @Component({
   selector: 'app-filter-content',
@@ -1477,7 +1478,7 @@ export class FilterContentComponent implements OnChanges {
     this.backendService.write(data).subscribe(
       (result: any) => {
         console.log('!! response from write', result);
-        if (result.data[0].status === 201) {
+        if (result.data[0].status === CREATED) {
           this.createFieldViews(fieldViews, result.data[0].data);
         }
         this.snackBar.openFromComponent(

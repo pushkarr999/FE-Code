@@ -13,7 +13,7 @@ import { PopupComponent } from '../popup/popup.component';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { MagicExpressionBuilderComponent } from 'src/app/core/modules/magic/magic-expression-builder/magic-expression-builder.component';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { REV_VAL_REPRESENTATION, VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 
 @Component({
   selector: 'app-textarea',
@@ -32,7 +32,7 @@ export class TextareaComponent implements ControlValueAccessor {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -208,7 +208,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       } else if (
         /^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key,
+          this.selectedElement.key
         )
       ) {
         this.isCode = true;
@@ -228,7 +228,7 @@ export class TextareaComponent implements ControlValueAccessor {
       'CELEMENT',
       this.selectedElement,
       this.selectedElement[1240],
-      this.selectedElement['1240'],
+      this.selectedElement['1240']
     );
     // if (
     //   this.selectedElement['1240']?.valRepresentation ||
@@ -420,7 +420,7 @@ export class TextareaComponent implements ControlValueAccessor {
           console.log(
             'New code before ',
             structuredClone(newCode),
-            typeof newCode,
+            typeof newCode
           );
           // this.element.fValue = JSON.stringify(structuredClone(newCode));
           this.element.fValue = newCode;
@@ -445,7 +445,7 @@ export class TextareaComponent implements ControlValueAccessor {
             this.selectedElement[`${this.element.key}`],
             this.element.key,
             this.element,
-            this.selectedElement,
+            this.selectedElement
           );
           console.log('ONCHHHHHHHHHHHH ', typeof this.element.fValue);
 
@@ -484,7 +484,7 @@ export class TextareaComponent implements ControlValueAccessor {
       }
       console.log(
         'openModal for theme',
-        structuredClone(this.element),
+        structuredClone(this.element)
         // structuredClone(this.selectedElement)
       );
       let theme = structuredClone(this.element.fValue);
@@ -621,22 +621,26 @@ export class TextareaComponent implements ControlValueAccessor {
       typeof input === 'object' &&
       !Array.isArray(input)
     ) {
-      if (input.value != undefined && input.time != undefined) {
-        const $time = new Date(input.time);
-        let hours = $time.getHours();
-        let ampm = hours >= 12 ? 'PM' : 'AM';
-        const ist_time = `${String($time.getDate()).padStart(
-          2,
-          '0',
-        )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
-          $time.getFullYear(),
-        ).padStart(2, '0')}, ${String(hours % 12 ? hours % 12 : 12).padStart(
-          2,
-          '0',
-        )}:${String($time.getMinutes()).padStart(2, '0')} ${ampm}`;
-        this.element.fValue = ` ${input.value} \n \n ${ist_time} `;
-      } else {
-        this.element.fValue = input;
+      if(this.element['1240'].valRepresentation !== REV_VAL_REPRESENTATION['CODE_EDITOR']){
+        if (input.value != undefined && input.time != undefined) {
+          const $time = new Date(input.time);
+          let hours = $time.getHours();
+          let ampm = hours >= 12 ? 'PM' : 'AM';
+          const ist_time = `${String($time.getDate()).padStart(
+            2,
+            '0',
+          )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
+            $time.getFullYear(),
+          ).padStart(2, '0')}, ${String(hours % 12 ? hours % 12 : 12).padStart(
+            2,
+            '0',
+          )}:${String($time.getMinutes()).padStart(2, '0')} ${ampm}`;
+          this.element.fValue = ` ${input.value} \n \n ${ist_time} `;
+        }else{
+          this.element.fValue = input
+        } 
+      }else{
+        this.getModel = JSON.stringify(this.element.fValue, null, 2);
       }
     } else {
       this.element.fValue = input;

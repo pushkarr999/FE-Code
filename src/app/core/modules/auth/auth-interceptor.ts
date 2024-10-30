@@ -12,6 +12,7 @@ import { catchError, switchMap } from 'rxjs/operators';
 import { BackendService } from '../../commonServices/backend.service';
 import { CommonService } from '../../commonServices/common.service';
 import { Router } from '@angular/router';
+import { UNAUTHORIZED } from 'src/app/utilities/constants/statusCode';
 // import { AuthService } from './auth.service'; // Make sure you have a service to handle authentication logic
 
 @Injectable()
@@ -28,7 +29,7 @@ export class AuthInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<any>> {
     return next.handle(req).pipe(
       catchError((error: HttpErrorResponse) => {
-        if (error.status === 401) {
+        if (error.status === UNAUTHORIZED) {
           // Call the refresh token API
           // const refreshToken = localStorage.getItem('refreshToken') as string;
           const tokens = this.commonService.getToken();
