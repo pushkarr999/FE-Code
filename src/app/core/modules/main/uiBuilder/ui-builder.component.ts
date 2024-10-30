@@ -366,9 +366,9 @@ export class UiBuilderComponent {
           : '';
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
-        // if (id == '12') {
-        this.modelWidgetDropped = true;
-        // }
+        if (id == '12') {
+          this.modelWidgetDropped = true;
+        }
 
         let element: any = document.getElementById(
           this.element && this.element.key
@@ -1068,22 +1068,24 @@ export class UiBuilderComponent {
         let changedItems: any = {};
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
 
+        
         if (previousGridKey == this.gridKey || this.gridKey == 'navBarBody') {
           items.forEach((item: GridStackNode) => {
             let node: GridStackNode = item.el?.gridstackNode || {};
             let contentElement = item.el?.querySelector('.grid-stack-content');
             let id: string = contentElement
-              ? contentElement.id.substring(0, 8)
-              : '';
+            ? contentElement.id.substring(0, 8)
+            : '';
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
-
+          
+          console.log("Change has triggered",this.uiFieldChangeDueToIncorrectDrop,this.isChangeEvent,this.magicModeEnabled);
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             this.isChangeEvent &&
             this.magicModeEnabled
-          ) {
+            ) {
             this.uiChanged(changedItems);
             this.isChangeEvent = false;
           }
@@ -1284,7 +1286,7 @@ export class UiBuilderComponent {
           styleElement.innerHTML = `.uiBuilder > .${newClassName} { ${newClassStyles} }`;
         }
 
-        console.log('This is the grid', this.grid.el);
+        console.log('Change has triggered', this.modelWidgetDropped);
 
         this.renderer.appendChild(this.grid.el, styleElement);
 

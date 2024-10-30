@@ -2494,7 +2494,7 @@ export function changeDataInPolicy(
       field.fValue = parseTypeSelectionAndM2MField(field, data);
       // data[field.key];
       field['1240'].fValue = parseTypeSelectionAndM2MField(field, data);
-      console.log('$socket fvalue ', field);
+      console.log('$socket fvalue ', structuredClone(field));
       //  data[field.key];
       if (field.affectee) {
         // applyAffectee(field.affectee as Array<string>, commonService);

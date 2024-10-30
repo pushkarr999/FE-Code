@@ -37,6 +37,7 @@ import {
 } from 'src/app/utilities/constants/constants';
 import {
   flattenObj,
+  getPartialEditValue,
   isNotPresent,
   removeFromViewMap,
   showAPIStatus,
@@ -568,8 +569,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   paramsKey!: string;
   navBarBodyPolicy!: { [key: string]: FieldInterface };
   updateFieldId: any;
+  fieldsCopy: any = {};
   showHiddenElements(event: any, key: string | undefined) {
-    console.log('event  ', event);
+    console.log('eventt  ', event);
     if (key == 'showHiddenElements') {
       this.commonService.setHiddenElements(event);
     }
@@ -872,6 +874,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       },
     );
   }
+
   changeType(event: any, key: string) {
     console.log('event:', event);
     if (key == 'type') {
@@ -1301,7 +1304,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                     selectedKeys.includes(field.key as string)
                   ) {
                     field.fValue = (this.selectedElement as any)[field.key];
-                    console.log('Setting fvalue in magic-nav', field.fValue);
                   }
                   if (
                     field.visibleType &&
@@ -1319,7 +1321,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 });
                 this.fieldsTabProperties.forEach((field: FieldInterface) => {
                   // field.fValue = '';
-                  console.log('field in fieldsTabProperties', field);
                   if (
                     field.key != undefined &&
                     selectedKeys.includes(field.key as string)
@@ -1338,9 +1339,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                     } else if (
                       Array.isArray((this.selectedElement as any)[field.key])
                     ) {
-                      field.fValue = (this.selectedElement as any)[field.key]
-                        .map((item: any) => item.name)
-                        .join(', ');
+                      //Commenting below code for assigning fvalue for multiselect Dropdown
+                      // field.fValue = (this.selectedElement as any)[field.key]
+                      //   .map((item: any) => item.name)
+                      //   .join(', ');
+
+                      field.fValue = (this.selectedElement as any)[field.key].map((item:any) => item._id);
                       console.log(
                         'Setting fvalue in magic-nav',
                         field.fValue,
@@ -1388,12 +1392,21 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                       });
                     });
                     field.valueOptions = roles;
-                    console.log(
-                      'Logging fvalue in fieldsTabProperties',
-                      field.fValue,
-                    );
                   }
                 });
+
+                //keeping a copy of feilds properties to compare changes while saving
+                this.fieldsTabProperties.forEach((field) => {
+                  if (
+                    field.key != undefined &&
+                    field.fValue != undefined &&
+                    field.hidden != true
+                  )
+                    this.fieldsCopy[field.key] = field.fValue;
+                });
+
+                console.log(this.fieldsCopy, 'fieldscopy');
+
                 this.cdr.detectChanges();
                 this.magicNavLoader = false;
 
@@ -1928,6 +1941,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.selectedElement = structuredClone(this.selectedElement);
   }
 
+
   autoResizeTable(id: string) {
     this.commonService.setAutoResizeTable(id);
   }
@@ -1999,7 +2013,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       )
         fields[field.key] = field.fValue;
     });
-    console.log(' field vvalue ', this.fieldsTabProperties);
+    console.log(' field vvalue ', structuredClone(fields), this.fieldsCopy);
+
+    fields = getPartialEditValue(fields, this.fieldsCopy);
+
+    // console.log(' field vvalue ', newval)
+
     if (
       (fields['access.view'] && fields['access.view'].length > 0) ||
       (fields['access.control'] && fields['access.control'].length > 0)
@@ -2029,14 +2048,25 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     // return;
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {
-        console.log('!! response from updateAPI', fieldResult);
-        if (fields.key != this.selectedElement.key) {
+        console.log(
+          '!! response from updateAPI magicnav',
+          fieldResult,
+          fields,
+          this.selectedElement,
+        );
+        if (
+          fields.key &&
+          fields.key != undefined &&
+          fields.key != null &&
+          fields.key != this.selectedElement.key
+        ) {
           console.log('$KEYUPDATED ', fields.key, this.selectedElement.key);
           this.selectedElement.key = fields.key; //Add this, needed for setting new key for selected element after updating
           let currentViewMap = this.findViewMapbyFieldId(
             this.ViewMapArray,
             this.updateFieldId,
           );
+
           let shouldStop = updateKeyInViewMap(
             currentViewMap.view['body'],
             this.selectedElement._id,

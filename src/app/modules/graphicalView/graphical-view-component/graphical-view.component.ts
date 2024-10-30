@@ -1517,6 +1517,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             };
 
             readData.fields[field.key] = 1;
+
             let parameter = `[${matchingWidget?.parameters
               ?.map((item: any) => `'${item}'`)
               .join(',')}]`;
@@ -1524,7 +1525,6 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
               ?.map((item: any) => `'${item}'`)
               .join(',')}]`;
             //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-            console.log('MATCHING WIDGET: ', matchingWidget.name, resourceId);
             readData.fields['query'] =
               `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
             if (!isNotPresent(matchingWidget.timeRange)) {

@@ -73,6 +73,7 @@ import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import { MatDialog } from '@angular/material/dialog';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 import { ActivatedRoute } from '@angular/router';
+import { AddRecourceModalComponent } from '../addResourceModal/add-recource-modal.component';
 
 @Component({
   selector: 'app-form-builder',
@@ -442,15 +443,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let id: string = contentElement
           ? contentElement.id.substring(0, 8)
           : '';
-        let type: string = contentElement
-          ? contentElement.type?.substring(0, 8)
-          : '';
+
         let element: any = document.getElementById(this.element.key || '');
         //console.log('Applying styles now', id, obj.element.id);
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
 
-        console.log('New class stylesss?');
         if (element) {
           //Mouse over/leave event
           const mouseOverHandler = (event: MouseEvent) =>
@@ -467,6 +465,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             mouseleave: mouseLeaveHandler,
           });
         }
+
         if (
           FORM_FIELDS[obj.element.id] == true ||
           FORM_FIELDS[obj.element.id].includes(id)
@@ -842,6 +841,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           case 'formSubmit':
             this.onSubmit(element);
             break;
+          case 'addExistingField':
+            this.addExistingField(element);
+            break;
         }
       }
     }
@@ -1002,6 +1004,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
+        console.log('Form Field Has changed once', event, items);
         items.forEach((item: GridStackNode) => {
           //console.log('This is change', item);
 
@@ -1013,11 +1016,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           changedItems[id] = node;
         });
         //console.log('These are changed items', changedItems);
-        if (this.formFieldChangeDueToDelete) {
-          this.totalChangeEventsAfterFormFieldDelete =
-            Object.keys(changedItems).length;
-        }
+        // if (this.formFieldChangeDueToDelete) {
+        //   this.totalChangeEventsAfterFormFieldDelete =
+        //     Object.keys(changedItems).length;
+        // }
         if (!this.formFieldChangeDueToIncorrectDrop) {
+          console.log('Form Field Has changed once', changedItems);
+
           this.formFieldChanged(changedItems);
         }
       });
@@ -1047,7 +1052,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             this.eventHandlers.clear();
           }
           let elementDelete: any = newWidget.el;
-          this.grid.removeWidget(elementDelete);
+          this.grid.removeWidget(elementDelete, true, false);
 
           //console.log('This is dropped', previousWidget.el);
 
@@ -1063,7 +1068,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
           let dropId = previousWidget.el?.id || '';
 
-          if (FORM_FIELDS[dropId][id] || FORM_FIELDS[dropId] == true) {
+
+          if (FORM_FIELDS[dropId].includes(id)) {
             this.commonService.setWidgetDropped(previousWidget.el);
             let data = [];
             let item: any = {};
@@ -1080,32 +1086,52 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 action: 'create',
               };
             } else if (dropId == 'newFields') {
-              data = NEW_FIELDS_DATA[id];
-              data[0].dbConfig.source = this.collection;
-              if (this.viewMapType !== undefined) {
-                data[0]['typeId'] = [this.viewMapType];
-              } else {
-                data[0]['typeId'] = ['00000000'];
-              }
+              if (id != '15') {
+                data = NEW_FIELDS_DATA[id];
+                data[0].dbConfig.source = this.collection;
+                if (this.viewMapType !== undefined) {
+                  data[0]['typeId'] = [this.viewMapType];
+                } else {
+                  data[0]['typeId'] = ['00000000'];
+                }
 
-              item = {
-                data: data,
-                action: 'create',
-              };
-            } else if (dropId == 'existingField') {
-              let label = previousWidget.el?.getAttribute('label');
-              let key = previousWidget.el?.getAttribute('key');
-              let id = previousWidget.el?.getAttribute('field_id');
-              let typeId = previousWidget.el?.getAttribute('typeId');
-              item = {
-                label,
-                action: 'existingFields',
-                key,
-                _id: id,
-                field_id: id,
-              };
-              this.updateField(typeId, id || '', false);
+                item = {
+                  data: data,
+                  action: 'create',
+                };
+              } else if (id == '15') {
+                console.log('existing field has been dropped');
+                data = NEW_FIELDS_DATA[id][0];
+                data['collection'] = this.collection;
+                data['isFieldList'] = true;
+                data['gridKey'] = this.gridKey;
+                data['layout'] = {
+                  x: newWidget.x,
+                  y: newWidget.y,
+                  cols: newWidget.w,
+                  rows: newWidget.h,
+                };
+                const openDialog = this.dialog.open(AddRecourceModalComponent, {
+                  height: '75vh',
+                  width: '60vw',
+                  data: data,
+                });
+              }
             }
+            // } else if (dropId == 'existingField') {
+            //   let label = previousWidget.el?.getAttribute('label');
+            //   let key = previousWidget.el?.getAttribute('key');
+            //   let id = previousWidget.el?.getAttribute('field_id');
+            //   let typeId = previousWidget.el?.getAttribute('typeId');
+            //   item = {
+            //     label,
+            //     action: 'existingFields',
+            //     key,
+            //     _id: id,
+            //     field_id: id,
+            //   };
+            //   this.updateField(typeId, id || '', false);
+            // }
 
             let layout = {
               x: newWidget.x,
@@ -1148,7 +1174,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         const styleElement = this.renderer.createElement('style');
         styleElement.innerHTML = `.formClass > .${newClassName} { ${newClassStyles} }`;
 
-        console.log('This is the grid', this.grid.el);
+        //console.log('This is the grid', this.grid.el);
 
         this.renderer.appendChild(this.grid.el, styleElement);
 
@@ -1156,7 +1182,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         // this.commonService.setWidgetDragStart(event, el);
       });
       this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
-        console.log('entered dragstop placeholder');
+        //console.log('entered dragstop placeholder');
         if (
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
@@ -1325,9 +1351,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       allGridItems[objectKeys[0]].w = 1;
       allGridItems[objectKeys[0]].h = firstElementLayout.h;
 
-      if (this.formFieldChangeDueToDelete) {
-        this.totalChangeEventsAfterFormFieldDelete++;
-      }
+      // if (this.formFieldChangeDueToDelete) {
+      //   this.totalChangeEventsAfterFormFieldDelete++;
+      // }
     }
     objectKeys.forEach((key: string, ind) => {
       if (ind != 0) {
@@ -1335,9 +1361,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         let previousLayout = allGridItems[objectKeys[ind - 1]];
 
         if (currentLayout.y != previousLayout.y + previousLayout.h) {
-          if (this.formFieldChangeDueToDelete) {
-            this.totalChangeEventsAfterFormFieldDelete++;
-          }
+          // if (this.formFieldChangeDueToDelete) {
+          //   this.totalChangeEventsAfterFormFieldDelete++;
+          // }
           isOverLap = true;
           this.gridsterPolicy[key][1240].layout.y =
             previousLayout.y + previousLayout.h;
@@ -1413,12 +1439,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             ),
           );
 
-          if (!this.formFieldChangeDueToDelete) {
+          if (!this.formFieldChangeDueToDelete && !this.formFieldChangeDueToDrop) {
             this.commonService.setMagicModeLoaderListener(false);
           }
           if (this.formFieldChangeDueToDelete) {
             this.formFieldChangeDueToDelete = false;
-            this.totalChangeEventsAfterFormFieldDelete = 0;
+            // this.totalChangeEventsAfterFormFieldDelete = 0;
             if (this.element._id) {
               this.commonService.setHandleFormDelete(this.element._id);
               //console.log('Change form now');
@@ -1859,6 +1885,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           field: floatingWindow,
           action: action, // can be existingField
         });
+
+        this.formFieldChangeDueToDrop = false;
         this.commonService.setHandleFormDrop(this.element._id || '');
         // this.commonService.changePage(0);
         // this.selectItem(id);
@@ -2067,6 +2095,28 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   getErrors(control: any, errorKey: string) {
     return control.controls[errorKey]?.errors?.customError;
+  }
+
+  addExistingField(element: any) {
+    let cta = element.cta;
+    let gridKey = cta?.click?.detail?.gridKey;
+    let layout = cta?.click?.detail?.layout;
+
+    if (gridKey == this.gridKey) {
+      console.log('This is the field', element);
+      let data = cta?.click?.detail?.data;
+      let item = {
+        label: data.label,
+        action: 'existingFields',
+        key: data.key,
+        _id: data._id,
+        field_id: data._id,
+      };
+
+      this.formFieldChangeDueToDrop = true;
+      this.onEmptyCellForm(item, layout, data._id, data.type || 0);
+      this.updateField(data.typeId, data._id || '', false);
+    }
   }
 
   // function called when form is submitted

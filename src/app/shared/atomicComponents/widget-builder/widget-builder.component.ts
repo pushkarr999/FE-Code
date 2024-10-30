@@ -27,8 +27,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrls: ['./widget-builder.component.scss'],
 })
 export class WidgetBuilderComponent
-  implements OnInit, OnDestroy, AfterViewInit
-{
+  implements OnInit, OnDestroy, AfterViewInit {
   @Input() option: EChartsOption = {};
   @Input() resourceId: string = '';
   widgetHTMLElement!: HTMLElement;
@@ -57,7 +56,7 @@ export class WidgetBuilderComponent
     private _backendService: BackendService,
     private commonService: CommonService,
     private snackBar: MatSnackBar,
-  ) {}
+  ) { }
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ', this.widgetData);
     console.log(
@@ -139,50 +138,45 @@ export class WidgetBuilderComponent
         try {
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = this.widgetData.options;
-          console.log('$widget options ', this.widgetCardId, this.option);
+          console.log(
+            '$widget options ',
+            this.widgetCardId,
+            this.option,
+            !Array.isArray(this.option.series),
+          );
 
           this.option = this.unstringifyFormatter(this.option);
-          console.log('$widget options ', this.widgetCardId, this.option);
 
-          if (this.option) {
-            const series = this.option.series;
-            if (Array.isArray(series)) {
-              if (
-                series.every(
-                  (seriesItem) =>
-                    seriesItem.data &&
-                    Array.isArray(seriesItem.data) &&
-                    seriesItem.data.length > 0,
-                )
-              ) {
-                this.widget.setOption(this.option);
-              } else {
-                throw new Error(
-                  'Widget options undefined or one or more series data is empty',
-                );
-              }
-            } else if (
-              typeof series === 'object' &&
-              series.data &&
-              Array.isArray(series.data) &&
-              series.data.length > 0
-            ) {
-              this.widget.setOption(this.option);
-            } else {
-              throw new Error(
-                'Widget options undefined or series data is empty',
-              );
-            }
-          } else {
+          // series object and series.data .lenght ==0 then throw error
+          // else setOption
+          if (
+            typeof this.option.series == 'object' &&
+            (this.option?.series as any).data?.length == 0
+          ) {
             throw new Error('Widget options undefined');
+          } else {
+            console.log('Widget options set ', this.option);
+            this.widget.setOption(this.option);
           }
+          // if (
+          //   this.option &&
+          //   this.option?.series
+          // ){
+          //   this.widget.setOption(this.option);
+          // }else if((this.option?.series as any).data.length>0 ){
+          //   this.widget.setOption(this.option);
+          // }
+          // else {
+          //   throw new Error('Widget options undefined');
+          // }
         } catch (error) {
-          console.log('ERROR:', error);
+          console.log('EROR:', error);
           this.isError = true;
         }
       }
     }, 1000);
   }
+
 
   unstringifyFormatter(obj: any): any {
     // Iterate through the object keys
@@ -200,7 +194,7 @@ export class WidgetBuilderComponent
 
         // If the value is an object, call the function recursively
         if (typeof obj[key] === 'object' && obj[key] !== null) {
-          console.log('$data ', obj[key]);
+          // console.log('$data ',obj[key]);
           this.unstringifyFormatter(obj[key]);
         }
       }
@@ -260,42 +254,18 @@ export class WidgetBuilderComponent
           this.option = this.unstringifyFormatter(options);
           console.log('1727444159 ', this.option);
 
-          if (this.option) {
-            const series = this.option.series;
-            if (Array.isArray(series)) {
-              if (
-                series.every(
-                  (seriesItem) =>
-                    seriesItem.data &&
-                    Array.isArray(seriesItem.data) &&
-                    seriesItem.data.length > 0,
-                )
-              ) {
-                this.widget.setOption(this.option);
-              } else {
-                throw new Error(
-                  'Widget options undefined or one or more series data is empty',
-                );
-              }
-            } else if (
-              typeof series === 'object' &&
-              series.data &&
-              Array.isArray(series.data) &&
-              series.data.length > 0
-            ) {
-              this.widget.setOption(this.option);
-            } else {
-              this.isError = true;
-              throw new Error(
-                'Widget options undefined or series data is empty',
-              );
-            }
-          } else {
+          if (
+            typeof this.option?.series == 'object' &&
+            (this.option?.series as any).data?.length == 0
+          ) {
+            console.log('Series is object and data is empty');
             throw new Error('Widget options undefined');
-            this.isError = true;
+          } else {
+            this.widget.setOption(this.option);
+            this.isError = false;
           }
         } catch (error) {
-          console.log('ERROR:', error);
+          console.log('EROR:', error);
           this.isError = true;
         }
 
@@ -303,7 +273,7 @@ export class WidgetBuilderComponent
         // this.widget.resize();
         console.log('widgetCardView ', options, this.widget);
         this.isLoading = false;
-        this.isError = false;
+        // this.isError = false;
         this.showToaster({ isSuccess: true }, 'Data fetched successfully');
         // console.log('This is output of mock second read', read, options);
       },

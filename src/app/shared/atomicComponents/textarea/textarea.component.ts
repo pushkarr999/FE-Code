@@ -615,7 +615,32 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   writeValue(input: any) {
-    this.element.fValue = input;
+    console.log('Write value in textarea ', input);
+    if (
+      input != undefined &&
+      typeof input === 'object' &&
+      !Array.isArray(input)
+    ) {
+      if (input.value != undefined && input.time != undefined) {
+        const $time = new Date(input.time);
+        let hours = $time.getHours();
+        let ampm = hours >= 12 ? 'PM' : 'AM';
+        const ist_time = `${String($time.getDate()).padStart(
+          2,
+          '0',
+        )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
+          $time.getFullYear(),
+        ).padStart(2, '0')}, ${String(hours % 12 ? hours % 12 : 12).padStart(
+          2,
+          '0',
+        )}:${String($time.getMinutes()).padStart(2, '0')} ${ampm}`;
+        this.element.fValue = ` ${input.value} \n \n ${ist_time} `;
+      } else {
+        this.element.fValue = input;
+      }
+    } else {
+      this.element.fValue = input;
+    }
   }
 
   onChange = (input: any) => {

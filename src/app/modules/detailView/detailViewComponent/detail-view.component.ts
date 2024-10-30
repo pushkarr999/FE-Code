@@ -190,7 +190,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     console.log('Detail View is not init ', this.commonService.getDbConfig());
 
-    this.collectionType = this.commonService.getDbConfig().collectionType;
+    setTimeout(() => {
+      if (this.commonService.getDbConfig())
+        this.collectionType = this.commonService.getDbConfig().collectionType;
+    }, 500);
+
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
     }
@@ -797,7 +801,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           'New gridster after footer',
           structuredClone(this.gridsterPolicy),
         );
-        this.commonService.setMagicModeLoaderListener(false);
         if (isGeneric) {
           if (this.resourceId == 'addRecord') {
             const navbarPolicyBody =
@@ -821,12 +824,16 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (!this.viewMapType) {
             this.commonService.emitGridster(this.genericGridsterPolicy);
             this.isBodyLoading = false;
+
+        this.commonService.setMagicModeLoaderListener(false);
           }
         } else {
           console.log('$IS GENERIC ', isGeneric, this.viewMap);
           this.makePolicy();
           this.commonService.emitGridster(this.gridsterPolicy);
           this.isBodyLoading = false;
+
+        this.commonService.setMagicModeLoaderListener(false);
         }
         console.log('');
         addAffectee(this.commonService);
@@ -1271,6 +1278,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
 
     this.gridsterPolicy['body'] = structuredClone(this.viewMap.body) as any;
+
     if (this.gridsterPolicy['body'])
       makeGridsterPolicy(
         this.gridsterPolicy['body'],
@@ -1305,6 +1313,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
     });
+
     // this.isBodyLoading = false;
   }
 
@@ -1350,15 +1359,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     );
     const isMagicEnabled = this.commonService.getMagicMode();
 
-    console.log('This is the containerArray', containerArray);
-
     containerArray.forEach((containerObject: any) => {
-      console.log(
-        'This is the containerArray',
-        this.genericGridsterPolicy['body'],
-        containerObject,
-      );
-
       const output = fixLayoutWithScreenSize(
         containerObject['1240'].childs,
         rowsBasedOnValRepresentation,
@@ -1366,7 +1367,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         isMagicEnabled,
       );
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
-      containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 2;
+      containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
       this.genericContainerHeight = maxHeight * 1.5 * 16 + 32;
     });
   }
@@ -1467,10 +1468,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         roles_id: userCredentials.roleId,
         data: [updateFields],
         collection: this.collection,
-        viewMapId: this.genericViewMapId,
+        viewMapId: [this.genericViewMapId],
         action: 1,
         // query: [['_id', 'in', [this.resourceId]]],
       };
+      if(this.viewMapId) updateData.viewMapId.push(this.viewMapId)
 
       if (Object.keys(updateFields).length > 0) {
         console.log('updated data in global save', updateData);

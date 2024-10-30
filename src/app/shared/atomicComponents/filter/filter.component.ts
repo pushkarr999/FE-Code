@@ -556,8 +556,8 @@ export class FilterComponent {
     };
     this.loading = true;
 
-    if (this.isMagicModeEnabled)
-      this.commonService.setMagicModeLoaderListener(true);
+    // if (this.isMagicModeEnabled)
+    //   this.commonService.setMagicModeLoaderListener(true);
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         console.log('...getViewMap result');

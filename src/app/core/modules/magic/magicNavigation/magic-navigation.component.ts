@@ -209,6 +209,14 @@ export class MagicNavigationComponent implements OnInit {
 
     //!RESET SELECTED FLOW TO DEFAULT
     // this.flowType.fValue = '00000000';
+    let policyBody = this.navbarPolicy['body'];
+    let objectKeys = Object.keys(policyBody);
+    objectKeys.forEach((key: string) => {
+      if (policyBody[key].key == this.selectedCollection) {
+        this.commonService.setDbConfig(policyBody[key].dbConfig);
+        this.commonService.setNavigationKey(this.selectedCollection);
+      }
+    });
     if (
       this.selectedCollection == 'workflows' &&
       (this.router.url.includes('detail?') || this.router.url.includes('flow?'))

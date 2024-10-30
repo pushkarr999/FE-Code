@@ -1410,12 +1410,6 @@ export class MainComponent {
               ...queryParams,
               key: this.commonService.getNavigationKey(),
             };
-            // console.log(
-            //   'urlInCtaListener ',
-            //   element,
-            //   queryParams,
-            //   this.commonService.getNavigationKey(),
-            // );
           }
 
           this.router
