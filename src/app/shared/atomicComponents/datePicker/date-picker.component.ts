@@ -56,9 +56,9 @@ export class DatePickerComponent implements ControlValueAccessor {
       // this.dateTimeInput.setHours(0, 0, 0, 0);
       // this.dateTimeInput = new Date((this.dateTimeInput as any) * 1000) as Date;
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-      setTimeout(() => {
-        this.valueChanged(this.formattedDateTime);
-      }, 100);
+      // setTimeout(() => {
+      //   this.valueChanged(this.formattedDateTime);
+      // }, 100);
     }
 
     console.log(

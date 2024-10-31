@@ -356,18 +356,21 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       key: string;
       edit: boolean;
     }> = [];
-    for (
-      let valOpt = 0;
-      valOpt < this.elementData.valOptions.length;
-      valOpt++
-    ) {
-      if (Object.keys(this.elementData.valOptions[valOpt]).length != 0) {
-        exisitingLabels.push({
-          id: valOpt + 1, // Assign a count-numbered id starting from 1
-          label: this.elementData.valOptions[valOpt].label, // Keep the existing label
-          key: this.elementData.valOptions[valOpt].key, // Keep the existing key
-          edit: false, // Add the edit property with value false
-        });
+
+    if(this.elementData != undefined && this.elementData.valOptions != undefined){
+      for (
+        let valOpt = 0;
+        valOpt < this.elementData?.valOptions.length;
+        valOpt++
+      ) {
+        if (Object.keys(this.elementData.valOptions[valOpt]).length != 0) {
+          exisitingLabels.push({
+            id: valOpt + 1, // Assign a count-numbered id starting from 1
+            label: this.elementData.valOptions[valOpt].label, // Keep the existing label
+            key: this.elementData.valOptions[valOpt].key, // Keep the existing key
+            edit: false, // Add the edit property with value false
+          });
+        }
       }
     }
     // const exisitingLabels = this.elementData.valOptions?.map(

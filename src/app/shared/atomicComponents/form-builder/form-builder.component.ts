@@ -55,6 +55,7 @@ import {
   removeFromViewMap,
   showAPIStatus,
   unflattenObject,
+  parseInfluxData
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -264,7 +265,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           if (socketDataKeys.includes(key)) {
             // value[key] = socketData[key];
             // value.controls.setValue(socketData[key]);
-            value.controls[key].setValue(socketData[key]);
+            const dataOnkey = socketData[key]
+            if(dataOnkey.value != undefined && dataOnkey.time != undefined){
+              value.controls[key].setValue(parseInfluxData(dataOnkey));
+            }else{
+              value.controls[key].setValue(dataOnkey)
+            }
             // value[key].setValue(socketData[key]);
             // console.log('Value control key value ', value);
             // console.log('Value control key before', value.controls[key]);
@@ -367,15 +373,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         const newValue = mergeArrayOfObjects(structuredClone(value));
         const oldValue = mergeArrayOfObjects(this.oldValue);
         const returnValue = getPartialEditValue(newValue, oldValue);
-        console.log(
-          'Value in valueChanges ',
-          oldValue,
-
-          newValue,
-          returnValue,
-          ' element ',
-          this.element,
-        );
         this.updateFValueInElement(newValue);
         if (Object.keys(returnValue).length > 0) {
           //NEW PROCESS
@@ -1580,7 +1577,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
       }
       console.log('helloooo', fields);
-      // this.createFields(fields, fieldViews);
+      this.createFields(fields, fieldViews);
     });
     console.log('hellooooooutsie');
   }
@@ -2510,7 +2507,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   if (!this.isNumeric(inputValue)) {
                     if (!Number.isNaN(inputValue))
                       if (policyItem.type != 5)
-                        if (inputValue.includes('.')) {
+                        if (inputValue.includes('.') || !this.isNumeric(inputValue) ) {
+                          console.log("enetered interror")
                           if (errorMsg.length > 0) {
                             errorMsg += `, ${policyItem.label} , should be an integer`;
                           } else {
@@ -2520,11 +2518,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     // this.throwError(`not a number ${policyItem.label}`);
                   } else {
                     item[currKey] = parseInt(item[currKey]);
-                    // //console.log(
-                    //   'epoch valid integer ',
-                    //   inputValue,
-                    //   item[currKey],
-                    // );
+                    console.log(
+                      'epoch valid integerss ',
+                      inputValue,
+                      item[currKey],
+                      this.isNumeric(inputValue)
+                    );
                   }
                 } else if (
                   VALUE_TYPE_ENUM[policyItem.valueType] == 'float' &&

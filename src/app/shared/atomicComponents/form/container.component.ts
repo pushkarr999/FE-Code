@@ -575,7 +575,6 @@ export class ContainerComponent {
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
         ) {
-          this.containerFieldChangeDueToIncorrectDrop = false;
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
@@ -597,7 +596,6 @@ export class ContainerComponent {
           this.dynamicallyAddedStyle &&
           this.dynamicallyAddedStyle.parentNode === this.grid.el
         ) {
-          this.containerFieldChangeDueToIncorrectDrop = false;
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
@@ -753,7 +751,7 @@ export class ContainerComponent {
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         items.forEach((item: any) => {
-          console.log('This is change', item);
+          console.log('This is change', item, this.containerFieldChangeDueToIncorrectDrop);
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
           let contentElement = item.el?.querySelector('.grid-stack-content');
           let id: string = contentElement
@@ -766,6 +764,9 @@ export class ContainerComponent {
           !this.containerFieldChangeDueMagicModeToggle
         ) {
           this.containerFieldChanged(changedItems);
+        }
+        else{
+          this.containerFieldChangeDueMagicModeToggle = false
         }
         console.log(
           'Changed Items in container',
@@ -853,6 +854,7 @@ export class ContainerComponent {
               'Ineligible item dropped onto grid; reverting...',
               this.previousStateOfGrid,
             );
+            this.containerFieldChangeDueToIncorrectDrop = true;
             if (newWidget.el) {
               // this.grid.removeAll();
               this.grid.removeWidget(newWidget.el);

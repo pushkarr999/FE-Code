@@ -2594,14 +2594,17 @@ export class TableComponent implements OnChanges, AfterViewInit {
   currentTarget!: HTMLElement;
 
   selectItem(item: string, event: any) {
+    
     event.stopPropagation();
     if (this.magicModeEnabled) {
-      if (item !== undefined)
+      if (item !== undefined){
+        console.log("Table is selected");        
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[6],
           gridKey: this.gridKey,
         });
+      }
     }
   }
 

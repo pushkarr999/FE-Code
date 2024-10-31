@@ -206,9 +206,14 @@ export class CommonService {
     return this.canvasStates[key] || false;
   }
 
+  resetWidgetData(){
+    this.widgetData={}
+    console.log('RESET WIDGET DATA ',this.widgetData );
+  }
   setWidgetData(data: any) {
     for (let obj in data) {
       if (this.widgetData[obj] == undefined) {
+        console.log('$widgetData ',data[obj]);
         this.widgetData[obj] = data[obj];
       }
     }
@@ -216,6 +221,8 @@ export class CommonService {
   }
 
   getWidgetData() {
+    console.log('$getWidgetData  ',this.widgetData);
+
     return this.widgetData;
   }
   setVerifyData(data: any, params: any) {
@@ -256,6 +263,7 @@ export class CommonService {
       oldValue: {},
       newValue: {},
     };
+    console.log("Destorying detail view Reseting global form ", this.globalFormValue)
   }
 
   setGraphicData(value: { isLoading: boolean; data: any }) {

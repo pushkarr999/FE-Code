@@ -569,7 +569,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   paramsKey!: string;
   navBarBodyPolicy!: { [key: string]: FieldInterface };
   updateFieldId: any;
-  fieldsCopy: any = {};
+  fieldsNewCopy: any = {};
+    fieldsOldCopy: any= {};
   showHiddenElements(event: any, key: string | undefined) {
     console.log('eventt  ', event);
     if (key == 'showHiddenElements') {
@@ -1402,10 +1403,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                     field.fValue != undefined &&
                     field.hidden != true
                   )
-                    this.fieldsCopy[field.key] = field.fValue;
+                    this.fieldsNewCopy[field.key] = field.fValue;
                 });
 
-                console.log(this.fieldsCopy, 'fieldscopy');
+                console.log(this.fieldsNewCopy, 'fieldsNewCopy');
 
                 this.cdr.detectChanges();
                 this.magicNavLoader = false;
@@ -2013,9 +2014,15 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       )
         fields[field.key] = field.fValue;
     });
-    console.log(' field vvalue ', structuredClone(fields), this.fieldsCopy);
+    console.log(' field vvalue ', structuredClone(fields), this.fieldsNewCopy);
 
-    fields = getPartialEditValue(fields, this.fieldsCopy);
+    //storing a backup of fields
+
+    this.fieldsOldCopy = fields;
+
+    fields = getPartialEditValue(fields, this.fieldsNewCopy);
+
+    console.log('updated partial edit value',fields)  
 
     // console.log(' field vvalue ', newval)
 
@@ -2045,6 +2052,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // "viewMapId": "00000001",
       // query: [['_id', 'in', [this.selectedElement._id]]],
     };
+
+    //resetting fieldsNewCopy to new value for next save
+    this.fieldsNewCopy = this.fieldsOldCopy
+
     // return;
     this.backendService.updateAPI(fieldData).subscribe(
       (fieldResult: any) => {

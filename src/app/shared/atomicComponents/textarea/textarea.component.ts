@@ -605,6 +605,7 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   valueChanged(value: any) {
+    console.log("Value changed called textarea", value)
     this.onChange(value);
     this.element.fValue = value;
     if (typeof this.element.fValue == 'object') {
@@ -616,35 +617,46 @@ export class TextareaComponent implements ControlValueAccessor {
 
   writeValue(input: any) {
     console.log('Write value in textarea ', input);
-    if (
-      input != undefined &&
-      typeof input === 'object' &&
-      !Array.isArray(input)
-    ) {
-      if(this.element['1240'].valRepresentation !== REV_VAL_REPRESENTATION['CODE_EDITOR']){
-        if (input.value != undefined && input.time != undefined) {
-          const $time = new Date(input.time);
-          let hours = $time.getHours();
-          let ampm = hours >= 12 ? 'PM' : 'AM';
-          const ist_time = `${String($time.getDate()).padStart(
-            2,
-            '0',
-          )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
-            $time.getFullYear(),
-          ).padStart(2, '0')}, ${String(hours % 12 ? hours % 12 : 12).padStart(
-            2,
-            '0',
-          )}:${String($time.getMinutes()).padStart(2, '0')} ${ampm}`;
-          this.element.fValue = ` ${input.value} \n \n ${ist_time} `;
-        }else{
-          this.element.fValue = input
-        } 
-      }else{
+    // this.element.fValue = input
+    if(input != null){
+      if (typeof this.element.fValue == 'object' && this.element['1240'].valRepresentation === REV_VAL_REPRESENTATION['CODE_EDITOR']) {
         this.getModel = JSON.stringify(this.element.fValue, null, 2);
+      } else {
+        this.getModel = this.element.fValue;
       }
-    } else {
-      this.element.fValue = input;
     }
+    // if (
+    //   input != undefined &&
+    //   typeof input === 'object' &&
+    //   !Array.isArray(input)
+    // ) {
+    //   if(this.element['1240'].valRepresentation !== REV_VAL_REPRESENTATION['CODE_EDITOR']){
+    //     console.log("Code editor condition on satisfied")
+    //     if (input.value != undefined && input.time != undefined) {
+    //       console.log("Input value is defined")
+    //       const $time = new Date(input.time);
+    //       let hours = $time.getHours();
+    //       let ampm = hours >= 12 ? 'PM' : 'AM';
+    //       const ist_time = `${String($time.getDate()).padStart(
+    //         2,
+    //         '0',
+    //       )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
+    //         $time.getFullYear(),
+    //       ).padStart(2, '0')}, ${String(hours % 12 ? hours % 12 : 12).padStart(
+    //         2,
+    //         '0',
+    //       )}:${String($time.getMinutes()).padStart(2, '0')} ${ampm}`;
+    //       console.log("Parse value ", ` ${input.value} \n \n ${ist_time} `)
+    //       this.element.fValue = ` ${input.value} \n \n ${ist_time} `;
+    //     }else{
+    //       this.element.fValue = input
+    //     } 
+    //   }else{
+    //     this.getModel = JSON.stringify(this.element.fValue, null, 2);
+    //   }
+    // } else {
+    //   this.element.fValue = input;
+    // }
   }
 
   onChange = (input: any) => {

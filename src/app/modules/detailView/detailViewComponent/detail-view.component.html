@@ -42,7 +42,7 @@
     <app-ui-builder
       [bgColor]="'#F9FAFA'"
       [gridsterPolicy]="gridsterPolicy['body']"
-      *ngIf="!isBodyLoading && !noViewMapFound"
+      *ngIf="!isBodyLoading && !noViewMapFound && collectionType"
       [gridKey]="'body'"
       [viewMap]="viewMap"
       [tabContainer]="true"

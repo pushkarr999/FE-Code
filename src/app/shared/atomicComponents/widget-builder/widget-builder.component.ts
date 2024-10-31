@@ -64,7 +64,6 @@ export class WidgetBuilderComponent
       this.widgetData,
       this.widgetCardId,
       this.option,
-      this.commonService.getWidgetData(),
     );
 
     this.widgetInformation =
@@ -72,6 +71,7 @@ export class WidgetBuilderComponent
     if (this.widgetInformation) {
       this.widgetTypeId = this.widgetInformation['widgettypes_id'];
     }
+    console.log('');
     this.ctaListener = this.commonService
       .getCtaListener()
       .subscribe((ctaData: any) => {
@@ -101,9 +101,9 @@ export class WidgetBuilderComponent
         console.log('This is getWidget Data Listener', id, this.widgetCardId);
 
         if (id == this.widgetCardId && this.widget && this.widgetHTMLElement) {
-          this.option = this.widgetData.options;
+          // this.option = this.widgetData.options;
 
-          this.widget.setOption(this.option);
+          // this.widget.setOption(this.option);
         }
       });
   }
@@ -140,8 +140,7 @@ export class WidgetBuilderComponent
           this.option = this.widgetData.options;
           console.log(
             '$widget options ',
-            this.widgetCardId,
-            this.option,
+            this.widgetCardId,this.option,
             !Array.isArray(this.option.series),
           );
 
@@ -203,6 +202,7 @@ export class WidgetBuilderComponent
   }
 
   fetchData(ctaElement: FieldInterface) {
+    console.log('ctaElement', ctaElement,'resource',this.resourceId );
     if (ctaElement['resourceId'] != this.resourceId) {
       return;
     }
@@ -236,7 +236,7 @@ export class WidgetBuilderComponent
     this.isError = false;
     this._backendService.readWidget(readData).subscribe(
       (read) => {
-        if (isNotPresent(options.series)) {
+        if (isNotPresent(options?.series)) {
           options = { ...options, series: { data: {} } };
         }
         // options.series.data = read.body.result.data[this.widgetData.key];

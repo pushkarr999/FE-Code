@@ -994,6 +994,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.ctaListener?.unsubscribe();
     this.widgetDeleteSubscription?.unsubscribe();
     this.graphicDataListener?.unsubscribe();
+    this.commonService.resetWidgetData()
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -1508,6 +1509,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             let matchingWidget = matchingWidgetInData[0];
             console.log('This is the matchWIDGTE', matchingWidget, field);
             const userCredentials = this.commonService.getUserCredentials();
+
+            
             const readData: any = {
               orgs_id: userCredentials.orgId,
               users_id: userCredentials.userId,
@@ -1539,6 +1542,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
             this._backendService.readWidget(readData).subscribe(
               (read) => {
+                // read=structuredClone(read); 
                 this.widgetDataFetched.push(widgetCard._id);
                 let options = read.body.result.data[field.key];
                 if (isNotPresent(options.series)) {

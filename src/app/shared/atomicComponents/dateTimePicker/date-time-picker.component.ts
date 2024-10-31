@@ -76,9 +76,9 @@ export class DateTimePickerComponent implements ControlValueAccessor {
       dateIntermediate = this.epochToUtc(this.element.fValue);
       this.dateTimeInput = this.utcToLocal(structuredClone(dateIntermediate));
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
-      setTimeout(() => {
-        this.valueChanged(this.formattedDateTime);
-      }, 100);
+      // setTimeout(() => {
+      //   this.valueChanged(this.formattedDateTime);
+      // }, 100);
 
       let date = this.formattedDateTime;
       //set time element fvalue
