@@ -931,7 +931,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     private _backendService: BackendService,
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
   ) {}
   ngOnInit() {
     this.widgetDeleteSubscription = this.commonService
@@ -969,7 +969,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         console.log(
           'CALLING API ',
           data.data,
-          structuredClone(this.allViewmaps)
+          structuredClone(this.allViewmaps),
         );
         this.processViewmaps(this.allViewmaps);
         // this.mockFirstRead(readData);
@@ -1055,10 +1055,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       (error: any) => {
         this.showToaster(
           { isError: true },
-          'Failed to remove widget. Please try again.'
+          'Failed to remove widget. Please try again.',
         );
         console.log('!! error from delete', error);
-      }
+      },
     );
   }
 
@@ -1084,10 +1084,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       (error: any) => {
         this.showToaster(
           { isError: true },
-          'Failed to remove widget. Please try again.'
+          'Failed to remove widget. Please try again.',
         );
         console.log('!! error from delete', error);
-      }
+      },
     );
   }
 
@@ -1096,7 +1096,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     if (this.viewMap != undefined) {
       removedFieldViewId = removeFromViewMap(
         this.viewMap.view['body'],
-        policy.fieldviews_id
+        policy.fieldviews_id,
       );
     }
 
@@ -1123,10 +1123,10 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         (error: any) => {
           this.showToaster(
             { isError: true },
-            'Failed to remove widget. Please try again.'
+            'Failed to remove widget. Please try again.',
           );
           console.log('!! error from updateAPI', error);
-        }
+        },
       );
     }
   }
@@ -1184,13 +1184,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           this.dashBoardViewMap.view.header,
           dashboardsFields,
           this.allFieldViews,
-          this.graphicData
+          this.graphicData,
         );
         makeGridsterPolicy(
           this.dashBoardViewMap.view.body,
           dashboardsFields,
           this.allFieldViews,
-          this.graphicData
+          this.graphicData,
         );
         this.isBodyLoading = false;
         this.showToaster({ isSuccess: true }, 'Widget removed successfully.');
@@ -1199,23 +1199,23 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       (error) => {
         this.showToaster(
           { isError: true },
-          'Failed to remove widget. Please try again.'
+          'Failed to remove widget. Please try again.',
         );
 
         console.log('!! error from updateAPI', error);
-      }
+      },
     );
   }
   showToaster(toasterData: any, title: string) {
     if (toasterData.isSuccess) {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([toasterData], title)
+        showAPIStatus([toasterData], title),
       );
     } else if (toasterData.isError) {
       this.snackBar.openFromComponent(
         ToasterComponent,
-        showAPIStatus([], title)
+        showAPIStatus([], title),
       );
     } else {
       this.snackBar.openFromComponent(ToasterComponent, {
@@ -1283,7 +1283,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           [],
           [],
           {},
-          []
+          [],
         );
         fieldViews.push(...fieldViewIDs);
       } else {
@@ -1294,13 +1294,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         getFieldViewsOfCanvas(
           viewMap.view.body,
           canvasKeys[0],
-          this.getFieldViewIds
+          this.getFieldViewIds,
         );
 
         console.log(
           'These are fieldViews inside canvas',
           viewMap,
-          this.getFieldViewIds
+          this.getFieldViewIds,
         );
 
         projection = fieldKeys;
@@ -1337,7 +1337,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   }
   mockFirstRead(apiData: any) {
     this._backendService.readv4(apiData).subscribe((read) => {
-      console.log('This is the result of first read', read);
+      console.log('This is the result of first read', structuredClone(read));
       this.allFields = read.result.fields;
       this.allFieldViews = read.result.fieldView;
       this.graphicData = read.result.data;
@@ -1362,7 +1362,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //!THIS SHOULD BE OPTIMIZED LATER
       let canvasChilds = this.getCanvasChilds(
         this.dashBoardViewMap.view.body,
-        this.canvasKeys[0]
+        this.canvasKeys[0],
       );
       console.log('These are canvas childs', canvasChilds);
 
@@ -1382,7 +1382,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             canvasChilds[widgetCardKey].viewMapId
           ) {
             this.widgetsViewMapPerCard[widgetCardKey] = structuredClone(
-              this.widgetsViewMap[viewMapId]
+              this.widgetsViewMap[viewMapId],
             );
           }
         });
@@ -1399,13 +1399,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         this.dashBoardViewMap.view.header,
         dashboardsFields,
         fieldViews,
-        data
+        data,
       );
       makeGridsterPolicy(
         this.dashBoardViewMap.view.body,
         dashboardsFields,
         fieldViews,
-        data
+        data,
       );
       this.isHeaderLoading = false;
       let viewMapIds = Object.keys(this.widgetsViewMapPerCard);
@@ -1420,20 +1420,20 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //construct viewMap of widgets according to data
       viewMapIds.forEach((widgetCardId: any, index: number) => {
         let widgetCardField = this.widgetCardFields.filter(
-          (obj: any) => obj._id == widgetCardId
+          (obj: any) => obj._id == widgetCardId,
         )[0];
 
         console.log(
           'These are the viewMaps',
           widgetCardField,
           widgetCardId,
-          this.widgetCardFields
+          this.widgetCardFields,
         );
 
         let widgetCardWidgetId = widgetCardField.value;
         let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCardId];
         let widgetData = data[this.canvasKeys[0]].filter(
-          (obj: any) => obj._id == widgetCardWidgetId
+          (obj: any) => obj._id == widgetCardWidgetId,
         )[0];
 
         this.widgetDataPerId[widgetCardId] = widgetData;
@@ -1442,19 +1442,19 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           widgetCardViewMap.view.header,
           structuredClone(widgetInsideFields),
           structuredClone(fieldViews),
-          widgetData
+          widgetData,
         );
         console.log(
           '$running ',
           structuredClone(widgetCardViewMap.view.header),
           fields,
-          fieldViews
+          fieldViews,
         );
         makeGridsterPolicy(
           widgetCardViewMap.view.body,
           widgetInsideFields,
           fieldViews,
-          widgetData
+          widgetData,
         );
       });
 
@@ -1470,94 +1470,114 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       'These are the viewMap ID',
       data,
       this.widgetCardFields,
-      this.widgetFields
+      this.widgetFields,
     );
 
     this.widgetCardFields.forEach((widgetCard: any) => {
-      console.log('This is the widgetCard ', widgetCard);
+      console.log(
+        'This is the widgetCard ',
+        widgetCard,
+        this.widgetsViewMapPerCard,
+      );
 
       //Get the keys of current viewMap and match the fields received in second API (can there be duplicate keys?)
       let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCard._id];
-      const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
-        getKeysFromViewMap(widgetCardViewMap.view, {}, []);
-      let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);
-      this.widgetFields.forEach((field: any) => {
-        if (
-          fieldKeyInCurrentViewMap.includes(field.key) &&
-          !this.widgetDataFetched.includes(widgetCard._id)
-        ) {
-          console.log('This is the viewMap', field);
-          let widgetValueInField = widgetCard.value;
-          //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
-          let matchingWidgetInData: any = [];
-          this.canvasKeys.forEach((key: string) => {
-            matchingWidgetInData = data[key].filter(
-              (obj: any) => obj._id == widgetValueInField
-            );
-          });
-          let matchingWidget = matchingWidgetInData[0];
-          console.log('This is the matchWIDGTE', matchingWidget, field);
-          const userCredentials = this.commonService.getUserCredentials();
-          const readData: any = {
-            orgs_id: userCredentials.orgId,
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            resourceId: matchingWidget?._id,
-            fields: {},
-          };
-
-          readData.fields[field.key] = 1;
-
-          let parameter = `[${matchingWidget?.parameters
-            ?.map((item: any) => `'${item}'`)
-            .join(',')}]`;
-          let resourceId = `[${matchingWidget?.resourceId
-            .map((item: any) => `'${item}'`)
-            .join(',')}]`;
-          //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-          readData.fields[
-            'query'
-          ] = `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
-          if (!isNotPresent(matchingWidget.timeRange)) {
-            readData.fields[
-              'query'
-            ] += ` and timeRange eq ${matchingWidget?.timeRange} `;
-          }
-          console.log('Second Read Mock Payload', readData, matchingWidget);
-
-          this._backendService.readWidget(readData).subscribe(
-            (read) => {
-              console.log('$$ output of second read', read, field);
-              this.widgetDataFetched.push(widgetCard._id);
-              let options = matchingWidget.options;
-              options.series.data = read.body.result.data[field.key];
-              this.widgetData[widgetCard._id] = options;
-              insertOptionsAndDataIntoWidget(
-                widgetCardViewMap.view.body,
-                field.key,
-                options
+      if (widgetCardViewMap) {
+        const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
+          getKeysFromViewMap(widgetCardViewMap.view, {}, []);
+        let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);
+        this.widgetFields.forEach((field: any) => {
+          if (
+            fieldKeyInCurrentViewMap.includes(field.key) &&
+            !this.widgetDataFetched.includes(widgetCard._id)
+          ) {
+            console.log('This is the viewMap', field);
+            let widgetValueInField = widgetCard.value;
+            //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
+            let matchingWidgetInData: any = [];
+            this.canvasKeys.forEach((key: string) => {
+              matchingWidgetInData = data[key].filter(
+                (obj: any) => obj._id == widgetValueInField,
               );
-              this.isHeaderLoading = false;
+            });
+            let matchingWidget = matchingWidgetInData[0];
+            console.log('This is the matchWIDGTE', matchingWidget, field);
+            const userCredentials = this.commonService.getUserCredentials();
+            const readData: any = {
+              orgs_id: userCredentials.orgId,
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              resourceId: matchingWidget?._id,
+              fields: {},
+            };
 
-              this.isBodyLoading = false;
-              console.log('This is output of mock second read', read, options);
-            },
-            (err) => {
-              this.widgetDataFetched.push(widgetCard._id);
+            readData.fields[field.key] = 1;
 
-              this.isHeaderLoading = false;
-
-              this.isBodyLoading = false;
+            let parameter = `[${matchingWidget?.parameters
+              ?.map((item: any) => `'${item}'`)
+              .join(',')}]`;
+            let resourceId = `[${matchingWidget?.resourceId
+              ?.map((item: any) => `'${item}'`)
+              .join(',')}]`;
+            //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
+            readData.fields['query'] =
+              `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
+            if (!isNotPresent(matchingWidget.timeRange)) {
+              readData.fields['query'] +=
+                ` and timeRange eq ${matchingWidget?.timeRange} `;
             }
-          );
-        } else if (this.widgetData[widgetCard._id]) {
-          insertOptionsAndDataIntoWidget(
-            widgetCardViewMap.view.body,
-            field.key,
-            this.widgetData[widgetCard._id]
-          );
-        }
-      });
+            if (!isNotPresent(matchingWidget?.mathOperation)) {
+              readData.fields['query'] +=
+                ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
+            }
+            console.log('Second Read Mock Payload', readData, matchingWidget);
+
+            this._backendService.readWidget(readData).subscribe(
+              (read) => {
+                this.widgetDataFetched.push(widgetCard._id);
+                let options = matchingWidget.options;
+                if (isNotPresent(options.series)) {
+                  options = { ...options, series: { data: {} } };
+                }
+                console.log(
+                  '$$ output of second read',
+                  matchingWidget.options,
+                  read,
+                  field,
+                );
+                options.series.data = read.body.result.data[field.key];
+                this.widgetData[widgetCard._id] = options;
+                insertOptionsAndDataIntoWidget(
+                  widgetCardViewMap.view.body,
+                  field.key,
+                  options,
+                );
+                this.isHeaderLoading = false;
+
+                this.isBodyLoading = false;
+                console.log(
+                  'This is output of mock second read',
+                  read,
+                  options,
+                );
+              },
+              (err) => {
+                this.widgetDataFetched.push(widgetCard._id);
+
+                this.isHeaderLoading = false;
+
+                this.isBodyLoading = false;
+              },
+            );
+          } else if (this.widgetData[widgetCard._id]) {
+            insertOptionsAndDataIntoWidget(
+              widgetCardViewMap.view.body,
+              field.key,
+              this.widgetData[widgetCard._id],
+            );
+          }
+        });
+      }
     });
   }
 

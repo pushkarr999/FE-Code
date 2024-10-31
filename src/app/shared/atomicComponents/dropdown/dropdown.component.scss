@@ -153,8 +153,8 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px
-      no-repeat,
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/7px 7px no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 6px), #000 0);
   animation: l13 1s infinite linear;
@@ -208,8 +208,8 @@
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px
-      no-repeat,
+  background:
+    radial-gradient(farthest-side, #326ee9 94%, #0000) top/4px 4px no-repeat,
     conic-gradient(#0000 30%, #326ee9);
   -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
   animation: l13 1s infinite linear;
@@ -223,7 +223,7 @@
 
 ::ng-deep {
   .mat-mdc-option .mdc-list-item__primary-text {
-    font-family: "Poppins" !important;
+    font-family: 'Poppins' !important;
   }
   .mat-pseudo-checkbox {
     width: 0.875rem !important;
@@ -237,7 +237,7 @@
   }
   .mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked::after {
     position: absolute;
-    content: "";
+    content: '';
     width: 0.5rem !important;
     height: 0.2rem !important;
     top: 0px !important;

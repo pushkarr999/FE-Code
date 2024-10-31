@@ -1,23 +1,34 @@
 <div class="wholeModal">
   <div class="inviteModalHeader">
     <label class="headerLabel">Invite Users </label>
-    <mat-icon class="headerCross" svgIcon="removeUC" (click)="close()"></mat-icon>
+    <mat-icon
+      class="headerCross"
+      svgIcon="removeUC"
+      (click)="close()"
+    ></mat-icon>
   </div>
   <div class="inviteModalBody">
-
     <div class="textArea">
       <!-- <div class="chip" *ngFor="let chip of chips"> -->
       <!-- <span>{{ chip }}</span>
         <mat-icon [svgIcon]="'removeUC'" (click)="removeChip(chip)" class="crossIcon"></mat-icon> -->
-      <app-chips [chips]="chips" *ngIf="chips.length>0" [element]="element"
-        (chipRemoved)="handleChipRemoved($event)"></app-chips>
+      <app-chips
+        [chips]="chips"
+        *ngIf="chips.length > 0"
+        [element]="element"
+        (chipRemoved)="handleChipRemoved($event)"
+      ></app-chips>
       <!-- </div> -->
 
-      <textarea [(ngModel)]="inputValue" (keydown.enter)="convertToChip($event)" class="input-span"
-        [placeholder]="chips.length>0? '':'Type Email and Press Enter'" [ngClass]="{ error: !emailValid }"></textarea>
+      <textarea
+        [(ngModel)]="inputValue"
+        (keydown.enter)="convertToChip($event)"
+        class="input-span"
+        [placeholder]="chips.length > 0 ? '' : 'Type Email and Press Enter'"
+        [ngClass]="{ error: !emailValid }"
+      ></textarea>
     </div>
     <!-- <app-textarea [element]="element"></app-textarea> -->
-
 
     <!-- <app-textarea
         class="textArea"
@@ -58,11 +69,19 @@
         </div>
       </mat-form-field> -->
       <!-- [formControlName]="element['1240'].key" -->
-      <app-dropdown [element]="element" [magicModeEnabled]="magicModeEnabled" class="dropdownElement"></app-dropdown>
+      <app-dropdown
+        [element]="element"
+        [magicModeEnabled]="magicModeEnabled"
+        class="dropdownElement"
+      ></app-dropdown>
     </div>
   </div>
   <div class="inviteModalFooter">
     <!-- <button class="inviteButton">Invite</button> -->
-    <app-button [element]="inviteBtn" (submitEmitter)="inviteClicked()" class="inviteButton"></app-button>
+    <app-button
+      [element]="inviteBtn"
+      (submitEmitter)="inviteClicked()"
+      class="inviteButton"
+    ></app-button>
   </div>
 </div>

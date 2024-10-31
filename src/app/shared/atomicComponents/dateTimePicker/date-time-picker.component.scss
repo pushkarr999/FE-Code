@@ -2,7 +2,7 @@
   display: flex;
 
   .dateTimeLabel {
-    // position: fixed;
+    gap: 3px;
     font-size: 0.75rem;
     color: #6c757d;
     margin-right: 4px;
@@ -13,7 +13,16 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+    height: 24px;
+    display: flex;
+    // align-items: center;
   }
+}
+
+.labelAndIcon {
+  display: flex;
+  width: 19ch;
+  max-width: 23ch;
 }
 
 .maxWidth {
@@ -128,6 +137,7 @@
 
 .inputBoxDate {
   width: 100%;
+  max-width: 200px;
   height: 1.5rem;
 }
 
@@ -191,6 +201,10 @@
     padding-bottom: 0px;
     font-size: var(--textbox-font-size) !important;
   }
+  ::ng-deep .mdc-text-field--outlined {
+    --mdc-outlined-text-field-input-text-placeholder-color: #adb5bd !important 
+    ;
+  }
 }
 
 .iconStyle.disabled {
@@ -202,7 +216,8 @@
   align-content: center;
   flex-wrap: wrap;
   display: flex;
-  height: 100%;
+  // height: 100%;
+  width: 20px !important;
   cursor: pointer;
   padding: 0;
 }
@@ -237,21 +252,39 @@
   font-size: var(--date-picker-set-btn-font-size);
   line-height: var(--date-picker-set-btn-line-height);
   font-weight: var(--date-picker-set-btn-font-weight) !important;
-  margin-top: 1rem;
+  margin-top: 2rem;
   float: right;
   margin-inline: 0.75rem;
+  height: 24px;
+  width: 35px;
+  border-radius: 4px;
   cursor: pointer;
 }
 
 .setButton:hover {
   background-color: var(--date-picker-hover-color);
 }
+.setButton:active {
+  background-color: #e9ecef;
+}
 
 .timePicker {
-  margin-inline: 0.5rem;
+  // margin-inline: 0.5rem;
+  width: 296px;
+  align-content: center;
 }
 
 .inputBoxValue {
   font-size: 0.75rem;
   color: #6c757d !important;
+}
+
+.mat-mdc-input-element
+  inputBoxValue
+  mat-mdc-form-field-input-control
+  mdc-text-field__input {
+  color: blue !important;
+}
+.inputBoxValue.placeholder {
+  color: red !important;
 }

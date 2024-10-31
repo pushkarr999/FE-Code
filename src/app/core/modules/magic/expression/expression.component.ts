@@ -11,7 +11,11 @@ import { ActivatedRoute } from '@angular/router';
 import { Subscription, groupBy } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION,
+  REV_TYPE_ENUM,
+  REV_VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -30,7 +34,7 @@ export class ExpressionComponent implements OnInit {
   @Input() isParent: boolean = true;
   collection!: string;
   activatedRouteSubscription!: Subscription;
-  isMagicMode:boolean=false;
+  isMagicMode: boolean = false;
   operator: FieldInterface = {
     label: 'And / &',
     data: [
@@ -75,22 +79,32 @@ export class ExpressionComponent implements OnInit {
       {
         key: 'gt',
         label: 'Greater than',
-        types: [1, 2],
+        types: [1, 2, 3, 4, 5, 6, 7, 8],
       },
       {
         key: 'lt',
         label: 'Lower than',
-        types: [1, 2],
+        types: [1, 2, 3, 4, 5, 6, 7, 8],
       },
       {
         key: 'gte',
         label: 'Greater than Equal to',
-        types: [1, 2],
+        types: [1, 2, 3, 4, 5, 6, 7, 8],
       },
       {
         key: 'lte',
         label: 'Lower than Equal to',
-        types: [1, 2],
+        types: [1, 2, 3, 4, 5, 6, 7, 8],
+      },
+      {
+        key: 'in',
+        label: 'Contain',
+        types: [4, 6, 7, 8],
+      },
+      {
+        key: 'nin',
+        label: 'Not Contain',
+        types: [4, 6, 7, 8],
       },
     ],
   };
@@ -104,18 +118,20 @@ export class ExpressionComponent implements OnInit {
     valueOptions: [
       {
         key: true,
-        label: 'True',
+        label: 'Yes',
       },
       {
         key: false,
-        label: 'False',
+        label: 'No',
       },
     ],
   };
+  REV_TYPE_ENUM = REV_TYPE_ENUM;
+  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   ngOnDestroy() {
@@ -132,7 +148,7 @@ export class ExpressionComponent implements OnInit {
             },
             exp,
             'field',
-            true
+            true,
           );
       });
     } else {
@@ -142,12 +158,12 @@ export class ExpressionComponent implements OnInit {
         },
         this.expression,
         'field',
-        true
+        true,
       );
     }
   }
   ngOnInit(): void {
-    this.isMagicMode=this.commonService.getMagicMode()
+    this.isMagicMode = this.commonService.getMagicMode();
     this.fieldELement.valueOptions = this.existingFields;
     console.log('EXPRESSIONCOMPON ', this.expression);
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
@@ -155,7 +171,7 @@ export class ExpressionComponent implements OnInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      }
+      },
     );
     // if (!Array.isArray(this.expression[1])) {
     //   // this.showParentOperator = false;
@@ -178,7 +194,7 @@ export class ExpressionComponent implements OnInit {
             },
             exp,
             'field',
-            true
+            true,
           );
       });
     } else {
@@ -188,7 +204,7 @@ export class ExpressionComponent implements OnInit {
         },
         this.expression,
         'field',
-        true
+        true,
       );
     }
   }
@@ -203,7 +219,7 @@ export class ExpressionComponent implements OnInit {
       this.expression.expression.length > 0
     ) {
       const currentIndex = element.data.findIndex(
-        (option: any) => option.value === element.value
+        (option: any) => option.value === element.value,
       );
       const nextIndex = (currentIndex + 1) % element.data.length; // Calculate the next index in a circular manner
 
@@ -219,10 +235,22 @@ export class ExpressionComponent implements OnInit {
     field: FieldInterface,
     fValue: string,
     valueOptions?: any[],
-    type?: string,
-    item?: any
+    type?: number,
+    item?: any,
   ): any {
-    console.log('return field fiedl ', field, fValue, valueOptions, type);
+    console.log(
+      'return field fiedl ',
+      field,
+      ' fValue ',
+      fValue,
+      ' valOptions ',
+      valueOptions,
+      ' type ',
+      type,
+      ' item ',
+      item,
+    );
+    let fValueObj: { key: string; label: string } | undefined = undefined;
     // const newField = structuredClone(field);
     if (valueOptions && valueOptions?.length > 0) {
       field['valueOptions'] = valueOptions;
@@ -231,60 +259,127 @@ export class ExpressionComponent implements OnInit {
     if (valueOptions) {
       valueOption = valueOption;
     }
-    if((field.label=='Field'||field.label=='Operator')&&field.type==undefined){
-      console.log("inside this if in expression comp",field.type);
-      field.type=4
-      
-    }
-    if (type !== undefined && field.valueOptions && field.label == 'Operator') {
-      valueOption = field.valueOptions?.filter((value: any, index: number) => {
-        if (value.types && value.types.length > 0) {
-          if (value.types.includes(type)) {
-            return true;
-          } else {
-            return false;
-          }
-          
-          // const typeIndex = value.types.findIndex((valueType: any) => {
-            //   // [0,1,2,3]
-            //   return valueType == type;
-            // });
-            // if (typeIndex == -1) {
+    if (type !== undefined && field.valueOptions) {
+      if (field.label == 'Operator') {
+        valueOption = field.valueOptions?.filter(
+          (value: any, index: number) => {
+            if (value.types && value.types.length > 0) {
+              if (value.types.includes(type)) {
+                return true;
+              } else {
+                return false;
+              }
+
+              // const typeIndex = value.types.findIndex((valueType: any) => {
+              //   // [0,1,2,3]
+              //   return valueType == type;
+              // });
+              // if (typeIndex == -1) {
               //   valueOption?.splice(index, 1);
               // }
             } else {
-          return true;
-        }
-      });
+              return true;
+            }
+          },
+        );
 
-      fValue = this.findMatchingKey(valueOption, fValue);
-      // console.log("New fvalue",fValue);
-      item.operator = fValue;
+        fValue = this.findMatchingKey(valueOption, fValue) as string;
+        // console.log("New fvalue",fValue);
+        item.operator = fValue;
+      } else if (!!item && field.label == 'Value') {
+        if (type == REV_TYPE_ENUM['BOOLEAN']) {
+          fValue = this.findMatchingKey(valueOption || [], fValue) as string;
+          item.value = fValue;
+        } else if (
+          type == REV_TYPE_ENUM['SELECTION'] &&
+          item.valueType == REV_TYPE_ENUM['INTEGER']
+        ) {
+          item.value = parseInt(fValue);
+        } else if (
+          type == REV_TYPE_ENUM['ONE2MANY'] ||
+          type == REV_TYPE_ENUM['MANY2ONE'] ||
+          type == REV_TYPE_ENUM['MANY2MANY']
+        ) {
+          console.log('Find matching key for relational field', type);
+          fValueObj = this.findMatchingKey(valueOption, fValue, true) as {
+            key: string;
+            label: string;
+          };
+          fValue = fValueObj.key;
+        } else if (item.value == undefined) {
+          item.value = undefined;
+        }
+        item.apiCalled = false;
+      }
     }
 
-    return { ...field, valueOptions: valueOption, fValue: fValue, type: type , visibility: 2, theme:this.dropdownStyle};
+    let returnField: any = {
+      ...field,
+      valueOptions: valueOption,
+      fValue: fValue,
+      type: type,
+      visibility: 2,
+      theme: this.dropdownStyle,
+    };
+    if (fValueObj != undefined) {
+      returnField = { ...returnField, fValueObj: fValueObj };
+    }
+    console.log('Return field at last ', structuredClone(returnField));
+    return returnField;
   }
   dropdownStyle: any = {
     'flex-direction': 'column',
-    'gap': '0.5rem'
+    gap: '0.5rem',
   };
 
-  findMatchingKey(array: any, fvalue: string): string {
+  findMatchingKey(
+    array: any,
+    fvalue: string,
+    isRelation: boolean = false,
+  ): string | { key: string; label: string } {
     // for (let obj of structuredClone(array)) {
     //   if (obj.key === fvalue) {
     //     return fvalue;
     //   }
     // }
-    const index = array.findIndex((obj: { key: string }) => obj.key === fvalue);
-    if (index == -1) {
-      fvalue = array[0].key;
+    if (!isRelation) {
+      const index = array.findIndex(
+        (obj: { key: string }) => obj.key === fvalue,
+      );
+      if (index != -1) {
+        fvalue = array[index].key;
+      } else {
+        fvalue = array[0].key;
+      }
+      console.log('val opt ', fvalue, index);
+    } else {
+      console.log(
+        'Find matching key for relational field ',
+        array,
+        ' fvalue ',
+        fvalue,
+        ' isrelational ',
+        isRelation,
+      );
+      const index = array.findIndex(
+        (obj: { key: string; label: string }) => obj.key === fvalue,
+      );
+      if (index != -1) {
+        fvalue = array[index];
+      } else {
+        fvalue = array[0];
+      }
     }
-    // console.log('val opt ',fvalue,index);
 
     return fvalue;
   }
   changeValue(event: any, item: any, key: string, init?: boolean) {
-    console.log('CHANGE item', event, item, key);
+    console.log(
+      'CHANGE item in change value ',
+      event,
+      structuredClone(item),
+      key,
+    );
     if (event.target) {
       item[key] = event.target.value;
     } else {
@@ -294,8 +389,18 @@ export class ExpressionComponent implements OnInit {
     if (!init && key != 'value') {
       item.value = '';
     }
-    if (key == 'value' && (item.type == 1 || item.type == 2)) {
-      item.value = parseFloat(item.value);
+    if (key == 'value') {
+      if (item.type == 1 || item.type == 2) {
+        item.value = parseFloat(item.value);
+      } else if (
+        item.type == REV_TYPE_ENUM['SELECTION'] &&
+        (item.valueType == REV_TYPE_ENUM['INTEGER'] ||
+          item.valueType == REV_TYPE_ENUM['FLOAT'])
+      ) {
+        console.log('Item value when selection before ', structuredClone(item));
+        item.value = parseInt(item.value);
+        console.log('Item value when selection after ', structuredClone(item));
+      }
       console.log('VALUECHNGE ', item);
     }
     if (key == 'field') {
@@ -308,35 +413,43 @@ export class ExpressionComponent implements OnInit {
     item.valRepresentation =
       EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION[field?.type] || '11';
     item.type = field?.type;
+    item.valueType = field.valueType;
     if (field?.valueOptions) {
       item.valueOptions = field.valueOptions;
       console.log('CHANGE ITEM field ', field, item);
+    }
+    if (
+      item.type == REV_TYPE_ENUM['SELECTION'] &&
+      (item.valueType == REV_TYPE_ENUM['INTEGER'] ||
+        item.valueType == REV_TYPE_ENUM['FLOAT'])
+    ) {
+      item.value = parseInt(item.value);
     }
     // item.value = '';
     console.log('CHANGE ITEM field', field, item);
   }
   getValueOptionsFromApi(value: any) {
-    console.log('value', value);
+    console.log('value from getValueOptionsFromAPI ', structuredClone(value));
     if (!value.apiCalled) {
       const userCredentials = this.commonService.getUserCredentials();
       const apitInput = {
         orgs_id: userCredentials.orgId,
-        departments_id: '00000001',
+        // departments_id: '00000001',
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
         fields: {
           // projection: {
-          [value.field]: {
+          listTable: {
             _id: 1,
-            [value.field]: 1,
-            query: '',
-            groupList: `${value.field} groupList ''`,
+            label: 1,
+            query: 'state eq 0 and type in [0,1,2,3,4,5,6,7,8]',
+            // groupList: `${value.field} groupList ''`,
             //  [[value.field, 'groupList', '']],
           },
           query: '',
           // },
         },
-        fieldViews: ['00002103'],
+        // fieldViews: ['00002103'],
         // conditionSource: ['getSource', 'eq', 0],
         collection: this.collection,
       };
@@ -344,10 +457,10 @@ export class ExpressionComponent implements OnInit {
       this.backendService.readv4(apitInput).subscribe((result: any) => {
         console.log('result', result);
         const valueOptions: { key: any; label: string }[] = [];
-        result.result.data[value.field].forEach((option: any) => {
+        result.result.data.listTable.forEach((option: any) => {
           const data = {
             key: option._id,
-            label: option[value.field],
+            label: option.label,
           };
           valueOptions.push(data);
         });
@@ -385,7 +498,7 @@ export class ExpressionComponent implements OnInit {
       'isParent ',
       this.isParent,
       index,
-      structuredClone(this.expression)
+      structuredClone(this.expression),
     );
 
     if (this.isParent) {

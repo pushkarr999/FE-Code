@@ -32,7 +32,7 @@ export class TextareaComponent implements ControlValueAccessor {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -73,23 +73,21 @@ export class TextareaComponent implements ControlValueAccessor {
   }
 
   openExpressionBuilder() {
-    if(this.magicModeEnabled){
-    this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
-      height: '80%', // 55rem
-      width: '79%', // 35rem
-      panelClass: 'custom-panel-class',
-      data: { element: this.selectedElement },
-    }) as any;
-  }
-  else if(!this.magicModeEnabled){
-    this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
-      height: '79.53%', // 55rem
-      width: '79.1%', // 35rem
-      panelClass: '',
-      data: { element: this.selectedElement },
-    }) as any;
-  }
-    
+    if (this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
+        height: '80%', // 55rem
+        width: '79%', // 35rem
+        panelClass: 'custom-panel-class',
+        data: { element: this.selectedElement },
+      }) as any;
+    } else if (!this.magicModeEnabled) {
+      this.dialogRef = this.dialog.open(MagicExpressionBuilderComponent, {
+        height: '79.53%', // 55rem
+        width: '79.1%', // 35rem
+        panelClass: '',
+        data: { element: this.selectedElement },
+      }) as any;
+    }
   }
   openCodeEditor() {
     if (this.magicModeEnabled) {
@@ -210,7 +208,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       } else if (
         /^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key
+          this.selectedElement.key,
         )
       ) {
         this.isCode = true;
@@ -230,7 +228,7 @@ export class TextareaComponent implements ControlValueAccessor {
       'CELEMENT',
       this.selectedElement,
       this.selectedElement[1240],
-      this.selectedElement['1240']
+      this.selectedElement['1240'],
     );
     // if (
     //   this.selectedElement['1240']?.valRepresentation ||
@@ -422,7 +420,7 @@ export class TextareaComponent implements ControlValueAccessor {
           console.log(
             'New code before ',
             structuredClone(newCode),
-            typeof newCode
+            typeof newCode,
           );
           // this.element.fValue = JSON.stringify(structuredClone(newCode));
           this.element.fValue = newCode;
@@ -447,7 +445,7 @@ export class TextareaComponent implements ControlValueAccessor {
             this.selectedElement[`${this.element.key}`],
             this.element.key,
             this.element,
-            this.selectedElement
+            this.selectedElement,
           );
           console.log('ONCHHHHHHHHHHHH ', typeof this.element.fValue);
 
@@ -486,7 +484,7 @@ export class TextareaComponent implements ControlValueAccessor {
       }
       console.log(
         'openModal for theme',
-        structuredClone(this.element)
+        structuredClone(this.element),
         // structuredClone(this.selectedElement)
       );
       let theme = structuredClone(this.element.fValue);

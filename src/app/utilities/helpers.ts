@@ -3,6 +3,7 @@ import {
   API_SUCCESS,
   DEFAULT_VALUE_OF_TYPES,
   keysToInsertInsideScreen,
+  REV_TYPE_ENUM,
   REV_VAL_REPRESENTATION,
   screenSizes,
 } from './constants/constants';
@@ -193,11 +194,17 @@ export const makeGridsterPolicy = (
               data[policy[element].key || ''] !== undefined &&
               data[policy[element].key || ''] !== null
             ) {
-              policy[element].fValue = data[policy[element].key || ''].key;
+              policy[element].fValue = parseTypeSelectionAndM2MField(
+                policy[element],
+                data
+              );
               policy[element].valueOptions = [data[policy[element].key || '']];
             }
           } else if (policy[element].key !== undefined)
-            policy[element].fValue = data[policy[element].key || ''];
+            policy[element].fValue = parseTypeSelectionAndM2MField(
+              policy[element],
+              data
+            );
         }
       }
     }
@@ -1179,6 +1186,7 @@ export function getPartialEditValue(
         !Array.isArray(validationValue[key])
       ) {
         //check for object
+        console.log('CHECKING DIFFERNETOBJ', key);
         if (
           objectsAreDifferentRecursively(
             formFields[key] || {},
@@ -1354,7 +1362,7 @@ export function newGETFormat(
   return projection;
 }
 type Operator = 'and' | 'or';
-type Comparison = 'eq' | 'ne' | 'gt' | 'lt' | 'gte' | 'lte';
+type Comparison = 'eq' | 'ne' | 'gt' | 'lt' | 'gte' | 'lte' | 'in' | 'nin';
 
 interface Expression {
   operator: Operator | Comparison;
@@ -1430,6 +1438,10 @@ function convertOperator(op: string): Comparison {
       return 'gte';
     case 'lte':
       return 'lte';
+    case 'in':
+      return 'in';
+    case 'nin':
+      return 'nin';
     default:
       throw new Error(`Unknown operator: ${op}`);
   }
@@ -2017,6 +2029,134 @@ export function getDependentFieldData(
   return result;
 }
 
+export function parseTypeSelectionAndM2MField(
+  element: FieldInterface,
+  value: any | null = null,
+  table: boolean = false
+) {
+  console.log('Parse type selection and m2m field element ', element);
+  console.log('Parse type selection and m2m field value ', value);
+  if (
+    element[1240] != undefined &&
+    element[1240].valRepresentation != undefined
+  ) {
+    if (
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXT'] ||
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTBOX'] ||
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTAREA']
+    ) {
+      switch (element.type) {
+        case REV_TYPE_ENUM['SELECTION']:
+          const keyValue = value[element.key as string];
+          const valOpValue = element.valueOptions?.find(
+            (vop) => vop.key === keyValue
+          )?.label;
+          return valOpValue != undefined ? valOpValue : table ? '--' : null;
+        case REV_TYPE_ENUM['MANY2ONE']: //Implement for many2many and one2many but for many2many it is getting multi fields because relation is with key
+          if (
+            value[element.key as string] != undefined &&
+            value[element.key as string].value != undefined &&
+            value[element.key as string].time != undefined
+          ) {
+            const $time = new Date(value[element.key as string].time);
+            let hours = $time.getHours();
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            const ist_time = `${String($time.getDate()).padStart(
+              2,
+              '0'
+            )}/${String($time.getMonth() + 1).padStart(2, '0')}/${String(
+              $time.getFullYear()
+            ).padStart(2, '0')}, ${String(
+              hours % 12 ? hours % 12 : 12
+            ).padStart(2, '0')}:${String($time.getMinutes()).padStart(
+              2,
+              '0'
+            )} ${ampm}`;
+            return ` ${value[element.key as string].value} \n \n ${ist_time} `;
+          } else {
+            return value[element.key as string] != undefined &&
+              value[element.key as string].label != undefined
+              ? value[element.key as string].label
+              : table
+              ? '--'
+              : null;
+          }
+
+        case REV_TYPE_ENUM['MANY2MANY']:
+          const data = value[element.key as string];
+          let fValue = '';
+          if (!!data && Array.isArray(data)) {
+            data.forEach((d: any, index: number) => {
+              if (index == 0) {
+                if (d.label) fValue += d.label;
+                else if (d.name) fValue += d.name;
+              } else {
+                if (d.label) fValue += `,${d.label}`;
+                else if (d.name) fValue += `,${d.name}`;
+              }
+            });
+            return fValue;
+          } else {
+            return data;
+          }
+        default:
+          console.log(
+            'Element value in parse type selection ',
+            structuredClone(value),
+            ' element ',
+            element.key
+          );
+          return value[element.key as string] != undefined
+            ? value[element.key as string]
+            : table
+            ? '--'
+            : null;
+      }
+    } else if (
+      element[1240].valRepresentation === REV_VAL_REPRESENTATION['DROPDOWN']
+    ) {
+      switch (element.type) {
+        case REV_TYPE_ENUM['MANY2ONE']:
+          return value[element.key as string] != undefined
+            ? value[element.key as string].key
+            : null;
+
+        default:
+          return value[element.key as string] != undefined
+            ? value[element.key as string]
+            : null;
+      }
+    } else {
+      return value[element.key as string];
+    }
+  } else {
+    return value[element.key as string];
+  }
+}
+
+//frontend to ui (utc to local)
+export function utcToLocal(utcDateString: string): Date {
+  // Parse the input UTC date string
+  const utcDate = new Date(utcDateString);
+  // Calculate the local time by adjusting the UTC time by the timezone offset (convert to milliseconds)
+  const localTime = new Date(utcDate.getTime());
+  // Return the Date object representing the local time
+  return localTime;
+}
+
+//ui to frontend (local to utc)
+export function localToUtc(localDateTimeString: any) {
+  const localDate = new Date(localDateTimeString);
+  const utcString = localDate.toUTCString(); // Converts date to UTC and formats it in the required format
+  return utcString;
+}
+
+export function epochToUtc(epoch: any) {
+  let epochVal = parseInt(epoch, 10);
+  const utcDate = new Date(epochVal * 1000).toUTCString();
+  return utcDate;
+}
+
 // export function getNewValuesForDifferingKeys(oldValue: any, newValue: any) {
 //   const differingKeys: any = {};
 
@@ -2047,4 +2187,220 @@ export function getDependentFieldData(
 
 //   // Compare the old and new values and merge all differences
 //   return compareObjects(oldValue, newValue);
-// }
+//
+
+export function fixLayoutWithScreenSize(
+  layoutData: any, // Accept layout data with elements and their layouts for different screen sizes
+  rowsBasedOnValRepresentation: { [key: number]: any },
+  screenSize: string, // Accept screen size as input
+  isMagicEnabled: boolean //Is Magic Mode enabled
+): {
+  updatedLayout: any;
+  changedElements: any[];
+  maxHeight: any;
+} {
+  const changedElements: any[] = [];
+  let maxHeight: any = {
+    0: 0,
+    1: 0,
+  };
+  // Recursive function to process parent or child elements
+  function processElement(element: any): number {
+    let totalRows = 0;
+    let currentY = 0;
+
+    // Check visibility of the current element
+    if (element.visible && !element.visible.isVisible) {
+      return totalRows; // Skip hidden elements
+    }
+
+    // Fetch rowConfig based on valRepresentation
+    const rowConfig =
+      rowsBasedOnValRepresentation[
+        element[screenSize]?.valRepresentation || element.valRepresentation
+      ];
+
+    // If `useChilds` is true, calculate rows based on children
+    if (rowConfig?.useChilds && element.childs) {
+      let childRows = 0;
+
+      // Recursively process child elements if they exist
+      for (const childKey in element.childs) {
+        const child = element.childs[childKey];
+        const childRowCount = processElement(child); // Process child recursively
+
+        // Ensure the screen size object exists before updating the layout
+        if (!child[screenSize]) {
+          child[screenSize] = { layout: {} };
+        }
+
+        // Update child's y position
+        child[screenSize].layout.y = currentY;
+        currentY += childRowCount;
+        childRows += childRowCount;
+      }
+
+      totalRows = childRows; // Set parent's totalRows to the sum of its children's rows
+    } else {
+      // Adjust rows based on valRepresentation or valueOptions if `useChilds` is false
+      let newRowValue = element[screenSize]?.layout.rows;
+
+      if (rowConfig && !isNotPresent(newRowValue)) {
+        if (
+          rowConfig.useValOptions &&
+          element.valueOptions &&
+          element.type != 0
+        ) {
+          newRowValue = element.valueOptions.length; // Set rows based on valueOptions length
+        } else {
+          newRowValue = rowConfig.rows; // Use the pre-defined rows from the config
+        }
+      }
+
+      // Update rows only if different, and add to changedElements
+      if (typeof newRowValue == 'object') {
+        if (element[screenSize]?.layout.rows !== newRowValue.rows) {
+          element[screenSize].layout.rows = newRowValue.rows;
+          changedElements.push(element);
+        }
+      } else {
+        if (element[screenSize]?.layout.rows !== newRowValue) {
+          element[screenSize].layout.rows = newRowValue;
+          changedElements.push(element);
+        }
+      }
+
+      totalRows += newRowValue; // Add the element's rows to the total if it has no children
+    }
+
+    return totalRows;
+  }
+
+  let currentY: any = {
+    0: 0,
+    1: 0,
+  };
+  // Process each element in the layout for the given screen size
+  for (const elementKey in layoutData) {
+    const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
+
+    if (element && element.layout) {
+      const childRows = processElement(layoutData[elementKey]); // Process each parent element
+      // const childKeys = Object.keys(element.childs);
+      // const childKeyLength = childKeys?.length || 1;
+      let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
+      const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
+
+      // Update parent's rows based on children or valRepresentation
+      if (element.layout.rows != totalRows) {
+        changedElements.push(element);
+
+        element.layout.rows = totalRows;
+      }
+
+      element.layout.y = currentY[element.layout.x];
+      maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
+      currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+    }
+  }
+  return { updatedLayout: layoutData, changedElements, maxHeight };
+}
+
+export function findObjectWithValRepresentation(
+  inputObject: any, // The input object
+  screenSize: string, // The specific screen size to look inside
+  valRepresentation: number,
+  containers: any[]
+): any | null {
+  const inputObjectKeys = Object.keys(inputObject);
+  if (inputObjectKeys.includes('key')) {
+    const obj = inputObject;
+    // Base case: Check if the current object has the given screenSize with valRepresentation
+    if (
+      obj &&
+      typeof obj == 'object' &&
+      screenSize in obj &&
+      obj[screenSize].valRepresentation === valRepresentation
+    ) {
+      // return obj;
+      containers.push(obj);
+    }
+
+    // Recursive case: Check if the object has children
+    if (obj && obj.childs) {
+      for (const childKey in obj.childs) {
+        const child = obj.childs[childKey];
+
+        // Recursively search in the child
+        const result = findObjectWithValRepresentation(
+          child,
+          screenSize,
+          valRepresentation,
+          containers
+        );
+        // if (result) {
+        //   return result; // Return if found in the child
+        // }
+      }
+    }
+  } else {
+    for (let key of inputObjectKeys) {
+      const obj = inputObject[key];
+      // Base case: Check if the current object has the given screenSize with valRepresentation
+      if (
+        obj &&
+        typeof obj == 'object' &&
+        screenSize in obj &&
+        obj[screenSize].valRepresentation === valRepresentation
+      ) {
+        // return obj;
+        containers.push(obj);
+      }
+
+      // Recursive case: Check if the object has children
+      if (obj && obj.childs) {
+        for (const childKey in obj.childs) {
+          const child = obj.childs[childKey];
+
+          // Recursively search in the child
+          const result = findObjectWithValRepresentation(
+            child,
+            screenSize,
+            valRepresentation,
+            containers
+          );
+          // if (result) {
+          //   return result; // Return if found in the child
+          // }
+        }
+      }
+    }
+  }
+
+  // If no object with valRepresentation is found, return null
+  return containers;
+}
+
+export function mergeOldandNewValue(oldValue: any, newValue: any) {
+  const newObject: any = {};
+  const oldValueKeys = Object.keys(oldValue);
+  oldValueKeys.forEach((key) => {
+    const fieldKeys = Object.keys(oldValue[key]);
+    fieldKeys.forEach((fieldKey) => {
+      if (!isNotPresent(oldValue[key][fieldKey])) {
+        newObject[fieldKey] = oldValue[key][fieldKey];
+      }
+    });
+  });
+
+  const newValueKeys = Object.keys(newValue);
+  newValueKeys.forEach((key) => {
+    const fieldKeys = Object.keys(newValue[key]);
+    fieldKeys.forEach((fieldKey) => {
+      if (!isNotPresent(newValue[key][fieldKey])) {
+        newObject[fieldKey] = newValue[key][fieldKey];
+      }
+    });
+  });
+  return newObject;
+}

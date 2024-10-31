@@ -78,8 +78,8 @@
       flex-direction: column;
     }
   }
-  .headerUC{
-    background-color: #EAF1F8;
+  .headerUC {
+    background-color: #eaf1f8;
     height: 2.5rem;
     display: flex;
     justify-content: space-between;
@@ -99,7 +99,7 @@
     }
     .modalcross {
       width: 0.75rem;
-    }  
+    }
   }
   .footer {
     background-color: #ffffff;
@@ -108,7 +108,7 @@
     justify-content: space-between;
     padding-inline: 1.5rem;
     align-items: center;
-    border-top: 1px solid #EAF1F8;
+    border-top: 1px solid #eaf1f8;
     .title {
       color: #e3e6e8;
       font-family: Poppins;
@@ -128,7 +128,7 @@
   .footer {
     justify-content: flex-end;
     .saveExpression {
-      color: #326EE9;
+      color: #326ee9;
       cursor: pointer;
       display: flex;
       align-items: center;

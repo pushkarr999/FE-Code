@@ -1,6 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { applyAffectee } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -20,6 +22,8 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() rowValue!: any;
   @Input() magicModeEnabled!: boolean;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+
+  constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
     console.log(
@@ -58,7 +62,11 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
           // Set fValue to default if undefined or another type
           this.element.fValue = false;
         }
+        console.log('Element in elementType 10 ', this.element);
         this.onChange(this.element.fValue);
+        if (this.element.affectee && this.element.affectee.length != 0) {
+          applyAffectee(this.element.affectee, this.commonService);
+        }
       }
     } else {
       if (this.element.fValue == undefined) {
@@ -70,9 +78,14 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         this.element.key,
         'in togglecheckbox',
         this.element.fValue,
+        ' element value ',
+        this.element,
       );
 
       this.onChange(this.element.fValue);
+      if (this.element.affectee) {
+        applyAffectee(this.element.affectee, this.commonService);
+      }
     }
   }
 

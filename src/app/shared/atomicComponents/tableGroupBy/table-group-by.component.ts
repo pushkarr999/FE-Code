@@ -47,7 +47,7 @@ export class TableGroupByComponent {
     console.log(
       'Data source in table groupby ',
       structuredClone(this.dataSource),
-      this.expansionPanels
+      this.expansionPanels,
     );
 
     // this.dynamicHeight = this.dataSource.data.length * 52;
@@ -60,7 +60,7 @@ export class TableGroupByComponent {
 
     console.log(
       '$tablegroup Group while panel opened ',
-      structuredClone($group)
+      structuredClone($group),
     );
 
     if ($group.check) {
@@ -195,7 +195,7 @@ export class TableGroupByComponent {
     }
     console.log(
       '$tablegroup closingpanel emitting from tablegb ',
-      $group.check
+      $group.check,
     );
     $event.stopPropagation();
     $group['paginator'] = {

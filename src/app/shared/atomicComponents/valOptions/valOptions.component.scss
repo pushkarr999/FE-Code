@@ -37,7 +37,7 @@
     width: 20rem;
     height: 27.5rem;
     padding-bottom: 1.25rem;
-    input[type="text"] {
+    input[type='text'] {
       height: 2.25rem;
       border: none;
       width: 100%;
@@ -109,7 +109,7 @@
     width: 20rem;
     height: 27.5rem;
     padding-bottom: 1.25rem;
-    input[type="text"] {
+    input[type='text'] {
       height: 2.25rem;
       border: none;
       width: 100%;
@@ -194,7 +194,7 @@
       grid-template-columns: auto 1fr;
       gap: 0.8125rem;
       align-items: center;
-      input[type="text"] {
+      input[type='text'] {
         border: 1px solid #6b7076;
         color: #e3e6e8;
         background-color: #4c4d50;
@@ -252,7 +252,7 @@
       grid-template-columns: auto 1fr;
       gap: 0.8125rem;
       align-items: center;
-      input[type="text"] {
+      input[type='text'] {
         border: 1px solid #adb5bd;
         color: #6c757d;
         background-color: #ffffff;
@@ -440,8 +440,10 @@
   height: 2.5rem;
   justify-items: center;
   align-items: center;
-  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
-    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
 }
 
 .cdk-drag-animating {
@@ -481,8 +483,10 @@
   height: 2.5rem;
   justify-items: center;
   align-items: center;
-  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
-    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
 }
 
 /* Normal Mode Drag Preview */
@@ -495,8 +499,10 @@
   height: 2.5rem;
   justify-items: center;
   align-items: center;
-  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
-    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
 }
 
 .dragPreviewLabel {

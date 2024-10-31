@@ -120,6 +120,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       'border-radius': '4px !important',
       'padding-inline': '8px',
       'margin-right': '-8px',
+      'margin-left': '6px',
     },
     // theme: {
     //   'background-color': '#282B2E',
@@ -479,7 +480,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 20,
       canEdit: true,
       elementType: 8,
-      placeholder: 'Select Role',
+      placeHolder: 'Select a Role',
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
     {
@@ -489,7 +490,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 20,
       canEdit: true,
       elementType: 8,
-      placeholder: 'Select Role',
+      placeHolder: 'Select a Role',
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },
   ];
@@ -1558,7 +1559,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       roles_id: userCredentials.roleId,
       fields: {
         // projection: {
-        roleListTable: {
+        listTable: {
           // label: 1,
           _id: 1,
           name: 1,
@@ -1598,7 +1599,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       (result: any) => {
         console.log('getROLES success', result);
         this.isLoading = false;
-        this.roleList = result.result.data.roleListTable;
+        this.roleList = result.result.data.listTable;
       },
       (err: any) => {
         this.isLoading = false;
@@ -1713,6 +1714,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               icon: TYPE_ENUM_ICON[field.type as number] || 'string',
               action: 'existingField',
               field_id: field['_id'],
+              label: field['key'],
               // key: field['_id'],
               // help: VALUE_TYPE_ENUM[field.valueType as number],
             };
@@ -1971,9 +1973,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   saveField() {
     let fields: any = {};
     this.fieldsTabProperties.forEach((field) => {
-      if (field.key != undefined && field.fValue != undefined)
+      if (
+        field.key != undefined &&
+        field.fValue != undefined &&
+        field.hidden != true
+      )
         fields[field.key] = field.fValue;
     });
+    console.log(' field vvalue ', this.fieldsTabProperties);
     if (
       (fields['access.view'] && fields['access.view'].length > 0) ||
       (fields['access.control'] && fields['access.control'].length > 0)
@@ -2005,6 +2012,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       (fieldResult: any) => {
         console.log('!! response from updateAPI', fieldResult);
         if (fields.key != this.selectedElement.key) {
+          console.log('$KEYUPDATED ', fields.key, this.selectedElement.key);
           this.selectedElement.key = fields.key; //Add this, needed for setting new key for selected element after updating
           let currentViewMap = this.findViewMapbyFieldId(
             this.ViewMapArray,
@@ -2016,6 +2024,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             this.selectedElement.fieldviews_id,
             fields.key
           );
+          console.log('$KEYUPDATED ', shouldStop);
+
           if (!shouldStop) {
             shouldStop = updateKeyInViewMap(
               currentViewMap.view['header'],
@@ -2023,6 +2033,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               this.selectedElement.fieldviews_id,
               fields.key
             );
+            console.log('$KEYUPDATED ', shouldStop);
+
             if (!shouldStop) {
               shouldStop = updateKeyInViewMap(
                 currentViewMap.view['footer'],
@@ -2030,6 +2042,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.selectedElement.fieldviews_id,
                 fields.key
               );
+              console.log('$KEYUPDATED ', shouldStop);
             }
           }
           const userCredentials = this.commonService.getUserCredentials();

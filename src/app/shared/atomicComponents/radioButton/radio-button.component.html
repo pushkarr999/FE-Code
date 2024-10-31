@@ -6,30 +6,63 @@
 
 <div class="radioContainer">
   <div class="labelAndIcon">
-    <label class="Label" *ngIf="element && (
-      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-      (element.visibility !== undefined && element.visibility !== VISIBILITY_ENUM['VALUE'])
-    )">{{ element.label
-      }}<span class="Label" *ngIf="element.label && element.label.length > 0 && element && (
-      (element[1240] && element[1240].visibility == undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-      (element.visibility == undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
-    )">
+    <label
+      class="Label"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      >{{ element.label
+      }}<span
+        class="Label"
+        *ngIf="
+          element.label &&
+          element.label.length > 0 &&
+          element &&
+          ((element[1240] &&
+            element[1240].visibility == undefined &&
+            element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            (element.visibility == undefined &&
+              element.visibility ==
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+        "
+      >
         :
-      </span></label><mat-icon *ngIf="
+      </span></label
+    ><mat-icon
+      *ngIf="
         element.label &&
         element.label.length > 0 &&
         element.help &&
-        element && (
-      (element[1240] && element[1240].visibility == undefined && element[1240].visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-      (element.visibility == undefined && element.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])
-    )
-      " [svgIcon]="'tooltip'" style="height: 18px; width: 12px; align-items: center; display: flex"
-      [customToolTip]="element.help"></mat-icon>
+        element &&
+        ((element[1240] &&
+          element[1240].visibility == undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility == undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
   </div>
-  <div *ngIf="element && (
-    (element[1240] && element[1240].visibility !== undefined && element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
-    (element.visibility !== undefined && element.visibility !== VISIBILITY_ENUM['LABEL'])
-  )">
+  <div
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['LABEL']))
+    "
+  >
     <!-- <div *ngFor="let option of element.valueOptions">
             <input class="optionInput" (change)="valueChanged(element.fValue)" *ngIf="element.label" type="radio"
                 [id]="option.key" [name]="element.label" [value]="option.key" [(ngModel)]="element.fValue"
@@ -41,8 +74,13 @@
     <!-- <mat-radio-group>
         </mat-radio-group> -->
     <mat-radio-group class="options" [(ngModel)]="element.fValue">
-      <mat-radio-button class="unitOption" [value]="option.key" [disabled]="magicModeEnabled || !element.canEdit"
-        *ngFor="let option of element.valueOptions">{{ option.label }}</mat-radio-button>
+      <mat-radio-button
+        class="unitOption"
+        [value]="option.key"
+        [disabled]="magicModeEnabled || !element.canEdit"
+        *ngFor="let option of element.valueOptions"
+        >{{ option.label }}</mat-radio-button
+      >
     </mat-radio-group>
     <!-- {{ element.fValue }} -->
   </div>

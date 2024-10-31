@@ -1,26 +1,21 @@
 <div class="magicDropdownContainer">
   <label
-  
+    class="magicDropdownLabel"
     *ngIf="element.label && element.label.length > 0"
-    [ngClass]="{
-      'magicDropdownLabel': isMagicMode,
-      'magicDropdownLabelUC': !isMagicMode,
-      'disabled-label': !element.canEdit
-    }"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
     >{{ element.label
     }}<span
-      [ngClass]="isMagicMode?'magicDropdownLabel':'magicDropdownLabelUC'"
+      class="magicDropdownLabel"
       *ngIf="element.label && element.label.length > 0"
       >:</span
     ></label
   >
   <mat-form-field
     appearance="outline"
+    class="dropDownInputField"
     [ngClass]="{
       disabled: !element.canEdit,
       maxWidth: element.visibility != 3,
-      'dropDownInputField':isMagicMode,
-      'dropDownInputFieldUC':!isMagicMode
     }"
   >
     <div class="dropdown">
@@ -31,7 +26,9 @@
         [(ngModel)]="element.fValue"
         (selectionChange)="selectionChange($event)"
         (openedChange)="(dropdown.toggle)"
-        [placeholder]="element.placeholder + ''"
+        [placeholder]="
+          element.placeHolder != undefined ? element.placeHolder + '' : ''
+        "
         [multiple]="element.elementType == 8"
         (valueChange)="changeViewType()"
       >

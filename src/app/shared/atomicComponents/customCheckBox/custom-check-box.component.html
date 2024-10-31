@@ -9,10 +9,14 @@
   <div class="checkBoxAndLabel">
     <!-- element && -->
     <!-- element.visibility && -->
-    <input *ngIf="element && (
-      (element[1240] && element[1240].visibility !== undefined && element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-      (element.visibility !== undefined && element.visibility !== VISIBILITY_ENUM['VALUE'])
-    )" [ngClass]="{
+    <input *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      " [ngClass]="{
         disabled:
           (isMagicModeEnabled && section?.key === 'saved') ||
           (!isMagicModeEnabled && !completeElement.canEdit),
@@ -25,10 +29,11 @@
         isMagicModeEnabled || (!isMagicModeEnabled && !completeElement.canEdit)
       " class="checkboxInput" (change)="selectedElement($event)" />
     <!-- <label class="fontClass" [for]="completeElement.label">{{completeElement.label}}</label> -->
-    <app-label-text class="fontClass" [visibility]="element.visibility" [item]="{
+    <app-label-text class="fontClass" style="cursor: pointer" [visibility]="element.visibility" [item]="{
         valRepresentation: 0,
         visibility: 1,
         label: completeElement.label,
+        type:0,
         key: section.key,
         skipValidation: true,
         canEdit:

@@ -1,7 +1,13 @@
 <div class="editor-container">
-  <div class="app-ace-editor" #editor
-    [ngStyle]="magicModeEnabled ? {'width': '500px', 'height': '750px'} : {'width': '736px', 'height': '579px', 'border': '1px solid #ADB5BD'}">
-  </div>
+  <div
+    class="app-ace-editor"
+    #editor
+    [ngStyle]="
+      magicModeEnabled
+        ? { width: '500px', height: '750px' }
+        : { width: '736px', height: '579px', border: '1px solid #ADB5BD' }
+    "
+  ></div>
 
   <!-- <div ui-ace="{
         (...)

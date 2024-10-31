@@ -99,9 +99,13 @@ export class MagicNavigationComponent implements OnInit {
       console.log('$  params:', params);
       this.selectedCollection = params['collection'];
 
-      if (this.selectedCollection == 'workflows') {
-        this.getWorkflowList();
-      }
+      // if (
+      //   this.selectedCollection == 'workflows' &&
+      //   (this.router.url.includes('detail?') ||
+      //     this.router.url.includes('flow?'))
+      // ) {
+      //   this.getWorkflowList();
+      // }
 
       this.navigationType.fValue = params['key'];
     });
@@ -193,15 +197,29 @@ export class MagicNavigationComponent implements OnInit {
     if (index === this.activeViewIndex && !this.collectionChangedFlag) return;
     console.log('navigationType ', this.navigationType);
     this.activeViewIndex = index;
-    let queryParams = {
+    let queryParams: any = {
       collection: this.selectedCollection,
       magic: true,
       key: this.navigationType.fValue,
     };
 
     //!RESET SELECTED FLOW TO DEFAULT
-    this.flowType.fValue = '00000000';
-
+    // this.flowType.fValue = '00000000';
+    if (
+      this.selectedCollection == 'workflows' &&
+      (this.router.url.includes('detail?') || this.router.url.includes('flow?'))
+    ) {
+      queryParams.resourceId = this.flowType.fValue;
+    } else {
+      if (queryParams.resourceId) delete queryParams.resourceId;
+    }
+    console.log('Query params in select view ', structuredClone(queryParams));
+    if (
+      this.selectedCollection == 'workflows' &&
+      (this.router.url.includes('detail?') || this.router.url.includes('flow?'))
+    ) {
+      this.getWorkflowList();
+    }
     this.router
       .navigateByUrl('/loader', { skipLocationChange: true })
       .then(() => {
@@ -267,7 +285,7 @@ export class MagicNavigationComponent implements OnInit {
         listTable: {
           _id: 1,
           name: 1,
-          query: `orgs_id in ['${userCredentials.orgId}'] `, // !&& _id ne [${this.alreadyAddedWidgets}] backend is not ready for not in
+          query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`, // !&& _id ne [${this.alreadyAddedWidgets}] backend is not ready for not in
           sort: '',
         },
         query: '',
@@ -282,10 +300,10 @@ export class MagicNavigationComponent implements OnInit {
         console.log('response from read in workflow', result);
         let data = result.result.data.listTable;
         let valOptions: any = [];
-        valOptions.push({
-          key: '00000000',
-          label: 'Common',
-        });
+        // valOptions.push({
+        //   key: '00000000',
+        //   label: 'Common',
+        // });
         data.forEach((workflow: any) => {
           valOptions.push({
             key: workflow._id,
@@ -294,6 +312,7 @@ export class MagicNavigationComponent implements OnInit {
         });
 
         this.flowType.valueOptions = valOptions;
+        this.flowType.fValue = valOptions[0].key;
       },
       (error: any) => {
         console.log('!! error from read', error);
@@ -301,7 +320,8 @@ export class MagicNavigationComponent implements OnInit {
     );
   }
 
-  flowChanged(event: Event) {
+  flowChanged(event: any) {
+    console.log('Flow changed event ', event);
     let url =
       this.activeViewIndex == 0
         ? 'list'

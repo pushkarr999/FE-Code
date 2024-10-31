@@ -81,6 +81,22 @@ export const VAL_REPRESENTATION: EnumInterface = {
   37: 'TEXTAREA_WITH_CHIP',
   38: 'LABEL_WITH_MULTI_CHECKBOX',
 };
+export const VALREP_FOR_TYPE = {
+  0: 19,
+  1: 11,
+  2: 11,
+  3: 11,
+  
+  
+  9: 20,
+  // 10: 'self field',
+  11: 11,
+  4: 20,
+  6: 20,
+  7: 20,
+  8: 20,
+  5: 18,
+};
 
 export const REV_VAL_REPRESENTATION = {
   TEXT: 0,
@@ -304,6 +320,8 @@ export const keysToInsertInsideScreen: string[] = [
   'parent',
   'disabled',
   'parentGridKey',
+  'readSource',
+  'partialEdit',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -888,6 +906,8 @@ export const NEW_COMPONENT_DATA: DataInterface = {
           cols: 1,
         },
       },
+      partialEdit: true,
+      readSource: 0,
     },
   ],
   3: [
@@ -1342,4 +1362,62 @@ export const KEYS_WITH_BINDING_ON_KEY = {
     'check.condition.dependentField',
     'unique.condition.dependentField',
   ],
+};
+
+export const REV_TYPE_ENUM = {
+  BOOLEAN: 0,
+  INTEGER: 1,
+  FLOAT: 2,
+  STRING: 3,
+  SELECTION: 4,
+  DATETIME: 5,
+  ONE2MANY: 6,
+  MANY2ONE: 7,
+  MANY2MANY: 8,
+  LINK: 9,
+  PARENT_TAB: 101,
+};
+export const rowsBasedOnValRepresentation: any = {
+  // 11: { useValOptions: false, rows: 3 }, // For valRepresentation 11, use rows=3
+  // 12: { useValOptions: false, rows: 6 }, // For valRepresentation 12, use rows=6
+  // 6: { useValOptions: true, rows: 0 }, // For valRepresentation 6, use length of valueOptions
+  0: { useValOptions: false, rows: 1 },
+  1: { useValOptions: false, rows: 1 },
+  2: { useValOptions: false, rows: 1 },
+  3: { useValOptions: false, rows: 1 },
+  4: { useValOptions: false, rows: 25 },
+  5: { useValOptions: false, rows: 1 },
+  6: { useValOptions: true, rows: 1 },
+  7: { useValOptions: false, rows: 1 },
+  8: { useValOptions: false, rows: 1 },
+  9: { useValOptions: false, rows: 1 },
+  10: { useValOptions: false, rows: 1 },
+  11: { useValOptions: false, rows: 1 },
+  12: { useValOptions: false, rows: 2, ignoreElement: true },
+  13: { useValOptions: true, rows: 1 },
+  14: { useValOptions: false, rows: 1, ignoreElement: true },
+  15: { useValOptions: false, rows: 1 },
+  16: { useValOptions: false, rows: 1 },
+  17: { useValOptions: false, rows: 1 },
+  18: { useValOptions: false, rows: 1 },
+  19: { useValOptions: false, rows: 1 },
+  20: { useValOptions: false, rows: 1 },
+  21: { useValOptions: false, rows: 2, ignoreElement: true },
+  22: { useValOptions: false, rows: 1 },
+  23: { useValOptions: false, rows: 2, ignoreElement: true },
+  24: { useValOptions: false, rows: 1 },
+  25: { useValOptions: false, rows: 2, ignoreElement: true },
+  26: { useValOptions: false, rows: 2, ignoreElement: true },
+  27: { useValOptions: false, rows: 0, useChilds: true },
+  28: { useValOptions: false, rows: 2 },
+  29: { useValOptions: false, rows: 1 },
+  30: { useValOptions: false, rows: 1 },
+  31: { useValOptions: false, rows: 1 },
+  32: { useValOptions: false, rows: 1 },
+  33: { useValOptions: false, rows: 2, ignoreElement: true },
+  34: { useValOptions: false, rows: 2, ignoreElement: true },
+  35: { useValOptions: false, rows: 2, ignoreElement: true },
+  36: { useValOptions: false, rows: 1 },
+  37: { useValOptions: false, rows: 2 },
+  38: { useValOptions: true, rows: 1 },
 };

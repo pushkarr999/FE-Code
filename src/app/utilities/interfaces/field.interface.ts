@@ -3,6 +3,7 @@ export default interface FieldInterface {
   parent?: string;
   gridKey?: string;
   allowedView?: string[];
+  readSource?: number;
   type?: number;
   action?: string;
   stroke?: boolean;
@@ -100,7 +101,6 @@ export default interface FieldInterface {
   dbOperator?: number;
   sourceCollection?: number;
   theme?: any; // check afterward
-
   // !change this later
   1240?: any;
   view?: FieldInterface;
@@ -145,4 +145,5 @@ export default interface FieldInterface {
   resourceId?: string;
   canvasId?: string;
   affectee?: Array<string>;
+  partialEdit?: boolean;
 }

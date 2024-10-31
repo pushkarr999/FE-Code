@@ -20,7 +20,7 @@ export class CodeEditorComponent implements AfterViewInit {
   constructor(
     private commonService: CommonService,
     public dialogRef: MatDialogRef<CodeEditorComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
   @ViewChild('editor') private editor!: ElementRef<HTMLElement>;
   @Input() inputValue!: any;
@@ -35,7 +35,7 @@ export class CodeEditorComponent implements AfterViewInit {
       'code editor initiated',
       structuredClone(this.inputValue),
       typeof this.inputValue,
-      this.data
+      this.data,
     );
     this.magicModeEnabled = this.commonService.getMagicMode();
     // this.inputValue = '{height:"2rem", width: "2rem",}'
@@ -69,7 +69,7 @@ export class CodeEditorComponent implements AfterViewInit {
     }, 100);
     ace.config.set(
       'basePath',
-      'https://unpkg.com/ace-builds@1.4.12/src-noconflict'
+      'https://unpkg.com/ace-builds@1.4.12/src-noconflict',
     );
 
     // content to be shown in code editor
@@ -84,7 +84,7 @@ export class CodeEditorComponent implements AfterViewInit {
     console.log(
       'data received from aceType',
       'ace/mode/' + this.type,
-      this.type
+      this.type,
     );
 
     this.aceEditor.session.setMode('ace/mode/' + this.type);

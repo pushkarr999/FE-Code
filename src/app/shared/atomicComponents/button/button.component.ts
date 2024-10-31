@@ -42,7 +42,7 @@ export class ButtonComponent {
     private commonService: CommonService,
     private router: Router,
     private overlayContainer: OverlayContainer,
-    private renderer: Renderer2
+    private renderer: Renderer2,
   ) {}
 
   ngOnInit() {
@@ -59,7 +59,7 @@ export class ButtonComponent {
   callCta(item: FieldInterface, event: Event, type: string) {
     console.log(
       'Overlay container ',
-      this.overlayContainer.getContainerElement()
+      this.overlayContainer.getContainerElement(),
     );
     if (!this.isLoading) {
       console.log('clicked..', item, this.resourceId);
@@ -84,7 +84,7 @@ export class ButtonComponent {
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel'
+          '.cdk-overlay-pane .mat-mdc-menu-panel',
         );
         console.log('Menu trigger ', overlayPane);
         if (overlayPane) {
@@ -149,7 +149,7 @@ export class ButtonComponent {
       'Button component style \n',
       $event,
       ' \n ',
-      this.overlayContainer
+      this.overlayContainer,
     );
   }
 

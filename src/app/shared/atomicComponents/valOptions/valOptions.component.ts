@@ -45,7 +45,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
     private commonService: CommonService,
-    private backendService: BackendService
+    private backendService: BackendService,
   ) {}
 
   labels: { id: number; label: string; key: string; edit: boolean }[] = [
@@ -386,7 +386,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     console.log(
       'element data in pop up component',
       exisitingLabels,
-      this.labels
+      this.labels,
     );
   }
   ngAfterViewInit(): void {
@@ -606,7 +606,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidEditKey = false;
         console.log(
           'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel
+          this.invalidEditLabel,
         );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -765,7 +765,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   drop(
     event: CdkDragDrop<
       { id: number; label: string; key: string; edit: boolean }[]
-    >
+    >,
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }

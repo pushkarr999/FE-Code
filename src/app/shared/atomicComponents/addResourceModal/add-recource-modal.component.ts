@@ -18,7 +18,7 @@ export class AddRecourceModalComponent {
     private backendService: BackendService,
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
   displayedColumns: string[] = ['check', 'name'];
@@ -38,6 +38,7 @@ export class AddRecourceModalComponent {
     valRepresentation: 10,
     placeHolder: 'Fields',
     page_type: 'modal',
+    fValue: '',
   };
   ffilterElement: FieldInterface & { page_type: string } = {
     canEdit: true,
@@ -148,6 +149,7 @@ export class AddRecourceModalComponent {
       .getResourceModalSearchListener()
       .subscribe((result) => {
         this.searchText = result;
+        this.filterElement['fValue'] = this.searchText;
         this.getTableData();
         console.log('searchtext', this.searchText);
       });
@@ -166,6 +168,7 @@ export class AddRecourceModalComponent {
   ngAfterViewInit() {
     console.log('$ pag');
     // this.element = structuredClone(this.element);
+    // this.filterElement.fValue = this.searchText;
   }
   ngOnChanges(changes: SimpleChanges) {
     console.log('$ pag');
@@ -180,7 +183,7 @@ export class AddRecourceModalComponent {
     if (this.collectionTitle.endsWith('s')) {
       this.collectionTitle = this.collectionTitle.slice(
         0,
-        this.collectionTitle.length - 1
+        this.collectionTitle.length - 1,
       );
     }
     this.filterElement.label = this.collectionTitle;
@@ -216,9 +219,8 @@ export class AddRecourceModalComponent {
       showHidden: false,
     };
     if (this.searchText && this.searchText.length > 0) {
-      listPayload.fields.listTable[
-        'search'
-      ] = `name regex '${this.searchText}'`;
+      listPayload.fields.listTable['search'] =
+        `name regex '${this.searchText}'`;
     }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
@@ -237,6 +239,7 @@ export class AddRecourceModalComponent {
           // this.dataSource = [];
           this.dataSource = tableData;
         }
+        // this.filterElement.fValue = 'sad';
 
         this.page_element = {
           fValue: result.result.data.paginator,
@@ -245,13 +248,17 @@ export class AddRecourceModalComponent {
           page_type: 'modal',
         };
         // this.element.fValue = result.result.data.listTable.length;
-        console.log('response from readd:', this.page_element);
+        console.log(
+          'response from readd:',
+          this.page_element,
+          this.filterElement,
+        );
 
         this.isLoading = false;
       },
       (error: any) => {
         console.log('!! error from read', error);
-      }
+      },
     );
   }
 
@@ -298,7 +305,7 @@ export class AddRecourceModalComponent {
     this.dialogRef.close();
   }
 
-  ngonDestroy() {
+  ngOnDestroy() {
     this.groupByPaginationSubscription &&
       this.groupByPaginationSubscription.unsubscribe();
 

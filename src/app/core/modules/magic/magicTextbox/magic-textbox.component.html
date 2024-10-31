@@ -1,12 +1,12 @@
-<div [ngClass]="isMagicMode?'magictextboxContainer':'magictextboxContainerUC'">
+<div class="magictextboxContainer">
   <label
-    
+    class="magicTexboxLabel"
     *ngIf="element.label && element.label.length > 0"
-    [ngClass]="{ 'disabled-label': !element.canEdit, 'magicTexboxLabel': isMagicMode, 'magicTexboxLabelUC':!isMagicMode}"
+    [ngClass]="{ 'disabled-label': !element.canEdit }"
     >{{ element.label
     }}<span
       *ngIf="element.label && element.label.length > 0"
-     [ngClass]="isMagicMode?'magicTexboxLabel':'magicTexboxLabelUC'"
+      class="magicTexboxLabel"
       >:</span
     ></label
   >
@@ -14,10 +14,8 @@
     [ngClass]="{
       maxWidth: element.visibility != 3,
       disabled: !element.canEdit,
-      'textBox':isMagicMode,
-      'textBoxUC':!isMagicMode 
     }"
-    class="small"
+    class="textBox small"
     appearance="outline"
   >
     <mat-icon

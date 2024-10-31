@@ -2253,8 +2253,8 @@ export class MainComponent {
           ToasterComponent,
           showAPIStatus(
             [],
-            err.error & err.error.message ? err.error.message : 'abcd',
-            'main'
+            err.error & err.error.message ? err.error.message : 'Error',
+            'Load'
           )
         );
         // this.redirectToChooseOrg();
