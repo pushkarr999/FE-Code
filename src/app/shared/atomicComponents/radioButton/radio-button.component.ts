@@ -48,6 +48,16 @@ export class RadioButtonComponent {
 
   ngOnInit() {
     this.magicModeEnabled = this.commonService.getMagicMode();
+
+    //indicating a boolean field
+    if(this.element.valueType == 0 && this.element.type == 0){
+      this.element.valueOptions = [
+        {
+          key:true,
+          label:''
+        }
+      ]
+    }
     console.log('magiccheck', this.magicModeEnabled);
   }
 }

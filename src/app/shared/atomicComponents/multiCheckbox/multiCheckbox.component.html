@@ -58,35 +58,23 @@
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
   >
-    <ng-container *ngIf="element.type == 4">
-      <input type="checkbox" />
-      <!-- verify with type enum -->
-      <div *ngFor="let child of element.valueOptions">
-        <div class="checkbox-container">
-          <input
-            [disabled]="!child.canEdit || magicModeEnabled"
-            class="checkboxInput"
-            type="checkbox"
-            [id]="child.key"
-            (click)="toggleCheckbox(child.key)"
-            [(ngModel)]="child.fValue"
-          />
-        </div>
-        <label
-          [for]="child.key"
-          class="checkbox"
-          [ngClass]="!child.canEdit ? 'disabled' : ''"
-          >{{ child.label }}</label
-        >
-        <!-- <label
-          [for]="child.key"
-          class="checkboxLabel"
-          [ngClass]="!child.canEdit ? 'disabled' : ''"
-        >
-          {{ child.label }}
-        </label> -->
+  <ng-container *ngIf="element.type == 4">
+    <div *ngFor="let child of element.valueOptions" class="unitCheckboxLabel">
+      <div class="checkbox-container">
+        <input [disabled]="!element.canEdit || magicModeEnabled" class="checkboxInput" type="checkbox" [id]="child.key"
+          (click)="toggleCheckbox(child.key)" [(ngModel)]="child.fValue" />
+        <label [for]="child.key" class="checkbox" [ngClass]="!element.canEdit ? 'disabled' : ''"></label>
       </div>
-    </ng-container>
+      <label
+      [for]="child.key"
+      class="checkboxLabel"
+      [ngClass]="!child.canEdit ? 'disabled' : ''"
+    >
+      {{ child.label }}
+    </label>
+    </div>
+  </ng-container>
+  
     <ng-container *ngIf="element.type == 0">
       <div class="checkbox-container">
         <input

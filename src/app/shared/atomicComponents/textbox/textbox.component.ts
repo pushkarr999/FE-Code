@@ -4,7 +4,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { VISIBILITY_ENUM, REV_VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { showAPIStatus } from 'src/app/utilities/helpers';
 
 @Component({
@@ -23,6 +23,7 @@ export class TextboxComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+  REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION
   oldValue!: string;
   changeTimeout!: ReturnType<typeof setTimeout>;
   hide!: boolean;
@@ -36,7 +37,7 @@ export class TextboxComponent implements ControlValueAccessor {
 
     this.oldValue = structuredClone(this.element.fValue);
 
-    if (this.element.valRepresentation == 29) {
+    if (this.element.valRepresentation == 29 || this.element['1240']?.valRepresentation) {
       this.hide = true;
     } else {
       this.hide = false;
@@ -62,6 +63,17 @@ export class TextboxComponent implements ControlValueAccessor {
   }
 
   copyClicked(element: FieldInterface) {
+
+    const textarea = document.createElement('textarea');
+    console.log('coping textarea', element.fValue,textarea.value)
+    textarea.value = this.element.fValue;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+
+    console.log('copiedd');
+
     this.snackBar.openFromComponent(
       ToasterComponent,
       showAPIStatus(

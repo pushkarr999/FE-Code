@@ -58,7 +58,7 @@
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
   >
-    <!-- <ng-container *ngIf="element.type == 4">
+    <ng-container *ngIf="element.type == 4">
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
           <input [disabled]="!child.canEdit || magicModeEnabled" class="checkboxInput" type="checkbox" [id]="child.key"
@@ -73,7 +73,7 @@
         {{ child.label }}
       </label>
       </div>
-    </ng-container> -->
+    </ng-container>
     <ng-container *ngIf="element.type == 0">
       <div class="checkbox-container">
         <input

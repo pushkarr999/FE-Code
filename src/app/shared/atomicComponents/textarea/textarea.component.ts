@@ -17,6 +17,7 @@ import {
   REV_VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-textarea',
@@ -36,6 +37,7 @@ export class TextareaComponent implements ControlValueAccessor {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
+    private router: Router
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -184,6 +186,11 @@ export class TextareaComponent implements ControlValueAccessor {
     });
   }
   ngOnInit() {
+
+    if(this.router.url.includes('magic=true')){
+      this.magicModeEnabled = true
+    }
+
     if (this.element.fValue) {
       if (typeof this.element.fValue == 'string') {
         this.getModel = this.element.fValue;
@@ -393,187 +400,191 @@ export class TextareaComponent implements ControlValueAccessor {
 
   openModal() {
     console.log('Modal opened');
-    this.newDataSubscription = this.commonService
-      .getCodeUpdate()
-      .subscribe((newCode: any) => {
-        console.log('this.dialogRef = ', this.dialogRef);
-        console.log('Code update...', structuredClone(newCode), typeof newCode);
 
-        // this.selectedElement['1240.theme'] = JSON.parse(newCode);
-        // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
-        // if (this.isExpression) {
-        //   console.log('setting expression ', this.selectedElement, newCode);
-        //   this.selectedElement['expr.user'] = newCode;
-        //   this.element.fValue = newCode;
-        // } else if (this.isSelection && this.activeTab == 3) {
-        //   console.log('setting selection', newCode);
-        //   this.selectedElement.valueOptions = newCode;
-        //   this.element.fValue = newCode;
-        //   console.log(this.element.fValue, 'aa');
-        // } else {
-        // if (
-        //   newCode != undefined && (newCode.includes('\n') ||
-        //   newCode.includes(' '))
-        // ) {
-        //   newCode = newCode.replace(/\n/g, '');
+    if(!this.magicModeEnabled){
+        this.newDataSubscription = this.commonService
+        .getCodeUpdate()
+        .subscribe((newCode: any) => {
+          console.log('this.dialogRef = ', this.dialogRef);
+          console.log('Code update...', structuredClone(newCode), typeof newCode);
 
-        //   newCode = this.removeSpacesOutsideQuotes(newCode);
-        // }
-        if (newCode != undefined) {
-          console.log(
-            'New code before ',
-            structuredClone(newCode),
-            typeof newCode,
-          );
-          // this.element.fValue = JSON.stringify(structuredClone(newCode));
-          this.element.fValue = newCode;
-          if (this.isObject) {
-            this.element.fValue = JSON.parse(newCode);
-            console.log('it is object', typeof newCode);
-            // this.getModel = newCode;
-          } else {
-            // newCode=this.cssStringToJson(newCode)
-            this.selectedElement = {
-              ...this.selectedElement,
-              [`${this.element.key}`]: {},
-            };
-            this.selectedElement[`${this.element.key}`] = newCode;
-            console.log('Stringify log', this.element.fValue, newCode);
+          // this.selectedElement['1240.theme'] = JSON.parse(newCode);
+          // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
+          // if (this.isExpression) {
+          //   console.log('setting expression ', this.selectedElement, newCode);
+          //   this.selectedElement['expr.user'] = newCode;
+          //   this.element.fValue = newCode;
+          // } else if (this.isSelection && this.activeTab == 3) {
+          //   console.log('setting selection', newCode);
+          //   this.selectedElement.valueOptions = newCode;
+          //   this.element.fValue = newCode;
+          //   console.log(this.element.fValue, 'aa');
+          // } else {
+          // if (
+          //   newCode != undefined && (newCode.includes('\n') ||
+          //   newCode.includes(' '))
+          // ) {
+          //   newCode = newCode.replace(/\n/g, '');
+
+          //   newCode = this.removeSpacesOutsideQuotes(newCode);
+          // }
+          if (newCode != undefined) {
+            console.log(
+              'New code before ',
+              structuredClone(newCode),
+              typeof newCode,
+            );
+            // this.element.fValue = JSON.stringify(structuredClone(newCode));
+            this.element.fValue = newCode;
+            if (this.isObject) {
+              this.element.fValue = JSON.parse(newCode);
+              console.log('it is object', typeof newCode);
+              // this.getModel = newCode;
+            } else {
+              // newCode=this.cssStringToJson(newCode)
+              this.selectedElement = {
+                ...this.selectedElement,
+                [`${this.element.key}`]: {},
+              };
+              this.selectedElement[`${this.element.key}`] = newCode;
+              console.log('Stringify log', this.element.fValue, newCode);
+            }
+            // newCode=JSON.parse(newCode);
+            console.log(
+              'THEMEEE',
+              newCode,
+              this.element.fValue,
+              this.selectedElement[`${this.element.key}`],
+              this.element.key,
+              this.element,
+              this.selectedElement,
+            );
+            console.log('ONCHHHHHHHHHHHH ', typeof this.element.fValue);
+
+            // this.onChange("sasaS")
+            this.valueChanged(this.element.fValue);
+
+            //  newCode = JSON.parse(newCode);
+            // this.commonService.setDatainMagicNavbar(
+            //   `${this.element.key}`,
+            //   newCode,
+            // );
+            this.newDataSubscription && this.newDataSubscription.unsubscribe();
+            // console.log(
+            //   'selected element',this.selectedElement,
+            //   structuredClone(newCode),
+            //   newCode.includes('\n'),
           }
-          // newCode=JSON.parse(newCode);
-          console.log(
-            'THEMEEE',
-            newCode,
-            this.element.fValue,
-            this.selectedElement[`${this.element.key}`],
-            this.element.key,
-            this.element,
-            this.selectedElement,
-          );
-          console.log('ONCHHHHHHHHHHHH ', typeof this.element.fValue);
-
-          // this.onChange("sasaS")
-          this.valueChanged(this.element.fValue);
-
-          //  newCode = JSON.parse(newCode);
-          // this.commonService.setDatainMagicNavbar(
-          //   `${this.element.key}`,
-          //   newCode,
           // );
-          this.newDataSubscription && this.newDataSubscription.unsubscribe();
-          // console.log(
-          //   'selected element',this.selectedElement,
-          //   structuredClone(newCode),
-          //   newCode.includes('\n'),
+          // }
+        });
+      if (this.isExpression) {
+        this.openExpressionBuilder();
+      } else if (this.isCode) {
+        if (!this.element.fValue) {
+          this.element.fValue = '';
         }
-        // );
-        // }
-      });
-    if (this.isExpression) {
-      this.openExpressionBuilder();
-    } else if (this.isCode) {
-      if (!this.element.fValue) {
-        this.element.fValue = '';
-      }
-      this.openCodeEditor();
-    } else if (this.isCss) {
-      this.openCssEditor();
-    } else if (this.isObject) {
-      this.openJsonEditor();
-    } else {
-      console.log('callFunction ');
-      if (this.element.fValue == undefined) {
-        this.element.fValue = '{}';
-      }
-      console.log(
-        'openModal for theme',
-        structuredClone(this.element),
-        // structuredClone(this.selectedElement)
-      );
-      let theme = structuredClone(this.element.fValue);
-      if (!(typeof theme == 'string')) {
-        // theme = JSON.stringify(theme);
-      }
+        this.openCodeEditor();
+      } else if (this.isCss) {
+        this.openCssEditor();
+      } else if (this.isObject) {
+        this.openJsonEditor();
+      } else {
+        console.log('callFunction ');
+        if (this.element.fValue == undefined) {
+          this.element.fValue = '{}';
+        }
+        console.log(
+          'openModal for theme',
+          structuredClone(this.element),
+          // structuredClone(this.selectedElement)
+        );
+        let theme = structuredClone(this.element.fValue);
+        if (!(typeof theme == 'string')) {
+          // theme = JSON.stringify(theme);
+        }
 
-      this.dialogRef = this.dialog.open(PopupComponent, {
-        height: '44.18rem', // 55rem
-        width: '49rem', // 35rem
-        data: {
-          buttonLabel: 'Save',
-          buttonIcon: 'save',
-          key: this.element.label,
-          aceType: 'javascript',
-          // theme: '{xyz:abcd}',
-          theme: this.element.fValue,
-          elementType: 6,
-          buttonStyle: {
-            '--button-background-color': '#FFFFFF ',
-            '--button-hover-color': '#F8F9FA',
-            '--button-active-color': '#E9ECEF',
-            height: '2rem !important',
-            width: '5rem !important',
-            color: '#326EE9',
-            position: 'absolute',
-            right: '1.5rem',
-            '--body-regular': '#326EE9',
+        this.dialogRef = this.dialog.open(PopupComponent, {
+          height: '44.18rem', // 55rem
+          width: '49rem', // 35rem
+          data: {
+            buttonLabel: 'Save',
+            buttonIcon: 'save',
+            key: this.element.label,
+            aceType: 'javascript',
+            // theme: '{xyz:abcd}',
+            theme: this.element.fValue,
+            elementType: 6,
+            buttonStyle: {
+              '--button-background-color': '#FFFFFF ',
+              '--button-hover-color': '#F8F9FA',
+              '--button-active-color': '#E9ECEF',
+              height: '2rem !important',
+              width: '5rem !important',
+              color: '#326EE9',
+              position: 'absolute',
+              right: '1.5rem',
+              '--body-regular': '#326EE9',
+            },
+            modalPolicy: this.codeModalPolicy,
+            // toBeUpdated: this.selectedElement['1240.theme'],
           },
-          modalPolicy: this.codeModalPolicy,
-          // toBeUpdated: this.selectedElement['1240.theme'],
-        },
+        });
+      }
+      // if (this.isExpression && this.activeTab == 3) {
+      //   this.openExpressionBuilder();
+      //   return;
+      // } else if (this.isSelection && this.activeTab == 3) {
+      //   this.openValOptions(this.valOptions);
+      // } else {
+      // console.log('callFunction ');
+      // if (this.element.fValue == undefined) {
+      //   this.element.fValue = '{}';
+      // }
+      // console.log(
+      //   'openModal for theme',
+      //   structuredClone(this.element),
+      //   // structuredClone(this.selectedElement)
+      // );
+      // let theme = structuredClone(this.element.fValue);
+      // if (!(typeof theme == 'string')) {
+      //   // theme = JSON.stringify(theme);
+      // }
+
+      // const openDialog = this.dialog.open(PopupComponent, {
+      //   height: '55rem', // 55rem
+      //   width: '35rem', // 35rem
+      //   data: {
+      //     buttonLabel: 'Save',
+      //     buttonIcon: 'save',
+      //     key: this.element.label,
+      //     aceType: 'javascript',
+      //     // theme: '{xyz:abcd}',
+      //     theme: this.element.fValue,
+      //     elementType: 6,
+      //     buttonStyle: {
+      //       'background-color': '#282B2E !important',
+      //       height: '2rem !important',
+      //       width: '5rem !important',
+      //       color: '#30D5C8',
+
+      //       position: 'absolute',
+      //       right: '1.5rem',
+      //     },
+      //     modalPolicy: this.codeModalPolicy,
+      //     // toBeUpdated: this.selectedElement['1240.theme'],
+      //   },
+      // });
+
+      // openDialog.afterClosed().subscribe((result) => {
+
+      // })
+      // }
+      this.dialogRef.afterClosed().subscribe(() => {
+        this.newDataSubscription?.unsubscribe();
       });
     }
-    // if (this.isExpression && this.activeTab == 3) {
-    //   this.openExpressionBuilder();
-    //   return;
-    // } else if (this.isSelection && this.activeTab == 3) {
-    //   this.openValOptions(this.valOptions);
-    // } else {
-    // console.log('callFunction ');
-    // if (this.element.fValue == undefined) {
-    //   this.element.fValue = '{}';
-    // }
-    // console.log(
-    //   'openModal for theme',
-    //   structuredClone(this.element),
-    //   // structuredClone(this.selectedElement)
-    // );
-    // let theme = structuredClone(this.element.fValue);
-    // if (!(typeof theme == 'string')) {
-    //   // theme = JSON.stringify(theme);
-    // }
-
-    // const openDialog = this.dialog.open(PopupComponent, {
-    //   height: '55rem', // 55rem
-    //   width: '35rem', // 35rem
-    //   data: {
-    //     buttonLabel: 'Save',
-    //     buttonIcon: 'save',
-    //     key: this.element.label,
-    //     aceType: 'javascript',
-    //     // theme: '{xyz:abcd}',
-    //     theme: this.element.fValue,
-    //     elementType: 6,
-    //     buttonStyle: {
-    //       'background-color': '#282B2E !important',
-    //       height: '2rem !important',
-    //       width: '5rem !important',
-    //       color: '#30D5C8',
-
-    //       position: 'absolute',
-    //       right: '1.5rem',
-    //     },
-    //     modalPolicy: this.codeModalPolicy,
-    //     // toBeUpdated: this.selectedElement['1240.theme'],
-    //   },
-    // });
-
-    // openDialog.afterClosed().subscribe((result) => {
-
-    // })
-    // }
-    this.dialogRef.afterClosed().subscribe(() => {
-      this.newDataSubscription?.unsubscribe();
-    });
+    
   }
   openCssEditor() {
     this.dialogRef = this.dialog.open(PopupComponent, {

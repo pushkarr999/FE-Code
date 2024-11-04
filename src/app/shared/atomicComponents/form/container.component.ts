@@ -1580,7 +1580,9 @@ export class ContainerComponent {
 
         this.onAddContainerItems(id);
 
-        this.commonService.changePage(0);
+        //--------seemed unnecessary as of now
+        // this.commonService.changePage(0);
+
         // window.dispatchEvent(new Event('resize'));
         this.snackBar.openFromComponent(
           ToasterComponent,

@@ -30,7 +30,18 @@
         *ngIf="isLoading"
       ></mat-icon>
       <mat-icon
-        [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        [ngStyle]="{ cursor:
+          magicModeEnabled ||
+          resourceId == 'addRecord' ||
+          resourceId == 'addResource'
+            ? 'not-allowed'
+            : 'pointer',
+        stroke:
+          magicModeEnabled ||
+          resourceId == 'addRecord' ||
+          resourceId == 'addResource'
+            ? '#DEE2E6'
+            : '#6C757D', }"
         [svgIcon]="'refresh'"
         [customStyle]="formTheme"
         (click)="onRefresh()"
@@ -130,6 +141,32 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
               "
             ></app-textbox>
+
+            <app-textbox
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [formControlName]="item.key"
+              *ngIf="
+                item.key &&
+                item.isVisible &&
+                item['1240'].valRepresentation &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] == 'PASSWORD_TEXTBOX'
+              "
+            ></app-textbox>
+            
+            <app-textbox
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [formControlName]="item.key"
+              *ngIf="
+                item.key &&
+                item.isVisible &&
+                item['1240'].valRepresentation &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] == 'COPY_TEXTBOX'
+              "
+            ></app-textbox>
+
+
             <app-textarea
               [formControlName]="item.key"
               [magicModeEnabled]="magicModeEnabled"

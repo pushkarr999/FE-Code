@@ -1551,7 +1551,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
               let error = false;
               this.isBodyLoading = false;
               result.data.forEach((d: any) => {
-                if (API_SUCCESS.includes(d.status)) {
+                if (!API_SUCCESS.includes(d.status)) {
                   error = true;
                   this.snackBar.openFromComponent(
                     ToasterComponent,
