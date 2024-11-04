@@ -3,9 +3,7 @@
     <p class="formTitleNew">{{ element.label }}</p>
 
     <div class="formIcons">
-      <mat-icon
-        *ngIf="!isLoading"
-        [ngStyle]="{
+      <mat-icon *ngIf="!isLoading" [ngStyle]="{
           cursor:
             magicModeEnabled ||
             resourceId == 'addRecord' ||
@@ -18,136 +16,71 @@
             resourceId == 'addResource'
               ? '#DEE2E6'
               : '#6C757D',
-        }"
-        [svgIcon]="'save'"
-        [customStyle]="formTheme"
-        (click)="onSubmit(formSubmit)"
-        class="buttonState"
-      ></mat-icon>
-      <mat-icon
-        [svgIcon]="'smallLoader'"
-        class="saveLoader"
-        *ngIf="isLoading"
-      ></mat-icon>
-      <mat-icon
-        [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
-        [svgIcon]="'refresh'"
-        [customStyle]="formTheme"
-        (click)="onRefresh()"
-        class="buttonState"
-      ></mat-icon>
+        }" [svgIcon]="'save'" [customStyle]="formTheme" (click)="onSubmit(formSubmit)" class="buttonState"></mat-icon>
+      <mat-icon [svgIcon]="'smallLoader'" class="saveLoader" *ngIf="isLoading"></mat-icon>
+      <mat-icon [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }" [svgIcon]="'refresh'"
+        [customStyle]="formTheme" (click)="onRefresh()" class="buttonState"></mat-icon>
     </div>
   </div>
-  <div
-    class="emptyState"
-    *ngIf="numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle"
-  >
+  <div class="emptyState" *ngIf="numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle">
     + Drag & Drop a field here
   </div>
-  <div
-    #gridsterForm
-    [ngClass]="
+  <div #gridsterForm [ngClass]="
       !dontHandleSelect ? 'formBuilderGridster' : 'formbuilderFloatingWindow'
-    "
-    [id]="element.key"
-    class="grid-stack formClass"
-    [ngStyle]="{
+    " [id]="element.key" class="grid-stack formClass" [ngStyle]="{
       'background-color': bgColor,
       visibility: gridInitialized ? 'visible' : 'hidden',
-    }"
-  >
-    <ng-container
-      *ngFor="let item of getObjectValues(gridsterPolicy); let i = index"
-    >
-      <div
-        class="grid-stack-item centerItem"
-        [attr.gs-x]="item['1240'].layout.x"
-        [attr.gs-y]="item['1240'].layout.y"
-        [attr.gs-w]="item['1240'].layout.cols"
-        [attr.gs-h]="item['1240'].layout.rows"
-        [attr.gs-id]="item.fieldviews_id"
-        [id]="item._id"
-        *ngIf="
+    }">
+    <ng-container *ngFor="let item of getObjectValues(gridsterPolicy); let i = index">
+      <div class="grid-stack-item centerItem" [attr.gs-x]="item['1240'].layout.x" [attr.gs-y]="item['1240'].layout.y"
+        [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="item['1240'].layout.rows" [attr.gs-id]="item.fieldviews_id"
+        [id]="item._id" *ngIf="
           item && item['1240'] && item?.isVisible && item?.visible?.isVisible
-        "
-      >
-        <div
-          class="grid-stack-content"
-          *ngIf="
+        ">
+        <div class="grid-stack-content" *ngIf="
             item != undefined &&
             item['1240'] != undefined &&
             item.isVisible &&
             item['1240'].layout != undefined
-          "
-          (click)="selectItem(item._id, $event)"
-          [id]="item._id + gridKey + 'form'"
-        >
-          <div
-            style="height: 100%; width: 100%"
-            [formGroup]="$any(fieldsFormArray.controls[i])"
-            class="form-group-controls"
-          >
-            <app-toggle
-              [formControlName]="item.key"
-              *ngIf="
+          " (click)="selectItem(item._id, $event)" [id]="item._id + gridKey + 'form'">
+          <div style="height: 100%; width: 100%" [formGroup]="$any(fieldsFormArray.controls[i])"
+            class="form-group-controls">
+            <app-toggle [formControlName]="item.key" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
-              "
-              [magicModeEnabled]="magicModeEnabled"
-              [element]="item"
-            ></app-toggle>
-            <app-divider
-              class="centerVertically"
-              *ngIf="
+              " [magicModeEnabled]="magicModeEnabled" [element]="item"></app-toggle>
+            <app-divider class="centerVertically" *ngIf="
                 item['1240'].key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DIVIDER'
-              "
-              [element]="item"
-            ></app-divider>
+              " [element]="item"></app-divider>
 
-            <app-chips
-              *ngIf="
+            <app-chips *ngIf="
                 item['1240'].key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHIP'
-              "
-              [element]="item"
-            ></app-chips>
+              " [element]="item"></app-chips>
 
-            <app-textbox
-              [element]="item"
-              [magicModeEnabled]="magicModeEnabled"
-              [formControlName]="item.key"
-              *ngIf="
+            <app-textbox [element]="item" [magicModeEnabled]="magicModeEnabled" [formControlName]="item.key" *ngIf="
                 item.key &&
                 item.isVisible &&
                 item['1240'].valRepresentation &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
-              "
-            ></app-textbox>
-            <app-textarea
-              [formControlName]="item.key"
-              [magicModeEnabled]="magicModeEnabled"
-              *ngIf="
+              "></app-textbox>
+            <app-textarea [formControlName]="item.key" [magicModeEnabled]="magicModeEnabled" *ngIf="
                 item['1240'].key !== undefined &&
                 item['1240'].valRepresentation !== undefined &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ===
                   'TEXTAREA'
-              "
-              [element]="item"
-            ></app-textarea>
+              " [element]="item"></app-textarea>
 
-            <app-dropdown
-              [formControlName]="item['1240'].key"
-              [element]="item"
-              [magicModeEnabled]="magicModeEnabled"
-              *ngIf="
+            <app-dropdown [formControlName]="item.key" [element]="item" [magicModeEnabled]="magicModeEnabled"
+              (selectEmitter)="dropDownSelectionChanged($event, item.key)" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
@@ -157,13 +90,9 @@
                 item.type != 7 &&
                 item.type != 8 &&
                 item.type != 9
-              "
-            ></app-dropdown>
-            <app-dropdown
-              [formControlName]="item['1240'].key"
-              [element]="item"
-              [magicModeEnabled]="magicModeEnabled"
-              *ngIf="
+              "></app-dropdown>
+            <app-dropdown [formControlName]="item.key" [element]="item" [magicModeEnabled]="magicModeEnabled"
+              (selectEmitter)="dropDownSelectionChanged($event, item.key)" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
@@ -173,141 +102,89 @@
                   item.type == 7 ||
                   item.type == 8 ||
                   item.type == 9)
-              "
-            ></app-dropdown>
-            <app-checkbox
-              [formControlName]="item.key"
-              [magicModeEnabled]="magicModeEnabled"
-              [element]="item"
-              *ngIf="
+              "></app-dropdown>
+            <app-checkbox [formControlName]="item.key" [magicModeEnabled]="magicModeEnabled" [element]="item" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHECKBOX'
-              "
-            ></app-checkbox>
+              "></app-checkbox>
 
-            <app-multiCheckbox
-              [formControlName]="item.key"
-              [magicModeEnabled]="magicModeEnabled"
-              [element]="item"
+            <app-multiCheckbox [formControlName]="item.key" [magicModeEnabled]="magicModeEnabled" [element]="item"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'LABEL_WITH_MULTI_CHECKBOX'
-              "
-            ></app-multiCheckbox>
+              "></app-multiCheckbox>
 
-            <app-radio-button
-              [formControlName]="item.key"
-              [magicModeEnabled]="magicModeEnabled"
-              [element]="item"
-              *ngIf="
+            <app-radio-button [formControlName]="item.key" [magicModeEnabled]="magicModeEnabled" [element]="item" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'RADIO'
-              "
-            ></app-radio-button>
+              "></app-radio-button>
 
-            <app-label-text
-              *ngIf="
+            <app-label-text *ngIf="
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXT'
-              "
-              [item]="item['1240']"
-              [element]="item"
-            ></app-label-text>
+              " [item]="item['1240']" [element]="item"></app-label-text>
 
-            <app-icon
-              *ngIf="
+            <app-icon *ngIf="
                 item.key != undefined &&
                 item['1240'].valRepresentation != undefined &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'ICON'
-              "
-              [element]="item['1240']"
-            ></app-icon>
+              " [element]="item['1240']"></app-icon>
 
-            <app-form-wrapper
-              [element]="item"
-              [formControlName]="item['1240'].key"
-              [bgColor]="'white'"
-              *ngIf="
+            <app-form-wrapper [element]="item" [formControlName]="item['1240'].key" [bgColor]="'white'" *ngIf="
                 item['1240'].key != undefined &&
                 item['1240'].valRepresentation != undefined &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'FORM_WRAPPER'
-              "
-            >
+              ">
             </app-form-wrapper>
 
-            <app-button
-              [element]="item"
-              [formControlName]="item.key"
-              (submitEmitter)="onSubmit(item)"
-              *ngIf="
+            <app-button [element]="item" [formControlName]="item.key" (submitEmitter)="onSubmit(item)" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'BUTTON'
-              "
-            ></app-button>
+              "></app-button>
 
-            <app-date-time-picker
-              [element]="item"
-              [magicModeEnabled]="magicModeEnabled"
-              [formControlName]="item.key"
+            <app-date-time-picker [element]="item" [magicModeEnabled]="magicModeEnabled" [formControlName]="item.key"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DATE_TIME_PICKER'
-              "
-            ></app-date-time-picker>
-            <app-date-picker
-              [element]="item"
-              [magicModeEnabled]="magicModeEnabled"
-              [formControlName]="item.key"
-              *ngIf="
+              "></app-date-time-picker>
+            <app-date-picker [element]="item" [magicModeEnabled]="magicModeEnabled" [formControlName]="item.key" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DATE_PICKER'
-              "
-            ></app-date-picker>
-            <app-textarea
-              [formControlName]="item.key"
-              *ngIf="
+              "></app-date-picker>
+            <app-textarea [formControlName]="item.key" *ngIf="
                 !item.hidden &&
                 item['1240'].valRepresentation &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'CODE_EDITOR'
-              "
-              style="height: 5rem"
-              [element]="item"
-              [selectedElement]="selectedElement"
-              [activeTab]="activeTabIndex"
-            ></app-textarea>
-            <app-timepicker
-              [element]="item"
-              [magicModeEnabled]="magicModeEnabled"
-              [formControlName]="item.key"
-              *ngIf="
+              " style="height: 5rem" [element]="item" [selectedElement]="selectedElement"
+              [activeTab]="activeTabIndex"></app-textarea>
+            <app-timepicker [element]="item" [magicModeEnabled]="magicModeEnabled" [formControlName]="item.key" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'TIME_PICKER'
-              "
-            ></app-timepicker>
+              "></app-timepicker>
             <!-- <app-code-editor
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
@@ -321,31 +198,21 @@
               "
             ></app-code-editor> -->
 
-            <app-container
-              [element]="item"
-              [gridKey]="item._id"
-              [viewMapId]="viewMapId"
-              *ngIf="
+            <app-container [element]="item" [gridKey]="item._id" [viewMapId]="viewMapId" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'CONTAINER'
-              "
-            ></app-container>
-            <app-label-button
-              *ngIf="
+              "></app-container>
+            <app-label-button *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'VALUE_OPTION'
-              "
-              [element]="item"
-              [formControlName]="item.key"
-              [selectedElement]="item"
-              (dataEmitted)="onDataEmitted($event)"
-            ></app-label-button>
+              " [element]="item" [formControlName]="item.key" [selectedElement]="item"
+              (dataEmitted)="onDataEmitted($event)"></app-label-button>
           </div>
         </div>
       </div>
