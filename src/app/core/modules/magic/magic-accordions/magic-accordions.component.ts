@@ -14,7 +14,10 @@ import {
 } from 'gridstack';
 import { Subscribable, Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { REV_TYPE_ENUM, VIEW_MAP_TYPE } from 'src/app/utilities/constants/constants';
+import {
+  REV_TYPE_ENUM,
+  VIEW_MAP_TYPE,
+} from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
 @Component({
@@ -40,7 +43,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     canEdit: true,
     fIcon: 'search',
   };
-
 
   //STRING
   stringDropdown1440: any = {
@@ -333,7 +335,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
-
   //SELECTION
   selectionDropdown1440: any = {
     label: 'Visualization types',
@@ -499,7 +500,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     canEdit: true,
     disabled: false,
   };
-
 
   //INT FLOAT
   intFloatDropdown1440: any = {
@@ -776,7 +776,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 18,
         canEdit: true,
       },
-
     ],
     canEdit: true,
     disabled: false,
@@ -837,7 +836,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 18,
         canEdit: true,
       },
-
     ],
     canEdit: true,
     disabled: false,
@@ -865,7 +863,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 18,
         canEdit: true,
       },
-
     ],
     canEdit: true,
     disabled: false,
@@ -893,13 +890,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 18,
         canEdit: true,
       },
-
     ],
     canEdit: true,
     disabled: false,
   };
 
-  //ONE TO MANY, MANY TO ONE, MANY TO MANY 
+  //ONE TO MANY, MANY TO ONE, MANY TO MANY
   manyToOneDropdown1440: any = {
     label: 'Visualization types',
     key: '1440.valRepresentation',
@@ -1046,8 +1042,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
-  
-
   valRepresentationDropdown1240: any = {
     label: 'Visualization types',
     key: '1240.defaultView',
@@ -1061,8 +1055,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     canEdit: true,
     disabled: false,
   };
-
-
 
   //DEFAULT VIEW
   defaultViewDropdown1440: any = {
@@ -1110,8 +1102,6 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     disabled: false,
   };
 
-
-  
   gridExistingFields!: GridStack;
   rowOptions: GridStackOptions = {
     staticGrid: false,
@@ -1139,127 +1129,108 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
     if (this.element) {
       console.log('inside ngoninit element', this.element);
-      if(this.element.type == REV_TYPE_ENUM['STRING']){
-        this.stringDropdown1440.fValue = 
-          this.element['1440.valRepresentation']
-        
-        this.stringDropdown1240.fValue = 
-          this.element['1240.valRepresentation']
-        
-        this.stringDropdown900.fValue = 
-          this.element['900.valRepresentation']
-        
-        this.stringDropdown600.fValue = 
-          this.element['600.valRepresentation']
-        
-        this.stringDropdown500.fValue = 
-          this.element['500.valRepresentation']
-        
+      if (this.element.type == REV_TYPE_ENUM['STRING']) {
+        this.stringDropdown1440.fValue = this.element['1440.valRepresentation'];
 
-        }
-      if(this.element.type == REV_TYPE_ENUM['BOOLEAN']){
+        this.stringDropdown1240.fValue = this.element['1240.valRepresentation'];
 
+        this.stringDropdown900.fValue = this.element['900.valRepresentation'];
+
+        this.stringDropdown600.fValue = this.element['600.valRepresentation'];
+
+        this.stringDropdown500.fValue = this.element['500.valRepresentation'];
+      }
+      if (this.element.type == REV_TYPE_ENUM['BOOLEAN']) {
         this.booleanDropdown1440.fValue =
-          this.element['1440.valRepresentation']
+          this.element['1440.valRepresentation'];
 
         this.booleanDropdown1240.fValue =
-          this.element['1240.valRepresentation']
+          this.element['1240.valRepresentation'];
 
-        this.booleanDropdown900.fValue =
-          this.element['900.valRepresentation']
+        this.booleanDropdown900.fValue = this.element['900.valRepresentation'];
 
-        this.booleanDropdown600.fValue =
-          this.element['600.valRepresentation']
+        this.booleanDropdown600.fValue = this.element['600.valRepresentation'];
 
-        this.booleanDropdown500.fValue =
-          this.element['500.valRepresentation']
-    
-        }
-      if(this.element.type == REV_TYPE_ENUM['SELECTION']){
+        this.booleanDropdown500.fValue = this.element['500.valRepresentation'];
+      }
+      if (this.element.type == REV_TYPE_ENUM['SELECTION']) {
         this.selectionDropdown1440.fValue =
-          this.element['1440.valRepresentation']
-          
-        this.selectionDropdown1240.fValue =
-          this.element['1240.valRepresentation']
-          
-        this.selectionDropdown900.fValue =
-          this.element['900.valRepresentation']
-          
-        this.selectionDropdown600.fValue =
-          this.element['600.valRepresentation']
-          
-        this.selectionDropdown500.fValue =
-          this.element['500.valRepresentation']
-          
-        }
-      if(this.element.type == REV_TYPE_ENUM['INTEGER'] || this.element.type == REV_TYPE_ENUM['FLOAT'] ){
-        this.intFloatDropdown1440.fValue =
-          this.element['1440.valRepresentation']
-          
-        this.intFloatDropdown1240.fValue =
-          this.element['1240.valRepresentation']
-          
-        this.intFloatDropdown900.fValue =
-          this.element['900.valRepresentation']
-          
-        this.intFloatDropdown600.fValue =
-          this.element['600.valRepresentation']
-          
-        this.intFloatDropdown500.fValue =
-          this.element['500.valRepresentation']
-          
-        }
-      if(this.element.type == REV_TYPE_ENUM['DATETIME']){
-        this.dateTimeDropdown1440.fValue =
-          this.element['1440.valRepresentation']
-        
-        this.dateTimeDropdown1240.fValue =
-          this.element['1240.valRepresentation']
-        
-        this.dateTimeDropdown900.fValue =
-          this.element['900.valRepresentation']
-        
-        this.dateTimeDropdown600.fValue =
-          this.element['600.valRepresentation']
-        
-        this.dateTimeDropdown500.fValue =
-          this.element['500.valRepresentation']
-        
-        }
-      if(this.element.type == REV_TYPE_ENUM['MANY2ONE'] || this.element.type == REV_TYPE_ENUM['MANY2MANY'] || this.element.type == REV_TYPE_ENUM['ONE2MANY'] ){
-        this.manyToOneDropdown1440.fValue =
-          this.element['1440.valRepresentation']
-          
-        this.manyToOneDropdown1240.fValue =
-          this.element['1240.valRepresentation']
-          
-        this.manyToOneDropdown900.fValue =
-          this.element['900.valRepresentation']
-          
-        this.manyToOneDropdown600.fValue =
-          this.element['600.valRepresentation']
-          
-        this.manyToOneDropdown500.fValue =
-          this.element['500.valRepresentation']
-          
-        }
-      if(this.element.type == REV_TYPE_ENUM['LINK']){
-        this.relatedDropdown1440.fValue =
-          this.element['1440.valRepresentation']
-          
-        this.relatedDropdown1240.fValue =
-          this.element['1240.valRepresentation']
-        
-        this.relatedDropdown900.fValue =
-          this.element['900.valRepresentation']
-            
-        this.relatedDropdown600.fValue =
-          this.element['600.valRepresentation']
-        
-        this.relatedDropdown500.fValue =
-          this.element['500.valRepresentation']
+          this.element['1440.valRepresentation'];
 
-        }
+        this.selectionDropdown1240.fValue =
+          this.element['1240.valRepresentation'];
+
+        this.selectionDropdown900.fValue =
+          this.element['900.valRepresentation'];
+
+        this.selectionDropdown600.fValue =
+          this.element['600.valRepresentation'];
+
+        this.selectionDropdown500.fValue =
+          this.element['500.valRepresentation'];
+      }
+      if (
+        this.element.type == REV_TYPE_ENUM['INTEGER'] ||
+        this.element.type == REV_TYPE_ENUM['FLOAT']
+      ) {
+        this.intFloatDropdown1440.fValue =
+          this.element['1440.valRepresentation'];
+
+        this.intFloatDropdown1240.fValue =
+          this.element['1240.valRepresentation'];
+
+        this.intFloatDropdown900.fValue = this.element['900.valRepresentation'];
+
+        this.intFloatDropdown600.fValue = this.element['600.valRepresentation'];
+
+        this.intFloatDropdown500.fValue = this.element['500.valRepresentation'];
+      }
+      if (this.element.type == REV_TYPE_ENUM['DATETIME']) {
+        this.dateTimeDropdown1440.fValue =
+          this.element['1440.valRepresentation'];
+
+        this.dateTimeDropdown1240.fValue =
+          this.element['1240.valRepresentation'];
+
+        this.dateTimeDropdown900.fValue = this.element['900.valRepresentation'];
+
+        this.dateTimeDropdown600.fValue = this.element['600.valRepresentation'];
+
+        this.dateTimeDropdown500.fValue = this.element['500.valRepresentation'];
+      }
+      if (
+        this.element.type == REV_TYPE_ENUM['MANY2ONE'] ||
+        this.element.type == REV_TYPE_ENUM['MANY2MANY'] ||
+        this.element.type == REV_TYPE_ENUM['ONE2MANY']
+      ) {
+        this.manyToOneDropdown1440.fValue =
+          this.element['1440.valRepresentation'];
+
+        this.manyToOneDropdown1240.fValue =
+          this.element['1240.valRepresentation'];
+
+        this.manyToOneDropdown900.fValue =
+          this.element['900.valRepresentation'];
+
+        this.manyToOneDropdown600.fValue =
+          this.element['600.valRepresentation'];
+
+        this.manyToOneDropdown500.fValue =
+          this.element['500.valRepresentation'];
+      }
+      if (this.element.type == REV_TYPE_ENUM['LINK']) {
+        this.relatedDropdown1440.fValue =
+          this.element['1440.valRepresentation'];
+
+        this.relatedDropdown1240.fValue =
+          this.element['1240.valRepresentation'];
+
+        this.relatedDropdown900.fValue = this.element['900.valRepresentation'];
+
+        this.relatedDropdown600.fValue = this.element['600.valRepresentation'];
+
+        this.relatedDropdown500.fValue = this.element['500.valRepresentation'];
+      }
     }
     this.filteredList = structuredClone(this.existingFieldList);
 

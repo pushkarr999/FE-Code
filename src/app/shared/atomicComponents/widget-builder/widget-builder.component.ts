@@ -27,7 +27,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrls: ['./widget-builder.component.scss'],
 })
 export class WidgetBuilderComponent
-  implements OnInit, OnDestroy, AfterViewInit {
+  implements OnInit, OnDestroy, AfterViewInit
+{
   @Input() option: EChartsOption = {};
   @Input() resourceId: string = '';
   widgetHTMLElement!: HTMLElement;
@@ -56,7 +57,7 @@ export class WidgetBuilderComponent
     private _backendService: BackendService,
     private commonService: CommonService,
     private snackBar: MatSnackBar,
-  ) { }
+  ) {}
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ', this.widgetData);
     console.log(
@@ -102,7 +103,6 @@ export class WidgetBuilderComponent
 
         if (id == this.widgetCardId && this.widget && this.widgetHTMLElement) {
           // this.option = this.widgetData.options;
-
           // this.widget.setOption(this.option);
         }
       });
@@ -140,7 +140,8 @@ export class WidgetBuilderComponent
           this.option = this.widgetData.options;
           console.log(
             '$widget options ',
-            this.widgetCardId,this.option,
+            this.widgetCardId,
+            this.option,
             !Array.isArray(this.option.series),
           );
 
@@ -176,7 +177,6 @@ export class WidgetBuilderComponent
     }, 1000);
   }
 
-
   unstringifyFormatter(obj: any): any {
     // Iterate through the object keys
     for (let key in obj) {
@@ -202,7 +202,7 @@ export class WidgetBuilderComponent
   }
 
   fetchData(ctaElement: FieldInterface) {
-    console.log('ctaElement', ctaElement,'resource',this.resourceId );
+    console.log('ctaElement', ctaElement, 'resource', this.resourceId);
     if (ctaElement['resourceId'] != this.resourceId) {
       return;
     }

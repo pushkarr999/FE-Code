@@ -570,7 +570,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   navBarBodyPolicy!: { [key: string]: FieldInterface };
   updateFieldId: any;
   fieldsNewCopy: any = {};
-    fieldsOldCopy: any= {};
+  fieldsOldCopy: any = {};
   showHiddenElements(event: any, key: string | undefined) {
     console.log('eventt  ', event);
     if (key == 'showHiddenElements') {
@@ -1345,7 +1345,9 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                       //   .map((item: any) => item.name)
                       //   .join(', ');
 
-                      field.fValue = (this.selectedElement as any)[field.key].map((item:any) => item._id);
+                      field.fValue = (this.selectedElement as any)[
+                        field.key
+                      ].map((item: any) => item._id);
                       console.log(
                         'Setting fvalue in magic-nav',
                         field.fValue,
@@ -1942,7 +1944,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.selectedElement = structuredClone(this.selectedElement);
   }
 
-
   autoResizeTable(id: string) {
     this.commonService.setAutoResizeTable(id);
   }
@@ -2022,7 +2023,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     fields = getPartialEditValue(fields, this.fieldsNewCopy);
 
-    console.log('updated partial edit value',fields)  
+    console.log('updated partial edit value', fields);
 
     // console.log(' field vvalue ', newval)
 
@@ -2054,7 +2055,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     };
 
     //resetting fieldsNewCopy to new value for next save
-    this.fieldsNewCopy = this.fieldsOldCopy
+    this.fieldsNewCopy = this.fieldsOldCopy;
 
     // return;
     this.backendService.updateAPI(fieldData).subscribe(

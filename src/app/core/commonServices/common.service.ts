@@ -206,14 +206,14 @@ export class CommonService {
     return this.canvasStates[key] || false;
   }
 
-  resetWidgetData(){
-    this.widgetData={}
-    console.log('RESET WIDGET DATA ',this.widgetData );
+  resetWidgetData() {
+    this.widgetData = {};
+    console.log('RESET WIDGET DATA ', this.widgetData);
   }
   setWidgetData(data: any) {
     for (let obj in data) {
       if (this.widgetData[obj] == undefined) {
-        console.log('$widgetData ',data[obj]);
+        console.log('$widgetData ', data[obj]);
         this.widgetData[obj] = data[obj];
       }
     }
@@ -221,7 +221,7 @@ export class CommonService {
   }
 
   getWidgetData() {
-    console.log('$getWidgetData  ',this.widgetData);
+    console.log('$getWidgetData  ', this.widgetData);
 
     return this.widgetData;
   }
@@ -263,7 +263,10 @@ export class CommonService {
       oldValue: {},
       newValue: {},
     };
-    console.log("Destorying detail view Reseting global form ", this.globalFormValue)
+    console.log(
+      'Destorying detail view Reseting global form ',
+      this.globalFormValue,
+    );
   }
 
   setGraphicData(value: { isLoading: boolean; data: any }) {

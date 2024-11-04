@@ -751,7 +751,11 @@ export class ContainerComponent {
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         items.forEach((item: any) => {
-          console.log('This is change', item, this.containerFieldChangeDueToIncorrectDrop);
+          console.log(
+            'This is change',
+            item,
+            this.containerFieldChangeDueToIncorrectDrop,
+          );
           let node: GridStackNode = item.el?.gridstackNode || {}; // {x, y, width, height, id, ....}
           let contentElement = item.el?.querySelector('.grid-stack-content');
           let id: string = contentElement
@@ -764,9 +768,8 @@ export class ContainerComponent {
           !this.containerFieldChangeDueMagicModeToggle
         ) {
           this.containerFieldChanged(changedItems);
-        }
-        else{
-          this.containerFieldChangeDueMagicModeToggle = false
+        } else {
+          this.containerFieldChangeDueMagicModeToggle = false;
         }
         console.log(
           'Changed Items in container',
@@ -822,7 +825,7 @@ export class ContainerComponent {
               data[0].dbConfig.source = this.collection;
 
               if (this.viewMapType !== undefined) {
-                data[0]['typeId'] = [this.viewMapType];
+                data[0]['typeId'] = [this.viewMapType, '00000000'];
               } else {
                 data[0]['typeId'] = ['00000000'];
               }
@@ -831,7 +834,7 @@ export class ContainerComponent {
               data[0].dbConfig.source = this.collection;
             }
             if (this.viewMapType !== undefined) {
-              data[0]['typeId'] = [this.viewMapType];
+              data[0]['typeId'] = [this.viewMapType, '00000000'];
             } else {
               data[0]['typeId'] = ['00000000'];
             }
@@ -931,7 +934,7 @@ export class ContainerComponent {
       });
 
       if (this.totalFormUpdates == 0) {
-        this.updateDroppedFormHeight(formKey,[]);
+        this.updateDroppedFormHeight(formKey, []);
       }
 
       let changedData: any = [];
@@ -973,7 +976,7 @@ export class ContainerComponent {
           // "viewMapId": "00000001",
         };
 
-        this.updateDroppedFormHeight(formKey, changedData)
+        this.updateDroppedFormHeight(formKey, changedData);
         // this.backendService.updateAPI(fieldViewData).subscribe(
         //   (fieldViewResult: any) => {
         //     console.log('!! response from updateAPI', fieldViewResult);
@@ -1031,7 +1034,7 @@ export class ContainerComponent {
     );
 
     if (this.totalFormUpdatesAfterDelete == 0) {
-      this.updateDroppedFormHeightAfterDelete(formKey,[]);
+      this.updateDroppedFormHeightAfterDelete(formKey, []);
     }
 
     let changedData: any = [];
@@ -1066,7 +1069,7 @@ export class ContainerComponent {
   }
 
   //This function increases the height of the form on which new element is dropped
-  updateDroppedFormHeight(formKey: string, changedData:any) {
+  updateDroppedFormHeight(formKey: string, changedData: any) {
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
@@ -1081,13 +1084,16 @@ export class ContainerComponent {
     //!NEED TO CHANGE THIS
     fieldViews[1240].layout.rows += 2;
 
-    changedData.push({ view: { ...fieldViews }, _id: this.child[formKey].fieldviews_id })
+    changedData.push({
+      view: { ...fieldViews },
+      _id: this.child[formKey].fieldviews_id,
+    });
 
     this.updateContainerHeight(3, changedData);
   }
 
   //This function increases the height of the form on which new element is deleted
-  updateDroppedFormHeightAfterDelete(formKey: string, changedData:any) {
+  updateDroppedFormHeightAfterDelete(formKey: string, changedData: any) {
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
@@ -1102,9 +1108,11 @@ export class ContainerComponent {
     //!THIS SHOULD BE CHANGED
     fieldViews[1240].layout.rows -= 2;
 
-    changedData.push({ view: { ...fieldViews }, _id: this.child[formKey].fieldviews_id })
+    changedData.push({
+      view: { ...fieldViews },
+      _id: this.child[formKey].fieldviews_id,
+    });
     this.updateContainerHeight(-3, changedData);
-
   }
 
   containerFieldChanged(changedItem: any) {
@@ -1640,13 +1648,13 @@ export class ContainerComponent {
           maxHeightX2,
         );
         if (maxHeightX1 - droppedItemrow >= maxHeightX2) {
-          this.updateContainerHeight(droppedItemrow + 2,[]);
+          this.updateContainerHeight(droppedItemrow + 2, []);
           console.log('updated height x1: ', maxHeightX1);
         } else if (
           maxHeightX1 - droppedItemrow < maxHeightX2 &&
           maxHeightX1 - maxHeightX2 > 0
         ) {
-          this.updateContainerHeight(maxHeightX1 - maxHeightX2 + 1,[]);
+          this.updateContainerHeight(maxHeightX1 - maxHeightX2 + 1, []);
           console.log(
             'dropping in x0, extra excess height:',
             maxHeightX1 + droppedItemrow - maxHeightX2,
@@ -1662,13 +1670,13 @@ export class ContainerComponent {
           maxHeightX1,
         );
         if (maxHeightX2 - droppedItemrow >= maxHeightX1) {
-          this.updateContainerHeight(droppedItemrow + 2,[]);
+          this.updateContainerHeight(droppedItemrow + 2, []);
           console.log('updated height x2: ', maxHeightX2 - droppedItemrow);
         } else if (
           maxHeightX2 - droppedItemrow < maxHeightX1 &&
           maxHeightX2 - maxHeightX1 > 0
         ) {
-          this.updateContainerHeight(maxHeightX2 - maxHeightX1 + 1,[]);
+          this.updateContainerHeight(maxHeightX2 - maxHeightX1 + 1, []);
           console.log(
             'dropping in x1, extra excess height:',
             maxHeightX2 - maxHeightX1,
@@ -1714,13 +1722,13 @@ export class ContainerComponent {
           maxHeightX2,
         );
         if (maxHeightX1 - droppedItemrow >= maxHeightX2) {
-          this.updateContainerHeight(-(droppedItemrow + 2),[]);
+          this.updateContainerHeight(-(droppedItemrow + 2), []);
           console.log('updated height x1: ', maxHeightX1);
         } else if (
           maxHeightX1 - droppedItemrow < maxHeightX2 &&
           maxHeightX1 - maxHeightX2 > 0
         ) {
-          this.updateContainerHeight(-(maxHeightX1 - maxHeightX2 + 1),[]);
+          this.updateContainerHeight(-(maxHeightX1 - maxHeightX2 + 1), []);
           console.log(
             'dropping in x0, extra excess height:',
             maxHeightX1 + droppedItemrow - maxHeightX2,
@@ -1736,13 +1744,13 @@ export class ContainerComponent {
           maxHeightX1,
         );
         if (maxHeightX2 - droppedItemrow >= maxHeightX1) {
-          this.updateContainerHeight(-(droppedItemrow + 2),[]);
+          this.updateContainerHeight(-(droppedItemrow + 2), []);
           console.log('updated height x2: ', maxHeightX2 - droppedItemrow);
         } else if (
           maxHeightX2 - droppedItemrow < maxHeightX1 &&
           maxHeightX2 - maxHeightX1 > 0
         ) {
-          this.updateContainerHeight(-(maxHeightX2 - maxHeightX1 + 1),[]);
+          this.updateContainerHeight(-(maxHeightX2 - maxHeightX1 + 1), []);
           console.log(
             'dropping in x1, extra excess height:',
             maxHeightX2 - maxHeightX1,
@@ -1752,7 +1760,7 @@ export class ContainerComponent {
     }
   }
 
-  onChangeContainerItems(maxHeight: number, changedData:any) {
+  onChangeContainerItems(maxHeight: number, changedData: any) {
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
     let extra = {};
@@ -1766,7 +1774,7 @@ export class ContainerComponent {
     let containerHeight = fieldViews[1240].layout.rows;
     let conversion = 1.5 * maxHeight + 3;
     if (conversion - containerHeight != 0) {
-      this.updateContainerHeight(conversion - containerHeight,changedData);
+      this.updateContainerHeight(conversion - containerHeight, changedData);
     } else {
       const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
@@ -1803,12 +1811,11 @@ export class ContainerComponent {
           console.log('error while updating', error);
         },
       );
-      
     }
   }
 
   //This function increases the height of the container in which new element is dropped
-  updateContainerHeight(height: number, changedData:any) {
+  updateContainerHeight(height: number, changedData: any) {
     console.log('updating container height by :', height);
     let fields: FieldInterface = {};
     let fieldViews: FieldInterface = {};
@@ -1822,7 +1829,10 @@ export class ContainerComponent {
     fieldViews = unflattenObject(fieldViews);
     fieldViews[1240].layout.rows += height;
 
-    changedData.push({ view: { ...fieldViews }, _id: this.element.fieldviews_id })
+    changedData.push({
+      view: { ...fieldViews },
+      _id: this.element.fieldviews_id,
+    });
     const userCredentials = this.commonService.getUserCredentials();
     const fieldViewData = {
       orgs_id: userCredentials.orgId,

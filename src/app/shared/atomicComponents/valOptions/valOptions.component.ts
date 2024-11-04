@@ -357,7 +357,10 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       edit: boolean;
     }> = [];
 
-    if(this.elementData != undefined && this.elementData.valOptions != undefined){
+    if (
+      this.elementData != undefined &&
+      this.elementData.valOptions != undefined
+    ) {
       for (
         let valOpt = 0;
         valOpt < this.elementData?.valOptions.length;

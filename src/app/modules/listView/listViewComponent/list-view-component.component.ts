@@ -973,11 +973,8 @@ export class ListViewComponent implements OnInit {
       limit,
       sort,
     );
-    console.log(
-      'newFIELDDATA IN GETVIEWDATA',
-      newFieldFormat,
-      structuredClone(this.filterObj),
-    );
+
+    console.log('newFIELDDATA IN GETVIEWDATA', newFieldFormat);
 
     const userCredentials = this.commonService.getUserCredentials();
     if (
@@ -1023,23 +1020,8 @@ export class ListViewComponent implements OnInit {
       }
     });
 
-    console.log(
-      'input for filter...',
-      structuredClone(newFieldFormat),
-      structuredClone(this.tableKeys),
-      'filterObj>>',
-      structuredClone(this.filterObj),
-    );
     if (this.tableKeys.length === 1) {
       const tableKey = this.tableKeys[0].key;
-      console.log(
-        'input for filter... ',
-        tableKey,
-        ' paginator ',
-        !!newFieldFormat.paginator,
-        ' table key ',
-        !!newFieldFormat[tableKey],
-      );
       if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
         console.log('input for filter... updatedd');
         newFieldFormat.paginator = { _id: 1 };
@@ -1054,7 +1036,6 @@ export class ListViewComponent implements OnInit {
 
     const data = {
       orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: newFieldFormat,

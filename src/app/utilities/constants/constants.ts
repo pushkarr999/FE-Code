@@ -1487,5 +1487,5 @@ export const rowsBasedOnValRepresentation: any = {
   38: { useValOptions: true, rows: 1 },
 };
 
-export const FAILURE = -1
-export const SUCCESS = 1
+export const FAILURE = -1;
+export const SUCCESS = 1;
