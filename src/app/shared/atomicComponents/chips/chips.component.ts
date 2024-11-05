@@ -41,13 +41,13 @@ export class ChipsComponent implements OnChanges {
     }
     if (this.chips.length == 0 && this.tableInput) {
       // this.chips = this.tableInput.split(',') || [];
-      this.chips.push(this.tableInput || [''])
+      this.chips.push(this.tableInput || ['']);
       console.log('Initial chips', this.chips);
     }
     if (this.chips.length == 0 && !this.tableInput) {
       // this.chips = this.element.fValue?.split(',') || [];
-      this.chips.push(this.element.fValue || [''])
-      
+      this.chips.push(this.element.fValue || ['']);
+
       console.log('Initial chips', this.chips);
     }
   }

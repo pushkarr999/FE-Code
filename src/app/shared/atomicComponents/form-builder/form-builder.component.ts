@@ -176,7 +176,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
   @Input() totalColumns: number = 1;
   grid!: GridStack;
-  dialogFieldDropped:boolean = false;
+  dialogFieldDropped: boolean = false;
   rowOptions: GridStackOptions = {
     animate: false,
     staticGrid: true,
@@ -464,8 +464,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           });
         }
 
-        if(id == '5' || id == '6' || id == '7' || id == '8' || id == '9'){
-          this.dialogFieldDropped = true
+        if (id == '5' || id == '6' || id == '7' || id == '8' || id == '9') {
+          this.dialogFieldDropped = true;
         }
 
         if (
@@ -513,7 +513,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.widgetDragStopSubscription = this.commonService
       .getWidgetDragStop()
       .subscribe((obj: any) => {
-        this.dialogFieldDropped = false
+        this.dialogFieldDropped = false;
         //console.log('Cleared event handlers get drag stop', this.eventHandlers);
         let element: any = document.getElementById(this.element.key || '');
         if (element) {
@@ -1405,7 +1405,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           fieldViews['1240'].layout.cols = changedItem[key].w;
         }
 
-        if(!this.dialogFieldDropped){
+        if (!this.dialogFieldDropped) {
           this.commonService.setMagicModeLoaderListener(true);
         }
 
@@ -1437,7 +1437,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         (fieldViewResult: any) => {
           //console.log('!! response from updateAPI', fieldViewResult);
 
-          if(!this.dialogFieldDropped){
+          if (!this.dialogFieldDropped) {
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
@@ -1468,7 +1468,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           //console.log('!! error from updateAPI', error);
           this.commonService.setMagicModeLoaderListener(false);
 
-          if(!this.dialogFieldDropped){
+          if (!this.dialogFieldDropped) {
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus([], error.error.message),
@@ -1606,7 +1606,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     const keysInPolicy = Object.keys(
       structuredClone(this.gridsterPolicy) || {},
     );
-    
+
     let action = item['action'];
 
     //console.log('existing fieldview to be created ', itemComponent);
@@ -1624,13 +1624,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       //console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
-      if (id == '5'){
-        this.dialogFieldDropped = true
+      if (id == '5') {
+        this.dialogFieldDropped = true;
         this.openValOptionsDialog(fields, fieldViews, item.action);
         console.log('Type in onemptycellform', id, action, item.data);
-      } 
-      else if (id == '6' || id == '7' || id == '8' || id == '9') {
-        this.dialogFieldDropped = true
+      } else if (id == '6' || id == '7' || id == '8' || id == '9') {
+        this.dialogFieldDropped = true;
         this.openRelatedDialog(fields, fieldViews, id);
       } else {
         this.dialogFieldDropped = false;
@@ -2558,12 +2557,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   inputValue !== null &&
                   inputValue?.length > 0
                 ) {
-
-                  console.log("Float value is detected");
+                  console.log('Float value is detected');
                   if (this.isNumeric(inputValue)) {
                     item[currKey] = parseFloat(inputValue);
-                    console.log("Now parsing to float");
-                    
+                    console.log('Now parsing to float');
                   }
                   if (Number.isInteger(parseFloat(inputValue))) {
                     //this was commented for some reason

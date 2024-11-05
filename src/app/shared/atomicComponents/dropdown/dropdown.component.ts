@@ -396,10 +396,10 @@ export class DropdownComponent
   writeValue(input: any) {
     this.element.fValue = input;
     console.log('$settingDropdown writeValue ', input);
-    if (Array.isArray(input)) {
+    if (input != null && Array.isArray(input)) {
       if (!this.isDropdownLoaded) this.element.valueOptions = [...input];
       this.dropdownValue = input.map((i) => i[this.keyToMap]);
-    } else if (typeof input === 'object') {
+    } else if (input != null && typeof input === 'object') {
       if (!this.isDropdownLoaded)
         this.element.valueOptions = [{ ...input, _id: input.key }];
       this.dropdownValue = input.key;

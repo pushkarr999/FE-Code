@@ -300,11 +300,33 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         if (this.resourceId == 'addRecord') {
           this.getViewMap('00000000', true, false);
         } else if (this.resourceId == 'addResource') {
-          this.getViewMap('00000000', true, false, true);
-          this.getViewMap(this.resourceType, false, false, true);
+          const selectedElementData =
+            this.commonService.getselectElementForAddResource();
+          if (selectedElementData != null) {
+            this.getViewMap('00000000', true, false, true);
+            this.getViewMap(this.resourceType, false, false, true);
+          } else {
+            this.route.navigate(['list'], {
+              queryParams: {
+                collection: this.collection,
+                key: this.navigationKey,
+              },
+            });
+          }
         } else {
           this.getViewMap();
         }
+      }
+      const navbarPolicy = this.commonService.getNavbarPolicy();
+      console.log('Nav bar policy in detail view', navbarPolicy);
+      if (!!navbarPolicy && !!navbarPolicy['body']) {
+        const navbarPolicyBody = navbarPolicy['body'];
+        Object.keys(navbarPolicyBody).forEach((navPolicyBody) => {
+          if (navbarPolicyBody[navPolicyBody].key == this.navigationKey) {
+            this.collectionType = navbarPolicyBody[navPolicyBody].dbConfig
+              ?.collectionType as boolean;
+          }
+        });
       }
     });
 
@@ -723,6 +745,18 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           data,
         );
         this.isLoading = false;
+        if (this.resourceId === 'addResource') {
+          const selectedElementData =
+            this.commonService.getselectElementForAddResource();
+          if (
+            selectedElementData != null &&
+            result.result.data[`${this.collection.slice(0, -1)}types_id`] ==
+              null
+          ) {
+            result.result.data[`${this.collection.slice(0, -1)}types_id`] =
+              selectedElementData;
+          }
+        }
         // this.isBodyLoading = false;
         if (isGeneric) {
           this.genericFields = result.result.fields;

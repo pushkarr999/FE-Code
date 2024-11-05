@@ -357,7 +357,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       },
       {
         key: 38,
-        label: 'Check Box',//multi checkbox valrep for selection
+        label: 'Check Box', //multi checkbox valrep for selection
         valRepresentation: 38,
         canEdit: true,
       },

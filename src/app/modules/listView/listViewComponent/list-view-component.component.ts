@@ -79,8 +79,7 @@ export class ListViewComponent implements OnInit {
     data: [{ sId: '001', name: 'DEVICE 1' }],
   };
 
-  groupByData: { [key: string]: any } = {
-  };
+  groupByData: { [key: string]: any } = {};
 
   sfgData: any = {
     sfg_type: 'list', // 'list' 'group'
@@ -140,7 +139,6 @@ export class ListViewComponent implements OnInit {
   navigation!: any;
 
   ngOnInit() {
-
     //set the magic mode flag
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;

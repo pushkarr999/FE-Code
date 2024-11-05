@@ -37,7 +37,7 @@ export class TextareaComponent implements ControlValueAccessor {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router
+    private router: Router,
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -186,9 +186,8 @@ export class TextareaComponent implements ControlValueAccessor {
     });
   }
   ngOnInit() {
-
-    if(this.router.url.includes('magic=true')){
-      this.magicModeEnabled = true
+    if (this.router.url.includes('magic=true')) {
+      this.magicModeEnabled = true;
     }
 
     if (this.element.fValue) {
@@ -401,12 +400,16 @@ export class TextareaComponent implements ControlValueAccessor {
   openModal() {
     console.log('Modal opened');
 
-    if(!this.magicModeEnabled){
-        this.newDataSubscription = this.commonService
+    if (!this.magicModeEnabled) {
+      this.newDataSubscription = this.commonService
         .getCodeUpdate()
         .subscribe((newCode: any) => {
           console.log('this.dialogRef = ', this.dialogRef);
-          console.log('Code update...', structuredClone(newCode), typeof newCode);
+          console.log(
+            'Code update...',
+            structuredClone(newCode),
+            typeof newCode,
+          );
 
           // this.selectedElement['1240.theme'] = JSON.parse(newCode);
           // this.selectedElement['1240.theme'] = newCode.replaceAll(/[\s\r\n]+/g, '');
@@ -584,7 +587,6 @@ export class TextareaComponent implements ControlValueAccessor {
         this.newDataSubscription?.unsubscribe();
       });
     }
-    
   }
   openCssEditor() {
     this.dialogRef = this.dialog.open(PopupComponent, {

@@ -322,7 +322,14 @@ export class AddRecourceModalComponent {
       element['check'] = true;
       this.singleSelectedElement = element;
     }
-
+    this.commonService.setselectElementForAddResource(
+      this.singleSelectedElement != null
+        ? {
+            key: this.singleSelectedElement._id,
+            label: this.singleSelectedElement.name,
+          }
+        : null,
+    );
     console.log('This is clicked', element);
   }
 

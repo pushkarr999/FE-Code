@@ -33,9 +33,9 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     );
 
     //assigning default value for boolean type
-    if(this.element.type == 0 && this.element.fValue == null){
+    if (this.element.type == 0 && this.element.fValue == null) {
       this.element.fValue = false;
-      console.log('defaultvalset')
+      console.log('defaultvalset');
     }
 
     this.element = structuredClone(this.element);
@@ -46,10 +46,15 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     }
   }
   toggleCheckbox(key: string): void {
-    console.log('toggle checkbox ', key, structuredClone(this.element), typeof(structuredClone(this.element.fValue)));
-    if(this.element.type == 0 && this.element.fValue == null){
+    console.log(
+      'toggle checkbox ',
+      key,
+      structuredClone(this.element),
+      typeof structuredClone(this.element.fValue),
+    );
+    if (this.element.type == 0 && this.element.fValue == null) {
       this.element.fValue = false;
-      console.log('defaultvalset')
+      console.log('defaultvalset');
     }
 
     // Check element type before proceeding

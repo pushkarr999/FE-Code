@@ -159,6 +159,8 @@ export class CommonService {
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
+  private selectElementForAddResource: { key: string; label: string } | null =
+    null;
 
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
@@ -984,5 +986,15 @@ export class CommonService {
 
   getChangetabHeight() {
     return this.changeTabHeight.asObservable();
+  }
+
+  setselectElementForAddResource(
+    element: { key: string; label: string } | null,
+  ) {
+    this.selectElementForAddResource = element;
+  }
+
+  getselectElementForAddResource() {
+    return this.selectElementForAddResource;
   }
 }

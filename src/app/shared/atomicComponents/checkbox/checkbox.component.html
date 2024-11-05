@@ -61,17 +61,27 @@
     <ng-container *ngIf="element.type == 4">
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
-          <input [disabled]="!child.canEdit || magicModeEnabled" class="checkboxInput" type="checkbox" [id]="child.key"
-            (click)="toggleCheckbox(child.key)" [(ngModel)]="child.fValue" />
-          <label [for]="child.key" class="checkbox" [ngClass]="!child.canEdit ? 'disabled' : ''"></label>
+          <input
+            [disabled]="!child.canEdit || magicModeEnabled"
+            class="checkboxInput"
+            type="checkbox"
+            [id]="child.key"
+            (click)="toggleCheckbox(child.key)"
+            [(ngModel)]="child.fValue"
+          />
+          <label
+            [for]="child.key"
+            class="checkbox"
+            [ngClass]="!child.canEdit ? 'disabled' : ''"
+          ></label>
         </div>
         <label
-        [for]="child.key"
-        class="checkboxLabel"
-        [ngClass]="!child.canEdit ? 'disabled' : ''"
-      >
-        {{ child.label }}
-      </label>
+          [for]="child.key"
+          class="checkboxLabel"
+          [ngClass]="!child.canEdit ? 'disabled' : ''"
+        >
+          {{ child.label }}
+        </label>
       </div>
     </ng-container>
     <ng-container *ngIf="element.type == 0">

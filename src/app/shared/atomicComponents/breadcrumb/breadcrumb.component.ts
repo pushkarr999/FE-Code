@@ -97,7 +97,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
         // this.breadcrumb.push(obj);
         // this.visibleCrumbs.push(obj);
         this.breadcrumb = obj;
-        console.log('local calling from breadcrumb', this.breadcrumb,obj);
+        console.log('local calling from breadcrumb', this.breadcrumb, obj);
 
         this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
         this.breadcrumb = this.commonService.breadcrumb;
@@ -159,7 +159,14 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       ) &&
       structuredClone(this.poppedItems)
     ) {
-      console.log('curl back', structuredClone(this.poppedItems),this.compareUrlAndObject(this.currentUrl,this.breadcrumb[this.breadcrumb.length - 2]),);
+      console.log(
+        'curl back',
+        structuredClone(this.poppedItems),
+        this.compareUrlAndObject(
+          this.currentUrl,
+          this.breadcrumb[this.breadcrumb.length - 2],
+        ),
+      );
       // this.poppedItems.push(this.breadcrumb.slice(this.breadcrumb.length -1, this.breadcrumb.length)as any)
 
       //check if popped items not null
@@ -173,7 +180,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       console.log('curl compar back item', this.poppedItems);
       this.breadcrumb = this.breadcrumb.slice(0, this.breadcrumb.length - 1);
       this.commonService.setBreadcrumb(this.breadcrumb, this.poppedItems);
-      console.log('curl back ites', this.breadcrumb)
+      console.log('curl back ites', this.breadcrumb);
     }
     console.log(
       'curl comparing up',

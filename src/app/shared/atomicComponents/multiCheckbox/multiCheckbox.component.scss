@@ -22,7 +22,6 @@ input[type="checkbox"]:disabled {
   white-space: nowrap;
   overflow: hidden;
   color: #6c757d;
-  
 }
 input {
   position: absolute;
@@ -126,10 +125,9 @@ input {
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
-
 }
 
-.unitCheckboxLabel{
+.unitCheckboxLabel {
   display: flex;
   padding-bottom: 20px;
   align-items: center;

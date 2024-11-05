@@ -1174,7 +1174,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           this.gridNewFields.makeWidget(widgetElement);
           this.newFieldGrid = this.gridNewFields.getGridItems();
         }
-        this.loadNavGrid()
+        this.loadNavGrid();
       });
 
     this.disbaleFieldsBasedonUrl(this.router.url);
@@ -2335,7 +2335,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           });
           this.commonService.setWidgetDragStop(event, el);
           this.loadNavGrid();
-
         },
       );
     }
@@ -2400,7 +2399,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       );
     }
 
-    this.loadNavGrid(); 
+    this.loadNavGrid();
   }
 
   toggleHiddenElements(event: any) {
