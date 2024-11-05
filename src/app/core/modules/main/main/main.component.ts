@@ -1307,6 +1307,8 @@ export class MainComponent {
   }
 
   ngOnDestroy() {
+    console.log("Main Destroyed");
+    
     if (this.getSelectSubscription) this.getSelectSubscription.unsubscribe();
     if (this.magicModeToggleSubscription)
       this.magicModeToggleSubscription.unsubscribe();
@@ -1413,10 +1415,10 @@ export class MainComponent {
           }
 
           this.router
-            .navigateByUrl('/loader', { skipLocationChange: true })
-            .then(() => {
-              this.router.navigate([url], { queryParams });
-            });
+          .navigateByUrl('/loader', { skipLocationChange: true })
+          .then(() => {
+            this.router.navigate([url], { queryParams });
+          });
           // this.router.navigateByUrl(url);
           console.log(
             'for setbreadcrumb',
@@ -1427,7 +1429,7 @@ export class MainComponent {
             queryParams,
             this.commonService?.poppedItem[0],
           );
-
+          
           //resetting breadcrumb and also checking for accordion parent then adding
           if (element.type == 12) {
             console.log('setbready', url, this.commonService.poppedItem);
@@ -1477,7 +1479,9 @@ export class MainComponent {
               poppedItems,
             );
             // {} as BreadcrumbInterface[]
-          } else {
+          } 
+          else {
+            console.log("Breadcrumb no record but resource")
             let poppedItems: BreadcrumbInterface[] = [];
             this.setBreadCrumb(element, url, queryParams, poppedItems);
             element['stroke'] = true;

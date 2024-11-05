@@ -80,6 +80,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   36: 'ICON_DROPDOWN',
   37: 'TEXTAREA_WITH_CHIP',
   38: 'LABEL_WITH_MULTI_CHECKBOX',
+  39: 'MULTI_DROPDOWN',
 };
 export const VALREP_FOR_TYPE = {
   0: 19,
@@ -93,7 +94,7 @@ export const VALREP_FOR_TYPE = {
   4: 20,
   6: 20,
   7: 20,
-  8: 20,
+  8: 39,
   5: 18,
 };
 
@@ -135,6 +136,8 @@ export const REV_VAL_REPRESENTATION = {
   WIDGETS: 34,
   WIDGET_CARD: 35,
   ICON_DROPDOWN: 36,
+  MULTI_DROPDOWN: 39
+  
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -663,7 +666,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 20,
+        valRepresentation: 39,
         visible: {
           isVisible: true,
         },

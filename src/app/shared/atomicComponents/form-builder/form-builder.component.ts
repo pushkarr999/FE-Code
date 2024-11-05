@@ -1113,6 +1113,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   cols: newWidget.w,
                   rows: newWidget.h,
                 };
+
+                //removing turquoise borders
+                let formElement = document.getElementById(this.element.key + 'form');
+                this.renderer.removeStyle(formElement, 'border');
+
+
                 const openDialog = this.dialog.open(AddRecourceModalComponent, {
                   height: '75vh',
                   width: '60vw',
@@ -1485,8 +1491,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     fieldViews: FieldInterface,
     action: string,
   ): void {
+
+    //removing turquoise borders
+    let formElement = document.getElementById(this.element.key + 'form');
+    this.renderer.removeStyle(formElement, 'border');
+
     const dialogRef = this.dialog.open(ValOptionsComponent, {
-      height: '41.32rem',
+      height: '41.34rem',
       width: '20rem',
       data: { action },
     });
@@ -1498,7 +1509,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       //   'bro this is the action for modal',
       //   result,
       // );
-
+      if(result?.labels &&
+        result.labels != undefined &&
+        result.labels != null &&
+        result?.action &&
+        result?.action != undefined &&
+        result?.action != null){
       this.dialogFieldDropped = false;
       if (result.action == 'create') {
         //console.log(result.action, 'bro this is the action for modal');
@@ -1513,6 +1529,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         fields = { ...fields, valueOptions: valOptions };
         this.createFields(fields, fieldViews);
       }
+     }
     });
   }
 
@@ -1521,6 +1538,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     fieldViews: FieldInterface,
     buttonId: string,
   ): void {
+
+    //removing turquoise borders
+    let formElement = document.getElementById(this.element.key + 'form');
+    this.renderer.removeStyle(formElement, 'border');
+
     const dialogRef = this.dialog.open(RelatedModalComponent, {
       height: '539px',
       width: '320px',
@@ -1595,9 +1617,12 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             fields = { ...fields, relation: relations };
           }
         }
+        console.log('helloooo', fields);
+        this.createFields(fields, fieldViews);
       }
-      console.log('helloooo', fields);
-      this.createFields(fields, fieldViews);
+      else{
+        
+      }
     });
     console.log('hellooooooutsie');
   }
@@ -2122,7 +2147,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let cta = element.cta;
     let gridKey = cta?.click?.detail?.gridKey;
     let layout = cta?.click?.detail?.layout;
-
+    console.log("This is add existing field",gridKey,this.gridKey);
+    
     if (gridKey == this.gridKey) {
       console.log('This is the field', element);
       let data = cta?.click?.detail?.data;

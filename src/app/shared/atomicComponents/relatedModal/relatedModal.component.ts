@@ -68,6 +68,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   currentSelectedId: number = 0;
   selectCount: number = 0;
   isLoading: boolean = false;
+  showSubModal: boolean = false;
   query: any = [];
   activatedRouteSubscription!: Subscription;
   breadcrumb: { label: string; key: string }[] = [
@@ -120,13 +121,13 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       this.query = `relation.source eq '${this.collection}' and type eq 7`;
     }
     if (id == '7') {
-      this.query = 'type eq 12';
+      this.query = "dbConfig.source eq 'navbars' and type eq 12 and state eq 0";
     }
     if (id == '8') {
-      this.query = 'type eq 12';
+      this.query = "dbConfig.source eq 'navbars' and type eq 12 and state eq 0";
     }
     if (id == '9') {
-      this.query = "dbConfig.source eq 'devices' and type eq 7";
+      this.query = `dbConfig.source eq '${this.collection}' and type in [7,8]`;
     }
     console.log('related modal opened, button id:', id, 'qurey', this.query);
     this.getExistingFields();
@@ -153,15 +154,6 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
         },
         query: '',
       },
-      fieldViews: [
-        '00000125',
-        '00000124',
-        '00000123',
-        '00000130',
-        '00000211',
-        '00000212',
-        '00000213',
-      ],
       collection: 'fields',
     };
     this.isLoading = true;
@@ -216,6 +208,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     );
   }
   selectModel(id: number) {
+    console.log("Clicked selectModel",id);
+    
     this.selectCount++;
     let index = this.filteredLabels.findIndex((label) => label._id == id);
     // console.log(this.filteredLabels[index],"selectModel");
@@ -239,8 +233,9 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     dbConfig: { key: string; label: string },
     oneLabel: any,
   ) {
-    console.log(oneLabel);
+    console.log("showSubModal Called",oneLabel);
     this.currentTitle = label;
+    this.showSubModal = true
     this.breadcrumb.push({ label: label, key: key });
     this.entityArrays.push({ model: this.filteredLabels, key: key });
     // this.filteredLabels = [...this.subLabels]; // update data here

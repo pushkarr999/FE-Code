@@ -334,7 +334,7 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('This is the button', addBtn);
+    console.log('This is the button');
 
     if (this.singleSelectedID.length > 0) {
       if (!this.data['isFieldList']) {
@@ -355,6 +355,8 @@ export class AddRecourceModalComponent {
           },
         };
       } else {
+        console.log("Enetered in Else");
+        
         addBtn['cta'] = {
           click: {
             type: 0,

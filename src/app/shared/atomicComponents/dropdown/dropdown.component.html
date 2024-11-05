@@ -101,7 +101,7 @@
         [placeholder]="
           element.placeHolder != undefined ? element.placeHolder + '' : ''
         "
-        [multiple]="element.type == 6 || element.type == 8"
+        [multiple]="element.type == 6 || element.type == 8 || element['1240'].valRepresentation == 39"
         disableRipple
       >
         <mat-option
@@ -149,7 +149,7 @@
   </mat-form-field>
 </div>
 
-<div *ngIf="isIcon" class="iconDropdown">
+<div *ngIf="isIcon" class="iconDropdown" [customStyle]="element">
   <div class="valueText">
     {{ giveValueOptionsLabel(element.fValue) }}
   </div>

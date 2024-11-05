@@ -210,11 +210,12 @@
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                  'DROPDOWN' &&
-                (item.type == 6 ||
+                  'MULTI_DROPDOWN' ||
+                (VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                'DROPDOWN' && (item.type == 6 ||
                   item.type == 7 ||
                   item.type == 8 ||
-                  item.type == 9)
+                  item.type == 9))
               "
             ></app-dropdown>
             <app-checkbox

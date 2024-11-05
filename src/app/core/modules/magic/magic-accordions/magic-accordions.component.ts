@@ -350,9 +350,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         canEdit: true,
       },
       {
-        key: 20,
+        key: 39,
         label: 'Multi Dropdown',
-        valRepresentation: 20,
+        valRepresentation: 39,
         canEdit: true,
       },
       {

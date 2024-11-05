@@ -137,6 +137,7 @@
               REV_VAL_REPRESENTATION['COPY_TEXTBOX']))
       "
       class="iconInTextBox"
+      [ngClass]="{'disabled':magicModeEnabled}"
       [svgIcon]="'copy'"
       (click)="copyClicked(element)"
     ></mat-icon>

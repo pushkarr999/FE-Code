@@ -40,10 +40,10 @@
         element.help &&
         element &&
         ((element[1240] &&
-          element[1240].visibility == undefined &&
+          element[1240].visibility != undefined &&
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          (element.visibility == undefined &&
+          (element.visibility != undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
       "

@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule, Routes, RouteReuseStrategy } from '@angular/router';
 import { MainComponent } from './main/main.component';
 import { LoaderComponent } from 'src/app/shared/atomicComponents/loader/loader.component';
 import { AuthGuard } from '../auth/auth-guard';
@@ -80,6 +80,6 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class MainRoutingModule {}
