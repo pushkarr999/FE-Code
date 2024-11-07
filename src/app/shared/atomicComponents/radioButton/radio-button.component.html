@@ -72,7 +72,8 @@
         </div> -->
     <!-- <mat-radio-group>
         </mat-radio-group> -->
-    <mat-radio-group class="options" [(ngModel)]="element.fValue">
+    <!-- Multi Radio -->
+    <mat-radio-group class="options" [(ngModel)]="element.fValue" *ngIf="element.type != 0">
       <mat-radio-button
         class="unitOption"
         [value]="option.key"
@@ -81,6 +82,17 @@
         >{{ option.label }}</mat-radio-button
       >
     </mat-radio-group>
+
+    <!-- Single Radio -->
+    <!-- <mat-radio-group class="options" [(ngModel)]="element.fValue" *ngIf="element.type == 0">
+      <mat-radio-button
+        class="unitOption"
+        style="padding-right: 35px;"
+        [disabled]="magicModeEnabled || !element.canEdit"
+        (click)="toggleRadio($event)"
+        > </mat-radio-button
+      >
+    </mat-radio-group> -->
     <!-- {{ element.fValue }} -->
   </div>
 </div>

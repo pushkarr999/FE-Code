@@ -10,4 +10,15 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class MagicToggleComponent {
   @Input() element!: FieldInterface;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+
+  ngOnInit(){
+    if(this.element.fValue == null || this.element.fValue == undefined ){
+      this.element.fValue = false
+    }
+  }
+
+  toggle(){
+    if(this.element.canEdit)
+    this.element.fValue = !this.element.fValue;
+  }
 }

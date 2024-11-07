@@ -596,12 +596,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 19,
         canEdit: true,
       },
-      {
-        key: 13,
-        label: 'Radio Button',
-        valRepresentation: 13,
-        canEdit: true,
-      },
+      // {
+      //   key: 13,
+      //   label: 'Radio Button',
+      //   valRepresentation: 13,
+      //   canEdit: true,
+      // },
     ],
     canEdit: true,
     disabled: false,
@@ -625,12 +625,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 19,
         canEdit: true,
       },
-      {
-        key: 13,
-        label: 'Radio Button',
-        valRepresentation: 13,
-        canEdit: true,
-      },
+      // {
+      //   key: 13,
+      //   label: 'Radio Button',
+      //   valRepresentation: 13,
+      //   canEdit: true,
+      // },
     ],
     canEdit: true,
     disabled: false,
@@ -654,12 +654,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 19,
         canEdit: true,
       },
-      {
-        key: 13,
-        label: 'Radio Button',
-        valRepresentation: 13,
-        canEdit: true,
-      },
+      // {
+      //   key: 13,
+      //   label: 'Radio Button',
+      //   valRepresentation: 13,
+      //   canEdit: true,
+      // },
     ],
     canEdit: true,
     disabled: false,
@@ -683,12 +683,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 19,
         canEdit: true,
       },
-      {
-        key: 13,
-        label: 'Radio Button',
-        valRepresentation: 13,
-        canEdit: true,
-      },
+      // {
+      //   key: 13,
+      //   label: 'Radio Button',
+      //   valRepresentation: 13,
+      //   canEdit: true,
+      // },
     ],
     canEdit: true,
     disabled: false,
@@ -712,12 +712,12 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         valRepresentation: 19,
         canEdit: true,
       },
-      {
-        key: 13,
-        label: 'Radio Button',
-        valRepresentation: 13,
-        canEdit: true,
-      },
+      // {
+      //   key: 13,
+      //   label: 'Radio Button',
+      //   valRepresentation: 13,
+      //   canEdit: true,
+      // },
     ],
     canEdit: true,
     disabled: false,
@@ -871,9 +871,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1440.valRepresentation',
     valueOptions: [
       {
-        key: 20,
-        label: 'Dropdown',
-        valRepresentation: 20,
+        key: 39,
+        label: 'Multiselect Dropdown',
+        valRepresentation: 39,
         canEdit: true,
       },
     ],
@@ -886,9 +886,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
-        key: 20,
-        label: 'Dropdown',
-        valRepresentation: 20,
+        key: 39,
+        label: 'Multiselect Dropdown',
+        valRepresentation: 39,
         canEdit: true,
       },
     ],
@@ -901,9 +901,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '900.valRepresentation',
     valueOptions: [
       {
-        key: 20,
-        label: 'Dropdown',
-        valRepresentation: 20,
+        key: 39,
+        label: 'Multiselect Dropdown',
+        valRepresentation: 39,
         canEdit: true,
       },
     ],
@@ -916,9 +916,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '600.valRepresentation',
     valueOptions: [
       {
-        key: 20,
-        label: 'Dropdown',
-        valRepresentation: 20,
+        key: 39,
+        label: 'Multiselect Dropdown',
+        valRepresentation: 39,
         canEdit: true,
       },
     ],
@@ -931,9 +931,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '500.valRepresentation',
     valueOptions: [
       {
-        key: 20,
-        label: 'Dropdown',
-        valRepresentation: 20,
+        key: 39,
+        label: 'Multiselect Dropdown',
+        valRepresentation: 39,
         canEdit: true,
       },
     ],
@@ -947,8 +947,38 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1440.valRepresentation',
     valueOptions: [
       {
+        key: 0,
+        label: 'Text',
+        canEdit: true,
+      },
+      {
+        key: 11,
+        label: 'Textbox',
+        canEdit: true,
+      },
+      {
+        key: 12,
+        label: 'Textarea',
+        canEdit: true,
+      },
+      {
+        key: 18,
+        label: 'Datetime picker',
+        canEdit: true,
+      },
+      {
+        key: 19,
+        label: 'Toggle',
+        canEdit: true,
+      },
+      {
         key: 20,
-        label: 'Relation',
+        label: 'Dropdown',
+        canEdit: true,
+      },
+      {
+        key: 39,
+        label: 'Multiselect Dropdown',
         canEdit: true,
       },
     ],
@@ -961,8 +991,38 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '1240.valRepresentation',
     valueOptions: [
       {
+        key: 0,
+        label: 'Text',
+        canEdit: true,
+      },
+      {
+        key: 11,
+        label: 'Textbox',
+        canEdit: true,
+      },
+      {
+        key: 12,
+        label: 'Textarea',
+        canEdit: true,
+      },
+      {
+        key: 18,
+        label: 'Datetime picker',
+        canEdit: true,
+      },
+      {
+        key: 19,
+        label: 'Toggle',
+        canEdit: true,
+      },
+      {
         key: 20,
-        label: 'Relation',
+        label: 'Dropdown',
+        canEdit: true,
+      },
+      {
+        key: 39,
+        label: 'Multiselect Dropdown',
         canEdit: true,
       },
     ],
@@ -975,8 +1035,38 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '900.valRepresentation',
     valueOptions: [
       {
+        key: 0,
+        label: 'Text',
+        canEdit: true,
+      },
+      {
+        key: 11,
+        label: 'Textbox',
+        canEdit: true,
+      },
+      {
+        key: 12,
+        label: 'Textarea',
+        canEdit: true,
+      },
+      {
+        key: 18,
+        label: 'Datetime picker',
+        canEdit: true,
+      },
+      {
+        key: 19,
+        label: 'Toggle',
+        canEdit: true,
+      },
+      {
         key: 20,
-        label: 'Relation',
+        label: 'Dropdown',
+        canEdit: true,
+      },
+      {
+        key: 39,
+        label: 'Multiselect Dropdown',
         canEdit: true,
       },
     ],
@@ -989,8 +1079,38 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '600.valRepresentation',
     valueOptions: [
       {
+        key: 0,
+        label: 'Text',
+        canEdit: true,
+      },
+      {
+        key: 11,
+        label: 'Textbox',
+        canEdit: true,
+      },
+      {
+        key: 12,
+        label: 'Textarea',
+        canEdit: true,
+      },
+      {
+        key: 18,
+        label: 'Datetime picker',
+        canEdit: true,
+      },
+      {
+        key: 19,
+        label: 'Toggle',
+        canEdit: true,
+      },
+      {
         key: 20,
-        label: 'Relation',
+        label: 'Dropdown',
+        canEdit: true,
+      },
+      {
+        key: 39,
+        label: 'Multiselect Dropdown',
         canEdit: true,
       },
     ],
@@ -1003,8 +1123,38 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     key: '500.valRepresentation',
     valueOptions: [
       {
+        key: 0,
+        label: 'Text',
+        canEdit: true,
+      },
+      {
+        key: 11,
+        label: 'Textbox',
+        canEdit: true,
+      },
+      {
+        key: 12,
+        label: 'Textarea',
+        canEdit: true,
+      },
+      {
+        key: 18,
+        label: 'Datetime picker',
+        canEdit: true,
+      },
+      {
+        key: 19,
+        label: 'Toggle',
+        canEdit: true,
+      },
+      {
         key: 20,
-        label: 'Relation',
+        label: 'Dropdown',
+        canEdit: true,
+      },
+      {
+        key: 39,
+        label: 'Multiselect Dropdown',
         canEdit: true,
       },
     ],

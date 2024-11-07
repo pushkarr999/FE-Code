@@ -80,6 +80,7 @@
   .magicToolbarContent {
     flex-grow: 2;
     overflow-y: auto;
+    overflow-x: hidden;
     padding-bottom: 5.75rem;
     // .existingfieldArea,
     .title {

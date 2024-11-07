@@ -5,6 +5,7 @@
   style="height: 100%; width: 100%"
   [ngClass]="isError ? 'shiftUp' : ''"
 ></div>
+<!-- {{widgetCardId}} -->
 <div
   class="cardData"
   *ngIf="
@@ -13,6 +14,7 @@
     widgetData?.options?.series?.data
   "
 >
+
   <div
     *ngFor="let data of widgetData.options.series.data; let index = index"
     class="disable-select value"

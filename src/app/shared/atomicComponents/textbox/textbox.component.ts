@@ -88,9 +88,9 @@ export class TextboxComponent implements ControlValueAccessor {
     );
   }
 
-  toggleVisibility() {
-    this.hide = !this.hide;
-  }
+  // toggleVisibility() {
+  //   this.hide = !this.hide;
+  // }
 
   valueChanged(value: any): void {
     this.onChange(value);

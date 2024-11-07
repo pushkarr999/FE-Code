@@ -3,9 +3,11 @@ import {
   Component,
   HostListener,
   Input,
+  OnChanges,
   OnDestroy,
   OnInit,
   SimpleChange,
+  SimpleChanges,
 } from '@angular/core';
 import { EChartsOption } from 'echarts';
 import * as echarts from 'echarts';
@@ -26,8 +28,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   templateUrl: './widget-builder.component.html',
   styleUrls: ['./widget-builder.component.scss'],
 })
-export class WidgetBuilderComponent
-  implements OnInit, OnDestroy, AfterViewInit
+export class WidgetBuilderComponent 
+  implements OnInit, OnDestroy,OnChanges, AfterViewInit
 {
   @Input() option: EChartsOption = {};
   @Input() resourceId: string = '';
@@ -58,8 +60,20 @@ export class WidgetBuilderComponent
     private commonService: CommonService,
     private snackBar: MatSnackBar,
   ) {}
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log("Change triggered in widget builder ")
+    // const widgetCardIdFromGV$=this.commonService.getWidgetCardId().subscribe((widgetCardIdFromGV)=>{
+    //   console.log("widgetCard id in widget builder", widgetCardIdFromGV)
+    //   if(this.widgetCardId && widgetCardIdFromGV&& this.widgetCardId==widgetCardIdFromGV){
+    //     console.log("Ids matched in oninit")
+    //     setTimeout(() => {this.loadData(widgetCardIdFromGV)
+    //     },1000)
+    //   }
+    // })
+  }
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ', this.widgetData);
+    this.option=this.widgetData.options
     console.log(
       '$widgetBuilder Init This is the matchWIDGTE ',
       this.widgetData,
@@ -72,6 +86,16 @@ export class WidgetBuilderComponent
     if (this.widgetInformation) {
       this.widgetTypeId = this.widgetInformation['widgettypes_id'];
     }
+    // const widgetCardIdFromGV$=this.commonService.getWidgetCardId().subscribe((widgetCardIdFromGV)=>{
+    //   console.log("widgetCard id in widget builder", widgetCardIdFromGV)
+    //   if(this.widgetCardId && widgetCardIdFromGV&& this.widgetCardId==widgetCardIdFromGV){
+    //     console.log("Ids matched in oninit")
+    //     setTimeout(() => {this.loadData(widgetCardIdFromGV)
+    //     },1000)
+    //   }
+    // })
+
+
     console.log('');
     this.ctaListener = this.commonService
       .getCtaListener()
@@ -107,6 +131,49 @@ export class WidgetBuilderComponent
         }
       });
   }
+  loadData(widgetCardIdFromGV:any):void{
+    if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
+      try {
+        this.widget = echarts.init(this.widgetHTMLElement);
+        this.option = this.widgetData.options;
+        console.log(
+          '$widget options ',
+          this.widgetCardId,widgetCardIdFromGV,
+          this.option,
+          !Array.isArray(this.option.series),
+        );
+
+        this.option = this.unstringifyFormatter(this.option);
+
+        // series object and series.data .lenght ==0 then throw error
+        // else setOption
+        if (
+          typeof this.option.series == 'object' &&
+          (this.option?.series as any).data?.length == 0
+        ) {
+
+          throw new Error('Widget options undefined');
+        } else {
+          this.widget.setOption(this.option);
+          console.log('Widget options set ', this.option,this.widget,this.widget.setOption(this.option));
+        }
+        // if (
+        //   this.option &&
+        //   this.option?.series
+        // ){
+        //   this.widget.setOption(this.option);
+        // }else if((this.option?.series as any).data.length>0 ){
+        //   this.widget.setOption(this.option);
+        // }
+        // else {
+        //   throw new Error('Widget options undefined');
+        // }
+      } catch (error) {
+        console.log('EROR:', error);
+        this.isError = true;
+      }
+    }
+  }
   ngOnDestroy(): void {
     this.widgetResizeListener?.unsubscribe();
     this.ctaListener?.unsubscribe();
@@ -131,50 +198,58 @@ export class WidgetBuilderComponent
     this.widgetHTMLElement = document.getElementById(
       'widget' + this.widgetCardId,
     ) as HTMLElement;
-
+    console.log("WidgetCard id in widget builder", this.widgetCardId)
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
-    setTimeout(() => {
-      if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
-        try {
-          this.widget = echarts.init(this.widgetHTMLElement);
-          this.option = this.widgetData.options;
-          console.log(
-            '$widget options ',
-            this.widgetCardId,
-            this.option,
-            !Array.isArray(this.option.series),
-          );
-
-          this.option = this.unstringifyFormatter(this.option);
-
-          // series object and series.data .lenght ==0 then throw error
-          // else setOption
-          if (
-            typeof this.option.series == 'object' &&
-            (this.option?.series as any).data?.length == 0
-          ) {
-            throw new Error('Widget options undefined');
-          } else {
-            console.log('Widget options set ', this.option);
-            this.widget.setOption(this.option);
-          }
-          // if (
-          //   this.option &&
-          //   this.option?.series
-          // ){
-          //   this.widget.setOption(this.option);
-          // }else if((this.option?.series as any).data.length>0 ){
-          //   this.widget.setOption(this.option);
-          // }
-          // else {
-          //   throw new Error('Widget options undefined');
-          // }
-        } catch (error) {
-          console.log('EROR:', error);
-          this.isError = true;
-        }
+    const widgetCardIdFromGV$=this.commonService.getWidgetCardId().subscribe((widgetCardIdFromGV)=>{
+      console.log("widgetCard id in widget builder", widgetCardIdFromGV)
+      if(this.widgetCardId && widgetCardIdFromGV&& this.widgetCardId==widgetCardIdFromGV){
+        console.log("Ids matched in afterviewinit")
+        setTimeout(() => {this.loadData(widgetCardIdFromGV)
+        },500)
       }
-    }, 1000);
+    })
+    // setTimeout(() => {
+    //   if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
+    //     try {
+    //       this.widget = echarts.init(this.widgetHTMLElement);
+    //       this.option = this.widgetData.options;
+    //       console.log(
+    //         '$widget options ',
+    //         this.widgetCardId,
+    //         this.option,
+    //         !Array.isArray(this.option.series),
+    //       );
+
+    //       this.option = this.unstringifyFormatter(this.option);
+
+    //       // series object and series.data .lenght ==0 then throw error
+    //       // else setOption
+    //       if (
+    //         typeof this.option.series == 'object' &&
+    //         (this.option?.series as any).data?.length == 0
+    //       ) {
+    //         throw new Error('Widget options undefined');
+    //       } else {
+    //         console.log('Widget options set ', this.option);
+    //         this.widget.setOption(this.option);
+    //       }
+    //       // if (
+    //       //   this.option &&
+    //       //   this.option?.series
+    //       // ){
+    //       //   this.widget.setOption(this.option);
+    //       // }else if((this.option?.series as any).data.length>0 ){
+    //       //   this.widget.setOption(this.option);
+    //       // }
+    //       // else {
+    //       //   throw new Error('Widget options undefined');
+    //       // }
+    //     } catch (error) {
+    //       console.log('EROR:', error);
+    //       this.isError = true;
+    //     }
+    //   }
+    // }, 1000);
   }
 
   unstringifyFormatter(obj: any): any {
@@ -269,7 +344,7 @@ export class WidgetBuilderComponent
           this.isError = true;
         }
 
-        this.widget.setOption(options, true);
+        // this.widget.setOption(options, true);
         // this.widget.resize();
         console.log('widgetCardView ', options, this.widget);
         this.isLoading = false;

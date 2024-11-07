@@ -220,7 +220,8 @@ export const makeGridsterPolicy = (
       policy[element].itemPerPage = resourcePerPage;
       policy[element].pageNumber = activePage;
     }
-    policy[element] = insertFieldViewsIntoScreenSize(policy[element]);
+    //Setting the structuredClone of this function so that app-icon is set properly while setting icon in widget
+    policy[element] =structuredClone(insertFieldViewsIntoScreenSize(policy[element]));
     if (policy[element].childs) {
       let parent = policy[element].label;
       makeGridsterPolicy(

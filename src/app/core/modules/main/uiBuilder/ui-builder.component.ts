@@ -8,6 +8,7 @@ import {
   removeFromViewMap,
   findFieldInPolicy,
   showAPIStatus,
+  findObjectWithValRepresentation,
 } from './../../../../utilities/helpers';
 import {
   Component,
@@ -179,6 +180,7 @@ export class UiBuilderComponent {
   >();
 
   ngOnInit(): void {
+
     if (this.router.url.includes('magic=true')) {
       this.isMagic = true;
     }
@@ -424,7 +426,6 @@ export class UiBuilderComponent {
         ) {
           // Observe changes in the child elements of the host element
           // Define a new CSS class
-
           newClassStyles = `
             background: #E7F5E9;
             border: none;
@@ -1067,8 +1068,11 @@ export class UiBuilderComponent {
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
-
-        if (previousGridKey == this.gridKey || this.gridKey == 'navBarBody') {
+        console.log(
+          'Change has triggered',
+          structuredClone(items[0].y), previousGridKey, this.gridKey
+        );
+        if (previousGridKey == this.gridKey || this.gridKey == 'navBarBody' || this.gridKey == 'genericBody') {
           items.forEach((item: GridStackNode) => {
             let node: GridStackNode = item.el?.gridstackNode || {};
             let contentElement = item.el?.querySelector('.grid-stack-content');
@@ -1079,17 +1083,13 @@ export class UiBuilderComponent {
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
 
-          console.log(
-            'Change has triggered',
-            this.uiFieldChangeDueToIncorrectDrop,
-            this.isChangeEvent,
-            this.magicModeEnabled,
-          );
+          
+          console.log("UI Changed is now called",this.isChangeEvent);
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             this.isChangeEvent &&
             this.magicModeEnabled
-          ) {
+          ) {            
             this.uiChanged(changedItems);
             this.isChangeEvent = false;
           }
@@ -1105,6 +1105,8 @@ export class UiBuilderComponent {
         ) => {
           let element: any;
 
+          console.log("Dropped over this",newWidget);
+          
           element = document.getElementById(
             this.element && this.element.key
               ? (this.element.key as string)
@@ -1721,6 +1723,7 @@ export class UiBuilderComponent {
             (result: any) => {
               console.log('result of update viewMap', result);
 
+              this.uiChanged(this.changedItems)
               this.commonService.changePage(0);
 
               this.snackBar.openFromComponent(

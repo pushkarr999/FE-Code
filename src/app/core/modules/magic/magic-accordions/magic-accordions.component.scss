@@ -6,11 +6,13 @@
 .mat-accordion .mat-expansion-panel {
   box-shadow: none;
   background-color: #373a3d;
+  border-top: 1px solid #4f5358 !important;
+
 }
 
 .mat-expansion-panel-header {
-  padding: 0 24px 0 16px;
-  border-top: 1px solid #4f5358;
+  padding: 1px 24px 0 16px;
+  // border-top: 1px solid #4f5358 !important;
   height: 2.25rem;
 }
 

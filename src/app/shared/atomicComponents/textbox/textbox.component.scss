@@ -89,8 +89,12 @@
   }
 
   .iconInTextBox {
+    fill: #6C757D;
     cursor: pointer;
     width: 1rem;
+  }
+  .iconInTextBox:active {
+    fill: #326ee9
   }
   .disabled{
     opacity: 0.4;

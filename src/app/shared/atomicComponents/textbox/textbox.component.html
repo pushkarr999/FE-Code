@@ -122,7 +122,9 @@
       "
       class="iconInTextBox"
       [svgIcon]="hide ? 'visibilityOff' : 'visibilityOn'"
-      (click)="toggleVisibility()"
+      (mousedown)="hide=false"
+      (mouseup)="hide=true"
+      (mouseout)="hide=true"
     ></mat-icon>
 
     <mat-icon

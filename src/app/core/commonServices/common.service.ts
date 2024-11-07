@@ -116,6 +116,7 @@ export class CommonService {
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
+  private widgetCardIdListener = new BehaviorSubject<string>('')
   private containerDragOver = new Subject<string>();
   private widgetDeleteListener = new Subject<any>();
   private handleFormDrop = new Subject<string>();
@@ -808,9 +809,9 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem('lastBreadcrumb', JSON.stringify(this.breadcrumb));
       }
-      if (this.poppedItem.length > 0) {
-        localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
-      }
+      // if (this.poppedItem.length > 0) { //wrong logic
+      localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
+      
     } catch (error) {
       console.log('got an error..');
     }
@@ -848,6 +849,13 @@ export class CommonService {
 
   getMagicModeToggle() {
     return this.magicModeToggleListener.asObservable();
+  }
+  setWidgetCardId(id: any) {
+    console.log("setWidgetCardId id",id)
+    this.widgetCardIdListener.next(id)
+  }
+  getWidgetCardId() {
+    return this.widgetCardIdListener;
   }
   getMagicMode() {
     return this.magicMode;

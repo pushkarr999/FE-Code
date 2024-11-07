@@ -41,11 +41,12 @@
       "
       type="checkbox"
       [(ngModel)]="element.fValue"
-      [disabled]="!element.canEdit"
     />
     <span
       class="slider"
+      (click)="toggle()"
       [ngClass]="element.fValue ? 'checked' : 'unchecked'"
-    ></span>
+      [ngStyle]="{'cursor':!element.canEdit ? 'not-allowed' : 'pointer'}"
+      ></span>
   </label>
 </div>

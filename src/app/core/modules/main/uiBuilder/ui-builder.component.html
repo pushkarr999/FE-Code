@@ -89,7 +89,9 @@
             : VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                   'MODAL_BUTTON' ||
                 VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
-                  'ACCORDION'
+                  'ACCORDION' ||
+                VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+                  'CONTAINER'
               ? ''
               : 'auto',
       }"
@@ -617,7 +619,7 @@
         <div
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"
-          class="grid-stack-content"
+          class=""
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&

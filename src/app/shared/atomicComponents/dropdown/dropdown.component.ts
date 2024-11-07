@@ -74,17 +74,19 @@ export class DropdownComponent
         this.selectedCollection = params['collection'];
       }
     });
-    console.log(
-      'DROPDOWN INIT ',
-      this.element,
-      structuredClone(this.element.fValue),
-    );
-    if (Array.isArray(this.element.fValue)) {
+    if (Array.isArray(this.element.fValue) || this.element.type == 6 || this.element.type == 8) {
+      console.log("Coming into else");
+      
       this.idFvalue = structuredClone(this.element.fValue).map(
         (item: { _id: any }) => {
           return item._id;
         },
       );
+
+      //assign empty if already undefined
+      if(this.idFvalue == null || this.idFvalue == undefined){
+        this.idFvalue = []
+      }
     } else {
       this.idFvalue = structuredClone(this.element.fValue);
     }
@@ -270,17 +272,24 @@ export class DropdownComponent
             result.result.data,
             this.keyToMap,
           );
-          if (result.result.data) {
-            result.result.data.listTable = result.result.data.listTable.map(
-              (item: { _id: any; name: any; key: any; label: any }) => {
-                if (item._id && item.name) {
-                  return { key: item._id, label: item.name, _id: item._id };
-                } else if (item.key && item.label) {
-                  return item;
+          if (result.result.data && result?.result?.data?.listTable != null) {
+            result.result.data.listTable = result?.result?.data?.listTable.map(
+              (item: { _id: any; [key: string]: any }) => {
+                if (item._id) {
+                  // Find the key that is not `_id`
+                  const otherKey = Object.keys(item).find((key) => key !== '_id');
+                  const labelValue = otherKey ? item[otherKey] : 'name';
+            
+                  return {
+                    key: item._id,
+                    _id: item._id,
+                    label: labelValue  // Use the dynamically found key's value as `label`
+                  };
                 } else {
+                  // If `_id` is missing, return item as-is or handle it differently
                   return item;
                 }
-              },
+              }
             );
             element.valueOptions = result.result.data.listTable;
 
@@ -354,19 +363,18 @@ export class DropdownComponent
     });
   }
   callDropDownCta(event: MatSelectChange, dropdown: FieldInterface) {
-    console.log(
-      'callDropdownCta fvalue for dropdown',
-      this.element,
-      event.value,
-      'getmodel ',
-      this.ids,
-    );
+    
+    if((this.element.type == 6 || this.element.type == 8) && this.idFvalue == undefined){
+      this.idFvalue = [];
+    }
+    // console.log(
+    //   'callDropdownCta fvalue for dropdown',
+    //   structuredClone(this.element.fValue),
+    //   event.value,
+    //   this.idFvalue,
+    //   'getmodel '
+    // );
     this.idFvalue = event.value;
-    console.log(
-      '$dropdownd after getobjectbyid',
-      structuredClone(this.idFvalue),
-      this.element.fValue,
-    );
     if (Array.isArray(this.idFvalue)) {
       this.idFvalue = this.idFvalue.map((key: any) => {
         console.log('this.getObjectById(key) ', this.getObjectById(key));
@@ -374,11 +382,14 @@ export class DropdownComponent
         return value[this.keyToMap];
       });
     }
-    this.element.fValue = this.idFvalue;
+
+    this.element.fValue = event.value;
     this.dropdownValue = this.element.fValue;
-    console.log('element fvalue ', this.element.fValue);
+    // console.log('element fvalue of in dropdown', this.element.fValue, this.idFvalue);
     this.onChange(this.idFvalue);
-    this.selectEmitter.emit({ value: this.element.fValue });
+
+    //!THIS IS WORKING WITHOUT SELECT EMITTER
+    // this.selectEmitter.emit({ value: this.element.fValue });
   }
   getObjectById(id: string) {
     console.log('gettingObjectById ', this.keyToMap);

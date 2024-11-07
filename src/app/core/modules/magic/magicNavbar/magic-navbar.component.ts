@@ -97,7 +97,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     float: true,
     minRow: 1,
     maxRow: 1,
-
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
@@ -460,7 +459,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fValue: true,
       label: 'System Field',
       valRepresentation: 19,
-      canEdit: true,
+      canEdit: false,
       visibility: 2,
       visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     },

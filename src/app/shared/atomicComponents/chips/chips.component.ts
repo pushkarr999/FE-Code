@@ -19,6 +19,11 @@ export class ChipsComponent implements OnChanges {
   @Input() chips: string[] = [];
   @Input() tableInput!: any;
   @Output() chipRemoved = new EventEmitter<string>();
+
+
+  isHovered: boolean = false;
+  isActive: boolean = false;
+
   iconElement!: FieldInterface;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   removeChip(chip: string) {

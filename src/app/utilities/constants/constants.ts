@@ -82,7 +82,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   38: 'LABEL_WITH_MULTI_CHECKBOX',
   39: 'MULTI_DROPDOWN',
 };
-export const VALREP_FOR_TYPE = {
+export const VALREP_FOR_TYPE:any = {
   0: 19,
   1: 11,
   2: 11,
@@ -574,7 +574,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 18,
+        valRepresentation: 16,
         visible: {
           isVisible: true,
         },
@@ -1068,7 +1068,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
 export const COMPONENT_LIST: any = [
   {
     icon: 'form',
-    help: 'form',
+    help: 'Form',
     id: 0,
     data: [
       {
@@ -1101,25 +1101,25 @@ export const COMPONENT_LIST: any = [
   {
     icon: 'tab',
     id: 1,
-    help: 'tab',
+    help: 'Tab',
     defaultDisabled: true,
   },
   {
     icon: 'table',
     id: 2,
     defaultDisabled: true,
-    help: 'table',
+    help: 'Table',
   },
   {
     icon: 'accordion',
     id: 3,
-    help: 'accordion',
+    help: 'Accordion',
     defaultDisabled: true,
   },
   {
     icon: 'graph',
     id: 4,
-    help: 'canvas',
+    help: 'Canvas',
     defaultDisabled: true,
   },
 ];
@@ -1159,7 +1159,7 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
 export const NEW_FIELD_LIST: any = [
   {
     icon: 'integer',
-    help: 'integer',
+    help: 'Integer',
     id: 0,
     data: [
       {
@@ -1192,7 +1192,7 @@ export const NEW_FIELD_LIST: any = [
   },
   {
     icon: 'float',
-    help: 'float',
+    help: 'Float',
     id: 1,
     data: [
       {
@@ -1225,7 +1225,7 @@ export const NEW_FIELD_LIST: any = [
   },
   {
     icon: 'string',
-    help: 'string',
+    help: 'String',
     id: 2,
     data: [
       {
@@ -1260,43 +1260,43 @@ export const NEW_FIELD_LIST: any = [
     icon: 'boolean',
     id: 3,
     defaultDisabled: true,
-    help: 'boolean',
+    help: 'Boolean',
   },
   {
     icon: 'datetime',
     id: 4,
     defaultDisabled: true,
-    help: 'datetime',
+    help: 'Datetime',
   },
   {
     id: 5,
     icon: 'selection',
     defaultDisabled: true,
-    help: 'selection',
+    help: 'Selection',
   },
   {
     id: 6,
     icon: 'one2many',
     defaultDisabled: true,
-    help: 'one2many',
+    help: 'One-to-many',
   },
   {
     id: 7,
     icon: 'many2one',
     defaultDisabled: true,
-    help: 'many2one',
+    help: 'Many-to-one',
   },
   {
     id: 8,
     icon: 'many2many',
     defaultDisabled: true,
-    help: 'many2many',
+    help: 'Many-to-many',
   },
   {
     id: 9,
     icon: 'link',
     defaultDisabled: true,
-    help: 'link',
+    help: 'Related Field',
   },
   {
     id: 10,

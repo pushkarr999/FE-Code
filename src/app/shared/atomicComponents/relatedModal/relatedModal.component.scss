@@ -133,7 +133,7 @@
       align-items: center;
       width: 100%;
       border-bottom: 1px solid #6b7076;
-      cursor: pointer !important;
+      cursor: pointer;
     }
     
     .relationalButton {
@@ -143,7 +143,7 @@
       border-left: 1px solid #6b7076;
       justify-content: center;
       align-items: center;
-      cursor: pointer !important;
+      cursor: pointer;
     }
   }
 
@@ -307,10 +307,16 @@
   max-height: 14rem; /* Adjust as needed */
   overflow-y: auto;
   background-color: #535456;
-  padding: 0.5rem 1rem 0.5rem 0.25rem;
+  padding: 0.5rem 0.25rem 0.5rem 0.25rem;
+  // padding: 0.5rem 1rem 0.5rem 0.25rem;
   z-index: 1000;
   border-radius: 0.25rem;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.item:hover {
+  background: #4c4c4c;
+  // color: #30d5c8;
 }
 .item.editing {
   background: #3d3d3d;
@@ -326,6 +332,7 @@
   text-align: left;
   color: #fff;
   cursor: pointer;
+  border-radius: 2px;
 }
 
 .rightArrow {
@@ -339,4 +346,40 @@
 
 .labelContainer:hover {
   background-color: #434345;
+}
+
+
+.emptyState{
+  position: absolute;
+  top: 50%;
+  right: 43%;
+  color: #fff;
+  font-size: 12px;
+}
+
+
+.loaderArea {
+  flex-grow: 2;
+  .loader {
+    width: 32px;
+    aspect-ratio: 1;
+    position: absolute;
+    top: 50%;
+    right: 44.5%;
+    border-radius: 50%;
+    background:
+      radial-gradient(farthest-side, #30d5c8 94%, #0000) top/8px 8px no-repeat,
+      conic-gradient(#0000 30%, #30d5c8);
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      #0000 calc(100% - 5px),
+      #000 0
+    );
+    animation: l13 1s infinite linear;
+  }
+  @keyframes l13 {
+    100% {
+      transform: rotate(1turn);
+    }
+  }
 }
