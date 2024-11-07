@@ -122,9 +122,9 @@
       "
       class="iconInTextBox"
       [svgIcon]="hide ? 'visibilityOff' : 'visibilityOn'"
-      (mousedown)="hide=false"
-      (mouseup)="hide=true"
-      (mouseout)="hide=true"
+      (mousedown)="hide = false"
+      (mouseup)="hide = true"
+      (mouseout)="hide = true"
     ></mat-icon>
 
     <mat-icon
@@ -139,7 +139,7 @@
               REV_VAL_REPRESENTATION['COPY_TEXTBOX']))
       "
       class="iconInTextBox"
-      [ngClass]="{'disabled':magicModeEnabled}"
+      [ngClass]="{ disabled: magicModeEnabled }"
       [svgIcon]="'copy'"
       (click)="copyClicked(element)"
     ></mat-icon>

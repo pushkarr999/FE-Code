@@ -257,12 +257,11 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     const expectedLength = 23;
     const formatRegex =
       /^(\d{2})\/(\d{2})\/(\d{4}), (0[1-9]|1[0-2]):(0[0-9]|[1-5][0-9]):(0[0-9]|[1-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
-      console.log('emptydate',date,date.length == 0)
-    if(date.length==0){
-        this.validatedDate = true;
-        console.log('inside emptydate')
-      }
-    else if (date.length == expectedLength && formatRegex.test(date)) {
+    console.log('emptydate', date, date.length == 0);
+    if (date.length == 0) {
+      this.validatedDate = true;
+      console.log('inside emptydate');
+    } else if (date.length == expectedLength && formatRegex.test(date)) {
       this.validatedDate = true;
       // Split the date and time components
       this.formattedDateTime = date;
@@ -298,8 +297,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
         seconds,
         period,
       );
-    }
-     else {
+    } else {
       this.validatedDate = false;
     }
   }

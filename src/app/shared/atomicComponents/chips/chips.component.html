@@ -92,16 +92,18 @@
       chips.length > 0
     "
   >
-    <div *ngFor="let chip of chips" class="custom-chips"     [ngClass]="{
-      'hovered': isHovered &&(element['1240']?.valRepresentation != 8), 
-      'active': isActive && (element['1240']?.valRepresentation != 8)  
-    }"
+    <div
+      *ngFor="let chip of chips"
+      class="custom-chips"
+      [ngClass]="{
+        hovered: isHovered && element['1240']?.valRepresentation != 8,
+        active: isActive && element['1240']?.valRepresentation != 8,
+      }"
       (mouseover)="isHovered = true"
       (mouseout)="isHovered = false"
       (mousedown)="isActive = true"
       (mouseup)="isActive = false"
     >
-     
       <mat-icon
         class="iconStyle onlineIcon"
         mat-icon-button

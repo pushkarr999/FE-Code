@@ -11,14 +11,13 @@ export class MagicToggleComponent {
   @Input() element!: FieldInterface;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
 
-  ngOnInit(){
-    if(this.element.fValue == null || this.element.fValue == undefined ){
-      this.element.fValue = false
+  ngOnInit() {
+    if (this.element.fValue == null || this.element.fValue == undefined) {
+      this.element.fValue = false;
     }
   }
 
-  toggle(){
-    if(this.element.canEdit)
-    this.element.fValue = !this.element.fValue;
+  toggle() {
+    if (this.element.canEdit) this.element.fValue = !this.element.fValue;
   }
 }

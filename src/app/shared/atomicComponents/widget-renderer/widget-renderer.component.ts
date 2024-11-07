@@ -49,10 +49,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   ) {}
   getObjectValues(obj: any): any[] {
     // return policy as array
-    if (obj != undefined){ 
-      console.log("Object values in widget renderer", Object.values(obj)) 
-      return Object.values(obj);}
-    else {return [];}
+    if (obj != undefined) {
+      console.log('Object values in widget renderer', Object.values(obj));
+      return Object.values(obj);
+    } else {
+      return [];
+    }
   }
 
   setBodyHeight() {
@@ -72,8 +74,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnInit() {
-    console.log("Body element in widget renderer", this.element.body)
-    
+    console.log('Body element in widget renderer', this.element.body);
+
     let widgetData = this.commonService.getWidgetData()[this.policy._id];
     if (widgetData) {
       console.log('$widgetData ', widgetData);

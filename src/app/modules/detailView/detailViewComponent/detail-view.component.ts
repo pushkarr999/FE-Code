@@ -145,9 +145,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     acceptWidgets: function (el) {
       let id = el.getAttribute('id') || '0';
       let contentElement = el.querySelector('.grid-stack-content');
-        let gridId: string = contentElement
-          ? contentElement.id
-          : '';
+      let gridId: string = contentElement ? contentElement.id : '';
       return id == 'components' && gridId == '1';
     },
     draggable: {
@@ -1360,8 +1358,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 5;
 
-      console.log("This is the container object",containerObject);
-      
+      console.log('This is the container object', containerObject);
     });
 
     // this.isBodyLoading = false;
@@ -1419,8 +1416,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       const maxHeight = Math.max(output.maxHeight[0], output.maxHeight[1]);
       containerObject['1240'].layout.rows = Math.ceil(maxHeight * 1.5) + 3;
 
-      console.log("This is the container object",containerObject);
-      
+      console.log('This is the container object', containerObject);
+
       this.genericContainerHeight = maxHeight * 1.5 * 16 + 48;
     });
   }

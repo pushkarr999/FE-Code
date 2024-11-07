@@ -107,7 +107,7 @@ export class ListViewComponent implements OnInit {
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
   collection!: string;
   viewMapKey!: string;

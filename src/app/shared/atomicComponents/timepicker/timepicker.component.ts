@@ -180,9 +180,15 @@ export class TimepickerComponent implements ControlValueAccessor {
   validateInput(field: string, event: any) {
     // Get the value entered in the input field
     let value: string = event.target.value;
-    const num = parseInt(value, 10);  // Parse the string into an integer
+    const num = parseInt(value, 10); // Parse the string into an integer
 
-    if (value.length == 2 || (field == 'hours' && Number.isInteger(num) && num.toString() === value && value >= '2')) {
+    if (
+      value.length == 2 ||
+      (field == 'hours' &&
+        Number.isInteger(num) &&
+        num.toString() === value &&
+        value >= '2')
+    ) {
       switch (field) {
         case 'hours':
           this.minutesInput.nativeElement.click();
@@ -273,10 +279,10 @@ export class TimepickerComponent implements ControlValueAccessor {
       .split(':')
       .map((part) => String(part).padStart(2, '0'))
       .join(':');
-      if((/^(AM|Am|aM|am|PM|Pm|pM|pm)/).test(period)){
-        period = period.slice(0,2)
-        console.log('timeperiods',period)
-      }
+    if (/^(AM|Am|aM|am|PM|Pm|pM|pm)/.test(period)) {
+      period = period.slice(0, 2);
+      console.log('timeperiods', period);
+    }
     const formattedTimestring = `${formattedTime} ${period.toUpperCase()}`;
     this.onChange(formattedTimestring);
   }

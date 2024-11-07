@@ -347,6 +347,12 @@ export class FilterComponent {
     console.log('Filter value in component ', this.filter);
   }
   ngOnDestroy() {
+    this.cleanUpSubscription();
+  }
+
+  cleanUpSubscription() {
+    this.activatedRouteSubscription &&
+      this.activatedRouteSubscription.unsubscribe();
     this.updateSubscription && this.updateSubscription.unsubscribe();
     this.pageListenerSubscription &&
       this.pageListenerSubscription.unsubscribe();

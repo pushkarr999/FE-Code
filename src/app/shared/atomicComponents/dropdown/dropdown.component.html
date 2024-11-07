@@ -101,7 +101,11 @@
         [placeholder]="
           element.placeHolder != undefined ? element.placeHolder + '' : ''
         "
-        [multiple]="element.type == 6 || element.type == 8 || element['1240'].valRepresentation == 39"
+        [multiple]="
+          element.type == 6 ||
+          element.type == 8 ||
+          element['1240'].valRepresentation == 39
+        "
         disableRipple
       >
         <mat-option

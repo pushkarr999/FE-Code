@@ -74,9 +74,13 @@ export class DropdownComponent
         this.selectedCollection = params['collection'];
       }
     });
-    if (Array.isArray(this.element.fValue) || this.element.type == 6 || this.element.type == 8) {
-      console.log("Coming into else");
-      
+    if (
+      Array.isArray(this.element.fValue) ||
+      this.element.type == 6 ||
+      this.element.type == 8
+    ) {
+      console.log('Coming into else');
+
       this.idFvalue = structuredClone(this.element.fValue).map(
         (item: { _id: any }) => {
           return item._id;
@@ -84,8 +88,8 @@ export class DropdownComponent
       );
 
       //assign empty if already undefined
-      if(this.idFvalue == null || this.idFvalue == undefined){
-        this.idFvalue = []
+      if (this.idFvalue == null || this.idFvalue == undefined) {
+        this.idFvalue = [];
       }
     } else {
       this.idFvalue = structuredClone(this.element.fValue);
@@ -277,19 +281,21 @@ export class DropdownComponent
               (item: { _id: any; [key: string]: any }) => {
                 if (item._id) {
                   // Find the key that is not `_id`
-                  const otherKey = Object.keys(item).find((key) => key !== '_id');
+                  const otherKey = Object.keys(item).find(
+                    (key) => key !== '_id',
+                  );
                   const labelValue = otherKey ? item[otherKey] : 'name';
-            
+
                   return {
                     key: item._id,
                     _id: item._id,
-                    label: labelValue  // Use the dynamically found key's value as `label`
+                    label: labelValue, // Use the dynamically found key's value as `label`
                   };
                 } else {
                   // If `_id` is missing, return item as-is or handle it differently
                   return item;
                 }
-              }
+              },
             );
             element.valueOptions = result.result.data.listTable;
 
@@ -363,8 +369,10 @@ export class DropdownComponent
     });
   }
   callDropDownCta(event: MatSelectChange, dropdown: FieldInterface) {
-    
-    if((this.element.type == 6 || this.element.type == 8) && this.idFvalue == undefined){
+    if (
+      (this.element.type == 6 || this.element.type == 8) &&
+      this.idFvalue == undefined
+    ) {
       this.idFvalue = [];
     }
     // console.log(

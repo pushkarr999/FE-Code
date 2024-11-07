@@ -1,4 +1,4 @@
-import { Component, Inject, SimpleChanges } from '@angular/core';
+import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -6,6 +6,7 @@ import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { FilterComponent } from '../filter/filter.component';
 
 @Component({
   selector: 'app-add-recource-modal',
@@ -13,6 +14,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./add-recource-modal.component.scss'],
 })
 export class AddRecourceModalComponent {
+  @ViewChild('searchBar') searchBar!: FilterComponent; //Child reference for filter component
   groupByPaginationSubscription!: Subscription;
   getSearchTextSubscription!: Subscription;
   collectionTitle!: string;
@@ -355,8 +357,8 @@ export class AddRecourceModalComponent {
           },
         };
       } else {
-        console.log("Enetered in Else");
-        
+        console.log('Enetered in Else');
+
         addBtn['cta'] = {
           click: {
             type: 0,
@@ -369,6 +371,8 @@ export class AddRecourceModalComponent {
           },
         };
       }
+      if (this.searchBar && this.searchBar.cleanUpSubscription)
+        this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
       this.commonService.callCta(addBtn);
       this.dialogRef.close();
     }

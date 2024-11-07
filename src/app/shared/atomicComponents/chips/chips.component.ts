@@ -20,7 +20,6 @@ export class ChipsComponent implements OnChanges {
   @Input() tableInput!: any;
   @Output() chipRemoved = new EventEmitter<string>();
 
-
   isHovered: boolean = false;
   isActive: boolean = false;
 

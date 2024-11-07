@@ -181,10 +181,14 @@ export class TabsComponent implements AfterViewInit {
     //checks if ui-builder has a tab and sets the rows of the height properly
     //we can check by gridKey as tabs are only allowed on the top level of viewMaps
     //screen size might come here later
-    let containerKey = Object.keys(this.element.childs[this.activeTabKey]['1240'].childs)
-    let containerRows = this.element.childs[this.activeTabKey]['1240']
-    .childs[containerKey[0]]['1240'].layout.rows
-    this.element.layout.rows = containerRows + 4
+    let containerKey = Object.keys(
+      this.element.childs[this.activeTabKey]['1240'].childs,
+    );
+    let containerRows =
+      this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
+        '1240'
+      ].layout.rows;
+    this.element.layout.rows = containerRows + 4;
 
     //-----------------------define all the icons necessary for paginator
     this.moveIcon = {
@@ -824,10 +828,14 @@ export class TabsComponent implements AfterViewInit {
     //checks if ui-builder has a tab and sets the rows of the height properly
     //we can check by gridKey as tabs are only allowed on the top level of viewMaps
     //screen size might come here later
-    let containerKey = Object.keys(this.element.childs[this.activeTabKey]['1240'].childs)
-    let containerRows = this.element.childs[this.activeTabKey]['1240']
-    .childs[containerKey[0]]['1240'].layout.rows
-    this.element.layout.rows = containerRows + 4
+    let containerKey = Object.keys(
+      this.element.childs[this.activeTabKey]['1240'].childs,
+    );
+    let containerRows =
+      this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
+        '1240'
+      ].layout.rows;
+    this.element.layout.rows = containerRows + 4;
 
     console.log('Active tab keyy', this.activeTabKey);
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
@@ -872,10 +880,14 @@ export class TabsComponent implements AfterViewInit {
       //checks if ui-builder has a tab and sets the rows of the height properly
       //we can check by gridKey as tabs are only allowed on the top level of viewMaps
       //screen size might come here later
-      let containerKey = Object.keys(this.element.childs[this.activeTabKey]['1240'].childs)
-      let containerRows = this.element.childs[this.activeTabKey]['1240']
-      .childs[containerKey[0]]['1240'].layout.rows
-    this.element.layout.rows = containerRows + 4
+      let containerKey = Object.keys(
+        this.element.childs[this.activeTabKey]['1240'].childs,
+      );
+      let containerRows =
+        this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
+          '1240'
+        ].layout.rows;
+      this.element.layout.rows = containerRows + 4;
       console.log('Active tab keyy', this.activeTabKey);
       this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
       this.changeTabPolicy();
@@ -1440,11 +1452,15 @@ export class TabsComponent implements AfterViewInit {
               //checks if ui-builder has a tab and sets the rows of the height properly
               //we can check by gridKey as tabs are only allowed on the top level of viewMaps
               //screen size might come here later
-              let containerKey = Object.keys(this.element.childs[this.activeTabKey]['1240'].childs)
-              let containerRows = this.element.childs[this.activeTabKey]['1240']
-              .childs[containerKey[0]]['1240'].layout.rows
-              this.element.layout.rows = containerRows + 4
-              
+              let containerKey = Object.keys(
+                this.element.childs[this.activeTabKey]['1240'].childs,
+              );
+              let containerRows =
+                this.element.childs[this.activeTabKey]['1240'].childs[
+                  containerKey[0]
+                ]['1240'].layout.rows;
+              this.element.layout.rows = containerRows + 4;
+
               this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(
                 ToasterComponent,

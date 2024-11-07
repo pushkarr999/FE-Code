@@ -73,7 +73,11 @@
     <!-- <mat-radio-group>
         </mat-radio-group> -->
     <!-- Multi Radio -->
-    <mat-radio-group class="options" [(ngModel)]="element.fValue" *ngIf="element.type != 0">
+    <mat-radio-group
+      class="options"
+      [(ngModel)]="element.fValue"
+      *ngIf="element.type != 0"
+    >
       <mat-radio-button
         class="unitOption"
         [value]="option.key"

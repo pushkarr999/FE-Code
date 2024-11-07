@@ -623,7 +623,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
       this.commonService.setWidgetPolicies(this.widgetsViewMapPerCard);
       this.mockSecondRead(data);
-          });
+    });
   }
 
   mockSecondRead(data: any) {
@@ -710,16 +710,16 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
                 );
                 // options.series.data = read.body.result.data[field.key];
                 this.widgetData[widgetCard._id] = options;
-                console.log("WidgetCard id in graphical view", widgetCard._id)
+                console.log('WidgetCard id in graphical view', widgetCard._id);
                 insertOptionsAndDataIntoWidget(
                   widgetCardViewMap.view.body,
                   field.key,
                   options,
                 );
                 this.isHeaderLoading = false;
-                
+
                 this.isBodyLoading = false;
-                this.commonService.setWidgetCardId(widgetCard._id)
+                this.commonService.setWidgetCardId(widgetCard._id);
                 console.log(
                   'This is output of mock second read',
                   read,

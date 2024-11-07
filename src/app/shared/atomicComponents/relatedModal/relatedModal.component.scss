@@ -135,7 +135,7 @@
       border-bottom: 1px solid #6b7076;
       cursor: pointer;
     }
-    
+
     .relationalButton {
       display: flex;
       width: 4rem;
@@ -343,20 +343,17 @@
   cursor: pointer;
 }
 
-
 .labelContainer:hover {
   background-color: #434345;
 }
 
-
-.emptyState{
+.emptyState {
   position: absolute;
   top: 50%;
   right: 43%;
   color: #fff;
   font-size: 12px;
 }
-
 
 .loaderArea {
   flex-grow: 2;

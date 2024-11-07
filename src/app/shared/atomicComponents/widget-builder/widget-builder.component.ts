@@ -28,8 +28,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   templateUrl: './widget-builder.component.html',
   styleUrls: ['./widget-builder.component.scss'],
 })
-export class WidgetBuilderComponent 
-  implements OnInit, OnDestroy,OnChanges, AfterViewInit
+export class WidgetBuilderComponent
+  implements OnInit, OnDestroy, OnChanges, AfterViewInit
 {
   @Input() option: EChartsOption = {};
   @Input() resourceId: string = '';
@@ -61,7 +61,7 @@ export class WidgetBuilderComponent
     private snackBar: MatSnackBar,
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
-    console.log("Change triggered in widget builder ")
+    console.log('Change triggered in widget builder ');
     // const widgetCardIdFromGV$=this.commonService.getWidgetCardId().subscribe((widgetCardIdFromGV)=>{
     //   console.log("widgetCard id in widget builder", widgetCardIdFromGV)
     //   if(this.widgetCardId && widgetCardIdFromGV&& this.widgetCardId==widgetCardIdFromGV){
@@ -73,7 +73,7 @@ export class WidgetBuilderComponent
   }
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ', this.widgetData);
-    this.option=this.widgetData.options
+    this.option = this.widgetData.options;
     console.log(
       '$widgetBuilder Init This is the matchWIDGTE ',
       this.widgetData,
@@ -94,7 +94,6 @@ export class WidgetBuilderComponent
     //     },1000)
     //   }
     // })
-
 
     console.log('');
     this.ctaListener = this.commonService
@@ -131,14 +130,15 @@ export class WidgetBuilderComponent
         }
       });
   }
-  loadData(widgetCardIdFromGV:any):void{
+  loadData(widgetCardIdFromGV: any): void {
     if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
       try {
         this.widget = echarts.init(this.widgetHTMLElement);
         this.option = this.widgetData.options;
         console.log(
           '$widget options ',
-          this.widgetCardId,widgetCardIdFromGV,
+          this.widgetCardId,
+          widgetCardIdFromGV,
           this.option,
           !Array.isArray(this.option.series),
         );
@@ -151,11 +151,15 @@ export class WidgetBuilderComponent
           typeof this.option.series == 'object' &&
           (this.option?.series as any).data?.length == 0
         ) {
-
           throw new Error('Widget options undefined');
         } else {
           this.widget.setOption(this.option);
-          console.log('Widget options set ', this.option,this.widget,this.widget.setOption(this.option));
+          console.log(
+            'Widget options set ',
+            this.option,
+            this.widget,
+            this.widget.setOption(this.option),
+          );
         }
         // if (
         //   this.option &&
@@ -198,16 +202,23 @@ export class WidgetBuilderComponent
     this.widgetHTMLElement = document.getElementById(
       'widget' + this.widgetCardId,
     ) as HTMLElement;
-    console.log("WidgetCard id in widget builder", this.widgetCardId)
+    console.log('WidgetCard id in widget builder', this.widgetCardId);
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
-    const widgetCardIdFromGV$=this.commonService.getWidgetCardId().subscribe((widgetCardIdFromGV)=>{
-      console.log("widgetCard id in widget builder", widgetCardIdFromGV)
-      if(this.widgetCardId && widgetCardIdFromGV&& this.widgetCardId==widgetCardIdFromGV){
-        console.log("Ids matched in afterviewinit")
-        setTimeout(() => {this.loadData(widgetCardIdFromGV)
-        },500)
-      }
-    })
+    const widgetCardIdFromGV$ = this.commonService
+      .getWidgetCardId()
+      .subscribe((widgetCardIdFromGV) => {
+        console.log('widgetCard id in widget builder', widgetCardIdFromGV);
+        if (
+          this.widgetCardId &&
+          widgetCardIdFromGV &&
+          this.widgetCardId == widgetCardIdFromGV
+        ) {
+          console.log('Ids matched in afterviewinit');
+          setTimeout(() => {
+            this.loadData(widgetCardIdFromGV);
+          }, 500);
+        }
+      });
     // setTimeout(() => {
     //   if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
     //     try {
