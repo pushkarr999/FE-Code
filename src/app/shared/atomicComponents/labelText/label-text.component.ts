@@ -22,18 +22,18 @@ export class LabelTextComponent implements OnInit {
     console.log('element in label text component', this.item);
 
     if (
-      this.item.label &&
-      this.item.label.length > 25 &&
+      this.item.name &&
+      this.item.name.length > 25 &&
       !this.item.skipValidation &&
       this.item.elementType == 7
     ) {
-      this.item.label = this.item.label.substring(0, 157) + '...';
+      this.item.name = this.item.name.substring(0, 157) + '...';
     } else if (
-      this.item.label &&
-      this.item.label.length > 25 &&
+      this.item.name &&
+      this.item.name.length > 25 &&
       !this.item.skipValidation
     ) {
-      this.item.label = this.item.label.substring(0, 22) + '...';
+      this.item.name = this.item.name.substring(0, 22) + '...';
     }
   }
 
@@ -44,7 +44,7 @@ export class LabelTextComponent implements OnInit {
       verticalPosition: 'top',
       data: {
         isSuccess: true,
-        title: label + ' copied to clipboard!!',
+        title: name + ' copied to clipboard!!',
       },
     });
   }

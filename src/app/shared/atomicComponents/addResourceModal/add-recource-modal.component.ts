@@ -23,7 +23,7 @@ export class AddRecourceModalComponent {
     private backendService: BackendService,
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   displayedColumns: string[] = ['check'];
@@ -67,7 +67,7 @@ export class AddRecourceModalComponent {
     // },
     valRepresentation: 2,
     fIcon: 'modalcross',
-    label: '',
+    name: '',
     visibility: 1,
     canEdit: false,
     stroke: false,
@@ -92,7 +92,7 @@ export class AddRecourceModalComponent {
       rows: 2,
       cols: 2,
     },
-    label: 'Devices',
+    name: 'Devices',
     itemCount: 150,
     itemPerPage: 20,
     pageNumber: 1,
@@ -116,7 +116,7 @@ export class AddRecourceModalComponent {
       'font-family': 'Poppins',
       stroke: '#326EE9 !important',
     },
-    label: 'Add',
+    name: 'Add',
     cta: {
       click: {
         type: 1,
@@ -197,11 +197,11 @@ export class AddRecourceModalComponent {
       if (this.collectionTitle.endsWith('s')) {
         this.collectionTitle = this.collectionTitle.slice(
           0,
-          this.collectionTitle.length - 1,
+          this.collectionTitle.length - 1
         );
       }
     }
-    this.filterElement.label = this.collectionTitle;
+    this.filterElement.name = this.collectionTitle;
     let collection = this.data['collection'];
 
     if (!this.data['isFieldList']) {
@@ -239,10 +239,12 @@ export class AddRecourceModalComponent {
 
     if (!this.data['isFieldList']) {
       listPayload.fields.listTable['name'] = 1;
-      listPayload.fields.listTable['query'] =
-        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`;
-      listPayload.fields.paginator['query'] =
-        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`;
+      listPayload.fields.listTable[
+        'query'
+      ] = `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`;
+      listPayload.fields.paginator[
+        'query'
+      ] = `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`;
     } else {
       let url = this.router.url;
       const match = url.match(/\/([^\/?#]+)/);
@@ -250,26 +252,30 @@ export class AddRecourceModalComponent {
         let view = match[1];
         let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
         let magicNavExistingFieldsQuery: any = navbarComponents[2];
-        listPayload.fields.listTable['label'] = 1;
+        listPayload.fields.listTable['name'] = 1;
         listPayload.fields.listTable['key'] = 1;
         listPayload.fields.listTable['type'] = 1;
         listPayload.fields.listTable['typeId'] = 1;
         listPayload.collection = 'fields';
-        listPayload.fields.listTable['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
-        listPayload.fields.paginator['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
+        listPayload.fields.listTable[
+          'query'
+        ] = `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
+        listPayload.fields.paginator[
+          'query'
+        ] = `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
       }
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
     }
 
     if (this.searchText && this.searchText.length > 0) {
       if (!this.data['isFieldList']) {
-        listPayload.fields.listTable['search'] =
-          `name regex '${this.searchText}'`;
+        listPayload.fields.listTable[
+          'search'
+        ] = `name regex '${this.searchText}'`;
       } else {
-        listPayload.fields.listTable['search'] =
-          `label regex '${this.searchText}'`;
+        listPayload.fields.listTable[
+          'search'
+        ] = `name regex '${this.searchText}'`;
       }
     }
     this.isLoading = true;
@@ -301,14 +307,14 @@ export class AddRecourceModalComponent {
         console.log(
           'response from readd:',
           this.page_element,
-          this.filterElement,
+          this.filterElement
         );
 
         this.isLoading = false;
       },
       (error: any) => {
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -328,9 +334,9 @@ export class AddRecourceModalComponent {
       this.singleSelectedElement != null
         ? {
             key: this.singleSelectedElement._id,
-            label: this.singleSelectedElement.name,
+            name: this.singleSelectedElement.name,
           }
-        : null,
+        : null
     );
     console.log('This is clicked', element);
   }

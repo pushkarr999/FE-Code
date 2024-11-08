@@ -10,17 +10,11 @@
     </p>
   </div>
   <div class="actionBox">
-    <app-auth-textbox
-      (fieldStatus)="gotStatus($event)"
-      (change)="onValueChanged($event, emailElement)"
-      [element]="emailElement"
-    ></app-auth-textbox>
+    <app-auth-textbox (fieldStatus)="gotStatus($event)" (change)="onValueChanged($event, emailElement)"
+      [element]="emailElement"></app-auth-textbox>
     <!-- <mat-error *ngIf="isEmailInvalid" class="matError">Invalid Email Format</mat-error> -->
 
-    <app-auth-button
-      [isLoading]="isLoading"
-      [element]="{ label: 'Send link', canEdit: true }"
-      (click)="signInWithLink(emailElement, isEmailInvalid)"
-    ></app-auth-button>
+    <app-auth-button [isLoading]="isLoading" [element]="{ name: 'Send link', canEdit: true }"
+      (click)="signInWithLink(emailElement, isEmailInvalid)"></app-auth-button>
   </div>
 </div>

@@ -29,7 +29,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<PopupComponent>,
     private commonService: CommonService,
-    private backendService: BackendService,
+    private backendService: BackendService
   ) {}
   noOfColumns: number = 30;
   fixedRowHeight: number = 16;
@@ -65,7 +65,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     },
     valRepresentation: 28,
     fIcon: 'edit theme',
-    label: this.title,
+    name: this.title,
     cta: {
       click: {
         type: 1,
@@ -141,7 +141,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     },
     valRepresentation: 28,
     fIcon: 'edit theme',
-    label: this.title,
+    name: this.title,
     cta: {
       click: {
         type: 1,
@@ -212,7 +212,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     // },
     valRepresentation: 2,
     fIcon: 'modalcross',
-    label: '',
+    name: '',
     visibility: 1,
     canEdit: false,
     stroke: false,
@@ -233,7 +233,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     // },
     valRepresentation: 2,
     fIcon: 'modalcross',
-    label: '',
+    name: '',
     visibility: 1,
     canEdit: false,
     stroke: false,
@@ -262,7 +262,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     },
     valRepresentation: 2,
     fIcon: this.buttonIcon,
-    label: this.buttonLabel,
+    name: this.buttonLabel,
     cta: {
       click: {
         type: 0,
@@ -411,7 +411,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     console.log(
       'element data in pop up component',
       this.headerPolicy,
-      this.elementData,
+      this.elementData
     );
     this.magicModeEnabled = this.commonService.getMagicMode();
   }
@@ -604,7 +604,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
       console.log('NEWCODEE', newCode);
     } else if (this.elementData.elementType == 7) {
       // delete
-      this.dialogRef.close(this.elementData.type);
+      this.dialogRef.close(this.elementData.fType);
     }
   }
 

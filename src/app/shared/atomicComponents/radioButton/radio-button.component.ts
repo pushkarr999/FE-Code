@@ -11,7 +11,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class RadioButtonComponent {
   @Input() magicModeEnabled!: boolean;
   @Input() element: FieldInterface = {
-    label: 'mainLabel',
+    name: 'mainLabel',
     canEdit: true,
     fValue: '',
     valueOptions: [
@@ -58,12 +58,12 @@ export class RadioButtonComponent {
   ngOnInit() {
     this.magicModeEnabled = this.commonService.getMagicMode();
 
-    // if(this.element.valueType == 0 && this.element.type == 0 && (this.element.fValue == null || this.element.fValue == undefined)){
+    // if(this.element.valueType == 0 && this.element.fType == 0 && (this.element.fValue == null || this.element.fValue == undefined)){
     //   this.element.fValue = false
     // }
 
     //indicating a boolean field
-    // if (this.element.valueType == 0 && this.element.type == 0) {
+    // if (this.element.valueType == 0 && this.element.fType == 0) {
     //   this.element.valueOptions = [
     //     {
     //       key: true,

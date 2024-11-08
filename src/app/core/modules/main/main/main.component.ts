@@ -44,7 +44,11 @@ import {
 } from 'src/app/utilities/helpers';
 
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
-import { VIEW_URL_ENUM } from 'src/app/utilities/constants/constants';
+import {
+  CTA_TYPE_ENUM,
+  REV_TYPE_ENUM,
+  VIEW_URL_ENUM,
+} from 'src/app/utilities/constants/constants';
 import { Subscription } from 'rxjs';
 import { LoginComponent } from '../../auth/login/login.component';
 
@@ -65,7 +69,7 @@ export class MainComponent {
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private backendService: BackendService,
-    private location: Location,
+    private location: Location
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
@@ -122,7 +126,7 @@ export class MainComponent {
           fValue: true,
           canEdit: true,
           // visibility: 1,
-          // label: 'Edit Mode',
+          // name: 'Edit Mode',
           valRepresentation: 19,
           visible: {
             isVisible: true,
@@ -183,7 +187,7 @@ export class MainComponent {
                   rows: 2,
                   cols: 1,
                 },
-                label: 'Exit',
+                name: 'Exit',
                 key: 'Text123',
                 cta: {
                   click: {
@@ -224,7 +228,7 @@ export class MainComponent {
           },
           childs: {
             components: {
-              label: 'Components',
+              name: 'Components',
               key: 'componentTabs',
               childs: {
                 COMPONENTS_TEXT: {
@@ -242,7 +246,7 @@ export class MainComponent {
                       cols: 11,
                     },
                     key: 'componentsText',
-                    label: 'Components',
+                    name: 'Components',
                     theme: {
                       'font-weight': '500',
                       'font-size': '12px',
@@ -265,7 +269,7 @@ export class MainComponent {
                       cols: 5,
                     },
                     fIcon: 'form',
-                    label: 'Form',
+                    name: 'Form',
                     key: 'Text123',
                     theme: {
                       color: 'blue',
@@ -275,7 +279,7 @@ export class MainComponent {
                         type: 3,
                         dbConfig: {
                           source: 'devices',
-                          index: false,
+                          idex: false,
                           dbType: 0,
                         },
                       },
@@ -330,7 +334,7 @@ export class MainComponent {
                     //         rows: 3,
                     //         cols: 1,
                     //       },
-                    //       label: 'Form',
+                    //       name: 'Form',
                     //       key: 'Text123',
                     //       theme: {
                     //         'font-size': '12px',
@@ -359,7 +363,7 @@ export class MainComponent {
                       rows: 6,
                       cols: 5,
                     },
-                    label: 'Container',
+                    name: 'Container',
                     key: 'Text123',
                     fIcon: 'container',
                     theme: {
@@ -401,7 +405,7 @@ export class MainComponent {
                             rows: 3,
                             cols: 1,
                           },
-                          label: 'Container',
+                          name: 'Container',
 
                           theme: {
                             'font-size': '12px',
@@ -446,7 +450,7 @@ export class MainComponent {
                       cols: 11,
                     },
                     key: 'fieldTypesText',
-                    label: 'Field Types',
+                    name: 'Field Types',
                     theme: {
                       'font-weight': '500',
                       'font-size': '12px',
@@ -470,7 +474,7 @@ export class MainComponent {
                       rows: 5,
                       cols: 5,
                     },
-                    label: 'Integer',
+                    name: 'Integer',
                     key: 'Text123',
                     theme: {
                       color: 'blue',
@@ -480,7 +484,7 @@ export class MainComponent {
                         type: 1,
                         dbConfig: {
                           source: 'devices',
-                          index: false,
+                          idex: false,
                           dbType: 0,
                         },
                       },
@@ -490,7 +494,7 @@ export class MainComponent {
                         isVisible: true,
                         '1240': {
                           valRepresentation: 11,
-                          label: 'Search',
+                          name: 'Search',
                           visible: {
                             isVisible: true,
                           },
@@ -536,7 +540,7 @@ export class MainComponent {
                     //         rows: 3,
                     //         cols: 1,
                     //       },
-                    //       label: 'Integer',
+                    //       name: 'Integer',
                     //       key: 'Text123',
                     //       theme: {
                     //         'font-size': '12px',
@@ -565,7 +569,7 @@ export class MainComponent {
                       cols: 5,
                     },
                     fIcon: 'float',
-                    label: 'Float',
+                    name: 'Float',
                     key: 'Text123',
                     theme: {
                       color: 'blue',
@@ -575,7 +579,7 @@ export class MainComponent {
                         type: 2,
                         dbConfig: {
                           source: 'devices',
-                          index: false,
+                          idex: false,
                           dbType: 0,
                         },
                       },
@@ -585,7 +589,7 @@ export class MainComponent {
                         isVisible: true,
                         '1240': {
                           valRepresentation: 11,
-                          label: 'Search',
+                          name: 'Search',
                           visible: {
                             isVisible: true,
                           },
@@ -631,7 +635,7 @@ export class MainComponent {
                     //         rows: 3,
                     //         cols: 1,
                     //       },
-                    //       label: 'Float',
+                    //       name: 'Float',
                     //       key: 'Text123',
                     //       theme: {
                     //         'font-size': '12px',
@@ -660,7 +664,7 @@ export class MainComponent {
                       rows: 5,
                       cols: 5,
                     },
-                    label: 'String',
+                    name: 'String',
                     key: 'Text123',
                     theme: {
                       color: 'blue',
@@ -670,7 +674,7 @@ export class MainComponent {
                         type: 3,
                         dbConfig: {
                           source: 'devices',
-                          index: false,
+                          idex: false,
                           dbType: 0,
                         },
                       },
@@ -680,7 +684,7 @@ export class MainComponent {
                         isVisible: true,
                         '1240': {
                           valRepresentation: 0,
-                          label: 'Search',
+                          name: 'Search',
                           visible: {
                             isVisible: true,
                           },
@@ -725,7 +729,7 @@ export class MainComponent {
                     //         rows: 3,
                     //         cols: 1,
                     //       },
-                    //       label: 'String',
+                    //       name: 'String',
                     //       key: 'Text123',
                     //       theme: {
                     //         'font-size': '12px',
@@ -754,7 +758,7 @@ export class MainComponent {
                       rows: 5,
                       cols: 5,
                     },
-                    label: 'Boolean',
+                    name: 'Boolean',
                     fIcon: 'boolean',
                     key: 'Text123',
                     theme: {
@@ -765,7 +769,7 @@ export class MainComponent {
                         type: 0,
                         dbConfig: {
                           source: 'devices',
-                          index: false,
+                          idex: false,
                           dbType: 0,
                         },
                       },
@@ -775,7 +779,7 @@ export class MainComponent {
                         isVisible: true,
                         '1240': {
                           valRepresentation: 6,
-                          label: 'Search',
+                          name: 'Search',
                           visible: {
                             isVisible: true,
                           },
@@ -820,7 +824,7 @@ export class MainComponent {
                     //         rows: 3,
                     //         cols: 1,
                     //       },
-                    //       label: 'Boolean',
+                    //       name: 'Boolean',
                     //       key: 'Text123',
                     //       theme: {
                     //         'font-size': '12px',
@@ -849,7 +853,7 @@ export class MainComponent {
                       cols: 5,
                     },
                     fIcon: 'datetime',
-                    label: 'Date and Time',
+                    name: 'Date and Time',
                     key: 'Text123',
                     theme: {
                       color: 'blue',
@@ -859,7 +863,7 @@ export class MainComponent {
                         type: 5,
                         dbConfig: {
                           source: 'devices',
-                          index: false,
+                          idex: false,
                           dbType: 0,
                         },
                       },
@@ -869,7 +873,7 @@ export class MainComponent {
                         isVisible: true,
                         '1240': {
                           valRepresentation: 18,
-                          label: 'Search',
+                          name: 'Search',
                           visible: {
                             isVisible: true,
                           },
@@ -914,7 +918,7 @@ export class MainComponent {
                     //         rows: 3,
                     //         cols: 1,
                     //       },
-                    //       label: 'Date and Time',
+                    //       name: 'Date and Time',
                     //       key: 'Text123',
                     //       theme: {
                     //         'font-size': '12px',
@@ -943,7 +947,7 @@ export class MainComponent {
                       cols: 5,
                     },
                     fIcon: 'selection',
-                    label: 'Selection',
+                    name: 'Selection',
                     key: 'Text123',
                     theme: {
                       color: 'blue',
@@ -953,7 +957,7 @@ export class MainComponent {
                         type: 4,
                         dbConfig: {
                           source: 'devices',
-                          index: false,
+                          idex: false,
                           dbType: 0,
                         },
                       },
@@ -963,7 +967,7 @@ export class MainComponent {
                         isVisible: true,
                         '1240': {
                           valRepresentation: 20,
-                          label: 'Search',
+                          name: 'Search',
                           visible: {
                             isVisible: true,
                           },
@@ -1010,7 +1014,7 @@ export class MainComponent {
                             rows: 3,
                             cols: 1,
                           },
-                          label: 'Selection',
+                          name: 'Selection',
                           key: 'Text123',
                           theme: {
                             'font-size': '12px',
@@ -1027,7 +1031,7 @@ export class MainComponent {
               },
             },
             fields: {
-              label: 'Fields',
+              name: 'Fields',
               key: 'fieldTabs',
               cta: {
                 click: {
@@ -1058,7 +1062,7 @@ export class MainComponent {
                       cols: 11,
                     },
                     key: 'Text123',
-                    label: 'Search',
+                    name: 'Search',
                     theme: {
                       color: 'blue',
                     },
@@ -1341,7 +1345,7 @@ export class MainComponent {
       });
 
     this.makeFloatingWindow();
-    // this.breadcrumb = []; //{label: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
+    // this.breadcrumb = []; //{name: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     // this.commonService.setBreadcrumb(this.breadcrumb);
 
     if (this.router.url.includes('magic=true')) {
@@ -1368,10 +1372,11 @@ export class MainComponent {
     this.getCtaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
+        console.log('$CTA LISTENER ', element);
         const editMode = this.commonService.getEditMode();
         if (
           element.cta &&
-          element?.cta['click']?.type === 1 &&
+          CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
           !this.magicModeEnabled &&
           !editMode
         ) {
@@ -1381,6 +1386,18 @@ export class MainComponent {
           // '/' +
           // element?.cta['click']?.detail?.url;
           let queryParams: any = element?.cta['click']?.detail?.data?.params;
+          console.log('$queryParams', queryParams);
+          if (
+            queryParams.hasOwnProperty('collection') &&
+            typeof queryParams['collection'] === 'object'
+          ) {
+            queryParams = {
+              ...queryParams,
+              collectionId: queryParams.collection['_id'],
+              collection: queryParams.collection['key'],
+            };
+          }
+          // queryParams
           if (this.magicModeEnabled) {
             queryParams = { ...queryParams, magic: true };
           }
@@ -1388,29 +1405,20 @@ export class MainComponent {
             console.log('urlInCtaListener ', element);
             queryParams = {
               ...queryParams,
-              key: element.key,
+              tabId: element._id,
             };
             const navbarBody = this.navbarPolicy['body'];
             if (!!navbarBody) {
-              // for (let bodykey in navbarBody) {
-              //   if (navbarBody[bodykey].type === 12) {
-              //     if (element.key === this.navbarPolicy['body'][bodykey].key) {
-              //       this.navbarPolicy['body'][bodykey]['1240'].selected = true;
-              //     } else {
-              //       this.navbarPolicy['body'][bodykey]['1240'].selected = false;
-              //     }
-              //   }
-              // }
               this.navbarPolicy['body'] = this.setSelectedModel(
                 navbarBody,
-                element.key,
+                element.key
               );
             }
             this.commonService.setNavigationKey(element.key as string);
           } else {
             queryParams = {
               ...queryParams,
-              key: this.commonService.getNavigationKey(),
+              tabId: this.commonService.getNavigationKey(),
             };
           }
 
@@ -1427,11 +1435,11 @@ export class MainComponent {
             this.breadcrumb,
             url,
             queryParams,
-            this.commonService?.poppedItem[0],
+            this.commonService?.poppedItem[0]
           );
 
           //resetting breadcrumb and also checking for accordion parent then adding
-          if (element.type == 12) {
+          if (element.fType == 12) {
             console.log('setbready', url, this.commonService.poppedItem);
 
             if (
@@ -1451,19 +1459,19 @@ export class MainComponent {
               console.log(
                 'modelresetstore',
                 this.breadcrumb,
-                this.commonService.poppedItem,
+                this.commonService.poppedItem
               );
             }
 
             this.breadcrumb = [];
             this.commonService.breadcrumb = this.breadcrumb;
-            if (element.parent && element.type == 12) {
-              let accordionElement = { label: element.parent };
+            if (element.parent && element.fType == 12) {
+              let accordionElement = { name: element.parent };
               this.setBreadCrumb(accordionElement, '', {});
               console.log(
                 element,
                 'setting from cta bread',
-                structuredClone(this.commonService.breadcrumb),
+                structuredClone(this.commonService.breadcrumb)
               );
             }
 
@@ -1473,10 +1481,10 @@ export class MainComponent {
             let poppedItems: BreadcrumbInterface[] = [];
             //push 'Add Record' to breadcrumb
             this.setBreadCrumb(
-              { label: 'Add Record' },
+              { name: 'Add Record' },
               url,
               queryParams,
-              poppedItems,
+              poppedItems
             );
             // {} as BreadcrumbInterface[]
           } else {
@@ -1485,8 +1493,8 @@ export class MainComponent {
             this.setBreadCrumb(element, url, queryParams, poppedItems);
             element['stroke'] = true;
           }
-          // if (element.parent && element.type == 12) {
-          //   let accordionElement = { label: element.parent };
+          // if (element.parent && element.fType == 12) {
+          //   let accordionElement = { name: element.parent };
           //   this.setBreadCrumb(accordionElement, '', {});
           //   console.log(
           //     element,
@@ -1569,15 +1577,15 @@ export class MainComponent {
     element: any,
     url: any,
     queryParams: any,
-    popped?: BreadcrumbInterface[],
+    popped?: BreadcrumbInterface[]
   ) {
-    const crumb = { label: element.label, url: url, params: queryParams };
+    const crumb = { name: element.name, url: url, params: queryParams };
 
     this.breadcrumb = this.commonService.breadcrumb;
     console.log(
       'breadcrumb in main init',
       structuredClone(this.breadcrumb),
-      element,
+      element
     );
 
     const lastCrumb = this.breadcrumb[this.breadcrumb.length - 1];
@@ -1592,7 +1600,7 @@ export class MainComponent {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
       )
       .join('&');
   }
@@ -1609,7 +1617,7 @@ export class MainComponent {
         cols: 18,
       },
       key: 'h1Medium',
-      label: 'h1Medium-pneumonoultramicroscopicsilicovolcanoconiosis',
+      name: 'h1Medium-pneumonoultramicroscopicsilicovolcanoconiosis',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 500,
@@ -1631,7 +1639,7 @@ export class MainComponent {
         cols: 7,
       },
       key: 'h1Semibold',
-      label: 'h1-semibold',
+      name: 'h1-semibold',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 600,
@@ -1652,7 +1660,7 @@ export class MainComponent {
         cols: 7,
       },
       key: 'h2Medium',
-      label: 'h2-medium',
+      name: 'h2-medium',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 500,
@@ -1673,7 +1681,7 @@ export class MainComponent {
         cols: 7,
       },
       key: 'h2Semibold',
-      label: 'h2-semibold',
+      name: 'h2-semibold',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 600,
@@ -1694,7 +1702,7 @@ export class MainComponent {
         cols: 7,
       },
       key: 'bRegular',
-      label: 'b-regular',
+      name: 'b-regular',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 400,
@@ -1715,7 +1723,7 @@ export class MainComponent {
         cols: 7,
       },
       key: 'bMedium',
-      label: 'b-medium',
+      name: 'b-medium',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 500,
@@ -1736,7 +1744,7 @@ export class MainComponent {
         cols: 7,
       },
       key: 'bMinRegular',
-      label: 'b-mini-regular',
+      name: 'b-mini-regular',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 400,
@@ -1757,7 +1765,7 @@ export class MainComponent {
         cols: 10,
       },
       key: 'textBox',
-      label: 'enter some text',
+      name: 'enter some text',
       fValue: '',
       canEdit: true,
       theme: {},
@@ -1790,7 +1798,7 @@ export class MainComponent {
         cols: 7,
       },
       key: 'reset',
-      label: 'Reset',
+      name: 'Reset',
       theme: {
         'font-family': 'Poppins',
         'font-weight': 500,
@@ -1821,7 +1829,7 @@ export class MainComponent {
         },
         valRepresentation: 28,
         fIcon: 'devices',
-        label: 'Devices',
+        name: 'Devices',
         cta: {
           click: {
             type: 1,
@@ -1860,7 +1868,7 @@ export class MainComponent {
         },
       },
       _id: '00000303',
-      label: 'Devices',
+      name: 'Devices',
       placeholder: '',
       valueType: 0,
       valueOptions: [{}],
@@ -1885,7 +1893,7 @@ export class MainComponent {
           expr: '',
         },
       },
-      update: {
+      updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
@@ -1894,7 +1902,7 @@ export class MainComponent {
         },
       },
       onDelete: {
-        type: 0,
+        dType: 0,
         value: null,
       },
       parsing: {
@@ -1929,7 +1937,7 @@ export class MainComponent {
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        index: false,
+        idex: false,
       },
       orgs: [
         {
@@ -1937,7 +1945,7 @@ export class MainComponent {
           departments_id: '00000001',
         },
       ],
-      group: [],
+      groups: [],
       systemField: true,
       logChanges: true,
       createdBy: '00000001',
@@ -1982,7 +1990,7 @@ export class MainComponent {
         },
         valRepresentation: 0,
         fIcon: 'devices',
-        label: 'Devices',
+        name: 'Devices',
         cta: {
           click: {
             type: 1,
@@ -2021,7 +2029,7 @@ export class MainComponent {
         },
       },
       _id: '00000303',
-      label: 'Devices',
+      name: 'Devices',
       placeholder: '',
       valueType: 0,
       valueOptions: [{}],
@@ -2046,7 +2054,7 @@ export class MainComponent {
           expr: '',
         },
       },
-      update: {
+      updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
@@ -2055,7 +2063,7 @@ export class MainComponent {
         },
       },
       onDelete: {
-        type: 0,
+        dType: 0,
         value: null,
       },
       parsing: {
@@ -2090,7 +2098,7 @@ export class MainComponent {
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        index: false,
+        idex: false,
       },
       orgs: [
         {
@@ -2098,7 +2106,7 @@ export class MainComponent {
           departments_id: '00000001',
         },
       ],
-      group: [],
+      groups: [],
       systemField: true,
       logChanges: true,
       createdBy: '00000001',
@@ -2124,10 +2132,10 @@ export class MainComponent {
 
   setSelectedModel(
     navbarBody: { [key: string]: FieldInterface },
-    key?: string,
+    key?: string
   ) {
     for (let bodyKey in navbarBody) {
-      if (navbarBody[bodyKey].type === 12) {
+      if (navbarBody[bodyKey].fType === 12) {
         if (key === navbarBody[bodyKey].key) {
           navbarBody[bodyKey]['1240'].selected = true;
           navbarBody[bodyKey]['1240'].stroke = true;
@@ -2139,7 +2147,7 @@ export class MainComponent {
         if (!!navbarBody[bodyKey].childs) {
           this.setSelectedModel(
             navbarBody[bodyKey].childs as { [key: string]: FieldInterface },
-            key,
+            key
           );
           let childSelected = false;
           for (let nbodychilds in navbarBody[bodyKey].childs) {
@@ -2155,7 +2163,7 @@ export class MainComponent {
           console.log(
             'Child selected flag after loop ',
             childSelected,
-            structuredClone(navbarBody),
+            structuredClone(navbarBody)
           );
           if (!childSelected) navbarBody[bodyKey]['1240'].selected = false;
         }
@@ -2216,7 +2224,7 @@ export class MainComponent {
         // this.viewMap = result.result.data.view;
         // this.sourceCollection = result.result.data.source;
         this.commonService.setNavbarViewMap(
-          structuredClone(result.result.viewmaps[0]),
+          structuredClone(result.result.viewmaps[0])
         );
 
         const [
@@ -2245,11 +2253,11 @@ export class MainComponent {
           showAPIStatus(
             [],
             err.error & err.error.message ? err.error.message : 'Error',
-            'Load',
-          ),
+            'Load'
+          )
         );
         // this.redirectToChooseOrg();
-      },
+      }
     );
   }
 
@@ -2274,7 +2282,7 @@ export class MainComponent {
     //   fields: {
     //     xyz: {
     //       _id: 1,
-    //       label: 1,
+    //       name: 1,
     //       key: 1,
     //       'visible.isVisible': 1,
     //       'dbConfig.source': 1,
@@ -2301,7 +2309,7 @@ export class MainComponent {
         this.isLoading = false;
         // ! softCode this later
         this.navbarPolicy['header'] = structuredClone(
-          this.viewMap.header,
+          this.viewMap.header
         ) as any;
 
         makeGridsterPolicy(
@@ -2316,7 +2324,7 @@ export class MainComponent {
           null,
           null,
           null,
-          'navbarHeader',
+          'navbarHeader'
         );
 
         this.navbarPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -2332,11 +2340,11 @@ export class MainComponent {
           null,
           null,
           null,
-          'navBarBody',
+          'navBarBody'
         );
 
         this.navbarPolicy['footer'] = structuredClone(
-          this.viewMap.footer,
+          this.viewMap.footer
         ) as any;
         makeGridsterPolicy(
           this.navbarPolicy['footer'],
@@ -2350,7 +2358,7 @@ export class MainComponent {
           null,
           null,
           null,
-          'navbarFooter',
+          'navbarFooter'
         );
         this.commonService.setNavbarPolicy(this.navbarPolicy);
         let firstObj = Object.values(this.navbarPolicy.body)[0];
@@ -2358,7 +2366,7 @@ export class MainComponent {
           'NAVBARPOLICY...',
           this.navbarPolicy,
           typeof this.navbarPolicy,
-          firstObj,
+          firstObj
         );
         console.log('url inside main', this.router.url);
 
@@ -2369,31 +2377,9 @@ export class MainComponent {
             console.log(
               'Navbar body ',
               structuredClone(this.navbarPolicy.body),
+              this.firstElement
             );
-            // for (const key in this.navbarPolicy.body) {
-            //   console.log(
-            //     'Current child for main route ',
-            //     this.navbarPolicy.body[key]
-            //   );
-            //   if (
-            //     this.navbarPolicy.body[key] &&
-            //     this.navbarPolicy.body[key]['1240'] &&
-            //     this.navbarPolicy.body[key]['1240'].layout
-            //   ) {
-            //     let currentChild = this.navbarPolicy.body[key]['1240'];
-            //     console.log('Current child within condition ', currentChild);
-            //     if (
-            //       (lowestYChild === null &&
-            //         currentChild.valRepresentation != 14) ||
-            //       (lowestYChild !== null &&
-            //         currentChild.layout.y < lowestYChild.layout.y &&
-            //         currentChild.valRepresentation != 14) // CHECK IF ACCORDION
-            //     ) {
-            //       console.log('LOWEEST Y CHILD ', currentChild);
-            //       lowestYChild = currentChild;
-            //     }
-            //   }
-            // }
+
             this.getFirstModel(this.navbarPolicy['body']);
             if (this.firstElement != null) {
               let urlView: string =
@@ -2406,7 +2392,7 @@ export class MainComponent {
               // }
 
               let queryParams: { [key: string]: string | boolean } = {
-                key: this.firstElement.key as string,
+                tabId: this.firstElement._id as string,
                 collection: this.firstElement.key as string,
               };
               if (this.magicModeEnabled) queryParams['magic'] = true;
@@ -2414,7 +2400,7 @@ export class MainComponent {
               // this.commonService.callCta(lowestYChild);
               this.navbarPolicy['body'] = this.setSelectedModel(
                 this.navbarPolicy['body'],
-                queryParams['key'] as string,
+                queryParams['key'] as string
               );
               let queryParam: any =
                 this.firstElement?.cta?.['click']?.detail?.data?.params;
@@ -2425,16 +2411,16 @@ export class MainComponent {
                 console.log('urlInCtaListener ', this.firstElement.key);
                 queryParam = {
                   ...queryParam,
-                  key: this.firstElement.key,
+                  tabId: this.firstElement._id,
                 };
                 this.commonService.setNavigationKey(
-                  this.firstElement.key as string,
+                  this.firstElement.key as string
                 );
               } else {
                 console.log(
                   'urlInCtaListener ',
                   this.firstElement,
-                  this.commonService.getNavigationKey(),
+                  this.commonService.getNavigationKey()
                 );
 
                 queryParam = {
@@ -2447,7 +2433,7 @@ export class MainComponent {
                 'for setbreadcrumb lowestchild',
                 this.firstElement,
                 urlView,
-                queryParams,
+                queryParams
               );
 
               let poppeditem: BreadcrumbInterface[] = [];
@@ -2473,9 +2459,10 @@ export class MainComponent {
                   this.router.navigate([urlView], { queryParams });
                 });
             } else {
+              console.log('$FIRST_CHIld ', this.firstElement);
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], 'No model to redirect', 'main'),
+                showAPIStatus([], 'No model to redirect', 'main')
               );
               this.logout();
             }
@@ -2483,10 +2470,10 @@ export class MainComponent {
             const key = this.route.snapshot.queryParams['key'];
             this.navbarPolicy['body'] = this.setSelectedModel(
               this.navbarPolicy['body'],
-              key,
+              key
             );
             // for (let bodyKey in this.navbarPolicy['body']) {
-            //   if (this.navbarPolicy['body'][bodyKey].type === 12) {
+            //   if (this.navbarPolicy['body'][bodyKey].fType === 12) {
             //     if (key === this.navbarPolicy['body'][bodyKey].key) {
             //       this.navbarPolicy['body'][bodyKey]['1240'].selected = true;
             //       this.navbarPolicy['body'][bodyKey]['1240'].stroke = true;
@@ -2508,9 +2495,10 @@ export class MainComponent {
             }
           });
         } else {
+          console.log('$MODEL_EXIST ', modelExists);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], 'Model does not exist', 'main'),
+            showAPIStatus([], 'Model does not exist', 'main')
           );
           this.logout();
         }
@@ -2520,9 +2508,9 @@ export class MainComponent {
         this.logout();
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], 'Something went wrong', 'main'),
+          showAPIStatus([], 'Something went wrong', 'main')
         );
-      },
+      }
     );
   }
 
@@ -2530,12 +2518,12 @@ export class MainComponent {
     let found = false;
     for (let bKey in navBody) {
       if (!!navBody[bKey]) {
-        if (navBody[bKey].type === 105) {
+        if (navBody[bKey].fType == REV_TYPE_ENUM['ACCORDION']) {
           found = this.checkModelExist(
-            navBody[bKey].childs as { [key: string]: FieldInterface },
+            navBody[bKey].childs as { [key: string]: FieldInterface }
           );
           if (found) return found;
-        } else if (navBody[bKey].type === 12) {
+        } else if (navBody[bKey].fType === REV_TYPE_ENUM['COLLECTION']) {
           found = true;
           break;
         }
@@ -2543,7 +2531,6 @@ export class MainComponent {
     }
     return found;
   }
-
   getFirstModel(navBarBody: { [key: string]: FieldInterface }) {
     for (let nbody in navBarBody) {
       if (
@@ -2576,14 +2563,14 @@ export class MainComponent {
           console.log(
             'first obj',
             navBarBody[nbody],
-            Object.keys(currentChild['childs']).length > 0,
+            Object.keys(currentChild['childs']).length > 0
           );
 
           this.firstAccordion = navBarBody[nbody];
           const sortedChildY = Object.keys(currentChild['childs']).sort(
             (a, b) =>
               currentChild['childs'][a]['1240'].layout.y -
-              currentChild['childs'][b]['1240'].layout.y,
+              currentChild['childs'][b]['1240'].layout.y
           );
           for (let i = 0; i < sortedChildY.length; i++) {
             if (i == 0) {
@@ -2775,7 +2762,7 @@ export class MainComponent {
     //   fields: {
     //     projection: {
     //       fieldListTable: {
-    //         label: 1,
+    //         name: 1,
     //         key: 1,
     //       },
     //     },
@@ -2879,7 +2866,7 @@ export class MainComponent {
         '1240'
       ].childs,
       this.existingFields,
-      element.fValue,
+      element.fValue
     );
   }
 
@@ -2921,7 +2908,7 @@ export class MainComponent {
       // Check if 'navbar' is in the URL segments and replace it with 'list'
       if (
         urlTree.root.children['primary'].segments.some(
-          (segment) => segment.path === 'navbar' || segment.path === 'flow',
+          (segment) => segment.path === 'navbar' || segment.path === 'flow'
         )
       ) {
         urlTree.root.children['primary'].segments.forEach((segment) => {
@@ -2986,11 +2973,11 @@ export class MainComponent {
   createDynamicCard(
     policy: { [key: string]: FieldInterface },
     resultData: Array<{ [key: string]: string }>,
-    searchField?: string,
+    searchField?: string
   ) {
     if (searchField != undefined && searchField.length > 0) {
       resultData = resultData.filter((data) => {
-        return data['label'].toLowerCase().includes(searchField.toLowerCase());
+        return data['name'].toLowerCase().includes(searchField.toLowerCase());
       });
     }
 
@@ -3012,7 +2999,7 @@ export class MainComponent {
           rows: 5,
           cols: 5,
         },
-        label: 'Label Text inside Tab',
+        name: 'Label Text inside Tab',
         key: 'Text123',
         theme: {
           color: 'blue',
@@ -3035,11 +3022,11 @@ export class MainComponent {
       subCard['1240'].layout.x = row;
       subCard['1240'].layout.y = column;
       subCard['1240'].field_key = data['key'];
-      subCard['1240'].label = data['label'];
+      subCard['1240'].name = data['label'];
 
       //used for card display
       subCard['1240'].key = data['_id'];
-      subCard['1240'].label = data['label'];
+      subCard['1240'].name = data['label'];
       subCard['1240'].key = data['_id'];
 
       row += 6;

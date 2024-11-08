@@ -29,11 +29,11 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     console.log(
       'log for checkbox init, checking visibility',
       this.element.visibility,
-      this.element,
+      this.element
     );
 
     //assigning default value for boolean type
-    if (this.element.type == 0 && this.element.fValue == null) {
+    if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
       console.log('defaultvalset');
     }
@@ -50,9 +50,9 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
       'toggle checkbox ',
       key,
       structuredClone(this.element),
-      typeof structuredClone(this.element.fValue),
+      typeof structuredClone(this.element.fValue)
     );
-    if (this.element.type == 0 && this.element.fValue == null) {
+    if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
       console.log('defaultvalset');
     }
@@ -95,7 +95,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         'in togglecheckbox',
         this.element.fValue,
         ' element value ',
-        this.element,
+        this.element
       );
 
       this.onChange(this.element.fValue);

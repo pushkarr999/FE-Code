@@ -34,7 +34,7 @@ export class InviteModalComponent {
     private commonService: CommonService,
     private backendService: BackendService,
     public dialogRef: MatDialogRef<InviteModalComponent>,
-    private snackbar: MatSnackBar,
+    private snackbar: MatSnackBar
   ) {}
   ngOnInit(): void {
     if (this.router.url.includes('magic')) {
@@ -44,7 +44,7 @@ export class InviteModalComponent {
     }
     setTimeout(() => {
       const inputElement = document.getElementById(
-        '.input-span',
+        '.input-span'
       ) as HTMLInputElement;
       inputElement?.focus(); // Focus the input field when the modal opens
     }, 0);
@@ -53,14 +53,14 @@ export class InviteModalComponent {
   callAPI() {
     console.log('called callAPI in inviteModal');
     if (
-      this.element.type == 6 ||
-      this.element.type == 3 ||
-      this.element.type == 8 ||
-      this.element.type == 7
+      this.element.fType == 6 ||
+      this.element.fType == 3 ||
+      this.element.fType == 8 ||
+      this.element.fType == 7
     ) {
       console.log(
         'element in dropdown callAPI',
-        this.element,
+        this.element
         // this.element.relation?.projectionKey,
       );
 
@@ -90,15 +90,15 @@ export class InviteModalComponent {
       this.backendService.readv4(apiInput).subscribe((result: any) => {
         console.log('result from dropdown API', result.result.data.listTable);
         result.result.data.listTable = result.result.data.listTable.map(
-          (item: { _id: any; name: any; key: any; label: any }) => {
+          (item: { _id: any; name: any; key: any }) => {
             if (item._id && item.name) {
-              return { key: item._id, label: item.name };
-            } else if (item.key && item.label) {
+              return { key: item._id, name: item.name };
+            } else if (item.key && item.name) {
               return item;
             } else {
               return item;
             }
-          },
+          }
         );
         this.element.valueOptions = result.result.data.listTable;
         // this.ids = result.result.data.listTable.map((item: { key: any }) => {
@@ -106,7 +106,7 @@ export class InviteModalComponent {
         // });
         console.log(
           'valueOptions from dropdown API',
-          result.result.data.listTable,
+          result.result.data.listTable
           // this.ids,
         );
       });
@@ -130,7 +130,7 @@ export class InviteModalComponent {
         this.inputValue = ''; // Clear input after adding valid email
         this.emailValid = true; // Email is valid
         const textareaElement = document.querySelector(
-          '.textArea',
+          '.textArea'
         ) as HTMLTextAreaElement;
         if (textareaElement) {
           textareaElement.scrollTop = textareaElement.scrollHeight;
@@ -176,12 +176,12 @@ export class InviteModalComponent {
       projectionKey: 'name',
       queryKey: '_id',
     },
-    type: 7,
+    fType: 7,
     placeHolder: 'Select a role',
     valueOptions: [],
   };
   inviteBtn = {
-    label: 'Invite',
+    name: 'Invite',
     key: 'invite',
     theme: {
       stroke: 'transparent !important',
@@ -239,7 +239,7 @@ export class InviteModalComponent {
         console.log('data from array', data.body.data[key]);
         const statuses = data.body.data.map((item: any) => item.status);
         const allSuccess = statuses.every(
-          (status: any) => status === SUCCESSFUL || status === CREATED,
+          (status: any) => status === SUCCESSFUL || status === CREATED
         );
         const allFailure = statuses.every(
           (status: any) =>
@@ -247,10 +247,10 @@ export class InviteModalComponent {
             status === UNAUTHORIZED ||
             status === FORBIDDEN ||
             status === NOT_FOUND ||
-            status === INTERNAL_SERVER_ERROR,
+            status === INTERNAL_SERVER_ERROR
         );
         const failedCount = statuses.filter(
-          (status: any) => status !== SUCCESSFUL && status !== CREATED,
+          (status: any) => status !== SUCCESSFUL && status !== CREATED
         ).length;
         const totalCount = data.body.data.length;
 
@@ -285,7 +285,7 @@ export class InviteModalComponent {
           return;
         } else {
           console.log(
-            `Sendlink api status: Number of failed statuses: ${failedCount} ${totalCount}`,
+            `Sendlink api status: Number of failed statuses: ${failedCount} ${totalCount}`
           );
           //logic for partial success: Error Toaster and Close the Modal
           this.snackbar.openFromComponent(ToasterComponent, {

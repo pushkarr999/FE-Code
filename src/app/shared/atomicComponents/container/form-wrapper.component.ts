@@ -54,7 +54,7 @@ export class FormWrapperComponent
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {
     title: {
       key: 'title',
-      label: 'Form Title',
+      name: 'Form Title',
       fValue: '',
       valueType: 5,
       canEdit: true,
@@ -72,7 +72,7 @@ export class FormWrapperComponent
     },
     input1: {
       key: 'input1',
-      label: 'input1',
+      name: 'input1',
       fValue: 'input1',
       valueType: 5,
       canEdit: true,
@@ -193,7 +193,7 @@ export class FormWrapperComponent
         returnGroup = this.formBuilder.group({
           [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.booleanValidator],
+            [this.booleanValidator]
           ),
         });
         break;
@@ -201,7 +201,7 @@ export class FormWrapperComponent
         returnGroup = this.formBuilder.group({
           [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.integerValidator],
+            [this.integerValidator]
           ),
         });
         break;
@@ -209,7 +209,7 @@ export class FormWrapperComponent
         returnGroup = this.formBuilder.group({
           [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.shortTextValidator],
+            [this.shortTextValidator]
           ),
         });
 
@@ -218,7 +218,7 @@ export class FormWrapperComponent
         returnGroup = this.formBuilder.group({
           [item.key || '']: new FormControl(
             { value: item.fValue, disabled: !item?.canEdit },
-            [this.longTextValidator],
+            [this.longTextValidator]
           ),
         });
         break;
@@ -229,7 +229,7 @@ export class FormWrapperComponent
               value: item.fValue,
               disabled: !item?.canEdit,
             },
-            [],
+            []
           ),
         });
         break;

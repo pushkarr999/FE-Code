@@ -160,7 +160,7 @@ export class CommonService {
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
-  private selectElementForAddResource: { key: string; label: string } | null =
+  private selectElementForAddResource: { key: string; name: string } | null =
     null;
 
   setWidgetPolicies(policies: any) {
@@ -178,7 +178,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean,
+    isGeneric: boolean
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -268,7 +268,7 @@ export class CommonService {
     };
     console.log(
       'Destorying detail view Reseting global form ',
-      this.globalFormValue,
+      this.globalFormValue
     );
   }
 
@@ -348,10 +348,10 @@ export class CommonService {
 
   tableColumns!: {
     key: string;
-    label: string;
+    name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -602,7 +602,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -787,9 +787,9 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
-    // if(breadcrumb.length > 1 && breadcrumb[0].label === 'toBeRemoved'){
+    // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
     // }
     console.log('local entered set', breadcrumb);
@@ -996,7 +996,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; label: string } | null,
+    element: { key: string; name: string } | null
   ) {
     this.selectElementForAddResource = element;
   }

@@ -2,11 +2,7 @@
   <div class="popupHeader">
     <div class="headerContainer">
       <span class="popup-title">Select Model Type</span>
-      <mat-icon
-        class="headerCross"
-        svgIcon="modalcross"
-        (click)="close()"
-      ></mat-icon>
+      <mat-icon class="headerCross" svgIcon="modalcross" (click)="close()"></mat-icon>
     </div>
   </div>
 
@@ -26,16 +22,10 @@
         <!-- <label class="modelLabel">Name:</label>
         <input type="text" [(ngModel)]="inputLabel" (ngModelChange)="transformLabel()" placeholder="Enter Label" /> -->
 
-        <app-magic-textbox
-          (input)="valueChanged($event, 'label')"
-          [element]="labelField"
-        ></app-magic-textbox>
+        <app-magic-textbox (input)="valueChanged($event, 'label')" [element]="labelField"></app-magic-textbox>
       </div>
       <div class="inputItem" style="pointer-events: auto">
-        <app-magic-textbox
-          (input)="valueChanged($event, 'key')"
-          [element]="keyField"
-        ></app-magic-textbox>
+        <app-magic-textbox (input)="valueChanged($event, 'key')" [element]="keyField"></app-magic-textbox>
         <!-- <label class="modelLabel">Key:</label>
         <input type="text" [(ngModel)]="transformedKey" [value]="transformedKey" placeholder="Key" /> -->
       </div>
@@ -46,10 +36,8 @@
           <option class="modelLabel" value="yes">Yes</option>
         </select>
       -->
-        <app-magic-dropdown
-          (selectEmitter)="onOptionSelected($event, 'type')"
-          [element]="collectionTypeField"
-        ></app-magic-dropdown>
+        <app-magic-dropdown (selectEmitter)="onOptionSelected($event, 'type')"
+          [element]="collectionTypeField"></app-magic-dropdown>
       </div>
 
       <div class="inputItem">
@@ -61,10 +49,8 @@
           </option>
           <option class="modelLabel" value="timeSeries">Time Series</option>
         </select> -->
-        <app-magic-dropdown
-          [element]="dataBaseField"
-          (selectEmitter)="onOptionSelected($event, 'database')"
-        ></app-magic-dropdown>
+        <app-magic-dropdown [element]="dataBaseField"
+          (selectEmitter)="onOptionSelected($event, 'database')"></app-magic-dropdown>
       </div>
       <div class="inputItem">
         <!-- <label class="modelLabel">Foreign Key:</label>
@@ -73,33 +59,22 @@
             <option class="modelLabel" selected value="_id">_id</option>
           </select> -->
 
-        <app-magic-dropdown
-          [element]="foreignKeyField"
-          (selectEmitter)="onOptionSelected($event, 'foreignKey')"
-        ></app-magic-dropdown>
+        <app-magic-dropdown [element]="foreignKeyField"
+          (selectEmitter)="onOptionSelected($event, 'foreignKey')"></app-magic-dropdown>
       </div>
     </div>
     <!-- display -->
     <div class="searchBorder" *ngIf="currentMode == 3">
       <div class="inputContainer">
         <mat-icon class="searchIcon" svgIcon="search"></mat-icon>
-        <input
-          type="text"
-          placeholder="Search"
-          class="searchBar"
-          #searchInput
-          (input)="applyFilter(searchInput.value)"
-        />
+        <input type="text" placeholder="Search" class="searchBar" #searchInput
+          (input)="applyFilter(searchInput.value)" />
       </div>
     </div>
     <div *ngIf="currentMode == 3" class="displayModel">
       <div *ngFor="let oneLabel of filteredLabels; let i = index">
-        <div
-          class="popupLabels"
-          (click)="selectModel(oneLabel.id)"
-          [ngClass]="{ editing: oneLabel.selected }"
-        >
-          <div class="labelText">{{ oneLabel.label }}</div>
+        <div class="popupLabels" (click)="selectModel(oneLabel.id)" [ngClass]="{ editing: oneLabel.selected }">
+          <div class="labelText">{{ oneLabel.name }}</div>
         </div>
       </div>
     </div>
@@ -110,10 +85,8 @@
       <div *ngIf="currentMode !== 1" class="icon-text">
         <!-- <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
         <span class="save">Save</span> -->
-        <app-magic-button
-          (submitEmitter)="action()"
-          [element]="{
-            label: 'Save',
+        <app-magic-button (submitEmitter)="action()" [element]="{
+            name: 'Save',
             fIcon: 'magicSave',
             canEdit: true,
             disabled: false,
@@ -124,8 +97,7 @@
               '--magic-button-click-color': '#181A1C',
               '--magic-button-disabled-color': '#636363',
             },
-          }"
-        ></app-magic-button>
+          }"></app-magic-button>
       </div>
     </div>
   </div>

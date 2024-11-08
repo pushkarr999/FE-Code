@@ -1,34 +1,18 @@
 <div #popupContainer class="popupContainer">
   <div class="popupHeader">
     <div class="headerContainer">
-      <mat-icon
-        style="cursor: pointer"
-        [ngStyle]="{ cursor: isLoading ? 'not-allowed' : 'pointer' }"
-        svgIcon="modalBack"
-        (click)="!isLoading ? goBack() : {}"
-        *ngIf="breadcrumb.length >= 2"
-      ></mat-icon>
+      <mat-icon style="cursor: pointer" [ngStyle]="{ cursor: isLoading ? 'not-allowed' : 'pointer' }"
+        svgIcon="modalBack" (click)="!isLoading ? goBack() : {}" *ngIf="breadcrumb.length >= 2"></mat-icon>
       <div class="titleContainer">
-        <div
-          class="breadcrumbIcon"
-          [ngStyle]="{ cursor: isLoading ? 'not-allowed' : 'pointer' }"
-          (click)="!isLoading ? dropDown() : {}"
-          *ngIf="breadcrumb.length >= 2"
-        >
+        <div class="breadcrumbIcon" [ngStyle]="{ cursor: isLoading ? 'not-allowed' : 'pointer' }"
+          (click)="!isLoading ? dropDown() : {}" *ngIf="breadcrumb.length >= 2">
           <span class="popup-title">...></span>
         </div>
-        <div
-          *ngIf="showDropdown && breadcrumb.length >= 2"
-          class="items-container"
-        >
+        <div *ngIf="showDropdown && breadcrumb.length >= 2" class="items-container">
           <div class="items-list">
-            <div
-              *ngFor="let item of breadcrumb; let i = index"
-              class="item"
-              [ngClass]="{ editing: breadcrumb.length - 1 == i }"
-              (click)="breadcrumbNavigation(breadcrumb[i + 1].key)"
-            >
-              {{ item.label }}
+            <div *ngFor="let item of breadcrumb; let i = index" class="item"
+              [ngClass]="{ editing: breadcrumb.length - 1 == i }" (click)="breadcrumbNavigation(breadcrumb[i + 1].key)">
+              {{ item.name }}
             </div>
           </div>
         </div>
@@ -36,11 +20,7 @@
           {{ currentTitle }}
         </div>
       </div>
-      <mat-icon
-        class="headerCross"
-        svgIcon="modalcross"
-        (click)="close()"
-      ></mat-icon>
+      <mat-icon class="headerCross" svgIcon="modalcross" (click)="close()"></mat-icon>
     </div>
   </div>
 
@@ -49,13 +29,8 @@
     <div class="searchBorder" *ngIf="1">
       <div class="inputContainer">
         <mat-icon class="searchIcon" svgIcon="search"></mat-icon>
-        <input
-          type="text"
-          placeholder="Search"
-          class="searchBar"
-          #searchInput
-          (input)="applyFilter(searchInput.value)"
-        />
+        <input type="text" placeholder="Search" class="searchBar" #searchInput
+          (input)="applyFilter(searchInput.value)" />
       </div>
     </div>
     <div class="emptyState" *ngIf="filteredLabels?.length == 0 && !isLoading">
@@ -63,100 +38,78 @@
     </div>
     <div class="displayModel">
       <div *ngFor="let oneLabel of filteredLabels; let i = index">
-        <div
-          class="labelContainer"
-          [class.no-icon]="{
+        <div class="labelContainer" [class.no-icon]="{
             type:
-              oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8,
-          }"
-          [ngStyle]="
+              oneLabel.fType != 6 || oneLabel.fType != 7 || oneLabel.fType != 8,
+          }" [ngStyle]="
             oneLabel._id == currentSelectedElement
               ? { 'background-color': '#434345' }
               : {}
-          "
-        >
-          <div
-            class="popupLabels"
-            (click)="
-              (oneLabel.type == 6 ||
-                oneLabel.type == 7 ||
-                oneLabel.type == 8) &&
+          ">
+          <div class="popupLabels" (click)="
+              (oneLabel.fType == 6 ||
+                oneLabel.fType == 7 ||
+                oneLabel.fType == 8) &&
               butId == '9' &&
               !showSubModal
                 ? showSubModel(
-                    oneLabel.label,
+                    oneLabel.name,
                     oneLabel.key,
                     oneLabel['relation.source'],
                     oneLabel['dbConfig.source'],
                     oneLabel
                   )
                 : selectModel(oneLabel._id)
-            "
-            [ngClass]="{ editing: oneLabel.selected }"
-            [ngStyle]="
+            " [ngClass]="{ editing: oneLabel.selected }" [ngStyle]="
               showSubModal &&
-              (oneLabel.type == 6 ||
-                oneLabel.type == 7 ||
-                oneLabel.type == 8) &&
+              (oneLabel.fType == 6 ||
+                oneLabel.fType == 7 ||
+                oneLabel.fType == 8) &&
               butId == '9'
                 ? { cursor: 'not-allowed', 'background-color': '#404347' }
                 : {}
-            "
-          >
-            <div class="labelText">{{ oneLabel.label }}</div>
+            ">
+            <div class="labelText">{{ oneLabel.name }}</div>
           </div>
-          <div
-            class="relationalButton"
-            (click)="
+          <div class="relationalButton" (click)="
               !(
                 showSubModal &&
-                (oneLabel.type == 6 ||
-                  oneLabel.type == 7 ||
-                  oneLabel.type == 8) &&
+                (oneLabel.fType == 6 ||
+                  oneLabel.fType == 7 ||
+                  oneLabel.fType == 8) &&
                 butId == '9'
               )
                 ? showSubModel(
-                    oneLabel.label,
+                    oneLabel.name,
                     oneLabel.key,
                     oneLabel['relation.source'],
                     oneLabel['dbConfig.source'],
                     oneLabel
                   )
                 : ''
-            "
-            *ngIf="
-              (oneLabel.type == 6 ||
-                oneLabel.type == 7 ||
-                oneLabel.type == 8) &&
+            " *ngIf="
+              (oneLabel.fType == 6 ||
+                oneLabel.fType == 7 ||
+                oneLabel.fType == 8) &&
               butId == '9'
-            "
-            [ngClass]="{
+            " [ngClass]="{
               type:
-                oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8,
-            }"
-            [ngStyle]="
+                oneLabel.fType != 6 || oneLabel.fType != 7 || oneLabel.fType != 8,
+            }" [ngStyle]="
               showSubModal &&
-              (oneLabel.type == 6 ||
-                oneLabel.type == 7 ||
-                oneLabel.type == 8) &&
+              (oneLabel.fType == 6 ||
+                oneLabel.fType == 7 ||
+                oneLabel.fType == 8) &&
               butId == '9'
                 ? { cursor: 'not-allowed', 'background-color': '#404347' }
                 : {}
-            "
-          >
-            <mat-icon
-              class="modalCross"
-              style="width: 1rem; height: 1rem"
-              svgIcon="rightArrow"
-            ></mat-icon>
+            ">
+            <mat-icon class="modalCross" style="width: 1rem; height: 1rem" svgIcon="rightArrow"></mat-icon>
           </div>
         </div>
       </div>
 
-      <div
-        [ngStyle]="{ display: isLoading ? 'block' : 'none' }"
-        class="loaderArea"
-      >
+      <div [ngStyle]="{ display: isLoading ? 'block' : 'none' }" class="loaderArea">
         <div class="loader"></div>
       </div>
     </div>
@@ -164,10 +117,8 @@
 
   <div class="popupFooter">
     <div class="footerContainer">
-      <app-magic-button
-        (click)="action()"
-        [element]="{
-          label: 'Save',
+      <app-magic-button (click)="action()" [element]="{
+          name: 'Save',
           fIcon: 'magicSave',
           canEdit: true,
           theme: {
@@ -177,8 +128,7 @@
             '--magic-button-click-color': '#181A1C',
             '--magic-button-disabled-color': '#636363',
           },
-        }"
-      ></app-magic-button>
+        }"></app-magic-button>
       <!-- <div *ngIf="1" class="icon-text" (click)="action()">
         <mat-icon class="saveIcon" svgIcon="magicSave"></mat-icon>
         <span class="save">Save</span>

@@ -1,43 +1,23 @@
 <div class="magicNavigationContainer">
-  <app-magic-dropdown
-    class="naviagtionType"
-    [element]="navigationType"
-    (selectEmitter)="collectionChanged($event)"
-  ></app-magic-dropdown>
+  <app-magic-dropdown class="naviagtionType" [element]="navigationType"
+    (selectEmitter)="collectionChanged($event)"></app-magic-dropdown>
 
-  <app-magic-dropdown
-    *ngIf="
+  <app-magic-dropdown *ngIf="
       selectedCollection == 'workflows' &&
       (activeViewIndex == 1 || activeViewIndex == 3)
-    "
-    class="flowType"
-    [element]="flowType"
-    (selectEmitter)="flowChanged($event)"
-  ></app-magic-dropdown>
+    " class="flowType" [element]="flowType" (selectEmitter)="flowChanged($event)"></app-magic-dropdown>
 
   <div class="viewSwitcher">
-    <div
-      *ngFor="let item of views; let index = index"
-      [ngStyle]="{
+    <div *ngFor="let item of views; let index = index" [ngStyle]="{
         'margin-left': index == views.length - 1 ? 'auto' : 'none',
-      }"
-    >
-      <span
-        class="view"
-        [ngStyle]="{
+      }">
+      <span class="view" [ngStyle]="{
           visibility:
             selectedCollection != 'workflows' && index == 3
               ? 'hidden'
               : 'visible',
-        }"
-        [ngClass]="index == activeViewIndex ? 'active' : ''"
-        (click)="selectView(index, item.url)"
-      >
-        <mat-icon
-          class="icon"
-          [customToolTip]="item.label"
-          [svgIcon]="item.icon"
-        ></mat-icon>
+        }" [ngClass]="index == activeViewIndex ? 'active' : ''" (click)="selectView(index, item.url)">
+        <mat-icon class="icon" [customToolTip]="item.name" [svgIcon]="item.icon"></mat-icon>
       </span>
     </div>
   </div>

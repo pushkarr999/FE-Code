@@ -5,19 +5,15 @@
   <label *ngIf="element.label&&  element.label.length>0" class="cardLabel">{{element.label}}</label>
 </div> -->
 
-<div
-  class="magicCardsContainer tooltipClass"
-  #cardContainer
-  [ngClass]="[
-    (element.label && element.label.length > 0) || element.type != null
+<div class="magicCardsContainer tooltipClass" #cardContainer [ngClass]="[
+    (element.name && element.name.length > 0) || element.fType != null
       ? 'cardsWithLabel'
       : '',
-  ]"
->
+  ]">
   <span class="tooltiptext">{{ element.help }}</span>
   <mat-icon class="magicCardsIcon" [svgIcon]="element.icon"></mat-icon>
 
-  <label *ngIf="element.label && element.label.length > 0" class="cardLabel">{{
-    element.label
-  }}</label>
+  <label *ngIf="element.name && element.name.length > 0" class="cardLabel">{{
+    element.name
+    }}</label>
 </div>

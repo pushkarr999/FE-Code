@@ -19,11 +19,11 @@ export class ChangePasswordComponent implements OnInit {
     private backendService: BackendService,
     private commonService: CommonService,
     private snackBar: MatSnackBar,
-    private router: Router,
+    private router: Router
   ) {}
 
   newPassword: any = {
-    label: 'New password',
+    name: 'New password',
     placeholder: '*****',
     fValue: '',
     canEdit: true,
@@ -32,7 +32,7 @@ export class ChangePasswordComponent implements OnInit {
   };
 
   confirmPassword: any = {
-    label: 'Confirm new password',
+    name: 'Confirm new password',
     placeholder: '*****',
     fValue: '',
     canEdit: true,
@@ -51,7 +51,7 @@ export class ChangePasswordComponent implements OnInit {
   onValueChanged(
     event: any,
     newPassword: FieldInterface,
-    confirmPassword: FieldInterface,
+    confirmPassword: FieldInterface
   ) {
     console.log('Email changed ', event.target.value);
     if (newPassword.fValue !== confirmPassword.fValue) {
@@ -88,8 +88,8 @@ export class ChangePasswordComponent implements OnInit {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'changePassword',
-            ),
+              'changePassword'
+            )
           );
           this.router.navigateByUrl('/login');
         },
@@ -106,9 +106,9 @@ export class ChangePasswordComponent implements OnInit {
           console.log('!! error from change password', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'changePassword'),
+            showAPIStatus([], error.error.message, 'changePassword')
           );
-        },
+        }
       );
     }
   }

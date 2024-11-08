@@ -27,7 +27,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
@@ -44,11 +44,11 @@ export class LabelButtonComponent implements ControlValueAccessor {
       this.element,
       this.element['1240'].fIcon,
       this.valOptions,
-      this.selectedElement,
+      this.selectedElement
     );
     this.buttonElement = {
       disabled: this.element.disabled,
-      label: this.element.value[0],
+      name: this.element.value[0],
       key: 'edit',
       theme: {
         stroke: 'none !important',
@@ -75,7 +75,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
       'elementss',
       this.element,
       this.valOptions,
-      this.selectedElement,
+      this.selectedElement
     );
   }
   ngOnDestroy(): void {
@@ -93,7 +93,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
     });
   }
   onClickAction() {
-    // if (this.selectedElement.type == 4) {
+    // if (this.selectedElement.fType == 4) {
     this.newDataSubscription = this.commonService
       .getCodeUpdate()
       .subscribe((newCode: any) => {
@@ -104,9 +104,9 @@ export class LabelButtonComponent implements ControlValueAccessor {
 
           //formatting
 
-          const updatedArray = newCode.map((item: { label: any; key: any }) => {
+          const updatedArray = newCode.map((item: { name: any; key: any }) => {
             return {
-              label: item.label,
+              name: item.name,
               key: item.key,
             };
           });
@@ -116,7 +116,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
           console.log(
             'updated array in label button',
             updatedArray,
-            this.element.fValue,
+            this.element.fValue
           );
           this.dataEmitted.emit({
             value: this.element.fValue,

@@ -24,7 +24,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
   constructor(
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
@@ -67,7 +67,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       console.log(
         'on changes in magic text...',
         structuredClone(this.clonedSelectedElement),
-        changes,
+        changes
       );
     }
   }
@@ -104,7 +104,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       'element selected...',
       structuredClone(this.element),
       structuredClone(this.selectedElement),
-      this.selectedElement.fValue,
+      this.selectedElement.fValue
     );
     console.log('Element in ngoninit in magictextarea', this.element);
 
@@ -161,7 +161,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         },
         valRepresentation: 28,
         fIcon: 'devices',
-        label: 'Devices',
+        name: 'Devices',
         cta: {
           click: {
             type: 1,
@@ -200,7 +200,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         },
       },
       _id: '00000303',
-      label: 'Devices',
+      name: 'Devices',
       placeholder: '',
       valueType: 0,
       valueOptions: [{}],
@@ -225,7 +225,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           expr: '',
         },
       },
-      update: {
+      updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
@@ -234,7 +234,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         },
       },
       onDelete: {
-        type: 0,
+        dType: 0,
         value: null,
       },
       validation: [],
@@ -244,14 +244,14 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       },
       realTimeUpdate: true,
       getSource: 0,
-      type: 0,
+      fType: 0,
       copyValue: true,
       help: 'This is code',
       relation: {},
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        index: false,
+        idex: false,
       },
       orgs: [
         {
@@ -285,7 +285,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           return match.trim();
         }
         return insideQuotes ? match : '';
-      },
+      }
     );
     return result;
   }
@@ -366,7 +366,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               [`${this.element.key}`]: {},
             };
             this.selectedElement[`${this.element.key}`] = JSON.stringify(
-              structuredClone(newCode),
+              structuredClone(newCode)
             );
             // newCode=JSON.parse(newCode);
             console.log(
@@ -375,13 +375,13 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
               this.selectedElement[`${this.element.key}`],
               this.element.key,
               this.element,
-              this.selectedElement,
+              this.selectedElement
             );
 
             //  newCode = JSON.parse(newCode);
             this.commonService.setDatainMagicNavbar(
               `${this.element.key}`,
-              newCode,
+              newCode
             );
             this.newDataSubscription && this.newDataSubscription.unsubscribe();
             // console.log(
@@ -404,7 +404,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       }
       console.log(
         'openModal for theme',
-        structuredClone(this.element),
+        structuredClone(this.element)
         // structuredClone(this.selectedElement)
       );
       let theme = structuredClone(this.element.fValue);
@@ -418,7 +418,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'magicSave',
-          key: this.element.label,
+          key: this.element.name,
           theme: theme,
           aceType: 'scss',
           // theme: this.element.fValue,

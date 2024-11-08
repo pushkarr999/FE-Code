@@ -1,5 +1,6 @@
 export default interface magictabInterface {
   label?: string;
+  name?: string;
   icon?: string;
   defaultIcon?: string;
   disabledIcon?: string;

@@ -34,7 +34,7 @@ export default interface FieldInterface {
   fId?: number;
   fPos?: number;
   desc?: string;
-  label?: string;
+  name?: string;
   itemPerPage?: number;
   status?: string;
   itemCount?: number;
@@ -57,6 +57,7 @@ export default interface FieldInterface {
     fValue?: any;
     canEdit?: boolean;
   }>;
+  label?: string;
   placeholder?: string;
   placeHolder?: string;
   sId?: string;

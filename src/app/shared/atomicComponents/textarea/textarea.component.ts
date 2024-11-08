@@ -37,7 +37,7 @@ export class TextareaComponent implements ControlValueAccessor {
     public dialogRef: MatDialogRef<PopupComponent>,
     private dialog: MatDialog,
     private commonService: CommonService,
-    private router: Router,
+    private router: Router
   ) {}
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
@@ -102,7 +102,7 @@ export class TextareaComponent implements ControlValueAccessor {
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
-          key: this.element.label,
+          key: this.element.name,
           aceType: 'javascript',
           // theme: '{xyz:abcd}',
           theme: this.element.fValue,
@@ -126,7 +126,7 @@ export class TextareaComponent implements ControlValueAccessor {
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
-          key: this.element.label,
+          key: this.element.name,
           aceType: 'javascript',
           // theme: '{xyz:abcd}',
           theme: this.element.fValue,
@@ -155,7 +155,7 @@ export class TextareaComponent implements ControlValueAccessor {
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
-        key: this.element.label,
+        key: this.element.name,
         aceType: 'json',
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
@@ -217,7 +217,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
       } else if (
         /^parsing\.[^.]+\.parsing$|[^.]+\.condition\.expr$/.test(
-          this.selectedElement.key,
+          this.selectedElement.key
         )
       ) {
         this.isCode = true;
@@ -237,7 +237,7 @@ export class TextareaComponent implements ControlValueAccessor {
       'CELEMENT',
       this.selectedElement,
       this.selectedElement[1240],
-      this.selectedElement['1240'],
+      this.selectedElement['1240']
     );
     // if (
     //   this.selectedElement['1240']?.valRepresentation ||
@@ -282,7 +282,7 @@ export class TextareaComponent implements ControlValueAccessor {
         },
         valRepresentation: 28,
         fIcon: 'devices',
-        label: 'Devices',
+        name: 'Devices',
         cta: {
           click: {
             type: 1,
@@ -321,7 +321,7 @@ export class TextareaComponent implements ControlValueAccessor {
         },
       },
       _id: '00000002',
-      label: 'Fields',
+      name: 'Fields',
       placeholder: '',
       valueType: 0,
       valueOptions: [{}],
@@ -346,7 +346,7 @@ export class TextareaComponent implements ControlValueAccessor {
           expr: '',
         },
       },
-      update: {
+      updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
@@ -355,7 +355,7 @@ export class TextareaComponent implements ControlValueAccessor {
         },
       },
       onDelete: {
-        type: 0,
+        dType: 0,
         value: null,
       },
       validation: [],
@@ -365,14 +365,14 @@ export class TextareaComponent implements ControlValueAccessor {
       },
       realTimeUpdate: true,
       getSource: 0,
-      type: 0,
+      fType: 0,
       copyValue: true,
       help: 'This is code',
       relation: {},
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        index: false,
+        idex: false,
       },
       orgs: [
         {
@@ -408,7 +408,7 @@ export class TextareaComponent implements ControlValueAccessor {
           console.log(
             'Code update...',
             structuredClone(newCode),
-            typeof newCode,
+            typeof newCode
           );
 
           // this.selectedElement['1240.theme'] = JSON.parse(newCode);
@@ -435,7 +435,7 @@ export class TextareaComponent implements ControlValueAccessor {
             console.log(
               'New code before ',
               structuredClone(newCode),
-              typeof newCode,
+              typeof newCode
             );
             // this.element.fValue = JSON.stringify(structuredClone(newCode));
             this.element.fValue = newCode;
@@ -460,7 +460,7 @@ export class TextareaComponent implements ControlValueAccessor {
               this.selectedElement[`${this.element.key}`],
               this.element.key,
               this.element,
-              this.selectedElement,
+              this.selectedElement
             );
             console.log('ONCHHHHHHHHHHHH ', typeof this.element.fValue);
 
@@ -499,7 +499,7 @@ export class TextareaComponent implements ControlValueAccessor {
         }
         console.log(
           'openModal for theme',
-          structuredClone(this.element),
+          structuredClone(this.element)
           // structuredClone(this.selectedElement)
         );
         let theme = structuredClone(this.element.fValue);
@@ -513,7 +513,7 @@ export class TextareaComponent implements ControlValueAccessor {
           data: {
             buttonLabel: 'Save',
             buttonIcon: 'save',
-            key: this.element.label,
+            key: this.element.name,
             aceType: 'javascript',
             // theme: '{xyz:abcd}',
             theme: this.element.fValue,
@@ -595,7 +595,7 @@ export class TextareaComponent implements ControlValueAccessor {
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
-        key: this.element.label,
+        key: this.element.name,
         aceType: 'scss',
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,

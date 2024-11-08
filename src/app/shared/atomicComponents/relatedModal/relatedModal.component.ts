@@ -34,9 +34,9 @@ import { Subscription } from 'rxjs';
 
 interface Model {
   id: number;
-  label: string;
+  name: string;
   key: string;
-  type: number;
+  fType: number;
   selected: boolean;
 }
 
@@ -58,7 +58,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     public dialogRef: MatDialogRef<RelatedModalComponent>,
     private commonService: CommonService,
     private backendService: BackendService,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   // isBodyLoading: boolean = false
@@ -74,8 +74,8 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   showSubModal: boolean = false;
   query: any = [];
   activatedRouteSubscription!: Subscription;
-  breadcrumb: { label: string; key: string }[] = [
-    { label: 'Related Field', key: 'Related Field' },
+  breadcrumb: { name: string; key: string }[] = [
+    { name: 'Related Field', key: 'Related Field' },
   ];
 
   labels: any[] = [
@@ -93,17 +93,17 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
 
   subLabels: {
     id: number;
-    label: string;
+    name: string;
     key: string;
-    type: number;
+    fType: number;
     selected: boolean;
   }[] = [
-    { id: 1, label: 'Option 3.1', key: 'Option3.1', type: 10, selected: false },
-    { id: 2, label: 'Option 3.2', key: 'Option3.2', type: 3, selected: false },
-    { id: 3, label: 'Option 3.3', key: 'Option3.3', type: 7, selected: false },
-    { id: 4, label: 'Option 3.4', key: 'Option3.4', type: 4, selected: false },
-    { id: 5, label: 'Option 3.5', key: 'Option3.5', type: 2, selected: false },
-    { id: 6, label: 'Option 3.6', key: 'Option3.6', type: 8, selected: false },
+    { id: 1, name: 'Option 3.1', key: 'Option3.1', fType: 10, selected: false },
+    { id: 2, name: 'Option 3.2', key: 'Option3.2', fType: 3, selected: false },
+    { id: 3, name: 'Option 3.3', key: 'Option3.3', fType: 7, selected: false },
+    { id: 4, name: 'Option 3.4', key: 'Option3.4', fType: 4, selected: false },
+    { id: 5, name: 'Option 3.5', key: 'Option3.5', fType: 2, selected: false },
+    { id: 6, name: 'Option 3.6', key: 'Option3.6', fType: 8, selected: false },
   ];
 
   filteredLabels!: any[];
@@ -115,7 +115,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
         }
-      },
+      }
     );
     console.log(this.elementData, 'aaaaaaaaaa');
     let id = this.elementData.buttonId;
@@ -126,24 +126,26 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       this.butId == '6'
         ? 'One to Many'
         : this.butId == '7'
-          ? 'Many to one'
-          : this.butId == '8'
-            ? 'Many to Many'
-            : this.butId == '9'
-              ? 'Related Field'
-              : 'Related Field';
+        ? 'Many to one'
+        : this.butId == '8'
+        ? 'Many to Many'
+        : this.butId == '9'
+        ? 'Related Field'
+        : 'Related Field';
 
     if (id == '6') {
-      this.query = `relation.source eq '${this.collection}' and type eq 7`;
+      this.query = `relation.source eq '${this.collection}' and fType eq 7`;
     }
     if (id == '7') {
-      this.query = "dbConfig.source eq 'navbars' and type eq 12 and state eq 0";
+      this.query =
+        "dbConfig.source eq 'navbars' and fType eq 12 and state eq 0";
     }
     if (id == '8') {
-      this.query = "dbConfig.source eq 'navbars' and type eq 12 and state eq 0";
+      this.query =
+        "dbConfig.source eq 'navbars' and fType eq 12 and state eq 0";
     }
     if (id == '9') {
-      this.query = `dbConfig.source eq '${this.collection}' and type in [7]`;
+      this.query = `dbConfig.source eq '${this.collection}' and fType in [7]`;
     }
     console.log('related modal opened, button id:', id, 'qurey', this.query);
     this.getExistingFields();
@@ -160,9 +162,9 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       roles_id: userCredentials.roleId,
       fields: {
         listTable: {
-          label: 1,
+          name: 1,
           key: 1,
-          type: 1,
+          fType: 1,
           'relation.source': 1,
           'dbConfig.source': 1,
           query: this.query,
@@ -184,7 +186,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
           result.result.data.listTable.forEach((field: FieldInterface) => {
             let existingField: any = {
               // ...field,
-              // icon: TYPE_ENUM[field.type as number] || 'string',
+              // icon: TYPE_ENUM[field.fType as number] || 'string',
               // action: 'existingField',
               // field_id: field['_id'],
               // selected: false
@@ -192,7 +194,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
               // help: VALUE_TYPE_ENUM[field.valueType as number],
             };
             // existingField['_id'] = field['_id'];
-            // existingField['label'] = field.label;
+            // existingField['name'] = field.name;
             // existingField['key'] = field.key;
             // existingField['type'] = field.type;
             // existingField['dbConfig.source'] = field.dbConfig?.source;
@@ -212,7 +214,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
         this.isLoading = false;
 
         console.log('getExistingFields error: ', err);
-      },
+      }
     );
   }
 
@@ -220,7 +222,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.label.toLowerCase().includes(filterValue),
+      item.name.toLowerCase().includes(filterValue)
     );
   }
   selectModel(id: number) {
@@ -250,14 +252,14 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   showSubModel(
     label: string,
     key: string,
-    relation: { key: string; label: string },
-    dbConfig: { key: string; label: string },
-    oneLabel: any,
+    relation: { key: string; name: string },
+    dbConfig: { key: string; name: string },
+    oneLabel: any
   ) {
     console.log('showSubModal Called', oneLabel);
     this.currentTitle = label;
     this.showSubModal = true;
-    this.breadcrumb.push({ label: label, key: key });
+    this.breadcrumb.push({ name: label, key: key });
     this.entityArrays.push({ model: this.filteredLabels, key: key });
     // this.filteredLabels = [...this.subLabels]; // update data here
     this.labels = [];
@@ -275,7 +277,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       'flitered array after:',
       this.filteredLabels,
       'labels',
-      this.labels,
+      this.labels
     );
     console.log(this.entityArrays, ' array pages');
     console.log(this.breadcrumb, ' breadcrumb');
@@ -288,7 +290,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     if (this.breadcrumb.length >= 2) {
       let updatedArray = this.entityArrays.find(
         (models) =>
-          models.key == this.breadcrumb[this.breadcrumb.length - 1].key,
+          models.key == this.breadcrumb[this.breadcrumb.length - 1].key
       );
       if (updatedArray) {
         this.filteredLabels = [...updatedArray.model];
@@ -301,7 +303,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       }
       this.breadcrumb.pop();
       this.entityArrays.pop();
-      this.currentTitle = this.breadcrumb[this.breadcrumb.length - 1].label;
+      this.currentTitle = this.breadcrumb[this.breadcrumb.length - 1].name;
       console.log(this.entityArrays);
       console.log(this.breadcrumb);
     } else {
@@ -313,7 +315,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     console.log('breadcrumbNavigation', breadcrumbKey);
 
     let updatedArray = this.entityArrays.find(
-      (models) => models.key == breadcrumbKey,
+      (models) => models.key == breadcrumbKey
     );
     if (updatedArray) {
       this.filteredLabels = [...updatedArray.model];
@@ -336,7 +338,7 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     this.entityArrays = this.entityArrays.slice(0, index - 1);
     // this.breadcrumb.pop();
     // this.entityArrays.pop();
-    this.currentTitle = this.breadcrumb[index - 1].label;
+    this.currentTitle = this.breadcrumb[index - 1].name;
 
     console.log('finalbread', index, this.breadcrumb, this.entityArrays);
   }

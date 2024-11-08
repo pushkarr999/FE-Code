@@ -23,12 +23,12 @@ export class OnboardingComponent {
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   verifyData: any = {};
   formData: any[] = [];
   emailElement: any = {
-    label: 'E-mail',
+    name: 'E-mail',
     placeholder: 'user@domain.com',
     fValue: '',
     canEdit: false,
@@ -38,7 +38,7 @@ export class OnboardingComponent {
     status: '',
   };
   unameElement: any = {
-    label: 'User Name',
+    name: 'User Name',
     placeholder: 'John Doe',
     fValue: '',
     canEdit: true,
@@ -47,7 +47,7 @@ export class OnboardingComponent {
     status: '',
   };
   cnameElement: any = {
-    label: 'Company Name ',
+    name: 'Company Name ',
     placeholder: 'user@domain.com',
     fValue: '',
     canEdit: false,
@@ -56,7 +56,7 @@ export class OnboardingComponent {
     status: '',
   };
   pnumElement: any = {
-    label: 'Phone Number',
+    name: 'Phone Number',
     placeholder: '+91 0123456789',
     fValue: '',
     canEdit: true,
@@ -65,7 +65,7 @@ export class OnboardingComponent {
     status: '',
   };
   createPassElement: any = {
-    label: 'Password',
+    name: 'Password',
     placeholder: '*****',
     fValue: '',
     canEdit: true,
@@ -83,7 +83,7 @@ export class OnboardingComponent {
     this.verifyData = this.commonService.getVerifyData();
     console.log(
       'verify data in onboarding component',
-      this.verifyData[0].body.result.orgs[0].orgs_id,
+      this.verifyData[0].body.result.orgs[0].orgs_id
     );
     if (
       this.verifyData &&
@@ -145,11 +145,11 @@ export class OnboardingComponent {
     let password = '';
 
     this.formData.forEach((element) => {
-      if (element.label === 'User Name') {
+      if (element.name === 'User Name') {
         name = element.value;
-      } else if (element.label === 'Phone Number') {
+      } else if (element.name === 'Phone Number') {
         mobNum = element.value;
-      } else if (element.label === 'Password') {
+      } else if (element.name === 'Password') {
         password = element.value;
       }
     });
@@ -175,13 +175,13 @@ export class OnboardingComponent {
   }
   onValueChanged(event: any, element: any) {
     const newValue = event.target.value;
-    console.log(`Changed value of ${element.label}:`, newValue);
+    console.log(`Changed value of ${element.name}:`, newValue);
 
     element.fValue = newValue;
 
     // Check if the element already exists in the array, update it if necessary
     const existingElement = this.formData.find(
-      (data) => data.label === element.label,
+      (data) => data.name === element.name
     );
 
     if (existingElement) {
@@ -189,7 +189,7 @@ export class OnboardingComponent {
     } else {
       // Add the element to the array if it doesn't exist
       this.formData.push({
-        label: element.label,
+        name: element.name,
         value: newValue,
       });
     }

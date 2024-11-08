@@ -40,14 +40,15 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 })
 export class FilterComponent {
   collection: any;
-  viewMapKey: any;
+  collectionId!: string;
+  tabId: any;
   constructor(
     private backendService: BackendService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -63,7 +64,7 @@ export class FilterComponent {
       rows: 4,
       cols: 15,
     },
-    label: 'Filter',
+    name: 'Filter',
     key: 'FILTER123',
     fIcon: 'filter',
     canEdit: true,
@@ -83,65 +84,65 @@ export class FilterComponent {
     ],
     childs: {
       Filter: {
-        label: 'Filter',
+        name: 'Filter',
         key: 'Filter',
         valRepresentation: 6,
         fValue: [],
         childs: {
           filter1: {
             key: 'filter1',
-            label: 'Filter 1',
+            name: 'Filter 1',
           },
           filter2: {
             key: 'filter2',
-            label: 'Filter 2',
+            name: 'Filter 2',
           },
           filter3: {
             key: 'filter3',
-            label: 'Filter 3',
+            name: 'Filter 3',
           },
           filter4: {
             key: 'filter4',
-            label: 'Filter 1',
+            name: 'Filter 1',
           },
           filter5: {
             key: 'filter5',
-            label: 'Filter 2',
+            name: 'Filter 2',
           },
         },
       },
       GroupBy: {
-        label: 'Group By',
+        name: 'Group By',
         key: 'GroupBy',
         valRepresentation: 6,
         fValue: [],
         childs: {
           Group1: {
             key: 'Group1',
-            label: 'Group 1',
+            name: 'Group 1',
           },
           Group2: {
             key: 'Group2',
-            label: 'Group 2',
+            name: 'Group 2',
           },
           Group3: {
             key: 'Group3',
-            label: 'Group 3',
+            name: 'Group 3',
           },
           Group4: {
             key: 'Group4',
-            label: 'Group 1',
+            name: 'Group 1',
           },
         },
       },
       Query: {
-        label: 'Query',
+        name: 'Query',
         key: 'Query',
         valRepresentation: 13,
         fValue: ['query1'],
         childs: {
           query1: {
-            label: 'Query 1',
+            name: 'Query 1',
             key: 'query1',
             data: [
               {
@@ -160,34 +161,34 @@ export class FilterComponent {
             fValue: false,
           },
           query2: {
-            label: 'Query 2',
+            name: 'Query 2',
             data: [
               {
                 key: 'Filter',
                 data: [
                   {
                     key: 'filter1',
-                    label: 'Filter 1',
+                    name: 'Filter 1',
                   },
                   {
                     key: 'toggleElement1234',
                     fValue: '&',
-                    label: '&',
+                    name: '&',
                     data: ['&', '||', '!'],
                   },
                   {
                     key: 'filter2',
-                    label: 'Filter 2',
+                    name: 'Filter 2',
                   },
                   {
                     key: 'toggleElement2345',
                     fValue: '&',
-                    label: '&',
+                    name: '&',
                     data: ['&', '||', '!'],
                   },
                   {
                     key: 'filter3',
-                    label: 'Filter 3',
+                    name: 'Filter 3',
                   },
                 ],
               },
@@ -196,11 +197,11 @@ export class FilterComponent {
                 data: [
                   {
                     key: 'Group1',
-                    label: 'Group 1',
+                    name: 'Group 1',
                   },
                   {
                     key: 'Group2',
-                    label: 'Group 2',
+                    name: 'Group 2',
                   },
                 ],
               },
@@ -213,7 +214,7 @@ export class FilterComponent {
             fValue: false,
           },
           query3: {
-            label: 'Query 3',
+            name: 'Query 3',
             data: [
               {
                 key: 'Filter',
@@ -224,11 +225,11 @@ export class FilterComponent {
                 data: [
                   {
                     key: 'Group1',
-                    label: 'Group 1',
+                    name: 'Group 1',
                   },
                   {
                     key: 'Group2',
-                    label: 'Group 2',
+                    name: 'Group 2',
                   },
                 ],
               },
@@ -278,7 +279,7 @@ export class FilterComponent {
   toggleElement = {
     key: 'toggleElement',
     fValue: '&',
-    label: '&',
+    name: '&',
     data: ['&', '||', '!'],
   };
 
@@ -307,17 +308,24 @@ export class FilterComponent {
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
+        if (params['tabId'] != undefined) {
+          this.tabId = params['tabId'];
+        }
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
-          this.viewMapKey = params['key'];
-          this.commonService.setNavigationKey(this.viewMapKey);
+          this.tabId = params['tabId'];
+          this.commonService.setNavigationKey(this.tabId);
           if (this.isMagicModeEnabled && this.route.url.includes('search'))
             this.getViewMap('');
         }
-        if (params['key'] == undefined) {
+
+        if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
-      },
+      }
     );
 
     console.log('on init', structuredClone(this.element));
@@ -361,7 +369,7 @@ export class FilterComponent {
     console.log(
       'on changes',
       structuredClone(this.filterPolicy),
-      structuredClone(this.viewMap),
+      structuredClone(this.viewMap)
     );
     if (this.filterIcon) this.filterIcon.closeMenu();
   }
@@ -438,7 +446,7 @@ export class FilterComponent {
   }
   private updateOverlayZIndex() {
     const overlayContainer = this.document.querySelector(
-      '.cdk-overlay-container',
+      '.cdk-overlay-container'
     );
     if (overlayContainer) {
       const zIndex = this.isMagicModeEnabled ? '0' : '1000000'; // Change '1000' to the desired z-index
@@ -477,13 +485,13 @@ export class FilterComponent {
       console.log(
         'grid init in body..',
         structuredClone(this.filterPolicy),
-        sections,
+        sections
       );
 
       console.log(
         '...check',
         structuredClone(sections),
-        structuredClone(filterBody),
+        structuredClone(filterBody)
       );
       sections.forEach((section: any, i: any) => {
         let currentGrid!: GridStack;
@@ -516,7 +524,7 @@ export class FilterComponent {
     console.log(
       'searching...',
       structuredClone(searchElement),
-      structuredClone(this.savedFilter),
+      structuredClone(this.savedFilter)
     );
     this.searchText = searchElement.fValue;
     console.log('Type of page of element', this.element.page_type);
@@ -554,11 +562,8 @@ export class FilterComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       actionType: 3,
-      key:
-        this.element.key != 'FILTER123'
-          ? this.element.key
-          : `searchBox${this.collection}`,
-      source: this.collection,
+      tabId: this.tabId,
+      source: this.collectionId,
       viewType: 3,
     };
     this.loading = true;
@@ -604,7 +609,7 @@ export class FilterComponent {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);
-      },
+      }
     );
   }
   getViewData(query: any, projection: any, fieldviews_id: string[]) {
@@ -612,7 +617,7 @@ export class FilterComponent {
       'getviewdata...',
       structuredClone(projection),
       fieldviews_id,
-      query,
+      query
     );
 
     let newFieldFormat = newGETFormat(projection, '', [], query, '', '', '');
@@ -647,7 +652,7 @@ export class FilterComponent {
         console.log('!! response from read', result);
         // ! softCode this later
         this.filterPolicy['header'] = structuredClone(
-          this.viewMap.header,
+          this.viewMap.header
         ) as any;
         result.result.fields.forEach((field: FieldInterface) => {
           if (field.edit) field.edit.isEditable = true;
@@ -657,7 +662,7 @@ export class FilterComponent {
           this.filterPolicy['header'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.filterPolicy['body'] = structuredClone(this.viewMap.body) as any;
@@ -665,17 +670,17 @@ export class FilterComponent {
           this.filterPolicy['body'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         this.filterPolicy['footer'] = structuredClone(
-          this.viewMap.footer,
+          this.viewMap.footer
         ) as any;
         makeGridsterPolicy(
           this.filterPolicy['footer'],
           result.result.fields,
           result.result.fieldView,
-          {},
+          {}
         );
 
         // this.dataPack.completeViewMap = this.completeViewMap;
@@ -712,7 +717,7 @@ export class FilterComponent {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);
-      },
+      }
     );
   }
   // showFilterMenu() {
@@ -724,7 +729,7 @@ export class FilterComponent {
     this.testFlag = true;
     console.log('... menu opened');
     const overlayPane = document.querySelector(
-      '.cdk-overlay-pane .mat-mdc-menu-panel',
+      '.cdk-overlay-pane .mat-mdc-menu-panel'
     );
     if (overlayPane) {
       (overlayPane as HTMLElement).style.marginTop = '20px';
@@ -766,7 +771,7 @@ export class FilterComponent {
         parent.fValue.push(child);
       } else {
         const index = parent.fValue.findIndex(
-          (obj: any) => obj.key === child.key,
+          (obj: any) => obj.key === child.key
         );
 
         if ((parent.key == 'Filter' || parent.key == 'GroupBy') && index != 0) {
@@ -860,7 +865,7 @@ export class FilterComponent {
 
   toggleChip(element: FieldInterface) {
     element.fValue = structuredClone(element.data.pop());
-    element.label = element.fValue;
+    element.name = element.fValue;
     element.data.unshift(structuredClone(element.fValue));
   }
 

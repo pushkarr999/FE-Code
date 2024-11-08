@@ -18,11 +18,11 @@ export class SignInWithLinkComponent {
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   emailElement: FieldInterface = {
-    label: 'E-mail',
+    name: 'E-mail',
     placeholder: 'user@domain.com',
     fValue: '',
     canEdit: true,
@@ -61,7 +61,7 @@ export class SignInWithLinkComponent {
         'inside sign in with link',
         emailElement,
         isEmailInvalid,
-        data,
+        data
       );
       this.backendService.sendLink(data).subscribe(
         (result: any) => {
@@ -73,8 +73,8 @@ export class SignInWithLinkComponent {
             showAPIStatus(
               result.data || [{ isSuccess: true }],
               result.body.message,
-              'sendMail',
-            ),
+              'sendMail'
+            )
           );
           this.router.navigateByUrl('verifyMail');
         },
@@ -83,9 +83,9 @@ export class SignInWithLinkComponent {
           console.log('!! error from sendLink', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'sendMail'),
+            showAPIStatus([], error.error.message, 'sendMail')
           );
-        },
+        }
       );
     }
   }

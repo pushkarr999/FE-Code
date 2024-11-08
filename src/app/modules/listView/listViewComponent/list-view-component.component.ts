@@ -107,10 +107,11 @@ export class ListViewComponent implements OnInit {
     private snackBar: MatSnackBar,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
   collection!: string;
-  viewMapKey!: string;
+  collectionId!: string;
+  tabId!: string;
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
   limit: string = '';
@@ -163,10 +164,13 @@ export class ListViewComponent implements OnInit {
       (params) => {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
-          this.viewMapKey = params['key'];
-          this.commonService.setNavigationKey(this.viewMapKey);
+          this.tabId = params['tabId'];
+          this.commonService.setNavigationKey(this.tabId);
         }
-        if (params['key'] == undefined) {
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
+        if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
 
@@ -174,7 +178,7 @@ export class ListViewComponent implements OnInit {
         if (params['magic'] != undefined) {
           this.isMagicModeEnabled = params['magic'];
         }
-      },
+      }
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
 
@@ -214,7 +218,7 @@ export class ListViewComponent implements OnInit {
           let filteredObject: any = {
             count: data.group.count,
             value: data.group.value,
-            label: data.group.label,
+            name: data.group.name,
             groupby: data.group.groupby,
             check: data.group.check,
             paginator: data.group.paginator,
@@ -226,7 +230,7 @@ export class ListViewComponent implements OnInit {
           console.log(
             this.activeGroupbyPage,
             'fvalueee asdasd from getgroupby',
-            filteredObject,
+            filteredObject
           );
           // if (groupp.length != 0) this.currGrp = groupp[0];
           this.commonService.setSelectedGroupBy(filteredObject);
@@ -383,20 +387,20 @@ export class ListViewComponent implements OnInit {
           'Value in get Expansion open groupby ',
           structuredClone(value),
           ' curr group ',
-          this.currGrp,
+          this.currGrp
         );
         const previousSelectedGroupBy = this.commonService.getSelectedGroupBy();
         console.log('Previous selected groupby ', previousSelectedGroupBy);
         if (previousSelectedGroupBy != undefined) {
           this.commonService.setPreviousSelectedGroupBy(
-            previousSelectedGroupBy,
+            previousSelectedGroupBy
           );
         }
         // else {
         //   this.commonService.setPreviousSelectedGroupBy(value);
         // }
         this.gridsterPolicy['body'] = structuredClone(
-          this.gridsterPolicy['body'],
+          this.gridsterPolicy['body']
         );
         this.filterObj = value.groupby;
         const groupp = value.groupby.groupBy.split(' ');
@@ -446,8 +450,8 @@ export class ListViewComponent implements OnInit {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      key: this.viewMapKey,
-      source: this.collection,
+      tabId: this.tabId,
+      source: this.collectionId,
       viewType: 1,
     };
 
@@ -459,9 +463,9 @@ export class ListViewComponent implements OnInit {
         this.viewMap = result.result.viewmaps[0].view;
         this.viewMapId = result.result.viewmaps[0]._id;
         this.sourceCollection = result.result.viewmaps[0].source;
-        this.limitFromViewMap = result.result.viewmaps[0].limit || 10;
+        this.limitFromViewMap = result.result.viewmaps[0].lmt || 10;
         this.resourcePerPage = this.limitFromViewMap;
-        let sortFromViewMap = result.result.viewmaps[0].sort;
+        let sortFromViewMap = result.result.viewmaps[0].srt;
         this.sortInViewMap = sortFromViewMap;
         this.commonService.setItemsPerPage(this.limitFromViewMap);
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);
@@ -537,7 +541,7 @@ export class ListViewComponent implements OnInit {
         console.log('!! error from read', error);
         this.isListViewLoading = false;
         this.viewApiSuccess = false;
-      },
+      }
     );
   }
 
@@ -547,14 +551,14 @@ export class ListViewComponent implements OnInit {
     fieldviews_id: string[],
     skip: string,
     limit: string,
-    sort: string,
+    sort: string
   ) {
     console.log(
       'input in get view data....',
       structuredClone(skip),
       structuredClone(limit),
       this.tableKeys,
-      query,
+      query
     );
 
     let projectionTemp = projection;
@@ -566,7 +570,7 @@ export class ListViewComponent implements OnInit {
       '',
       skip,
       limit,
-      sort,
+      sort
     );
 
     console.log('newFIELDDATA IN GETVIEWDATA', newFieldFormat);
@@ -598,7 +602,7 @@ export class ListViewComponent implements OnInit {
       console.log(
         'group......',
         // structuredClone(newFieldFormat[this.tableKeys[0]]['groupBy']),
-        structuredClone(this.grpArr),
+        structuredClone(this.grpArr)
       );
     } else {
       this.grpArr = [];
@@ -656,7 +660,7 @@ export class ListViewComponent implements OnInit {
             this.isGroupPage,
             this.isPageChange,
             this.resourceCount,
-            this.activePage,
+            this.activePage
           );
           // if (result.result.data['deviceCount']) {
           //   this.resourceCount = result.result.data['deviceCount'];
@@ -667,7 +671,7 @@ export class ListViewComponent implements OnInit {
         }
         if (!this.isPageChange && !this.isGroupPage) {
           this.gridsterPolicy['header'] = structuredClone(
-            this.viewMap.header,
+            this.viewMap.header
           ) as any;
           makeGridsterPolicy(
             this.gridsterPolicy['header'],
@@ -676,14 +680,14 @@ export class ListViewComponent implements OnInit {
             result.result.data,
             this.resourceCount, //pass deviceCount here
             this.resourcePerPage, //pass items per page hardcode 50
-            this.activePage, //always first page is 1 while init
+            this.activePage //always first page is 1 while init
           );
         } else {
           for (let headerKey in this.gridsterPolicy['header']) {
             console.log(
               'CHANGE PAGE ',
               headerKey,
-              this.gridsterPolicy['header'][headerKey],
+              this.gridsterPolicy['header'][headerKey]
             );
             if (
               this.gridsterPolicy['header'][headerKey]['1240'] != undefined &&
@@ -745,7 +749,7 @@ export class ListViewComponent implements OnInit {
           this.activePage, //always first page is 1 while init
           this.commonService,
           this.sfgData.sfg_type,
-          this.filterObj,
+          this.filterObj
         );
         // console.log("to be added in groupby element", result);
 
@@ -780,13 +784,13 @@ export class ListViewComponent implements OnInit {
               this.sfgData.sfg_type,
               this.filterObj,
               this.activeGroupbyPage,
-              this.groupResourceCount,
+              this.groupResourceCount
             );
             console.log(
               'Updated fValue in getViewData ',
               updatedFValue,
               this.activeGroupbyPage,
-              this.groupResourceCount,
+              this.groupResourceCount
             );
             this.gridsterPolicy['body'][bd].fValue = updatedFValue;
           }
@@ -803,7 +807,7 @@ export class ListViewComponent implements OnInit {
         console.log(
           'LIST VIEW GRIDster Policy ',
           structuredClone(this.gridsterPolicy),
-          structuredClone(this.groupByElements),
+          structuredClone(this.groupByElements)
         );
 
         this.commonService.setMagicModeLoaderListener(false);
@@ -819,7 +823,7 @@ export class ListViewComponent implements OnInit {
         this.commonService.setTableDataLoader(false);
         this.isListViewLoading = false;
         console.log('!! error from read', error);
-      },
+      }
     );
   }
 
@@ -875,7 +879,7 @@ export class ListViewComponent implements OnInit {
       'Apply filter in groupby clicked ',
       this.applyFilterObj,
       this.currGrp,
-      structuredClone(this.grpArr),
+      structuredClone(this.grpArr)
     );
     if (this.currGrp !== undefined) {
       let queryToBeExtended = secondLevelObj.query;
@@ -1082,7 +1086,7 @@ export class ListViewComponent implements OnInit {
                     title: error.error.message,
                   },
                 });
-              },
+              }
             );
           } else if (result.element.key === 'archiveAction') {
             console.log('table items archive...', structuredClone(result));
@@ -1111,12 +1115,12 @@ export class ListViewComponent implements OnInit {
                 tableItemstobeArchived.typeId = '00000001';
                 tableItemstobeArchived.viewMapId = this.viewMapId.substring(
                   0,
-                  8,
+                  8
                 );
               } else if (selectedElementDbConfig.collectionType == false) {
                 tableItemstobeArchived.viewMapId = this.viewMapId.substring(
                   0,
-                  8,
+                  8
                 );
               }
             }
@@ -1173,7 +1177,7 @@ export class ListViewComponent implements OnInit {
                     title: error.error.message,
                   },
                 });
-              },
+              }
             );
           }
         }
@@ -1189,7 +1193,7 @@ export class ListViewComponent implements OnInit {
     console.log(
       'apply filter in list view',
       structuredClone(obj),
-      structuredClone(this.filterObj),
+      structuredClone(this.filterObj)
     );
     if (!this.applyFilterObj) this.applyFilterObj = obj;
 
@@ -1294,8 +1298,8 @@ export class ListViewComponent implements OnInit {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message || result.body.message,
-            'create',
-          ),
+            'create'
+          )
         );
         this.createFieldViews(fieldViews, result.savedData);
       },
@@ -1303,9 +1307,9 @@ export class ListViewComponent implements OnInit {
         console.log('!! error from write', error);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'create'),
+          showAPIStatus([], error.error.message, 'create')
         );
-      },
+      }
     );
   }
 
@@ -1332,17 +1336,17 @@ export class ListViewComponent implements OnInit {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             result.message || result.body.message,
-            'create',
-          ),
+            'create'
+          )
         );
       },
       (error) => {
         console.log('!! error from write', error);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'create'),
+          showAPIStatus([], error.error.message, 'create')
         );
-      },
+      }
     );
   }
 }

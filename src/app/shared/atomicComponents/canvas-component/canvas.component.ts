@@ -36,7 +36,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 })
 export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
-    label: 'Graphical Component',
+    name: 'Graphical Component',
   };
   isLoading: boolean = false;
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
@@ -54,11 +54,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     childs: {
       addBtn: {
         valRepresentation: 2,
-        label: 'Add',
+        name: 'Add',
         isVisible: true,
 
         1240: {
-          label: 'Add',
+          name: 'Add',
           valRepresentation: 2,
           visible: { isVisible: true },
           cta: {
@@ -80,11 +80,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       editBtn: {
         valRepresentation: 2,
         isVisible: true,
-        label: 'Edit',
+        name: 'Edit',
         1240: {
           visible: { isVisible: true },
           valRepresentation: 2,
-          label: 'Edit',
+          name: 'Edit',
 
           layout: {
             x: 0,
@@ -117,7 +117,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
@@ -251,7 +251,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
           flattenObj(this.element.childs[key]),
           fields,
           fieldViews,
-          extra,
+          extra
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -293,8 +293,8 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             showAPIStatus(
               fieldViewResult.data || [{ isSuccess: true }],
               'Widget updated successfully',
-              'Update',
-            ),
+              'Update'
+            )
           );
 
           this.commonService.setGraphicData({ isLoading: false, data: null });
@@ -310,11 +310,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
             showAPIStatus(
               [],
               'Failed to add widget. Please try again.',
-              'Update',
-            ),
+              'Update'
+            )
           );
           console.log('error while updating', error);
-        },
+        }
       );
     }
   }
@@ -350,7 +350,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.commonService.setCanvasState(
       this.element.key as string,
-      toggleElement.fValue,
+      toggleElement.fValue
     );
   }
 

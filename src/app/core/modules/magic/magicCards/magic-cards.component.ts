@@ -11,9 +11,9 @@ export class MagicCardsComponent {
     icon: string;
     disabled: boolean;
     data: any;
-    label: string;
+    name: string;
     help?: string;
-    type: number;
+    fType: number;
   };
 
   @ViewChild('cardContainer') cardContainer!: ElementRef;

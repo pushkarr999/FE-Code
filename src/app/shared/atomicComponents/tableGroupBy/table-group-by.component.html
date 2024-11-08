@@ -1,35 +1,20 @@
 <div *ngFor="let group of dataSource; let i = index" class="zIndex">
   <mat-accordion>
-    <mat-expansion-panel
-      (opened)="panelOpened(group)"
-      (closed)="panelClosed(group)"
-      togglePosition="before"
-      class="expansionPanel"
-      [expanded]="group.check"
-      [id]="group.g_id"
-      #groupByPanel
-      [ngClass]="{
+    <mat-expansion-panel (opened)="panelOpened(group)" (closed)="panelClosed(group)" togglePosition="before"
+      class="expansionPanel" [expanded]="group.check" [id]="group.g_id" #groupByPanel [ngClass]="{
         'transform-0deg': group.check,
         'transform-270deg': !group.check,
-      }"
-    >
-      <mat-expansion-panel-header
-        class="groupByHeader"
-        [ngStyle]="{
+      }">
+      <mat-expansion-panel-header class="groupByHeader" [ngStyle]="{
           'padding-left':
             group.groupId == 0 ? '' : group.groupId * 40 + 10 + 'px',
-        }"
-        (click)="openPanel($event, group, i)"
-      >
+        }" (click)="openPanel($event, group, i)">
         <mat-panel-title>
           <div (click)="callCta(group)" class="alignGroup">
-            {{ group.label }} {{ " (" + group.count + ")" }}
+            {{ group.name }} {{ " (" + group.count + ")" }}
           </div>
           <div class="margin-2-rem">
-            <app-paginator
-              *ngIf="group.check"
-              [element]="getGroupElement(group)"
-            ></app-paginator>
+            <app-paginator *ngIf="group.check" [element]="getGroupElement(group)"></app-paginator>
           </div>
           <!-- <app-paginator
             class="paginator"
@@ -38,22 +23,11 @@
         </mat-panel-title>
       </mat-expansion-panel-header>
 
-      <div
-        *ngIf="group.childs !== undefined"
-        class="expansionPanelBody"
-        [ngStyle]="{ height: group.parentHeight + 'px' }"
-      >
-        <app-table
-          class="groupTableHeight"
-          [columnData]="group.childs.data"
-          [element]="getElement(group)"
-          [columns]="element.childs || {}"
-          [printHeader]="false"
-          [columnWidth]="columnWidth"
-          [sfgData]="group.childs"
-          [fullData]="fullData"
-          [calledFromTableGroupby]="true"
-        ></app-table>
+      <div *ngIf="group.childs !== undefined" class="expansionPanelBody"
+        [ngStyle]="{ height: group.parentHeight + 'px' }">
+        <app-table class="groupTableHeight" [columnData]="group.childs.data" [element]="getElement(group)"
+          [columns]="element.childs || {}" [printHeader]="false" [columnWidth]="columnWidth" [sfgData]="group.childs"
+          [fullData]="fullData" [calledFromTableGroupby]="true"></app-table>
       </div>
     </mat-expansion-panel>
   </mat-accordion>

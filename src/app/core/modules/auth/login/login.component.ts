@@ -17,7 +17,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class LoginComponent implements OnInit {
   formSubmitted = false;
   emailElement: FieldInterface = {
-    label: 'E-mail',
+    name: 'E-mail',
     placeholder: 'user@domain.com',
     fValue: '',
     canEdit: true,
@@ -26,7 +26,7 @@ export class LoginComponent implements OnInit {
     status: '',
   };
   passwordElement: any = {
-    label: 'Password',
+    name: 'Password',
     placeholder: '*****',
     fValue: '',
     canEdit: true,
@@ -36,7 +36,7 @@ export class LoginComponent implements OnInit {
     status: '',
   };
   rememberMeElement: any = {
-    label: 'Remember me',
+    name: 'Remember me',
     canEdit: true,
     fValue: false,
   };
@@ -47,7 +47,7 @@ export class LoginComponent implements OnInit {
     private snackbar: MatSnackBar,
     private router: Router,
     private commonService: CommonService,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     // this.callLoginApi();
@@ -115,11 +115,11 @@ export class LoginComponent implements OnInit {
               response.headers.get('emailLogin'),
               'emailLogin',
               uniqueOrgList[0].orgs_id,
-              uniqueOrgList[0].departments_id,
+              uniqueOrgList[0].departments_id
             );
           } else {
             this.commonService.setLoginToken(
-              response.headers.get('emailLogin'),
+              response.headers.get('emailLogin')
             );
             this.commonService.setRememberMe(this.rememberMeElement.fValue);
             this.commonService.setOrgList(uniqueOrgList);
@@ -130,17 +130,17 @@ export class LoginComponent implements OnInit {
             showAPIStatus(
               response.data || [{ isSuccess: true }],
               response.body.message,
-              'login',
-            ),
+              'login'
+            )
           );
         },
         (error) => {
           this.isLoading = false;
           this.snackbar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message, 'login'),
+            showAPIStatus([], error.error.message, 'login')
           );
-        },
+        }
       );
     }
   }
@@ -149,7 +149,7 @@ export class LoginComponent implements OnInit {
     token: string,
     type: string,
     orgs_id: string,
-    departments_id: string,
+    departments_id: string
   ) {
     const tokenData = {
       token: token,
@@ -196,9 +196,9 @@ export class LoginComponent implements OnInit {
       (error: any) => {
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'login'),
+          showAPIStatus([], error.error.message, 'login')
         );
-      },
+      }
     );
   }
 }

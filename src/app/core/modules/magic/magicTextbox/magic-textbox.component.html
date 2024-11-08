@@ -1,38 +1,15 @@
 <div class="magictextboxContainer">
-  <label
-    class="magicTexboxLabel"
-    *ngIf="element.label && element.label.length > 0"
-    [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
-    }}<span
-      *ngIf="element.label && element.label.length > 0"
-      class="magicTexboxLabel"
-      >:</span
-    ></label
-  >
-  <mat-form-field
-    [ngClass]="{
+  <label class="magicTexboxLabel" *ngIf="element.name && element.name.length > 0"
+    [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.name
+    }}<span *ngIf="element.name && element.name.length > 0" class="magicTexboxLabel">:</span></label>
+  <mat-form-field [ngClass]="{
       maxWidth: element.visibility != 3,
       disabled: !element.canEdit,
-    }"
-    class="textBox small"
-    appearance="outline"
-  >
-    <mat-icon
-      *ngIf="element.fIcon"
-      [svgIcon]="element.fIcon"
-      style="width: 1rem"
-    ></mat-icon>
+    }" class="textBox small" appearance="outline">
+    <mat-icon *ngIf="element.fIcon" [svgIcon]="element.fIcon" style="width: 1rem"></mat-icon>
     <!-- REMOVED 25 chaaracter limitation , limitation will be from backend -->
-    <input
-      [type]="element.type === 1 || element.type === 2 ? 'number' : 'text'"
-      (keydown)="onKeyDown($event)"
-      [ngClass]="{ disabled: !element.canEdit }"
-      (input)="inputChanges($event)"
-      [(ngModel)]="element.fValue"
-      matInput
-      [disabled]="!element.canEdit"
-      [placeholder]="element.placeholder || ''"
-    />
+    <input [type]="element.fType === 1 || element.fType === 2 ? 'number' : 'text'" (keydown)="onKeyDown($event)"
+      [ngClass]="{ disabled: !element.canEdit }" (input)="inputChanges($event)" [(ngModel)]="element.fValue" matInput
+      [disabled]="!element.canEdit" [placeholder]="element.placeholder || ''" />
   </mat-form-field>
 </div>

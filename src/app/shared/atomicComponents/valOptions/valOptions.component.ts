@@ -45,7 +45,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
     private commonService: CommonService,
-    private backendService: BackendService,
+    private backendService: BackendService
   ) {}
 
   labels: { id: number; label: string; key: string; edit: boolean }[] = [
@@ -122,7 +122,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     },
     valRepresentation: 28,
     fIcon: 'edit theme',
-    label: this.title,
+    name: this.title,
     cta: {
       click: {
         type: 1,
@@ -199,7 +199,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     },
     valRepresentation: 2,
     fIcon: this.buttonIcon,
-    label: this.buttonLabel,
+    name: this.buttonLabel,
     cta: {
       click: {
         type: 0,
@@ -392,7 +392,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     console.log(
       'element data in pop up component',
       exisitingLabels,
-      this.labels,
+      this.labels
     );
   }
   ngAfterViewInit(): void {
@@ -579,7 +579,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     //   this.commonService.setCodeUpdate(newCode);
     // } else if (this.elementData.elementType == 7) {
     //   // delete
-    //   this.dialogRef.close(this.elementData.type);
+    //   this.dialogRef.close(this.elementData.fType);
     // }
   }
 
@@ -612,7 +612,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidEditKey = false;
         console.log(
           'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel,
+          this.invalidEditLabel
         );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -771,7 +771,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   drop(
     event: CdkDragDrop<
       { id: number; label: string; key: string; edit: boolean }[]
-    >,
+    >
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }
