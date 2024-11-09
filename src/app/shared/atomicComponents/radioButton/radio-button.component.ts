@@ -41,6 +41,15 @@ export class RadioButtonComponent {
     this.onChange = onChange;
   }
 
+  // toggleRadio(event: Event){
+  //   event.stopPropagation();
+  //   console.log('toggling radio before',structuredClone(this.element.fValue),event);
+  //   this.element.fValue =!this.element.fValue;
+  //   this.onChange(this.element.fValue);
+  //   console.log('toggling radio after',structuredClone(this.element.fValue));
+
+  // }
+
   trackByKey(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.key;
@@ -48,6 +57,20 @@ export class RadioButtonComponent {
 
   ngOnInit() {
     this.magicModeEnabled = this.commonService.getMagicMode();
+
+    // if(this.element.valueType == 0 && this.element.type == 0 && (this.element.fValue == null || this.element.fValue == undefined)){
+    //   this.element.fValue = false
+    // }
+
+    //indicating a boolean field
+    // if (this.element.valueType == 0 && this.element.type == 0) {
+    //   this.element.valueOptions = [
+    //     {
+    //       key: true,
+    //       label: '',
+    //     },
+    //   ];
+    // }
     console.log('magiccheck', this.magicModeEnabled);
   }
 }

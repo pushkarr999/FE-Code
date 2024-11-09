@@ -228,6 +228,21 @@
                           [resourceId]="row['_id']"
                         ></app-button>
                       </div>
+                      <div
+                        *ngIf="
+                          column.value['1240'].valRepresentation &&
+                          column.value['1240'].valRepresentation !==
+                            undefined &&
+                          VAL_REPRESENTATION[
+                            column.value['1240'].valRepresentation
+                          ] === 'CHIP'
+                        "
+                      >
+                        <app-chips
+                          [tableInput]="row[column?.value?.key || '_id']"
+                          [element]="column.value"
+                        ></app-chips>
+                      </div>
 
                       <div
                         style="padding-left: 20px !important; padding: 5px"

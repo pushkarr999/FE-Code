@@ -1307,6 +1307,8 @@ export class MainComponent {
   }
 
   ngOnDestroy() {
+    console.log('Main Destroyed');
+
     if (this.getSelectSubscription) this.getSelectSubscription.unsubscribe();
     if (this.magicModeToggleSubscription)
       this.magicModeToggleSubscription.unsubscribe();
@@ -1406,12 +1408,6 @@ export class MainComponent {
             }
             this.commonService.setNavigationKey(element.key as string);
           } else {
-            console.log(
-              'urlInCtaListener ',
-              element,
-              this.commonService.getNavigationKey(),
-            );
-
             queryParams = {
               ...queryParams,
               key: this.commonService.getNavigationKey(),
@@ -1461,12 +1457,6 @@ export class MainComponent {
 
             this.breadcrumb = [];
             this.commonService.breadcrumb = this.breadcrumb;
-            console.log(
-              'for setbreadcrumb model reset and store popped',
-              element,
-              this.commonService.poppedItem,
-              structuredClone(this.commonService.breadcrumb),
-            );
             if (element.parent && element.type == 12) {
               let accordionElement = { label: element.parent };
               this.setBreadCrumb(accordionElement, '', {});
@@ -1490,6 +1480,7 @@ export class MainComponent {
             );
             // {} as BreadcrumbInterface[]
           } else {
+            console.log('Breadcrumb no record but resource');
             let poppedItems: BreadcrumbInterface[] = [];
             this.setBreadCrumb(element, url, queryParams, poppedItems);
             element['stroke'] = true;
@@ -2959,8 +2950,10 @@ export class MainComponent {
           queryParams: {
             magic: null,
           },
-          queryParamsHandling: 'merge', // preserve the existing query params in the route
-          skipLocationChange: false, // do not trigger navigation
+          queryParamsHandling: 'merge',
+          // preserve the existing query params in the route
+          skipLocationChange: false,
+          // do not trigger navigation
         });
       }
 

@@ -160,7 +160,7 @@ export class VerifyComponent implements OnInit {
                     // link='/chooseOrg'
                     this.commonService.setOrgList(orgs);
                     this.router.navigateByUrl('chooseOrg');
-                  } else {
+                  } else if (!this.router.url.includes('verify?')) {
                     console.log('access token is not available');
                     this.router.navigateByUrl('login');
                   }

@@ -1,9 +1,12 @@
-import { Component, Inject, SimpleChanges } from '@angular/core';
+import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { ADD_SIDEBAR_PER_VIEW } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { FilterComponent } from '../filter/filter.component';
 
 @Component({
   selector: 'app-add-recource-modal',
@@ -11,17 +14,19 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   styleUrls: ['./add-recource-modal.component.scss'],
 })
 export class AddRecourceModalComponent {
+  @ViewChild('searchBar') searchBar!: FilterComponent; //Child reference for filter component
   groupByPaginationSubscription!: Subscription;
   getSearchTextSubscription!: Subscription;
   collectionTitle!: string;
   constructor(
+    private router: Router,
     private backendService: BackendService,
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
-  displayedColumns: string[] = ['check', 'name'];
+  displayedColumns: string[] = ['check'];
 
   activepage: number = 1;
   searchText: string = '';
@@ -29,6 +34,7 @@ export class AddRecourceModalComponent {
 
   isLoading: boolean = true;
   singleSelected: boolean = false;
+  singleSelectedElement: any;
   singleSelectedID: string = '';
   typeCollection = '';
 
@@ -145,6 +151,12 @@ export class AddRecourceModalComponent {
   ngOnInit() {
     console.log('This is the data', this.data);
 
+    if (!this.data['isFieldList']) {
+      this.displayedColumns.push('name');
+    } else {
+      this.displayedColumns.push('label');
+      this.displayedColumns.push('key');
+    }
     this.getSearchTextSubscription = this.commonService
       .getResourceModalSearchListener()
       .subscribe((result) => {
@@ -176,20 +188,29 @@ export class AddRecourceModalComponent {
 
   getTableData() {
     this.collectionTitle = this.data['collection'];
-    this.collectionTitle =
-      this.collectionTitle.charAt(0).toUpperCase() +
-      this.collectionTitle.slice(1);
-    this.filterElement.placeHolder = this.collectionTitle;
-    if (this.collectionTitle.endsWith('s')) {
-      this.collectionTitle = this.collectionTitle.slice(
-        0,
-        this.collectionTitle.length - 1,
-      );
+
+    if (!this.data['isFieldList']) {
+      this.collectionTitle =
+        this.collectionTitle.charAt(0).toUpperCase() +
+        this.collectionTitle.slice(1);
+      this.filterElement.placeHolder = this.collectionTitle;
+      if (this.collectionTitle.endsWith('s')) {
+        this.collectionTitle = this.collectionTitle.slice(
+          0,
+          this.collectionTitle.length - 1,
+        );
+      }
     }
     this.filterElement.label = this.collectionTitle;
     let collection = this.data['collection'];
-    this.typeCollection =
-      collection.substring(0, collection.length - 1) + 'types';
+
+    if (!this.data['isFieldList']) {
+      this.typeCollection =
+        collection.substring(0, collection.length - 1) + 'types';
+    } else {
+      this.typeCollection = collection;
+    }
+
     const userCredentials = this.commonService.getUserCredentials();
     let listPayload: any = {
       orgs_id: userCredentials.orgId,
@@ -198,9 +219,7 @@ export class AddRecourceModalComponent {
       fields: {
         listTable: {
           _id: 1,
-          name: 1,
           check: 1,
-          query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`,
           sort: '',
           limit: `listTable limit ${this.itemsPerpage}`,
           skip: `listTable skip ${
@@ -210,7 +229,6 @@ export class AddRecourceModalComponent {
         },
         paginator: {
           sort: 'state sort -1',
-          query: `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`,
         },
         query: '',
       },
@@ -218,9 +236,41 @@ export class AddRecourceModalComponent {
       collection: this.typeCollection,
       showHidden: false,
     };
+
+    if (!this.data['isFieldList']) {
+      listPayload.fields.listTable['name'] = 1;
+      listPayload.fields.listTable['query'] =
+        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`;
+      listPayload.fields.paginator['query'] =
+        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`;
+    } else {
+      let url = this.router.url;
+      const match = url.match(/\/([^\/?#]+)/);
+      if (match && match[1]) {
+        let view = match[1];
+        let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
+        let magicNavExistingFieldsQuery: any = navbarComponents[2];
+        listPayload.fields.listTable['label'] = 1;
+        listPayload.fields.listTable['key'] = 1;
+        listPayload.fields.listTable['type'] = 1;
+        listPayload.fields.listTable['typeId'] = 1;
+        listPayload.collection = 'fields';
+        listPayload.fields.listTable['query'] =
+          `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
+        listPayload.fields.paginator['query'] =
+          `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
+      }
+      // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
+    }
+
     if (this.searchText && this.searchText.length > 0) {
-      listPayload.fields.listTable['search'] =
-        `name regex '${this.searchText}'`;
+      if (!this.data['isFieldList']) {
+        listPayload.fields.listTable['search'] =
+          `name regex '${this.searchText}'`;
+      } else {
+        listPayload.fields.listTable['search'] =
+          `label regex '${this.searchText}'`;
+      }
     }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
@@ -267,35 +317,62 @@ export class AddRecourceModalComponent {
       this.singleSelected = false;
       this.singleSelectedID = '';
       element['check'] = false;
+      this.singleSelectedElement = null;
     } else {
       this.singleSelected = true;
       this.singleSelectedID = element._id;
       element['check'] = true;
+      this.singleSelectedElement = element;
     }
-
+    this.commonService.setselectElementForAddResource(
+      this.singleSelectedElement != null
+        ? {
+            key: this.singleSelectedElement._id,
+            label: this.singleSelectedElement.name,
+          }
+        : null,
+    );
     console.log('This is clicked', element);
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('This is the button', addBtn);
+    console.log('This is the button');
 
     if (this.singleSelectedID.length > 0) {
-      addBtn['cta'] = {
-        click: {
-          type: 1,
-          detail: {
-            url: 'addResource',
-            view: 'detail',
-            data: {
-              params: {
-                resourceType: this.singleSelectedID,
-                resourceId: 'addResource',
-                collection: this.data['collection'],
+      if (!this.data['isFieldList']) {
+        addBtn['cta'] = {
+          click: {
+            type: 1,
+            detail: {
+              url: 'addResource',
+              view: 'detail',
+              data: {
+                params: {
+                  resourceType: this.singleSelectedID,
+                  resourceId: 'addResource',
+                  collection: this.data['collection'],
+                },
               },
             },
           },
-        },
-      };
+        };
+      } else {
+        console.log('Enetered in Else');
+
+        addBtn['cta'] = {
+          click: {
+            type: 0,
+            detail: {
+              url: 'addExistingField',
+              data: this.singleSelectedElement,
+              gridKey: this.data['gridKey'],
+              layout: this.data['layout'],
+            },
+          },
+        };
+      }
+      if (this.searchBar && this.searchBar.cleanUpSubscription)
+        this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
       this.commonService.callCta(addBtn);
       this.dialogRef.close();
     }

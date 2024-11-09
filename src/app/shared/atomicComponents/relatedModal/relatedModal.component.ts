@@ -60,14 +60,18 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
   ) {}
+
+  // isBodyLoading: boolean = false
   collection!: string;
   pageNumber: number = 0;
   entityArrays: ModelsArray[] = [];
   showDropdown = false;
   currentTitle: string = 'Related Field';
   currentSelectedId: number = 0;
+  currentSelectedElement: any;
   selectCount: number = 0;
   isLoading: boolean = false;
+  showSubModal: boolean = false;
   query: any = [];
   activatedRouteSubscription!: Subscription;
   breadcrumb: { label: string; key: string }[] = [
@@ -116,17 +120,30 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     console.log(this.elementData, 'aaaaaaaaaa');
     let id = this.elementData.buttonId;
     this.butId = id;
+
+    //setting modal title
+    this.currentTitle =
+      this.butId == '6'
+        ? 'One to Many'
+        : this.butId == '7'
+          ? 'Many to one'
+          : this.butId == '8'
+            ? 'Many to Many'
+            : this.butId == '9'
+              ? 'Related Field'
+              : 'Related Field';
+
     if (id == '6') {
       this.query = `relation.source eq '${this.collection}' and type eq 7`;
     }
     if (id == '7') {
-      this.query = 'type eq 12';
+      this.query = "dbConfig.source eq 'navbars' and type eq 12 and state eq 0";
     }
     if (id == '8') {
-      this.query = 'type eq 12';
+      this.query = "dbConfig.source eq 'navbars' and type eq 12 and state eq 0";
     }
     if (id == '9') {
-      this.query = "dbConfig.source eq 'devices' and type eq 7";
+      this.query = `dbConfig.source eq '${this.collection}' and type in [7]`;
     }
     console.log('related modal opened, button id:', id, 'qurey', this.query);
     this.getExistingFields();
@@ -146,20 +163,13 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
           label: 1,
           key: 1,
           type: 1,
+          'relation.source': 1,
+          'dbConfig.source': 1,
           query: this.query,
           // [['fieldListTable', 'skip', 0]],
         },
         query: '',
       },
-      fieldViews: [
-        '00000125',
-        '00000124',
-        '00000123',
-        '00000130',
-        '00000211',
-        '00000212',
-        '00000213',
-      ],
       collection: 'fields',
     };
     this.isLoading = true;
@@ -167,29 +177,33 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log('this is new result', result);
-        result.result.data.listTable.forEach((field: FieldInterface) => {
-          let existingField: any = {
-            // ...field,
-            // icon: TYPE_ENUM[field.type as number] || 'string',
-            // action: 'existingField',
-            // field_id: field['_id'],
-            // selected: false
-            // key: field['_id'],
-            // help: VALUE_TYPE_ENUM[field.valueType as number],
-          };
-          // existingField['_id'] = field['_id'];
-          // existingField['label'] = field.label;
-          // existingField['key'] = field.key;
-          // existingField['type'] = field.type;
-          // existingField['dbConfig.source'] = field.dbConfig?.source;
-          // existingField['relation.source'] = field.relation?.source;
-          existingField = field;
+        if (
+          result.result.data.listTable &&
+          result.result.data.listTable.length > 0
+        )
+          result.result.data.listTable.forEach((field: FieldInterface) => {
+            let existingField: any = {
+              // ...field,
+              // icon: TYPE_ENUM[field.type as number] || 'string',
+              // action: 'existingField',
+              // field_id: field['_id'],
+              // selected: false
+              // key: field['_id'],
+              // help: VALUE_TYPE_ENUM[field.valueType as number],
+            };
+            // existingField['_id'] = field['_id'];
+            // existingField['label'] = field.label;
+            // existingField['key'] = field.key;
+            // existingField['type'] = field.type;
+            // existingField['dbConfig.source'] = field.dbConfig?.source;
+            // existingField['relation.source'] = field.relation?.source;
+            existingField = field;
 
-          let updatedExistingField = { ...existingField, selected: false };
+            let updatedExistingField = { ...existingField, selected: false };
 
-          // this.existingFieldList.push(existingField);
-          this.labels.push(updatedExistingField);
-        });
+            // this.existingFieldList.push(existingField);
+            this.labels.push(updatedExistingField);
+          });
         this.filteredLabels = this.labels;
         console.log(this.filteredLabels, ' after map');
         this.isLoading = false;
@@ -210,6 +224,13 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     );
   }
   selectModel(id: number) {
+    console.log('Clicked selectModel', id);
+
+    if (this.currentSelectedElement == id) {
+      this.currentSelectedElement = null;
+    } else {
+      this.currentSelectedElement = id;
+    }
     this.selectCount++;
     let index = this.filteredLabels.findIndex((label) => label._id == id);
     // console.log(this.filteredLabels[index],"selectModel");
@@ -229,12 +250,13 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   showSubModel(
     label: string,
     key: string,
-    relation: string,
-    dbConfig: string,
+    relation: { key: string; label: string },
+    dbConfig: { key: string; label: string },
     oneLabel: any,
   ) {
-    console.log(oneLabel);
+    console.log('showSubModal Called', oneLabel);
     this.currentTitle = label;
+    this.showSubModal = true;
     this.breadcrumb.push({ label: label, key: key });
     this.entityArrays.push({ model: this.filteredLabels, key: key });
     // this.filteredLabels = [...this.subLabels]; // update data here
@@ -245,9 +267,9 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
       this.query = [];
       // this.query.push(['fieldListTable', 'skip', 0]);
       console.log('relate', relation);
-      this.query = `dbConfig.source eq '${relation}'`;
+      this.query = `dbConfig.source eq '${relation.key}'`;
     }
-    this.getExistingFields(relation);
+    this.getExistingFields(relation.key);
 
     console.log(
       'flitered array after:',
@@ -260,10 +282,13 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   }
 
   goBack() {
+    this.showSubModal = false;
+    this.showDropdown = false;
     // console.log(this.entityArrays.find(model =>model.key == this.breadcrumb[this.breadcrumb.length-1].key),'milaaaaaaaa',)
     if (this.breadcrumb.length >= 2) {
       let updatedArray = this.entityArrays.find(
-        (model) => model.key == this.breadcrumb[this.breadcrumb.length - 1].key,
+        (models) =>
+          models.key == this.breadcrumb[this.breadcrumb.length - 1].key,
       );
       if (updatedArray) {
         this.filteredLabels = [...updatedArray.model];
@@ -282,6 +307,38 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
     } else {
       this.close();
     }
+  }
+
+  breadcrumbNavigation(breadcrumbKey: string) {
+    console.log('breadcrumbNavigation', breadcrumbKey);
+
+    let updatedArray = this.entityArrays.find(
+      (models) => models.key == breadcrumbKey,
+    );
+    if (updatedArray) {
+      this.filteredLabels = [...updatedArray.model];
+      this.labels = [...updatedArray.model];
+      console.log('found');
+    } else {
+      this.filteredLabels = []; // or any default value
+      // console.log(this.breadcrumb[this.breadcrumb.length - 1].key,'asdwadd');
+      console.log('not found');
+    }
+
+    //find index of matching key in breadcrumb
+    const index = this.breadcrumb.findIndex((obj) => obj.key === breadcrumbKey);
+
+    if (index != 0) {
+      this.showSubModal = false;
+      this.showDropdown = false;
+    }
+    this.breadcrumb = this.breadcrumb.slice(0, index);
+    this.entityArrays = this.entityArrays.slice(0, index - 1);
+    // this.breadcrumb.pop();
+    // this.entityArrays.pop();
+    this.currentTitle = this.breadcrumb[index - 1].label;
+
+    console.log('finalbread', index, this.breadcrumb, this.entityArrays);
   }
 
   onNoClick(): void {

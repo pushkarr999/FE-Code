@@ -1,0 +1,179 @@
+import { Injectable } from '@angular/core';
+import { Subject, BehaviorSubject, Observable } from 'rxjs';
+import { io, Socket } from 'socket.io-client';
+import { CommonService } from '../commonServices/common.service';
+import {
+  changeDataInPolicy,
+  makeGridsterPolicy,
+  applyAffectee,
+  isNotPresent,
+  parseTypeSelectionAndM2MField,
+} from 'src/app/utilities/helpers';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class SocketService {
+  constructor() {}
+  nameSpaceConnected: any = '';
+  socket!: ReturnType<typeof io>;
+  rooms: any[] = [];
+  public message$: BehaviorSubject<string> = new BehaviorSubject('');
+
+  public emitDataListener = new Subject<any>();
+
+  connect(
+    commonService: CommonService,
+    nameSpace: string,
+    roomId: string,
+    tableData: any = {},
+    fValue: any = {},
+    columnData: any = {},
+  ): any {
+    console.log('$Socket CONNECTING  ', nameSpace, roomId);
+    if (this.nameSpaceConnected != nameSpace) {
+      if (this.socket) this.socket.disconnect();
+      this.socket = io('https://uatworkflow.eazyiot.in/', {
+        transports: ['websocket'], // Only allow WebSocket transport
+        upgrade: false, // Disable upgrading from polling to WebSocket
+      });
+      this.nameSpaceConnected = nameSpace;
+    }
+    const connectedRoom = roomId;
+    this.joinRoom(nameSpace + roomId, this.socket);
+    this.socket.on('connect_error', (err) => {
+      console.error('$Socket Connection Error:', err);
+    });
+
+    this.socket.on('disconnect', (reason) => {
+      console.warn('$Socket Disconnected:', reason);
+    });
+    if (Object.keys(tableData).length > 0) {
+      this.socket.on('commonServiceEmitter', (message) => {
+        console.log('RECIVED SOCKET:', message);
+
+        if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
+          return;
+        } else {
+          // if(message.data?._id==tableData._id){
+          console.log(' RECEIVED TABLE DATA:', message.data, roomId);
+          // tableData={...tableData,...message.data}
+          const dataKey = Object.keys(message.data);
+          dataKey.forEach((key) => {
+            tableData[key] = message.data[key];
+          });
+          // tableData.name='SARVESSSSSSS'
+          console.log('UPDATING TABLE DATA: ', tableData);
+
+          Object.values(columnData).forEach((col: any) => {
+            const valueReturn = parseTypeSelectionAndM2MField(
+              col,
+              tableData,
+              true,
+            );
+            // console.log('UPDATING TABLE DATA: ', col.key,valueReturn);
+            fValue[col.key as string] = valueReturn;
+          });
+          console.log(' RECEIVED TABLE DATA:', message.data, tableData);
+
+          // }
+        }
+      });
+    } else {
+      this.socket.on('commonServiceEmitter', (message) => {
+        console.log('RECIVED SOCKET:', message);
+        if (isNotPresent(message.data) || message.data._id !== connectedRoom) {
+          return;
+        } else {
+          const typeSpecificPolicy: any = commonService.getGridsterPolicy();
+          const genericPolicy: any = commonService.getGenericGridsterPolicy();
+          if (genericPolicy) {
+            if (genericPolicy['header'])
+              changeDataInPolicy(
+                genericPolicy['header'],
+                message.data,
+                commonService,
+              );
+            if (genericPolicy['body'])
+              changeDataInPolicy(
+                genericPolicy['body'],
+                message.data,
+                commonService,
+              );
+            if (genericPolicy['footer'])
+              changeDataInPolicy(
+                genericPolicy['footer'],
+                message.data,
+                commonService,
+              );
+          }
+          if (typeSpecificPolicy) {
+            if (typeSpecificPolicy['header'])
+              changeDataInPolicy(
+                typeSpecificPolicy['header'],
+                message.data,
+                commonService,
+              );
+            if (typeSpecificPolicy['body'])
+              changeDataInPolicy(
+                typeSpecificPolicy['body'],
+                message.data,
+                commonService,
+              );
+
+            if (typeSpecificPolicy['footer'])
+              changeDataInPolicy(
+                typeSpecificPolicy['footer'],
+                message.data,
+                commonService,
+              );
+
+            // makeGridsterPolicy(
+            //   typeSpecificPolicy['header'],
+            //   viewInformation.typeSpecific.fields,
+            //   viewInformation.typeSpecific.fieldViews,
+            //   message.data
+            // );
+            // makeGridsterPolicy(
+            //   typeSpecificPolicy['body'],
+            //   viewInformation.typeSpecific.fields,
+            //   viewInformation.typeSpecific.fieldViews,
+            //   message.data
+            // );
+            // makeGridsterPolicy(
+            //   typeSpecificPolicy['footer'],
+            //   viewInformation.typeSpecific.fields,
+            //   viewInformation.typeSpecific.fieldViews,
+            //   message.data
+            // );
+          }
+
+          this.emitData(message.data);
+        }
+      });
+    }
+
+    return this.socket;
+    // }
+  }
+  sendMessage(message: any, roomId: string, socket: Socket) {
+    socket.emit('message', { roomId, message });
+  }
+  joinRoom(roomId: string, socket: Socket) {
+    console.log('$socket, join room', roomId, socket);
+    socket.emit('joinRoom', roomId);
+  }
+  leaveRoom = (roomId: string, socket: Socket) => {
+    console.log('$socket, leave room', roomId, socket);
+    socket.emit('leaveRoom', roomId);
+    socket.off('commonServiceEmitter');
+    // this.socket.disconnect()
+  };
+
+  emitData(data: any) {
+    this.emitDataListener.next(data);
+  }
+  getEmitDataListener() {
+    return this.emitDataListener.asObservable();
+  }
+}

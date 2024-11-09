@@ -6,8 +6,7 @@
 </div> -->
 
 <div
-  class="magicCardsContainer"
-  [customToolTip]="element.help"
+  class="magicCardsContainer tooltipClass"
   #cardContainer
   [ngClass]="[
     (element.label && element.label.length > 0) || element.type != null
@@ -15,6 +14,7 @@
       : '',
   ]"
 >
+  <span class="tooltiptext">{{ element.help }}</span>
   <mat-icon class="magicCardsIcon" [svgIcon]="element.icon"></mat-icon>
 
   <label *ngIf="element.label && element.label.length > 0" class="cardLabel">{{

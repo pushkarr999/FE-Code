@@ -79,250 +79,7 @@ export class ListViewComponent implements OnInit {
     data: [{ sId: '001', name: 'DEVICE 1' }],
   };
 
-  groupByData: { [key: string]: any } = {
-    type: 'group',
-    groupId: 0,
-    data: [
-      {
-        key: 'Fruit',
-        value: 'Apple',
-        label: 'Apple',
-        childs: {
-          type: 'group',
-          groupId: 1,
-          data: [
-            {
-              key: 'Location',
-              value: 'Mumbai',
-              label: 'Mumbai',
-              childs: {
-                type: 'list',
-                data: [
-                  {
-                    Fruit: 'Apple',
-                    Location: 'Mumbai',
-                    COLUMN3: 'R1C3',
-                    COLUMN4: 'R1C4',
-                  },
-                  {
-                    Fruit: 'Apple',
-                    Location: 'Mumbai',
-                    COLUMN3: 'R2C3',
-                    COLUMN4: 'R2C4',
-                  },
-                ],
-              },
-            },
-            {
-              key: 'Location',
-              value: 'Delhi',
-              label: 'Delhi',
-              childs: {
-                type: 'list',
-                data: [
-                  {
-                    Fruit: 'Apple',
-                    Location: 'Delhi',
-                    COLUMN3: 'R3C3',
-                    COLUMN4: 'R3C4',
-                  },
-                  {
-                    Fruit: 'Apple',
-                    Location: 'Delhi',
-                    COLUMN3: 'R4C3',
-                    COLUMN4: 'R4C4',
-                  },
-                ],
-              },
-            },
-            {
-              key: 'Others',
-              value: 'Others',
-              label: 'Others',
-              childs: {
-                type: 'list',
-                data: [
-                  {
-                    Fruit: 'Apple',
-                    Location: '',
-                    COLUMN3: 'R5C3',
-                    COLUMN4: 'R5C4',
-                  },
-                ],
-              },
-            },
-          ],
-        },
-      },
-      {
-        key: 'Fruit',
-        value: 'Mango',
-        label: 'Mango',
-        childs: {
-          type: 'group',
-          groupId: 1,
-          data: [
-            {
-              key: 'Location',
-              value: 'Mumbai',
-              label: 'Mumbai',
-              childs: {
-                type: 'list',
-                data: [
-                  {
-                    Fruit: 'Mango',
-                    Location: 'Mumbai',
-                    COLUMN3: 'R6C3',
-                    COLUMN4: 'R6C4',
-                  },
-                ],
-              },
-            },
-            {
-              key: 'Location',
-              value: 'Delhi',
-              label: 'Delhi',
-              childs: {
-                type: 'list',
-                data: [
-                  {
-                    Fruit: 'Mango',
-                    Location: 'Delhi',
-                    COLUMN3: 'R7C3',
-                    COLUMN4: 'R7C4',
-                  },
-                  {
-                    Fruit: 'Mango',
-                    Location: 'Delhi',
-                    COLUMN3: 'R8C3',
-                    COLUMN4: 'R8C4',
-                  },
-                ],
-              },
-            },
-            {
-              key: 'Others',
-              value: 'Others',
-              label: 'Others',
-              childs: {
-                type: 'list',
-                data: [
-                  {
-                    Fruit: 'Mango',
-                    Location: '',
-                    COLUMN3: 'R9C3',
-                    COLUMN4: 'R9C4',
-                  },
-                  {
-                    Fruit: 'Mango',
-                    Location: '',
-                    COLUMN3: 'R10C3',
-                    COLUMN4: 'R10C4',
-                  },
-                ],
-              },
-            },
-          ],
-        },
-      },
-      // {
-      //   key: 'Fruit',
-      //   value: 'Banana',
-      //   label: 'Banana',
-      //   type: 'group',
-      //   childs:[
-      //     {
-      //       key: 'Location',
-      //       value: 'Mumbai',
-      //       label: 'Mumbai',
-      //       type: 'group',
-      //       childs: [
-      //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R11C3", "COLUMN4": "R11C4" },
-      //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R12C3", "COLUMN4": "R12C4" },
-      //         { "Fruit": "Banana", "Location": "Mumbai", "COLUMN3": "R13C3", "COLUMN4": "R13C4" },
-      //       ]
-      //     },
-      //     {
-      //       key: 'Location',
-      //       value: 'Delhi',
-      //       label: 'Delhi',
-      //       type: 'group',
-      //       childs: [
-      //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R14C3", "COLUMN4": "R14C4" },
-      //         { "Fruit": "Banana", "Location": "Delhi", "COLUMN3": "R15C3", "COLUMN4": "R15C4" },
-      //       ]
-      //     },
-
-      //   ]
-      // },
-      // {
-      //   key: 'Fruit',
-      //   value: 'Orange',
-      //   label: 'Orange',
-      //   type: 'group',
-      //   childs:[
-      //     {
-      //       key: 'Location',
-      //       value: 'Mumbai',
-      //       label: 'Mumbai',
-      //       type: 'group',
-      //       childs: [
-      //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R16C3", "COLUMN4": "R16C4" },
-      //         { "Fruit": "Orange", "Location": "Mumbai", "COLUMN3": "R17C3", "COLUMN4": "R17C4" },
-      //       ]
-      //     },
-      //     {
-      //       key: 'Location',
-      //       value: 'Delhi',
-      //       label: 'Delhi',
-      //       type: 'group',
-      //       childs: [
-      //         { "Fruit": "Orange", "Location": "Delhi", "COLUMN3": "R18C3", "COLUMN4": "R18C4" },
-      //       ]
-      //     },
-      //     {
-      //       key: 'Others',
-      //       value: 'Others',
-      //       label: 'Others',
-      //       type: 'group',
-      //       childs: [
-      //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R19C3", "COLUMN4": "R19C4" },
-      //         { "Fruit": "Orange", "Location": "", "COLUMN3": "R20C3", "COLUMN4": "R20C4" },
-      //       ]
-      //     },
-      //   ]
-      // },
-      // {
-      //   key: 'Fruit',
-      //   value: 'Grapes',
-      //   label: 'Grapes',
-      //   type: 'group',
-      //   childs:[
-      //     {
-      //       key: 'Location',
-      //       value: 'Mumbai',
-      //       label: 'Mumbai',
-      //       type: 'group',
-      //       childs: [
-      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R21C3", "COLUMN4": "R21C4" },
-      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R22C3", "COLUMN4": "R22C4" },
-      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R23C3", "COLUMN4": "R23C4" },
-      //         { "Fruit": "Grapes", "Location": "Mumbai", "COLUMN3": "R24C3", "COLUMN4": "R24C4" },
-      //       ]
-      //     },
-      //     {
-      //       key: 'Others',
-      //       value: 'Others',
-      //       label: 'Others',
-      //       type: 'group',
-      //       childs: [
-      //         { "Fruit": "Grapes", "Location": "", "COLUMN3": "R25C3", "COLUMN4": "R25C4" }
-      //       ]
-      //     },
-      //   ]
-      // },
-    ],
-  };
+  groupByData: { [key: string]: any } = {};
 
   sfgData: any = {
     sfg_type: 'list', // 'list' 'group'
@@ -338,59 +95,6 @@ export class ListViewComponent implements OnInit {
     float: true,
     cellHeight: 16,
     acceptWidgets: false,
-  };
-  gridsterOptions: GridsterConfig = {
-    gridType: GridType.VerticalFixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: 60,
-    maxCols: 60,
-    minRows: 1,
-    maxRows: 100,
-    maxItemCols: 60,
-    minItemCols: 1,
-    maxItemRows: 100,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 16,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: false,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: false,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: false,
-    },
-    resizable: {
-      enabled: false,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.OnDragAndResize,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
   };
 
   isPageChange = false;
@@ -412,62 +116,7 @@ export class ListViewComponent implements OnInit {
   limit: string = '';
   // sort:
 
-  fields: FieldInterface[] = [
-    //   {
-    //     key: 'Text123',
-    //     isVisible: {
-    //       '1400': true,
-    //     },
-    //     label: 'Device',
-    //   },
-    //   {
-    //     isVisible: {
-    //       '1400': true,
-    //     },
-    //     visibility: 1,
-    //     fValue: '',
-    //     label: 'Textbox',
-    //     key: 'TEXTBOX123',
-    //   },
-    //   {
-    //     isVisible: {
-    //       '1400': true,
-    //     },
-    //     fValue: 'devices',
-    //     key: 'ICON1',
-    //   },
-    //   {
-    //     isVisible: {
-    //       '1400': true,
-    //     },
-    //     fValue: 'dashboard',
-    //     key: 'ICON2',
-    //   },
-    //   {
-    //     isVisible: {
-    //       '1400': true,
-    //     },
-    //     itemCount: this.resourceCount,
-    //     itemPerPage: this.resourcePerPage,
-    //     pageNumber: this.activePage,
-    //     key: 'page',
-    //   },
-    //   {
-    //     isVisible: {
-    //       '1400': true,
-    //     },
-    //     label: 'Hii',
-    //     key: 'TABLE123',
-    //   },
-    //   {
-    //     label: 'DEVICE ID',
-    //     key: 'sId',
-    //   },
-    //   {
-    //     key: 'name',
-    //     label: 'DEVICE NAME',
-    //   },
-  ];
+  fields: FieldInterface[] = [];
   fieldViews: FieldInterface[] = [];
   filterObj = {
     search: '',
@@ -482,39 +131,22 @@ export class ListViewComponent implements OnInit {
   sortInViewMap!: string;
   // dataSource!: any;
 
-  dataSource = new MatTableDataSource<any>([
-    {
-      label: 'Group 1',
-      childs: {
-        type: 'list',
-        data: [
-          { name: 'Item 1.1', value: 'Value 1.1' },
-          { name: 'Item 1.2', value: 'Value 1.2' },
-        ],
-      },
-    },
-    {
-      label: 'Group 2',
-      childs: {
-        type: 'list',
-        data: [
-          { name: 'Item 2.1', value: 'Value 2.1' },
-          { name: 'Item 2.2', value: 'Value 2.2' },
-        ],
-      },
-    },
-  ]);
+  dataSource = new MatTableDataSource<any>([]);
 
   columnWidth = 100;
   groupId = 1;
   element = this.gridsterPolicy['body']['childs'];
   navigation!: any;
+
   ngOnInit() {
+    //set the magic mode flag
     if (this.route.url.includes('magic=true')) {
       this.isMagicModeEnabled = true;
     } else {
       this.isMagicModeEnabled = false;
     }
+
+    //!THIS MIGHT BE TROUBLESOME LATER------------------------
     this.commonService.setFilter({
       filterAndGroupBy: [],
       completeQuery: '',
@@ -523,7 +155,10 @@ export class ListViewComponent implements OnInit {
       query: '',
       groupBy: '',
     });
+    //--------------------------------------------------------
+
     this.commonService.setDeleteTableItems([]);
+
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collection'] != undefined) {
@@ -559,24 +194,12 @@ export class ListViewComponent implements OnInit {
         this.applyFilter(obj);
       });
 
-    // this.commonService
-    //   .getHiddenELementListener()
-    //   .subscribe((hidden: boolean | unknown) => {
-    //     console.log('showHiddenElement ', hidden);
-    //     if (hidden != undefined) {
-    //       this.showHiddenElement = hidden as boolean;
-    //       this.getViewMap('000');
-    //     }
-    //   });
-
     this.magicModeToggleSubscription = this.commonService
       .getMagicModeToggle()
       .subscribe((element: { [key: string]: string | boolean }) => {
         if (typeof element['isMagicEnabled'] == 'boolean')
           this.isMagicModeEnabled = element['isMagicEnabled'];
       });
-
-    // this.setGridsterPolicy();
 
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
@@ -792,7 +415,7 @@ export class ListViewComponent implements OnInit {
     //! HERE VIEW_MAP ID IS HARDCODED
     // setTimeout(() => {
     //   if (this.collection == 'fields') {
-    this.getViewMap('00000005');
+    this.getViewMap();
     //   } else this.getViewMap('00000001');
     // }, 2000);
   }
@@ -815,42 +438,14 @@ export class ListViewComponent implements OnInit {
   }
 
   //This function is responsible to get the view_map onInit
-  getViewMap(_id: string) {
-    console.log('....getViewMap called', _id);
-
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   resource_id: [_id],
-    //   fields: {
-    //     query: [],
-    //   },
-    //   fieldViews: [],
-    //   collection: 'viewmaps',
-    // };
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   resource_id: [_id],
-    //   fields: {
-    //     projection: {},
-    //     query: [],
-    //     fieldViews: [],
-    //   },
-    //   collection: 'viewmaps',
-    // };
+  getViewMap() {
+    console.log('....getViewMap called');
 
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      // actionType: 1,
       key: this.viewMapKey,
       source: this.collection,
       viewType: 1,
@@ -973,11 +568,8 @@ export class ListViewComponent implements OnInit {
       limit,
       sort,
     );
-    console.log(
-      'newFIELDDATA IN GETVIEWDATA',
-      newFieldFormat,
-      structuredClone(this.filterObj),
-    );
+
+    console.log('newFIELDDATA IN GETVIEWDATA', newFieldFormat);
 
     const userCredentials = this.commonService.getUserCredentials();
     if (
@@ -1023,23 +615,8 @@ export class ListViewComponent implements OnInit {
       }
     });
 
-    console.log(
-      'input for filter...',
-      structuredClone(newFieldFormat),
-      structuredClone(this.tableKeys),
-      'filterObj>>',
-      structuredClone(this.filterObj),
-    );
     if (this.tableKeys.length === 1) {
       const tableKey = this.tableKeys[0].key;
-      console.log(
-        'input for filter... ',
-        tableKey,
-        ' paginator ',
-        !!newFieldFormat.paginator,
-        ' table key ',
-        !!newFieldFormat[tableKey],
-      );
       if (!!newFieldFormat.paginator && !!newFieldFormat[tableKey]) {
         console.log('input for filter... updatedd');
         newFieldFormat.paginator = { _id: 1 };
@@ -1054,7 +631,6 @@ export class ListViewComponent implements OnInit {
 
     const data = {
       orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: newFieldFormat,
@@ -1062,18 +638,7 @@ export class ListViewComponent implements OnInit {
       collection: this.collection,
       showHidden: this.showHiddenElement,
     };
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: {
-    //     projection: projection,
-    //     query: query,
-    //     fieldViews: fieldviews_id,
-    //   },
-    //   collection: this.collection,
-    // };
+
     console.log('input in read...', structuredClone(data));
     this.commonService.setDeleteTableItems([]);
     this.commonService.setTableDataLoader(true);
@@ -1121,6 +686,7 @@ export class ListViewComponent implements OnInit {
               this.gridsterPolicy['header'][headerKey],
             );
             if (
+              this.gridsterPolicy['header'][headerKey]['1240'] != undefined &&
               this.gridsterPolicy['header'][headerKey]['1240']
                 .valRepresentation == 24
             ) {
@@ -1360,21 +926,11 @@ export class ListViewComponent implements OnInit {
   addResourceModal(element: any) {
     if (!this.isMagicModeEnabled) {
       element['collection'] = this.collection;
-      const deleteDialog = this.dialog.open(AddRecourceModalComponent, {
+      const openDialog = this.dialog.open(AddRecourceModalComponent, {
         height: '75vh',
         width: '60vw',
         data: element,
       });
-
-      // deleteDialog.afterClosed().subscribe((result: any) => {
-      //   if (!!result && result.action === 'delete') {
-      //     console.log(
-      //       'query to be deleted...',
-      //       structuredClone(result.element)
-      //     );
-      //     this.commonService.updateDeleteFilterListener(result.element);
-      //   }
-      // });
     }
   }
   inviteModal(element: any) {

@@ -74,7 +74,7 @@
     <input
       maxlength="25"
       class="inputBoxValue"
-      [ngModel]="formattedDateTime"
+      [(ngModel)]="formattedDateTime"
       (ngModelChange)="onValueChanged()"
       matInput
       (input)="inputChanges($event)"
@@ -87,10 +87,12 @@
       mat-icon-button
       svgIcon="calender"
       (click)="openMatMenu()"
+      [customToolTip]="!validatedDate ? 'Invalid Date/Time' : ''"
       [ngClass]="{
         'disabled-input': element.canEdit == false || magicModeEnabled,
+        'disable-icon': !validatedDate,
       }"
-      [matMenuTriggerFor]="dateDialog"
+      [matMenuTriggerFor]="validatedDate ? dateDialog : null"
       [ngClass]="{ disabled: magicModeEnabled || element.canEdit == false }"
     ></mat-icon>
   </mat-form-field>
@@ -98,7 +100,7 @@
   <mat-menu
     class="dateTimeDialog"
     #dateDialog="matMenu"
-    xPosition="after"
+    xPosition="before"
     (close)="closeMenu()"
   >
     <div
@@ -111,7 +113,10 @@
         [pickerType]="'calendar'"
         #dt1
       ></owl-date-time-inline>
-      <app-timepicker class="timePicker" [element]="element"></app-timepicker>
+      <app-timepicker
+        class="timePicker"
+        [element]="timeElement"
+      ></app-timepicker>
       <button mat-button class="setButton">Set</button>
     </div>
   </mat-menu>

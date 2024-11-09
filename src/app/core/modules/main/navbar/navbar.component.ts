@@ -15,7 +15,7 @@ import {
 } from 'angular-gridster2';
 import { HOVER_DEBOUNCE_TIME_IN_MS } from 'src/app/utilities/constants/constants';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { GridStackOptions } from 'gridstack';
 import { Subscription } from 'rxjs';
@@ -25,12 +25,13 @@ import { Subscription } from 'rxjs';
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss'],
 })
-export class NavbarComponent implements AfterViewInit {
+export class NavbarComponent {
   getMagicToggleSubscription!: Subscription;
   ctaSubscription!: Subscription;
   constructor(
     private commonService: CommonService,
     private router: Router,
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   hideSideNav: boolean = false;
@@ -105,6 +106,17 @@ export class NavbarComponent implements AfterViewInit {
       'viewMap ',
       this.viewMap,
     );
+
+    //set the current dbConfig on init
+    const currentKey = this.activatedRoute.snapshot.paramMap.get('key');
+    let policyBody = this.policy['body'];
+    let objectKeys = Object.keys(policyBody);
+    objectKeys.forEach((key: string) => {
+      if (policyBody[key].key == currentKey) {
+        this.commonService.setDbConfig(policyBody[key].dbConfig);
+        this.commonService.setNavigationKey(currentKey);
+      }
+    });
     const editMode = this.commonService.getEditMode();
     if (editMode) {
       if (this.router.url.includes('magic')) {
@@ -114,59 +126,6 @@ export class NavbarComponent implements AfterViewInit {
         this.magicMode = false;
       }
     }
-    // this.commonService
-    //   .getGridsterListener()
-    //   .subscribe((gridsterPolicy: any) => {
-    //     // for (let child in this.policy['body']) {
-    //     //   // console.log("getGRidster Listener ",gridsterPolicy);
-    //     //   if (this.policy['body'][child] !== undefined) {
-    //     //     // console.log("getGRidster Listener ",gridsterPolicy);
-
-    //     //     if (this.policy['body'][child][1240].layout !== undefined) {
-    //     //       // console.log("getGRidster Listener ",gridsterPolicy);
-
-    //     //       let layout = this.policy['body'][child][1240].layout;
-
-    //     //       if (layout !== undefined) {
-    //     //         let currentY: number = layout.y;
-    //     //         let elementY: number = gridsterPolicy.y;
-
-    //     //         if (currentY !== undefined && elementY !== undefined) {
-    //     //           if (currentY > elementY) {
-    //     //             console.log(
-    //     //               'before setRows ',
-    //     //               this.policy['body'][child].key,
-    //     //               structuredClone(this.policy['body'][child][1240].layout)
-    //     //             );
-
-    //     //             if (gridsterPolicy.action == 'pull')
-    //     //               console.log("PULL CALLED");
-
-    //     //               currentY = currentY - (gridsterPolicy.rows - 2);
-
-    //     //             if (gridsterPolicy.action == 'push')
-    //     //               console.log("PUSH CALLED");
-
-    //     //               currentY = currentY + (gridsterPolicy.rows - 2);
-    //     //             // console.log("getGRidster Listener ",currentY);
-    //     //             this.policy['body'][child][1240].layout = {
-    //     //               ...layout,
-    //     //               y: currentY,
-    //     //             };
-    //     //             console.log(
-    //     //               'after setRows',
-    //     //               this.policy['body'][child].key,
-    //     //               structuredClone(this.policy['body'][child][1240].layout)
-    //     //             );
-
-    //     //             // this.policy['body'] =structuredClone(this.policy['body'])
-    //     //           }
-    //     //         }
-    //     //       }
-    //     //     }
-    //     //   }
-    //     // }
-    //   });
 
     //this is to make link in nav active on load
     for (let link in this.policy['body']) {
@@ -302,11 +261,6 @@ export class NavbarComponent implements AfterViewInit {
     if (this.ctaSubscription) this.ctaSubscription.unsubscribe();
     if (this.getMagicToggleSubscription)
       this.getMagicToggleSubscription.unsubscribe();
-  }
-
-  ngAfterViewInit() {
-    // this.setHeaderOptions();
-    // this.setFooterOptions();
   }
 
   resizeTimeout!: ReturnType<typeof setTimeout>;

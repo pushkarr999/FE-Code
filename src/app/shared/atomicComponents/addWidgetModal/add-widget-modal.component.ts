@@ -443,7 +443,8 @@ export class AddWidgetModalComponent {
     let occupiedWidgets = this.data.existingWidgetDimension;
     objectKeys.forEach((key: string) => {
       let defaultDimensions =
-        DEFAULT_WIDGET_DIMENSIONS[this.selectedWidgetsTypeId[key]];
+        DEFAULT_WIDGET_DIMENSIONS[this.selectedWidgetsTypeId[key]] ||
+        DEFAULT_WIDGET_DIMENSIONS['default'];
       newWidgets.push(defaultDimensions);
     });
 

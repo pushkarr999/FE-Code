@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
@@ -65,6 +65,11 @@ export class LoginComponent implements OnInit {
 
   navigate(link: string) {
     this.router.navigateByUrl(link);
+  }
+
+  @HostListener('window:keydown.enter', ['$event'])
+  onEnter() {
+    this.callLoginApi();
   }
 
   callLoginApi() {

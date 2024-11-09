@@ -135,7 +135,6 @@ export class TabsComponent implements AfterViewInit {
   }
 
   ngOnInit() {
-    console.log('Initializing tabs');
     //set Tab Index or get if re-init
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
@@ -144,7 +143,7 @@ export class TabsComponent implements AfterViewInit {
         }
       },
     );
-    // console.log('Gridster policy ycilop tabs ', structuredClone(this.element));
+
     this.magicModeEnabled = this.commonService.getMagicMode();
 
     this.cloneTabs = structuredClone(this.element.childs);
@@ -178,6 +177,18 @@ export class TabsComponent implements AfterViewInit {
       });
       this.activeTabKey = keys[tabIndexes[this.element.key]];
     }
+
+    //checks if ui-builder has a tab and sets the rows of the height properly
+    //we can check by gridKey as tabs are only allowed on the top level of viewMaps
+    //screen size might come here later
+    let containerKey = Object.keys(
+      this.element.childs[this.activeTabKey]['1240'].childs,
+    );
+    let containerRows =
+      this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
+        '1240'
+      ].layout.rows;
+    this.element.layout.rows = containerRows + 4;
 
     //-----------------------define all the icons necessary for paginator
     this.moveIcon = {
@@ -654,7 +665,6 @@ export class TabsComponent implements AfterViewInit {
     let index = childObjArray.indexOf(element._id);
 
     if (index == childObjArray.length - 1) {
-      console.log('Change page triggered');
       this.commonService.changePage(0);
     }
 
@@ -814,56 +824,88 @@ export class TabsComponent implements AfterViewInit {
 
     this.activeTabIndex = index;
     this.activeTabKey = tab._id || '';
+
+    //checks if ui-builder has a tab and sets the rows of the height properly
+    //we can check by gridKey as tabs are only allowed on the top level of viewMaps
+    //screen size might come here later
+    let containerKey = Object.keys(
+      this.element.childs[this.activeTabKey]['1240'].childs,
+    );
+    let containerRows =
+      this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
+        '1240'
+      ].layout.rows;
+    this.element.layout.rows = containerRows + 4;
+
     console.log('Active tab keyy', this.activeTabKey);
     this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
     this.changeTabPolicy();
   }
 
   changeTab(tab: any, index: number, cta = true) {
-    console.log('Change tab triggereddd', tab);
-    const containerElement = this.scrollableTabHeader.nativeElement;
+    //Setting timeout so that the close operation is done first
+    setTimeout(() => {
+      console.log('Change tab triggereddd', tab);
+      const containerElement = this.scrollableTabHeader.nativeElement;
 
-    // Scroll to the right if the tab is beyond the visible range
-    if (index > this.visibleTabEnd) {
-      containerElement.scrollBy({
-        left: (index - this.visibleTabEnd) * this.tabWidth,
-        behavior: 'smooth',
-      });
-      this.visibleTabStart = index - this.noOfTabs + 1;
-      this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
-      this.checkPagination();
-    }
+      // Scroll to the right if the tab is beyond the visible range
+      if (index > this.visibleTabEnd) {
+        containerElement.scrollBy({
+          left: (index - this.visibleTabEnd) * this.tabWidth,
+          behavior: 'smooth',
+        });
+        this.visibleTabStart = index - this.noOfTabs + 1;
+        this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
+        this.checkPagination();
+      }
 
-    // Scroll to the left if the tab is before the visible range
-    if (index < this.visibleTabStart) {
-      containerElement.scrollBy({
-        left: -(this.visibleTabStart - index) * this.tabWidth,
-        behavior: 'smooth',
-      });
-      this.visibleTabStart = index;
-      this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
-      this.checkPagination();
-    }
+      // Scroll to the left if the tab is before the visible range
+      if (index < this.visibleTabStart) {
+        containerElement.scrollBy({
+          left: -(this.visibleTabStart - index) * this.tabWidth,
+          behavior: 'smooth',
+        });
+        this.visibleTabStart = index;
+        this.visibleTabEnd = this.visibleTabStart + this.noOfTabs - 1;
+        this.checkPagination();
+      }
 
-    this.activeTabIndex = index;
-    if (tab[1240]) {
-      this.activeTabKey = tab._id || '';
-    } else if (tab.value && tab.value[1240]) {
-      this.activeTabKey = tab.value._id || '';
-    }
-    console.log('Active tab keyy', this.activeTabKey);
-    this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
-    this.changeTabPolicy();
+      this.activeTabIndex = index;
+      if (tab[1240]) {
+        this.activeTabKey = tab._id || '';
+      } else if (tab.value && tab.value[1240]) {
+        this.activeTabKey = tab.value._id || '';
+      }
 
-    if (tab && !tab[1240]) {
-      this.commonService.setChangetabHeight(tab.value);
-    } else if (tab && tab[1240]) {
-      this.commonService.setChangetabHeight(tab);
-    }
+      //checks if ui-builder has a tab and sets the rows of the height properly
+      //we can check by gridKey as tabs are only allowed on the top level of viewMaps
+      //screen size might come here later
+      let containerKey = Object.keys(
+        this.element.childs[this.activeTabKey]['1240'].childs,
+      );
+      let containerRows =
+        this.element.childs[this.activeTabKey]['1240'].childs[containerKey[0]][
+          '1240'
+        ].layout.rows;
+      this.element.layout.rows = containerRows + 4;
+      console.log('Active tab keyy', this.activeTabKey);
+      this.commonService.setTabIndexes(this.element.key, this.activeTabIndex);
+      this.changeTabPolicy();
 
-    if (cta) {
-      // this.commonService.callCta(tab);
-    }
+      if (tab && !tab[1240]) {
+        this.close();
+        console.log('calling close now');
+        this.commonService.setChangetabHeight(tab.value);
+      } else if (tab && tab[1240]) {
+        this.close();
+        console.log('calling close now');
+        this.commonService.setChangetabHeight(tab);
+      }
+
+      if (cta) {
+        // this.commonService.callCta(tab);
+      }
+    }, 0);
   }
 
   changeTabPolicy() {
@@ -873,18 +915,8 @@ export class TabsComponent implements AfterViewInit {
       const valueB = this.element.childs[b][1240].layout.x;
       return valueA - valueB;
     });
-    // console.log('Gridster policy ycilop object keys ', objectKeys);
     let key = objectKeys[this.activeTabIndex];
-    // console.log(
-    //   'Gridster policy ycilop change tab policy ',
-    //   structuredClone(key),
-    // );
     this.gridsterPolicy = this.element.childs[key].childs || {};
-    // console.log(
-    //   'Gridster policy ycilop change tab',
-    //   structuredClone(this.gridsterPolicy),
-    //   this.activeTabIndex,
-    // );
   }
 
   paginationPrevious() {
@@ -959,7 +991,9 @@ export class TabsComponent implements AfterViewInit {
     };
 
     if (this.viewMapType !== undefined) {
-      apiData.data[0]['typeId'] = [this.viewMapType];
+      apiData.data[0]['typeId'] = [this.viewMapType, '00000000'];
+    } else {
+      apiData.data[0]['typeId'] = ['00000000'];
     }
     this.commonService.setMagicModeLoaderListener(true);
     this.backendService.write(apiData).subscribe(
@@ -1283,7 +1317,7 @@ export class TabsComponent implements AfterViewInit {
       setTimeout(() => {
         console.log('Hamburger opened, activeTabKey:', this.activeTabKey);
         this.scrollToActiveTab();
-      }, 500); // Increase the delay to ensure rendering is complete // Adding a slight delay to ensure the grid is fully initialized
+      }, 500); // Adding a slight delay to ensure the grid is fully initialized
 
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         // Handle grid changes and layout restoration logic...
@@ -1415,6 +1449,18 @@ export class TabsComponent implements AfterViewInit {
                 (temp) => temp == this.activeTabKey,
               );
 
+              //checks if ui-builder has a tab and sets the rows of the height properly
+              //we can check by gridKey as tabs are only allowed on the top level of viewMaps
+              //screen size might come here later
+              let containerKey = Object.keys(
+                this.element.childs[this.activeTabKey]['1240'].childs,
+              );
+              let containerRows =
+                this.element.childs[this.activeTabKey]['1240'].childs[
+                  containerKey[0]
+                ]['1240'].layout.rows;
+              this.element.layout.rows = containerRows + 4;
+
               this.commonService.setMagicModeLoaderListener(false);
               this.snackBar.openFromComponent(
                 ToasterComponent,
@@ -1471,8 +1517,12 @@ export class TabsComponent implements AfterViewInit {
       console.error('Active option or container not found!');
     }
   }
-
+  handleClose() {
+    console.log('Calling close now');
+    this.close();
+  }
   close() {
+    console.log('close called in tabs');
     if (this.grid) {
       setTimeout(() => {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize

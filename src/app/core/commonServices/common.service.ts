@@ -71,6 +71,16 @@ export class CommonService {
 
   canvasStates: { [key: string]: boolean } = {};
 
+  genericViewInformation: any = {
+    fields: [],
+    fieldViews: [],
+    data: {},
+  };
+  typeSpecificViewInformation: any = {
+    fields: [],
+    fieldViews: [],
+    data: {},
+  };
   // selectedOrgId!: string;
   // userId!: string;
   // roleId!: string;
@@ -106,6 +116,7 @@ export class CommonService {
   private breadCrumbMargin = new Subject<number>();
   private autoResizeEmitter = new Subject<string>();
   private magicModeSelectedElement = new Subject<GridTypeInterface>();
+  private widgetCardIdListener = new BehaviorSubject<string>('');
   private containerDragOver = new Subject<string>();
   private widgetDeleteListener = new Subject<any>();
   private handleFormDrop = new Subject<string>();
@@ -149,6 +160,8 @@ export class CommonService {
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
+  private selectElementForAddResource: { key: string; label: string } | null =
+    null;
 
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
@@ -161,6 +174,32 @@ export class CommonService {
   getWidgetPolicies() {
     return this.widgetPolicies;
   }
+  setViewInformation(
+    fields: FieldInterface[],
+    fieldView: FieldInterface[],
+    data: any,
+    isGeneric: boolean,
+  ) {
+    if (isGeneric) {
+      this.genericViewInformation = {
+        fields: fields,
+        fieldViews: fieldView,
+        data: data,
+      };
+    } else {
+      this.typeSpecificViewInformation = {
+        fields: fields,
+        fieldViews: fieldView,
+        data: data,
+      };
+    }
+  }
+  getAllViewInformation() {
+    return {
+      generic: this.genericViewInformation,
+      typeSpecific: this.typeSpecificViewInformation,
+    };
+  }
 
   setCanvasState(key: string, value: boolean) {
     this.canvasStates[key] = value;
@@ -170,9 +209,14 @@ export class CommonService {
     return this.canvasStates[key] || false;
   }
 
+  resetWidgetData() {
+    this.widgetData = {};
+    console.log('RESET WIDGET DATA ', this.widgetData);
+  }
   setWidgetData(data: any) {
     for (let obj in data) {
       if (this.widgetData[obj] == undefined) {
+        console.log('$widgetData ', data[obj]);
         this.widgetData[obj] = data[obj];
       }
     }
@@ -180,6 +224,8 @@ export class CommonService {
   }
 
   getWidgetData() {
+    console.log('$getWidgetData  ', this.widgetData);
+
     return this.widgetData;
   }
   setVerifyData(data: any, params: any) {
@@ -213,6 +259,17 @@ export class CommonService {
 
   setGlobalFormNewValue(formKey: string, value: any) {
     this.globalFormValue.newValue[formKey] = structuredClone(value);
+  }
+
+  resetGlobalFormValue() {
+    this.globalFormValue = {
+      oldValue: {},
+      newValue: {},
+    };
+    console.log(
+      'Destorying detail view Reseting global form ',
+      this.globalFormValue,
+    );
   }
 
   setGraphicData(value: { isLoading: boolean; data: any }) {
@@ -752,9 +809,8 @@ export class CommonService {
       if (this.breadcrumb.length > 0) {
         localStorage.setItem('lastBreadcrumb', JSON.stringify(this.breadcrumb));
       }
-      if (this.poppedItem.length > 0) {
-        localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
-      }
+      // if (this.poppedItem.length > 0) { //wrong logic
+      localStorage.setItem('poppedItem', JSON.stringify(this.poppedItem));
     } catch (error) {
       console.log('got an error..');
     }
@@ -792,6 +848,13 @@ export class CommonService {
 
   getMagicModeToggle() {
     return this.magicModeToggleListener.asObservable();
+  }
+  setWidgetCardId(id: any) {
+    console.log('setWidgetCardId id', id);
+    this.widgetCardIdListener.next(id);
+  }
+  getWidgetCardId() {
+    return this.widgetCardIdListener;
   }
   getMagicMode() {
     return this.magicMode;
@@ -930,5 +993,15 @@ export class CommonService {
 
   getChangetabHeight() {
     return this.changeTabHeight.asObservable();
+  }
+
+  setselectElementForAddResource(
+    element: { key: string; label: string } | null,
+  ) {
+    this.selectElementForAddResource = element;
+  }
+
+  getselectElementForAddResource() {
+    return this.selectElementForAddResource;
   }
 }

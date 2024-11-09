@@ -2,14 +2,17 @@
   <div class="popupHeader">
     <div class="headerContainer">
       <mat-icon
+        style="cursor: pointer"
+        [ngStyle]="{ cursor: isLoading ? 'not-allowed' : 'pointer' }"
         svgIcon="modalBack"
-        (click)="goBack()"
+        (click)="!isLoading ? goBack() : {}"
         *ngIf="breadcrumb.length >= 2"
       ></mat-icon>
       <div class="titleContainer">
         <div
           class="breadcrumbIcon"
-          (click)="dropDown()"
+          [ngStyle]="{ cursor: isLoading ? 'not-allowed' : 'pointer' }"
+          (click)="!isLoading ? dropDown() : {}"
           *ngIf="breadcrumb.length >= 2"
         >
           <span class="popup-title">...></span>
@@ -23,12 +26,15 @@
               *ngFor="let item of breadcrumb; let i = index"
               class="item"
               [ngClass]="{ editing: breadcrumb.length - 1 == i }"
+              (click)="breadcrumbNavigation(breadcrumb[i + 1].key)"
             >
               {{ item.label }}
             </div>
           </div>
         </div>
-        <div class="popup-title">{{ currentTitle }}</div>
+        <div class="popup-title" style="cursor: default">
+          {{ currentTitle }}
+        </div>
       </div>
       <mat-icon
         class="headerCross"
@@ -52,6 +58,9 @@
         />
       </div>
     </div>
+    <div class="emptyState" *ngIf="filteredLabels?.length == 0 && !isLoading">
+      No Data
+    </div>
     <div class="displayModel">
       <div *ngFor="let oneLabel of filteredLabels; let i = index">
         <div
@@ -60,24 +69,60 @@
             type:
               oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8,
           }"
+          [ngStyle]="
+            oneLabel._id == currentSelectedElement
+              ? { 'background-color': '#434345' }
+              : {}
+          "
         >
           <div
             class="popupLabels"
-            (click)="selectModel(oneLabel._id)"
+            (click)="
+              (oneLabel.type == 6 ||
+                oneLabel.type == 7 ||
+                oneLabel.type == 8) &&
+              butId == '9' &&
+              !showSubModal
+                ? showSubModel(
+                    oneLabel.label,
+                    oneLabel.key,
+                    oneLabel['relation.source'],
+                    oneLabel['dbConfig.source'],
+                    oneLabel
+                  )
+                : selectModel(oneLabel._id)
+            "
             [ngClass]="{ editing: oneLabel.selected }"
+            [ngStyle]="
+              showSubModal &&
+              (oneLabel.type == 6 ||
+                oneLabel.type == 7 ||
+                oneLabel.type == 8) &&
+              butId == '9'
+                ? { cursor: 'not-allowed', 'background-color': '#404347' }
+                : {}
+            "
           >
             <div class="labelText">{{ oneLabel.label }}</div>
           </div>
           <div
             class="relationalButton"
             (click)="
-              showSubModel(
-                oneLabel.label,
-                oneLabel.key,
-                oneLabel['relation.source'],
-                oneLabel['dbConfig.source'],
-                oneLabel
+              !(
+                showSubModal &&
+                (oneLabel.type == 6 ||
+                  oneLabel.type == 7 ||
+                  oneLabel.type == 8) &&
+                butId == '9'
               )
+                ? showSubModel(
+                    oneLabel.label,
+                    oneLabel.key,
+                    oneLabel['relation.source'],
+                    oneLabel['dbConfig.source'],
+                    oneLabel
+                  )
+                : ''
             "
             *ngIf="
               (oneLabel.type == 6 ||
@@ -89,6 +134,15 @@
               type:
                 oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8,
             }"
+            [ngStyle]="
+              showSubModal &&
+              (oneLabel.type == 6 ||
+                oneLabel.type == 7 ||
+                oneLabel.type == 8) &&
+              butId == '9'
+                ? { cursor: 'not-allowed', 'background-color': '#404347' }
+                : {}
+            "
           >
             <mat-icon
               class="modalCross"
@@ -97,6 +151,13 @@
             ></mat-icon>
           </div>
         </div>
+      </div>
+
+      <div
+        [ngStyle]="{ display: isLoading ? 'block' : 'none' }"
+        class="loaderArea"
+      >
+        <div class="loader"></div>
       </div>
     </div>
   </div>

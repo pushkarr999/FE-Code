@@ -65,6 +65,7 @@
       (input)="validateInput('hours', $event)"
       (click)="focusInput($event)"
       [disabled]="magicModeEnabled || !element.canEdit"
+      autocomplete="off"
     />
     :
     <input
@@ -79,6 +80,7 @@
       (click)="focusInput($event)"
       (keydown)="backSpace('minutes', $event)"
       [disabled]="magicModeEnabled || !element.canEdit"
+      autocomplete="off"
     />
     :
     <input
@@ -93,6 +95,7 @@
       (click)="focusInput($event)"
       (keydown)="backSpace('secs', $event)"
       [disabled]="magicModeEnabled || !element.canEdit"
+      autocomplete="off"
     />
     <input
       id="meridian"
@@ -105,7 +108,7 @@
       (input)="validateAM($event); validateInput('meridian', $event)"
       (click)="focusInput($event)"
       (keydown)="backSpace('meridian', $event)"
-      [disabled]="magicModeEnabled || !element.canEdit"
+      autocomplete="off"
     />
   </mat-form-field>
 </div>

@@ -68,11 +68,9 @@
     <input
       maxlength="25"
       class="inputBoxValue"
-      matInput
       [placeholder]="element.placeHolder || 'DD/MM/YYYY'"
       [disabled]="magicModeEnabled || !element.canEdit"
-      [ngModel]="formattedDateTime"
-      (ngModelChange)="onDateTimeInputChange($event)"
+      [(ngModel)]="formattedDateTime"
       matInput
       (input)="inputChanges($event)"
       style="--textbox-placeholder-font-color: red !important"
@@ -82,16 +80,20 @@
       class="iconStyle"
       mat-icon-button
       svgIcon="calender"
+      [customToolTip]="!validatedDate ? 'Invalid Date' : ''"
       (click)="openMatMenu()"
-      [ngClass]="{ disabled: magicModeEnabled || !element.canEdit }"
-      [matMenuTriggerFor]="dateDialog"
+      [ngClass]="{
+        disabled: magicModeEnabled || !element.canEdit,
+        'disable-icon': !validatedDate,
+      }"
+      [matMenuTriggerFor]="validatedDate ? dateDialog : null"
     ></mat-icon>
   </mat-form-field>
 
   <mat-menu
     class="dateDialog"
     #dateDialog="matMenu"
-    xPosition="after"
+    xPosition="before"
     (close)="closeMenu()"
   >
     <div class="datePickerContainer" (click)="stopPropagation($event)">

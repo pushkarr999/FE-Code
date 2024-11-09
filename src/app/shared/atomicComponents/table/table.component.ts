@@ -23,6 +23,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { GridsterComponent } from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
+import { SocketService } from 'src/app/core/realTimeService/socketService';
 import {
   GRID_TYPES,
   NEW_COMPONENT_DATA,
@@ -45,6 +46,8 @@ import {
 } from 'gridstack';
 import { KeyValue } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { AddRecourceModalComponent } from '../addResourceModal/add-recource-modal.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-table',
@@ -78,6 +81,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   widgetDragStartSubscription!: Subscription;
   widgetDragStopSubscription!: Subscription;
   autoResizeSubscription!: Subscription;
+  subscription!: Subscription;
   tableDataLoader!: Subscription;
   widgetDeletedSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
@@ -134,6 +138,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
+    private dialog: MatDialog,
+    private socketService: SocketService,
   ) {}
 
   dynamicallyAddedStyle!: any;
@@ -163,6 +169,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   tableFieldResizeStop: boolean = false;
   tableFieldDelete: boolean = false;
   emptyColumnsInTable: number = 0;
+  socketsConnected: any[] = [];
 
   previousStateOfGridHashMapForResize: any = [];
   clonedPreviousStateOfGridHashMapForResize: any = [];
@@ -966,6 +973,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.setGridsterOptions();
     this.magicModeEnabled = this.commonService.getMagicMode();
 
+    this.subscription = this.commonService
+      .getCtaListener()
+      .subscribe((element: FieldInterface) => {
+        if (element.cta) {
+          if (element.cta['click']?.type == 0) {
+            this.ctaFunctionCaller(element);
+          }
+        }
+      });
+
     this.widgetDragStartSubscription = this.commonService
       .getWidgetDragStart()
       .subscribe((obj: any) => {
@@ -1238,47 +1255,64 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 action: 'create',
               };
             } else if (dropId == 'newFields') {
-              data = NEW_FIELDS_DATA[id];
-              data[0].dbConfig.source = this.collection;
-              item = {
-                data: data,
-                action: 'create',
-              };
-            } else if (dropId == 'existingField') {
-              let label = obj.element.getAttribute('label');
-              let key = obj.element.getAttribute('key');
-              let id = obj.element.getAttribute('field_id');
-              item = {
-                label,
-                action: 'existingFields',
-                key,
-                _id: id,
-                field_id: id,
-              };
+              if (id != '15') {
+                data = NEW_FIELDS_DATA[id];
+                data[0].dbConfig.source = this.collection;
+                item = {
+                  data: data,
+                  action: 'create',
+                };
+
+                let itemComponent = {
+                  x:
+                    parseInt(droppedOver.x) +
+                    parseInt(droppedOver.w) -
+                    emptySpaces * this.emptyColumnsInTable,
+                  y: parseInt(droppedOver.y),
+                  cols: 5,
+                  rows: 1,
+                };
+
+                console.log('This is the itemcomponent', itemComponent);
+
+                if (data.length > 0 || item.key !== undefined) {
+                  this.onEmptyCellTable(item, itemComponent);
+                  this.fieldDropped = true;
+                }
+              } else {
+                data = NEW_FIELDS_DATA[id][0];
+                data['collection'] = this.collection;
+                data['isFieldList'] = true;
+
+                data['gridKey'] = this.gridKey;
+                data['layout'] = {
+                  x:
+                    parseInt(droppedOver.x) +
+                    parseInt(droppedOver.w) -
+                    emptySpaces * this.emptyColumnsInTable,
+                  y: parseInt(droppedOver.y),
+                  cols: 5,
+                  rows: 1,
+                };
+                const openDialog = this.dialog.open(AddRecourceModalComponent, {
+                  height: '75vh',
+                  width: '60vw',
+                  data: data,
+                });
+              }
             }
-
-            console.log(
-              'Dropped over this',
-              this.sortedPreviousStateOfGridHashMapForResize,
-              droppedOver.id,
-              emptySpaces,
-            );
-            let itemComponent = {
-              x:
-                parseInt(droppedOver.x) +
-                parseInt(droppedOver.w) -
-                emptySpaces * this.emptyColumnsInTable,
-              y: parseInt(droppedOver.y),
-              cols: 5,
-              rows: 1,
-            };
-
-            console.log('This is the itemcomponent', itemComponent);
-
-            if (data.length > 0 || item.key !== undefined) {
-              this.onEmptyCellTable(item, itemComponent);
-              this.fieldDropped = true;
-            }
+            // } else if (dropId == 'existingField') {
+            //   let label = obj.element.getAttribute('label');
+            //   let key = obj.element.getAttribute('key');
+            //   let id = obj.element.getAttribute('field_id');
+            //   item = {
+            //     label,
+            //     action: 'existingFields',
+            //     key,
+            //     _id: id,
+            //     field_id: id,
+            //   };
+            // }
 
             // console.log('Removed widget that was dragged out of grid:', id);
             // console.log('Added widget in dropped grid:', previousWidget.el?.id);
@@ -1311,16 +1345,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.renderer.removeChild(this.grid.el, this.dynamicallyAddedStyle);
           this.dynamicallyAddedStyle = null; // Reset reference
         }
-        // if (element) {
-        //   //Minus 6 because the vertical scroll is of that width
-        //   let width = this.originalWidthBeforeStart;
-        //   let widthScroll = Math.ceil(
-        //     (this.totalColumnsInTable * width) / this.viewPortColumns
-        //   );
-        //   this.renderer.setStyle(element, 'width', `${widthScroll}px`);
-        // }
-        // this.grid.column(this.totalColumnsInTable, 'none');
-        // this.grid.compact();
       });
 
     //this is to flatten the backend data like fields{desc} converts to fields.desc
@@ -1333,10 +1357,24 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (this.element.fValue[index]['check'] == undefined)
           this.element.fValue[index]['check'] = false;
       });
-      this.element.fValue.forEach((fV: any) => {
+      console.log('$TABLE INIT1312', this.element);
+      this.element.fValue.forEach((fV: any, index: number) => {
         Object.values(this.columns).forEach((col) => {
           const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
           fV[col.key as string] = valueReturn;
+        });
+        console.log('EAZH TABLE ROW ', fV);
+        const socket = this.socketService.connect(
+          this.commonService,
+          this.collection,
+          this.element.tempfValue[index]._id,
+          this.element.tempfValue[index],
+          fV,
+          this.columns,
+        );
+        this.socketsConnected.push({
+          socket: socket,
+          _id: this.element.tempfValue[index]._id,
         });
       });
     }
@@ -1619,6 +1657,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
   }
 
   ngOnDestroy() {
+    if (this.socketsConnected && this.socketsConnected.length > 0) {
+      this.socketsConnected.forEach((socket) => {
+        this.socketService.leaveRoom(
+          this.collection + socket._id,
+          socket.socket,
+        );
+      });
+    }
     if (this.tableDataLoader) this.tableDataLoader.unsubscribe();
     this.selectedSubscription && this.selectedSubscription.unsubscribe();
     this.widgetDragStartSubscription &&
@@ -1630,6 +1676,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.widgetDeletedSubscription.unsubscribe();
     this.magicModeToggleSubscription &&
       this.magicModeToggleSubscription.unsubscribe();
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
     if (this.grid) {
       this.grid.destroy(false);
     }
@@ -1757,9 +1806,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
         column.key !== 'kebabMenu' &&
         this.clickedCheckBoxes.length == 0
       ) {
-        column.label = row['name'] != undefined ? row['name'] : row['label'];
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
+        column.label = row['name'] != undefined ? row['name'] : row['label'];
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
         if (index == -1) {
@@ -1819,10 +1868,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
       ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
         let idColumn = idCTAPolicy['1240'];
-        idColumn.label = row['name'] != undefined ? row['name'] : row['label'];
         let idCTA = idColumn.cta;
         idCTA['click'].detail.url = row['_id'];
         idCTA['click'].detail.data.params.resourceId = row['_id'];
+        idColumn.label = row['name'] != undefined ? row['name'] : row['label'];
         console.log('Column name idCTA ', idColumn);
         this.commonService.callCta(idColumn);
       }
@@ -2422,7 +2471,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               ToasterComponent,
               showAPIStatus(
                 fieldViewResult.data || [{ isSuccess: true }],
-                fieldViewResult.data,
+                fieldViewResult.message,
                 'Update',
               ),
             );
@@ -2547,12 +2596,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
   selectItem(item: string, event: any) {
     event.stopPropagation();
     if (this.magicModeEnabled) {
-      if (item !== undefined)
+      if (item !== undefined) {
+        console.log('Table is selected');
         this.commonService.setSelectedElement({
           key: item,
           grid: GRID_TYPES[6],
           gridKey: this.gridKey,
         });
+      }
     }
   }
 
@@ -2776,6 +2827,40 @@ export class TableComponent implements OnChanges, AfterViewInit {
           },
         );
       }
+    }
+  }
+
+  ctaFunctionCaller(element: FieldInterface) {
+    if (element.cta) {
+      if (element.cta['click'].detail?.url) {
+        const functionName: string = element.cta['click'].detail?.url;
+
+        switch (functionName) {
+          case 'addExistingField':
+            this.addExistingField(element);
+            break;
+        }
+      }
+    }
+  }
+
+  addExistingField(element: any) {
+    let cta = element.cta;
+    let gridKey = cta?.click?.detail?.gridKey;
+    let layout = cta?.click?.detail?.layout;
+
+    if (gridKey == this.gridKey) {
+      console.log('This is the field', element);
+      let data = cta?.click?.detail?.data;
+      let item = {
+        label: data.label,
+        action: 'existingFields',
+        key: data.key,
+        _id: data._id,
+        field_id: data._id,
+      };
+      this.onEmptyCellTable(item, layout);
+      this.fieldDropped = true;
     }
   }
 }

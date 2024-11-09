@@ -80,6 +80,31 @@
         >
           <app-canvas [element]="column.value"></app-canvas>
         </div>
+
+        <div
+          [id]="column.key + gridKey + 'table'"
+          class="grid-stack-content fillElement"
+          (click)="selectItem(column.key, $event)"
+          *ngIf="
+            column.value['1240'].layout !== undefined &&
+            column.value['1240'].valRepresentation !== undefined &&
+            column.value['1240'].visible !== undefined &&
+            column.value['1240'].visible.isVisible &&
+            column.value.isVisible &&
+            VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
+              'TABLE'
+          "
+        >
+          <app-table
+            [element]="column.value['1240']"
+            [columnData]="tableData"
+            [columns]="column.value['1240'].childs"
+            [printHeader]="true"
+            [viewMap]="viewMap"
+            [gridKey]="column.key"
+            [viewMapId]="viewMapId"
+          ></app-table>
+        </div>
       </ng-container>
     </div>
   </ng-container>

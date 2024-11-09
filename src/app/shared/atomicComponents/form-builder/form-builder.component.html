@@ -6,8 +6,18 @@
       <mat-icon
         *ngIf="!isLoading"
         [ngStyle]="{
-          cursor: magicModeEnabled ? 'default' : 'pointer',
-          stroke: magicModeEnabled ? '#6C757D' : '#6C757D',
+          cursor:
+            magicModeEnabled ||
+            resourceId == 'addRecord' ||
+            resourceId == 'addResource'
+              ? 'not-allowed'
+              : 'pointer',
+          stroke:
+            magicModeEnabled ||
+            resourceId == 'addRecord' ||
+            resourceId == 'addResource'
+              ? '#DEE2E6'
+              : '#6C757D',
         }"
         [svgIcon]="'save'"
         [customStyle]="formTheme"
@@ -20,7 +30,20 @@
         *ngIf="isLoading"
       ></mat-icon>
       <mat-icon
-        [ngStyle]="{ cursor: magicModeEnabled ? 'default' : 'pointer' }"
+        [ngStyle]="{
+          cursor:
+            magicModeEnabled ||
+            resourceId == 'addRecord' ||
+            resourceId == 'addResource'
+              ? 'not-allowed'
+              : 'pointer',
+          stroke:
+            magicModeEnabled ||
+            resourceId == 'addRecord' ||
+            resourceId == 'addResource'
+              ? '#DEE2E6'
+              : '#6C757D',
+        }"
         [svgIcon]="'refresh'"
         [customStyle]="formTheme"
         (click)="onRefresh()"
@@ -57,7 +80,9 @@
         [attr.gs-h]="item['1240'].layout.rows"
         [attr.gs-id]="item.fieldviews_id"
         [id]="item._id"
-        *ngIf="item && item['1240'] && item.isVisible && item.visible.isVisible"
+        *ngIf="
+          item && item['1240'] && item?.isVisible && item?.visible?.isVisible
+        "
       >
         <div
           class="grid-stack-content"
@@ -97,6 +122,16 @@
               [element]="item"
             ></app-divider>
 
+            <app-chips
+              *ngIf="
+                item['1240'].key &&
+                item['1240'].valRepresentation &&
+                item.isVisible &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] == 'CHIP'
+              "
+              [element]="item"
+            ></app-chips>
+
             <app-textbox
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
@@ -108,6 +143,33 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TEXTBOX'
               "
             ></app-textbox>
+
+            <app-textbox
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [formControlName]="item.key"
+              *ngIf="
+                item.key &&
+                item.isVisible &&
+                item['1240'].valRepresentation &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'PASSWORD_TEXTBOX'
+              "
+            ></app-textbox>
+
+            <app-textbox
+              [element]="item"
+              [magicModeEnabled]="magicModeEnabled"
+              [formControlName]="item.key"
+              *ngIf="
+                item.key &&
+                item.isVisible &&
+                item['1240'].valRepresentation &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'COPY_TEXTBOX'
+              "
+            ></app-textbox>
+
             <app-textarea
               [formControlName]="item.key"
               [magicModeEnabled]="magicModeEnabled"
@@ -120,10 +182,12 @@
               "
               [element]="item"
             ></app-textarea>
+
             <app-dropdown
-              [formControlName]="item['1240'].key"
+              [formControlName]="item.key"
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
+              (selectEmitter)="dropDownSelectionChanged($event, item.key)"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
@@ -137,19 +201,22 @@
               "
             ></app-dropdown>
             <app-dropdown
-              [formControlName]="item['1240'].key"
+              [formControlName]="item.key"
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"
+              (selectEmitter)="dropDownSelectionChanged($event, item.key)"
               *ngIf="
-                item.key &&
-                item['1240'].valRepresentation &&
-                item.isVisible &&
-                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                (item.key &&
+                  item['1240'].valRepresentation &&
+                  item.isVisible &&
+                  VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                    'MULTI_DROPDOWN') ||
+                (VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DROPDOWN' &&
-                (item.type == 6 ||
-                  item.type == 7 ||
-                  item.type == 8 ||
-                  item.type == 9)
+                  (item.type == 6 ||
+                    item.type == 7 ||
+                    item.type == 8 ||
+                    item.type == 9))
               "
             ></app-dropdown>
             <app-checkbox

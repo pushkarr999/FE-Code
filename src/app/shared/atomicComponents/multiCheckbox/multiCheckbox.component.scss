@@ -21,6 +21,7 @@ input[type="checkbox"]:disabled {
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  color: #6c757d;
 }
 input {
   position: absolute;
@@ -31,7 +32,7 @@ input {
 }
 
 .disabled {
-  cursor: not-allowed !important;
+  // cursor: not-allowed !important;
   border-color: #dee2e6 !important;
 }
 /* Styling the checkbox container */
@@ -107,10 +108,9 @@ input {
 }
 .multiCheckboxWIthLabel {
   display: flex;
-  min-width: 21ch;
+  min-width: 306px;
   max-width: 23ch;
   justify-content: space-between;
-  align-items: center;
 }
 
 .checkbox-value {
@@ -125,4 +125,10 @@ input {
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+}
+
+.unitCheckboxLabel {
+  display: flex;
+  padding-bottom: 20px;
+  align-items: center;
 }

@@ -107,13 +107,17 @@
   ></app-form-builder>
 </div>
 
-<mat-menu class="hamburgerMenu" #hamburgerMenu="matMenu" (closed)="close()">
+<mat-menu
+  class="hamburgerMenu"
+  #hamburgerMenu="matMenu"
+  (closed)="handleClose()"
+>
   <div class="scrollbar">
     <div class="hamburgerOptions grid-stack editable" id="hamburger">
       <div
         class="grid-stack-item hamLabel"
         [attr.gs-x]="0"
-        [attr.gs-y]="tabs[tab.key]['1240'].layout.x"
+        [attr.gs-y]="tabs[tab.key]['1240']?.layout?.x"
         [attr.gs-w]="12"
         [attr.gs-h]="1"
         [attr.gs-id]="tab.key"
@@ -125,10 +129,10 @@
           *ngIf="tab.key"
           id="tab-{{ tab.key }}"
           gs-autoPosition="false"
-          (click)="changeTab(tabs[tab.key], tabs[tab.key]['1240'].layout.x)"
+          (click)="changeTab(tabs[tab.key], tabs[tab.key]['1240']?.layout?.x)"
           [ngStyle]="{
             color:
-              tabs[tab.key]['1240'].layout.x == activeTabIndex
+              tabs[tab.key]['1240']?.layout?.x == activeTabIndex
                 ? '#326EE9'
                 : '#6C757D',
           }"

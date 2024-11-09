@@ -31,7 +31,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     // this.element=structuredClone(this.element)
-    this.valOptions = structuredClone(this.element.fValue || []);
+    this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
     // this.valOptions = [
     //   // { label: 'test11', key: 'test11' },
     //   // { label: 'test12', key: 'test12' },
@@ -47,7 +47,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
   }
   ngOnChanges(changes: SimpleChanges) {
     // console.log();
-    this.valOptions = structuredClone(this.element.fValue || []);
+    this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
     console.log(
       'elementss',
       this.element,

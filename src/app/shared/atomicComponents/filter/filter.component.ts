@@ -20,6 +20,7 @@ import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import { NOT_FOUND } from 'src/app/utilities/constants/statusCode';
 import {
   getKeysFromViewMap,
   makeGridsterPolicy,
@@ -325,7 +326,9 @@ export class FilterComponent {
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .subscribe((page: number) => {
-        // this.getViewMap('00000009');
+        console.log('Change page has been called');
+
+        this.getViewMap(this.completeViewMap._id);
       });
 
     this.updateSubscription = this.commonService
@@ -333,7 +336,7 @@ export class FilterComponent {
       .subscribe((data: any) => {
         console.log('updateListener', structuredClone(data));
 
-        this.getViewMap('00000009');
+        this.getViewMap(this.completeViewMap._id);
       });
     this.filter = this.commonService.getFilter();
 
@@ -344,6 +347,12 @@ export class FilterComponent {
     console.log('Filter value in component ', this.filter);
   }
   ngOnDestroy() {
+    this.cleanUpSubscription();
+  }
+
+  cleanUpSubscription() {
+    this.activatedRouteSubscription &&
+      this.activatedRouteSubscription.unsubscribe();
     this.updateSubscription && this.updateSubscription.unsubscribe();
     this.pageListenerSubscription &&
       this.pageListenerSubscription.unsubscribe();
@@ -553,6 +562,9 @@ export class FilterComponent {
       viewType: 3,
     };
     this.loading = true;
+
+    // if (this.isMagicModeEnabled)
+    //   this.commonService.setMagicModeLoaderListener(true);
     this.backendService.getViewMap(data).subscribe(
       (result: any) => {
         console.log('...getViewMap result');
@@ -586,8 +598,9 @@ export class FilterComponent {
       },
       (error) => {
         console.log('Error status ', error.s);
+        this.commonService.setMagicModeLoaderListener(false);
         this.loading = false;
-        if (error.status === 404) {
+        if (error.status === NOT_FOUND) {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);
@@ -639,6 +652,7 @@ export class FilterComponent {
         result.result.fields.forEach((field: FieldInterface) => {
           if (field.edit) field.edit.isEditable = true;
         });
+
         makeGridsterPolicy(
           this.filterPolicy['header'],
           result.result.fields,
@@ -673,6 +687,7 @@ export class FilterComponent {
 
         setTimeout(() => {
           this.loading = false;
+          this.commonService.setMagicModeLoaderListener(false);
         }, 200);
         // <<<<<<<<<<<<<<
         // this.commonService.setNavbarPolicy(this.filterPolicy);
@@ -690,9 +705,10 @@ export class FilterComponent {
       },
       (error) => {
         setTimeout(() => {
+          this.commonService.setMagicModeLoaderListener(false);
           this.loading = false;
         }, 200);
-        if (error.status === 404) {
+        if (error.status === NOT_FOUND) {
           this.noDataFound = true;
         }
         console.log('!! error from read', error);

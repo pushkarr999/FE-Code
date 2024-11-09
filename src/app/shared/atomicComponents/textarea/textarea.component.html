@@ -96,7 +96,7 @@
       "
       matInput
       class="textArea"
-      [disabled]="true"
+      [disabled]="magicModeEnabled || !element.canEdit"
       (click)="openModal()"
       (input)="inputChanges($event)"
       [placeholder]="element.placeHolder + ''"
@@ -112,6 +112,7 @@
       (keydown.enter)="convertToChip($event)"
       [placeholder]="element.placeHolder || ''"
       class="textArea"
+      [disabled]="magicModeEnabled || !element.canEdit"
       >{{ element.fValue }}</textarea
     >
   </mat-form-field>
