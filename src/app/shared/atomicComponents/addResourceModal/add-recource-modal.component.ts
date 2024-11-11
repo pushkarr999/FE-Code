@@ -1,6 +1,6 @@
 import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -23,6 +23,7 @@ export class AddRecourceModalComponent {
     private backendService: BackendService,
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
+    private activatedRoute: ActivatedRoute,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
@@ -154,7 +155,7 @@ export class AddRecourceModalComponent {
     if (!this.data['isFieldList']) {
       this.displayedColumns.push('name');
     } else {
-      this.displayedColumns.push('label');
+      this.displayedColumns.push('name');
       this.displayedColumns.push('key');
     }
     this.getSearchTextSubscription = this.commonService
@@ -254,15 +255,15 @@ export class AddRecourceModalComponent {
         let magicNavExistingFieldsQuery: any = navbarComponents[2];
         listPayload.fields.listTable['name'] = 1;
         listPayload.fields.listTable['key'] = 1;
-        listPayload.fields.listTable['type'] = 1;
+        listPayload.fields.listTable['fType'] = 1;
         listPayload.fields.listTable['typeId'] = 1;
         listPayload.collection = 'fields';
         listPayload.fields.listTable[
           'query'
-        ] = `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
+        ] = `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
         listPayload.fields.paginator[
           'query'
-        ] = `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
+        ] = `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
       }
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
     }
@@ -342,7 +343,8 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('This is the button');
+    console.log('This is the button ', this.data, addBtn);
+    const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
       if (!this.data['isFieldList']) {
@@ -356,7 +358,9 @@ export class AddRecourceModalComponent {
                 params: {
                   resourceType: this.singleSelectedID,
                   resourceId: 'addResource',
-                  collection: this.data['collection'],
+                  collection: qParams['collection'],
+                  collectionId: qParams['collectionId'],
+                  tabId: qParams['tabId'],
                 },
               },
             },

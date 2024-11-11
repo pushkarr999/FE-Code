@@ -388,12 +388,12 @@ export const addAffectee = (commonService: CommonService) => {
         field.visible.condition.dependentField.forEach(
           (dependentKey: string) => {
             // Find the matching key in the whole policy
-            addAffecteeToMatchingFields(policy, dependentKey, field.key);
+            addAffecteeToMatchingFields(policy, dependentKey, field._id);
             if (genericPolicy) {
               addAffecteeToMatchingFields(
                 genericPolicy,
                 dependentKey,
-                field.key
+                field._id
               );
             }
           }
@@ -404,16 +404,16 @@ export const addAffectee = (commonService: CommonService) => {
       if (field.edit?.condition?.dependentField?.length > 0) {
         field.edit.condition.dependentField.forEach((dependentKey: string) => {
           // Find the matching key in the whole policy
-          addAffecteeToMatchingFields(policy, dependentKey, field.key);
+          addAffecteeToMatchingFields(policy, dependentKey, field._id);
           if (genericPolicy) {
-            addAffecteeToMatchingFields(genericPolicy, dependentKey, field.key);
+            addAffecteeToMatchingFields(genericPolicy, dependentKey, field._id);
           }
         });
       }
 
       // Recursively check childs
       if (field.childs) {
-        traverseFields(field.childs, field.key);
+        traverseFields(field.childs, field._id);
       }
     });
   }
@@ -430,7 +430,7 @@ export const addAffectee = (commonService: CommonService) => {
         const field = obj[fieldId];
         // console.log('AFFeTCEE code ', field.key, affecteeKey);
         // Check if the key matches the dependentKey
-        if (field.key === dependentKey) {
+        if (field._id === dependentKey) {
           if (!field.affectee) {
             field.affectee = []; // Initialize if not present
             if (!!field['1240']) field['1240'].affectee = [];
@@ -1991,9 +1991,15 @@ export function expressionEvalution(
   affectee: string
 ) {
   for (let gridPolicy in contentGridsterPolicy) {
-    if (affectee === contentGridsterPolicy[gridPolicy].key) {
+    if (affectee === contentGridsterPolicy[gridPolicy]._id) {
+      console.log(
+        '$afffectee ',
+        affectee,
+        contentGridsterPolicy[gridPolicy]._id
+      );
       //get dependent data
       const matchedPolicy = contentGridsterPolicy[gridPolicy];
+
       if (
         matchedPolicy.edit?.condition &&
         matchedPolicy.edit.condition.dependentField?.length != 0 &&
@@ -2004,7 +2010,6 @@ export function expressionEvalution(
           gridsterPolicy,
           matchedPolicy.edit?.condition?.dependentField as Array<string>
         );
-
         const resultEdit = evaluateFunction(
           matchedPolicy.edit.condition.expr,
           editDependentData
@@ -2015,6 +2020,7 @@ export function expressionEvalution(
         matchedPolicy['1240'].canEdit = resultEdit;
         matchedPolicy['1240'].disabled = !resultEdit;
       }
+
       if (
         matchedPolicy.visible?.condition &&
         matchedPolicy.visible.condition.dependentField?.length != 0 &&
@@ -2025,9 +2031,15 @@ export function expressionEvalution(
           gridsterPolicy,
           matchedPolicy.visible?.condition?.dependentField as Array<string>
         );
+
         const resultVisible = evaluateFunction(
           matchedPolicy.visible.condition.expr,
           visibleDependentData
+        );
+        console.log(
+          '$affectee visibleDependentData',
+          visibleDependentData,
+          resultVisible
         );
         matchedPolicy['1240'].visible.isVisible = resultVisible;
         matchedPolicy.isVisible = resultVisible;
@@ -2053,12 +2065,12 @@ export function getDependentFieldData(
 ) {
   let result: any = {};
 
-  function traverseFields(fields: { [key: string]: FieldInterface }) {
+  function traverseFields(fields: { [_id: string]: FieldInterface }) {
     for (const fieldId in fields) {
       const field = fields[fieldId];
 
-      if (dependentFields.includes(field.key as string)) {
-        result[field.key as string] = field.fValue;
+      if (dependentFields.includes(field._id as string)) {
+        result[field.key as string] = field.fValue; //!changing mapping from _id to key to maintain readability in function
       }
 
       if (field.childs) {
@@ -2088,7 +2100,7 @@ export function parseTypeSelectionAndM2MField(
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTBOX'] ||
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTAREA']
     ) {
-      switch (element.type) {
+      switch (element.fType) {
         case REV_TYPE_ENUM['SELECTION']:
           const keyValue = value[element.key as string];
           const valOpValue = element.valueOptions?.find(
@@ -2118,8 +2130,8 @@ export function parseTypeSelectionAndM2MField(
             return ` ${value[element.key as string].value} \n \n ${ist_time} `;
           } else {
             return value[element.key as string] != undefined &&
-              value[element.key as string].name != undefined
-              ? value[element.key as string].name
+              value[element.key as string].label != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
+              ? value[element.key as string].label
               : table
               ? '--'
               : null;

@@ -561,7 +561,6 @@ export class FilterComponent {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      actionType: 3,
       tabId: this.tabId,
       source: this.collectionId,
       viewType: 3,

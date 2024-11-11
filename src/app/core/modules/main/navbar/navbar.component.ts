@@ -31,7 +31,7 @@ export class NavbarComponent {
   constructor(
     private commonService: CommonService,
     private router: Router,
-    private activatedRoute: ActivatedRoute,
+    private activatedRoute: ActivatedRoute
   ) {}
 
   hideSideNav: boolean = false;
@@ -104,7 +104,7 @@ export class NavbarComponent {
       this.policy,
       this.router.url,
       'viewMap ',
-      this.viewMap,
+      this.viewMap
     );
 
     //set the current dbConfig on init
@@ -113,6 +113,8 @@ export class NavbarComponent {
     let objectKeys = Object.keys(policyBody);
     objectKeys.forEach((key: string) => {
       if (policyBody[key].key == currentKey) {
+        console.log('$setDbConfig', policyBody[key].dbConfig);
+
         this.commonService.setDbConfig(policyBody[key].dbConfig);
         this.commonService.setNavigationKey(currentKey);
       }
@@ -173,18 +175,20 @@ export class NavbarComponent {
           console.log(
             'THIS IS THE ELEMENT',
             element.cta['click'],
-            this.commonService.getDbConfig(),
+            this.commonService.getDbConfig()
           );
 
           let currentNavKey = this.commonService.getNavigationKey();
           let newCollection =
-            element.cta['click'].detail?.data?.params?.collection;
+            element.cta['click'].detail?.data?.params?.collection['key'];
           //this is to set the active collection to widget if we switch from graphical view to detail view from widget kebab
           if (currentNavKey != newCollection) {
             let policyBody = this.policy['body'];
             let objectKeys = Object.keys(policyBody);
             objectKeys.forEach((key: string) => {
               if (policyBody[key].key == newCollection) {
+                console.log('$setDbConfig', policyBody[key].dbConfig);
+
                 this.commonService.setDbConfig(policyBody[key].dbConfig);
                 this.commonService.setNavigationKey(newCollection);
                 policyBody[key]['1240'].stroke = true;
@@ -252,7 +256,7 @@ export class NavbarComponent {
   serialize(obj: any): string {
     return Object.keys(obj)
       .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`,
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`
       )
       .join('&');
   }

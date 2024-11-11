@@ -216,6 +216,9 @@ export class BackendService {
   readWidget(data: any): Observable<any> {
     let headers: HttpHeaders = new HttpHeaders();
     headers = headers.append('Content-Type', 'application/json');
+
+    const accessToken = this.commonService.getToken().accessToken as string;
+    headers = headers.append('token', accessToken);
     return this.http.post<{
       message: string;
     }>(backendUrl + 'v3/readWidget', data, {

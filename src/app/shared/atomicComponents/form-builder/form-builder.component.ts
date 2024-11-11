@@ -714,6 +714,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                 resourceIds: [element._id],
               };
             }
+            console.log('Field Deleting', data);
 
             if (Object.keys(data).length > 0) {
               this.backendService.delete(data).subscribe(
@@ -1215,11 +1216,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   updateField(typeId: any, id: string, remove: boolean) {
-    //console.log('This is the typeId', typeId);
-    const validJsonStr = typeId.replace(/'/g, '"');
+    console.log('This is the typeId', typeId);
 
-    // Parse the modified string using JSON.parse
-    let typeArray = JSON.parse(validJsonStr);
+    let typeArray = [];
+
+    if (typeof typeId == 'string') {
+      const validJsonStr = typeId.replace(/'/g, '"');
+      // Parse the modified string using JSON.parse
+      typeArray = JSON.parse(validJsonStr);
+    }
+
     let includesType = true;
     if (typeArray == undefined) {
       typeArray = [];

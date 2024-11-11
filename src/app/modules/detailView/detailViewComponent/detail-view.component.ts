@@ -314,10 +314,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.getViewMap('00000000', true, false, true);
             this.getViewMap(this.resourceType, false, false, true);
           } else {
+            const qParams = this.activatedRoute.snapshot.queryParams;
+
             this.route.navigate(['list'], {
               queryParams: {
-                collection: this.collection,
                 key: this.navigationKey,
+                collection: qParams['collection'],
+
+                collectionId: qParams['collectionId'],
+                tabId: qParams['tabId'],
               },
             });
           }
@@ -465,7 +470,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      actionType: 2,
       source: this.collectionId,
       viewType: 2,
     };
@@ -644,7 +648,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      actionType: 2,
       source: this.collection,
       viewType: 2,
       resourceId: this.resourceId,
@@ -1510,7 +1513,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.route.navigate(['/list'], {
                   queryParams: {
                     collection: qParams['collection'],
-                    key: qParams['key'],
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                    // key: qParams['key'],
                   },
                 });
               }
@@ -1612,7 +1617,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.route.navigate(['/list'], {
                   queryParams: {
                     collection: qParams['collection'],
-                    key: qParams['key'],
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
                   },
                 });
               }

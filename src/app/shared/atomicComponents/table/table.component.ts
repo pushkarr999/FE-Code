@@ -871,7 +871,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   };
 
   ngOnInit() {
-    console.log('$widget Data ', this.element);
+    console.log('$table Data ', this.element);
     this.selectIcon = {
       key: 'selectIcon' + this.element.key,
       fValue: 'select',
@@ -913,7 +913,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     colIds.forEach((colId) => {
       tableCol.push({
         key: (this.columns as any)[colId].key,
-        name: (this.columns as any)[colId].name,
+        label: (this.columns as any)[colId].name,
       });
     });
 

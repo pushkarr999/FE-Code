@@ -114,7 +114,7 @@ export class MagicNavigationComponent implements OnInit {
         this.workflowListFetched = false;
       }
 
-      this.navigationType.fValue = params['key'];
+      this.navigationType.fValue = params['tabId'];
     });
     //this.router;
     console.log('route selected ', this.router.url);
@@ -207,8 +207,7 @@ export class MagicNavigationComponent implements OnInit {
     let queryParams: any = {
       collection: this.selectedCollection,
       magic: true,
-      key: this.navigationType.fValue,
-      tabId: this.tabId,
+      tabId: this.navigationType.fValue,
       collectionId: this.collectionId,
     };
 
@@ -217,7 +216,9 @@ export class MagicNavigationComponent implements OnInit {
     let policyBody = this.navbarPolicy['body'];
     let objectKeys = Object.keys(policyBody);
     objectKeys.forEach((key: string) => {
-      if (policyBody[key].key == this.selectedCollection) {
+      if (policyBody[key]._id == this.collectionId) {
+        console.log('$setDbConfig', policyBody[key].dbConfig);
+
         this.commonService.setDbConfig(policyBody[key].dbConfig);
         this.commonService.setNavigationKey(this.selectedCollection);
       }
@@ -258,7 +259,17 @@ export class MagicNavigationComponent implements OnInit {
       '$selectedCollection before',
       structuredClone(this.selectedCollection)
     );
-    this.selectedCollection = (event as any).value; //could cause problems
+
+    let eventValue = (event as any).value;
+    this.navigationType?.valueOptions?.forEach((valueOption: any) => {
+      if (eventValue == valueOption.key) {
+        this.selectedCollection =
+          valueOption.cta?.click?.detail?.data?.params?.collection?.key;
+        this.collectionId =
+          valueOption.cta?.click?.detail?.data?.params?.collection?._id;
+      }
+    });
+    // this.selectedCollection = (event as any).value; //could cause problems
     console.log('$selectedCollection after', this.selectedCollection);
     this.collectionChangedFlag = true;
     let url =
@@ -282,8 +293,8 @@ export class MagicNavigationComponent implements OnInit {
         console.log('$NAVBAR:  ', navBar[key]);
         if (!!navBar[key] && !!navBar[key][1240]) {
           const newType: any = {
-            key: navBar[key][1240].key,
-            name: navBar[key][1240].name as string,
+            key: navBar[key]._id,
+            label: navBar[key][1240].name as string,
             cta: navBar[key][1240].cta as string,
           };
           this.navigationType.valueOptions?.push(newType);
@@ -377,7 +388,7 @@ export class MagicNavigationComponent implements OnInit {
       collection: this.selectedCollection,
       magic: true,
       resourceId: (event as any).value,
-      key: this.navigationType.fValue,
+      tabId: this.navigationType.fValue,
     };
 
     if (url == 'detail') {

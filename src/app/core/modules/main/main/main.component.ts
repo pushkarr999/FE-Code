@@ -1411,7 +1411,7 @@ export class MainComponent {
             if (!!navbarBody) {
               this.navbarPolicy['body'] = this.setSelectedModel(
                 navbarBody,
-                element.key
+                element._id
               );
             }
             this.commonService.setNavigationKey(element.key as string);
@@ -2136,7 +2136,7 @@ export class MainComponent {
   ) {
     for (let bodyKey in navbarBody) {
       if (navbarBody[bodyKey].fType === 12) {
-        if (key === navbarBody[bodyKey].key) {
+        if (key === navbarBody[bodyKey]._id) {
           navbarBody[bodyKey]['1240'].selected = true;
           navbarBody[bodyKey]['1240'].stroke = true;
           this.commonService.setDbConfig(navbarBody[bodyKey].dbConfig);
@@ -2204,12 +2204,8 @@ export class MainComponent {
     const userCredentials = this.commonService.getUserCredentials();
     const data = {
       orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      // actionType: 3,
-      // source: 'viewmaps',
-      // resourceId: '00000001',
       viewType: 0,
     };
     this.isLoading = true;
@@ -2391,24 +2387,38 @@ export class MainComponent {
               //   urlView="detail"
               // }
 
-              let queryParams: { [key: string]: string | boolean } = {
-                tabId: this.firstElement._id as string,
-                collection: this.firstElement.key as string,
-              };
-              if (this.magicModeEnabled) queryParams['magic'] = true;
+              console.log('$FIRST_ELEMENT ', this.firstElement);
+              // let queryParams: { [key: string]: string | boolean } = {
+              //   tabId: this.firstElement._id as string,
+              //   collection: this.firstElement.key as string,
+              // };
+              let queryParam: any =
+                this.firstElement?.cta?.['click']?.detail?.data?.params;
+              if (this.magicModeEnabled) queryParam['magic'] = true;
 
               // this.commonService.callCta(lowestYChild);
               this.navbarPolicy['body'] = this.setSelectedModel(
                 this.navbarPolicy['body'],
-                queryParams['key'] as string
+                queryParam['tabId'] as string
               );
-              let queryParam: any =
-                this.firstElement?.cta?.['click']?.detail?.data?.params;
+
+              if (
+                queryParam.hasOwnProperty('collection') &&
+                typeof queryParam['collection'] === 'object'
+              ) {
+                console.log('SETTING COLLECTION ID ', queryParam);
+                queryParam = {
+                  ...queryParam,
+                  collectionId: queryParam['collection']['_id'],
+                  collection: queryParam['collection']['key'],
+                };
+              }
               if (this.magicModeEnabled) {
                 queryParam = { ...queryParam, magic: true };
               }
               if (urlView.includes('list')) {
-                console.log('urlInCtaListener ', this.firstElement.key);
+                console.log('urlInCtaListener ', this.firstElement, queryParam);
+
                 queryParam = {
                   ...queryParam,
                   tabId: this.firstElement._id,
@@ -2433,7 +2443,7 @@ export class MainComponent {
                 'for setbreadcrumb lowestchild',
                 this.firstElement,
                 urlView,
-                queryParams
+                queryParam
               );
 
               let poppeditem: BreadcrumbInterface[] = [];
@@ -2456,7 +2466,7 @@ export class MainComponent {
               this.router
                 .navigateByUrl('/loader', { skipLocationChange: true })
                 .then(() => {
-                  this.router.navigate([urlView], { queryParams });
+                  this.router.navigate([urlView], { queryParams: queryParam });
                 });
             } else {
               console.log('$FIRST_CHIld ', this.firstElement);
@@ -2467,10 +2477,10 @@ export class MainComponent {
               this.logout();
             }
           } else {
-            const key = this.route.snapshot.queryParams['key'];
+            const id = this.route.snapshot.queryParams['tabId'];
             this.navbarPolicy['body'] = this.setSelectedModel(
               this.navbarPolicy['body'],
-              key
+              id
             );
             // for (let bodyKey in this.navbarPolicy['body']) {
             //   if (this.navbarPolicy['body'][bodyKey].fType === 12) {

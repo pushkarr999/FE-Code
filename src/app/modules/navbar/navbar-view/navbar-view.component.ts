@@ -73,7 +73,6 @@ export class NavbarViewComponent {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      actionType: 3,
       source: 'viewmaps',
       // resourceId: '00000001',
       viewType: 0,

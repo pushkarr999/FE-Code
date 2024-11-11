@@ -2515,7 +2515,7 @@ export class UiBuilderComponent {
               view: 'list',
               data: {
                 params: {
-                  collection: field.key,
+                  collection: { _id: field._id, key: field.key },
                 },
               },
             },
