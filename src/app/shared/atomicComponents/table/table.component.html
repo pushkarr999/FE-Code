@@ -104,11 +104,11 @@
                 class="tableHeaderText"
                 [customToolTip]="
                   isTextEllipsis(tableHeaderText)
-                    ? column.value['1240']?.label + ''
+                    ? column.value['1240']?.name + ''
                     : ''
                 "
               >
-                {{ column.value["1240"].label }}
+                {{ column.value["1240"].name }}
               </div>
             </div>
 
@@ -191,9 +191,7 @@
                           [customStyle]="column.value['1240']"
                           class="ellipsisClass"
                           [customToolTip]="
-                            element.label!.length >= 25
-                              ? element.label + ''
-                              : ''
+                            element.name!.length >= 25 ? element.name + '' : ''
                           "
                         >
                           {{ row[column.value.key] }}
@@ -332,7 +330,7 @@
         [id]="column.key"
       >
         <div class="grid-stack-content grid-content" gs-autoPosition="false">
-          {{ column.value["1240"].label }}
+          {{ column.value["1240"].name }}
           <mat-icon
             *ngIf="magicModeEnabled"
             class="dragIcon"

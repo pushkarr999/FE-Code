@@ -52,17 +52,17 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
   labelField: FieldInterface = {
-    label: 'Name',
+    name: 'Name',
     canEdit: true,
     placeholder: 'Enter Label',
   };
   keyField: FieldInterface = {
-    label: 'Key',
+    name: 'Key',
     canEdit: true,
     placeholder: 'Enter key',
   };
   dataBaseField: FieldInterface = {
-    label: 'Database Type',
+    name: 'Database Type',
     canEdit: true,
     fValue: 'application',
     valueOptions: [
@@ -77,7 +77,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     ],
   };
   collectionTypeField: FieldInterface = {
-    label: 'Type',
+    name: 'Type',
     canEdit: true,
     fValue: 'no',
     valueOptions: [
@@ -92,7 +92,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     ],
   };
   foreignKeyField: FieldInterface = {
-    label: 'Foreign Key',
+    name: 'Foreign Key',
     canEdit: true,
     fValue: '_id',
     valueOptions: [
@@ -112,19 +112,19 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
   selectedForeignKey: string = '_id';
   selectedDatabase: string = 'application';
 
-  labels: { id: number; label: string; key: string; selected: boolean }[] = [
-    { id: 1, label: 'Option 1', key: 'hi', selected: false },
-    { id: 2, label: 'Option 2', key: 'hi', selected: false },
-    { id: 3, label: 'Option 3', key: 'hi', selected: false },
-    { id: 4, label: 'Option 4', key: 'key4', selected: false },
-    { id: 5, label: 'Option 5', key: 'key5', selected: false },
-    { id: 6, label: 'Option 6', key: 'key6', selected: false },
-    { id: 7, label: 'Option 7', key: 'key7', selected: false },
-    { id: 8, label: 'Option 8', key: 'key8', selected: false },
-    { id: 9, label: 'Option 9', key: 'key9', selected: false },
-    { id: 10, label: 'Option 10', key: 'key10', selected: false },
-    { id: 11, label: 'Option 11', key: 'key11', selected: false },
-    { id: 12, label: 'Option 12', key: 'key12', selected: false },
+  labels: { id: number; name: string; key: string; selected: boolean }[] = [
+    { id: 1, name: 'Option 1', key: 'hi', selected: false },
+    { id: 2, name: 'Option 2', key: 'hi', selected: false },
+    { id: 3, name: 'Option 3', key: 'hi', selected: false },
+    { id: 4, name: 'Option 4', key: 'key4', selected: false },
+    { id: 5, name: 'Option 5', key: 'key5', selected: false },
+    { id: 6, name: 'Option 6', key: 'key6', selected: false },
+    { id: 7, name: 'Option 7', key: 'key7', selected: false },
+    { id: 8, name: 'Option 8', key: 'key8', selected: false },
+    { id: 9, name: 'Option 9', key: 'key9', selected: false },
+    { id: 10, name: 'Option 10', key: 'key10', selected: false },
+    { id: 11, name: 'Option 11', key: 'key11', selected: false },
+    { id: 12, name: 'Option 12', key: 'key12', selected: false },
   ];
   filteredLabels = this.labels;
 
@@ -141,7 +141,7 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     filterValue = filterValue.trim(); // Remove whitespace
     filterValue = filterValue.toLowerCase(); // Convert to lowercase
     this.filteredLabels = this.labels.filter((item) =>
-      item.label.toLowerCase().includes(filterValue),
+      item.name.toLowerCase().includes(filterValue),
     );
   }
   valueChanged(event: any, key: string) {
@@ -225,14 +225,14 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
       this.selectedDatabase == 'timeSeries'
     ) {
       let newModelData: any = {
-        label: this.inputLabel,
+        name: this.inputLabel,
         key: this.transformedKey,
         type: this.selectedType,
         databaseType: this.selectedDatabase,
         foreignKey: this.selectedForeignKey,
       };
-      console.log('newModelData.label ', newModelData.label);
-      if (isNotPresent(newModelData) && newModelData.label.length < 2) {
+      console.log('newModelData.label ', newModelData.name);
+      if (isNotPresent(newModelData) && newModelData.name.length < 2) {
         this.throwError('Invalid Name Format');
         isError = true;
 
@@ -255,12 +255,12 @@ export class NavBarModalComponent implements OnInit, AfterViewInit {
     ) {
       console.log('invalid name');
       let newModelData: any = {
-        label: this.inputLabel,
+        name: this.inputLabel,
         key: this.transformedKey,
         type: this.selectedType,
         databaseType: this.selectedDatabase,
       };
-      if (isNotPresent(newModelData) && newModelData.label.length < 2) {
+      if (isNotPresent(newModelData) && newModelData.name.length < 2) {
         isError = true;
         this.throwError('Invalid Name Format');
       } else if (

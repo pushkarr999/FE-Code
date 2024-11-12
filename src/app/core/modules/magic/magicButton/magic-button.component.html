@@ -19,7 +19,7 @@
     *ngIf="element.fIcon"
   ></mat-icon>
   <p
-    *ngIf="element.label !== undefined"
+    *ngIf="element.name !== undefined"
     class="labelButton"
     [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'"
     [ngStyle]="{
@@ -27,6 +27,6 @@
         ELEMENT_TYPES[elementType] === 'MAGIC_ICON_BUTTON' ? '0rem' : '0.25rem',
     }"
   >
-    {{ element.label }}
+    {{ element.name }}
   </p>
 </button>

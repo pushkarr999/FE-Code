@@ -21,11 +21,11 @@
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
-      >{{ element.label
+      >{{ element.name
       }}<span
         *ngIf="
-          element.label &&
-          element.label.length > 0 &&
+          element.name &&
+          element.name.length > 0 &&
           element &&
           ((element[1240] &&
             element[1240].visibility !== undefined &&
@@ -41,7 +41,7 @@
     ><mat-icon
       *ngIf="
         element.help &&
-        element.label &&
+        element.name &&
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
@@ -50,7 +50,7 @@
           (element.visibility !== undefined &&
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])) &&
-        element.label.length > 0
+        element.name.length > 0
       "
       [svgIcon]="'tooltip'"
       style="height: 18px; width: 12px; align-items: center; display: flex"

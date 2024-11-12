@@ -28,7 +28,7 @@
               [ngClass]="{ editing: breadcrumb.length - 1 == i }"
               (click)="breadcrumbNavigation(breadcrumb[i + 1].key)"
             >
-              {{ item.label }}
+              {{ item.name }}
             </div>
           </div>
         </div>
@@ -67,7 +67,7 @@
           class="labelContainer"
           [class.no-icon]="{
             type:
-              oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8,
+              oneLabel.fType != 6 || oneLabel.fType != 7 || oneLabel.fType != 8,
           }"
           [ngStyle]="
             oneLabel._id == currentSelectedElement
@@ -78,13 +78,13 @@
           <div
             class="popupLabels"
             (click)="
-              (oneLabel.type == 6 ||
-                oneLabel.type == 7 ||
-                oneLabel.type == 8) &&
+              (oneLabel.fType == 6 ||
+                oneLabel.fType == 7 ||
+                oneLabel.fType == 8) &&
               butId == '9' &&
               !showSubModal
                 ? showSubModel(
-                    oneLabel.label,
+                    oneLabel.name,
                     oneLabel.key,
                     oneLabel['relation.source'],
                     oneLabel['dbConfig.source'],
@@ -95,28 +95,28 @@
             [ngClass]="{ editing: oneLabel.selected }"
             [ngStyle]="
               showSubModal &&
-              (oneLabel.type == 6 ||
-                oneLabel.type == 7 ||
-                oneLabel.type == 8) &&
+              (oneLabel.fType == 6 ||
+                oneLabel.fType == 7 ||
+                oneLabel.fType == 8) &&
               butId == '9'
                 ? { cursor: 'not-allowed', 'background-color': '#404347' }
                 : {}
             "
           >
-            <div class="labelText">{{ oneLabel.label }}</div>
+            <div class="labelText">{{ oneLabel.name }}</div>
           </div>
           <div
             class="relationalButton"
             (click)="
               !(
                 showSubModal &&
-                (oneLabel.type == 6 ||
-                  oneLabel.type == 7 ||
-                  oneLabel.type == 8) &&
+                (oneLabel.fType == 6 ||
+                  oneLabel.fType == 7 ||
+                  oneLabel.fType == 8) &&
                 butId == '9'
               )
                 ? showSubModel(
-                    oneLabel.label,
+                    oneLabel.name,
                     oneLabel.key,
                     oneLabel['relation.source'],
                     oneLabel['dbConfig.source'],
@@ -125,20 +125,22 @@
                 : ''
             "
             *ngIf="
-              (oneLabel.type == 6 ||
-                oneLabel.type == 7 ||
-                oneLabel.type == 8) &&
+              (oneLabel.fType == 6 ||
+                oneLabel.fType == 7 ||
+                oneLabel.fType == 8) &&
               butId == '9'
             "
             [ngClass]="{
               type:
-                oneLabel.type != 6 || oneLabel.type != 7 || oneLabel.type != 8,
+                oneLabel.fType != 6 ||
+                oneLabel.fType != 7 ||
+                oneLabel.fType != 8,
             }"
             [ngStyle]="
               showSubModal &&
-              (oneLabel.type == 6 ||
-                oneLabel.type == 7 ||
-                oneLabel.type == 8) &&
+              (oneLabel.fType == 6 ||
+                oneLabel.fType == 7 ||
+                oneLabel.fType == 8) &&
               butId == '9'
                 ? { cursor: 'not-allowed', 'background-color': '#404347' }
                 : {}
@@ -167,7 +169,7 @@
       <app-magic-button
         (click)="action()"
         [element]="{
-          label: 'Save',
+          name: 'Save',
           fIcon: 'magicSave',
           canEdit: true,
           theme: {

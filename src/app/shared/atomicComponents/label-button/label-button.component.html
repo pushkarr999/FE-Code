@@ -2,15 +2,15 @@
   <div class="labelAndIcon">
     <label
       class="magicLabel"
-      *ngIf="element.label && element.label.length > 0"
+      *ngIf="element.name && element.name.length > 0"
       [ngClass]="{ 'disabled-label': !element.canEdit }"
-      >{{ element.label
+      >{{ element.name
       }}<span
-        *ngIf="element.label && element.label.length > 0"
+        *ngIf="element.name && element.name.length > 0"
         class="magicLabel"
       ></span></label
     ><mat-icon
-      *ngIf="element.label && element.label.length > 0 && element.help"
+      *ngIf="element.name && element.name.length > 0 && element.help"
       [svgIcon]="'tooltip'"
       style="
         height: 18px;

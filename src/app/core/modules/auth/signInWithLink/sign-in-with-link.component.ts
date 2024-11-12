@@ -22,7 +22,7 @@ export class SignInWithLinkComponent {
   ) {}
 
   emailElement: FieldInterface = {
-    label: 'E-mail',
+    name: 'E-mail',
     placeholder: 'user@domain.com',
     fValue: '',
     canEdit: true,

@@ -2,9 +2,9 @@
   <div class="labelAndIcon">
     <label
       class="toggleLabel"
-      for="element.label"
+      for="element.name"
       [ngClass]="{ 'disabled-label': !element.canEdit }"
-      for="element.label"
+      for="element.name"
       *ngIf="
         element &&
         ((element[1240] &&
@@ -13,12 +13,12 @@
           (element.visibility !== undefined &&
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
-      >{{ element.label
+      >{{ element.name
       }}<span
         class="colonSpace"
         *ngIf="
-          element.label &&
-          element.label.length > 0 &&
+          element.name &&
+          element.name.length > 0 &&
           element &&
           ((element[1240] &&
             element[1240].visibility !== undefined &&
@@ -31,9 +31,9 @@
       </span></label
     ><mat-icon
       *ngIf="
-        element.label &&
+        element.name &&
         element.help &&
-        element.label.length > 0 &&
+        element.name.length > 0 &&
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&

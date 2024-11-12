@@ -16,11 +16,11 @@
           (element.visibility !== undefined &&
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
-      >{{ element.label }}:<span
+      >{{ element.name }}:<span
         class="Label"
         *ngIf="
-          element.label &&
-          element.label.length > 0 &&
+          element.name &&
+          element.name.length > 0 &&
           element &&
           ((element[1240] &&
             element[1240].visibility == undefined &&
@@ -35,8 +35,8 @@
       </span></label
     ><mat-icon
       *ngIf="
-        element.label &&
-        element.label.length > 0 &&
+        element.name &&
+        element.name.length > 0 &&
         element.help &&
         element &&
         ((element[1240] &&
@@ -77,7 +77,7 @@
       class="options"
       [(ngModel)]="element.fValue"
       (change)="valueChanged(element.fValue)"
-      *ngIf="element.type != 0"
+      *ngIf="element.fType != 0"
     >
       <mat-radio-button
         class="unitOption"
@@ -89,7 +89,7 @@
     </mat-radio-group>
 
     <!-- Single Radio -->
-    <!-- <mat-radio-group class="options" [(ngModel)]="element.fValue" *ngIf="element.type == 0">
+    <!-- <mat-radio-group class="options" [(ngModel)]="element.fValue" *ngIf="element.fType == 0">
       <mat-radio-button
         class="unitOption"
         style="padding-right: 35px;"

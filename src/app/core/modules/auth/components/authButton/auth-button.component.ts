@@ -8,7 +8,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class AuthButtonComponent {
   @Input() element: any = {
-    label: 'Submit',
+    name: 'Submit',
     canEdit: true,
   };
 

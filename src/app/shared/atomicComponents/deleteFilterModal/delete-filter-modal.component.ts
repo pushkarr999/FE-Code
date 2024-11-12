@@ -15,7 +15,7 @@ export class DeleteFilterModalComponent {
   modalType!: string;
 
   btnElement = {
-    label: 'Delete',
+    name: 'Delete',
     key: 'deleteCurrentFilter',
     theme: {
       stroke: 'transparent !important',

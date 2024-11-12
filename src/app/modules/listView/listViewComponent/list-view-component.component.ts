@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   OnInit,
@@ -110,6 +111,8 @@ export class ListViewComponent implements OnInit {
   ) {}
   collection!: string;
   viewMapKey!: string;
+  collectionId!: string;
+  tabId!: string;
   viewMap!: ViewMapInterface;
   viewMapId: string = '';
   limit: string = '';
@@ -162,10 +165,13 @@ export class ListViewComponent implements OnInit {
       (params) => {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
-          this.viewMapKey = params['key'];
-          this.commonService.setNavigationKey(this.viewMapKey);
+          this.tabId = params['tabId'];
+          this.commonService.setNavigationKey(this.tabId);
         }
-        if (params['key'] == undefined) {
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
+        if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
 
@@ -213,7 +219,7 @@ export class ListViewComponent implements OnInit {
           let filteredObject: any = {
             count: data.group.count,
             value: data.group.value,
-            label: data.group.label,
+            name: data.group.name,
             groupby: data.group.groupby,
             check: data.group.check,
             paginator: data.group.paginator,
@@ -445,8 +451,8 @@ export class ListViewComponent implements OnInit {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      key: this.viewMapKey,
-      source: this.collection,
+      tabId: this.tabId,
+      source: this.collectionId,
       viewType: 1,
     };
 
@@ -458,9 +464,9 @@ export class ListViewComponent implements OnInit {
         this.viewMap = result.result.viewmaps[0].view;
         this.viewMapId = result.result.viewmaps[0]._id;
         this.sourceCollection = result.result.viewmaps[0].source;
-        this.limitFromViewMap = result.result.viewmaps[0].limit || 10;
+        this.limitFromViewMap = result.result.viewmaps[0].lmt || 10;
         this.resourcePerPage = this.limitFromViewMap;
-        let sortFromViewMap = result.result.viewmaps[0].sort;
+        let sortFromViewMap = result.result.viewmaps[0].srt;
         this.sortInViewMap = sortFromViewMap;
         this.commonService.setItemsPerPage(this.limitFromViewMap);
         this.commonService.setCompleteViewMap(result.result.viewmaps[0]);

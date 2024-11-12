@@ -10,7 +10,7 @@ export class SaveFilterModalComponent {
   constructor(public dialogRef: MatDialogRef<SaveFilterModalComponent>) {}
 
   element = {
-    label: 'Save as',
+    name: 'Save as',
     visibility: 0,
     valRepresentation: 11,
     canEdit: true,
@@ -19,7 +19,7 @@ export class SaveFilterModalComponent {
   };
 
   btnElement = {
-    label: 'Save',
+    name: 'Save',
     key: 'saveCurrentFilter',
     disabled: false,
     theme: {

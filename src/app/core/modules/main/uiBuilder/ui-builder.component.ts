@@ -169,7 +169,7 @@ export class UiBuilderComponent {
 
   field: FieldInterface = {
     key: 'key1',
-    label: 'label1',
+    name: 'label1',
   };
 
   breadcrumb!: BreadcrumbInterface[];
@@ -441,7 +441,7 @@ export class UiBuilderComponent {
             const field = findFieldInPolicy(policy['body'], fieldId);
             let fieldView: FieldInterface = {};
             getBifurcatedDataFromField(field, {}, fieldView, {});
-            if (field?.type == 12) {
+            if (field?.fType == 12) {
               let newClassStyles = '';
               // const newClassName = 'grid-stack-placeholder';
               newClassStyles = `
@@ -1088,13 +1088,11 @@ export class UiBuilderComponent {
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
 
-          
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             this.isChangeEvent &&
             this.magicModeEnabled
-            ) {            
-            console.log("UI Changed is now called",this.isChangeEvent, this.modelWidgetDropped);
+          ) {
             this.uiChanged(changedItems);
             this.isChangeEvent = false;
           }
@@ -1331,7 +1329,7 @@ export class UiBuilderComponent {
         for (let allgriditem in this.gridsterPolicy) {
           if (allgriditem == gridItem.id) {
             if (this.gridsterPolicy[allgriditem]['1240'].layout.y == gridItem.y)
-               this.isChangeEvent = false;
+              this.isChangeEvent = false;
           }
         }
         this.commonService.setWidgetDragStop(event, item);
@@ -1396,11 +1394,11 @@ export class UiBuilderComponent {
     //     shouldAdd = false;
     //     return;
     //   } else {
-    //     let label = previousWidget.el?.getAttribute('label');
+    //     let name = previousWidget.el?.getAttribute('name');
     //     let key = previousWidget.el?.getAttribute('key');
     //     let id = previousWidget.el?.getAttribute('field_id');
     //     item = {
-    //       label,
+    //       name,
     //       action: 'existingField',
     //       key,
     //       _id: id,
@@ -1464,27 +1462,27 @@ export class UiBuilderComponent {
 
       let fieldData = [
         {
-          type: 101,
+          fType: 101,
           dbConfig: {
             source: this.collection,
-            index: false,
+            idex: false,
             dbType: 0,
           },
         },
         {
-          type: 102,
+          fType: 102,
           dbConfig: {
             source: this.collection,
-            index: false,
+            idex: false,
             dbType: 0,
           },
         },
         {
-          type: 104,
+          fType: 104,
 
           dbConfig: {
             source: this.collection,
-            index: false,
+            idex: false,
             dbType: 0,
           },
         },
@@ -1555,7 +1553,7 @@ export class UiBuilderComponent {
       apiResult.forEach((data: any) => {
         if (data.data) {
           //this is a tab
-          if (data.data.type == 101) {
+          if (data.data.fType == 101) {
             let viewObject = {
               '1240': {
                 elementType: 3,
@@ -1578,7 +1576,7 @@ export class UiBuilderComponent {
               name: data.data._id,
               view: viewObject,
             });
-          } else if (data.data.type == 102) {
+          } else if (data.data.fType == 102) {
             let viewObject = {
               '1240': {
                 layout: {
@@ -1595,7 +1593,7 @@ export class UiBuilderComponent {
               name: data.data._id,
               view: viewObject,
             });
-          } else if (data.data.type == 104) {
+          } else if (data.data.fType == 104) {
             let viewObject = {
               '1240': {
                 layout: {
@@ -1647,12 +1645,12 @@ export class UiBuilderComponent {
   insertTabIntoViewMap(fieldViewData: any, fieldData: any) {
     //ensure if all field views are created
     if (fieldViewData.length == 3 && fieldData.length == 3) {
-      let tabField = fieldData.filter((data: any) => data.data.type == 101);
+      let tabField = fieldData.filter((data: any) => data.data.fType == 101);
       let singleTabField = fieldData.filter(
-        (data: any) => data.data.type == 102,
+        (data: any) => data.data.fType == 102,
       );
       let containerField = fieldData.filter(
-        (data: any) => data.data.type == 104,
+        (data: any) => data.data.fType == 104,
       );
       let tabFieldId = '';
       let singleTabFieldId = '';
@@ -1830,7 +1828,7 @@ export class UiBuilderComponent {
     });
     console.log(
       'These are object keys after sorting ',
-      structuredClone(objectKeys),allGridItems
+      structuredClone(objectKeys),
     );
     if (!!this.droppedElement) {
       objectKeys = objectKeys.filter(
@@ -1875,8 +1873,6 @@ export class UiBuilderComponent {
       //make sure the first element has y of 0
       let firstElementLayout = allGridItems[objectKeys[0]];
       let firstElementHeight = 1;
-      console.log("This is the gridsterPolicy",this.gridsterPolicy,objectKeys);
-      
       if (
         !isNotPresent(this.gridsterPolicy[objectKeys[0]][1240].childs) ||
         this.gridsterPolicy[objectKeys[0]][1240].valRepresentation == 14
@@ -2082,7 +2078,7 @@ export class UiBuilderComponent {
         const tabsKey = Object.keys(this.gridsterPolicy);
         if (tabsKey.length === 1) {
           const tabsPolicy = this.gridsterPolicy[tabsKey[0]];
-          if (tabsPolicy.type === REV_TYPE_ENUM['PARENT_TAB']) {
+          if (tabsPolicy.fType === REV_TYPE_ENUM['PARENT_TAB']) {
             //parent tabs
             if (!!tabsPolicy.childs) {
               const childTabs = Object.keys(
@@ -2292,7 +2288,7 @@ export class UiBuilderComponent {
           orgs_id: userCredentials.orgId,
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
-          name: result.label,
+          name: result.name,
           key: result.key,
           dbType: dbTypeVar,
           collectionType: typeVar,
@@ -2418,7 +2414,7 @@ export class UiBuilderComponent {
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
       valRepresentation: this.gridKey == 'navBarBody' ? 3 : 31,
-      label: item['1240'].label,
+      name: item['1240'].name,
       canEdit: item['1240'].canEdit,
       '1240': {
         fIcon: this.gridKey == 'navBarBody' ? 'devices' : '',
@@ -2511,7 +2507,7 @@ export class UiBuilderComponent {
       collection: 'fieldviews',
     };
 
-    if (field.type == 12) {
+    if (field.fType == 12) {
       data.data[0].view = {
         ...data.data[0].view,
         cta: {
@@ -2522,7 +2518,7 @@ export class UiBuilderComponent {
               view: 'list',
               data: {
                 params: {
-                  collection: field.key,
+                  collection: { _id: field._id, key: field.key },
                 },
               },
             },
@@ -2858,7 +2854,7 @@ export class UiBuilderComponent {
       console.log('This is the field', element);
       let data = cta?.click?.detail?.data;
       let item = {
-        label: data.label,
+        name: data.name,
         action: 'existingField',
         key: data.key,
         _id: data._id,

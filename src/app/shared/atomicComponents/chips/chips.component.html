@@ -1,13 +1,13 @@
 <!-- <mat-chip class="chipStyle">
     <div>
         <app-icon matChipAvatar class="iconStyle" [element]="iconElement"></app-icon>
-        {{element.label}}
+        {{element.name}}
     </div>
 </mat-chip> -->
 
 <!-- <div class="custom-chip" *ngIf="element['1240'].valRepresentation != 37">
   <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon"></mat-icon>
-  <p class="chipLabel">{{ element.label }}</p>
+  <p class="chipLabel">{{ element.name }}</p>
 </div> -->
 <!-- <div *ngIf="element.valRepresentation == 37">
   <div class="custom-chip" *ngFor="let chip of chips">
@@ -40,12 +40,12 @@
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
-      >{{ element.label }}
+      >{{ element.name }}
       <span style="width: 1rem; align-items: end; position: relative"> </span>
       <span
         *ngIf="
-          element.label &&
-          element.label.length > 0 &&
+          element.name &&
+          element.name.length > 0 &&
           element &&
           ((element[1240] &&
             element[1240].visibility !== undefined &&
@@ -89,17 +89,13 @@
         element.valRepresentation == 37 ||
         element.valRepresentation == 8) &&
       chips != undefined &&
-      chips.length > 0
-      &&
+      chips.length > 0 &&
       element &&
-        ((element[1240] &&
-          element[1240].visibility !== undefined &&
-          element[1240].visibility !=
-            VISIBILITY_ENUM['LABEL']) ||
-          (element.visibility !== undefined &&
-            element.visibility !=
-              VISIBILITY_ENUM['LABEL']))
-
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
     "
   >
     <div

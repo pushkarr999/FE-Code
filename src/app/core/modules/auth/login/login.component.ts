@@ -17,7 +17,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class LoginComponent implements OnInit {
   formSubmitted = false;
   emailElement: FieldInterface = {
-    label: 'E-mail',
+    name: 'E-mail',
     placeholder: 'user@domain.com',
     fValue: '',
     canEdit: true,
@@ -26,7 +26,7 @@ export class LoginComponent implements OnInit {
     status: '',
   };
   passwordElement: any = {
-    label: 'Password',
+    name: 'Password',
     placeholder: '*****',
     fValue: '',
     canEdit: true,
@@ -36,7 +36,7 @@ export class LoginComponent implements OnInit {
     status: '',
   };
   rememberMeElement: any = {
-    label: 'Remember me',
+    name: 'Remember me',
     canEdit: true,
     fValue: false,
   };

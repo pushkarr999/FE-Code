@@ -12,12 +12,12 @@
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
-      >{{ element.label }}
+      >{{ element.name }}
       <span style="width: 1rem; align-items: end; position: relative"> </span>
       <span
         *ngIf="
-          element.label &&
-          element.label.length > 0 &&
+          element.name &&
+          element.name.length > 0 &&
           element &&
           ((element[1240] &&
             element[1240].visibility !== undefined &&

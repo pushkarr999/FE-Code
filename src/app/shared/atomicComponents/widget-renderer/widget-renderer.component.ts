@@ -50,7 +50,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
-    private _backendService: BackendService
+    private _backendService: BackendService,
   ) {}
   getObjectValues(obj: any): any[] {
     // return policy as array
@@ -79,36 +79,64 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnInit() {
-    const widgetInformation=structuredClone(this.commonService.getWidgetInformation())
-    console.log("Body element in widget renderer",widgetInformation,this.policy._id)
-    const widgetDataInBackend=widgetInformation.find((widget:any) => widget._id==this.policy._id)
-    this.callReadWidget(widgetDataInBackend)
-    this.widgetDataSubscription = this.commonService.getWidgetDataSubscription().subscribe((data:any)=>{
-      console.log('#getWidgetDataSubscription ',data);
-      this.isLoading=false;
+    const widgetInformation = structuredClone(
+      this.commonService.getWidgetInformation(),
+    );
+    console.log(
+      'Body element in widget renderer',
+      widgetInformation,
+      this.policy._id,
+    );
+    const widgetDataInBackend = widgetInformation.find(
+      (widget: any) => widget._id == this.policy._id,
+    );
+    this.callReadWidget(widgetDataInBackend);
+    this.widgetDataSubscription = this.commonService
+      .getWidgetDataSubscription()
+      .subscribe((data: any) => {
+        console.log('#getWidgetDataSubscription ', data);
+        this.isLoading = false;
 
-      const keys=Object.keys(data)
-      console.log("Keys for policy id", keys)
-      this.widgetData=data[this.policy._id]
-      const bodyElement = document.getElementById(
-        this.policy._id + 'rendererBody',
-      );
-      if (this.widgetData) {
-        console.log('$widgetData ', this.widgetData);
-        this.widgetId = this.widgetData['_id'];
-      }
-      const headerElement =document.getElementById(this.policy._id + 'header')
-      if(this.widgetData?.theme?.cardBodyColor){
-        this.renderer.setStyle(bodyElement,'background',`${this.widgetData.theme.cardBodyColor}`)
-      }
-      if(this.widgetData?.theme?.cardHeaderColor){
-        this.renderer.setStyle(headerElement,'background',`${this.widgetData.theme.cardHeaderColor}`)
-      }
-      console.log("Widget data subscription ",data,this.widgetData,'policy id: ',this.policy._id, 'id:', this.widgetData['_id']);
-    })
-    
+        const keys = Object.keys(data);
+        console.log('Keys for policy id', keys);
+        this.widgetData = data[this.policy._id];
+        const bodyElement = document.getElementById(
+          this.policy._id + 'rendererBody',
+        );
+        if (this.widgetData) {
+          console.log('$widgetData ', this.widgetData);
+          this.widgetId = this.widgetData['_id'];
+        }
+        const headerElement = document.getElementById(
+          this.policy._id + 'header',
+        );
+        if (this.widgetData?.theme?.cardBodyColor) {
+          this.renderer.setStyle(
+            bodyElement,
+            'background',
+            `${this.widgetData.theme.cardBodyColor}`,
+          );
+        }
+        if (this.widgetData?.theme?.cardHeaderColor) {
+          this.renderer.setStyle(
+            headerElement,
+            'background',
+            `${this.widgetData.theme.cardHeaderColor}`,
+          );
+        }
+        console.log(
+          'Widget data subscription ',
+          data,
+          this.widgetData,
+          'policy id: ',
+          this.policy._id,
+          'id:',
+          this.widgetData['_id'],
+        );
+      });
+
     // let widgetData = this.commonService.getWidgetData()[this.policy._id];
-    
+
     this.ctaListener = this.commonService
       .getCtaListener()
       .subscribe((ctaData: any) => {
@@ -124,75 +152,64 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
-    if(this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
+    if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
   }
 
-  callReadWidget(matchingWidget:any){
-    console.log('$callReadWidget ',matchingWidget);
-      const userCredentials = this.commonService.getUserCredentials();
+  callReadWidget(matchingWidget: any) {
+    console.log('$callReadWidget ', matchingWidget);
+    const userCredentials = this.commonService.getUserCredentials();
 
-            const readData: any = {
-              orgs_id: userCredentials.orgId,
-              users_id: userCredentials.userId,
-              roles_id: userCredentials.roleId,
-              resourceId: matchingWidget?._id,
-              fields: {},
-            };
+    const readData: any = {
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      resourceId: matchingWidget?._id,
+      fields: {},
+    };
 
-            readData.fields[this.policy.key] = 1;
+    readData.fields[this.policy.key] = 1;
 
-            let parameter = `[${matchingWidget?.parameters
-              ?.map((item: any) => `'${item}'`)
-              .join(',')}]`;
-            let resourceId = `[${matchingWidget?.resourceId
-              ?.map((item: any) => `'${item}'`)
-              .join(',')}]`;
-            //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-            readData.fields['query'] =
-              `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
-            if (!isNotPresent(matchingWidget.timeRange)) {
-              readData.fields['query'] +=
-                ` and timeRange eq ${matchingWidget?.timeRange}`;
-            }
-            if (!isNotPresent(matchingWidget?.mathOperation)) {
-              readData.fields['query'] +=
-                ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
-            }
-            const currentDate = new Date();
-            const timeZoneOffset = currentDate.getTimezoneOffset();
-            // readData.fields['query'] += `and timeZoneOffset eq ${timeZoneOffset}`
-            console.log('Second Read Mock Payload', readData, matchingWidget);
+    let parameter = `[${matchingWidget?.parameters
+      ?.map((item: any) => `'${item}'`)
+      .join(',')}]`;
+    let resourceId = `[${matchingWidget?.resourceId
+      ?.map((item: any) => `'${item}'`)
+      .join(',')}]`;
+    //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
+    readData.fields['query'] =
+      `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
+    if (!isNotPresent(matchingWidget.timeRange)) {
+      readData.fields['query'] +=
+        ` and timeRange eq ${matchingWidget?.timeRange}`;
+    }
+    if (!isNotPresent(matchingWidget?.mathOperation)) {
+      readData.fields['query'] +=
+        ` and mathOperation eq '${matchingWidget?.mathOperation}'`;
+    }
+    const currentDate = new Date();
+    const timeZoneOffset = currentDate.getTimezoneOffset();
+    // readData.fields['query'] += `and timeZoneOffset eq ${timeZoneOffset}`
+    console.log('Second Read Mock Payload', readData, matchingWidget);
 
-            this._backendService.readWidget(readData).subscribe(
-              (read) => {
-                // read=structuredClone(read);
-                let options = read.body.result.data[this.policy.key];
-                if (isNotPresent(options.series)) {
-                  options = { ...options, series: { data: {} } };
-                }
-                console.log(
-                  '$$ output of second read',
-                  matchingWidget.options,
-                  read,
-                );
-                // options.series.data = read.body.result.data[field.key];
-                // this.widgetData[widgetCard._id] = options;
-                // console.log('WidgetCard id in graphical view', widgetCard._id);
-                // insertOptionsAndDataIntoWidget(
-                //   widgetCardViewMap.view.body,
-                //   this.policy.key,
-                //   options,
-                // );
-           
-            
-                
-
-               
-              },
-              (err) => {
-         
-              },
-            );
+    this._backendService.readWidget(readData).subscribe(
+      (read) => {
+        // read=structuredClone(read);
+        let options = read.body.result.data[this.policy.key];
+        if (isNotPresent(options.series)) {
+          options = { ...options, series: { data: {} } };
+        }
+        console.log('$$ output of second read', matchingWidget.options, read);
+        // options.series.data = read.body.result.data[field.key];
+        // this.widgetData[widgetCard._id] = options;
+        // console.log('WidgetCard id in graphical view', widgetCard._id);
+        // insertOptionsAndDataIntoWidget(
+        //   widgetCardViewMap.view.body,
+        //   this.policy.key,
+        //   options,
+        // );
+      },
+      (err) => {},
+    );
   }
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
@@ -515,7 +532,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     if (widgetElement) {
       //Apply styles to the widget
       this.renderer.setStyle(widgetElement, 'height', `${newHeight}px`);
-      
     }
 
     return 1;

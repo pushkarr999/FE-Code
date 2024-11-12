@@ -178,7 +178,7 @@ export class NavbarComponent {
 
           let currentNavKey = this.commonService.getNavigationKey();
           let newCollection =
-            element.cta['click'].detail?.data?.params?.collection;
+            element.cta['click'].detail?.data?.params?.collection['key'];
           //this is to set the active collection to widget if we switch from graphical view to detail view from widget kebab
           if (currentNavKey != newCollection) {
             let policyBody = this.policy['body'];

@@ -33,7 +33,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     );
 
     //assigning default value for boolean type
-    if (this.element.type == 0 && this.element.fValue == null) {
+    if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
       console.log('defaultvalset');
     }
@@ -52,7 +52,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
       structuredClone(this.element),
       typeof structuredClone(this.element.fValue),
     );
-    if (this.element.type == 0 && this.element.fValue == null) {
+    if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
       console.log('defaultvalset');
     }

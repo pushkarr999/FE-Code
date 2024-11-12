@@ -28,7 +28,7 @@ export const isNotPresent = (data: any) => {
 export const modifyBreadcrumb = (breadcrumb: BreadcrumbInterface[]) => {
   const arr1 = [
     breadcrumb[0],
-    { label: '...', url: '/dummy' },
+    { name: '...', url: '/dummy' },
     ...breadcrumb.slice(-7),
   ];
 
@@ -184,7 +184,7 @@ export const makeGridsterPolicy = (
           }
         } else {
           //THIS IS FOR MANY TO ONE FIELDS VALUE MAPPING
-          if (policy[element].key !== undefined && policy[element].type == 7) {
+          if (policy[element].key !== undefined && policy[element].fType == 7) {
             if (
               data[policy[element].key || ''] !== undefined &&
               data[policy[element].key || ''] !== null
@@ -225,7 +225,7 @@ export const makeGridsterPolicy = (
       insertFieldViewsIntoScreenSize(policy[element]),
     );
     if (policy[element].childs) {
-      let parent = policy[element].label;
+      let parent = policy[element].name;
       makeGridsterPolicy(
         policy[element].childs || {},
         fields,
@@ -241,7 +241,7 @@ export const makeGridsterPolicy = (
         policy[element]._id,
       );
     }
-    if (fields[fieldIndex] !== undefined && fields[fieldIndex].type == 7) {
+    if (fields[fieldIndex] !== undefined && fields[fieldIndex].fType == 7) {
       policy[element].cta = {
         click: {
           type: 0,
@@ -388,12 +388,12 @@ export const addAffectee = (commonService: CommonService) => {
         field.visible.condition.dependentField.forEach(
           (dependentKey: string) => {
             // Find the matching key in the whole policy
-            addAffecteeToMatchingFields(policy, dependentKey, field.key);
+            addAffecteeToMatchingFields(policy, dependentKey, field._id);
             if (genericPolicy) {
               addAffecteeToMatchingFields(
                 genericPolicy,
                 dependentKey,
-                field.key,
+                field._id,
               );
             }
           },
@@ -404,16 +404,16 @@ export const addAffectee = (commonService: CommonService) => {
       if (field.edit?.condition?.dependentField?.length > 0) {
         field.edit.condition.dependentField.forEach((dependentKey: string) => {
           // Find the matching key in the whole policy
-          addAffecteeToMatchingFields(policy, dependentKey, field.key);
+          addAffecteeToMatchingFields(policy, dependentKey, field._id);
           if (genericPolicy) {
-            addAffecteeToMatchingFields(genericPolicy, dependentKey, field.key);
+            addAffecteeToMatchingFields(genericPolicy, dependentKey, field._id);
           }
         });
       }
 
       // Recursively check childs
       if (field.childs) {
-        traverseFields(field.childs, field.key);
+        traverseFields(field.childs, field._id);
       }
     });
   }
@@ -430,7 +430,7 @@ export const addAffectee = (commonService: CommonService) => {
         const field = obj[fieldId];
         // console.log('AFFeTCEE code ', field.key, affecteeKey);
         // Check if the key matches the dependentKey
-        if (field.key === dependentKey) {
+        if (field._id === dependentKey) {
           if (!field.affectee) {
             field.affectee = []; // Initialize if not present
             if (!!field['1240']) field['1240'].affectee = [];
@@ -559,7 +559,7 @@ export const returnResult = () => {
           '1400': true,
         },
 
-        label: 'Device',
+        name: 'Device',
       },
       {
         isVisible: {
@@ -567,7 +567,7 @@ export const returnResult = () => {
         },
         visibility: 1,
         fValue: '',
-        label: 'Textbox',
+        name: 'Textbox',
         key: 'TEXTBOX123',
         placeholder: 'Search',
       },
@@ -598,17 +598,17 @@ export const returnResult = () => {
         isVisible: {
           '1400': true,
         },
-        label: 'Hii',
+        name: 'Hii',
         key: 'TABLE123',
       },
       {
-        label: 'DEVICE ID',
+        name: 'DEVICE ID',
 
         key: 'sId',
       },
       {
         key: 'name',
-        label: 'DEVICE NAME',
+        name: 'DEVICE NAME',
       },
     ],
     fieldViews: [
@@ -1991,9 +1991,15 @@ export function expressionEvalution(
   affectee: string,
 ) {
   for (let gridPolicy in contentGridsterPolicy) {
-    if (affectee === contentGridsterPolicy[gridPolicy].key) {
+    if (affectee === contentGridsterPolicy[gridPolicy]._id) {
+      console.log(
+        '$afffectee ',
+        affectee,
+        contentGridsterPolicy[gridPolicy]._id,
+      );
       //get dependent data
       const matchedPolicy = contentGridsterPolicy[gridPolicy];
+
       if (
         matchedPolicy.edit?.condition &&
         matchedPolicy.edit.condition.dependentField?.length != 0 &&
@@ -2015,6 +2021,7 @@ export function expressionEvalution(
         matchedPolicy['1240'].canEdit = resultEdit;
         matchedPolicy['1240'].disabled = !resultEdit;
       }
+
       if (
         matchedPolicy.visible?.condition &&
         matchedPolicy.visible.condition.dependentField?.length != 0 &&
@@ -2025,6 +2032,7 @@ export function expressionEvalution(
           gridsterPolicy,
           matchedPolicy.visible?.condition?.dependentField as Array<string>,
         );
+
         const resultVisible = evaluateFunction(
           matchedPolicy.visible.condition.expr,
           visibleDependentData,
@@ -2053,12 +2061,12 @@ export function getDependentFieldData(
 ) {
   let result: any = {};
 
-  function traverseFields(fields: { [key: string]: FieldInterface }) {
+  function traverseFields(fields: { [_id: string]: FieldInterface }) {
     for (const fieldId in fields) {
       const field = fields[fieldId];
 
-      if (dependentFields.includes(field.key as string)) {
-        result[field.key as string] = field.fValue;
+      if (dependentFields.includes(field._id as string)) {
+        result[field.key as string] = field.fValue; //!changing mapping from _id to key to maintain readability in function
       }
 
       if (field.childs) {
@@ -2088,7 +2096,7 @@ export function parseTypeSelectionAndM2MField(
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTBOX'] ||
       element[1240].valRepresentation === REV_VAL_REPRESENTATION['TEXTAREA']
     ) {
-      switch (element.type) {
+      switch (element.fType) {
         case REV_TYPE_ENUM['SELECTION']:
           const keyValue = value[element.key as string];
           const valOpValue = element.valueOptions?.find(
@@ -2118,7 +2126,7 @@ export function parseTypeSelectionAndM2MField(
             return ` ${value[element.key as string].value} \n \n ${ist_time} `;
           } else {
             return value[element.key as string] != undefined &&
-              value[element.key as string].label != undefined
+              value[element.key as string].label != undefined //!REVERETED AGAIN TO LABEL because for now backend sends label
               ? value[element.key as string].label
               : table
                 ? '--'
@@ -2594,7 +2602,7 @@ export function fieldValidationAccordingToValueType(
       inputValue.length > 0
     ) {
       console.log('in validation of integer', inputValue.includes('.'));
-      if (policyItem.type == REV_TYPE_ENUM['DATETIME']) {
+      if (policyItem.fType == REV_TYPE_ENUM['DATETIME']) {
         //checking datetime format
         if (
           policyItem[1240].valRepresentation ==
@@ -2615,13 +2623,13 @@ export function fieldValidationAccordingToValueType(
           //   inputValue.length !== 23  //! reverify
           if (!dateTimeRegex.test(inputValue)) {
             // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
-            errorMsg = `${policyItem.label}: Invalid format`;
+            errorMsg = `${policyItem.name}: Invalid format`;
           } else {
             // Ensure the input has both date and time parts
             const [datePart, timePartWithPeriod] = inputValue.split(', '); // Split by comma and space
             if (!datePart || !timePartWithPeriod) {
               // console.error('Invalid input format: missing date or time part');
-              errorMsg = `${policyItem.label}: Invalid format`;
+              errorMsg = `${policyItem.name}: Invalid format`;
             }
 
             const [day, month, year] = datePart.split('/'); // Keep these as strings for now
@@ -2639,7 +2647,7 @@ export function fieldValidationAccordingToValueType(
               !period
             ) {
               // console.error('Incomplete date or time values');
-              errorMsg = `${policyItem.label}: Incomplete/Invalid date or time values`;
+              errorMsg = `${policyItem.name}: Incomplete/Invalid date or time values`;
             }
 
             // Convert day, month, year, hours, minutes, and seconds to numbers
@@ -2653,7 +2661,7 @@ export function fieldValidationAccordingToValueType(
             // Validate month range
             if (monthNum < 1 || monthNum > 12) {
               // console.error('Invalid month: must be between 1 and 12');
-              errorMsg = `${policyItem.label}: Invalid Date and Time`;
+              errorMsg = `${policyItem.name}: Invalid Date and Time`;
             }
 
             // Validate day range (considering leap years)
@@ -2680,27 +2688,27 @@ export function fieldValidationAccordingToValueType(
               //     daysInMonth[monthNum - 1]
               //   } for month ${monthNum}`
               // );
-              errorMsg = `${policyItem.label}: Invalid Date and Time`;
+              errorMsg = `${policyItem.name}: Invalid Date and Time`;
             }
 
             // Validate year range (optional, modify as per your requirement)
             if (yearNum < 1000 || yearNum > 3500) {
               // console.error('Invalid year');
-              errorMsg = `${policyItem.label}: Invalid Date`;
+              errorMsg = `${policyItem.name}: Invalid Date`;
             }
 
             // Validate hours, minutes, and seconds range
             if (hoursNum < 1 || hoursNum > 12) {
               // console.error('Invalid hours: must be between 1 and 12');
-              errorMsg = `${policyItem.label}: Invalid Time`;
+              errorMsg = `${policyItem.name}: Invalid Time`;
             }
             if (minutesNum < 0 || minutesNum >= 60) {
               // console.error('Invalid minutes: must be between 0 and 59');
-              errorMsg = `${policyItem.label}: Invalid Time`;
+              errorMsg = `${policyItem.name}: Invalid Time`;
             }
             if (secondsNum < 0 || secondsNum >= 60) {
               // console.error('Invalid seconds: must be between 0 and 59');
-              errorMsg = `${policyItem.label}: Invalid Time`;
+              errorMsg = `${policyItem.name}: Invalid Time`;
             }
 
             // Validate AM/PM
@@ -2709,7 +2717,7 @@ export function fieldValidationAccordingToValueType(
               period.toLowerCase() !== 'pm'
             ) {
               // console.error('Invalid period: must be AM or PM');
-              errorMsg = `${policyItem.label}: Invalid Time`;
+              errorMsg = `${policyItem.name}: Invalid Time`;
             }
 
             // Convert to 24-hour format based on AM/PM
@@ -2734,7 +2742,7 @@ export function fieldValidationAccordingToValueType(
             inputValue = localToUtc(newDate);
           }
           if (inputValue === undefined || inputValue === null)
-            errorMsg = `${policyItem.label}: Invalid Date and Time`;
+            errorMsg = `${policyItem.name}: Invalid Date and Time`;
           // this.valueChanged(this.element.fValue);
           console.log(inputValue, 'successfully changed and saved');
 
@@ -2745,9 +2753,9 @@ export function fieldValidationAccordingToValueType(
 
           // if (1) {
           //   if (errorMsg.length > 0) {
-          //     errorMsg += `, ${policyItem.label} : invalid Format `;
+          //     errorMsg += `, ${policyItem.name} : invalid Format `;
           //   } else {
-          //     errorMsg += `${policyItem.label}: invalid Format`;
+          //     errorMsg += `${policyItem.name}: invalid Format`;
           //   }
           // }
         } else if (
@@ -2761,14 +2769,14 @@ export function fieldValidationAccordingToValueType(
           const dateRegex = /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
           // && inputValue.length !== 10) //! reverify
           if (!dateRegex.test(inputValue)) {
-            errorMsg = `${policyItem.label}: Invalid format`;
+            errorMsg = `${policyItem.name}: Invalid format`;
           } else {
             // Split the date part
             const [day, month, year] = inputValue.split('/'); // Keep these as strings for now
 
             // Ensure all parts are present
             if (!day || !month || !year) {
-              errorMsg = `${policyItem.label}: Incomplete/Invalid Date`;
+              errorMsg = `${policyItem.name}: Incomplete/Invalid Date`;
             }
 
             // Convert day, month, and year to numbers
@@ -2778,7 +2786,7 @@ export function fieldValidationAccordingToValueType(
 
             // Validate month range
             if (monthNum < 1 || monthNum > 12) {
-              errorMsg = `${policyItem.label}: Invalid Date`;
+              errorMsg = `${policyItem.name}: Invalid Date`;
             }
 
             // Validate day range (considering leap years)
@@ -2800,12 +2808,12 @@ export function fieldValidationAccordingToValueType(
             ];
 
             if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
-              errorMsg = `${policyItem.label}: Invalid Date`;
+              errorMsg = `${policyItem.name}: Invalid Date`;
             }
 
             // Validate year range (optional, modify as per your requirement)
             if (yearNum < 1000 || yearNum > 3500) {
-              errorMsg = `${policyItem.label}: Invalid year`;
+              errorMsg = `${policyItem.name}: Invalid year`;
             }
 
             // If all validations pass, create the Date object
@@ -2815,7 +2823,7 @@ export function fieldValidationAccordingToValueType(
             inputValue = localToUtc(newDate);
           }
           if (inputValue === undefined || inputValue === null)
-            errorMsg = `${policyItem.label}: Invalid Date`;
+            errorMsg = `${policyItem.name}: Invalid Date`;
           // this.valueChanged(this.element.fValue);
           console.log(
             inputValue,
@@ -2835,7 +2843,7 @@ export function fieldValidationAccordingToValueType(
             /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
 
           if (!timeRegex.test(inputValue)) {
-            errorMsg = `${policyItem.label}: Invalid format`;
+            errorMsg = `${policyItem.name}: Invalid format`;
           }
 
           // Split the time into parts
@@ -2844,7 +2852,7 @@ export function fieldValidationAccordingToValueType(
 
           // Ensure all parts are present
           if (!hours || !minutes || !seconds || !period) {
-            errorMsg = `${policyItem.label}: Incomplete/Invalid Time`;
+            errorMsg = `${policyItem.name}: Incomplete/Invalid Time`;
           }
 
           // Convert hours, minutes, and seconds to numbers
@@ -2854,21 +2862,21 @@ export function fieldValidationAccordingToValueType(
 
           // Validate hour range (01-12 for 12-hour format)
           if (hoursNum < 1 || hoursNum > 12) {
-            errorMsg = `${policyItem.label}: Invalid Time`;
+            errorMsg = `${policyItem.name}: Invalid Time`;
           }
 
           // Validate minute and second range (0-59)
           if (minutesNum < 0 || minutesNum > 59) {
-            errorMsg = `${policyItem.label}: Invalid Time`;
+            errorMsg = `${policyItem.name}: Invalid Time`;
           }
 
           if (secondsNum < 0 || secondsNum > 59) {
-            errorMsg = `${policyItem.label}: Invalid Time`;
+            errorMsg = `${policyItem.name}: Invalid Time`;
           }
 
           // Additional check for invalid characters like alphanumerics
           if (isNaN(hoursNum) || isNaN(minutesNum) || isNaN(secondsNum)) {
-            errorMsg = `${policyItem.label}: Invalid Time`;
+            errorMsg = `${policyItem.name}: Invalid Time`;
           }
 
           // Apply AM/PM conversion to 24-hour format
@@ -2908,12 +2916,12 @@ export function fieldValidationAccordingToValueType(
       }
       if (!isNumeric(inputValue)) {
         if (!Number.isNaN(inputValue))
-          if (policyItem.type != 5)
+          if (policyItem.fType != 5)
             if (inputValue.includes('.') || !isNumeric(inputValue)) {
               if (errorMsg.length > 0) {
-                errorMsg += `, ${policyItem.label} , should be an integer`;
+                errorMsg += `, ${policyItem.name} , should be an integer`;
               } else {
-                errorMsg += `${policyItem.label} should be an integer`;
+                errorMsg += `${policyItem.name} should be an integer`;
               }
             }
         // this.throwError(`not a number ${policyItem.label}`);
@@ -2930,12 +2938,12 @@ export function fieldValidationAccordingToValueType(
 
       if (!isFloat(inputValue)) {
         if (!Number.isNaN(inputValue))
-          if (policyItem.type != 5)
+          if (policyItem.fType != 5)
             if (!isFloat(inputValue)) {
               if (errorMsg.length > 0) {
-                errorMsg += `, ${policyItem.label} , should be an float`;
+                errorMsg += `, ${policyItem.name} , should be an float`;
               } else {
-                errorMsg += `${policyItem.label} should be an float`;
+                errorMsg += `${policyItem.name} should be an float`;
               }
             }
         // this.throwError(`not a number ${policyItem.label}`);
@@ -2967,26 +2975,26 @@ export function fieldValidationAccordingToValueType(
       //       differingValue[key] = +inputValue;
       //     } else {
       //       if (errorMsg.length > 0) {
-      //         errorMsg += `, ${policyItem.label} should be a float`;
+      //         errorMsg += `, ${policyItem.name} should be a float`;
       //       } else {
-      //         errorMsg += `${policyItem.label} should be a float`;
+      //         errorMsg += `${policyItem.name} should be a float`;
       //       }
       //     }
       //   } else {
       //     if (errorMsg.length > 0) {
-      //       errorMsg += `, ${policyItem.label} should be a float`;
+      //       errorMsg += `, ${policyItem.name} should be a float`;
       //     } else {
-      //       errorMsg += `${policyItem.label} should be a float`;
+      //       errorMsg += `${policyItem.name} should be a float`;
       //     }
       //   }
       // }
       // if (!this.isFloat(inputValue)) {
       //   if (errorMsg.length > 0) {
-      //     errorMsg += `, ${policyItem.label} should be a float`;
+      //     errorMsg += `, ${policyItem.name} should be a float`;
       //   } else {
-      //     errorMsg += `${policyItem.label} should be a float`;
+      //     errorMsg += `${policyItem.name} should be a float`;
       //   }
-      //   // this.throwError(`not a  ${policyItem.label}`);
+      //   // this.throwError(`not a  ${policyItem.name}`);
       // } else {
       //   differingValue[key] = parseFloat(differingValue[key]);
       // }
@@ -2998,9 +3006,9 @@ export function fieldValidationAccordingToValueType(
       console.log('in validation of boolean', typeof inputValue);
       if (inputValue !== 'true' && inputValue !== 'false') {
         if (errorMsg.length > 0) {
-          errorMsg += `, ${policyItem.label} should be a boolean`;
+          errorMsg += `, ${policyItem.name} should be a boolean`;
         } else {
-          errorMsg += `${policyItem.label} should be a boolean`;
+          errorMsg += `${policyItem.name} should be a boolean`;
         }
       }
     } else if (

@@ -81,7 +81,7 @@ export class CommonService {
     fieldViews: [],
     data: {},
   };
-  widgetInformation!:any
+  widgetInformation!: any;
   // selectedOrgId!: string;
   // userId!: string;
   // roleId!: string;
@@ -93,7 +93,7 @@ export class CommonService {
   private codeUpdateListener = new Subject<any>();
   private filterMenuListener = new Subject<any>();
   private magicModeLoaderListener = new Subject<any>();
-  private widgetDataSubscriptionListener =new Subject<any>();
+  private widgetDataSubscriptionListener = new Subject<any>();
   private applyFilterListener = new Subject<any>();
   private deleteFilterListener = new Subject<any>();
   private checkBoxListener = new Subject<any>();
@@ -162,16 +162,15 @@ export class CommonService {
   private menuOpen = false;
   private matMenuTrigger: MatMenuTrigger | null = null;
   private changeTabHeight = new Subject<FieldInterface>();
-  private selectElementForAddResource: { key: string; label: string } | null =
+  private selectElementForAddResource: { key: string; name: string } | null =
     null;
 
-
-  setWidgetInformation(widgetInformation:any){
+  setWidgetInformation(widgetInformation: any) {
     this.widgetInformation = widgetInformation;
   }
 
-  getWidgetInformation(){
-    return this.widgetInformation
+  getWidgetInformation() {
+    return this.widgetInformation;
   }
 
   setWidgetPolicies(policies: any) {
@@ -227,6 +226,7 @@ export class CommonService {
   setWidgetData(data: any) {
     for (let obj in data) {
       if (this.widgetData[obj] == undefined) {
+        console.log('$widgetData ', data[obj]);
         this.widgetData[obj] = data[obj];
       }
     }
@@ -234,11 +234,11 @@ export class CommonService {
     // this.widgetData = data;
   }
   setWidgetDataSubscription(data: any) {
-    console.log("$Setting widget data ",data)
-    this.widgetDataSubscriptionListener.next(data)
+    console.log('$Setting widget data ', data);
+    this.widgetDataSubscriptionListener.next(data);
   }
-  getWidgetDataSubscription(){
-    return this.widgetDataSubscriptionListener.asObservable()
+  getWidgetDataSubscription() {
+    return this.widgetDataSubscriptionListener.asObservable();
   }
 
   getWidgetData() {
@@ -366,7 +366,7 @@ export class CommonService {
 
   tableColumns!: {
     key: string;
-    label: string;
+    name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
     this.tableColumns,
@@ -689,7 +689,6 @@ export class CommonService {
   }
 
   setCompleteViewMap(completeViewMap: any) {
-    console.log('newviewmap in common', completeViewMap);
     this.viewMap = completeViewMap.view;
     this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
@@ -808,7 +807,7 @@ export class CommonService {
     breadcrumb: BreadcrumbInterface[],
     poppedItemArr?: BreadcrumbInterface[],
   ) {
-    // if(breadcrumb.length > 1 && breadcrumb[0].label === 'toBeRemoved'){
+    // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
     // }
     console.log('local entered set', breadcrumb);
@@ -1015,7 +1014,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; label: string } | null,
+    element: { key: string; name: string } | null,
   ) {
     this.selectElementForAddResource = element;
   }

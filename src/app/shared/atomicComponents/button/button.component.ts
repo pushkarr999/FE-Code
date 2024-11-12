@@ -116,7 +116,8 @@ export class ButtonComponent {
           this.submitEmitter.emit();
         }
       }
-      if (
+      //! ADDED ELSE IF IN PLACE OF IF IT WAS CAUSING
+      else if (
         item.cta !== undefined &&
         item.cta['click'].detail.url == 'removeWidget'
       ) {

@@ -14,7 +14,7 @@
         (click)="changeTab(tab, i)"
         (click)="selectItem(tab.key, $event)"
       >
-        {{ tab.value.label }}
+        {{ tab.value.name }}
       </div>
     </div>
 
@@ -90,7 +90,7 @@
         [ngClass]="i == activeTabIndex ? 'activeTab' : ''"
         (click)="changeTab(element.childs[tabs], i)"
       >
-        {{ element.childs[tabs].label }}
+        {{ element.childs[tabs].name }}
       </div>
     </div>
   </div>
@@ -137,7 +137,7 @@
                 : '#6C757D',
           }"
         >
-          {{ tabs[tab.key].label }}
+          {{ tabs[tab.key].name }}
           <mat-icon
             *ngIf="magicModeEnabled"
             class="dragIcon"

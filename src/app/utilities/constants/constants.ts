@@ -303,6 +303,7 @@ export const valTypeData: { [key: number]: any } = {
 export const keysToInsertInsideScreen: string[] = [
   'valRepresentation',
   'label',
+  'name',
   'cta',
   'visible',
   'visible.isVisible',
@@ -314,7 +315,7 @@ export const keysToInsertInsideScreen: string[] = [
   'childs',
   'fValue',
   'canEdit',
-  'type',
+  'fType',
   'key',
   '_id',
   'fieldviews_id',
@@ -330,7 +331,7 @@ export const screenSizes: string[] = ['1240'];
 
 export const FIELD_PROPERTIES = [
   '_id',
-  'label',
+  'name',
   'key',
   'valueType',
   'valueOptions',
@@ -343,10 +344,10 @@ export const FIELD_PROPERTIES = [
   'visible.isVisible',
   'visible.condition.dependentField',
   'visible.condition.expr',
-  'update.updateSource',
-  'update.sendToDevice',
-  'update.condition.dependentField',
-  'onDelete.type',
+  'updt.updateSource',
+  'updt.sendToDevice',
+  'updt.condition.dependentField',
+  'onDelete.dType',
   'onDelete.value',
   'parsing.db2ui.parsing',
   'parsing.ui2db.parsing',
@@ -359,11 +360,11 @@ export const FIELD_PROPERTIES = [
   'validation',
   'query.userQuery',
   'expr.user',
-  'expr.default',
+  'expr.sys',
   'query.defaultQuery',
   'realTimeUpdate',
   'getSource',
-  'type',
+  'fType',
   'copyValue',
   'help',
   'relation.source',
@@ -371,8 +372,8 @@ export const FIELD_PROPERTIES = [
   'relation.key',
   'dbConfig.dbType',
   'dbConfig.source',
-  'dbConfig.index',
-  'group',
+  'dbConfig.idex',
+  'groups',
   'systemField',
   'placeHolder',
   'logChanges',
@@ -457,11 +458,11 @@ export const ELEMENT_TYPES: EnumInterface = {
 export const NEW_FIELDS_DATA: DataInterface = {
   0: [
     {
-      type: 1,
+      fType: 1,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'navbars',
-        index: false,
+        idex: false,
         dbType: 0,
         primaryKey: '_id',
       },
@@ -483,10 +484,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   1: [
     // filter
     {
-      type: 2,
+      fType: 2,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
       },
       // visibility: 1,
@@ -515,10 +516,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   2: [
     // saved queries
     {
-      type: 3,
+      fType: 3,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
         primaryKey: '_id',
       },
@@ -540,10 +541,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   3: [
     {
-      type: 0,
+      fType: 0,
       dbConfig: {
         source: 'fields',
-        index: false,
+        idex: false,
         dbType: 0,
       },
     },
@@ -563,10 +564,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   4: [
     {
-      type: 5,
+      fType: 5,
       dbConfig: {
         source: 'fields',
-        index: false,
+        idex: false,
         dbType: 0,
       },
     },
@@ -586,10 +587,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   5: [
     {
-      type: 4,
+      fType: 4,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
       },
     },
@@ -609,10 +610,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   6: [
     {
-      type: 6,
+      fType: 6,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
       },
     },
@@ -632,10 +633,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   7: [
     {
-      type: 7,
+      fType: 7,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
       },
     },
@@ -655,10 +656,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   8: [
     {
-      type: 8,
+      fType: 8,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
       },
     },
@@ -678,10 +679,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   9: [
     {
-      type: 9,
+      fType: 9,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
       },
     },
@@ -701,10 +702,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   10: [
     {
-      type: 10,
+      fType: 10,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
       },
     },
@@ -724,10 +725,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   11: [
     {
-      type: 11,
+      fType: 11,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
       },
     },
@@ -747,11 +748,11 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   12: [
     {
-      type: 12,
+      fType: 12,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'fields',
-        index: false,
+        idex: false,
         dbType: 0,
         primaryKey: '_id',
       },
@@ -829,11 +830,11 @@ export const NEW_FIELDS_DATA: DataInterface = {
   ],
   13: [
     {
-      type: 13,
+      fType: 13,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'fields',
-        index: false,
+        idex: false,
         dbType: 0,
         primaryKey: '_id',
       },
@@ -856,10 +857,10 @@ export const NEW_FIELDS_DATA: DataInterface = {
 
   14: [
     {
-      type: 14,
+      fType: 14,
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         dbType: 0,
       },
       // visibility: 1,
@@ -906,11 +907,11 @@ export const NEW_FIELDS_DATA: DataInterface = {
 export const NEW_COMPONENT_DATA: DataInterface = {
   0: [
     {
-      type: 103,
+      fType: 103,
       // key: 'FORM1' + Math.random() * 10000000, //! REMOVE THIS LINE WHEN BACKEND IS FIXED
       dbConfig: {
         source: 'devices',
-        index: false,
+        idex: false,
         primaryKey: '_id',
         dbType: 0,
       },
@@ -933,11 +934,11 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   ],
   1: [
     {
-      type: 101,
+      fType: 101,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'navbars',
-        index: false,
+        idex: false,
         primaryKey: '_id',
         dbType: 0,
       },
@@ -958,11 +959,11 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   ],
   3: [
     {
-      type: 105,
+      fType: 105,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'navbars',
-        index: false,
+        idex: false,
         primaryKey: '_id',
         dbType: 0,
       },
@@ -983,12 +984,12 @@ export const NEW_COMPONENT_DATA: DataInterface = {
   ],
   4: [
     {
-      type: 8,
+      fType: 8,
       valueType: 4,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'navbars',
-        index: false,
+        idex: false,
         primaryKey: '_id',
         dbType: 0,
       },
@@ -1071,10 +1072,10 @@ export const COMPONENT_LIST: any = [
     id: 0,
     data: [
       {
-        type: 3,
+        fType: 3,
         dbConfig: {
           source: 'devices',
-          index: false,
+          idex: false,
           dbType: 0,
         },
       },
@@ -1162,10 +1163,10 @@ export const NEW_FIELD_LIST: any = [
     id: 0,
     data: [
       {
-        type: 1,
+        fType: 1,
         dbConfig: {
           source: 'devices',
-          index: false,
+          idex: false,
           dbType: 0,
         },
       },
@@ -1175,7 +1176,7 @@ export const NEW_FIELD_LIST: any = [
         isVisible: true,
         '1240': {
           valRepresentation: 11,
-          label: 'Search',
+          name: 'Search',
           visible: {
             isVisible: true,
           },
@@ -1195,10 +1196,10 @@ export const NEW_FIELD_LIST: any = [
     id: 1,
     data: [
       {
-        type: 2,
+        fType: 2,
         dbConfig: {
           source: 'devices',
-          index: false,
+          idex: false,
           dbType: 0,
         },
       },
@@ -1208,7 +1209,7 @@ export const NEW_FIELD_LIST: any = [
         isVisible: true,
         '1240': {
           valRepresentation: 11,
-          label: 'Search',
+          name: 'Search',
           visible: {
             isVisible: true,
           },
@@ -1228,10 +1229,10 @@ export const NEW_FIELD_LIST: any = [
     id: 2,
     data: [
       {
-        type: 3,
+        fType: 3,
         dbConfig: {
           source: 'devices',
-          index: false,
+          idex: false,
           dbType: 0,
         },
       },
@@ -1241,7 +1242,7 @@ export const NEW_FIELD_LIST: any = [
         isVisible: true,
         '1240': {
           valRepresentation: 0,
-          label: 'Search',
+          name: 'Search',
           visible: {
             isVisible: true,
           },
@@ -1317,10 +1318,10 @@ export const NEW_FIELD_LIST: any = [
     id: 12,
     data: [
       {
-        type: 12,
+        fType: 12,
         dbConfig: {
           source: 'fields',
-          index: false,
+          idex: false,
           dbType: 0,
         },
       },
@@ -1331,7 +1332,7 @@ export const NEW_FIELD_LIST: any = [
         '1240': {
           fIcon: 'integer',
           valRepresentation: 2,
-          label: 'Search',
+          name: 'Search',
           visible: {
             isVisible: true,
           },
@@ -1351,10 +1352,10 @@ export const NEW_FIELD_LIST: any = [
     id: 13,
     // data: [
     //   {
-    //     type: 12,
+    //     fType: 12,
     //     dbConfig: {
     //       source: 'fields',
-    //       index: false,
+    //       idex: false,
     //       dbType: 0,
     //     },
     //   },
@@ -1365,7 +1366,7 @@ export const NEW_FIELD_LIST: any = [
     //     '1240': {
     //       fIcon: 'integer',
     //       valRepresentation: 2,
-    //       label: 'Search',
+    //       name: 'Search',
     //       visible: {
     //         isVisible: true,
     //       },
@@ -1399,7 +1400,7 @@ export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429];
 export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   minCols: 4,
   maxCols: 12,
-  minRows:4,
+  minRows: 4,
   maxRows: 12,
   x: 0,
   y: 0,
@@ -1408,26 +1409,26 @@ export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
 };
 
 export const KEYS_WITH_BINDING_ON_KEY = {
-  viewmaps: ['source'],
+  // viewmaps: ['source'],
   fields: [
-    'create.condition.dependentField',
-    'edit.condition.dependentField',
-    'visible.condition.dependentField',
-    'update.condition.dependentField',
-    'parsing.db2ui.dependentField',
-    'parsing.ui2db.dependentField',
-    'parsing.device2db.dependentField',
-    'parsing.db2device.dependentField',
-    'read.condition.dependentField',
+    // 'create.condition.dependentField',
+    // 'edit.condition.dependentField',
+    // 'visible.condition.dependentField',
+    // 'update.condition.dependentField',
+    // 'parsing.db2ui.dependentField',
+    // 'parsing.ui2db.dependentField',
+    // 'parsing.device2db.dependentField',
+    // 'parsing.db2device.dependentField',
+    // 'read.condition.dependentField',
     'relation.source',
     'relation.queryKey',
     'relation.projectionKey',
     'relation.localKey',
     'dbConfig.source',
-    'default.condition.dependentField',
-    'required.condition.dependentField',
-    'check.condition.dependentField',
-    'unique.condition.dependentField',
+    // 'defv.condition.dependentField',
+    // 'reqv.condition.dependentField',
+    // 'chkv.condition.dependentField',
+    // 'unique.condition.dependentField',
   ],
 };
 
@@ -1442,7 +1443,9 @@ export const REV_TYPE_ENUM = {
   MANY2ONE: 7,
   MANY2MANY: 8,
   LINK: 9,
+  COLLECTION: 12,
   PARENT_TAB: 101,
+  ACCORDION: 105,
 };
 export const rowsBasedOnValRepresentation: any = {
   // 11: { useValOptions: false, rows: 3 }, // For valRepresentation 11, use rows=3
@@ -1491,3 +1494,8 @@ export const rowsBasedOnValRepresentation: any = {
 
 export const FAILURE = -1;
 export const SUCCESS = 1;
+
+export const CTA_TYPE_ENUM: EnumInterface = {
+  1: 'ROUTE',
+  2: 'FUNCTION',
+};

@@ -21,7 +21,7 @@
         (click)="close()"
         [element]="{
           elementType: 9,
-          label: '',
+          name: '',
           fIcon: 'removeWhite',
           canEdit: true,
           theme: {
@@ -46,7 +46,7 @@
           },
           valRepresentation: 2,
           fIcon: 'modalcross',
-          label: '',
+          name: '',
           visibility: 1,
           canEdit: false,
           stroke: false,
@@ -130,7 +130,7 @@
             (click)="editLabel(oneLabel)"
             [element]="{
               elementType: 9,
-              label: '',
+              name: '',
               fIcon: 'edit',
               canEdit: true,
               theme: {
@@ -147,7 +147,7 @@
             (click)="editLabel(oneLabel)"
             [element]="{
               elementType: 9,
-              label: '',
+              name: '',
               fIcon: 'editWhite',
               canEdit: true,
               theme: {
@@ -171,7 +171,7 @@
             (click)="deleteLabel(oneLabel.id)"
             [element]="{
               elementType: 9,
-              label: '',
+              name: '',
               fIcon: 'valOptionDelete',
               canEdit: true,
               theme: {
@@ -188,7 +188,7 @@
             (click)="deleteLabel(oneLabel.id)"
             [element]="{
               elementType: 9,
-              label: '',
+              name: '',
               fIcon: 'valOptionDeleteUC',
               canEdit: true,
               theme: {
@@ -212,7 +212,7 @@
             (click)="addLabel(oneLabel)"
             [element]="{
               elementType: 9,
-              label: '',
+              name: '',
               fIcon: 'tickMark',
               canEdit: true,
               theme: {
@@ -230,7 +230,7 @@
             (click)="addLabel(oneLabel)"
             [element]="{
               elementType: 9,
-              label: '',
+              name: '',
               fIcon: 'tickMark',
               canEdit: true,
               theme: {
@@ -255,7 +255,7 @@
             (click)="cancel(oneLabel)"
             [element]="{
               elementType: 9,
-              label: '',
+              name: '',
               fIcon: 'removeWhite',
               canEdit: true,
               theme: {
@@ -272,7 +272,7 @@
             (click)="cancel(oneLabel)"
             [element]="{
               elementType: 9,
-              label: '',
+              name: '',
               fIcon: 'removeUC',
               canEdit: true,
               theme: {
@@ -325,7 +325,7 @@
           (click)="addLabel(null)"
           [element]="{
             elementType: 9,
-            label: '',
+            name: '',
             fIcon: 'tickMark',
             canEdit: true,
             theme: {
@@ -343,7 +343,7 @@
           (click)="addLabel(null)"
           [element]="{
             elementType: 9,
-            label: '',
+            name: '',
             fIcon: 'tickMark',
             canEdit: true,
             theme: {
@@ -366,7 +366,7 @@
           (click)="cancel(null)"
           [element]="{
             elementType: 9,
-            label: '',
+            name: '',
             fIcon: 'removeWhite',
             canEdit: true,
             theme: {
@@ -383,7 +383,7 @@
           (click)="cancel(null)"
           [element]="{
             elementType: 9,
-            label: '',
+            name: '',
             fIcon: 'removeUC',
             canEdit: true,
             theme: {
@@ -457,7 +457,7 @@
         *ngIf="!magicModeEnabled"
         (click)="action()"
         [element]="{
-          label: 'Save',
+          name: 'Save',
           fIcon: 'save',
           canEdit: true,
           theme: {

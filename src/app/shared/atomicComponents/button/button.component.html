@@ -49,7 +49,7 @@
   ></mat-icon>
 
   <p
-    *ngIf="element.label !== undefined && !isLoading"
+    *ngIf="element.name !== undefined && !isLoading"
     class="labelButton"
     [ngClass]="[
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
@@ -61,7 +61,7 @@
       element.disabled ? 'disabledButton' : '',
     ]"
   >
-    {{ element.label }}
+    {{ element.name }}
   </p>
   <mat-icon
     *ngIf="isLoading"
@@ -100,7 +100,7 @@
     *ngIf="element.fIcon && !isLoading"
   ></mat-icon>
   <p
-    *ngIf="element.label !== undefined && !isLoading"
+    *ngIf="element.name !== undefined && !isLoading"
     class="labelButton"
     [ngClass]="[
       element.stroke ? 'strokeClass' : 'iconRegular',
@@ -108,7 +108,7 @@
       insideAccordion ? 'accordionButton' : '',
     ]"
   >
-    {{ element.label }}
+    {{ element.name }}
   </p>
 
   <mat-icon
@@ -135,12 +135,12 @@
     *ngIf="element.fIcon"
   ></mat-icon>
   <p
-    *ngIf="element.label !== undefined && !isLoading"
+    *ngIf="element.name !== undefined && !isLoading"
     class="labelButton"
     [ngClass]="insideAccordion ? 'accordionButton' : ''"
     (menuOpened)="setContainerStyle($event)"
   >
-    {{ element.label }}
+    {{ element.name }}
   </p>
   <mat-icon
     class="downArrow"

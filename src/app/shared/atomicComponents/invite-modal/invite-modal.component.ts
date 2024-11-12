@@ -53,10 +53,10 @@ export class InviteModalComponent {
   callAPI() {
     console.log('called callAPI in inviteModal');
     if (
-      this.element.type == 6 ||
-      this.element.type == 3 ||
-      this.element.type == 8 ||
-      this.element.type == 7
+      this.element.fType == 6 ||
+      this.element.fType == 3 ||
+      this.element.fType == 8 ||
+      this.element.fType == 7
     ) {
       console.log(
         'element in dropdown callAPI',
@@ -90,10 +90,10 @@ export class InviteModalComponent {
       this.backendService.readv4(apiInput).subscribe((result: any) => {
         console.log('result from dropdown API', result.result.data.listTable);
         result.result.data.listTable = result.result.data.listTable.map(
-          (item: { _id: any; name: any; key: any; label: any }) => {
+          (item: { _id: any; name: any; key: any }) => {
             if (item._id && item.name) {
-              return { key: item._id, label: item.name };
-            } else if (item.key && item.label) {
+              return { key: item._id, name: item.name };
+            } else if (item.key && item.name) {
               return item;
             } else {
               return item;
@@ -176,12 +176,12 @@ export class InviteModalComponent {
       projectionKey: 'name',
       queryKey: '_id',
     },
-    type: 7,
+    fType: 7,
     placeHolder: 'Select a role',
     valueOptions: [],
   };
   inviteBtn = {
-    label: 'Invite',
+    name: 'Invite',
     key: 'invite',
     theme: {
       stroke: 'transparent !important',

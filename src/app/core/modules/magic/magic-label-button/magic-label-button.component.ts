@@ -70,7 +70,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
     });
   }
   onClickAction() {
-    if (this.selectedElement.type == 4) {
+    if (this.selectedElement.fType == 4) {
       this.newDataSubscription = this.commonService
         .getCodeUpdate()
         .subscribe((newCode: any) => {
@@ -85,9 +85,9 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
             //formatting
 
             const updatedArray = newCode.map(
-              (item: { label: any; key: any }) => {
+              (item: { name: any; key: any }) => {
                 return {
-                  label: item.label,
+                  name: item.name,
                   key: item.key,
                 };
               },

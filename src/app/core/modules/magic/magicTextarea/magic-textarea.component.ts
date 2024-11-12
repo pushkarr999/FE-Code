@@ -161,7 +161,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         },
         valRepresentation: 28,
         fIcon: 'devices',
-        label: 'Devices',
+        name: 'Devices',
         cta: {
           click: {
             type: 1,
@@ -200,7 +200,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         },
       },
       _id: '00000303',
-      label: 'Devices',
+      name: 'Devices',
       placeholder: '',
       valueType: 0,
       valueOptions: [{}],
@@ -225,7 +225,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
           expr: '',
         },
       },
-      update: {
+      updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
@@ -234,7 +234,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         },
       },
       onDelete: {
-        type: 0,
+        dType: 0,
         value: null,
       },
       validation: [],
@@ -244,14 +244,14 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
       },
       realTimeUpdate: true,
       getSource: 0,
-      type: 0,
+      fType: 0,
       copyValue: true,
       help: 'This is code',
       relation: {},
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        index: false,
+        idex: false,
       },
       orgs: [
         {
@@ -418,7 +418,7 @@ export class MagicTextareaComponent implements OnInit, OnDestroy {
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'magicSave',
-          key: this.element.label,
+          key: this.element.name,
           theme: theme,
           aceType: 'scss',
           // theme: this.element.fValue,

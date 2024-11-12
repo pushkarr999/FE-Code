@@ -75,19 +75,16 @@ export class WidgetBuilderComponent
   }
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ', this.widgetData);
-   
-    
+
     console.log(
       '$widgetBuilder Init This is the matchWIDGTE ',
       this.widgetData,
-      this.widgetCardId
+      this.widgetCardId,
     );
-    console.log("getWidgetData$log",this.commonService.getWidgetData())
+
     this.widgetInformation =
       this.commonService.getWidgetData()[this.widgetCardId];
-      console.log("Widget$Information ",this.widgetInformation);
     if (this.widgetInformation) {
-      
       this.widgetTypeId = this.widgetInformation['widgettypes_id'];
     }
     // const widgetCardIdFromGV$=this.commonService.getWidgetCardId().subscribe((widgetCardIdFromGV)=>{
@@ -122,9 +119,9 @@ export class WidgetBuilderComponent
           if (this.widget) this.widget.resize();
         }
       });
-      if(this.widgetData){
-        this.option = this.widgetData.options;
-      }
+    if (this.widgetData) {
+      this.option = this.widgetData.options;
+    }
     this.widgetDataListener = this.commonService
       .getWidgetDataListener()
       .subscribe((id: string) => {
@@ -135,64 +132,80 @@ export class WidgetBuilderComponent
           // this.widget.setOption(this.option);
         }
       });
-      this.widgetDataSubscription=this.commonService.getWidgetDataSubscription().subscribe((data) => {
-        console.log("Widget$Information widgetData subscription",data,this.widgetData);
-        setTimeout(()=>{
-
+    this.widgetDataSubscription = this.commonService
+      .getWidgetDataSubscription()
+      .subscribe((data) => {
+        console.log(
+          'Widget$Information widgetData subscription',
+          data,
+          this.widgetData,
+        );
+        setTimeout(() => {
           // console.log("getWidgetData$log",this.commonService.getWidgetData())
-        })
+        });
         this.apiSuccessCount++;
-        if ( isNotPresent(this.widgetData)) {
+        if (isNotPresent(this.widgetData)) {
           this.isError = true;
-        }
-        else if(this.widgetData && !this.widgetData.options){
-          this.isError=true
-        }
-        else{
-          console.log("widgetData subscription else condition",this.widgetData)
+        } else if (this.widgetData && !this.widgetData.options) {
+          this.isError = true;
+        } else {
+          console.log(
+            'widgetData subscription else condition',
+            this.widgetData,
+          );
           this.isError = false;
         }
         // this.widgetData=data;
         // this.setOptions();
-      })
-      console.log("widgetdata subscription value", this.widgetDataSubscription,this.apiSuccessCount)
-      
-      setTimeout(()=>{console.log("are options present",this.widgetData ,isNotPresent(this.widgetData.options))
-        if(this.apiSuccessCount==0){
-          const optionsExistAndEmpty = this.widgetData?.options && Object.keys(this.widgetData.options).length === 0;
+      });
+    console.log(
+      'widgetdata subscription value',
+      this.widgetDataSubscription,
+      this.apiSuccessCount,
+    );
 
-console.log("Options object present and empty:", optionsExistAndEmpty,this.widgetData);
-          this.isError=true
-        }
-        else if(this.widgetData&& 'options' in this.widgetData==false) {
-            console.log("Else if condition of apisuccesscount !=0")
-            this.isError=true
-          }
-          else if(this.widgetData && this.widgetData.options && this.widgetData.options.series){
-            this.isError=false
-          }
-          else if(isNotPresent(structuredClone(this.widgetData.options))){
-            this.isError=true
-          }
-        else{
+    setTimeout(() => {
+      console.log(
+        'are options present',
+        this.widgetData,
+        isNotPresent(this.widgetData.options),
+      );
+      if (this.apiSuccessCount == 0) {
+        const optionsExistAndEmpty =
+          this.widgetData?.options &&
+          Object.keys(this.widgetData.options).length === 0;
 
-          console.log("Else condition of apisuccesscount !=0",this.widgetData)
-          // this.isError=false
-        }  
-      },1000);
-     
+        console.log(
+          'Options object present and empty:',
+          optionsExistAndEmpty,
+          this.widgetData,
+        );
+        this.isError = true;
+      } else if (this.widgetData && 'options' in this.widgetData == false) {
+        console.log('Else if condition of apisuccesscount !=0');
+        this.isError = true;
+      } else if (
+        this.widgetData &&
+        this.widgetData.options &&
+        this.widgetData.options.series
+      ) {
+        this.isError = false;
+      } else if (isNotPresent(structuredClone(this.widgetData.options))) {
+        this.isError = true;
+      } else {
+        console.log('Else condition of apisuccesscount !=0', this.widgetData);
+        // this.isError=false
+      }
+    }, 1000);
   }
   loadData(widgetCardIdFromGV: any): void {
-    this.isLoading=true
-    console.log("%widgetCGECJ",this.widgetTypeId);
+    this.isLoading = true;
+    console.log('%widgetCGECJ', this.widgetTypeId);
     if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
-      
       try {
         this.widget = echarts.init(this.widgetHTMLElement);
-        if(
-          'options' in structuredClone(this.widgetData)==false
-        ){
-          throw new Error('No widget options')
+        if ('options' in structuredClone(this.widgetData) == false) {
+          throw new Error('No widget options');
         }
         this.option = this.widgetData.options;
         console.log(
@@ -208,21 +221,20 @@ console.log("Options object present and empty:", optionsExistAndEmpty,this.widge
         // series object and series.data .lenght ==0 then throw error
         // else setOption
         // console.log("");
-        
+
         if (
           typeof this.option.series == 'object' &&
           (this.option?.series as any).data?.length == 0
         ) {
           // this.isLoading=false
           throw new Error('Widget options undefined');
-        }
-        else if('options' in this.widgetData==false){
-          throw new Error('No widget options')
-        }
-        else {
+        } else if ('options' in this.widgetData == false) {
+          throw new Error('No widget options');
+        } else {
           this.widget.setOption(this.option);
           // this.isLoading=false
-          console.log(this.widgetData,
+          console.log(
+            this.widgetData,
             'Widget options set ',
             this.option,
             this.widget,
@@ -241,26 +253,25 @@ console.log("Options object present and empty:", optionsExistAndEmpty,this.widge
         //   throw new Error('Widget options undefined');
         // }
       } catch (error) {
-        
-          this.isError = true;
-          // this.isLoading=false
-          console.log('Error: ', error);
+        console.log('EROR:', error);
+        this.isError = true;
+        // this.isLoading=false
+        console.log('Error: ', error);
 
         console.log('EROR:', error);
         // this.isLoading=false
         // this.isError = true;
       }
-      this.isLoading=false
-      
-    }else{
-      this.isLoading=false
+      this.isLoading = false;
+    } else {
+      this.isLoading = false;
     }
   }
   ngOnDestroy(): void {
     this.widgetResizeListener?.unsubscribe();
     this.ctaListener?.unsubscribe();
     this.widgetDataListener?.unsubscribe();
-    this.widgetDataSubscription?.unsubscribe()
+    this.widgetDataSubscription?.unsubscribe();
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -367,14 +378,20 @@ console.log("Options object present and empty:", optionsExistAndEmpty,this.widge
   }
 
   fetchData(ctaElement: FieldInterface) {
-    console.log('ctaElement', ctaElement, 'resource', this.resourceId,'widgetInformation',this.widgetInformation);
+    console.log(
+      'ctaElement',
+      ctaElement,
+      'resource',
+      this.resourceId,
+      'widgetInformation',
+      this.widgetInformation,
+    );
     if (ctaElement['resourceId'] != this.resourceId) {
       return;
     }
     this.isLoading = true;
     const userCredentials = this.commonService.getUserCredentials();
-    if(this.widgetInformation){
-
+    if (this.widgetInformation) {
       this.widgetInformation.timeRange = ctaElement.fValue;
     }
     const matchingWidget: any = this.widgetInformation;
@@ -391,14 +408,13 @@ console.log("Options object present and empty:", optionsExistAndEmpty,this.widge
     let parameter = `[${matchingWidget?.parameters
       ?.map((item: any) => `'${item}'`)
       .join(',')}]`;
-    let resourceId ='';
-    if(matchingWidget?.resourceId)
-    {
+    let resourceId = '';
+    if (matchingWidget?.resourceId) {
       resourceId = `[${matchingWidget?.resourceId
-      .map((item: any) => `'${item}'`)
-      .join(',')}]`;
+        .map((item: any) => `'${item}'`)
+        .join(',')}]`;
     }
-     
+
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
     readData.fields['query'] =
       `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;

@@ -1,6 +1,6 @@
 <form class="formBuilder" [id]="element.key + 'form'">
   <div *ngIf="element !== undefined" class="formHeaderHC">
-    <p class="formTitleNew">{{ element.label }}</p>
+    <p class="formTitleNew">{{ element.name }}</p>
 
     <div class="formIcons">
       <mat-icon
@@ -194,10 +194,10 @@
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DROPDOWN' &&
-                item.type != 6 &&
-                item.type != 7 &&
-                item.type != 8 &&
-                item.type != 9
+                item.fType != 6 &&
+                item.fType != 7 &&
+                item.fType != 8 &&
+                item.fType != 9
               "
             ></app-dropdown>
             <app-dropdown
@@ -213,10 +213,10 @@
                     'MULTI_DROPDOWN') ||
                 (VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'DROPDOWN' &&
-                  (item.type == 6 ||
-                    item.type == 7 ||
-                    item.type == 8 ||
-                    item.type == 9))
+                  (item.fType == 6 ||
+                    item.fType == 7 ||
+                    item.fType == 8 ||
+                    item.fType == 9))
               "
             ></app-dropdown>
             <app-checkbox

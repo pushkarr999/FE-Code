@@ -1,11 +1,11 @@
 <div class="magictextboxContainer">
   <label
     class="magicTexboxLabel"
-    *ngIf="element.label && element.label.length > 0"
+    *ngIf="element.name && element.name.length > 0"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
+    >{{ element.name
     }}<span
-      *ngIf="element.label && element.label.length > 0"
+      *ngIf="element.name && element.name.length > 0"
       class="magicTexboxLabel"
       >:</span
     ></label
@@ -25,7 +25,7 @@
     ></mat-icon>
     <!-- REMOVED 25 chaaracter limitation , limitation will be from backend -->
     <input
-      [type]="element.type === 1 || element.type === 2 ? 'number' : 'text'"
+      [type]="element.fType === 1 || element.fType === 2 ? 'number' : 'text'"
       (keydown)="onKeyDown($event)"
       [ngClass]="{ disabled: !element.canEdit }"
       (input)="inputChanges($event)"

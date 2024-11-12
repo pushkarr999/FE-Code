@@ -11,11 +11,11 @@
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
-      >{{ element.label
+      >{{ element.name
       }}<span
         *ngIf="
-          element.label &&
-          element.label.length > 0 &&
+          element.name &&
+          element.name.length > 0 &&
           element &&
           ((element[1240] &&
             element[1240].visibility !== undefined &&
@@ -30,8 +30,8 @@
       </span></label
     ><mat-icon
       *ngIf="
-        element.label &&
-        element.label.length > 0 &&
+        element.name &&
+        element.name.length > 0 &&
         element.help &&
         element &&
         ((element[1240] &&
@@ -58,7 +58,7 @@
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
   >
-    <ng-container *ngIf="element.type == 4">
+    <ng-container *ngIf="element.fType == 4">
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
           <input
@@ -84,7 +84,7 @@
         </label>
       </div>
     </ng-container>
-    <ng-container *ngIf="element.type == 0">
+    <ng-container *ngIf="element.fType == 0">
       <div class="checkbox-container">
         <input
           [disabled]="!element.canEdit || magicModeEnabled"

@@ -31,7 +31,7 @@ export class VerifyComponent implements OnInit {
   resendInterval!: ReturnType<typeof setInterval>;
   LinkExpiryTimeout!: ReturnType<typeof setTimeout>;
   resendButton: FieldInterface = {
-    label: 'Resend mail',
+    name: 'Resend mail',
     canEdit: false,
   };
 

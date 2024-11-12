@@ -83,7 +83,7 @@ export class TextboxComponent implements ControlValueAccessor {
       ToasterComponent,
       showAPIStatus(
         [{ isSuccess: true }],
-        element.label + ' copied to clipboard!!',
+        element.name + ' copied to clipboard!!',
       ),
     );
   }

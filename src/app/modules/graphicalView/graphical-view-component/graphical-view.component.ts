@@ -33,6 +33,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   ctaListener!: Subscription;
   widgetDeleteSubscription!: Subscription;
   collection: string = '';
+  collectionId: string = '';
   resourceId: string = '';
   firstReadFieldViews!: string[];
   firstReadProjection!: any;
@@ -40,7 +41,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   //this viewMap eventually changes to policy
   dashBoardViewMap!: any;
   canvasChildsCount!: number;
-  readWidgetCount:number=0;
+  readWidgetCount: number = 0;
   viewMap!: any;
   isHeaderLoading: boolean = true;
   isBodyLoading: boolean = true;
@@ -138,6 +139,9 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
         this.resourceId = params['resourceId'];
+      }
+      if (params['collectionId'] != undefined) {
+        this.collectionId = params['collectionId'];
       }
 
       //re-init flag when route params are changed
@@ -415,7 +419,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      source: this.collection,
+      source: this.collectionId,
       resourceId: this.resourceId,
       viewType: 4,
     };
@@ -513,7 +517,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           this.getWidgetDimensions.push(fieldView?.view['1240']?.layout);
       });
       //! ASSUMING WIDGET TYPE 109
-      this.widgetFields = fields.filter((obj: any) => obj.type == 109);
+      this.widgetFields = fields.filter((obj: any) => obj.fType == 109);
 
       //!THIS SHOULD BE OPTIMIZED LATER
       let canvasChilds = this.getCanvasChilds(
@@ -524,16 +528,15 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
       //get all widget cards and save their viewMap
       let canvasChildKeys = Object.keys(canvasChilds || {});
       this.widgetCardFields = fields.filter(
-        (obj: any) => obj.type == 15 && canvasChildKeys.includes(obj._id),
+        (obj: any) => obj.fType == 15 && canvasChildKeys.includes(obj._id),
       );
       console.log(
         'These are canvas childs',
         canvasChilds,
         this.widgetCardFields,
-        this.widgetCardFields.length
       );
-      this.canvasChildsCount=this.widgetCardFields.length
-      
+      this.canvasChildsCount = this.widgetCardFields.length;
+
       this.isEmpty = false;
       if (canvasChildKeys.length == 0) {
         this.widgetCardFields = [];
@@ -645,7 +648,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         widgetCard,
         this.widgetsViewMapPerCard,
       );
-      
+
       //Get the keys of current viewMap and match the fields received in second API (can there be duplicate keys?)
       let widgetCardViewMap = this.widgetsViewMapPerCard[widgetCard._id];
       if (widgetCardViewMap) {
@@ -662,16 +665,23 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
             let matchingWidgetInData: any = [];
             this.canvasKeys.forEach((key: string) => {
-              this.commonService.setWidgetInformation(data[key])
+              this.commonService.setWidgetInformation(data[key]);
               matchingWidgetInData = data[key].filter(
                 (obj: any) => obj._id == widgetValueInField,
               );
             });
             let matchingWidget = matchingWidgetInData[0];
-            console.log('This is the $matchWIDGTE',this.canvasKeys, data,matchingWidget, field,matchingWidgetInData );
+            console.log(
+              'This is the $matchWIDGTE',
+              this.canvasKeys,
+              data,
+              matchingWidget,
+              field,
+              matchingWidgetInData,
+            );
             this.isBodyLoading = false;
 
-      return
+            return;
             // const userCredentials = this.commonService.getUserCredentials();
 
             // const readData: any = {
@@ -756,14 +766,14 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             //             typeof (item as any).options === 'object' &&
             //             (item as any).options !== null &&
             //             'series' in (item as any).options ;
-                 
+
             //           if(hasOptionsAndSeries&&
             //             (item as any).widgettypes_id != '00000003'){
             //               console.log("setting widgetData in widgetDataSubscription")
             //               this.commonService.setWidgetDataSubscription(this.widgetDataPerId)
 
             //             }else if(
-                          
+
             //               (item as any).widgettypes_id == '00000003'){console.log("setting widgetData in widgetDataSubscription")
             //                 this.commonService.setWidgetDataSubscription(this.widgetDataPerId)
             //               }

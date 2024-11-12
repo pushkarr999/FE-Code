@@ -36,7 +36,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 })
 export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() element: FieldInterface = {
-    label: 'Graphical Component',
+    name: 'Graphical Component',
   };
   isLoading: boolean = false;
   DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS =
@@ -54,11 +54,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     childs: {
       addBtn: {
         valRepresentation: 2,
-        label: 'Add',
+        name: 'Add',
         isVisible: true,
 
         1240: {
-          label: 'Add',
+          name: 'Add',
           valRepresentation: 2,
           visible: { isVisible: true },
           cta: {
@@ -80,11 +80,11 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       editBtn: {
         valRepresentation: 2,
         isVisible: true,
-        label: 'Edit',
+        name: 'Edit',
         1240: {
           visible: { isVisible: true },
           valRepresentation: 2,
-          label: 'Edit',
+          name: 'Edit',
 
           layout: {
             x: 0,

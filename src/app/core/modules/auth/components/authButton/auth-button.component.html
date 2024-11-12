@@ -24,10 +24,10 @@
     ></mat-icon>
 
     <p
-      *ngIf="element.label !== undefined && !isLoading"
+      *ngIf="element.name !== undefined && !isLoading"
       [ngClass]="[element.type == 'flat' ? 'labelButtonFlat' : 'labelButton']"
     >
-      {{ element.label }}
+      {{ element.name }}
     </p>
   </button>
 </div>

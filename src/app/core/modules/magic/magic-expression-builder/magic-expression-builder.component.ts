@@ -113,7 +113,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     },
     valRepresentation: 2,
     fIcon: 'magicSave',
-    label: 'Save',
+    name: 'Save',
     cta: {
       click: {
         type: 0,
@@ -158,7 +158,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     },
     valRepresentation: 2,
     fIcon: 'saveBlue',
-    label: 'Save',
+    name: 'Save',
     cta: {
       click: {
         type: 0,
@@ -358,7 +358,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
     //   fields: {
     //     projection: {
     //       fieldListTable: {
-    //         label: 1,
+    //         name: 1,
     //         key: 1,
     //         type: 1,
     //         valueOptions: 1,
@@ -391,15 +391,15 @@ export class MagicExpressionBuilderComponent implements OnInit {
       roles_id: userCredentials.roleId,
       fields: {
         listTable: {
-          label: 1,
+          name: 1,
           key: 1,
-          type: 1,
+          fType: 1,
           valueType: 1,
           valueOptions: 1,
           'dbConfig.source': 1,
           query: `dbConfig.source eq ${
             `'` + this.collection + `'`
-          } and state eq 0 and type in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,
+          } and state eq 0 and fType in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`,
 
           // query: `dbConfig.source eq ${this.collection}`,
         },
@@ -424,7 +424,7 @@ export class MagicExpressionBuilderComponent implements OnInit {
         result.result.data.listTable.forEach((field: FieldInterface) => {
           const existingField = {
             ...field,
-            icon: TYPE_ENUM_ICON[field.type as number] || 'string',
+            icon: TYPE_ENUM_ICON[field.fType as number] || 'string',
             action: 'existingField',
             field_id: field['_id'],
             // key: field['_id'],

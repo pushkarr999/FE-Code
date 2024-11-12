@@ -952,7 +952,7 @@ export class TabsComponent implements AfterViewInit {
     let newTabKey = 'Tab' + +Math.floor(1000 + Math.random() * 9000);
     let allTabNames = [];
     for (let tab in this.element.childs) {
-      let str = this.element.childs[tab].label;
+      let str = this.element.childs[tab].name;
       allTabNames.push(str);
     }
 
@@ -978,10 +978,10 @@ export class TabsComponent implements AfterViewInit {
       roles_id: userCredentials.roleId,
       data: [
         {
-          type: type == 'tab' ? 102 : 104,
+          fType: type == 'tab' ? 102 : 104,
           dbConfig: {
             source: this.collection,
-            index: false,
+            idex: false,
             dbType: 0,
           },
         },
@@ -1156,7 +1156,7 @@ export class TabsComponent implements AfterViewInit {
         console.log('Floating Window', this.fieldViewData, this.fieldData);
         this.element.childs[id] = {
           '1240': this.fieldViewData[0].view['1240'],
-          label: this.fieldData[0].label,
+          name: this.fieldData[0].name,
           cta:
             this.fieldViewData[0]['1240']?.cta || this.fieldViewData[0]['cta'],
         };

@@ -918,7 +918,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     colIds.forEach((colId) => {
       tableCol.push({
         key: (this.columns as any)[colId].key,
-        label: (this.columns as any)[colId].label,
+        label: (this.columns as any)[colId].name,
       });
     });
 
@@ -1810,7 +1810,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       ) {
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
-        column.label = row['name'] != undefined ? row['name'] : row['label'];
+        column.name = row['name'] != undefined ? row['name'] : row['label'];
         this.commonService.callCta(column);
       } else if (column.key === 'check') {
         if (index == -1) {
@@ -1873,7 +1873,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         let idCTA = idColumn.cta;
         idCTA['click'].detail.url = row['_id'];
         idCTA['click'].detail.data.params.resourceId = row['_id'];
-        idColumn.label = row['name'] != undefined ? row['name'] : row['label'];
+        idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
         console.log('Column name idCTA ', idColumn);
         this.commonService.callCta(idColumn);
       }
@@ -2067,7 +2067,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
       valRepresentation: 0,
-      label: item.label,
+      name: item.name,
       '1240': {
         layout: item.layout,
         theme: {
@@ -2855,7 +2855,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       console.log('This is the field', element);
       let data = cta?.click?.detail?.data;
       let item = {
-        label: data.label,
+        name: data.name,
         action: 'existingFields',
         key: data.key,
         _id: data._id,

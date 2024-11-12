@@ -23,7 +23,7 @@ export class ChangePasswordComponent implements OnInit {
   ) {}
 
   newPassword: any = {
-    label: 'New password',
+    name: 'New password',
     placeholder: '*****',
     fValue: '',
     canEdit: true,
@@ -32,7 +32,7 @@ export class ChangePasswordComponent implements OnInit {
   };
 
   confirmPassword: any = {
-    label: 'Confirm new password',
+    name: 'Confirm new password',
     placeholder: '*****',
     fValue: '',
     canEdit: true,

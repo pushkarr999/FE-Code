@@ -1,11 +1,11 @@
 <div class="magicLabelButtonContainer">
   <label
     class="magicLabel"
-    *ngIf="element.label && element.label.length > 0"
+    *ngIf="element.name && element.name.length > 0"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
+    >{{ element.name
     }}<span
-      *ngIf="element.label && element.label.length > 0"
+      *ngIf="element.name && element.name.length > 0"
       class="magicLabel"
     ></span
   ></label>

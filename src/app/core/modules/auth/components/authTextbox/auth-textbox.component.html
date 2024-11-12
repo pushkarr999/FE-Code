@@ -1,11 +1,11 @@
 <div class="authTextboxContainer" *ngIf="element.error == undefined">
   <label
     class="authTextBoxLabel"
-    *ngIf="element.label && element.label.length > 0"
+    *ngIf="element.name && element.name.length > 0"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
+    >{{ element.name
     }}<span
-      *ngIf="element.label && element.label.length > 0"
+      *ngIf="element.name && element.name.length > 0"
       class="authTextBoxLabel"
       >:</span
     ></label
@@ -42,11 +42,11 @@
 <div class="authTextboxContainer" *ngIf="element.error != undefined">
   <label
     class="authTextBoxLabel"
-    *ngIf="element.label && element.label.length > 0"
+    *ngIf="element.name && element.name.length > 0"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
+    >{{ element.name
     }}<span
-      *ngIf="element.label && element.label.length > 0"
+      *ngIf="element.name && element.name.length > 0"
       class="authTextBoxLabel"
       >:</span
     ></label

@@ -27,23 +27,23 @@
       >
         <mat-icon
           class="headerIcon"
-          *ngIf="ele.value.label == 'Filter'"
+          *ngIf="ele.value.name == 'Filter'"
           mat-icon-button
           svgIcon="filterHeader"
         ></mat-icon>
         <mat-icon
           class="headerIcon"
-          *ngIf="ele.value.label == 'Group By'"
+          *ngIf="ele.value.name == 'Group By'"
           mat-icon-button
           svgIcon="groupby"
         ></mat-icon>
         <mat-icon
           class="headerIcon"
-          *ngIf="ele.value.label == 'Saved Search'"
+          *ngIf="ele.value.name == 'Saved Search'"
           mat-icon-button
           svgIcon="saved_search"
         ></mat-icon>
-        <label style="margin-top: 0.1rem">{{ ele.value.label }}</label>
+        <label style="margin-top: 0.1rem">{{ ele.value.name }}</label>
       </div>
     </div>
   </div>
@@ -127,7 +127,7 @@
                   <app-label-text
                     [item]="{
                       valRepresentation: 0,
-                      label: filter.label,
+                      name: filter.name,
                       visibility: 1,
                       canEdit: true,
                       skipValidation: true,
@@ -148,7 +148,7 @@
                   *ngIf="i % 2 != 0"
                 >
                   <div class="operator">
-                    <p>{{ filter.label }}</p>
+                    <p>{{ filter.name }}</p>
                   </div>
                 </div>
               </div>
@@ -161,7 +161,7 @@
                   <app-label-text
                     [item]="{
                       valRepresentation: 0,
-                      label: group.label,
+                      name: group.name,
                       visibility: 1,
                       canEdit: true,
                       skipValidation: true,

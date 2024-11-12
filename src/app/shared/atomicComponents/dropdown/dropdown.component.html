@@ -23,15 +23,15 @@
       "
       [ngClass]="{ 'disabled-label': !element.canEdit || magicModeEnabled }"
       [customToolTip]="
-        element.label && element.label.length > 25 ? element.label + '' : ''
+        element.name && element.name.length > 25 ? element.name + '' : ''
       "
-      >{{ element.label }}</label
+      >{{ element.name }}</label
     >
     <span
       class="colon"
       *ngIf="
-        element.label &&
-        element.label.length > 0 &&
+        element.name &&
+        element.name.length > 0 &&
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
@@ -55,8 +55,8 @@
             element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])) &&
         element.help &&
-        element.label &&
-        element.label.length > 0
+        element.name &&
+        element.name.length > 0
       "
       [svgIcon]="'tooltip'"
       style="height: 18px; width: 12px; align-items: center; display: flex"
@@ -102,8 +102,8 @@
           element.placeHolder != undefined ? element.placeHolder + '' : ''
         "
         [multiple]="
-          element.type == 6 ||
-          element.type == 8 ||
+          element.fType == 6 ||
+          element.fType == 8 ||
           element['1240'].valRepresentation == 39
         "
         disableRipple

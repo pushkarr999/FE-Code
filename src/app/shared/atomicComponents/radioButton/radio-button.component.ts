@@ -4,7 +4,6 @@ import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-
 @Component({
   selector: 'app-radio-button',
   templateUrl: './radio-button.component.html',
@@ -20,7 +19,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 export class RadioButtonComponent implements ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
   @Input() element: FieldInterface = {
-    label: 'mainLabel',
+    name: 'mainLabel',
     canEdit: true,
     fValue: '',
     valueOptions: [
@@ -41,8 +40,7 @@ export class RadioButtonComponent implements ControlValueAccessor {
     // this.element.fValue = value;
   }
   writeValue(input: any) {
-    if(input && input != null )
-    this.element.fValue = input;
+    if (input && input != null) this.element.fValue = input;
   }
 
   onChange = (input: any) => {};
@@ -50,7 +48,6 @@ export class RadioButtonComponent implements ControlValueAccessor {
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
-
 
   registerOnTouched(onTouched: any) {}
 
@@ -71,12 +68,12 @@ export class RadioButtonComponent implements ControlValueAccessor {
   ngOnInit() {
     this.magicModeEnabled = this.commonService.getMagicMode();
 
-    // if(this.element.valueType == 0 && this.element.type == 0 && (this.element.fValue == null || this.element.fValue == undefined)){
+    // if(this.element.valueType == 0 && this.element.fType == 0 && (this.element.fValue == null || this.element.fValue == undefined)){
     //   this.element.fValue = false
     // }
 
     //indicating a boolean field
-    // if (this.element.valueType == 0 && this.element.type == 0) {
+    // if (this.element.valueType == 0 && this.element.fType == 0) {
     //   this.element.valueOptions = [
     //     {
     //       key: true,

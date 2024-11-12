@@ -73,33 +73,12 @@
   font-size: 12px;
   padding-inline-start: 8px;
 }
-// .hovered {
-//   background-color: #f8f9fa;
-// }
-
-.custom-chips.stateDisabled{
-  margin-top: 6px;
-}
-.custom-chips:hover {
+.hovered {
   background-color: #f8f9fa;
 }
-.custom-chips:active{
+.active {
   background-color: #adb5bd;
 }
-
-.custom-chips.stateDisabled:active{
-  // cursor: default !important;
-  background-color: #fff;
-}
-.custom-chips.stateDisabled:hover{
-  // cursor: default !important;
-  background-color: #fff;
-}
-
-
-// .active {
-//   background-color: #adb5bd;
-// }
 .chipLabel {
   width: auto;
   color: #6c757d;

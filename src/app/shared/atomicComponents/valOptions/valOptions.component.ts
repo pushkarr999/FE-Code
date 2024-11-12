@@ -122,7 +122,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     },
     valRepresentation: 28,
     fIcon: 'edit theme',
-    label: this.title,
+    name: this.title,
     cta: {
       click: {
         type: 1,
@@ -199,7 +199,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     },
     valRepresentation: 2,
     fIcon: this.buttonIcon,
-    label: this.buttonLabel,
+    name: this.buttonLabel,
     cta: {
       click: {
         type: 0,
@@ -579,7 +579,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     //   this.commonService.setCodeUpdate(newCode);
     // } else if (this.elementData.elementType == 7) {
     //   // delete
-    //   this.dialogRef.close(this.elementData.type);
+    //   this.dialogRef.close(this.elementData.fType);
     // }
   }
 

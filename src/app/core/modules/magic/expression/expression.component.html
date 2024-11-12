@@ -14,7 +14,7 @@
     }"
   >
     <div class="operator">
-      <p>{{ operator.label }}</p>
+      <p>{{ operator.name }}</p>
     </div>
   </div>
   <div class="expressionsBuilder">
@@ -37,14 +37,14 @@
         (selectEmitter)="changeValue($event, item, 'operator')"
         *ngIf="item.expression == undefined && isMagicMode"
         [element]="
-          returnField(operatorElement, item.operator, [], item.type, item)
+          returnField(operatorElement, item.operator, [], item.fType, item)
         "
       ></app-magic-dropdown>
       <app-dropdown
         (selectEmitter)="changeValue($event, item, 'operator')"
         *ngIf="item.expression == undefined && !isMagicMode"
         [element]="
-          returnField(operatorElement, item.operator, [], item.type, item)
+          returnField(operatorElement, item.operator, [], item.fType, item)
         "
       ></app-dropdown>
       <app-magic-textbox
@@ -54,7 +54,7 @@
           isMagicMode
         "
         (input)="changeValue($event, item, 'value')"
-        [element]="returnField(valueElement, item.value, [], item.type)"
+        [element]="returnField(valueElement, item.value, [], item.fType)"
       ></app-magic-textbox>
       <app-textbox
         *ngIf="
@@ -63,7 +63,7 @@
           !isMagicMode
         "
         (input)="changeValue($event, item, 'value')"
-        [element]="returnField(valueElement, item.value, [], item.type)"
+        [element]="returnField(valueElement, item.value, [], item.fType)"
       ></app-textbox>
       <app-magic-dropdown
         (selectEmitter)="changeValue($event, item, 'value')"
@@ -71,12 +71,12 @@
           item.expression == undefined &&
           isMagicMode &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (item.type == REV_TYPE_ENUM['BOOLEAN'] ||
-            item.type == REV_TYPE_ENUM['SELECTION'] ||
-            item.type == REV_TYPE_ENUM['LINK'])
+          (item.fType == REV_TYPE_ENUM['BOOLEAN'] ||
+            item.fType == REV_TYPE_ENUM['SELECTION'] ||
+            item.fType == REV_TYPE_ENUM['LINK'])
         "
         [element]="
-          returnField(booleanElement, item.value, item.valueOptions, item.type)
+          returnField(booleanElement, item.value, item.valueOptions, item.fType)
         "
       ></app-magic-dropdown>
       <app-dropdown
@@ -85,12 +85,12 @@
           item.expression == undefined &&
           !isMagicMode &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (item.type == REV_TYPE_ENUM['BOOLEAN'] ||
-            item.type == REV_TYPE_ENUM['SELECTION'] ||
-            item.type == REV_TYPE_ENUM['LINK'])
+          (item.fType == REV_TYPE_ENUM['BOOLEAN'] ||
+            item.fType == REV_TYPE_ENUM['SELECTION'] ||
+            item.fType == REV_TYPE_ENUM['LINK'])
         "
         [element]="
-          returnField(booleanElement, item.value, item.valueOptions, item.type)
+          returnField(booleanElement, item.value, item.valueOptions, item.fType)
         "
       ></app-dropdown>
       <app-magic-dropdown
@@ -99,9 +99,9 @@
           item.expression == undefined &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           isMagicMode &&
-          (item.type == REV_TYPE_ENUM['ONE2MANY'] ||
-            item.type == REV_TYPE_ENUM['MANY2ONE'] ||
-            item.type == REV_TYPE_ENUM['MANY2MANY'])
+          (item.fType == REV_TYPE_ENUM['ONE2MANY'] ||
+            item.fType == REV_TYPE_ENUM['MANY2ONE'] ||
+            item.fType == REV_TYPE_ENUM['MANY2MANY'])
         "
         (click)="getValueOptionsFromApi(item)"
         [element]="
@@ -109,7 +109,7 @@
             booleanElement,
             item.value,
             item.valueOptions,
-            item.type,
+            item.fType,
             item
           )
         "
@@ -120,9 +120,9 @@
           item.expression == undefined &&
           item.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
           !isMagicMode &&
-          (item.type == REV_TYPE_ENUM['ONE2MANY'] ||
-            item.type == REV_TYPE_ENUM['MANY2ONE'] ||
-            item.type == REV_TYPE_ENUM['MANY2MANY'])
+          (item.fType == REV_TYPE_ENUM['ONE2MANY'] ||
+            item.fType == REV_TYPE_ENUM['MANY2ONE'] ||
+            item.fType == REV_TYPE_ENUM['MANY2MANY'])
         "
         (click)="getValueOptionsFromApi(item)"
         [element]="
@@ -130,7 +130,7 @@
             booleanElement,
             item.value,
             item.valueOptions,
-            item.type,
+            item.fType,
             item
           )
         "
@@ -186,7 +186,7 @@
         (selectEmitter)="changeValue($event, expression, 'field')"
         *ngIf="expression.expression == undefined && isMagicMode"
         [element]="
-          returnField(fieldELement, expression.field, [], expression.type)
+          returnField(fieldELement, expression.field, [], expression.fType)
         "
       ></app-magic-dropdown>
       <!-- <p *ngIf="expression.expression == undefined && !isMagicMode">{{expression|json}}</p> -->
@@ -204,7 +204,7 @@
             operatorElement,
             expression.operator,
             [],
-            expression.type,
+            expression.fType,
             expression
           )
         "
@@ -217,7 +217,7 @@
             operatorElement,
             expression.operator,
             [],
-            expression.type,
+            expression.fType,
             expression
           )
         "
@@ -232,7 +232,7 @@
         "
         (input)="changeValue($event, expression, 'value')"
         [element]="
-          returnField(valueElement, expression.value, [], expression.type)
+          returnField(valueElement, expression.value, [], expression.fType)
         "
       ></app-magic-textbox>
       <app-textbox
@@ -242,7 +242,7 @@
         "
         (input)="changeValue($event, expression, 'value')"
         [element]="
-          returnField(valueElement, expression.value, [], expression.type)
+          returnField(valueElement, expression.value, [], expression.fType)
         "
       ></app-textbox>
       <app-magic-dropdown
@@ -250,16 +250,16 @@
         *ngIf="
           isMagicMode &&
           expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (expression.type == REV_TYPE_ENUM['BOOLEAN'] ||
-            expression.type == REV_TYPE_ENUM['SELECTION'] ||
-            expression.type == REV_TYPE_ENUM['LINK'])
+          (expression.fType == REV_TYPE_ENUM['BOOLEAN'] ||
+            expression.fType == REV_TYPE_ENUM['SELECTION'] ||
+            expression.fType == REV_TYPE_ENUM['LINK'])
         "
         [element]="
           returnField(
             booleanElement,
             expression.value,
             expression.valueOptions,
-            expression.type,
+            expression.fType,
             expression
           )
         "
@@ -269,16 +269,16 @@
         *ngIf="
           !isMagicMode &&
           expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (expression.type == REV_TYPE_ENUM['BOOLEAN'] ||
-            expression.type == REV_TYPE_ENUM['SELECTION'] ||
-            expression.type == REV_TYPE_ENUM['LINK'])
+          (expression.fType == REV_TYPE_ENUM['BOOLEAN'] ||
+            expression.fType == REV_TYPE_ENUM['SELECTION'] ||
+            expression.fType == REV_TYPE_ENUM['LINK'])
         "
         [element]="
           returnField(
             booleanElement,
             expression.value,
             expression.valueOptions,
-            expression.type,
+            expression.fType,
             expression
           )
         "
@@ -302,9 +302,9 @@
         *ngIf="
           !isMagicMode &&
           expression.valRepresentation == REV_VAL_REPRESENTATION['DROPDOWN'] &&
-          (expression.type == REV_TYPE_ENUM['ONE2MANY'] ||
-            expression.type == REV_TYPE_ENUM['MANY2ONE'] ||
-            expression.type == REV_TYPE_ENUM['MANY2MANY'])
+          (expression.fType == REV_TYPE_ENUM['ONE2MANY'] ||
+            expression.fType == REV_TYPE_ENUM['MANY2ONE'] ||
+            expression.fType == REV_TYPE_ENUM['MANY2MANY'])
         "
         (click)="getValueOptionsFromApi(expression)"
         [element]="
@@ -312,7 +312,7 @@
             booleanElement,
             expression.value,
             expression.valueOptions,
-            expression.type,
+            expression.fType,
             expression
           )
         "

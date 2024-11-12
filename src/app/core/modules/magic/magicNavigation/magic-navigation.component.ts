@@ -18,35 +18,37 @@ export class MagicNavigationComponent implements OnInit {
   views: any = [
     {
       icon: 'listview',
-      label: 'List View',
+      name: 'List View',
       url: 'list',
     },
     {
       icon: 'detailview',
-      label: 'Detail View',
+      name: 'Detail View',
       url: 'detail',
     },
     {
       icon: 'magicSearch',
-      label: 'Search View',
+      name: 'Search View',
       url: 'search',
     },
     {
       icon: 'flowView',
-      label: 'Flow View',
+      name: 'Flow View',
       url: 'flow',
     },
     {
       icon: 'navbar',
-      label: 'Nav View',
+      name: 'Nav View',
       url: 'navbar',
     },
   ];
   selectedCollection: string = 'devices';
+  collectionId!: string;
+  tabId!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   navigationType: FieldInterface = {
-    key: 'type',
-    // label: 'Types',
+    key: 'fType',
+    // name: 'Types',
     // valRepresentation: 20,
     canEdit: true,
     valueOptions: [
@@ -99,7 +101,8 @@ export class MagicNavigationComponent implements OnInit {
 
     this.activeRoute.queryParams.subscribe((params) => {
       this.selectedCollection = params['collection'];
-
+      this.collectionId = params['collectionId'];
+      this.tabId = params['tabId'];
       if (
         this.selectedCollection == 'workflows' &&
         (this.router.url.includes('detail?') ||
@@ -111,7 +114,7 @@ export class MagicNavigationComponent implements OnInit {
         this.workflowListFetched = false;
       }
 
-      this.navigationType.fValue = params['key'];
+      this.navigationType.fValue = params['tabId'];
     });
     //this.router;
     console.log('route selected ', this.router.url);
@@ -162,16 +165,16 @@ export class MagicNavigationComponent implements OnInit {
         let node = data[key];
 
         // If the node is of type 12, add it to the result array
-        if (node.type === 12) {
+        if (node.fType === 12) {
           result[`${key}`] = node;
           // console.log("keee",key)
         }
 
         // If the node is of type 105, add its children (if any) to the result array
-        if (node.type === 105 && node.childs) {
+        if (node.fType === 105 && node.childs) {
           for (let childKey in node.childs) {
             let child = node.childs[childKey];
-            if (child.type === 12) {
+            if (child.fType === 12) {
               // console.log("Adding child:", child, 'key ',childKey)
               result[`${childKey}`] = child;
             }
@@ -204,7 +207,8 @@ export class MagicNavigationComponent implements OnInit {
     let queryParams: any = {
       collection: this.selectedCollection,
       magic: true,
-      key: this.navigationType.fValue,
+      tabId: this.navigationType.fValue,
+      collectionId: this.collectionId,
     };
 
     //!RESET SELECTED FLOW TO DEFAULT
@@ -212,7 +216,9 @@ export class MagicNavigationComponent implements OnInit {
     let policyBody = this.navbarPolicy['body'];
     let objectKeys = Object.keys(policyBody);
     objectKeys.forEach((key: string) => {
-      if (policyBody[key].key == this.selectedCollection) {
+      if (policyBody[key]._id == this.collectionId) {
+        console.log('$setDbConfig', policyBody[key].dbConfig);
+
         this.commonService.setDbConfig(policyBody[key].dbConfig);
         this.commonService.setNavigationKey(this.selectedCollection);
       }
@@ -240,7 +246,7 @@ export class MagicNavigationComponent implements OnInit {
         console.log('Router navigated', queryParams, url);
 
         //re-route to list view for other collections
-        if (queryParams.collection != 'workflows' && url == 'flow') {
+        if (queryParams.collection['key'] != 'workflows' && url == 'flow') {
           url = 'list';
         }
         this.router.navigate([url], { queryParams });
@@ -253,7 +259,17 @@ export class MagicNavigationComponent implements OnInit {
       '$selectedCollection before',
       structuredClone(this.selectedCollection),
     );
-    this.selectedCollection = (event as any).value; //could cause problems
+
+    let eventValue = (event as any).value;
+    this.navigationType?.valueOptions?.forEach((valueOption: any) => {
+      if (eventValue == valueOption.key) {
+        this.selectedCollection =
+          valueOption.cta?.click?.detail?.data?.params?.collection?.key;
+        this.collectionId =
+          valueOption.cta?.click?.detail?.data?.params?.collection?._id;
+      }
+    });
+    // this.selectedCollection = (event as any).value; //could cause problems
     console.log('$selectedCollection after', this.selectedCollection);
     this.collectionChangedFlag = true;
     let url =
@@ -277,8 +293,8 @@ export class MagicNavigationComponent implements OnInit {
         console.log('$NAVBAR:  ', navBar[key]);
         if (!!navBar[key] && !!navBar[key][1240]) {
           const newType: any = {
-            key: navBar[key][1240].key,
-            label: navBar[key][1240].label as string,
+            key: navBar[key]._id,
+            label: navBar[key][1240].name as string,
             cta: navBar[key][1240].cta as string,
           };
           this.navigationType.valueOptions?.push(newType);
@@ -372,7 +388,7 @@ export class MagicNavigationComponent implements OnInit {
       collection: this.selectedCollection,
       magic: true,
       resourceId: (event as any).value,
-      key: this.navigationType.fValue,
+      tabId: this.navigationType.fValue,
     };
 
     if (url == 'detail') {

@@ -30,7 +30,7 @@ export class AuthTextboxComponent {
   ) {}
 
   @Input() element: any = {
-    label: 'Label 1',
+    name: 'Label 1',
     canEdit: true,
     placeholder: 'Placeholder',
   };

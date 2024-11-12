@@ -40,7 +40,8 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 })
 export class FilterComponent {
   collection: any;
-  viewMapKey: any;
+  collectionId!: string;
+  tabId: any;
   constructor(
     private backendService: BackendService,
     private renderer: Renderer2,
@@ -63,7 +64,7 @@ export class FilterComponent {
       rows: 4,
       cols: 15,
     },
-    label: 'Filter',
+    name: 'Filter',
     key: 'FILTER123',
     fIcon: 'filter',
     canEdit: true,
@@ -83,65 +84,65 @@ export class FilterComponent {
     ],
     childs: {
       Filter: {
-        label: 'Filter',
+        name: 'Filter',
         key: 'Filter',
         valRepresentation: 6,
         fValue: [],
         childs: {
           filter1: {
             key: 'filter1',
-            label: 'Filter 1',
+            name: 'Filter 1',
           },
           filter2: {
             key: 'filter2',
-            label: 'Filter 2',
+            name: 'Filter 2',
           },
           filter3: {
             key: 'filter3',
-            label: 'Filter 3',
+            name: 'Filter 3',
           },
           filter4: {
             key: 'filter4',
-            label: 'Filter 1',
+            name: 'Filter 1',
           },
           filter5: {
             key: 'filter5',
-            label: 'Filter 2',
+            name: 'Filter 2',
           },
         },
       },
       GroupBy: {
-        label: 'Group By',
+        name: 'Group By',
         key: 'GroupBy',
         valRepresentation: 6,
         fValue: [],
         childs: {
           Group1: {
             key: 'Group1',
-            label: 'Group 1',
+            name: 'Group 1',
           },
           Group2: {
             key: 'Group2',
-            label: 'Group 2',
+            name: 'Group 2',
           },
           Group3: {
             key: 'Group3',
-            label: 'Group 3',
+            name: 'Group 3',
           },
           Group4: {
             key: 'Group4',
-            label: 'Group 1',
+            name: 'Group 1',
           },
         },
       },
       Query: {
-        label: 'Query',
+        name: 'Query',
         key: 'Query',
         valRepresentation: 13,
         fValue: ['query1'],
         childs: {
           query1: {
-            label: 'Query 1',
+            name: 'Query 1',
             key: 'query1',
             data: [
               {
@@ -160,34 +161,34 @@ export class FilterComponent {
             fValue: false,
           },
           query2: {
-            label: 'Query 2',
+            name: 'Query 2',
             data: [
               {
                 key: 'Filter',
                 data: [
                   {
                     key: 'filter1',
-                    label: 'Filter 1',
+                    name: 'Filter 1',
                   },
                   {
                     key: 'toggleElement1234',
                     fValue: '&',
-                    label: '&',
+                    name: '&',
                     data: ['&', '||', '!'],
                   },
                   {
                     key: 'filter2',
-                    label: 'Filter 2',
+                    name: 'Filter 2',
                   },
                   {
                     key: 'toggleElement2345',
                     fValue: '&',
-                    label: '&',
+                    name: '&',
                     data: ['&', '||', '!'],
                   },
                   {
                     key: 'filter3',
-                    label: 'Filter 3',
+                    name: 'Filter 3',
                   },
                 ],
               },
@@ -196,11 +197,11 @@ export class FilterComponent {
                 data: [
                   {
                     key: 'Group1',
-                    label: 'Group 1',
+                    name: 'Group 1',
                   },
                   {
                     key: 'Group2',
-                    label: 'Group 2',
+                    name: 'Group 2',
                   },
                 ],
               },
@@ -213,7 +214,7 @@ export class FilterComponent {
             fValue: false,
           },
           query3: {
-            label: 'Query 3',
+            name: 'Query 3',
             data: [
               {
                 key: 'Filter',
@@ -224,11 +225,11 @@ export class FilterComponent {
                 data: [
                   {
                     key: 'Group1',
-                    label: 'Group 1',
+                    name: 'Group 1',
                   },
                   {
                     key: 'Group2',
-                    label: 'Group 2',
+                    name: 'Group 2',
                   },
                 ],
               },
@@ -278,7 +279,7 @@ export class FilterComponent {
   toggleElement = {
     key: 'toggleElement',
     fValue: '&',
-    label: '&',
+    name: '&',
     data: ['&', '||', '!'],
   };
 
@@ -307,14 +308,21 @@ export class FilterComponent {
   ngOnInit() {
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
+        if (params['tabId'] != undefined) {
+          this.tabId = params['tabId'];
+        }
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
-          this.viewMapKey = params['key'];
-          this.commonService.setNavigationKey(this.viewMapKey);
+          this.tabId = params['tabId'];
+          this.commonService.setNavigationKey(this.tabId);
           if (this.isMagicModeEnabled && this.route.url.includes('search'))
             this.getViewMap('');
         }
-        if (params['key'] == undefined) {
+
+        if (params['tabId'] == undefined) {
           this.route.navigateByUrl('noPageFound');
         }
       },
@@ -553,12 +561,8 @@ export class FilterComponent {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      actionType: 3,
-      key:
-        this.element.key != 'FILTER123'
-          ? this.element.key
-          : `searchBox${this.collection}`,
-      source: this.collection,
+      tabId: this.tabId,
+      source: this.collectionId,
       viewType: 3,
     };
     this.loading = true;
@@ -860,7 +864,7 @@ export class FilterComponent {
 
   toggleChip(element: FieldInterface) {
     element.fValue = structuredClone(element.data.pop());
-    element.label = element.fValue;
+    element.name = element.fValue;
     element.data.unshift(structuredClone(element.fValue));
   }
 

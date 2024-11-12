@@ -1,6 +1,6 @@
 import { Component, Inject, SimpleChanges, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -23,6 +23,7 @@ export class AddRecourceModalComponent {
     private backendService: BackendService,
     private commonService: CommonService,
     public dialogRef: MatDialogRef<AddRecourceModalComponent>,
+    private activatedRoute: ActivatedRoute,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {}
 
@@ -67,7 +68,7 @@ export class AddRecourceModalComponent {
     // },
     valRepresentation: 2,
     fIcon: 'modalcross',
-    label: '',
+    name: '',
     visibility: 1,
     canEdit: false,
     stroke: false,
@@ -92,7 +93,7 @@ export class AddRecourceModalComponent {
       rows: 2,
       cols: 2,
     },
-    label: 'Devices',
+    name: 'Devices',
     itemCount: 150,
     itemPerPage: 20,
     pageNumber: 1,
@@ -116,7 +117,7 @@ export class AddRecourceModalComponent {
       'font-family': 'Poppins',
       stroke: '#326EE9 !important',
     },
-    label: 'Add',
+    name: 'Add',
     cta: {
       click: {
         type: 1,
@@ -154,7 +155,7 @@ export class AddRecourceModalComponent {
     if (!this.data['isFieldList']) {
       this.displayedColumns.push('name');
     } else {
-      this.displayedColumns.push('label');
+      this.displayedColumns.push('name');
       this.displayedColumns.push('key');
     }
     this.getSearchTextSubscription = this.commonService
@@ -201,7 +202,7 @@ export class AddRecourceModalComponent {
         );
       }
     }
-    this.filterElement.label = this.collectionTitle;
+    this.filterElement.name = this.collectionTitle;
     let collection = this.data['collection'];
 
     if (!this.data['isFieldList']) {
@@ -250,15 +251,15 @@ export class AddRecourceModalComponent {
         let view = match[1];
         let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
         let magicNavExistingFieldsQuery: any = navbarComponents[2];
-        listPayload.fields.listTable['label'] = 1;
+        listPayload.fields.listTable['name'] = 1;
         listPayload.fields.listTable['key'] = 1;
-        listPayload.fields.listTable['type'] = 1;
+        listPayload.fields.listTable['fType'] = 1;
         listPayload.fields.listTable['typeId'] = 1;
         listPayload.collection = 'fields';
         listPayload.fields.listTable['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
         listPayload.fields.paginator['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and type in [${magicNavExistingFieldsQuery}]`;
+          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
       }
       // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
     }
@@ -269,7 +270,7 @@ export class AddRecourceModalComponent {
           `name regex '${this.searchText}'`;
       } else {
         listPayload.fields.listTable['search'] =
-          `label regex '${this.searchText}'`;
+          `name regex '${this.searchText}'`;
       }
     }
     this.isLoading = true;
@@ -328,7 +329,7 @@ export class AddRecourceModalComponent {
       this.singleSelectedElement != null
         ? {
             key: this.singleSelectedElement._id,
-            label: this.singleSelectedElement.name,
+            name: this.singleSelectedElement.name,
           }
         : null,
     );
@@ -336,7 +337,8 @@ export class AddRecourceModalComponent {
   }
 
   addBtnClicked(addBtn: any) {
-    console.log('This is the button');
+    console.log('This is the button ', this.data, addBtn);
+    const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
       if (!this.data['isFieldList']) {
@@ -350,7 +352,9 @@ export class AddRecourceModalComponent {
                 params: {
                   resourceType: this.singleSelectedID,
                   resourceId: 'addResource',
-                  collection: this.data['collection'],
+                  collection: qParams['collection'],
+                  collectionId: qParams['collectionId'],
+                  tabId: qParams['tabId'],
                 },
               },
             },

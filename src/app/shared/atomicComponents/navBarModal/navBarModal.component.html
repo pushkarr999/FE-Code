@@ -99,7 +99,7 @@
           (click)="selectModel(oneLabel.id)"
           [ngClass]="{ editing: oneLabel.selected }"
         >
-          <div class="labelText">{{ oneLabel.label }}</div>
+          <div class="labelText">{{ oneLabel.name }}</div>
         </div>
       </div>
     </div>
@@ -113,7 +113,7 @@
         <app-magic-button
           (submitEmitter)="action()"
           [element]="{
-            label: 'Save',
+            name: 'Save',
             fIcon: 'magicSave',
             canEdit: true,
             disabled: false,

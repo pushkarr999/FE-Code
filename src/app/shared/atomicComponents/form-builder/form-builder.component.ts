@@ -1215,11 +1215,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   }
 
   updateField(typeId: any, id: string, remove: boolean) {
-    //console.log('This is the typeId', typeId);
-    const validJsonStr = typeId.replace(/'/g, '"');
+    console.log('This is the typeId', typeId);
 
-    // Parse the modified string using JSON.parse
-    let typeArray = JSON.parse(validJsonStr);
+    let typeArray = [];
+
+    if (typeof typeId == 'string') {
+      const validJsonStr = typeId.replace(/'/g, '"');
+      // Parse the modified string using JSON.parse
+      typeArray = JSON.parse(validJsonStr);
+    }
+
     let includesType = true;
     if (typeArray == undefined) {
       typeArray = [];
@@ -1602,9 +1607,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           fields = { ...fields, relation: relations };
         } else if (result.buttonId == '9') {
           console.log('Reached in else if of type 9', result, fieldViews);
-          let addedType = result.object.type;
+          let addedType = result.object.fType;
           fieldViews[1240].valRepresentation = VALREP_FOR_TYPE[addedType];
-          if (result.breadcrumb.length > 0 && result.object.type == '7') {
+          if (result.breadcrumb.length > 0 && result.object.fType == '7') {
             const relations = {
               source: result.object['relation.source'].key,
               projectionKey: 'name',
@@ -1616,7 +1621,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
               edit: { isEditable: false },
             };
           }
-          if (result.breadcrumb.length > 1 && result.object.type != '7') {
+          if (result.breadcrumb.length > 1 && result.object.fType != '7') {
             //console.log('level 0 field updated ');
             const relations = {
               source: result.object['dbConfig.source'].key,
@@ -1685,7 +1690,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       item['layout'].y = itemComponent.y;
       item['layout'].cols = itemComponent.cols;
       item['layout'].rows = itemComponent.rows;
-      item['type'] = type;
+      item['fType'] = type;
       // item['type'] = id;
       item['visibility'] = VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
 
@@ -1750,10 +1755,10 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
-      label: item.label,
+      name: item.name,
       '1240': {
         valRepresentation:
-          VALREP_FOR_TYPE[item.type as keyof typeof VALREP_FOR_TYPE] || 11,
+          VALREP_FOR_TYPE[item.fType as keyof typeof VALREP_FOR_TYPE] || 11,
         visibility: VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'],
         layout: item.layout,
         theme: {
@@ -1923,8 +1928,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         //console.log('!! response from updateAPI', result);
-        console.log('setting newviewmap from form',result.data)
-        // this.commonService.setCompleteViewMap(result.data);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         if (this.gridsterPolicy !== undefined) {
           this.gridsterPolicy[id] = newField;
@@ -2068,7 +2071,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         //   item.key,
         //   item.type,
         // );
-        if (item.type === 8 && /^access.(view|control)$/g.test(item.key)) {
+        if (item.fType === 8 && /^access.(view|control)$/g.test(item.key)) {
           //console.log('Item key hereeeeeeeee ', item.key);
           returnGroup = this.formBuilder.group({
             [item.key]: new FormControl(
@@ -2169,7 +2172,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       console.log('This is the field', element);
       let data = cta?.click?.detail?.data;
       let item = {
-        label: data.label,
+        name: data.name,
         action: 'existingFields',
         key: data.key,
         _id: data._id,
@@ -2177,7 +2180,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       };
 
       this.formFieldChangeDueToDrop = true;
-      this.onEmptyCellForm(item, layout, data._id, data.type || 0);
+      this.onEmptyCellForm(item, layout, data._id, data.fType || 0);
       this.updateField(data.typeId, data._id || '', false);
     }
   }
@@ -2194,14 +2197,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       for (let item of this.fieldsFormArray.value) {
         let currKey;
         currKey = Object.keys(item)[0];
-        console.log(
-          'Current key ',
-          currKey,
-          ' items key ',
-          item,
-          item[currKey],
-          this.fieldsFormArray
-        );
+        // //console.log(
+        //   'Current key ',
+        //   currKey,
+        //   ' items key ',
+        //   item,
+        //   item[currKey],
+        // );
         if (currKey && item[currKey] != undefined) {
           for (const policyKey in this.gridsterPolicy) {
             if (this.gridsterPolicy[policyKey].key === currKey) {
@@ -2227,7 +2229,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                     ToasterComponent,
                     showAPIStatus(
                       [],
-                      `${policyItem?.label} cannot be empty`,
+                      `${policyItem?.name} cannot be empty`,
                       'Update',
                     ),
                   );
@@ -2241,7 +2243,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   //   'in validation of integer',
                   //   inputValue.includes('.'),
                   // );
-                  if (policyItem.type == REV_TYPE_ENUM['DATETIME']) {
+                  if (policyItem.fType == REV_TYPE_ENUM['DATETIME']) {
                     //checking datetime format
                     if (
                       policyItem[1240].valRepresentation ==
@@ -2262,14 +2264,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       if (!dateTimeRegex.test(inputValue)) {
                         console.log('not passed regex');
                         // console.error('Invalid format: should be DD/MM/YYYY, HH:MM:SS AM/PM');
-                        errorMsg = `${policyItem.label}: Invalid format`;
+                        errorMsg = `${policyItem.name}: Invalid format`;
                       } else {
                         // Ensure the input has both date and time parts
                         const [datePart, timePartWithPeriod] =
                           inputValue.split(', '); // Split by comma and space
                         if (!datePart || !timePartWithPeriod) {
                           // console.error('Invalid input format: missing date or time part');
-                          errorMsg = `${policyItem.label}: Invalid format`;
+                          errorMsg = `${policyItem.name}: Invalid format`;
                         }
 
                         const [day, month, year] = datePart.split('/'); // Keep these as strings for now
@@ -2288,7 +2290,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                           !period
                         ) {
                           // console.error('Incomplete date or time values');
-                          errorMsg = `${policyItem.label}: Incomplete/Invalid date or time values`;
+                          errorMsg = `${policyItem.name}: Incomplete/Invalid date or time values`;
                         }
 
                         // Convert day, month, year, hours, minutes, and seconds to numbers
@@ -2302,7 +2304,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         // Validate month range
                         if (monthNum < 1 || monthNum > 12) {
                           // console.error('Invalid month: must be between 1 and 12');
-                          errorMsg = `${policyItem.label}: Invalid Date and Time`;
+                          errorMsg = `${policyItem.name}: Invalid Date and Time`;
                         }
 
                         // Validate day range (considering leap years)
@@ -2330,27 +2332,27 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                           //     daysInMonth[monthNum - 1]
                           //   } for month ${monthNum}`
                           // );
-                          errorMsg = `${policyItem.label}: Invalid Date and Time`;
+                          errorMsg = `${policyItem.name}: Invalid Date and Time`;
                         }
 
                         // Validate year range (optional, modify as per your requirement)
                         if (yearNum < 1000 || yearNum > 3500) {
                           // console.error('Invalid year');
-                          errorMsg = `${policyItem.label}: Invalid Date`;
+                          errorMsg = `${policyItem.name}: Invalid Date`;
                         }
 
                         // Validate hours, minutes, and seconds range
                         if (hoursNum < 1 || hoursNum > 12) {
                           // console.error('Invalid hours: must be between 1 and 12');
-                          errorMsg = `${policyItem.label}: Invalid Time`;
+                          errorMsg = `${policyItem.name}: Invalid Time`;
                         }
                         if (minutesNum < 0 || minutesNum >= 60) {
                           // console.error('Invalid minutes: must be between 0 and 59');
-                          errorMsg = `${policyItem.label}: Invalid Time`;
+                          errorMsg = `${policyItem.name}: Invalid Time`;
                         }
                         if (secondsNum < 0 || secondsNum >= 60) {
                           // console.error('Invalid seconds: must be between 0 and 59');
-                          errorMsg = `${policyItem.label}: Invalid Time`;
+                          errorMsg = `${policyItem.name}: Invalid Time`;
                         }
 
                         // Validate AM/PM
@@ -2359,7 +2361,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                           period.toLowerCase() !== 'pm'
                         ) {
                           // console.error('Invalid period: must be AM or PM');
-                          errorMsg = `${policyItem.label}: Invalid Time`;
+                          errorMsg = `${policyItem.name}: Invalid Time`;
                         }
 
                         // Convert to 24-hour format based on AM/PM
@@ -2387,7 +2389,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         inputValue = localToUtc(newDate);
                       }
                       if (inputValue === undefined || inputValue === null)
-                        errorMsg = `${policyItem.label}: Invalid Date and Time`;
+                        errorMsg = `${policyItem.name}: Invalid Date and Time`;
                       // this.valueChanged(this.element.fValue);
                       //console.log(inputValue, 'successfully changed and saved');
 
@@ -2416,14 +2418,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                       // &&
                       // inputValue.length !== 10  //! reverify
                       if (!dateRegex.test(inputValue)) {
-                        errorMsg = `${policyItem.label}: Invalid format`;
+                        errorMsg = `${policyItem.name}: Invalid format`;
                       } else {
                         // Split the date part
                         const [day, month, year] = inputValue.split('/'); // Keep these as strings for now
 
                         // Ensure all parts are present
                         if (!day || !month || !year) {
-                          errorMsg = `${policyItem.label}: Incomplete/Invalid Date`;
+                          errorMsg = `${policyItem.name}: Incomplete/Invalid Date`;
                         }
 
                         // Convert day, month, and year to numbers
@@ -2433,7 +2435,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
                         // Validate month range
                         if (monthNum < 1 || monthNum > 12) {
-                          errorMsg = `${policyItem.label}: Invalid Date`;
+                          errorMsg = `${policyItem.name}: Invalid Date`;
                         }
 
                         // Validate day range (considering leap years)
@@ -2456,7 +2458,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         ];
 
                         if (dayNum < 1 || dayNum > daysInMonth[monthNum - 1]) {
-                          errorMsg = `${policyItem.label}: Invalid Date`;
+                          errorMsg = `${policyItem.name}: Invalid Date`;
                         }
 
                         // Validate year range (optional, modify as per your requirement)
@@ -2471,7 +2473,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         inputValue = localToUtc(newDate);
                       }
                       if (inputValue === undefined || inputValue === null)
-                        errorMsg = `${policyItem.label}: Invalid Date`;
+                        errorMsg = `${policyItem.name}: Invalid Date`;
                       // this.valueChanged(this.element.fValue);
                       //console.log(inputValue, 'successfully changed and saved');
                     } else if (
@@ -2487,7 +2489,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         /^(0[0-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
 
                       if (!timeRegex.test(inputValue)) {
-                        errorMsg = `${policyItem.label}: Invalid format`;
+                        errorMsg = `${policyItem.name}: Invalid format`;
                       }
 
                       // Split the time into parts
@@ -2496,7 +2498,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
                       // Ensure all parts are present
                       if (!hours || !minutes || !seconds || !period) {
-                        errorMsg = `${policyItem.label}: Incomplete/Invalid Time`;
+                        errorMsg = `${policyItem.name}: Incomplete/Invalid Time`;
                       }
 
                       // Convert hours, minutes, and seconds to numbers
@@ -2506,16 +2508,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
                       // Validate hour range (01-12 for 12-hour format)
                       if (hoursNum < 1 || hoursNum > 12) {
-                        errorMsg = `${policyItem.label}: Invalid Time`;
+                        errorMsg = `${policyItem.name}: Invalid Time`;
                       }
 
                       // Validate minute and second range (0-59)
                       if (minutesNum < 0 || minutesNum > 59) {
-                        errorMsg = `${policyItem.label}: Invalid Time`;
+                        errorMsg = `${policyItem.name}: Invalid Time`;
                       }
 
                       if (secondsNum < 0 || secondsNum > 59) {
-                        errorMsg = `${policyItem.label}: Invalid Time`;
+                        errorMsg = `${policyItem.name}: Invalid Time`;
                       }
 
                       // Additional check for invalid characters like alphanumerics
@@ -2524,7 +2526,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                         isNaN(minutesNum) ||
                         isNaN(secondsNum)
                       ) {
-                        errorMsg = `${policyItem.label}: Invalid Time`;
+                        errorMsg = `${policyItem.name}: Invalid Time`;
                       }
 
                       // Apply AM/PM conversion to 24-hour format
@@ -2573,16 +2575,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   }
                   if (!this.isNumeric(inputValue)) {
                     if (!Number.isNaN(inputValue))
-                      if (policyItem.type != 5)
+                      if (policyItem.fType != 5)
                         if (
                           inputValue.includes('.') ||
                           !this.isNumeric(inputValue)
                         ) {
                           console.log('enetered interror');
                           if (errorMsg.length > 0) {
-                            errorMsg += `, ${policyItem.label} , should be an integer`;
+                            errorMsg += `, ${policyItem.name} , should be an integer`;
                           } else {
-                            errorMsg += `${policyItem.label} should be an integer`;
+                            errorMsg += `${policyItem.name} should be an integer`;
                           }
                         }
                     // this.throwError(`not a number ${policyItem.label}`);
@@ -2625,16 +2627,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                           console.log('invalidfloat');
                         }
                         if (errorMsg.length > 0) {
-                          errorMsg += `, ${policyItem.label} should be a float`;
+                          errorMsg += `, ${policyItem.name} should be a float`;
                         } else {
-                          errorMsg += `${policyItem.label} should be a float`;
+                          errorMsg += `${policyItem.name} should be a float`;
                         }
                       }
                     } else {
                       if (errorMsg.length > 0) {
-                        errorMsg += `, ${policyItem.label} should be a float`;
+                        errorMsg += `, ${policyItem.name} should be a float`;
                       } else {
-                        errorMsg += `${policyItem.label} should be a float`;
+                        errorMsg += `${policyItem.name} should be a float`;
                       }
                     }
                   }
@@ -2656,9 +2658,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   //console.log('in validation of boolean', typeof inputValue);
                   if (inputValue !== 'true' && inputValue !== 'false') {
                     if (errorMsg.length > 0) {
-                      errorMsg += `, ${policyItem.label} should be a boolean`;
+                      errorMsg += `, ${policyItem.name} should be a boolean`;
                     } else {
-                      errorMsg += `${policyItem.label} should be a boolean`;
+                      errorMsg += `${policyItem.name} should be a boolean`;
                     }
                   }
                 } else if (
@@ -2691,9 +2693,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
       );
+      console.log('Old value of form ', this.oldValue);
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
-      console.log('Old value of form ', this.oldValue,newValue,returnValue);
 
       item.fValue = returnValue;
 
@@ -2826,7 +2828,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         'refressing form  ',
         this.element.readSource,
         gridKey,
-        this.gridsterPolicy[gridKey].label,
+        this.gridsterPolicy[gridKey].name,
       );
       fieldKeys[this.gridsterPolicy[gridKey].key + ''] = 1;
     });

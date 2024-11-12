@@ -54,7 +54,7 @@ export class FormWrapperComponent
   @Input() gridsterPolicy: { [key: string]: FieldInterface } = {
     title: {
       key: 'title',
-      label: 'Form Title',
+      name: 'Form Title',
       fValue: '',
       valueType: 5,
       canEdit: true,
@@ -72,7 +72,7 @@ export class FormWrapperComponent
     },
     input1: {
       key: 'input1',
-      label: 'input1',
+      name: 'input1',
       fValue: 'input1',
       valueType: 5,
       canEdit: true,

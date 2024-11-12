@@ -36,7 +36,7 @@ export class ExpressionComponent implements OnInit {
   activatedRouteSubscription!: Subscription;
   isMagicMode: boolean = false;
   operator: FieldInterface = {
-    label: 'And / &',
+    name: 'And / &',
     data: [
       { label: 'And / &', value: 'and' },
       { label: 'Or / ||', value: 'or' },
@@ -45,7 +45,7 @@ export class ExpressionComponent implements OnInit {
   };
 
   fieldELement: any = {
-    label: 'Field',
+    name: 'Field',
     canEdit: true,
     valueOptions: [
       {
@@ -63,7 +63,7 @@ export class ExpressionComponent implements OnInit {
     ],
   };
   operatorElement: any = {
-    label: 'Operator',
+    name: 'Operator',
     canEdit: true,
     valueOptions: [
       {
@@ -109,11 +109,11 @@ export class ExpressionComponent implements OnInit {
     ],
   };
   valueElement: any = {
-    label: 'Value',
+    name: 'Value',
     canEdit: true,
   };
   booleanElement: any = {
-    label: 'Value',
+    name: 'Value',
     canEdit: true,
     valueOptions: [
       {
@@ -178,12 +178,12 @@ export class ExpressionComponent implements OnInit {
     // } else
     this.operator.value = this.expression.operator;
     if (this.expression.operator == 'and') {
-      this.operator.label = 'And / &';
+      this.operator.name = 'And / &';
       console.log('EXPRESSIONCOMPON and ', this.expression);
     } else if (this.expression.operator == 'or') {
       console.log('EXPRESSIONCOMPON or ', this.expression);
 
-      this.operator.label = 'Or / ||';
+      this.operator.name = 'Or / ||';
     }
     if (this.expression.expression) {
       this.expression.expression.forEach((exp: any) => {
@@ -211,7 +211,7 @@ export class ExpressionComponent implements OnInit {
   toggleChip(element: FieldInterface) {
     // element.fValue = structuredClone(element.data.pop());
 
-    // element.label = element.fValue;
+    // element.name = element.fValue;
     // element.data.unshift(structuredClone(element.fValue));
     console.log('expression ', this.expression);
     if (
@@ -224,7 +224,7 @@ export class ExpressionComponent implements OnInit {
       const nextIndex = (currentIndex + 1) % element.data.length; // Calculate the next index in a circular manner
 
       element.value = element.data[nextIndex].value;
-      element.label = element.data[nextIndex].label;
+      element.name = element.data[nextIndex].label;
 
       this.expression.operator = element.value;
       console.log('TOGGLE: ', element, currentIndex, nextIndex);
@@ -235,7 +235,7 @@ export class ExpressionComponent implements OnInit {
     field: FieldInterface,
     fValue: string,
     valueOptions?: any[],
-    type?: number,
+    fType?: number,
     item?: any,
   ): any {
     console.log(
@@ -246,7 +246,7 @@ export class ExpressionComponent implements OnInit {
       ' valOptions ',
       valueOptions,
       ' type ',
-      type,
+      fType,
       ' item ',
       item,
     );
@@ -259,12 +259,12 @@ export class ExpressionComponent implements OnInit {
     if (valueOptions) {
       valueOption = valueOption;
     }
-    if (type !== undefined && field.valueOptions) {
-      if (field.label == 'Operator') {
+    if (fType !== undefined && field.valueOptions) {
+      if (field.name == 'Operator') {
         valueOption = field.valueOptions?.filter(
           (value: any, index: number) => {
             if (value.types && value.types.length > 0) {
-              if (value.types.includes(type)) {
+              if (value.types.includes(fType)) {
                 return true;
               } else {
                 return false;
@@ -286,21 +286,21 @@ export class ExpressionComponent implements OnInit {
         fValue = this.findMatchingKey(valueOption, fValue) as string;
         // console.log("New fvalue",fValue);
         item.operator = fValue;
-      } else if (!!item && field.label == 'Value') {
-        if (type == REV_TYPE_ENUM['BOOLEAN']) {
+      } else if (!!item && field.name == 'Value') {
+        if (fType == REV_TYPE_ENUM['BOOLEAN']) {
           fValue = this.findMatchingKey(valueOption || [], fValue) as string;
           item.value = fValue;
         } else if (
-          type == REV_TYPE_ENUM['SELECTION'] &&
+          fType == REV_TYPE_ENUM['SELECTION'] &&
           item.valueType == REV_TYPE_ENUM['INTEGER']
         ) {
           item.value = parseInt(fValue);
         } else if (
-          type == REV_TYPE_ENUM['ONE2MANY'] ||
-          type == REV_TYPE_ENUM['MANY2ONE'] ||
-          type == REV_TYPE_ENUM['MANY2MANY']
+          fType == REV_TYPE_ENUM['ONE2MANY'] ||
+          fType == REV_TYPE_ENUM['MANY2ONE'] ||
+          fType == REV_TYPE_ENUM['MANY2MANY']
         ) {
-          console.log('Find matching key for relational field', type);
+          console.log('Find matching key for relational field', fType);
           fValueObj = this.findMatchingKey(valueOption, fValue, true) as {
             key: string;
             label: string;
@@ -317,7 +317,7 @@ export class ExpressionComponent implements OnInit {
       ...field,
       valueOptions: valueOption,
       fValue: fValue,
-      type: type,
+      fType: fType,
       visibility: 2,
       theme: this.dropdownStyle,
     };
@@ -390,10 +390,10 @@ export class ExpressionComponent implements OnInit {
       item.value = '';
     }
     if (key == 'value') {
-      if (item.type == 1 || item.type == 2) {
+      if (item.fType == 1 || item.fType == 2) {
         item.value = parseFloat(item.value);
       } else if (
-        item.type == REV_TYPE_ENUM['SELECTION'] &&
+        item.fType == REV_TYPE_ENUM['SELECTION'] &&
         (item.valueType == REV_TYPE_ENUM['INTEGER'] ||
           item.valueType == REV_TYPE_ENUM['FLOAT'])
       ) {
@@ -411,15 +411,15 @@ export class ExpressionComponent implements OnInit {
     const field = this.existingFields.find((field) => field.key == item.field);
 
     item.valRepresentation =
-      EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION[field?.type] || '11';
-    item.type = field?.type;
+      EXPRESSION_VALUE_TYPE_VAL_REPRESENTATION[field?.fType] || '11';
+    item.fType = field?.fType;
     item.valueType = field.valueType;
     if (field?.valueOptions) {
       item.valueOptions = field.valueOptions;
       console.log('CHANGE ITEM field ', field, item);
     }
     if (
-      item.type == REV_TYPE_ENUM['SELECTION'] &&
+      item.fType == REV_TYPE_ENUM['SELECTION'] &&
       (item.valueType == REV_TYPE_ENUM['INTEGER'] ||
         item.valueType == REV_TYPE_ENUM['FLOAT'])
     ) {
@@ -441,8 +441,8 @@ export class ExpressionComponent implements OnInit {
           // projection: {
           listTable: {
             _id: 1,
-            label: 1,
-            query: 'state eq 0 and type in [0,1,2,3,4,5,6,7,8]',
+            name: 1,
+            query: 'state eq 0 and fType in [0,1,2,3,4,5,6,7,8]',
             // groupList: `${value.field} groupList ''`,
             //  [[value.field, 'groupList', '']],
           },
@@ -460,7 +460,7 @@ export class ExpressionComponent implements OnInit {
         result.result.data.listTable.forEach((option: any) => {
           const data = {
             key: option._id,
-            label: option.label,
+            label: option.name,
           };
           valueOptions.push(data);
         });

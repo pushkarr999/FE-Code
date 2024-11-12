@@ -54,7 +54,7 @@ export class AddWidgetModalComponent {
       'font-family': 'Poppins',
       stroke: '#326EE9 !important',
     },
-    label: 'Add',
+    name: 'Add',
     cta: {
       click: {
         type: 1,
@@ -90,7 +90,7 @@ export class AddWidgetModalComponent {
     // },
     valRepresentation: 2,
     fIcon: 'modalcross',
-    label: '',
+    name: '',
     visibility: 1,
     canEdit: false,
     stroke: false,
@@ -341,10 +341,10 @@ export class AddWidgetModalComponent {
     const userCredentials = this.commonService.getUserCredentials();
 
     let fieldData = {
-      type: 15,
+      fType: 15,
       dbConfig: {
         source: this.collection,
-        index: false,
+        idex: false,
         dbType: 0,
         primaryKey: '_id',
       },

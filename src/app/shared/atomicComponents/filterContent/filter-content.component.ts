@@ -95,7 +95,7 @@ export class FilterContentComponent implements OnChanges {
 
   saveFilterButton = {
     valRepresentation: 2,
-    label: 'Save Current Search',
+    name: 'Save Current Search',
     visible: {
       isVisible: true,
     },
@@ -108,7 +108,7 @@ export class FilterContentComponent implements OnChanges {
   };
   applyFilterButton = {
     valRepresentation: 2,
-    label: 'Apply Filter',
+    name: 'Apply Filter',
     visible: {
       isVisible: true,
     },
@@ -125,7 +125,7 @@ export class FilterContentComponent implements OnChanges {
   toggleElement = {
     key: 'toggleElement',
     fValue: '&',
-    label: '&',
+    name: '&',
     data: ['&', '||'],
   };
 
@@ -807,14 +807,14 @@ export class FilterContentComponent implements OnChanges {
     let parent: any;
     console.log('These are the types', data.type);
 
-    if (data.type == 14) {
+    if (data.fType == 14) {
       parent = this.filterChips;
     } else if (
-      ADD_SIDEBAR_PER_VIEW['search'][2].includes(data.type) &&
-      data.type != 13
+      ADD_SIDEBAR_PER_VIEW['search'][2].includes(data.fType) &&
+      data.fType != 13
     ) {
       parent = this.groupByChips;
-    } else if (data.type == 13) {
+    } else if (data.fType == 13) {
       this.clearAll();
 
       this.saved_value = data.value;
@@ -842,7 +842,7 @@ export class FilterContentComponent implements OnChanges {
       }
     }
 
-    if (parent != undefined && data.fValue !== undefined && data.type !== 13) {
+    if (parent != undefined && data.fValue !== undefined && data.fType !== 13) {
       console.log(
         '>>>>>>>>>>>>>',
         structuredClone(data),
@@ -850,7 +850,7 @@ export class FilterContentComponent implements OnChanges {
       );
       if (data.fValue == true) {
         //> checked
-        if (this.filterChips.length > 0 && data.type == 14) {
+        if (this.filterChips.length > 0 && data.fType == 14) {
           if (value != undefined) {
             console.log('value of saved query', structuredClone(data.fValue));
 
@@ -868,7 +868,7 @@ export class FilterContentComponent implements OnChanges {
             if (index > 0) {
               const tempToggleElement = structuredClone(this.toggleElement);
               tempToggleElement['fValue'] = mapping[value[index - 1]];
-              tempToggleElement['label'] = mapping[value[index - 1]];
+              tempToggleElement['name'] = mapping[value[index - 1]];
               tempToggleElement['key'] =
                 'toggleChip' + Math.floor(1000 + Math.random() * 9000);
               parent.push(structuredClone(tempToggleElement));
@@ -887,9 +887,9 @@ export class FilterContentComponent implements OnChanges {
         console.log('unchecked index', index);
 
         if (index >= 0) {
-          if (index != 0 && data.type == 14) {
+          if (index != 0 && data.fType == 14) {
             parent.splice(index - 1, 2);
-          } else if (index == 0 && data.type == 14) {
+          } else if (index == 0 && data.fType == 14) {
             parent.splice(index, 2);
           } else {
             parent.splice(index, 1);
@@ -1201,7 +1201,7 @@ export class FilterContentComponent implements OnChanges {
       | FieldInterface
       | {
           key: string;
-          label: string;
+          name: string;
           fValue: string;
           data: Array<string>;
           expr: { user: string };
@@ -1348,7 +1348,7 @@ export class FilterContentComponent implements OnChanges {
               ...field,
               value: saveOutput,
               // label: 'Saved search' + Math.floor(1000 + Math.random() * 90),
-              label: result.name,
+              name: result.name,
             };
             fieldViews['1240'].layout['x'] = 0;
             fieldViews['1240'].layout['y'] = y;
@@ -1394,7 +1394,7 @@ export class FilterContentComponent implements OnChanges {
     element.fValue = structuredClone(
       element.data.filter((d: string) => d !== element.fValue)[0],
     );
-    element.label = element.fValue;
+    element.name = element.fValue;
     element.data.unshift(structuredClone(element.fValue));
   }
 
@@ -1507,7 +1507,7 @@ export class FilterContentComponent implements OnChanges {
 
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
-      label: item.label,
+      name: item.name,
       '1240': {
         valRepresentation: 31,
         visibility: 0,

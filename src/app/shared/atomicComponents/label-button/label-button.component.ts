@@ -48,7 +48,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
     );
     this.buttonElement = {
       disabled: this.element.disabled,
-      label: this.element.value[0],
+      name: this.element.value[0],
       key: 'edit',
       theme: {
         stroke: 'none !important',
@@ -93,7 +93,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
     });
   }
   onClickAction() {
-    // if (this.selectedElement.type == 4) {
+    // if (this.selectedElement.fType == 4) {
     this.newDataSubscription = this.commonService
       .getCodeUpdate()
       .subscribe((newCode: any) => {
@@ -104,9 +104,9 @@ export class LabelButtonComponent implements ControlValueAccessor {
 
           //formatting
 
-          const updatedArray = newCode.map((item: { label: any; key: any }) => {
+          const updatedArray = newCode.map((item: { name: any; key: any }) => {
             return {
-              label: item.label,
+              name: item.name,
               key: item.key,
             };
           });

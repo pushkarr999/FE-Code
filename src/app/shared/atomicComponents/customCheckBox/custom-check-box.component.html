@@ -34,7 +34,7 @@
       [checked]="
         completeElement.fValue != undefined ? completeElement.fValue : false
       "
-      [name]="completeElement.label"
+      [name]="completeElement.name"
       [disabled]="
         isMagicModeEnabled || (!isMagicModeEnabled && !completeElement.canEdit)
       "
@@ -49,8 +49,8 @@
       [item]="{
         valRepresentation: 0,
         visibility: 1,
-        label: completeElement.label,
-        type: 0,
+        name: completeElement.name,
+        fType: 0,
         key: section.key,
         skipValidation: true,
         canEdit:

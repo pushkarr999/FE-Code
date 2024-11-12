@@ -40,8 +40,8 @@ export class ChipsComponent implements OnChanges {
     // };
     console.log('CHipssss', this.element, this.chips, this.tableInput);
 
-    if (this.element.label !== undefined && this.element.label?.length > 22) {
-      this.element.label = this.element.label.substring(0, 22) + '...';
+    if (this.element.name !== undefined && this.element.name?.length > 22) {
+      this.element.name = this.element.name.substring(0, 22) + '...';
     }
     if (this.chips.length == 0 && this.tableInput) {
       // this.chips = this.tableInput.split(',') || [];

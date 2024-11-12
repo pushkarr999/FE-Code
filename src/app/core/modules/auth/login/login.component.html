@@ -25,12 +25,12 @@
     <app-auth-button
       (click)="callLoginApi()"
       [isLoading]="isLoading"
-      [element]="{ label: 'Sign in', canEdit: true }"
+      [element]="{ name: 'Sign in', canEdit: true }"
     ></app-auth-button>
   </div>
   <app-auth-button
     class="signInWithLink"
     (click)="navigate('signInWithLink')"
-    [element]="{ label: 'Sign in with mail', canEdit: true, type: 'flat' }"
+    [element]="{ name: 'Sign in with mail', canEdit: true, type: 'flat' }"
   ></app-auth-button>
 </div>

@@ -1,12 +1,12 @@
 <div class="magicDropdownContainer">
   <label
     class="magicDropdownLabel"
-    *ngIf="element.label && element.label.length > 0"
+    *ngIf="element.name && element.name.length > 0"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
-    >{{ element.label
+    >{{ element.name
     }}<span
       class="magicDropdownLabel"
-      *ngIf="element.label && element.label.length > 0"
+      *ngIf="element.name && element.name.length > 0"
       >:</span
     ></label
   >

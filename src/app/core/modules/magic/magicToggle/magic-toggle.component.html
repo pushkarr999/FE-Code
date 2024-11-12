@@ -1,9 +1,8 @@
 <div class="toggleContainer">
   <label
     class="toggleLabel"
-    for="element.label"
     [ngClass]="{ 'disabled-label': !element.canEdit }"
-    for="element.label"
+    for="element.name"
     *ngIf="
       element &&
       ((element[1240] &&
@@ -12,11 +11,11 @@
         (element.visibility !== undefined &&
           element.visibility !== VISIBILITY_ENUM['VALUE']))
     "
-    >{{ element.label
+    >{{ element.name
     }}<span
       *ngIf="
-        element.label &&
-        element.label.length > 0 &&
+        element.name &&
+        element.name.length > 0 &&
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&

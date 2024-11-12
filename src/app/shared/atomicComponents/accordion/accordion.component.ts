@@ -108,9 +108,9 @@ export class AccordionComponent implements AfterViewInit {
   };
   rows: number = 1;
   item = [
-    { x: 0, y: 1, w: 12, h: 1, label: 'hello' },
-    { x: 0, y: 2, w: 12, h: 1, label: 'hi' },
-    { x: 0, y: 3, w: 12, h: 1, label: 'Sayonara' },
+    { x: 0, y: 1, w: 12, h: 1, name: 'hello' },
+    { x: 0, y: 2, w: 12, h: 1, name: 'hi' },
+    { x: 0, y: 3, w: 12, h: 1, name: 'Sayonara' },
   ];
   magicModeEnabled: boolean = true;
   listeningGridEvents: boolean = false;
@@ -365,14 +365,14 @@ export class AccordionComponent implements AfterViewInit {
               field,
               fieldView,
             );
-            if (field?.type == 12) {
+            if (field?.fType == 12) {
               let newClassStyles = '';
               // const newClassName = 'grid-stack-placeholder';
               newClassStyles = `
                   background: #E7F5E9;
                   border: none;
                   height: 32px !important;
-                  width:100% !important; 
+                  width:100% !important;
                   position: absolute !important;
                   left: 0 !important;
                 `;
@@ -595,7 +595,7 @@ export class AccordionComponent implements AfterViewInit {
     console.log('Element in accordion', this.element);
     // Test code
     // this.element.fIcon = 'devices';
-    // this.element.label = 'Default Label';
+    // this.element.name = 'Default Label';
 
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
@@ -863,11 +863,11 @@ export class AccordionComponent implements AfterViewInit {
                 action: 'create',
               };
             } else if (dropId == 'existingField') {
-              let label = previousWidget.el?.getAttribute('label');
+              let name = previousWidget.el?.getAttribute('name');
               let key = previousWidget.el?.getAttribute('key');
               let id = previousWidget.el?.getAttribute('field_id');
               item = {
-                label,
+                name,
                 action: 'existingFields',
                 key,
                 _id: id,
@@ -998,7 +998,7 @@ export class AccordionComponent implements AfterViewInit {
           orgs_id: userCredentials.orgId,
           users_id: userCredentials.userId,
           roles_id: userCredentials.roleId,
-          name: result.label,
+          name: result.name,
           key: result.key,
           dbType: dbTypeVar,
           collectionType: typeVar,
@@ -1367,7 +1367,7 @@ export class AccordionComponent implements AfterViewInit {
       collection: 'fieldviews',
       action: 1,
     };
-    if (field.type == 12) {
+    if (field.fType == 12) {
       data.data[0].view = {
         ...data.data[0].view,
         cta: {
@@ -1652,7 +1652,7 @@ export class AccordionComponent implements AfterViewInit {
     //! CAN BE OPTIMIZED
     let fieldViews: FieldInterface = {
       valRepresentation: 0,
-      label: item.label,
+      name: item.name,
       '1240': {
         valRepresentation: 0,
 

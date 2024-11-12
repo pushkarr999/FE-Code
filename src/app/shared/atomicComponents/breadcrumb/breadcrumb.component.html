@@ -3,7 +3,7 @@
     <span class="crumbText">
       <mat-icon
         class="breadcrumbIcon"
-        *ngIf="item.label != '...' && item.url != ''"
+        *ngIf="item.name != '...' && item.url != ''"
         [svgIcon]="getIcon(item, i)"
       ></mat-icon>
       <a
@@ -15,11 +15,11 @@
               : 'accordionCrumb'
         "
         (click)="onClick(item, i, 'visible')"
-        [matMenuTriggerFor]="item.label == '...' ? menu : null"
+        [matMenuTriggerFor]="item.name == '...' ? menu : null"
         >{{
-          item.label && item.label.length > 25
-            ? (item.label | slice: 0 : 22) + "..."
-            : item.label
+          item.name && item.name.length > 25
+            ? (item.name | slice: 0 : 22) + "..."
+            : item.name
         }}</a
       >
       <mat-icon
@@ -41,9 +41,9 @@
             [svgIcon]="getIcon(element, 0)"
           ></mat-icon>
           <a class="hiddenCrumbs">{{
-            element.label && element.label.length > 25
-              ? (element.label | slice: 0 : 22) + "..."
-              : element.label
+            element.name && element.name.length > 25
+              ? (element.name | slice: 0 : 22) + "..."
+              : element.name
           }}</a>
         </div>
       </mat-menu>

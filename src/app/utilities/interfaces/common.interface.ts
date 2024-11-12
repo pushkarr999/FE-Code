@@ -15,6 +15,7 @@ export interface IGroupBy {
   count: number;
   value: number | string;
   label: string | number;
+  name: string | number;
   check: boolean;
   g_id: string;
   index: number;

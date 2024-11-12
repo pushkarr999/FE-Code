@@ -22,7 +22,7 @@ import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interfa
 import { areObjectsEqual } from 'src/app/utilities/helpers';
 
 export interface BreadCrumb {
-  label?: string;
+  name?: string;
   url?: string;
 }
 
@@ -257,7 +257,7 @@ export class BreadcrumbComponent implements OnInit, OnChanges {
       !areObjectsEqual(this.lastCrumb.params, item.params),
     );
     if (
-      item.label != '...' &&
+      item.name != '...' &&
       (this.lastCrumb.url != item.url ||
         !areObjectsEqual(this.lastCrumb.params, item.params))
     ) {

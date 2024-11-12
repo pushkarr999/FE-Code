@@ -21,7 +21,7 @@
         <app-icon [element]="appIcon"></app-icon>
         <!-- (click)="callCta(element)" -->
         <p class="panelTitle" [ngClass]="element.fValue ? 'expanded' : ''">
-          {{ element.label }}
+          {{ element.name }}
         </p>
         <app-icon
           class="openIcon"
@@ -133,7 +133,7 @@
             (click)="callCta(child.value)"
             [ngClass]="child.value.stroke ? 'strokeClass' : 'iconRegular'"
           >
-            {{ child.value.label }}
+            {{ child.value.name }}
           </p>
         </ng-container>
       </div> -->
@@ -145,7 +145,7 @@
     <div *ngIf="element!==undefined" class="formHeaderHC expansionHeader">
     <div class="expansionPanelIcon"><mat-icon [svgIcon]="'accordion'"></mat-icon></div>
     <app-icon [element]="appIcon"></app-icon>
-    <p class="formTitleNew" [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'">{{ element.label}}</p>
+    <p class="formTitleNew" [ngClass]="element.stroke ? 'strokeClass' : 'iconRegular'">{{ element.name}}</p>
     <div class="formIcons">
       <mat-icon [svgIcon]="'upArrowActive'" ></mat-icon>
     </div>

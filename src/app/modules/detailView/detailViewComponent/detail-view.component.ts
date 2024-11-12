@@ -80,6 +80,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   resourceId!: string;
   viewMapKey!: string;
   collection!: string;
+  collectionId!: string;
   genericContainerHeight: number = 0;
   getFieldViewIds: any;
   isMagicModeEnabled: boolean = false;
@@ -285,6 +286,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.isWorkflow = true;
         }
       }
+      if (params['collectionId'] != undefined) {
+        this.collectionId = params['collectionId'];
+      }
       if (!this.isMagicModeEnabled) {
         this.socketConnected = this.socketService.connect(
           this.commonService,
@@ -311,10 +315,15 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             this.getViewMap('00000000', true, false, true);
             this.getViewMap(this.resourceType, false, false, true);
           } else {
+            const qParams = this.activatedRoute.snapshot.queryParams;
+
             this.route.navigate(['list'], {
               queryParams: {
-                collection: this.collection,
                 key: this.navigationKey,
+                collection: qParams['collection'],
+
+                collectionId: qParams['collectionId'],
+                tabId: qParams['tabId'],
               },
             });
           }
@@ -462,15 +471,13 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      actionType: 2,
-      source: this.collection,
+      source: this.collectionId,
       viewType: 2,
     };
 
     if (getViewMapFromToggle == undefined) data['resourceId'] = this.resourceId;
 
     if (type != undefined && type.length > 0) {
-      data['actionType'] = 3;
       data['type'] = type;
     }
     console.log('isMagicModeEnabled ', this.isMagicModeEnabled);
@@ -514,7 +521,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     let genericData: any = {};
     let fetchGenericViewMap = false;
     result.result.viewmaps.forEach((data: any) => {
-      if (data.source != 'widgets') {
+      if (data.viewType != 4) {
         numberOfDetailViewMaps += 1;
       }
     });
@@ -537,17 +544,17 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
       console.log('$complete VIewmap ', data);
       if (
-        data.type !== '00000000' &&
+        data.vType !== '00000000' &&
         data.viewType != 4 &&
         data.resourceId == undefined
       ) {
         completeViewMap = data;
         this.viewMapId = data._id;
-        this.viewMapType = data.type;
+        this.viewMapType = data.vType;
         this.entireTypeViewMap = structuredClone(data);
-        this.viewMapTypes[1] = { _id: data.type };
+        this.viewMapTypes[1] = { _id: data.vType };
       } else if (
-        data.type == '00000000' &&
+        data.vType == '00000000' &&
         data.viewType != 4 &&
         (data.resourceId == undefined ||
           (data.resourceId && data.resourceId == '00000000'))
@@ -575,7 +582,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         };
       }
     });
-    console.log('$complete VIewmap final', completeViewMap);
+    console.log('$complete VIewmap ', completeViewMap);
 
     if (completeViewMap != undefined) {
       let viewMapIds: any = [];
@@ -642,7 +649,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       // departments_id: '00000001',
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      actionType: 2,
       source: this.collection,
       viewType: 2,
       resourceId: this.resourceId,
@@ -851,10 +857,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             const navbarPolicyBody =
               this.commonService.getNavbarPolicy()['body'];
             const field = findObjectByKey(navbarPolicyBody, this.navigationKey);
-            // this.genericdata['label'] = 'Add ' + field.label;
-            // this.genericdata['name'] = 'Add ' + field.label;
+            // this.genericdata['name'] = 'Add ' + field.name;
+            // this.genericdata['name'] = 'Add ' + field.name;
             // this.genericdata['name'] = 'Add Record';
-            // this.genericdata['label'] = 'Add Record ';
+            // this.genericdata['name'] = 'Add Record ';
 
             console.log(
               'NAVIGATION KEY: ',
@@ -880,7 +886,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           this.commonService.setMagicModeLoaderListener(false);
         }
-        console.log('');
+        console.log('ADDINGAFECTE');
         addAffectee(this.commonService);
 
         //!THIS IS NOW FOR WIDGETS AND CANVAS
@@ -889,11 +895,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           //! ASSUMING WIDGET TYPE 109
           this.widgetFieldsInCommon = result.result.fields.filter(
-            (obj: any) => obj.type == 109,
+            (obj: any) => obj.fType == 109,
           );
 
           this.widgetCardFieldsInCommon = result.result.fields.filter(
-            (obj: any) => obj.type == 15,
+            (obj: any) => obj.fType == 15,
           );
           console.log(
             '$widget Fields ',
@@ -1002,11 +1008,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           //! ASSUMING WIDGET TYPE 109
           this.widgetFieldsInType = result.result.fields.filter(
-            (obj: any) => obj.type == 109,
+            (obj: any) => obj.fType == 109,
           );
 
           this.widgetCardFieldsInType = result.result.fields.filter(
-            (obj: any) => obj.type == 15,
+            (obj: any) => obj.fType == 15,
           );
           console.log(
             '$widget Fields ',
@@ -1506,7 +1512,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.route.navigate(['/list'], {
                   queryParams: {
                     collection: qParams['collection'],
-                    key: qParams['key'],
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                    // key: qParams['key'],
                   },
                 });
               }
@@ -1608,7 +1616,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
                 this.route.navigate(['/list'], {
                   queryParams: {
                     collection: qParams['collection'],
-                    key: qParams['key'],
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
                   },
                 });
               }

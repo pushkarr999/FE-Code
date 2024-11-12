@@ -102,7 +102,7 @@ export class TextareaComponent implements ControlValueAccessor {
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
-          key: this.element.label,
+          key: this.element.name,
           aceType: 'javascript',
           // theme: '{xyz:abcd}',
           theme: this.element.fValue,
@@ -126,7 +126,7 @@ export class TextareaComponent implements ControlValueAccessor {
         data: {
           buttonLabel: 'Save',
           buttonIcon: 'save',
-          key: this.element.label,
+          key: this.element.name,
           aceType: 'javascript',
           // theme: '{xyz:abcd}',
           theme: this.element.fValue,
@@ -155,7 +155,7 @@ export class TextareaComponent implements ControlValueAccessor {
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
-        key: this.element.label,
+        key: this.element.name,
         aceType: 'json',
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
@@ -282,7 +282,7 @@ export class TextareaComponent implements ControlValueAccessor {
         },
         valRepresentation: 28,
         fIcon: 'devices',
-        label: 'Devices',
+        name: 'Devices',
         cta: {
           click: {
             type: 1,
@@ -321,7 +321,7 @@ export class TextareaComponent implements ControlValueAccessor {
         },
       },
       _id: '00000002',
-      label: 'Fields',
+      name: 'Fields',
       placeholder: '',
       valueType: 0,
       valueOptions: [{}],
@@ -346,7 +346,7 @@ export class TextareaComponent implements ControlValueAccessor {
           expr: '',
         },
       },
-      update: {
+      updt: {
         updateSource: 0,
         sendToDevice: false,
         condition: {
@@ -355,7 +355,7 @@ export class TextareaComponent implements ControlValueAccessor {
         },
       },
       onDelete: {
-        type: 0,
+        dType: 0,
         value: null,
       },
       validation: [],
@@ -365,14 +365,14 @@ export class TextareaComponent implements ControlValueAccessor {
       },
       realTimeUpdate: true,
       getSource: 0,
-      type: 0,
+      fType: 0,
       copyValue: true,
       help: 'This is code',
       relation: {},
       dbConfig: {
         dbType: 0,
         source: 'some source',
-        index: false,
+        idex: false,
       },
       orgs: [
         {
@@ -513,7 +513,7 @@ export class TextareaComponent implements ControlValueAccessor {
           data: {
             buttonLabel: 'Save',
             buttonIcon: 'save',
-            key: this.element.label,
+            key: this.element.name,
             aceType: 'javascript',
             // theme: '{xyz:abcd}',
             theme: this.element.fValue,
@@ -595,7 +595,7 @@ export class TextareaComponent implements ControlValueAccessor {
       data: {
         buttonLabel: 'Save',
         buttonIcon: 'save',
-        key: this.element.label,
+        key: this.element.name,
         aceType: 'scss',
         // theme: '{xyz:abcd}',
         theme: this.element.fValue,
