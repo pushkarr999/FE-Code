@@ -103,6 +103,30 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
     console.log('writeValuecalled', input);
     if (input && input != null) {
       this.element.fValue = input;
+      if (
+        this.element.type == REV_TYPE_ENUM['SELECTION'] &&
+        this.element.fValue == null
+      ) {
+        this.element.fValue = [];
+        console.log(
+          'fvalueset',
+          this.element.fValue,
+          this.element.valueOptions,
+        );
+      } else if (
+        this.element.type == REV_TYPE_ENUM['SELECTION'] &&
+        this.element.fValue != null &&
+        this.element.valueOptions
+      ) {
+        this.checkboxStatus = this.element?.valueOptions.map((item) =>
+          this.element.fValue.includes(item.key),
+        );
+        console.log(
+          'fvalueset forvalue',
+          this.element.fValue,
+          this.checkboxStatus,
+        );
+      }
     }
   }
 

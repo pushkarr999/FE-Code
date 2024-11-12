@@ -1390,6 +1390,40 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.commonService,
     );
 
+    /**
+     * While adding record or resource we are adding title and hiding fetch button
+     */
+    if (this.resourceId === 'addRecord' || this.resourceId === 'addResource') {
+      Object.keys(this.genericGridsterPolicy['header']).forEach((gheader) => {
+        if (this.genericGridsterPolicy['header'][gheader].key === 'name') {
+          if (this.resourceId === 'addRecord') {
+            this.genericGridsterPolicy['header'][gheader].fValue = 'Add Record';
+            this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+              'Add Record';
+          } else {
+            const selectTypeElement =
+              this.commonService.getselectElementForAddResource();
+            this.genericGridsterPolicy['header'][gheader].fValue =
+              `Add ${selectTypeElement?.label}`;
+            this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+              `Add ${selectTypeElement?.label}`;
+          }
+        } else if (
+          this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
+          (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
+        ) {
+          this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+            false;
+          this.genericGridsterPolicy['header'][gheader][
+            '1240'
+          ].visible.isVisible = false;
+          this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
+            false;
+          this.genericGridsterPolicy['header'][gheader].isVisible = false;
+        }
+      });
+    }
+
     this.genericGridsterPolicy['body'] = structuredClone(
       this.genericViewMap.body,
     ) as any;
@@ -1530,6 +1564,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           );
         }
         console.log('Add Record has been called', updateFields);
+      } else {
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], 'No data to save', 'write'),
+        );
       }
     } else {
       this.globalSubmit(element);
@@ -1632,6 +1671,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             },
           );
         }
+      } else {
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], 'No data to save', 'write'),
+        );
       }
     } else {
       this.globalSubmit(element);

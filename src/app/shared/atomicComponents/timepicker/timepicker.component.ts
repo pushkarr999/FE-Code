@@ -342,6 +342,10 @@ export class TimepickerComponent implements ControlValueAccessor {
   }
   writeValue(input: any) {
     this.element.fValue = input;
+    if (input < 86401) {
+      this.timeInput = input;
+      this.calcTime();
+    }
   }
 
   onChange = (input: any) => {};

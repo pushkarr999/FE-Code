@@ -81,6 +81,7 @@
       (input)="inputChanges($event)"
       [disabled]="magicModeEnabled || !element.canEdit"
       [placeholder]="element.placeHolder || ''"
+      [(ngModel)]="element.fValue"
       >{{ element.fValue }}</textarea
     >
     <!-- <div *ngIf="element['1240'].valRepresentation==28" class="textArea abc" (click)="openModal()"> -->

@@ -348,7 +348,11 @@ export class FilterComponent {
       });
     this.filter = this.commonService.getFilter();
 
-    if (!!this.filter && this.filter['searchText'] != undefined) {
+    if (
+      this.element.page_type != 'modal' &&
+      !!this.filter &&
+      this.filter['searchText'] != undefined
+    ) {
       this.element.fValue = this.filter['searchText'];
     }
     this.savedFilter = this.filter;

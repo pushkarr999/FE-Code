@@ -164,6 +164,7 @@ export class CommonService {
   private changeTabHeight = new Subject<FieldInterface>();
   private selectElementForAddResource: { key: string; name: string } | null =
     null;
+  private userVerified = false;
 
   setWidgetInformation(widgetInformation: any) {
     this.widgetInformation = widgetInformation;
@@ -675,6 +676,10 @@ export class CommonService {
     return this.authDetail;
   }
 
+  resetAuthDetail() {
+    this.authDetail = null;
+  }
+
   getAccessToken() {
     return this.accessToken;
   }
@@ -1021,5 +1026,13 @@ export class CommonService {
 
   getselectElementForAddResource() {
     return this.selectElementForAddResource;
+  }
+
+  setUserVerified(uVerfied: boolean) {
+    this.userVerified = uVerfied;
+  }
+
+  getUserVerified() {
+    return this.userVerified;
   }
 }

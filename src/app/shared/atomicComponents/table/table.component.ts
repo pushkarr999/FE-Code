@@ -1364,20 +1364,24 @@ export class TableComponent implements OnChanges, AfterViewInit {
           fV[col.key as string] = valueReturn;
         });
         // console.log('EAZH TABLE ROW ', fV, index,this.element?.tempfValue[index]);
-        if(this.element?.tempfValue && Array.isArray(this.element.tempfValue) && index < this.element.tempfValue.length){
-        const socket = this.socketService.connect(
-          this.commonService,
-          this.collection,
-          this.element.tempfValue[index]._id,
-          this.element.tempfValue[index],
-          fV,
-          this.columns,
-        );
-        this.socketsConnected.push({
-          socket: socket,
-          _id: this.element.tempfValue[index]._id,
-        });
-      }
+        if (
+          this.element?.tempfValue &&
+          Array.isArray(this.element.tempfValue) &&
+          index < this.element.tempfValue.length
+        ) {
+          const socket = this.socketService.connect(
+            this.commonService,
+            this.collection,
+            this.element.tempfValue[index]._id,
+            this.element.tempfValue[index],
+            fV,
+            this.columns,
+          );
+          this.socketsConnected.push({
+            socket: socket,
+            _id: this.element.tempfValue[index]._id,
+          });
+        }
       });
     }
 
