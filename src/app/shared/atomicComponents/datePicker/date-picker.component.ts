@@ -41,8 +41,8 @@ export class DatePickerComponent implements ControlValueAccessor {
   formattedDateTime: string = '';
   validatedDate: boolean = true;
 
-  public dateTimeInput!: Date;
-  public dateTimePicker!: Date;
+  public dateTimeInput!: Date| null;
+  public dateTimePicker!: Date | null;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
 
   @ViewChild('dateDialog') menu: any;
@@ -120,7 +120,7 @@ export class DatePickerComponent implements ControlValueAccessor {
       );
 
       //setting only the date without affecting original time
-      if (this.dateTimeInput != undefined) {
+      if (this.dateTimePicker && this.dateTimeInput != undefined) {
         this.dateTimeInput.setFullYear(
           this.dateTimePicker.getFullYear(),
           this.dateTimePicker.getMonth(),
@@ -129,6 +129,7 @@ export class DatePickerComponent implements ControlValueAccessor {
 
         this.dateTimePicker = this.dateTimeInput;
       } else {
+        if(this.dateTimePicker)
         this.dateTimeInput = this.dateTimePicker;
       }
 
@@ -193,7 +194,15 @@ export class DatePickerComponent implements ControlValueAccessor {
 
     const expectedLength = 10;
     const formatRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
-    if (date.length == expectedLength && formatRegex.test(date)) {
+
+
+    if(date.length==0){
+      this.validatedDate = true;
+      this.dateTimeInput = null
+      this.dateTimePicker = null;
+      console.log('inside emptydate',structuredClone(this.dateTimePicker))
+    }
+    else if (date.length == expectedLength && formatRegex.test(date) && this.isValidDate(date)) {
       this.validatedDate = true;
       // Split the date and time components
       let [day, month, year] = date.split('/').map(Number);
@@ -296,4 +305,34 @@ export class DatePickerComponent implements ControlValueAccessor {
       console.error('Invalid numeric values in date or time');
     }
   }
+
+  isValidDate(dateStr: string): boolean {
+    // Regular expression to check the basic format and days valid for each month
+    const regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(\d{4})$/;
+    
+    // If the regex doesn't match, return false (invalid format)
+    const match = dateStr.match(regex);
+    if (!match) return false;
+  
+    // Extract the day, month, and year from the matched string
+    const [, day, month, year] = match;
+    
+    // Convert to numbers
+    const dayInt = +day;
+    const monthInt = +month;
+    const yearInt = +year;
+  
+    // Function to calculate the number of days in a given month
+    const daysInMonth = (m: number, y: number): number => {
+      return m === 2
+        ? (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28 // February leap year check
+        : [31, 30, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];    // Other months
+    };
+  
+    // Validate day range for the specific month
+    if (dayInt > daysInMonth(monthInt, yearInt)) return false;
+  
+    return true; // The date is valid
+  }
+  
 }

@@ -1069,12 +1069,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.getCompleteViewMapSubscription = this.commonService
       .getCompleteViewMap()
       .subscribe((completeViewMap: any) => {
+        if(completeViewMap?.sort){}
         let sort = completeViewMap.sort;
-        console.log('!! response from read viewMap in ', sort);
+        console.log('!! response from read viewMap in ', sort,completeViewMap);
         // Split the string by spaces
         let sortBy = '';
         let sortOrder = '';
-        if (sort && sort != undefined) {
+        if (sort && sort != undefined && typeof sort == 'string') {
           let parts = sort.split(' ');
 
           // Extract the left part and the right part
@@ -1082,6 +1083,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           sortOrder = parts[parts.length - 1]; // "1"
         }
         this.completeViewMap = completeViewMap;
+        console.log('gotNewViewmap',completeViewMap,this.ViewMapArray);
         this.ViewMapArray.push(completeViewMap);
         this.viewMapTabProperties.forEach((field) => {
           if (field.key == 'name') {
@@ -1203,8 +1205,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               this.selectedElement._id = this.selectedElement['field_id'];
             }
             if (
-              element.field.key == 'check' &&
-              this.router.url.includes('list?')
+              this.router.url.includes('list?') && 
+              (element.field.key == 'check' || element.field.key == '_id')
             ) {
               this.disableDelete = true;
             } else {
@@ -2072,7 +2074,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           fields.key != null &&
           fields.key != this.selectedElement.key
         ) {
-          console.log('$KEYUPDATED ', fields.key, this.selectedElement.key);
+          console.log('$KEYUPDATED ', fields.key, this.selectedElement.key,this.ViewMapArray);
           this.selectedElement.key = fields.key; //Add this, needed for setting new key for selected element after updating
           let currentViewMap = this.findViewMapbyFieldId(
             this.ViewMapArray,
@@ -2305,6 +2307,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               isCanvas = true;
             }
           }
+
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }

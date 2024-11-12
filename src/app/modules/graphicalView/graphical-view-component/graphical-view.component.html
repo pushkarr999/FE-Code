@@ -28,7 +28,7 @@
     ></app-ui-builder>
   </div>
   <mat-icon
-    *ngIf="widgetCardFields?.length == 0 && !isBodyLoading"
+    *ngIf="(widgetCardFields?.length == 0 && !isBodyLoading) || isEmpty"
     [svgIcon]="'noData'"
     class="emptyPage"
   ></mat-icon>

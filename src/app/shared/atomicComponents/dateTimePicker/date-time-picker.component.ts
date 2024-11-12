@@ -42,8 +42,8 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     canEdit: true,
     fValue: '',
   };
-  public dateTimeInput!: Date;
-  public dateTimePicker!: Date;
+  public dateTimeInput!: Date| null;
+  public dateTimePicker!: Date|null;
   formattedDateTime: string = '';
 
   @ViewChild('dateDialog') menu: any;
@@ -200,6 +200,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
           console.log('Timepicker component not found');
         }
 
+        if(this.dateTimePicker)
         this.dateTimeInput = structuredClone(this.dateTimePicker);
         this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
         // this.showDatepicker = false;
@@ -256,12 +257,18 @@ export class DateTimePickerComponent implements ControlValueAccessor {
 
     const expectedLength = 23;
     const formatRegex =
-      /^(\d{2})\/(\d{2})\/(\d{4}), (0[1-9]|1[0-2]):(0[0-9]|[1-5][0-9]):(0[0-9]|[1-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
-    console.log('emptydate', date, date.length == 0);
-    if (date.length == 0) {
-      this.validatedDate = true;
-      console.log('inside emptydate');
-    } else if (date.length == expectedLength && formatRegex.test(date)) {
+      // /^(\d{2})\/(\d{2})\/(\d{4}), (0[1-9]|1[0-2]):(0[0-9]|[1-5][0-9]):(0[0-9]|[1-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
+      /^([0-2][1-9]|3[01])\/(0[1-9]|1[0-2])\/(\d{4}), (0[1-9]|1[0-2]):(0[0-9]|[1-5][0-9]):(0[0-9]|[1-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/
+
+      console.log('emptydate',date,date.length == 0)
+    if(date.length==0){
+        this.validatedDate = true;
+        this.dateTimeInput = null;
+        this.dateTimePicker = null;
+        this.timeElement.fValue = null
+        console.log('inside emptydate')
+      }
+    else if (date.length == expectedLength && formatRegex.test(date) && this.isValidDateTime(date)) {
       this.validatedDate = true;
       // Split the date and time components
       this.formattedDateTime = date;
@@ -418,6 +425,30 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   utcToEpoch(dateString: string) {
     const date = new Date(dateString);
     return Math.floor(date.getTime() / 1000);
+  }
+
+
+
+  isValidDateTime(dateTimeStr: string): boolean {
+    // Regular expression to check basic format
+    const regex = /^([0-2][1-9]|3[01])\/(0[1-9]|1[0-2])\/(\d{4}), (0[1-9]|1[0-2]):([0-5][0-9]):([0-5][0-9]) ([Aa][Mm]|[Pp][Mm])$/;
+  
+    // If the regex doesn't match, return false
+    const match = dateTimeStr.match(regex);
+    if (!match) {
+      return false; // If match is null, the format is invalid
+    }
+  
+    // Extract components from the matched string
+    const [, day, month, year, hour, minute, second, period] = match;
+  
+    // Function to calculate the number of days in a month (including leap year check)
+    const daysInMonth = (m: number, y: number) => m === 2 ? ((y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28) : [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  
+    // Validate the date and time components
+    return +month >= 1 && +month <= 12 && +day >= 1 && +day <= daysInMonth(+month, +year) && 
+           +hour >= 1 && +hour <= 12 && +minute < 60 && +second < 60 && 
+           (period.toUpperCase() === 'AM' || period.toUpperCase() === 'PM');
   }
 
   // checkDateFormatAndLength(dateString: string) {

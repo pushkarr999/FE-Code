@@ -294,3 +294,8 @@
     font-family: "Poppins";
   }
 }
+
+
+body.gridstack-dragging {
+  cursor: move !important;
+}

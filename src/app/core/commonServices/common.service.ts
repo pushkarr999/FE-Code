@@ -81,6 +81,7 @@ export class CommonService {
     fieldViews: [],
     data: {},
   };
+  widgetInformation!:any
   // selectedOrgId!: string;
   // userId!: string;
   // roleId!: string;
@@ -92,6 +93,7 @@ export class CommonService {
   private codeUpdateListener = new Subject<any>();
   private filterMenuListener = new Subject<any>();
   private magicModeLoaderListener = new Subject<any>();
+  private widgetDataSubscriptionListener =new Subject<any>();
   private applyFilterListener = new Subject<any>();
   private deleteFilterListener = new Subject<any>();
   private checkBoxListener = new Subject<any>();
@@ -163,6 +165,15 @@ export class CommonService {
   private selectElementForAddResource: { key: string; label: string } | null =
     null;
 
+
+  setWidgetInformation(widgetInformation:any){
+    this.widgetInformation = widgetInformation;
+  }
+
+  getWidgetInformation(){
+    return this.widgetInformation
+  }
+
   setWidgetPolicies(policies: any) {
     for (let obj in policies) {
       if (this.widgetPolicies[obj] == undefined) {
@@ -216,15 +227,22 @@ export class CommonService {
   setWidgetData(data: any) {
     for (let obj in data) {
       if (this.widgetData[obj] == undefined) {
-        console.log('$widgetData ', data[obj]);
         this.widgetData[obj] = data[obj];
       }
     }
+    console.log('$setwidgetData ', data, this.widgetData);
     // this.widgetData = data;
+  }
+  setWidgetDataSubscription(data: any) {
+    console.log("$Setting widget data ",data)
+    this.widgetDataSubscriptionListener.next(data)
+  }
+  getWidgetDataSubscription(){
+    return this.widgetDataSubscriptionListener.asObservable()
   }
 
   getWidgetData() {
-    console.log('$getWidgetData  ', this.widgetData);
+    // console.log('$getWidgetData  ', this.widgetData);
 
     return this.widgetData;
   }
@@ -671,6 +689,7 @@ export class CommonService {
   }
 
   setCompleteViewMap(completeViewMap: any) {
+    console.log('newviewmap in common', completeViewMap);
     this.viewMap = completeViewMap.view;
     this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);

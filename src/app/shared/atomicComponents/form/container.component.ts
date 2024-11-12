@@ -467,6 +467,7 @@ export class ContainerComponent {
                       console.log('!! response from updateAPI', result);
                       this.grid.removeWidget(widget);
                       this.commonService.setCompleteViewMap(result.data);
+                      console.log('setting newviewmap from container delete',result.data,'help',result)
                       //delete space from container
                       this.onDeleteContainerItems(element._id);
                       this.commonService.changePage(0);
@@ -1565,6 +1566,7 @@ export class ContainerComponent {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         console.log('!! response from updateAPI', result);
+        console.log('setting newviewmap from container',result.data)
         this.commonService.setCompleteViewMap(result.data);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         this.child[id] = newField;

@@ -2,13 +2,22 @@ import { Component, Input } from '@angular/core';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
 
 @Component({
   selector: 'app-radio-button',
   templateUrl: './radio-button.component.html',
   styleUrls: ['./radio-button.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: RadioButtonComponent,
+    },
+  ],
 })
-export class RadioButtonComponent {
+export class RadioButtonComponent implements ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
   @Input() element: FieldInterface = {
     label: 'mainLabel',
@@ -32,6 +41,7 @@ export class RadioButtonComponent {
     // this.element.fValue = value;
   }
   writeValue(input: any) {
+    if(input && input != null )
     this.element.fValue = input;
   }
 
@@ -40,6 +50,9 @@ export class RadioButtonComponent {
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
+
+
+  registerOnTouched(onTouched: any) {}
 
   // toggleRadio(event: Event){
   //   event.stopPropagation();

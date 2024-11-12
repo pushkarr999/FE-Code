@@ -90,19 +90,24 @@
         element.valRepresentation == 8) &&
       chips != undefined &&
       chips.length > 0
+      &&
+      element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !=
+            VISIBILITY_ENUM['LABEL']) ||
+          (element.visibility !== undefined &&
+            element.visibility !=
+              VISIBILITY_ENUM['LABEL']))
+
     "
   >
     <div
       *ngFor="let chip of chips"
       class="custom-chips"
       [ngClass]="{
-        hovered: isHovered && element['1240']?.valRepresentation != 8,
-        active: isActive && element['1240']?.valRepresentation != 8,
+        stateDisabled: element['1240']?.valRepresentation == 8,
       }"
-      (mouseover)="isHovered = true"
-      (mouseout)="isHovered = false"
-      (mousedown)="isActive = true"
-      (mouseup)="isActive = false"
     >
       <mat-icon
         class="iconStyle onlineIcon"

@@ -1140,9 +1140,9 @@ export const DEFAULT_WIDGET_DIMENSIONS: any = {
   '00000003': {
     rows: 3,
     cols: 3,
-    minCols: 4,
+    minCols: 3,
     maxCols: 12,
-    minRows: 4,
+    minRows: 3,
     maxRows: 12,
   },
   default: {
@@ -1399,7 +1399,7 @@ export const API_FAIL = [400, 401, 402, 403, 404, 405, 406, 408, 409, 410, 429];
 export const DEFAULT_WIDGET_DIMENSIONS_RESTRICTIONS: widgetLayout = {
   minCols: 4,
   maxCols: 12,
-  minRows: 4,
+  minRows:4,
   maxRows: 12,
   x: 0,
   y: 0,

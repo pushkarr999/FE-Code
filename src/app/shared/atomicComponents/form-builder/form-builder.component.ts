@@ -1923,6 +1923,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         //console.log('!! response from updateAPI', result);
+        console.log('setting newviewmap from form',result.data)
+        // this.commonService.setCompleteViewMap(result.data);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         if (this.gridsterPolicy !== undefined) {
           this.gridsterPolicy[id] = newField;
@@ -2192,13 +2194,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       for (let item of this.fieldsFormArray.value) {
         let currKey;
         currKey = Object.keys(item)[0];
-        // //console.log(
-        //   'Current key ',
-        //   currKey,
-        //   ' items key ',
-        //   item,
-        //   item[currKey],
-        // );
+        console.log(
+          'Current key ',
+          currKey,
+          ' items key ',
+          item,
+          item[currKey],
+          this.fieldsFormArray
+        );
         if (currKey && item[currKey] != undefined) {
           for (const policyKey in this.gridsterPolicy) {
             if (this.gridsterPolicy[policyKey].key === currKey) {
@@ -2688,9 +2691,9 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
       );
-      console.log('Old value of form ', this.oldValue);
       const oldValue = mergeArrayOfObjects(this.oldValue);
       const returnValue = getPartialEditValue(newValue, oldValue);
+      console.log('Old value of form ', this.oldValue,newValue,returnValue);
 
       item.fValue = returnValue;
 

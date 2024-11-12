@@ -76,6 +76,7 @@
     <mat-radio-group
       class="options"
       [(ngModel)]="element.fValue"
+      (change)="valueChanged(element.fValue)"
       *ngIf="element.type != 0"
     >
       <mat-radio-button

@@ -149,6 +149,7 @@
     </div>
   </ng-container>
 </div>
+
 <div class="rendererBody" [id]="policy._id + 'rendererBody'">
   <div [id]="policy._id + 'body'" class="grid-stack">
     <ng-container
@@ -199,4 +200,7 @@
       </div>
     </ng-container>
   </div>
+</div>
+<div *ngIf="isLoading" class="overlayContainer">
+  <div class="overlayLoader"></div>
 </div>

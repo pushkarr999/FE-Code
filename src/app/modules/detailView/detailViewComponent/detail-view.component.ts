@@ -140,7 +140,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     disableResize: true,
     cellHeight: 16,
     margin: 0,
-    float: false,
+    float: true,
     minRow: 10,
     acceptWidgets: function (el) {
       let id = el.getAttribute('id') || '0';
@@ -575,7 +575,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         };
       }
     });
-    console.log('$complete VIewmap ', completeViewMap);
+    console.log('$complete VIewmap final', completeViewMap);
 
     if (completeViewMap != undefined) {
       let viewMapIds: any = [];

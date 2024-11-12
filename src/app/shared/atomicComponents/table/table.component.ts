@@ -946,17 +946,17 @@ export class TableComponent implements OnChanges, AfterViewInit {
       // }
       this.element.fValue = [
         {
-          ' _id': '',
+          ' _id': '--',
           check: false,
           name: '',
         },
         {
-          ' _id': '',
+          ' _id': '--',
           check: false,
           name: '',
         },
         {
-          ' _id': '',
+          ' _id': '--',
           check: false,
           name: '',
         },
@@ -1071,17 +1071,17 @@ export class TableComponent implements OnChanges, AfterViewInit {
             }, 1000);
             this.element.fValue = [
               {
-                ' _id': '',
+                ' _id': '--',
                 check: false,
                 name: '',
               },
               {
-                ' _id': '',
+                ' _id': '--',
                 check: false,
                 name: '',
               },
               {
-                ' _id': '',
+                ' _id': '--',
                 check: false,
                 name: '',
               },
@@ -1363,7 +1363,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           const valueReturn = parseTypeSelectionAndM2MField(col, fV, true);
           fV[col.key as string] = valueReturn;
         });
-        console.log('EAZH TABLE ROW ', fV);
+        // console.log('EAZH TABLE ROW ', fV, index,this.element?.tempfValue[index]);
+        if(this.element?.tempfValue && Array.isArray(this.element.tempfValue) && index < this.element.tempfValue.length){
         const socket = this.socketService.connect(
           this.commonService,
           this.collection,
@@ -1376,6 +1377,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           socket: socket,
           _id: this.element.tempfValue[index]._id,
         });
+      }
       });
     }
 

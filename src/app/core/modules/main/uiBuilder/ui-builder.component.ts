@@ -1088,12 +1088,13 @@ export class UiBuilderComponent {
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
 
-          console.log('UI Changed is now called', this.isChangeEvent);
+          
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             this.isChangeEvent &&
             this.magicModeEnabled
-          ) {
+            ) {            
+            console.log("UI Changed is now called",this.isChangeEvent, this.modelWidgetDropped);
             this.uiChanged(changedItems);
             this.isChangeEvent = false;
           }
@@ -1134,7 +1135,7 @@ export class UiBuilderComponent {
 
           //delete dropped widget
           let elementDelete: any = newWidget.el;
-          this.grid.removeWidget(elementDelete);
+          this.grid.removeWidget(elementDelete, true, false);
           console.log(
             '...inside ui builder',
             // structuredClone(this.gridsterPolicy),
@@ -1330,7 +1331,7 @@ export class UiBuilderComponent {
         for (let allgriditem in this.gridsterPolicy) {
           if (allgriditem == gridItem.id) {
             if (this.gridsterPolicy[allgriditem]['1240'].layout.y == gridItem.y)
-              this.isChangeEvent = false;
+               this.isChangeEvent = false;
           }
         }
         this.commonService.setWidgetDragStop(event, item);
@@ -1726,8 +1727,6 @@ export class UiBuilderComponent {
           this.backendService.updateAPI(data).subscribe(
             (result: any) => {
               console.log('result of update viewMap', result);
-
-              this.uiChanged(this.changedItems);
               this.commonService.changePage(0);
 
               this.snackBar.openFromComponent(
@@ -1831,7 +1830,7 @@ export class UiBuilderComponent {
     });
     console.log(
       'These are object keys after sorting ',
-      structuredClone(objectKeys),
+      structuredClone(objectKeys),allGridItems
     );
     if (!!this.droppedElement) {
       objectKeys = objectKeys.filter(
@@ -1876,6 +1875,8 @@ export class UiBuilderComponent {
       //make sure the first element has y of 0
       let firstElementLayout = allGridItems[objectKeys[0]];
       let firstElementHeight = 1;
+      console.log("This is the gridsterPolicy",this.gridsterPolicy,objectKeys);
+      
       if (
         !isNotPresent(this.gridsterPolicy[objectKeys[0]][1240].childs) ||
         this.gridsterPolicy[objectKeys[0]][1240].valRepresentation == 14
