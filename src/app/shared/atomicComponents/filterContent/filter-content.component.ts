@@ -810,7 +810,7 @@ export class FilterContentComponent implements OnChanges {
     if (data.fType == 14) {
       parent = this.filterChips;
     } else if (
-      ADD_SIDEBAR_PER_VIEW['search'][2].includes(data.type) &&
+      ADD_SIDEBAR_PER_VIEW['search'][2].includes(data.fType) &&
       data.fType != 13
     ) {
       parent = this.groupByChips;
