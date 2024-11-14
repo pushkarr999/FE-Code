@@ -99,7 +99,7 @@ class="dropDownInputField themeDropdown"
     class="userConsoleDropdown"
     panelClass="userConsoleDropdown"
     #dropdown
-    [(ngModel)]="valueIndex"
+    [(ngModel)]="dropdownValue"
      
     (selectionChange)="callDropDownCta($event, element)"
     [placeholder]="
@@ -128,10 +128,10 @@ class="dropDownInputField themeDropdown"
       
       <div *ngFor="let data of element?.valueOptions;let index=index;">
           <!-- {{data[keyToMap]}} -->
-          <mat-option [value]="index" class="optionClass"
+          <mat-option [value]="data.label" class="optionClass"
           >
+          <mat-radio-button [checked]="data.label" class="radioClass"><div><div class="label">{{data.label}}</div><div class="gradient" [style.background]="getGradientColor(data.key)"></div></div>  </mat-radio-button>
           <!-- {{ data.label || data.name }} -->
-          <mat-radio-button [checked]="true" class="radioClass"><div><div class="label">{{data.label}}</div><div class="gradient" [style.background]="getGradientColor(data.key)"></div></div>  </mat-radio-button>
         </mat-option>
       </div>
     </div>

@@ -25,22 +25,22 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   valueIndex!: number;
   keyToMap: keyof IValueOptions = 'key';
   ngOnInit() {
-    // this.findMatchingLabel(this.element.fValue)
+    this.findMatchingLabel(this.element.fValue)
   }
 
-  // getObjectById(id: string) {
-  //   console.log('gettingObjectById ', this.keyToMap);
-  //   console.log(
-  //     '$dropdown themeeee',
-  //     this.element.valueOptions?.find(
-  //       (option: IValueOptions) => option[this.keyToMap] === id,
-  //     ),
-  //   );
+  getObjectById(id: string) {
+    console.log('gettingObjectById ', this.keyToMap);
+    console.log(
+      '$dropdown themeeee',
+      this.element.valueOptions?.find(
+        (option: IValueOptions) => option[this.keyToMap] === id,
+      ),
+    );
 
-  //   return this.element.valueOptions?.find(
-  //     (option: IValueOptions) => option[this.keyToMap] === id,
-  //   );
-  // }
+    return this.element.valueOptions?.find(
+      (option: IValueOptions) => option[this.keyToMap] === id,
+    );
+  }
 
   getGradientColor(color: any): string {
     return `linear-gradient(to right, ${color?.join(', ')})`;
@@ -51,27 +51,27 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
     console.log('$id fvalue', this.element.fValue, event.value);
 
     this.element.fValue = event.value;
-    // this.findMatchingLabel(event.value)
+    this.findMatchingLabel(this.element.fValue)
 
     this.onChange(this.element.fValue);
   }
-  // findMatchingLabel(input:any){
-  //   const matchedOption = this.element.valueOptions?.find(
-  //     (option: IValueOptions) =>
-  //       JSON.stringify(option[this.keyToMap]) === JSON.stringify(input)
-  //   );
-  //   if(matchedOption){
-  //     // this.element.fValue=matchedOption.label;
-  //     this.dropdownValue=matchedOption.label
-  //     console.log('$settingDropdown writeValue ',matchedOption, this.element.fValue)
-  //     this.onChange(this.element.fValue)
-  //   }
-  // }
+  findMatchingLabel(input:any){
+    const matchedOption = this.element.valueOptions?.find(
+      (option: IValueOptions) =>
+        JSON.stringify(option[this.keyToMap]) === JSON.stringify(input)
+    );
+    if(matchedOption){
+      // this.element.fValue=matchedOption.label;
+      this.dropdownValue=matchedOption.label
+      console.log('$settingDropdown writeValue ',matchedOption, this.element.fValue)
+      this.onChange(this.element.fValue)
+    }
+  }
   writeValue(input: any) {
     this.element.fValue = input;
     if (input != null && Array.isArray(input)) {
       console.log('$settingDropdown writeValue ', input);
-      // this.findMatchingLabel(input)
+      this.findMatchingLabel(input)
       // this.onChange(this.element.fValue)
       // this.element.fValue = input.map((i) => i[this.keyToMap]);
     } else if (input != null && typeof input === 'object') {

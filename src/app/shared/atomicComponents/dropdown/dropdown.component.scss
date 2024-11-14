@@ -260,3 +260,16 @@
 ::ng-deep .dropDownIconContainer .mat-mdc-option {
   padding-left: 12px !important;
 }
+
+
+.matSelectTrigger{
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding-top: 1px;
+  font-size: 0.75rem;
+  color: #6c757d;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
