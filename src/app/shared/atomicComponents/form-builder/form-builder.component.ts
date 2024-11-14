@@ -2930,8 +2930,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
           // result.result.data[this.gridsterPolicy[gridKey].key + ''];
         });
-
-        this.addControls();
+        Object.keys(result.result.data).forEach((dkey) => {
+          this.dropDownSelectionChanged(
+            { value: result.result.data[dkey] },
+            dkey,
+          );
+        });
+        // this.addControls();
         this.isBodyLoading = false;
       },
       (error) => {
