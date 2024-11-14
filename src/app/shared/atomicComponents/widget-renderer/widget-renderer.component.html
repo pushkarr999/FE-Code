@@ -157,11 +157,26 @@
     >
       <div
         class="grid-stack-item field"
-        [attr.gs-x]="item['1240'].layout.x"
-        [attr.gs-y]="item['1240'].layout.y"
-        [attr.gs-w]="item['1240'].layout.cols"
+        [attr.gs-x]="
+          isCard ? dynamicLayout[dynamicLayoutIndex][i].x : item['1240'].layout
+        "
+        [attr.gs-y]="
+          isCard
+            ? dynamicLayout[dynamicLayoutIndex][i].y
+            : item['1240'].layout.y
+        "
+        [attr.gs-w]="
+          isCard
+            ? dynamicLayout[dynamicLayoutIndex][i].w
+            : item['1240'].layout.cols
+        "
         [attr.gs-h]="
-          calculateHeight(item['1240'].layout.rows, item._id + policy._id) || 10
+          calculateHeight(
+            isCard
+              ? dynamicLayout[dynamicLayoutIndex][i].h
+              : item['1240'].layout.rows,
+            item._id + policy._id
+          ) || 10
         "
         [attr.widgetId]="item._id + policy._id"
         [attr.gs-id]="item.fieldviews_id"
@@ -179,15 +194,64 @@
           "
         >
           <app-widget-builder
+            *ngIf="!isCard"
             class="widgetBuilder"
             [resourceId]="widgetId"
             [widgetData]="item"
+            [widgetOptions]="widgetData"
             [widgetCardId]="policy._id"
+            [widgetTypeId]="widgetInformation.widgettypes_id"
+            [widgetInformation]="widgetInformation"
+            [isError]="isError"
           ></app-widget-builder>
+          <ng-container *ngIf="isCard">
+            <div
+              class="cardData"
+              *ngIf="widgetData?.series && widgetData?.series?.data"
+            >
+              <div
+                *ngFor="let data of widgetData.series.data; let index = index"
+                class="disable-select value"
+                [customStyle]="item"
+              >
+                <span
+                  [ngStyle]="{
+                    color: widgetData.series.data[index].color
+                      ? widgetData.series.data[index].color
+                      : '',
+                    'font-size': '16px',
+                  }"
+                >
+                  {{ data.name }}
+                </span>
+                <span
+                  [ngStyle]="{
+                    color: widgetData.series.data[index].color
+                      ? widgetData.series.data[index].color
+                      : '',
+                    'font-size': widgetData.fontSize + 'px',
+                  }"
+                >
+                  {{ data.value }}
+                </span>
+                <span
+                  [ngStyle]="{
+                    color: widgetData.series.data[index].color
+                      ? widgetData.series.data[index].color
+                      : '',
+                    'font-size': '16px',
+                  }"
+                >
+                  {{ data.time }}
+                </span>
+              </div>
+            </div>
+          </ng-container>
         </div>
 
         <app-icon
           *ngIf="
+            showIcon &&
             item.key != undefined &&
             item['1240'].valRepresentation != undefined &&
             item.isVisible &&

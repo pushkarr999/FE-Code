@@ -1,1 +1,2248 @@
-"use strict";(self.webpackChunkfrontend=self.webpackChunkfrontend||[]).push([[967],{8967:(Ze,L,c)=>{c.r(L),c.d(L,{AuthModule:()=>Le});var g=c(6814),d=c(1896),h=c(5500),_=c(6970),u=c(8612),e=c(5879),x=c(7462),v=c(2939),C=c(4658),p=c(6223),O=c(9157),P=c(617),A=c(2032);function V(o,l){1&o&&(e.TgZ(0,"span",10),e._uU(1,":"),e.qZA())}const Z=function(o){return{"disabled-label":o}};function J(o,l){if(1&o&&(e.TgZ(0,"label",8),e._uU(1),e.YNc(2,V,2,0,"span",9),e.qZA()),2&o){const t=e.oxw(2);e.Q6J("ngClass",e.VKq(3,Z,!t.element.canEdit)),e.xp6(1),e.Oqu(t.element.name),e.xp6(1),e.Q6J("ngIf",t.element.name&&t.element.name.length>0)}}function q(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"mat-icon",11),e.NdJ("click",function(){e.CHM(t);const n=e.oxw(2);return e.KtG(n.hide=!n.hide)}),e.qZA()}if(2&o){const t=e.oxw(2);e.Q6J("svgIcon",t.hide?"visibilityOff":"visibilityOn")}}function N(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"mat-icon",12),e.NdJ("click",function(){e.CHM(t);const n=e.oxw(2);return e.KtG(n.hide=!n.hide)}),e.qZA()}if(2&o){const t=e.oxw(2);e.Q6J("svgIcon",t.element.prefixIcon)}}function U(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"div",1),e.YNc(1,J,3,5,"label",2),e.TgZ(2,"mat-form-field",3)(3,"input",4),e.NdJ("change",function(n){e.CHM(t);const a=e.oxw();return e.KtG(a.valueChanges(n))})("ngModelChange",function(n){e.CHM(t);const a=e.oxw();return e.KtG(a.element.fValue=n)}),e.qZA(),e.YNc(4,q,1,1,"mat-icon",5),e.YNc(5,N,1,1,"mat-icon",6),e.TgZ(6,"mat-error",7),e._uU(7),e.qZA()()()}if(2&o){const t=e.oxw();e.xp6(1),e.Q6J("ngIf",t.element.name&&t.element.name.length>0),e.xp6(2),e.Q6J("ngModel",t.element.fValue)("disabled",!t.element.canEdit)("placeholder",t.element.placeholder||"placeholder")("type",t.hide?"password":"text"),e.xp6(1),e.Q6J("ngIf","password"==t.element.type),e.xp6(1),e.Q6J("ngIf",t.element.prefixIcon),e.xp6(2),e.Oqu(t.element.error)}}function Q(o,l){1&o&&(e.TgZ(0,"span",10),e._uU(1,":"),e.qZA())}function Y(o,l){if(1&o&&(e.TgZ(0,"label",8),e._uU(1),e.YNc(2,Q,2,0,"span",9),e.qZA()),2&o){const t=e.oxw(2);e.Q6J("ngClass",e.VKq(3,Z,!t.element.canEdit)),e.xp6(1),e.Oqu(t.element.name),e.xp6(1),e.Q6J("ngIf",t.element.name&&t.element.name.length>0)}}function D(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"mat-icon",11),e.NdJ("click",function(){e.CHM(t);const n=e.oxw(2);return e.KtG(n.hide=!n.hide)}),e.qZA()}if(2&o){const t=e.oxw(2);e.Q6J("svgIcon",t.hide?"visibilityOff":"visibilityOn")}}function z(o,l){if(1&o&&(e.TgZ(0,"mat-error",7),e._uU(1),e.qZA()),2&o){const t=e.oxw(2);e.xp6(1),e.Oqu(t.element.error)}}function W(o,l){if(1&o&&(e.TgZ(0,"mat-error"),e._uU(1),e.qZA()),2&o){const t=e.oxw(2);e.xp6(1),e.hij(" ",t.textboxFormField.errors.customError,"")}}function H(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"div",1),e.YNc(1,Y,3,5,"label",2),e.TgZ(2,"mat-form-field",13)(3,"input",14),e.NdJ("change",function(n){e.CHM(t);const a=e.oxw();return e.KtG(a.valueChanges(n))})("ngModelChange",function(n){e.CHM(t);const a=e.oxw();return e.KtG(a.element.fValue=n)}),e.qZA(),e.YNc(4,D,1,1,"mat-icon",5),e.YNc(5,z,2,1,"mat-error",15),e.YNc(6,W,2,1,"mat-error",16),e.qZA()()}if(2&o){const t=e.oxw();e.xp6(1),e.Q6J("ngIf",t.element.name&&t.element.name.length>0),e.xp6(2),e.Q6J("formControl",t.textboxFormField)("type",t.hide?"password":"text")("placeholder",t.element.placeholder||"placeholder")("ngModel",t.element.fValue),e.xp6(1),e.Q6J("ngIf","password"==t.element.type),e.xp6(1),e.Q6J("ngIf",t.textboxFormField.errors&&!t.textboxFormField.errors.customError),e.xp6(1),e.Q6J("ngIf",t.textboxFormField.errors&&t.textboxFormField.errors.customError)}}let y=(()=>{class o{constructor(t,i){this.backendService=t,this.commonService=i,this.element={name:"Label 1",canEdit:!0,placeholder:"Placeholder"},this.newPassword="",this.hide=!0,this.input=new e.vpe,this.value=new e.vpe,this.fieldStatus=new e.vpe}ngOnInit(){this.getPassErrorSubscription=this.commonService.getPassError().subscribe(t=>{console.log("pass error from reset password",t,structuredClone(this.element))}),this.hide="password"==this.element.type,console.log(">>>",structuredClone(this.element)),this.element.error&&"change"==this.element.passType?(console.log("first........"),this.textboxFormField=new p.NI({value:this.element.fValue,disabled:!this.element.canEdit},[p.kI.required,this.equalValidator.bind(this)]),this.textboxFormField.statusChanges.subscribe(t=>{this.element.status=t,console.log("status..",t,this.newPassword)})):this.element.error&&(this.textboxFormField=new p.NI({value:this.element.fValue,disabled:!this.element.canEdit},[p.kI.required,p.kI.pattern(this.element.pattern)]),this.textboxFormField.statusChanges.subscribe(t=>{this.element.status=t,console.log("status..",t,this.newPassword)}))}ngOnDestroy(){this.getPassErrorSubscription&&this.getPassErrorSubscription.unsubscribe()}equalValidator(t){let i=!1;return i=t.value===this.newPassword,console.log("IS VALID ",i),i?null:{customError:"Password doesn't match with new password"}}inputChanges(t){console.log("INPUT CHANGED",t),this.input.emit(t)}valueChanges(t){console.log("VALUE CHANGED",t),this.value.emit(t)}static#e=this.\u0275fac=function(i){return new(i||o)(e.Y36(x.v),e.Y36(C.v))};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-auth-textbox"]],inputs:{element:"element",newPassword:"newPassword"},outputs:{input:"input",value:"value",fieldStatus:"fieldStatus"},decls:2,vars:2,consts:[["class","authTextboxContainer",4,"ngIf"],[1,"authTextboxContainer"],["class","authTextBoxLabel",3,"ngClass",4,"ngIf"],["autocomplete","off","appearance","outline",1,"textBox","small"],["matInput","",3,"ngModel","disabled","placeholder","type","change","ngModelChange"],["class","passwordVisibility","matSuffix","",3,"svgIcon","click",4,"ngIf"],["matPrefix","","class","passwordVisibility","matSuffix","",3,"svgIcon","click",4,"ngIf"],[1,"matError"],[1,"authTextBoxLabel",3,"ngClass"],["class","authTextBoxLabel",4,"ngIf"],[1,"authTextBoxLabel"],["matSuffix","",1,"passwordVisibility",3,"svgIcon","click"],["matPrefix","","matSuffix","",1,"passwordVisibility",3,"svgIcon","click"],["appearance","outline",1,"textBox","small"],["matInput","",3,"formControl","type","placeholder","ngModel","change","ngModelChange"],["class","matError",4,"ngIf"],[4,"ngIf"]],template:function(i,n){1&i&&(e.YNc(0,U,8,8,"div",0),e.YNc(1,H,7,8,"div",0)),2&i&&(e.Q6J("ngIf",null==n.element.error),e.xp6(1),e.Q6J("ngIf",null!=n.element.error))},dependencies:[g.mk,g.O5,O.KE,O.TO,O.qo,O.R9,P.Hw,p.Fj,p.JJ,p.On,A.Nt,p.oH],styles:[".authTextboxContainer[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:.5rem}.authTextboxContainer[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%]{width:1rem;padding:0rem;margin-inline:1rem}.authTextboxContainer[_ngcontent-%COMP%]   .authTextBoxLabel[_ngcontent-%COMP%]{font-size:.75rem;white-space:nowrap;width:23ch;max-width:23ch;min-width:23ch;text-overflow:ellipsis;overflow:hidden;color:#212529;font-weight:400;font-family:poppins;line-height:.975rem}.authTextboxContainer[_ngcontent-%COMP%]   .passwordVisibility[_ngcontent-%COMP%]{cursor:pointer}.authTextboxContainer[_ngcontent-%COMP%]   .textBox[_ngcontent-%COMP%]{font-size:.75rem;font-weight:400;font-family:poppins;line-height:.975rem}.authTextboxContainer[_ngcontent-%COMP%]   .textBox[_ngcontent-%COMP%]     .mdc-text-field--outlined{--mdc-outlined-text-field-outline-color: #adb5bd;--mdc-outlined-text-field-hover-outline-color: #adb5bd;--mdc-outlined-text-field-focus-outline-color: #326ee9}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix{padding-block:0px!important;align-items:center;padding-inline:.75rem}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-infix{min-height:2rem!important}.authTextboxContainer[_ngcontent-%COMP%]     .mdc-text-field{padding:0!important}.authTextboxContainer[_ngcontent-%COMP%]     .mdc-text-field--focused{border-color:#adb5bd!important}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-icon-prefix>.mat-icon{width:1rem;padding:0rem;margin-inline:.5rem}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-icon-prefix, .authTextboxContainer[_ngcontent-%COMP%]     [dir=rtl] .mat-mdc-form-field-icon-suffix{padding:0;margin-inline-end:-12px}.authTextboxContainer[_ngcontent-%COMP%]   .textBox[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]{width:97%;height:1rem!important;border-width:1px!important;border-radius:4px;margin-block:0px;color:#6c757d}.authTextboxContainer[_ngcontent-%COMP%]   .textBox[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::placeholder{color:#adb5bd!important}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-flex:hover{background-color:#f8f9fa!important}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-subscript-wrapper{height:1rem}.authTextboxContainer   [_nghost-%COMP%]     .mat-mdc-form-field-error-wrapper{padding:0!important}"]})}return o})();var S=c(2296);function G(o,l){1&o&&e._UZ(0,"mat-icon",4),2&o&&e.Q6J("svgIcon","buttonLoader")}const B=function(o){return[o]};function K(o,l){if(1&o&&(e.TgZ(0,"p",5),e._uU(1),e.qZA()),2&o){const t=e.oxw();e.Q6J("ngClass",e.VKq(2,B,"flat"==t.element.type?"labelButtonFlat":"labelButton")),e.xp6(1),e.hij(" ",t.element.name," ")}}let M=(()=>{class o{constructor(){this.element={name:"Submit",canEdit:!0},this.isLoading=!1}ngOnInit(){console.log("element in auth button",structuredClone(this.element))}btnClicked(t){}static#e=this.\u0275fac=function(i){return new(i||o)};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-auth-button"]],inputs:{element:"element",isLoading:"isLoading"},decls:4,vars:6,consts:[[1,"buttonParent"],["mat-flat-button","","color","primary",3,"ngClass","disabled","click"],["class","iconStyle buttonLoader","mat-icon-button","",3,"svgIcon",4,"ngIf"],[3,"ngClass",4,"ngIf"],["mat-icon-button","",1,"iconStyle","buttonLoader",3,"svgIcon"],[3,"ngClass"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0)(1,"button",1),e.NdJ("click",function(){return n.btnClicked(n.element)}),e.YNc(2,G,1,1,"mat-icon",2),e.YNc(3,K,2,4,"p",3),e.qZA()()),2&i&&(e.xp6(1),e.Q6J("ngClass",e.VKq(4,B,"flat"==n.element.type?n.element.canEdit?"whiteButtonStyle":" whiteButtonStyle disabled":n.element.canEdit?"blueButtonStyle":" blueButtonStyle disabled"))("disabled",!n.element.canEdit),e.xp6(1),e.Q6J("ngIf",n.isLoading),e.xp6(1),e.Q6J("ngIf",void 0!==n.element.name&&!n.isLoading))},dependencies:[g.mk,g.O5,P.Hw,S.lW],styles:[".buttonParent[_ngcontent-%COMP%]   .disabled[_ngcontent-%COMP%]{background-color:#86a5e5!important}.buttonParent[_ngcontent-%COMP%]   .blueButtonStyle[_ngcontent-%COMP%]{height:2rem;width:100%;padding:0;background-color:#326ee9;font-family:Poppins;font-weight:500;font-size:.75rem;line-height:.975rem;align-items:center}.buttonParent[_ngcontent-%COMP%]   .blueButtonStyle[_ngcontent-%COMP%]:hover:not(.disabled){background-color:#295dc7!important}.buttonParent[_ngcontent-%COMP%]   .blueButtonStyle[_ngcontent-%COMP%]:active:not(.disabled){background-color:#21499a!important}.buttonParent[_ngcontent-%COMP%]   .whiteButtonStyle[_ngcontent-%COMP%]{height:2rem;width:100%;padding:0;background-color:#fff!important;font-family:Poppins;font-weight:500;font-size:.75rem;line-height:.975rem;align-items:center;border:1px solid #326ee9}.buttonParent[_ngcontent-%COMP%]   .whiteButtonStyle[_ngcontent-%COMP%]:hover:not(.disabled){background-color:#f8f9fa!important}.buttonParent[_ngcontent-%COMP%]   .whiteButtonStyle[_ngcontent-%COMP%]:active:not(.disabled){background-color:#e9ecef!important}.buttonParent[_ngcontent-%COMP%]   .labelButton[_ngcontent-%COMP%]{color:#fff;margin:0;height:1rem}.buttonParent[_ngcontent-%COMP%]   .labelButtonFlat[_ngcontent-%COMP%]{color:#326ee9;margin:0;height:1rem}.buttonLoader[_ngcontent-%COMP%]{width:50px;aspect-ratio:1;border-radius:50%;background:radial-gradient(farthest-side,#326ee9 94%,rgba(0,0,0,0)) top/8px 8px no-repeat,conic-gradient(rgba(0,0,0,0) 30%,#326ee9);-webkit-mask:radial-gradient(farthest-side,rgba(0,0,0,0) calc(100% - 8px),#000 0);animation:_ngcontent-%COMP%_l13 1s infinite linear}@keyframes _ngcontent-%COMP%_l13{to{transform:rotate(1turn)}}"]})}return o})(),j=(()=>{class o{constructor(){this.emitClick=new e.vpe,this.onChange=t=>{}}toggleCheckbox(t,i){console.log("ELEMENT : ",this.selectedElement,this.element),this.emitClick.emit(this.element.fValue),this.selectedElement&&(this.selectedElement[this.element.key]=this.element.fValue),this.onChange(this.element.fValue)}ngOnInit(){console.log("Element in checkbox ",this.element)}writeValue(t){this.element.fValue=t}registerOnChange(t){this.onChange=t}registerOnTouched(t){}static#e=this.\u0275fac=function(i){return new(i||o)};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-auth-checkbox"]],inputs:{element:"element",selectedElement:"selectedElement"},outputs:{emitClick:"emitClick"},decls:4,vars:6,consts:[[1,"auth-checkbox-container"],["type","checkbox",1,"checkboxInput",3,"disabled","ngModel","id","ngModelChange","change"],[1,"checkboxLabel",3,"for","ngClass"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0)(1,"input",1),e.NdJ("ngModelChange",function(r){return n.element.fValue=r})("change",function(r){return n.toggleCheckbox(r,n.element.key)}),e.qZA(),e.TgZ(2,"label",2),e._uU(3),e.qZA()()),2&i&&(e.xp6(1),e.Q6J("disabled",!n.element.canEdit)("ngModel",n.element.fValue)("id",n.element.key),e.xp6(1),e.Q6J("for",n.element.key)("ngClass",n.element.canEdit?"":"disabled"),e.xp6(1),e.Oqu(n.element.name))},dependencies:[g.mk,p.Wl,p.JJ,p.On],styles:[".auth-checkbox-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;cursor:pointer;align-items:center}.auth-checkbox-container[_ngcontent-%COMP%]   .checkboxInput[_ngcontent-%COMP%]{height:1rem;width:1rem;cursor:pointer;margin:0}.auth-checkbox-container[_ngcontent-%COMP%]   input[type=checkbox][_ngcontent-%COMP%]{border-color:#007bff}.auth-checkbox-container[_ngcontent-%COMP%]   .checkboxLabel[_ngcontent-%COMP%]{align-items:center;cursor:pointer;padding-left:1rem;color:var(--auth-checkbox-label);font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:left}"]})}return o})();const X=function(){return{name:"Sign in",canEdit:!0}},R=function(){return{name:"Sign in with mail",canEdit:!0,type:"flat"}};let $=(()=>{class o{constructor(t,i,n,a,r){this.backendService=t,this.snackbar=i,this.router=n,this.commonService=a,this.snackBar=r,this.formSubmitted=!1,this.emailElement={name:"E-mail",placeholder:"user@domain.com",fValue:"",canEdit:!0,pattern:_.QI,error:"Invalid Email Format",status:""},this.passwordElement={name:"Password",placeholder:"*****",fValue:"",canEdit:!0,type:"password",error:"Password can\u2019t be empty",status:""},this.rememberMeElement={name:"Remember me",canEdit:!0,fValue:!1},this.isEmailInvalid=!1,this.isLoading=!1}ngOnInit(){}onValueChanged(t,i){console.log("check error..",t)}gotStatus(t){this.isEmailInvalid="INVALID"===t}navigate(t){this.router.navigateByUrl(t)}onEnter(){this.callLoginApi()}callLoginApi(){const t={email:this.emailElement.fValue,password:this.passwordElement.fValue};this.formSubmitted=!0,console.log("loginApi",t,this.isEmailInvalid),null!=t.email&&null!=t.password&&t.email.length>0&&t.password.length>0&&!this.isLoading&&"VALID"==this.emailElement.status&&"VALID"==this.passwordElement.status&&(this.isLoading=!0,this.backendService.login(t).subscribe(i=>{this.isLoading=!1,console.log("response ",i);const n=i.body.result.orgs;console.log("uniqueOrgList: ",n),1==n.length?this.getToken(i.headers.get("emailLogin"),"emailLogin",n[0].orgs_id,n[0].departments_id):(this.commonService.setLoginToken(i.headers.get("emailLogin")),this.commonService.setRememberMe(this.rememberMeElement.fValue),this.commonService.setOrgList(n),this.router.navigateByUrl("chooseOrg")),this.snackbar.openFromComponent(h.B,(0,u.Wq)(i.data||[{isSuccess:!0}],i.body.message,"login"))},i=>{this.isLoading=!1,this.snackbar.openFromComponent(h.B,(0,u.Wq)([],i.error.message,"login"))}))}getToken(t,i,n,a){this.backendService.getToken({token:t,type:i,orgs_id:n}).subscribe(s=>{this.commonService.setOrgList([]),console.log("!! getTokenResult",s);const m=s.headers.get("access-token"),w=s.headers.get("refresh-token");let f=this.commonService.getRememberMe();null==f&&(f=!0),this.commonService.setToken(m,w,f),s.body.result&&s.body.result.orgs?.length>0&&this.commonService.setUserCredentials({orgId:s.body.result.orgs[0].orgs_id,userId:s.body.result._id,roleId:s.body.result.orgs[0].roles_id,emailId:s.body.result.email}),this.router.navigateByUrl("/loader",{skipLocationChange:!0}).then(()=>{this.router.navigateByUrl("/main")})},s=>{this.snackBar.openFromComponent(h.B,(0,u.Wq)([],s.error.message,"login"))})}static#e=this.\u0275fac=function(i){return new(i||o)(e.Y36(x.v),e.Y36(v.ux),e.Y36(d.F0),e.Y36(C.v),e.Y36(v.ux))};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-login"]],hostBindings:function(i,n){1&i&&e.NdJ("keydown.enter",function(r){return n.onEnter(r)},!1,e.Jf7)},decls:10,vars:8,consts:[[1,"loginContainer"],[3,"element","fieldStatus"],[1,"rememberAndForgot"],[1,"remeberMe",3,"element"],[1,"forgotPasswordLink",3,"click"],[1,"signInButton"],[3,"isLoading","element","click"],[1,"signInWithLink",3,"element","click"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0)(1,"app-auth-textbox",1),e.NdJ("fieldStatus",function(r){return n.gotStatus(r)}),e.qZA(),e.TgZ(2,"app-auth-textbox",1),e.NdJ("fieldStatus",function(r){return n.gotStatus(r)}),e.qZA(),e.TgZ(3,"div",2),e._UZ(4,"app-auth-checkbox",3),e.TgZ(5,"div",4),e.NdJ("click",function(){return n.navigate("/forgotPassword")}),e._uU(6," Forgot Password? "),e.qZA()(),e.TgZ(7,"div",5)(8,"app-auth-button",6),e.NdJ("click",function(){return n.callLoginApi()}),e.qZA()(),e.TgZ(9,"app-auth-button",7),e.NdJ("click",function(){return n.navigate("signInWithLink")}),e.qZA()()),2&i&&(e.xp6(1),e.Q6J("element",n.emailElement),e.xp6(1),e.Q6J("element",n.passwordElement),e.xp6(2),e.Q6J("element",n.rememberMeElement),e.xp6(4),e.Q6J("isLoading",n.isLoading)("element",e.DdM(6,X)),e.xp6(1),e.Q6J("element",e.DdM(7,R)))},dependencies:[y,M,j],styles:[".loginContainer[_ngcontent-%COMP%]{padding-inline:3rem;display:flex;flex-direction:column;gap:1.25rem}.loginContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-40px;margin-bottom:-40px;font-size:.75rem}.loginContainer[_ngcontent-%COMP%]   .rememberAndForgot[_ngcontent-%COMP%]{display:flex;justify-content:space-between}.loginContainer[_ngcontent-%COMP%]   .rememberAndForgot[_ngcontent-%COMP%]   .remeberMe[_ngcontent-%COMP%]{cursor:pointer}.loginContainer[_ngcontent-%COMP%]   .rememberAndForgot[_ngcontent-%COMP%]   .remeberMe[_ngcontent-%COMP%]   input[type=checkbox][_ngcontent-%COMP%]{outline-color:#adb5bd}.loginContainer[_ngcontent-%COMP%]   .rememberAndForgot[_ngcontent-%COMP%]   .forgotPasswordLink[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left;color:#326ee9;cursor:pointer}"]})}return o})();function ee(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"mat-icon",7),e.NdJ("click",function(){e.CHM(t);const n=e.oxw();return e.KtG(n.goBack())}),e.qZA()}2&o&&e.Q6J("svgIcon","authBackArrow")}let te=(()=>{class o{constructor(t,i){this.commonService=t,this.router=i,this.enableBack=!1,this.currentUrl=this.router.url,i.events.subscribe(n=>{n instanceof d.m2&&(this.previousUrl=this.currentUrl,this.currentUrl=n.url,console.log("previous and current route...",this.previousUrl,this.currentUrl))})}ngOnInit(){this.commonService.setDbConfigDetails({btnColor:"red"}),this.enableBack=this.router.url.includes("forgotPassword")||this.router.url.includes("signInWithLink")||this.router.url.includes("verify"),this.router.events.subscribe(t=>{t instanceof d.m2&&(this.enableBack=this.router.url.includes("forgotPassword")||this.router.url.includes("signInWithLink")||this.router.url.includes("verify"))})}goBack(){1==this.router.url.includes("forgotPassword")||1==this.router.url.includes("signInWithLink")?this.router.navigate(["/login"]):1==this.router.url.includes("verify")&&this.router.navigate([this.previousUrl])}static#e=this.\u0275fac=function(i){return new(i||o)(e.Y36(C.v),e.Y36(d.F0))};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-auth"]],decls:8,vars:1,consts:[[1,"authContainer"],[1,"bannerContainer"],[1,"authCard"],[1,"backSpace"],["class","authBackArrow",3,"svgIcon","click",4,"ngIf"],[1,"EazyIoTLogo"],["src","assets/images/EazyIotLogoColor.svg"],[1,"authBackArrow",3,"svgIcon","click"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0),e._UZ(1,"div",1),e.TgZ(2,"div",2)(3,"div",3),e.YNc(4,ee,1,1,"mat-icon",4),e.qZA(),e.TgZ(5,"div",5),e._UZ(6,"img",6),e.qZA(),e._UZ(7,"router-outlet"),e.qZA()()),2&i&&(e.xp6(4),e.Q6J("ngIf",1==n.enableBack))},dependencies:[g.O5,P.Hw,d.lC],styles:[".authContainer[_ngcontent-%COMP%]{height:100vh;display:flex;background:linear-gradient(144deg,#326ee9 10.57%,#30d5c8 83.95%)}.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]   .bannerImg[_ngcontent-%COMP%]{width:100%;aspect-ratio:16/9;height:99dvh}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{background-color:#fff;border-radius:16px 0 0 16px}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]   .authBackArrow[_ngcontent-%COMP%]{cursor:pointer;margin:1.5rem 0rem 1.5rem 1.5rem}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]   .backSpace[_ngcontent-%COMP%]{height:4.5rem}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]   .EazyIoTLogo[_ngcontent-%COMP%]{display:flex;justify-content:center;width:100%;margin-bottom:2.5rem}@media screen and (max-width: 600px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%], .authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]   .bannerImg[_ngcontent-%COMP%]{display:none;width:0%!important}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{border-radius:0;width:100%!important}}@media screen and (min-width: 601px) and (max-width: 900px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]{width:40%}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{width:60%}}@media screen and (min-width: 901px) and (max-width: 1240px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]{width:60%}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{width:40%}}@media screen and (min-width: 1241px) and (max-width: 1440px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]{width:75%}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{width:25%}}@media screen and (min-width: 1440px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]{width:75%}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{width:25%}}"]})}return o})();const ne=function(){return{name:"Send link",canEdit:!0}};let ie=(()=>{class o{constructor(t,i,n,a){this.backendService=t,this.snackBar=i,this.router=n,this.commonService=a,this.emailElement={name:"E-mail",placeholder:"user@domain.com",fValue:"",canEdit:!0,pattern:_.QI,error:"Invalid Email Format",status:""},this.isEmailInvalid=!1,this.isLoading=!1}ngOnInit(){}goBack(){this.router.navigate(["/login"])}gotStatus(t){this.isEmailInvalid="INVALID"===t}signInWithLink(t,i){if("VALID"==this.emailElement.status&&!this.isLoading){this.isLoading=!0;const n={email:t.fValue,type:"linkLogin"};console.log("inside sign in with link",t,i,n),this.backendService.sendLink(n).subscribe(a=>{this.isLoading=!1,console.log("!! response from sendLink",a),this.commonService.setAuthDetail(n),this.snackBar.openFromComponent(h.B,(0,u.Wq)(a.data||[{isSuccess:!0}],a.body.message,"sendMail")),this.router.navigateByUrl("verifyMail")},a=>{this.isLoading=!1,console.log("!! error from sendLink",a),this.snackBar.openFromComponent(h.B,(0,u.Wq)([],a.error.message,"sendMail"))})}}onValueChanged(t,i){console.log("Email changed ",t.target.value)}static#e=this.\u0275fac=function(i){return new(i||o)(e.Y36(x.v),e.Y36(v.ux),e.Y36(d.F0),e.Y36(C.v))};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-sign-in-with-link"]],decls:9,vars:4,consts:[[1,"signInWithLinkContainer"],[1,"textContainer"],[1,"header"],[1,"description"],[1,"actionBox"],[3,"element","fieldStatus","change"],[3,"isLoading","element","click"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0)(1,"div",1)(2,"p",2),e._uU(3,"Sign in with mail"),e.qZA(),e.TgZ(4,"p",3),e._uU(5," We will send a link on your email to verify you. Please enter your email. "),e.qZA()(),e.TgZ(6,"div",4)(7,"app-auth-textbox",5),e.NdJ("fieldStatus",function(r){return n.gotStatus(r)})("change",function(r){return n.onValueChanged(r,n.emailElement)}),e.qZA(),e.TgZ(8,"app-auth-button",6),e.NdJ("click",function(){return n.signInWithLink(n.emailElement,n.isEmailInvalid)}),e.qZA()()()),2&i&&(e.xp6(7),e.Q6J("element",n.emailElement),e.xp6(1),e.Q6J("isLoading",n.isLoading)("element",e.DdM(3,ne)))},dependencies:[y,M],styles:[".signInWithLinkContainer[_ngcontent-%COMP%]{padding-inline:3rem;display:flex;flex-direction:column;gap:2rem}.signInWithLinkContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1rem}.signInWithLinkContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-weight:600;font-size:.875rem;line-height:1.313rem;margin:0;color:#212529}.signInWithLinkContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .description[_ngcontent-%COMP%]{font-weight:400;font-size:.75rem;line-height:.975rem;margin:0;color:#6c757d}.signInWithLinkContainer[_ngcontent-%COMP%]   .actionBox[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.25rem}.signInWithLinkContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-40px;font-size:.75rem}.signInWithLinkContainer[_ngcontent-%COMP%]   .authBackArrow[_ngcontent-%COMP%]{cursor:pointer}"]})}return o})();var oe=c(268);const ae=function(){return{name:"Reset",canEdit:!0}};let re=(()=>{class o{constructor(t,i,n,a){this.backendService=t,this.commonService=i,this.snackBar=n,this.router=a,this.newPassword={name:"New password",placeholder:"*****",fValue:"",canEdit:!0,type:"password",error:"Password can\u2019t be empty"},this.confirmPassword={name:"Confirm new password",placeholder:"*****",fValue:"",canEdit:!0,type:"password",error:"Password can\u2019t be empty",passType:"change"},this.isPasswordValid=!0,this.arePasswordsDifferent=!1,this.isLoading=!1}ngOnInit(){}onValueChanged(t,i,n){console.log("Email changed ",t.target.value),i.fValue!==n.fValue?this.arePasswordsDifferent=!0:i.fValue===n.fValue&&(this.arePasswordsDifferent=!1)}resetPassword(t,i){if(!0!==this.arePasswordsDifferent&&""!=t.fValue&&!this.isLoading){this.isLoading=!0;const n=this.commonService.getAuthDetail(),a={password:t.fValue,confirmPassword:i.fValue,token:this.commonService.getLoginToken(),email:n.email,type:n.type};this.backendService.changePassword(a).subscribe(r=>{this.isLoading=!1,console.log("change password result",r),this.snackBar.openFromComponent(h.B,(0,u.Wq)(r.data||[{isSuccess:!0}],r.body.message,"changePassword")),this.router.navigateByUrl("/login")},r=>{this.isLoading=!1,r.status==oe.y3&&"Bad Request"==r.statusText&&this.commonService.setPassError(r),console.log("!! error from change password",r),this.snackBar.openFromComponent(h.B,(0,u.Wq)([],r.error.message,"changePassword"))})}}static#e=this.\u0275fac=function(i){return new(i||o)(e.Y36(x.v),e.Y36(C.v),e.Y36(v.ux),e.Y36(d.F0))};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-change-password"]],decls:8,vars:6,consts:[[1,"changePasswordContainer"],[1,"actionBox"],[3,"element","change"],[3,"element","newPassword","change"],[3,"isLoading","element","click"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0)(1,"h4"),e._uU(2,"Reset password"),e.qZA(),e.TgZ(3,"div",1)(4,"app-auth-textbox",2),e.NdJ("change",function(r){return n.onValueChanged(r,n.newPassword,n.confirmPassword)}),e.qZA(),e.TgZ(5,"app-auth-textbox",3),e.NdJ("change",function(r){return n.onValueChanged(r,n.newPassword,n.confirmPassword)}),e.qZA(),e.TgZ(6,"app-auth-button",4),e.NdJ("click",function(){return n.resetPassword(n.newPassword,n.confirmPassword)}),e._uU(7,"Reset"),e.qZA()()()),2&i&&(e.xp6(4),e.Q6J("element",n.newPassword),e.xp6(1),e.Q6J("element",n.confirmPassword)("newPassword",n.newPassword.fValue),e.xp6(1),e.Q6J("isLoading",n.isLoading)("element",e.DdM(5,ae)))},dependencies:[y,M],styles:[".changePasswordContainer[_ngcontent-%COMP%]{padding-inline:3rem}.changePasswordContainer[_ngcontent-%COMP%]   .actionBox[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.25rem}.changePasswordContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-41px;margin-bottom:-41px;font-size:.75rem}"]})}return o})();function se(o,l){1&o&&(e.TgZ(0,"mat-error",8),e._uU(1,"Invalid Email Format"),e.qZA())}const le=function(){return{name:"Send verification mail",canEdit:!0}};let ce=(()=>{class o{constructor(t,i,n,a){this.backendService=t,this.snackBar=i,this.router=n,this.commonService=a,this.emailElement={name:"E-mail",placeholder:"user@domain.com",fValue:"",canEdit:!0,pattern:_.QI,error:"Invalid Email Format",status:""},this.isEmailInvalid=!1,this.isLoading=!1}ngOnInit(){}goBack(){this.router.navigate(["/login"])}sendVerificationMail(t,i){if("VALID"==this.emailElement.status&&!this.isLoading){this.isLoading=!0;const n={email:t.fValue,type:"forgot"};console.log("inside forgot password",t,i,n),this.backendService.sendLink(n).subscribe(a=>{this.isLoading=!1,console.log("!! response from sendLink",a),this.commonService.setAuthDetail(n),this.snackBar.openFromComponent(h.B,(0,u.Wq)(a.data||[{isSuccess:!0}],a.body.message,"mail")),this.router.navigateByUrl("/verifyMail")},a=>{this.isLoading=!1,console.log("!! error from sendLink",a),this.snackBar.openFromComponent(h.B,(0,u.Wq)([],a.error.message,"mail"))})}}onValueChanged(t,i){console.log("Email changed ",t.target.value)}static#e=this.\u0275fac=function(i){return new(i||o)(e.Y36(x.v),e.Y36(v.ux),e.Y36(d.F0),e.Y36(C.v))};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-forgot-password"]],decls:10,vars:5,consts:[[1,"forgotPasswordContainer"],[1,"textContainer"],[1,"header"],[1,"description"],[1,"actionBox"],[3,"element","change"],["class","matError",4,"ngIf"],[3,"isLoading","element","click"],[1,"matError"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0)(1,"div",1)(2,"p",2),e._uU(3,"Forgot Password"),e.qZA(),e.TgZ(4,"p",3),e._uU(5," Enter the email address linked with your account. We will send you a verification mail. "),e.qZA()(),e.TgZ(6,"div",4)(7,"app-auth-textbox",5),e.NdJ("change",function(r){return n.onValueChanged(r,n.emailElement)}),e.qZA(),e.YNc(8,se,2,0,"mat-error",6),e.TgZ(9,"app-auth-button",7),e.NdJ("click",function(){return n.sendVerificationMail(n.emailElement,n.isEmailInvalid)}),e.qZA()()()),2&i&&(e.xp6(7),e.Q6J("element",n.emailElement),e.xp6(1),e.Q6J("ngIf",n.isEmailInvalid),e.xp6(1),e.Q6J("isLoading",n.isLoading)("element",e.DdM(4,le)))},dependencies:[g.O5,O.TO,y,M],styles:[".forgotPasswordContainer[_ngcontent-%COMP%]{padding-inline:3rem;display:flex;flex-direction:column;gap:2rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-weight:600;font-size:.875rem;line-height:1.313rem;margin:0;color:#212529}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .description[_ngcontent-%COMP%]{font-weight:400;font-size:.75rem;line-height:.975rem;margin:0;color:#6c757d}.forgotPasswordContainer[_ngcontent-%COMP%]   .actionBox[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.25rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-40px;font-size:.75rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .authBackArrow[_ngcontent-%COMP%]{cursor:pointer}"]})}return o})();function de(o,l){1&o&&e._UZ(0,"div",5)}function ge(o,l){1&o&&(e.TgZ(0,"div",14),e._uU(1," Link will expire after "),e.TgZ(2,"span",15),e._uU(3," 15 mins "),e.qZA()())}function me(o,l){1&o&&(e.TgZ(0,"div",16),e._uU(1,"Link has expired"),e.qZA())}function he(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"div",6)(1,"div",7),e._uU(2),e.qZA(),e.TgZ(3,"div",8),e._uU(4," We have sent a link in your mail. Open it so we can verify you. "),e.qZA(),e.YNc(5,ge,4,0,"div",9),e.YNc(6,me,2,0,"div",10),e.TgZ(7,"div",11),e._uU(8," Resend link in "),e.TgZ(9,"span",12),e._uU(10),e.qZA()(),e.TgZ(11,"app-auth-button",13),e.NdJ("click",function(){e.CHM(t);const n=e.oxw();return e.KtG(n.resendMail())}),e.qZA()()}if(2&o){const t=e.oxw();e.xp6(2),e.Oqu(t.title),e.xp6(3),e.Q6J("ngIf",!t.linkExpired),e.xp6(1),e.Q6J("ngIf",t.linkExpired),e.xp6(1),e.Q6J("ngClass",0==t.resendTime?"hide":"show"),e.xp6(3),e.hij("00:",t.resendTimeInString,""),e.xp6(1),e.Q6J("element",t.resendButton)}}function ue(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"div",17),e._UZ(1,"mat-icon",18),e.TgZ(2,"div",19),e._uU(3,"Couldn\u2019t verify Email"),e.qZA(),e.TgZ(4,"div",20),e._uU(5," There was an error verifying your email on our end. Please try again or contact support for help. "),e.qZA(),e.TgZ(6,"div",21),e.NdJ("click",function(){e.CHM(t);const n=e.oxw();return e.KtG(n.navigate("/login"))}),e._uU(7,"Go to login"),e.qZA()()}2&o&&(e.xp6(1),e.Q6J("svgIcon","authCross"))}let F=(()=>{class o{constructor(t,i,n,a,r){this.activatedRoute=t,this.commonService=i,this.backendService=n,this.snackBar=a,this.router=r,this.isVerifyMail=!1,this.linkExpired=!1,this.hasVerificationFailed=!1,this.title="Verifying email",this.invitationTitle="Email was verified",this.resendTimeInString="15",this.resendTime=15,this.isLoading=!1,this.resendButton={name:"Resend mail",canEdit:!1}}beforeUnloadHander(t){return t.preventDefault(),console.log("reload"),t.returnValue="Are you sure you want to exit?"}ngOnInit(){history.pushState(null,""),this.isVerifyMail=!!this.router.url.includes("/verifyMail"),this.activatedRoute.queryParams.subscribe(t=>{console.log("params: ",t),this.paramsForOnboarding=t,this.verifyType=t.type,this.verifyToken=t.token,this.isVerifyMail?this.isVerifyMail&&(this.isLoading=!1):this.isLoading=!0,console.log("params: ",this.verifyType,this.verifyToken),null!=this.verifyToken&&null!=this.verifyType&&this.callVerifyToken(this.verifyToken,this.verifyType)}),this.startResendTimer(),this.startExpiryTimer(),document.addEventListener("beforeunload",t=>(t.preventDefault(),console.log("reload"),t.returnValue=!1))}startResendTimer(){this.resendTime=15,this.resendInterval=setInterval(()=>{this.decreaseResendTime()},_.Q0)}startExpiryTimer(){clearTimeout(this.LinkExpiryTimeout),this.LinkExpiryTimeout=setTimeout(()=>{this.linkExpired=!0,this.resendButton.canEdit=!1},_.jU)}decreaseResendTime(){this.resendTime--,this.resendTimeInString=this.resendTime>9?""+this.resendTime:"0"+this.resendTime,0===this.resendTime&&(console.log("CLEAR INTERVAL ",this.resendTime),this.resendTime=0,this.resendButton.canEdit=!0,null!=this.resendInterval&&clearInterval(this.resendInterval))}callVerifyToken(t,i){this.backendService.verifyLink({token:t,type:i}).subscribe(a=>{console.log("RESULT",a),this.commonService.setLoginToken(a.headers.get("Linklogin"),i),this.commonService.setAuthDetail({email:a.body.result.email,type:"forgot"});let r="/main";if("forgot"==i)r="changePassword",this.router.navigateByUrl("/loader",{skipLocationChange:!0}).then(()=>{this.router.navigateByUrl(r)});else{const s=a.body.result.orgs;console.log("Orgs length",s.length,s),"invitation"==i?0==a.body.result.state?(console.log("localstorage getitem status",localStorage.getItem("accessToken")),localStorage.getItem("rememberMe")?"true"==localStorage.getItem("rememberMe")?localStorage.getItem("accessToken")?(console.log("uniqueOrgList: ",s),this.commonService.setOrgList(s),this.router.navigateByUrl("chooseOrg")):(console.log("access token is not available"),this.router.navigateByUrl("login")):"false"==localStorage.getItem("rememberMe")&&(sessionStorage.getItem("accessToken")?(console.log("uniqueOrgList: ",s),this.commonService.setOrgList(s),this.router.navigateByUrl("chooseOrg")):this.router.url.includes("verify?")||(console.log("access token is not available"),this.router.navigateByUrl("login"))):(console.log("RememberMe not found, redirecting to login page"),this.router.navigateByUrl("login"))):1==a.body.result.state&&(this.commonService.setVerifyData(a,this.paramsForOnboarding),this.router.navigateByUrl("onboarding")):1==s.length?this.getToken(a.headers.get("linkLogin"),"linkLogin",s[0].orgs_id,s[0].departments_id):(this.commonService.setLoginToken(a.headers.get("linkLogin"),"linkLogin"),this.commonService.setOrgList(s),this.router.navigateByUrl("chooseOrg"))}},a=>{this.hasVerificationFailed=!0,this.isLoading=!1})}resendMail(){const t=this.commonService.getAuthDetail();t.email&&""!=t.email&&t.type&&""!=t.type&&!this.isLoading&&this.backendService.sendLink(t).subscribe(i=>{this.isLoading=!1,this.isLoading=!1,console.log("!! response from sendLink",i),this.resendButton.canEdit=!1,this.startResendTimer(),this.startExpiryTimer(),this.snackBar.openFromComponent(h.B,(0,u.Wq)(i.data||[{isSuccess:!0}],i.body.message,"sendMail")),this.router.navigateByUrl("/verifyMail")},i=>{this.isLoading=!1,console.log("!! error from sendLink",i),this.snackBar.openFromComponent(h.B,(0,u.Wq)([],i.error.message,"sendMail"))})}getToken(t,i,n,a){this.backendService.getToken({token:t,type:i,orgs_id:n}).subscribe(s=>{this.commonService.setOrgList([]),console.log("!! getTokenResult",s);const m=s.headers.get("access-token"),w=s.headers.get("refresh-token");let f=this.commonService.getRememberMe();null==f&&(f=!0),this.commonService.setToken(m,w,f),s.body.result&&s.body.result.orgs?.length>0&&this.commonService.setUserCredentials({orgId:s.body.result.orgs[0].orgs_id,userId:s.body.result._id,roleId:s.body.result.orgs[0].roles_id}),this.router.navigateByUrl("/loader",{skipLocationChange:!0}).then(()=>{this.router.navigateByUrl("/main")})},s=>{this.snackBar.openFromComponent(h.B,(0,u.Wq)([],s.error.message,"chooseOrg"))})}navigate(t){this.router.navigate([t])}static#e=this.\u0275fac=function(i){return new(i||o)(e.Y36(d.gz),e.Y36(C.v),e.Y36(x.v),e.Y36(v.ux),e.Y36(d.F0))};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-verify"]],hostBindings:function(i,n){1&i&&e.NdJ("beforeunload",function(r){return n.beforeUnloadHander(r)},!1,e.Jf7)},decls:5,vars:3,consts:[[1,"verifyContainer"],[1,"verifyingInvitation"],["class","navbarLoader",4,"ngIf"],["class","verifying",4,"ngIf"],["class","verifcationFailed",4,"ngIf"],[1,"navbarLoader"],[1,"verifying"],[1,"header"],[1,"subtitle"],["class","expiry",4,"ngIf"],["class","expired",4,"ngIf"],[1,"resend",3,"ngClass"],[1,"resendTime"],[3,"element","click"],[1,"expiry"],[1,"expiryTime"],[1,"expired"],[1,"verifcationFailed"],[2,"width","5rem","height","5rem",3,"svgIcon"],[1,"couldntVerify"],[1,"errorMessage"],[1,"goBack",3,"click"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0)(1,"div",1),e.YNc(2,de,1,0,"div",2),e.qZA(),e.YNc(3,he,12,6,"div",3),e.YNc(4,ue,8,1,"div",4),e.qZA()),2&i&&(e.xp6(2),e.Q6J("ngIf",n.isLoading&&!n.isVerifyMail),e.xp6(1),e.Q6J("ngIf",!n.hasVerificationFailed&&n.isVerifyMail),e.xp6(1),e.Q6J("ngIf",n.hasVerificationFailed))},dependencies:[g.mk,g.O5,P.Hw,M],styles:['.hide[_ngcontent-%COMP%]{opacity:0}.show[_ngcontent-%COMP%]{opacity:1}.expired[_ngcontent-%COMP%]{color:red}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]{padding-inline:10%}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-family:Poppins;font-size:14px;font-weight:600;line-height:21px;text-align:left;color:#212529;margin-bottom:.75rem}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .subtitle[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:left;color:#6c757d;margin-bottom:1.5rem}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .expiry[_ngcontent-%COMP%]{margin-bottom:1.5rem;font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:left;color:#6c757d}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .expiry[_ngcontent-%COMP%]   .expiryTime[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .resend[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left;color:#6c757d;margin-bottom:2rem}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .resend[_ngcontent-%COMP%]   .resendTime[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left}.verifyContainer[_ngcontent-%COMP%]   .verifcationFailed[_ngcontent-%COMP%]{display:flex;justify-content:center;align-items:center;flex-direction:column;padding-inline:2%;position:absolute;top:0;bottom:0}.verifyContainer[_ngcontent-%COMP%]   .verifcationFailed[_ngcontent-%COMP%]   .couldntVerify[_ngcontent-%COMP%]{font-family:Poppins;font-size:14px;font-weight:600;line-height:21px;text-align:center;color:#212529;margin-bottom:1rem;margin-top:1.5rem}.verifyContainer[_ngcontent-%COMP%]   .verifcationFailed[_ngcontent-%COMP%]   .errorMessage[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:center;color:#6c757d;margin-bottom:.5rem}.verifyContainer[_ngcontent-%COMP%]   .verifcationFailed[_ngcontent-%COMP%]   .goBack[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left;color:#326ee9}.verifyContainer[_ngcontent-%COMP%]   .verifyingInvitation[_ngcontent-%COMP%]{justify-content:center;display:flex;flex-direction:column;align-items:center;padding-inline:2%}.verifyContainer[_ngcontent-%COMP%]   .verifyingInvitation[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-family:Poppins;font-size:14px;font-weight:600;line-height:21px;text-align:left;color:#212529;margin-bottom:.5rem;margin-top:1.5rem}.verifyContainer[_ngcontent-%COMP%]   .verifyingInvitation[_ngcontent-%COMP%]   .subtitle[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:left;color:#6c757d;margin-bottom:1.5rem}.verifcationFailed[_ngcontent-%COMP%]{display:flex;justify-content:center;align-items:center;flex-direction:column;padding-inline:2%;position:absolute;top:0;bottom:0}.verifcationFailed[_ngcontent-%COMP%]   .couldntVerify[_ngcontent-%COMP%]{font-family:Poppins;font-size:14px;font-weight:600;line-height:21px;text-align:center;color:#212529;margin-bottom:1rem;margin-top:1.5rem}.verifcationFailed[_ngcontent-%COMP%]   .errorMessage[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:center;color:#6c757d;margin-bottom:.5rem}.verifcationFailed[_ngcontent-%COMP%]   .goBack[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left;color:#326ee9}.navbarLoader[_ngcontent-%COMP%]{width:50px;aspect-ratio:1;top:45%;border-radius:50%;border:8px solid rgba(0,0,0,0);border-right-color:#326ee9;position:absolute;animation:_ngcontent-%COMP%_l24 1s infinite linear}.navbarLoader[_ngcontent-%COMP%]:before, .navbarLoader[_ngcontent-%COMP%]:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:inherit;animation:inherit;animation-duration:2s}.navbarLoader[_ngcontent-%COMP%]:after{animation-duration:4s}@keyframes _ngcontent-%COMP%_l24{to{transform:rotate(1turn)}}']})}return o})();const pe=function(o){return{"background-color":o}};function fe(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"div",2),e.NdJ("click",function(){const a=e.CHM(t).$implicit,r=e.oxw();return e.KtG(r.clickCard(a))}),e.TgZ(1,"div",3),e._UZ(2,"mat-icon",4),e.qZA(),e.TgZ(3,"div",5),e._uU(4),e.qZA()()}if(2&o){const t=l.$implicit;e.xp6(1),e.Q6J("ngStyle",e.VKq(3,pe,t.bgColor)),e.xp6(1),e.Q6J("svgIcon",t.icon),e.xp6(2),e.hij(" ",t.title," ")}}let _e=(()=>{class o{constructor(){this.elementList=[],this.emitClick=new e.vpe,this.iconBackgroundColorList=["#FDE5E5","#EAE5FD","#E5FCFD","#F3FDE5"]}ngOnInit(){this.elementList.forEach(t=>{const i=Math.floor(4*Math.random());t.bgColor=this.iconBackgroundColorList[i]||"red"})}clickCard(t){console.log("org "),this.emitClick.emit(t)}static#e=this.\u0275fac=function(i){return new(i||o)};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-auth-cards"]],inputs:{elementList:"elementList"},outputs:{emitClick:"emitClick"},decls:2,vars:1,consts:[[1,"authCardsContainer"],["class","authCards",3,"click",4,"ngFor","ngForOf"],[1,"authCards",3,"click"],[1,"icon",3,"ngStyle"],[3,"svgIcon"],[1,"title"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0),e.YNc(1,fe,5,5,"div",1),e.qZA()),2&i&&(e.xp6(1),e.Q6J("ngForOf",n.elementList))},dependencies:[g.sg,g.PC,P.Hw],styles:[".authCardsContainer[_ngcontent-%COMP%]{display:flex;gap:1.5rem;flex-wrap:wrap}.authCardsContainer[_ngcontent-%COMP%]   .authCards[_ngcontent-%COMP%]{box-shadow:0 0 4px #00000029;width:21.3125rem;height:5rem;border-radius:4px;display:flex;cursor:pointer}.authCardsContainer[_ngcontent-%COMP%]   .authCards[_ngcontent-%COMP%]   .icon[_ngcontent-%COMP%]{width:5rem;height:5rem;display:flex;justify-content:center;align-items:center}.authCardsContainer[_ngcontent-%COMP%]   .authCards[_ngcontent-%COMP%]   .title[_ngcontent-%COMP%]{display:flex;justify-content:center;align-items:center;width:100%}"]})}return o})();function Ce(o,l){if(1&o){const t=e.EpF();e.TgZ(0,"app-auth-cards",7),e.NdJ("emitClick",function(n){e.CHM(t);const a=e.oxw();return e.KtG(a.chooseOrg(n))}),e.qZA()}if(2&o){const t=e.oxw();e.Q6J("elementList",t.filteredOrgList)}}function xe(o,l){1&o&&(e.TgZ(0,"div"),e._uU(1,"No orgs found"),e.qZA())}let ve=(()=>{class o{constructor(t,i,n,a){this.commonService=t,this.backendService=i,this.snackBar=n,this.router=a,this.orgList=[{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"},{title:"Org 1",icon:"delete"},{title:"Org 2",icon:"magicAdd"}],this.filteredOrgList=[],this.searchOrgElement={placeholder:"Search",fValue:"",canEdit:!0,prefixIcon:"search"}}searchOrg(){console.log("searchOrgElement ",this.searchOrgElement);const t=this.orgList.filter(i=>i.title.toLowerCase().includes(this.searchOrgElement.fValue.toLowerCase()));this.filteredOrgList=t}ngOnInit(){const t=this.commonService.getOrgList();console.log("ORGLIST",structuredClone(t)),this.orgList=[],t?.forEach(i=>{-1==this.orgList.findIndex(a=>a.orgs_id==i.orgs_id)&&this.orgList.push({title:i.orgs_name,orgs_id:i.orgs_id,departments_id:i.departments_id,icon:"magicAdd"})}),this.filteredOrgList=this.orgList||[]}chooseOrg(t){console.log("CHOOSE ORG: ",t);const i=this.commonService.getLoginToken(),n=this.commonService.getLoginTokenType();console.log("CHOOSE ORG: ",i,n),this.getToken(i,n,t.orgs_id,t.departments_id)}getToken(t,i,n,a){this.backendService.getToken({token:t,type:i,orgs_id:n}).subscribe(s=>{this.commonService.setOrgList([]),console.log("!! getTokenResult",s);const m=s.headers.get("access-token"),w=s.headers.get("refresh-token");let f=this.commonService.getRememberMe();null==f&&(f=!0),this.commonService.setToken(m,w,f),s.body.result&&s.body.result.orgs?.length>0&&this.commonService.setUserCredentials({orgId:s.body.result.orgs[0].orgs_id,userId:s.body.result._id,roleId:s.body.result.orgs[0].roles_id}),this.router.navigateByUrl("/loader",{skipLocationChange:!0}).then(()=>{this.router.navigateByUrl("/main")})},s=>{this.snackBar.openFromComponent(h.B,(0,u.Wq)([],s.error.message,"chooseOrg"))})}static#e=this.\u0275fac=function(i){return new(i||o)(e.Y36(C.v),e.Y36(x.v),e.Y36(v.ux),e.Y36(d.F0))};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-choose-org"]],decls:8,vars:3,consts:[[1,"chooseOrgContainer"],[1,"title"],[1,"searchField"],[2,"width","200px","display","block",3,"element","input"],[1,"orgCards"],[3,"elementList","emitClick",4,"ngIf"],[4,"ngIf"],[3,"elementList","emitClick"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0)(1,"div",1),e._uU(2,"Choose your organization"),e.qZA(),e.TgZ(3,"div",2)(4,"app-auth-textbox",3),e.NdJ("input",function(){return n.searchOrg()}),e.qZA()(),e.TgZ(5,"div",4),e.YNc(6,Ce,1,1,"app-auth-cards",5),e.qZA(),e.YNc(7,xe,2,0,"div",6),e.qZA()),2&i&&(e.xp6(4),e.Q6J("element",n.searchOrgElement),e.xp6(2),e.Q6J("ngIf",n.filteredOrgList.length>0),e.xp6(1),e.Q6J("ngIf",0==n.filteredOrgList.length))},dependencies:[g.O5,y,_e],styles:[".chooseOrgContainer[_ngcontent-%COMP%]{display:flex;align-items:center;padding:1%;padding-top:4rem;flex-direction:column}.chooseOrgContainer[_ngcontent-%COMP%]   .title[_ngcontent-%COMP%]{font-family:Poppins;font-size:24px;font-weight:600;line-height:36px;text-align:left;margin-bottom:3.5rem}.chooseOrgContainer[_ngcontent-%COMP%]   .searchField[_ngcontent-%COMP%], .chooseOrgContainer[_ngcontent-%COMP%]   .orgCards[_ngcontent-%COMP%]{width:100%}"]})}return o})();var b=c(7194);function be(o,l){1&o&&(e.TgZ(0,"mat-error",5),e._uU(1,"Invalid Email Format"),e.qZA())}function Oe(o,l){1&o&&(e.TgZ(0,"mat-error",5),e._uU(1,"Invalid Email Format"),e.qZA())}function Pe(o,l){1&o&&(e.TgZ(0,"mat-error",5),e._uU(1,"Invalid Email Format"),e.qZA())}function ye(o,l){1&o&&(e.TgZ(0,"mat-error",5),e._uU(1,"Invalid Email Format"),e.qZA())}function Me(o,l){1&o&&(e.TgZ(0,"mat-error",5),e._uU(1,"Invalid Email Format"),e.qZA())}const we=function(){return{name:"Submit",canEdit:!0}},Te=[{path:"",component:te,children:[{path:"login",canActivate:[b.a],component:$},{path:"signInWithLink",canActivate:[b.a],component:ie},{path:"changePassword",component:re,canActivate:[b.a]},{path:"forgotPassword",canActivate:[b.a],component:ce},{path:"verify",canActivate:[b.a],component:F},{path:"verifyMail",canActivate:[b.a],component:F},{path:"onboarding",canActivate:[b.a],component:(()=>{class o{constructor(t,i,n,a,r){this.backendService=t,this.activatedRoute=i,this.snackBar=n,this.router=a,this.commonService=r,this.verifyData={},this.formData=[],this.emailElement={name:"E-mail",placeholder:"user@domain.com",fValue:"",canEdit:!1,disabled:!0,pattern:_.QI,error:"Invalid Email Format",status:""},this.unameElement={name:"User Name",placeholder:"John Doe",fValue:"",canEdit:!0,pattern:_.Ge,error:"Invalid Name Format",status:""},this.cnameElement={name:"Company Name ",placeholder:"user@domain.com",fValue:"",canEdit:!1,pattern:_.bK,error:"Invalid Email Format",status:""},this.pnumElement={name:"Phone Number",placeholder:"+91 0123456789",fValue:"",canEdit:!0,pattern:_.VN,error:"Invalid Phone Number Format",status:""},this.createPassElement={name:"Password",placeholder:"*****",fValue:"",canEdit:!0,type:"password",error:"Password can\u2019t be empty",status:""},this.isEmailInvalid=!1,this.isLoading=!1}ngOnInit(){this.verifyData=this.commonService.getVerifyData(),console.log("verify data in onboarding component",this.verifyData[0].body.result.orgs[0].orgs_id),this.verifyData&&this.verifyData[0].body&&this.verifyData[0].body.result&&(this.emailElement.fValue=this.verifyData[0].body.result.email,this.cnameElement.fValue=this.verifyData[0].body.result.orgs[0].orgs_name)}goBack(){this.router.navigate(["/login"])}continueApi(t,i){let a,n="",r="";this.formData.forEach(m=>{"User Name"===m.name?n=m.value:"Phone Number"===m.name?a=m.value:"Password"===m.name&&(r=m.value)});let s={name:n,countryCode:"+91",mobNum:a,email:this.verifyData[0].body.result.email,type:"invitation",password:r,orgs_id:this.verifyData[0].body.result.orgs[0].orgs_id};console.log("apiInput for continue api",s),console.log("data for register api",this.verifyData),this.backendService.register(s,this.verifyData[1]).subscribe(m=>{console.log("Result for register:",m),this.router.navigateByUrl("/login")})}onValueChanged(t,i){const n=t.target.value;console.log(`Changed value of ${i.name}:`,n),i.fValue=n;const a=this.formData.find(r=>r.name===i.name);a?a.value=n:this.formData.push({name:i.name,value:n}),console.log("Updated form data array:",this.formData)}static#e=this.\u0275fac=function(i){return new(i||o)(e.Y36(x.v),e.Y36(d.gz),e.Y36(v.ux),e.Y36(d.F0),e.Y36(C.v))};static#t=this.\u0275cmp=e.Xpm({type:o,selectors:[["app-onboarding"]],decls:13,vars:13,consts:[[1,"forgotPasswordContainer"],[1,"actionBox"],[3,"element","change"],["class","matError",4,"ngIf"],[3,"isLoading","element","click"],[1,"matError"]],template:function(i,n){1&i&&(e.TgZ(0,"div",0)(1,"div",1)(2,"app-auth-textbox",2),e.NdJ("change",function(r){return n.onValueChanged(r,n.emailElement)}),e.qZA(),e.YNc(3,be,2,0,"mat-error",3),e.TgZ(4,"app-auth-textbox",2),e.NdJ("change",function(r){return n.onValueChanged(r,n.unameElement)}),e.qZA(),e.YNc(5,Oe,2,0,"mat-error",3),e.TgZ(6,"app-auth-textbox",2),e.NdJ("change",function(r){return n.onValueChanged(r,n.cnameElement)}),e.qZA(),e.YNc(7,Pe,2,0,"mat-error",3),e.TgZ(8,"app-auth-textbox",2),e.NdJ("change",function(r){return n.onValueChanged(r,n.pnumElement)}),e.qZA(),e.YNc(9,ye,2,0,"mat-error",3),e.TgZ(10,"app-auth-textbox",2),e.NdJ("change",function(r){return n.onValueChanged(r,n.createPassElement)}),e.qZA(),e.YNc(11,Me,2,0,"mat-error",3),e.TgZ(12,"app-auth-button",4),e.NdJ("click",function(){return n.continueApi(n.emailElement,n.isEmailInvalid)}),e.qZA()()()),2&i&&(e.xp6(2),e.Q6J("element",n.emailElement),e.xp6(1),e.Q6J("ngIf",n.isEmailInvalid),e.xp6(1),e.Q6J("element",n.unameElement),e.xp6(1),e.Q6J("ngIf",n.isEmailInvalid),e.xp6(1),e.Q6J("element",n.cnameElement),e.xp6(1),e.Q6J("ngIf",n.isEmailInvalid),e.xp6(1),e.Q6J("element",n.pnumElement),e.xp6(1),e.Q6J("ngIf",n.isEmailInvalid),e.xp6(1),e.Q6J("element",n.createPassElement),e.xp6(1),e.Q6J("ngIf",n.isEmailInvalid),e.xp6(1),e.Q6J("isLoading",n.isLoading)("element",e.DdM(12,we)))},dependencies:[g.O5,O.TO,y,M],styles:[".forgotPasswordContainer[_ngcontent-%COMP%]{padding-inline:3rem;display:flex;flex-direction:column;gap:2rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-weight:600;font-size:.875rem;line-height:1.313rem;margin:0;color:#212529}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .description[_ngcontent-%COMP%]{font-weight:400;font-size:.75rem;line-height:.975rem;margin:0;color:#6c757d}.forgotPasswordContainer[_ngcontent-%COMP%]   .actionBox[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.25rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-40px;font-size:.75rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .authBackArrow[_ngcontent-%COMP%]{cursor:pointer}"]})}return o})()}]},{path:"chooseOrg",canActivate:[b.a],component:ve}];let Ie=(()=>{class o{static#e=this.\u0275fac=function(i){return new(i||o)};static#t=this.\u0275mod=e.oAB({type:o});static#n=this.\u0275inj=e.cJS({imports:[d.Bz.forChild(Te),d.Bz]})}return o})();var Ee=c(571);let Le=(()=>{class o{static#e=this.\u0275fac=function(i){return new(i||o)};static#t=this.\u0275mod=e.oAB({type:o});static#n=this.\u0275inj=e.cJS({imports:[g.ez,O.lN,P.Ps,p.u5,Ie,S.ot,Ee.q,A.c]})}return o})()}}]);
+"use strict";
+(self.webpackChunkfrontend = self.webpackChunkfrontend || []).push([
+  [967],
+  {
+    8967: (Ze, L, c) => {
+      c.r(L), c.d(L, { AuthModule: () => Le });
+      var g = c(6814),
+        d = c(1896),
+        h = c(5500),
+        _ = c(6970),
+        u = c(8612),
+        e = c(5879),
+        x = c(7462),
+        v = c(2939),
+        C = c(4658),
+        p = c(6223),
+        O = c(9157),
+        P = c(617),
+        A = c(2032);
+      function V(o, l) {
+        1 & o && (e.TgZ(0, "span", 10), e._uU(1, ":"), e.qZA());
+      }
+      const Z = function (o) {
+        return { "disabled-label": o };
+      };
+      function J(o, l) {
+        if (
+          (1 & o &&
+            (e.TgZ(0, "label", 8),
+            e._uU(1),
+            e.YNc(2, V, 2, 0, "span", 9),
+            e.qZA()),
+          2 & o)
+        ) {
+          const t = e.oxw(2);
+          e.Q6J("ngClass", e.VKq(3, Z, !t.element.canEdit)),
+            e.xp6(1),
+            e.Oqu(t.element.name),
+            e.xp6(1),
+            e.Q6J("ngIf", t.element.name && t.element.name.length > 0);
+        }
+      }
+      function q(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "mat-icon", 11),
+            e.NdJ("click", function () {
+              e.CHM(t);
+              const n = e.oxw(2);
+              return e.KtG((n.hide = !n.hide));
+            }),
+            e.qZA();
+        }
+        if (2 & o) {
+          const t = e.oxw(2);
+          e.Q6J("svgIcon", t.hide ? "visibilityOff" : "visibilityOn");
+        }
+      }
+      function N(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "mat-icon", 12),
+            e.NdJ("click", function () {
+              e.CHM(t);
+              const n = e.oxw(2);
+              return e.KtG((n.hide = !n.hide));
+            }),
+            e.qZA();
+        }
+        if (2 & o) {
+          const t = e.oxw(2);
+          e.Q6J("svgIcon", t.element.prefixIcon);
+        }
+      }
+      function U(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "div", 1),
+            e.YNc(1, J, 3, 5, "label", 2),
+            e.TgZ(2, "mat-form-field", 3)(3, "input", 4),
+            e.NdJ("change", function (n) {
+              e.CHM(t);
+              const a = e.oxw();
+              return e.KtG(a.valueChanges(n));
+            })("ngModelChange", function (n) {
+              e.CHM(t);
+              const a = e.oxw();
+              return e.KtG((a.element.fValue = n));
+            }),
+            e.qZA(),
+            e.YNc(4, q, 1, 1, "mat-icon", 5),
+            e.YNc(5, N, 1, 1, "mat-icon", 6),
+            e.TgZ(6, "mat-error", 7),
+            e._uU(7),
+            e.qZA()()();
+        }
+        if (2 & o) {
+          const t = e.oxw();
+          e.xp6(1),
+            e.Q6J("ngIf", t.element.name && t.element.name.length > 0),
+            e.xp6(2),
+            e.Q6J("ngModel", t.element.fValue)("disabled", !t.element.canEdit)(
+              "placeholder",
+              t.element.placeholder || "placeholder",
+            )("type", t.hide ? "password" : "text"),
+            e.xp6(1),
+            e.Q6J("ngIf", "password" == t.element.type),
+            e.xp6(1),
+            e.Q6J("ngIf", t.element.prefixIcon),
+            e.xp6(2),
+            e.Oqu(t.element.error);
+        }
+      }
+      function Q(o, l) {
+        1 & o && (e.TgZ(0, "span", 10), e._uU(1, ":"), e.qZA());
+      }
+      function Y(o, l) {
+        if (
+          (1 & o &&
+            (e.TgZ(0, "label", 8),
+            e._uU(1),
+            e.YNc(2, Q, 2, 0, "span", 9),
+            e.qZA()),
+          2 & o)
+        ) {
+          const t = e.oxw(2);
+          e.Q6J("ngClass", e.VKq(3, Z, !t.element.canEdit)),
+            e.xp6(1),
+            e.Oqu(t.element.name),
+            e.xp6(1),
+            e.Q6J("ngIf", t.element.name && t.element.name.length > 0);
+        }
+      }
+      function D(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "mat-icon", 11),
+            e.NdJ("click", function () {
+              e.CHM(t);
+              const n = e.oxw(2);
+              return e.KtG((n.hide = !n.hide));
+            }),
+            e.qZA();
+        }
+        if (2 & o) {
+          const t = e.oxw(2);
+          e.Q6J("svgIcon", t.hide ? "visibilityOff" : "visibilityOn");
+        }
+      }
+      function z(o, l) {
+        if ((1 & o && (e.TgZ(0, "mat-error", 7), e._uU(1), e.qZA()), 2 & o)) {
+          const t = e.oxw(2);
+          e.xp6(1), e.Oqu(t.element.error);
+        }
+      }
+      function W(o, l) {
+        if ((1 & o && (e.TgZ(0, "mat-error"), e._uU(1), e.qZA()), 2 & o)) {
+          const t = e.oxw(2);
+          e.xp6(1), e.hij(" ", t.textboxFormField.errors.customError, "");
+        }
+      }
+      function H(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "div", 1),
+            e.YNc(1, Y, 3, 5, "label", 2),
+            e.TgZ(2, "mat-form-field", 13)(3, "input", 14),
+            e.NdJ("change", function (n) {
+              e.CHM(t);
+              const a = e.oxw();
+              return e.KtG(a.valueChanges(n));
+            })("ngModelChange", function (n) {
+              e.CHM(t);
+              const a = e.oxw();
+              return e.KtG((a.element.fValue = n));
+            }),
+            e.qZA(),
+            e.YNc(4, D, 1, 1, "mat-icon", 5),
+            e.YNc(5, z, 2, 1, "mat-error", 15),
+            e.YNc(6, W, 2, 1, "mat-error", 16),
+            e.qZA()();
+        }
+        if (2 & o) {
+          const t = e.oxw();
+          e.xp6(1),
+            e.Q6J("ngIf", t.element.name && t.element.name.length > 0),
+            e.xp6(2),
+            e.Q6J("formControl", t.textboxFormField)(
+              "type",
+              t.hide ? "password" : "text",
+            )("placeholder", t.element.placeholder || "placeholder")(
+              "ngModel",
+              t.element.fValue,
+            ),
+            e.xp6(1),
+            e.Q6J("ngIf", "password" == t.element.type),
+            e.xp6(1),
+            e.Q6J(
+              "ngIf",
+              t.textboxFormField.errors &&
+                !t.textboxFormField.errors.customError,
+            ),
+            e.xp6(1),
+            e.Q6J(
+              "ngIf",
+              t.textboxFormField.errors &&
+                t.textboxFormField.errors.customError,
+            );
+        }
+      }
+      let y = (() => {
+        class o {
+          constructor(t, i) {
+            (this.backendService = t),
+              (this.commonService = i),
+              (this.element = {
+                name: "Label 1",
+                canEdit: !0,
+                placeholder: "Placeholder",
+              }),
+              (this.newPassword = ""),
+              (this.hide = !0),
+              (this.input = new e.vpe()),
+              (this.value = new e.vpe()),
+              (this.fieldStatus = new e.vpe());
+          }
+          ngOnInit() {
+            (this.getPassErrorSubscription = this.commonService
+              .getPassError()
+              .subscribe((t) => {
+                console.log(
+                  "pass error from reset password",
+                  t,
+                  structuredClone(this.element),
+                );
+              })),
+              (this.hide = "password" == this.element.type),
+              console.log(">>>", structuredClone(this.element)),
+              this.element.error && "change" == this.element.passType
+                ? (console.log("first........"),
+                  (this.textboxFormField = new p.NI(
+                    {
+                      value: this.element.fValue,
+                      disabled: !this.element.canEdit,
+                    },
+                    [p.kI.required, this.equalValidator.bind(this)],
+                  )),
+                  this.textboxFormField.statusChanges.subscribe((t) => {
+                    (this.element.status = t),
+                      console.log("status..", t, this.newPassword);
+                  }))
+                : this.element.error &&
+                  ((this.textboxFormField = new p.NI(
+                    {
+                      value: this.element.fValue,
+                      disabled: !this.element.canEdit,
+                    },
+                    [p.kI.required, p.kI.pattern(this.element.pattern)],
+                  )),
+                  this.textboxFormField.statusChanges.subscribe((t) => {
+                    (this.element.status = t),
+                      console.log("status..", t, this.newPassword);
+                  }));
+          }
+          ngOnDestroy() {
+            this.getPassErrorSubscription &&
+              this.getPassErrorSubscription.unsubscribe();
+          }
+          equalValidator(t) {
+            let i = !1;
+            return (
+              (i = t.value === this.newPassword),
+              console.log("IS VALID ", i),
+              i
+                ? null
+                : { customError: "Password doesn't match with new password" }
+            );
+          }
+          inputChanges(t) {
+            console.log("INPUT CHANGED", t), this.input.emit(t);
+          }
+          valueChanges(t) {
+            console.log("VALUE CHANGED", t), this.value.emit(t);
+          }
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)(e.Y36(x.v), e.Y36(C.v));
+          });
+          static #t = (this.ɵcmp = e.Xpm({
+            type: o,
+            selectors: [["app-auth-textbox"]],
+            inputs: { element: "element", newPassword: "newPassword" },
+            outputs: {
+              input: "input",
+              value: "value",
+              fieldStatus: "fieldStatus",
+            },
+            decls: 2,
+            vars: 2,
+            consts: [
+              ["class", "authTextboxContainer", 4, "ngIf"],
+              [1, "authTextboxContainer"],
+              ["class", "authTextBoxLabel", 3, "ngClass", 4, "ngIf"],
+              [
+                "autocomplete",
+                "off",
+                "appearance",
+                "outline",
+                1,
+                "textBox",
+                "small",
+              ],
+              [
+                "matInput",
+                "",
+                3,
+                "ngModel",
+                "disabled",
+                "placeholder",
+                "type",
+                "change",
+                "ngModelChange",
+              ],
+              [
+                "class",
+                "passwordVisibility",
+                "matSuffix",
+                "",
+                3,
+                "svgIcon",
+                "click",
+                4,
+                "ngIf",
+              ],
+              [
+                "matPrefix",
+                "",
+                "class",
+                "passwordVisibility",
+                "matSuffix",
+                "",
+                3,
+                "svgIcon",
+                "click",
+                4,
+                "ngIf",
+              ],
+              [1, "matError"],
+              [1, "authTextBoxLabel", 3, "ngClass"],
+              ["class", "authTextBoxLabel", 4, "ngIf"],
+              [1, "authTextBoxLabel"],
+              ["matSuffix", "", 1, "passwordVisibility", 3, "svgIcon", "click"],
+              [
+                "matPrefix",
+                "",
+                "matSuffix",
+                "",
+                1,
+                "passwordVisibility",
+                3,
+                "svgIcon",
+                "click",
+              ],
+              ["appearance", "outline", 1, "textBox", "small"],
+              [
+                "matInput",
+                "",
+                3,
+                "formControl",
+                "type",
+                "placeholder",
+                "ngModel",
+                "change",
+                "ngModelChange",
+              ],
+              ["class", "matError", 4, "ngIf"],
+              [4, "ngIf"],
+            ],
+            template: function (i, n) {
+              1 & i &&
+                (e.YNc(0, U, 8, 8, "div", 0), e.YNc(1, H, 7, 8, "div", 0)),
+                2 & i &&
+                  (e.Q6J("ngIf", null == n.element.error),
+                  e.xp6(1),
+                  e.Q6J("ngIf", null != n.element.error));
+            },
+            dependencies: [
+              g.mk,
+              g.O5,
+              O.KE,
+              O.TO,
+              O.qo,
+              O.R9,
+              P.Hw,
+              p.Fj,
+              p.JJ,
+              p.On,
+              A.Nt,
+              p.oH,
+            ],
+            styles: [
+              ".authTextboxContainer[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:.5rem}.authTextboxContainer[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%]{width:1rem;padding:0rem;margin-inline:1rem}.authTextboxContainer[_ngcontent-%COMP%]   .authTextBoxLabel[_ngcontent-%COMP%]{font-size:.75rem;white-space:nowrap;width:23ch;max-width:23ch;min-width:23ch;text-overflow:ellipsis;overflow:hidden;color:#212529;font-weight:400;font-family:poppins;line-height:.975rem}.authTextboxContainer[_ngcontent-%COMP%]   .passwordVisibility[_ngcontent-%COMP%]{cursor:pointer}.authTextboxContainer[_ngcontent-%COMP%]   .textBox[_ngcontent-%COMP%]{font-size:.75rem;font-weight:400;font-family:poppins;line-height:.975rem}.authTextboxContainer[_ngcontent-%COMP%]   .textBox[_ngcontent-%COMP%]     .mdc-text-field--outlined{--mdc-outlined-text-field-outline-color: #adb5bd;--mdc-outlined-text-field-hover-outline-color: #adb5bd;--mdc-outlined-text-field-focus-outline-color: #326ee9}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix{padding-block:0px!important;align-items:center;padding-inline:.75rem}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-infix{min-height:2rem!important}.authTextboxContainer[_ngcontent-%COMP%]     .mdc-text-field{padding:0!important}.authTextboxContainer[_ngcontent-%COMP%]     .mdc-text-field--focused{border-color:#adb5bd!important}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-icon-prefix>.mat-icon{width:1rem;padding:0rem;margin-inline:.5rem}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-icon-prefix, .authTextboxContainer[_ngcontent-%COMP%]     [dir=rtl] .mat-mdc-form-field-icon-suffix{padding:0;margin-inline-end:-12px}.authTextboxContainer[_ngcontent-%COMP%]   .textBox[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]{width:97%;height:1rem!important;border-width:1px!important;border-radius:4px;margin-block:0px;color:#6c757d}.authTextboxContainer[_ngcontent-%COMP%]   .textBox[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::placeholder{color:#adb5bd!important}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-flex:hover{background-color:#f8f9fa!important}.authTextboxContainer[_ngcontent-%COMP%]     .mat-mdc-form-field-subscript-wrapper{height:1rem}.authTextboxContainer   [_nghost-%COMP%]     .mat-mdc-form-field-error-wrapper{padding:0!important}",
+            ],
+          }));
+        }
+        return o;
+      })();
+      var S = c(2296);
+      function G(o, l) {
+        1 & o && e._UZ(0, "mat-icon", 4),
+          2 & o && e.Q6J("svgIcon", "buttonLoader");
+      }
+      const B = function (o) {
+        return [o];
+      };
+      function K(o, l) {
+        if ((1 & o && (e.TgZ(0, "p", 5), e._uU(1), e.qZA()), 2 & o)) {
+          const t = e.oxw();
+          e.Q6J(
+            "ngClass",
+            e.VKq(
+              2,
+              B,
+              "flat" == t.element.type ? "labelButtonFlat" : "labelButton",
+            ),
+          ),
+            e.xp6(1),
+            e.hij(" ", t.element.name, " ");
+        }
+      }
+      let M = (() => {
+          class o {
+            constructor() {
+              (this.element = { name: "Submit", canEdit: !0 }),
+                (this.isLoading = !1);
+            }
+            ngOnInit() {
+              console.log(
+                "element in auth button",
+                structuredClone(this.element),
+              );
+            }
+            btnClicked(t) {}
+            static #e = (this.ɵfac = function (i) {
+              return new (i || o)();
+            });
+            static #t = (this.ɵcmp = e.Xpm({
+              type: o,
+              selectors: [["app-auth-button"]],
+              inputs: { element: "element", isLoading: "isLoading" },
+              decls: 4,
+              vars: 6,
+              consts: [
+                [1, "buttonParent"],
+                [
+                  "mat-flat-button",
+                  "",
+                  "color",
+                  "primary",
+                  3,
+                  "ngClass",
+                  "disabled",
+                  "click",
+                ],
+                [
+                  "class",
+                  "iconStyle buttonLoader",
+                  "mat-icon-button",
+                  "",
+                  3,
+                  "svgIcon",
+                  4,
+                  "ngIf",
+                ],
+                [3, "ngClass", 4, "ngIf"],
+                [
+                  "mat-icon-button",
+                  "",
+                  1,
+                  "iconStyle",
+                  "buttonLoader",
+                  3,
+                  "svgIcon",
+                ],
+                [3, "ngClass"],
+              ],
+              template: function (i, n) {
+                1 & i &&
+                  (e.TgZ(0, "div", 0)(1, "button", 1),
+                  e.NdJ("click", function () {
+                    return n.btnClicked(n.element);
+                  }),
+                  e.YNc(2, G, 1, 1, "mat-icon", 2),
+                  e.YNc(3, K, 2, 4, "p", 3),
+                  e.qZA()()),
+                  2 & i &&
+                    (e.xp6(1),
+                    e.Q6J(
+                      "ngClass",
+                      e.VKq(
+                        4,
+                        B,
+                        "flat" == n.element.type
+                          ? n.element.canEdit
+                            ? "whiteButtonStyle"
+                            : " whiteButtonStyle disabled"
+                          : n.element.canEdit
+                            ? "blueButtonStyle"
+                            : " blueButtonStyle disabled",
+                      ),
+                    )("disabled", !n.element.canEdit),
+                    e.xp6(1),
+                    e.Q6J("ngIf", n.isLoading),
+                    e.xp6(1),
+                    e.Q6J("ngIf", void 0 !== n.element.name && !n.isLoading));
+              },
+              dependencies: [g.mk, g.O5, P.Hw, S.lW],
+              styles: [
+                ".buttonParent[_ngcontent-%COMP%]   .disabled[_ngcontent-%COMP%]{background-color:#86a5e5!important}.buttonParent[_ngcontent-%COMP%]   .blueButtonStyle[_ngcontent-%COMP%]{height:2rem;width:100%;padding:0;background-color:#326ee9;font-family:Poppins;font-weight:500;font-size:.75rem;line-height:.975rem;align-items:center}.buttonParent[_ngcontent-%COMP%]   .blueButtonStyle[_ngcontent-%COMP%]:hover:not(.disabled){background-color:#295dc7!important}.buttonParent[_ngcontent-%COMP%]   .blueButtonStyle[_ngcontent-%COMP%]:active:not(.disabled){background-color:#21499a!important}.buttonParent[_ngcontent-%COMP%]   .whiteButtonStyle[_ngcontent-%COMP%]{height:2rem;width:100%;padding:0;background-color:#fff!important;font-family:Poppins;font-weight:500;font-size:.75rem;line-height:.975rem;align-items:center;border:1px solid #326ee9}.buttonParent[_ngcontent-%COMP%]   .whiteButtonStyle[_ngcontent-%COMP%]:hover:not(.disabled){background-color:#f8f9fa!important}.buttonParent[_ngcontent-%COMP%]   .whiteButtonStyle[_ngcontent-%COMP%]:active:not(.disabled){background-color:#e9ecef!important}.buttonParent[_ngcontent-%COMP%]   .labelButton[_ngcontent-%COMP%]{color:#fff;margin:0;height:1rem}.buttonParent[_ngcontent-%COMP%]   .labelButtonFlat[_ngcontent-%COMP%]{color:#326ee9;margin:0;height:1rem}.buttonLoader[_ngcontent-%COMP%]{width:50px;aspect-ratio:1;border-radius:50%;background:radial-gradient(farthest-side,#326ee9 94%,rgba(0,0,0,0)) top/8px 8px no-repeat,conic-gradient(rgba(0,0,0,0) 30%,#326ee9);-webkit-mask:radial-gradient(farthest-side,rgba(0,0,0,0) calc(100% - 8px),#000 0);animation:_ngcontent-%COMP%_l13 1s infinite linear}@keyframes _ngcontent-%COMP%_l13{to{transform:rotate(1turn)}}",
+              ],
+            }));
+          }
+          return o;
+        })(),
+        j = (() => {
+          class o {
+            constructor() {
+              (this.emitClick = new e.vpe()), (this.onChange = (t) => {});
+            }
+            toggleCheckbox(t, i) {
+              console.log("ELEMENT : ", this.selectedElement, this.element),
+                this.emitClick.emit(this.element.fValue),
+                this.selectedElement &&
+                  (this.selectedElement[this.element.key] =
+                    this.element.fValue),
+                this.onChange(this.element.fValue);
+            }
+            ngOnInit() {
+              console.log("Element in checkbox ", this.element);
+            }
+            writeValue(t) {
+              this.element.fValue = t;
+            }
+            registerOnChange(t) {
+              this.onChange = t;
+            }
+            registerOnTouched(t) {}
+            static #e = (this.ɵfac = function (i) {
+              return new (i || o)();
+            });
+            static #t = (this.ɵcmp = e.Xpm({
+              type: o,
+              selectors: [["app-auth-checkbox"]],
+              inputs: {
+                element: "element",
+                selectedElement: "selectedElement",
+              },
+              outputs: { emitClick: "emitClick" },
+              decls: 4,
+              vars: 6,
+              consts: [
+                [1, "auth-checkbox-container"],
+                [
+                  "type",
+                  "checkbox",
+                  1,
+                  "checkboxInput",
+                  3,
+                  "disabled",
+                  "ngModel",
+                  "id",
+                  "ngModelChange",
+                  "change",
+                ],
+                [1, "checkboxLabel", 3, "for", "ngClass"],
+              ],
+              template: function (i, n) {
+                1 & i &&
+                  (e.TgZ(0, "div", 0)(1, "input", 1),
+                  e.NdJ("ngModelChange", function (r) {
+                    return (n.element.fValue = r);
+                  })("change", function (r) {
+                    return n.toggleCheckbox(r, n.element.key);
+                  }),
+                  e.qZA(),
+                  e.TgZ(2, "label", 2),
+                  e._uU(3),
+                  e.qZA()()),
+                  2 & i &&
+                    (e.xp6(1),
+                    e.Q6J("disabled", !n.element.canEdit)(
+                      "ngModel",
+                      n.element.fValue,
+                    )("id", n.element.key),
+                    e.xp6(1),
+                    e.Q6J("for", n.element.key)(
+                      "ngClass",
+                      n.element.canEdit ? "" : "disabled",
+                    ),
+                    e.xp6(1),
+                    e.Oqu(n.element.name));
+              },
+              dependencies: [g.mk, p.Wl, p.JJ, p.On],
+              styles: [
+                ".auth-checkbox-container[_ngcontent-%COMP%]{display:flex;flex-direction:row;cursor:pointer;align-items:center}.auth-checkbox-container[_ngcontent-%COMP%]   .checkboxInput[_ngcontent-%COMP%]{height:1rem;width:1rem;cursor:pointer;margin:0}.auth-checkbox-container[_ngcontent-%COMP%]   input[type=checkbox][_ngcontent-%COMP%]{border-color:#007bff}.auth-checkbox-container[_ngcontent-%COMP%]   .checkboxLabel[_ngcontent-%COMP%]{align-items:center;cursor:pointer;padding-left:1rem;color:var(--auth-checkbox-label);font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:left}",
+              ],
+            }));
+          }
+          return o;
+        })();
+      const X = function () {
+          return { name: "Sign in", canEdit: !0 };
+        },
+        R = function () {
+          return { name: "Sign in with mail", canEdit: !0, type: "flat" };
+        };
+      let $ = (() => {
+        class o {
+          constructor(t, i, n, a, r) {
+            (this.backendService = t),
+              (this.snackbar = i),
+              (this.router = n),
+              (this.commonService = a),
+              (this.snackBar = r),
+              (this.formSubmitted = !1),
+              (this.emailElement = {
+                name: "E-mail",
+                placeholder: "user@domain.com",
+                fValue: "",
+                canEdit: !0,
+                pattern: _.QI,
+                error: "Invalid Email Format",
+                status: "",
+              }),
+              (this.passwordElement = {
+                name: "Password",
+                placeholder: "*****",
+                fValue: "",
+                canEdit: !0,
+                type: "password",
+                error: "Password can\u2019t be empty",
+                status: "",
+              }),
+              (this.rememberMeElement = {
+                name: "Remember me",
+                canEdit: !0,
+                fValue: !1,
+              }),
+              (this.isEmailInvalid = !1),
+              (this.isLoading = !1);
+          }
+          ngOnInit() {}
+          onValueChanged(t, i) {
+            console.log("check error..", t);
+          }
+          gotStatus(t) {
+            this.isEmailInvalid = "INVALID" === t;
+          }
+          navigate(t) {
+            this.router.navigateByUrl(t);
+          }
+          onEnter() {
+            this.callLoginApi();
+          }
+          callLoginApi() {
+            const t = {
+              email: this.emailElement.fValue,
+              password: this.passwordElement.fValue,
+            };
+            (this.formSubmitted = !0),
+              console.log("loginApi", t, this.isEmailInvalid),
+              null != t.email &&
+                null != t.password &&
+                t.email.length > 0 &&
+                t.password.length > 0 &&
+                !this.isLoading &&
+                "VALID" == this.emailElement.status &&
+                "VALID" == this.passwordElement.status &&
+                ((this.isLoading = !0),
+                this.backendService.login(t).subscribe(
+                  (i) => {
+                    (this.isLoading = !1), console.log("response ", i);
+                    const n = i.body.result.orgs;
+                    console.log("uniqueOrgList: ", n),
+                      1 == n.length
+                        ? this.getToken(
+                            i.headers.get("emailLogin"),
+                            "emailLogin",
+                            n[0].orgs_id,
+                            n[0].departments_id,
+                          )
+                        : (this.commonService.setLoginToken(
+                            i.headers.get("emailLogin"),
+                          ),
+                          this.commonService.setRememberMe(
+                            this.rememberMeElement.fValue,
+                          ),
+                          this.commonService.setOrgList(n),
+                          this.router.navigateByUrl("chooseOrg")),
+                      this.snackbar.openFromComponent(
+                        h.B,
+                        (0, u.Wq)(
+                          i.data || [{ isSuccess: !0 }],
+                          i.body.message,
+                          "login",
+                        ),
+                      );
+                  },
+                  (i) => {
+                    (this.isLoading = !1),
+                      this.snackbar.openFromComponent(
+                        h.B,
+                        (0, u.Wq)([], i.error.message, "login"),
+                      );
+                  },
+                ));
+          }
+          getToken(t, i, n, a) {
+            this.backendService
+              .getToken({ token: t, type: i, orgs_id: n })
+              .subscribe(
+                (s) => {
+                  this.commonService.setOrgList([]),
+                    console.log("!! getTokenResult", s);
+                  const m = s.headers.get("access-token"),
+                    w = s.headers.get("refresh-token");
+                  let f = this.commonService.getRememberMe();
+                  null == f && (f = !0),
+                    this.commonService.setToken(m, w, f),
+                    s.body.result &&
+                      s.body.result.orgs?.length > 0 &&
+                      this.commonService.setUserCredentials({
+                        orgId: s.body.result.orgs[0].orgs_id,
+                        userId: s.body.result._id,
+                        roleId: s.body.result.orgs[0].roles_id,
+                        emailId: s.body.result.email,
+                      }),
+                    this.router
+                      .navigateByUrl("/loader", { skipLocationChange: !0 })
+                      .then(() => {
+                        this.router.navigateByUrl("/main");
+                      });
+                },
+                (s) => {
+                  this.snackBar.openFromComponent(
+                    h.B,
+                    (0, u.Wq)([], s.error.message, "login"),
+                  );
+                },
+              );
+          }
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)(
+              e.Y36(x.v),
+              e.Y36(v.ux),
+              e.Y36(d.F0),
+              e.Y36(C.v),
+              e.Y36(v.ux),
+            );
+          });
+          static #t = (this.ɵcmp = e.Xpm({
+            type: o,
+            selectors: [["app-login"]],
+            hostBindings: function (i, n) {
+              1 & i &&
+                e.NdJ(
+                  "keydown.enter",
+                  function (r) {
+                    return n.onEnter(r);
+                  },
+                  !1,
+                  e.Jf7,
+                );
+            },
+            decls: 10,
+            vars: 8,
+            consts: [
+              [1, "loginContainer"],
+              [3, "element", "fieldStatus"],
+              [1, "rememberAndForgot"],
+              [1, "remeberMe", 3, "element"],
+              [1, "forgotPasswordLink", 3, "click"],
+              [1, "signInButton"],
+              [3, "isLoading", "element", "click"],
+              [1, "signInWithLink", 3, "element", "click"],
+            ],
+            template: function (i, n) {
+              1 & i &&
+                (e.TgZ(0, "div", 0)(1, "app-auth-textbox", 1),
+                e.NdJ("fieldStatus", function (r) {
+                  return n.gotStatus(r);
+                }),
+                e.qZA(),
+                e.TgZ(2, "app-auth-textbox", 1),
+                e.NdJ("fieldStatus", function (r) {
+                  return n.gotStatus(r);
+                }),
+                e.qZA(),
+                e.TgZ(3, "div", 2),
+                e._UZ(4, "app-auth-checkbox", 3),
+                e.TgZ(5, "div", 4),
+                e.NdJ("click", function () {
+                  return n.navigate("/forgotPassword");
+                }),
+                e._uU(6, " Forgot Password? "),
+                e.qZA()(),
+                e.TgZ(7, "div", 5)(8, "app-auth-button", 6),
+                e.NdJ("click", function () {
+                  return n.callLoginApi();
+                }),
+                e.qZA()(),
+                e.TgZ(9, "app-auth-button", 7),
+                e.NdJ("click", function () {
+                  return n.navigate("signInWithLink");
+                }),
+                e.qZA()()),
+                2 & i &&
+                  (e.xp6(1),
+                  e.Q6J("element", n.emailElement),
+                  e.xp6(1),
+                  e.Q6J("element", n.passwordElement),
+                  e.xp6(2),
+                  e.Q6J("element", n.rememberMeElement),
+                  e.xp6(4),
+                  e.Q6J("isLoading", n.isLoading)("element", e.DdM(6, X)),
+                  e.xp6(1),
+                  e.Q6J("element", e.DdM(7, R)));
+            },
+            dependencies: [y, M, j],
+            styles: [
+              ".loginContainer[_ngcontent-%COMP%]{padding-inline:3rem;display:flex;flex-direction:column;gap:1.25rem}.loginContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-40px;margin-bottom:-40px;font-size:.75rem}.loginContainer[_ngcontent-%COMP%]   .rememberAndForgot[_ngcontent-%COMP%]{display:flex;justify-content:space-between}.loginContainer[_ngcontent-%COMP%]   .rememberAndForgot[_ngcontent-%COMP%]   .remeberMe[_ngcontent-%COMP%]{cursor:pointer}.loginContainer[_ngcontent-%COMP%]   .rememberAndForgot[_ngcontent-%COMP%]   .remeberMe[_ngcontent-%COMP%]   input[type=checkbox][_ngcontent-%COMP%]{outline-color:#adb5bd}.loginContainer[_ngcontent-%COMP%]   .rememberAndForgot[_ngcontent-%COMP%]   .forgotPasswordLink[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left;color:#326ee9;cursor:pointer}",
+            ],
+          }));
+        }
+        return o;
+      })();
+      function ee(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "mat-icon", 7),
+            e.NdJ("click", function () {
+              e.CHM(t);
+              const n = e.oxw();
+              return e.KtG(n.goBack());
+            }),
+            e.qZA();
+        }
+        2 & o && e.Q6J("svgIcon", "authBackArrow");
+      }
+      let te = (() => {
+        class o {
+          constructor(t, i) {
+            (this.commonService = t),
+              (this.router = i),
+              (this.enableBack = !1),
+              (this.currentUrl = this.router.url),
+              i.events.subscribe((n) => {
+                n instanceof d.m2 &&
+                  ((this.previousUrl = this.currentUrl),
+                  (this.currentUrl = n.url),
+                  console.log(
+                    "previous and current route...",
+                    this.previousUrl,
+                    this.currentUrl,
+                  ));
+              });
+          }
+          ngOnInit() {
+            this.commonService.setDbConfigDetails({ btnColor: "red" }),
+              (this.enableBack =
+                this.router.url.includes("forgotPassword") ||
+                this.router.url.includes("signInWithLink") ||
+                this.router.url.includes("verify")),
+              this.router.events.subscribe((t) => {
+                t instanceof d.m2 &&
+                  (this.enableBack =
+                    this.router.url.includes("forgotPassword") ||
+                    this.router.url.includes("signInWithLink") ||
+                    this.router.url.includes("verify"));
+              });
+          }
+          goBack() {
+            1 == this.router.url.includes("forgotPassword") ||
+            1 == this.router.url.includes("signInWithLink")
+              ? this.router.navigate(["/login"])
+              : 1 == this.router.url.includes("verify") &&
+                this.router.navigate([this.previousUrl]);
+          }
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)(e.Y36(C.v), e.Y36(d.F0));
+          });
+          static #t = (this.ɵcmp = e.Xpm({
+            type: o,
+            selectors: [["app-auth"]],
+            decls: 8,
+            vars: 1,
+            consts: [
+              [1, "authContainer"],
+              [1, "bannerContainer"],
+              [1, "authCard"],
+              [1, "backSpace"],
+              ["class", "authBackArrow", 3, "svgIcon", "click", 4, "ngIf"],
+              [1, "EazyIoTLogo"],
+              ["src", "assets/images/EazyIotLogoColor.svg"],
+              [1, "authBackArrow", 3, "svgIcon", "click"],
+            ],
+            template: function (i, n) {
+              1 & i &&
+                (e.TgZ(0, "div", 0),
+                e._UZ(1, "div", 1),
+                e.TgZ(2, "div", 2)(3, "div", 3),
+                e.YNc(4, ee, 1, 1, "mat-icon", 4),
+                e.qZA(),
+                e.TgZ(5, "div", 5),
+                e._UZ(6, "img", 6),
+                e.qZA(),
+                e._UZ(7, "router-outlet"),
+                e.qZA()()),
+                2 & i && (e.xp6(4), e.Q6J("ngIf", 1 == n.enableBack));
+            },
+            dependencies: [g.O5, P.Hw, d.lC],
+            styles: [
+              ".authContainer[_ngcontent-%COMP%]{height:100vh;display:flex;background:linear-gradient(144deg,#326ee9 10.57%,#30d5c8 83.95%)}.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]   .bannerImg[_ngcontent-%COMP%]{width:100%;aspect-ratio:16/9;height:99dvh}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{background-color:#fff;border-radius:16px 0 0 16px}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]   .authBackArrow[_ngcontent-%COMP%]{cursor:pointer;margin:1.5rem 0rem 1.5rem 1.5rem}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]   .backSpace[_ngcontent-%COMP%]{height:4.5rem}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]   .EazyIoTLogo[_ngcontent-%COMP%]{display:flex;justify-content:center;width:100%;margin-bottom:2.5rem}@media screen and (max-width: 600px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%], .authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]   .bannerImg[_ngcontent-%COMP%]{display:none;width:0%!important}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{border-radius:0;width:100%!important}}@media screen and (min-width: 601px) and (max-width: 900px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]{width:40%}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{width:60%}}@media screen and (min-width: 901px) and (max-width: 1240px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]{width:60%}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{width:40%}}@media screen and (min-width: 1241px) and (max-width: 1440px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]{width:75%}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{width:25%}}@media screen and (min-width: 1440px){.authContainer[_ngcontent-%COMP%]   .bannerContainer[_ngcontent-%COMP%]{width:75%}.authContainer[_ngcontent-%COMP%]   .authCard[_ngcontent-%COMP%]{width:25%}}",
+            ],
+          }));
+        }
+        return o;
+      })();
+      const ne = function () {
+        return { name: "Send link", canEdit: !0 };
+      };
+      let ie = (() => {
+        class o {
+          constructor(t, i, n, a) {
+            (this.backendService = t),
+              (this.snackBar = i),
+              (this.router = n),
+              (this.commonService = a),
+              (this.emailElement = {
+                name: "E-mail",
+                placeholder: "user@domain.com",
+                fValue: "",
+                canEdit: !0,
+                pattern: _.QI,
+                error: "Invalid Email Format",
+                status: "",
+              }),
+              (this.isEmailInvalid = !1),
+              (this.isLoading = !1);
+          }
+          ngOnInit() {}
+          goBack() {
+            this.router.navigate(["/login"]);
+          }
+          gotStatus(t) {
+            this.isEmailInvalid = "INVALID" === t;
+          }
+          signInWithLink(t, i) {
+            if ("VALID" == this.emailElement.status && !this.isLoading) {
+              this.isLoading = !0;
+              const n = { email: t.fValue, type: "linkLogin" };
+              console.log("inside sign in with link", t, i, n),
+                this.backendService.sendLink(n).subscribe(
+                  (a) => {
+                    (this.isLoading = !1),
+                      console.log("!! response from sendLink", a),
+                      this.commonService.setAuthDetail(n),
+                      this.snackBar.openFromComponent(
+                        h.B,
+                        (0, u.Wq)(
+                          a.data || [{ isSuccess: !0 }],
+                          a.body.message,
+                          "sendMail",
+                        ),
+                      ),
+                      this.router.navigateByUrl("verifyMail");
+                  },
+                  (a) => {
+                    (this.isLoading = !1),
+                      console.log("!! error from sendLink", a),
+                      this.snackBar.openFromComponent(
+                        h.B,
+                        (0, u.Wq)([], a.error.message, "sendMail"),
+                      );
+                  },
+                );
+            }
+          }
+          onValueChanged(t, i) {
+            console.log("Email changed ", t.target.value);
+          }
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)(
+              e.Y36(x.v),
+              e.Y36(v.ux),
+              e.Y36(d.F0),
+              e.Y36(C.v),
+            );
+          });
+          static #t = (this.ɵcmp = e.Xpm({
+            type: o,
+            selectors: [["app-sign-in-with-link"]],
+            decls: 9,
+            vars: 4,
+            consts: [
+              [1, "signInWithLinkContainer"],
+              [1, "textContainer"],
+              [1, "header"],
+              [1, "description"],
+              [1, "actionBox"],
+              [3, "element", "fieldStatus", "change"],
+              [3, "isLoading", "element", "click"],
+            ],
+            template: function (i, n) {
+              1 & i &&
+                (e.TgZ(0, "div", 0)(1, "div", 1)(2, "p", 2),
+                e._uU(3, "Sign in with mail"),
+                e.qZA(),
+                e.TgZ(4, "p", 3),
+                e._uU(
+                  5,
+                  " We will send a link on your email to verify you. Please enter your email. ",
+                ),
+                e.qZA()(),
+                e.TgZ(6, "div", 4)(7, "app-auth-textbox", 5),
+                e.NdJ("fieldStatus", function (r) {
+                  return n.gotStatus(r);
+                })("change", function (r) {
+                  return n.onValueChanged(r, n.emailElement);
+                }),
+                e.qZA(),
+                e.TgZ(8, "app-auth-button", 6),
+                e.NdJ("click", function () {
+                  return n.signInWithLink(n.emailElement, n.isEmailInvalid);
+                }),
+                e.qZA()()()),
+                2 & i &&
+                  (e.xp6(7),
+                  e.Q6J("element", n.emailElement),
+                  e.xp6(1),
+                  e.Q6J("isLoading", n.isLoading)("element", e.DdM(3, ne)));
+            },
+            dependencies: [y, M],
+            styles: [
+              ".signInWithLinkContainer[_ngcontent-%COMP%]{padding-inline:3rem;display:flex;flex-direction:column;gap:2rem}.signInWithLinkContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1rem}.signInWithLinkContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-weight:600;font-size:.875rem;line-height:1.313rem;margin:0;color:#212529}.signInWithLinkContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .description[_ngcontent-%COMP%]{font-weight:400;font-size:.75rem;line-height:.975rem;margin:0;color:#6c757d}.signInWithLinkContainer[_ngcontent-%COMP%]   .actionBox[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.25rem}.signInWithLinkContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-40px;font-size:.75rem}.signInWithLinkContainer[_ngcontent-%COMP%]   .authBackArrow[_ngcontent-%COMP%]{cursor:pointer}",
+            ],
+          }));
+        }
+        return o;
+      })();
+      var oe = c(268);
+      const ae = function () {
+        return { name: "Reset", canEdit: !0 };
+      };
+      let re = (() => {
+        class o {
+          constructor(t, i, n, a) {
+            (this.backendService = t),
+              (this.commonService = i),
+              (this.snackBar = n),
+              (this.router = a),
+              (this.newPassword = {
+                name: "New password",
+                placeholder: "*****",
+                fValue: "",
+                canEdit: !0,
+                type: "password",
+                error: "Password can\u2019t be empty",
+              }),
+              (this.confirmPassword = {
+                name: "Confirm new password",
+                placeholder: "*****",
+                fValue: "",
+                canEdit: !0,
+                type: "password",
+                error: "Password can\u2019t be empty",
+                passType: "change",
+              }),
+              (this.isPasswordValid = !0),
+              (this.arePasswordsDifferent = !1),
+              (this.isLoading = !1);
+          }
+          ngOnInit() {}
+          onValueChanged(t, i, n) {
+            console.log("Email changed ", t.target.value),
+              i.fValue !== n.fValue
+                ? (this.arePasswordsDifferent = !0)
+                : i.fValue === n.fValue && (this.arePasswordsDifferent = !1);
+          }
+          resetPassword(t, i) {
+            if (
+              !0 !== this.arePasswordsDifferent &&
+              "" != t.fValue &&
+              !this.isLoading
+            ) {
+              this.isLoading = !0;
+              const n = this.commonService.getAuthDetail(),
+                a = {
+                  password: t.fValue,
+                  confirmPassword: i.fValue,
+                  token: this.commonService.getLoginToken(),
+                  email: n.email,
+                  type: n.type,
+                };
+              this.backendService.changePassword(a).subscribe(
+                (r) => {
+                  (this.isLoading = !1),
+                    console.log("change password result", r),
+                    this.snackBar.openFromComponent(
+                      h.B,
+                      (0, u.Wq)(
+                        r.data || [{ isSuccess: !0 }],
+                        r.body.message,
+                        "changePassword",
+                      ),
+                    ),
+                    this.router.navigateByUrl("/login");
+                },
+                (r) => {
+                  (this.isLoading = !1),
+                    r.status == oe.y3 &&
+                      "Bad Request" == r.statusText &&
+                      this.commonService.setPassError(r),
+                    console.log("!! error from change password", r),
+                    this.snackBar.openFromComponent(
+                      h.B,
+                      (0, u.Wq)([], r.error.message, "changePassword"),
+                    );
+                },
+              );
+            }
+          }
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)(
+              e.Y36(x.v),
+              e.Y36(C.v),
+              e.Y36(v.ux),
+              e.Y36(d.F0),
+            );
+          });
+          static #t = (this.ɵcmp = e.Xpm({
+            type: o,
+            selectors: [["app-change-password"]],
+            decls: 8,
+            vars: 6,
+            consts: [
+              [1, "changePasswordContainer"],
+              [1, "actionBox"],
+              [3, "element", "change"],
+              [3, "element", "newPassword", "change"],
+              [3, "isLoading", "element", "click"],
+            ],
+            template: function (i, n) {
+              1 & i &&
+                (e.TgZ(0, "div", 0)(1, "h4"),
+                e._uU(2, "Reset password"),
+                e.qZA(),
+                e.TgZ(3, "div", 1)(4, "app-auth-textbox", 2),
+                e.NdJ("change", function (r) {
+                  return n.onValueChanged(r, n.newPassword, n.confirmPassword);
+                }),
+                e.qZA(),
+                e.TgZ(5, "app-auth-textbox", 3),
+                e.NdJ("change", function (r) {
+                  return n.onValueChanged(r, n.newPassword, n.confirmPassword);
+                }),
+                e.qZA(),
+                e.TgZ(6, "app-auth-button", 4),
+                e.NdJ("click", function () {
+                  return n.resetPassword(n.newPassword, n.confirmPassword);
+                }),
+                e._uU(7, "Reset"),
+                e.qZA()()()),
+                2 & i &&
+                  (e.xp6(4),
+                  e.Q6J("element", n.newPassword),
+                  e.xp6(1),
+                  e.Q6J("element", n.confirmPassword)(
+                    "newPassword",
+                    n.newPassword.fValue,
+                  ),
+                  e.xp6(1),
+                  e.Q6J("isLoading", n.isLoading)("element", e.DdM(5, ae)));
+            },
+            dependencies: [y, M],
+            styles: [
+              ".changePasswordContainer[_ngcontent-%COMP%]{padding-inline:3rem}.changePasswordContainer[_ngcontent-%COMP%]   .actionBox[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.25rem}.changePasswordContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-41px;margin-bottom:-41px;font-size:.75rem}",
+            ],
+          }));
+        }
+        return o;
+      })();
+      function se(o, l) {
+        1 & o &&
+          (e.TgZ(0, "mat-error", 8), e._uU(1, "Invalid Email Format"), e.qZA());
+      }
+      const le = function () {
+        return { name: "Send verification mail", canEdit: !0 };
+      };
+      let ce = (() => {
+        class o {
+          constructor(t, i, n, a) {
+            (this.backendService = t),
+              (this.snackBar = i),
+              (this.router = n),
+              (this.commonService = a),
+              (this.emailElement = {
+                name: "E-mail",
+                placeholder: "user@domain.com",
+                fValue: "",
+                canEdit: !0,
+                pattern: _.QI,
+                error: "Invalid Email Format",
+                status: "",
+              }),
+              (this.isEmailInvalid = !1),
+              (this.isLoading = !1);
+          }
+          ngOnInit() {}
+          goBack() {
+            this.router.navigate(["/login"]);
+          }
+          sendVerificationMail(t, i) {
+            if ("VALID" == this.emailElement.status && !this.isLoading) {
+              this.isLoading = !0;
+              const n = { email: t.fValue, type: "forgot" };
+              console.log("inside forgot password", t, i, n),
+                this.backendService.sendLink(n).subscribe(
+                  (a) => {
+                    (this.isLoading = !1),
+                      console.log("!! response from sendLink", a),
+                      this.commonService.setAuthDetail(n),
+                      this.snackBar.openFromComponent(
+                        h.B,
+                        (0, u.Wq)(
+                          a.data || [{ isSuccess: !0 }],
+                          a.body.message,
+                          "mail",
+                        ),
+                      ),
+                      this.router.navigateByUrl("/verifyMail");
+                  },
+                  (a) => {
+                    (this.isLoading = !1),
+                      console.log("!! error from sendLink", a),
+                      this.snackBar.openFromComponent(
+                        h.B,
+                        (0, u.Wq)([], a.error.message, "mail"),
+                      );
+                  },
+                );
+            }
+          }
+          onValueChanged(t, i) {
+            console.log("Email changed ", t.target.value);
+          }
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)(
+              e.Y36(x.v),
+              e.Y36(v.ux),
+              e.Y36(d.F0),
+              e.Y36(C.v),
+            );
+          });
+          static #t = (this.ɵcmp = e.Xpm({
+            type: o,
+            selectors: [["app-forgot-password"]],
+            decls: 10,
+            vars: 5,
+            consts: [
+              [1, "forgotPasswordContainer"],
+              [1, "textContainer"],
+              [1, "header"],
+              [1, "description"],
+              [1, "actionBox"],
+              [3, "element", "change"],
+              ["class", "matError", 4, "ngIf"],
+              [3, "isLoading", "element", "click"],
+              [1, "matError"],
+            ],
+            template: function (i, n) {
+              1 & i &&
+                (e.TgZ(0, "div", 0)(1, "div", 1)(2, "p", 2),
+                e._uU(3, "Forgot Password"),
+                e.qZA(),
+                e.TgZ(4, "p", 3),
+                e._uU(
+                  5,
+                  " Enter the email address linked with your account. We will send you a verification mail. ",
+                ),
+                e.qZA()(),
+                e.TgZ(6, "div", 4)(7, "app-auth-textbox", 5),
+                e.NdJ("change", function (r) {
+                  return n.onValueChanged(r, n.emailElement);
+                }),
+                e.qZA(),
+                e.YNc(8, se, 2, 0, "mat-error", 6),
+                e.TgZ(9, "app-auth-button", 7),
+                e.NdJ("click", function () {
+                  return n.sendVerificationMail(
+                    n.emailElement,
+                    n.isEmailInvalid,
+                  );
+                }),
+                e.qZA()()()),
+                2 & i &&
+                  (e.xp6(7),
+                  e.Q6J("element", n.emailElement),
+                  e.xp6(1),
+                  e.Q6J("ngIf", n.isEmailInvalid),
+                  e.xp6(1),
+                  e.Q6J("isLoading", n.isLoading)("element", e.DdM(4, le)));
+            },
+            dependencies: [g.O5, O.TO, y, M],
+            styles: [
+              ".forgotPasswordContainer[_ngcontent-%COMP%]{padding-inline:3rem;display:flex;flex-direction:column;gap:2rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-weight:600;font-size:.875rem;line-height:1.313rem;margin:0;color:#212529}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .description[_ngcontent-%COMP%]{font-weight:400;font-size:.75rem;line-height:.975rem;margin:0;color:#6c757d}.forgotPasswordContainer[_ngcontent-%COMP%]   .actionBox[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.25rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-40px;font-size:.75rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .authBackArrow[_ngcontent-%COMP%]{cursor:pointer}",
+            ],
+          }));
+        }
+        return o;
+      })();
+      function de(o, l) {
+        1 & o && e._UZ(0, "div", 5);
+      }
+      function ge(o, l) {
+        1 & o &&
+          (e.TgZ(0, "div", 14),
+          e._uU(1, " Link will expire after "),
+          e.TgZ(2, "span", 15),
+          e._uU(3, " 15 mins "),
+          e.qZA()());
+      }
+      function me(o, l) {
+        1 & o && (e.TgZ(0, "div", 16), e._uU(1, "Link has expired"), e.qZA());
+      }
+      function he(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "div", 6)(1, "div", 7),
+            e._uU(2),
+            e.qZA(),
+            e.TgZ(3, "div", 8),
+            e._uU(
+              4,
+              " We have sent a link in your mail. Open it so we can verify you. ",
+            ),
+            e.qZA(),
+            e.YNc(5, ge, 4, 0, "div", 9),
+            e.YNc(6, me, 2, 0, "div", 10),
+            e.TgZ(7, "div", 11),
+            e._uU(8, " Resend link in "),
+            e.TgZ(9, "span", 12),
+            e._uU(10),
+            e.qZA()(),
+            e.TgZ(11, "app-auth-button", 13),
+            e.NdJ("click", function () {
+              e.CHM(t);
+              const n = e.oxw();
+              return e.KtG(n.resendMail());
+            }),
+            e.qZA()();
+        }
+        if (2 & o) {
+          const t = e.oxw();
+          e.xp6(2),
+            e.Oqu(t.title),
+            e.xp6(3),
+            e.Q6J("ngIf", !t.linkExpired),
+            e.xp6(1),
+            e.Q6J("ngIf", t.linkExpired),
+            e.xp6(1),
+            e.Q6J("ngClass", 0 == t.resendTime ? "hide" : "show"),
+            e.xp6(3),
+            e.hij("00:", t.resendTimeInString, ""),
+            e.xp6(1),
+            e.Q6J("element", t.resendButton);
+        }
+      }
+      function ue(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "div", 17),
+            e._UZ(1, "mat-icon", 18),
+            e.TgZ(2, "div", 19),
+            e._uU(3, "Couldn\u2019t verify Email"),
+            e.qZA(),
+            e.TgZ(4, "div", 20),
+            e._uU(
+              5,
+              " There was an error verifying your email on our end. Please try again or contact support for help. ",
+            ),
+            e.qZA(),
+            e.TgZ(6, "div", 21),
+            e.NdJ("click", function () {
+              e.CHM(t);
+              const n = e.oxw();
+              return e.KtG(n.navigate("/login"));
+            }),
+            e._uU(7, "Go to login"),
+            e.qZA()();
+        }
+        2 & o && (e.xp6(1), e.Q6J("svgIcon", "authCross"));
+      }
+      let F = (() => {
+        class o {
+          constructor(t, i, n, a, r) {
+            (this.activatedRoute = t),
+              (this.commonService = i),
+              (this.backendService = n),
+              (this.snackBar = a),
+              (this.router = r),
+              (this.isVerifyMail = !1),
+              (this.linkExpired = !1),
+              (this.hasVerificationFailed = !1),
+              (this.title = "Verifying email"),
+              (this.invitationTitle = "Email was verified"),
+              (this.resendTimeInString = "15"),
+              (this.resendTime = 15),
+              (this.isLoading = !1),
+              (this.resendButton = { name: "Resend mail", canEdit: !1 });
+          }
+          beforeUnloadHander(t) {
+            return (
+              t.preventDefault(),
+              console.log("reload"),
+              (t.returnValue = "Are you sure you want to exit?")
+            );
+          }
+          ngOnInit() {
+            history.pushState(null, ""),
+              (this.isVerifyMail = !!this.router.url.includes("/verifyMail")),
+              this.activatedRoute.queryParams.subscribe((t) => {
+                console.log("params: ", t),
+                  (this.paramsForOnboarding = t),
+                  (this.verifyType = t.type),
+                  (this.verifyToken = t.token),
+                  this.isVerifyMail
+                    ? this.isVerifyMail && (this.isLoading = !1)
+                    : (this.isLoading = !0),
+                  console.log("params: ", this.verifyType, this.verifyToken),
+                  null != this.verifyToken &&
+                    null != this.verifyType &&
+                    this.callVerifyToken(this.verifyToken, this.verifyType);
+              }),
+              this.startResendTimer(),
+              this.startExpiryTimer(),
+              document.addEventListener(
+                "beforeunload",
+                (t) => (
+                  t.preventDefault(),
+                  console.log("reload"),
+                  (t.returnValue = !1)
+                ),
+              );
+          }
+          startResendTimer() {
+            (this.resendTime = 15),
+              (this.resendInterval = setInterval(() => {
+                this.decreaseResendTime();
+              }, _.Q0));
+          }
+          startExpiryTimer() {
+            clearTimeout(this.LinkExpiryTimeout),
+              (this.LinkExpiryTimeout = setTimeout(() => {
+                (this.linkExpired = !0), (this.resendButton.canEdit = !1);
+              }, _.jU));
+          }
+          decreaseResendTime() {
+            this.resendTime--,
+              (this.resendTimeInString =
+                this.resendTime > 9
+                  ? "" + this.resendTime
+                  : "0" + this.resendTime),
+              0 === this.resendTime &&
+                (console.log("CLEAR INTERVAL ", this.resendTime),
+                (this.resendTime = 0),
+                (this.resendButton.canEdit = !0),
+                null != this.resendInterval &&
+                  clearInterval(this.resendInterval));
+          }
+          callVerifyToken(t, i) {
+            this.backendService.verifyLink({ token: t, type: i }).subscribe(
+              (a) => {
+                console.log("RESULT", a),
+                  this.commonService.setLoginToken(
+                    a.headers.get("Linklogin"),
+                    i,
+                  ),
+                  this.commonService.setAuthDetail({
+                    email: a.body.result.email,
+                    type: "forgot",
+                  });
+                let r = "/main";
+                if ("forgot" == i)
+                  (r = "changePassword"),
+                    this.router
+                      .navigateByUrl("/loader", { skipLocationChange: !0 })
+                      .then(() => {
+                        this.router.navigateByUrl(r);
+                      });
+                else {
+                  const s = a.body.result.orgs;
+                  console.log("Orgs length", s.length, s),
+                    "invitation" == i
+                      ? 0 == a.body.result.state
+                        ? (console.log(
+                            "localstorage getitem status",
+                            localStorage.getItem("accessToken"),
+                          ),
+                          localStorage.getItem("rememberMe")
+                            ? "true" == localStorage.getItem("rememberMe")
+                              ? localStorage.getItem("accessToken")
+                                ? (console.log("uniqueOrgList: ", s),
+                                  this.commonService.setOrgList(s),
+                                  this.router.navigateByUrl("chooseOrg"))
+                                : (console.log("access token is not available"),
+                                  this.router.navigateByUrl("login"))
+                              : "false" == localStorage.getItem("rememberMe") &&
+                                (sessionStorage.getItem("accessToken")
+                                  ? (console.log("uniqueOrgList: ", s),
+                                    this.commonService.setOrgList(s),
+                                    this.router.navigateByUrl("chooseOrg"))
+                                  : this.router.url.includes("verify?") ||
+                                    (console.log(
+                                      "access token is not available",
+                                    ),
+                                    this.router.navigateByUrl("login")))
+                            : (console.log(
+                                "RememberMe not found, redirecting to login page",
+                              ),
+                              this.router.navigateByUrl("login")))
+                        : 1 == a.body.result.state &&
+                          (this.commonService.setVerifyData(
+                            a,
+                            this.paramsForOnboarding,
+                          ),
+                          this.router.navigateByUrl("onboarding"))
+                      : 1 == s.length
+                        ? this.getToken(
+                            a.headers.get("linkLogin"),
+                            "linkLogin",
+                            s[0].orgs_id,
+                            s[0].departments_id,
+                          )
+                        : (this.commonService.setLoginToken(
+                            a.headers.get("linkLogin"),
+                            "linkLogin",
+                          ),
+                          this.commonService.setOrgList(s),
+                          this.router.navigateByUrl("chooseOrg"));
+                }
+              },
+              (a) => {
+                (this.hasVerificationFailed = !0), (this.isLoading = !1);
+              },
+            );
+          }
+          resendMail() {
+            const t = this.commonService.getAuthDetail();
+            t.email &&
+              "" != t.email &&
+              t.type &&
+              "" != t.type &&
+              !this.isLoading &&
+              this.backendService.sendLink(t).subscribe(
+                (i) => {
+                  (this.isLoading = !1),
+                    (this.isLoading = !1),
+                    console.log("!! response from sendLink", i),
+                    (this.resendButton.canEdit = !1),
+                    this.startResendTimer(),
+                    this.startExpiryTimer(),
+                    this.snackBar.openFromComponent(
+                      h.B,
+                      (0, u.Wq)(
+                        i.data || [{ isSuccess: !0 }],
+                        i.body.message,
+                        "sendMail",
+                      ),
+                    ),
+                    this.router.navigateByUrl("/verifyMail");
+                },
+                (i) => {
+                  (this.isLoading = !1),
+                    console.log("!! error from sendLink", i),
+                    this.snackBar.openFromComponent(
+                      h.B,
+                      (0, u.Wq)([], i.error.message, "sendMail"),
+                    );
+                },
+              );
+          }
+          getToken(t, i, n, a) {
+            this.backendService
+              .getToken({ token: t, type: i, orgs_id: n })
+              .subscribe(
+                (s) => {
+                  this.commonService.setOrgList([]),
+                    console.log("!! getTokenResult", s);
+                  const m = s.headers.get("access-token"),
+                    w = s.headers.get("refresh-token");
+                  let f = this.commonService.getRememberMe();
+                  null == f && (f = !0),
+                    this.commonService.setToken(m, w, f),
+                    s.body.result &&
+                      s.body.result.orgs?.length > 0 &&
+                      this.commonService.setUserCredentials({
+                        orgId: s.body.result.orgs[0].orgs_id,
+                        userId: s.body.result._id,
+                        roleId: s.body.result.orgs[0].roles_id,
+                      }),
+                    this.router
+                      .navigateByUrl("/loader", { skipLocationChange: !0 })
+                      .then(() => {
+                        this.router.navigateByUrl("/main");
+                      });
+                },
+                (s) => {
+                  this.snackBar.openFromComponent(
+                    h.B,
+                    (0, u.Wq)([], s.error.message, "chooseOrg"),
+                  );
+                },
+              );
+          }
+          navigate(t) {
+            this.router.navigate([t]);
+          }
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)(
+              e.Y36(d.gz),
+              e.Y36(C.v),
+              e.Y36(x.v),
+              e.Y36(v.ux),
+              e.Y36(d.F0),
+            );
+          });
+          static #t = (this.ɵcmp = e.Xpm({
+            type: o,
+            selectors: [["app-verify"]],
+            hostBindings: function (i, n) {
+              1 & i &&
+                e.NdJ(
+                  "beforeunload",
+                  function (r) {
+                    return n.beforeUnloadHander(r);
+                  },
+                  !1,
+                  e.Jf7,
+                );
+            },
+            decls: 5,
+            vars: 3,
+            consts: [
+              [1, "verifyContainer"],
+              [1, "verifyingInvitation"],
+              ["class", "navbarLoader", 4, "ngIf"],
+              ["class", "verifying", 4, "ngIf"],
+              ["class", "verifcationFailed", 4, "ngIf"],
+              [1, "navbarLoader"],
+              [1, "verifying"],
+              [1, "header"],
+              [1, "subtitle"],
+              ["class", "expiry", 4, "ngIf"],
+              ["class", "expired", 4, "ngIf"],
+              [1, "resend", 3, "ngClass"],
+              [1, "resendTime"],
+              [3, "element", "click"],
+              [1, "expiry"],
+              [1, "expiryTime"],
+              [1, "expired"],
+              [1, "verifcationFailed"],
+              [2, "width", "5rem", "height", "5rem", 3, "svgIcon"],
+              [1, "couldntVerify"],
+              [1, "errorMessage"],
+              [1, "goBack", 3, "click"],
+            ],
+            template: function (i, n) {
+              1 & i &&
+                (e.TgZ(0, "div", 0)(1, "div", 1),
+                e.YNc(2, de, 1, 0, "div", 2),
+                e.qZA(),
+                e.YNc(3, he, 12, 6, "div", 3),
+                e.YNc(4, ue, 8, 1, "div", 4),
+                e.qZA()),
+                2 & i &&
+                  (e.xp6(2),
+                  e.Q6J("ngIf", n.isLoading && !n.isVerifyMail),
+                  e.xp6(1),
+                  e.Q6J("ngIf", !n.hasVerificationFailed && n.isVerifyMail),
+                  e.xp6(1),
+                  e.Q6J("ngIf", n.hasVerificationFailed));
+            },
+            dependencies: [g.mk, g.O5, P.Hw, M],
+            styles: [
+              '.hide[_ngcontent-%COMP%]{opacity:0}.show[_ngcontent-%COMP%]{opacity:1}.expired[_ngcontent-%COMP%]{color:red}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]{padding-inline:10%}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-family:Poppins;font-size:14px;font-weight:600;line-height:21px;text-align:left;color:#212529;margin-bottom:.75rem}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .subtitle[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:left;color:#6c757d;margin-bottom:1.5rem}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .expiry[_ngcontent-%COMP%]{margin-bottom:1.5rem;font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:left;color:#6c757d}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .expiry[_ngcontent-%COMP%]   .expiryTime[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .resend[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left;color:#6c757d;margin-bottom:2rem}.verifyContainer[_ngcontent-%COMP%]   .verifying[_ngcontent-%COMP%]   .resend[_ngcontent-%COMP%]   .resendTime[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left}.verifyContainer[_ngcontent-%COMP%]   .verifcationFailed[_ngcontent-%COMP%]{display:flex;justify-content:center;align-items:center;flex-direction:column;padding-inline:2%;position:absolute;top:0;bottom:0}.verifyContainer[_ngcontent-%COMP%]   .verifcationFailed[_ngcontent-%COMP%]   .couldntVerify[_ngcontent-%COMP%]{font-family:Poppins;font-size:14px;font-weight:600;line-height:21px;text-align:center;color:#212529;margin-bottom:1rem;margin-top:1.5rem}.verifyContainer[_ngcontent-%COMP%]   .verifcationFailed[_ngcontent-%COMP%]   .errorMessage[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:center;color:#6c757d;margin-bottom:.5rem}.verifyContainer[_ngcontent-%COMP%]   .verifcationFailed[_ngcontent-%COMP%]   .goBack[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left;color:#326ee9}.verifyContainer[_ngcontent-%COMP%]   .verifyingInvitation[_ngcontent-%COMP%]{justify-content:center;display:flex;flex-direction:column;align-items:center;padding-inline:2%}.verifyContainer[_ngcontent-%COMP%]   .verifyingInvitation[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-family:Poppins;font-size:14px;font-weight:600;line-height:21px;text-align:left;color:#212529;margin-bottom:.5rem;margin-top:1.5rem}.verifyContainer[_ngcontent-%COMP%]   .verifyingInvitation[_ngcontent-%COMP%]   .subtitle[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:left;color:#6c757d;margin-bottom:1.5rem}.verifcationFailed[_ngcontent-%COMP%]{display:flex;justify-content:center;align-items:center;flex-direction:column;padding-inline:2%;position:absolute;top:0;bottom:0}.verifcationFailed[_ngcontent-%COMP%]   .couldntVerify[_ngcontent-%COMP%]{font-family:Poppins;font-size:14px;font-weight:600;line-height:21px;text-align:center;color:#212529;margin-bottom:1rem;margin-top:1.5rem}.verifcationFailed[_ngcontent-%COMP%]   .errorMessage[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:400;line-height:130%;text-align:center;color:#6c757d;margin-bottom:.5rem}.verifcationFailed[_ngcontent-%COMP%]   .goBack[_ngcontent-%COMP%]{font-family:Poppins;font-size:12px;font-weight:500;line-height:130%;text-align:left;color:#326ee9}.navbarLoader[_ngcontent-%COMP%]{width:50px;aspect-ratio:1;top:45%;border-radius:50%;border:8px solid rgba(0,0,0,0);border-right-color:#326ee9;position:absolute;animation:_ngcontent-%COMP%_l24 1s infinite linear}.navbarLoader[_ngcontent-%COMP%]:before, .navbarLoader[_ngcontent-%COMP%]:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:inherit;animation:inherit;animation-duration:2s}.navbarLoader[_ngcontent-%COMP%]:after{animation-duration:4s}@keyframes _ngcontent-%COMP%_l24{to{transform:rotate(1turn)}}',
+            ],
+          }));
+        }
+        return o;
+      })();
+      const pe = function (o) {
+        return { "background-color": o };
+      };
+      function fe(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "div", 2),
+            e.NdJ("click", function () {
+              const a = e.CHM(t).$implicit,
+                r = e.oxw();
+              return e.KtG(r.clickCard(a));
+            }),
+            e.TgZ(1, "div", 3),
+            e._UZ(2, "mat-icon", 4),
+            e.qZA(),
+            e.TgZ(3, "div", 5),
+            e._uU(4),
+            e.qZA()();
+        }
+        if (2 & o) {
+          const t = l.$implicit;
+          e.xp6(1),
+            e.Q6J("ngStyle", e.VKq(3, pe, t.bgColor)),
+            e.xp6(1),
+            e.Q6J("svgIcon", t.icon),
+            e.xp6(2),
+            e.hij(" ", t.title, " ");
+        }
+      }
+      let _e = (() => {
+        class o {
+          constructor() {
+            (this.elementList = []),
+              (this.emitClick = new e.vpe()),
+              (this.iconBackgroundColorList = [
+                "#FDE5E5",
+                "#EAE5FD",
+                "#E5FCFD",
+                "#F3FDE5",
+              ]);
+          }
+          ngOnInit() {
+            this.elementList.forEach((t) => {
+              const i = Math.floor(4 * Math.random());
+              t.bgColor = this.iconBackgroundColorList[i] || "red";
+            });
+          }
+          clickCard(t) {
+            console.log("org "), this.emitClick.emit(t);
+          }
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)();
+          });
+          static #t = (this.ɵcmp = e.Xpm({
+            type: o,
+            selectors: [["app-auth-cards"]],
+            inputs: { elementList: "elementList" },
+            outputs: { emitClick: "emitClick" },
+            decls: 2,
+            vars: 1,
+            consts: [
+              [1, "authCardsContainer"],
+              ["class", "authCards", 3, "click", 4, "ngFor", "ngForOf"],
+              [1, "authCards", 3, "click"],
+              [1, "icon", 3, "ngStyle"],
+              [3, "svgIcon"],
+              [1, "title"],
+            ],
+            template: function (i, n) {
+              1 & i &&
+                (e.TgZ(0, "div", 0), e.YNc(1, fe, 5, 5, "div", 1), e.qZA()),
+                2 & i && (e.xp6(1), e.Q6J("ngForOf", n.elementList));
+            },
+            dependencies: [g.sg, g.PC, P.Hw],
+            styles: [
+              ".authCardsContainer[_ngcontent-%COMP%]{display:flex;gap:1.5rem;flex-wrap:wrap}.authCardsContainer[_ngcontent-%COMP%]   .authCards[_ngcontent-%COMP%]{box-shadow:0 0 4px #00000029;width:21.3125rem;height:5rem;border-radius:4px;display:flex;cursor:pointer}.authCardsContainer[_ngcontent-%COMP%]   .authCards[_ngcontent-%COMP%]   .icon[_ngcontent-%COMP%]{width:5rem;height:5rem;display:flex;justify-content:center;align-items:center}.authCardsContainer[_ngcontent-%COMP%]   .authCards[_ngcontent-%COMP%]   .title[_ngcontent-%COMP%]{display:flex;justify-content:center;align-items:center;width:100%}",
+            ],
+          }));
+        }
+        return o;
+      })();
+      function Ce(o, l) {
+        if (1 & o) {
+          const t = e.EpF();
+          e.TgZ(0, "app-auth-cards", 7),
+            e.NdJ("emitClick", function (n) {
+              e.CHM(t);
+              const a = e.oxw();
+              return e.KtG(a.chooseOrg(n));
+            }),
+            e.qZA();
+        }
+        if (2 & o) {
+          const t = e.oxw();
+          e.Q6J("elementList", t.filteredOrgList);
+        }
+      }
+      function xe(o, l) {
+        1 & o && (e.TgZ(0, "div"), e._uU(1, "No orgs found"), e.qZA());
+      }
+      let ve = (() => {
+        class o {
+          constructor(t, i, n, a) {
+            (this.commonService = t),
+              (this.backendService = i),
+              (this.snackBar = n),
+              (this.router = a),
+              (this.orgList = [
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+                { title: "Org 1", icon: "delete" },
+                { title: "Org 2", icon: "magicAdd" },
+              ]),
+              (this.filteredOrgList = []),
+              (this.searchOrgElement = {
+                placeholder: "Search",
+                fValue: "",
+                canEdit: !0,
+                prefixIcon: "search",
+              });
+          }
+          searchOrg() {
+            console.log("searchOrgElement ", this.searchOrgElement);
+            const t = this.orgList.filter((i) =>
+              i.title
+                .toLowerCase()
+                .includes(this.searchOrgElement.fValue.toLowerCase()),
+            );
+            this.filteredOrgList = t;
+          }
+          ngOnInit() {
+            const t = this.commonService.getOrgList();
+            console.log("ORGLIST", structuredClone(t)),
+              (this.orgList = []),
+              t?.forEach((i) => {
+                -1 == this.orgList.findIndex((a) => a.orgs_id == i.orgs_id) &&
+                  this.orgList.push({
+                    title: i.orgs_name,
+                    orgs_id: i.orgs_id,
+                    departments_id: i.departments_id,
+                    icon: "magicAdd",
+                  });
+              }),
+              (this.filteredOrgList = this.orgList || []);
+          }
+          chooseOrg(t) {
+            console.log("CHOOSE ORG: ", t);
+            const i = this.commonService.getLoginToken(),
+              n = this.commonService.getLoginTokenType();
+            console.log("CHOOSE ORG: ", i, n),
+              this.getToken(i, n, t.orgs_id, t.departments_id);
+          }
+          getToken(t, i, n, a) {
+            this.backendService
+              .getToken({ token: t, type: i, orgs_id: n })
+              .subscribe(
+                (s) => {
+                  this.commonService.setOrgList([]),
+                    console.log("!! getTokenResult", s);
+                  const m = s.headers.get("access-token"),
+                    w = s.headers.get("refresh-token");
+                  let f = this.commonService.getRememberMe();
+                  null == f && (f = !0),
+                    this.commonService.setToken(m, w, f),
+                    s.body.result &&
+                      s.body.result.orgs?.length > 0 &&
+                      this.commonService.setUserCredentials({
+                        orgId: s.body.result.orgs[0].orgs_id,
+                        userId: s.body.result._id,
+                        roleId: s.body.result.orgs[0].roles_id,
+                      }),
+                    this.router
+                      .navigateByUrl("/loader", { skipLocationChange: !0 })
+                      .then(() => {
+                        this.router.navigateByUrl("/main");
+                      });
+                },
+                (s) => {
+                  this.snackBar.openFromComponent(
+                    h.B,
+                    (0, u.Wq)([], s.error.message, "chooseOrg"),
+                  );
+                },
+              );
+          }
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)(
+              e.Y36(C.v),
+              e.Y36(x.v),
+              e.Y36(v.ux),
+              e.Y36(d.F0),
+            );
+          });
+          static #t = (this.ɵcmp = e.Xpm({
+            type: o,
+            selectors: [["app-choose-org"]],
+            decls: 8,
+            vars: 3,
+            consts: [
+              [1, "chooseOrgContainer"],
+              [1, "title"],
+              [1, "searchField"],
+              [2, "width", "200px", "display", "block", 3, "element", "input"],
+              [1, "orgCards"],
+              [3, "elementList", "emitClick", 4, "ngIf"],
+              [4, "ngIf"],
+              [3, "elementList", "emitClick"],
+            ],
+            template: function (i, n) {
+              1 & i &&
+                (e.TgZ(0, "div", 0)(1, "div", 1),
+                e._uU(2, "Choose your organization"),
+                e.qZA(),
+                e.TgZ(3, "div", 2)(4, "app-auth-textbox", 3),
+                e.NdJ("input", function () {
+                  return n.searchOrg();
+                }),
+                e.qZA()(),
+                e.TgZ(5, "div", 4),
+                e.YNc(6, Ce, 1, 1, "app-auth-cards", 5),
+                e.qZA(),
+                e.YNc(7, xe, 2, 0, "div", 6),
+                e.qZA()),
+                2 & i &&
+                  (e.xp6(4),
+                  e.Q6J("element", n.searchOrgElement),
+                  e.xp6(2),
+                  e.Q6J("ngIf", n.filteredOrgList.length > 0),
+                  e.xp6(1),
+                  e.Q6J("ngIf", 0 == n.filteredOrgList.length));
+            },
+            dependencies: [g.O5, y, _e],
+            styles: [
+              ".chooseOrgContainer[_ngcontent-%COMP%]{display:flex;align-items:center;padding:1%;padding-top:4rem;flex-direction:column}.chooseOrgContainer[_ngcontent-%COMP%]   .title[_ngcontent-%COMP%]{font-family:Poppins;font-size:24px;font-weight:600;line-height:36px;text-align:left;margin-bottom:3.5rem}.chooseOrgContainer[_ngcontent-%COMP%]   .searchField[_ngcontent-%COMP%], .chooseOrgContainer[_ngcontent-%COMP%]   .orgCards[_ngcontent-%COMP%]{width:100%}",
+            ],
+          }));
+        }
+        return o;
+      })();
+      var b = c(7194);
+      function be(o, l) {
+        1 & o &&
+          (e.TgZ(0, "mat-error", 5), e._uU(1, "Invalid Email Format"), e.qZA());
+      }
+      function Oe(o, l) {
+        1 & o &&
+          (e.TgZ(0, "mat-error", 5), e._uU(1, "Invalid Email Format"), e.qZA());
+      }
+      function Pe(o, l) {
+        1 & o &&
+          (e.TgZ(0, "mat-error", 5), e._uU(1, "Invalid Email Format"), e.qZA());
+      }
+      function ye(o, l) {
+        1 & o &&
+          (e.TgZ(0, "mat-error", 5), e._uU(1, "Invalid Email Format"), e.qZA());
+      }
+      function Me(o, l) {
+        1 & o &&
+          (e.TgZ(0, "mat-error", 5), e._uU(1, "Invalid Email Format"), e.qZA());
+      }
+      const we = function () {
+          return { name: "Submit", canEdit: !0 };
+        },
+        Te = [
+          {
+            path: "",
+            component: te,
+            children: [
+              { path: "login", canActivate: [b.a], component: $ },
+              { path: "signInWithLink", canActivate: [b.a], component: ie },
+              { path: "changePassword", component: re, canActivate: [b.a] },
+              { path: "forgotPassword", canActivate: [b.a], component: ce },
+              { path: "verify", canActivate: [b.a], component: F },
+              { path: "verifyMail", canActivate: [b.a], component: F },
+              {
+                path: "onboarding",
+                canActivate: [b.a],
+                component: (() => {
+                  class o {
+                    constructor(t, i, n, a, r) {
+                      (this.backendService = t),
+                        (this.activatedRoute = i),
+                        (this.snackBar = n),
+                        (this.router = a),
+                        (this.commonService = r),
+                        (this.verifyData = {}),
+                        (this.formData = []),
+                        (this.emailElement = {
+                          name: "E-mail",
+                          placeholder: "user@domain.com",
+                          fValue: "",
+                          canEdit: !1,
+                          disabled: !0,
+                          pattern: _.QI,
+                          error: "Invalid Email Format",
+                          status: "",
+                        }),
+                        (this.unameElement = {
+                          name: "User Name",
+                          placeholder: "John Doe",
+                          fValue: "",
+                          canEdit: !0,
+                          pattern: _.Ge,
+                          error: "Invalid Name Format",
+                          status: "",
+                        }),
+                        (this.cnameElement = {
+                          name: "Company Name ",
+                          placeholder: "user@domain.com",
+                          fValue: "",
+                          canEdit: !1,
+                          pattern: _.bK,
+                          error: "Invalid Email Format",
+                          status: "",
+                        }),
+                        (this.pnumElement = {
+                          name: "Phone Number",
+                          placeholder: "+91 0123456789",
+                          fValue: "",
+                          canEdit: !0,
+                          pattern: _.VN,
+                          error: "Invalid Phone Number Format",
+                          status: "",
+                        }),
+                        (this.createPassElement = {
+                          name: "Password",
+                          placeholder: "*****",
+                          fValue: "",
+                          canEdit: !0,
+                          type: "password",
+                          error: "Password can\u2019t be empty",
+                          status: "",
+                        }),
+                        (this.isEmailInvalid = !1),
+                        (this.isLoading = !1);
+                    }
+                    ngOnInit() {
+                      (this.verifyData = this.commonService.getVerifyData()),
+                        console.log(
+                          "verify data in onboarding component",
+                          this.verifyData[0].body.result.orgs[0].orgs_id,
+                        ),
+                        this.verifyData &&
+                          this.verifyData[0].body &&
+                          this.verifyData[0].body.result &&
+                          ((this.emailElement.fValue =
+                            this.verifyData[0].body.result.email),
+                          (this.cnameElement.fValue =
+                            this.verifyData[0].body.result.orgs[0].orgs_name));
+                    }
+                    goBack() {
+                      this.router.navigate(["/login"]);
+                    }
+                    continueApi(t, i) {
+                      let a,
+                        n = "",
+                        r = "";
+                      this.formData.forEach((m) => {
+                        "User Name" === m.name
+                          ? (n = m.value)
+                          : "Phone Number" === m.name
+                            ? (a = m.value)
+                            : "Password" === m.name && (r = m.value);
+                      });
+                      let s = {
+                        name: n,
+                        countryCode: "+91",
+                        mobNum: a,
+                        email: this.verifyData[0].body.result.email,
+                        type: "invitation",
+                        password: r,
+                        orgs_id: this.verifyData[0].body.result.orgs[0].orgs_id,
+                      };
+                      console.log("apiInput for continue api", s),
+                        console.log("data for register api", this.verifyData),
+                        this.backendService
+                          .register(s, this.verifyData[1])
+                          .subscribe((m) => {
+                            console.log("Result for register:", m),
+                              this.router.navigateByUrl("/login");
+                          });
+                    }
+                    onValueChanged(t, i) {
+                      const n = t.target.value;
+                      console.log(`Changed value of ${i.name}:`, n),
+                        (i.fValue = n);
+                      const a = this.formData.find((r) => r.name === i.name);
+                      a
+                        ? (a.value = n)
+                        : this.formData.push({ name: i.name, value: n }),
+                        console.log("Updated form data array:", this.formData);
+                    }
+                    static #e = (this.ɵfac = function (i) {
+                      return new (i || o)(
+                        e.Y36(x.v),
+                        e.Y36(d.gz),
+                        e.Y36(v.ux),
+                        e.Y36(d.F0),
+                        e.Y36(C.v),
+                      );
+                    });
+                    static #t = (this.ɵcmp = e.Xpm({
+                      type: o,
+                      selectors: [["app-onboarding"]],
+                      decls: 13,
+                      vars: 13,
+                      consts: [
+                        [1, "forgotPasswordContainer"],
+                        [1, "actionBox"],
+                        [3, "element", "change"],
+                        ["class", "matError", 4, "ngIf"],
+                        [3, "isLoading", "element", "click"],
+                        [1, "matError"],
+                      ],
+                      template: function (i, n) {
+                        1 & i &&
+                          (e.TgZ(0, "div", 0)(1, "div", 1)(
+                            2,
+                            "app-auth-textbox",
+                            2,
+                          ),
+                          e.NdJ("change", function (r) {
+                            return n.onValueChanged(r, n.emailElement);
+                          }),
+                          e.qZA(),
+                          e.YNc(3, be, 2, 0, "mat-error", 3),
+                          e.TgZ(4, "app-auth-textbox", 2),
+                          e.NdJ("change", function (r) {
+                            return n.onValueChanged(r, n.unameElement);
+                          }),
+                          e.qZA(),
+                          e.YNc(5, Oe, 2, 0, "mat-error", 3),
+                          e.TgZ(6, "app-auth-textbox", 2),
+                          e.NdJ("change", function (r) {
+                            return n.onValueChanged(r, n.cnameElement);
+                          }),
+                          e.qZA(),
+                          e.YNc(7, Pe, 2, 0, "mat-error", 3),
+                          e.TgZ(8, "app-auth-textbox", 2),
+                          e.NdJ("change", function (r) {
+                            return n.onValueChanged(r, n.pnumElement);
+                          }),
+                          e.qZA(),
+                          e.YNc(9, ye, 2, 0, "mat-error", 3),
+                          e.TgZ(10, "app-auth-textbox", 2),
+                          e.NdJ("change", function (r) {
+                            return n.onValueChanged(r, n.createPassElement);
+                          }),
+                          e.qZA(),
+                          e.YNc(11, Me, 2, 0, "mat-error", 3),
+                          e.TgZ(12, "app-auth-button", 4),
+                          e.NdJ("click", function () {
+                            return n.continueApi(
+                              n.emailElement,
+                              n.isEmailInvalid,
+                            );
+                          }),
+                          e.qZA()()()),
+                          2 & i &&
+                            (e.xp6(2),
+                            e.Q6J("element", n.emailElement),
+                            e.xp6(1),
+                            e.Q6J("ngIf", n.isEmailInvalid),
+                            e.xp6(1),
+                            e.Q6J("element", n.unameElement),
+                            e.xp6(1),
+                            e.Q6J("ngIf", n.isEmailInvalid),
+                            e.xp6(1),
+                            e.Q6J("element", n.cnameElement),
+                            e.xp6(1),
+                            e.Q6J("ngIf", n.isEmailInvalid),
+                            e.xp6(1),
+                            e.Q6J("element", n.pnumElement),
+                            e.xp6(1),
+                            e.Q6J("ngIf", n.isEmailInvalid),
+                            e.xp6(1),
+                            e.Q6J("element", n.createPassElement),
+                            e.xp6(1),
+                            e.Q6J("ngIf", n.isEmailInvalid),
+                            e.xp6(1),
+                            e.Q6J("isLoading", n.isLoading)(
+                              "element",
+                              e.DdM(12, we),
+                            ));
+                      },
+                      dependencies: [g.O5, O.TO, y, M],
+                      styles: [
+                        ".forgotPasswordContainer[_ngcontent-%COMP%]{padding-inline:3rem;display:flex;flex-direction:column;gap:2rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-weight:600;font-size:.875rem;line-height:1.313rem;margin:0;color:#212529}.forgotPasswordContainer[_ngcontent-%COMP%]   .textContainer[_ngcontent-%COMP%]   .description[_ngcontent-%COMP%]{font-weight:400;font-size:.75rem;line-height:.975rem;margin:0;color:#6c757d}.forgotPasswordContainer[_ngcontent-%COMP%]   .actionBox[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.25rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .matError[_ngcontent-%COMP%]{position:relative;top:-40px;font-size:.75rem}.forgotPasswordContainer[_ngcontent-%COMP%]   .authBackArrow[_ngcontent-%COMP%]{cursor:pointer}",
+                      ],
+                    }));
+                  }
+                  return o;
+                })(),
+              },
+            ],
+          },
+          { path: "chooseOrg", canActivate: [b.a], component: ve },
+        ];
+      let Ie = (() => {
+        class o {
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)();
+          });
+          static #t = (this.ɵmod = e.oAB({ type: o }));
+          static #n = (this.ɵinj = e.cJS({
+            imports: [d.Bz.forChild(Te), d.Bz],
+          }));
+        }
+        return o;
+      })();
+      var Ee = c(571);
+      let Le = (() => {
+        class o {
+          static #e = (this.ɵfac = function (i) {
+            return new (i || o)();
+          });
+          static #t = (this.ɵmod = e.oAB({ type: o }));
+          static #n = (this.ɵinj = e.cJS({
+            imports: [g.ez, O.lN, P.Ps, p.u5, Ie, S.ot, Ee.q, A.c],
+          }));
+        }
+        return o;
+      })();
+    },
+  },
+]);

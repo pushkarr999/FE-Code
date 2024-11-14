@@ -117,14 +117,12 @@ export class NavbarComponent {
         this.commonService.setNavigationKey(currentKey);
       }
     });
-    const editMode = this.commonService.getEditMode();
-    if (editMode) {
-      if (this.router.url.includes('magic')) {
-        this.magicMode = true;
-        console.log('magicMode value', this.magicMode);
-      } else {
-        this.magicMode = false;
-      }
+
+    if (this.router.url.includes('magic')) {
+      this.magicMode = true;
+      console.log('magicMode value', this.magicMode);
+    } else {
+      this.magicMode = false;
     }
 
     //this is to make link in nav active on load
@@ -168,8 +166,7 @@ export class NavbarComponent {
     this.ctaSubscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
-        const editMode = this.commonService.getEditMode();
-        if (element.cta && element?.cta['click']?.type === 1 && !editMode) {
+        if (element.cta && element?.cta['click']?.type === 1) {
           console.log(
             'THIS IS THE ELEMENT',
             element.cta['click'],

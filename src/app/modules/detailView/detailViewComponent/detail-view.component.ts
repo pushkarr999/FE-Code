@@ -141,7 +141,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     disableResize: true,
     cellHeight: 16,
     margin: 0,
-    float: true,
+    float: false,
     minRow: 10,
     acceptWidgets: function (el) {
       let id = el.getAttribute('id') || '0';
@@ -164,7 +164,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     margin: 0,
     float: false,
     minRow: 10,
-    acceptWidgets: true,
+    acceptWidgets: function (el) {
+      let id = el.getAttribute('id') || '0';
+      let contentElement = el.querySelector('.grid-stack-content');
+      let gridId: string = contentElement ? contentElement.id : '';
+      return id == 'components' && gridId == '1';
+    },
     draggable: {
       handle: '.drag',
       scroll: true,
@@ -481,8 +486,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       data['type'] = type;
     }
     console.log('isMagicModeEnabled ', this.isMagicModeEnabled);
-    this.isLoading = true;
-    this.isBodyLoading = true;
+
+    //this loader should only be there in user mode
+    if (!this.isMagicModeEnabled) {
+      this.isLoading = true;
+      this.isBodyLoading = true;
+    }
     this.noViewMapFound = false;
 
     this.backendService.getViewMap(data).subscribe(
@@ -743,8 +752,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       collection: this.collection,
     };
 
-    this.isLoading = true;
-    this.isBodyLoading = true;
+    //this loader should only come in user mode
+    if (!this.isMagicModeEnabled) {
+      this.isLoading = true;
+      this.isBodyLoading = true;
+    }
     this.backendService.readv4(data).subscribe(
       (result: any) => {
         console.log(
@@ -1226,7 +1238,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let widgetCardViewMap =
         this.widgetsViewMapPerCardInCommon[widgetCard._id];
       const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
-        getKeysFromViewMap(widgetCardViewMap.view, {}, []);
+        getKeysFromViewMap(widgetCardViewMap?.view, {}, []);
       let fieldKeyInCurrentViewMap = Object.keys(fieldKeys);
       // console.log(
       //   'Mocking Second Read',
@@ -1390,6 +1402,40 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       this.commonService,
     );
 
+    /**
+     * While adding record or resource we are adding title and hiding fetch button
+     */
+    if (this.resourceId === 'addRecord' || this.resourceId === 'addResource') {
+      Object.keys(this.genericGridsterPolicy['header']).forEach((gheader) => {
+        if (this.genericGridsterPolicy['header'][gheader].key === 'name') {
+          if (this.resourceId === 'addRecord') {
+            this.genericGridsterPolicy['header'][gheader].fValue = 'Add Record';
+            this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+              'Add Record';
+          } else {
+            const selectTypeElement =
+              this.commonService.getselectElementForAddResource();
+            this.genericGridsterPolicy['header'][gheader].fValue =
+              `Add ${selectTypeElement?.name}`;
+            this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+              `Add ${selectTypeElement?.name}`;
+          }
+        } else if (
+          this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
+          (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
+        ) {
+          this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+            false;
+          this.genericGridsterPolicy['header'][gheader][
+            '1240'
+          ].visible.isVisible = false;
+          this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
+            false;
+          this.genericGridsterPolicy['header'][gheader].isVisible = false;
+        }
+      });
+    }
+
     this.genericGridsterPolicy['body'] = structuredClone(
       this.genericViewMap.body,
     ) as any;
@@ -1530,6 +1576,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           );
         }
         console.log('Add Record has been called', updateFields);
+      } else {
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], 'No data to save', 'write'),
+        );
       }
     } else {
       this.globalSubmit(element);
@@ -1632,6 +1683,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
             },
           );
         }
+      } else {
+        this.snackBar.openFromComponent(
+          ToasterComponent,
+          showAPIStatus([], 'No data to save', 'write'),
+        );
       }
     } else {
       this.globalSubmit(element);

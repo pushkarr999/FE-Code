@@ -272,6 +272,7 @@ export class AddRecourceModalComponent {
         listPayload.fields.listTable['search'] =
           `name regex '${this.searchText}'`;
       }
+      listPayload.fields.paginator.search = listPayload.fields.listTable.search;
     }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(

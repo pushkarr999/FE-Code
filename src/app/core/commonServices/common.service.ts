@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { FormArray } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { GridsterConfig } from 'angular-gridster2';
+import { EChartsOption } from 'echarts';
 import { GridHTMLElement } from 'gridstack';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { isNotPresent, modifyBreadcrumb } from 'src/app/utilities/helpers';
@@ -13,7 +14,6 @@ import {
   IGroupBy,
 } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 import SelectedItem from 'src/app/utilities/interfaces/gridType.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -82,6 +82,7 @@ export class CommonService {
     data: {},
   };
   widgetInformation!: any;
+  widgetOptions: { [key: string]: EChartsOption } = {};
   // selectedOrgId!: string;
   // userId!: string;
   // roleId!: string;
@@ -111,7 +112,7 @@ export class CommonService {
   private resourceModalSearchListener = new Subject<any>();
 
   private breadcrumbListener = new Subject<BreadcrumbInterface[]>();
-  private selectListener = new Subject<FloatingWindowInterface | any>();
+  private selectListener = new Subject<any | any>();
   private graphicViewData = new Subject<{ isLoading: boolean; data: any }>();
   //this listener is used to re-init magic-accordions
   private gridstackInit = new Subject<any>();
@@ -164,6 +165,7 @@ export class CommonService {
   private changeTabHeight = new Subject<FieldInterface>();
   private selectElementForAddResource: { key: string; name: string } | null =
     null;
+  private userVerified = false;
 
   setWidgetInformation(widgetInformation: any) {
     this.widgetInformation = widgetInformation;
@@ -171,6 +173,16 @@ export class CommonService {
 
   getWidgetInformation() {
     return this.widgetInformation;
+  }
+
+  setWidgetOptions(options: any, key: string) {
+    this.widgetOptions[key] = options;
+  }
+  resetWidgetOptions() {
+    this.widgetOptions = {};
+  }
+  getWidgetOptions(key: string) {
+    return this.widgetOptions[key];
   }
 
   setWidgetPolicies(policies: any) {
@@ -675,6 +687,10 @@ export class CommonService {
     return this.authDetail;
   }
 
+  resetAuthDetail() {
+    this.authDetail = null;
+  }
+
   getAccessToken() {
     return this.accessToken;
   }
@@ -689,6 +705,7 @@ export class CommonService {
   }
 
   setCompleteViewMap(completeViewMap: any) {
+    console.log('setting newviewmap', completeViewMap);
     this.viewMap = completeViewMap.view;
     this.viewMapId = completeViewMap._id;
     this.completeViewMap.next(completeViewMap);
@@ -745,15 +762,6 @@ export class CommonService {
 
   setCodeUpdate(newCode: any) {
     this.codeUpdateListener.next(newCode);
-  }
-
-  // This returns if edit mode is on in magic mode
-  getEditMode() {
-    return this.editMode;
-  }
-
-  setEditMode(mode: boolean) {
-    this.editMode = mode;
   }
 
   getDeleteTableItems() {
@@ -923,7 +931,7 @@ export class CommonService {
   getSelectListener() {
     return this.selectListener.asObservable(); //
   }
-  handleSelect(field: FloatingWindowInterface) {
+  handleSelect(field: any) {
     this.selectListener.next(field);
   }
 
@@ -1021,5 +1029,13 @@ export class CommonService {
 
   getselectElementForAddResource() {
     return this.selectElementForAddResource;
+  }
+
+  setUserVerified(uVerfied: boolean) {
+    this.userVerified = uVerfied;
+  }
+
+  getUserVerified() {
+    return this.userVerified;
   }
 }

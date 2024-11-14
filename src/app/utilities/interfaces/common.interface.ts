@@ -49,8 +49,9 @@ export default interface IValueOptions {
   // deviceTypeId?: any;
   _id?: string;
   name?: string;
-  key: any;
+  key?: any;
   label?: string;
   fValue?: any;
   canEdit?: boolean;
+  // value?: any;
 }

@@ -59,25 +59,48 @@ export class AuthGuard implements CanActivate {
     }
 
     // New condition: Allow access to 'verify?' URL without token
-    if (url.includes('verify?')) {
-      console.log('Allowing access to verify page without token. in first if');
-      return true;
-    } else if (url.includes('verify') || url.includes('changePassword')) {
-      const authData = this.commonService.getAuthDetail();
-      console.log(
-        'Allowing access to verify page without token. in first else if',
-      );
-      if (
-        (authData != undefined &&
-          authData.email != undefined &&
-          authData.type != undefined) ||
-        (url.includes('token') && url.includes('type'))
-      ) {
+    // if (url.includes('verify?')) {
+    //   console.log('Allowing access to verify page without token. in first if');
+    //   return true;
+    // } else
+    // || url.includes('changePassword')
+    if (
+      /^\/verify\?token=[\w-.]+&type=[\w-.]+$/.test(url) &&
+      !this.commonService.getUserVerified()
+    ) {
+      // (authData != undefined &&
+      //   authData.email != undefined &&
+      //   authData.type != undefined) ||
+      if (url.includes('token') && url.includes('type')) {
         return true;
       } else {
         this.router.navigate(['/login']);
       }
-    } else if (url.includes('chooseOrg')) {
+    } else if (url.includes('/verifyMail')) {
+      const authData = this.commonService.getAuthDetail();
+      if (
+        authData != undefined &&
+        authData.email != undefined &&
+        authData.type != undefined
+      ) {
+        return true;
+      } else if (token != undefined) {
+        return false;
+      } else {
+        this.router.navigate(['login']);
+      }
+    } else if (url.includes('/changePassword')) {
+      if (this.commonService.getUserVerified()) {
+        return true;
+      } else {
+        if (token == undefined) {
+          this.commonService.resetAuthDetail();
+          this.router.navigate(['/login']);
+        } else {
+          return false;
+        }
+      }
+    } else if (url.includes('/chooseOrg')) {
       const orgs = this.commonService.getOrgList();
       console.log(
         'Allowing access to verify page without token. in second else if',
@@ -87,7 +110,10 @@ export class AuthGuard implements CanActivate {
       } else {
         this.router.navigate(['/login']);
       }
-    } else if (url.includes('onboarding')) {
+    } else if (
+      url.includes('/onboarding') &&
+      this.commonService.getUserVerified()
+    ) {
       const verifyData = this.commonService.getVerifyData();
       console.log(
         'Allowing access to verify page without token. in second else if',
@@ -98,9 +124,19 @@ export class AuthGuard implements CanActivate {
         this.router.navigate(['/login']);
       }
     } else {
-      console.log('ACCESS_TOKEN', token);
-      console.log('Allowing access to verify page without token. in else');
-      if (token) {
+      console.log('ACCESS_TOKEN', token, ' url ', url);
+      console.log(
+        'Allowing access to verify page without token. in else ...',
+        url.indexOf('verify') === -1,
+        url.indexOf('onboarding') === -1,
+        token,
+      );
+      const urlSplit = url.split('?')[0];
+      if (
+        urlSplit.indexOf('verify') === -1 &&
+        urlSplit.indexOf('onboarding') === -1 &&
+        token
+      ) {
         return true;
       } else {
         this.router.navigate(['/login']);

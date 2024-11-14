@@ -37,12 +37,13 @@ export class WidgetBuilderComponent
   widget!: echarts.ECharts;
   @Input() widgetCardId: string = '';
   @Input() widgetData!: any;
+  @Input() widgetOptions!: any;
+  @Input() widgetTypeId: string = '';
+  @Input() widgetInformation!: any;
+  @Input() isError: boolean = false;
 
   apiSuccessCount: number = 0;
-  isError: boolean = false;
-  widgetInformation!: any;
   resizeTimeout!: ReturnType<typeof setTimeout>;
-  widgetTypeId: string = '';
   ctaListener!: Subscription;
   widgetResizeListener!: Subscription;
   widgetDataListener!: Subscription;
@@ -64,6 +65,7 @@ export class WidgetBuilderComponent
   ) {}
   ngOnChanges(changes: SimpleChanges): void {
     console.log('Change triggered in widget builder ');
+    this.loadData();
     // const widgetCardIdFromGV$=this.commonService.getWidgetCardId().subscribe((widgetCardIdFromGV)=>{
     //   console.log("widgetCard id in widget builder", widgetCardIdFromGV)
     //   if(this.widgetCardId && widgetCardIdFromGV&& this.widgetCardId==widgetCardIdFromGV){
@@ -74,28 +76,13 @@ export class WidgetBuilderComponent
     // })
   }
   ngOnInit(): void {
-    console.log('This is the matchWIDGTE ', this.widgetData);
+    console.log('This is the matchWIDGTE ');
 
     console.log(
       '$widgetBuilder Init This is the matchWIDGTE ',
       this.widgetData,
       this.widgetCardId,
     );
-
-    this.widgetInformation =
-      this.commonService.getWidgetData()[this.widgetCardId];
-    if (this.widgetInformation) {
-      this.widgetTypeId = this.widgetInformation['widgettypes_id'];
-    }
-    // const widgetCardIdFromGV$=this.commonService.getWidgetCardId().subscribe((widgetCardIdFromGV)=>{
-    //   console.log("widgetCard id in widget builder", widgetCardIdFromGV)
-    //   if(this.widgetCardId && widgetCardIdFromGV&& this.widgetCardId==widgetCardIdFromGV){
-    //     console.log("Ids matched in oninit")
-    //     setTimeout(() => {this.loadData(widgetCardIdFromGV)
-    //     },1000)
-    //   }
-    // })
-
     console.log('');
     this.ctaListener = this.commonService
       .getCtaListener()
@@ -120,7 +107,7 @@ export class WidgetBuilderComponent
         }
       });
     if (this.widgetData) {
-      this.option = this.widgetData.options;
+      this.option = this.widgetData.options || this.widgetOptions;
     }
     this.widgetDataListener = this.commonService
       .getWidgetDataListener()
@@ -143,18 +130,18 @@ export class WidgetBuilderComponent
         setTimeout(() => {
           // console.log("getWidgetData$log",this.commonService.getWidgetData())
         });
-        this.apiSuccessCount++;
-        if (isNotPresent(this.widgetData)) {
-          this.isError = true;
-        } else if (this.widgetData && !this.widgetData.options) {
-          this.isError = true;
-        } else {
-          console.log(
-            'widgetData subscription else condition',
-            this.widgetData,
-          );
-          this.isError = false;
-        }
+        // this.apiSuccessCount++;
+        // if (isNotPresent(this.widgetData)) {
+        //   this.isError = true;
+        // } else if (this.widgetData && !this.widgetData.options) {
+        //   this.isError = true;
+        // } else {
+        //   console.log(
+        //     'widgetData subscription else condition',
+        //     this.widgetData,
+        //   );
+        //   this.isError = false;
+        // }
         // this.widgetData=data;
         // this.setOptions();
       });
@@ -164,43 +151,75 @@ export class WidgetBuilderComponent
       this.apiSuccessCount,
     );
 
-    setTimeout(() => {
-      console.log(
-        'are options present',
-        this.widgetData,
-        isNotPresent(this.widgetData.options),
-      );
-      if (this.apiSuccessCount == 0) {
-        const optionsExistAndEmpty =
-          this.widgetData?.options &&
-          Object.keys(this.widgetData.options).length === 0;
+    // setTimeout(() => {
+    //   console.log(
+    //     'are options present',
+    //     this.widgetData,
+    //     isNotPresent(this.widgetData.options),
+    //   );
+    //   if (this.apiSuccessCount == 0) {
+    //     const optionsExistAndEmpty =
+    //       this.widgetData?.options &&
+    //       Object.keys(this.widgetData.options).length === 0;
 
-        console.log(
-          'Options object present and empty:',
-          optionsExistAndEmpty,
-          this.widgetData,
-        );
-        this.isError = true;
-      } else if (this.widgetData && 'options' in this.widgetData == false) {
-        console.log('Else if condition of apisuccesscount !=0');
-        this.isError = true;
-      } else if (
-        this.widgetData &&
-        this.widgetData.options &&
-        this.widgetData.options.series
-      ) {
-        this.isError = false;
-      } else if (isNotPresent(structuredClone(this.widgetData.options))) {
-        this.isError = true;
-      } else {
-        console.log('Else condition of apisuccesscount !=0', this.widgetData);
-        // this.isError=false
-      }
-    }, 1000);
+    //     console.log(
+    //       'Options object present and empty:',
+    //       optionsExistAndEmpty,
+    //       this.widgetData,
+    //     );
+    //     this.isError = true;
+    //   } else if (this.widgetData && 'options' in this.widgetData == false) {
+    //     console.log('Else if condition of apisuccesscount !=0');
+    //     this.isError = true;
+    //   } else if (
+    //     this.widgetData &&
+    //     this.widgetData.options &&
+    //     this.widgetData.options.series
+    //   ) {
+    //     this.isError = false;
+    //   } else if (isNotPresent(structuredClone(this.widgetData.options))) {
+    //     this.isError = true;
+    //   } else {
+    //     console.log('Else condition of apisuccesscount !=0', this.widgetData);
+    //     // this.isError=false
+    //   }
+    // }, 1000);
   }
-  loadData(widgetCardIdFromGV: any): void {
-    this.isLoading = true;
-    console.log('%widgetCGECJ', this.widgetTypeId);
+  loadData(): void {
+    // this.isLoading = true;
+    if (!isNotPresent(this.widgetOptions) && this.widgetTypeId != '00000003') {
+      console.log('%widgetCGECJ', this.widgetOptions, this.widgetTypeId);
+
+      try {
+        this.option = this.widgetOptions;
+        this.option = this.unstringifyFormatter(this.option);
+        if (
+          typeof this.option.series == 'object' &&
+          (this.option?.series as any).data?.length == 0
+        ) {
+          // this.isLoading=false
+          throw new Error('Widget options undefined');
+        } else {
+          this.widget = echarts.init(this.widgetHTMLElement);
+
+          this.widget.setOption(this.option);
+        }
+      } catch (error) {
+        console.log('EROR:', error, this.widgetOptions);
+        this.isError = true;
+        // this.isLoading=false
+
+        // this.isLoading=false
+        // this.isError = true;
+      }
+    } else if (!isNotPresent(this.widgetOptions)) {
+      console.log('$cardOptions ', this.widgetOptions);
+    }
+    // else{
+    //   this.isError=true
+    // }
+
+    return;
     if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
       try {
         this.widget = echarts.init(this.widgetHTMLElement);
@@ -211,7 +230,7 @@ export class WidgetBuilderComponent
         console.log(
           '$widgetOptions ',
           this.widgetCardId,
-          widgetCardIdFromGV,
+          // widgetCardIdFromGV,
           this.option,
           !Array.isArray(this.option.series),
         );
@@ -292,23 +311,31 @@ export class WidgetBuilderComponent
     this.widgetHTMLElement = document.getElementById(
       'widget' + this.widgetCardId,
     ) as HTMLElement;
-    console.log('WidgetCard id in widget builder', this.widgetCardId);
+    console.log(
+      'WidgetCard id in widget builder',
+      this.widgetCardId,
+      structuredClone(this.widgetOptions),
+    );
+    setTimeout(() => {
+      this.loadData();
+    }, 500);
+
     //!THIS TIMEOUT SHOULD BE NOT THERE, FIND A WAY TO ELIMINATE THIS
-    const widgetCardIdFromGV$ = this.commonService
-      .getWidgetCardId()
-      .subscribe((widgetCardIdFromGV) => {
-        console.log('widgetCard id in widget builder', widgetCardIdFromGV);
-        if (
-          this.widgetCardId &&
-          widgetCardIdFromGV &&
-          this.widgetCardId == widgetCardIdFromGV
-        ) {
-          console.log('Ids matched in afterviewinit');
-          setTimeout(() => {
-            this.loadData(widgetCardIdFromGV);
-          }, 500);
-        }
-      });
+    // const widgetCardIdFromGV$ = this.commonService
+    // .getWidgetCardId()
+    // .subscribe((widgetCardIdFromGV) => {
+    //   console.log('widgetCard id in widget builder', widgetCardIdFromGV);
+    //   if (
+    //     this.widgetCardId &&
+    //     widgetCardIdFromGV &&
+    //     this.widgetCardId == widgetCardIdFromGV
+    //   ) {
+    //     console.log('Ids matched in afterviewinit');
+    //     setTimeout(() => {
+    //       // this.loadData();
+    //     }, 500);
+    //   }
+    // });
     // setTimeout(() => {
     //   if (this.widgetTypeId !== '00000003' && this.widgetTypeId !== '') {
     //     try {

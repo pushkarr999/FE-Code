@@ -120,13 +120,14 @@ export class VerifyComponent implements OnInit {
       (result: any) => {
         console.log('RESULT', result);
         // this.isLoading = false;
+        this.commonService.setUserVerified(true);
         this.commonService.setLoginToken(result.headers.get('Linklogin'), type);
-        this.commonService.setAuthDetail({
-          email: result.body.result.email,
-          type: 'forgot',
-        });
         let link = '/main';
         if (type == 'forgot') {
+          this.commonService.setAuthDetail({
+            email: result.body.result.email,
+            type: 'forgot',
+          });
           link = 'changePassword';
           this.router
             .navigateByUrl('/loader', { skipLocationChange: true })
@@ -202,8 +203,12 @@ export class VerifyComponent implements OnInit {
         //   });
       },
       (error: any) => {
+        console.log('Call Verify token error ', error);
+        localStorage.clear();
+        this.commonService.setUserVerified(false);
         this.hasVerificationFailed = true;
         this.isLoading = false;
+        this.router.navigate(['login']);
       },
     );
   }
@@ -281,10 +286,12 @@ export class VerifyComponent implements OnInit {
           const orgId = getTokenResult.body.result.orgs[0].orgs_id;
           const userId = getTokenResult.body.result._id;
           const roleId = getTokenResult.body.result.orgs[0].roles_id;
+          const email = getTokenResult.body.result.email;
           const data = {
             orgId: orgId,
             userId: userId,
             roleId: roleId,
+            emailId: email,
           };
           this.commonService.setUserCredentials(data);
         }

@@ -37,7 +37,6 @@ import ViewMapInterface, {
 } from 'src/app/utilities/interfaces/viewMap.interface';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import { GRID_TYPES } from 'src/app/utilities/constants/constants';
 import { Subscription, filter } from 'rxjs';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
@@ -1168,7 +1167,7 @@ export class TabsComponent implements AfterViewInit {
         floatingWindow['fieldviews_id'] = this.fieldViewData[0]._id;
         console.log('Sending data to floating window ', floatingWindow);
         this.commonService.handleSelect({
-          field: floatingWindow as FloatingWindowInterface,
+          field: floatingWindow as any,
           action: 'create',
         });
         this.snackBar.openFromComponent(

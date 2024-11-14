@@ -157,6 +157,10 @@ export class UiBuilderComponent {
   onMouseOverToggle: boolean = false;
   droppedElement: any;
 
+  //true if tab is dragged
+  isTabDragged: boolean = false;
+  //element of ui-builder
+  uiBuilderGrid: any;
   constructor(
     private commonService: CommonService,
     private router: Router,
@@ -351,9 +355,13 @@ export class UiBuilderComponent {
             element.removeEventListener('mouseover', handlers.mouseover);
             element.removeEventListener('mouseleave', handlers.mouseleave);
           });
-
-          // Clear the event handlers map
-          this.eventHandlers.clear();
+          this.isTabDragged = false;
+          (this.grid.opts.acceptWidgets =
+            this.gridstackOptions !== undefined
+              ? this.gridstackOptions.acceptWidgets
+              : false),
+            // Clear the event handlers map
+            this.eventHandlers.clear();
           console.log('Cleared event handlers');
         }
       });
@@ -429,6 +437,28 @@ export class UiBuilderComponent {
             background: #E7F5E9;
             border: none;
           `;
+
+          let checkTabExists = false;
+          for (let fieldID in this.gridsterPolicy) {
+            if (
+              VAL_REPRESENTATION[
+                this.gridsterPolicy[fieldID][1240].valRepresentation
+              ] == 'TABS'
+            ) {
+              checkTabExists = true;
+            }
+          }
+
+          if (checkTabExists) {
+            this.grid.opts.acceptWidgets = false;
+          } else {
+            this.isTabDragged = true;
+            this.uiBuilderGrid = document.getElementById(
+              this.element && this.element.key
+                ? this.element.key
+                : this.viewMapId,
+            );
+          }
         } else if (obj.element.gridstackNode.id) {
           const fieldVIewId =
             obj.element.gridstackNode.el?.getAttribute('gs-id');
@@ -1067,12 +1097,6 @@ export class UiBuilderComponent {
       this.grid.on('change', (event: Event, items: GridStackNode[]) => {
         let changedItems: any = {};
         const previousGridKey = this.commonService.getFilterAndGroupByGridKey();
-        console.log(
-          'Change has triggered',
-          structuredClone(items[0].y),
-          previousGridKey,
-          this.gridKey,
-        );
         if (
           previousGridKey == this.gridKey ||
           this.gridKey == 'navBarBody' ||
@@ -1087,7 +1111,7 @@ export class UiBuilderComponent {
             changedItems[id] = node;
           });
           this.changedItems = { ...this.changedItems, ...changedItems };
-
+          console.log('Change has triggered', this.isChangeEvent);
           if (
             !this.uiFieldChangeDueToIncorrectDrop &&
             this.isChangeEvent &&
@@ -1097,6 +1121,8 @@ export class UiBuilderComponent {
             this.isChangeEvent = false;
           }
         }
+
+        this.isChangeEvent = false;
       });
 
       this.grid.on(
@@ -1128,6 +1154,10 @@ export class UiBuilderComponent {
             this.eventHandlers.clear();
             if (previousWidget.el)
               this.commonService.setWidgetDragStop(event, previousWidget?.el);
+
+            if (this.uiBuilderGrid) {
+              this.renderer.removeStyle(this.uiBuilderGrid, 'border');
+            }
             console.log('Cleared event handlers');
           }
 
@@ -1510,6 +1540,7 @@ export class UiBuilderComponent {
         collection: 'fields',
       };
 
+      this.commonService.setMagicModeLoaderListener(true);
       this.createFieldsForTab(apiData);
     }
 
@@ -1631,6 +1662,15 @@ export class UiBuilderComponent {
         this.backendService.write(fieldViewApiData).subscribe(
           (result) => {
             console.log('Tab field added ', result);
+
+            this.droppedElement = {
+              x: result.data[0].data.view['1240'].layout.x,
+              y: result.data[0].data.view['1240'].layout.y,
+              w: result.data[0].data.view['1240'].layout.cols,
+              h: result.data[0].data.view['1240'].layout.rows,
+              id: result.data[0].data.fields_id,
+            };
+
             this.insertTabIntoViewMap(result.data, apiResult);
           },
           (error) => {
@@ -1724,7 +1764,32 @@ export class UiBuilderComponent {
           };
           this.backendService.updateAPI(data).subscribe(
             (result: any) => {
-              console.log('result of update viewMap', result);
+              console.log(
+                'result of update viewMap',
+                result,
+                tabField,
+                tabFieldView,
+              );
+
+              //------------------------insert into gridsterPolicy
+              let newField = {
+                ...tabField[0].data,
+                ...tabFieldView[0].data.view,
+                fieldviews_id: tabFieldView[0].data._id,
+              };
+              newField = insertFieldViewsIntoScreenSize(newField);
+              // ! SEVERE SCREEN SIZE HARDCODE
+              if (newField['1240'] && isNotPresent(newField['1240'].visible)) {
+                newField['1240'].visible = {
+                  isVisible: true,
+                };
+              }
+              this.gridsterPolicy[tabField[0].data._id] = newField;
+              this.gridsterPolicy = structuredClone(this.gridsterPolicy);
+
+              //-----------------------------------------------
+              // this.uiChanged(this.changedItems)
+
               this.commonService.changePage(0);
 
               this.snackBar.openFromComponent(
@@ -1829,7 +1894,10 @@ export class UiBuilderComponent {
     console.log(
       'These are object keys after sorting ',
       structuredClone(objectKeys),
+      this.droppedElement,
     );
+
+    //conditions for dropped element
     if (!!this.droppedElement) {
       objectKeys = objectKeys.filter(
         (objKey) => objKey != this.droppedElement.id,
@@ -1872,7 +1940,14 @@ export class UiBuilderComponent {
     if (objectKeys.length > 0) {
       //make sure the first element has y of 0
       let firstElementLayout = allGridItems[objectKeys[0]];
+
       let firstElementHeight = 1;
+
+      //height will not be 1 for tabs
+      if (this.gridsterPolicy[objectKeys[0]][1240].valRepresentation == 15) {
+        firstElementHeight = firstElementLayout.h;
+      }
+
       if (
         !isNotPresent(this.gridsterPolicy[objectKeys[0]][1240].childs) ||
         this.gridsterPolicy[objectKeys[0]][1240].valRepresentation == 14
@@ -1882,6 +1957,8 @@ export class UiBuilderComponent {
         let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
         firstElementHeight = firstElementNumberOfChilds + 2;
       }
+
+      console.log('[UICHANGED]: firstElementLayout', firstElementLayout);
 
       if (
         firstElementLayout.y != 0 ||
@@ -1906,7 +1983,7 @@ export class UiBuilderComponent {
         if (ind != 0) {
           let currentLayout = allGridItems[key];
           let previousLayout = allGridItems[objectKeys[ind - 1]];
-          let currentElementHeight = 1;
+          let currentElementHeight = allGridItems[key].h;
 
           if (
             (this.gridsterPolicy[objectKeys[ind]] &&
@@ -2104,11 +2181,17 @@ export class UiBuilderComponent {
 
   onMouseOver(event: MouseEvent, target: HTMLElement) {
     this.onMouseOverToggle = true;
+    if (this.isTabDragged && this.uiBuilderGrid) {
+      this.renderer.setStyle(this.uiBuilderGrid, 'border', '1px solid #30D5C8');
+    }
   }
 
   onMouseLeave(event: MouseEvent, target: HTMLElement) {
     console.log('entered mouseleave event');
     this.onMouseOverToggle = false;
+    if (this.isTabDragged && this.uiBuilderGrid) {
+      this.renderer.removeStyle(this.uiBuilderGrid, 'border');
+    }
   }
 
   ngOnDestroy() {
@@ -2153,7 +2236,6 @@ export class UiBuilderComponent {
   }
 
   callCta(item: FieldInterface) {
-    const editMode = this.commonService.getEditMode();
     if (
       item['cta'] &&
       item?.cta['click'] &&
@@ -2162,7 +2244,7 @@ export class UiBuilderComponent {
       this.commonService.callCta(item);
     }
 
-    if (!isNotPresent(item.cta) && !editMode) {
+    if (!isNotPresent(item.cta) && !this.magicModeEnabled) {
       this.commonService.callCta(item);
     }
   }

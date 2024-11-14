@@ -9,6 +9,7 @@ input[type="checkbox"]:disabled {
 }
 .labelAndIcon {
   display: flex;
+  min-width: 194px;
 }
 .checkboxLabel {
   // padding-bottom: 0.25rem;
@@ -110,7 +111,7 @@ input {
   display: flex;
   min-width: 306px;
   max-width: 23ch;
-  justify-content: space-between;
+  // justify-content: space-between;
 }
 
 .checkbox-value {

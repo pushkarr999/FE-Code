@@ -121,7 +121,17 @@
               "
               [element]="item"
             ></app-divider>
-
+            <app-theme-dropdown
+              *ngIf="
+                item['1240'].key &&
+                item['1240'].valRepresentation &&
+                item.isVisible &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'THEME_DROPDOWN'
+              "
+              [element]="item"
+              [formControlName]="item.key"
+            ></app-theme-dropdown>
             <app-chips
               *ngIf="
                 item['1240'].key &&
@@ -253,6 +263,19 @@
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] == 'RADIO'
+              "
+            ></app-radio-button>
+
+            <app-radio-button
+              [formControlName]="item.key"
+              [magicModeEnabled]="magicModeEnabled"
+              [element]="item"
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                item.isVisible &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'RADIO_BUTTON_WITH_ICON'
               "
             ></app-radio-button>
 

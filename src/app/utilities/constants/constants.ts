@@ -81,6 +81,9 @@ export const VAL_REPRESENTATION: EnumInterface = {
   37: 'TEXTAREA_WITH_CHIP',
   38: 'LABEL_WITH_MULTI_CHECKBOX',
   39: 'MULTI_DROPDOWN',
+  40: 'THEME_DROPDOWN',
+  41: 'RADIO_BUTTON_WITH_ICON',
+  42: 'DROPDOWN_WITH_ICON',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -1490,6 +1493,7 @@ export const rowsBasedOnValRepresentation: any = {
   36: { useValOptions: false, rows: 1 },
   37: { useValOptions: false, rows: 2 },
   38: { useValOptions: true, rows: 1 },
+  41: { useValOptions: true, rows: 1 },
 };
 
 export const FAILURE = -1;

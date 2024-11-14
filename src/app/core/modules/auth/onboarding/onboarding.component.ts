@@ -80,6 +80,7 @@ export class OnboardingComponent {
 
   ngOnInit(): void {
     // this.callLoginApi();
+    this.commonService.setUserVerified(false);
     this.verifyData = this.commonService.getVerifyData();
     console.log(
       'verify data in onboarding component',
@@ -170,6 +171,7 @@ export class OnboardingComponent {
       .register(apiInput, this.verifyData[1])
       .subscribe((result: any) => {
         console.log('Result for register:', result);
+        this.commonService.resetAuthDetail();
         this.router.navigateByUrl('/login');
       });
   }

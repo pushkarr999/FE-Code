@@ -633,7 +633,7 @@ export class TextareaComponent implements ControlValueAccessor {
 
   writeValue(input: any) {
     console.log('Write value in textarea ', input);
-    // this.element.fValue = input
+    this.element.fValue = input;
     if (input != null) {
       if (
         typeof this.element.fValue == 'object' &&

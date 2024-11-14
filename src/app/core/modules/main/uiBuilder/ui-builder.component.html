@@ -76,6 +76,16 @@
       [attr.gs-id]="item.value.fieldviews_id"
       [id]="id"
       [attr.fieldId]="item.key"
+      [attr.gs-locked]="
+        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CONTAINER'
+          ? true
+          : false
+      "
+      [attr.gs-noMove]="
+        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CONTAINER'
+          ? true
+          : false
+      "
       [attr.fieldKey]="item.value.key"
       [ngStyle]="{
         width:

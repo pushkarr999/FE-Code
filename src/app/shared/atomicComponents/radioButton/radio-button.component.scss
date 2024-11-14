@@ -1,8 +1,8 @@
 .radioContainer {
   display: flex;
-  min-width: 27ch;
-  max-width: 26.5ch;
-  justify-content: space-between;
+  min-width: 26.5ch;
+  // max-width: 26.5ch;
+  // justify-content: space-between;
   align-items: start;
   .Label {
     // position: fixed;
@@ -33,6 +33,8 @@
       font-weight: 400;
       font-family: poppins;
       font-size: 12px !important;
+      height: 38px;
+      padding-top: 2px;
     }
   }
 
@@ -126,13 +128,15 @@
 }
 .labelAndIcon {
   display: flex;
+  min-width: 179px;
 }
 .unitOption {
   ::ng-deep .mdc-form-field > label {
-    padding-bottom: 16px !important;
+    // padding-bottom: 20px !important;
+    padding-left: 0px !important;
   }
   ::ng-deep .mdc-radio {
-    padding: 0px 16px 16px 16px;
+    padding: 4px 10px 16px 16px !important;
   }
   ::ng-deep .mat-mdc-radio-touch-target {
     position: absolute !important;
@@ -167,4 +171,26 @@
   // ::ng-deep .mdc-radio__inner-circle {
   //   position: relative !important;
   // }
+}
+
+.radioIconLabel {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #6c757d;
+  // margin-right: 4px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.iconClass {
+  width: 1rem;
+  height: 1rem;
+}
+
+::ng-deep .unitOption .mdc-radio .mdc-radio__native-control {
+  width: 100% !important;
 }

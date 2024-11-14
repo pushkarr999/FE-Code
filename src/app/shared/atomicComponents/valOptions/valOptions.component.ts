@@ -808,12 +808,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   }
 
   callCta(item: FieldInterface) {
-    const editMode = this.commonService.getEditMode();
     if (item['cta'] && item?.cta['click']) {
       this.commonService.callCta(item);
     }
 
-    if (!isNotPresent(item.cta) && !editMode) {
+    if (!isNotPresent(item.cta) && !this.magicModeEnabled) {
       this.commonService.callCta(item);
     }
   }

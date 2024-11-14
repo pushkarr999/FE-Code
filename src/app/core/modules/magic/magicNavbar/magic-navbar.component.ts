@@ -554,7 +554,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Show Hidden Elements',
       valRepresentation: 6,
       fValue: false,
-      canEdit: true,
+      canEdit: false,
       isVisible: true,
     },
   ];
@@ -570,6 +570,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   updateFieldId: any;
   fieldsNewCopy: any = {};
   fieldsOldCopy: any = {};
+  viewMapTabCopy: any = {};
   showHiddenElements(event: any, key: string | undefined) {
     console.log('eventt  ', event);
     if (key == 'showHiddenElements') {
@@ -943,6 +944,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       });
     this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        this.ViewMapArray = [];
         this.isDetailPage = this.router.url.includes('detail?');
         this.isNavBarPage = this.router.url.includes('navbar?');
         this.isListPage = this.router.url.includes('list?');
@@ -994,7 +996,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       // see also
 
       if (val instanceof NavigationEnd) {
-        const editMode = this.commonService.getEditMode();
+        let editMode = this.router.url.includes('magic=true');
         const match = val.url.match(/\/([^\/?#]+)/);
         console.log('Router navigation end');
         if (editMode && match && match[1] && match[1] !== 'loader') {
@@ -1068,7 +1070,59 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           sortOrder = parts[parts.length - 1]; // "1"
         }
         this.completeViewMap = completeViewMap;
-        this.ViewMapArray.push(completeViewMap);
+        if (
+          typeof completeViewMap == 'object' &&
+          completeViewMap.view &&
+          (completeViewMap.view.header ||
+            completeViewMap.view.body ||
+            completeViewMap.view.footer)
+        ) {
+          // Find the index of the item with the same _id
+          const index = this.ViewMapArray.findIndex(
+            (existingItem) => existingItem._id === completeViewMap._id,
+          );
+
+          if (index !== -1) {
+            // If found, replace the item at that index
+            this.ViewMapArray[index] = completeViewMap;
+            console.log('Item replaced in the array:', this.ViewMapArray);
+          } else {
+            // If not found, you can push the item or handle it differently
+            this.ViewMapArray.push(completeViewMap);
+            console.log('Item added to the array:', this.ViewMapArray);
+          }
+        }
+        //check if completeViewMap is an array of viewmaps
+        else if (Array.isArray(completeViewMap)) {
+          // Iterate through viewmap in the array and check if _id is present in viewmap array
+          completeViewMap.forEach((viewmapResponse: any) => {
+            const index = this.ViewMapArray.findIndex(
+              (existingItem) => existingItem._id === viewmapResponse.data._id,
+            );
+            //if present check the keys in the viewmap response data and update that data only at the matching viewmap array index
+            if (index !== -1) {
+              Object.keys(viewmapResponse.data).forEach((key: any) => {
+                this.ViewMapArray[index][key] = viewmapResponse.data[key];
+                console.log(
+                  'updating key:',
+                  key,
+                  'updating value newviewmapp:',
+                  this.ViewMapArray[index][key],
+                  this.ViewMapArray,
+                );
+              });
+            }
+            //if not present just push viewmap response data
+            else {
+              this.ViewMapArray.push(viewmapResponse.data);
+              console.log(
+                'adding newviewmapp:',
+                viewmapResponse.data,
+                this.ViewMapArray,
+              );
+            }
+          });
+        }
         this.viewMapTabProperties.forEach((field) => {
           if (field.key == 'name') {
             field.fValue = completeViewMap.name;
@@ -1083,6 +1137,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           if (field.key == 'sortOrder') {
             field.fValue = sortOrder;
           }
+
+          //storing a copy of viewmaptab properties for comparing while saving
+          this.viewMapTabProperties.forEach((property) => {
+            if (
+              property.key != undefined &&
+              property.fValue != undefined &&
+              property.hidden != true
+            )
+              this.viewMapTabCopy[property.key] = property.fValue;
+          });
 
           // }
         });
@@ -1307,7 +1371,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                   }
                 });
                 this.fieldsTabProperties.forEach((field: FieldInterface) => {
-                  // field.fValue = '';
+                  // field.fValuex` = '';
                   if (
                     field.key != undefined &&
                     selectedKeys.includes(field.key as string)
@@ -1324,20 +1388,33 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                       );
                       // this.cdr.detectChanges();
                     } else if (
+                      Array.isArray((this.selectedElement as any)[field.key]) &&
+                      field.key == 'valueOptions'
+                    ) {
+                      field.fValue = (this.selectedElement as any)[field.key];
+                    } else if (
                       Array.isArray((this.selectedElement as any)[field.key])
                     ) {
                       //Commenting below code for assigning fvalue for multiselect Dropdown
                       // field.fValue = (this.selectedElement as any)[field.key]
                       //   .map((item: any) => item.name)
                       //   .join(', ');
-
+                      console.log(
+                        'Setting fvalue in magic-nav2',
+                        field.fValue,
+                        typeof field.fValue,
+                        structuredClone(field),
+                        this.selectedElement,
+                      );
                       field.fValue = (this.selectedElement as any)[
                         field.key
                       ].map((item: any) => item._id);
                       console.log(
                         'Setting fvalue in magic-nav',
+                        field.key,
                         field.fValue,
                         typeof field.fValue,
+                        (this.selectedElement as any)[field.key],
                       );
                       //  this.cdr.detectChanges();
                     }
@@ -1390,8 +1467,12 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                     field.key != undefined &&
                     field.fValue != undefined &&
                     field.hidden != true
-                  )
+                  ) {
+                    // if(field.key != 'valueOptions')
                     this.fieldsNewCopy[field.key] = field.fValue;
+                    // if(field.key == 'valueOptions')
+                    // console.log('fieldsnewcopyval',field,field.fValue)
+                  }
                 });
 
                 console.log(this.fieldsNewCopy, 'fieldsNewCopy');
@@ -1752,17 +1833,48 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   saveViewMap() {
-    console.log('viewMApTABPRopery ', this.viewMapTabProperties);
+    let viewMapTabNew: any = {};
+
+    // making a new copy to compare with viewmaptabcopy
+    this.viewMapTabProperties.forEach((property) => {
+      if (
+        property.key != undefined &&
+        property.fValue != undefined &&
+        property.hidden != true
+      )
+        viewMapTabNew[property.key] = property.fValue;
+    });
+
+    console.log(
+      'viewmapTabProperty before',
+      console.log(this.viewMapTabProperties),
+    );
+    let changedData = getPartialEditValue(viewMapTabNew, this.viewMapTabCopy);
+
+    console.log(
+      'viewMApTABPRopery after ',
+      this.viewMapTabProperties,
+      this.viewMapTabCopy,
+      viewMapTabNew,
+      changedData,
+    );
+
+    let keys = Object.keys(changedData);
     const data: any = {};
     let sort = '';
     let sortOrder = '';
+
     this.viewMapTabProperties.forEach((value: any) => {
       if (value.isVisible) {
         if (value.key == 'sortBy') {
           sort = value.fValue + ' sort ';
         } else if (value.key == 'sortOrder') {
           sortOrder = value.fValue;
-        } else if (value.key != 'showHiddenElements') {
+        } else if (
+          value.key != 'showHiddenElements' &&
+          !keys.includes('showHiddenElements') &&
+          keys.includes(value.key)
+        ) {
           data[value.key] = value.fValue;
         }
       }
@@ -1770,7 +1882,14 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
     sort += sortOrder;
 
-    if (sort.length > 0) data['srt'] = sort;
+    if (
+      sort.length > 0 &&
+      (keys.includes('sortBy') || keys.includes('sortOrder'))
+    )
+      data['srt'] = sort;
+
+    //resetting oldproperties with new properties
+    this.viewMapTabCopy = viewMapTabNew;
 
     // const viewMapData
     const userCredentials = this.commonService.getUserCredentials();
@@ -1784,26 +1903,61 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       collection: 'viewmaps',
       action: 1,
     };
-    console.log('save clicked in viewMap tab', viewMapData);
-    this.backendService.updateAPI(viewMapData).subscribe(
-      (result) => {
-        console.log('!! response from updateAPI', result);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.body.message,
-          ),
-        );
-      },
-      (error) => {
-        console.log('!! error from updateAPI', error);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], error.error.message),
-        );
-      },
+    console.log(
+      'save clicked in viewMap tab',
+      viewMapData,
+      sort.length,
+      keys.includes('sortBy' || 'sortOrder'),
+      keys,
+      data._id,
+      Object.keys(data).length,
+      typeof data,
+      data,
     );
+
+    if (data._id && Object.keys(data).length == 1) {
+      console.log('no changes to save viewmapp');
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isInfo: true,
+          title: 'No changes to save',
+        },
+      });
+    } else {
+      this.backendService.updateAPI(viewMapData).subscribe(
+        (result) => {
+          console.log(
+            '!! response from updateAPI viewmapp',
+            result,
+            structuredClone(this.completeViewMap),
+          );
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message || result.body?.message,
+            ),
+          );
+          //updating viewmap with new data and calling setCompleteViewMap
+          Object.keys(data).forEach((key) => {
+            this.completeViewMap[key] = data[key];
+          });
+          console.log('update viewmapp', this.completeViewMap);
+          this.commonService.setCompleteViewMap(this.completeViewMap);
+          this.commonService.changePage(0);
+        },
+        (error) => {
+          console.log('!! error from updateAPI', error);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], error.error.message),
+          );
+        },
+      );
+    }
   }
 
   saveFieldView() {
@@ -1995,27 +2149,46 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       )
         fields[field.key] = field.fValue;
     });
-    console.log(' field vvalue ', structuredClone(fields), this.fieldsNewCopy);
 
     //storing a backup of fields
 
     this.fieldsOldCopy = fields;
 
+    console.log('partial edt content', fields, this.fieldsNewCopy);
     fields = getPartialEditValue(fields, this.fieldsNewCopy);
 
-    console.log('updated partial edit value', fields);
+    console.log('updated partial edit value', structuredClone(fields));
 
     // console.log(' field vvalue ', newval)
-
+    let keys = Object.keys(fields);
+    console.log(
+      'vvalue',
+      fields['access.view'] && fields['access.view'].length == 0,
+    );
     if (
       (fields['access.view'] && fields['access.view'].length > 0) ||
-      (fields['access.control'] && fields['access.control'].length > 0)
+      (fields['access.control'] &&
+        fields['access.control'].length > 0 &&
+        (keys.includes('access.view') || keys.includes('access.control')))
     ) {
       fields['accessControl'] = true;
-    } else {
+    } else if (
+      (fields['access.view'] && fields['access.view'].length == 0) ||
+      (fields['access.control'] && fields['access.control'].length == 0)
+    ) {
       fields['accessControl'] = false;
     }
     fields = unflattenObject(fields);
+    console.log('These are the fields', fields, this.selectedElement);
+
+    //if key is changed for m2o for m2m change localKey of relation as well
+    if (
+      fields.key &&
+      (this.selectedElement.fType == 7 || this.selectedElement.fType == 8)
+    ) {
+      fields['relation.localKey'] = fields.key;
+    }
+
     //storing fields id to track in viewmap
     this.updateFieldId = this.selectedElement._id;
 
@@ -2037,39 +2210,42 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     //resetting fieldsNewCopy to new value for next save
     this.fieldsNewCopy = this.fieldsOldCopy;
 
-    // return;
-    this.backendService.updateAPI(fieldData).subscribe(
-      (fieldResult: any) => {
-        console.log(
-          '!! response from updateAPI magicnav',
-          fieldResult,
-          fields,
-          this.selectedElement,
-        );
-        if (
-          fields.key &&
-          fields.key != undefined &&
-          fields.key != null &&
-          fields.key != this.selectedElement.key
-        ) {
-          console.log('$KEYUPDATED ', fields.key, this.selectedElement.key);
-          this.selectedElement.key = fields.key; //Add this, needed for setting new key for selected element after updating
-          let currentViewMap = this.findViewMapbyFieldId(
-            this.ViewMapArray,
-            this.updateFieldId,
+    if (fields._id && Object.keys(fields).length == 1) {
+      console.log('no changes to save viewmapp');
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 2000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isInfo: true,
+          title: 'No changes to save',
+        },
+      });
+    } else {
+      // return;
+      this.backendService.updateAPI(fieldData).subscribe(
+        (fieldResult: any) => {
+          console.log(
+            '!! response from updateAPI magicnav',
+            fieldResult,
+            fields,
+            this.selectedElement,
           );
+          if (
+            fields.key &&
+            fields.key != undefined &&
+            fields.key != null &&
+            fields.key != this.selectedElement.key
+          ) {
+            console.log('$KEYUPDATED ', fields.key, this.selectedElement.key);
+            this.selectedElement.key = fields.key; //Add this, needed for setting new key for selected element after updating
+            let currentViewMap = this.findViewMapbyFieldId(
+              this.ViewMapArray,
+              this.updateFieldId,
+            );
 
-          let shouldStop = updateKeyInViewMap(
-            currentViewMap.view['body'],
-            this.selectedElement._id,
-            this.selectedElement.fieldviews_id,
-            fields.key,
-          );
-          console.log('$KEYUPDATED ', shouldStop);
-
-          if (!shouldStop) {
-            shouldStop = updateKeyInViewMap(
-              currentViewMap.view['header'],
+            let shouldStop = updateKeyInViewMap(
+              currentViewMap.view['body'],
               this.selectedElement._id,
               this.selectedElement.fieldviews_id,
               fields.key,
@@ -2078,76 +2254,86 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
             if (!shouldStop) {
               shouldStop = updateKeyInViewMap(
-                currentViewMap.view['footer'],
+                currentViewMap.view['header'],
                 this.selectedElement._id,
                 this.selectedElement.fieldviews_id,
                 fields.key,
               );
               console.log('$KEYUPDATED ', shouldStop);
-            }
-          }
-          const userCredentials = this.commonService.getUserCredentials();
-          let data = {
-            // _id: this.completeViewMap._id,
-            _id: currentViewMap?._id,
-            view: currentViewMap.view,
-          };
-          const viewMapData = {
-            orgs_id: userCredentials.orgId,
-            // departments_id: '00000001',
-            users_id: userCredentials.userId,
-            roles_id: userCredentials.roleId,
-            data: [data],
-            action: 1,
-            collection: 'viewmaps',
-            // "viewMapId": "00000001",
-            // query: [['_id', 'in', [this.completeViewMap._id]]],
-          };
-          this.backendService.updateAPI(viewMapData).subscribe(
-            (result) => {
-              console.log('!! response from updateAPI', result);
 
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus(
-                  result.data || [{ isSuccess: true }],
-                  result.message || result.body.message,
-                ),
-              );
-              this.fieldsTabProperties[1].canEdit = false;
-              this.commonService.changePage(0);
-              this.commonService.setUpdate(this.completeViewMap.view);
-            },
-            (error) => {
-              this.snackBar.openFromComponent(
-                ToasterComponent,
-                showAPIStatus([], error.error.message),
-              );
-              console.log('!! error from updateAPI', error);
-            },
-          );
-        } else {
-          this.commonService.setUpdate(this.completeViewMap.view);
+              if (!shouldStop) {
+                shouldStop = updateKeyInViewMap(
+                  currentViewMap.view['footer'],
+                  this.selectedElement._id,
+                  this.selectedElement.fieldviews_id,
+                  fields.key,
+                );
+                console.log('$KEYUPDATED ', shouldStop);
+              }
+            }
+            const userCredentials = this.commonService.getUserCredentials();
+            let data = {
+              // _id: this.completeViewMap._id,
+              _id: currentViewMap?._id,
+              view: currentViewMap.view,
+            };
+            const viewMapData = {
+              orgs_id: userCredentials.orgId,
+              // departments_id: '00000001',
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              data: [data],
+              action: 1,
+              collection: 'viewmaps',
+              // "viewMapId": "00000001",
+              // query: [['_id', 'in', [this.completeViewMap._id]]],
+            };
+            this.backendService.updateAPI(viewMapData).subscribe(
+              (result) => {
+                console.log('!! response from updateAPI', result);
+
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    result.data || [{ isSuccess: true }],
+                    result.message || result.body.message,
+                  ),
+                );
+                this.fieldsTabProperties[1].canEdit = false;
+                this.commonService.changePage(0);
+                this.commonService.setUpdate(this.completeViewMap.view);
+              },
+              (error) => {
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], error.error.message),
+                );
+                console.log('!! error from updateAPI', error);
+              },
+            );
+          } else {
+            this.commonService.setUpdate(this.completeViewMap.view);
+            this.snackBar.openFromComponent(
+              ToasterComponent,
+              showAPIStatus(
+                fieldResult.data || [{ isSuccess: true }],
+                fieldResult.message || fieldResult.body.message,
+              ),
+            );
+            this.commonService.changePage(0);
+          }
+
+          // this.notifyMain();
+        },
+        (error: any) => {
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus(
-              fieldResult.data || [{ isSuccess: true }],
-              fieldResult.message || fieldResult.body.message,
-            ),
+            showAPIStatus([], error.error.message),
           );
-          this.commonService.changePage(0);
-        }
-
-        // this.notifyMain();
-      },
-      (error: any) => {
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], error.error.message),
-        );
-        console.log('!! error from updateAPI', error);
-      },
-    );
+          console.log('!! error from updateAPI', error);
+        },
+      );
+    }
   }
 
   deleteField() {
@@ -2281,10 +2467,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             const componentId = (el.childNodes[0] as HTMLElement).getAttribute(
               'id',
             );
-            if (componentData[componentId as string][0].type == '8') {
+            if (componentData[componentId as string][0].fType == '8') {
               isCanvas = true;
             }
           }
+
+          if (el.getAttribute('id') == 'components') {
+            const componentId = (el.childNodes[0] as HTMLElement).getAttribute(
+              'id',
+            );
+            if (componentData[componentId as string][0].fType == '101') {
+              node.h = 5;
+            }
+          }
+
           if (this.router.url.includes('list?')) {
             node.w = 1;
           }

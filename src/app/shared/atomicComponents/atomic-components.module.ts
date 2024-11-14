@@ -67,6 +67,7 @@ import { WidgetRendererComponent } from './widget-renderer/widget-renderer.compo
 import { AddWidgetModalComponent } from './addWidgetModal/add-widget-modal.component';
 import { InviteModalComponent } from './invite-modal/invite-modal.component';
 import { MultiCheckboxComponent } from './multiCheckbox/multiCheckbox.component';
+import { ThemeDropdownComponent } from './theme-dropdown/theme-dropdown.component';
 @NgModule({
   declarations: [
     ColorPickerComponent,
@@ -124,6 +125,7 @@ import { MultiCheckboxComponent } from './multiCheckbox/multiCheckbox.component'
     AddWidgetModalComponent,
     InviteModalComponent,
     MultiCheckboxComponent,
+    ThemeDropdownComponent,
   ],
   imports: [
     CommonModule,

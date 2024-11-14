@@ -108,6 +108,12 @@
         "
         disableRipple
       >
+        <!-- searchbar -->
+
+        <!-- <mat-option>
+        <input type="text" placeholder="Search..." [(ngModel)]="searchQuery" (ngModelChange)="filterOptions()" />
+      </mat-option> -->
+
         <mat-option
           *ngIf="element?.valueOptions?.length == 0 && !isLoading && isError"
           value="null"
@@ -133,6 +139,21 @@
             <!-- {{data[keyToMap]}} -->
             <mat-option [value]="data[keyToMap]" *ngIf="data.label != ''"
               >{{ data.label || data.name }}
+            </mat-option>
+          </div>
+        </div>
+
+        <!-- for dropdown with icon -->
+        <div *ngIf="1" class="dropDownIconContainer">
+          <div *ngFor="let data of element.valueOptions">
+            <mat-option [value]="data[keyToMap]" *ngIf="data.label != ''">
+              <div class="dropDownIconWithLabel">
+                <mat-icon
+                  class="iconInDropdown"
+                  [svgIcon]="data.key"
+                ></mat-icon>
+                {{ data.label }}
+              </div>
             </mat-option>
           </div>
         </div>

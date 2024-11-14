@@ -362,12 +362,11 @@ export class RelatedModalComponent implements OnInit, AfterViewInit {
   }
 
   callCta(item: FieldInterface) {
-    const editMode = this.commonService.getEditMode();
     if (item['cta'] && item?.cta['click']) {
       this.commonService.callCta(item);
     }
 
-    if (!isNotPresent(item.cta) && !editMode) {
+    if (!isNotPresent(item.cta)) {
       this.commonService.callCta(item);
     }
   }

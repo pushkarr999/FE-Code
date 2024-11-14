@@ -202,7 +202,7 @@ export class MagicNavigationComponent implements OnInit {
   }
   selectView(index: number, url: string) {
     if (index === this.activeViewIndex && !this.collectionChangedFlag) return;
-    console.log('navigationType ', this.navigationType);
+    console.log('navigationType ', this.navigationType, url);
     this.activeViewIndex = index;
     let queryParams: any = {
       collection: this.selectedCollection,
@@ -246,7 +246,7 @@ export class MagicNavigationComponent implements OnInit {
         console.log('Router navigated', queryParams, url);
 
         //re-route to list view for other collections
-        if (queryParams.collection['key'] != 'workflows' && url == 'flow') {
+        if (queryParams.collection != 'workflows' && url == 'flow') {
           url = 'list';
         }
         this.router.navigate([url], { queryParams });

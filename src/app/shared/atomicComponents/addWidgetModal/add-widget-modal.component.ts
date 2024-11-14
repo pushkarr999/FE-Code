@@ -129,6 +129,7 @@ export class AddWidgetModalComponent {
       .getResourceModalSearchListener()
       .subscribe((result) => {
         this.searchText = result;
+        this.filterElement.fValue = this.searchText;
         this.getData();
         console.log('searchtext', this.searchText);
       });
@@ -154,6 +155,8 @@ export class AddWidgetModalComponent {
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
       fields: {
+        widgetCollection: 1,
+        widgetCollectionRelated: 1,
         listTable: {
           _id: 1,
           name: 1,
@@ -181,6 +184,7 @@ export class AddWidgetModalComponent {
     if (this.searchText && this.searchText.length > 0) {
       listPayload.fields.listTable['search'] =
         `name regex '${this.searchText}'`;
+      listPayload.fields.paginator.search = listPayload.fields.listTable.search;
     }
     this.isLoading = true;
     this.backendService.readv4(listPayload).subscribe(
@@ -194,7 +198,7 @@ export class AddWidgetModalComponent {
           pageNumber: this.activepage,
           page_type: 'modal',
         };
-        this.filterElement.fValue = this.searchText;
+        // this.filterElement.fValue = this.searchText;
         if (tableData && tableData.length > 0) {
           tableData.forEach((element: any) => {
             // if (!this.alreadyAddedWidgets.includes(element._id)) {
@@ -299,7 +303,7 @@ export class AddWidgetModalComponent {
         // departments_id: '00000001',
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
-        source: 'widgets',
+        source: '00001061',
         resourceId: widgetId,
         viewType: 4,
       };

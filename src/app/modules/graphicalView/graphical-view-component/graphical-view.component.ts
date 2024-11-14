@@ -129,6 +129,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
           data.data,
           structuredClone(this.allViewmaps),
         );
+        this.isHeaderLoading = true;
+        this.isBodyLoading = true;
         this.processViewmaps(this.allViewmaps);
         // this.mockFirstRead(readData);
       } else {
@@ -156,6 +158,8 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.widgetDeleteSubscription?.unsubscribe();
     this.graphicDataListener?.unsubscribe();
     this.commonService.resetWidgetData();
+    this.commonService.setWidgetInformation([]);
+    this.commonService.resetWidgetOptions();
   }
 
   ctaFunctionCaller(element: FieldInterface) {
@@ -665,6 +669,13 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
             //we will now find widget data received in API 2 corresponding to the widget with given key/id and present in current viewMap
             let matchingWidgetInData: any = [];
             this.canvasKeys.forEach((key: string) => {
+              data[key].forEach((widget: any) => {
+                if (widget._id == widgetValueInField) {
+                  widget['widgetCardId'] = widgetCard._id;
+                  widget['widgetField'] = field;
+                }
+              });
+              console.log('$widgetInformation ', field, widgetCard);
               this.commonService.setWidgetInformation(data[key]);
               matchingWidgetInData = data[key].filter(
                 (obj: any) => obj._id == widgetValueInField,

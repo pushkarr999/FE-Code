@@ -1,28 +1,14 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  Input,
-  OnInit,
-  SimpleChange,
-} from '@angular/core';
+import { Component, OnInit, SimpleChange } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import BreadcrumbInterface from 'src/app/utilities/interfaces/breadcrumb.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
-
-import {
-  CompactType,
-  DisplayGrid,
-  GridType,
-  GridsterConfig,
-} from 'angular-gridster2';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 
 import {
   addDataToFvalue,
   addAffectee,
   getKeysFromViewMap,
-  getProjectionFromKeys,
   makeGridsterPolicy,
   newGETFormat,
   showAPIStatus,
@@ -35,7 +21,6 @@ import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-recource-modal.component';
 import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
-import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 import { DeleteFilterModalComponent } from 'src/app/shared/atomicComponents/deleteFilterModal/delete-filter-modal.component';
 import { API_SUCCESS } from 'src/app/utilities/constants/constants';
 import { IToaster } from 'src/app/utilities/interfaces/common.interface';
@@ -66,6 +51,7 @@ export class ListViewComponent implements OnInit {
 
   groupByElements: any = [];
   filterObject: any = {};
+  getCompleteViewMapSubscription!: Subscription;
   activatedRouteSubscription!: Subscription;
   magicModeToggleSubscription!: Subscription;
   paginatorSubscription!: Subscription;
@@ -182,6 +168,16 @@ export class ListViewComponent implements OnInit {
       },
     );
     // this.resourceId = this.route.url.split('/').at(-1) as string;
+
+    this.getCompleteViewMapSubscription = this.commonService
+      .getCompleteViewMap()
+      .subscribe((completeViewMap: any) => {
+        //getting sort for viewmap read after updating viewmap properties
+        if (completeViewMap?.srt) {
+          this.sortInViewMap = completeViewMap?.srt;
+          console.log('got viewmapp in list view', completeViewMap);
+        }
+      });
 
     this.applyFilterSubscription = this.commonService
       .getApplyFilterListener()
@@ -440,6 +436,9 @@ export class ListViewComponent implements OnInit {
     this.groupByPaginationSubscription &&
       this.groupByPaginationSubscription.unsubscribe();
     this.commonService.setItemsPerPage(null);
+
+    if (this.getCompleteViewMapSubscription)
+      this.getCompleteViewMapSubscription.unsubscribe();
   }
 
   //This function is responsible to get the view_map onInit
@@ -1247,9 +1246,7 @@ export class ListViewComponent implements OnInit {
       }
       if (obj.searchText != undefined && obj.searchText.length > 0) {
         // query = '';
-        this.filterObj.search = `${
-          this.collection == 'fields' ? 'label' : 'name'
-        } regex '${obj.searchText}'`;
+        this.filterObj.search = `name regex '${obj.searchText}'`;
       } else if (obj.search != undefined && obj.search.length > 0) {
         this.filterObj.search = obj.search;
       } else {

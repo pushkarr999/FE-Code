@@ -1,29 +1,13 @@
-import { CommonModule, Location } from '@angular/common';
 import {
-  FlexibleConnectedPositionStrategy,
   FlexibleConnectedPositionStrategyOrigin,
   Overlay,
   OverlayPositionBuilder,
   OverlayRef,
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import {
-  Component,
-  ComponentRef,
-  ElementRef,
-  HostListener,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
+import { Component, ComponentRef } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import {
-  CompactType,
-  DisplayGrid,
-  GridType,
-  GridsterConfig,
-} from 'angular-gridster2';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CustomTooltipComponent } from 'src/app/shared/atomicComponents/customTooltip/custom-tooltip.component';
 import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaster.component';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -32,15 +16,12 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupComponent } from 'src/app/shared/atomicComponents/popup/popup.component';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
-import FloatingWindowInterface from 'src/app/utilities/interfaces/floatingWindowInterface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import {
   getKeysFromViewMap,
-  isNotPresent,
   makeGridsterPolicy,
   newGETFormat,
   showAPIStatus,
-  unflattenObject,
 } from 'src/app/utilities/helpers';
 
 import { MagicExpressionBuilderComponent } from '../../magic/magic-expression-builder/magic-expression-builder.component';
@@ -50,7 +31,6 @@ import {
   VIEW_URL_ENUM,
 } from 'src/app/utilities/constants/constants';
 import { Subscription } from 'rxjs';
-import { LoginComponent } from '../../auth/login/login.component';
 
 @Component({
   selector: 'app-main',
@@ -58,10 +38,8 @@ import { LoginComponent } from '../../auth/login/login.component';
   styleUrls: ['./main.component.scss'],
 })
 export class MainComponent {
-  pageListener!: Subscription;
   constructor(
     private commonService: CommonService,
-    private activatedRoute: ActivatedRoute,
     private _overlay: Overlay,
     private snackBar: MatSnackBar,
     private _overlayPositionBuilder: OverlayPositionBuilder,
@@ -69,1043 +47,24 @@ export class MainComponent {
     private route: ActivatedRoute,
     private dialog: MatDialog,
     private backendService: BackendService,
-    private location: Location,
   ) {}
   breadcrumb!: BreadcrumbInterface[];
   magicModeEnabled: boolean = false;
   sourceCollection: string = '';
 
-  @ViewChild('topNav') topNav!: ElementRef;
-  @ViewChild('sideNav') sideNav!: ElementRef;
-
-  floatingWindowVisible: Boolean = false;
-  selectedElement!: FloatingWindowInterface;
   isLoading: Boolean = false;
   magicModeLoader: boolean = false;
   magicModeToggleSubscription!: Subscription;
-  getSelectSubscription!: Subscription;
-  editMode: boolean = false;
   viewMap!: ViewMapInterface;
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
   existingFields!: Array<{ [key: string]: string }>;
   activatedRouteSubscription!: Subscription;
   magicModeLoaderSubscription!: Subscription;
+
+  //has the first collection in the navbar
   firstElement: FieldInterface | null = null;
   firstAccordion: FieldInterface | null = null;
-
-  magicModePolicy: any = {
-    header: {
-      ICON1: {
-        key: 'Text123',
-        isVisible: true,
-        '1240': {
-          valRepresentation: 23,
-          visible: {
-            isVisible: true,
-          },
-          layout: {
-            x: 0,
-            y: 0,
-            rows: 8,
-            cols: 8,
-          },
-          fValue: '../../../../../assets/images/logo.png',
-
-          theme: {
-            width: '65%',
-            'margin-left': '8%',
-          },
-        },
-      },
-      toggleEditMode: {
-        key: 'Toggle',
-        isVisible: true,
-        '1240': {
-          desc: 'TOggle',
-          fValue: true,
-          canEdit: true,
-          // visibility: 1,
-          // name: 'Edit Mode',
-          valRepresentation: 19,
-          visible: {
-            isVisible: true,
-          },
-          theme: {
-            display: 'flex',
-            'justify-items': 'flex-start',
-          },
-          cta: {
-            click: {
-              type: 0,
-              detail: {
-                url: 'toggleEditMode',
-                view: 'main',
-              },
-            },
-          },
-          layout: {
-            x: 59,
-            y: 2,
-            rows: 4,
-            cols: 2,
-          },
-        },
-      },
-      settings: {
-        key: 'Text123',
-        isVisible: true,
-        '1240': {
-          valRepresentation: 7,
-          visible: {
-            isVisible: true,
-          },
-          layout: {
-            x: 61,
-            y: 2,
-            rows: 4,
-            cols: 3,
-          },
-          fValue: 'settings',
-
-          theme: {
-            width: '24px',
-            height: '24px',
-            'margin-left': '40%',
-          },
-          childs: {
-            TEXT: {
-              isVisible: true,
-              '1240': {
-                valRepresentation: 2,
-                visible: {
-                  isVisible: true,
-                },
-                layout: {
-                  x: 1,
-                  y: 0,
-                  rows: 2,
-                  cols: 1,
-                },
-                name: 'Exit',
-                key: 'Text123',
-                cta: {
-                  click: {
-                    type: 0,
-                    detail: {
-                      url: 'closeMagic',
-                      view: 'navbar',
-                    },
-                  },
-                },
-                theme: {
-                  color: 'var(--body-regular)',
-                  'font-size': '12px',
-                  display: 'flex',
-                  'justify-items': 'flex-start',
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-
-    body: {
-      TABS: {
-        isVisible: true,
-        '1240': {
-          valRepresentation: 15,
-          key: 'magicModeTabs',
-          visible: {
-            isVisible: true,
-          },
-          layout: {
-            x: 0,
-            y: 0,
-            rows: 1,
-            cols: 1,
-          },
-          childs: {
-            components: {
-              name: 'Components',
-              key: 'componentTabs',
-              childs: {
-                COMPONENTS_TEXT: {
-                  isVisible: true,
-                  '1240': {
-                    valRepresentation: 0,
-                    visibility: 1,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 1,
-                      y: 1,
-                      rows: 2,
-                      cols: 11,
-                    },
-                    key: 'componentsText',
-                    name: 'Components',
-                    theme: {
-                      'font-weight': '500',
-                      'font-size': '12px',
-                      color: '#212529',
-                    },
-                  },
-                },
-                FORM: {
-                  isVisible: true,
-                  '1240': {
-                    valRepresentation: 25,
-                    elementType: 5,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 1,
-                      y: 3,
-                      rows: 6,
-                      cols: 5,
-                    },
-                    fIcon: 'form',
-                    name: 'Form',
-                    key: 'Text123',
-                    theme: {
-                      color: 'blue',
-                    },
-                    data: [
-                      {
-                        type: 3,
-                        dbConfig: {
-                          source: 'devices',
-                          idex: false,
-                          dbType: 0,
-                        },
-                      },
-                      {
-                        // !SCREEN SIZE HARDCODED
-
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 27,
-                          visible: {
-                            isVisible: true,
-                          },
-                          visibility: 3,
-                          layout: {
-                            rows: 5,
-                            cols: 1,
-                          },
-                          key: 'Text123',
-                        },
-                      },
-                    ],
-                    // childs: {
-                    //   ICON: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 7,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 3,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       fValue: 'form',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         stroke: '#495057',
-                    //         width: '100%',
-                    //       },
-                    //     },
-                    //   },
-                    //   TEXT: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 0,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 8,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       name: 'Form',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         'font-size': '12px',
-                    //         width: '100%',
-                    //         display: 'flex',
-                    //         'align-items': 'baseline',
-                    //         'justify-content': 'center',
-                    //       },
-                    //     },
-                    //   },
-                    // },
-                  },
-                },
-
-                CONTAINER: {
-                  isVisible: true,
-                  '1240': {
-                    valRepresentation: 25,
-                    elementType: 5,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 7,
-                      y: 3,
-                      rows: 6,
-                      cols: 5,
-                    },
-                    name: 'Container',
-                    key: 'Text123',
-                    fIcon: 'container',
-                    theme: {
-                      color: 'blue',
-                    },
-                    childs: {
-                      ICON: {
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 7,
-                          visible: {
-                            isVisible: true,
-                          },
-                          layout: {
-                            x: 0,
-                            y: 3,
-                            rows: 3,
-                            cols: 1,
-                          },
-                          fValue: 'container',
-                          key: 'Text123',
-                          theme: {
-                            stroke: '#495057',
-                            width: '100%',
-                          },
-                        },
-                      },
-                      TEXT: {
-                        key: 'Text123',
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 0,
-                          visible: {
-                            isVisible: true,
-                          },
-                          layout: {
-                            x: 0,
-                            y: 8,
-                            rows: 3,
-                            cols: 1,
-                          },
-                          name: 'Container',
-
-                          theme: {
-                            'font-size': '12px',
-                            width: '100%',
-                            display: 'flex',
-                            'align-items': 'baseline',
-                            'justify-content': 'center',
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-                divider: {
-                  isVisible: true,
-                  1240: {
-                    valRepresentation: 1,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 0,
-                      y: 10, //27
-                      rows: 2,
-                      cols: 13,
-                    },
-                    key: 'divider',
-                  },
-                },
-                FIELDS_TEXT: {
-                  isVisible: true,
-                  '1240': {
-                    valRepresentation: 0,
-                    visibility: 1,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 1,
-                      y: 12,
-                      rows: 2,
-                      cols: 11,
-                    },
-                    key: 'fieldTypesText',
-                    name: 'Field Types',
-                    theme: {
-                      'font-weight': '500',
-                      'font-size': '12px',
-                      color: '#212529',
-                    },
-                  },
-                },
-
-                INTEGER: {
-                  isVisible: true,
-                  '1240': {
-                    elementType: 5,
-                    fIcon: 'integer',
-                    valRepresentation: 25,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 1,
-                      y: 14,
-                      rows: 5,
-                      cols: 5,
-                    },
-                    name: 'Integer',
-                    key: 'Text123',
-                    theme: {
-                      color: 'blue',
-                    },
-                    data: [
-                      {
-                        type: 1,
-                        dbConfig: {
-                          source: 'devices',
-                          idex: false,
-                          dbType: 0,
-                        },
-                      },
-                      {
-                        // !SCREEN SIZE HARDCODED
-
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 11,
-                          name: 'Search',
-                          visible: {
-                            isVisible: true,
-                          },
-                          visibility: 3,
-                          layout: {
-                            rows: 5,
-                            cols: 10,
-                          },
-                          key: 'Text123',
-                        },
-                      },
-                    ],
-                    // childs: {
-                    //   ICON: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 7,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 3,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       fValue: 'integer',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         stroke: '#495057',
-                    //         width: '100%',
-                    //       },
-                    //     },
-                    //   },
-                    //   TEXT: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 0,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 8,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       name: 'Integer',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         'font-size': '12px',
-                    //         width: '100%',
-                    //         display: 'flex',
-                    //         'align-items': 'baseline',
-                    //         'justify-content': 'center',
-                    //       },
-                    //     },
-                    //   },
-                    // },
-                  },
-                },
-                FLOAT: {
-                  isVisible: true,
-                  '1240': {
-                    elementType: 5,
-                    valRepresentation: 25,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 7,
-                      y: 14,
-                      rows: 5,
-                      cols: 5,
-                    },
-                    fIcon: 'float',
-                    name: 'Float',
-                    key: 'Text123',
-                    theme: {
-                      color: 'blue',
-                    },
-                    data: [
-                      {
-                        type: 2,
-                        dbConfig: {
-                          source: 'devices',
-                          idex: false,
-                          dbType: 0,
-                        },
-                      },
-                      {
-                        // !SCREEN SIZE HARDCODED
-
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 11,
-                          name: 'Search',
-                          visible: {
-                            isVisible: true,
-                          },
-                          visibility: 3,
-                          layout: {
-                            rows: 5,
-                            cols: 10,
-                          },
-                          key: 'Text123',
-                        },
-                      },
-                    ],
-                    // childs: {
-                    //   ICON: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 7,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 3,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       fValue: 'float',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         stroke: '#495057',
-                    //         width: '100%',
-                    //       },
-                    //     },
-                    //   },
-                    //   TEXT: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 0,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 8,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       name: 'Float',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         'font-size': '12px',
-                    //         width: '100%',
-                    //         display: 'flex',
-                    //         'align-items': 'baseline',
-                    //         'justify-content': 'center',
-                    //       },
-                    //     },
-                    //   },
-                    // },
-                  },
-                },
-                STRING: {
-                  isVisible: true,
-                  '1240': {
-                    elementType: 5,
-                    valRepresentation: 25,
-                    visible: {
-                      isVisible: true,
-                    },
-                    fIcon: 'string',
-                    layout: {
-                      x: 1,
-                      y: 20,
-                      rows: 5,
-                      cols: 5,
-                    },
-                    name: 'String',
-                    key: 'Text123',
-                    theme: {
-                      color: 'blue',
-                    },
-                    data: [
-                      {
-                        type: 3,
-                        dbConfig: {
-                          source: 'devices',
-                          idex: false,
-                          dbType: 0,
-                        },
-                      },
-                      {
-                        // !SCREEN SIZE HARDCODED
-
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 0,
-                          name: 'Search',
-                          visible: {
-                            isVisible: true,
-                          },
-                          layout: {
-                            rows: 5,
-                            cols: 10,
-                          },
-                          key: 'Text123',
-                        },
-                      },
-                    ],
-                    // childs: {
-                    //   ICON: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 7,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 3,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       fValue: 'string',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         stroke: '#495057',
-                    //         width: '100%',
-                    //       },
-                    //     },
-                    //   },
-                    //   TEXT: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 0,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 8,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       name: 'String',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         'font-size': '12px',
-                    //         width: '100%',
-                    //         display: 'flex',
-                    //         'align-items': 'baseline',
-                    //         'justify-content': 'center',
-                    //       },
-                    //     },
-                    //   },
-                    // },
-                  },
-                },
-                BOOLEAN: {
-                  isVisible: true,
-                  '1240': {
-                    elementType: 5,
-
-                    valRepresentation: 25,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 7,
-                      y: 20,
-                      rows: 5,
-                      cols: 5,
-                    },
-                    name: 'Boolean',
-                    fIcon: 'boolean',
-                    key: 'Text123',
-                    theme: {
-                      color: 'blue',
-                    },
-                    data: [
-                      {
-                        type: 0,
-                        dbConfig: {
-                          source: 'devices',
-                          idex: false,
-                          dbType: 0,
-                        },
-                      },
-                      {
-                        // !SCREEN SIZE HARDCODED
-
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 6,
-                          name: 'Search',
-                          visible: {
-                            isVisible: true,
-                          },
-                          layout: {
-                            rows: 5,
-                            cols: 10,
-                          },
-                          key: 'Text123',
-                        },
-                      },
-                    ],
-                    // childs: {
-                    //   ICON: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 7,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 3,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       fValue: 'boolean',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         stroke: '#495057',
-                    //         width: '100%',
-                    //       },
-                    //     },
-                    //   },
-                    //   TEXT: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 0,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 8,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       name: 'Boolean',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         'font-size': '12px',
-                    //         width: '100%',
-                    //         display: 'flex',
-                    //         'align-items': 'baseline',
-                    //         'justify-content': 'center',
-                    //       },
-                    //     },
-                    //   },
-                    // },
-                  },
-                },
-                DATE_TIME: {
-                  isVisible: true,
-                  '1240': {
-                    elementType: 5,
-                    valRepresentation: 25,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 1,
-                      y: 26,
-                      rows: 5,
-                      cols: 5,
-                    },
-                    fIcon: 'datetime',
-                    name: 'Date and Time',
-                    key: 'Text123',
-                    theme: {
-                      color: 'blue',
-                    },
-                    data: [
-                      {
-                        type: 5,
-                        dbConfig: {
-                          source: 'devices',
-                          idex: false,
-                          dbType: 0,
-                        },
-                      },
-                      {
-                        // !SCREEN SIZE HARDCODED
-
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 18,
-                          name: 'Search',
-                          visible: {
-                            isVisible: true,
-                          },
-                          layout: {
-                            rows: 5,
-                            cols: 10,
-                          },
-                          key: 'Text123',
-                        },
-                      },
-                    ],
-                    // childs: {
-                    //   ICON: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 7,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 3,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       fValue: 'datetime',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         stroke: '#495057',
-                    //         width: '100%',
-                    //       },
-                    //     },
-                    //   },
-                    //   TEXT: {
-                    //   isVisible:true,  '1240': {
-                    //       valRepresentation: 0,
-                    //       visible: {
-                    //         isVisible: true,
-                    //       },
-                    //       layout: {
-                    //         x: 0,
-                    //         y: 8,
-                    //         rows: 3,
-                    //         cols: 1,
-                    //       },
-                    //       name: 'Date and Time',
-                    //       key: 'Text123',
-                    //       theme: {
-                    //         'font-size': '12px',
-                    //         width: '100%',
-                    //         display: 'flex',
-                    //         'align-items': 'baseline',
-                    //         'justify-content': 'center',
-                    //       },
-                    //     },
-                    //   },
-                    // },
-                  },
-                },
-                SELECTION: {
-                  isVisible: true,
-                  '1240': {
-                    elementType: 5,
-                    valRepresentation: 25,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 7,
-                      y: 26,
-                      rows: 5,
-                      cols: 5,
-                    },
-                    fIcon: 'selection',
-                    name: 'Selection',
-                    key: 'Text123',
-                    theme: {
-                      color: 'blue',
-                    },
-                    data: [
-                      {
-                        type: 4,
-                        dbConfig: {
-                          source: 'devices',
-                          idex: false,
-                          dbType: 0,
-                        },
-                      },
-                      {
-                        // !SCREEN SIZE HARDCODED
-
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 20,
-                          name: 'Search',
-                          visible: {
-                            isVisible: true,
-                          },
-                          layout: {
-                            rows: 5,
-                            cols: 10,
-                          },
-                          key: 'Text123',
-                        },
-                      },
-                    ],
-                    childs: {
-                      ICON: {
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 7,
-                          visible: {
-                            isVisible: true,
-                          },
-                          layout: {
-                            x: 0,
-                            y: 3,
-                            rows: 3,
-                            cols: 1,
-                          },
-                          fValue: 'selection',
-                          key: 'Text123',
-                          theme: {
-                            stroke: '#495057',
-                            width: '100%',
-                          },
-                        },
-                      },
-                      TEXT: {
-                        isVisible: true,
-                        '1240': {
-                          valRepresentation: 0,
-                          visible: {
-                            isVisible: true,
-                          },
-                          layout: {
-                            x: 0,
-                            y: 8,
-                            rows: 3,
-                            cols: 1,
-                          },
-                          name: 'Selection',
-                          key: 'Text123',
-                          theme: {
-                            'font-size': '12px',
-                            width: '100%',
-                            display: 'flex',
-                            'align-items': 'baseline',
-                            'justify-content': 'center',
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-            fields: {
-              name: 'Fields',
-              key: 'fieldTabs',
-              cta: {
-                click: {
-                  type: 0,
-                  detail: {
-                    url: 'getExistingFields',
-                    view: 'magicMode',
-                  },
-                },
-              },
-              theme: {
-                'overflow-y': 'scroll',
-              },
-              childs: {
-                TEXT: {
-                  isVisible: true,
-                  '1240': {
-                    valRepresentation: 11,
-                    visibility: 3,
-                    visible: {
-                      isVisible: true,
-                    },
-                    fValue: '',
-                    layout: {
-                      x: 1,
-                      y: 1,
-                      rows: 2,
-                      cols: 11,
-                    },
-                    key: 'Text123',
-                    name: 'Search',
-                    theme: {
-                      color: 'blue',
-                    },
-                    canEdit: true,
-                    cta: {
-                      click: {
-                        type: 0,
-                        detail: {
-                          url: 'filterExistingFields',
-                        },
-                      },
-                    },
-                  },
-                },
-                container: {
-                  isVisible: true,
-                  1240: {
-                    elementType: 7,
-                    valRepresentation: 26,
-                    visible: {
-                      isVisible: true,
-                    },
-                    layout: {
-                      x: 1,
-                      y: 1,
-                      rows: 45,
-                      cols: 13,
-                    },
-                    fValue: 13,
-                    theme: {
-                      overflow: 'scroll',
-                    },
-                    key: 'container',
-                    childs: {},
-                  },
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-  };
 
   navbarPolicy: any = {
     header: {},
@@ -1113,212 +72,12 @@ export class MainComponent {
     footer: {},
   };
   getCtaSubscription!: Subscription;
-  magicModeTopNavGridsterOptions: GridsterConfig = {
-    gridType: GridType.Fixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: 1,
-    maxCols: 70,
-    minRows: 1,
-    maxRows: 100,
-    maxItemCols: 70,
-    minItemCols: 1,
-    maxItemRows: 100,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 16,
-    fixedColWidth: 16,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: false,
-    },
-    resizable: {
-      enabled: false,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.Always,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
-
-  magicModeSideNavGridsterOptions: GridsterConfig = {
-    gridType: GridType.Fixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: 1,
-    maxCols: 1,
-    minRows: 1,
-    maxRows: 1,
-    maxItemCols: 1,
-    minItemCols: 1,
-    maxItemRows: 1,
-    minItemRows: 1,
-    maxItemArea: 1,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 60,
-    fixedColWidth: 60,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: false,
-    },
-    resizable: {
-      enabled: false,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.Always,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
-
-  //---handles resize events to resize gridster of magic mode nav
-
-  //-----------------------------------------------------------------------------
-
-  makeFloatingWindow() {
-    var dragItem = document.querySelector('#item');
-    var header = document.querySelector('#header');
-    var container = document.querySelector('#mainContainer');
-
-    var active = false;
-    var currentX: any;
-    var currentY: any;
-    var initialX: any;
-    var initialY: any;
-    var xOffset = 0;
-    var yOffset = 0;
-
-    container?.addEventListener('touchstart', dragStart, {
-      passive: false,
-      capture: true,
-    });
-    container?.addEventListener('touchend', dragEnd, {
-      passive: false,
-      capture: true,
-    });
-    container?.addEventListener('touchmove', drag, {
-      passive: false,
-      capture: true,
-    });
-
-    container?.addEventListener('mousedown', dragStart, {
-      passive: false,
-      capture: true,
-    });
-    container?.addEventListener('mouseup', dragEnd, {
-      passive: false,
-      capture: true,
-    });
-    container?.addEventListener('mousemove', drag, {
-      passive: false,
-      capture: true,
-    });
-
-    function dragStart(e: any) {
-      if (e.type === 'touchstart') {
-        initialX = e.touches[0].clientX - xOffset;
-        initialY = e.touches[0].clientY - yOffset;
-      } else {
-        initialX = e.clientX - xOffset;
-        initialY = e.clientY - yOffset;
-      }
-      if (e.target === dragItem || e.target === header) {
-        active = true;
-      }
-    }
-
-    function dragEnd(e: any) {
-      initialX = currentX;
-      initialY = currentY;
-
-      active = false;
-    }
-
-    function drag(e: any) {
-      if (active) {
-        // e.preventDefault();
-
-        if (e.type === 'touchmove') {
-          currentX = e.touches[0].clientX - initialX;
-          currentY = e.touches[0].clientY - initialY;
-        } else {
-          currentX = e.clientX - initialX;
-          currentY = e.clientY - initialY;
-        }
-
-        xOffset = currentX;
-        yOffset = currentY;
-
-        setTranslate(currentX, currentY, dragItem);
-      }
-    }
-
-    function setTranslate(xPos: any, yPos: any, el: any) {
-      el.style.transform = 'translate3d(' + xPos + 'px, ' + yPos + 'px, 0)';
-    }
-  }
 
   ngOnDestroy() {
     console.log('Main Destroyed');
-
-    if (this.getSelectSubscription) this.getSelectSubscription.unsubscribe();
     if (this.magicModeToggleSubscription)
       this.magicModeToggleSubscription.unsubscribe();
     if (this.getCtaSubscription) this.getCtaSubscription.unsubscribe();
-    if (this.pageListener) this.pageListener.unsubscribe();
-
     if (this.magicModeLoaderSubscription)
       this.magicModeLoaderSubscription.unsubscribe();
   }
@@ -1331,20 +90,12 @@ export class MainComponent {
     // };
     // this.commonService.setUserDetails(userDetails);
 
-    this.pageListener = this.commonService
-      .getPageListener()
-      .subscribe((data) => {
-        // this.getViewMap('00000004');
-      });
-
     this.magicModeLoaderSubscription = this.commonService
       .getMagicModeLoaderListener()
       .subscribe((data) => {
         console.log('This is the magic mode loader', data);
         this.magicModeLoader = data;
       });
-
-    this.makeFloatingWindow();
     // this.breadcrumb = []; //{name: "pneumonoultramicroscopicsilicovolcanoconiosis", url: "/"}
     // this.commonService.setBreadcrumb(this.breadcrumb);
 
@@ -1354,16 +105,12 @@ export class MainComponent {
         this.commonService.setMagicModeToggle({
           isMagicEnabled: true,
         });
-        this.editMode = true;
-        this.commonService.setEditMode(true);
         this.magicModeEnabled = true;
       }, 100);
     } else {
       this.commonService.setMagicModeToggle({
         isMagicEnabled: false,
       });
-      this.editMode = false;
-      this.commonService.setEditMode(false);
       this.magicModeEnabled = false;
     }
     this.breadcrumb = this.commonService.breadcrumb;
@@ -1373,12 +120,10 @@ export class MainComponent {
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
         console.log('$CTA LISTENER ', element);
-        const editMode = this.commonService.getEditMode();
         if (
           element.cta &&
           CTA_TYPE_ENUM[element?.cta['click']?.type] === 'ROUTE' &&
-          !this.magicModeEnabled &&
-          !editMode
+          !this.magicModeEnabled
         ) {
           console.log('Nav bar policy at main ', this.navbarPolicy);
           const url: string = element?.cta['click']?.detail?.view as string;
@@ -1508,7 +253,7 @@ export class MainComponent {
         }
 
         if (element.cta) {
-          if (element.cta['click']?.type == 0 && !editMode) {
+          if (element.cta['click']?.type == 0 && !this.magicModeEnabled) {
             this.ctaFunctionCaller(element);
           }
         }
@@ -1523,7 +268,7 @@ export class MainComponent {
         }
 
         if (
-          editMode &&
+          this.magicModeEnabled &&
           element.cta !== undefined &&
           element.cta['click'].detail.url == 'closeMagic'
         ) {
@@ -1531,7 +276,7 @@ export class MainComponent {
         }
 
         if (
-          editMode &&
+          this.magicModeEnabled &&
           element.cta !== undefined &&
           element.cta['click'].detail.url == 'getExistingFields'
         ) {
@@ -1541,7 +286,7 @@ export class MainComponent {
         if (element.cta) {
           if (
             element.cta['click']?.detail.url == 'toggleEditMode' &&
-            editMode
+            this.magicModeEnabled
           ) {
             this.ctaFunctionCaller(element);
           }
@@ -1560,18 +305,7 @@ export class MainComponent {
           this.sourceCollection = element['source'];
       });
 
-    this.getSelectSubscription = this.commonService
-      .getSelectListener()
-      .subscribe((element: { field: FieldInterface; action: string }) => {
-        this.selectedElement = element;
-        this.toggleWindow();
-      });
-
     this.getViewMap('');
-    // setTimeout(() => {
-    //   console.log('Timeout for navbar API', this.editMode);
-    //   if (!this.editMode) this.getViewMap('00000004'); // gor navbar
-    // }, 100);
   }
   setBreadCrumb(
     element: any,
@@ -1604,210 +338,6 @@ export class MainComponent {
       )
       .join('&');
   }
-  gridsterPolicy: { [key: string]: FieldInterface } = {
-    h1Medium: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 1,
-        y: 1,
-        rows: 2,
-        cols: 18,
-      },
-      key: 'h1Medium',
-      name: 'h1Medium-pneumonoultramicroscopicsilicovolcanoconiosis',
-      theme: {
-        'font-family': 'Poppins',
-        'font-weight': 500,
-        'font-size': '1rem',
-        'line-height': '1.3rem',
-        color: '#212529',
-        'word-wrap': 'break-word',
-      },
-    },
-    h1Semibold: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 1,
-        y: 4,
-        rows: 2,
-        cols: 7,
-      },
-      key: 'h1Semibold',
-      name: 'h1-semibold',
-      theme: {
-        'font-family': 'Poppins',
-        'font-weight': 600,
-        'font-size': '1rem',
-        'line-height': '1.3rem',
-        color: '#212529',
-      },
-    },
-    h2Medium: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 20,
-        y: 1,
-        rows: 2,
-        cols: 7,
-      },
-      key: 'h2Medium',
-      name: 'h2-medium',
-      theme: {
-        'font-family': 'Poppins',
-        'font-weight': 500,
-        'font-size': '0.875rem',
-        'line-height': '1.1375rem',
-        color: '#212529',
-      },
-    },
-    h2Semibold: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 20,
-        y: 5,
-        rows: 2,
-        cols: 7,
-      },
-      key: 'h2Semibold',
-      name: 'h2-semibold',
-      theme: {
-        'font-family': 'Poppins',
-        'font-weight': 600,
-        'font-size': '0.875rem',
-        'line-height': '1.1375rem',
-        color: '#212529',
-      },
-    },
-    bRegular: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 28,
-        y: 1,
-        rows: 2,
-        cols: 7,
-      },
-      key: 'bRegular',
-      name: 'b-regular',
-      theme: {
-        'font-family': 'Poppins',
-        'font-weight': 400,
-        'font-size': '0.75rem',
-        'line-height': '0.975rem',
-        color: '#495057',
-      },
-    },
-    bMedium: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 28,
-        y: 5,
-        rows: 2,
-        cols: 7,
-      },
-      key: 'bMedium',
-      name: 'b-medium',
-      theme: {
-        'font-family': 'Poppins',
-        'font-weight': 500,
-        'font-size': '0.75rem',
-        'line-height': '0.975rem',
-        color: '#495057',
-      },
-    },
-    bMiniRegular: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 28,
-        y: 10,
-        rows: 2,
-        cols: 7,
-      },
-      key: 'bMinRegular',
-      name: 'b-mini-regular',
-      theme: {
-        'font-family': 'Poppins',
-        'font-weight': 400,
-        'font-size': '0.625rem',
-        'line-height': '0.8125rem',
-        color: '#495057',
-      },
-    },
-    textBox: {
-      valRepresentation: 3,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 1,
-        y: 15,
-        rows: 3,
-        cols: 10,
-      },
-      key: 'textBox',
-      name: 'enter some text',
-      fValue: '',
-      canEdit: true,
-      theme: {},
-    },
-    breadcrumb: {
-      valRepresentation: 5,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 13,
-        y: 15,
-        rows: 3,
-        cols: 45,
-      },
-      key: 'breadcrumb',
-      fValue: '',
-      canEdit: true,
-      theme: {},
-    },
-    reset: {
-      valRepresentation: 0,
-      visible: {
-        isVisible: true,
-      },
-      layout: {
-        x: 45,
-        y: 10,
-        rows: 2,
-        cols: 7,
-      },
-      key: 'reset',
-      name: 'Reset',
-      theme: {
-        'font-family': 'Poppins',
-        'font-weight': 500,
-        'font-size': '0.875rem',
-        'line-height': '1.1375rem',
-        color: '#212529',
-      },
-    },
-  };
 
   codeModalPolicy = {
     '00000123': {
@@ -2125,10 +655,6 @@ export class MainComponent {
     },
   };
   private _overlayRef!: OverlayRef;
-
-  getNotification() {
-    this.toggleWindow();
-  }
 
   setSelectedModel(
     navbarBody: { [key: string]: FieldInterface },
@@ -2728,6 +1254,7 @@ export class MainComponent {
       },
     });
   }
+
   openExpressionBuilder() {
     this.dialog.open(MagicExpressionBuilderComponent, {
       height: '80vh', // 55rem
@@ -2762,79 +1289,10 @@ export class MainComponent {
     });
   }
 
-  getExistingFields() {
-    //!DEPRECATED
-    return;
-    // const data = {
-    //   orgs_id: '00000002',
-    //   departments_id: '00000001',
-    //   users_id: '00000001',
-    //   roles_id: '00000001',
-    //   fields: {
-    //     projection: {
-    //       fieldListTable: {
-    //         name: 1,
-    //         key: 1,
-    //       },
-    //     },
-    //     query: [
-    //       ['fieldListTable', 'skip', 0],
-    //       // ["name","groupList",""]
-    //     ],
-    //     fieldViews: ['00000125', '00000124', '00000123', '00000130'],
-    //   },
-    //   collection: 'fields',
-    // };
-
-    // this.backendService.read(data).subscribe(
-    //   (result: any) => {
-    //     console.log('!! response from read', result);
-    //     this.existingFields = result.result.data.fieldListTable;
-    //     this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.TEXT[
-    //       '1240'
-    //     ].fValue = '';
-    //     // !THIS IS HARDCODED
-
-    //     this.createDynamicCard(
-    //       this.magicModePolicy['body'].TABS['1240'].childs.fields.childs
-    //         .container['1240'].childs,
-    //       this.existingFields,
-    //       ''
-    //     );
-    //     this.magicModePolicy['body'] = structuredClone(
-    //       this.magicModePolicy['body']
-    //     );
-    //   },
-    //   (error) => {
-    //     console.log('!! error from read', error);
-    //   }
-    // );
-  }
-
-  toggleWindow() {
-    this.floatingWindowVisible = !this.floatingWindowVisible;
-    if (this.floatingWindowVisible) {
-      setTimeout(() => {
-        this.makeFloatingWindow();
-      }, 20);
-    }
-  }
-
-  toggleEditMode(element: FieldInterface) {
-    this.editMode = !this.editMode;
-    if (element['fValue']) {
-      element['fValue'] = false;
-    } else {
-      element['fValue'] = true;
-    }
-    this.commonService.setEditMode(this.editMode);
-  }
-
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
-
         switch (functionName) {
           case 'logout':
             this.logout();
@@ -2845,40 +1303,9 @@ export class MainComponent {
           case 'closeMagic':
             this.closeMagicMode();
             break;
-          case 'getExistingFields':
-            this.getExistingFields();
-            break;
-          case 'toggleEditMode':
-            this.toggleEditMode(element);
-            break;
-          case 'filterExistingFields':
-            this.filterExistingFields(element);
-            break;
         }
       }
     }
-  }
-
-  filterExistingFields(element: FieldInterface) {
-    this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.container[
-      '1240'
-    ].childs = {};
-
-    // this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.container[
-    //   '1240'
-    // ].childs = structuredClone(
-    //   this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.container[
-    //     '1240'
-    //   ].childs
-    // );
-    this.magicModePolicy = structuredClone(this.magicModePolicy);
-    this.createDynamicCard(
-      this.magicModePolicy['body'].TABS['1240'].childs.fields.childs.container[
-        '1240'
-      ].childs,
-      this.existingFields,
-      element.fValue,
-    );
   }
 
   openMagicMode() {
@@ -2905,8 +1332,6 @@ export class MainComponent {
         // do not trigger navigation
       });
 
-      this.editMode = true;
-      this.commonService.setEditMode(true);
       this.commonService.setMagicModeToggle(passObject);
     }
   }
@@ -2959,9 +1384,6 @@ export class MainComponent {
       window.dispatchEvent(new Event('resize'));
 
       this.isLoading = true;
-      this.editMode = false;
-      this.commonService.setEditMode(false);
-
       // Update magic mode state
       let passObject = {
         isMagicEnabled: false,
@@ -2979,73 +1401,6 @@ export class MainComponent {
     localStorage.clear();
     sessionStorage.clear();
     this.router.navigate(['/login']);
-  }
-
-  createDynamicCard(
-    policy: { [key: string]: FieldInterface },
-    resultData: Array<{ [key: string]: string }>,
-    searchField?: string,
-  ) {
-    if (searchField != undefined && searchField.length > 0) {
-      resultData = resultData.filter((data) => {
-        return data['name'].toLowerCase().includes(searchField.toLowerCase());
-      });
-    }
-
-    let card = {
-      action: 'existingFields',
-      isVisible: true,
-
-      '1240': {
-        elementType: 5,
-        valRepresentation: 25,
-        visible: {
-          isVisible: true,
-        },
-        field_key: 'newField',
-        fIcon: 'integer',
-        layout: {
-          x: 1,
-          y: 1,
-          rows: 5,
-          cols: 5,
-        },
-        name: 'Label Text inside Tab',
-        key: 'Text123',
-        theme: {
-          color: 'blue',
-        },
-      },
-    };
-
-    let row = 1;
-    let column = 0;
-    let noOfCard = 0;
-    for (let data of resultData) {
-      if (noOfCard == 2) {
-        noOfCard = 0;
-        column += 6;
-        row = 1;
-      }
-      let subCard = structuredClone(card);
-      //used for fieldView Creation
-      subCard['action'] = 'existingField';
-      subCard['1240'].layout.x = row;
-      subCard['1240'].layout.y = column;
-      subCard['1240'].field_key = data['key'];
-      subCard['1240'].name = data['label'];
-
-      //used for card display
-      subCard['1240'].key = data['_id'];
-      subCard['1240'].name = data['label'];
-      subCard['1240'].key = data['_id'];
-
-      row += 6;
-      noOfCard++;
-      policy[data['_id']] = structuredClone(subCard);
-    }
-    window.dispatchEvent(new Event('resize'));
-    // (1,4) (7,4) (1,11)
   }
 
   getSearchViewBackgroundColor() {

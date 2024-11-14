@@ -88,10 +88,7 @@ export class IconComponent {
   }
 
   callCta(element: FieldInterface) {
-    const editMode = this.commonService.getEditMode();
     this.isMenuOpen = !this.isMenuOpen;
-    if (!editMode) {
-      this.commonService.callCta(element);
-    }
+    this.commonService.callCta(element);
   }
 }

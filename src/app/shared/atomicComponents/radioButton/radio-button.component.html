@@ -16,7 +16,8 @@
           (element.visibility !== undefined &&
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
-      >{{ element.name }}:<span
+      >{{ element.name }} :
+      <span
         class="Label"
         *ngIf="
           element.name &&
@@ -79,13 +80,41 @@
       (change)="valueChanged(element.fValue)"
       *ngIf="element.fType != 0"
     >
-      <mat-radio-button
-        class="unitOption"
-        [value]="option.key"
-        [disabled]="magicModeEnabled || !element.canEdit"
-        *ngFor="let option of element.valueOptions"
-        >{{ option.label }}</mat-radio-button
+      <mat-radio-group
+        class="options"
+        [(ngModel)]="element.fValue"
+        (change)="valueChanged(element.fValue)"
+        *ngIf="element.fType != 0"
       >
+        <!-- for normal radio -->
+        <div *ngIf="element[1240].valRepresentation !== 41" class="options">
+          <mat-radio-button
+            class="unitOption"
+            [value]="option.key"
+            [disabled]="magicModeEnabled || !element.canEdit"
+            *ngFor="let option of element.valueOptions"
+            >{{ option.label }}</mat-radio-button
+          >
+        </div>
+      </mat-radio-group>
+
+      <!-- for radio with icon -->
+      <div *ngIf="element[1240].valRepresentation == 41" class="options">
+        <mat-radio-button
+          class="unitOption"
+          [ngStyle]="{
+            'mar-left': element[1240].valRepresentation == 41 ? '0px' : '',
+          }"
+          [value]="option.key"
+          [disabled]="magicModeEnabled || !element.canEdit"
+          *ngFor="let option of element.valueOptions"
+        >
+          <div class="radioIconLabel">
+            <mat-icon class="iconClass" [svgIcon]="option.key"></mat-icon>
+            {{ option.label }}
+          </div>
+        </mat-radio-button>
+      </div>
     </mat-radio-group>
 
     <!-- Single Radio -->

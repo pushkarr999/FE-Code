@@ -16,7 +16,10 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
-import { isNotPresent } from 'src/app/utilities/helpers';
+import {
+  insertOptionsAndDataIntoWidget,
+  isNotPresent,
+} from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-widget-renderer',
@@ -29,6 +32,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() policy: any;
   @Input() canvasId: any;
   isLoading: boolean = true;
+  isError: boolean = false;
   editMode!: boolean;
 
   ctaListener!: Subscription;
@@ -45,8 +49,56 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   headerOptions!: GridStackOptions;
   bodyOptions!: GridStackOptions;
   dynamicallyAddedStyle!: any;
-
+  widgetInformation!: any;
   listeningGridEvents!: boolean;
+  showIcon: boolean = true;
+  isCard: boolean = false;
+
+  dynamicLayout: any[] = [
+    [
+      {
+        x: 6,
+        y: 0,
+        w: 5,
+        h: 100,
+      },
+      {
+        x: 0,
+        y: 0,
+        w: 5,
+        h: 100,
+      },
+    ],
+    [
+      {
+        x: 0,
+        y: 3,
+        w: 12,
+        h: 50,
+      },
+      {
+        x: 0,
+        y: 0,
+        w: 12,
+        h: 50,
+      },
+    ],
+    [
+      {
+        x: 0,
+        y: 0,
+        w: 12,
+        h: 50,
+      },
+      {
+        x: 0,
+        y: 3,
+        w: 12,
+        h: 50,
+      },
+    ],
+  ];
+  dynamicLayoutIndex: number = 0;
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -79,60 +131,68 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnInit() {
-    const widgetInformation = structuredClone(
+    // setInterval(() => {
+    //   this.dynamicLayoutIndex=Math.floor(Math.random() * 3)
+    //   console.log('Math.floor(Math.random() * 3) ',this.dynamicLayoutIndex);
+    // }, 10000)
+
+    const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
     console.log(
       'Body element in widget renderer',
-      widgetInformation,
+      // (widgetInformation),
       this.policy._id,
+      this.element.header,
     );
-    const widgetDataInBackend = widgetInformation.find(
-      (widget: any) => widget._id == this.policy._id,
-    );
-    this.callReadWidget(widgetDataInBackend);
+
+    this.widgetInformation = allWidgetData.find((widget: any) => {
+      console.log('$widgetInfo ', widget.widgetCardId, this.policy._id);
+      return widget.widgetCardId == this.policy._id;
+    });
+    this.widgetId = this.widgetInformation._id;
+
     this.widgetDataSubscription = this.commonService
       .getWidgetDataSubscription()
       .subscribe((data: any) => {
-        console.log('#getWidgetDataSubscription ', data);
-        this.isLoading = false;
-
-        const keys = Object.keys(data);
-        console.log('Keys for policy id', keys);
-        this.widgetData = data[this.policy._id];
-        const bodyElement = document.getElementById(
-          this.policy._id + 'rendererBody',
-        );
-        if (this.widgetData) {
-          console.log('$widgetData ', this.widgetData);
-          this.widgetId = this.widgetData['_id'];
-        }
-        const headerElement = document.getElementById(
-          this.policy._id + 'header',
-        );
-        if (this.widgetData?.theme?.cardBodyColor) {
-          this.renderer.setStyle(
-            bodyElement,
-            'background',
-            `${this.widgetData.theme.cardBodyColor}`,
-          );
-        }
-        if (this.widgetData?.theme?.cardHeaderColor) {
-          this.renderer.setStyle(
-            headerElement,
-            'background',
-            `${this.widgetData.theme.cardHeaderColor}`,
-          );
-        }
-        console.log(
-          'Widget data subscription ',
-          data,
-          this.widgetData,
-          'policy id: ',
-          this.policy._id,
-          'id:',
-          this.widgetData['_id'],
-        );
+        // console.log('#getWidgetDataSubscription ', data);
+        // return
+        // const keys = Object.keys(data);
+        // console.log('Keys for policy id', keys);
+        // this.widgetData = data[this.policy._id];
+        // const bodyElement = document.getElementById(
+        //   this.policy._id + 'rendererBody',
+        // );
+        // if (this.widgetData) {
+        //   console.log('$widgetData ', this.widgetData);
+        //   this.widgetId = this.widgetData['_id'];
+        // }
+        // const headerElement = document.getElementById(
+        //   this.policy._id + 'header',
+        // );
+        // if (this.widgetData?.theme?.cardBodyColor) {
+        //   this.renderer.setStyle(
+        //     bodyElement,
+        //     'background',
+        //     `${this.widgetData.theme.cardBodyColor}`,
+        //   );
+        // }
+        // if (this.widgetData?.theme?.cardHeaderColor) {
+        //   this.renderer.setStyle(
+        //     headerElement,
+        //     'background',
+        //     `${this.widgetData.theme.cardHeaderColor}`,
+        //   );
+        // }
+        // console.log(
+        //   'Widget data subscription ',
+        //   data,
+        //   this.widgetData,
+        //   'policy id: ',
+        //   this.policy._id,
+        //   'id:',
+        //   this.widgetData['_id'],
+        // );
       });
 
     // let widgetData = this.commonService.getWidgetData()[this.policy._id];
@@ -157,6 +217,11 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
   callReadWidget(matchingWidget: any) {
     console.log('$callReadWidget ', matchingWidget);
+
+    if (this.widgetInformation.widgettypes_id === '00000003') {
+      this.isCard = true;
+    }
+
     const userCredentials = this.commonService.getUserCredentials();
 
     const readData: any = {
@@ -167,7 +232,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       fields: {},
     };
 
-    readData.fields[this.policy.key] = 1;
+    readData.fields[matchingWidget['widgetField']['key']] = 1;
 
     let parameter = `[${matchingWidget?.parameters
       ?.map((item: any) => `'${item}'`)
@@ -195,21 +260,55 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       (read) => {
         // read=structuredClone(read);
         let options = read.body.result.data[this.policy.key];
-        if (isNotPresent(options.series)) {
+        if (isNotPresent(options?.series)) {
           options = { ...options, series: { data: {} } };
         }
-        console.log('$$ output of second read', matchingWidget.options, read);
-        // options.series.data = read.body.result.data[field.key];
-        // this.widgetData[widgetCard._id] = options;
-        // console.log('WidgetCard id in graphical view', widgetCard._id);
-        // insertOptionsAndDataIntoWidget(
-        //   widgetCardViewMap.view.body,
-        //   this.policy.key,
-        //   options,
-        // );
+        console.log('$$ output of second read', read.body.result.data);
+        this.widgetData = structuredClone(
+          read.body.result.data[matchingWidget['widgetField']['key']],
+        );
+        this.commonService.setWidgetOptions(this.widgetData, this.widgetId);
+        this.renderOptions();
+        console.log(
+          'showIcon ',
+          this.widgetInformation,
+          this.widgetData.series.data,
+        );
+        if (
+          this.widgetInformation.widgettypes_id === '00000003' &&
+          this.widgetData.series.data.length > 1
+        ) {
+          this.showIcon = false;
+        }
       },
-      (err) => {},
+      (err) => {
+        this.isLoading = false;
+        this.isError = true;
+        this.commonService.setWidgetOptions({}, this.widgetId);
+      },
     );
+  }
+  renderOptions() {
+    console.log('$widgetOpts in rendrere ', this.widgetData);
+    const headerElement = document.getElementById(this.policy._id + 'header');
+    const bodyElement = document.getElementById(
+      this.policy._id + 'rendererBody',
+    );
+    if (this.widgetData?.theme?.cardBodyColor) {
+      this.renderer.setStyle(
+        bodyElement,
+        'background',
+        `${this.widgetData.theme.cardBodyColor}`,
+      );
+    }
+    if (this.widgetData?.theme?.cardHeaderColor) {
+      this.renderer.setStyle(
+        headerElement,
+        'background',
+        `${this.widgetData.theme.cardHeaderColor}`,
+      );
+    }
+    this.isLoading = false;
   }
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
@@ -230,6 +329,21 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.initializeGridStack();
+    setTimeout(() => {
+      const options = this.commonService.getWidgetOptions(this.widgetId);
+      console.log('WIDGETOPTION_ON_LOAD  ', options);
+      if (isNotPresent(options)) {
+        this.callReadWidget(this.widgetInformation);
+      } else if (Object.keys(options || {}).length == 0) {
+        this.widgetData = {};
+        this.isError = true;
+        this.isLoading = false;
+      } else {
+        this.isLoading = false;
+        this.widgetData = options;
+        this.renderOptions();
+      }
+    }, 500);
   }
   toggleEditWidget(element: FieldInterface) {
     this.editMode = element.fValue;

@@ -248,3 +248,15 @@
     border-top: none;
   }
 }
+
+.dropDownIconWithLabel {
+  display: flex;
+  // margin-left: -8px;
+}
+.iconInDropdown {
+  width: 1rem;
+}
+
+::ng-deep .dropDownIconContainer .mat-mdc-option {
+  padding-left: 12px !important;
+}

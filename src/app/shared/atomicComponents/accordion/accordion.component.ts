@@ -1753,8 +1753,7 @@ export class AccordionComponent implements AfterViewInit {
 
   callCta(item: FieldInterface) {
     console.log('Clicked Item', item);
-    const editMode = this.commonService.getEditMode();
-    if (!isNotPresent(item.cta) && !editMode) {
+    if (!isNotPresent(item.cta) && !this.magicModeEnabled) {
       this.commonService.callCta(item);
     }
   }

@@ -47,6 +47,7 @@ export class ChangePasswordComponent implements OnInit {
 
   ngOnInit(): void {
     // this.callLoginApi();
+    this.commonService.setUserVerified(false);
   }
   onValueChanged(
     event: any,
@@ -82,7 +83,7 @@ export class ChangePasswordComponent implements OnInit {
         (result) => {
           this.isLoading = false;
           console.log('change password result', result);
-
+          this.commonService.resetAuthDetail();
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus(

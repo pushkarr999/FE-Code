@@ -645,8 +645,12 @@ export class ContainerComponent {
 
         acceptWidgets: function (el) {
           let id = el.getAttribute('id') || '0';
+          let contentElement = el.querySelector('.grid-stack-content');
+          let gridId: string = contentElement ? contentElement.id : '';
           return (
-            id == 'newFields' || id == 'components' || id == 'existingField'
+            (id == 'components' && gridId != '1') ||
+            id == 'newFields' ||
+            id == 'existingField'
           );
         },
         draggable: {
@@ -955,7 +959,7 @@ export class ContainerComponent {
   totalFormUpdatesAfterDelete = 0;
   //This function updates the x manually of all forms beneath dropped form
   updateContainerOnFormDelete(formKey: string) {
-    let droppedFormLayout = this.child[formKey][1240].layout;
+    let droppedFormLayout = this.child[formKey][1240]?.layout;
     let droppedFormX = droppedFormLayout.x;
     let droppedFormY = droppedFormLayout.y;
 

@@ -85,9 +85,9 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
             //formatting
 
             const updatedArray = newCode.map(
-              (item: { name: any; key: any }) => {
+              (item: { label: any; key: any }) => {
                 return {
-                  name: item.name,
+                  label: item.label,
                   key: item.key,
                 };
               },

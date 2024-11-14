@@ -241,17 +241,17 @@ export const makeGridsterPolicy = (
         policy[element]._id,
       );
     }
-    if (fields[fieldIndex] !== undefined && fields[fieldIndex].fType == 7) {
-      policy[element].cta = {
-        click: {
-          type: 0,
-          detail: {
-            url: 'm2o',
-          },
-        },
-      };
-      // console.log('This is the related field', policy[element]);
-    }
+    // if (fields[fieldIndex] !== undefined && fields[fieldIndex].fType == 7) {
+    //   policy[element].cta = {
+    //     click: {
+    //       type: 0,
+    //       detail: {
+    //         url: 'm2o',
+    //       },
+    //     },
+    //   };
+    //   // console.log('This is the related field', policy[element]);
+    // }
   }
   return policy;
 };

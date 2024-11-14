@@ -121,6 +121,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ) {}
   ngOnInit(): void {
     this.widgetPolicies = this.commonService.getWidgetPolicies();
+    console.log('$Widget policies: ', this.widgetPolicies);
 
     this.ctaSubscription = this.commonService
       .getCtaListener()

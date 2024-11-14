@@ -45,7 +45,7 @@ import {
   GridItemHTMLElement,
 } from 'gridstack';
 import { KeyValue } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-recource-modal.component';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -90,6 +90,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @ViewChild('header') tableHeader!: GridsterComponent;
   @ViewChild('body') tableBody!: ElementRef;
 
+  isListView!: boolean;
   hoverTimeout!: any;
   loading: boolean = false;
   emptyTable: boolean = false;
@@ -140,6 +141,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
     private socketService: SocketService,
+    private router: Router,
   ) {}
 
   dynamicallyAddedStyle!: any;
@@ -877,6 +879,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   };
 
   ngOnInit() {
+    this.isListView = this.router.url.includes('list');
     this.selectIcon = {
       key: 'selectIcon' + this.element.key,
       fValue: 'select',
@@ -911,6 +914,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];
+        console.log(params, 'aoa');
       }
     });
     const colIds = Object.keys(this.columns as any);
@@ -1364,20 +1368,24 @@ export class TableComponent implements OnChanges, AfterViewInit {
           fV[col.key as string] = valueReturn;
         });
         // console.log('EAZH TABLE ROW ', fV, index,this.element?.tempfValue[index]);
-        if(this.element?.tempfValue && Array.isArray(this.element.tempfValue) && index < this.element.tempfValue.length){
-        const socket = this.socketService.connect(
-          this.commonService,
-          this.collection,
-          this.element.tempfValue[index]._id,
-          this.element.tempfValue[index],
-          fV,
-          this.columns,
-        );
-        this.socketsConnected.push({
-          socket: socket,
-          _id: this.element.tempfValue[index]._id,
-        });
-      }
+        if (
+          this.element?.tempfValue &&
+          Array.isArray(this.element.tempfValue) &&
+          index < this.element.tempfValue.length
+        ) {
+          const socket = this.socketService.connect(
+            this.commonService,
+            this.collection,
+            this.element.tempfValue[index]._id,
+            this.element.tempfValue[index],
+            fV,
+            this.columns,
+          );
+          this.socketsConnected.push({
+            socket: socket,
+            _id: this.element.tempfValue[index]._id,
+          });
+        }
       });
     }
 
@@ -1795,10 +1803,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
   callCta(column: FieldInterface, row: any, index: number, event?: Event) {
     if (event != undefined) event.stopPropagation();
     const magicModeEnabled = this.commonService.getMagicMode();
-    const editMode = this.commonService.getEditMode();
 
-    if (!editMode && !magicModeEnabled) {
-      console.log('Table Clicked', column, row);
+    if (!magicModeEnabled) {
+      console.log('Table Clicked', structuredClone(column), row);
       let cta = column.cta;
 
       //this cta routes
@@ -1806,7 +1813,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
         cta !== undefined &&
         column.key !== 'check' &&
         column.key !== 'kebabMenu' &&
-        this.clickedCheckBoxes.length == 0
+        this.clickedCheckBoxes.length == 0 &&
+        !this.isM2oCTA(column.cta)
       ) {
         cta['click'].detail.url = row['_id'];
         cta['click'].detail.data.params.resourceId = row['_id'];
@@ -2864,5 +2872,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.onEmptyCellTable(item, layout);
       this.fieldDropped = true;
     }
+  }
+  //function to check if cta is for m2o field(to be ignored in listview)
+  isM2oCTA(cta: any) {
+    return (
+      this.isListView &&
+      cta?.click?.type !== undefined &&
+      Number.isInteger(cta.click.type) &&
+      typeof cta.click.detail?.url === 'string' &&
+      cta.click.detail.url.includes('m2o')
+    );
   }
 }

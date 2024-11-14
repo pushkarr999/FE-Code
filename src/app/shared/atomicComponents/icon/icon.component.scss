@@ -13,6 +13,14 @@
   height: 24px;
   width: 24px;
   z-index: 1;
+  :hover {
+    background-color: rgba(0, 0, 0, 0.12);
+    border-radius: 6px;
+  }
+  :active {
+    background-color: rgba(0, 0, 0, 0.24);
+    border-radius: 6px;
+  }
 }
 .hoverIcon::before {
   content: "";
@@ -25,12 +33,12 @@
 }
 
 .hoverIcon:hover::before {
-  background-color: #f8f9fa;
+  // background-color: #f8f9fa;
   border-radius: 4px;
   transform: translate(0px, 8px);
 }
 .hoverIcon:active:before {
-  background-color: #e9ecef;
+  // background-color: #e9ecef;
   border-radius: 4px;
   transform: translate(0px, 8px);
 }

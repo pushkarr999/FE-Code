@@ -48,6 +48,8 @@ export class DropdownComponent
   @Input() isIcon: boolean = false;
   @Input() resourceId: string = '';
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
+
+  searchQuery!: string;
   keyToMap: keyof IValueOptions = 'key';
   isError: boolean = false;
   placeHolder!: string;
@@ -380,9 +382,15 @@ export class DropdownComponent
     // );
     this.idFvalue = event.value;
     if (Array.isArray(this.idFvalue)) {
+      console.log('this.getObjectById(key) ', this.idFvalue);
       this.idFvalue = this.idFvalue.map((key: any) => {
-        console.log('this.getObjectById(key) ', this.getObjectById(key));
         const value: any = this.getObjectById(key);
+        console.log(
+          'this.getObjectById(key) ',
+          this.keyToMap,
+          value['label '],
+          this.getObjectById(key),
+        );
         return value[this.keyToMap];
       });
     }
@@ -398,7 +406,7 @@ export class DropdownComponent
   getObjectById(id: string) {
     console.log('gettingObjectById ', this.keyToMap);
     console.log(
-      '$dropdown ',
+      '$dropdown themeeee',
       this.element.valueOptions?.find(
         (option: IValueOptions) => option[this.keyToMap] === id,
       ),
@@ -444,6 +452,7 @@ export class DropdownComponent
   }
   setValue(value: any) {
     this.element.fValue = value;
+    console.log('Setvalue in dropdown', value);
     if (this.element.cta) {
       this.element['resourceId'] = this.resourceId;
       this.commonService.callCta(this.element);
@@ -460,4 +469,6 @@ export class DropdownComponent
       return label;
     }
   }
+
+  filterOptions() {}
 }

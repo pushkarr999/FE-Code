@@ -9,24 +9,7 @@
 ></app-loader>
 
 <div *ngIf="isLoading != true" id="mainContainer" class="magicModeContainer">
-  <!-- <div id="item" *ngIf="false">
-    <div class="header">
-      <div id="header">Edit Properties</div>
-      <mat-icon class="windowCross" (click)="toggleWindow()" [svgIcon]="'modalcross'"></mat-icon>
-    </div>
-
-    <app-floating-window (closeWindowEmitter)="getNotification()" [element]="selectedElement"></app-floating-window>
-  </div> -->
-  <!-- this is the top nav of magic mode -->
-  <!-- <div class="magicModeTopNav" *ngIf="false" #topNav>
-    <app-ui-builder [gridsterOptions]="magicModeTopNavGridsterOptions" [gridsterPolicy]="magicModePolicy['header']"
-      [bgColor]="'white'" [gridKey]="'topNav'"></app-ui-builder>
-  </div> -->
-
   <div class="magicModeFlexBox" [ngStyle]="{ height: '100vh' }">
-    <!-- this is the side nav of magic mode -->
-    <!-- this is the user mode -->
-    <!-- [ngClass]="magicModeEnabled ? 'magicModeCanvas' : 'mainContainer'" -->
     <div class="mainContainer">
       <div class="navBarContainer">
         <!-- calling navbar -->
@@ -38,7 +21,6 @@
         ></app-navbar>
         <app-magic-navbar *ngIf="magicModeEnabled"></app-magic-navbar>
       </div>
-      <!-- getSearchViewBackgroundColor()"> -->
       <div
         class="bodyContainer"
         [ngClass]="

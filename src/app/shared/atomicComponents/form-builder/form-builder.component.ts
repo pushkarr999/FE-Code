@@ -236,7 +236,11 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   ngOnInit(): void {
     this.resourceId = this.commonService.getResourceID();
     this.disabled = this.resourceId == 'addRecord' ? true : false;
-    console.log('Resource ID for form-builder', this.resourceId);
+    console.log(
+      'Resource ID for form-builder',
+      this.resourceId,
+      this.gridsterPolicy,
+    );
     // console.log(
     //   'Gridster policy ycilop form-builder ',
     //   structuredClone(this.gridsterPolicy),
@@ -471,7 +475,15 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           });
         }
 
-        if (id == '5' || id == '6' || id == '7' || id == '8' || id == '9') {
+        //dont trigger change for these type of fields from NEW_FIELDS_DATA
+        if (
+          id == '5' ||
+          id == '6' ||
+          id == '7' ||
+          id == '8' ||
+          id == '9' ||
+          id == '15'
+        ) {
           this.dialogFieldDropped = true;
         }
 
@@ -1036,7 +1048,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           !this.dialogFieldDropped
         ) {
           console.log('Form Field Has changed once', changedItems);
-          this.formFieldChanged(changedItems);
+          this.formFieldChanged(changedItems, {});
         }
       });
 
@@ -1129,7 +1141,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
                   this.element.key + 'form',
                 );
                 this.renderer.removeStyle(formElement, 'border');
-
                 const openDialog = this.dialog.open(AddRecourceModalComponent, {
                   height: '75vh',
                   width: '60vw',
@@ -1331,7 +1342,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     return childGroup;
   }
 
-  formFieldChanged(changedItem: any) {
+  formFieldChanged(changedItem: any, droppedElement: any) {
     let allGridItems = this.grid.getGridItems().reduce(
       (acc, item) => {
         const gridItem = {
@@ -1348,6 +1359,16 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       {} as { [key: string]: any },
     );
 
+    //remember the layout of dropped element
+    let droppedElementLayout = {
+      x: -1,
+      y: -1,
+      rows: -1,
+    };
+
+    if (droppedElement && droppedElement['1240'])
+      droppedElementLayout = droppedElement['1240']?.layout;
+
     let objectKeys = Object.keys(allGridItems).sort((a, b) => {
       const valueA = allGridItems[a].y;
       const valueB = allGridItems[b].y;
@@ -1358,147 +1379,179 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     let newPositions = {};
     let isOverLap = false;
 
+    console.log(
+      '[CHANGE] These are the allGridItems',
+      allGridItems,
+      droppedElement,
+    );
+
     //make sure the first element has y of 0
-    let firstElementLayout = allGridItems[objectKeys[0]];
-    if (firstElementLayout.y != 0) {
-      isOverLap = true;
-      this.gridsterPolicy[objectKeys[0]][1240].layout.y = 0;
-      changedItem[objectKeys[0]] = {
-        x: 0,
-        y: 0,
-        w: 1,
-        h: firstElementLayout.h,
-      };
+    if (objectKeys.length > 0) {
+      let firstElementLayout = allGridItems[objectKeys[0]];
 
-      allGridItems[objectKeys[0]].x = 0;
-      allGridItems[objectKeys[0]].y = 0;
-      allGridItems[objectKeys[0]].w = 1;
-      allGridItems[objectKeys[0]].h = firstElementLayout.h;
+      //only reset the firts y if the element is not dropped on the top
+      if (
+        (firstElementLayout?.y != 0 &&
+          Object.keys(droppedElementLayout).length == 0) ||
+        (firstElementLayout?.y != 0 && droppedElementLayout.y != 0)
+      ) {
+        isOverLap = true;
+        this.gridsterPolicy[objectKeys[0]][1240].layout.y = 0;
+        changedItem[objectKeys[0]] = {
+          x: 0,
+          y: 0,
+          w: 1,
+          h: firstElementLayout.h,
+        };
 
-      // if (this.formFieldChangeDueToDelete) {
-      //   this.totalChangeEventsAfterFormFieldDelete++;
-      // }
-    }
-    objectKeys.forEach((key: string, ind) => {
-      if (ind != 0) {
-        let currentLayout = allGridItems[key];
-        let previousLayout = allGridItems[objectKeys[ind - 1]];
+        allGridItems[objectKeys[0]].x = 0;
+        allGridItems[objectKeys[0]].y = 0;
+        allGridItems[objectKeys[0]].w = 1;
+        allGridItems[objectKeys[0]].h = firstElementLayout.h;
 
-        if (currentLayout.y != previousLayout.y + previousLayout.h) {
-          // if (this.formFieldChangeDueToDelete) {
-          //   this.totalChangeEventsAfterFormFieldDelete++;
-          // }
-          isOverLap = true;
-          this.gridsterPolicy[key][1240].layout.y =
-            previousLayout.y + previousLayout.h;
-          changedItem[objectKeys[ind]] = {
-            x: 0,
-            y: previousLayout.y + previousLayout.h,
-            w: 1,
-            h: currentLayout.h,
-          };
-          allGridItems[objectKeys[ind]].x = 0;
-          allGridItems[objectKeys[ind]].y = previousLayout.y + previousLayout.h;
-          allGridItems[objectKeys[ind]].w = 1;
-          allGridItems[objectKeys[ind]].h = currentLayout.h;
-        }
+        // if (this.formFieldChangeDueToDelete) {
+        //   this.totalChangeEventsAfterFormFieldDelete++;
+        // }
+        console.log('[CHANGE] reset the first y');
       }
-    });
+      let droppedElementLayoutY = droppedElementLayout.y;
+      let droppedElementLayoutH = droppedElementLayout.rows;
+      objectKeys.forEach((key: string, ind) => {
+        if (
+          (ind != 0 && droppedElementLayoutY != 0) ||
+          (ind == 0 && droppedElementLayoutY == 0)
+        ) {
+          let currentLayout = allGridItems[key];
+          let previousLayout = allGridItems[objectKeys[ind - 1]];
+          if (droppedElementLayoutY == 0) {
+            previousLayout = {
+              y: droppedElementLayoutY,
+              h: droppedElementLayoutH,
+            };
+          }
+          //if layout coincides with droppendElement then increase its y
+          if (currentLayout.y == droppedElementLayoutY) {
+            console.log('[CHANGE] coincide with drop layout', currentLayout);
+            // currentLayout.y = currentLayout.y + droppedElementLayoutH;
+            previousLayout.y = droppedElementLayoutY;
+            previousLayout.h = droppedElementLayoutH;
+          }
 
-    let changedKeys = Object.keys(changedItem);
-    let changedData: any = [];
-    changedKeys.forEach((key: string, ind: number) => {
-      if (this.gridsterPolicy[key] !== undefined) {
-        let fields: FieldInterface = {};
-        let fieldViews: FieldInterface = {};
-        let extra = {};
-        getBifurcatedDataFromField(
-          flattenObj(this.gridsterPolicy[key]),
-          fields,
-          fieldViews,
-          extra,
-        );
-        fieldViews = unflattenObject(fieldViews);
-
-        if (fieldViews['1240'].layout !== undefined) {
-          fieldViews['1240'].layout.x = changedItem[key].x;
-          fieldViews['1240'].layout.y = changedItem[key].y;
-          fieldViews['1240'].layout.rows = changedItem[key].h;
-          fieldViews['1240'].layout.cols = changedItem[key].w;
+          if (currentLayout.y != previousLayout.y + previousLayout.h) {
+            // if (this.formFieldChangeDueToDelete) {
+            //   this.totalChangeEventsAfterFormFieldDelete++;
+            // }
+            console.log('[CHANGE] currunt layout incorrect', currentLayout);
+            isOverLap = true;
+            this.gridsterPolicy[key][1240].layout.y =
+              previousLayout.y + previousLayout.h;
+            changedItem[objectKeys[ind]] = {
+              x: 0,
+              y: previousLayout.y + previousLayout.h,
+              w: 1,
+              h: currentLayout.h,
+            };
+            allGridItems[objectKeys[ind]].x = 0;
+            allGridItems[objectKeys[ind]].y =
+              previousLayout.y + previousLayout.h;
+            allGridItems[objectKeys[ind]].w = 1;
+            allGridItems[objectKeys[ind]].h = currentLayout.h;
+          }
         }
+      });
 
-        if (!this.dialogFieldDropped) {
-          this.commonService.setMagicModeLoaderListener(true);
-        }
+      let changedKeys = Object.keys(changedItem);
+      let changedData: any = [];
+      console.log('[CHANGE] these are the changed items', changedKeys);
 
-        if (this.gridsterPolicy[key].fieldviews_id != undefined) {
-          changedData.push({
-            view: { ...fieldViews },
-            _id: this.gridsterPolicy[key].fieldviews_id,
-          });
-        }
-        //console.log('This is the changed fieldview', fieldViews);
-      }
-    });
+      changedKeys.forEach((key: string, ind: number) => {
+        if (this.gridsterPolicy[key] !== undefined) {
+          let fields: FieldInterface = {};
+          let fieldViews: FieldInterface = {};
+          let extra = {};
+          getBifurcatedDataFromField(
+            flattenObj(this.gridsterPolicy[key]),
+            fields,
+            fieldViews,
+            extra,
+          );
+          fieldViews = unflattenObject(fieldViews);
 
-    if (changedData.length > 0) {
-      const userCredentials = this.commonService.getUserCredentials();
-      const fieldViewData = {
-        orgs_id: userCredentials.orgId,
-        // departments_id: '00000001',
-        users_id: userCredentials.userId,
-        roles_id: userCredentials.roleId,
-        action: 1,
-        data: changedData,
-        collection: 'fieldviews',
-        // "viewMapId": "00000001",
-        // query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
-      };
-
-      this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {
-          //console.log('!! response from updateAPI', fieldViewResult);
+          if (fieldViews['1240'].layout !== undefined) {
+            fieldViews['1240'].layout.x = changedItem[key].x;
+            fieldViews['1240'].layout.y = changedItem[key].y;
+            fieldViews['1240'].layout.rows = changedItem[key].h;
+            fieldViews['1240'].layout.cols = changedItem[key].w;
+          }
 
           if (!this.dialogFieldDropped) {
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                fieldViewResult.data || [{ isSuccess: true }],
-                fieldViewResult.message,
-                'update',
-              ),
-            );
+            this.commonService.setMagicModeLoaderListener(true);
           }
 
-          if (
-            !this.formFieldChangeDueToDelete &&
-            !this.formFieldChangeDueToDrop
-          ) {
-            this.commonService.setMagicModeLoaderListener(false);
+          if (this.gridsterPolicy[key].fieldviews_id != undefined) {
+            changedData.push({
+              view: { ...fieldViews },
+              _id: this.gridsterPolicy[key].fieldviews_id,
+            });
           }
-          if (this.formFieldChangeDueToDelete) {
-            this.formFieldChangeDueToDelete = false;
-            // this.totalChangeEventsAfterFormFieldDelete = 0;
-            if (this.element._id) {
-              this.commonService.setHandleFormDelete(this.element._id);
-              //console.log('Change form now');
+          //console.log('This is the changed fieldview', fieldViews);
+        }
+      });
+
+      if (changedData.length > 0) {
+        const userCredentials = this.commonService.getUserCredentials();
+        const fieldViewData = {
+          orgs_id: userCredentials.orgId,
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          action: 1,
+          data: changedData,
+          collection: 'fieldviews',
+          // "viewMapId": "00000001",
+          // query: [['_id', 'in', [this.gridsterPolicy[key].fieldviews_id]]],
+        };
+
+        this.backendService.updateAPI(fieldViewData).subscribe(
+          (fieldViewResult: any) => {
+            //console.log('!! response from updateAPI', fieldViewResult);
+
+            if (!this.dialogFieldDropped) {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  fieldViewResult.data || [{ isSuccess: true }],
+                  fieldViewResult.message,
+                  'update',
+                ),
+              );
             }
-          }
-          //console.log('field updated', fieldViewResult);
-        },
-        (error: any) => {
-          //console.log('!! error from updateAPI', error);
-          this.commonService.setMagicModeLoaderListener(false);
 
-          if (!this.dialogFieldDropped) {
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus([], error.error.message),
-            );
-          }
-          //console.log('error while updating', error);
-        },
-      );
+            if (
+              !this.formFieldChangeDueToDelete &&
+              !this.formFieldChangeDueToDrop
+            ) {
+              this.commonService.setMagicModeLoaderListener(false);
+            }
+            if (this.formFieldChangeDueToDelete) {
+              this.formFieldChangeDueToDelete = false;
+              if (this.element._id) {
+                this.commonService.setHandleFormDelete(this.element._id);
+                //console.log('Change form now');
+              }
+            }
+          },
+          (error: any) => {
+            this.commonService.setMagicModeLoaderListener(false);
+
+            if (!this.dialogFieldDropped) {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], error.error.message),
+              );
+            }
+          },
+        );
+      }
     }
   }
 
@@ -1545,7 +1598,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           //console.log(valOptions, 'The valoptions dialog was closed');
           fields = { ...fields, valueOptions: valOptions };
 
-          this.formFieldChanged(this.changedItems);
+          this.formFieldChanged(this.changedItems, fieldViews);
           this.createFields(fields, fieldViews);
         }
       }
@@ -1638,7 +1691,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
         console.log('helloooo', fields);
 
-        this.formFieldChanged(this.changedItems);
+        this.formFieldChanged(this.changedItems, fieldViews);
         this.createFields(fields, fieldViews);
       } else {
       }
@@ -1928,6 +1981,8 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     this.backendService.updateAPI(data).subscribe(
       (result: any) => {
         //console.log('!! response from updateAPI', result);
+        // this.commonService.setCompleteViewMap(result.data);
+        this.commonService.setCommonViewMap(result.data);
         this.commonService.setViewDetails(result.data.view, result.data._id);
         if (this.gridsterPolicy !== undefined) {
           this.gridsterPolicy[id] = newField;
@@ -2688,7 +2743,6 @@ export class FormBuilderComponent implements OnInit, OnChanges {
         }
       }
 
-      const editMode = this.commonService.getEditMode();
       const setOldValue = structuredClone(this.fieldsFormArray.value);
       const newValue = mergeArrayOfObjects(
         structuredClone(this.fieldsFormArray.value),
@@ -2711,7 +2765,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       if (
         !isNotPresent(item.fValue) &&
         Object.keys(item.fValue).length > 0 &&
-        !editMode &&
+        !this.magicModeEnabled &&
         !errorMsg
       ) {
         this.updateAPI(item, oldValue, setOldValue);
