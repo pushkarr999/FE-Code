@@ -57,30 +57,16 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   dynamicLayout: any[] = [
     [
       {
-        x: 6,
-        y: 0,
-        w: 5,
-        h: 100,
-      },
-      {
-        x: 0,
-        y: 0,
-        w: 5,
-        h: 100,
-      },
-    ],
-    [
-      {
-        x: 0,
-        y: 3,
-        w: 12,
-        h: 50,
-      },
-      {
         x: 0,
         y: 0,
         w: 12,
-        h: 50,
+        h: 5,
+      },
+      {
+        x: 12,
+        y: 0,
+        w: 5,
+        h: 5,
       },
     ],
     [
@@ -88,17 +74,17 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         x: 0,
         y: 0,
         w: 12,
-        h: 50,
+        h: 2,
       },
       {
         x: 0,
-        y: 3,
+        y: 2,
         w: 12,
-        h: 50,
+        h: 2,
       },
     ],
   ];
-  dynamicLayoutIndex: number = 0;
+  dynamicLayoutIndex: number = 1;
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
@@ -218,9 +204,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   callReadWidget(matchingWidget: any) {
     console.log('$callReadWidget ', matchingWidget);
 
-    if (this.widgetInformation.widgettypes_id === '00000003') {
-      this.isCard = true;
-    }
+   
 
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -332,6 +316,9 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     setTimeout(() => {
       const options = this.commonService.getWidgetOptions(this.widgetId);
       console.log('WIDGETOPTION_ON_LOAD  ', options);
+      if (this.widgetInformation.widgettypes_id === '00000003') {
+        this.isCard = true;
+      }
       if (isNotPresent(options)) {
         this.callReadWidget(this.widgetInformation);
       } else if (Object.keys(options || {}).length == 0) {

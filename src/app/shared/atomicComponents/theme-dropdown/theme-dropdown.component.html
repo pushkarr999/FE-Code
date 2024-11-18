@@ -125,12 +125,23 @@ class="dropDownInputField themeDropdown"
       *ngIf="element?.valueOptions"
       
       >
-      
-      <div *ngFor="let data of element?.valueOptions;let index=index;">
+       <!-- searchbar -->
+    
+        <div *ngIf="element['1240'].valRepresentation == 40" class="searchOption" (click)="inputClicked($event)" disableRipple>
+        <mat-icon
+          *ngIf="1"
+          class="searchIcon"
+          [svgIcon]="'search'"
+        ></mat-icon>
+        <input type="text" class="searchInput" placeholder="Search" [(ngModel)]="searchQuery" (ngModelChange)="filterOptions($event)" (click)="inputClicked($event)" />
+        </div>
+    
+      <div *ngFor="let data of filteredOptions;">
           <!-- {{data[keyToMap]}} -->
-          <mat-option [value]="data.label" class="optionClass"
+          <mat-option [value]="data.label" [ngClass]="data.hidden?'hide':''" class="optionClass"
           >
-          <mat-radio-button [checked]="data.label" class="radioClass"><div><div class="label">{{data.label}}</div><div class="gradient" [style.background]="getGradientColor(data.key)"></div></div>  </mat-radio-button>
+         
+          <mat-radio-button [checked]="data.label==dropdownValue?true:false" class="radioClass"><div><div class="label">{{data.label}}</div><div class="gradient" [style.background]="getGradientColor(data.key)"></div></div>  </mat-radio-button>
           <!-- {{ data.label || data.name }} -->
         </mat-option>
       </div>

@@ -3,23 +3,47 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   height: 2.5rem !important;
 }
+
 .widgetBuilder {
   width: 100%;
   height: 100%;
   display: block;
 }
+
 .rendererBody {
   height: calc(100% - 41px);
 }
+
 .disable-select {
-  -webkit-user-select: none; /* Safari */
-  -moz-user-select: none; /* Firefox */
-  -ms-user-select: none; /* Internet Explorer/Edge */
-  user-select: none; /* Standard */
+  -webkit-user-select: none;
+  /* Safari */
+  -moz-user-select: none;
+  /* Firefox */
+  -ms-user-select: none;
+  /* Internet Explorer/Edge */
+  user-select: none;
+  /* Standard */
 }
 
 .grid-stack-item {
   display: flex;
+  align-items: center;
+}
+
+.cardBody {
+  grid-template-areas:
+    'param0 param0 param1 .'
+    'param0 param0 param1 .'
+    '. . param1 .'
+    ;
+  display: grid;
+}
+
+.cardValues {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
 }
 
@@ -31,6 +55,7 @@
   height: 100%;
   background-color: #fff;
 }
+
 .overlayLoader {
   width: 50px;
   aspect-ratio: 1;
@@ -42,6 +67,7 @@
   position: relative;
   animation: l24 1s infinite linear;
 }
+
 .overlayLoader:before,
 .overlayLoader:after {
   content: "";
@@ -52,9 +78,11 @@
   animation: inherit;
   animation-duration: 2s;
 }
+
 .overlayLoader:after {
   animation-duration: 4s;
 }
+
 @keyframes l24 {
   100% {
     transform: rotate(1turn);

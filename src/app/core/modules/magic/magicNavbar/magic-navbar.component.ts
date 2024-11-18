@@ -1899,17 +1899,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       collection: 'viewmaps',
       action: 1,
     };
-    console.log(
-      'save clicked in viewMap tab',
-      viewMapData,
-      sort.length,
-      keys.includes('sortBy' || 'sortOrder'),
-      keys,
-      data._id,
-      Object.keys(data).length,
-      typeof data,
-      data
-    );
 
     if (data._id && Object.keys(data).length == 1) {
       console.log('no changes to save viewmapp');
@@ -1923,6 +1912,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
       });
     } else {
+      this.commonService.setMagicModeLoaderListener(true);
       this.backendService.updateAPI(viewMapData).subscribe(
         (result) => {
           console.log(
@@ -1947,6 +1937,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         },
         (error) => {
           console.log('!! error from updateAPI', error);
+          this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], error.error.message)
@@ -1958,7 +1949,16 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   saveFieldView() {
     let fieldviews: any = {};
-    console.log('FIELDVIEWS: ', this.selectedElement);
+    let fieldsViewsOld: any = {};
+    this.fieldsViewProperties.forEach((field) => {
+      if (
+        field.key != undefined &&
+        field.fValue != undefined &&
+        field.hidden != true
+      )
+      fieldsViewsOld[field.key] = field.fValue;
+    });
+    console.log('FIELDVIEWS: ', this.selectedElement, fieldsViewsOld);
     const selectedElementKeys = Object.keys(this.selectedElement);
     selectedElementKeys.forEach((key) => {
       if (FIELDVIEW_PROPERTIES.includes(key)) {
@@ -1968,6 +1968,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         key.includes('theme') &&
         !(typeof (this.selectedElement as any)[key] == 'string')
       ) {
+        //!WHY IS THIS COMMENTED?
         console.log('Selected element theme ', this.selectedElement);
         // fieldviews[key] = JSON.parse((this.selectedElement as any)[key]);
         console.log('fieldviews key in savefieldview if ', fieldviews[key]);
@@ -2034,6 +2035,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     };
     console.log('fieldviewdata in magicnav', fieldViewData);
 
+    this.commonService.setMagicModeLoaderListener(true);
     this.backendService.updateAPI(fieldViewData).subscribe(
       (fieldResult: any) => {
         console.log('!! response from updateAPI', fieldResult);
@@ -2056,6 +2058,8 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         );
       },
       (error: any) => {
+
+        this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message)
@@ -2219,6 +2223,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       });
     } else {
       // return;
+      this.commonService.setMagicModeLoaderListener(true);
       this.backendService.updateAPI(fieldData).subscribe(
         (fieldResult: any) => {
           console.log(
@@ -2284,6 +2289,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               // "viewMapId": "00000001",
               // query: [['_id', 'in', [this.completeViewMap._id]]],
             };
+            this.commonService.setMagicModeLoaderListener(true);
             this.backendService.updateAPI(viewMapData).subscribe(
               (result) => {
                 console.log('!! response from updateAPI', result);
@@ -2300,6 +2306,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.commonService.setUpdate(this.completeViewMap.view);
               },
               (error) => {
+                this.commonService.setMagicModeLoaderListener(false);
                 this.snackBar.openFromComponent(
                   ToasterComponent,
                   showAPIStatus([], error.error.message)
@@ -2322,6 +2329,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           // this.notifyMain();
         },
         (error: any) => {
+          this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,
             showAPIStatus([], error.error.message)

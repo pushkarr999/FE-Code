@@ -24,8 +24,18 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   dropdownValue!: any;
   valueIndex!: number;
   keyToMap: keyof IValueOptions = 'key';
+  isChecked: boolean=false
+    searchQuery!: string;
+    filteredOptions: any;
   ngOnInit() {
     this.findMatchingLabel(this.element.fValue)
+    this.filteredOptions = this.element.valueOptions;
+    this.filteredOptions.forEach((obj:any)=>obj.hidden=false)
+    
+  }
+  onOptionSelect(selectedKey: any) {
+    this.dropdownValue = selectedKey;
+    this.onChange(selectedKey); // Notify the change if using ControlValueAccessor
   }
 
   getObjectById(id: string) {
@@ -49,12 +59,19 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
     console.log('Dropdown cta called', event);
 
     console.log('$id fvalue', this.element.fValue, event.value);
-
-    this.element.fValue = event.value;
+    this.element.fValue = this.getKeyByLabel(event.value)
+    // this.element.fValue = event.value;
     this.findMatchingLabel(this.element.fValue)
 
     this.onChange(this.element.fValue);
   }
+  getKeyByLabel(label: string): string | undefined {
+    const matchedOption = this.element.valueOptions?.find(
+      (option: IValueOptions) => option.label === label
+    );
+    return matchedOption ? matchedOption.key : undefined;
+  }
+  
   findMatchingLabel(input:any){
     const matchedOption = this.element.valueOptions?.find(
       (option: IValueOptions) =>
@@ -101,4 +118,48 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
+  filterOptions(event: MouseEvent) : any {
+    const query = this.searchQuery.toLowerCase();
+  
+    // Ensure that valueOptions exists before trying to filter
+    if (this.element.valueOptions && this.searchQuery !='') {
+      // Filter options based on the search query
+      this.filteredOptions = this.element.valueOptions.map((option: any) => {
+        const matches = option.label.toLowerCase().includes(query);
+        
+        // Set the 'hidden' property to true for non-matching options
+        return {
+          ...option, 
+          hidden: !matches
+        };
+      });
+    }
+    else if(this.searchQuery == ''){
+      this.filteredOptions = this.filteredOptions.map((option:any) => {
+        return {
+         ...option, 
+          hidden: false
+        };
+      } )
+    }
+  }
+
+
+  inputClicked(event:MouseEvent) {
+    console.log('inputClicked')
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+
+  onClose(){
+    this.searchQuery =''
+    //clearing filters on options
+    this.filteredOptions = this.filteredOptions.map((option:any) => {
+      return {
+       ...option, 
+        hidden: false
+      };
+    } )
+  }
 }

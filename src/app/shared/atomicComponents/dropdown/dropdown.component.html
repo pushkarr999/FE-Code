@@ -97,6 +97,7 @@
         [disabled]="!element.canEdit || magicModeEnabled"
         [(ngModel)]="dropdownValue"
         (opened)="callAPI(element)"
+        (closed)="onClose()"
         (selectionChange)="callDropDownCta($event, element)"
         [placeholder]="
           element.placeHolder != undefined ? element.placeHolder + '' : ''
@@ -113,17 +114,23 @@
       <!-- Customize the display of the selected option -->
       <mat-select-trigger *ngIf="dropdownValue && element['1240'].valRepresentation==42" class="matSelectTrigger">
         <!-- Conditionally display the icon if available -->
-        <mat-icon *ngIf="1" [svgIcon]="dropdownValue" style="width: 1rem; height: 1rem; ">
+        <mat-icon [svgIcon]="dropdownValue" style="width: 1rem; height: 1rem; min-width: 1rem !important; ">
         </mat-icon>
         {{ dropdownValue }}
       </mat-select-trigger>
 
 
         <!-- searchbar -->
-
-        <!-- <mat-option>
-        <input type="text" placeholder="Search..." [(ngModel)]="searchQuery" (ngModelChange)="filterOptions()" />
-      </mat-option> -->
+         <div class="searchBox" (click)="inputClicked($event)">
+        <div *ngIf="element['1240'].valRepresentation == 42" class="searchOption" (click)="inputClicked($event)" disableRipple  (click)="$event.stopPropagation()">
+        <mat-icon
+          *ngIf="1"
+          class="searchIcon"
+          [svgIcon]="'search'"
+        ></mat-icon>
+        <input type="text" class="searchInput" placeholder="Search" [(ngModel)]="searchQuery" (ngModelChange)="filterOptions($event)" (click)="inputClicked($event)" />
+      </div>
+    </div>
 
         <mat-option
           *ngIf="element?.valueOptions?.length == 0 && !isLoading && isError"
@@ -155,10 +162,11 @@
         </div>
 
         <!-- for dropdown with icon -->
-        <div *ngIf="element.valueOptions && element['1240'].valRepresentation==42" class="dropDownIconContainer">
-          <div *ngFor="let data of element.valueOptions">
-            <mat-option [value]="data[keyToMap]" *ngIf="data.label != ''">
-              <div class="dropDownIconWithLabel">
+        <!-- [ngStyle]="{'min-height': data.hidden? '0px !important': ''}" -->
+        <div *ngIf="element.valueOptions && element['1240'].valRepresentation==42" class="dropDownIconContainer" >
+          <div *ngFor="let data of filteredOptions">
+            <mat-option [value]="data[keyToMap]" *ngIf="data.label != ''" [ngClass]="data.hidden?'hide':''" >
+              <div class="dropDownIconWithLabel" >
                 <mat-icon
                   class="iconInDropdown"
                   [svgIcon]="data.key"

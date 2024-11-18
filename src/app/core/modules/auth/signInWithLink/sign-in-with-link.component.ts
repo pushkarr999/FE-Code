@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -33,6 +33,11 @@ export class SignInWithLinkComponent {
 
   isEmailInvalid: boolean = false;
   isLoading: boolean = false;
+
+  @HostListener('window:keydown.enter', ['$event'])
+  onEnter() {
+    this.signInWithLink(this.emailElement,this.isEmailInvalid);
+  }
 
   ngOnInit(): void {
     // this.callLoginApi();

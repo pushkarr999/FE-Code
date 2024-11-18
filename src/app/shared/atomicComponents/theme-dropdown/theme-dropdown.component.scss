@@ -251,6 +251,7 @@
 .label {
   font-size: 12px !important;
   color: #4e4f4f;
+  cursor: pointer !important;
 }
 .optionClass {
   height: 48px !important;
@@ -312,4 +313,56 @@
   height: 16px !important;
   width: 128px !important;
   border-radius: 4px !important;
+  cursor:pointer !important;
+}
+.radio-style-option {
+  display: flex;
+  align-items: center;
+}
+
+.radio-icon {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #2196F3; /* Unchecked color */
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.radio-icon.checked {
+  background-color: #2196F3; /* Checked fill color */
+  border: none;
+}
+
+.searchOption{
+  padding-left:12px ;
+  padding-right:12px;
+  height: 30px !important;
+  display: flex;
+  
+}
+
+.searchInput:focus-visible{
+  outline: none !important;
+}
+.searchInput{
+  font-size: 0.75rem;
+  color: #6c757d;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  height: 20px !important;
+  width: 144px !important;
+  padding-left: 28px !important;
+  border: 1px;border: 1px solid #ADB5BD;
+  border-radius: 4px;
+}
+
+.searchIcon{
+  width: 12px;
+  left: 20px;
+  position: absolute !important;
+}
+.hide{
+  min-height: 0px !important;
+  height: 0px !important;
 }

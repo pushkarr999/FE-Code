@@ -49,6 +49,7 @@ export class DropdownComponent
   @Input() resourceId: string = '';
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
 
+  filteredOptions: any [] = [];
   searchQuery!: string;
   keyToMap: keyof IValueOptions = 'key';
   isError: boolean = false;
@@ -63,6 +64,13 @@ export class DropdownComponent
 
   @ViewChild('dropdown') dropdown!: MatSelect;
   ngOnInit(): void {
+    console.log('$dropdown oninitss');
+    console.log('filtered options before',structuredClone(this.element.valueOptions))
+    // search bar filtered search
+    this.filteredOptions = structuredClone(this.element.valueOptions as any);
+    this.filteredOptions.forEach(obj => obj.hidden = false);
+    console.log('filtered options after',structuredClone(this.element.valueOptions))
+
     if (this.element._id == '00001645') {
       console.log(
         '$check ',
@@ -470,5 +478,48 @@ export class DropdownComponent
     }
   }
 
-  filterOptions() {}
+    filterOptions(event: MouseEvent) : any {
+      const query = this.searchQuery.toLowerCase();
+    
+      // Ensure that valueOptions exists before trying to filter
+      if (this.element.valueOptions && this.searchQuery !='') {
+        // Filter options based on the search query
+        this.filteredOptions = this.element.valueOptions.map((option: any) => {
+          const matches = option.label.toLowerCase().includes(query);
+          
+          // Set the 'hidden' property to true for non-matching options
+          return {
+            ...option, 
+            hidden: !matches
+          };
+        });
+      }
+      else if(this.searchQuery == ''){
+        this.filteredOptions = this.filteredOptions.map((option:any) => {
+          return {
+          ...option, 
+            hidden: false
+          };
+        } )
+      }
+    }
+
+
+    inputClicked(event:MouseEvent) {
+      console.log('inputClicked')
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+
+    onClose(){
+      this.searchQuery =''
+      //clearing filters on options
+      this.filteredOptions = this.filteredOptions.map((option:any) => {
+        return {
+        ...option, 
+          hidden: false
+        };
+      } )
+    }
 }

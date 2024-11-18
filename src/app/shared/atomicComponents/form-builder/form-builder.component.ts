@@ -2795,7 +2795,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
     } else {
       data = { ...oldValue, ...convertArrayToObject(newValue) };
     }
-    console.log('Selected element db config in updateApi ', data);
+    console.log('Selected element db config in updateApi ', data,item,item.fValue);
     const dataKeys = Object.keys(data);
     dataKeys.forEach((key) => {
       if (isNotPresent(data[key])) {
@@ -2832,13 +2832,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       }
     }
 
-    console.log('This is the payload', updateData, selectedElementDbConfig);
+    console.log('This is the payloads', structuredClone(oldValue),structuredClone(newValue),structuredClone(item));
     this.isLoading = true;
     this.backendService.updateAPI(updateData).subscribe(
       (result: any) => {
         console.log('UPDATE API RESULTS ', result);
-        const updatedData = flattenObj(result.data);
-        this.oldValue = newValue;
+        // const updatedData = flattenObj(result.data);
+        this.oldValue = structuredClone(newValue)
         this.isLoading = false;
         console.log(
           'formValue ',
