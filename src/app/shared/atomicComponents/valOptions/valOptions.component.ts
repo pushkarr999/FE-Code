@@ -8,27 +8,13 @@ import {
   inject,
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import {
-  DisplayGrid,
-  GridType,
-  CompactType,
-  GridsterConfig,
-} from 'angular-gridster2';
-import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
-import {
-  CdkDragDrop,
-  CdkDropList,
-  CdkDragPreview,
-  CdkDrag,
-  CdkDragHandle,
-  moveItemInArray,
-} from '@angular/cdk/drag-drop';
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ToasterComponent } from '../toaster/toaster.component';
 import { Router } from '@angular/router';
 
@@ -38,32 +24,17 @@ import { Router } from '@angular/router';
   styleUrls: ['./valOptions.component.scss'],
 })
 export class ValOptionsComponent implements OnInit, AfterViewInit {
-  // elementData: any = {}
   constructor(
     private snackBar: MatSnackBar,
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
-    private commonService: CommonService,
-    private backendService: BackendService,
+    private commonService: CommonService
   ) {}
 
-  labels: { id: number; label: string; key: string; edit: boolean }[] = [
-    // { id:1, label: "Option 1", key:"hi", edit: false},
-    // { id:2, label: "Option 2", key:"hi", edit: false},
-    // { id:3, label: "Option 3", key:"hi", edit: false},
-    // { id:4, label: 'Option 4', key: 'key4', edit: false },
-    // { id:5, label: 'Option 5', key: 'key5', edit: false },
-    // { id:6, label: 'Option 6', key: 'key6', edit: false },
-    // { id:7, label: 'Option 7', key: 'key7', edit: false },
-    // { id:8, label: 'Option 8', key: 'key8', edit: false },
-    // { id:9, label: 'Option 9', key: 'key9', edit: false },
-    // { id:10, label: 'Option 10', key: 'key10', edit: false },
-    // { id:11, label: 'Option 11', key: 'key11', edit: false },
-    // { id:12, label: 'Option 12', key: 'key12', edit: false },
-  ];
+  labels: { id: number; label: string; key: string; edit: boolean }[] = [];
 
-  valueType: string = 'integer';
+  valueType!: number;
   isBodyLoading!: boolean;
   isLoading: Boolean = true;
   @ViewChild('scrollMe') private scrollMe!: ElementRef;
@@ -143,39 +114,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     _id: '00000303',
     fieldviews_id: '00001303',
     stroke: false,
-    // TEXT2: {
-    //   valRepresentation: 0,
-    //   visible: {
-    //     isVisible: true,
-    //   },
-    //   layout: {
-    //     x: 0,
-    //     y: 0,
-    //     rows: 1,
-    //     cols: 2,
-    //   },
-    //   label: 'Text',
-    //   key: 'Text123',
-    //   theme: {
-    //     display: 'flex',
-    //     'align-items': 'center',
-    //     height: '100%',
-    //   },
-    // },
-    // "close": {
-    //   valRepresentation: 7,
-    //   isVisible: {
-    //     '1400': true
-    //   },
-    //   fValue:'modalcross',
-    //   layout:{
-    //     x:8,
-    //     y:0,
-    //     rows:1,
-    //     cols:2
-    //   },
-    //   key: 'close'
-    //    }
   };
   footerPolicy: { [key: string]: any } = {
     layout: {
@@ -217,134 +155,9 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     stroke: false,
   };
 
-  headerAndFooterGridsterOptions: GridsterConfig = {
-    gridType: GridType.Fixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: this.noOfColumns,
-    maxCols: this.noOfColumns,
-    minRows: 1,
-    maxRows: 1,
-    maxItemCols: this.noOfColumns,
-    minItemCols: 1,
-    maxItemRows: 100,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: this.headerFooterRowHeight,
-    fixedColWidth: 10,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: true,
-    },
-    resizable: {
-      enabled: true,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.OnDragAndResize,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
-  bodyGridsterOptions: GridsterConfig = {
-    gridType: GridType.Fixed,
-    compactType: CompactType.None,
-    margin: 0,
-    outerMargin: true,
-    outerMarginTop: null,
-    outerMarginRight: null,
-    outerMarginBottom: null,
-    outerMarginLeft: null,
-    useTransformPositioning: true,
-    mobileBreakpoint: 2,
-    minCols: 10,
-    maxCols: 10,
-    minRows: 1,
-    maxRows: 1,
-    maxItemCols: 10,
-    minItemCols: 1,
-    maxItemRows: 100,
-    minItemRows: 1,
-    maxItemArea: 50000,
-    minItemArea: 1,
-    defaultItemCols: 1,
-    defaultItemRows: 1,
-    fixedRowHeight: 8,
-    fixedColWidth: 48,
-    keepFixedHeightInMobile: false,
-    keepFixedWidthInMobile: false,
-    scrollSensitivity: 10,
-    scrollSpeed: 20,
-    enableEmptyCellClick: false,
-    enableOccupiedCellDrop: true,
-    enableEmptyCellContextMenu: true,
-    enableEmptyCellDrop: true,
-    enableEmptyCellDrag: false,
-    emptyCellDragMaxCols: 50,
-    emptyCellDragMaxRows: 50,
-    ignoreMarginInRow: false,
-    draggable: {
-      enabled: true,
-    },
-    resizable: {
-      enabled: true,
-    },
-    swap: true,
-    pushItems: true,
-    disablePushOnDrag: false,
-    disablePushOnResize: false,
-    pushDirections: { north: true, east: true, south: true, west: true },
-    pushResizeItems: false,
-    displayGrid: DisplayGrid.Always,
-    disableWindowResize: false,
-    disableWarnings: false,
-    scrollToNewItems: false,
-  };
-
   ngOnInit(): void {
     console.log('elementdata', this.elementData);
-    //get labels from localstorage
-    // const storedLabels = localStorage.getItem('labels');
-    // if (storedLabels) {
-    //   this.labels = JSON.parse(storedLabels);
-    // }
 
-    //setTimeout(() => {
-    //  this.getViewMap('00000002');
-    //}, 2000);
-    // this.pageListener = this.commonService
-    //   .getPageListener()
-    //   .subscribe((data) => {
-    //     this.viewMap = this.commonService.getViewDetails().viewMap;
-    //     this.viewMapId = this.commonService.getViewDetails().viewMapId;
-    //     console.log('get page listener ', data);
-    //     this.getViewMap('00000002');
-    //   });
     if (this.router.url.includes('magic=true')) {
       this.magicModeEnabled = true;
     } else {
@@ -356,6 +169,14 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
       key: string;
       edit: boolean;
     }> = [];
+
+    //store the value type in the variable for later use
+    if (
+      this.elementData != undefined &&
+      this.elementData.valueType != undefined
+    ) {
+      this.valueType = this.elementData.valueType;
+    }
 
     if (
       this.elementData != undefined &&
@@ -376,155 +197,20 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         }
       }
     }
-    // const exisitingLabels = this.elementData.valOptions?.map(
-    //   (item: { label: string; key: string }, index: number) => {
-    //     // if (Object.keys(item).length != 0) {
-    //     return {
-    //       id: index + 1, // Assign a count-numbered id starting from 1
-    //       label: item.label, // Keep the existing label
-    //       key: item.key, // Keep the existing key
-    //       edit: false, // Add the edit property with value false
-    //     };
-    //     // }
-    //   }
-    // );
+
     this.labels = exisitingLabels ? exisitingLabels : [];
     console.log(
       'element data in pop up component',
       exisitingLabels,
-      this.labels,
+      this.labels
     );
   }
   ngAfterViewInit(): void {
     setTimeout(() => {
-      const screenWidth = this.popupContainer?.nativeElement?.offsetWidth;
-      const screenHeight =
-        this.popupContainer?.nativeElement?.offsetHeight - 80;
-      const columnWidth = screenWidth / this.noOfColumns;
-      const noOfRows = screenHeight / this.fixedRowHeight;
-
-      this.setHeaderOptions(columnWidth);
-      this.setBodyOptions(noOfRows, columnWidth);
       this.headerPolicy = structuredClone(this.headerPolicy);
       this.bodyPolicy = structuredClone(this.bodyPolicy);
       this.footerPolicy = structuredClone(this.footerPolicy);
     }, 20);
-    // if(this.popupContainer.nativeElement&& this.popupContainer.nativeElement.offsetWidth){
-
-    //   }
-  }
-
-  setHeaderOptions(colWidth: number) {
-    this.headerAndFooterGridsterOptions = {
-      gridType: GridType.Fixed,
-      compactType: CompactType.None,
-      margin: 0,
-      outerMargin: true,
-      outerMarginTop: null,
-      outerMarginRight: null,
-      outerMarginBottom: null,
-      outerMarginLeft: null,
-      useTransformPositioning: true,
-      mobileBreakpoint: 2,
-      minCols: this.noOfColumns,
-      maxCols: this.noOfColumns,
-      minRows: 1,
-      maxRows: 1,
-      maxItemCols: this.noOfColumns,
-      minItemCols: 1,
-      maxItemRows: 100,
-      minItemRows: 1,
-      maxItemArea: 50000,
-      minItemArea: 1,
-      defaultItemCols: 1,
-      defaultItemRows: 1,
-      fixedRowHeight: this.headerFooterRowHeight,
-      fixedColWidth: colWidth,
-      keepFixedHeightInMobile: false,
-      keepFixedWidthInMobile: false,
-      scrollSensitivity: 10,
-      scrollSpeed: 20,
-      enableEmptyCellClick: false,
-      enableOccupiedCellDrop: true,
-      enableEmptyCellContextMenu: true,
-      enableEmptyCellDrop: true,
-      enableEmptyCellDrag: false,
-      emptyCellDragMaxCols: 50,
-      emptyCellDragMaxRows: 50,
-      ignoreMarginInRow: false,
-      draggable: {
-        enabled: true,
-      },
-      resizable: {
-        enabled: true,
-      },
-      swap: true,
-      pushItems: true,
-      disablePushOnDrag: false,
-      disablePushOnResize: false,
-      pushDirections: { north: true, east: true, south: true, west: true },
-      pushResizeItems: false,
-      displayGrid: DisplayGrid.OnDragAndResize,
-      disableWindowResize: false,
-      disableWarnings: false,
-      scrollToNewItems: false,
-    };
-  }
-  setBodyOptions(noOfRows: number, colWidth: number) {
-    this.bodyGridsterOptions = {
-      gridType: GridType.Fixed,
-      compactType: CompactType.None,
-      margin: 0,
-      outerMargin: true,
-      outerMarginTop: null,
-      outerMarginRight: null,
-      outerMarginBottom: null,
-      outerMarginLeft: null,
-      useTransformPositioning: true,
-      mobileBreakpoint: 2,
-      minCols: this.noOfColumns,
-      maxCols: this.noOfColumns,
-      minRows: noOfRows,
-      maxRows: noOfRows,
-      maxItemCols: this.noOfColumns,
-      minItemCols: 1,
-      maxItemRows: 100,
-      minItemRows: 1,
-      maxItemArea: 50000,
-      minItemArea: 1,
-      defaultItemCols: 1,
-      defaultItemRows: 1,
-      fixedRowHeight: this.fixedRowHeight,
-      fixedColWidth: colWidth,
-      keepFixedHeightInMobile: false,
-      keepFixedWidthInMobile: false,
-      scrollSensitivity: 10,
-      scrollSpeed: 20,
-      enableEmptyCellClick: false,
-      enableOccupiedCellDrop: true,
-      enableEmptyCellContextMenu: true,
-      enableEmptyCellDrop: true,
-      enableEmptyCellDrag: false,
-      emptyCellDragMaxCols: 50,
-      emptyCellDragMaxRows: 50,
-      ignoreMarginInRow: false,
-      draggable: {
-        enabled: false,
-      },
-      resizable: {
-        enabled: false,
-      },
-      swap: true,
-      pushItems: true,
-      disablePushOnDrag: false,
-      disablePushOnResize: false,
-      pushDirections: { north: true, east: true, south: true, west: true },
-      pushResizeItems: false,
-      displayGrid: DisplayGrid.Always,
-      disableWindowResize: false,
-      disableWarnings: false,
-      scrollToNewItems: false,
-    };
   }
 
   action() {
@@ -532,12 +218,6 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     this.editMode = false;
     this.editCount = 0;
 
-    if (this.valueType == 'string') {
-    }
-    if (this.valueType == 'integer') {
-    }
-    if (this.valueType == 'boolean') {
-    }
     // localStorage.setItem('labels', JSON.stringify(this.labels));
     if (this.labels.length > 0) {
       this.commonService.setCodeUpdate(this.labels);
@@ -561,26 +241,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         },
       });
     }
-
     console.log('>>>>>>>>', this.bodyPolicy);
-
-    // console.log('footer policy ..', this.footerPolicy);
-
-    // console.log('>>>>>>>>', this.bodyPolicy);
-
-    // if (this.elementData.elementType == 6) {
-    //   // save
-
-    //   let newCode = this.bodyPolicy['00000123'].fValue;
-    //   console.log('updated code', newCode);
-
-    //   this.dialogRef.close();
-    //   // this.commonService.setCodeUpdate(JSON.stringify(newCode));
-    //   this.commonService.setCodeUpdate(newCode);
-    // } else if (this.elementData.elementType == 7) {
-    //   // delete
-    //   this.dialogRef.close(this.elementData.fType);
-    // }
   }
 
   addLabel(label: any) {
@@ -612,7 +273,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidEditKey = false;
         console.log(
           'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel,
+          this.invalidEditLabel
         );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -771,7 +432,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   drop(
     event: CdkDragDrop<
       { id: number; label: string; key: string; edit: boolean }[]
-    >,
+    >
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }

@@ -32,6 +32,8 @@ export const VISIBILITY_ENUM = {
   LABEL: 1,
   LABEL_WITH_COLON_AND_VALUE: 2,
   VALUE: 3,
+  LABEL_WITH_VALUE_AND_CAPTION: 4,
+  VALUE_WITH_CAPTION: 5,
 };
 export const SELECTED_ELEMENT_TYPE_ENUM: EnumInterface = {
   0: 'DONT_SHOW_FIELDS_AND_FIELDVIEWS',
@@ -462,6 +464,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   0: [
     {
       fType: 1,
+      valueType: 1,
       // key: 'FORM1' + Math.random() * 10000000,
       dbConfig: {
         source: 'navbars',
@@ -488,6 +491,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     // filter
     {
       fType: 2,
+      valueType: 2,
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -520,6 +524,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     // saved queries
     {
       fType: 3,
+      valueType: 3,
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -545,6 +550,12 @@ export const NEW_FIELDS_DATA: DataInterface = {
   3: [
     {
       fType: 0,
+      valueType: 0,
+      //fixed valOptions for boolean type
+      valueOptions: [
+        { key: true, label: 'True' },
+        { key: false, label: 'False' },
+      ],
       dbConfig: {
         source: 'fields',
         idex: false,
@@ -568,6 +579,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   4: [
     {
       fType: 5,
+      valueType: 1,
       dbConfig: {
         source: 'fields',
         idex: false,
@@ -591,6 +603,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   5: [
     {
       fType: 4,
+      valueType: 3,
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -614,6 +627,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   6: [
     {
       fType: 6,
+      valueType: 8,
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -637,6 +651,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   7: [
     {
       fType: 7,
+      valueType: 9,
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -660,6 +675,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   8: [
     {
       fType: 8,
+      valueType: 9,
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -729,6 +745,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   11: [
     {
       fType: 11,
+      valueType: 1,
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -890,6 +907,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     },
   ],
 
+  //this is for existing fields
   15: [
     {
       isVisible: true,

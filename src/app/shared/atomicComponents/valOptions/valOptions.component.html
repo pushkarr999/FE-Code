@@ -1,14 +1,16 @@
 <div #popupContainer class="popupContainer">
-  <!-- <div>
-  <app-ui-builder #popupHeader class="popupHeader" [bgColor]="'#EAF1F8'"
-      [gridsterOptions]="headerAndFooterGridsterOptions" [gridsterPolicy]="headerPolicy"></app-ui-builder>
-  </div> -->
-
   <div class="popupHeader">
     <div [ngClass]="magicModeEnabled ? 'headerContainer' : 'ucHeaderContainer'">
       <!-- <app-label-text [item]="headerPolicy"></app-label-text> -->
-      <span [ngClass]="magicModeEnabled ? 'popup-title' : 'uc-popup-title'"
+      <span
+        *ngIf="valueType != 0"
+        [ngClass]="magicModeEnabled ? 'popup-title' : 'uc-popup-title'"
         >Selection</span
+      >
+      <span
+        *ngIf="valueType == 0"
+        [ngClass]="magicModeEnabled ? 'popup-title' : 'uc-popup-title'"
+        >Labels</span
       >
       <!-- <mat-icon
         *ngIf="magicModeEnabled"
@@ -75,9 +77,6 @@
     #dropList="cdkDropList"
     [cdkDropListData]="labels"
   >
-    <!-- <app-ui-builder #popupBody [bgColor]="'#484C50'" [gridsterOptions]="bodyGridsterOptions"
-      [gridsterPolicy]="bodyPolicy" [inputValue]="inputValue"></app-ui-builder> -->
-
     <div *ngFor="let oneLabel of labels; let i = index">
       <div
         [ngClass]="{ editing: oneLabel.edit && editCount == 1 }"
@@ -159,12 +158,6 @@
               },
             }"
           ></app-magic-button>
-          <!-- <mat-icon
-          *ngIf="!oneLabel.edit"
-          class="editIcon"
-          svgIcon="edit"
-          (click)="editLabel(oneLabel)"
-        ></mat-icon> -->
 
           <app-magic-button
             *ngIf="!oneLabel.edit && magicModeEnabled"
@@ -295,6 +288,7 @@
     </div>
 
     <div
+      *ngIf="valueType != 0"
       class="popupInput"
       [ngClass]="{ invalid: isInvalidInput, invalidInput: invalidLabel }"
     >
@@ -423,7 +417,8 @@
           type="text"
           class="keyEdit"
           [(ngModel)]="keyEdit"
-          [ngClass]="{ invalidKey: invalidEditKey }"
+          [disabled]="valueType == 0"
+          [ngClass]="{ invalidKey: invalidEditKey, disabled: valueType == 0 }"
         />
       </div>
     </div>
@@ -473,9 +468,4 @@
     </div>
     <!-- <app-button [element]="footerPolicy"></app-button> -->
   </div>
-
-  <!-- <div>
-    <app-ui-builder #popupHeader [bgColor]="'white'" class="popupFooter"
-      [gridsterOptions]="headerAndFooterGridsterOptions" [gridsterPolicy]="footerPolicy"></app-ui-builder>
-  </div> -->
 </div>

@@ -22,6 +22,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() rowValue!: any;
   @Input() magicModeEnabled!: boolean;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
+  captionLabel: string = '';
 
   constructor(private commonService: CommonService) {}
 
@@ -29,7 +30,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     console.log(
       'log for checkbox init, checking visibility',
       this.element.visibility,
-      this.element,
+      this.element
     );
 
     //assigning default value for boolean type
@@ -44,13 +45,40 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         this.element.valueOptions[0].key =
           this.element.valueOptions[0].key + this.rowValue['_id'];
     }
+
+    //Set the value of caption label
+    if (
+      this.element['1240'] &&
+      !!this.element['1240'].visibility &&
+      this.element.fType == 0
+    ) {
+      const visibility = this.element['1240'].visibility;
+      const valueOptions = this.element.valueOptions || [
+        { key: true, label: 'True' },
+        { key: false, label: 'False' },
+      ];
+      const isCaptionVisible =
+        visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
+        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+
+      if (isCaptionVisible) {
+        const trueOption = valueOptions.find((option) => option.key == true);
+        const falseOption = valueOptions.find((option) => option.key == false);
+
+        if (this.element.fValue) {
+          this.captionLabel = trueOption?.label ?? 'True';
+        } else {
+          this.captionLabel = falseOption?.label ?? 'False';
+        }
+      }
+    }
   }
   toggleCheckbox(key: string): void {
     console.log(
       'toggle checkbox ',
       key,
       structuredClone(this.element),
-      typeof structuredClone(this.element.fValue),
+      typeof structuredClone(this.element.fValue)
     );
     if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
@@ -73,6 +101,29 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         } else if (typeof this.element.fValue === 'boolean') {
           // Toggle boolean value
           this.element.fValue = !this.element.fValue;
+          //This is for caption label
+          if (this.element['1240'] && !!this.element['1240'].visibility) {
+            const visibility = this.element['1240'].visibility;
+            const valueOptions = this.element.valueOptions || [];
+            const isCaptionVisible =
+              visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
+              visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+
+            if (isCaptionVisible) {
+              const trueOption = valueOptions.find(
+                (option) => option.key === this.element.fValue
+              );
+              const falseOption = valueOptions.find(
+                (option) => option.key === this.element.fValue
+              );
+
+              if (this.element.fValue) {
+                this.captionLabel = trueOption?.label ?? 'True';
+              } else {
+                this.captionLabel = falseOption?.label ?? 'False';
+              }
+            }
+          }
         } else {
           // Set fValue to default if undefined or another type
           this.element.fValue = false;
@@ -95,7 +146,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         'in togglecheckbox',
         this.element.fValue,
         ' element value ',
-        this.element,
+        this.element
       );
 
       this.onChange(this.element.fValue);

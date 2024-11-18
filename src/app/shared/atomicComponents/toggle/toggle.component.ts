@@ -21,7 +21,7 @@ export class ToggleComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
-
+  captionLabel = '';
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
@@ -29,16 +29,62 @@ export class ToggleComponent implements ControlValueAccessor {
     //   this.element.label += ' ';
     //   console.log('yesse', this.element.label);
     // }
-    console.log('$toggle element ', this.element);
-    let toggleValue = this.commonService.getCanvasState(
-      this.element.key as string,
-    );
-    if (!isNotPresent(toggleValue)) {
-      this.element.fValue = toggleValue;
+
+    //!WHAT WAS THIS USED FOR
+    // let toggleValue = this.commonService.getCanvasState(
+    //   this.element.key as string
+    //   );
+    //   console.log('$toggle element ', this.element.fValue);
+    // if (!isNotPresent(toggleValue)) {
+    //   this.element.fValue = toggleValue;
+    // }
+
+    //Set the value of caption label
+    if (this.element['1240'] && !!this.element['1240'].visibility) {
+      const visibility = this.element['1240'].visibility;
+      const valueOptions = this.element.valueOptions || [
+        { key: true, label: 'True' },
+        { key: false, label: 'False' },
+      ];
+      const isCaptionVisible =
+        visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
+        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+
+      if (isCaptionVisible) {
+        const trueOption = valueOptions.find((option) => option.key == true);
+        const falseOption = valueOptions.find((option) => option.key == false);
+
+        if (this.element.fValue) {
+          this.captionLabel = trueOption?.label ?? 'True';
+        } else {
+          this.captionLabel = falseOption?.label ?? 'False';
+        }
+      }
     }
   }
   valueChanged(value: boolean) {
     this.element.fValue = value;
+
+    //This is for caption label
+    if (this.element['1240'] && !!this.element['1240'].visibility) {
+      const visibility = this.element['1240'].visibility;
+      const valueOptions = this.element.valueOptions || [];
+      const isCaptionVisible =
+        visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
+        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+
+      if (isCaptionVisible) {
+        const trueOption = valueOptions.find((option) => option.key === value);
+        const falseOption = valueOptions.find((option) => option.key === value);
+
+        if (value) {
+          this.captionLabel = trueOption?.label ?? 'True';
+        } else {
+          this.captionLabel = falseOption?.label ?? 'False';
+        }
+      }
+    }
+
     this.onChange(value);
     this.commonService.setCanvasState(this.element.key as string, value);
   }

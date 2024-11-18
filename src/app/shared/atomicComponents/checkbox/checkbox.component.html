@@ -4,11 +4,13 @@
       class="Label"
       *ngIf="
         element &&
-        ((element[1240] &&
-          element[1240].visibility !== undefined &&
-          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-          (element.visibility !== undefined &&
-            element.visibility !== VISIBILITY_ENUM['VALUE']))
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
       >{{ element.name
@@ -17,13 +19,13 @@
           element.name &&
           element.name.length > 0 &&
           element &&
-          ((element[1240] &&
-            element[1240].visibility !== undefined &&
+          element[1240] &&
+          element[1240].visibility !== undefined &&
+          (element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+            element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
             element[1240].visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-            (element.visibility !== undefined &&
-              element.visibility ==
-                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
         "
       >
         :
@@ -34,31 +36,31 @@
         element.name.length > 0 &&
         element.help &&
         element &&
-        ((element[1240] &&
-          element[1240].visibility !== undefined &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
           element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          (element.visibility !== undefined &&
-            element.visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
       [svgIcon]="'tooltip'"
       style="height: 18px; width: 12px; align-items: center; display: flex"
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
+
   <div
-    class="checkboxContainer"
     *ngIf="
       element &&
       ((element[1240] &&
         element[1240].visibility !== undefined &&
-        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
         (element.visibility !== undefined &&
-          element.visibility != VISIBILITY_ENUM['LABEL']))
+          element.visibility !== VISIBILITY_ENUM['LABEL']))
     "
   >
-    <ng-container *ngIf="element.fType == 4">
+    <ng-container *ngIf="element.fType == 4" class="checkboxContainer">
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
           <input
@@ -100,13 +102,19 @@
           [ngClass]="!element.canEdit ? 'disabled' : ''"
         ></label>
       </div>
-      <!-- <label
-      [for]="element.key"
-      class="checkboxLabel"
-      [ngClass]="!element.canEdit ? 'disabled' : ''"
-    >
-      {{ element.label }}
-    </label> -->
+      <!-- this is for the caption -->
+      <label
+        class="Label"
+        *ngIf="
+          element &&
+          element[1240] &&
+          element[1240].visibility !== undefined &&
+          (element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'] ||
+            element[1240].visibility == VISIBILITY_ENUM['VALUE_WITH_CAPTION'])
+        "
+        >{{ captionLabel }}</label
+      >
     </ng-container>
   </div>
 </div>

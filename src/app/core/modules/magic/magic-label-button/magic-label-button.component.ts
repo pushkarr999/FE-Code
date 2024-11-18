@@ -26,34 +26,15 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
 
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
-    // this.element=structuredClone(this.element)
     this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
-    // this.valOptions = [
-    //   // { label: 'test11', key: 'test11' },
-    //   // { label: 'test12', key: 'test12' },
-    //   // { label: 'test13', key: 'test13' },
-    //   // { label: 'test14', key: 'test14' },
-    // ];
-    console.log(
-      'elementss',
-      this.element,
-      this.valOptions,
-      this.selectedElement,
-    );
   }
   ngOnChanges(changes: SimpleChanges) {
     // console.log();
     this.valOptions = structuredClone(this.selectedElement.valueOptions || []);
-    console.log(
-      'elementss',
-      this.element,
-      this.valOptions,
-      this.selectedElement,
-    );
   }
   ngOnDestroy(): void {
     if (this.newDataSubscription) {
@@ -63,21 +44,30 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
 
   openValOptions(valOptions: any) {
     let action = 'edit';
+
+    //if it is a boolean type and valOptions are empty then insert manually
+    if (this.selectedElement.valueType == 0 && valOptions.length == 0) {
+      valOptions = [
+        { key: true, label: 'True' },
+        { key: false, label: 'False' },
+      ];
+    }
+
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
       width: '20rem',
-      data: { action, valOptions },
+      data: { action, valOptions, valueType: this.selectedElement.valueType },
     });
   }
   onClickAction() {
-    if (this.selectedElement.fType == 4) {
+    if (this.selectedElement.fType == 4 || this.selectedElement.fType == 0) {
       this.newDataSubscription = this.commonService
         .getCodeUpdate()
         .subscribe((newCode: any) => {
           console.log(
             'Code update...',
             structuredClone(newCode),
-            typeof newCode,
+            typeof newCode
           );
           if (newCode != undefined) {
             console.log('setting selection', newCode);
@@ -90,7 +80,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
                   label: item.label,
                   key: item.key,
                 };
-              },
+              }
             );
             // this.selectedElement.valueOptions = updatedArray;
             this.element.fValue = updatedArray;
