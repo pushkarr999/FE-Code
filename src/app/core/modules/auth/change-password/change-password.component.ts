@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -62,6 +62,12 @@ export class ChangePasswordComponent implements OnInit {
     }
   }
 
+  
+  @HostListener('window:keydown.enter', ['$event'])
+  onEnter() {
+    this.resetPassword(this.newPassword, this.confirmPassword);
+  }
+
   resetPassword(newPassword: FieldInterface, confirmPassword: FieldInterface) {
     if (
       this.arePasswordsDifferent !== true &&
@@ -70,7 +76,6 @@ export class ChangePasswordComponent implements OnInit {
     ) {
       // console.log('password...', newPassword, confirmPassword, typeof newPassword.fValue);
 
-      this.isLoading = true;
       const authData = this.commonService.getAuthDetail();
       const data = {
         password: newPassword.fValue,
@@ -79,6 +84,38 @@ export class ChangePasswordComponent implements OnInit {
         email: authData.email,
         type: authData.type,
       };
+
+
+      if(!this.validatePassword(confirmPassword.fValue)) {
+        console.log('invalid password');
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: `Password doesn't satisfy these conditions`,
+            message:
+              `• Minimum 6 and Maximum 12 Characters \n
+               • Contains 1 uppercase and 1 lowercase letter\n
+               • Contains 1 number \n
+               • Contains 1 special character`,
+            textElipsis:false,
+            element: {
+              theme: {
+                'white-space': 'pre-line',
+                'width': '20rem !important',
+                'line-height': '8px',
+                'padding-top': '0.5rem'
+  
+              }
+            }
+          },
+        });
+        return
+      }
+
+      this.isLoading = true;
       this.backendService.changePassword(data).subscribe(
         (result) => {
           this.isLoading = false;
@@ -113,4 +150,14 @@ export class ChangePasswordComponent implements OnInit {
       );
     }
   }
+  // callLoginApi() {
+  validatePassword(inputStr: string): boolean {
+    return (
+        inputStr.length >= 6 && inputStr.length <= 12 &&
+        /[A-Z]/.test(inputStr) &&
+        /[a-z]/.test(inputStr) &&
+        /[0-9]/.test(inputStr) &&
+        /[!@#$%^&*(),.?":{}|<>]/.test(inputStr)
+    );
+}
 }

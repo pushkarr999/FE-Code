@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -43,7 +43,7 @@ export class OnboardingComponent {
     fValue: '',
     canEdit: true,
     pattern: NAME_PATTERN,
-    error: 'Invalid Name Format',
+    error: 'Name Should be within 25 Characters',
     status: '',
   };
   cnameElement: any = {
@@ -96,6 +96,12 @@ export class OnboardingComponent {
         this.verifyData[0].body.result.orgs[0].orgs_name;
     }
   }
+
+  @HostListener('window:keydown.enter', ['$event'])
+  onEnter() {
+    this.continueApi(this.emailElement, this.isEmailInvalid);
+  }
+
   goBack() {
     this.router.navigate(['/login']);
   }
@@ -165,7 +171,36 @@ export class OnboardingComponent {
     };
     console.log('apiInput for continue api', apiInput);
 
-    console.log('data for register api', this.verifyData);
+    console.log('data for register api', this.verifyData,this.validatePassword(password));
+if(this.unameElement.status == 'VALID' && this.pnumElement.status == 'VALID' ){
+    if(!this.validatePassword(password)) {
+      console.log('invalid password');
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: `Password doesn't satisfy these conditions`,
+          message:
+            `• Minimum 6 and Maximum 12 Characters \n
+             • Contains 1 uppercase and 1 lowercase letter\n
+             • Contains 1 number \n
+             • Contains 1 special character`,
+          textElipsis:false,
+          element: {
+            theme: {
+              'white-space': 'pre-line',
+              'width': '20rem !important',
+              'line-height': '8px',
+              'padding-top': '0.5rem'
+
+            }
+          }
+        },
+      });
+      return
+    }
 
     this.backendService
       .register(apiInput, this.verifyData[1])
@@ -174,6 +209,7 @@ export class OnboardingComponent {
         this.commonService.resetAuthDetail();
         this.router.navigateByUrl('/login');
       });
+    }
   }
   onValueChanged(event: any, element: any) {
     const newValue = event.target.value;
@@ -198,4 +234,14 @@ export class OnboardingComponent {
 
     console.log('Updated form data array:', this.formData);
   }
+
+  validatePassword(inputStr: string): boolean {
+    return (
+        inputStr.length >= 6 && inputStr.length <= 12 &&
+        /[A-Z]/.test(inputStr) &&
+        /[a-z]/.test(inputStr) &&
+        /[0-9]/.test(inputStr) &&
+        /[!@#$%^&*(),.?":{}|<>]/.test(inputStr)
+    );
+}
 }

@@ -24,6 +24,25 @@
   cursor: pointer;
 }
 
+.custom-boolean-chip {
+  display: flex;
+  border: 1px solid var(--chip-border-color);
+  border-radius: 1rem;
+  padding: 0rem 0.75rem;
+  background-color: var(--chip-background-color);
+  height: 100%;
+  overflow: hidden;
+  width: auto;
+  font-size: var(--chip-font-size);
+  font-weight: var(--chip-font-weight);
+  line-height: var(--chip-line-height);
+}
+
+.custom-boolean-chip:hover {
+  background-color: var(--chip-hover-color);
+  cursor: pointer;
+}
+
 .operator {
   width: 100%;
   display: flex;
@@ -35,4 +54,28 @@
 
 p {
   display: contents;
+}
+
+
+.container {
+  display: flex;
+  min-width: 26.5ch;
+  // max-width: 26.5ch;
+  // justify-content: space-between;
+  align-items: start;
+  .Label {
+    // position: fixed;
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-right: 4px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+}
+
+.labelAndIcon {
+  display: flex;
+  min-width: 179px;
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
@@ -40,6 +40,12 @@ export class ForgotPasswordComponent {
   goBack() {
     this.router.navigate(['/login']);
   }
+
+  @HostListener('window:keydown.enter', ['$event'])
+  onEnter() {
+    this.sendVerificationMail(this.emailElement,this.isEmailInvalid);
+  }
+
   sendVerificationMail(emailElement: FieldInterface, isEmailInvalid: boolean) {
     if (this.emailElement.status == 'VALID' && !this.isLoading) {
       this.isLoading = true;

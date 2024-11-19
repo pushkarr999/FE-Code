@@ -1,35 +1,31 @@
-<!-- 
-    visibility 1 >> ALL
-    visibility 2 >> !mainLabel
-    visibility 3 >> !optionsLabel
--->
-
 <div class="radioContainer">
   <div class="labelAndIcon">
     <label
       class="Label"
       *ngIf="
         element &&
-        ((element[1240] &&
-          element[1240].visibility !== undefined &&
-          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-          (element.visibility !== undefined &&
-            element.visibility !== VISIBILITY_ENUM['VALUE']))
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
-      >{{ element.name }} :
+      >{{ element.name }}
       <span
         class="Label"
         *ngIf="
           element.name &&
           element.name.length > 0 &&
           element &&
-          ((element[1240] &&
-            element[1240].visibility == undefined &&
+          element[1240] &&
+          element[1240].visibility !== undefined &&
+          (element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+            element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
             element[1240].visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-            (element.visibility == undefined &&
-              element.visibility ==
-                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
         "
       >
         :
@@ -40,13 +36,13 @@
         element.name.length > 0 &&
         element.help &&
         element &&
-        ((element[1240] &&
-          element[1240].visibility != undefined &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
           element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          (element.visibility != undefined &&
-            element.visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
       [svgIcon]="'tooltip'"
       style="height: 18px; width: 12px; align-items: center; display: flex"
@@ -78,13 +74,11 @@
       class="options"
       [(ngModel)]="element.fValue"
       (change)="valueChanged(element.fValue)"
-      *ngIf="element.fType != 0"
     >
       <mat-radio-group
         class="options"
         [(ngModel)]="element.fValue"
         (change)="valueChanged(element.fValue)"
-        *ngIf="element.fType != 0"
       >
         <!-- for normal radio -->
         <div *ngIf="element[1240].valRepresentation !== 41" class="options">

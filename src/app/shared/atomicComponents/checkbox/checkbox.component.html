@@ -60,27 +60,25 @@
           element.visibility !== VISIBILITY_ENUM['LABEL']))
     "
   >
-    <ng-container *ngIf="element.fType == 4" class="checkboxContainer">
+    <ng-container *ngIf="element.fType == 16" class="checkboxContainer">
       <div *ngFor="let child of element.valueOptions">
         <div class="checkbox-container">
           <input
-            [disabled]="!child.canEdit || magicModeEnabled"
+            [disabled]="magicModeEnabled"
             class="checkboxInput"
             type="checkbox"
             [id]="child.key"
             (click)="toggleCheckbox(child.key)"
-            [(ngModel)]="child.fValue"
+            [(ngModel)]="selectedCheckBoxes[child.key]"
           />
           <label
             [for]="child.key"
             class="checkbox"
-            [ngClass]="!child.canEdit ? 'disabled' : ''"
           ></label>
         </div>
         <label
           [for]="child.key"
           class="checkboxLabel"
-          [ngClass]="!child.canEdit ? 'disabled' : ''"
         >
           {{ child.label }}
         </label>

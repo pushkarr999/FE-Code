@@ -241,9 +241,9 @@ export class AddRecourceModalComponent {
     if (!this.data['isFieldList']) {
       listPayload.fields.listTable['name'] = 1;
       listPayload.fields.listTable['query'] =
-        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`;
+        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
       listPayload.fields.paginator['query'] =
-        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000'`;
+        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
     } else {
       let url = this.router.url;
       const match = url.match(/\/([^\/?#]+)/);

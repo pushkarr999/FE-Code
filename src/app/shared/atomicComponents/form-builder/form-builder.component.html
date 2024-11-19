@@ -393,6 +393,18 @@
                   'TIME_PICKER'
               "
             ></app-timepicker>
+
+            <app-toggle-chip
+              [element]="item"
+              [formControlName]="item.key"
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                item.isVisible &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'TOGGLE_CHIP'
+              "
+            ></app-toggle-chip>
             <!-- <app-code-editor
               [element]="item"
               [magicModeEnabled]="magicModeEnabled"

@@ -482,7 +482,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
           id == '7' ||
           id == '8' ||
           id == '9' ||
-          id == '15'
+          id == '15' || id == '16'
         ) {
           this.dialogFieldDropped = true;
         }
@@ -1721,7 +1721,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       fieldViews['1240']['visibility'] =
         VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'];
       //console.log(item, 'thisisitemman', id, fields, fieldViews, item.action);
-      if (id == '5') {
+      if (id == '5' || id == '16') {
         this.dialogFieldDropped = true;
         this.openValOptionsDialog(fields, fieldViews, item.action);
         console.log('Type in onemptycellform', id, action, item.data);

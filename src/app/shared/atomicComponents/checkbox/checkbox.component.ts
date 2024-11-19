@@ -23,6 +23,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() magicModeEnabled!: boolean;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel: string = '';
+  selectedCheckBoxes:any = {}
 
   constructor(private commonService: CommonService) {}
 
@@ -37,6 +38,24 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
       console.log('defaultvalset');
+    }
+    else if (this.element.fType == 16 && this.element.fValue == null) {
+      this.element.fValue = [];
+      console.log('defaultvalset');
+    }
+
+    //store the selected options
+    if(this.element.fType == 16 && this.element.valueOptions){
+      for(let valOption of this.element.valueOptions){
+        let key:string = valOption.key
+
+        if(this.element.fValue.includes(key)){
+          this.selectedCheckBoxes[key] = true
+        }
+        else{
+          this.selectedCheckBoxes[key] = false
+        }
+      }
     }
 
     this.element = structuredClone(this.element);
@@ -73,13 +92,9 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
       }
     }
   }
+
   toggleCheckbox(key: string): void {
-    console.log(
-      'toggle checkbox ',
-      key,
-      structuredClone(this.element),
-      typeof structuredClone(this.element.fValue)
-    );
+    
     if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
       console.log('defaultvalset');
@@ -135,20 +150,20 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
           applyAffectee(this.element.affectee, this.commonService);
         }
       }
-    } else {
+    } else if(this.element.valueType == 0){
       if (this.element.fValue == undefined) {
-        this.element.fValue == false;
+        this.element.fValue = false;
       }
       this.element.fValue = !this.element.fValue;
-      console.log(
-        'Fvalue of ',
-        this.element.key,
-        'in togglecheckbox',
-        this.element.fValue,
-        ' element value ',
-        this.element
-      );
-
+      this.onChange(this.element.fValue);
+      if (this.element.affectee) {
+        applyAffectee(this.element.affectee, this.commonService);
+      }
+    } else if(this.element.valueType == 16){
+      if (this.element.fValue == undefined) {
+        this.element.fValue = [];
+      }
+      this.element.fValue = !this.element.fValue;
       this.onChange(this.element.fValue);
       if (this.element.affectee) {
         applyAffectee(this.element.affectee, this.commonService);
@@ -157,7 +172,34 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   }
 
   writeValue(input: any) {
-    this.element.fValue = input;
+    console.log("This is the input",input);
+    
+    if(this.element.fType == 0){
+      this.element.fValue = input;
+    }
+    else if(this.element.fType == 16){
+      if(input == null){
+        this.element.fValue = [];
+      }
+      else{
+        if(this.element.valueOptions){
+          for(let valOption of this.element.valueOptions){
+            let key:string = valOption.key
+    
+            if(input.includes(key)){
+              this.selectedCheckBoxes[key] = true
+            }
+            else{
+              this.selectedCheckBoxes[key] = false
+            }
+          }
+        }
+        this.element.fValue = input
+      }
+    }
+    else{
+      this.element.fValue = input
+    }
   }
 
   onChange = (input: any) => {};

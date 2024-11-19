@@ -213,11 +213,54 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     }, 20);
   }
 
-  action() {
+  action() : void {
     this.currentEditLabel.edit = false;
     this.editMode = false;
     this.editCount = 0;
 
+    //saving if already typed in input box and pressed save button
+    let duplicateFlag = this.checkDuplicates(this.label)
+    if(this?.label != null && this.label.length > 0 && duplicateFlag == null ){
+      const newLabel = {
+        id: this.labels.length + 1,
+        label: this.label,
+        key: this.label,
+        edit: false
+      };
+      this.labels.push(newLabel);
+      this.label = '';
+    }
+    else if(duplicateFlag == 'key'){
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Duplicate Key',
+          message:
+            'This name is already exists as a Key in an option, Try giving the option a different name.',
+          source: 'valOptions',
+        },
+      });
+      return
+    }
+    else if(duplicateFlag == 'label'){
+      this.snackBar.openFromComponent(ToasterComponent, {
+        duration: 5000,
+        horizontalPosition: 'start',
+        verticalPosition: 'bottom',
+        data: {
+          isError: true,
+          title: 'Duplicate Label',
+          message:
+            'This name is already exists as a Label in an option, Try giving the option a different name.',
+          source: 'valOptions',
+        },
+      });
+      return
+    }
+    
     // localStorage.setItem('labels', JSON.stringify(this.labels));
     if (this.labels.length > 0) {
       this.commonService.setCodeUpdate(this.labels);
@@ -476,5 +519,26 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     if (!isNotPresent(item.cta) && !this.magicModeEnabled) {
       this.commonService.callCta(item);
     }
+  }
+
+  checkDuplicates(input: string): string | null {
+    // Normalize the input to string (case-insensitive)
+    const normalizedInput = String(input).toLowerCase();
+  
+    for (const item of this.labels) {
+      // Normalize label and key to string (case-insensitive)
+      const normalizedLabel = String(item.label).toLowerCase();
+      const normalizedKey = String(item.key).toLowerCase();
+  
+      // Check if the input matches the label or key
+      if (normalizedLabel === normalizedInput) {
+        return 'label';
+      }
+      if (normalizedKey === normalizedInput) {
+        return 'key';
+      }
+    }
+  
+    return null; // Return null if no match is found
   }
 }

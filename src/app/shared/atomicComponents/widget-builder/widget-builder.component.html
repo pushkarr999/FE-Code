@@ -5,7 +5,7 @@
   style="height: 100%; width: 100%"
   [ngClass]="isError ? 'shiftUp' : ''"
 ></div>
-<div
+<!-- <div
   class="cardData"
   *ngIf="
     widgetTypeId == '00000003' &&
@@ -38,13 +38,15 @@
       {{ widgetOptions.seperator }}
     </div>
   </div>
-</div>
+</div> -->
 <!-- <ng-template #elseBlock>
   <div>
     NA
   </div>
 </ng-template> -->
-<div class="noDataFound" *ngIf="isError">No Data Found</div>
+<div class="noDataFound  "  [ngStyle]="{top:dataFetched?'-100%':'0'}" *ngIf="isError || widgetOptions?.series?.data?.length==0">No Data Found</div>
 <div *ngIf="isLoading" class="overlayContainer">
   <div class="overlayLoader"></div>
 </div>
+
+{{widgetOptions?.series?.data?.length==0}}

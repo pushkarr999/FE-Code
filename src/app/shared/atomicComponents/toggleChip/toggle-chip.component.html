@@ -4,8 +4,81 @@
     </div>
 </mat-chip> -->
 
-<div class="custom-chip" (click)="callCta(element)" [customStyle]="element">
+<div *ngIf="element.fType != 0" class="custom-chip" (click)="callCta(element)" [customStyle]="element">
   <div class="operator">
     <p>{{ element.fValue }}</p>
   </div>
 </div>
+
+
+<div class="container">
+  <div class="labelAndIcon">
+    <label
+      class="Label"
+      *ngIf="
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      >{{ element.name }}
+      <span
+        class="Label"
+        *ngIf="
+          element.name &&
+          element.name.length > 0 &&
+          element &&
+          element[1240] &&
+          element[1240].visibility !== undefined &&
+          (element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+            element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+            element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+        "
+      >
+        :
+      </span></label
+    ><mat-icon
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element.help &&
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+  <div
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['LABEL']))
+    "
+  >
+
+    <div *ngIf="element.fType == 0" class="custom-boolean-chip" (click)="toggleChip(element)" [customStyle]="element">
+      <div class="operator">
+        <p>{{ captionLabel }}</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+

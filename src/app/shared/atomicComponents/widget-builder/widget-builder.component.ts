@@ -42,6 +42,7 @@ export class WidgetBuilderComponent
   @Input() widgetInformation!: any;
   @Input() isError: boolean = false;
 
+  dataFetched: boolean = false;
   apiSuccessCount: number = 0;
   resizeTimeout!: ReturnType<typeof setTimeout>;
   ctaListener!: Subscription;
@@ -431,7 +432,8 @@ export class WidgetBuilderComponent
     };
 
     readData.fields[this.widgetData.key] = 1;
-
+    const currentDate = new Date();
+    const timeZoneOffset = currentDate.getTimezoneOffset();
     let parameter = `[${matchingWidget?.parameters
       ?.map((item: any) => `'${item}'`)
       .join(',')}]`;
@@ -444,7 +446,7 @@ export class WidgetBuilderComponent
 
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
     readData.fields['query'] =
-      `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}'`;
+      `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}' and timeZone eq ${timeZoneOffset}`;
     console.log('Second Read Mock Payload', readData, matchingWidget);
     let options = matchingWidget?.options;
     console.log('$$ output of second read', options);
@@ -469,6 +471,7 @@ export class WidgetBuilderComponent
           // this.option = this.widgetData.options;
           this.option = this.unstringifyFormatter(options);
           console.log('1727444159 ', this.option);
+          this.widgetOptions=this.option
 
           if (
             typeof this.option?.series == 'object' &&
@@ -477,6 +480,8 @@ export class WidgetBuilderComponent
             console.log('Series is object and data is empty');
             throw new Error('Widget options undefined');
           } else {
+          this.dataFetched=true
+
             this.widget.setOption(this.option);
             this.isError = false;
           }

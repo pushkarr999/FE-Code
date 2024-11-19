@@ -7,10 +7,11 @@ export const ONE_SECS_IN_MS = 1000;
 export const LINK_EXPIRY_TIME = 900000;
 export const EMAIL_PATTERN =
   '^[a-zA-Z]{1,}[.+_-]{0,1}[a-zA-Z0-9]{1,}@[a-zA-Z]{1,}[.+_-]{1}[a-zA-Z]{2,}[.+_-]{0,1}[a-zA-Z]{0,3}$';
-export const NAME_PATTERN = '^[a-zA-z ]{3,50}$';
+export const NAME_PATTERN = '^[a-zA-z ]{3,25}$';
 export const ORG_PATTERN = '^[a-zA-Z0-9. ]{3,25}$';
 export const COUNTRY_CODE_PATTERN = '^[+]([0-9]{1,3}-)?([0-9]{1,4})$';
-export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
+// export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{6,11}$';
+export const MOBILE_NUM_PATTERN = '^[1-9]{1}[0-9]{9}$';
 
 export const VIEW_MAP_TYPE: EnumInterface = {
   0: 'NAVBAR',
@@ -149,6 +150,12 @@ export const VALUE_TYPE_ENUM: EnumInterface = {
   1: 'integer',
   2: 'float',
   3: 'string',
+  4: 'array_of_string',
+  5: 'object',
+  6: 'any',
+  7: 'array_of_integer',
+  8: 'array_of_float',
+  9: 'array_of_object'
 };
 
 export const GRID_TYPES: EnumInterface = {
@@ -637,7 +644,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 20,
+        valRepresentation: 28,
         visible: {
           isVisible: true,
         },
@@ -651,7 +658,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   7: [
     {
       fType: 7,
-      valueType: 9,
+      valueType: 3,
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -675,7 +682,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
   8: [
     {
       fType: 8,
-      valueType: 9,
+      valueType: 4,
       dbConfig: {
         source: 'devices',
         idex: false,
@@ -907,6 +914,90 @@ export const NEW_FIELDS_DATA: DataInterface = {
     },
   ],
 
+  17: [
+    {
+      fType: 17,
+      valueType: 1,
+      dbConfig: {
+        source: 'devices',
+        idex: false,
+        dbType: 0,
+      },
+      // visibility: 1,
+      expr: {
+        user: '',
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        visibility: 1,
+
+        valRepresentation: 16,
+
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  18: [
+    {
+      fType: 18,
+      valueType: 1,
+      dbConfig: {
+        source: 'devices',
+        idex: false,
+        dbType: 0,
+      },
+      // visibility: 1,
+      expr: {
+        user: '',
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        visibility: 1,
+
+        valRepresentation: 17,
+
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
+  16: [
+    {
+      fType: 16,
+      valueType: 4,
+      dbConfig: {
+        source: 'devices',
+        idex: false,
+        dbType: 0,
+      },
+      // visibility: 1,
+      expr: {
+        user: '',
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        visibility: 1,
+
+        valRepresentation: 39,
+
+        layout: {
+          rows: 1,
+          cols: 1,
+        },
+      },
+    },
+  ],
   //this is for existing fields
   15: [
     {
@@ -1050,7 +1141,7 @@ export const ACCORDION_FIELDS: DataInterface = {
   existingField: true,
 };
 export const FORM_FIELDS: DataInterface = {
-  newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15'],
+  newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15','16','17','18'],
   components: [],
   existingField: true,
 };
@@ -1075,11 +1166,11 @@ export const GROUPBY_FIELDS: DataInterface = {
 
 //! GIVE THE ID IN THE ARRAY AND NOT THE TYPE
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
-  list: [[], ['15'], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
+  list: [[], ['15'], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18]],
   detail: [
     ['0', '1', '4'],
-    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15'],
-    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16','17','18'],
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   search: [[], ['14', '15'], [0, 7, 4]],
   navbar: [['3'], ['12', '15'], [12]],
@@ -1289,6 +1380,7 @@ export const NEW_FIELD_LIST: any = [
     defaultDisabled: true,
     help: 'Datetime',
   },
+  
   {
     id: 5,
     icon: 'selection',
@@ -1412,6 +1504,24 @@ export const NEW_FIELD_LIST: any = [
     defaultDisabled: true,
     id: 15,
   },
+  {
+    icon: 'selection',
+    help: 'Multiple Selection',
+    defaultDisabled: true,
+    id: 16,
+  },
+  {
+    icon: 'datetime',
+    help: 'Date',
+    defaultDisabled: true,
+    id: 17,
+  },
+  {
+    icon: 'datetime',
+    help: 'Time',
+    defaultDisabled: true,
+    id: 18,
+  },
 ];
 
 export const VIEWS: Array<string> = ['list', 'detail', 'search', 'navbar'];
@@ -1464,10 +1574,27 @@ export const REV_TYPE_ENUM = {
   MANY2ONE: 7,
   MANY2MANY: 8,
   LINK: 9,
+  MULTI_SELECTION:16,
+  DATE:17,
+  TIME:18,
   COLLECTION: 12,
   PARENT_TAB: 101,
   ACCORDION: 105,
 };
+
+export const REV_VALUETYPE_ENUM = {
+  BOOLEAN: 0,
+  INTEGER: 1,
+  FLOAT: 2,
+  STRING: 3,
+  ARRAY_OF_STRING:4,
+  OBJECT:5,
+  ANY:6,
+  ARRAY_OF_INTEGER:7,
+  ARRAY_OF_FLOAT:8,
+  ARRAY_OF_OBJECT:9
+};
+
 export const rowsBasedOnValRepresentation: any = {
   // 11: { useValOptions: false, rows: 3 }, // For valRepresentation 11, use rows=3
   // 12: { useValOptions: false, rows: 6 }, // For valRepresentation 12, use rows=6

@@ -164,7 +164,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     margin: 0,
     float: true,
     minRow: 1,
-    maxRow: 6,
+    maxRow: 10,
     acceptWidgets: false,
     draggable: {
       handle: '.drag',
@@ -406,7 +406,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Value Options',
       placeholder: 'Add Options',
       //valueOptions should be visible for boolean type and selection type
-      visibleType: [0, 4],
+      visibleType: [0, 4, 16],
       valRepresentation: 32,
       canEdit: false,
       fIcon: 'valOptionEdit',
@@ -453,7 +453,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Help text',
       valRepresentation: 11,
       canEdit: true,
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
     {
       key: 'systemField',
@@ -462,7 +462,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       valRepresentation: 19,
       canEdit: false,
       visibility: 2,
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
     //below code can temporarily be commented in case of wrong data passed due to expression builder
     {
@@ -484,7 +484,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fType: 8,
       elementType: 8,
       placeHolder: 'Select a Role',
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
     {
       key: 'access.control',
@@ -495,7 +495,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       fType: 8,
       elementType: 8,
       placeHolder: 'Select a Role',
-      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      visibleType: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
     },
   ];
 

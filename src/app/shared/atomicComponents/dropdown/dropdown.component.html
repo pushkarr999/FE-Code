@@ -98,7 +98,7 @@
         [(ngModel)]="dropdownValue"
         (opened)="callAPI(element)"
         (closed)="onClose()"
-        (selectionChange)="callDropDownCta($event, element)"
+        (selectionChange)="selectionChange($event, element)"
         [placeholder]="
           element.placeHolder != undefined ? element.placeHolder + '' : ''
         "

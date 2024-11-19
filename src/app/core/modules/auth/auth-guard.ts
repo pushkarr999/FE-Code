@@ -27,7 +27,7 @@ export class AuthGuard implements CanActivate {
     const rememberMe = localStorage.getItem('rememberMe');
     let token = this.commonService.getAccessToken();
     const url = state.url;
-    console.log('url ', url, rememberMe, typeof rememberMe);
+    console.log('urll ', url, rememberMe, typeof rememberMe,state,route);
 
     if (rememberMe == 'true') {
       console.log('localStorage ', rememberMe);
@@ -47,6 +47,10 @@ export class AuthGuard implements CanActivate {
       } else {
         this.router.navigate(['/main']);
       }
+    }
+    //if logged in in another tab and refreshed in another tab which was not logged in, navigate to main if token is present
+    else if(url == '/login' && token != undefined) {
+      this.router.navigate(['/main'])
     }
 
     if (authUrls.includes(url)) {

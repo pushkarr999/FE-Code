@@ -90,7 +90,7 @@
 
 <div class="rendererBody" [id]="policy._id + 'rendererBody'">
   <div [id]="policy._id + 'body'" class="grid-stack" [ngStyle]="{overflow:'hidden' 
-    ,'grid-template-areas':widgetData?.theme?.area
+    ,'grid-template-areas':isCard&&widgetData?.series?.data?.length!=0 ? widgetData?.theme?.area:''
   }"
   [ngClass]="isCard?'cardBody':''"
 
@@ -99,10 +99,10 @@
       <ng-container *ngFor="let item of getObjectValues(element.body); let i = index">
 
         <div class="grid-stack-item field"
-        [attr.gs-x]=" isCard?dynamicLayout[dynamicLayoutIndex][i].x:item['1240'].layout"
-        [attr.gs-y]="isCard?dynamicLayout[dynamicLayoutIndex][i].y:item['1240'].layout.y"
-        [attr.gs-w]="isCard?dynamicLayout[dynamicLayoutIndex][i].w:item['1240'].layout.cols" [attr.gs-h]="
-          calculateHeight(isCard?dynamicLayout[dynamicLayoutIndex][i].h:item['1240'].layout.rows, item._id + policy._id) || 10
+        [attr.gs-x]=" item['1240'].layout"
+        [attr.gs-y]="item['1240'].layout.y"
+        [attr.gs-w]="item['1240'].layout.cols" [attr.gs-h]="
+          calculateHeight(item['1240'].layout.rows, item._id + policy._id) || 10
         " [attr.widgetId]="item._id + policy._id" [attr.gs-id]="item.fieldviews_id" [id]="item._id"
         *ngIf="item && item['1240']">
           <div class="grid-stack-content widgetBuilder" *ngIf="
@@ -118,7 +118,7 @@
 
           </div>
 
-          <app-icon *ngIf="showIcon&&
+          <app-icon *ngIf="
             item.key != undefined &&
             item['1240'].valRepresentation != undefined &&
             item.isVisible &&
@@ -138,14 +138,14 @@ widgetData?.series?.data">
         <div class="cardValues"
               [ngStyle]="{'grid-area':'param'+index}">
           <!-- [customStyle]="item" -->
-          <div [ngStyle]="{  color: widgetData.series.data[index].color
-              ? widgetData.series.data[index].color
+          <div *ngIf="widgetData?.theme?.showLabel" [ngStyle]="{  color: widgetData.series.data[index].labelColor
+              ? widgetData.series.data[index].labelColor
               : '',
               'font-size':'16px',
           }">
             {{ item.name }}
           </div>
-          <div [ngStyle]="{
+          <div   [ngStyle]="{
               color: widgetData.series.data[index].color
                 ? widgetData.series.data[index].color
                 : '',
@@ -154,14 +154,24 @@ widgetData?.series?.data">
             }">
             {{ item.value }}
           </div>
-          <div [ngStyle]="{  color: widgetData.series.data[index].color
-              ? widgetData.series.data[index].color
+          <div *ngIf="widgetData?.theme?.showTime " [ngStyle]="{  color: widgetData.series.data[index].timeColor
+              ? widgetData.series.data[index].timeColor
               : '',
                 'font-size':'16px',
             }">
             {{ item.time }}
           </div>
         </div>
+
+        <app-icon [ngStyle]="{'grid-area':'icon'}" *ngIf="widgetData?.theme?.showIcon &&
+        cardElement.key != undefined &&
+        cardElement['1240'].valRepresentation != undefined &&
+        cardElement.isVisible &&
+        VAL_REPRESENTATION[cardElement['1240'].valRepresentation] == 'ICON'
+      " [resourceId]="widgetId" [canvasId]="canvasId" [element]="cardElement['1240']"></app-icon>
+      </ng-container>
+      <ng-container *ngIf="widgetData?.series?.data?.length==0">
+        <div class="noDataFound"> No Data Found </div>
       </ng-container>
     </ng-container>
   </div>

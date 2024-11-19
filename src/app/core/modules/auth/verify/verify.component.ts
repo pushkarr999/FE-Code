@@ -94,7 +94,8 @@ export class VerifyComponent implements OnInit {
     clearTimeout(this.LinkExpiryTimeout);
     this.LinkExpiryTimeout = setTimeout(() => {
       this.linkExpired = true;
-      this.resendButton.canEdit = false;
+      // this.resendButton.canEdit = false;
+      this.router.navigateByUrl('login')
     }, LINK_EXPIRY_TIME);
   }
 
@@ -144,31 +145,37 @@ export class VerifyComponent implements OnInit {
                 'localstorage getitem status',
                 localStorage.getItem('accessToken'),
               );
-              if (localStorage.getItem('rememberMe')) {
-                if (localStorage.getItem('rememberMe') == 'true') {
-                  if (localStorage.getItem('accessToken')) {
-                    console.log('uniqueOrgList: ', orgs);
-                    // link='/chooseOrg'
+              const rememberMe = localStorage.getItem('rememberMe');
+              const accessToken = localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
+
+              if (rememberMe) {
+                if (rememberMe === 'true' && accessToken) {
+                  console.log('uniqueOrgList:', orgs);
+                  this.commonService.setOrgList(orgs);
+
+                  // Navigate based on orgs length
+                  const targetRoute = orgs.length === 1 ? 'main' : 'chooseOrg';
+                  this.router.navigateByUrl(targetRoute);
+
+                } else if (rememberMe === 'false') {
+                  if (accessToken) {
+                    console.log('uniqueOrgList:', orgs);
                     this.commonService.setOrgList(orgs);
-                    this.router.navigateByUrl('chooseOrg'); //!Uncomment this
-                  } else {
-                    console.log('access token is not available');
-                    this.router.navigateByUrl('login');
-                  }
-                } else if (localStorage.getItem('rememberMe') == 'false') {
-                  if (sessionStorage.getItem('accessToken')) {
-                    console.log('uniqueOrgList: ', orgs);
-                    // link='/chooseOrg'
-                    this.commonService.setOrgList(orgs);
-                    this.router.navigateByUrl('chooseOrg');
+
+                    // Navigate based on orgs length
+                    const targetRoute = orgs.length === 1 ? 'main' : 'chooseOrg';
+                    this.router.navigateByUrl(targetRoute);
+
                   } else if (!this.router.url.includes('verify?')) {
-                    console.log('access token is not available');
+                    console.log('Access token is not available');
                     this.router.navigateByUrl('login');
                   }
+                } else {
+                  console.log('Access token is not available');
+                  this.router.navigateByUrl('login');
                 }
               } else {
                 console.log('RememberMe not found, redirecting to login page');
-
                 this.router.navigateByUrl('login');
               }
             } else if (result.body.result.state == 1) {

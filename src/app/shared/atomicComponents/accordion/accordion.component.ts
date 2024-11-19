@@ -1617,7 +1617,7 @@ export class AccordionComponent implements AfterViewInit {
       console.log(item, 'thisisitemman');
       if (id == '12') {
         this.openNavDialog(fields, fieldViews, id);
-      } else if (id == '5') this.openDialog(fields, fieldViews, item.action);
+      } else if (id == '5' || id == '16') this.openDialog(fields, fieldViews, item.action);
       else {
         this.createFields(fields, fieldViews);
       }

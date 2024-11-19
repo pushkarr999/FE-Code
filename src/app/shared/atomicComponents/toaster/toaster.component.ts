@@ -15,6 +15,7 @@ export class ToasterComponent implements OnInit {
     private snackBarRef: MatSnackBar,
   ) {}
   ngOnInit(): void {
+    if(this.data?.textElipsis){
     if (this.data.title.length > 30) {
       this.data.title = this.data.title.slice(0, 30) + '...';
     }
@@ -23,6 +24,7 @@ export class ToasterComponent implements OnInit {
         this.data.message = this.data.message.slice(0, 160) + '...';
       }
     }
+  }
   }
   closeToaster() {
     if (this.snackBarRef) {

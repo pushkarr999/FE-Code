@@ -17,6 +17,7 @@ import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import {
+  findObjectWithValRepresentation,
   insertOptionsAndDataIntoWidget,
   isNotPresent,
 } from 'src/app/utilities/helpers';
@@ -53,43 +54,43 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   listeningGridEvents!: boolean;
   showIcon: boolean = true;
   isCard: boolean = false;
-
-  dynamicLayout: any[] = [
-    [
-      {
-        x: 0,
-        y: 0,
-        w: 12,
-        h: 5,
-      },
-      {
-        x: 12,
-        y: 0,
-        w: 5,
-        h: 5,
-      },
-    ],
-    [
-      {
-        x: 0,
-        y: 0,
-        w: 12,
-        h: 2,
-      },
-      {
-        x: 0,
-        y: 2,
-        w: 12,
-        h: 2,
-      },
-    ],
-  ];
-  dynamicLayoutIndex: number = 1;
+  cardElement!: FieldInterface
+  // dynamicLayout: any[] = [
+  //   [
+  //     {
+  //       x: 0,
+  //       y: 0,
+  //       w: 12,
+  //       h: 5,
+  //     },
+  //     {
+  //       x: 12,
+  //       y: 0,
+  //       w: 5,
+  //       h: 5,
+  //     },
+  //   ],
+  //   [
+  //     {
+  //       x: 0,
+  //       y: 0,
+  //       w: 12,
+  //       h: 2,
+  //     },
+  //     {
+  //       x: 0,
+  //       y: 2,
+  //       w: 12,
+  //       h: 2,
+  //     },
+  //   ],
+  // ];
+  // dynamicLayoutIndex: number = 1;
   constructor(
     private commonService: CommonService,
     private renderer: Renderer2,
     private _backendService: BackendService,
-  ) {}
+  ) { }
   getObjectValues(obj: any): any[] {
     // return policy as array
     if (obj != undefined) {
@@ -98,6 +99,44 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     } else {
       return [];
     }
+  }
+  adjustCardLayout(layout: string, noOfParams: number): void {
+    console.log('$adjustCardLayout ', layout);
+    if (layout != undefined) {
+      const layoutArray = this.parseInputString(layout);
+      console.log('$adjustCardLayout ', layoutArray, noOfParams, this.widgetInformation.name);
+      layoutArray.forEach((layoutRow:any,layoutRowIndex:any)=>{
+        let newLayoutRow:any=[]
+        layoutRow.forEach((layoutCell:any,layoutCellIndex:number)=>{
+          // console.log('$layoutCell', layoutCell, layoutCellIndex);
+          if(!this.hasNumberGreaterThan(layoutCell,noOfParams)){
+            newLayoutRow.push(layoutCell)
+          }
+        })
+        console.log('$newLayoutRow ',newLayoutRow,this.widgetInformation.name);
+        layoutArray[layoutRowIndex]=newLayoutRow
+      })
+      console.log('$newLayoutRow ',layoutArray);
+    }
+  }
+   hasNumberGreaterThan(input:any, threshold:number):boolean {
+    // Extract numbers from the string using regex
+    const matches = input.match(/\d+/g); // Finds all sequences of digits in the string
+    if (!matches) return false; // Return false if no numbers are found
+  
+    // Check if any of the numbers is greater than the threshold
+    return matches.some((num:any) => parseInt(num, 10) >= threshold);
+  }
+  parseInputString(input: string) {
+    // Step 1: Match strings inside single quotes and store them as an array
+    const matches = input.match(/'([^']+)'/g); // Finds all single-quoted substrings
+    if (!matches) return []; // Return empty array if no matches found
+
+    // Step 2: Remove quotes and split each substring into components
+    const cleanedMatches = matches.map(match => match.slice(1, -1)); // Remove single quotes
+    const finalResult = cleanedMatches.map(subString => subString.split(' ')); // Split into arrays
+
+    return finalResult;
   }
 
   setBodyHeight() {
@@ -121,7 +160,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     //   this.dynamicLayoutIndex=Math.floor(Math.random() * 3)
     //   console.log('Math.floor(Math.random() * 3) ',this.dynamicLayoutIndex);
     // }, 10000)
-
+    this.cardElement = findObjectWithValRepresentation(this.element.body, '1240', 7, [])[0]
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
@@ -204,7 +243,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   callReadWidget(matchingWidget: any) {
     console.log('$callReadWidget ', matchingWidget);
 
-   
+
 
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -224,6 +263,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     let resourceId = `[${matchingWidget?.resourceId
       ?.map((item: any) => `'${item}'`)
       .join(',')}]`;
+    console.log("TIme range parameter", matchingWidget?.timeRange)
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
     readData.fields['query'] =
       `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
@@ -237,7 +277,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     const currentDate = new Date();
     const timeZoneOffset = currentDate.getTimezoneOffset();
-    // readData.fields['query'] += `and timeZoneOffset eq ${timeZoneOffset}`
+    readData.fields['query'] += ` and timeZone eq ${timeZoneOffset}`
     console.log('Second Read Mock Payload', readData, matchingWidget);
 
     this._backendService.readWidget(readData).subscribe(
@@ -251,6 +291,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         this.widgetData = structuredClone(
           read.body.result.data[matchingWidget['widgetField']['key']],
         );
+        this.adjustCardLayout(this.widgetData?.theme?.area, this.widgetData?.series?.data?.length)
         this.commonService.setWidgetOptions(this.widgetData, this.widgetId);
         this.renderOptions();
         console.log(
@@ -328,6 +369,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       } else {
         this.isLoading = false;
         this.widgetData = options;
+        if (
+          this.widgetInformation.widgettypes_id === '00000003' &&
+          this.widgetData.series.data.length > 1
+        ) {
+          this.showIcon = false;
+        }
         this.renderOptions();
       }
     }, 500);
@@ -489,7 +536,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           event: Event,
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
-        ) => {},
+        ) => { },
       );
       this.gridHeader.on(
         'dragstart',
@@ -564,7 +611,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           event: Event,
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
-        ) => {},
+        ) => { },
       );
       this.gridBody.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);

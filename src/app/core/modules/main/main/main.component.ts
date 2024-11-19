@@ -84,6 +84,10 @@ export class MainComponent {
 
   ngOnInit() {
     console.log('main component init', this.router);
+
+        this.commonService.setUserVerified(false);
+
+
     // this.openExpressionBuilder();
     // const userDetails: UserDetailInterface = {
     //   roleId: '00000002',

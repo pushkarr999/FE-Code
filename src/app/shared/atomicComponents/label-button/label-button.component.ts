@@ -86,6 +86,8 @@ export class LabelButtonComponent implements ControlValueAccessor {
 
   openValOptions(valOptions: any, placeHolder: string) {
     let action = 'edit';
+    console.log("Open ValOptions");
+        
     this.dialog.open(ValOptionsComponent, {
       height: '41.3rem',
       width: '20rem',
