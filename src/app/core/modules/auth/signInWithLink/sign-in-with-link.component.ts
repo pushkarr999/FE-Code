@@ -40,6 +40,7 @@ export class SignInWithLinkComponent {
   }
 
   ngOnInit(): void {
+    this.commonService.resetAuthDetail();
     // this.callLoginApi();
   }
   goBack() {

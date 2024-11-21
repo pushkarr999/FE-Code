@@ -135,6 +135,7 @@ export class LoginComponent implements OnInit {
           );
         },
         (error) => {
+          console.log(error,'arror');
           this.isLoading = false;
           this.snackbar.openFromComponent(
             ToasterComponent,
@@ -194,6 +195,7 @@ export class LoginComponent implements OnInit {
           });
       },
       (error: any) => {
+        console.log(error, 'arror2');
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus([], error.error.message, 'login'),

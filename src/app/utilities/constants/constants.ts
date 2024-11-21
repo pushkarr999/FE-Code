@@ -87,6 +87,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   40: 'THEME_DROPDOWN',
   41: 'RADIO_BUTTON_WITH_ICON',
   42: 'DROPDOWN_WITH_ICON',
+  43:'TIME_MENU'
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,

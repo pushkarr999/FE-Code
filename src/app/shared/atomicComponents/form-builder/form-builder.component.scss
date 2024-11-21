@@ -67,9 +67,13 @@
   max-width: 100%;
 }
 
+.emptyForm{
+  height: calc(100% - 4rem) !important;
+}
+
 .formClass {
   border: 0ch;
-  height: 90% !important;
+  height: calc(100% - 2rem);
 }
 
 ::ng-deep .grid-stack-placeholder > .placeholder-content {

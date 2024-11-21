@@ -135,7 +135,7 @@ widgetData?.series?.data">
         [attr.gs-w]="dynamicLayout[dynamicLayoutIndex][index].w" [attr.gs-h]="dynamicLayout[dynamicLayoutIndex][index].h" [attr.widgetId]="item._id + policy._id" [attr.gs-id]="item.fieldviews_id" [id]="item._id" -->
 
       <!-- grid-stack-item field  -->
-        <div class="cardValues"
+        <div class="cardValues" [ngClass]="getClasses('param'+index)"
               [ngStyle]="{'grid-area':'param'+index}">
           <!-- [customStyle]="item" -->
           <div *ngIf="widgetData?.theme?.showLabel" [ngStyle]="{  color: widgetData.series.data[index].labelColor

@@ -5,7 +5,7 @@ import {
   OverlayRef,
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import { Component, ComponentRef } from '@angular/core';
+import { Component, ComponentRef, HostListener } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CustomTooltipComponent } from 'src/app/shared/atomicComponents/customTooltip/custom-tooltip.component';
@@ -163,11 +163,14 @@ export class MainComponent {
                 element._id,
               );
             }
+            
             this.commonService.setNavigationKey(element.key as string);
           } else {
+            console.log("Logging tabId navigation key",queryParams,this.commonService.getNavigationKey())
             queryParams = {
               ...queryParams,
-              tabId: this.commonService.getNavigationKey(),
+              // tabId: this.commonService.getNavigationKey(),
+              tabId:queryParams?.collectionId
             };
           }
 
@@ -311,6 +314,20 @@ export class MainComponent {
 
     this.getViewMap('');
   }
+
+  @HostListener('window:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'm') {
+      event.preventDefault(); // Prevent default browser action
+      if(this.magicModeEnabled){
+        this.closeMagicMode()
+      }
+      else{
+        this.openMagicMode();
+      }
+    }
+  }
+  
   setBreadCrumb(
     element: any,
     url: any,
@@ -953,6 +970,7 @@ export class MainComponent {
                   ...queryParam,
                   tabId: this.firstElement._id,
                 };
+                console.log("Logging element key before setting nav key",this.firstElement.key)
                 this.commonService.setNavigationKey(
                   this.firstElement.key as string,
                 );

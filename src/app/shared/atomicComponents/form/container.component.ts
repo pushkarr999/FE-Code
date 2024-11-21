@@ -457,7 +457,7 @@ export class ContainerComponent {
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
 
-        if (element) {
+        if (element && !(id == '1' && obj.element.id == 'components')) {
           //Mouse over/leave event
           const mouseOverHandler = (event: MouseEvent) =>
             this.onMouseOver(event, element);

@@ -318,9 +318,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         canEdit: true,
       },
       {
-        key: 6,
+        key: 38,
         label: 'Checkbox',
-        valRepresentation: 6,
+        valRepresentation: 38,
         canEdit: true,
       },
     ],
@@ -339,9 +339,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         canEdit: true,
       },
       {
-        key: 6,
+        key: 38,
         label: 'Checkbox',
-        valRepresentation: 6,
+        valRepresentation: 38,
         canEdit: true,
       },
     ],
@@ -360,9 +360,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         canEdit: true,
       },
       {
-        key: 6,
+        key: 38,
         label: 'Checkbox',
-        valRepresentation: 6,
+        valRepresentation: 38,
         canEdit: true,
       },
     ],
@@ -381,9 +381,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         canEdit: true,
       },
       {
-        key: 6,
+        key: 38,
         label: 'Checkbox',
-        valRepresentation: 6,
+        valRepresentation: 38,
         canEdit: true,
       },
     ],
@@ -402,9 +402,9 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         canEdit: true,
       },
       {
-        key: 6,
+        key: 38,
         label: 'Checkbox',
-        valRepresentation: 6,
+        valRepresentation: 38,
         canEdit: true,
       },
     ],
@@ -1862,12 +1862,13 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
     // this.filteredList = tempList;
   }
+
   setProperty(value: any, key: string) {
     console.log('visible', value, key);
     this.element[key] = value;
     if (value == 8 && !this.element.fIcon) {
       // this.element = { ...this.element, fIcon: 'onlineDot' };
-      this.element.fIcon = 'onlineDot';
+      // this.element.fIcon = 'onlineDot';
 
       console.log('appended something in element', key, value, this.element);
       // this.element['1240'].fIcon = 'onlineIcon';

@@ -120,6 +120,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     private snackBar: MatSnackBar,
   ) {}
   ngOnInit(): void {
+    
     this.widgetPolicies = this.commonService.getWidgetPolicies();
     console.log('$Widget policies: ', this.widgetPolicies);
 
@@ -147,6 +148,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ngOnDestroy(): void {
     this.addWidgetListener?.unsubscribe();
     this.ctaSubscription?.unsubscribe();
+    this.commonService.setCanvasState(
+      this.element.key as string,
+      false,
+    );
   }
 
   ngAfterViewInit(): void {

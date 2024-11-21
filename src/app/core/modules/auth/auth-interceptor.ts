@@ -40,6 +40,7 @@ export class AuthInterceptorService implements HttpInterceptor {
             type: 'refreshToken',
             orgs_id: orgId,
           };
+          if(refreshToken!= undefined){
           return this.authService.getAccessTokenFromRefresh(tokenData).pipe(
             switchMap((newToken) => {
               // Clone the original request and add the new token
@@ -70,7 +71,11 @@ export class AuthInterceptorService implements HttpInterceptor {
               this.router.navigate(['/login']);
               return throwError(err);
             }),
-          );
+          )}
+          else {
+          // If the error is not a 401, just pass it along
+          return throwError(error);
+          }
         } else {
           // If the error is not a 401, just pass it along
           return throwError(error);

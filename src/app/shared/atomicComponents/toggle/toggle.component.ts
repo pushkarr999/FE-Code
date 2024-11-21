@@ -25,6 +25,7 @@ export class ToggleComponent implements ControlValueAccessor {
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
+    // this.commonService.setCanvasState(this.element.key as string,false)
     // if (!this.element.label?.endsWith(' ')) {
     //   this.element.label += ' ';
     //   console.log('yesse', this.element.label);

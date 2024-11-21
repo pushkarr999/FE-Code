@@ -186,16 +186,31 @@ export class CommonService {
   }
 
   setWidgetPolicies(policies: any) {
+    
+    
     for (let obj in policies) {
-      if (this.widgetPolicies[obj] == undefined) {
+      if (policies === undefined) {
+        console.log("Resetting widgetPolicies to undefined");
+        this.widgetPolicies[obj] = undefined;
+        return;
+      }
+      console.log("$Objj", obj);
+      if (this.widgetPolicies[obj] === undefined) {
         this.widgetPolicies[obj] = policies[obj];
       }
+      else if(this.widgetPolicies[obj] != policies[obj]){
+      console.log("Differences detected in widgetPolicies",this.widgetPolicies[obj], policies[obj])
+      this.widgetPolicies[obj] = policies[obj];
+      }
     }
+    console.log("$Setting policies set", policies,policies.length, this.widgetPolicies);
   }
-
+  
   getWidgetPolicies() {
+    console.log("$Getting policies", this.widgetPolicies);
     return this.widgetPolicies;
   }
+  
   setViewInformation(
     fields: FieldInterface[],
     fieldView: FieldInterface[],

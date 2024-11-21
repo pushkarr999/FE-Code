@@ -2481,7 +2481,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
               'id'
             );
             if (componentData[componentId as string][0].fType == '101') {
-              node.h = 5;
+              node.h = 1;
             }
           }
 

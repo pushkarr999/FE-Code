@@ -1,0 +1,84 @@
+<button mat-button [matMenuTriggerFor]="menu">Open Menu</button>
+
+<mat-menu #menu="matMenu" class="custom-menu" [overlapTrigger]="false" panelClass="custom-panel-class">
+  <div class="menu-container" (click)="$event.stopPropagation()">
+    <mat-tab-group>
+      <mat-tab label="Absolute">
+        <div class="tab-content">Absolute Content</div>
+      </mat-tab>
+      <mat-tab label="Relative">
+        <div class="tab-content">
+          <div class="grid">
+            <div class="grid-row">
+                <p>Minutes</p>
+              <button mat-button>1</button>
+              <button mat-button>3</button>
+              <button mat-button>5</button>
+              <button mat-button>15</button>
+              <button mat-button>30</button>
+              <button mat-button>45</button>
+            </div>
+            <div class="grid-row">
+                <p>Hours</p>
+              <button mat-button>1</button>
+              <button mat-button>2</button>
+              <button mat-button>3</button>
+              <button mat-button>6</button>
+              <button mat-button>8</button>
+              <button mat-button>12</button>
+            </div>
+            <div class="grid-row">
+                <p>Days</p>
+              <button mat-button>1</button>
+              <button mat-button>2</button>
+              <button mat-button>3</button>
+              <button mat-button>4</button>
+              <button mat-button>5</button>
+              <button mat-button>6</button>
+            </div>
+            <div class="grid-row">
+                <p>Weeks</p>
+                <button mat-button>1</button>
+              <button mat-button>2</button>
+              <button mat-button>4</button>
+              <button mat-button>6</button>
+              <div></div>
+              <div></div>
+             
+            </div>
+            <div class="grid-row">
+                <p>Months</p>
+              <button mat-button>3</button>
+              <button mat-button>6</button>
+              <button mat-button>12</button>
+              <button mat-button>15</button>
+              <div></div>
+              <div></div>
+              
+            </div>
+          </div>
+          <div class="input-group">
+            <mat-form-field>
+              <mat-label>Duration</mat-label>
+              <input matInput type="number" min="1" max="9999" placeholder="Up to 4 digits">
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Unit of time</mat-label>
+              <mat-select>
+                <mat-option value="minutes">Minutes</mat-option>
+                <mat-option value="hours">Hours</mat-option>
+                <mat-option value="days">Days</mat-option>
+                <mat-option value="weeks">Weeks</mat-option>
+                <mat-option value="months">Months</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="actions">
+            <button mat-button>Clear</button>
+            <button mat-raised-button color="primary">Apply</button>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</mat-menu>

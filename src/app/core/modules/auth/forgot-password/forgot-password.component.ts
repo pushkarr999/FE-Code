@@ -35,6 +35,7 @@ export class ForgotPasswordComponent {
   isLoading: boolean = false;
 
   ngOnInit(): void {
+    this.commonService.resetAuthDetail();
     // this.callLoginApi();
   }
   goBack() {

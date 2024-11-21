@@ -306,6 +306,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       if (params['magic'] != undefined) {
         this.isMagicModeEnabled = params['magic'];
       }
+      // console.log("Params key in detail view while setting navigation key",params['key'])
       if (params['key'] !== undefined) {
         this.navigationKey = params['key'];
         this.commonService.setNavigationKey(params['key']);
@@ -403,6 +404,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    console.log("Widgets viewmap per card in common while destroying detail view",this.widgetsViewMapPerCardInCommon )
+    for(let obj in this.widgetsViewMapPerCardInCommon){
+      this.widgetsViewMapPerCardInCommon[obj]=undefined;
+    }
+    // this.commonService.setWidgetPolicies(this.widgetsViewMapPerCardInCommon)
     if (this.socketConnected)
       this.socketService.leaveRoom(
         this.collection + this.resourceId,
@@ -1011,9 +1017,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           this.commonService.setWidgetData(this.widgetDataPerIdInCommon);
           //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
-          this.commonService.setWidgetPolicies(
-            this.widgetsViewMapPerCardInCommon
-          );
+          // this.commonService.setWidgetPolicies(
+          //   this.widgetsViewMapPerCardInCommon
+          // );
           this.widgetReadInCommon(result.result.data);
         } else {
           console.log('This is the generic');
@@ -1137,9 +1143,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
           this.commonService.setWidgetData(this.widgetDataPerIdInType);
           //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
-          this.commonService.setWidgetPolicies(
-            this.widgetsViewMapPerCardInType
-          );
+          // this.commonService.setWidgetPolicies(
+          //   this.widgetsViewMapPerCardInType
+          // );
           this.widgetReadInType(result.result.data);
         }
       },

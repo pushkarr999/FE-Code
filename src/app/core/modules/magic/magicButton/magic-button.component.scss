@@ -15,6 +15,9 @@
   border-radius: 4px;
   margin-left: 3.75rem;
 }
+.buttonStyle:disabled{
+  cursor: not-allowed;
+}
 .disabled {
   cursor: not-allowed;
 }

@@ -55,6 +55,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   showIcon: boolean = true;
   isCard: boolean = false;
   cardElement!: FieldInterface
+  cardsLayout!: any;
   // dynamicLayout: any[] = [
   //   [
   //     {
@@ -100,32 +101,87 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       return [];
     }
   }
-  adjustCardLayout(layout: string, noOfParams: number): void {
-    console.log('$adjustCardLayout ', layout);
-    if (layout != undefined) {
-      const layoutArray = this.parseInputString(layout);
-      console.log('$adjustCardLayout ', layoutArray, noOfParams, this.widgetInformation.name);
-      layoutArray.forEach((layoutRow:any,layoutRowIndex:any)=>{
-        let newLayoutRow:any=[]
-        layoutRow.forEach((layoutCell:any,layoutCellIndex:number)=>{
-          // console.log('$layoutCell', layoutCell, layoutCellIndex);
-          if(!this.hasNumberGreaterThan(layoutCell,noOfParams)){
-            newLayoutRow.push(layoutCell)
-          }
-        })
-        console.log('$newLayoutRow ',newLayoutRow,this.widgetInformation.name);
-        layoutArray[layoutRowIndex]=newLayoutRow
-      })
-      console.log('$newLayoutRow ',layoutArray);
+  
+  adjustCardLayout(layout: string, noOfParams: number): any {
+      console.log('$adjustCardLayout ', layout);
+      if (layout != undefined) {
+        let layoutArray = this.parseInputString(layout);
+        console.log('$adjustCardLayout ', layoutArray, noOfParams, this.widgetInformation.name);
+    
+        layoutArray.forEach((layoutRow: any, layoutRowIndex: any) => {
+          let newLayoutRow: any = [];
+    
+          layoutRow.forEach((layoutCell: any, layoutCellIndex: number) => {
+            if (this.hasNumberGreaterThan(layoutCell, noOfParams)) {
+              console.log('$replacingWithDot',layoutCell);
+              layoutCell='.'
+            } 
+            else if(
+              layoutCell.includes('icon') && this.widgetData?.theme?.showIcon !=true
+            ){
+              layoutCell='.'
+            }
+            newLayoutRow.push(layoutCell);
+          });
+    
+         
+    
+            layoutArray[layoutRowIndex] = newLayoutRow;
+          console.log('$newLayoutRow ', newLayoutRow, this.widgetInformation.name);
+        });
+        layoutArray=this.removeExcessDots(layoutArray)
+       const newArea= this.reverseParseInputString(layoutArray)
+        console.log('$newLayoutRow ', layoutArray,newArea);
+        return newArea;
+      }else{
+
+        return null
+      }
     }
-  }
-   hasNumberGreaterThan(input:any, threshold:number):boolean {
+    
+    removeExcessDots(input: string[][]): string[][] {
+      // First, we need to identify which columns have non-dot elements
+      const columnsWithNonDot = new Set<number>();  // To track columns that have non-dot elements
+    
+      // Identify columns with non-dot elements
+      let removeIndex:number[]=[]
+      input.forEach((row:any,idex:number) => {
+        row.forEach((cell:string, index:number) => {
+          if (cell !== ".") {
+            columnsWithNonDot.add(index);  // Mark this column as having a non-dot element
+          }
+        });
+        const RemoveRow =row.every((column:string) =>{return column=='.'})
+        if(RemoveRow){
+          removeIndex.push(idex)
+        }
+      });
+      removeIndex.forEach((idex:number )=> {
+        input.splice(idex,1)
+      })
+      console.log('$remove excess dots ',input);
+    
+      // Now, process the layout and remove dots in columns that don't have non-dot elements
+      return input.map(row => {
+        const newRow:any = [];
+        
+        row.forEach((cell, index) => {
+          // Only add the dot if the column has non-dot elements
+          if (cell !== "." || columnsWithNonDot.has(index)) {
+            newRow.push(cell);
+          }
+        });
+    
+        return newRow;
+      });
+    }
+  hasNumberGreaterThan(input: any, threshold: number): boolean {
     // Extract numbers from the string using regex
     const matches = input.match(/\d+/g); // Finds all sequences of digits in the string
     if (!matches) return false; // Return false if no numbers are found
-  
+
     // Check if any of the numbers is greater than the threshold
-    return matches.some((num:any) => parseInt(num, 10) >= threshold);
+    return matches.some((num: any) => parseInt(num, 10) >= threshold);
   }
   parseInputString(input: string) {
     // Step 1: Match strings inside single quotes and store them as an array
@@ -138,7 +194,52 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     return finalResult;
   }
+   reverseParseInputString(parsedArray: string[][]): string {
+    // Step 1: Combine the elements of each sub-array into a single string with spaces
+    const combinedStrings = parsedArray.map(innerArray => innerArray.join(' '));
+    
+    // Step 2: Add single quotes around each combined string
+    const quotedStrings = combinedStrings.map(str => `'${str}'`);
+    
+    // Step 3: Join all the quoted strings to form the final result
+    const finalResult = quotedStrings.join('');
+    
+    return finalResult;
+  }
+ 
 
+
+  getClasses(key: string): { [key: string]: boolean } {
+    const area= this.widgetData?.theme?.area;
+    const areaInArray=this.parseInputString(area)
+    // console.log('$area', areaInArray);
+    let isLastColumn =true;
+    let isLastRow =true
+    const rowsLength=areaInArray.length
+    areaInArray.forEach((row:any,rowIndex:number) => {
+        // console.log('$area key ',row ,key);
+        const colLength=row.length
+        row.forEach((col:string,index:number)=>{
+          if(col==key&& index !== colLength -1){
+            isLastColumn=false
+          }
+          if(col==key&& rowIndex!=rowsLength-1){
+            isLastRow=false;
+  
+          }
+        })
+        // console.log('$rowIndex ',rowIndex,rowsLength);
+
+    })
+
+
+  
+
+    return {
+      'border-right': !isLastColumn, // Add border-right unless it's the last column
+      'border-bottom': !isLastRow // Add border-bottom unless it's the last row
+    };
+  }
   setBodyHeight() {
     const bodyElement = document.getElementById(
       this.policy._id + 'rendererBody',
@@ -160,6 +261,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     //   this.dynamicLayoutIndex=Math.floor(Math.random() * 3)
     //   console.log('Math.floor(Math.random() * 3) ',this.dynamicLayoutIndex);
     // }, 10000)
+    
     this.cardElement = findObjectWithValRepresentation(this.element.body, '1240', 7, [])[0]
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
@@ -234,6 +336,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.editMode = this.commonService.getCanvasState(
       this.policy.key as string,
     );
+    console.log("Widget renderer init",this.element.header)
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
@@ -291,7 +394,10 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         this.widgetData = structuredClone(
           read.body.result.data[matchingWidget['widgetField']['key']],
         );
-        this.adjustCardLayout(this.widgetData?.theme?.area, this.widgetData?.series?.data?.length)
+        if(this.widgetData && this.widgetData?.theme && this.widgetData?.theme?.area){
+          
+          this.widgetData.theme.area=this.adjustCardLayout(this.widgetData?.theme?.area, this.widgetData?.series?.data?.length)
+        }
         this.commonService.setWidgetOptions(this.widgetData, this.widgetId);
         this.renderOptions();
         console.log(

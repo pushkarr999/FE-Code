@@ -59,9 +59,11 @@
   </div>
   <div
     #gridsterForm
-    [ngClass]="
-      !dontHandleSelect ? 'formBuilderGridster' : 'formbuilderFloatingWindow'
-    "
+    [ngClass]="{
+      'formBuilderGridster': !dontHandleSelect,
+      'formbuilderFloatingWindow': dontHandleSelect,
+      'emptyForm': numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle
+    }"
     [id]="element.key"
     class="grid-stack formClass"
     [ngStyle]="{
@@ -271,7 +273,17 @@
                   'LABEL_WITH_MULTI_CHECKBOX'
               "
             ></app-multiCheckbox>
+            <app-time-dropdown 
+            *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TIME_MENU'
+          "
+          [element]="item"
+            >
 
+            </app-time-dropdown>
             <app-radio-button
               [formControlName]="item.key"
               [magicModeEnabled]="magicModeEnabled"

@@ -1,5 +1,5 @@
-<div *ngIf="element.fValue !== undefined || element.fIcon !== undefined">
-  <div class="hoverIcon" *ngIf="element.childs">
+<div *ngIf="element.fValue !== undefined || element.fIcon !== undefined" >
+<div class="hoverIcon" *ngIf="element.childs">
     <mat-icon
       *ngIf="element.childs"
       [svgIcon]="element.fValue || element.fIcon"
@@ -10,6 +10,7 @@
     ></mat-icon>
   </div>
   <mat-icon
+ 
     *ngIf="!element.childs"
     [svgIcon]="element.fValue || element.fIcon"
     [customStyle]="element"

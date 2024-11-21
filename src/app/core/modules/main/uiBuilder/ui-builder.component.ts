@@ -2181,7 +2181,7 @@ export class UiBuilderComponent {
 
   onMouseOver(event: MouseEvent, target: HTMLElement) {
     this.onMouseOverToggle = true;
-    if (this.isTabDragged && this.uiBuilderGrid) {
+    if (this.isTabDragged && this.uiBuilderGrid && (this.gridKey == 'genericBody' || this.gridKey == 'body')) {
       this.renderer.setStyle(this.uiBuilderGrid, 'border', '1px solid #30D5C8');
     }
   }
@@ -2189,7 +2189,7 @@ export class UiBuilderComponent {
   onMouseLeave(event: MouseEvent, target: HTMLElement) {
     console.log('entered mouseleave event');
     this.onMouseOverToggle = false;
-    if (this.isTabDragged && this.uiBuilderGrid) {
+    if (this.isTabDragged && this.uiBuilderGrid && (this.gridKey == 'genericBody' || this.gridKey == 'body')) {
       this.renderer.removeStyle(this.uiBuilderGrid, 'border');
     }
   }

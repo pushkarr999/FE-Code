@@ -71,7 +71,7 @@
     </div>
     <app-auth-button
       [element]="resendButton"
-      (click)="resendMail()"
+      (click)="resendButton.canEdit ? resendMail() : {}"
     ></app-auth-button>
   </div>
   <div *ngIf="hasVerificationFailed" class="verifcationFailed">

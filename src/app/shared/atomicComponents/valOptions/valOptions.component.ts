@@ -214,6 +214,13 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   }
 
   action() : void {
+
+    //saving when save button is presed and edit mode is on and key and label has changed(depracated probably)
+    if(this.editMode && this.editCount > 0 && (this.currentEditLabel.key != this.keyEdit || this.currentEditLabel.label != this.labelEdit)){
+      console.log('changes present without pressing the tickmark button, editing')
+      // this.addLabel(this.currentEditLabel)
+    }
+
     this.currentEditLabel.edit = false;
     this.editMode = false;
     this.editCount = 0;
@@ -418,13 +425,45 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           verticalPosition: 'bottom',
           data: {
             isError: true,
-            title: 'Key already exists',
+            title: 'Invalid Input',
             message:
               'This key is already used by a option. Try giving the option a different key.',
             source: 'valOptions',
           },
         });
-      } else {
+      } else if(this.valueType == 0 && !this.checkBoolean(this.label) ) { //check keys if they contain either true, false
+        console.log('duplicate inputlabel matching key');
+        this.invalidLabel = true;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Invalid Input',
+            message:
+              'This key is already used by a option. Try giving the option a different key.',
+            source: 'valOptions',
+          },
+        });
+      } else if(this.valueType == 1 && !this.checkNumber(this.label) ) { //check if label is integer
+        this.invalidLabel = true;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Invalid Input',
+            message:
+              'This key is already used by a option. Try giving the option a different key.',
+            source: 'valOptions',
+          },
+        });
+      } else if(this.valueType == 2 && !this.checkFloat(this.label) ) { //check if label is float
+
+      }
+       else {
         console.log('no duplicate labels or keys found while adding new label');
         const newLabel = {
           id: this.labels.length + 1,
@@ -540,5 +579,31 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     }
   
     return null; // Return null if no match is found
+  }
+
+  //fucntion to check if input is true or false and unique
+  checkBoolean(inputStr: string): boolean {
+    const inputBool = inputStr.toLowerCase() ;
+    if (inputBool !== 'true' && inputBool !== 'false') {
+      return false;  
+    }
+    // Check if the inputBool already exists in the labels array
+    for (const label of this.labels) {
+      if (label.key === inputBool) {
+        return false;  // Value already exists, return false
+      }
+    }
+    return true;
+  }
+
+  checkNumber(str: string) {
+      const parsed = parseInt(str, 10);
+    return !isNaN(parsed) && parsed.toString() === str.trim();    
+  }
+
+  checkFloat(str: string) {
+  const trimmed = str.trim();
+  const floatRegex = /^[+-]?\d+\.\d+$/;
+  return floatRegex.test(trimmed);
   }
 }

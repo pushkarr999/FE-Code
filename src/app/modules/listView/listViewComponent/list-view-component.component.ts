@@ -149,6 +149,7 @@ export class ListViewComponent implements OnInit {
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
+        console.log("$paramssss",params)
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
           this.tabId = params['tabId'];

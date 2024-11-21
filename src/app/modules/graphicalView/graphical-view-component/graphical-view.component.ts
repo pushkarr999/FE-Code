@@ -154,6 +154,11 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     this.mockGetViewMap();
   }
   ngOnDestroy(): void {
+    // console.log("Widgets viewmap per card in common while destroying graphical view",this.widgetsViewMapPerCard )
+    // for(let obj in this.widgetsViewMapPerCard){
+    //   this.widgetsViewMapPerCard[obj]=undefined;
+    // }
+    // this.commonService.setWidgetPolicies(this.widgetsViewMapPerCard)
     this.ctaListener?.unsubscribe();
     this.widgetDeleteSubscription?.unsubscribe();
     this.graphicDataListener?.unsubscribe();
@@ -633,6 +638,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
 
       // this.commonService.setWidgetData(this.widgetDataPerId);
       //You can now view at least the title and other things of widget card, everything apart from data(actual widget)
+      console.log("Widgets viewmap per card in graphical view mockfirstread",this.widgetsViewMapPerCard)
       this.commonService.setWidgetPolicies(this.widgetsViewMapPerCard);
       this.mockSecondRead(data);
     });

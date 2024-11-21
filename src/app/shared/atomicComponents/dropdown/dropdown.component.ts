@@ -301,6 +301,10 @@ export class DropdownComponent
         }
       }
 
+      //!-----------EXPERIMENTAL CODE--------------
+      // apiInput.fields['listTable']['limit'] = "listTable limit 5";
+      //-------------------------------------------
+
       if (element.relation?.queryKey) {
         apiInput.fields['listTable'][element.relation.queryKey] = 1;
       }

@@ -1,0 +1,50 @@
+.custom-menu {
+    width: 800px; /* Adjust width as needed */
+  }
+  
+  .menu-container {
+    padding: 16px;
+    width: 500px !important;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  
+  .grid-row {
+    display: contents;
+  }
+  
+  mat-form-field {
+    width: 40%;
+    margin-bottom: 16px;
+  }
+  
+  .actions {
+    display: flex;
+    justify-content: space-between;
+  }
+  .input-group{
+    display: inline-flex;
+    justify-content: space-between;
+  }
+  button {
+    min-width: 48px;
+    height: 36px;
+  }
+
+
+  .custom-panel-class {
+    width: 1000px !important;
+    max-width: 500px !important; /* Override default max-width */
+  }
+  
+  
+::ng-deep  .mat-mdc-menu-panel{
+        width: 550px !important; 
+        max-width:550px !important
+    }
+  
