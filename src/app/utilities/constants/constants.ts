@@ -1122,6 +1122,32 @@ export const NEW_COMPONENT_DATA: DataInterface = {
       },
     },
   ],
+  5: [
+    {
+      fType: 100,
+      valueType: 3,
+      // key: 'FORM1' + Math.random() * 10000000,
+      dbConfig: {
+        source: 'navbars',
+        idex: false,
+        primaryKey: '_id',
+        dbType: 0,
+      },
+    },
+    {
+      isVisible: true,
+      '1240': {
+        valRepresentation: 4,
+        visible: {
+          isVisible: true,
+        },
+        layout: {
+          rows: 17,
+          cols: 2,
+        },
+      },
+    },
+  ],
 };
 
 export const NAVBAR_FIELDS: DataInterface = {
@@ -1169,7 +1195,7 @@ export const GROUPBY_FIELDS: DataInterface = {
 export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], ['15'], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18]],
   detail: [
-    ['0', '1', '4'],
+    ['0', '1', '4', '5'],
     ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16','17','18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
@@ -1233,6 +1259,12 @@ export const COMPONENT_LIST: any = [
     icon: 'graph',
     id: 4,
     help: 'Canvas',
+    defaultDisabled: true,
+  },
+  {
+    icon: 'table',
+    id: 5,
+    help: 'Table',
     defaultDisabled: true,
   },
 ];

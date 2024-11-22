@@ -2335,6 +2335,8 @@ export function fixLayoutWithScreenSize(
 
   for (const elementKey in layoutData) {
     const element = layoutData[elementKey][screenSize];
+    console.log("[ELEMENT] This is the element", element, elementKey, layoutData[elementKey]);
+    
     if (element.layout.x == 0) {
       elementWithX0[elementKey] = element;
     } else if (element.layout.x == 1) {

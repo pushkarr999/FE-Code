@@ -147,7 +147,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let id = el.getAttribute('id') || '0';
       let contentElement = el.querySelector('.grid-stack-content');
       let gridId: string = contentElement ? contentElement.id : '';
-      return id == 'components' && gridId == '1';
+      return id == 'components' && (gridId == '1' || gridId == '5');
     },
     draggable: {
       handle: '.drag',
@@ -168,7 +168,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let id = el.getAttribute('id') || '0';
       let contentElement = el.querySelector('.grid-stack-content');
       let gridId: string = contentElement ? contentElement.id : '';
-      return id == 'components' && gridId == '1';
+      return id == 'components' && (gridId == '1' || gridId == '5');
     },
     draggable: {
       handle: '.drag',

@@ -73,7 +73,7 @@
 
 .formClass {
   border: 0ch;
-  height: calc(100% - 2rem);
+  height: calc(100% - 2rem) !important;
 }
 
 ::ng-deep .grid-stack-placeholder > .placeholder-content {

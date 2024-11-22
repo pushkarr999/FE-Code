@@ -75,6 +75,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
 import { ActivatedRoute } from '@angular/router';
 import { AddRecourceModalComponent } from '../addResourceModal/add-recource-modal.component';
+import { MatMenuTrigger } from '@angular/material/menu';
 
 @Component({
   selector: 'app-form-builder',
@@ -91,6 +92,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   @Input() viewMapId: string = '';
   @Input() viewMapType: string = '';
   @Input() dontHandleSelect: boolean = false;
+  @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
 
   oldValue: any;
   gridInitialized: boolean = false;

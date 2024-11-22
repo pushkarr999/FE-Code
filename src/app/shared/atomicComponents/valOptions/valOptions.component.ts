@@ -442,7 +442,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             isError: true,
             title: 'Invalid Input',
             message:
-              'This key is already used by a option. Try giving the option a different key.',
+              'Please Enter Boolean values only ',
             source: 'valOptions',
           },
         });
@@ -456,12 +456,24 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             isError: true,
             title: 'Invalid Input',
             message:
-              'This key is already used by a option. Try giving the option a different key.',
+              'Please Enter Integer values only ',
             source: 'valOptions',
           },
         });
       } else if(this.valueType == 2 && !this.checkFloat(this.label) ) { //check if label is float
-
+        this.invalidLabel = true;
+        this.snackBar.openFromComponent(ToasterComponent, {
+          duration: 5000,
+          horizontalPosition: 'start',
+          verticalPosition: 'bottom',
+          data: {
+            isError: true,
+            title: 'Invalid Input',
+            message:
+              'Please Enter Floats values only ',
+            source: 'valOptions',
+          },
+        });
       }
        else {
         console.log('no duplicate labels or keys found while adding new label');
@@ -603,7 +615,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
 
   checkFloat(str: string) {
   const trimmed = str.trim();
-  const floatRegex = /^[+-]?\d+\.\d+$/;
+  const floatRegex = /^[+-]?\d+$/;
   return floatRegex.test(trimmed);
   }
 }
