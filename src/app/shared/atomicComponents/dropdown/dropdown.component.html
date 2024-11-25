@@ -121,7 +121,7 @@
 
 
         <!-- searchbar -->
-         <div class="searchBox" (click)="inputClicked($event)">
+        <div class="searchBox" (click)="inputClicked($event)">
         <div *ngIf="element['1240'].valRepresentation == 42" class="searchOption" (click)="inputClicked($event)" disableRipple  (click)="$event.stopPropagation()">
         <mat-icon
           *ngIf="1"
@@ -153,7 +153,27 @@
           *ngIf="element.valueOptions && element['1240'].valRepresentation !=42"
           [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
         >
-          <div *ngFor="let data of element.valueOptions">
+
+          <!-- Show the selected options first -->
+            <ng-container *ngIf="dropdownValue">
+              <!-- Handle single selection ftype -->
+              <mat-option 
+                *ngIf="!isDropdownValueArray" 
+                [value]="dropdownValue"
+              >
+                {{ idNameMap[dropdownValue] }}
+              </mat-option>
+
+              <!-- Handle multiple selection ftype -->
+              <mat-option 
+                *ngFor="let selectedKey of (isDropdownValueArray ? dropdownValue : [])" 
+                [value]="selectedKey"
+              >
+                {{ idNameMap[selectedKey] }}
+              </mat-option>
+            </ng-container>
+
+          <div *ngFor="let data of unselectedOptions">
             <!-- {{data[keyToMap]}} -->
             <mat-option [value]="data[keyToMap]" *ngIf="data.label != ''"
               >{{ data.label || data.name }}
@@ -163,13 +183,14 @@
 
         <!-- for dropdown with icon -->
         <!-- [ngStyle]="{'min-height': data.hidden? '0px !important': ''}" -->
+         
         <div *ngIf="element.valueOptions && element['1240'].valRepresentation==42" class="dropDownIconContainer" >
           <div *ngFor="let data of filteredOptions">
             <mat-option [value]="data[keyToMap]" *ngIf="data.label != ''" [ngClass]="data.hidden?'hide':''" >
               <div class="dropDownIconWithLabel" >
                 <mat-icon
                   class="iconInDropdown"
-                  [svgIcon]="data.key"
+                  [svgIcon]="data.fIcon?data.fIcon: data.key"
                 ></mat-icon>
                 {{ data.label }}
               </div>
@@ -180,6 +201,12 @@
         <mat-option class="overlayContainer" *ngIf="!isDropdownLoaded">
           <mat-icon class="buttonLoader" [svgIcon]="'buttonLoader'"></mat-icon>
         </mat-option>
+
+        <!-- see more -->
+        <div class="seeMore" *ngIf="showSeeMore" (click) ="openSeeMoreModal()">
+          See More... 
+        </div>
+
       </mat-select>
       <mat-icon
         class="dropdownIcon"

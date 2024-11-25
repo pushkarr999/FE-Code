@@ -195,23 +195,16 @@
               [element]="item"
             ></app-textarea>
 
-            <app-dropdown
+            <app-theme-dropdown
               [formControlName]="item.key"
               [element]="item"
-              [magicModeEnabled]="magicModeEnabled"
-              (selectEmitter)="dropDownSelectionChanged($event, item.key)"
               *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                  'DROPDOWN_WITH_ICON' &&
-                item.fType != 6 &&
-                item.fType != 7 &&
-                item.fType != 8 &&
-                item.fType != 9
-              "
-            ></app-dropdown>
+                  'DROPDOWN_WITH_ICON'"
+            ></app-theme-dropdown>
 
             <app-dropdown
               [formControlName]="item.key"

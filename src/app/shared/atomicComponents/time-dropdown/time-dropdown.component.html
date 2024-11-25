@@ -1,6 +1,6 @@
 <button mat-button [matMenuTriggerFor]="menu">Open Menu</button>
 
-<mat-menu #menu="matMenu" class="custom-menu" [overlapTrigger]="false" panelClass="custom-panel-class">
+<mat-menu #menu="matMenu" class="custom-menu"  [overlapTrigger]="false" panelClass="custom-panel-class">
   <div class="menu-container" (click)="$event.stopPropagation()">
     <mat-tab-group>
       <mat-tab label="Absolute">
