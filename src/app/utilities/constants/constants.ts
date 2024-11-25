@@ -87,7 +87,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   40: 'THEME_DROPDOWN',
   41: 'RADIO_BUTTON_WITH_ICON',
   42: 'DROPDOWN_WITH_ICON',
-  43:'TIME_MENU'
+  43: 'TIME_MENU',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -156,7 +156,7 @@ export const VALUE_TYPE_ENUM: EnumInterface = {
   6: 'any',
   7: 'array_of_integer',
   8: 'array_of_float',
-  9: 'array_of_object'
+  9: 'array_of_object',
 };
 
 export const GRID_TYPES: EnumInterface = {
@@ -1157,8 +1157,8 @@ export const NAVBAR_FIELDS: DataInterface = {
 };
 
 export const UI_BUILDER_FIELDS: DataInterface = {
-  newFields: [],
-  components: ['1'],
+  newFields: ['6'],
+  components: ['1', '5'],
   existingField: false,
 };
 
@@ -1168,7 +1168,22 @@ export const ACCORDION_FIELDS: DataInterface = {
   existingField: true,
 };
 export const FORM_FIELDS: DataInterface = {
-  newFields: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15','16','17','18'],
+  newFields: [
+    '0',
+    '1',
+    '2',
+    '3',
+    '4',
+    '5',
+    '6',
+    '7',
+    '8',
+    '9',
+    '15',
+    '16',
+    '17',
+    '18',
+  ],
   components: [],
   existingField: true,
 };
@@ -1196,7 +1211,7 @@ export const ADD_SIDEBAR_PER_VIEW: DataInterface = {
   list: [[], ['15'], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18]],
   detail: [
     ['0', '1', '4', '5'],
-    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16','17','18'],
+    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '15', '16', '17', '18'],
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 18],
   ],
   search: [[], ['14', '15'], [0, 7, 4]],
@@ -1413,7 +1428,7 @@ export const NEW_FIELD_LIST: any = [
     defaultDisabled: true,
     help: 'Datetime',
   },
-  
+
   {
     id: 5,
     icon: 'selection',
@@ -1607,9 +1622,9 @@ export const REV_TYPE_ENUM = {
   MANY2ONE: 7,
   MANY2MANY: 8,
   LINK: 9,
-  MULTI_SELECTION:16,
-  DATE:17,
-  TIME:18,
+  MULTI_SELECTION: 16,
+  DATE: 17,
+  TIME: 18,
   COLLECTION: 12,
   PARENT_TAB: 101,
   ACCORDION: 105,
@@ -1620,12 +1635,12 @@ export const REV_VALUETYPE_ENUM = {
   INTEGER: 1,
   FLOAT: 2,
   STRING: 3,
-  ARRAY_OF_STRING:4,
-  OBJECT:5,
-  ANY:6,
-  ARRAY_OF_INTEGER:7,
-  ARRAY_OF_FLOAT:8,
-  ARRAY_OF_OBJECT:9
+  ARRAY_OF_STRING: 4,
+  OBJECT: 5,
+  ANY: 6,
+  ARRAY_OF_INTEGER: 7,
+  ARRAY_OF_FLOAT: 8,
+  ARRAY_OF_OBJECT: 9,
 };
 
 export const rowsBasedOnValRepresentation: any = {

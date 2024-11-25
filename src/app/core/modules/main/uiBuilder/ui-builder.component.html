@@ -6,7 +6,7 @@
     autoHeight ? '' : 'fullHeight',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
     inlinePadding > 0 ? 'scroll' : '',
-    isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : '',
+    isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : ''
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -46,10 +46,10 @@
       id == "filters"
         ? " Filters"
         : id == "groupBy"
-          ? " Groups"
-          : id == "saved"
-            ? " Saved Searches"
-            : " Data"
+        ? " Groups"
+        : id == "saved"
+        ? " Saved Searches"
+        : " Data"
     }}
   </div>
 
@@ -95,7 +95,7 @@
 
         'padding-inline': inlinePadding + 'rem',
         height:
-          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE' && currentView == 'list'
             ? '100%'
             : VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                   'MODAL_BUTTON' ||
@@ -104,7 +104,7 @@
                 VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                   'CONTAINER'
               ? ''
-              : 'auto',
+              : '',
       }"
     >
       <!-- Was 'auto' in above height need for now removed it, need to check for it-->
@@ -121,7 +121,7 @@
             !item.value['1240'].visible.isVisible &&
             showHiddenElements
               ? 'hiddenElement'
-              : '',
+              : ''
           ]"
           *ngIf="
             item.value['1240'].layout !== undefined &&
@@ -200,7 +200,9 @@
           [id]="item.key + gridKey + 'ui'"
           gs-autoPosition="false"
           class="grid-stack-content tableHeight"
-          [ngClass]="!magicModeEnabled ? 'disable-select' : ''"
+          [ngClass]="{
+            'disable-select': !magicModeEnabled,
+          }"
           *ngIf="
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
@@ -211,7 +213,9 @@
           "
         >
           <!-- {{ item.value["1240"].layout.y }} -->
+          <!-- list table looks different in list view and detail view -->
           <app-table
+            *ngIf="currentView == 'list'"
             [element]="item.value['1240']"
             [columnData]="tableData"
             [columns]="item.value['1240'].childs"
@@ -224,6 +228,29 @@
             [fullData]="item.value.fValue"
             [appliedGroup]="sfgData.sfg_type === 'group'"
           ></app-table>
+
+          <div class="tableContainer" *ngIf="currentView == 'detail'">
+            <div class="tableDetailView">
+              <div class="tableHeaderHC">
+                <p class="tableTitleNew">{{ item.value.name }}</p>
+              </div>
+
+              <app-table
+                class="tableComponentInDetailView"
+                [element]="item.value['1240']"
+                [columnData]="tableData"
+                [columns]="item.value['1240'].childs"
+                [columnWidth]="columnWidth"
+                [printHeader]="true"
+                [viewMap]="viewMap"
+                [gridKey]="item.key"
+                [viewMapId]="viewMapId"
+                [sfgData]="sfgData"
+                [fullData]="item.value.fValue"
+                [appliedGroup]="sfgData.sfg_type === 'group'"
+              ></app-table>
+            </div>
+          </div>
         </div>
 
         <div

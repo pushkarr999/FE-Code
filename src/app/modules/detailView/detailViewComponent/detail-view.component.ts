@@ -147,7 +147,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let id = el.getAttribute('id') || '0';
       let contentElement = el.querySelector('.grid-stack-content');
       let gridId: string = contentElement ? contentElement.id : '';
-      return id == 'components' && (gridId == '1' || gridId == '5');
+      return (
+        (id == 'components' && (gridId == '1' || gridId == '5')) ||
+        (id == 'newFields' && gridId == '6')
+      );
     },
     draggable: {
       handle: '.drag',
@@ -404,9 +407,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    console.log("Widgets viewmap per card in common while destroying detail view",this.widgetsViewMapPerCardInCommon )
-    for(let obj in this.widgetsViewMapPerCardInCommon){
-      this.widgetsViewMapPerCardInCommon[obj]=undefined;
+    console.log(
+      'Widgets viewmap per card in common while destroying detail view',
+      this.widgetsViewMapPerCardInCommon
+    );
+    for (let obj in this.widgetsViewMapPerCardInCommon) {
+      this.widgetsViewMapPerCardInCommon[obj] = undefined;
     }
     // this.commonService.setWidgetPolicies(this.widgetsViewMapPerCardInCommon)
     if (this.socketConnected)

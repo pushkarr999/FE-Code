@@ -9,7 +9,7 @@
         ? '32px'
         : sfgData.sfg_type == 'group'
           ? 'stretch'
-          : (dataSource.data.length + 1) * 32 + 8 + 'px',
+          : currentView == 'list' ? (dataSource.data.length + 1) * 32 + 8 + 'px' : '',
   }"
   [ngClass]="{
     'max-height-87vh':
@@ -70,7 +70,7 @@
         "
         (click)="selectItem(column.key, $event)"
         [id]="column.value.fieldviews_id + column.key"
-        *ngFor="let column of columns | keyvalue: compareFn; let i = index"
+        *ngFor="let column of columns | keyvalue : compareFn; let i = index"
         [attr.gs-x]="column.value['1240'].layout.x"
         [attr.gs-y]="column.value['1240'].layout.y"
         [attr.gs-w]="column.value['1240'].layout.cols"
@@ -317,7 +317,7 @@
     *ngIf="sfgData.sfg_type == 'list'"
   >
     <ng-container
-      *ngFor="let column of columns | keyvalue: compareFn; let i = index"
+      *ngFor="let column of columns | keyvalue : compareFn; let i = index"
     >
       <div
         *ngIf="column.value.key !== 'check'"

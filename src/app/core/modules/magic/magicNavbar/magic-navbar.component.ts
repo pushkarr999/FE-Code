@@ -1509,13 +1509,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   loadNavGrid() {
-    console.log(
-      'These are grids',
-      this.newFieldGrid,
-      this.componentGrid,
-      this.newFieldList
-    );
-
     let hashmapNewField = this.newFieldList.reduce((acc: any, item: any) => {
       acc[item.id] = item;
       return acc;
@@ -1527,7 +1520,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     }, {} as { [key: string]: any });
 
     let i = 0;
-    console.log('Component grid ', this.componentGrid);
+    // console.log('Component grid ', this.componentGrid);
     if (!!this.componentGrid) {
       this.componentGrid.forEach((item: GridItemHTMLElement) => {
         let contentElement = item.querySelector('.grid-stack-content');
@@ -1552,7 +1545,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
           );
           this.renderer.setStyle(component, 'visibility', 'hidden');
         }
-        console.log('These are grid', id, hashmapNewField, hashmapComponents);
+        // console.log('These are grid', id, hashmapNewField, hashmapComponents);
       });
     }
     i = 0;
@@ -1956,7 +1949,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         field.fValue != undefined &&
         field.hidden != true
       )
-      fieldsViewsOld[field.key] = field.fValue;
+        fieldsViewsOld[field.key] = field.fValue;
     });
     console.log('FIELDVIEWS: ', this.selectedElement, fieldsViewsOld);
     const selectedElementKeys = Object.keys(this.selectedElement);
@@ -2058,7 +2051,6 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         );
       },
       (error: any) => {
-
         this.commonService.setMagicModeLoaderListener(false);
         this.snackBar.openFromComponent(
           ToasterComponent,
