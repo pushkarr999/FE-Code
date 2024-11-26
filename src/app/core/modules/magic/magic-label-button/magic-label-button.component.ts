@@ -60,7 +60,7 @@ export class MagicLabelButtonComponent implements OnInit, OnDestroy {
     });
   }
   onClickAction() {
-    if (this.selectedElement.fType == 4 || this.selectedElement.fType == 0) {
+    if (this.selectedElement.fType == 4 || this.selectedElement.fType == 0 || this.selectedElement.fType == 16) {
       this.newDataSubscription = this.commonService
         .getCodeUpdate()
         .subscribe((newCode: any) => {

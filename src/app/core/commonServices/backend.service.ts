@@ -1,9 +1,17 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { CommonService } from './common.service';
-
+import {
+  Observable,
+  Subject,
+  Subscription,
+  interval,
+  merge,
+  switchMap,
+  takeUntil,
+  timer,
+} from 'rxjs';
 const backendUrl = environment.backendUrl;
 @Injectable({
   providedIn: 'root',
@@ -228,5 +236,20 @@ export class BackendService {
       headers,
       observe: 'response',
     });
+  }
+  periodicReadWidget(data:any,interval:number){
+
+    const stopSignal$ = new Subject<void>();
+    setTimeout(()=>{
+      stopSignal$.next()
+    },20000)
+    return this.readWidget(data).pipe(
+      switchMap(() =>
+        timer(0, interval).pipe(
+          switchMap(() => this.readWidget(data)),
+          takeUntil(stopSignal$)
+        )
+      )
+    );
   }
 }

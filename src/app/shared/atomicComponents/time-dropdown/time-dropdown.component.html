@@ -2,14 +2,12 @@
 
 <mat-menu #menu="matMenu" class="custom-menu"  [overlapTrigger]="false" panelClass="custom-panel-class">
   <div class="menu-container" (click)="$event.stopPropagation()">
-    <mat-tab-group>
-      <mat-tab label="Absolute">
-        <div class="tab-content">Absolute Content</div>
-      </mat-tab>
+    <mat-tab-group class="tabGroup">
+      
       <mat-tab label="Relative">
-        <div class="tab-content">
+        <!-- <div class="tab-content">
           <div class="grid">
-            <!-- Grid Content -->
+            
             <div class="grid-row">
               <p>Minutes</p>
             <button mat-button>1</button>
@@ -76,6 +74,30 @@
             <button mat-button (click)="clearSelections()">Clear</button>
             <button mat-raised-button color="primary" (click)="applySelections()">Apply</button>
           </div>
+        </div> -->
+      </mat-tab>
+      <mat-tab class="matHeader" label="Custom">
+        <div class="tab-content">
+          <div class="alignerDiv">
+            <div class="firstCal">
+            <owl-date-time-inline
+            class="owlClass"
+            [pickerType]="'calendar'"
+            #dt1
+          ></owl-date-time-inline> <app-timepicker
+          class="timePicker"
+          [element]="timeElement"
+        ></app-timepicker></div>
+          <div class="secondCal">
+          <owl-date-time-inline
+            class="owlClass"
+            [pickerType]="'calendar'"
+            #dt1
+          ></owl-date-time-inline> <app-timepicker
+          class="timePicker"
+          [element]="timeElement"
+        ></app-timepicker></div>
+        </div>
         </div>
       </mat-tab>
     </mat-tab-group>

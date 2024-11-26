@@ -5,6 +5,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import IValueOptions from 'src/app/utilities/interfaces/common.interface';
 import { OnChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { arraysAreDifferent } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-theme-dropdown',
@@ -27,17 +28,39 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   isChecked: boolean=false
     searchQuery!: string;
     filteredOptions: any;
+  filteredFIcon!: string;
+  fValueToShow!: string;
   ngOnInit() {
-    this.findMatchingLabel(this.element.fValue)
+    console.log("Theme dopdown init",this.element)
+    // this.findMatchingLabel(this.element.fValue)
+
+    this.dropdownValue=2
     this.filteredOptions = this.element.valueOptions;
     this.filteredOptions.forEach((obj:any)=>obj.hidden=false)
+    if(this.element.valueOptions && this.element.valueOptions.fIcon && this.element.valueOptions.fIcon!=''){
+      this.filteredFIcon=this.findFIcon(this.element.valueOptions,this.element.fValue)
+
+    }else {
+      this.filteredFIcon=this.element.fValue
+    }
+  
+    this.fValueToShow=this.findLabel(this.element.valueOptions,this.element.fValue)
     
   }
   onOptionSelect(selectedKey: any) {
     this.dropdownValue = selectedKey;
     this.onChange(selectedKey); // Notify the change if using ControlValueAccessor
   }
-
+  findFIcon(array:any, key:any) { for (const obj of array) { if (obj.key === key) { return obj.fIcon; } } return null; // Return null if no matching key is found 
+  }
+  findLabel(array:any, key:any) {
+     for (const obj of array) {
+       if (obj.key === key) {
+         return obj.label; 
+        } 
+      }
+       return null; // Return null if no matching key is found 
+  }
   getObjectById(id: string) {
     console.log('gettingObjectById ', this.keyToMap);
     console.log(
@@ -59,9 +82,12 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
     console.log('Dropdown cta called', event);
 
     console.log('$id fvalue', this.element.fValue, event.value);
-    this.element.fValue = this.getKeyByLabel(event.value)
+    // this.element.fValue = this.getKeyByLabel(event.value)
+    this.element.fValue=this.element.valueOptions[event.value].key
+    this.filteredFIcon=this.findFIcon(this.element.valueOptions,this.element.fValue)
+    this.fValueToShow=this.findLabel(this.element.valueOptions,this.element.fValue)
     // this.element.fValue = event.value;
-    this.findMatchingLabel(this.element.fValue)
+    // this.findMatchingLabel(this.element.fValue)
 
     this.onChange(this.element.fValue);
   }
@@ -73,29 +99,24 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   }
   
   findMatchingLabel(input:any){
-    const matchedOption = this.element.valueOptions?.find(
-      (option: IValueOptions) =>
-        JSON.stringify(option[this.keyToMap]) === JSON.stringify(input)
-    );
-    if(matchedOption){
-      // this.element.fValue=matchedOption.label;
-      this.dropdownValue=matchedOption.label
-      console.log('$settingDropdown writeValue ',matchedOption, this.element.fValue)
+    console.log('$Dropdown  ',input);
+    const index=this.element.valueOptions.findIndex((option:any)=>{
+      console.log('$checkOption ',option.key,input,!arraysAreDifferent(option.key,input));
+      return !arraysAreDifferent(option.key,input)
+    })
+    if(index!=undefined){
+      this.dropdownValue=index
       this.onChange(this.element.fValue)
     }
   }
   writeValue(input: any) {
     this.element.fValue = input;
-    if (input != null && Array.isArray(input)) {
+    if (input != null ) {
       console.log('$settingDropdown writeValue ', input);
       this.findMatchingLabel(input)
-      // this.onChange(this.element.fValue)
-      // this.element.fValue = input.map((i) => i[this.keyToMap]);
-    } else if (input != null && typeof input === 'object') {
-      // this.element.fValue = input.key;
-    } else {
-      // this.element.fValue = input;
-    }
+      
+      
+    } 
     console.log(
       '$dropdownd writeValue fvalue',
       this.element.fValue,

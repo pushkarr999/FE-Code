@@ -1,9 +1,11 @@
 import {
   AfterViewInit,
   Component,
+  ElementRef,
   Input,
   OnDestroy,
   Renderer2,
+  ViewChild,
 } from '@angular/core';
 import {
   GridItemHTMLElement,
@@ -32,9 +34,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @Input() viewMapId: string = '';
   @Input() policy: any;
   @Input() canvasId: any;
+  @ViewChild('rendererBody', { static: true }) widgetElement!: ElementRef;
+  private observer!: IntersectionObserver;
   isLoading: boolean = true;
   isError: boolean = false;
   editMode!: boolean;
+  readWidgetCalled: boolean = false;
 
   ctaListener!: Subscription;
 
@@ -101,80 +106,80 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       return [];
     }
   }
-  
-  adjustCardLayout(layout: string, noOfParams: number): any {
-      console.log('$adjustCardLayout ', layout);
-      if (layout != undefined) {
-        let layoutArray = this.parseInputString(layout);
-        console.log('$adjustCardLayout ', layoutArray, noOfParams, this.widgetInformation.name);
-    
-        layoutArray.forEach((layoutRow: any, layoutRowIndex: any) => {
-          let newLayoutRow: any = [];
-    
-          layoutRow.forEach((layoutCell: any, layoutCellIndex: number) => {
-            if (this.hasNumberGreaterThan(layoutCell, noOfParams)) {
-              console.log('$replacingWithDot',layoutCell);
-              layoutCell='.'
-            } 
-            else if(
-              layoutCell.includes('icon') && this.widgetData?.theme?.showIcon !=true
-            ){
-              layoutCell='.'
-            }
-            newLayoutRow.push(layoutCell);
-          });
-    
-         
-    
-            layoutArray[layoutRowIndex] = newLayoutRow;
-          console.log('$newLayoutRow ', newLayoutRow, this.widgetInformation.name);
-        });
-        layoutArray=this.removeExcessDots(layoutArray)
-       const newArea= this.reverseParseInputString(layoutArray)
-        console.log('$newLayoutRow ', layoutArray,newArea);
-        return newArea;
-      }else{
 
-        return null
-      }
-    }
-    
-    removeExcessDots(input: string[][]): string[][] {
-      // First, we need to identify which columns have non-dot elements
-      const columnsWithNonDot = new Set<number>();  // To track columns that have non-dot elements
-    
-      // Identify columns with non-dot elements
-      let removeIndex:number[]=[]
-      input.forEach((row:any,idex:number) => {
-        row.forEach((cell:string, index:number) => {
-          if (cell !== ".") {
-            columnsWithNonDot.add(index);  // Mark this column as having a non-dot element
+  adjustCardLayout(layout: string, noOfParams: number): any {
+    console.log('$adjustCardLayout ', layout);
+    if (layout != undefined) {
+      let layoutArray = this.parseInputString(layout);
+      console.log('$adjustCardLayout ', layoutArray, noOfParams, this.widgetInformation.name);
+
+      layoutArray.forEach((layoutRow: any, layoutRowIndex: any) => {
+        let newLayoutRow: any = [];
+
+        layoutRow.forEach((layoutCell: any, layoutCellIndex: number) => {
+          if (this.hasNumberGreaterThan(layoutCell, noOfParams)) {
+            console.log('$replacingWithDot', layoutCell);
+            layoutCell = '.'
           }
+          else if (
+            layoutCell.includes('icon') && this.widgetData?.theme?.showIcon != true
+          ) {
+            layoutCell = '.'
+          }
+          newLayoutRow.push(layoutCell);
         });
-        const RemoveRow =row.every((column:string) =>{return column=='.'})
-        if(RemoveRow){
-          removeIndex.push(idex)
+
+
+
+        layoutArray[layoutRowIndex] = newLayoutRow;
+        console.log('$newLayoutRow ', newLayoutRow, this.widgetInformation.name);
+      });
+      layoutArray = this.removeExcessDots(layoutArray)
+      const newArea = this.reverseParseInputString(layoutArray)
+      console.log('$newLayoutRow ', layoutArray, newArea);
+      return newArea;
+    } else {
+
+      return null
+    }
+  }
+
+  removeExcessDots(input: string[][]): string[][] {
+    // First, we need to identify which columns have non-dot elements
+    const columnsWithNonDot = new Set<number>();  // To track columns that have non-dot elements
+
+    // Identify columns with non-dot elements
+    let removeIndex: number[] = []
+    input.forEach((row: any, idex: number) => {
+      row.forEach((cell: string, index: number) => {
+        if (cell !== ".") {
+          columnsWithNonDot.add(index);  // Mark this column as having a non-dot element
         }
       });
-      removeIndex.forEach((idex:number )=> {
-        input.splice(idex,1)
-      })
-      console.log('$remove excess dots ',input);
-    
-      // Now, process the layout and remove dots in columns that don't have non-dot elements
-      return input.map(row => {
-        const newRow:any = [];
-        
-        row.forEach((cell, index) => {
-          // Only add the dot if the column has non-dot elements
-          if (cell !== "." || columnsWithNonDot.has(index)) {
-            newRow.push(cell);
-          }
-        });
-    
-        return newRow;
+      const RemoveRow = row.every((column: string) => { return column == '.' })
+      if (RemoveRow) {
+        removeIndex.push(idex)
+      }
+    });
+    removeIndex.forEach((idex: number) => {
+      input.splice(idex, 1)
+    })
+    console.log('$remove excess dots ', input);
+
+    // Now, process the layout and remove dots in columns that don't have non-dot elements
+    return input.map(row => {
+      const newRow: any = [];
+
+      row.forEach((cell, index) => {
+        // Only add the dot if the column has non-dot elements
+        if (cell !== "." || columnsWithNonDot.has(index)) {
+          newRow.push(cell);
+        }
       });
-    }
+
+      return newRow;
+    });
+  }
   hasNumberGreaterThan(input: any, threshold: number): boolean {
     // Extract numbers from the string using regex
     const matches = input.match(/\d+/g); // Finds all sequences of digits in the string
@@ -194,46 +199,46 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
     return finalResult;
   }
-   reverseParseInputString(parsedArray: string[][]): string {
+  reverseParseInputString(parsedArray: string[][]): string {
     // Step 1: Combine the elements of each sub-array into a single string with spaces
     const combinedStrings = parsedArray.map(innerArray => innerArray.join(' '));
-    
+
     // Step 2: Add single quotes around each combined string
     const quotedStrings = combinedStrings.map(str => `'${str}'`);
-    
+
     // Step 3: Join all the quoted strings to form the final result
     const finalResult = quotedStrings.join('');
-    
+
     return finalResult;
   }
- 
+
 
 
   getClasses(key: string): { [key: string]: boolean } {
-    const area= this.widgetData?.theme?.area;
-    const areaInArray=this.parseInputString(area)
+    const area = this.widgetData?.theme?.area;
+    const areaInArray = this.parseInputString(area)
     // console.log('$area', areaInArray);
-    let isLastColumn =true;
-    let isLastRow =true
-    const rowsLength=areaInArray.length
-    areaInArray.forEach((row:any,rowIndex:number) => {
-        // console.log('$area key ',row ,key);
-        const colLength=row.length
-        row.forEach((col:string,index:number)=>{
-          if(col==key&& index !== colLength -1){
-            isLastColumn=false
-          }
-          if(col==key&& rowIndex!=rowsLength-1){
-            isLastRow=false;
-  
-          }
-        })
-        // console.log('$rowIndex ',rowIndex,rowsLength);
+    let isLastColumn = true;
+    let isLastRow = true
+    const rowsLength = areaInArray.length
+    areaInArray.forEach((row: any, rowIndex: number) => {
+      // console.log('$area key ',row ,key);
+      const colLength = row.length
+      row.forEach((col: string, index: number) => {
+        if (col == key && index !== colLength - 1) {
+          isLastColumn = false
+        }
+        if (col == key && rowIndex != rowsLength - 1) {
+          isLastRow = false;
+
+        }
+      })
+      // console.log('$rowIndex ',rowIndex,rowsLength);
 
     })
 
 
-  
+
 
     return {
       'border-right': !isLastColumn, // Add border-right unless it's the last column
@@ -261,7 +266,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     //   this.dynamicLayoutIndex=Math.floor(Math.random() * 3)
     //   console.log('Math.floor(Math.random() * 3) ',this.dynamicLayoutIndex);
     // }, 10000)
-    
+
     this.cardElement = findObjectWithValRepresentation(this.element.body, '1240', 7, [])[0]
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
@@ -336,11 +341,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.editMode = this.commonService.getCanvasState(
       this.policy.key as string,
     );
-    console.log("Widget renderer init",this.element.header)
+    console.log("Widget renderer init", this.element.header)
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
     if (this.widgetDataSubscription) this.widgetDataSubscription.unsubscribe();
+    this.observer.disconnect();
   }
 
   callReadWidget(matchingWidget: any) {
@@ -382,42 +388,58 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     const timeZoneOffset = currentDate.getTimezoneOffset();
     readData.fields['query'] += ` and timeZone eq ${timeZoneOffset}`
     console.log('Second Read Mock Payload', readData, matchingWidget);
+    if(matchingWidget.periodicInterval!=undefined && matchingWidget.periodicInterval!=null && matchingWidget.periodicInterval!=0){
 
+      this.periodicReadWidget(readData,matchingWidget)
+    }else{
     this._backendService.readWidget(readData).subscribe(
       (read) => {
-        // read=structuredClone(read);
-        let options = read.body.result.data[this.policy.key];
-        if (isNotPresent(options?.series)) {
-          options = { ...options, series: { data: {} } };
-        }
-        console.log('$$ output of second read', read.body.result.data);
-        this.widgetData = structuredClone(
-          read.body.result.data[matchingWidget['widgetField']['key']],
-        );
-        if(this.widgetData && this.widgetData?.theme && this.widgetData?.theme?.area){
-          
-          this.widgetData.theme.area=this.adjustCardLayout(this.widgetData?.theme?.area, this.widgetData?.series?.data?.length)
-        }
-        this.commonService.setWidgetOptions(this.widgetData, this.widgetId);
-        this.renderOptions();
-        console.log(
-          'showIcon ',
-          this.widgetInformation,
-          this.widgetData.series.data,
-        );
-        if (
-          this.widgetInformation.widgettypes_id === '00000003' &&
-          this.widgetData.series.data.length > 1
-        ) {
-          this.showIcon = false;
-        }
+        this.processReadWidget(read,matchingWidget)
       },
       (err) => {
         this.isLoading = false;
         this.isError = true;
         this.commonService.setWidgetOptions({}, this.widgetId);
       },
+    );}
+  }
+  periodicReadWidget(readData:any,matchingWidget:any){
+    // this.callReadWidget(this.widgetInformation)
+this.periodicCall(readData,matchingWidget.periodicInterval).subscribe(data=>{
+  this.processReadWidget(data,matchingWidget)
+})
+    
+  }
+  periodicCall(data:any,periodicInterval:number){
+    return this._backendService.periodicReadWidget(data,periodicInterval)
+  }
+  processReadWidget(read:any,matchingWidget:any){
+    // read=structuredClone(read);
+    let options = read.body.result.data[this.policy.key];
+    if (isNotPresent(options?.series)) {
+      options = { ...options, series: { data: {} } };
+    }
+    console.log('$$ output of second read', read.body.result.data);
+    this.widgetData = structuredClone(
+      read.body.result.data[matchingWidget['widgetField']['key']],
     );
+    if (this.widgetData && this.widgetData?.theme && this.widgetData?.theme?.area) {
+
+      this.widgetData.theme.area = this.adjustCardLayout(this.widgetData?.theme?.area, this.widgetData?.series?.data?.length)
+    }
+    this.commonService.setWidgetOptions(this.widgetData, this.widgetId);
+    this.renderOptions();
+    console.log(
+      'showIcon ',
+      this.widgetInformation,
+      this.widgetData.series.data,
+    );
+    if (
+      this.widgetInformation.widgettypes_id === '00000003' &&
+      this.widgetData.series.data.length > 1
+    ) {
+      this.showIcon = false;
+    }
   }
   renderOptions() {
     console.log('$widgetOpts in rendrere ', this.widgetData);
@@ -459,31 +481,66 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+
+
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            console.log('$lazyLoading Widget Renderer is visible in the viewport! ', this.widgetData);
+            // if(!this.readWidgetCalled
+            // ){
+
+            //   this.readWidgetCalled=true
+            //   this.callReadWidget(this.widgetInformation);
+            // }
+            const options = this.commonService.getWidgetOptions(this.widgetId);
+            console.log('WIDGETOPTION_ON_LOAD  ', options);
+            if (this.widgetInformation.widgettypes_id === '00000003') {
+              this.isCard = true;
+            }
+            if (isNotPresent(options)) {
+              this.callReadWidget(this.widgetInformation);
+              // this.periodicReadWidget(this.widgetInformation)
+
+            } else if (Object.keys(options || {}).length == 0) {
+              this.widgetData = {};
+              this.isError = true;
+              this.isLoading = false;
+            } else {
+              this.isLoading = false;
+              this.widgetData = options;
+              if (
+                this.widgetInformation.widgettypes_id === '00000003' &&
+                this.widgetData.series.data.length > 1
+              ) {
+                this.showIcon = false;
+              }
+              this.renderOptions();
+            }
+
+          } else {
+            console.log('$lazyLoading Widget Renderer is out of the viewport! ', this.widgetData);
+          }
+        });
+      },
+      {
+        root: null, // Observe within the viewport
+        threshold: 0.5, // Trigger if 10% of the element is visible
+      }
+    );
+    console.log('$lazyLoading ', this.widgetElement);
+    this.observer.observe(this.widgetElement.nativeElement);
+
+
+
     this.initializeGridStack();
-    setTimeout(() => {
-      const options = this.commonService.getWidgetOptions(this.widgetId);
-      console.log('WIDGETOPTION_ON_LOAD  ', options);
-      if (this.widgetInformation.widgettypes_id === '00000003') {
-        this.isCard = true;
-      }
-      if (isNotPresent(options)) {
-        this.callReadWidget(this.widgetInformation);
-      } else if (Object.keys(options || {}).length == 0) {
-        this.widgetData = {};
-        this.isError = true;
-        this.isLoading = false;
-      } else {
-        this.isLoading = false;
-        this.widgetData = options;
-        if (
-          this.widgetInformation.widgettypes_id === '00000003' &&
-          this.widgetData.series.data.length > 1
-        ) {
-          this.showIcon = false;
-        }
-        this.renderOptions();
-      }
-    }, 500);
+    // setTimeout(() => {
+
+
+
+
+    // }, 500);
   }
   toggleEditWidget(element: FieldInterface) {
     this.editMode = element.fValue;

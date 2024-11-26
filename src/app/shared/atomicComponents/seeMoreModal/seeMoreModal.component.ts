@@ -33,13 +33,26 @@ export class SeeMoreModalComponent {
   searchText: string = '';
   itemsPerpage: number = 20;
 
+  // pageConcatLimit: number = 1
+  apiCallCount: number = 0;
+  concatFlag: boolean = false; // to determine wether to concat the data with selected items or overwrite data from api
+  fValueCount: number = 0; 
+  seeMoreApiLimit: number = 0; //to limit api data due to already selected items
+  shouldCallApi: number = 0; //to determine wether to call api or not based on fvalueCount
+  pageStore : any = {} //to store each new page 
+
   isLoading: boolean = false;
   singleSelected: boolean = false;
   singleSelectedElement: any;
   singleSelectedID: string = '';
   typeCollection = '';
 
-  page_element!: FieldInterface & { page_type: string };
+  page_element : FieldInterface & { page_type: string }= {
+    // fValue: 1,
+    // itemPerPage: this.itemsPerpage,
+    // pageNumber: this.activepage,
+    page_type: 'modal',
+  };
 
   filterElement: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
@@ -47,6 +60,8 @@ export class SeeMoreModalComponent {
     page_type: 'modal',
     fValue: '',
   };
+
+
 //   ffilterElement: FieldInterface & { page_type: string } = {
 //     canEdit: true,
 //     fIcon: 'search',
@@ -106,18 +121,18 @@ export class SeeMoreModalComponent {
 
   addBtn = {
     valRepresentation: 2,
-    fIcon: 'addIcon',
+    fIcon: 'saveBlue',
     theme: {
       border: '#326EE9 1px solid !important',
       'margin-left': '24px',
-      width: '61px !important',
+      width: '68px !important',
       height: '32px !important',
       'border-radius': '4px !important',
       color: '#326EE9',
       'font-family': 'Poppins',
       stroke: '#326EE9 !important',
     },
-    name: 'Add',
+    name: 'Save',
     // cta: {
     //   click: {
     //     type: 1,
@@ -152,6 +167,12 @@ export class SeeMoreModalComponent {
   ngOnInit() {
     console.log('This is the data seemore', this.data);
 
+    this.fValueCount = this.data.fValueCount;
+    this.seeMoreApiLimit = this.itemsPerpage - (this.fValueCount % this.itemsPerpage);
+    this.shouldCallApi = Math.floor(this.fValueCount/this.itemsPerpage) + 1
+    console.log('checkinggg',this.fValueCount,this.activepage,this.itemsPerpage,this.seeMoreApiLimit,this.shouldCallApi,this.shouldCallApi >= this.activepage,this.shouldCallApi >= this.activepage)
+
+
     if (!this.data['isFieldList']) {
       this.displayedColumns.push('name');
     } else {
@@ -167,7 +188,7 @@ export class SeeMoreModalComponent {
         console.log('searchtext', this.searchText);
       });
 
-    // this.getTableData();
+    this.getTableData();
 
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
@@ -176,34 +197,28 @@ export class SeeMoreModalComponent {
         this.activepage = data.page;
         this.getTableData();
       });
-
-
-    //   let as = Object.entries(toys)
-    //   .filter(([id]) => allowedIds.includes(id)) // Use Array.includes() for lookup
-    //   .map(([id, name]) => ({ _id: id, name }));
-
-
-    //assigning selected data
-    if(this.data.fType == 7){
-        // if(Array.isArray(this.data.fValue))
-        // this.dataSource.push({_id:this.data.fValue.key, name:this.data.fValue.label, check:true});
-        if(typeof(this.data.fValue)=='object'){
-            this.dataSource = Object.entries(this.data.fValueMap).map(([key, value]) =>({ _id:key, name:value, check: true}))
-        }
-    }
-    else if((this.data.fType == 8 || this.data.fType == 9) && Array.isArray(this.data.fValue)){
-    this.dataSource = Object.entries(this.data.fValueMap)
-    .filter(([id])=> this.data.fValue.includes(id))
-    .map(([key, value]) => ({
-        _id: key,  // You can keep `key` as a string or convert it if needed
-        name: value,
-        check: true
-      }));
-    }
+      
+    // //assigning selected data
+    // if(this.data.fType == 7){
+    //     // if(Array.isArray(this.data.fValue))
+    //     // this.dataSource.push({_id:this.data.fValue.key, name:this.data.fValue.label, check:true});
+    //     if(typeof(this.data.fValue)=='object'){
+    //         this.dataSource = Object.entries(this.data.fValueMap).map(([key, value]) =>({ _id:key, name:value, check: true}))
+    //     }
+    // }
+    // else if((this.data.fType == 8 || this.data.fType == 9) && Array.isArray(this.data.fValue)){
+    // this.dataSource = Object.entries(this.data.fValueMap)
+    // .filter(([id])=> this.data.fValue.includes(id))
+    // .map(([key, value]) => ({
+    //     _id: key,  // You can keep `key` as a string or convert it if needed
+    //     name: value,
+    //     check: true
+    //   }));
+    // }
   }
 
   ngAfterViewInit() {
-    console.log('$ pag');
+    console.log('AfterViewInit');
     // this.element = structuredClone(this.element);
     // this.filterElement.fValue = this.searchText;
   }
@@ -212,94 +227,126 @@ export class SeeMoreModalComponent {
   }
 
   getTableData() {
+    console.log('inside getTableData',this.shouldCallApi >= this.activepage,this.shouldCallApi <= this.activepage,this.shouldCallApi,this.activepage);
+    console.log(this.shouldCallApi >= this.activepage , this.data.fType != 4 ,this.data.fType != 16)
     this.collectionTitle = this.data['collection'];
 
-    if (!this.data['isFieldList']) {
-      this.collectionTitle =
-        this.collectionTitle.charAt(0).toUpperCase() +
-        this.collectionTitle.slice(1);
-      this.filterElement.placeHolder = this.collectionTitle;
-      if (this.collectionTitle.endsWith('s')) {
-        this.collectionTitle = this.collectionTitle.slice(
-          0,
-          this.collectionTitle.length - 1,
-        );
+
+    //load selected data based on active page && valueoptions data for type 4 and 16(set proper skip and limit)
+    if(this.shouldCallApi >= this.activepage){
+      console.log('after exisiting data1', this.dataSource)
+
+      //assigning selected data
+      if(this.data.fType == 7){
+        // if(Array.isArray(this.data.fValue))
+        // this.dataSource.push({_id:this.data.fValue.key, name:this.data.fValue.label, check:true});
+        if(typeof(this.data.fValue)=='object'){
+            this.dataSource = Object.entries(this.data.fValueMap)
+            .map(([key, value]) =>({ 
+              _id:key, 
+              name:value, 
+              check: true}))
+        }
       }
-    }
-    this.filterElement.name = this.collectionTitle;
-    let collection = this.data['collection'];
+      else if((this.data.fType == 8 || this.data.fType == 9) && Array.isArray(this.data.fValue)){
+        this.dataSource = Object.entries(this.data.fValueMap)
+        .filter(([key, value]) => 
+          this.data.fValue.some((fValueObj:any) => fValueObj._id == key)
+        )
+        .map(([key, value]) => ({
+          _id: key,  // You can keep `key` as a string or convert it if needed
+          name: value,
+          check: true
+        }));
+      }
+      else if(this.data.fType == 16){
+        const trueItems: any = [];
+        const falseItems: any = [];
+        
+        Object.entries(this.data.fValueMap).forEach(([key, value]) => {
+            const item = {
+                _id: key,
+                name: value,
+                check: this.data.fValue.includes(key)
+            };
+            if (item.check) {
+                trueItems.push(item);
+            } else {
+                falseItems.push(item);
+            }
+        });
+        
+        this.dataSource = [...trueItems, ...falseItems];
+      }
+      else if(this.data.fType == 4){
+        const trueItems: any = [];
+        const falseItems: any = [];
+        
+        Object.entries(this.data.fValueMap).forEach(([key, value]) => {
+            const item = {
+                _id: key,
+                name: value,
+                check: this.data.fValue == key
+            };
+            if (item.check) {
+                trueItems.push(item);
+            } else {
+                falseItems.push(item);
+            }
+        });
+        
+        this.dataSource = [...trueItems, ...falseItems];
+      }
 
-    if (!this.data['isFieldList']) {
-      this.typeCollection =
-        collection.substring(0, collection.length - 1) + 'types';
-    } else {
-      this.typeCollection = collection;
-    }
+      //limiting selection types data source to itemPerPage
+      if(this.data.fType == 4 || this.data.fType == 16){
+        this.dataSource = this.dataSource.slice(0, this.itemsPerpage);
+      }
+      
+      let skipForSelection = (this.activepage > 0 ? this.activepage - 1 : this.activepage) * this.itemsPerpage
 
-    const userCredentials = this.commonService.getUserCredentials();
-    let listPayload: any = {
-      orgs_id: userCredentials.orgId,
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      fields: {
-        listTable: {
-          _id: 1,
-          check: 1,
-          sort: '',
-          limit: `listTable limit ${this.itemsPerpage}`,
-          skip: `listTable skip ${
+      //setting paginator data for selection types
+      this.page_element = {
+        fValue: this.data.valueOptions.length,
+        itemPerPage: this.itemsPerpage,
+        pageNumber: this.activepage,
+        page_type: 'modal',
+      };
+      console.log('after exisiting data2', this.dataSource)
+
+
+    }
+    
+
+
+    //
+    //call api only after selected data is loaded and page is not present in pageStore
+    if(this.shouldCallApi <= this.activepage && this.data.fType != 4 && this.data.fType != 16){
+      console.log('after api data1',this.dataSource)
+
+    // this.data.apiInput.fields.listTable.query += ' and state eq 0 '
+    if(this.shouldCallApi == this.activepage)
+      this.data.apiInput.fields.listTable.limit = `listTable limit ${this.seeMoreApiLimit}`
+    else
+    this.data.apiInput.fields.listTable.limit = `listTable limit ${this.itemsPerpage}`
+
+    this.data.apiInput.fields.listTable.skip = `listTable skip ${
             (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
             this.itemsPerpage
-          }`,
-        },
-        paginator: {
-          sort: 'state sort -1',
-        },
-        query: '',
-      },
-      fieldViews: [],
-      collection: this.typeCollection,
-      showHidden: false,
-    };
-
-    if (!this.data['isFieldList']) {
-      listPayload.fields.listTable['name'] = 1;
-      listPayload.fields.listTable['query'] =
-        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
-      listPayload.fields.paginator['query'] =
-        `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
-    } else {
-      let url = this.router.url;
-      const match = url.match(/\/([^\/?#]+)/);
-      if (match && match[1]) {
-        let view = match[1];
-        let navbarComponents = ADD_SIDEBAR_PER_VIEW[view];
-        let magicNavExistingFieldsQuery: any = navbarComponents[2];
-        listPayload.fields.listTable['name'] = 1;
-        listPayload.fields.listTable['key'] = 1;
-        listPayload.fields.listTable['fType'] = 1;
-        listPayload.fields.listTable['typeId'] = 1;
-        listPayload.collection = 'fields';
-        listPayload.fields.listTable['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
-        listPayload.fields.paginator['query'] =
-          `dbConfig.source eq '${this.data['collection']}' and fType in [${magicNavExistingFieldsQuery}]`;
-      }
-      // `dbConfig.source eq '${this.collection}' and type in [${this.magicNavExistingFieldsQuery}]`
-    }
+          }`
 
     if (this.searchText && this.searchText.length > 0) {
       if (!this.data['isFieldList']) {
-        listPayload.fields.listTable['search'] =
+        this.data.apiInput.fields.listTable['search'] =
           `name regex '${this.searchText}'`;
       } else {
-        listPayload.fields.listTable['search'] =
+        this.data.apiInput.fields.listTable['search'] =
           `name regex '${this.searchText}'`;
       }
-      listPayload.fields.paginator.search = listPayload.fields.listTable.search;
+      this.data.apiInput.fields.paginator.search = this.data.apiInput.fields.listTable.search;
     }
     this.isLoading = true;
-    this.backendService.readv4(listPayload).subscribe(
+    this.backendService.readv4(this.data.apiInput).subscribe(
       (result: any) => {
         console.log('!! response from read', result);
         if (
@@ -313,7 +360,14 @@ export class SeeMoreModalComponent {
             element['check'] = false;
           });
           // this.dataSource = [];
-          this.dataSource = tableData;
+          if(this.apiCallCount == 0){
+            console.log('concatination',this.apiCallCount)
+          this.dataSource = this.dataSource.concat(tableData);
+          }
+          else{
+            this.dataSource = tableData
+            console.log('nonconcatination',this.apiCallCount)
+          }
         }
         // this.filterElement.fValue = 'sad';
 
@@ -331,11 +385,19 @@ export class SeeMoreModalComponent {
         );
 
         this.isLoading = false;
+        this.apiCallCount++
       },
       (error: any) => {
         console.log('!! error from read', error);
       },
     );
+    console.log('after api data2',this.dataSource)
+    }
+    else{
+
+    }
+
+    //store page after everthing is loaded 
   }
 
   onChecked(element: any) {

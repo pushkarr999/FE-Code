@@ -148,10 +148,10 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   ngOnDestroy(): void {
     this.addWidgetListener?.unsubscribe();
     this.ctaSubscription?.unsubscribe();
-    this.commonService.setCanvasState(
-      this.element.key as string,
-      false,
-    );
+    // this.commonService.setCanvasState(
+    //   this.element.key as string,
+    //   false,
+    // );
   }
 
   ngAfterViewInit(): void {
@@ -177,7 +177,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         }
 
         const isEditable = this.commonService.getCanvasState(this.element.key);
-
+console.log('$canvasState isEditable', isEditable);
         let policyKeys = Object.keys(this.element.childs || {});
         this.rowOptions = {
           animate: false,

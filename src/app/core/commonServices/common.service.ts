@@ -245,6 +245,9 @@ export class CommonService {
   getCanvasState(key: string) {
     return this.canvasStates[key] || false;
   }
+  resetCanvasState(){
+    this.canvasStates = {};
+  }
 
   resetWidgetData() {
     this.widgetData = {};

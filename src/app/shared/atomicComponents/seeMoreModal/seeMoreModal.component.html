@@ -16,14 +16,14 @@
           [svgIcon]="'buttonLoader'"
         ></mat-icon>
       </div>
-      <!-- <div class="pageSearchDiv">
-        <app-filter [element]="filterElement" #searchBar></app-filter> -->
+      <div class="pageSearchDiv">
+        <app-filter [element]="filterElement" #searchBar></app-filter>
         <!-- adding #searchBar reference to get ngOnDestory method in ts -->
-        <!-- <app-paginator
+        <app-paginator
           *ngIf="!isLoading"
           [element]="page_element"
         ></app-paginator>
-      </div> -->
+      </div>
       <div class="fullTable" *ngIf="!isLoading">
         <table
           mat-table

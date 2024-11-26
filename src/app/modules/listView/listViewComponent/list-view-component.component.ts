@@ -237,18 +237,6 @@ export class ListViewComponent implements OnInit {
           // this.applyFilter(this.filterObj)
           console.log('applying filter ffilterobj', this.filterObject);
         }
-
-        // console.log(
-        //   this.activeGroupbyPage,
-        //   'fvalueee asdasd from getgroupby',
-        //   filteredObject,
-        // );
-        // // if (groupp.length != 0) this.currGrp = groupp[0];
-        // this.commonService.setSelectedGroupBy(filteredObject);
-        // this.commonService.setExpansionOpenGroupBy(filteredObject);
-        // // this.filterObj = filteredObject;
-        // // this.applyFilter(this.filterObj)
-        // console.log('applying filter ffilterobj', this.filterObject);
       });
 
     //! WRITE LOGIC TO CHANGE PAGE
@@ -261,110 +249,7 @@ export class ListViewComponent implements OnInit {
         this.isPageChange = true;
         this.applyFilter(this.filterObject);
         console.log('applying filter pagelistener');
-
-        // this.getViewMap('0');
         return;
-        // this.viewMap = this.commonService.getViewDetails().viewMap;
-        // this.viewMapId = this.commonService.getViewDetails().viewMapId;
-        // const [
-        //   fieldKeys,
-        //   fieldViewID,
-        //   tableKeys,
-        //   tableViewIDs,
-        //   tableProjection,
-        // ] = getKeysFromViewMap(this.viewMap, {}, [], [], [], {});
-
-        // let query: any = [];
-        // let projection = fieldKeys;
-        // let fieldviews_id: string[] = fieldViewID || [];
-
-        // this.tableKeys = tableKeys || [];
-        // this.fieldViewIds = fieldViewID || [];
-        // this.commonService.setFieldViewsId(fieldViewID);
-        // this.commonService.setFieldProjection(projection);
-        // this.fieldProjection = projection;
-        // this.activePage += page;
-
-        // let projectionTemp = this.commonService.getFieldProjection();
-        // let tableQuery = [
-        //   [
-        //     this.tableKeys[0],
-        //     'skip',
-        //     this.resourcePerPage * (this.activePage - 1),
-        //   ],
-        //   [this.tableKeys[0], 'limit', this.resourcePerPage],
-        // ];
-
-        // let newFieldFormat = newGETFormat(
-        //   projectionTemp,
-        //   tableQuery,
-        //   this.tableKeys[0],
-        //   [],
-        //   '',
-        //   ''
-        // );
-
-        // const data = {
-        //   orgs_id: '00000002',
-        //   departments_id: '00000001',
-        //   users_id: '00000001',
-        //   roles_id: '00000001',
-        //   fields: {
-        //     projection: this.commonService.getFieldProjection(),
-        //     query: [
-        //       [
-        //         this.tableKeys[0],
-        //         'skip',
-        //         this.resourcePerPage * (this.activePage - 1),
-        //       ],
-        //       [this.tableKeys[0], 'limit', this.resourcePerPage],
-        //     ],
-        //     fieldViews: this.commonService.getFieldViewsId(),
-        //   },
-        //   collection: this.collection,
-        // };
-
-        // // const data = {
-        // //   orgs_id: '00000002',
-        // //   departments_id: '00000001',
-        // //   users_id: '00000001',
-        // //   roles_id: '00000001',
-        // //   fields: newFieldFormat,
-        // //   fieldViews: this.commonService.getFieldViewsId(),
-        // //   collection: this.collection,
-        // // };
-        // this.isLoading = true;
-        // this.backendService.readv4(data).subscribe(
-        //   (result: any) => {
-        //     console.log('!! response from read', result);
-        //     this.isLoading = false;
-        //     this.gridsterPolicy['header'] = structuredClone(
-        //       this.viewMap.header
-        //     ) as any;
-        //     makeGridsterPolicy(
-        //       this.gridsterPolicy['header'],
-        //       result.result.fields,
-        //       result.result.fieldView,
-        //       result.result.data,
-        //       this.resourceCount,
-        //       this.resourcePerPage,
-        //       this.activePage
-        //     );
-
-        //     this.gridsterPolicy['body'] = structuredClone(
-        //       this.viewMap.body
-        //     ) as any;
-        //     makeGridsterPolicy(
-        //       this.gridsterPolicy['body'],
-        //       result.result.fields,
-        //       result.result.fieldView,
-        //       result.result.data
-        //     );
-        //   },
-        //   (error) => {
-        //     console.log('!! error from read', error);
-        //   }
-        // );
       });
 
     this.ctaSubscription = this.commonService
@@ -414,12 +299,7 @@ export class ListViewComponent implements OnInit {
         this.groupByClicked(value);
       });
 
-    //! HERE VIEW_MAP ID IS HARDCODED
-    // setTimeout(() => {
-    //   if (this.collection == 'fields') {
     this.getViewMap();
-    //   } else this.getViewMap('00000001');
-    // }, 2000);
   }
 
   ngOnChanges(changes: SimpleChange) {}
@@ -1258,94 +1138,4 @@ export class ListViewComponent implements OnInit {
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
   }
 
-  // onEmptyCell(item: any, itemComponent: any) {
-  //   let droppedElement = JSON.parse(
-  //     item.dataTransfer.getData('application/json')
-  //   );
-
-  //   if (droppedElement.data !== undefined) {
-  //     let fieldViews = droppedElement.data[1];
-  //     let fields = droppedElement.data[0];
-
-  //     // !SCREEN SIZE HARDCODED
-  //     fieldViews['1240']['layout'].x = itemComponent.x;
-  //     fieldViews['1240']['layout'].y = itemComponent.y;
-
-  //     this.createFields(fields, fieldViews);
-
-  //     this.gridsterPolicy['header']['ABC'] = fieldViews;
-  //   }
-  // }
-
-  createFields(fields: FieldInterface, fieldViews: FieldInterface) {
-    const userCredentials = this.commonService.getUserCredentials();
-    const data = {
-      orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      data: fields,
-      viewMapId: '00000001',
-      source: 'fields',
-    };
-
-    this.backendService.write(data).subscribe(
-      (result: any) => {
-        console.log('!! response from write', result);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message || result.body.message,
-            'create',
-          ),
-        );
-        this.createFieldViews(fieldViews, result.savedData);
-      },
-      (error) => {
-        console.log('!! error from write', error);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], error.error.message, 'create'),
-        );
-      },
-    );
-  }
-
-  createFieldViews(fieldViews: FieldInterface, field: FieldInterface) {
-    const userCredentials = this.commonService.getUserCredentials();
-    const data = {
-      orgs_id: userCredentials.orgId,
-      // departments_id: '00000001',
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      data: {
-        name: field._id,
-        fields_id: field._id,
-        view: fieldViews,
-      },
-      source: 'fieldviews',
-    };
-
-    this.backendService.write(data).subscribe(
-      (result: any) => {
-        console.log('!! response from write', result);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus(
-            result.data || [{ isSuccess: true }],
-            result.message || result.body.message,
-            'create',
-          ),
-        );
-      },
-      (error) => {
-        console.log('!! error from write', error);
-        this.snackBar.openFromComponent(
-          ToasterComponent,
-          showAPIStatus([], error.error.message, 'create'),
-        );
-      },
-    );
-  }
 }

@@ -67,7 +67,7 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   selectedTime: any;
 
   ngOnInit() {
-    console.log('initiallll', structuredClone(this.element.fValue));
+    console.log('initiallll',this.element, structuredClone(this.element.fValue));
     let dateIntermediate: any;
     if (!this.element.fValue || this.element.fValue == null) {
       this.formattedDateTime = '';

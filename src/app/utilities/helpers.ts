@@ -1,4 +1,4 @@
-import { CommonService } from '../core/commonServices/common.service';
+  import { CommonService } from '../core/commonServices/common.service';
 import {
   API_SUCCESS,
   DEFAULT_VALUE_OF_TYPES,
@@ -1224,9 +1224,9 @@ export function getPartialEditValue(
   return returnValue;
 }
 
-function arraysAreDifferent(arr1: Array<any>, arr2: Array<any>): boolean {
+export function arraysAreDifferent(arr1: Array<any>, arr2: Array<any>): boolean {
   // If the arrays are not the same length, they are different
-  if (arr1.length !== arr2.length) return true;
+  if (arr1?.length !== arr2?.length) return true;
 
   // Helper function to compare objects or strings
   function isEqual(item1: any, item2: any) {

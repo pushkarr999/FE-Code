@@ -60,6 +60,7 @@ import { NavBarModalComponent } from './navBarModal/navBarModal.component';
 import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-modal.component';
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
 import { AddRecourceModalComponent } from './addResourceModal/add-recource-modal.component';
+import { SeeMoreModalComponent } from './seeMoreModal/seeMoreModal.component';
 import { LabelButtonComponent } from './label-button/label-button.component';
 import { CanvasComponent } from './canvas-component/canvas.component';
 import { WidgetBuilderComponent } from './widget-builder/widget-builder.component';
@@ -119,6 +120,7 @@ import { TimeDropdownComponent } from './time-dropdown/time-dropdown.component';
     DeleteFilterModalComponent,
     SaveFilterModalComponent,
     AddRecourceModalComponent,
+    SeeMoreModalComponent,
     LabelButtonComponent,
     CanvasComponent,
     WidgetBuilderComponent,

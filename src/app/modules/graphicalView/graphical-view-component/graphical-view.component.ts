@@ -159,6 +159,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
     //   this.widgetsViewMapPerCard[obj]=undefined;
     // }
     // this.commonService.setWidgetPolicies(this.widgetsViewMapPerCard)
+    this.commonService.resetCanvasState()
     this.ctaListener?.unsubscribe();
     this.widgetDeleteSubscription?.unsubscribe();
     this.graphicDataListener?.unsubscribe();

@@ -1,3 +1,4 @@
+<!-- <div #widgetElement> -->
 <div [id]="policy._id + 'header'" class="grid-stack widgetRendererHeader">
   <ng-container *ngFor="let item of getObjectValues(element.header); let i = index">
     <div class="grid-stack-item" [ngClass]="editMode ? 'disable-select' : ''" [attr.gs-x]="item['1240'].layout.x"
@@ -88,7 +89,7 @@
   </ng-container>
 </div>
 
-<div class="rendererBody" [id]="policy._id + 'rendererBody'">
+<div #rendererBody class="rendererBody" [id]="policy._id + 'rendererBody'">
   <div [id]="policy._id + 'body'" class="grid-stack" [ngStyle]="{overflow:'hidden' 
     ,'grid-template-areas':isCard&&widgetData?.series?.data?.length!=0 ? widgetData?.theme?.area:''
   }"
@@ -179,3 +180,4 @@ widgetData?.series?.data">
 <div *ngIf="isLoading" class="overlayContainer">
   <div class="overlayLoader"></div>
 </div>
+<!-- </div> -->

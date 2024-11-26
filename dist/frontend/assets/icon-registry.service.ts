@@ -19,6 +19,57 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'matrix',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/Matrix.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'singleCard',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/singleCard.svg', //svg resource
+      ),
+    ); this.iconRegistry.addSvgIcon(
+      'verticalCard',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/verticalCard.svg', //svg resource
+      ),
+    ); this.iconRegistry.addSvgIcon(
+      'horizontalCard',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/horizontalCard.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'rectangle',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/ic_round-rectangle.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'triangle',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/tabler_triangle-filled.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'diamond',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/fluent_diamond-16-filled.svg', //svg resource
+      ),
+    );this.iconRegistry.addSvgIcon(
+      'circle',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/material-symbols-light_circle.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'arrow_up',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/ep_arrow-up.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'onlineDot',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/onlineDot.svg', //svg resource

@@ -13,6 +13,26 @@
     stroke: #adb5bd;
   }
 }
+.iconInDropdown {
+  width: 1rem;
+}
+.matSelectTrigger{
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding-top: 1px;
+  font-size: 0.75rem;
+  color: #6c757d;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 165px !important;
+  height: 26px;
+}
+.dropDownIconWithLabel {
+  display: flex;
+  // margin-left: -8px;
+}
 .labelAndIcon {
   display: flex;
   width: 19ch;

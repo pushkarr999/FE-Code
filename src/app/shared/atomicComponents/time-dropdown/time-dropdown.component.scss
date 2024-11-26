@@ -1,10 +1,10 @@
-.custom-menu {
+  .custom-menu {
     width: 800px; /* Adjust width as needed */
   }
   
   .menu-container {
-    padding: 16px;
-    width: 500px !important;
+    // padding: 16px;
+    width: 100% !important;
   }
   
   .grid {
@@ -37,14 +37,54 @@
   }
 
 
-  .custom-panel-class {
-    width: 1000px !important;
-    max-width: 500px !important; /* Override default max-width */
+  // .custom-panel-class {
+  //   width: 1000px !important;
+  //   max-width: 500px !important; /* Override default max-width */
+  // }
+
+// .custom-menu{
+//   ::ng-deep .mat-mdc-menu-panel{
+//     width: 550px !important; 
+//     max-width:550px !important
+// }
+// }
+
+::ng-deep .custom-menu {
+    width: 630px !important;
+    max-width: 630px !important;
   }
+::ng-deep tabGroup{
+  --mdc-secondary-navigation-tab-container-height:44px !important;
+}
+.matHeader{
+  height: 10px !important;
+}
+/* In your component's CSS/SCSS file */
+::ng-deep .mat-mdc-tab-labels {
+  /* Your styles here */
+  display: flex;
+  justify-content: space-evenly;
+  box-shadow: 0px 0px 4px 0px #00000040;
+
   
+}
+.alignerDiv{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  height: 460px;
+}
+.firstCal{
   
-::ng-deep  .mat-mdc-menu-panel{
-        width: 550px !important; 
-        max-width:550px !important
-    }
-  
+  margin: 0 0;
+}
+.secondCal{
+  // border: 1px solid #ADB5BD;
+  // border-radius: 4px !important;
+  margin: 0 0;
+}
+.owlClass{
+  border: 1px solid #ADB5BD;
+  border-radius: 4px !important;
+  margin: 32px 0;
+}
