@@ -1,0 +1,33 @@
+.tableContainer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    .tableDetailView {
+      height: 100%;
+      width: 100%;
+      box-shadow: 0px 0px 4px 0px #00000029;
+      position: relative;
+      .tableHeaderHC {
+        display: flex;
+        height: 2rem;
+        width: calc(100% - 2rem);
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-inline: 1rem;
+      }
+  
+      .tableTitleNew {
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 130%;
+        color: var(--body-title, #212529);
+      }
+  
+      .tableComponentInDetailView {
+        height: calc(100% - 2rem);
+        display: block;
+      }
+    }
+  }

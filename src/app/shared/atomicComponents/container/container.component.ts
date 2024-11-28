@@ -1120,13 +1120,12 @@ export class ContainerComponent {
         changedItem[objectKeys0[0]] = {
           x: 0,
           y: 0,
-          w: 1,
+          w: allGridItems[objectKeys0[0]].w,
           h: firstElementHeight,
         };
 
         allGridItems[objectKeys0[0]].x = 0;
         allGridItems[objectKeys0[0]].y = 0;
-        allGridItems[objectKeys0[0]].w = 1;
         allGridItems[objectKeys0[0]].h = firstElementHeight;
       }
       objectKeys0.forEach((key: string, ind) => {
@@ -1150,14 +1149,14 @@ export class ContainerComponent {
             changedItem[objectKeys0[ind]] = {
               x: 0,
               y: previousLayout.y + previousLayout.h,
-              w: 1,
+              w: this.child[key][1240].layout.cols,
               h: currentElementHeight,
             };
 
             allGridItems[objectKeys0[ind]].x = 0;
             allGridItems[objectKeys0[ind]].x =
               previousLayout.y + previousLayout.h;
-            allGridItems[objectKeys0[ind]].w = 1;
+            allGridItems[objectKeys0[ind]].w = this.child[key][1240].layout.cols;
             allGridItems[objectKeys0[ind]].h = currentElementHeight;
           }
         }
@@ -1181,13 +1180,12 @@ export class ContainerComponent {
         changedItem[objectKeys1[0]] = {
           x: 1,
           y: 0,
-          w: 1,
+          w: allGridItems[objectKeys1[0]].w,
           h: firstElementHeight,
         };
 
         allGridItems[objectKeys1[0]].x = 1;
         allGridItems[objectKeys1[0]].y = 0;
-        allGridItems[objectKeys1[0]].w = 1;
         allGridItems[objectKeys1[0]].h = firstElementHeight;
       }
       objectKeys1.forEach((key: string, ind) => {
@@ -1211,13 +1209,12 @@ export class ContainerComponent {
             changedItem[objectKeys1[ind]] = {
               x: 1,
               y: previousLayout.y + previousLayout.h,
-              w: 1,
+              w: this.child[key][1240].layout.cols,
               h: currentElementHeight,
             };
             allGridItems[objectKeys1[ind]].x = 1;
             allGridItems[objectKeys1[ind]].x =
               previousLayout.y + previousLayout.h;
-            allGridItems[objectKeys1[ind]].w = 1;
             allGridItems[objectKeys1[ind]].h = currentElementHeight;
           }
         }
@@ -1302,6 +1299,7 @@ export class ContainerComponent {
             {
               fType: 110,
               valueType: 3,
+              relation:{},
               dbConfig: {
                 source: this.collection,
                 idex: false,
@@ -1323,6 +1321,9 @@ export class ContainerComponent {
               localKey: '_id',
             };
             fieldData[0] = { ...fieldData[0], relation: relations };
+
+            //!THIS WE HAVE TO CONFIRM
+            fieldData[1] = { ...fieldData[1], relation: relations };
           }
 
           const userCredentials = this.commonService.getUserCredentials();
@@ -1413,7 +1414,7 @@ export class ContainerComponent {
                   x: 0,
                   y: droppedWidget.y,
                   rows: 10,
-                  cols: 12,
+                  cols: 2,
                 },
                 valRepresentation: 44,
               },

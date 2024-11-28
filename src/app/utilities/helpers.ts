@@ -3066,3 +3066,27 @@ export function formatStrDateandTime(dateStr: string) {
   // Create the Date object
   return new Date(year, month - 1, day, hours, minutes, seconds);
 }
+
+// this function searchs for viewMapId keyword in viewMap and matches it with viewMap array
+// it returns the map of viewMap mapped with key of field
+export function mapViewMaps(innerObj: any,viewMapArray: any, result: any) {
+  for (const key in innerObj) {
+    if (innerObj.hasOwnProperty(key)) {
+      const item = innerObj[key];
+
+      // Check if viewMapId exists in the current object
+      if (item.viewMapId) {
+        const match = viewMapArray.find((viewMap: any) => viewMap._id === item.viewMapId);
+        
+        if (match) {
+          result[key] = match;
+        }
+      }
+
+      // If there are child objects, recursively search them
+      if (item.childs) {
+        mapViewMaps(item.childs, viewMapArray, result);
+      }
+    }
+  }
+}

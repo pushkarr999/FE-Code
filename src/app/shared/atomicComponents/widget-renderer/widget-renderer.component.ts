@@ -386,8 +386,16 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     readData.fields['query'] =
       `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
     if (!isNotPresent(matchingWidget.timeRange)) {
+      if(matchingWidget.timeRange[0]==0){
       readData.fields['query'] +=
-        ` and timeRange eq ${matchingWidget?.timeRange}`;
+        ` and timeRange in [${matchingWidget?.timeRange}]`;
+      }else {
+        readData.fields['query'] +=
+        ` and timeRange in [${matchingWidget.timeRange[0]}, '${matchingWidget.timeRange[1]}', ${matchingWidget.timeRange[2]}]`;
+      }
+      // readData.fields['query'] +=
+      //   ` and timeRange in [1, P_1_D_X, null]`;
+      
     }
     if (!isNotPresent(matchingWidget?.mathOperation)) {
       readData.fields['query'] +=
@@ -575,7 +583,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
                 }
                 this.renderOptions();
               }
-            }, 500);
+            }, 1000);
           } else {
             console.log(
               '$lazyLoading Widget Renderer is out of the viewport! ',

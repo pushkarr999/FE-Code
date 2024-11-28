@@ -29,12 +29,14 @@ export class IconRegistryService {
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/singleCard.svg', //svg resource
       ),
-    ); this.iconRegistry.addSvgIcon(
+    );
+    this.iconRegistry.addSvgIcon(
       'verticalCard',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/verticalCard.svg', //svg resource
       ),
-    ); this.iconRegistry.addSvgIcon(
+    );
+    this.iconRegistry.addSvgIcon(
       'horizontalCard',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/horizontalCard.svg', //svg resource
@@ -57,7 +59,8 @@ export class IconRegistryService {
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/fluent_diamond-16-filled.svg', //svg resource
       ),
-    );this.iconRegistry.addSvgIcon(
+    );
+    this.iconRegistry.addSvgIcon(
       'circle',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/material-symbols-light_circle.svg', //svg resource

@@ -1746,7 +1746,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
   ngOnChanges(changes: SimpleChanges) {
     this.setGridsterOptions();
     if (changes['columnData']) {
+
+      if(this.columnData['data'])
       this.dataSource = new MatTableDataSource<any>(this.columnData['data']);
+
+      if(this.columnData['type'])
       this.dataType = this.columnData['type'];
       setTimeout(() => {
         this.initializeGridStack();

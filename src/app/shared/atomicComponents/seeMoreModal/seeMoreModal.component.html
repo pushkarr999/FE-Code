@@ -18,6 +18,7 @@
     </div>
     <div class="pageSearchDiv">
       <app-filter [element]="filterElement" #searchBar></app-filter>
+      <app-chips [element]="chipElement" class="chips"> </app-chips>
       <!-- adding #searchBar reference to get ngOnDestory method in ts -->
       <app-paginator
         *ngIf="!isLoading"

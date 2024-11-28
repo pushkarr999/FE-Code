@@ -371,6 +371,8 @@ export class ListViewComponent implements OnInit {
         let projection = fieldKeys;
         let fieldviews_id: string[] = fieldViewIDs || [];
 
+        console.log("input in get view data....",structuredClone(projection));
+        
         this.tableKeys = tableKeys || [];
         this.fieldViewIds = fieldViewIDs || [];
         this.commonService.setFieldViewsId(fieldViewIDs);
@@ -439,6 +441,7 @@ export class ListViewComponent implements OnInit {
       structuredClone(skip),
       structuredClone(limit),
       this.tableKeys,
+      structuredClone(projection),
       query,
     );
 

@@ -93,6 +93,7 @@
       <mat-select
         class="userConsoleDropdown"
         panelClass="userConsoleDropdown"
+        #select="matSelect"
         #dropdown
         [disabled]="!element.canEdit || magicModeEnabled"
         [(ngModel)]="dropdownValue"
@@ -231,7 +232,7 @@
         </mat-option>
 
         <!-- see more -->
-        <div class="seeMore" *ngIf="showSeeMore" (click)="openSeeMoreModal()">
+        <div class="seeMore" *ngIf="showSeeMore" (click)="openSeeMoreModal(select)">
           See More...
         </div>
       </mat-select>

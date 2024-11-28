@@ -75,17 +75,17 @@
           "
           [element]="item['1240']"
         ></app-textarea>
-        <app-dropdown
+        <app-time-dropdown
           [formControlName]="item['1240'].key"
           [element]="item"
-          [magicModeEnabled]="magicModeEnabled"
+         [resourceId]="widgetId"
           *ngIf="
             item.key &&
             item['1240'].valRepresentation &&
             item.isVisible &&
-            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'DROPDOWN'
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TIME_MENU'
           "
-        ></app-dropdown>
+        ></app-time-dropdown>
         <!-- ! ICON DROPDOWN  -->
 
         <app-dropdown

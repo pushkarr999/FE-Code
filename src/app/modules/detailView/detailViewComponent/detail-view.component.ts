@@ -48,6 +48,7 @@ import {
   showAPIStatus,
   unflattenObject,
   fieldValidationAccordingToValueType,
+  mapViewMaps
 } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface, {
@@ -91,6 +92,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   data: any;
   entireCommonViewMap: any;
   entireTypeViewMap: any;
+  otherViewMaps:any = [];
   entireWorkFlowResourceViewMap: any;
   genericFields!: any[];
   genericFieldViews!: FieldInterface[];
@@ -177,6 +179,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   };
   viewMapType!: string;
 
+  //this variable stores other viewmaps that are present within current viewMap
+  otherViewMapsMappedAgainstFieldId:any = {}
+
   widgetFieldsInCommon: any;
   widgetCardFieldsInCommon: any;
   widgetsViewMapPerCardInType: any = [];
@@ -205,6 +210,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
     console.log('Detail View is not init ', this.commonService.getDbConfig());
+    
+    //clear viewmap hashmap
+    this.otherViewMapsMappedAgainstFieldId = {};
 
     setTimeout(() => {
       if (this.commonService.getDbConfig())
@@ -408,6 +416,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       'Widgets viewmap per card in common while destroying detail view',
       this.widgetsViewMapPerCardInCommon,
     );
+
+   
+    this.commonService.setOtherViewMaps({})   
+
     for (let obj in this.widgetsViewMapPerCardInCommon) {
       this.widgetsViewMapPerCardInCommon[obj] = undefined;
     }
@@ -538,8 +550,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     let numberOfDetailViewMaps = 0;
     let genericData: any = {};
     let fetchGenericViewMap = false;
+    //!THIS WILL CHANGE FOR VIEW INHERITANCE
     result.result.viewmaps.forEach((data: any) => {
-      if (data.viewType != 4) {
+      if (data.viewType == 2) {
         numberOfDetailViewMaps += 1;
       }
     });
@@ -563,7 +576,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       console.log('$complete VIewmap ', data);
       if (
         data.vType !== '00000000' &&
-        data.viewType != 4 &&
+        data.viewType == 2 &&
         data.resourceId == undefined
       ) {
         completeViewMap = data;
@@ -573,7 +586,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapTypes[1] = { _id: data.vType };
       } else if (
         data.vType == '00000000' &&
-        data.viewType != 4 &&
+        data.viewType == 2 &&
         (data.resourceId == undefined ||
           (data.resourceId && data.resourceId == '00000000'))
       ) {
@@ -598,29 +611,44 @@ export class DetailViewComponent implements OnInit, OnDestroy {
         this.viewMapTypes[1] = {
           _id: data.resourceId,
         };
+      } else{
+        this.otherViewMaps.push(data)
       }
     });
-    console.log('$complete VIewmap ', completeViewMap);
+    console.log('These are other viewMaps ', this.otherViewMaps);
 
     if (completeViewMap != undefined) {
-      let viewMapIds: any = [];
-      findAndInsertWidgetViewMaps(
-        this.widgetViewMaps,
-        completeViewMap.view.body,
-        viewMapIds,
-      );
-      findAndInsertWidgetViewMaps(
-        this.widgetViewMaps,
-        completeViewMap.view.header,
-        viewMapIds,
-      );
 
-      viewMapIds.forEach((id: any) => {
-        let matchingView = this.widgetViewMaps.find(
-          (map: any) => map._id == id,
+      if(this.widgetViewMaps.length > 0){
+        let viewMapIds: any = [];
+        findAndInsertWidgetViewMaps(
+          this.widgetViewMaps,
+          completeViewMap.view.body,
+          viewMapIds,
         );
-        this.widgetViewMapsInType.push(structuredClone(matchingView));
-      });
+        findAndInsertWidgetViewMaps(
+          this.widgetViewMaps,
+          completeViewMap.view.header,
+          viewMapIds,
+        );
+        viewMapIds.forEach((id: any) => {
+          let matchingView = this.widgetViewMaps.find(
+            (map: any) => map._id == id,
+          );
+          this.widgetViewMapsInType.push(structuredClone(matchingView));
+        });
+        this.widgetViewMapsInType.forEach((viewMap: any) => {
+          if (canvasKeys !== undefined) {
+            const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKey] =
+              getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
+            fieldviews_id.push(...fieldViewIDs);
+          }
+  
+          projection = { ...projection, ...fieldKeys };
+          this.canvasKeysInType = canvasKeys;
+        });
+      }
+
 
       console.log('$complete VIewmap ', completeViewMap);
       this.commonService.setCompleteViewMap(completeViewMap);
@@ -634,31 +662,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let projection = fieldKeys;
       let fieldviews_id: string[] = fieldViewIDs || [];
 
-      this.widgetViewMapsInType.forEach((viewMap: any) => {
-        if (canvasKeys !== undefined) {
-          const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKey] =
-            getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
-          fieldviews_id.push(...fieldViewIDs);
-        }
+      if(this.otherViewMaps.length > 0){
+        mapViewMaps(completeViewMap.view.body, this.otherViewMaps, this.otherViewMapsMappedAgainstFieldId);    
+        this.commonService.setOtherViewMaps(this.otherViewMapsMappedAgainstFieldId)   
+      }
 
-        projection = { ...projection, ...fieldKeys };
-        this.canvasKeysInType = canvasKeys;
-
-        console.log(
-          'These are canvas keys',
-          fieldKeys,
-          canvasKeys,
-          viewMap.view,
-        );
-      });
       this.getViewData(query, projection, fieldviews_id, isGeneric, element);
     }
     if (fetchGenericViewMap) {
       console.log('Fetching generic view map');
-
       this.getGenericViewMap(genericData, element);
     }
   }
+
   getGenericViewMap(type?: string, element?: FieldInterface) {
     console.log('$getting generic view map', type);
     const userCredentials = this.commonService.getUserCredentials();
@@ -675,24 +691,43 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     let completeViewMap: any = type;
 
     if (completeViewMap != undefined) {
-      let viewMapIds: any = [];
-      findAndInsertWidgetViewMaps(
-        this.widgetViewMaps,
-        completeViewMap.view.body,
-        viewMapIds,
-      );
-      findAndInsertWidgetViewMaps(
-        this.widgetViewMaps,
-        completeViewMap.view.header,
-        viewMapIds,
-      );
 
-      viewMapIds.forEach((id: any) => {
-        let matchingView = this.widgetViewMaps.find(
-          (map: any) => map._id == id,
+      //process for canvas viewmaps
+      if(this.widgetViewMaps.length > 0){
+        let viewMapIds: any = [];
+        findAndInsertWidgetViewMaps(
+          this.widgetViewMaps,
+          completeViewMap.view.body,
+          viewMapIds,
         );
-        this.widgetViewMapsInCommon.push(structuredClone(matchingView));
-      });
+        findAndInsertWidgetViewMaps(
+          this.widgetViewMaps,
+          completeViewMap.view.header,
+          viewMapIds,
+        );
+  
+        viewMapIds.forEach((id: any) => {
+          let matchingView = this.widgetViewMaps.find(
+            (map: any) => map._id == id,
+          );
+  
+          if(matchingView)
+          this.widgetViewMapsInCommon.push(structuredClone(matchingView));
+        });
+
+        this.widgetViewMapsInCommon.forEach((viewMap: any) => {
+          this.getFieldViewIds = [];
+  
+          if (canvasKeys !== undefined) {
+            const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
+              getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
+            fieldviews_id.push(...fieldViewIDs);
+          }
+  
+          projection = { ...projection, ...fieldKeys };
+          this.canvasKeysInCommon = canvasKeys;
+        });
+      }
 
       this.genericViewMapId = completeViewMap._id;
       this.commonService.setCompleteViewMap(completeViewMap);
@@ -709,27 +744,11 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       let projection = fieldKeys;
       let fieldviews_id: string[] = fieldViewIDs || [];
 
-      console.log('These are canvas keys', this.genericViewMap, canvasKeys);
-
-      this.widgetViewMapsInCommon.forEach((viewMap: any) => {
-        this.getFieldViewIds = [];
-
-        if (canvasKeys !== undefined) {
-          const [fieldKeys, fieldViewIDs, tableKeys, tableViewIDs, canvasKeys] =
-            getKeysFromViewMap(viewMap.view, {}, [], [], [], {}, []);
-          fieldviews_id.push(...fieldViewIDs);
-        }
-
-        projection = { ...projection, ...fieldKeys };
-        this.canvasKeysInCommon = canvasKeys;
-
-        console.log(
-          'These are canvas keys',
-          fieldKeys,
-          canvasKeys,
-          viewMap.view,
-        );
-      });
+      if(this.otherViewMaps.length > 0){
+        mapViewMaps(completeViewMap.view.body, this.otherViewMaps, this.otherViewMapsMappedAgainstFieldId);    
+        this.commonService.setOtherViewMaps(this.otherViewMapsMappedAgainstFieldId)   
+      }
+      
       this.getViewData(query, projection, fieldviews_id, true, element);
     }
   }

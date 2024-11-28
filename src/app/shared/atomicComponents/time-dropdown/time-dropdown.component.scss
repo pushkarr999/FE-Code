@@ -2,6 +2,30 @@
     width: 800px; /* Adjust width as needed */
   }
   
+  .labelAndIcon {
+    display: flex;
+    max-width: 23ch;
+    width: 19ch;
+  }
+  .timeDropdownContainer{
+    display: flex;
+    min-width: 100%;
+    max-width: 100%;
+    justify-content: space-between;
+    .timeDropdownLabel{
+      // position: fixed;
+      font-size: 0.75rem;
+      color: #6c757d;
+      margin-right: 4px;
+      white-space: nowrap;
+      // width: 23ch;
+      // max-width: 23ch;
+      // min-width: 23ch;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+  }
   .menu-container {
     // padding: 16px;
     width: 100% !important;
@@ -91,6 +115,18 @@
 
   
 }
+
+::ng-deep .md-drppicker td.active, .md-drppicker td.active:hover{
+  background-color: #E9ECEF !important;
+  border-radius: 8px !important;
+  span{
+    color :#326EE9 !important;
+  }
+}
+::ng-deep .mat-mdc-form-field-subscript-wrapper{
+  display: none !important;
+}
+
 .valButtons{
   margin-top: 24px;
 }
@@ -135,7 +171,8 @@
   margin: 0 0;
 }
 .outerFormField{
-  width: 115%;
+  width: 74%;
+  margin-bottom: 0 !important;
   ::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
     padding-top: 2px !important;
     justify-content: space-between;
@@ -174,6 +211,10 @@
   color: #6C757D !important;
   max-width: 25ch;
   text-overflow: ellipsis !important;
+  display: flex;
+  overflow: hidden;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 .paragraph{
   padding: 0 !important;

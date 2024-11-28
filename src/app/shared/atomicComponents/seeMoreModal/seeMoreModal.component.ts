@@ -34,6 +34,7 @@ export class SeeMoreModalComponent {
   itemsPerpage: number = 20;
 
   // pageConcatLimit: number = 1
+  isInitialized: number = 0; //used to check for pushing items only once after getData()
   isMultiple: boolean = false;
   apiCallCount: number = 0;
   concatFlag: boolean = false; // to determine wether to concat the data with selected items or overwrite data from api
@@ -63,6 +64,13 @@ export class SeeMoreModalComponent {
     fValue: '',
   };
 
+  chipElement: FieldInterface = {
+  fValue: '0 Selected',
+  valRepresentation: 8,
+  1240:{
+    visibility:2
+  }
+  }
 
 //   ffilterElement: FieldInterface & { page_type: string } = {
 //     canEdit: true,
@@ -261,8 +269,9 @@ export class SeeMoreModalComponent {
             }
         });
 
+        console.log('checingg',trueItems,this.dataSource)
         //setting selected items
-        if(this.dataSource && this.dataSource.length>0 && this.apiCallCount == 0){
+        if(trueItems && trueItems.length>0 && this.isInitialized<1){
           // this.singleSelectedElement = this.dataSource[0]
           // this.singleSelectedID = this.singleSelectedElement._id
           // this.singleSelected = true
@@ -298,7 +307,7 @@ export class SeeMoreModalComponent {
         console.log(this.selectedItems,this.dataSource,'tesignselected',this.apiCallCount)
 
         //setting selected items (think of a better condition)
-        if(trueItems && trueItems.length>0 && this.apiCallCount == 0){
+        if(trueItems && trueItems.length>0 && this.isInitialized<1){
           this.singleSelectedElement = trueItems[0]
           this.singleSelectedID = this.singleSelectedElement._id
           this.singleSelected = true
@@ -385,6 +394,14 @@ export class SeeMoreModalComponent {
               _id:key, 
               name:value, 
               check: true}))
+
+          //removing older query and setting proper query for changed fvalue
+          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id ne');
+          if (index !== -1) {
+            this.data.apiInput.fields.listTable.query = this.data.apiInput.fields.listTable.query.slice(0, index).trim();  // Trim to remove extra spaces if needed
+          }
+          //add new query for changed fvalue
+          this.data.apiInput.fields.listTable.query += ` and _id ne '${this.data.fValue.key}' `
             
         }
         else if(typeof(this.data.fValue)== 'string'){
@@ -440,6 +457,18 @@ export class SeeMoreModalComponent {
             name: value,
             check: true
           }));
+
+          //removing older query and setting proper query for changed fvalue
+          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id ne');
+          if (index !== -1) {
+            this.data.apiInput.fields.listTable.query = this.data.apiInput.fields.listTable.query.slice(0, index).trim();  // Trim to remove extra spaces if needed
+          }
+          // loop through using for each fvalue and add new query
+          this.data.fValue.forEach((item:any) => {
+            this.data.apiInput.fields.listTable.query += ` and _id ne '${item._id}' `
+          });
+
+
         }
         // pushing to selected items (needs more thinking)
         if(this.dataSource && this.dataSource.length>0 && this.apiCallCount == 0){
@@ -453,10 +482,6 @@ export class SeeMoreModalComponent {
         this.dataSource = this.dataSource.filter((item:any) => item.name.toLowerCase().includes(this.searchText.toLowerCase()));
       }
     
-      //setting selected from dropdown on first open of modal
-      // if(this.apiCallCount == 0 && (this.data.fType != 4 || this.data.fType != 16))
-      // this.selectedItems = this.selectedItems.concat(this.dataSource)
-      // console.log('after exisiting data2', this.dataSource,this.selectedItems)
       this.calculateCheckboxValue()
 
     } 
@@ -549,9 +574,7 @@ export class SeeMoreModalComponent {
     }
     else{
     }
-
-
-
+    this.isInitialized++
     //store page after everthing is loaded 
   }
 
@@ -598,12 +621,41 @@ export class SeeMoreModalComponent {
       }
     }
 
+    this.chipElement.fValue = `${this.selectedItems.length} Selected `
+    this.chipElement = {...this.chipElement}
 
     this.calculateCheckboxValue()
-    console.log('This is clicked', element);
+    console.log('This is clicked', element,this.chipElement,this.selectedItems.length);
   }
 
   addBtnClicked(addBtn: any) {
+    console.log('Add button clicked',this.selectedItems)
+    let returnData:any;
+    // if(this.selectedItems && this.selectedItems.length>0)
+    if(this.data.fType == 7){
+      returnData = this.selectedItems[0]._id
+    }
+    else if(this.data.fType == 8){
+      returnData = this.selectedItems.map(item => item._id)
+    }
+    else if(this.data.fType == 4){
+      returnData = this.selectedItems[0]._id
+    }
+    else if(this.data.fType == 16){
+      returnData = this.selectedItems.map(item => {
+        return item._id
+      })
+    }
+    console.log('Finaldata',returnData)
+    this.dialogRef.close(returnData);
+
+
+
+
+
+
+
+
     // console.log('This is the button ', this.data, addBtn);
     // const qParams = this.activatedRoute.snapshot.queryParams;
 
@@ -645,7 +697,6 @@ export class SeeMoreModalComponent {
       if (this.searchBar && this.searchBar.cleanUpSubscription)
         this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
     //   this.commonService.callCta(addBtn);
-      this.dialogRef.close();
     // }
   }
 
@@ -662,7 +713,7 @@ export class SeeMoreModalComponent {
   close() {
     if (this.searchBar && this.searchBar.cleanUpSubscription)
       this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
-    this.dialogRef.close();
+    this.dialogRef.close(null);
   }
 
   ngOnDestroy() {

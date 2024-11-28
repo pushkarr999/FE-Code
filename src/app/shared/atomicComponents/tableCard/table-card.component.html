@@ -1,1 +1,33 @@
-<p>table-card works!</p>
+<div class="tableContainer">
+    <div class="tableDetailView">
+      <div class="tableHeaderHC">
+        <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
+
+        <app-ui-builder
+            *ngIf="gridstackPolicy && gridstackPolicy['header']"
+            style="height: 32px; width: 100%"
+            [bgColor]="'white'"
+            [gridsterPolicy]="gridstackPolicy['header']"
+            [viewMap]="viewMap"
+            [gridKey]="element._id || ''"
+            [viewMapId]="viewMapId + 'tableCardHeader'"
+            [totalColumns]="12"
+            [autoHeight]="true"
+        ></app-ui-builder>
+
+        <app-ui-builder
+            *ngIf="gridstackPolicy && gridstackPolicy['body']"
+            style="height: 32px; width: 100%"
+            [bgColor]="'white'"
+            [gridsterPolicy]="gridstackPolicy['body']"
+            [viewMap]="viewMap"
+            [gridKey]="element._id || ''"
+            [viewMapId]="viewMapId + 'tableCardBody'"
+            [totalColumns]="12"
+            [tableData]="tableData"
+            [autoHeight]="true"
+            [sfgData]="sfgData"
+        ></app-ui-builder>
+      </div>
+    </div>
+</div>

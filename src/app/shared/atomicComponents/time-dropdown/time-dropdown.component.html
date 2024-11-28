@@ -1,23 +1,92 @@
 <!-- <button mat-button [matMenuTriggerFor]="menu" (click)="opened()">Open Menu</button> -->
+<div class="timeDropdownContainer">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="timeDropdownLabel"
+      *ngIf="
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
+      [ngClass]="{ 'disabled-label': !element.canEdit }"
+      >{{ element.name
+      }}<span
+        *ngIf="
+          element.name &&
+          element.name.length > 0 &&
+          element &&
+          ((element[1240] &&
+            element[1240].visibility !== undefined &&
+            element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            (element.visibility !== undefined &&
+              element.visibility ==
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+        "
+      >
+        :
+      </span></label
+    ><mat-icon
+      *ngIf="
+        element.help &&
+        element.name &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])) &&
+        element.name.length > 0
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
+  </div>
+
 <mat-form-field appearance="outline" class="outerFormField">
   <div class="labelDiv">
     {{ fValueCalculated }}
   </div>
   <div class="iconInputContainer">
-    <mat-icon [svgIcon]="'calender'" class="icon">
-      <!-- Empty, acts as a container -->
-    </mat-icon>
     <input
-      matInput
+    #matMenuTrigger
+    matInput
       [matMenuTriggerFor]="menu"
       (click)="opened()"
       readonly
       class="inputButton"
     />
+    <mat-icon [svgIcon]="'calender'" class="icon">
+      <!-- Empty, acts as a container -->
+    </mat-icon>
+    <!-- <input
+    #matMenuTrigger
+    matInput
+      [matMenuTriggerFor]="menu"
+      (click)="opened()"
+      readonly
+      class="inputButton"
+    /> -->
   </div>
   <!-- [(ngModel)]="element.fValue" -->
 </mat-form-field>
-
+</div>
 <mat-menu
   #menu="matMenu"
   class="custom-menu"
@@ -63,8 +132,12 @@
       <!-- (datesUpdated)="datesUpdated($event)" -->
       <mat-tab class="matHeader" label="Custom">
         <!-- <div class="tab-content"> -->
-        <ngx-daterangepicker-material
+          <ngx-daterangepicker-material
+          [startDate]="selected.startDate"
           [(ngModel)]="selected"
+          (startDateChanged)="logSelectedDates($event)"
+          (endDateChanged)="logSelectedDates($event)"
+          [endDate]="selected.endDate"
           [timePicker]="false"
           [closeOnAutoApply]="true"
           (ngModelChange)="logSelectedDates($event)"
@@ -115,7 +188,7 @@
       <app-button
         class="buttonClass"
         [element]="closeButtonPolicy"
-        (click)="setButtonClicked()"
+        (click)="setButtonClicked() "
       ></app-button>
     </div>
   </div>

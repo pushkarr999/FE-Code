@@ -564,7 +564,7 @@ export class DropdownComponent
     if (typeof this.element.fValue == 'string') this.fValueCount = 1;
     //recalculating the unselected options
     this.unselectedOptions = this.getUnselectedOptions();
-
+    console.log('changess',this.idFvalue)
     this.onChange(this.idFvalue);
   }
 
@@ -658,7 +658,10 @@ export class DropdownComponent
     );
   }
 
-  openSeeMoreModal() {
+  openSeeMoreModal(select: MatSelect) {
+
+    select.close();
+
     let data = {
       fValueMap: this.idNameMap,
       fValue: this.element.fValue,
@@ -676,6 +679,19 @@ export class DropdownComponent
         width: '60vw',
         data: data,
       });
+
+
+      openDialog.afterClosed().subscribe((result) => {
+          if(result != null){
+          console.log(result,'final data in dropdown');
+          this.dropdownValue = result
+          this.element.valueOptions?.push({key:result,name:"Hiiiiii"})
+          this.element = structuredClone(this.element)
+          this.onChange(result);
+        }
+      })
+
+
     }
   }
 
@@ -793,4 +809,31 @@ export class DropdownComponent
   checkDropdownValueisArray(): boolean {
     return Array.isArray(this.dropdownValue);
   }
+
+
+
+
+
+
+
+
+
+
+
+  
+onTouched: any = () => {};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

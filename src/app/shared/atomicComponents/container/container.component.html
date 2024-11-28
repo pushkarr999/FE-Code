@@ -75,6 +75,23 @@
             column.value['1240'].visible.isVisible &&
             column.value.isVisible &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
+              'TABLE_CARD'
+          "
+        >
+          <app-table-card [element]="column.value"></app-table-card>
+        </div>
+
+        <div
+          [id]="column.key + gridKey + 'container'"
+          class="grid-stack-content fillElement"
+          (click)="selectItem(column.key, $event)"
+          *ngIf="
+            column.value['1240'].layout !== undefined &&
+            column.value['1240'].valRepresentation !== undefined &&
+            column.value['1240'].visible !== undefined &&
+            column.value['1240'].visible.isVisible &&
+            column.value.isVisible &&
+            VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'CANVAS'
           "
         >

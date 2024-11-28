@@ -9,6 +9,8 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import dayjs from 'dayjs/esm';
 import utc from 'dayjs/esm/plugin/utc';
+import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-time-dropdown',
@@ -23,23 +25,24 @@ import utc from 'dayjs/esm/plugin/utc';
   ],
 })
 export class TimeDropdownComponent implements ControlValueAccessor {
-  constructor(public dialogRef: MatDialogRef<TimeDropdownComponent>) {
+  constructor(public dialogRef: MatDialogRef<TimeDropdownComponent>,private commonService: CommonService) {
     this.selected = {
-      startDate: dayjs('2015-11-18T00:00Z'),
-      endDate: dayjs('2015-11-26T00:00Z'),
+      startDate: dayjs(), endDate: dayjs() 
     };
   }
   @Input() element!: any;
   @Input() menuTrigger!: MatMenuTrigger;
-  // @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
+  @Input() resourceId!: string;
+  @ViewChild(MatMenuTrigger) matMenuTrigger!: MatMenuTrigger;
   @ViewChild(DaterangepickerDirective, { static: false })
   pickerDirective!: DaterangepickerDirective;
   @ViewChild('timepicker1') timepicker1!: TimepickerComponent; // Accessing first timepicker
   @ViewChild('timepicker2') timepicker2!: TimepickerComponent;
   selected: { startDate: dayjs.Dayjs; endDate: dayjs.Dayjs };
-  event: any;
+  event: any
+  VISIBILITY_ENUM = VISIBILITY_ENUM;
   isRelative: boolean = false;
-  startDate = dayjs().subtract(5, 'days');
+  startDate = dayjs().utc().subtract(5, 'days');
   endDate = dayjs().subtract(4, 'days');
   duration: number | null = null;
   unitOfTime: string | null = null;
@@ -59,186 +62,7 @@ export class TimeDropdownComponent implements ControlValueAccessor {
     canEdit: true,
     valRepresentation: 2,
   };
-  // hardCodedElement:any={
-  //   "1240": {
-  //       "valRepresentation": 18,
-  //       "visible": {
-  //           "isVisible": true,
-  //           "condition": {
-  //               "dependentField": [],
-  //               "expr": ""
-  //           }
-  //       },
-  //       "layout": {
-  //           "rows": 1,
-  //           "cols": 1,
-  //           "x": 0,
-  //           "y": 0
-  //       },
-  //       "canEdit": true,
-  //       "visibility": 3,
-  //       "name": "Date and Time",
-  //       "fValue": 1072471965,
-  //       "fType": 5,
-  //       "key": "mhjssluxhy",
-  //       "_id": "00006072",
-  //       "fieldviews_id": "00006440",
-  //       "parent": "Type 5 (Date)",
-  //       "parentGridKey": "00006053",
-  //       "tempfValue": 1072471965
-  //   },
-  //   "key": "mhjssluxhy",
-  //   "fieldviews_id": "00006440",
-  //   "isVisible": true,
-  //   "_id": "00006072",
-  //   "valueType": 1,
-  //   "valueOptions": [],
-  //   "create": {
-  //       "canStore": true,
-  //       "condition": {
-  //           "dependentField": [],
-  //           "expr": ""
-  //       }
-  //   },
-  //   "edit": {
-  //       "isEditable": true,
-  //       "condition": {
-  //           "dependentField": [],
-  //           "expr": ""
-  //       }
-  //   },
-  //   "visible": {
-  //       "isVisible": true,
-  //       "condition": {
-  //           "dependentField": [],
-  //           "expr": ""
-  //       }
-  //   },
-  //   "onDelete": {
-  //       "dType": 4
-  //   },
-  //   "parsing": {
-  //       "ui2db": {
-  //           "dependentField": [],
-  //           "parsing": null
-  //       },
-  //       "db2ui": {
-  //           "dependentField": [],
-  //           "parsing": null
-  //       },
-  //       "device2db": {
-  //           "dependentField": [],
-  //           "parsing": null
-  //       },
-  //       "db2device": {
-  //           "dependentField": [],
-  //           "parsing": null
-  //       }
-  //   },
-  //   "validation": [],
-  //   "query": {
-  //       "userQuery": [],
-  //       "defaultQuery": []
-  //   },
-  //   "expr": {
-  //       "user": "",
-  //       "sys": ""
-  //   },
-  //   "realTimeUpdate": true,
-  //   "read": {
-  //       "getSource": 0,
-  //       "condition": {
-  //           "dependentField": [],
-  //           "expr": ""
-  //       }
-  //   },
-  //   "copyValue": false,
-  //   "help": "date and time",
-  //   "typeId": [
-  //       "00000000"
-  //   ],
-  //   "relation": {
-  //       "source": null,
-  //       "localKey": "",
-  //       "queryKey": null,
-  //       "projectionKey": null
-  //   },
-  //   "dbConfig": {
-  //       "collectionType": false,
-  //       "primaryKey": "_id",
-  //       "source": "tests",
-  //       "dbType": 0,
-  //       "idex": false
-  //   },
-  //   "orgs_id": [
-  //       "00000001"
-  //   ],
-  //   "systemField": false,
-  //   "placeHolder": null,
-  //   "logChanges": false,
-  //   "createdBy": "00000001",
-  //   "updatedBy": "00000001",
-  //   "state": 0,
-  //   "accessControl": false,
-  //   "access": {
-  //       "view": [],
-  //       "control": []
-  //   },
-  //   "parentId": [
-  //       0
-  //   ],
-  //   "value": [],
-  //   "isDefault": false,
-  //   "createdAt": "Mon Nov 04 2024 06:15:27 GMT+0000 (Coordinated Universal Time)",
-  //   "updatedAt": "Tue Nov 05 2024 11:03:02 GMT+0000 (Coordinated Universal Time)",
-  //   "__v": 0,
-  //   "chkv": {
-  //       "isValueCheck": false,
-  //       "condition": {
-  //           "dependentField": [],
-  //           "expr": ""
-  //       }
-  //   },
-  //   "defv": {
-  //       "isDefault": false,
-  //       "condition": {
-  //           "dependentField": [],
-  //           "expr": ""
-  //       }
-  //   },
-  //   "fType": 5,
-  //   "groups": [],
-  //   "name": "Date and Time",
-  //   "reqv": {
-  //       "isRequired": false,
-  //       "condition": {
-  //           "dependentField": [],
-  //           "expr": ""
-  //       }
-  //   },
-  //   "unqv": {
-  //       "isUnique": false,
-  //       "condition": {
-  //           "dependentField": [],
-  //           "expr": ""
-  //       }
-  //   },
-  //   "updt": {
-  //       "updateSource": 1,
-  //       "sendToDevice": false,
-  //       "conditionalSend": [],
-  //       "condition": {
-  //           "dependentField": [],
-  //           "expr": ""
-  //       }
-  //   },
-  //   "parsingDone": true,
-  //   "parent": "Type 5 (Date)",
-  //   "parentGridKey": "00006053",
-  //   "canEdit": true,
-  //   "tempfValue": 1072471965,
-  //   "fValue": 1072471965
-  // }
+  
   openDatepicker() {
     this.pickerDirective.open();
   }
@@ -261,6 +85,16 @@ export class TimeDropdownComponent implements ControlValueAccessor {
   onDurationChange(value: number): void {
     console.log('Duration changed:', value);
     this.duration = value;
+  }
+  convertUnixToDates(fValue: number[]): any {
+    if (!Array.isArray(fValue) || fValue.length < 3) {
+      throw new Error("Invalid input: fValue must be an array with at least three elements.");
+    }
+  
+    const startDate = new Date(fValue[1] * 1000).toISOString(); // Convert to milliseconds and format
+    const endDate = new Date(fValue[2] * 1000).toISOString();   // Convert to milliseconds and format
+  
+    return `${startDate}-${endDate}`;
   }
   selectValue(value: any) {
     console.log('Getting value from buttons:', value);
@@ -290,18 +124,36 @@ export class TimeDropdownComponent implements ControlValueAccessor {
     this.event = event;
   }
   ngOnInit(): void {
-    console.log('Time element in time dropdown:', this.element);
     // if (this.pickerDirective) {
-    //   this.pickerDirective.open(); // Automatically opens the datepicker
-    // }
-    console.log(
-      'Checking viewchilds in time dropdown',
-      this.timepicker1,
-      this.timepicker2,
-    );
-    if(Array.isArray(this.element.fValue)&& this.element.fValue[0]==0){
+      //   this.pickerDirective.open(); // Automatically opens the datepicker
+      // }
+      console.log(
+        'Checking viewchilds in time dropdown',
+        this.timepicker1,
+        this.timepicker2,
+      );
+      if(Array.isArray(this.element.fValue)&& this.element.fValue[0]==0){
+        console.log("Custom date range picker",this.selected)
+        this.fValueCalculated=this.convertUnixToDates(this.element.fValue)
+        const startDate = dayjs.unix(this.element.fValue[1]);
+    const endDate = dayjs.unix(this.element.fValue[2]);
+    this.selected = {
+      startDate: startDate,
+      endDate: endDate
+    };
+    this.startDate=this.selected.startDate;
+    this.endDate=this.selected.endDate;
+        // this.startDate=this.convertUnixToDates(this.element.fValue)[1]
+        // this.endDate=this.convertUnixToDates(this.element.fValue)[2]
+      }else if(Array.isArray(this.element.fValue)&& this.element.fValue[0]==1){
+        console.log("Relative date range picker")
+        this.fValueCalculated=this.getMatchingLabel(this.element.valueOptions,this.element.fValue)
+      }
       
-    }
+      console.log('Time element in time dropdown: ', this.event,this.resourceId);
+      if(this.element['1240'] && this.resourceId){
+        this.element['1240'] = { ...this.element['1240'], resourceId: this.resourceId };
+      }
   }
 
   // Handles changes to the unit of time selection
@@ -369,15 +221,24 @@ export class TimeDropdownComponent implements ControlValueAccessor {
       // this.closeMenu()
       // Return the array with 0 and the Unix timestamps for timepicker1 and timepicker2
       this.element.fValue = [0, timepicker1Unix, timepicker2Unix];
+      if(this.element['1240']){
+        this.element['1240'].fValue = [0, timepicker1Unix, timepicker2Unix]
+      }
+      const localOffset=dayjs().utcOffset()
       console.log(
         'Setting element fvalue in time dropdown',
-        this.element.fValue,
+        this.element.fValue,updatedStartDate.utcOffset(localOffset).format('YYYY-MM-DD')
       );
-      this.fValueCalculated=`${startDateTime} - ${endDateTime}`
+      this.fValueCalculated=`${updatedStartDate.utcOffset(localOffset).format('YYYY-MM-DDTHH:mm:ss.SSS[Z]')} - ${updatedEndDate.utcOffset(localOffset).format('YYYY-MM-DDTHH:mm:ss.SSS[Z]') }`
       this.onChange(this.element.fValue);
+      this.matMenuTrigger.closeMenu()
       // return [0, timepicker1Unix, timepicker2Unix];
     } else if (this.isRelative) {
       this.element.fValue = this.event;
+      if(this.element['1240']){
+
+        this.element['1240'].fValue = this.event
+      }
       this.fValueCalculated=this.getMatchingLabel(this.element.valueOptions,this.element.fValue)
       console.log(
         'Setting element fvalue in time dropdown',
@@ -385,6 +246,9 @@ export class TimeDropdownComponent implements ControlValueAccessor {
       );
       // this.menuTrigger.closeMenu();
       this.onChange(this.element.fValue);
+      this.matMenuTrigger.closeMenu()
+      console.log("Element bfore callcta",this.element['1240'])
+      this.commonService.callCta(this.element['1240'])
     }
   }
   getMatchingLabel(valueOptions: any[], fValue: any): string {
@@ -409,9 +273,6 @@ export class TimeDropdownComponent implements ControlValueAccessor {
     return true;
   }
   
-  // closeMenu(){
-  //   // this.menuTrigger.closeMenu()
-  // }
   convertTo24HrFormat(
     hours: number,
     minutes: number,
@@ -440,10 +301,12 @@ export class TimeDropdownComponent implements ControlValueAccessor {
     console.log('Value changed in time dropdown', event);
 
     this.onChange(event);
-    // this.element.fValue = value;
+  
   }
   writeValue(input: any) {
     if (input && input != null) this.element.fValue = input;
+    console.log("Logging value of fvalue in writevalue",this.element.fValue);
+    this.commonService.callCta(this.element['1240'])
   }
 
   onChange = (input: any) => {};
