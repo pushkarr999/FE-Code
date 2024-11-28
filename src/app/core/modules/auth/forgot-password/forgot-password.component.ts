@@ -44,7 +44,7 @@ export class ForgotPasswordComponent {
 
   @HostListener('window:keydown.enter', ['$event'])
   onEnter() {
-    this.sendVerificationMail(this.emailElement,this.isEmailInvalid);
+    this.sendVerificationMail(this.emailElement, this.isEmailInvalid);
   }
 
   sendVerificationMail(emailElement: FieldInterface, isEmailInvalid: boolean) {

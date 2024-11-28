@@ -186,31 +186,37 @@ export class CommonService {
   }
 
   setWidgetPolicies(policies: any) {
-    
-    
     for (let obj in policies) {
       if (policies === undefined) {
-        console.log("Resetting widgetPolicies to undefined");
+        console.log('Resetting widgetPolicies to undefined');
         this.widgetPolicies[obj] = undefined;
         return;
       }
-      console.log("$Objj", obj);
+      console.log('$Objj', obj);
       if (this.widgetPolicies[obj] === undefined) {
         this.widgetPolicies[obj] = policies[obj];
-      }
-      else if(this.widgetPolicies[obj] != policies[obj]){
-      console.log("Differences detected in widgetPolicies",this.widgetPolicies[obj], policies[obj])
-      this.widgetPolicies[obj] = policies[obj];
+      } else if (this.widgetPolicies[obj] != policies[obj]) {
+        console.log(
+          'Differences detected in widgetPolicies',
+          this.widgetPolicies[obj],
+          policies[obj],
+        );
+        this.widgetPolicies[obj] = policies[obj];
       }
     }
-    console.log("$Setting policies set", policies,policies.length, this.widgetPolicies);
+    console.log(
+      '$Setting policies set',
+      policies,
+      policies.length,
+      this.widgetPolicies,
+    );
   }
-  
+
   getWidgetPolicies() {
-    console.log("$Getting policies", this.widgetPolicies);
+    console.log('$Getting policies', this.widgetPolicies);
     return this.widgetPolicies;
   }
-  
+
   setViewInformation(
     fields: FieldInterface[],
     fieldView: FieldInterface[],
@@ -245,7 +251,7 @@ export class CommonService {
   getCanvasState(key: string) {
     return this.canvasStates[key] || false;
   }
-  resetCanvasState(){
+  resetCanvasState() {
     this.canvasStates = {};
   }
 

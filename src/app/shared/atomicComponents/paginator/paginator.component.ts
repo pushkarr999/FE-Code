@@ -4,6 +4,7 @@ import {
   EventEmitter,
   Input,
   Output,
+  SimpleChanges,
 } from '@angular/core';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -28,26 +29,19 @@ export class PaginatorComponent implements AfterViewInit {
 
   ngOnInit() {
     console.log('$$ Paginatior init ', this.element);
-    this.itemPerPage = this.element.itemPerPage || 0;
-    this.itemCount = this.element.fValue || 0;
-    this.pageNumber = this.element.pageNumber || 0;
-    this.startItemNo =
-      this.itemPerPage *
-        (this.pageNumber > 0 ? this.pageNumber - 1 : this.pageNumber) +
-      1;
-    this.endItemNo =
-      this.itemPerPage *
-      (this.pageNumber === 0 ? this.pageNumber + 1 : this.pageNumber);
-    if (this.endItemNo > this.itemCount) {
-      this.endItemNo = this.itemCount;
-    }
-    if (this.startItemNo > this.endItemNo) this.startItemNo = this.endItemNo;
+    this.calculatePaginator();
   }
 
   ngAfterViewInit() {
     console.log('$ pagg');
 
     this.element = structuredClone(this.element);
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    //show changes
+    console.log('paginator changes', changes);
+    this.calculatePaginator(); //recalculate paginator data on changes
   }
 
   goNextPage(event: MouseEvent, shouldNotNavigate: boolean) {
@@ -97,5 +91,22 @@ export class PaginatorComponent implements AfterViewInit {
       }
       this.emitPage.emit(-1);
     }
+  }
+
+  calculatePaginator() {
+    this.itemPerPage = this.element.itemPerPage || 0;
+    this.itemCount = this.element.fValue || 0;
+    this.pageNumber = this.element.pageNumber || 0;
+    this.startItemNo =
+      this.itemPerPage *
+        (this.pageNumber > 0 ? this.pageNumber - 1 : this.pageNumber) +
+      1;
+    this.endItemNo =
+      this.itemPerPage *
+      (this.pageNumber === 0 ? this.pageNumber + 1 : this.pageNumber);
+    if (this.endItemNo > this.itemCount) {
+      this.endItemNo = this.itemCount;
+    }
+    if (this.startItemNo > this.endItemNo) this.startItemNo = this.endItemNo;
   }
 }

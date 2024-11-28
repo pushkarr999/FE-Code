@@ -60,9 +60,9 @@
   <div
     #gridsterForm
     [ngClass]="{
-      'formBuilderGridster': !dontHandleSelect,
-      'formbuilderFloatingWindow': dontHandleSelect,
-      'emptyForm': numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle
+      formBuilderGridster: !dontHandleSelect,
+      formbuilderFloatingWindow: dontHandleSelect,
+      emptyForm: numberOfChilds == 0 && magicModeEnabled && !onMouseOverToggle,
     }"
     [id]="element.key"
     class="grid-stack formClass"
@@ -203,7 +203,8 @@
                 item['1240'].valRepresentation &&
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                  'DROPDOWN_WITH_ICON'"
+                  'DROPDOWN_WITH_ICON'
+              "
             ></app-theme-dropdown>
 
             <app-dropdown
@@ -266,16 +267,18 @@
                   'LABEL_WITH_MULTI_CHECKBOX'
               "
             ></app-multiCheckbox>
-            <app-time-dropdown 
-            *ngIf="
-            item.key &&
-            item['1240'].valRepresentation &&
-            item.isVisible &&
-            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TIME_MENU'
-          "
-          [element]="item" [menuTrigger]="menuTrigger"
+            <app-time-dropdown
+              *ngIf="
+                item.key &&
+                item['1240'].valRepresentation &&
+                item.isVisible &&
+                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
+                  'TIME_MENU'
+              "
+              [element]="item"
+              [menuTrigger]="menuTrigger"
+              [formControlName]="item.key"
             >
-
             </app-time-dropdown>
             <app-radio-button
               [formControlName]="item.key"
@@ -322,20 +325,6 @@
               "
               [element]="item['1240']"
             ></app-icon>
-
-            <app-form-wrapper
-              [element]="item"
-              [formControlName]="item['1240'].key"
-              [bgColor]="'white'"
-              *ngIf="
-                item['1240'].key != undefined &&
-                item['1240'].valRepresentation != undefined &&
-                item.isVisible &&
-                VAL_REPRESENTATION[item['1240'].valRepresentation] ==
-                  'FORM_WRAPPER'
-              "
-            >
-            </app-form-wrapper>
 
             <app-button
               [element]="item"

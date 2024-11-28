@@ -88,6 +88,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   41: 'RADIO_BUTTON_WITH_ICON',
   42: 'DROPDOWN_WITH_ICON',
   43: 'TIME_MENU',
+  44: 'TABLE_CARD',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -1189,8 +1190,8 @@ export const FORM_FIELDS: DataInterface = {
 };
 
 export const CONTAINER_FIELDS: DataInterface = {
-  newFields: [],
-  components: ['0', '4'],
+  newFields: ['6', '8'],
+  components: ['0', '4', '5'],
   existingField: false,
 };
 
@@ -1696,3 +1697,13 @@ export const CTA_TYPE_ENUM: EnumInterface = {
   1: 'ROUTE',
   2: 'FUNCTION',
 };
+
+export const ALLOWED_PLACEHOLDER = `
+  background: #E7F5E9 !important;
+  border: none;
+`;
+
+export const NOT_ALLOWED_PLACEHOLDER = `
+  background: #F5E7E7 !important;
+  border: none;
+`;

@@ -62,10 +62,18 @@ export class TimepickerComponent implements ControlValueAccessor {
   blankfValue: boolean = false;
 
   ngOnInit() {
-    if (typeof this.element.fValue == 'string' && this.element.fValue == ''||( this.element.fValue == null)) {
+    if (
+      (typeof this.element.fValue == 'string' && this.element.fValue == '') ||
+      this.element.fValue == null
+    ) {
       this.blankfValue = true;
     }
-    console.log('timeeeeeee',this.element, this.element.fValue, typeof this.element.fValue);
+    console.log(
+      'timeeeeeee',
+      this.element,
+      this.element.fValue,
+      typeof this.element.fValue,
+    );
     if (!this.element.fValue || this.element.fValue == null) {
       // this.element.fValue = '';
       this.hours = '';

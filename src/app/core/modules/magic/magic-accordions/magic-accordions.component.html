@@ -97,7 +97,7 @@
         (selectEmitter)="setProperty($event.value, dateTimeDropdown1440.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 7 "
+        *ngIf="element.fType == 7"
         [element]="manyToOneDropdown1440"
         (selectEmitter)="setProperty($event.value, manyToOneDropdown1440.key)"
       ></app-magic-dropdown>
@@ -114,7 +114,9 @@
       <app-magic-dropdown
         *ngIf="element.fType == 16"
         [element]="multiSelectionDropdown1440"
-        (selectEmitter)="setProperty($event.value, multiSelectionDropdown1440.key)"
+        (selectEmitter)="
+          setProperty($event.value, multiSelectionDropdown1440.key)
+        "
       ></app-magic-dropdown>
 
       <!-- [element]="{name:'Change theme',fIcon:'fullscreen',fValue: { display:'block',border:'1px solid red'}}" -->
@@ -176,7 +178,7 @@
         (selectEmitter)="setProperty($event.value, dateTimeDropdown1240.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 7 "
+        *ngIf="element.fType == 7"
         [element]="manyToOneDropdown1240"
         (selectEmitter)="setProperty($event.value, manyToOneDropdown1240.key)"
       ></app-magic-dropdown>
@@ -193,7 +195,9 @@
       <app-magic-dropdown
         *ngIf="element.fType == 16"
         [element]="multiSelectionDropdown1240"
-        (selectEmitter)="setProperty($event.value, multiSelectionDropdown1240.key)"
+        (selectEmitter)="
+          setProperty($event.value, multiSelectionDropdown1240.key)
+        "
       ></app-magic-dropdown>
 
       <!-- <app-magic-textarea [element]="{
@@ -261,12 +265,12 @@
         (selectEmitter)="setProperty($event.value, dateTimeDropdown900.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 7 "
+        *ngIf="element.fType == 7"
         [element]="manyToOneDropdown900"
         (selectEmitter)="setProperty($event.value, manyToOneDropdown900.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 6 ||  element.fType == 8"
+        *ngIf="element.fType == 6 || element.fType == 8"
         [element]="manyToManyDropdown900"
         (selectEmitter)="setProperty($event.value, manyToManyDropdown900.key)"
       ></app-magic-dropdown>
@@ -278,7 +282,9 @@
       <app-magic-dropdown
         *ngIf="element.fType == 16"
         [element]="multiSelectionDropdown900"
-        (selectEmitter)="setProperty($event.value, multiSelectionDropdown900.key)"
+        (selectEmitter)="
+          setProperty($event.value, multiSelectionDropdown900.key)
+        "
       ></app-magic-dropdown>
 
       <!-- <app-magic-textarea [element]="{
@@ -346,12 +352,12 @@
         (selectEmitter)="setProperty($event.value, dateTimeDropdown600.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf=" element.fType == 7 "
+        *ngIf="element.fType == 7"
         [element]="manyToOneDropdown600"
         (selectEmitter)="setProperty($event.value, manyToOneDropdown600.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 6  || element.fType == 8"
+        *ngIf="element.fType == 6 || element.fType == 8"
         [element]="manyToManyDropdown600"
         (selectEmitter)="setProperty($event.value, manyToManyDropdown600.key)"
       ></app-magic-dropdown>
@@ -363,7 +369,9 @@
       <app-magic-dropdown
         *ngIf="element.fType == 16"
         [element]="multiSelectionDropdown600"
-        (selectEmitter)="setProperty($event.value, multiSelectionDropdown600.key)"
+        (selectEmitter)="
+          setProperty($event.value, multiSelectionDropdown600.key)
+        "
       ></app-magic-dropdown>
 
       <!-- <app-magic-textarea [element]="{
@@ -436,12 +444,12 @@
         (selectEmitter)="setProperty($event.value, manyToManyDropdown500.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 7 "
+        *ngIf="element.fType == 7"
         [element]="manyToOneDropdown500"
         (selectEmitter)="setProperty($event.value, manyToOneDropdown500.key)"
       ></app-magic-dropdown>
       <app-magic-dropdown
-        *ngIf="element.fType == 6  || element.fType == 8"
+        *ngIf="element.fType == 6 || element.fType == 8"
         [element]="manyToManyDropdown500"
         (selectEmitter)="setProperty($event.value, manyToManyDropdown500.key)"
       ></app-magic-dropdown>
@@ -453,7 +461,9 @@
       <app-magic-dropdown
         *ngIf="element.fType == 16"
         [element]="multiSelectionDropdown500"
-        (selectEmitter)="setProperty($event.value, multiSelectionDropdown500.key)"
+        (selectEmitter)="
+          setProperty($event.value, multiSelectionDropdown500.key)
+        "
       ></app-magic-dropdown>
 
       <!-- <app-magic-textarea [element]="{

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddRecourceModalComponent } from './add-recource-modal.component';
+import { AddRecourceModalComponent } from './add-resource-modal.component';
 
 describe('AddRecourceModalComponent', () => {
   let component: AddRecourceModalComponent;

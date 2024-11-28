@@ -1511,8 +1511,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
     console.log('ACCORDION ELEMENT ', structuredClone(this.element));
     if (this.element) {
       console.log('inside ngoninit element', this.element);
-      if (this.element.fType == REV_TYPE_ENUM['STRING'] && 
-      this.element.valueType == REV_VALUETYPE_ENUM['STRING']) {
+      if (
+        this.element.fType == REV_TYPE_ENUM['STRING'] &&
+        this.element.valueType == REV_VALUETYPE_ENUM['STRING']
+      ) {
         this.stringDropdown1440.fValue = this.element['1440.valRepresentation'];
 
         this.stringDropdown1240.fValue = this.element['1240.valRepresentation'];
@@ -1524,8 +1526,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.stringDropdown500.fValue = this.element['500.valRepresentation'];
       }
       //SHOULD DEPEND ON VALUETYPE AND NOT TYPE
-      if (this.element.valueType == REV_VALUETYPE_ENUM['BOOLEAN'] && 
-      this.element.fType == REV_TYPE_ENUM['BOOLEAN']) {
+      if (
+        this.element.valueType == REV_VALUETYPE_ENUM['BOOLEAN'] &&
+        this.element.fType == REV_TYPE_ENUM['BOOLEAN']
+      ) {
         this.booleanDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
@@ -1538,7 +1542,7 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
         this.booleanDropdown500.fValue = this.element['500.valRepresentation'];
       }
-      
+
       if (this.element.fType == REV_TYPE_ENUM['MULTI_SELECTION']) {
         this.multiSelectionDropdown1440.fValue =
           this.element['1440.valRepresentation'];
@@ -1573,10 +1577,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.element['500.valRepresentation'];
       }
       if (
-        (this.element.valueType == REV_VALUETYPE_ENUM['INTEGER'] && 
-        this.element.valueType == REV_TYPE_ENUM['INTEGER']) ||
-        (this.element.valueType == REV_VALUETYPE_ENUM['FLOAT'] && 
-        this.element.valueType == REV_TYPE_ENUM['FLOAT'])
+        (this.element.valueType == REV_VALUETYPE_ENUM['INTEGER'] &&
+          this.element.valueType == REV_TYPE_ENUM['INTEGER']) ||
+        (this.element.valueType == REV_VALUETYPE_ENUM['FLOAT'] &&
+          this.element.valueType == REV_TYPE_ENUM['FLOAT'])
       ) {
         this.intFloatDropdown1440.fValue =
           this.element['1440.valRepresentation'];
@@ -1591,7 +1595,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
         this.intFloatDropdown500.fValue = this.element['500.valRepresentation'];
       }
 
-      if ((this.element.fType == REV_TYPE_ENUM['DATETIME'] && this.element.valueType == REV_VALUETYPE_ENUM['INTEGER'])) {
+      if (
+        this.element.fType == REV_TYPE_ENUM['DATETIME'] &&
+        this.element.valueType == REV_VALUETYPE_ENUM['INTEGER']
+      ) {
         this.dateTimeDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
@@ -1606,12 +1613,11 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
       }
 
       if (
-        this.element.fType == REV_TYPE_ENUM['MANY2ONE']
-        && this.element.valueType == REV_TYPE_ENUM['MANY2ONE']
+        this.element.fType == REV_TYPE_ENUM['MANY2ONE'] &&
+        this.element.valueType == REV_TYPE_ENUM['MANY2ONE']
       ) {
+        console.log('[FOUND] found a many to one field');
 
-        console.log("[FOUND] found a many to one field");
-        
         this.manyToOneDropdown1440.fValue =
           this.element['1440.valRepresentation'];
 
@@ -1630,11 +1636,10 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
 
       if (
         (this.element.fType == REV_TYPE_ENUM['MANY2MANY'] ||
-        this.element.fType == REV_TYPE_ENUM['ONE2MANY']) && 
+          this.element.fType == REV_TYPE_ENUM['ONE2MANY']) &&
         this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']
       ) {
-
-        console.log("[FOUND] found a many to many field");
+        console.log('[FOUND] found a many to many field');
 
         this.manyToManyDropdown1440.fValue =
           this.element['1440.valRepresentation'];
@@ -1793,8 +1798,8 @@ export class MagicAccordionsComponent implements OnInit, OnChanges {
           this.element['1240.valRepresentation'] + ''),
         (this.manyToOneDropdown1240.fValue =
           this.element['1240.valRepresentation'] + ''),
-          (this.manyToManyDropdown1240.fValue =
-            this.element['1240.valRepresentation'] + ''),
+        (this.manyToManyDropdown1240.fValue =
+          this.element['1240.valRepresentation'] + ''),
         (this.relatedDropdown1240.fValue =
           this.element['1240.valRepresentation'] + '');
     }

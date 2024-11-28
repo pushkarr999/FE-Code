@@ -95,7 +95,7 @@ export class VerifyComponent implements OnInit {
     this.LinkExpiryTimeout = setTimeout(() => {
       this.linkExpired = true;
       // this.resendButton.canEdit = false;
-      this.router.navigateByUrl('login')
+      this.router.navigateByUrl('login');
     }, LINK_EXPIRY_TIME);
   }
 
@@ -146,7 +146,9 @@ export class VerifyComponent implements OnInit {
                 localStorage.getItem('accessToken'),
               );
               const rememberMe = localStorage.getItem('rememberMe');
-              const accessToken = localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
+              const accessToken =
+                localStorage.getItem('accessToken') ||
+                sessionStorage.getItem('accessToken');
 
               if (rememberMe) {
                 if (rememberMe === 'true' && accessToken) {
@@ -156,16 +158,15 @@ export class VerifyComponent implements OnInit {
                   // Navigate based on orgs length
                   const targetRoute = orgs.length === 1 ? 'main' : 'chooseOrg';
                   this.router.navigateByUrl(targetRoute);
-
                 } else if (rememberMe === 'false') {
                   if (accessToken) {
                     console.log('uniqueOrgList:', orgs);
                     this.commonService.setOrgList(orgs);
 
                     // Navigate based on orgs length
-                    const targetRoute = orgs.length === 1 ? 'main' : 'chooseOrg';
+                    const targetRoute =
+                      orgs.length === 1 ? 'main' : 'chooseOrg';
                     this.router.navigateByUrl(targetRoute);
-
                   } else if (!this.router.url.includes('verify?')) {
                     console.log('Access token is not available');
                     this.router.navigateByUrl('login');

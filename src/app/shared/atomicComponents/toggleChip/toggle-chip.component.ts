@@ -21,24 +21,20 @@ export class ToggleChipComponent {
     }
 
     //Set the value of caption label
-    if (
-      this.element &&
-      this.element.fType == 0
-    ) {
+    if (this.element && this.element.fType == 0) {
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
         { key: false, label: 'False' },
       ];
 
-        const trueOption = valueOptions.find((option) => option.key == true);
-        const falseOption = valueOptions.find((option) => option.key == false);
+      const trueOption = valueOptions.find((option) => option.key == true);
+      const falseOption = valueOptions.find((option) => option.key == false);
 
-        if (this.element.fValue) {
-          this.captionLabel = trueOption?.label ?? 'True';
-        } else {
-          this.captionLabel = falseOption?.label ?? 'False';
-        }
-      
+      if (this.element.fValue) {
+        this.captionLabel = trueOption?.label ?? 'True';
+      } else {
+        this.captionLabel = falseOption?.label ?? 'False';
+      }
     }
   }
 
@@ -48,29 +44,23 @@ export class ToggleChipComponent {
     element.data.unshift(structuredClone(element.fValue));
   }
 
-  toggleChip(element: FieldInterface){
+  toggleChip(element: FieldInterface) {
     //Set the value of caption label
-    if (
-      this.element &&
-      this.element.fType == 0
-    ) {
-
+    if (this.element && this.element.fType == 0) {
       this.element.fValue = !this.element.fValue;
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
         { key: false, label: 'False' },
       ];
 
-        const trueOption = valueOptions.find((option) => option.key == true);
-        const falseOption = valueOptions.find((option) => option.key == false);
+      const trueOption = valueOptions.find((option) => option.key == true);
+      const falseOption = valueOptions.find((option) => option.key == false);
 
-        if (this.element.fValue) {
-          this.captionLabel = trueOption?.label ?? 'True';
-        } else {
-          this.captionLabel = falseOption?.label ?? 'False';
-        }
-      
+      if (this.element.fValue) {
+        this.captionLabel = trueOption?.label ?? 'True';
+      } else {
+        this.captionLabel = falseOption?.label ?? 'False';
+      }
     }
-  
   }
 }

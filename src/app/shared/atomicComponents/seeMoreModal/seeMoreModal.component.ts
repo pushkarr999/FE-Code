@@ -34,6 +34,7 @@ export class SeeMoreModalComponent {
   itemsPerpage: number = 20;
 
   // pageConcatLimit: number = 1
+  isMultiple: boolean = false;
   apiCallCount: number = 0;
   concatFlag: boolean = false; // to determine wether to concat the data with selected items or overwrite data from api
   fValueCount: number = 0; 
@@ -46,6 +47,7 @@ export class SeeMoreModalComponent {
   singleSelectedElement: any;
   singleSelectedID: string = '';
   typeCollection = '';
+  selectedItems: any[] = [];
 
   page_element : FieldInterface & { page_type: string }= {
     // fValue: 1,
@@ -170,6 +172,7 @@ export class SeeMoreModalComponent {
     this.fValueCount = this.data.fValueCount;
     this.seeMoreApiLimit = this.itemsPerpage - (this.fValueCount % this.itemsPerpage);
     this.shouldCallApi = Math.floor(this.fValueCount/this.itemsPerpage) + 1
+    this.isMultiple = this.data.isMultiple
     console.log('checkinggg',this.fValueCount,this.activepage,this.itemsPerpage,this.seeMoreApiLimit,this.shouldCallApi,this.shouldCallApi >= this.activepage,this.shouldCallApi >= this.activepage)
 
 
@@ -192,11 +195,12 @@ export class SeeMoreModalComponent {
 
     this.groupByPaginationSubscription = this.commonService
       .getGroupbyPagination()
-      .subscribe((data: { page: number; group: any }) => {
-        console.log('Pagination data in add resource modal ', data);
-        this.activepage = data.page;
+      .subscribe((pdata: { page: number; group: any }) => {
+        console.log('Pagination data in add resource modal ', pdata);
+        this.activepage = pdata.page;
         this.getTableData();
       });
+
       
     // //assigning selected data
     // if(this.data.fType == 7){
@@ -230,9 +234,144 @@ export class SeeMoreModalComponent {
     console.log('inside getTableData',this.shouldCallApi >= this.activepage,this.shouldCallApi <= this.activepage,this.shouldCallApi,this.activepage);
     console.log(this.shouldCallApi >= this.activepage , this.data.fType != 4 ,this.data.fType != 16)
     this.collectionTitle = this.data['collection'];
+    
+    let dataa: any = []; 
 
 
-    //load selected data based on active page && valueoptions data for type 4 and 16(set proper skip and limit)
+    //FOR SELECTION AND MULTIPLE SELECT
+    if(this.data.fType == 4 || this.data.fType == 16){
+    let skipForSelection = (this.activepage > 0 ? this.activepage - 1 : this.activepage) * this.itemsPerpage
+
+
+      if(this.data.fType == 16){
+        let trueItems: any = [];
+        let falseItems: any = [];
+        
+        Object.entries(this.data.fValueMap).forEach(([key, value]) => {
+            const item = {
+                _id: key,
+                name: value,
+                check: this.data.fValue.includes(key)
+            };
+            if (item.check) {
+                trueItems.push(item);
+            } else {
+                falseItems.push(item);
+                dataa.push(item)
+            }
+        });
+
+        //setting selected items
+        if(this.dataSource && this.dataSource.length>0 && this.apiCallCount == 0){
+          // this.singleSelectedElement = this.dataSource[0]
+          // this.singleSelectedID = this.singleSelectedElement._id
+          // this.singleSelected = true
+          this.selectedItems = trueItems
+        }
+
+        //slicing to skip items for type 16
+        if(this.shouldCallApi >= this.activepage)
+          falseItems = falseItems.slice(skipForSelection,falseItems.length)
+        console.log('slicing',falseItems,skipForSelection,falseItems.length)
+        this.dataSource = [...trueItems, ...falseItems];
+        if(this.shouldCallApi <= this.activepage){
+          this.dataSource = this.dataSource.slice( skipForSelection ,falseItems.length + this.fValueCount)
+        }
+      }
+      else if(this.data.fType == 4){
+        let trueItems: any = [];
+        let falseItems: any = [];
+        
+        Object.entries(this.data.fValueMap).forEach(([key, value]) => {
+            const item = {
+                _id: key,
+                name: value,
+                check: this.data.fValue == key
+            };
+            if (item.check) {
+                trueItems.push(item);
+            } else {
+                falseItems.push(item);
+                dataa.push(item)
+            }
+        });
+        console.log(this.selectedItems,this.dataSource,'tesignselected',this.apiCallCount)
+
+        //setting selected items (think of a better condition)
+        if(trueItems && trueItems.length>0 && this.apiCallCount == 0){
+          this.singleSelectedElement = trueItems[0]
+          this.singleSelectedID = this.singleSelectedElement._id
+          this.singleSelected = true
+          this.selectedItems.push(this.singleSelectedElement)
+          console.log(this.selectedItems,this.dataSource,'tesignselecteds')
+        }
+        
+        //slicing to skip items for type 4
+        if(this.shouldCallApi >= this.activepage)
+          falseItems = falseItems.slice(skipForSelection,falseItems.length)
+        console.log('slicing',falseItems,skipForSelection,falseItems.length)
+        this.dataSource = [...trueItems, ...falseItems];
+        if(this.shouldCallApi <= this.activepage){
+          this.dataSource = this.dataSource.slice( skipForSelection ,falseItems.length + this.fValueCount)
+        }
+      }
+      
+      
+      //limiting selection types data source to itemPerPage
+      if(this.data.fType == 4 || this.data.fType == 16){
+        // this.dataSource = data.slice(skipForSelection,data.length)selectedItems
+        this.dataSource = this.dataSource.slice(0, this.itemsPerpage);
+      }
+
+
+      //attempting to filter using searchtext
+      if(this.searchText){
+        console.log('searching Selection before',structuredClone(this.dataSource),this.data.valueOptions,this.selectedItems,this.data.fValueMap)
+
+        //as datasource contains skipped items, adding all values back from valueoptions
+        this.dataSource = Object.keys(this.data.fValueMap).map((key) => {
+          const existingCheckData = this.dataSource.find((item:any) => item._id === key);
+          return {
+            _id: key,
+            name: this.data.fValueMap[key],
+            check: existingCheckData ? existingCheckData.check : false
+          };
+        });
+        
+        this.dataSource = this.dataSource.filter((item:any) => item.name.toLowerCase().includes(this.searchText.toLowerCase()))
+
+        this.page_element = {
+          fValue: this.dataSource.length,
+          pageNumber: this.activepage,
+          itemPerPage: this.itemsPerpage,
+          page_type: 'modal',
+        };
+        console.log('searching Selection',this.dataSource,this.data.valueOptions,this.selectedItems)
+      } 
+      else {  //if no search then behave as normal   
+        //setting paginator data for selection types
+        this.page_element = {
+          fValue: this.data.valueOptions.length,
+          itemPerPage: this.itemsPerpage,
+          pageNumber: this.activepage,
+          page_type: 'modal',
+        };
+        console.log('after selection data2', this.dataSource,dataa,skipForSelection,this.activepage)
+        }
+        this.searchText = ''
+        this.activepage = 1
+        skipForSelection = 0
+
+      //calcualting checkbox value based on selected items
+      this.calculateCheckboxValue()
+    }
+
+
+
+
+
+
+    //load selected data based on active page 
     if(this.shouldCallApi >= this.activepage){
       console.log('after exisiting data1', this.dataSource)
 
@@ -246,104 +385,108 @@ export class SeeMoreModalComponent {
               _id:key, 
               name:value, 
               check: true}))
+            
+        }
+        else if(typeof(this.data.fValue)== 'string'){
+          this.dataSource.push({_id:this.data.fValue, name:this.data.fValueMap[this.data.fValue], check:true});
+
+          //removing older query and setting proper query for changed fvalue
+          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id ne');
+          if (index !== -1) {
+            this.data.apiInput.fields.listTable.query = this.data.apiInput.fields.listTable.query.slice(0, index).trim();  // Trim to remove extra spaces if needed
+          }
+          //add new query for changed fvalue
+          this.data.apiInput.fields.listTable.query += ` and _id ne '${this.data.fValue}' `
+          
+        }
+        //setting selected data & pushing to selected items
+        if(this.dataSource && this.dataSource.length>0 && this.apiCallCount == 0){
+          this.singleSelectedElement = this.dataSource[0]
+          this.singleSelectedID = this.singleSelectedElement._id
+          this.singleSelected = true
+          this.selectedItems.push(this.singleSelectedElement)
         }
       }
-      else if((this.data.fType == 8 || this.data.fType == 9) && Array.isArray(this.data.fValue)){
-        this.dataSource = Object.entries(this.data.fValueMap)
-        .filter(([key, value]) => 
-          this.data.fValue.some((fValueObj:any) => fValueObj._id == key)
-        )
-        .map(([key, value]) => ({
-          _id: key,  // You can keep `key` as a string or convert it if needed
-          name: value,
-          check: true
-        }));
-      }
-      else if(this.data.fType == 16){
-        const trueItems: any = [];
-        const falseItems: any = [];
-        
-        Object.entries(this.data.fValueMap).forEach(([key, value]) => {
-            const item = {
-                _id: key,
-                name: value,
-                check: this.data.fValue.includes(key)
-            };
-            if (item.check) {
-                trueItems.push(item);
-            } else {
-                falseItems.push(item);
-            }
-        });
-        
-        this.dataSource = [...trueItems, ...falseItems];
-      }
-      else if(this.data.fType == 4){
-        const trueItems: any = [];
-        const falseItems: any = [];
-        
-        Object.entries(this.data.fValueMap).forEach(([key, value]) => {
-            const item = {
-                _id: key,
-                name: value,
-                check: this.data.fValue == key
-            };
-            if (item.check) {
-                trueItems.push(item);
-            } else {
-                falseItems.push(item);
-            }
-        });
-        
-        this.dataSource = [...trueItems, ...falseItems];
-      }
-
-      //limiting selection types data source to itemPerPage
-      if(this.data.fType == 4 || this.data.fType == 16){
-        this.dataSource = this.dataSource.slice(0, this.itemsPerpage);
-      }
       
-      let skipForSelection = (this.activepage > 0 ? this.activepage - 1 : this.activepage) * this.itemsPerpage
+      else if((this.data.fType == 8 || this.data.fType == 9) && Array.isArray(this.data.fValue)){
+        if(typeof(this.data.fValue[0]) == 'string'){
+          this.dataSource = Object.entries(this.data.fValueMap)
+          .filter(([key, value]) => 
+            this.data.fValue.includes(key))
+          .map(([key, value]) => ({
+            _id: key, 
+            name: value,
+            check: true
+          }));
 
-      //setting paginator data for selection types
-      this.page_element = {
-        fValue: this.data.valueOptions.length,
-        itemPerPage: this.itemsPerpage,
-        pageNumber: this.activepage,
-        page_type: 'modal',
-      };
-      console.log('after exisiting data2', this.dataSource)
+          //removing older query and setting proper query for changed fvalue
+          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id ne');
+          if (index !== -1) {
+            this.data.apiInput.fields.listTable.query = this.data.apiInput.fields.listTable.query.slice(0, index).trim();  // Trim to remove extra spaces if needed
+          }
+          // loop through using for each fvalue and add new query
+          this.data.fValue.forEach((stringId:any) => {
+            this.data.apiInput.fields.listTable.query += ` and _id ne '${stringId}' `
+          });
+          
+          console.log('removedchangequerynew',this.data.apiInput.fields.listTable)
+        }
+        else{
+          this.dataSource = Object.entries(this.data.fValueMap)
+          .filter(([key, value]) => 
+            this.data.fValue.some((fValueObj:any) => fValueObj._id == key))
+          .map(([key, value]) => ({
+            _id: key,  // You can keep `key` as a string or convert it if needed
+            name: value,
+            check: true
+          }));
+        }
+        // pushing to selected items (needs more thinking)
+        if(this.dataSource && this.dataSource.length>0 && this.apiCallCount == 0){
+          this.selectedItems = this.dataSource
+        }
+      }
 
+      //filtering datasource for selected items based on search text
 
-    }
+      if(this.searchText && this.searchText.length>0){
+        this.dataSource = this.dataSource.filter((item:any) => item.name.toLowerCase().includes(this.searchText.toLowerCase()));
+      }
+    
+      //setting selected from dropdown on first open of modal
+      // if(this.apiCallCount == 0 && (this.data.fType != 4 || this.data.fType != 16))
+      // this.selectedItems = this.selectedItems.concat(this.dataSource)
+      // console.log('after exisiting data2', this.dataSource,this.selectedItems)
+      this.calculateCheckboxValue()
+
+    } 
     
 
-
-    //
     //call api only after selected data is loaded and page is not present in pageStore
     if(this.shouldCallApi <= this.activepage && this.data.fType != 4 && this.data.fType != 16){
       console.log('after api data1',this.dataSource)
 
     // this.data.apiInput.fields.listTable.query += ' and state eq 0 '
-    if(this.shouldCallApi == this.activepage)
+    if(this.shouldCallApi == this.activepage){
       this.data.apiInput.fields.listTable.limit = `listTable limit ${this.seeMoreApiLimit}`
-    else
+    }
+    else{
     this.data.apiInput.fields.listTable.limit = `listTable limit ${this.itemsPerpage}`
+    }
+    let skip = ((this.activepage > 0 ? this.activepage - 1 : this.activepage) * this.itemsPerpage)
+    this.data.apiInput.fields.listTable.skip = `listTable skip ${ skip > 0 ? skip - this.fValueCount : skip }`
 
-    this.data.apiInput.fields.listTable.skip = `listTable skip ${
-            (this.activepage > 0 ? this.activepage - 1 : this.activepage) *
-            this.itemsPerpage
-          }`
-
+    console.log('aaaaaa',this.searchText,this.filterElement,this?.searchText && this?.searchText.length > 0)
     if (this.searchText && this.searchText.length > 0) {
-      if (!this.data['isFieldList']) {
         this.data.apiInput.fields.listTable['search'] =
           `name regex '${this.searchText}'`;
-      } else {
-        this.data.apiInput.fields.listTable['search'] =
-          `name regex '${this.searchText}'`;
-      }
-      this.data.apiInput.fields.paginator.search = this.data.apiInput.fields.listTable.search;
+        
+        //resetting active page to 1 and removing skip from api input  
+        this.activepage = 1
+        delete this.data.apiInput.fields.listTable.skip
+        console.log('deleted skip',this.data.apiInput.fields.listTable)
+
+        this.data.apiInput.fields.paginator.search = this.data.apiInput.fields.listTable.search;
     }
     this.isLoading = true;
     this.backendService.readv4(this.data.apiInput).subscribe(
@@ -353,15 +496,16 @@ export class SeeMoreModalComponent {
           result.result.data.listTable == null ||
           result.result.data.listTable == undefined
         ) {
-          this.dataSource = [];
+          console.log('null response from read', this.dataSource);
+          // this.dataSource = [];
+          
         } else {
           let tableData = result.result.data.listTable;
           tableData.forEach((element: any) => {
             element['check'] = false;
           });
-          // this.dataSource = [];
-          if(this.apiCallCount == 0){
-            console.log('concatination',this.apiCallCount)
+          if(this.apiCallCount == 0 || this.shouldCallApi >= this.activepage && !this.searchText ){  //&& this.searchText == ''  
+            console.log('concatination',this.apiCallCount,this.shouldCallApi>=this.activepage)
           this.dataSource = this.dataSource.concat(tableData);
           }
           else{
@@ -386,6 +530,16 @@ export class SeeMoreModalComponent {
 
         this.isLoading = false;
         this.apiCallCount++
+        this.searchText = ''
+
+
+        // this.data.apiInput.fields.listTable['search'] = ''
+        // this.data.apiInput.fields.paginator.search = this.data.apiInput.fields.listTable.search;
+        delete this.data.apiInput.fields.listTable['search']
+        delete this.data.apiInput.fields.paginator['search']
+
+        //check for selected items and set check true if present
+        this.calculateCheckboxValue()
       },
       (error: any) => {
         console.log('!! error from read', error);
@@ -394,32 +548,58 @@ export class SeeMoreModalComponent {
     console.log('after api data2',this.dataSource)
     }
     else{
-
     }
+
+
 
     //store page after everthing is loaded 
   }
 
   onChecked(element: any) {
-    if (element['check']) {
-      this.singleSelected = false;
-      this.singleSelectedID = '';
-      element['check'] = false;
-      this.singleSelectedElement = null;
-    } else {
-      this.singleSelected = true;
-      this.singleSelectedID = element._id;
-      element['check'] = true;
-      this.singleSelectedElement = element;
+    //for multi selection ftype 8 and 16
+    if(!this.isMultiple){
+      if (element['check'] && this.singleSelectedID == element._id) {
+        this.singleSelected = false;
+        this.singleSelectedID = '';
+        // element['check'] = false;
+        this.selectedItems = []
+        this.singleSelectedElement = null;
+        
+      } else {
+        if(this.singleSelected){
+          // const index = this.selectedItems.findIndex(option => option._id === this.singleSelectedID);
+          //   if (index !== -1) {
+          //     // Remove the element at that index and set check false
+          //     this.selectedItems = this.selectedItems.splice(index, 1);
+          //     console.log('Removed element:',index, structuredClone(this.selectedItems));
+          //   }
+
+        }
+        this.selectedItems = []
+        this.singleSelected = true;
+        this.singleSelectedID = element._id;
+        // element['check'] = true;
+        this.selectedItems.push(element)
+        this.singleSelectedElement = element;
+        console.log('Removed element2:', structuredClone(this.selectedItems));
+      }
     }
-    this.commonService.setselectElementForAddResource(
-      this.singleSelectedElement != null
-        ? {
-            key: this.singleSelectedElement._id,
-            name: this.singleSelectedElement.name,
-          }
-        : null,
-    );
+    //for multi selection ftype 7 and 4
+    else if(this.isMultiple){
+      if (element['check']) {
+        const index = this.selectedItems.findIndex(option => option._id === element._id);
+        if (index!== -1) {
+          // Remove the element at that index
+          this.selectedItems.splice(index, 1);
+        }
+      } else {
+        this.selectedItems.push(element)
+        console.log('Added element:', structuredClone(this.selectedItems));
+      }
+    }
+
+
+    this.calculateCheckboxValue()
     console.log('This is clicked', element);
   }
 
@@ -469,7 +649,19 @@ export class SeeMoreModalComponent {
     // }
   }
 
+
+  calculateCheckboxValue(){
+    const selectedIds = new Set(this.selectedItems.map((itemB: any) => itemB._id));
+    this.dataSource = this.dataSource.map((itemA: any) => ({
+      ...itemA,
+      check: selectedIds.has(itemA._id),
+    }));
+    console.log('calculated check based on selectedItems',this.dataSource,this.selectedItems)
+  }
+
   close() {
+    if (this.searchBar && this.searchBar.cleanUpSubscription)
+      this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
     this.dialogRef.close();
   }
 

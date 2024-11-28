@@ -263,8 +263,7 @@
   padding-left: 12px !important;
 }
 
-
-.matSelectTrigger{
+.matSelectTrigger {
   display: flex;
   gap: 1rem;
   align-items: center;
@@ -278,18 +277,18 @@
   height: 26px;
 }
 
-.searchOption{
-  padding-left:12px ;
-  padding-right:12px;
+.searchOption {
+  padding-left: 12px;
+  padding-right: 12px;
   height: 30px !important;
   display: flex;
   position: relative;
 }
 
-.searchInput:focus-visible{
+.searchInput:focus-visible {
   outline: none !important;
 }
-.searchInput{
+.searchInput {
   font-size: 0.75rem;
   color: #6c757d;
   white-space: nowrap;
@@ -298,21 +297,22 @@
   height: 20px !important;
   width: 144px !important;
   padding-left: 28px !important;
-  border: 1px;border: 1px solid #ADB5BD;
+  border: 1px;
+  border: 1px solid #adb5bd;
   border-radius: 4px;
 }
 
-.searchIcon{
+.searchIcon {
   width: 12px;
   left: 20px;
   position: absolute !important;
 }
-.hide{
+.hide {
   min-height: 0px !important;
   height: 0px !important;
 }
 
-.searchBox{
+.searchBox {
   // height: 100% !important;
   width: 100% !important;
 }
@@ -321,10 +321,9 @@
 // min-height:0px !important;
 // }
 
-.seeMore{
-
+.seeMore {
   font-size: 12px;
-  color: #326EE9;
+  color: #326ee9;
   height: 2rem;
   display: flex;
   width: 118px;

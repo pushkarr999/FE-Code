@@ -1,4 +1,4 @@
-  import { CommonService } from '../core/commonServices/common.service';
+import { CommonService } from '../core/commonServices/common.service';
 import {
   API_SUCCESS,
   DEFAULT_VALUE_OF_TYPES,
@@ -1224,7 +1224,10 @@ export function getPartialEditValue(
   return returnValue;
 }
 
-export function arraysAreDifferent(arr1: Array<any>, arr2: Array<any>): boolean {
+export function arraysAreDifferent(
+  arr1: Array<any>,
+  arr2: Array<any>,
+): boolean {
   // If the arrays are not the same length, they are different
   if (arr1?.length !== arr2?.length) return true;
 
@@ -2335,8 +2338,13 @@ export function fixLayoutWithScreenSize(
 
   for (const elementKey in layoutData) {
     const element = layoutData[elementKey][screenSize];
-    console.log("[ELEMENT] This is the element", element, elementKey, layoutData[elementKey]);
-    
+    console.log(
+      '[ELEMENT] This is the element',
+      element,
+      elementKey,
+      layoutData[elementKey],
+    );
+
     if (element.layout.x == 0) {
       elementWithX0[elementKey] = element;
     } else if (element.layout.x == 1) {

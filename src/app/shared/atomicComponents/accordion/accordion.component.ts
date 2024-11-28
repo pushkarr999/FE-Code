@@ -21,11 +21,13 @@ import {
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
   ACCORDION_FIELDS,
+  ALLOWED_PLACEHOLDER,
   GRID_TYPES,
   keysToInsertInsideScreen,
   NAVBAR_FIELDS,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
+  NOT_ALLOWED_PLACEHOLDER,
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
@@ -339,10 +341,7 @@ export class AccordionComponent implements AfterViewInit {
           ACCORDION_FIELDS[obj.element.id]?.includes(id)
         ) {
           // Define a new CSS class
-          newClassStyles = `
-            background: #E7F5E9;
-            border: none;
-          `;
+          newClassStyles = ALLOWED_PLACEHOLDER;
         } else if (obj.element.gridstackNode.el) {
           // Observe changes in the child elements of the host element
           const fieldVIewId =
@@ -368,9 +367,9 @@ export class AccordionComponent implements AfterViewInit {
             if (field?.fType == 12) {
               let newClassStyles = '';
               // const newClassName = 'grid-stack-placeholder';
-              newClassStyles = `
-                  background: #E7F5E9;
-                  border: none;
+              newClassStyles =
+                ALLOWED_PLACEHOLDER +
+                `
                   height: 32px !important;
                   width:100% !important;
                   position: absolute !important;
@@ -387,10 +386,7 @@ export class AccordionComponent implements AfterViewInit {
           }
         } else {
           this.accordionChangeDueToIncorrectDrop = true;
-          newClassStyles = `
-          background: #F5E7E7;
-          border: none;
-        `;
+          newClassStyles = NOT_ALLOWED_PLACEHOLDER;
         }
         // Create a <style> element and append it to the grid.el
         const styleElement = this.renderer.createElement('style');
@@ -905,29 +901,6 @@ export class AccordionComponent implements AfterViewInit {
       );
       this.grid.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
-
-        //not needed
-        // let node: GridStackNode = el.gridstackNode || {};
-        // let newClassStyles = '';
-        // const newClassName = 'grid-stack-placeholder';
-        // newClassStyles = `
-        //     background: #E7F5E9;
-        //     border: none;
-        //     height: 32px !important;
-        //   `;
-        // const styleElement = this.renderer.createElement('style');
-        // styleElement.innerHTML = `.accordion > .${newClassName} { ${newClassStyles} }`;
-
-        // console.log('This is the grid', this.grid.el);
-
-        // this.renderer.appendChild(this.grid.el, styleElement);
-
-        // this.dynamicallyAddedStyle = styleElement;
-        // let ele = document.getElementsByClassName(
-        //   'grid-stack-placeholder grid-stack-item',
-        // );
-        // console.log(ele, 'element');
-
         this.commonService.setWidgetDragStart(event, el);
       });
       this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
@@ -1617,7 +1590,8 @@ export class AccordionComponent implements AfterViewInit {
       console.log(item, 'thisisitemman');
       if (id == '12') {
         this.openNavDialog(fields, fieldViews, id);
-      } else if (id == '5' || id == '16') this.openDialog(fields, fieldViews, item.action);
+      } else if (id == '5' || id == '16')
+        this.openDialog(fields, fieldViews, item.action);
       else {
         this.createFields(fields, fieldViews);
       }

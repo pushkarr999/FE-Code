@@ -14,7 +14,7 @@ import { CommonService } from 'src/app/core/commonServices/common.service';
 import { MagicExpressionBuilderComponent } from 'src/app/core/modules/magic/magic-expression-builder/magic-expression-builder.component';
 import { ValOptionsComponent } from '../valOptions/valOptions.component';
 import {
-    REV_VALUETYPE_ENUM,
+  REV_VALUETYPE_ENUM,
   REV_VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
@@ -150,8 +150,8 @@ export class TextareaComponent implements ControlValueAccessor {
     }
   }
   openJsonEditor() {
-    console.log("Opening JSON Editor Now");
-    
+    console.log('Opening JSON Editor Now');
+
     this.dialogRef = this.dialog.open(PopupComponent, {
       height: '44.18rem', // 55rem
       width: '49rem', // 35rem
@@ -193,7 +193,7 @@ export class TextareaComponent implements ControlValueAccessor {
       this.magicModeEnabled = true;
     }
 
-    if(this.element.valueType == REV_VALUETYPE_ENUM["ARRAY_OF_OBJECT"]){
+    if (this.element.valueType == REV_VALUETYPE_ENUM['ARRAY_OF_OBJECT']) {
       this.isObject = true;
     }
 
@@ -233,7 +233,7 @@ export class TextareaComponent implements ControlValueAccessor {
         this.isObject = false;
         console.log('IScode is true', this.isCode);
       }
-      //!THIS IS VERY WRONG 
+      //!THIS IS VERY WRONG
       else if (/^(view|access)$/.test(this.selectedElement.key)) {
         this.isObject = true;
         this.isCss = false;

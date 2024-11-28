@@ -34,10 +34,9 @@ import { FilterComponent } from './filter/filter.component';
 import { TextboxComponent } from './textbox/textbox.component';
 import { TextareaComponent } from './textarea/textarea.component';
 import { PopupMenuComponent } from './popupMenu/popup-menu.component';
-import { ContainerComponent } from './form/container.component';
+import { ContainerComponent } from './container/container.component';
 import { FormBuilderComponent } from './form-builder/form-builder.component';
 import { AccordionComponent } from './accordion/accordion.component';
-import { FormWrapperComponent } from './container/form-wrapper.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { UiBuilderComponent } from 'src/app/core/modules/main/uiBuilder/ui-builder.component';
 import { DatePickerComponent } from './datePicker/date-picker.component';
@@ -59,7 +58,7 @@ import { NavBarModalComponent } from './navBarModal/navBarModal.component';
 // import { RelatedModalComponent } from './relatedModal/relatedModal.component';
 import { DeleteFilterModalComponent } from './deleteFilterModal/delete-filter-modal.component';
 import { SaveFilterModalComponent } from './saveFilterModal/save-filter-modal.component';
-import { AddRecourceModalComponent } from './addResourceModal/add-recource-modal.component';
+import { AddRecourceModalComponent } from './addResourceModal/add-resource-modal.component';
 import { SeeMoreModalComponent } from './seeMoreModal/seeMoreModal.component';
 import { LabelButtonComponent } from './label-button/label-button.component';
 import { CanvasComponent } from './canvas-component/canvas.component';
@@ -70,6 +69,11 @@ import { InviteModalComponent } from './invite-modal/invite-modal.component';
 import { MultiCheckboxComponent } from './multiCheckbox/multiCheckbox.component';
 import { ThemeDropdownComponent } from './theme-dropdown/theme-dropdown.component';
 import { TimeDropdownComponent } from './time-dropdown/time-dropdown.component';
+import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
+import { TableCardComponent } from './tableCard/table-card.component';
+
+// import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
+
 @NgModule({
   declarations: [
     ColorPickerComponent,
@@ -104,7 +108,6 @@ import { TimeDropdownComponent } from './time-dropdown/time-dropdown.component';
     UiBuilderComponent,
     ContainerComponent,
     FormBuilderComponent,
-    FormWrapperComponent,
     PopupComponent,
     ImageComponent,
     CardComponent,
@@ -130,6 +133,7 @@ import { TimeDropdownComponent } from './time-dropdown/time-dropdown.component';
     MultiCheckboxComponent,
     ThemeDropdownComponent,
     TimeDropdownComponent,
+    TableCardComponent,
   ],
   imports: [
     CommonModule,
@@ -144,6 +148,7 @@ import { TimeDropdownComponent } from './time-dropdown/time-dropdown.component';
     RouterModule,
     ColorPickerModule,
     ClipboardModule,
+    NgxDaterangepickerMd.forRoot(),
   ],
   exports: [
     ColorPickerComponent,
@@ -177,7 +182,6 @@ import { TimeDropdownComponent } from './time-dropdown/time-dropdown.component';
     UiBuilderComponent,
     ContainerComponent,
     FormBuilderComponent,
-    FormWrapperComponent,
     PopupComponent,
     CodeEditorComponent,
     RadioButtonComponent,

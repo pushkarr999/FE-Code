@@ -174,10 +174,10 @@ export class NavbarComponent {
           );
 
           let currentNavKey = this.commonService.getNavigationKey();
-          
+
           let newCollection =
             element.cta['click'].detail?.data?.params?.collection['_id'];
-            console.log("check new collection",newCollection,currentNavKey);
+          console.log('check new collection', newCollection, currentNavKey);
           //this is to set the active collection to widget if we switch from graphical view to detail view from widget kebab
           if (currentNavKey != newCollection) {
             let policyBody = this.policy['body'];
@@ -185,7 +185,7 @@ export class NavbarComponent {
             objectKeys.forEach((key: string) => {
               if (policyBody[key]._id == newCollection) {
                 this.commonService.setDbConfig(policyBody[key].dbConfig);
-                console.log("$tab id",newCollection,policyBody[key].name)
+                console.log('$tab id', newCollection, policyBody[key].name);
                 this.commonService.setNavigationKey(newCollection);
                 policyBody[key]['1240'].stroke = true;
               }

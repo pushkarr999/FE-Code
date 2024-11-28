@@ -15,7 +15,10 @@ import {
 } from 'gridstack';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
+import {
+  ALLOWED_PLACEHOLDER,
+  VAL_REPRESENTATION,
+} from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import {
@@ -37,7 +40,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   @ViewChild('rendererBody', { static: true }) widgetElement!: ElementRef;
   private observer!: IntersectionObserver;
   isLoading: boolean = true;
-  isError: boolean = false;
+  isError: boolean = true;
   editMode!: boolean;
   readWidgetCalled: boolean = false;
 
@@ -59,7 +62,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   listeningGridEvents!: boolean;
   showIcon: boolean = true;
   isCard: boolean = false;
-  cardElement!: FieldInterface
+  cardElement!: FieldInterface;
   cardsLayout!: any;
   // dynamicLayout: any[] = [
   //   [
@@ -96,7 +99,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     private commonService: CommonService,
     private renderer: Renderer2,
     private _backendService: BackendService,
-  ) { }
+  ) {}
   getObjectValues(obj: any): any[] {
     // return policy as array
     if (obj != undefined) {
@@ -111,7 +114,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     console.log('$adjustCardLayout ', layout);
     if (layout != undefined) {
       let layoutArray = this.parseInputString(layout);
-      console.log('$adjustCardLayout ', layoutArray, noOfParams, this.widgetInformation.name);
+      console.log(
+        '$adjustCardLayout ',
+        layoutArray,
+        noOfParams,
+        this.widgetInformation.name,
+      );
 
       layoutArray.forEach((layoutRow: any, layoutRowIndex: any) => {
         let newLayoutRow: any = [];
@@ -119,60 +127,63 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         layoutRow.forEach((layoutCell: any, layoutCellIndex: number) => {
           if (this.hasNumberGreaterThan(layoutCell, noOfParams)) {
             console.log('$replacingWithDot', layoutCell);
-            layoutCell = '.'
-          }
-          else if (
-            layoutCell.includes('icon') && this.widgetData?.theme?.showIcon != true
+            layoutCell = '.';
+          } else if (
+            layoutCell.includes('icon') &&
+            this.widgetData?.theme?.showIcon != true
           ) {
-            layoutCell = '.'
+            layoutCell = '.';
           }
           newLayoutRow.push(layoutCell);
         });
 
-
-
         layoutArray[layoutRowIndex] = newLayoutRow;
-        console.log('$newLayoutRow ', newLayoutRow, this.widgetInformation.name);
+        console.log(
+          '$newLayoutRow ',
+          newLayoutRow,
+          this.widgetInformation.name,
+        );
       });
-      layoutArray = this.removeExcessDots(layoutArray)
-      const newArea = this.reverseParseInputString(layoutArray)
+      layoutArray = this.removeExcessDots(layoutArray);
+      const newArea = this.reverseParseInputString(layoutArray);
       console.log('$newLayoutRow ', layoutArray, newArea);
       return newArea;
     } else {
-
-      return null
+      return null;
     }
   }
 
   removeExcessDots(input: string[][]): string[][] {
     // First, we need to identify which columns have non-dot elements
-    const columnsWithNonDot = new Set<number>();  // To track columns that have non-dot elements
+    const columnsWithNonDot = new Set<number>(); // To track columns that have non-dot elements
 
     // Identify columns with non-dot elements
-    let removeIndex: number[] = []
+    let removeIndex: number[] = [];
     input.forEach((row: any, idex: number) => {
       row.forEach((cell: string, index: number) => {
-        if (cell !== ".") {
-          columnsWithNonDot.add(index);  // Mark this column as having a non-dot element
+        if (cell !== '.') {
+          columnsWithNonDot.add(index); // Mark this column as having a non-dot element
         }
       });
-      const RemoveRow = row.every((column: string) => { return column == '.' })
+      const RemoveRow = row.every((column: string) => {
+        return column == '.';
+      });
       if (RemoveRow) {
-        removeIndex.push(idex)
+        removeIndex.push(idex);
       }
     });
     removeIndex.forEach((idex: number) => {
-      input.splice(idex, 1)
-    })
+      input.splice(idex, 1);
+    });
     console.log('$remove excess dots ', input);
 
     // Now, process the layout and remove dots in columns that don't have non-dot elements
-    return input.map(row => {
+    return input.map((row) => {
       const newRow: any = [];
 
       row.forEach((cell, index) => {
         // Only add the dot if the column has non-dot elements
-        if (cell !== "." || columnsWithNonDot.has(index)) {
+        if (cell !== '.' || columnsWithNonDot.has(index)) {
           newRow.push(cell);
         }
       });
@@ -194,17 +205,19 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     if (!matches) return []; // Return empty array if no matches found
 
     // Step 2: Remove quotes and split each substring into components
-    const cleanedMatches = matches.map(match => match.slice(1, -1)); // Remove single quotes
-    const finalResult = cleanedMatches.map(subString => subString.split(' ')); // Split into arrays
+    const cleanedMatches = matches.map((match) => match.slice(1, -1)); // Remove single quotes
+    const finalResult = cleanedMatches.map((subString) => subString.split(' ')); // Split into arrays
 
     return finalResult;
   }
   reverseParseInputString(parsedArray: string[][]): string {
     // Step 1: Combine the elements of each sub-array into a single string with spaces
-    const combinedStrings = parsedArray.map(innerArray => innerArray.join(' '));
+    const combinedStrings = parsedArray.map((innerArray) =>
+      innerArray.join(' '),
+    );
 
     // Step 2: Add single quotes around each combined string
-    const quotedStrings = combinedStrings.map(str => `'${str}'`);
+    const quotedStrings = combinedStrings.map((str) => `'${str}'`);
 
     // Step 3: Join all the quoted strings to form the final result
     const finalResult = quotedStrings.join('');
@@ -212,37 +225,30 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     return finalResult;
   }
 
-
-
   getClasses(key: string): { [key: string]: boolean } {
     const area = this.widgetData?.theme?.area;
-    const areaInArray = this.parseInputString(area)
+    const areaInArray = this.parseInputString(area);
     // console.log('$area', areaInArray);
     let isLastColumn = true;
-    let isLastRow = true
-    const rowsLength = areaInArray.length
+    let isLastRow = true;
+    const rowsLength = areaInArray.length;
     areaInArray.forEach((row: any, rowIndex: number) => {
       // console.log('$area key ',row ,key);
-      const colLength = row.length
+      const colLength = row.length;
       row.forEach((col: string, index: number) => {
         if (col == key && index !== colLength - 1) {
-          isLastColumn = false
+          isLastColumn = false;
         }
         if (col == key && rowIndex != rowsLength - 1) {
           isLastRow = false;
-
         }
-      })
+      });
       // console.log('$rowIndex ',rowIndex,rowsLength);
-
-    })
-
-
-
+    });
 
     return {
       'border-right': !isLastColumn, // Add border-right unless it's the last column
-      'border-bottom': !isLastRow // Add border-bottom unless it's the last row
+      'border-bottom': !isLastRow, // Add border-bottom unless it's the last row
     };
   }
   setBodyHeight() {
@@ -267,7 +273,12 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     //   console.log('Math.floor(Math.random() * 3) ',this.dynamicLayoutIndex);
     // }, 10000)
 
-    this.cardElement = findObjectWithValRepresentation(this.element.body, '1240', 7, [])[0]
+    this.cardElement = findObjectWithValRepresentation(
+      this.element.body,
+      '1240',
+      7,
+      [],
+    )[0];
     const allWidgetData = structuredClone(
       this.commonService.getWidgetInformation(),
     );
@@ -341,7 +352,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this.editMode = this.commonService.getCanvasState(
       this.policy.key as string,
     );
-    console.log("Widget renderer init", this.element.header)
+    console.log('Widget renderer init', this.element.header);
   }
   ngOnDestroy(): void {
     if (this.ctaListener) this.ctaListener?.unsubscribe();
@@ -351,8 +362,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
   callReadWidget(matchingWidget: any) {
     console.log('$callReadWidget ', matchingWidget);
-
-
 
     const userCredentials = this.commonService.getUserCredentials();
 
@@ -372,7 +381,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     let resourceId = `[${matchingWidget?.resourceId
       ?.map((item: any) => `'${item}'`)
       .join(',')}]`;
-    console.log("TIme range parameter", matchingWidget?.timeRange)
+    console.log('TIme range parameter', matchingWidget?.timeRange);
     //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
     readData.fields['query'] =
       `parameters in ${parameter} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' `;
@@ -386,35 +395,59 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     const currentDate = new Date();
     const timeZoneOffset = currentDate.getTimezoneOffset();
-    readData.fields['query'] += ` and timeZone eq ${timeZoneOffset}`
+    readData.fields['query'] += ` and timeZone eq ${timeZoneOffset}`;
     console.log('Second Read Mock Payload', readData, matchingWidget);
-    if(matchingWidget.periodicInterval!=undefined && matchingWidget.periodicInterval!=null && matchingWidget.periodicInterval!=0){
+    this.isError = false;
 
-      this.periodicReadWidget(readData,matchingWidget)
-    }else{
-    this._backendService.readWidget(readData).subscribe(
-      (read) => {
-        this.processReadWidget(read,matchingWidget)
+    if (
+      matchingWidget.periodicInterval != undefined &&
+      matchingWidget.periodicInterval != null &&
+      matchingWidget.periodicInterval != 0
+    ) {
+      this.periodicReadWidget(readData, matchingWidget);
+    } else {
+      this._backendService.readWidget(readData).subscribe(
+        (read) => {
+          this.processReadWidget(read, matchingWidget);
+        },
+        (err) => {
+          this.isLoading = false;
+          this.isError = true;
+          this.commonService.setWidgetOptions({}, this.widgetId);
+        },
+      );
+    }
+  }
+  periodicReadWidget(readData: any, matchingWidget: any) {
+    this.periodicCall(readData, matchingWidget.periodicInterval).subscribe(
+      (data) => {
+        console.log('$periodicCall output ', data, this.widgetInformation);
+        this.isError = false;
+        if (isNotPresent(data)) {
+          // throw new Error('periodic call failed')
+          this.isError = true;
+          this.isLoading = false;
+          this.commonService.setWidgetOptions({}, this.widgetId);
+
+        } else {
+          this.processReadWidget(data, matchingWidget);
+        }
       },
       (err) => {
         this.isLoading = false;
         this.isError = true;
         this.commonService.setWidgetOptions({}, this.widgetId);
+
       },
-    );}
+    );
   }
-  periodicReadWidget(readData:any,matchingWidget:any){
-    // this.callReadWidget(this.widgetInformation)
-this.periodicCall(readData,matchingWidget.periodicInterval).subscribe(data=>{
-  this.processReadWidget(data,matchingWidget)
-})
-    
+  periodicCall(data: any, periodicInterval: number) {
+    return this._backendService.periodicReadWidget(data, periodicInterval);
   }
-  periodicCall(data:any,periodicInterval:number){
-    return this._backendService.periodicReadWidget(data,periodicInterval)
-  }
-  processReadWidget(read:any,matchingWidget:any){
+  processReadWidget(read: any, matchingWidget: any) {
     // read=structuredClone(read);
+    this.isLoading = false;
+    console.log('$processReadWidget ');
     let options = read.body.result.data[this.policy.key];
     if (isNotPresent(options?.series)) {
       options = { ...options, series: { data: {} } };
@@ -423,9 +456,15 @@ this.periodicCall(readData,matchingWidget.periodicInterval).subscribe(data=>{
     this.widgetData = structuredClone(
       read.body.result.data[matchingWidget['widgetField']['key']],
     );
-    if (this.widgetData && this.widgetData?.theme && this.widgetData?.theme?.area) {
-
-      this.widgetData.theme.area = this.adjustCardLayout(this.widgetData?.theme?.area, this.widgetData?.series?.data?.length)
+    if (
+      this.widgetData &&
+      this.widgetData?.theme &&
+      this.widgetData?.theme?.area
+    ) {
+      this.widgetData.theme.area = this.adjustCardLayout(
+        this.widgetData?.theme?.area,
+        this.widgetData?.series?.data?.length,
+      );
     }
     this.commonService.setWidgetOptions(this.widgetData, this.widgetId);
     this.renderOptions();
@@ -462,6 +501,7 @@ this.periodicCall(readData,matchingWidget.periodicInterval).subscribe(data=>{
       );
     }
     this.isLoading = false;
+    this.isError = false;
   }
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
@@ -475,70 +515,85 @@ this.periodicCall(readData,matchingWidget.periodicInterval).subscribe(data=>{
           case 'toggleEditWidget':
             this.toggleEditWidget(element);
             break;
+          case 'changeTimeRange':
+            if (element['resourceId'] == this.widgetInformation._id) {
+              this.widgetInformation.timeRange = element.fValue;
+              this.isLoading = true;
+              console.log(
+                'widgetInformation ',
+                this.widgetInformation._id,
+                element['resourceId'],
+              );
+              this.callReadWidget(this.widgetInformation);
+            }
+            break;
         }
       }
     }
   }
 
   ngAfterViewInit(): void {
-
-
     this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            console.log('$lazyLoading Widget Renderer is visible in the viewport! ', this.widgetData);
-            // if(!this.readWidgetCalled
-            // ){
-
-            //   this.readWidgetCalled=true
-            //   this.callReadWidget(this.widgetInformation);
-            // }
-            const options = this.commonService.getWidgetOptions(this.widgetId);
-            console.log('WIDGETOPTION_ON_LOAD  ', options);
-            if (this.widgetInformation.widgettypes_id === '00000003') {
-              this.isCard = true;
-            }
-            if (isNotPresent(options)) {
-              this.callReadWidget(this.widgetInformation);
-              // this.periodicReadWidget(this.widgetInformation)
-
-            } else if (Object.keys(options || {}).length == 0) {
-              this.widgetData = {};
-              this.isError = true;
-              this.isLoading = false;
-            } else {
-              this.isLoading = false;
-              this.widgetData = options;
-              if (
-                this.widgetInformation.widgettypes_id === '00000003' &&
-                this.widgetData.series.data.length > 1
-              ) {
-                this.showIcon = false;
+            setTimeout(() => {
+              console.log(
+                '$lazyLoading Widget Renderer is visible in the viewport! ',
+                this.widgetData,
+                this.widgetInformation,
+              );
+             
+              const options = this.commonService.getWidgetOptions(
+                this.widgetId,
+              );
+              console.log(
+                'WIDGETOPTION_ON_LOAD  ',
+                options,
+                this.widgetInformation,
+              );
+              if (this.widgetInformation.widgettypes_id === '00000003') {
+                this.isCard = true;
               }
-              this.renderOptions();
-            }
-
+              if (isNotPresent(options)) {
+                // this.isLoading=true
+                // this.isError = true;
+                this.callReadWidget(this.widgetInformation);
+                // this.periodicReadWidget(this.widgetInformation)
+              } else if (Object.keys(options || {}).length == 0) {
+                this.widgetData = {};
+                this.isError = true;
+                this.isLoading = false;
+              } else {
+                this.isLoading = false;
+                this.widgetData = options;
+                if (
+                  this.widgetInformation.widgettypes_id === '00000003' &&
+                  this.widgetData.series.data.length > 1
+                ) {
+                  this.showIcon = false;
+                }
+                this.renderOptions();
+              }
+            }, 500);
           } else {
-            console.log('$lazyLoading Widget Renderer is out of the viewport! ', this.widgetData);
+            console.log(
+              '$lazyLoading Widget Renderer is out of the viewport! ',
+              this.widgetData,
+            );
           }
         });
       },
       {
         root: null, // Observe within the viewport
         threshold: 0.5, // Trigger if 10% of the element is visible
-      }
+      },
     );
     console.log('$lazyLoading ', this.widgetElement);
     this.observer.observe(this.widgetElement.nativeElement);
 
-
-
     this.initializeGridStack();
     // setTimeout(() => {
-
-
-
 
     // }, 500);
   }
@@ -699,7 +754,7 @@ this.periodicCall(readData,matchingWidget.periodicInterval).subscribe(data=>{
           event: Event,
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
-        ) => { },
+        ) => {},
       );
       this.gridHeader.on(
         'dragstart',
@@ -709,9 +764,9 @@ this.periodicCall(readData,matchingWidget.periodicInterval).subscribe(data=>{
           let node: GridStackNode = el.gridstackNode || {};
           let newClassStyles = '';
           const newClassName = 'grid-stack-placeholder';
-          newClassStyles = `
-            background: #E7F5E9;
-            border: none;
+          newClassStyles =
+            ALLOWED_PLACEHOLDER +
+            `
             height: 32px !important;
           `;
           const styleElement = this.renderer.createElement('style');
@@ -774,7 +829,7 @@ this.periodicCall(readData,matchingWidget.periodicInterval).subscribe(data=>{
           event: Event,
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
-        ) => { },
+        ) => {},
       );
       this.gridBody.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);
@@ -782,9 +837,9 @@ this.periodicCall(readData,matchingWidget.periodicInterval).subscribe(data=>{
         let node: GridStackNode = el.gridstackNode || {};
         let newClassStyles = '';
         const newClassName = 'grid-stack-placeholder';
-        newClassStyles = `
-            background: #E7F5E9;
-            border: none;
+        newClassStyles =
+          ALLOWED_PLACEHOLDER +
+          `
             height: 32px !important;
           `;
         const styleElement = this.renderer.createElement('style');

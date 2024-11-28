@@ -6,12 +6,16 @@ import {
   Observable,
   Subject,
   Subscription,
+  catchError,
   interval,
   merge,
+  of,
+  skip,
   switchMap,
   takeUntil,
   timer,
 } from 'rxjs';
+import { isNotPresent } from 'src/app/utilities/helpers';
 const backendUrl = environment.backendUrl;
 @Injectable({
   providedIn: 'root',
@@ -21,7 +25,7 @@ export class BackendService {
     private http: HttpClient,
     private commonService: CommonService,
   ) {}
-
+  periodicSignals: any = [];
   readv4(data: any): Observable<any> {
     console.log('readv4', data);
     // const accessToken = localStorage.getItem('accessToken') as string;
@@ -237,19 +241,83 @@ export class BackendService {
       observe: 'response',
     });
   }
-  periodicReadWidget(data:any,interval:number){
-
+  periodicReadWidget(data: any, interval: number) {
+    console.log('$periodicReadWidget ', data, interval);
     const stopSignal$ = new Subject<void>();
-    setTimeout(()=>{
-      stopSignal$.next()
-    },20000)
-    return this.readWidget(data).pipe(
-      switchMap(() =>
-        timer(0, interval).pipe(
-          switchMap(() => this.readWidget(data)),
-          takeUntil(stopSignal$)
-        )
-      )
+    let matchingIndex = -1;
+    matchingIndex = this.periodicSignals.findIndex(
+      (item: any) => item.id === data.resourceId,
     );
+    if (matchingIndex != -1) {
+      // this.stopPeriodicWidgetDataCall(data.wId);
+      console.log('$periodicReadWidget stopping previous ', data.resourceId);
+      this.stopOnePeriodicCall(data.resourceId);
+      this.periodicSignals.splice(matchingIndex, 1);
+    }
+    this.periodicSignals.push({
+      subscription: stopSignal$,
+      id: data.resourceId,
+    });
+    // return this.readWidget(data).pipe(
+    //   switchMap(() =>
+    //     timer(0, interval).pipe(
+    //       catchError((error) => {
+    //         console.error('Periodic API call failed:', error);
+    //         // Handle error and continue with the next interval
+    //         return of(null);
+    //       }),
+    //       switchMap(() => this.readWidget(data)),
+    //       takeUntil(stopSignal$)
+    //     )
+    //   )
+    // );
+    return timer(0, interval).pipe(
+      switchMap(() =>
+        this.readWidget(data).pipe(
+          catchError((error) => {
+            console.error('API call failed:', error);
+            // Handle error and continue with the next interval
+            return of(null); // Fallback value
+          }),
+        ),
+      ),
+      takeUntil(stopSignal$), // Stop periodic calls when stopSignal$ emits
+    );
+    // return this.readWidget(data).pipe(
+    //   catchError((error) => {
+    //     console.error('Initial API call failed:', error);
+    //     // Return an empty observable or fallback to allow the outer stream to continue
+    //     return of(null);
+    //   }),
+    //   switchMap(() =>
+    //     timer(0, interval).pipe(
+    //       switchMap(() =>
+    //         this.readWidget(data).pipe(
+    //           catchError((error) => {
+    //             console.error('Periodic API call failed:', error);
+    //             // Handle error and continue with the next interval
+    //             return of(null);
+    //           })
+    //         )
+    //       ),
+    //       takeUntil(stopSignal$) // Stop periodic calls when stopSignal$ emits
+    //     )
+    //   )
+    // );
+  }
+  stopOnePeriodicCall(id: number) {
+    const subscriptionIndex = this.periodicSignals.findIndex((data: any) => {
+      return data.id === id;
+    });
+    console.log('$periodicReadWidget stopped subscription ', subscriptionIndex);
+    if (subscriptionIndex != -1) {
+      this.periodicSignals[subscriptionIndex]?.subscription.next();
+    }
+  }
+  stopallPeriodicCalls() {
+    console.log('$periodicReadWidget stopped', this.periodicSignals);
+
+    this.periodicSignals.forEach((signal: any) => signal.subscription.next());
+    this.periodicSignals = [];
   }
 }

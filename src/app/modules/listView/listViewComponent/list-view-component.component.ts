@@ -19,7 +19,7 @@ import { ToasterComponent } from 'src/app/shared/atomicComponents/toaster/toaste
 import { Subscription } from 'rxjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
-import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-recource-modal.component';
+import { AddRecourceModalComponent } from 'src/app/shared/atomicComponents/addResourceModal/add-resource-modal.component';
 import { InviteModalComponent } from 'src/app/shared/atomicComponents/invite-modal/invite-modal.component';
 import { DeleteFilterModalComponent } from 'src/app/shared/atomicComponents/deleteFilterModal/delete-filter-modal.component';
 import { API_SUCCESS } from 'src/app/utilities/constants/constants';
@@ -149,7 +149,7 @@ export class ListViewComponent implements OnInit {
 
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
-        console.log("$paramssss",params)
+        console.log('$paramssss', params);
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
           this.tabId = params['tabId'];
@@ -1137,5 +1137,4 @@ export class ListViewComponent implements OnInit {
 
     this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
   }
-
 }

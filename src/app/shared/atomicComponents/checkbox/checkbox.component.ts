@@ -23,7 +23,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() magicModeEnabled!: boolean;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel: string = '';
-  selectedCheckBoxes:any = {}
+  selectedCheckBoxes: any = {};
 
   constructor(private commonService: CommonService) {}
 
@@ -31,29 +31,27 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     console.log(
       'log for checkbox init, checking visibility',
       this.element.visibility,
-      this.element
+      this.element,
     );
 
     //assigning default value for boolean type
     if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
       console.log('defaultvalset');
-    }
-    else if (this.element.fType == 16 && this.element.fValue == null) {
+    } else if (this.element.fType == 16 && this.element.fValue == null) {
       this.element.fValue = [];
       console.log('defaultvalset');
     }
 
     //store the selected options
-    if(this.element.fType == 16 && this.element.valueOptions){
-      for(let valOption of this.element.valueOptions){
-        let key:string = valOption.key
+    if (this.element.fType == 16 && this.element.valueOptions) {
+      for (let valOption of this.element.valueOptions) {
+        let key: string = valOption.key;
 
-        if(this.element.fValue.includes(key)){
-          this.selectedCheckBoxes[key] = true
-        }
-        else{
-          this.selectedCheckBoxes[key] = false
+        if (this.element.fValue.includes(key)) {
+          this.selectedCheckBoxes[key] = true;
+        } else {
+          this.selectedCheckBoxes[key] = false;
         }
       }
     }
@@ -94,7 +92,6 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   }
 
   toggleCheckbox(key: string): void {
-    
     if (this.element.fType == 0 && this.element.fValue == null) {
       this.element.fValue = false;
       console.log('defaultvalset');
@@ -126,10 +123,10 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
             if (isCaptionVisible) {
               const trueOption = valueOptions.find(
-                (option) => option.key === this.element.fValue
+                (option) => option.key === this.element.fValue,
               );
               const falseOption = valueOptions.find(
-                (option) => option.key === this.element.fValue
+                (option) => option.key === this.element.fValue,
               );
 
               if (this.element.fValue) {
@@ -150,7 +147,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
           applyAffectee(this.element.affectee, this.commonService);
         }
       }
-    } else if(this.element.valueType == 0){
+    } else if (this.element.valueType == 0) {
       if (this.element.fValue == undefined) {
         this.element.fValue = false;
       }
@@ -159,7 +156,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
       if (this.element.affectee) {
         applyAffectee(this.element.affectee, this.commonService);
       }
-    } else if(this.element.valueType == 16){
+    } else if (this.element.valueType == 16) {
       if (this.element.fValue == undefined) {
         this.element.fValue = [];
       }
@@ -172,33 +169,29 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   }
 
   writeValue(input: any) {
-    console.log("This is the input",input);
-    
-    if(this.element.fType == 0){
+    console.log('This is the input', input);
+
+    if (this.element.fType == 0) {
       this.element.fValue = input;
-    }
-    else if(this.element.fType == 16){
-      if(input == null){
+    } else if (this.element.fType == 16) {
+      if (input == null) {
         this.element.fValue = [];
-      }
-      else{
-        if(this.element.valueOptions){
-          for(let valOption of this.element.valueOptions){
-            let key:string = valOption.key
-    
-            if(input.includes(key)){
-              this.selectedCheckBoxes[key] = true
-            }
-            else{
-              this.selectedCheckBoxes[key] = false
+      } else {
+        if (this.element.valueOptions) {
+          for (let valOption of this.element.valueOptions) {
+            let key: string = valOption.key;
+
+            if (input.includes(key)) {
+              this.selectedCheckBoxes[key] = true;
+            } else {
+              this.selectedCheckBoxes[key] = false;
             }
           }
         }
-        this.element.fValue = input
+        this.element.fValue = input;
       }
-    }
-    else{
-      this.element.fValue = input
+    } else {
+      this.element.fValue = input;
     }
   }
 

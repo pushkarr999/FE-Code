@@ -71,15 +71,9 @@
             (click)="toggleCheckbox(child.key)"
             [(ngModel)]="selectedCheckBoxes[child.key]"
           />
-          <label
-            [for]="child.key"
-            class="checkbox"
-          ></label>
+          <label [for]="child.key" class="checkbox"></label>
         </div>
-        <label
-          [for]="child.key"
-          class="checkboxLabel"
-        >
+        <label [for]="child.key" class="checkboxLabel">
           {{ child.label }}
         </label>
       </div>

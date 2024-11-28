@@ -25,41 +25,57 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   dropdownValue!: any;
   valueIndex!: number;
   keyToMap: keyof IValueOptions = 'key';
-  isChecked: boolean=false
-    searchQuery!: string;
-    filteredOptions: any;
+  isChecked: boolean = false;
+  searchQuery!: string;
+  filteredOptions: any;
   filteredFIcon!: string;
   fValueToShow!: string;
   ngOnInit() {
-    console.log("Theme dopdown init",this.element)
+    console.log('Theme dopdown init', this.element);
     // this.findMatchingLabel(this.element.fValue)
 
-    this.dropdownValue=2
+    this.dropdownValue = 2;
     this.filteredOptions = this.element.valueOptions;
-    this.filteredOptions.forEach((obj:any)=>obj.hidden=false)
-    if(this.element.valueOptions && this.element.valueOptions.fIcon && this.element.valueOptions.fIcon!=''){
-      this.filteredFIcon=this.findFIcon(this.element.valueOptions,this.element.fValue)
-
-    }else {
-      this.filteredFIcon=this.element.fValue
+    this.filteredOptions.forEach((obj: any) => (obj.hidden = false));
+    if (
+      this.element.valueOptions &&
+      this.element.valueOptions.some(
+        (option: { key: any }) =>
+          option.key === this.element.fValue && 'fIcon' in option,
+      )
+    ) {
+      this.filteredFIcon = this.findFIcon(
+        this.element.valueOptions,
+        this.element.fValue,
+      );
+    } else {
+      this.filteredFIcon = this.element.fValue;
     }
-  
-    this.fValueToShow=this.findLabel(this.element.valueOptions,this.element.fValue)
-    
+
+    this.fValueToShow = this.findLabel(
+      this.element.valueOptions,
+      this.element.fValue,
+    );
   }
   onOptionSelect(selectedKey: any) {
     this.dropdownValue = selectedKey;
     this.onChange(selectedKey); // Notify the change if using ControlValueAccessor
   }
-  findFIcon(array:any, key:any) { for (const obj of array) { if (obj.key === key) { return obj.fIcon; } } return null; // Return null if no matching key is found 
-  }
-  findLabel(array:any, key:any) {
-     for (const obj of array) {
-       if (obj.key === key) {
-         return obj.label; 
-        } 
+  findFIcon(array: any, key: any) {
+    for (const obj of array) {
+      if (obj.key === key) {
+        return obj.fIcon;
       }
-       return null; // Return null if no matching key is found 
+    }
+    return null; // Return null if no matching key is found
+  }
+  findLabel(array: any, key: any) {
+    for (const obj of array) {
+      if (obj.key === key) {
+        return obj.label;
+      }
+    }
+    return null; // Return null if no matching key is found
   }
   getObjectById(id: string) {
     console.log('gettingObjectById ', this.keyToMap);
@@ -83,9 +99,15 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
 
     console.log('$id fvalue', this.element.fValue, event.value);
     // this.element.fValue = this.getKeyByLabel(event.value)
-    this.element.fValue=this.element.valueOptions[event.value].key
-    this.filteredFIcon=this.findFIcon(this.element.valueOptions,this.element.fValue)
-    this.fValueToShow=this.findLabel(this.element.valueOptions,this.element.fValue)
+    this.element.fValue = this.element.valueOptions[event.value].key;
+    this.filteredFIcon = this.findFIcon(
+      this.element.valueOptions,
+      this.element.fValue,
+    );
+    this.fValueToShow = this.findLabel(
+      this.element.valueOptions,
+      this.element.fValue,
+    );
     // this.element.fValue = event.value;
     // this.findMatchingLabel(this.element.fValue)
 
@@ -93,30 +115,33 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
   }
   getKeyByLabel(label: string): string | undefined {
     const matchedOption = this.element.valueOptions?.find(
-      (option: IValueOptions) => option.label === label
+      (option: IValueOptions) => option.label === label,
     );
     return matchedOption ? matchedOption.key : undefined;
   }
-  
-  findMatchingLabel(input:any){
-    console.log('$Dropdown  ',input);
-    const index=this.element.valueOptions.findIndex((option:any)=>{
-      console.log('$checkOption ',option.key,input,!arraysAreDifferent(option.key,input));
-      return !arraysAreDifferent(option.key,input)
-    })
-    if(index!=undefined){
-      this.dropdownValue=index
-      this.onChange(this.element.fValue)
+
+  findMatchingLabel(input: any) {
+    console.log('$Dropdown  ', input);
+    const index = this.element.valueOptions.findIndex((option: any) => {
+      console.log(
+        '$checkOption ',
+        option.key,
+        input,
+        !arraysAreDifferent(option.key, input),
+      );
+      return !arraysAreDifferent(option.key, input);
+    });
+    if (index != undefined) {
+      this.dropdownValue = index;
+      this.onChange(this.element.fValue);
     }
   }
   writeValue(input: any) {
     this.element.fValue = input;
-    if (input != null ) {
+    if (input != null) {
       console.log('$settingDropdown writeValue ', input);
-      this.findMatchingLabel(input)
-      
-      
-    } 
+      this.findMatchingLabel(input);
+    }
     console.log(
       '$dropdownd writeValue fvalue',
       this.element.fValue,
@@ -139,48 +164,45 @@ export class ThemeDropdownComponent implements OnChanges, ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
-  filterOptions(event: MouseEvent) : any {
+  filterOptions(event: MouseEvent): any {
     const query = this.searchQuery.toLowerCase();
-  
+
     // Ensure that valueOptions exists before trying to filter
-    if (this.element.valueOptions && this.searchQuery !='') {
+    if (this.element.valueOptions && this.searchQuery != '') {
       // Filter options based on the search query
       this.filteredOptions = this.element.valueOptions.map((option: any) => {
         const matches = option.label.toLowerCase().includes(query);
-        
+
         // Set the 'hidden' property to true for non-matching options
         return {
-          ...option, 
-          hidden: !matches
+          ...option,
+          hidden: !matches,
+        };
+      });
+    } else if (this.searchQuery == '') {
+      this.filteredOptions = this.filteredOptions.map((option: any) => {
+        return {
+          ...option,
+          hidden: false,
         };
       });
     }
-    else if(this.searchQuery == ''){
-      this.filteredOptions = this.filteredOptions.map((option:any) => {
-        return {
-         ...option, 
-          hidden: false
-        };
-      } )
-    }
   }
 
-
-  inputClicked(event:MouseEvent) {
-    console.log('inputClicked')
+  inputClicked(event: MouseEvent) {
+    console.log('inputClicked');
     event.preventDefault();
     event.stopPropagation();
   }
 
-
-  onClose(){
-    this.searchQuery =''
+  onClose() {
+    this.searchQuery = '';
     //clearing filters on options
-    this.filteredOptions = this.filteredOptions.map((option:any) => {
+    this.filteredOptions = this.filteredOptions.map((option: any) => {
       return {
-       ...option, 
-        hidden: false
+        ...option,
+        hidden: false,
       };
-    } )
+    });
   }
 }

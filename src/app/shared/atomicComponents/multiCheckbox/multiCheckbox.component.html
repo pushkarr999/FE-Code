@@ -58,7 +58,9 @@
           element.visibility != VISIBILITY_ENUM['LABEL']))
     "
   >
-    <ng-container *ngIf="element.fType == REV_TYPE_ENUM['SELECTION'] || element.fType == 16">
+    <ng-container
+      *ngIf="element.fType == REV_TYPE_ENUM['SELECTION'] || element.fType == 16"
+    >
       <div
         *ngFor="let child of element.valueOptions; let i = index"
         class="unitCheckboxLabel"

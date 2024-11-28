@@ -50,7 +50,7 @@ export class WidgetBuilderComponent
   widgetDataListener!: Subscription;
   widgetDataSubscription!: Subscription;
 
-  isLoading!: boolean;
+  @Input() isLoading!: boolean;
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     clearTimeout(this.resizeTimeout);
@@ -120,77 +120,32 @@ export class WidgetBuilderComponent
           // this.widget.setOption(this.option);
         }
       });
-    this.widgetDataSubscription = this.commonService
-      .getWidgetDataSubscription()
-      .subscribe((data) => {
-        console.log(
-          'Widget$Information widgetData subscription',
-          data,
-          this.widgetData,
-        );
-        setTimeout(() => {
-          // console.log("getWidgetData$log",this.commonService.getWidgetData())
-        });
-        // this.apiSuccessCount++;
-        // if (isNotPresent(this.widgetData)) {
-        //   this.isError = true;
-        // } else if (this.widgetData && !this.widgetData.options) {
-        //   this.isError = true;
-        // } else {
-        //   console.log(
-        //     'widgetData subscription else condition',
-        //     this.widgetData,
-        //   );
-        //   this.isError = false;
-        // }
-        // this.widgetData=data;
-        // this.setOptions();
-      });
+    // this.widgetDataSubscription = this.commonService
+    //   .getWidgetDataSubscription()
+    //   .subscribe((data) => {
+    //     console.log(
+    //       'Widget$Information widgetData subscription',
+    //       data,
+    //       this.widgetData,
+    //     );
+
+    //   });
     console.log(
       'widgetdata subscription value',
       this.widgetDataSubscription,
       this.apiSuccessCount,
     );
-
-    // setTimeout(() => {
-    //   console.log(
-    //     'are options present',
-    //     this.widgetData,
-    //     isNotPresent(this.widgetData.options),
-    //   );
-    //   if (this.apiSuccessCount == 0) {
-    //     const optionsExistAndEmpty =
-    //       this.widgetData?.options &&
-    //       Object.keys(this.widgetData.options).length === 0;
-
-    //     console.log(
-    //       'Options object present and empty:',
-    //       optionsExistAndEmpty,
-    //       this.widgetData,
-    //     );
-    //     this.isError = true;
-    //   } else if (this.widgetData && 'options' in this.widgetData == false) {
-    //     console.log('Else if condition of apisuccesscount !=0');
-    //     this.isError = true;
-    //   } else if (
-    //     this.widgetData &&
-    //     this.widgetData.options &&
-    //     this.widgetData.options.series
-    //   ) {
-    //     this.isError = false;
-    //   } else if (isNotPresent(structuredClone(this.widgetData.options))) {
-    //     this.isError = true;
-    //   } else {
-    //     console.log('Else condition of apisuccesscount !=0', this.widgetData);
-    //     // this.isError=false
-    //   }
-    // }, 1000);
   }
   loadData(): void {
     // this.isLoading = true;
     if (!isNotPresent(this.widgetOptions) && this.widgetTypeId != '00000003') {
-      console.log('%widgetCGECJ', this.widgetOptions, this.widgetTypeId);
-
+      console.log(
+        '%widgetCGECJ',
+        this.widgetOptions,
+        this.widgetTypeId,
+        structuredClone(this.isError),
+      );
+      // this.isError = false;
       try {
         this.option = this.widgetOptions;
         this.option = this.unstringifyFormatter(this.option);
@@ -199,10 +154,13 @@ export class WidgetBuilderComponent
           (this.option?.series as any).data?.length == 0
         ) {
           // this.isLoading=false
+          this.isError=true
           throw new Error('Widget options undefined');
         } else {
-          this.widget = echarts.init(this.widgetHTMLElement);
+          this.widget?.dispose();
 
+          this.widget = echarts.init(this.widgetHTMLElement);
+          this.option = { ...this.option, animation: false };
           this.widget.setOption(this.option);
         }
       } catch (error) {
@@ -214,6 +172,8 @@ export class WidgetBuilderComponent
         // this.isError = true;
       }
     } else if (!isNotPresent(this.widgetOptions)) {
+      this.isError=true
+
       console.log('$cardOptions ', this.widgetOptions);
     }
     // else{
@@ -301,7 +261,7 @@ export class WidgetBuilderComponent
         console.log('FUNCTION: ', functionName);
         switch (functionName) {
           case 'changeTimeRange':
-            this.fetchData(element);
+            // this.fetchData(element);
             break;
         }
       }
@@ -405,107 +365,107 @@ export class WidgetBuilderComponent
     return obj;
   }
 
-  fetchData(ctaElement: FieldInterface) {
-    console.log(
-      'ctaElement',
-      ctaElement,
-      'resource',
-      this.resourceId,
-      'widgetInformation',
-      this.widgetInformation,
-    );
-    if (ctaElement['resourceId'] != this.resourceId) {
-      return;
-    }
-    this.isLoading = true;
-    const userCredentials = this.commonService.getUserCredentials();
-    if (this.widgetInformation) {
-      this.widgetInformation.timeRange = ctaElement.fValue;
-    }
-    const matchingWidget: any = this.widgetInformation;
-    const readData: any = {
-      orgs_id: userCredentials.orgId,
-      users_id: userCredentials.userId,
-      roles_id: userCredentials.roleId,
-      resourceId: matchingWidget?._id,
-      fields: {},
-    };
+  // fetchData(ctaElement: FieldInterface) {
+  //   console.log(
+  //     'ctaElement',
+  //     ctaElement,
+  //     'resource',
+  //     this.resourceId,
+  //     'widgetInformation',
+  //     this.widgetInformation,
+  //   );
+  //   if (ctaElement['resourceId'] != this.resourceId) {
+  //     return;
+  //   }
+  //   this.isLoading = true;
+  //   const userCredentials = this.commonService.getUserCredentials();
+  //   if (this.widgetInformation) {
+  //     this.widgetInformation.timeRange = ctaElement.fValue;
+  //   }
+  //   const matchingWidget: any = this.widgetInformation;
+  //   const readData: any = {
+  //     orgs_id: userCredentials.orgId,
+  //     users_id: userCredentials.userId,
+  //     roles_id: userCredentials.roleId,
+  //     resourceId: matchingWidget?._id,
+  //     fields: {},
+  //   };
 
-    readData.fields[this.widgetData.key] = 1;
-    const currentDate = new Date();
-    const timeZoneOffset = currentDate.getTimezoneOffset();
-    let parameter = `[${matchingWidget?.parameters
-      ?.map((item: any) => `'${item}'`)
-      .join(',')}]`;
-    let resourceId = '';
-    if (matchingWidget?.resourceId) {
-      resourceId = `[${matchingWidget?.resourceId
-        .map((item: any) => `'${item}'`)
-        .join(',')}]`;
-    }
+  //   readData.fields[this.widgetData.key] = 1;
+  //   const currentDate = new Date();
+  //   const timeZoneOffset = currentDate.getTimezoneOffset();
+  //   let parameter = `[${matchingWidget?.parameters
+  //     ?.map((item: any) => `'${item}'`)
+  //     .join(',')}]`;
+  //   let resourceId = '';
+  //   if (matchingWidget?.resourceId) {
+  //     resourceId = `[${matchingWidget?.resourceId
+  //       .map((item: any) => `'${item}'`)
+  //       .join(',')}]`;
+  //   }
 
-    //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
-    readData.fields['query'] =
-      `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}' and timeZone eq ${timeZoneOffset}`;
-    console.log('Second Read Mock Payload', readData, matchingWidget);
-    let options = matchingWidget?.options;
-    console.log('$$ output of second read', options);
-    this.widget?.dispose();
-    this.isError = false;
-    this._backendService.readWidget(readData).subscribe(
-      (read) => {
-        if (isNotPresent(options?.series)) {
-          options = { ...options, series: { data: {} } };
-        }
-        // options.series.data = read.body.result.data[this.widgetData.key];
-        options = read.body.result.data[this.widgetData.key];
+  //   //!THESE KEYS ARE SUPPOSEDLY HARDCODED IN BACKEND AS WELL THAT IS WHY HARDCODING ON FRONTEND TOO
+  //   readData.fields['query'] =
+  //     `parameters in ${parameter} and timeRange eq ${matchingWidget?.timeRange} and resourceId in ${resourceId} and source eq '${matchingWidget?.source}' and mathOperation eq '${matchingWidget?.mathOperation}' and timeZone eq ${timeZoneOffset}`;
+  //   console.log('Second Read Mock Payload', readData, matchingWidget);
+  //   let options = matchingWidget?.options;
+  //   console.log('$$ output of second read', options);
+  //   this.widget?.dispose();
+  //   this.isError = false;
+  //   this._backendService.readWidget(readData).subscribe(
+  //     (read) => {
+  //       if (isNotPresent(options?.series)) {
+  //         options = { ...options, series: { data: {} } };
+  //       }
+  //       // options.series.data = read.body.result.data[this.widgetData.key];
+  //       options = read.body.result.data[this.widgetData.key];
 
-        console.log('$$ output of second read', read, options);
-        // insertOptionsAndDataIntoWidget(
-        //   widgetCardViewMap.view.body,
-        //   field.key,
-        //   options
-        // );
-        try {
-          this.widget = echarts.init(this.widgetHTMLElement);
-          // this.option = this.widgetData.options;
-          this.option = this.unstringifyFormatter(options);
-          console.log('1727444159 ', this.option);
-          this.widgetOptions=this.option
+  //       console.log('$$ output of second read', read, options);
+  //       // insertOptionsAndDataIntoWidget(
+  //       //   widgetCardViewMap.view.body,
+  //       //   field.key,
+  //       //   options
+  //       // );
+  //       try {
+  //         this.widget = echarts.init(this.widgetHTMLElement);
+  //         // this.option = this.widgetData.options;
+  //         this.option = this.unstringifyFormatter(options);
+  //         console.log('1727444159 ', this.option);
+  //         this.widgetOptions=this.option
 
-          if (
-            typeof this.option?.series == 'object' &&
-            (this.option?.series as any).data?.length == 0
-          ) {
-            console.log('Series is object and data is empty');
-            throw new Error('Widget options undefined');
-          } else {
-          this.dataFetched=true
+  //         if (
+  //           typeof this.option?.series == 'object' &&
+  //           (this.option?.series as any).data?.length == 0
+  //         ) {
+  //           console.log('Series is object and data is empty');
+  //           throw new Error('Widget options undefined');
+  //         } else {
+  //         this.dataFetched=true
 
-            this.widget.setOption(this.option);
-            this.isError = false;
-          }
-        } catch (error) {
-          console.log('EROR:', error);
-          this.isError = true;
-        }
+  //           this.widget.setOption(this.option);
+  //           this.isError = false;
+  //         }
+  //       } catch (error) {
+  //         console.log('EROR:', error);
+  //         this.isError = true;
+  //       }
 
-        // this.widget.setOption(options, true);
-        // this.widget.resize();
-        console.log('widgetCardView ', options, this.widget);
-        this.isLoading = false;
-        // this.isError = false;
-        this.showToaster({ isSuccess: true }, 'Data fetched successfully');
-        // console.log('This is output of mock second read', read, options);
-      },
-      (err) => {
-        this.isLoading = false;
-        this.isError = true;
-        this.showToaster({ isError: true }, 'Something went wrong');
-        console.log('$$error while fetching data ', err);
-      },
-    );
-  }
+  //       // this.widget.setOption(options, true);
+  //       // this.widget.resize();
+  //       console.log('widgetCardView ', options, this.widget);
+  //       this.isLoading = false;
+  //       // this.isError = false;
+  //       this.showToaster({ isSuccess: true }, 'Data fetched successfully');
+  //       // console.log('This is output of mock second read', read, options);
+  //     },
+  //     (err) => {
+  //       this.isLoading = false;
+  //       this.isError = true;
+  //       this.showToaster({ isError: true }, 'Something went wrong');
+  //       console.log('$$error while fetching data ', err);
+  //     },
+  //   );
+  // }
 
   showToaster(toasterData: any, title: string) {
     this.snackBar.openFromComponent(ToasterComponent, {

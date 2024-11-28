@@ -4,12 +4,16 @@
     </div>
 </mat-chip> -->
 
-<div *ngIf="element.fType != 0" class="custom-chip" (click)="callCta(element)" [customStyle]="element">
+<div
+  *ngIf="element.fType != 0"
+  class="custom-chip"
+  (click)="callCta(element)"
+  [customStyle]="element"
+>
   <div class="operator">
     <p>{{ element.fValue }}</p>
   </div>
 </div>
-
 
 <div class="container">
   <div class="labelAndIcon">
@@ -72,13 +76,15 @@
           element.visibility !== VISIBILITY_ENUM['LABEL']))
     "
   >
-
-    <div *ngIf="element.fType == 0" class="custom-boolean-chip" (click)="toggleChip(element)" [customStyle]="element">
+    <div
+      *ngIf="element.fType == 0"
+      class="custom-boolean-chip"
+      (click)="toggleChip(element)"
+      [customStyle]="element"
+    >
       <div class="operator">
         <p>{{ captionLabel }}</p>
       </div>
     </div>
-
   </div>
 </div>
-

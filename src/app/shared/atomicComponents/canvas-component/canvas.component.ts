@@ -120,7 +120,6 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     private snackBar: MatSnackBar,
   ) {}
   ngOnInit(): void {
-    
     this.widgetPolicies = this.commonService.getWidgetPolicies();
     console.log('$Widget policies: ', this.widgetPolicies);
 
@@ -177,7 +176,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
         }
 
         const isEditable = this.commonService.getCanvasState(this.element.key);
-console.log('$canvasState isEditable', isEditable);
+        console.log('$canvasState isEditable', isEditable);
         let policyKeys = Object.keys(this.element.childs || {});
         this.rowOptions = {
           animate: false,

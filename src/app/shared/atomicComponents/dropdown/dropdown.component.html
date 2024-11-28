@@ -109,28 +109,44 @@
         "
         disableRipple
       >
-
-
-      <!-- Customize the display of the selected option -->
-      <mat-select-trigger *ngIf="dropdownValue && element['1240'].valRepresentation==42" class="matSelectTrigger">
-        <!-- Conditionally display the icon if available -->
-        <mat-icon [svgIcon]="dropdownValue" style="width: 1rem; height: 1rem; min-width: 1rem !important; ">
-        </mat-icon>
-        {{ dropdownValue }}
-      </mat-select-trigger>
-
+        <!-- Customize the display of the selected option -->
+        <mat-select-trigger
+          *ngIf="dropdownValue && element['1240'].valRepresentation == 42"
+          class="matSelectTrigger"
+        >
+          <!-- Conditionally display the icon if available -->
+          <mat-icon
+            [svgIcon]="dropdownValue"
+            style="width: 1rem; height: 1rem; min-width: 1rem !important"
+          >
+          </mat-icon>
+          {{ dropdownValue }}
+        </mat-select-trigger>
 
         <!-- searchbar -->
         <div class="searchBox" (click)="inputClicked($event)">
-        <div *ngIf="element['1240'].valRepresentation == 42" class="searchOption" (click)="inputClicked($event)" disableRipple  (click)="$event.stopPropagation()">
-        <mat-icon
-          *ngIf="1"
-          class="searchIcon"
-          [svgIcon]="'search'"
-        ></mat-icon>
-        <input type="text" class="searchInput" placeholder="Search" [(ngModel)]="searchQuery" (ngModelChange)="filterOptions($event)" (click)="inputClicked($event)" />
-      </div>
-    </div>
+          <div
+            *ngIf="element['1240'].valRepresentation == 42"
+            class="searchOption"
+            (click)="inputClicked($event)"
+            disableRipple
+            (click)="$event.stopPropagation()"
+          >
+            <mat-icon
+              *ngIf="1"
+              class="searchIcon"
+              [svgIcon]="'search'"
+            ></mat-icon>
+            <input
+              type="text"
+              class="searchInput"
+              placeholder="Search"
+              [(ngModel)]="searchQuery"
+              (ngModelChange)="filterOptions($event)"
+              (click)="inputClicked($event)"
+            />
+          </div>
+        </div>
 
         <mat-option
           *ngIf="element?.valueOptions?.length == 0 && !isLoading && isError"
@@ -150,32 +166,35 @@
           >
         </mat-option>
         <div
-          *ngIf="element.valueOptions && element['1240'].valRepresentation !=42"
+          *ngIf="
+            element.valueOptions && element['1240'].valRepresentation != 42
+          "
           [ngClass]="!isDropdownLoaded ? 'hideOption' : ''"
         >
-
           <!-- Show the selected options first -->
-            <ng-container *ngIf="dropdownValue">
-              <!-- Handle single selection ftype -->
-              <mat-option 
+          <!-- <ng-container *ngIf="dropdownValue"> -->
+          <!-- Handle single selection ftype -->
+          <!-- <mat-option 
                 *ngIf="!isDropdownValueArray" 
                 [value]="dropdownValue"
               >
                 {{ idNameMap[dropdownValue] }}
-              </mat-option>
+              </mat-option> -->
 
-              <!-- Handle multiple selection ftype -->
-              <mat-option 
+          <!-- Handle multiple selection ftype -->
+          <!-- <mat-option 
                 *ngFor="let selectedKey of (isDropdownValueArray ? dropdownValue : [])" 
                 [value]="selectedKey"
               >
                 {{ idNameMap[selectedKey] }}
               </mat-option>
-            </ng-container>
+            </ng-container> -->
 
-          <div *ngFor="let data of unselectedOptions">
+          <div *ngFor="let data of element.valueOptions; let i = index">
             <!-- {{data[keyToMap]}} -->
-            <mat-option [value]="data[keyToMap]" *ngIf="data.label != ''"
+            <mat-option
+              [value]="data[keyToMap]"
+              *ngIf="(data.label != '' || data.name != '') && i < 6"
               >{{ data.label || data.name }}
             </mat-option>
           </div>
@@ -183,14 +202,23 @@
 
         <!-- for dropdown with icon -->
         <!-- [ngStyle]="{'min-height': data.hidden? '0px !important': ''}" -->
-         
-        <div *ngIf="element.valueOptions && element['1240'].valRepresentation==42" class="dropDownIconContainer" >
+
+        <div
+          *ngIf="
+            element.valueOptions && element['1240'].valRepresentation == 42
+          "
+          class="dropDownIconContainer"
+        >
           <div *ngFor="let data of filteredOptions">
-            <mat-option [value]="data[keyToMap]" *ngIf="data.label != ''" [ngClass]="data.hidden?'hide':''" >
-              <div class="dropDownIconWithLabel" >
+            <mat-option
+              [value]="data[keyToMap]"
+              *ngIf="data.label != ''"
+              [ngClass]="data.hidden ? 'hide' : ''"
+            >
+              <div class="dropDownIconWithLabel">
                 <mat-icon
                   class="iconInDropdown"
-                  [svgIcon]="data.fIcon?data.fIcon: data.key"
+                  [svgIcon]="data.fIcon ? data.fIcon : data.key"
                 ></mat-icon>
                 {{ data.label }}
               </div>
@@ -203,10 +231,9 @@
         </mat-option>
 
         <!-- see more -->
-        <div class="seeMore" *ngIf="showSeeMore" (click) ="openSeeMoreModal()">
-          See More... 
+        <div class="seeMore" *ngIf="showSeeMore" (click)="openSeeMoreModal()">
+          See More...
         </div>
-
       </mat-select>
       <mat-icon
         class="dropdownIcon"

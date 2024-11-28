@@ -1,84 +1,94 @@
-<button mat-button [matMenuTriggerFor]="menu">Open Menu</button>
+<!-- <button mat-button [matMenuTriggerFor]="menu" (click)="opened()">Open Menu</button> -->
+<mat-form-field appearance="outline" class="outerFormField">
+  <div class="labelDiv">
+    {{ fValueCalculated }}
+  </div>
+  <div class="iconInputContainer">
+    <mat-icon [svgIcon]="'calender'" class="icon">
+      <!-- Empty, acts as a container -->
+    </mat-icon>
+    <input
+      matInput
+      [matMenuTriggerFor]="menu"
+      (click)="opened()"
+      readonly
+      class="inputButton"
+    />
+  </div>
+  <!-- [(ngModel)]="element.fValue" -->
+</mat-form-field>
 
-<mat-menu #menu="matMenu" class="custom-menu"  [overlapTrigger]="false" panelClass="custom-panel-class">
+<mat-menu
+  #menu="matMenu"
+  class="custom-menu"
+  (opened)="opened()"
+  (closed)="closed()"
+  [overlapTrigger]="false"
+  panelClass="custom-panel-class"
+>
   <div class="menu-container" (click)="$event.stopPropagation()">
     <mat-tab-group class="tabGroup">
-      
       <mat-tab label="Relative">
-        <!-- <div class="tab-content">
-          <div class="grid">
-            
-            <div class="grid-row">
-              <p>Minutes</p>
-            <button mat-button>1</button>
-            <button mat-button>3</button>
-            <button mat-button>5</button>
-            <button mat-button>15</button>
-            <button mat-button>30</button>
-            <button mat-button>45</button>
+        <div
+          class="valButtons"
+          *ngIf="this.element && this.element.valueOptions"
+        >
+          <div
+            class="looperDiv"
+            *ngFor="let option of this.element.valueOptions; let i = index"
+          >
+            <button
+              mat-button
+              class="looperButtons"
+              [ngClass]="{
+                'active-button': isEqual(option.key, element.fValue),
+              }"
+              (click)="selectValue(option.key)"
+            >
+              {{ option.label }}
+            </button>
           </div>
-          <div class="grid-row">
-              <p>Hours</p>
-            <button mat-button>1</button>
-            <button mat-button>2</button>
-            <button mat-button>3</button>
-            <button mat-button>6</button>
-            <button mat-button>8</button>
-            <button mat-button>12</button>
-          </div>
-          <div class="grid-row">
-              <p>Days</p>
-            <button mat-button>1</button>
-            <button mat-button>2</button>
-            <button mat-button>3</button>
-            <button mat-button>4</button>
-            <button mat-button>5</button>
-            <button mat-button>6</button>
-          </div>
-          <div class="grid-row">
-              <p>Weeks</p>
-              <button mat-button>1</button>
-            <button mat-button>2</button>
-            <button mat-button>4</button>
-            <button mat-button>6</button>
-            <div></div>
-            <div></div>
-           
-          </div>
-          </div>
-          <div class="input-group">
-            <mat-form-field>
-              <mat-label>Duration</mat-label>
-              <input 
-                matInput 
-                type="number" 
-                min="1" 
-                max="9999" 
-                placeholder="Up to 4 digits"
-                [(ngModel)]="duration"
-                (ngModelChange)="onDurationChange($event)"
-              >
-            </mat-form-field>
-            <mat-form-field>
-              <mat-label>Unit of time</mat-label>
-              <mat-select [(ngModel)]="unitOfTime" (selectionChange)="onUnitOfTimeChange($event)">
-                <mat-option value="minutes">Minutes</mat-option>
-                <mat-option value="hours">Hours</mat-option>
-                <mat-option value="days">Days</mat-option>
-                <mat-option value="weeks">Weeks</mat-option>
-                <mat-option value="months">Months</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-          <div class="actions">
-            <button mat-button (click)="clearSelections()">Clear</button>
-            <button mat-raised-button color="primary" (click)="applySelections()">Apply</button>
-          </div>
-        </div> -->
+        </div>
+
+        <!-- <div class="valButtons" *ngIf="element && element.valueOptions">
+    <div *ngFor="let option of element.valueOptions" class="matOptionCustom" >
+      <mat-option (click)="selectValue(option.key)">
+        {{ option.label }}
+      </mat-option>
+    </div>
+  </div> -->
       </mat-tab>
+
+      <!-- [(ngModel)]="selected" -->
+      <!-- (datesUpdated)="datesUpdated($event)" -->
       <mat-tab class="matHeader" label="Custom">
-        <div class="tab-content">
-          <div class="alignerDiv">
+        <!-- <div class="tab-content"> -->
+        <ngx-daterangepicker-material
+          [(ngModel)]="selected"
+          [timePicker]="false"
+          [closeOnAutoApply]="true"
+          (ngModelChange)="logSelectedDates($event)"
+          (datesUpdated)="logSelectedDates($event)"
+          [autoApply]="true"
+          style="display: block"
+        ></ngx-daterangepicker-material>
+        <div class="timepickerDiv">
+          <div>
+          <p class="paragraph">Start Time</p>
+          <app-timepicker
+            class="timePicker"
+            #timepicker1
+            [element]="timeElement1"
+          ></app-timepicker></div>
+          <div>
+          <p class="paragraph">End Time</p>
+          <app-timepicker
+            class="timePicker"
+            #timepicker2
+            [element]="timeElement2"
+          ></app-timepicker></div>
+        </div>
+        <!-- <div class="alignerDiv">
             <div class="firstCal">
             <owl-date-time-inline
             class="owlClass"
@@ -97,9 +107,16 @@
           class="timePicker"
           [element]="timeElement"
         ></app-timepicker></div>
-        </div>
-        </div>
+        </div> -->
+        <!-- </div> -->
       </mat-tab>
     </mat-tab-group>
+    <div class="footer">
+      <app-button
+        class="buttonClass"
+        [element]="closeButtonPolicy"
+        (click)="setButtonClicked()"
+      ></app-button>
+    </div>
   </div>
 </mat-menu>

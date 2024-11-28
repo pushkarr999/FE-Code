@@ -7,32 +7,16 @@ import {
   removeFromViewMap,
   showAPIStatus,
   unflattenObject,
-} from './../../../utilities/helpers';
-import {
-  Component,
-  ElementRef,
-  EventEmitter,
-  HostListener,
-  Input,
-  NgZone,
-  Output,
-  Renderer2,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core';
-import {
-  CompactType,
-  DisplayGrid,
-  GridType,
-  GridsterComponent,
-  GridsterConfig,
-} from 'angular-gridster2';
+} from '../../../utilities/helpers';
+import { Component, Input, Renderer2, SimpleChanges } from '@angular/core';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  ALLOWED_PLACEHOLDER,
   CONTAINER_FIELDS,
   GRID_TYPES,
   NEW_COMPONENT_DATA,
   NEW_FIELDS_DATA,
+  NOT_ALLOWED_PLACEHOLDER,
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
 } from 'src/app/utilities/constants/constants';
@@ -43,7 +27,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
-import { Subscription, debounceTime, filter, fromEvent } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import {
   GridItemHTMLElement,
   GridStack,
@@ -51,6 +35,8 @@ import {
   GridStackOptions,
 } from 'gridstack';
 import { ActivatedRoute } from '@angular/router';
+import { RelatedModalComponent } from '../relatedModal/relatedModal.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-container',
@@ -59,15 +45,16 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class ContainerComponent {
   @Input() element!: any;
-  child: { [key: string]: FieldInterface } = {};
   @Input() viewMap!: ViewMapInterface;
-  magicModeEnabled!: boolean;
-  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
-  @ViewChild('gridsterContainer') gridster!: GridsterComponent;
   @Input() viewMapId!: string;
   @Input() viewMapType!: string;
   @Input() gridKey!: string;
+  @Input() tableData!: { [key: string]: any };
   @Input() gridFieldKey!: string;
+
+  child: { [key: string]: FieldInterface } = {};
+  magicModeEnabled!: boolean;
+  VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   gridInitialized: boolean = false;
   selectedSubscription!: Subscription;
   formDropSubscription!: Subscription;
@@ -78,7 +65,8 @@ export class ContainerComponent {
   magicModeToggleSubscription!: Subscription;
   numberOfChilds!: number;
   onMouseOverToggle: boolean = false;
-
+  totalFormUpdates = 0;
+  totalFormUpdatesAfterDelete = 0;
   containerGridster: any;
   listeningGridEvents: boolean = false;
   // Store a reference to the dynamically created style element
@@ -86,9 +74,6 @@ export class ContainerComponent {
   previousStateOfGrid: any;
   containerFieldChangeDueToIncorrectDrop: boolean = false;
   containerFieldChangeDueMagicModeToggle: boolean = false;
-
-  @Input() totalColumns: number = 2;
-  @Input() tableData!: { [key: string]: any };
   grid!: GridStack;
   containerWidgets!: GridItemHTMLElement[];
   rowOptions: GridStackOptions = {
@@ -112,14 +97,15 @@ export class ContainerComponent {
     // handles: 'e, se, s, sw, w',
     //},
   };
-
   collection!: string;
+
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private snackBar: MatSnackBar,
     private renderer: Renderer2,
     private activatedRoute: ActivatedRoute,
+    private dialog: MatDialog,
   ) {}
 
   private eventHandlers = new Map<
@@ -127,7 +113,62 @@ export class ContainerComponent {
     { mouseover: any; mouseleave: any }
   >();
 
+  private initializeGridStack(): void {
+    let element = document.getElementById(this.element.key);
+
+    console.log('This is the gridstack', element);
+
+    if (element) {
+      if (this.grid) {
+        this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
+      }
+      this.rowOptions = {
+        animate: false,
+        handle: '.drag',
+        staticGrid: false,
+        disableDrag: this.magicModeEnabled ? false : true,
+        disableResize: true,
+        cellHeight: 24,
+        minRow: 6,
+        float: false,
+
+        acceptWidgets: function (el) {
+          let id = el.getAttribute('id') || '0';
+          let contentElement = el.querySelector('.grid-stack-content');
+          let gridId: string = contentElement ? contentElement.id : '';
+          return (
+            (id == 'components' && gridId != '1') ||
+            id == 'newFields' ||
+            id == 'existingField'
+          );
+        },
+        draggable: {
+          handle: '.drag',
+          scroll: true,
+        },
+        //resizable: {
+        // handles: 'e, se, s, sw, w',
+        //},
+      };
+      this.grid = GridStack.init(this.rowOptions, element);
+      this.grid.column(2, 'none');
+
+      this.containerWidgets = this.grid.getGridItems();
+      this.gridInitialized = true;
+
+      console.log('Initializing gridstack', this.grid);
+
+      this.gridstackEventListeners();
+
+      // if (!this.magicModeEnabled) this.updateGridItems();
+      //   }, 1000);
+      // }
+      // this.applyCustomColumnStyles(60);
+    }
+  }
+
   ngOnInit() {
+    //calculate number of childs to build the no data state
     if (
       this.element['1240'].childs !== undefined &&
       this.element['1240'].childs !== null
@@ -136,6 +177,7 @@ export class ContainerComponent {
     } else {
       this.numberOfChilds = 0;
     }
+
     console.log(this.element, 'empire', this.numberOfChilds);
     this.containerFieldChangeDueMagicModeToggle = false;
     // if (this.element.childs !== undefined)
@@ -146,7 +188,6 @@ export class ContainerComponent {
         this.collection = params['collection'];
       }
     });
-    let keys: any = Object.keys(this.element);
     this.child = this.element['1240'].childs || {};
     // console.log('Gridster policy ycilop View Map ID in container ', this.child);
 
@@ -408,7 +449,7 @@ export class ContainerComponent {
                   this.backendService.updateAPI(viewMapToBeUpdated).subscribe(
                     (result) => {
                       console.log('!! response from updateAPI', result);
-                      this.grid.removeWidget(widget);
+                      this.grid.removeWidget(widget, true, false);
                       this.commonService.setCompleteViewMap(result.data);
                       //delete space from container
                       this.onDeleteContainerItems(element._id);
@@ -453,7 +494,14 @@ export class ContainerComponent {
           : '';
         let element: any = document.getElementById(this.element.key || '');
 
-        console.log('Applying styles now', id, obj.element.id);
+        console.log(
+          'Applying styles now',
+          id,
+          obj.element.id,
+          CONTAINER_FIELDS[obj.element.id] == true ||
+            (typeof CONTAINER_FIELDS[obj.element.id] == 'object' &&
+              CONTAINER_FIELDS[obj.element.id].includes(id)),
+        );
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
 
@@ -480,17 +528,10 @@ export class ContainerComponent {
             CONTAINER_FIELDS[obj.element.id].includes(id))
         ) {
           // Define a new CSS class
-          newClassStyles = `
-            background: #E7F5E9;
-            border: none;
-          `;
+          newClassStyles = ALLOWED_PLACEHOLDER;
         } else {
           this.containerFieldChangeDueToIncorrectDrop = true;
-          newClassStyles = `
-          background: #F5E7E7;
-          border: none;
-
-        `;
+          newClassStyles = NOT_ALLOWED_PLACEHOLDER;
         }
         // Create a <style> element and append it to the grid.el
         const styleElement = this.renderer.createElement('style');
@@ -614,6 +655,8 @@ export class ContainerComponent {
     }, 100);
   }
 
+  //~~~
+  //~~~
   onMouseOver(event: MouseEvent, target: HTMLElement) {
     // console.log('entered mouseover event');
     this.onMouseOverToggle = true;
@@ -622,60 +665,6 @@ export class ContainerComponent {
   onMouseLeave(event: MouseEvent, target: HTMLElement) {
     console.log('entered mouseleave event');
     this.onMouseOverToggle = false;
-  }
-
-  private initializeGridStack(): void {
-    let element = document.getElementById(this.element.key);
-
-    console.log('This is the gridstack', element);
-
-    if (element) {
-      if (this.grid) {
-        this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
-      }
-      this.rowOptions = {
-        animate: false,
-        handle: '.drag',
-        staticGrid: false,
-        disableDrag: this.magicModeEnabled ? false : true,
-        disableResize: true,
-        cellHeight: 24,
-        minRow: 6,
-        float: false,
-
-        acceptWidgets: function (el) {
-          let id = el.getAttribute('id') || '0';
-          let contentElement = el.querySelector('.grid-stack-content');
-          let gridId: string = contentElement ? contentElement.id : '';
-          return (
-            (id == 'components' && gridId != '1') ||
-            id == 'newFields' ||
-            id == 'existingField'
-          );
-        },
-        draggable: {
-          handle: '.drag',
-          scroll: true,
-        },
-        //resizable: {
-        // handles: 'e, se, s, sw, w',
-        //},
-      };
-      this.grid = GridStack.init(this.rowOptions, element);
-      this.grid.column(2, 'none');
-
-      this.containerWidgets = this.grid.getGridItems();
-      this.gridInitialized = true;
-
-      console.log('Initializing gridstack', this.grid);
-
-      this.gridstackEventListeners();
-
-      // if (!this.magicModeEnabled) this.updateGridItems();
-      //   }, 1000);
-      // }
-      // this.applyCustomColumnStyles(60);
-    }
   }
 
   gridstackBlockEventListeners() {
@@ -753,7 +742,7 @@ export class ContainerComponent {
 
           //delete dropped widget
           let elementDelete: any = newWidget.el;
-          this.grid.removeWidget(elementDelete);
+          this.grid.removeWidget(elementDelete, true, false);
 
           console.log('Listening to events in container dropped');
           let contentElement = previousWidget.el?.querySelector(
@@ -797,7 +786,16 @@ export class ContainerComponent {
               action: 'create',
             };
 
-            if (data.length > 0) this.onEmptyCellContainer(item, itemComponent);
+            if (id == '6') {
+              console.log('Add This Table');
+              //!THIS IS TEMPORARY
+              this.containerFieldChangeDueToIncorrectDrop = true;
+              //-----------------------------
+              this.addTable(id, dropId, newWidget);
+            } else {
+              if (data.length > 0)
+                this.onEmptyCellContainer(item, itemComponent);
+            }
             console.log('Added widget in dropped grid:', newWidget);
           } else {
             console.log(
@@ -807,7 +805,7 @@ export class ContainerComponent {
             this.containerFieldChangeDueToIncorrectDrop = true;
             if (newWidget.el) {
               // this.grid.removeAll();
-              this.grid.removeWidget(newWidget.el);
+              this.grid.removeWidget(newWidget.el, true, false);
               // Re-add items from previous state
               this.previousStateOfGrid.forEach((item: any) => {
                 console.log('Update is trying', item);
@@ -830,9 +828,9 @@ export class ContainerComponent {
         let node: GridStackNode = el.gridstackNode || {};
         let newClassStyles = '';
         const newClassName = 'grid-stack-placeholder';
-        newClassStyles = `
-            background: #E7F5E9;
-            border: none;
+        newClassStyles =
+          ALLOWED_PLACEHOLDER +
+          `
             height: 32px !important;
           `;
         const styleElement = this.renderer.createElement('style');
@@ -858,7 +856,6 @@ export class ContainerComponent {
     }
   }
 
-  totalFormUpdates = 0;
   //This function updates the x manually of all forms beneath dropped form
   updateContainerOnFormDrop(formKey: string) {
     console.log('This is the key', this.child[formKey], formKey);
@@ -956,7 +953,6 @@ export class ContainerComponent {
     }
   }
 
-  totalFormUpdatesAfterDelete = 0;
   //This function updates the x manually of all forms beneath dropped form
   updateContainerOnFormDelete(formKey: string) {
     let droppedFormLayout = this.child[formKey][1240]?.layout;
@@ -1273,6 +1269,314 @@ export class ContainerComponent {
     }
   }
 
+  //This function is responsible for creating a new table
+  addTable(inputId: string, dropId: string, droppedWidget: any) {
+    if (dropId == 'newFields' && inputId == '6') {
+      const dialogRef = this.dialog.open(RelatedModalComponent, {
+        height: '539px',
+        width: '320px',
+        data: { buttonId: inputId },
+      });
+
+      dialogRef.afterClosed().subscribe((result) => {
+        if (
+          result?.buttonId &&
+          result.buttonId != undefined &&
+          result.buttonId != null &&
+          result?.object &&
+          result?.object != undefined &&
+          result?.object != null
+        ) {
+          //dbConfig of actual table will be collection of related field
+          let fieldData: any = [
+            {
+              fType: 6,
+              valueType: 8,
+              relation: {},
+              dbConfig: {
+                source: result.object['dbConfig.source'].key,
+                idex: false,
+                dbType: 0,
+              },
+            },
+            {
+              fType: 110,
+              valueType: 3,
+              dbConfig: {
+                source: this.collection,
+                idex: false,
+                dbType: 0,
+              },
+            },
+          ];
+
+          //!do we need to insert typeId for o2m field
+          if (this.viewMapType !== undefined)
+            fieldData[1]['typeId'] = [this.viewMapType, '00000000'];
+          else fieldData[1]['typeId'] = ['00000000'];
+
+          if (result.buttonId == '6') {
+            const relations = {
+              source: result.object['dbConfig.source'].key,
+              queryKey: result.object.key,
+              projectionKey: 'name',
+              localKey: '_id',
+            };
+            fieldData[0] = { ...fieldData[0], relation: relations };
+          }
+
+          const userCredentials = this.commonService.getUserCredentials();
+          const apiData: any = {
+            orgs_id: userCredentials.orgId,
+            action: 1,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            data: fieldData,
+            viewMapId: this.viewMapId.substring(0, 8),
+            collection: 'fields',
+          };
+
+          this.commonService.setMagicModeLoaderListener(true);
+          this.createFieldsForTable(apiData, 'table', droppedWidget);
+        }
+      });
+    }
+  }
+
+  createFieldsForTable(apiData: any, component: string, droppedWidget: any) {
+    this.backendService.write(apiData).subscribe(
+      (result: any) => {
+        console.log('Field data created', result);
+        if (result.data != undefined) {
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Create',
+            ),
+          );
+          this.createFieldViewsForTable(result.data, droppedWidget);
+        } else if ('error' in result) {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], 'Some error occured while creating field'),
+          );
+        }
+      },
+      (err) => {
+        this.commonService.setMagicModeLoaderListener(false);
+        console.log('Error in tab while adding fields: ', err);
+      },
+    );
+  }
+
+  createFieldViewsForTable(apiResult: any, droppedWidget: any) {
+    let fieldViewData: any = [];
+    let tableField: any = {};
+    let tableCardField: any = {};
+    //Only proceed if all 3 fields are created
+    if (apiResult.length == 2) {
+      apiResult.forEach((data: any) => {
+        if (data.data) {
+          //this is a table
+          if (data.data.fType == 6) {
+            tableField = data.data;
+            let viewObject = {
+              '1240': {
+                elementType: 3,
+                layout: {
+                  x: 0,
+                  y: 0,
+                  rows: 10,
+                  cols: 12,
+                },
+                theme: {
+                  'font-size': '12px !important',
+                  'font-weight': '500',
+                  color: '#6C757D',
+                },
+                valRepresentation: 4,
+              },
+            };
+            fieldViewData.push({
+              fields_id: data.data._id,
+              name: data.data._id,
+              view: viewObject,
+            });
+          } else if (data.data.fType == 110) {
+            tableCardField = data.data;
+            let viewObject = {
+              '1240': {
+                layout: {
+                  x: 0,
+                  y: droppedWidget.y,
+                  rows: 10,
+                  cols: 12,
+                },
+                valRepresentation: 44,
+              },
+            };
+            fieldViewData.push({
+              fields_id: data.data._id,
+              name: data.data._id,
+              view: viewObject,
+            });
+          }
+        }
+      });
+
+      //further ensure if all fields are created
+      if (fieldViewData.length == 2) {
+        const userCredentials = this.commonService.getUserCredentials();
+
+        const fieldViewApiData = {
+          orgs_id: userCredentials.orgId,
+          users_id: userCredentials.userId,
+          roles_id: userCredentials.roleId,
+          action: 1,
+          data: fieldViewData,
+          collection: 'fieldviews',
+        };
+
+        this.backendService.write(fieldViewApiData).subscribe(
+          (result) => {
+            console.log('Table fieldView added ', result);
+            let tableFieldView = {};
+            let tableCardFieldView = {};
+
+            result.data.forEach((data: any) => {
+              if (data.data) {
+                //this is a table
+                if (data.data.view['1240'].valRepresentation == 4) {
+                  tableFieldView = data.data;
+                } else if (data.data.view['1240'].valRepresentation == 44) {
+                  tableCardFieldView = data.data;
+                }
+              }
+            });
+
+            //store field and fieldView of table and table card
+            let tableData = [tableField, tableFieldView];
+            let tableCardData = [tableCardField, tableCardFieldView];
+            this.createListViewMap(tableData, tableCardData);
+          },
+          (error) => {
+            this.commonService.setMagicModeLoaderListener(false);
+            console.log('Error in tab while adding field view ', error);
+          },
+        );
+      }
+    }
+  }
+
+  //this function calls a write API to create a new list viewMap for o2m,m2m,aoo
+  createListViewMap(tableData: any, tableCardData: any) {
+    // console.log("This is the create listView", fieldData, fieldViewData);
+
+    //check if both fields and fieldViews are properly created
+    if (
+      tableData[0]._id &&
+      tableData[1]._id &&
+      tableCardData[0]._id &&
+      tableCardData[1]._id
+    ) {
+      //construct viewMap
+      let viewMap: any = {
+        viewType: 1,
+        view: {
+          header: {},
+          body: {},
+        },
+      };
+
+      viewMap.view.body[tableData[0]._id] = {
+        key: tableData[0].key,
+        fieldviews_id: tableData[1]._id,
+        elementType: 0,
+        childs: {},
+      };
+
+      const userCredentials = this.commonService.getUserCredentials();
+
+      const fieldViewApiData = {
+        orgs_id: userCredentials.orgId,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        action: 1,
+        data: [viewMap],
+        collection: 'viewmaps',
+      };
+
+      this.backendService.write(fieldViewApiData).subscribe(
+        (result) => {
+          console.log('ViewMap Created', result);
+          let viewObject = {
+            key: tableCardData[0].key,
+            fieldviews_id: tableCardData[1]._id,
+            viewMapId: result.data[0].data._id
+          };
+          this.insertTableIntoViewMap(tableCardData[0]._id, viewObject);
+        },
+        (error) => {
+          this.commonService.setMagicModeLoaderListener(false);
+          console.log('Error in tab while adding field view ', error);
+        },
+      );
+    }
+  }
+
+  //should optimize this later
+  insertTableIntoViewMap(fieldId: string, viewObj: any) {
+    //ensure if all field views are created
+    if (fieldId) {
+      let viewMap: any = structuredClone(this.viewMap);
+
+      insertIntoViewMap(viewMap['body'], this.gridFieldKey, viewObj, fieldId);
+
+      console.log("This is the updated viewMap", viewMap['body']);
+      
+      const userCredentials = this.commonService.getUserCredentials();
+      const data = {
+        orgs_id: userCredentials.orgId,
+        // departments_id: '00000001',
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        action: 1,
+        data: [
+          {
+            view: viewMap,
+            _id: this.viewMapId.substring(0, 8),
+          },
+        ],
+        collection: 'viewmaps',
+      };
+      this.backendService.updateAPI(data).subscribe(
+        (result: any) => {
+          this.commonService.changePage(0);
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus(
+              result.data || [{ isSuccess: true }],
+              result.message,
+              'Update',
+            ),
+          );
+        },
+        (err) => {
+          this.commonService.setMagicModeLoaderListener(false);
+          this.snackBar.openFromComponent(
+            ToasterComponent,
+            showAPIStatus([], err.error.message),
+          );
+          console.log('search error: ', err);
+        },
+      );
+    }
+  }
+
   onEmptyCellContainer(item: any, itemComponent: any) {
     const keysInPolicy = Object.keys(this.child);
     let action = item['action'];
@@ -1303,12 +1607,14 @@ export class ContainerComponent {
       this.throwError('Cannot add same field twice');
     }
   }
+
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
       showAPIStatus([], message),
     );
   }
+
   // This creates fields on drag and drop of new fields
   createFields(fields: FieldInterface, fieldViews: FieldInterface) {
     const userCredentials = this.commonService.getUserCredentials();
@@ -1882,52 +2188,7 @@ export class ContainerComponent {
     );
   }
 
-  onPositionChangedContainer(item: string) {
-    if (this.magicModeEnabled) {
-      let fields: FieldInterface = {};
-      let fieldViews: FieldInterface = {};
-      let extra = {};
-      getBifurcatedDataFromField(
-        flattenObj(this.child[item]),
-        fields,
-        fieldViews,
-        extra,
-      );
-      fields = unflattenObject(fields);
-      fieldViews = unflattenObject(fieldViews);
-      extra = unflattenObject(extra);
-
-      const userCredentials = this.commonService.getUserCredentials();
-      const fieldViewData = {
-        orgs_id: userCredentials.orgId,
-        // departments_id: '00000001',
-        users_id: userCredentials.userId,
-        roles_id: userCredentials.roleId,
-        action: 1,
-        data: [
-          { view: { ...fieldViews }, _id: this.child[item].fieldviews_id },
-        ],
-        source: 'fieldviews',
-        // "viewMapId": "00000001",
-        // query: [['_id', 'in', [this.child[item].fieldviews_id]]],
-      };
-      this.backendService.updateAPI(fieldViewData).subscribe(
-        (fieldViewResult: any) => {
-          console.log('!! response from updateAPI', fieldViewResult);
-        },
-        (error: any) => {
-          console.log('!! error from updateAPI', error);
-        },
-      );
-    }
-  }
-
-  formDragOver(field: string) {
-    console.log('this is the child', this.child, field);
-    if (field !== undefined) this.child[field]['1240'].layout.rows += 1;
-    this.child = { ...this.child };
-  }
-
+  //this function emits selected element (used in magic mode for selecting an element)
   selectItem(item: any, event: any): void {
     event.stopPropagation();
     if (this.magicModeEnabled) {
@@ -1938,10 +2199,5 @@ export class ContainerComponent {
           gridKey: this.gridKey,
         });
     }
-  }
-
-  trackByKey(index: number, item: any): any {
-    // Assuming each item has a unique fieldviews_id or key
-    return item.key;
   }
 }

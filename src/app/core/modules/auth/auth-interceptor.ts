@@ -40,41 +40,41 @@ export class AuthInterceptorService implements HttpInterceptor {
             type: 'refreshToken',
             orgs_id: orgId,
           };
-          if(refreshToken!= undefined){
-          return this.authService.getAccessTokenFromRefresh(tokenData).pipe(
-            switchMap((newToken) => {
-              // Clone the original request and add the new token
-              console.log('newToken', newToken);
-              const accessToken = newToken.headers.get(
-                'access-token',
-              ) as string;
-              let headers: HttpHeaders = new HttpHeaders();
-              headers = headers.append('Content-Type', 'application/json');
-              headers = headers.append('token', accessToken);
-              const clonedReq = req.clone({ headers });
-              // const refreshToken = newToken.headers.get(
-              //   'refresh-token'
-              // ) as string;
-              let rememberMe = this.commonService.getRememberMe();
-              if (rememberMe == undefined) {
-                rememberMe = true;
-              }
-              this.commonService.setToken(accessToken, null, rememberMe);
-              // Retry the original request with the new token
-              return next.handle(clonedReq);
-            }),
-            catchError((err) => {
-              // If refreshing the token fails, handle the error (e.g., redirect to login)
-              // this.authService.logout();
-              localStorage.clear();
-              sessionStorage.clear();
-              this.router.navigate(['/login']);
-              return throwError(err);
-            }),
-          )}
-          else {
-          // If the error is not a 401, just pass it along
-          return throwError(error);
+          if (refreshToken != undefined) {
+            return this.authService.getAccessTokenFromRefresh(tokenData).pipe(
+              switchMap((newToken) => {
+                // Clone the original request and add the new token
+                console.log('newToken', newToken);
+                const accessToken = newToken.headers.get(
+                  'access-token',
+                ) as string;
+                let headers: HttpHeaders = new HttpHeaders();
+                headers = headers.append('Content-Type', 'application/json');
+                headers = headers.append('token', accessToken);
+                const clonedReq = req.clone({ headers });
+                // const refreshToken = newToken.headers.get(
+                //   'refresh-token'
+                // ) as string;
+                let rememberMe = this.commonService.getRememberMe();
+                if (rememberMe == undefined) {
+                  rememberMe = true;
+                }
+                this.commonService.setToken(accessToken, null, rememberMe);
+                // Retry the original request with the new token
+                return next.handle(clonedReq);
+              }),
+              catchError((err) => {
+                // If refreshing the token fails, handle the error (e.g., redirect to login)
+                // this.authService.logout();
+                localStorage.clear();
+                sessionStorage.clear();
+                this.router.navigate(['/login']);
+                return throwError(err);
+              }),
+            );
+          } else {
+            // If the error is not a 401, just pass it along
+            return throwError(error);
           }
         } else {
           // If the error is not a 401, just pass it along

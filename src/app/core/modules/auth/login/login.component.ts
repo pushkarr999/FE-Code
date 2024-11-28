@@ -135,7 +135,7 @@ export class LoginComponent implements OnInit {
           );
         },
         (error) => {
-          console.log(error,'arror');
+          console.log(error, 'arror');
           this.isLoading = false;
           this.snackbar.openFromComponent(
             ToasterComponent,

@@ -9,9 +9,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { FilterComponent } from '../filter/filter.component';
 
 @Component({
-  selector: 'app-add-recource-modal',
-  templateUrl: './add-recource-modal.component.html',
-  styleUrls: ['./add-recource-modal.component.scss'],
+  selector: 'app-add-resource-modal',
+  templateUrl: './add-resource-modal.component.html',
+  styleUrls: ['./add-resource-modal.component.scss'],
 })
 export class AddRecourceModalComponent {
   @ViewChild('searchBar') searchBar!: FilterComponent; //Child reference for filter component

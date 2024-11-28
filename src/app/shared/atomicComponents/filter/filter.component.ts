@@ -317,7 +317,7 @@ export class FilterComponent {
         if (params['collection'] != undefined) {
           this.collection = params['collection'];
           this.tabId = params['tabId'];
-          
+
           this.commonService.setNavigationKey(this.tabId);
           if (this.isMagicModeEnabled && this.route.url.includes('search'))
             this.getViewMap('');
@@ -337,7 +337,7 @@ export class FilterComponent {
       .subscribe((page: number) => {
         console.log('Change page has been called');
 
-        this.getViewMap(this.completeViewMap._id);
+        this.getViewMap(this.completeViewMap?._id);
       });
 
     this.updateSubscription = this.commonService

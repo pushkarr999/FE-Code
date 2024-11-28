@@ -36,7 +36,7 @@ export class SignInWithLinkComponent {
 
   @HostListener('window:keydown.enter', ['$event'])
   onEnter() {
-    this.signInWithLink(this.emailElement,this.isEmailInvalid);
+    this.signInWithLink(this.emailElement, this.isEmailInvalid);
   }
 
   ngOnInit(): void {

@@ -29,7 +29,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     private router: Router,
     @Inject(MAT_DIALOG_DATA) public elementData: any,
     public dialogRef: MatDialogRef<ValOptionsComponent>,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   labels: { id: number; label: string; key: string; edit: boolean }[] = [];
@@ -202,7 +202,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     console.log(
       'element data in pop up component',
       exisitingLabels,
-      this.labels
+      this.labels,
     );
   }
   ngAfterViewInit(): void {
@@ -213,11 +213,17 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     }, 20);
   }
 
-  action() : void {
-
+  action(): void {
     //saving when save button is presed and edit mode is on and key and label has changed(depracated probably)
-    if(this.editMode && this.editCount > 0 && (this.currentEditLabel.key != this.keyEdit || this.currentEditLabel.label != this.labelEdit)){
-      console.log('changes present without pressing the tickmark button, editing')
+    if (
+      this.editMode &&
+      this.editCount > 0 &&
+      (this.currentEditLabel.key != this.keyEdit ||
+        this.currentEditLabel.label != this.labelEdit)
+    ) {
+      console.log(
+        'changes present without pressing the tickmark button, editing',
+      );
       // this.addLabel(this.currentEditLabel)
     }
 
@@ -226,18 +232,17 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
     this.editCount = 0;
 
     //saving if already typed in input box and pressed save button
-    let duplicateFlag = this.checkDuplicates(this.label)
-    if(this?.label != null && this.label.length > 0 && duplicateFlag == null ){
+    let duplicateFlag = this.checkDuplicates(this.label);
+    if (this?.label != null && this.label.length > 0 && duplicateFlag == null) {
       const newLabel = {
         id: this.labels.length + 1,
         label: this.label,
         key: this.label,
-        edit: false
+        edit: false,
       };
       this.labels.push(newLabel);
       this.label = '';
-    }
-    else if(duplicateFlag == 'key'){
+    } else if (duplicateFlag == 'key') {
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 5000,
         horizontalPosition: 'start',
@@ -250,9 +255,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           source: 'valOptions',
         },
       });
-      return
-    }
-    else if(duplicateFlag == 'label'){
+      return;
+    } else if (duplicateFlag == 'label') {
       this.snackBar.openFromComponent(ToasterComponent, {
         duration: 5000,
         horizontalPosition: 'start',
@@ -265,9 +269,9 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           source: 'valOptions',
         },
       });
-      return
+      return;
     }
-    
+
     // localStorage.setItem('labels', JSON.stringify(this.labels));
     if (this.labels.length > 0) {
       this.commonService.setCodeUpdate(this.labels);
@@ -323,7 +327,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         this.invalidEditKey = false;
         console.log(
           'duplcate edit label, editlabel flag: ',
-          this.invalidEditLabel
+          this.invalidEditLabel,
         );
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -431,7 +435,8 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
             source: 'valOptions',
           },
         });
-      } else if(this.valueType == 0 && !this.checkBoolean(this.label) ) { //check keys if they contain either true, false
+      } else if (this.valueType == 0 && !this.checkBoolean(this.label)) {
+        //check keys if they contain either true, false
         console.log('duplicate inputlabel matching key');
         this.invalidLabel = true;
         this.snackBar.openFromComponent(ToasterComponent, {
@@ -441,12 +446,12 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           data: {
             isError: true,
             title: 'Invalid Input',
-            message:
-              'Please Enter Boolean values only ',
+            message: 'Please Enter Boolean values only ',
             source: 'valOptions',
           },
         });
-      } else if(this.valueType == 1 && !this.checkNumber(this.label) ) { //check if label is integer
+      } else if (this.valueType == 1 && !this.checkNumber(this.label)) {
+        //check if label is integer
         this.invalidLabel = true;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -455,12 +460,12 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           data: {
             isError: true,
             title: 'Invalid Input',
-            message:
-              'Please Enter Integer values only ',
+            message: 'Please Enter Integer values only ',
             source: 'valOptions',
           },
         });
-      } else if(this.valueType == 2 && !this.checkFloat(this.label) ) { //check if label is float
+      } else if (this.valueType == 2 && !this.checkFloat(this.label)) {
+        //check if label is float
         this.invalidLabel = true;
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -469,13 +474,11 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
           data: {
             isError: true,
             title: 'Invalid Input',
-            message:
-              'Please Enter Floats values only ',
+            message: 'Please Enter Floats values only ',
             source: 'valOptions',
           },
         });
-      }
-       else {
+      } else {
         console.log('no duplicate labels or keys found while adding new label');
         const newLabel = {
           id: this.labels.length + 1,
@@ -526,7 +529,7 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   drop(
     event: CdkDragDrop<
       { id: number; label: string; key: string; edit: boolean }[]
-    >
+    >,
   ) {
     moveItemInArray(this.labels, event.previousIndex, event.currentIndex);
   }
@@ -575,12 +578,12 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
   checkDuplicates(input: string): string | null {
     // Normalize the input to string (case-insensitive)
     const normalizedInput = String(input).toLowerCase();
-  
+
     for (const item of this.labels) {
       // Normalize label and key to string (case-insensitive)
       const normalizedLabel = String(item.label).toLowerCase();
       const normalizedKey = String(item.key).toLowerCase();
-  
+
       // Check if the input matches the label or key
       if (normalizedLabel === normalizedInput) {
         return 'label';
@@ -589,33 +592,33 @@ export class ValOptionsComponent implements OnInit, AfterViewInit {
         return 'key';
       }
     }
-  
+
     return null; // Return null if no match is found
   }
 
   //fucntion to check if input is true or false and unique
   checkBoolean(inputStr: string): boolean {
-    const inputBool = inputStr.toLowerCase() ;
+    const inputBool = inputStr.toLowerCase();
     if (inputBool !== 'true' && inputBool !== 'false') {
-      return false;  
+      return false;
     }
     // Check if the inputBool already exists in the labels array
     for (const label of this.labels) {
       if (label.key === inputBool) {
-        return false;  // Value already exists, return false
+        return false; // Value already exists, return false
       }
     }
     return true;
   }
 
   checkNumber(str: string) {
-      const parsed = parseInt(str, 10);
-    return !isNaN(parsed) && parsed.toString() === str.trim();    
+    const parsed = parseInt(str, 10);
+    return !isNaN(parsed) && parsed.toString() === str.trim();
   }
 
   checkFloat(str: string) {
-  const trimmed = str.trim();
-  const floatRegex = /^[+-]?\d+$/;
-  return floatRegex.test(trimmed);
+    const trimmed = str.trim();
+    const floatRegex = /^[+-]?\d+$/;
+    return floatRegex.test(trimmed);
   }
 }

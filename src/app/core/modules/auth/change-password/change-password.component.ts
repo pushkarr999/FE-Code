@@ -62,7 +62,6 @@ export class ChangePasswordComponent implements OnInit {
     }
   }
 
-  
   @HostListener('window:keydown.enter', ['$event'])
   onEnter() {
     this.resetPassword(this.newPassword, this.confirmPassword);
@@ -85,8 +84,7 @@ export class ChangePasswordComponent implements OnInit {
         type: authData.type,
       };
 
-
-      if(!this.validatePassword(confirmPassword.fValue)) {
+      if (!this.validatePassword(confirmPassword.fValue)) {
         console.log('invalid password');
         this.snackBar.openFromComponent(ToasterComponent, {
           duration: 5000,
@@ -95,24 +93,22 @@ export class ChangePasswordComponent implements OnInit {
           data: {
             isError: true,
             title: `Password doesn't satisfy these conditions`,
-            message:
-              `• Minimum 6 and Maximum 12 Characters \n
+            message: `• Minimum 6 and Maximum 12 Characters \n
                • Contains 1 uppercase and 1 lowercase letter\n
                • Contains 1 number \n
                • Contains 1 special character`,
-            textElipsis:false,
+            textElipsis: false,
             element: {
               theme: {
                 'white-space': 'pre-line',
-                'width': '20rem !important',
+                width: '20rem !important',
                 'line-height': '8px',
-                'padding-top': '0.5rem'
-  
-              }
-            }
+                'padding-top': '0.5rem',
+              },
+            },
           },
         });
-        return
+        return;
       }
 
       this.isLoading = true;
@@ -153,11 +149,12 @@ export class ChangePasswordComponent implements OnInit {
   // callLoginApi() {
   validatePassword(inputStr: string): boolean {
     return (
-        inputStr.length >= 6 && inputStr.length <= 12 &&
-        /[A-Z]/.test(inputStr) &&
-        /[a-z]/.test(inputStr) &&
-        /[0-9]/.test(inputStr) &&
-        /[!@#$%^&*(),.?":{}|<>]/.test(inputStr)
+      inputStr.length >= 6 &&
+      inputStr.length <= 12 &&
+      /[A-Z]/.test(inputStr) &&
+      /[a-z]/.test(inputStr) &&
+      /[0-9]/.test(inputStr) &&
+      /[!@#$%^&*(),.?":{}|<>]/.test(inputStr)
     );
-}
+  }
 }

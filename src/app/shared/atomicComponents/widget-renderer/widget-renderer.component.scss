@@ -1,4 +1,4 @@
-// field having border and shadow all over 
+// field having border and shadow all over
 .widgetRendererHeader {
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   height: 2.5rem !important;
@@ -12,7 +12,7 @@
 
 .rendererBody {
   height: calc(100% - 41px);
-  --columns:1,
+  --columns: 1;
 }
 
 .disable-select {
@@ -54,8 +54,8 @@
 }
 
 .cardValues.border-right::after {
-  content:"";
-  background: #D9D9D9;
+  content: "";
+  background: #d9d9d9;
   position: absolute;
   bottom: 1rem;
   right: 0;
@@ -70,16 +70,16 @@
   // margin-bottom: 16px; /* Leave a gap of 16px below */
 }
 .cardValues.border-bottom::before {
-  content:"";
-  background: #D9D9D9;
+  content: "";
+  background: #d9d9d9;
   position: absolute;
   bottom: 0;
   // right: 0;
-  left:1rem;
+  left: 1rem;
   height: 1px;
   width: calc(100% - 2rem);
 }
-.cardBody { 
+.cardBody {
   // grid-template-areas:
   //   'param0 param0 param1 .'
   //   'param0 param0 param1 .'

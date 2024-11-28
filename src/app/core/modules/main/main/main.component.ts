@@ -85,8 +85,7 @@ export class MainComponent {
   ngOnInit() {
     console.log('main component init', this.router);
 
-        this.commonService.setUserVerified(false);
-
+    this.commonService.setUserVerified(false);
 
     // this.openExpressionBuilder();
     // const userDetails: UserDetailInterface = {
@@ -163,14 +162,18 @@ export class MainComponent {
                 element._id,
               );
             }
-            
+
             this.commonService.setNavigationKey(element.key as string);
           } else {
-            console.log("Logging tabId navigation key",queryParams,this.commonService.getNavigationKey())
+            console.log(
+              'Logging tabId navigation key',
+              queryParams,
+              this.commonService.getNavigationKey(),
+            );
             queryParams = {
               ...queryParams,
               // tabId: this.commonService.getNavigationKey(),
-              tabId:queryParams?.collectionId
+              tabId: queryParams?.collectionId,
             };
           }
 
@@ -319,15 +322,14 @@ export class MainComponent {
   handleKeyboardEvent(event: KeyboardEvent) {
     if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'm') {
       event.preventDefault(); // Prevent default browser action
-      if(this.magicModeEnabled){
-        this.closeMagicMode()
-      }
-      else{
+      if (this.magicModeEnabled) {
+        this.closeMagicMode();
+      } else {
         this.openMagicMode();
       }
     }
   }
-  
+
   setBreadCrumb(
     element: any,
     url: any,
@@ -970,7 +972,10 @@ export class MainComponent {
                   ...queryParam,
                   tabId: this.firstElement._id,
                 };
-                console.log("Logging element key before setting nav key",this.firstElement.key)
+                console.log(
+                  'Logging element key before setting nav key',
+                  this.firstElement.key,
+                );
                 this.commonService.setNavigationKey(
                   this.firstElement.key as string,
                 );

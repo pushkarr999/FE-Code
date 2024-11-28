@@ -26,7 +26,11 @@
       >
         {{ data.title }}
       </div>
-      <div class="message" *ngIf="data.message?.length > 0" [customStyle]="data.element">
+      <div
+        class="message"
+        *ngIf="data.message?.length > 0"
+        [customStyle]="data.element"
+      >
         {{ data.message }}
       </div>
     </div>
