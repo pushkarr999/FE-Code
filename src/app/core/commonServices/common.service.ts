@@ -56,6 +56,7 @@ export class CommonService {
   verifyParams!: string;
   widgetData: any = {};
   refreshToken!: string;
+  workflowToken!: string;
   authDetail!: any;
   orgList!: any[];
   loginToken!: string;
@@ -701,6 +702,16 @@ export class CommonService {
     return { accessToken, refreshToken };
   }
 
+  setWorkflowToken(workflowToken: string) {
+this.workflowToken=workflowToken;
+localStorage.setItem('workflowToken', workflowToken);
+  }
+  getWorkflowToken() {
+    if(isNotPresent(this.workflowToken)){
+      this.workflowToken=localStorage.getItem('workflowToken') as string;
+    }
+    return this.workflowToken;
+  }
   getContainerDragOver() {
     return this.containerDragOver.asObservable();
   }

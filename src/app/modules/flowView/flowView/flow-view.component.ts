@@ -19,7 +19,7 @@ export class FlowViewComponent implements OnInit, OnDestroy {
     private sanitizer: DomSanitizer,
     private commonService: CommonService,
     private cdr: ChangeDetectorRef, // Inject ChangeDetectorRef
-  ) {}
+  ) { }
 
   // Function to sanitize the URL
   sanitizeUrl(url: string): SafeResourceUrl {
@@ -28,11 +28,13 @@ export class FlowViewComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     // Subscribe to the trigger flow changes
+    const workflowToken = this.commonService.getWorkflowToken();
+    this.baseUrl = `https://uatworkflow.eazyiot.in:1880?access_token=${workflowToken}&expires_in=604800&token_type=Bearer/#flow/`
     this.triggerFlowChanged = this.commonService
       .getTriggerFlowChange()
       .subscribe((data: any) => {
         if (data && data.length > 0) {
-          console.log('Received flowId:', data); // Debugging the flowId
+          console.log('Received flowId:', data, this.baseUrl); // Debugging the flowId
           this.flowId = data;
           const newUrl = this.baseUrl + this.flowId;
           // this.url = this.sanitizeUrl(

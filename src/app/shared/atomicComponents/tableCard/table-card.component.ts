@@ -1,9 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { getKeysFromViewMap, makeGridsterPolicy, newGETFormat } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
+import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 
 @Component({
@@ -13,6 +14,7 @@ import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 })
 export class TableCardComponent {
   @Input() element!:FieldInterface;
+  isElementSelectedInMagicMode:boolean = false;
   viewMap!: any;
   viewMapId:string = ''
   limitFromViewMap:number = 10;
@@ -31,12 +33,15 @@ export class TableCardComponent {
   };
 
   tableData: { [key: string]: any } = {};
-  resourceId:string = ''
+  resourceId:string = '';
+  viewMapSource:string = '';
+  selectedSubscription: any;
 
   constructor(
     private commonService: CommonService,
     private backendService: BackendService,
     private activatedRoute: ActivatedRoute,
+    public router: Router,
   ){
 
   }
@@ -49,6 +54,19 @@ export class TableCardComponent {
         this.resourceId = params['resourceId'];
       }       
     });
+
+    this.selectedSubscription = this.commonService
+      .getSelectedElement()      
+      .subscribe((elementKey: GridTypeInterface) => {
+        console.log("This is a table card",elementKey);
+        
+        if(elementKey.key == this.element._id){
+          this.isElementSelectedInMagicMode = !this.isElementSelectedInMagicMode;
+        }
+        else if(elementKey.key != 'addTab'){
+          this.isElementSelectedInMagicMode = false
+        }
+      });    
   }
 
   ngAfterViewInit(){
@@ -57,11 +75,15 @@ export class TableCardComponent {
       //fetch saved viewMap
       this.viewMap = this.commonService.getOtherViewMaps()[this.element._id].view
       this.viewMapId = this.commonService.getOtherViewMaps()[this.element._id]._id
+      this.viewMapSource = this.commonService.getOtherViewMaps()[this.element._id].source
       this.gridstackPolicy = structuredClone(this.viewMap)
       this.callReadApi();
     }
   }
 
+  ngOnDestroy(){
+    if(this.selectedSubscription) this.selectedSubscription.unsubscribe()
+  }
   callReadApi(){
     if(this.viewMap){
       this.limitFromViewMap = this.viewMap.lmt || 10;
@@ -258,5 +280,18 @@ export class TableCardComponent {
         console.log('!! error from read', error);
       },
     );
+  }
+
+  //used to navigate to the magic mode of the embedded viewMap
+  openEditMode(event:any){
+    event.stopPropagation();
+    this.router.navigate(['list'], { 
+      queryParams:{
+        collection:this.element.relation?.source,
+        tabId:this.element._id,
+        collectionId:this.viewMapSource,
+        magic:true
+      }
+     });
   }
 }

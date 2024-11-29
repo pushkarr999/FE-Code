@@ -391,18 +391,21 @@ export class DropdownComponent
           typeof this.element.fValue == 'object' &&
           (this.element.fType == 6 || this.element.fType == 7)
         ) {
-          this.apiInput.fields['listTable']['query'] +=
-            `and _id ne '${this.element.fValue['key']}'`;
+          // this.apiInput.fields['listTable']['query'] +=
+          //   `and _id ne '${this.element.fValue['key']}'`;
+          this.apiInput.fields.listTable.query += ` and _id nin ['${this.element.fValue['key']}'] `
+          
         } else if (
           Array.isArray(this.element.fValue) &&
           (this.element.fType == 8 ||
             this.element.fType == 9 ||
             this.element.fType == 16)
         ) {
-          this.element.fValue.forEach((item) => {
-            this.apiInput.fields['listTable']['query'] +=
-              ` and _id ne '${item._id}'`;
-          });
+          // this.element.fValue.forEach((item) => {
+          //   this.apiInput.fields['listTable']['query'] +=
+          //     ` and _id ne '${item._id}'`;
+          // });
+          this.apiInput.fields.listTable.query += ` and _id nin [${this.element.fValue.map((item:any)=>{return `'${item._id}'` })}] `
         }
       }
       // else if(typeof this.element.fValue == 'string' && (this.element.fType == 4)){
@@ -685,8 +688,10 @@ export class DropdownComponent
           if(result != null){
           console.log(result,'final data in dropdown');
           this.dropdownValue = result
-          this.element.valueOptions?.push({key:result,name:"Hiiiiii"})
+          this.idFvalue={key:result,label:"STS Slave 1"}
+          this.element.valueOptions?.push({key:result,name:"STS Slave 1",_id:result})
           this.element = structuredClone(this.element)
+          this.element ={...this.element}
           this.onChange(result);
         }
       })

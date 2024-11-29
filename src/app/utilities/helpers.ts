@@ -2295,17 +2295,17 @@ export function fixLayoutWithScreenSize(
     } else {
       // Adjust rows based on valRepresentation or valueOptions if `useChilds` is false
       let newRowValue = element[screenSize]?.layout.rows;
-
+      
       if (rowConfig && !isNotPresent(newRowValue)) {
         if (
           rowConfig.useValOptions &&
           element.valueOptions &&
-          element.type != 0
-        ) {
-          newRowValue = element.valueOptions.length; // Set rows based on valueOptions length
-        } else {
-          newRowValue = rowConfig.rows; // Use the pre-defined rows from the config
-        }
+          element.fType != 0
+          ) {
+            newRowValue = element.valueOptions.length; // Set rows based on valueOptions length
+          } else if(element.fType != 110) { //ignore table-card
+            newRowValue = rowConfig.rows; // Use the pre-defined rows from the config
+          }
       }
 
       // Update rows only if different, and add to changedElements
@@ -2338,16 +2338,15 @@ export function fixLayoutWithScreenSize(
 
   for (const elementKey in layoutData) {
     const element = layoutData[elementKey][screenSize];
-    console.log(
-      '[ELEMENT] This is the element',
-      element,
-      elementKey,
-      layoutData[elementKey],
-    );
 
+    
     if (element.layout.x == 0) {
       elementWithX0[elementKey] = element;
     } else if (element.layout.x == 1) {
+      elementWithX1[elementKey] = element;
+    }
+
+    if(element.layout.cols == 2){
       elementWithX1[elementKey] = element;
     }
   }
@@ -2368,7 +2367,8 @@ export function fixLayoutWithScreenSize(
   for (const elementKey of objectKeys1) {
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
 
-    if (element && element.layout) {
+    //ignore dual column elements
+    if (element && element.layout && element.layout.cols != 2) {
       console.log('This is the layoutData', layoutData[elementKey]);
       layoutData[elementKey].childs = sortChildsBasedOnY(
         layoutData[elementKey],
@@ -2395,8 +2395,13 @@ export function fixLayoutWithScreenSize(
 
   for (const elementKey of objectKeys0) {
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
+    // Fetch rowConfig based on valRepresentation
+    const rowConfig =
+      rowsBasedOnValRepresentation[
+        element[screenSize]?.valRepresentation || element.valRepresentation
+      ];
 
-    if (element && element.layout) {
+    if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
         layoutData[elementKey],
         screenSize,
@@ -2406,11 +2411,10 @@ export function fixLayoutWithScreenSize(
       // const childKeyLength = childKeys?.length || 1;
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
       const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
-
+      
       // Update parent's rows based on children or valRepresentation
       if (element.layout.rows != totalRows) {
         changedElements.push(element);
-
         element.layout.rows = totalRows;
       }
 
@@ -2418,7 +2422,23 @@ export function fixLayoutWithScreenSize(
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
       currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
     }
-  }
+    else if(rowConfig.ignoreElement){
+      //if ignoreElement then directly use original layouts
+      let childRows = element.layout.rows;
+      let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
+
+      //no empty rows for table card are needed
+      if(element[screenSize]?.valRepresentation == 44){
+        extraRowForMagicMode = 0
+      }
+
+      //a buffer of 2 is added
+      const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode + 2;
+      maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
+      currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+    }
+  }  
+
   return { updatedLayout: layoutData, changedElements, maxHeight };
 }
 

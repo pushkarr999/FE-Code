@@ -166,11 +166,14 @@ export class LoginComponent implements OnInit {
         // console.log('!! rememberMe', this.rememberMeElement.fValue);
         const accessToken = getTokenResult.headers.get('access-token');
         const refreshToken = getTokenResult.headers.get('refresh-token');
+        const workflowToken = getTokenResult.headers.get('workflow-token');
+
         let rememberMe = this.commonService.getRememberMe();
         if (rememberMe == undefined) {
           rememberMe = true;
         }
         this.commonService.setToken(accessToken, refreshToken, rememberMe);
+        this.commonService.setWorkflowToken(workflowToken);
         if (
           getTokenResult.body.result &&
           getTokenResult.body.result.orgs?.length > 0
