@@ -415,17 +415,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
             //   affectee.affectee as Array<string>,
             //   this.commonService
             // );
-            console.log(
-              'Data is here of affectee before loop ',
-              affectee.affectee,
-              ' affectee ',
-              affectee
-            );
             for (let aff of affectee.affectee) {
-              console.log(
-                'Data is here of affectee value in detail view ',
-                aff
-              );
               if (
                 !!aff &&
                 !!aff.action &&

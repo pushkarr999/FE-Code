@@ -1689,7 +1689,7 @@ export const rowsBasedOnValRepresentation: any = {
   37: { useValOptions: false, rows: 2 },
   38: { useValOptions: true, rows: 1 },
   41: { useValOptions: true, rows: 1 },
-  44: { useValOptions: false, rows: 10, useChilds: false },
+  44: { useValOptions: false, rows: 20, useChilds: false, ignoreElement: true },
 };
 
 export const FAILURE = -1;

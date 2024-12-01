@@ -5,7 +5,7 @@ import {
   Input,
   OnDestroy,
   Renderer2,
-  ViewChild,
+  ViewChild,  
 } from '@angular/core';
 import {
   GridItemHTMLElement,

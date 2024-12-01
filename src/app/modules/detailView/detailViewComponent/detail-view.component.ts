@@ -496,7 +496,6 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
-        console.log('Data is here of affectee ', data);
         if (data && data.field) {
           applyAffectedv2(data, this.genericGridsterPolicy);
           if (Object.keys(this.gridsterPolicy).length != 0) {

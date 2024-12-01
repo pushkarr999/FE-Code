@@ -2530,10 +2530,11 @@ export function fixLayoutWithScreenSize(
         if (
           rowConfig.useValOptions &&
           element.valueOptions &&
-          element.type != 0
+          element.fType != 0
         ) {
           newRowValue = element.valueOptions.length; // Set rows based on valueOptions length
-        } else {
+        } else if (element.fType != 110) {
+          //ignore table-card
           newRowValue = rowConfig.rows; // Use the pre-defined rows from the config
         }
       }
@@ -2568,16 +2569,14 @@ export function fixLayoutWithScreenSize(
 
   for (const elementKey in layoutData) {
     const element = layoutData[elementKey][screenSize];
-    console.log(
-      '[ELEMENT] This is the element',
-      element,
-      elementKey,
-      layoutData[elementKey]
-    );
 
     if (element.layout.x == 0) {
       elementWithX0[elementKey] = element;
     } else if (element.layout.x == 1) {
+      elementWithX1[elementKey] = element;
+    }
+
+    if (element.layout.cols == 2) {
       elementWithX1[elementKey] = element;
     }
   }
@@ -2598,7 +2597,8 @@ export function fixLayoutWithScreenSize(
   for (const elementKey of objectKeys1) {
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
 
-    if (element && element.layout) {
+    //ignore dual column elements
+    if (element && element.layout && element.layout.cols != 2) {
       console.log('This is the layoutData', layoutData[elementKey]);
       layoutData[elementKey].childs = sortChildsBasedOnY(
         layoutData[elementKey],
@@ -2625,8 +2625,13 @@ export function fixLayoutWithScreenSize(
 
   for (const elementKey of objectKeys0) {
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
+    // Fetch rowConfig based on valRepresentation
+    const rowConfig =
+      rowsBasedOnValRepresentation[
+        element[screenSize]?.valRepresentation || element.valRepresentation
+      ];
 
-    if (element && element.layout) {
+    if (element && element.layout && !rowConfig.ignoreElement) {
       layoutData[elementKey].childs = sortChildsBasedOnY(
         layoutData[elementKey],
         screenSize
@@ -2640,15 +2645,30 @@ export function fixLayoutWithScreenSize(
       // Update parent's rows based on children or valRepresentation
       if (element.layout.rows != totalRows) {
         changedElements.push(element);
-
         element.layout.rows = totalRows;
       }
 
       element.layout.y = currentY[element.layout.x];
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
       currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+    } else if (rowConfig.ignoreElement) {
+      //if ignoreElement then directly use original layouts
+      let childRows = element.layout.rows;
+      let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
+
+      //no empty rows for table card are needed
+      if (element[screenSize]?.valRepresentation == 44) {
+        extraRowForMagicMode = 0;
+      }
+
+      //a buffer of 2 is added
+      const totalRows =
+        Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode + 2;
+      maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
+      currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
     }
   }
+
   return { updatedLayout: layoutData, changedElements, maxHeight };
 }
 
@@ -3405,15 +3425,9 @@ export function applyAffectedv2(data: { field: any }, policy: any) {
       if (aff.ref_id.indexOf('header') != -1) {
         fieldDef = findFieldByKeyInPolicy(aff, policy['header']);
       }
-      console.log('Data is here of affectee header field def ', fieldDef);
       if (!fieldDef && aff.ref_id.indexOf('body') != -1) {
         fieldDef = findFieldByKeyInPolicy(aff, policy['body']);
-        console.log('Data is here of affectee body field def ', fieldDef);
       }
-      console.log(
-        'Data is here of affectee Field defination while affecting ',
-        fieldDef
-      );
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
         for (let aff of fieldDef['1240'].affected) {
           const dependentFields = aff.dependentFields;
@@ -3421,10 +3435,6 @@ export function applyAffectedv2(data: { field: any }, policy: any) {
             const dependentFieldData = getDependentFieldDataByFieldView(
               policy,
               dependentFields
-            );
-            console.log(
-              'Data is here of affectee dependentFieldData ',
-              dependentFieldData
             );
             const exprReturn = evaluateFunction(aff.expr, dependentFieldData);
             console.log('Data is here of affectee exprReturn ', exprReturn);

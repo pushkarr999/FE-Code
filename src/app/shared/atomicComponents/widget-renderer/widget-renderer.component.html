@@ -156,7 +156,9 @@
     [id]="policy._id + 'body'"
     class="grid-stack"
     [ngStyle]="{
-      overflow: 'hidden',
+      overflow:isCard?'hidden':'',
+      height: '100% !important',
+      'min-height': '100% !important',
       'grid-template-areas':
         isCard && widgetData?.series?.data?.length != 0
           ? widgetData?.theme?.area

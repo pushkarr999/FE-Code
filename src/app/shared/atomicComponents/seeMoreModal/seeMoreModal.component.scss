@@ -26,6 +26,7 @@
   // height: 25rem;
   justify-content: center;
   align-items: center;
+  height: 99%;
 }
 
 .body {
@@ -122,7 +123,7 @@ th.mat-header-cell mat-checkbox {
 }
 
 .name-column {
-  width: 90%; /* Second column occupies the remaining 80% width */
+  width: 45%; /* Second column occupies the remaining 80% width */
   text-align: left; /* Align cell text to the left */
 }
 
@@ -239,4 +240,36 @@ th.mat-header-cell mat-checkbox {
 
 .chips{
   margin-right: 20px;
+}
+
+
+.custom-chips {
+  display: inline-flex;
+  align-items: center;
+  padding: 0px 5px;
+  background-color: #EFF3F6;
+  border: 1px solid #adb5bd;
+  border-radius: 25px;
+  margin: 0px 2px;
+  height: 20px;
+  font-size: 12px;
+  padding-inline-start: 8px;
+  margin-top: 4px;
+  position: absolute;
+  left: 227px;
+}
+.hovered {
+  cursor: default !important;;
+  background-color: #f8f9fa;
+}
+.active {
+  background-color: #adb5bd;
+}
+.chipLabel {
+  width: auto;
+  color: #6c757d;
+  max-width: 21ch;
+  overflow: hidden;
+  padding-right: 2px;
+  text-overflow: ellipsis;
 }

@@ -18,6 +18,7 @@ export class SeeMoreModalComponent {
   groupByPaginationSubscription!: Subscription;
   getSearchTextSubscription!: Subscription;
   collectionTitle!: string;
+  selectedCountAfterSearch: number = 0;
   constructor(
     private router: Router,
     private backendService: BackendService,
@@ -178,23 +179,36 @@ export class SeeMoreModalComponent {
     console.log('This is the data seemore', this.data);
 
     this.fValueCount = this.data.fValueCount;
+    if(this.data.fValue == null) this.fValueCount = 0;
+    this.selectedCountAfterSearch = this.fValueCount
+    this.chipElement.fValue = `${this.fValueCount} Selected `
     this.seeMoreApiLimit = this.itemsPerpage - (this.fValueCount % this.itemsPerpage);
     this.shouldCallApi = Math.floor(this.fValueCount/this.itemsPerpage) + 1
     this.isMultiple = this.data.isMultiple
     console.log('checkinggg',this.fValueCount,this.activepage,this.itemsPerpage,this.seeMoreApiLimit,this.shouldCallApi,this.shouldCallApi >= this.activepage,this.shouldCallApi >= this.activepage)
 
+    // if (!this.data['isFieldList']) {
+    //   this.displayedColumns.push('name');
+    // } else {
+      // this.displayedColumns.push('name');
+    //   this.displayedColumns.push('key');
+    // }
 
-    if (!this.data['isFieldList']) {
+    if(this.data.fType == 7 || this.data.fType == 8 || this.data.fType == 4 || this.data.fType == 16){
       this.displayedColumns.push('name');
-    } else {
-      this.displayedColumns.push('name');
-      this.displayedColumns.push('key');
-    }
+      this.displayedColumns.push('_id');
+      }
+    // if(this.data.ftype == 4 || this.data.ftype == 16){
+    //   this.displayedColumns.push('label');
+    //   this.displayedColumns.push('key');
+    // }
     this.getSearchTextSubscription = this.commonService
       .getResourceModalSearchListener()
       .subscribe((result) => {
         this.searchText = result;
         this.filterElement['fValue'] = this.searchText;
+        //resetting active page
+        this.activepage = 1
         this.getTableData();
         console.log('searchtext', this.searchText);
       });
@@ -279,9 +293,9 @@ export class SeeMoreModalComponent {
         }
 
         //slicing to skip items for type 16
-        if(this.shouldCallApi >= this.activepage)
+        if(this.shouldCallApi > this.activepage)
           falseItems = falseItems.slice(skipForSelection,falseItems.length)
-        console.log('slicing',falseItems,skipForSelection,falseItems.length)
+        console.log('slicing',falseItems,skipForSelection,falseItems.length,this.shouldCallApi,this.activepage)
         this.dataSource = [...trueItems, ...falseItems];
         if(this.shouldCallApi <= this.activepage){
           this.dataSource = this.dataSource.slice( skipForSelection ,falseItems.length + this.fValueCount)
@@ -346,7 +360,7 @@ export class SeeMoreModalComponent {
             check: existingCheckData ? existingCheckData.check : false
           };
         });
-        
+        //search results 
         this.dataSource = this.dataSource.filter((item:any) => item.name.toLowerCase().includes(this.searchText.toLowerCase()))
 
         this.page_element = {
@@ -355,6 +369,10 @@ export class SeeMoreModalComponent {
           itemPerPage: this.itemsPerpage,
           page_type: 'modal',
         };
+        //adding limit and skip for search results
+        this.dataSource = this.dataSource.slice(skipForSelection, skipForSelection + this.itemsPerpage);
+        this.dataSource = this.dataSource.slice(0,this.itemsPerpage)
+
         console.log('searching Selection',this.dataSource,this.data.valueOptions,this.selectedItems)
       } 
       else {  //if no search then behave as normal   
@@ -367,8 +385,8 @@ export class SeeMoreModalComponent {
         };
         console.log('after selection data2', this.dataSource,dataa,skipForSelection,this.activepage)
         }
-        this.searchText = ''
-        this.activepage = 1
+        // this.searchText = ''
+        // this.activepage = 1
         skipForSelection = 0
 
       //calcualting checkbox value based on selected items
@@ -396,25 +414,24 @@ export class SeeMoreModalComponent {
               check: true}))
 
           //removing older query and setting proper query for changed fvalue
-          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id ne');
+          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
           if (index !== -1) {
             this.data.apiInput.fields.listTable.query = this.data.apiInput.fields.listTable.query.slice(0, index).trim();  // Trim to remove extra spaces if needed
           }
           //add new query for changed fvalue
-          this.data.apiInput.fields.listTable.query += ` and _id ne '${this.data.fValue.key}' `
+          this.data.apiInput.fields.listTable.query += ` and _id nin ['${this.data.fValue.key}'] `
             
         }
         else if(typeof(this.data.fValue)== 'string'){
           this.dataSource.push({_id:this.data.fValue, name:this.data.fValueMap[this.data.fValue], check:true});
 
           //removing older query and setting proper query for changed fvalue
-          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id ne');
+          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
           if (index !== -1) {
             this.data.apiInput.fields.listTable.query = this.data.apiInput.fields.listTable.query.slice(0, index).trim();  // Trim to remove extra spaces if needed
           }
           //add new query for changed fvalue
-          this.data.apiInput.fields.listTable.query += ` and _id ne '${this.data.fValue}' `
-          
+          this.data.apiInput.fields.listTable.query += ` and _id nin ['${this.data.fValue}'] `
         }
         //setting selected data & pushing to selected items
         if(this.dataSource && this.dataSource.length>0 && this.apiCallCount == 0){
@@ -437,14 +454,14 @@ export class SeeMoreModalComponent {
           }));
 
           //removing older query and setting proper query for changed fvalue
-          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id ne');
+          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
           if (index !== -1) {
             this.data.apiInput.fields.listTable.query = this.data.apiInput.fields.listTable.query.slice(0, index).trim();  // Trim to remove extra spaces if needed
           }
           // loop through using for each fvalue and add new query
-          this.data.fValue.forEach((stringId:any) => {
-            this.data.apiInput.fields.listTable.query += ` and _id ne '${stringId}' `
-          });
+          this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data.fValue.map((id:any)=>{return `'${id}'` })}] `
+
+
           
           console.log('removedchangequerynew',this.data.apiInput.fields.listTable)
         }
@@ -459,14 +476,15 @@ export class SeeMoreModalComponent {
           }));
 
           //removing older query and setting proper query for changed fvalue
-          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id ne');
+          const index = this.data.apiInput.fields.listTable.query.indexOf('and _id nin');
           if (index !== -1) {
             this.data.apiInput.fields.listTable.query = this.data.apiInput.fields.listTable.query.slice(0, index).trim();  // Trim to remove extra spaces if needed
           }
-          // loop through using for each fvalue and add new query
-          this.data.fValue.forEach((item:any) => {
-            this.data.apiInput.fields.listTable.query += ` and _id ne '${item._id}' `
-          });
+          // // loop through using for each fvalue and add new query
+          // this.data.fValue.forEach((item:any) => {
+          //   this.data.apiInput.fields.listTable.query += ` and _id ne '${item._id}' `
+          // });
+          this.data.apiInput.fields.listTable.query += ` and _id nin [${this.data.fValue.map((item:any)=>{return `'${item._id}'` })}] `
 
 
         }
@@ -480,6 +498,7 @@ export class SeeMoreModalComponent {
 
       if(this.searchText && this.searchText.length>0){
         this.dataSource = this.dataSource.filter((item:any) => item.name.toLowerCase().includes(this.searchText.toLowerCase()));
+        this.selectedCountAfterSearch = this.dataSource.length
       }
     
       this.calculateCheckboxValue()
@@ -493,13 +512,13 @@ export class SeeMoreModalComponent {
 
     // this.data.apiInput.fields.listTable.query += ' and state eq 0 '
     if(this.shouldCallApi == this.activepage){
-      this.data.apiInput.fields.listTable.limit = `listTable limit ${this.seeMoreApiLimit}`
+      this.data.apiInput.fields.listTable.limit = `listTable limit ${this.seeMoreApiLimit + (this.fValueCount - +this.selectedCountAfterSearch)}`
     }
     else{
     this.data.apiInput.fields.listTable.limit = `listTable limit ${this.itemsPerpage}`
     }
     let skip = ((this.activepage > 0 ? this.activepage - 1 : this.activepage) * this.itemsPerpage)
-    this.data.apiInput.fields.listTable.skip = `listTable skip ${ skip > 0 ? skip - this.fValueCount : skip }`
+    this.data.apiInput.fields.listTable.skip = `listTable skip ${ skip > 0 ? skip - this.selectedCountAfterSearch : skip }` //- this.fValueCount 
 
     console.log('aaaaaa',this.searchText,this.filterElement,this?.searchText && this?.searchText.length > 0)
     if (this.searchText && this.searchText.length > 0) {
@@ -507,8 +526,8 @@ export class SeeMoreModalComponent {
           `name regex '${this.searchText}'`;
         
         //resetting active page to 1 and removing skip from api input  
-        this.activepage = 1
-        delete this.data.apiInput.fields.listTable.skip
+        // this.activepage = 1
+        // delete this.data.apiInput.fields.listTable.skip
         console.log('deleted skip',this.data.apiInput.fields.listTable)
 
         this.data.apiInput.fields.paginator.search = this.data.apiInput.fields.listTable.search;
@@ -523,13 +542,19 @@ export class SeeMoreModalComponent {
         ) {
           console.log('null response from read', this.dataSource);
           // this.dataSource = [];
+          if(this.dataSource && this.dataSource.length > 0 && this.selectedCountAfterSearch > 0){
+            // this.dataSource = []
+          }
+          else{
+            this.dataSource = []
+          }
           
         } else {
           let tableData = result.result.data.listTable;
           tableData.forEach((element: any) => {
             element['check'] = false;
           });
-          if(this.apiCallCount == 0 || this.shouldCallApi >= this.activepage && !this.searchText ){  //&& this.searchText == ''  
+          if(this.apiCallCount == 0 || this.shouldCallApi >= this.activepage){ //&& !this.searchText  //&& this.searchText == ''  
             console.log('concatination',this.apiCallCount,this.shouldCallApi>=this.activepage)
           this.dataSource = this.dataSource.concat(tableData);
           }
@@ -555,7 +580,8 @@ export class SeeMoreModalComponent {
 
         this.isLoading = false;
         this.apiCallCount++
-        this.searchText = ''
+        // this.searchText = ''
+        
 
 
         // this.data.apiInput.fields.listTable['search'] = ''

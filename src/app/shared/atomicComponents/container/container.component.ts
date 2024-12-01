@@ -788,9 +788,6 @@ export class ContainerComponent {
 
             if (id == '6') {
               console.log('Add This Table');
-              //!THIS IS TEMPORARY
-              this.containerFieldChangeDueToIncorrectDrop = true;
-              //-----------------------------
               this.addTable(id, dropId, newWidget);
             } else {
               if (data.length > 0)
@@ -1062,164 +1059,170 @@ export class ContainerComponent {
     let maxHeight: number;
     let maxHeight0: number = 0;
     let maxHeight1: number = 0;
-    let allGridItems = this.grid.getGridItems().reduce(
-      (acc, item) => {
-        const gridItem = {
-          x: parseInt(item.getAttribute('gs-x') || '1'),
-          y: parseInt(item.getAttribute('gs-y') || '1'),
-          h: parseInt(item.getAttribute('gs-h') || '1'),
-          id: item.id,
-          w: parseInt(item.getAttribute('gs-w') || '1'),
-          el: item,
-        };
-        if (gridItem.id) acc[gridItem.id] = gridItem;
-        return acc;
-      },
-      {} as { [key: string]: any },
-    );
+    // let allGridItems = this.grid.getGridItems().reduce(
+    //   (acc, item) => {
+    //     const gridItem = {
+    //       x: parseInt(item.getAttribute('gs-x') || '1'),
+    //       y: parseInt(item.getAttribute('gs-y') || '1'),
+    //       h: parseInt(item.getAttribute('gs-h') || '1'),
+    //       id: item.id,
+    //       w: parseInt(item.getAttribute('gs-w') || '1'),
+    //       el: item,
+    //     };
+    //     if (gridItem.id) acc[gridItem.id] = gridItem;
+    //     return acc;
+    //   },
+    //   {} as { [key: string]: any },
+    // );
 
-    console.log('These are all the grid items', allGridItems);
+    // console.log('These are all the grid items', allGridItems);
 
-    let objectKeys0 = Object.keys(allGridItems)
-      .filter((key) => allGridItems[key].x == 0) // Filter keys with layout.x === 0
-      .sort((a, b) => {
-        const valueA = allGridItems[a].y;
-        const valueB = allGridItems[b].y;
-        return valueA - valueB;
-      });
+    // let objectKeys0 = Object.keys(allGridItems)
+    //   .filter((key) => allGridItems[key].x == 0) // Filter keys with layout.x === 0
+    //   .sort((a, b) => {
+    //     const valueA = allGridItems[a].y;
+    //     const valueB = allGridItems[b].y;
+    //     return valueA - valueB;
+    //   });
 
-    let objectKeys1 = Object.keys(allGridItems)
-      .filter((key) => allGridItems[key].x == 1) // Filter keys with layout.x === 1
-      .sort((a, b) => {
-        const valueA = allGridItems[a].y;
-        const valueB = allGridItems[b].y;
-        return valueA - valueB;
-      });
+    // let objectKeys1 = Object.keys(allGridItems)
+    //   .filter((key) => (allGridItems[key].x == 1 || allGridItems[key].w == 2)) // Filter keys with layout.x === 1
+    //   .sort((a, b) => {
+    //     const valueA = allGridItems[a].y;
+    //     const valueB = allGridItems[b].y;
+    //     return valueA - valueB;
+    //   });
 
-    //check if all the y are unique and they do no overlap
-    let newPositions = {};
-    let isOverLap = false;
+    // //check if all the y are unique and they do no overlap
+    // let newPositions = {};
+    // let isOverLap = false;
 
-    //make sure the first element has y of 0
-    if (objectKeys0.length > 0) {
-      let firstElementLayout = allGridItems[objectKeys0[0]];
-      let firstElementChilds = this.child[objectKeys0[0]][1240].childs || {};
-      let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
-      let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
-      maxHeight0 += firstElementHeight;
+    // //make sure the first element has y of 0
+    // if (objectKeys0.length > 0) {
+    //   let firstElementLayout = allGridItems[objectKeys0[0]];
+    //   let firstElementChilds = this.child[objectKeys0[0]][1240].childs || {};
+    //   let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
 
-      if (
-        firstElementLayout.y != 0 ||
-        firstElementLayout.h != firstElementHeight
-      ) {
-        isOverLap = true;
-        this.child[objectKeys0[0]][1240].layout.y = 0;
-        this.child[objectKeys0[0]][1240].layout.rows = firstElementHeight;
-        console.log('This is first element of x0', firstElementHeight);
+    //   let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
 
-        changedItem[objectKeys0[0]] = {
-          x: 0,
-          y: 0,
-          w: allGridItems[objectKeys0[0]].w,
-          h: firstElementHeight,
-        };
+    //   maxHeight0 += firstElementHeight;
 
-        allGridItems[objectKeys0[0]].x = 0;
-        allGridItems[objectKeys0[0]].y = 0;
-        allGridItems[objectKeys0[0]].h = firstElementHeight;
-      }
-      objectKeys0.forEach((key: string, ind) => {
-        if (ind != 0) {
-          let currentLayout = allGridItems[key];
-          let previousLayout = allGridItems[objectKeys0[ind - 1]];
-          let currentElementChilds =
-            this.child[objectKeys0[ind]][1240].childs || {};
-          let currentElementNumberOfChilds =
-            Object.keys(currentElementChilds).length;
-          let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
-          maxHeight0 += currentElementHeight;
-          if (
-            currentLayout.y != previousLayout.y + previousLayout.h ||
-            currentLayout.h != currentElementHeight
-          ) {
-            isOverLap = true;
-            this.child[key][1240].layout.y =
-              previousLayout.y + previousLayout.h;
-            this.child[key][1240].layout.rows = currentElementHeight;
-            changedItem[objectKeys0[ind]] = {
-              x: 0,
-              y: previousLayout.y + previousLayout.h,
-              w: this.child[key][1240].layout.cols,
-              h: currentElementHeight,
-            };
+    //   if (
+    //     (firstElementLayout.y != 0 ||
+    //     firstElementLayout.h != firstElementHeight) && 
+    //     this.child[objectKeys0[0]][1240].valRepresentation != 44
+    //   ) {
+    //     isOverLap = true;
+    //     this.child[objectKeys0[0]][1240].layout.y = 0;
+    //     this.child[objectKeys0[0]][1240].layout.rows = firstElementHeight;
+    //     console.log('This is first element of x0', firstElementHeight);
 
-            allGridItems[objectKeys0[ind]].x = 0;
-            allGridItems[objectKeys0[ind]].x =
-              previousLayout.y + previousLayout.h;
-            allGridItems[objectKeys0[ind]].w = this.child[key][1240].layout.cols;
-            allGridItems[objectKeys0[ind]].h = currentElementHeight;
-          }
-        }
-      });
-    }
+    //     changedItem[objectKeys0[0]] = {
+    //       x: 0,
+    //       y: 0,
+    //       w: allGridItems[objectKeys0[0]].w,
+    //       h: firstElementHeight,
+    //     };
 
-    //make sure the first element has y of 0
-    if (objectKeys1.length > 0) {
-      let firstElementLayout = allGridItems[objectKeys1[0]];
-      let firstElementChilds = this.child[objectKeys1[0]][1240].childs || {};
-      let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
-      let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
-      maxHeight1 += firstElementHeight;
-      if (
-        firstElementLayout.y != 0 ||
-        firstElementLayout.h != firstElementHeight
-      ) {
-        isOverLap = true;
-        this.child[objectKeys1[0]][1240].layout.y = 0;
-        this.child[objectKeys1[0]][1240].layout.rows = firstElementHeight;
-        changedItem[objectKeys1[0]] = {
-          x: 1,
-          y: 0,
-          w: allGridItems[objectKeys1[0]].w,
-          h: firstElementHeight,
-        };
+    //     allGridItems[objectKeys0[0]].x = 0;
+    //     allGridItems[objectKeys0[0]].y = 0;
+    //     allGridItems[objectKeys0[0]].h = firstElementHeight;
+    //   }
+    //   objectKeys0.forEach((key: string, ind) => {
+    //     if (ind != 0) {
+    //       let currentLayout = allGridItems[key];
+    //       let previousLayout = allGridItems[objectKeys0[ind - 1]];
+    //       let currentElementChilds =
+    //         this.child[objectKeys0[ind]][1240].childs || {};
+    //       let currentElementNumberOfChilds =
+    //         Object.keys(currentElementChilds).length;
+    //       let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
+    //       maxHeight0 += currentElementHeight;
+    //       if (
+    //         (currentLayout.y != previousLayout.y + previousLayout.h ||
+    //         currentLayout.h != currentElementHeight) && 
+    //         this.child[objectKeys0[0]][1240].valRepresentation != 44
+    //       ) {
+    //         isOverLap = true;
+    //         this.child[key][1240].layout.y =
+    //           previousLayout.y + previousLayout.h;
+    //         this.child[key][1240].layout.rows = currentElementHeight;
+    //         changedItem[objectKeys0[ind]] = {
+    //           x: 0,
+    //           y: previousLayout.y + previousLayout.h,
+    //           w: this.child[key][1240].layout.cols,
+    //           h: currentElementHeight,
+    //         };
 
-        allGridItems[objectKeys1[0]].x = 1;
-        allGridItems[objectKeys1[0]].y = 0;
-        allGridItems[objectKeys1[0]].h = firstElementHeight;
-      }
-      objectKeys1.forEach((key: string, ind) => {
-        if (ind != 0) {
-          let currentLayout = allGridItems[key];
-          let previousLayout = allGridItems[objectKeys1[ind - 1]];
-          let currentElementChilds =
-            this.child[objectKeys1[ind]][1240].childs || {};
-          let currentElementNumberOfChilds =
-            Object.keys(currentElementChilds).length;
-          let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
-          maxHeight1 += currentElementHeight;
-          if (
-            currentLayout.y != previousLayout.y + previousLayout.h ||
-            currentLayout.h != currentElementHeight
-          ) {
-            isOverLap = true;
-            this.child[key][1240].layout.rows = currentElementHeight;
-            this.child[key][1240].layout.y =
-              previousLayout.y + previousLayout.h;
-            changedItem[objectKeys1[ind]] = {
-              x: 1,
-              y: previousLayout.y + previousLayout.h,
-              w: this.child[key][1240].layout.cols,
-              h: currentElementHeight,
-            };
-            allGridItems[objectKeys1[ind]].x = 1;
-            allGridItems[objectKeys1[ind]].x =
-              previousLayout.y + previousLayout.h;
-            allGridItems[objectKeys1[ind]].h = currentElementHeight;
-          }
-        }
-      });
-    }
+    //         allGridItems[objectKeys0[ind]].x = 0;
+    //         allGridItems[objectKeys0[ind]].x =
+    //           previousLayout.y + previousLayout.h;
+    //         allGridItems[objectKeys0[ind]].w = this.child[key][1240].layout.cols;
+    //         allGridItems[objectKeys0[ind]].h = currentElementHeight;
+    //       }
+    //     }
+    //   });
+    // }
+
+    // //make sure the first element has y of 0
+    // if (objectKeys1.length > 0) {
+    //   let firstElementLayout = allGridItems[objectKeys1[0]];
+    //   let firstElementChilds = this.child[objectKeys1[0]][1240].childs || {};
+    //   let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
+    //   let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
+    //   maxHeight1 += firstElementHeight;
+    //   if (
+    //     (firstElementLayout.y != 0 ||
+    //     firstElementLayout.h != firstElementHeight) &&
+    //     this.child[objectKeys0[0]][1240].valRepresentation != 44
+    //   ) {
+    //     isOverLap = true;
+    //     this.child[objectKeys1[0]][1240].layout.y = 0;
+    //     this.child[objectKeys1[0]][1240].layout.rows = firstElementHeight;
+    //     changedItem[objectKeys1[0]] = {
+    //       x: 1,
+    //       y: 0,
+    //       w: allGridItems[objectKeys1[0]].w,
+    //       h: firstElementHeight,
+    //     };
+
+    //     allGridItems[objectKeys1[0]].x = 1;
+    //     allGridItems[objectKeys1[0]].y = 0;
+    //     allGridItems[objectKeys1[0]].h = firstElementHeight;
+    //   }
+    //   objectKeys1.forEach((key: string, ind) => {
+    //     if (ind != 0) {
+    //       let currentLayout = allGridItems[key];
+    //       let previousLayout = allGridItems[objectKeys1[ind - 1]];
+    //       let currentElementChilds =
+    //         this.child[objectKeys1[ind]][1240].childs || {};
+    //       let currentElementNumberOfChilds =
+    //         Object.keys(currentElementChilds).length;
+    //       let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
+    //       maxHeight1 += currentElementHeight;
+    //       if (
+    //         (currentLayout.y != previousLayout.y + previousLayout.h ||
+    //         currentLayout.h != currentElementHeight) && 
+    //         this.child[objectKeys0[0]][1240].valRepresentation != 44
+    //       ) {
+    //         isOverLap = true;
+    //         this.child[key][1240].layout.rows = currentElementHeight;
+    //         this.child[key][1240].layout.y =
+    //           previousLayout.y + previousLayout.h;
+    //         changedItem[objectKeys1[ind]] = {
+    //           x: 1,
+    //           y: previousLayout.y + previousLayout.h,
+    //           w: this.child[key][1240].layout.cols,
+    //           h: currentElementHeight,
+    //         };
+    //         allGridItems[objectKeys1[ind]].x = 1;
+    //         allGridItems[objectKeys1[ind]].x =
+    //           previousLayout.y + previousLayout.h;
+    //         allGridItems[objectKeys1[ind]].h = currentElementHeight;
+    //       }
+    //     }
+    //   });
+    // }
 
     let changedKeys = Object.keys(changedItem);
     maxHeight = maxHeight0 >= maxHeight1 ? maxHeight0 : maxHeight1;
@@ -1413,7 +1416,7 @@ export class ContainerComponent {
                 layout: {
                   x: 0,
                   y: droppedWidget.y,
-                  rows: 10,
+                  rows: 20,
                   cols: 2,
                 },
                 valRepresentation: 44,
@@ -2027,11 +2030,11 @@ export class ContainerComponent {
       extra,
     );
     fieldViews = unflattenObject(fieldViews);
-    let containerHeight = fieldViews[1240].layout.rows;
-    let conversion = 1.5 * maxHeight + 3;
-    if (conversion - containerHeight != 0) {
-      this.updateContainerHeight(conversion - containerHeight, changedData);
-    } else {
+    // let containerHeight = fieldViews[1240].layout.rows;
+    // let conversion = 1.5 * maxHeight + 3;
+    // if (conversion - containerHeight != 0) {
+    //   this.updateContainerHeight(conversion - containerHeight, changedData);
+    // } else {
       const userCredentials = this.commonService.getUserCredentials();
       const fieldViewData = {
         orgs_id: userCredentials.orgId,
@@ -2067,7 +2070,7 @@ export class ContainerComponent {
           console.log('error while updating', error);
         },
       );
-    }
+    // }
   }
 
   //This function increases the height of the container in which new element is dropped
