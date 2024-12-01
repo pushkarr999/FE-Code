@@ -339,6 +339,7 @@ export const keysToInsertInsideScreen: string[] = [
   'readSource',
   'partialEdit',
   'tempfValue',
+  'affected',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -1708,3 +1709,9 @@ export const NOT_ALLOWED_PLACEHOLDER = `
   background: #F5E7E7 !important;
   border: none;
 `;
+
+export const AFFECTED_ACTION = {
+  onLoad: 0,
+  onChange: 1,
+  onClick: 2,
+};

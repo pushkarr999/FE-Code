@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import {
+  AFFECTED_ACTION,
   ELEMENT_TYPES,
   VAL_REPRESENTATION,
 } from 'src/app/utilities/constants/constants';
@@ -42,7 +43,7 @@ export class ButtonComponent {
     private commonService: CommonService,
     private router: Router,
     private overlayContainer: OverlayContainer,
-    private renderer: Renderer2,
+    private renderer: Renderer2
   ) {}
 
   ngOnInit() {
@@ -59,7 +60,7 @@ export class ButtonComponent {
   callCta(item: FieldInterface, event: Event, type: string) {
     console.log(
       'Overlay container ',
-      this.overlayContainer.getContainerElement(),
+      this.overlayContainer.getContainerElement()
     );
     if (!this.isLoading) {
       console.log('clicked..', item, this.resourceId);
@@ -84,7 +85,7 @@ export class ButtonComponent {
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel',
+          '.cdk-overlay-pane .mat-mdc-menu-panel'
         );
         console.log('Menu trigger ', overlayPane);
         if (overlayPane) {
@@ -101,10 +102,15 @@ export class ButtonComponent {
       console.log('Menu trigger callCta', this.menuTrigger);
       if (
         item.cta !== undefined &&
+        item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'closeMagic'
       ) {
         this.commonService.callCta(item);
-      } else if (item.cta !== undefined && item.cta['click'].type == 1) {
+      } else if (
+        item.cta !== undefined &&
+        item.cta['click'] != undefined &&
+        item.cta['click'].type == 1
+      ) {
         if (this.resourceId != '') {
           item.cta['click'].detail.url = this.resourceId;
           item.cta['click'].detail.data.params.resourceId = this.resourceId;
@@ -119,6 +125,7 @@ export class ButtonComponent {
       //! ADDED ELSE IF IN PLACE OF IF IT WAS CAUSING
       else if (
         item.cta !== undefined &&
+        item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'removeWidget'
       ) {
         item['resourceId'] = this.resourceId;
@@ -127,6 +134,7 @@ export class ButtonComponent {
         console.log('Remove Widget Called');
       } else if (
         item.cta !== undefined &&
+        item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'addWidgetModalInDetail'
       ) {
         item['resourceId'] = this.resourceId;
@@ -137,6 +145,18 @@ export class ButtonComponent {
           this.commonService.callCta(item);
         }
         this.submitEmitter.emit();
+      }
+
+      if (item.affectee) {
+        for (let aff of item.affectee) {
+          if (
+            !!aff &&
+            !!aff.action &&
+            aff.action.includes(AFFECTED_ACTION['onClick'])
+          ) {
+            this.commonService.setApplyAffectee(aff);
+          }
+        }
       }
     }
 
@@ -150,7 +170,7 @@ export class ButtonComponent {
       'Button component style \n',
       $event,
       ' \n ',
-      this.overlayContainer,
+      this.overlayContainer
     );
   }
 

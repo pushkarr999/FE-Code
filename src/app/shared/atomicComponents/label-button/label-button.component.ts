@@ -27,7 +27,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
   constructor(
     private dialog: MatDialog,
-    private commonService: CommonService,
+    private commonService: CommonService
   ) {}
 
   ngOnInit(): void {
@@ -44,10 +44,10 @@ export class LabelButtonComponent implements ControlValueAccessor {
       this.element,
       this.element['1240'].fIcon,
       this.valOptions,
-      this.selectedElement,
+      this.selectedElement
     );
     this.buttonElement = {
-      disabled: this.element.disabled,
+      disabled: !this.element.edit?.isEditable,
       name: this.element.value[0],
       key: 'edit',
       theme: {
@@ -75,7 +75,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
       'elementss',
       this.element,
       this.valOptions,
-      this.selectedElement,
+      this.selectedElement
     );
   }
   ngOnDestroy(): void {
@@ -118,7 +118,7 @@ export class LabelButtonComponent implements ControlValueAccessor {
           console.log(
             'updated array in label button',
             updatedArray,
-            this.element.fValue,
+            this.element.fValue
           );
           this.dataEmitted.emit({
             value: this.element.fValue,

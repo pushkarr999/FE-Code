@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChange } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -21,6 +21,10 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
   @Input() magicModeEnabled!: boolean;
+  @Input() set fValue(value: any) {
+    this.element.fValue = value;
+  }
+
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel: string = '';
   selectedCheckBoxes: any = {};
@@ -31,7 +35,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     console.log(
       'log for checkbox init, checking visibility',
       this.element.visibility,
-      this.element,
+      this.element
     );
 
     //assigning default value for boolean type
@@ -123,10 +127,10 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
             if (isCaptionVisible) {
               const trueOption = valueOptions.find(
-                (option) => option.key === this.element.fValue,
+                (option) => option.key === this.element.fValue
               );
               const falseOption = valueOptions.find(
-                (option) => option.key === this.element.fValue,
+                (option) => option.key === this.element.fValue
               );
 
               if (this.element.fValue) {

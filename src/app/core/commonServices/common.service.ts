@@ -166,6 +166,7 @@ export class CommonService {
   private selectElementForAddResource: { key: string; name: string } | null =
     null;
   private userVerified = false;
+  private applyAffected = new Subject<{ field: FieldInterface }>();
 
   otherViewMapsHashmap:any = {}
 
@@ -196,36 +197,42 @@ export class CommonService {
   }
 
   setWidgetPolicies(policies: any) {
-    
-    
     for (let obj in policies) {
       if (policies === undefined) {
-        console.log("Resetting widgetPolicies to undefined");
+        console.log('Resetting widgetPolicies to undefined');
         this.widgetPolicies[obj] = undefined;
         return;
       }
-      console.log("$Objj", obj);
+      console.log('$Objj', obj);
       if (this.widgetPolicies[obj] === undefined) {
         this.widgetPolicies[obj] = policies[obj];
-      }
-      else if(this.widgetPolicies[obj] != policies[obj]){
-      console.log("Differences detected in widgetPolicies",this.widgetPolicies[obj], policies[obj])
-      this.widgetPolicies[obj] = policies[obj];
+      } else if (this.widgetPolicies[obj] != policies[obj]) {
+        console.log(
+          'Differences detected in widgetPolicies',
+          this.widgetPolicies[obj],
+          policies[obj]
+        );
+        this.widgetPolicies[obj] = policies[obj];
       }
     }
-    console.log("$Setting policies set", policies,policies.length, this.widgetPolicies);
+    console.log(
+      '$Setting policies set',
+      policies,
+      policies.length,
+      this.widgetPolicies
+    );
   }
-  
+
   getWidgetPolicies() {
-    console.log("$Getting policies", this.widgetPolicies);
+    console.log('$Getting policies', this.widgetPolicies);
     return this.widgetPolicies;
   }
-  
+
   setViewInformation(
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean,
+    isGeneric: boolean
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -255,7 +262,7 @@ export class CommonService {
   getCanvasState(key: string) {
     return this.canvasStates[key] || false;
   }
-  resetCanvasState(){
+  resetCanvasState() {
     this.canvasStates = {};
   }
 
@@ -326,7 +333,7 @@ export class CommonService {
     };
     console.log(
       'Destorying detail view Reseting global form ',
-      this.globalFormValue,
+      this.globalFormValue
     );
   }
 
@@ -409,7 +416,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns,
+    this.tableColumns
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -660,7 +667,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean,
+    rememberMe: boolean
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -842,7 +849,7 @@ export class CommonService {
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[],
+    poppedItemArr?: BreadcrumbInterface[]
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1051,7 +1058,7 @@ export class CommonService {
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null,
+    element: { key: string; name: string } | null
   ) {
     this.selectElementForAddResource = element;
   }
@@ -1066,5 +1073,13 @@ export class CommonService {
 
   getUserVerified() {
     return this.userVerified;
+  }
+
+  setApplyAffectee(field: FieldInterface) {
+    this.applyAffected.next({ field: field });
+  }
+
+  getApplyAffectee() {
+    return this.applyAffected.asObservable();
   }
 }
