@@ -58,8 +58,8 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
-
-<mat-form-field appearance="outline" class="outerFormField">
+  <!-- class="outerFormField" -->
+<mat-form-field appearance="outline"  [ngClass]="parent=='formBuilder'? 'outerFormFieldFb':'outerFormField'">
   <div class="labelDiv">
     {{ fValueCalculated }}
   </div>
@@ -96,8 +96,10 @@
   panelClass="custom-panel-class"
 >
   <div class="menu-container" (click)="$event.stopPropagation()">
-    <mat-tab-group class="tabGroup">
+    <mat-tab-group class="tabGroup" [(selectedIndex)]="activeTabIndex" 
+    (selectedTabChange)="updateTabStyles()">
       <mat-tab label="Relative">
+        <div *ngIf="activeTabIndex === 0">
         <div
           class="valButtons"
           *ngIf="this.element && this.element.valueOptions"
@@ -118,6 +120,7 @@
             </button>
           </div>
         </div>
+      </div>
 
         <!-- <div class="valButtons" *ngIf="element && element.valueOptions">
     <div *ngFor="let option of element.valueOptions" class="matOptionCustom" >
@@ -131,8 +134,9 @@
       <!-- [(ngModel)]="selected" -->
       <!-- (datesUpdated)="datesUpdated($event)" -->
       <mat-tab class="matHeader" label="Custom">
+        <div *ngIf="activeTabIndex === 1">
         <!-- <div class="tab-content"> -->
-          <ngx-daterangepicker-material
+          <ngx-daterangepicker-material class="datePickerClass"
           [startDate]="selected.startDate"
           [(ngModel)]="selected"
           (startDateChanged)="logSelectedDates($event)"
@@ -140,20 +144,21 @@
           [endDate]="selected.endDate"
           [timePicker]="false"
           [closeOnAutoApply]="true"
+          [linkedCalendars]="true"
           (ngModelChange)="logSelectedDates($event)"
           (datesUpdated)="logSelectedDates($event)"
           [autoApply]="true"
           style="display: block"
         ></ngx-daterangepicker-material>
         <div class="timepickerDiv">
-          <div>
+          <div class="timepickerWrapper">
           <p class="paragraph">Start Time</p>
           <app-timepicker
             class="timePicker"
             #timepicker1
             [element]="timeElement1"
           ></app-timepicker></div>
-          <div>
+          <div class="timepickerWrapper">
           <p class="paragraph">End Time</p>
           <app-timepicker
             class="timePicker"
@@ -182,6 +187,7 @@
         ></app-timepicker></div>
         </div> -->
         <!-- </div> -->
+      </div>
       </mat-tab>
     </mat-tab-group>
     <div class="footer">

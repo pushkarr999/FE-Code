@@ -21,8 +21,9 @@
             element.visibility != VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
-      >{{ element.name
-      }}<span
+      >{{ element.name }}
+      </label>
+      <span
         *ngIf="
           element.name &&
           element.name.length > 0 &&
@@ -33,8 +34,10 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
             (element.visibility !== undefined &&
               element.visibility ==
-                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
-        "
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))"
+        style="font-size: 12px;
+        display: flex;
+        padding-right: 4px;"
       >
         : </span
       ><mat-icon
@@ -55,7 +58,7 @@
         style="height: 18px; width: 12px; align-items: center; display: flex"
         [customToolTip]="element.help"
       ></mat-icon
-    ></label>
+    >
   </div>
 
   <mat-form-field

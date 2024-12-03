@@ -10,7 +10,9 @@
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       " [ngClass]="{ 'disabled-label': !element.canEdit }">{{ element.name
-      }}<span *ngIf="
+      }}
+      </label>
+      <span *ngIf="
           element.name &&
           element.name.length > 0 &&
           element &&
@@ -20,10 +22,16 @@
             VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
             element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
             element[1240].visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
-        ">
+              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])"
+          style="font-size: 12px;
+          display: flex;
+          align-items: center;
+          padding-right: 4px;"        
+        >
         :
-      </span></label><mat-icon *ngIf="
+      </span>
+      
+      <mat-icon *ngIf="
         element.name &&
         element.name.length > 0 &&
         element.help &&
@@ -59,21 +67,27 @@
         </label>
       </div>
     </ng-container>
-    <ng-container *ngIf="element.fType == 0">
+    <div class="checkboxAndCaption" *ngIf="element.fType == 0" >
       <div class="checkbox-container">
         <input [disabled]="!element.canEdit || magicModeEnabled" class="checkboxInput" type="checkbox"
           [id]="element.key" (click)="toggleCheckbox(element.key + '')" [(ngModel)]="element.fValue" />
         <label [for]="element.key" class="checkbox" [ngClass]="!element.canEdit ? 'disabled' : ''"></label>
       </div>
       <!-- this is for the caption -->
-      <label class="Label" *ngIf="
-          element &&
-          element[1240] &&
-          element[1240].visibility !== undefined &&
-          (element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'] ||
-            element[1240].visibility == VISIBILITY_ENUM['VALUE_WITH_CAPTION'])
-        ">{{ captionLabel }}</label>
-    </ng-container>
+       <div class="captions">
+        <label
+          class="Label"
+          *ngIf="
+            element &&
+            element[1240] &&
+            element[1240].visibility !== undefined &&
+            (element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'] ||
+              element[1240].visibility == VISIBILITY_ENUM['VALUE_WITH_CAPTION'])
+          "
+          >{{ captionLabel }}</label
+        >
+    </div>
+    </div>
   </div>
 </div>

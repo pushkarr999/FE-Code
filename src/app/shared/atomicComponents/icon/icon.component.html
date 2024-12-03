@@ -1,11 +1,18 @@
 <div *ngIf="element.fValue !== undefined || element.fIcon !== undefined">
   <div class="hoverIcon" *ngIf="element.childs">
     <mat-icon
-      *ngIf="element.childs"
+      *ngIf="element.childs && !magicModeEnabled"
       [svgIcon]="element.fValue || element.fIcon"
       [customStyle]="element"
       [matMenuTriggerFor]="menuIcon"
       (click)="callCta(element)"
+      [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
+    ></mat-icon>
+
+    <mat-icon
+      *ngIf="element.childs && magicModeEnabled"
+      [svgIcon]="element.fValue || element.fIcon"
+      [customStyle]="element"
       [ngClass]="element.childs !== undefined ? 'cursorClass' : ''"
     ></mat-icon>
   </div>
@@ -28,7 +35,6 @@
     [resourceId]="resourceId"
     [canvasId]="canvasId"
     *ngIf="element.childs != undefined && isMenuOpen"
-    [gridsterOptions]="gridsterOptions"
     class="heightClass"
     [gridsterPolicy]="element.childs"
     [ngStyle]="{ height: menuRowHeight * 16 + 'px' }"

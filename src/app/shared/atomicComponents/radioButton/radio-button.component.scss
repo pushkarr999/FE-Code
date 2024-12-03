@@ -13,6 +13,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+    max-width: 158px;
   }
 
   .optionInput {
@@ -128,7 +129,7 @@
 }
 .labelAndIcon {
   display: flex;
-  min-width: 179px;
+  min-width: 185px;
 }
 .unitOption {
   ::ng-deep .mdc-form-field > label {

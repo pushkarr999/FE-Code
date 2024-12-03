@@ -63,15 +63,16 @@
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
-    width: 25ch;
-    max-width: 25ch;
-    min-width: 25ch;
+    // width: 25ch;
+    // max-width: 25ch;
+    // min-width: 25ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
     gap: 3px;
     height: 24px;
-    display: flex;
+    max-width: 164px;
+    // display: flex;
   }
 }
 
@@ -110,6 +111,6 @@
 }
 .labelAndIcon {
   display: flex;
-  width: 19ch;
+  min-width: 19ch;
   max-width: 23ch;
 }

@@ -340,6 +340,7 @@ export const keysToInsertInsideScreen: string[] = [
   'partialEdit',
   'tempfValue',
   'affected',
+  'edit'
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -599,7 +600,7 @@ export const NEW_FIELDS_DATA: DataInterface = {
     {
       isVisible: true,
       '1240': {
-        valRepresentation: 16,
+        valRepresentation: 18,
         visible: {
           isVisible: true,
         },
@@ -1425,7 +1426,7 @@ export const NEW_FIELD_LIST: any = [
     help: 'Boolean',
   },
   {
-    icon: 'datetime',
+    icon: 'dateAndTime',
     id: 4,
     defaultDisabled: true,
     help: 'Datetime',
@@ -1555,7 +1556,7 @@ export const NEW_FIELD_LIST: any = [
     id: 15,
   },
   {
-    icon: 'selection',
+    icon: 'multiSelection',
     help: 'Multiple Selection',
     defaultDisabled: true,
     id: 16,
@@ -1567,7 +1568,7 @@ export const NEW_FIELD_LIST: any = [
     id: 17,
   },
   {
-    icon: 'datetime',
+    icon: 'time',
     help: 'Time',
     defaultDisabled: true,
     id: 18,
@@ -1655,7 +1656,7 @@ export const rowsBasedOnValRepresentation: any = {
   3: { useValOptions: false, rows: 1 },
   4: { useValOptions: false, rows: 25 },
   5: { useValOptions: false, rows: 1 },
-  6: { useValOptions: true, rows: 1 },
+  6: { useValOptions: false, rows: 1 },
   7: { useValOptions: false, rows: 1 },
   8: { useValOptions: false, rows: 1 },
   9: { useValOptions: false, rows: 1 },

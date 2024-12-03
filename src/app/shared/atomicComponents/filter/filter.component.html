@@ -7,12 +7,15 @@
     modalSearchbox: element.page_type == 'modal',
   }"
   *ngIf="!isMagicModeEnabled"
+  [customStyle]="element.theme"
+  [ngStyle]="{
+    'margin-top': isInsideTableCard ? '3%': ''
+  }"
 >
   <div
     class="filterDiv"
     [ngClass]="{ modalSearchDiv: element.page_type == 'modal' }"
   >
-    <!-- <mat-icon class="filterIcon" *ngIf="element.fIcon !== undefined" [svgIcon]="element.fIcon"></mat-icon> -->
     <mat-icon
       class="searchIcon"
       svgIcon="searchBar"
@@ -24,6 +27,7 @@
       [disabled]="isMagicModeEnabled"
       [(ngModel)]="element.fValue"
       (keyup.enter)="search(element)"
+      [matMenuTriggerFor]="inputMenu"
     />
 
     <mat-icon
@@ -39,6 +43,7 @@
   </div>
 </mat-form-field>
 
+<!-- Existing Filter Icon Menu -->
 <mat-menu class="customMenu" #menu="matMenu" xPosition="before">
   <div class="loaderContainer" *ngIf="loading">
     <mat-icon
@@ -55,6 +60,13 @@
   ></app-filter-content>
   <div class="loaderContainer font-size-12_px" *ngIf="!loading && noDataFound">
     <div>No Data Found</div>
+  </div>
+</mat-menu>
+
+<!-- New Menu for Input Field -->
+<mat-menu class="inputMenu" #inputMenu="matMenu" xPosition="after">
+  <div class="inputMenuContent">
+    <textarea name="Pata nahi" id="abc" cols="30" rows="10" (click)="stopPropagation($event)"></textarea>
   </div>
 </mat-menu>
 

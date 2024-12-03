@@ -77,12 +77,12 @@
       [id]="id"
       [attr.fieldId]="item.key"
       [attr.gs-locked]="
-        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CONTAINER'
+        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CONTAINER' || isInsideTableCard
           ? true
           : false
       "
-      [attr.gs-noMove]="
-        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CONTAINER'
+      [attr.gs-no-move]="
+        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CONTAINER' || isInsideTableCard
           ? true
           : false
       "
@@ -218,6 +218,7 @@
             [element]="item.value['1240']"
             [columnData]="tableData"
             [columns]="item.value['1240'].childs"
+            [isInsideTableCard]="isInsideTableCard"
             [columnWidth]="columnWidth"
             [printHeader]="true"
             [viewMap]="viewMap"
@@ -227,29 +228,6 @@
             [fullData]="item.value.fValue"
             [appliedGroup]="sfgData.sfg_type === 'group'"
           ></app-table>
-
-          <!-- <div class="tableContainer" *ngIf="currentView == 'detail'">
-            <div class="tableDetailView">
-              <div class="tableHeaderHC">
-                <p class="tableTitleNew">{{ item.value.name }}</p>
-              </div>
-
-              <app-table
-                class="tableComponentInDetailView"
-                [element]="item.value['1240']"
-                [columnData]="tableData"
-                [columns]="item.value['1240'].childs"
-                [columnWidth]="columnWidth"
-                [printHeader]="true"
-                [viewMap]="viewMap"
-                [gridKey]="item.key"
-                [viewMapId]="viewMapId"
-                [sfgData]="sfgData"
-                [fullData]="item.value.fValue"
-                [appliedGroup]="sfgData.sfg_type === 'group'"
-              ></app-table>
-            </div>
-          </div> -->
         </div>
 
         <div
@@ -283,7 +261,7 @@
           "
         >
           <!-- {{ item.value["1240"].layout.y }} -->
-          <app-icon [element]="item.value['1240']"></app-icon>
+          <app-icon [element]="item.value['1240']" [magicModeEnabled]="magicModeEnabled"></app-icon>
         </div>
 
         <div
@@ -343,6 +321,7 @@
             class="filterHeight"
             [element]="item.value['1240']"
             [savedFilter]="keysWithOperators"
+            [isInsideTableCard]="isInsideTableCard"
           ></app-filter>
         </div>
 
@@ -569,7 +548,8 @@
           "
         >
           <app-toggle
-            [element]="item.value['1240']"
+            [element]="item.value"
+            [hideLabel]="true"
             [magicModeEnabled]="magicModeEnabled"
           ></app-toggle>
         </div>

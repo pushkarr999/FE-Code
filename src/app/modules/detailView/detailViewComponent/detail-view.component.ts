@@ -16,7 +16,7 @@ import {
   GridsterConfig,
 } from 'angular-gridster2';
 import { GridItemHTMLElement, GridStack, GridStackOptions } from 'gridstack';
-import { Subscription } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { SocketService } from 'src/app/core/realTimeService/socketService';
@@ -234,6 +234,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
 
     this.pageListener = this.commonService
       .getPageListener()
+      .pipe(
+        filter((element: any) => element == 0) // Filter only if detail page change is called
+      )
       .subscribe((data) => {
         this.viewMap = this.commonService.getViewDetails().viewMap;
         this.viewMapId = this.commonService.getViewDetails().viewMapId;

@@ -13,7 +13,7 @@ export class DeleteFilterModalComponent {
   ) {}
   // @Input() element!:any;
   modalType!: string;
-
+  removeRelation:boolean = false;
   btnElement = {
     name: 'Delete',
     key: 'deleteCurrentFilter',
@@ -33,6 +33,9 @@ export class DeleteFilterModalComponent {
   ngOnInit() {
     console.log('this.data', structuredClone(this.data));
     console.log('this.datapart2', structuredClone(this.data));
+    if(this.data.field && this.data.field == 'removeRelation'){
+      this.removeRelation = true
+    }
   }
 
   modalClose() {

@@ -63,24 +63,6 @@ export class ButtonComponent {
       this.overlayContainer.getContainerElement()
     );
     if (!this.isLoading) {
-      console.log('clicked..', item, this.resourceId);
-      // if (
-      //   this.overlayContainer &&
-      //   this.overlayContainer.getContainerElement()
-      // ) {
-      //   const overlayContainer = this.overlayContainer.getContainerElement();
-      //   const matPanel = this.renderer.selectRootElement(
-      //     '.mat-mdc-menu-panel',
-      //     true
-      //   );
-      //   console.log('Mat panel element ', matPanel);
-      //   if (matPanel) {
-      //     this.renderer.addClass(matPanel, 'margin-top-8px');
-      //   }
-      // }
-
-      // this.isLoading = !this.isLoading;
-
       this.isMenuOpen = !this.isMenuOpen;
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
@@ -98,15 +80,16 @@ export class ButtonComponent {
           this.commonService.setMenuOpen(false, null);
         }
       }
-      console.log('Menu trigger callCta isMenuOpen ', this.isMenuOpen);
-      console.log('Menu trigger callCta', this.menuTrigger);
+
       if (
+        item.edit && item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'closeMagic'
       ) {
         this.commonService.callCta(item);
       } else if (
+        item.edit && item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
         item.cta['click'].type == 1
@@ -124,6 +107,7 @@ export class ButtonComponent {
       }
       //! ADDED ELSE IF IN PLACE OF IF IT WAS CAUSING
       else if (
+        item.edit && item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'removeWidget'
@@ -133,6 +117,7 @@ export class ButtonComponent {
         this.commonService.callCta(item);
         console.log('Remove Widget Called');
       } else if (
+        item.edit && item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'addWidgetModalInDetail'
@@ -177,5 +162,9 @@ export class ButtonComponent {
   closeMenu() {
     this.isMenuOpen = !this.isMenuOpen;
     console.log('Menu trigger closeMenu', this.isMenuOpen);
+  }
+
+  isEditable(){
+    return (this.element.edit && !this.element.edit.isEditable)
   }
 }

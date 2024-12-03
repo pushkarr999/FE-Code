@@ -23,6 +23,7 @@ import IValueOptions from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { SeeMoreModalComponent } from '../seeMoreModal/seeMoreModal.component';
 import { MatDialog } from '@angular/material/dialog';
+import { arraysAreDifferent } from 'src/app/utilities/helpers';
 
 @Component({
   selector: 'app-dropdown',
@@ -80,18 +81,18 @@ export class DropdownComponent
 
   @ViewChild('dropdown') dropdown!: MatSelect;
   ngOnInit(): void {
-    console.log('dropdownvaluee', structuredClone(this.dropdownValue));
+    console.log('dropdownvaluee', structuredClone(this.dropdownValue),this.element);
     this.isDropdownValueArray = this.checkDropdownValueisArray();
 
     //setting fvalue count, isMultiple and dropdownApiLimit depeding on ftype
     if (
-      Array.isArray(this.element.fValue) &&
+      (Array.isArray(this.element.fValue) || this.element.fValue == null) &&
       (this.element.fType == 8 ||
         this.element.fType == 9 ||
         this.element.fType == 16)
     ) {
       this.isMultiple = true;
-      this.fValueCount = this.element.fValue.length;
+      this.fValueCount = this.element.fValue?.length;
       this.dropDownApiLimit = 6 - this.fValueCount;
 
       if (this.element.fType == 16)
@@ -103,9 +104,21 @@ export class DropdownComponent
       (typeof this.element.fValue == 'object' && this.element.fType == 7)
     ) {
       this.isMultiple = false;
+
       this.fValueCount = 1;
       this.dropDownApiLimit = 6 - this.fValueCount;
+      
+      //handling null fvalues 
+      if(this.element.fValue == null && this.element.fType == 7 && this.element.valueOptions && this.element?.valueOptions?.length == 0){
+        this.fValueCount = 0 
+        this.dropDownApiLimit = 6
+      }
+      if(this.element.fValue == null && this.element.fType == 4){
+        this.fValueCount = 0 
+        this.dropDownApiLimit = 6
+      }
 
+      
       if (this.element.fType == 4 && this.element.valueOptions) {
         this.totalCount = this.element.valueOptions?.length;
         this.showSeeMore = this.totalCount > 6;
@@ -259,10 +272,35 @@ export class DropdownComponent
     }
 
     //calculate unselected options on init for selection type
-    if (this.element.fType == 16 || this.element.fType == 4) {
+    if (this.element.fType == 16 || this.element.fType == 4 || this.element.fType == 0) {
       this.unselectedOptions = this.getUnselectedOptions();
     }
     console.log('dropdownvaluee2', structuredClone(this.dropdownValue));
+    //recalculating idnameMap
+    if (
+      ((Array.isArray(this.element.fValue) || this.element.fValue == null) && this.element.fType == 8) ||
+      this.element.fType == 9 ||
+      this.element.fType == 7
+    ) {
+      this.idNameMap = {};
+      this.element.valueOptions?.forEach((item: any) => {
+        this.idNameMap[item._id?item._id:item.key] = item.label;
+      });
+      console.log('mapid', this.idNameMap);
+    } else if (this.element.fType == 4 || this.element.fType == 16) {
+      this.idNameMap = {};
+      this.element.valueOptions?.forEach((item: any) => {
+        this.idNameMap[item.key] = item.label;
+      });
+      console.log('mapidd', this.idNameMap, this.element);
+    }
+    else if(this.element.fType == 0 ){
+      this.idNameMap = {};
+      this.element.valueOptions?.forEach((item: any) => {
+        this.idNameMap[item.key] = item.label;
+      });
+    }
+    
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -302,7 +340,7 @@ export class DropdownComponent
   }
 
   ngAfterViewInit() {
-    this.unselectedOptions = this.getUnselectedOptions();
+    // this.unselectedOptions = this.getUnselectedOptions();
   }
 
   //this calls read API for type o2m,m2o,m2m,related
@@ -475,7 +513,7 @@ export class DropdownComponent
               return item[this.keyToMap];
             });
           } else {
-            element.valueOptions = [];
+            // element.valueOptions = []; //not empyting valueoptions here because selected data might be already present
             this.isLoading = false;
             this.isDropdownLoaded = true;
             this.isError = true;
@@ -550,6 +588,11 @@ export class DropdownComponent
       });
     }
 
+    if(this.element.valueType == REV_VALUETYPE_ENUM['BOOLEAN']){
+      this.idFvalue = JSON.parse(this.idFvalue)
+      console.log('boolean value', this.idFvalue)
+    }
+
     this.element.fValue = event.value;
 
     //ngModel is binded on this
@@ -559,13 +602,13 @@ export class DropdownComponent
 
     //recalculating the id label map
     if (
-      (Array.isArray(event.value) && this.element.fType == 8) ||
-      this.element.fType == 9 ||
-      this.element.fType == 7
+      (this.element.fType != 4 && this.element.fType != 16 ) &&
+      (Array.isArray(this.element.fValue) || this.element.fValue == null) ||
+      (this.element.fType == 9 || this.element.fType == 7) 
     ) {
       this.idNameMap = {};
       this.element.valueOptions?.forEach((item: any) => {
-        this.idNameMap[item._id] = item.label;
+        this.idNameMap[item._id?item._id:item.key] = item.label;
       });
       console.log('mapid', this.idNameMap);
     } else if (this.element.fType == 4 || this.element.fType == 16) {
@@ -577,11 +620,14 @@ export class DropdownComponent
     }
 
     //recalculating the fvaluecount
+    if(this.element.fValue)
     this.fValueCount = this.element.fValue.length;
-    if (typeof this.element.fValue == 'string') this.fValueCount = 1;
+    if ((typeof this.element.fValue == 'string' || typeof(this.element.fValue) == 'object') && this.element.fValue != null){ this.fValueCount = 1;}
     //recalculating the unselected options
-    this.unselectedOptions = this.getUnselectedOptions();
-    console.log('changess', this.idFvalue);
+    console.log('changess', this.idFvalue,this.unselectedOptions,this.getUnselectedOptions());
+    this.unselectedOptions = this.getUnselectedOptions()
+    console.log(this.unselectedOptions, 'settingUnselected from change',this.getUnselectedOptions());
+    this.isDropdownValueArray = this.checkDropdownValueisArray()
     this.onChange(this.idFvalue);
   }
 
@@ -605,7 +651,7 @@ export class DropdownComponent
     ) {
       this.idNameMap = {};
       input.forEach((item: any) => {
-        this.idNameMap[item._id] = item.name;
+        this.idNameMap[item._id?item._id:item.key] = item.name;
       });
     } else if (
       (input && Array.isArray(input) && this.element.fType == 16) ||
@@ -658,6 +704,7 @@ export class DropdownComponent
       } else {
         this.dropdownValue = input;
       }
+      this.unselectedOptions = this.getUnselectedOptions()
       console.log(
         '[TYPE OF]',
         this.dropdownValue,
@@ -678,7 +725,53 @@ export class DropdownComponent
   openSeeMoreModal(select: MatSelect) {
     select.close();
 
+    //recalculating idnameMap
+    if (
+      ((Array.isArray(this.element.fValue) || this.element.fValue == null) && this.element.fType == 8) ||
+      this.element.fType == 9 ||
+      this.element.fType == 7
+    ) {
+      this.idNameMap = {};
+      this.element.valueOptions?.forEach((item: any) => {
+        this.idNameMap[item._id?item._id:item.key] = item.label;
+      });
+      console.log('mapid', this.idNameMap);
+    } else if (this.element.fType == 4 || this.element.fType == 16) {
+      this.idNameMap = {};
+      this.element.valueOptions?.forEach((item: any) => {
+        this.idNameMap[item.key] = item.label;
+      });
+      console.log('mapidd', this.idNameMap, this.element);
+    }
+
+    const valueMap = new Map<any,any>();
+
+    // this.fvalueCopy.forEach((item:any) => valueMap.set(item.key?item.key:item._id, item.label?item.label:item.name));
+    // this.element.fValue.forEach((item:any) => valueMap.set(item.key?item.key:item._id, item.label?item.label:item.name));
+    // console.log('mappppp',valueMap,valueMap.values(),this.fvalueCopy,this.element.fValue)
+
+    if(this.fvalueCopy?.length>0 && this.element?.fValue?.length>0 && arraysAreDifferent(this.fvalueCopy,this.element.fValue)){
+    console.log('changedFvaluecopybefore',this.fvalueCopy, structuredClone(this.element.fValue))
+    if(this.fvalueCopy.length > 0 && typeof(this.fvalueCopy[0])=='object'){
+      this.element.fValue = [...this.fvalueCopy.slice(0, 6).filter((item:any) => this.element.fValue.includes(item._id)), ...this.fvalueCopy.slice(6)];
+    }
+    if(this.fvalueCopy.length > 0 && typeof(this.fvalueCopy[0])=='string'){
+      this.element.fValue = [...this.fvalueCopy.slice(0, 6).filter((item:any) => this.element.fValue.includes(item)),...this.fvalueCopy.slice(6)];
+    }
+    console.log('changedFvaluecopy', this.element.fValue, this.fvalueCopy[0],typeof(this.fvalueCopy[0]),typeof(this.fvalueCopy[0])=='string',typeof(this.fvalueCopy[0]) =='object')
+    }
+
+
+    //recalculating fvalueCount
+    if(this.element.fValue)
+      this.fValueCount = this.element.fValue.length;
+      if ((typeof this.element.fValue == 'string' || typeof(this.element.fValue) == 'object') && (this.element.fType == 7 || this.element.fType == 4) && this.element.fValue != null) this.fValueCount = 1;
+      
+
+
+
     let data = {
+      fValueCopy: this.fvalueCopy,
       fValueMap: this.idNameMap,
       fValue: this.element.fValue,
       fType: this.element.fType,
@@ -686,6 +779,7 @@ export class DropdownComponent
       valueOptions: this.element.valueOptions,
       apiInput: this.apiInput,
       isMultiple: this.isMultiple,
+      totalCount: this.totalCount
     };
     console.log('seemore');
     if (!this.magicModeEnabled) {
@@ -697,20 +791,49 @@ export class DropdownComponent
       });
 
       openDialog.afterClosed().subscribe((result) => {
-        if (result != null) {
-          console.log(result, 'final data in dropdown');
-          this.dropdownValue = result;
-          this.idFvalue = { key: result, label: 'STS Slave 1' };
-          this.element.valueOptions?.push({
-            key: result,
-            name: 'STS Slave 1',
-            _id: result,
-          });
-          this.element = structuredClone(this.element);
-          this.element = { ...this.element };
-          this.onChange(result);
+          if(result != null){
+          console.log(result,'final data in dropdown');
+          this.dropdownValue = result.returnData
+          this.element.fValue = result.returnData
+          this.fvalueCopy = result.returnData
+          
+          //adding new valueoptions without duplication
+          if(this.element.valueOptions)
+          this.element.valueOptions = this.mergeArraysWithoutDuplicates(this.element?.valueOptions,result.valueOptions)
+          console.log('updatedvalueopts', this.element.valueOptions)
+
+          this.unselectedOptions = this.getUnselectedOptions()
+          
+          //recalculating idNameMap
+          if (
+            (this.element.fType != 4 && this.element.fType != 16 ) &&
+            (Array.isArray(this.element.fValue) || this.element.fValue == null) ||
+            (this.element.fType == 9 || this.element.fType == 7) 
+          ) {
+            this.idNameMap = {};
+            this.element.valueOptions?.forEach((item: any) => {
+              this.idNameMap[item._id?item._id:item.key] = item.label;
+            });
+            console.log('mapid', this.idNameMap);
+          } else if (this.element.fType == 4 || this.element.fType == 16) {
+            this.idNameMap = {};
+            this.element.valueOptions?.forEach((item: any) => {
+              this.idNameMap[item.key] = item.label;
+            });
+            console.log('mapidd', this.idNameMap, this.element);
+          }
+
+          // this.idFvalue={key:result,label:"STS Slave 1"}
+          // this.element.valueOptions?.push({key:result,name:"STS Slave 1",_id:result})
+          this.element = structuredClone(this.element)
+          this.element ={...this.element}
+          this.onChange(result.returnData);
         }
-      });
+        if(result == null || result == undefined){
+        }
+      })
+
+
     }
   }
 
@@ -797,7 +920,7 @@ export class DropdownComponent
     const selectedKeys = Array.isArray(this.dropdownValue)
       ? this.dropdownValue
       : [this.dropdownValue];
-    if (this.element.fType == 4 || this.element.fType == 16) {
+    if ((this.element.fType == 4 && this.element.valueType != REV_VALUETYPE_ENUM['BOOLEAN']) || this.element.fType == 16) {
       console.log(
         'selectedkeys',
         selectedKeys,
@@ -808,8 +931,29 @@ export class DropdownComponent
         )
       );
       return (this.element.valueOptions || [])
-        .filter((opt) => !selectedKeys.includes(String(opt[this.keyToMap])))
-        .slice(0, this.dropDownApiLimit);
+        .filter((opt) => !selectedKeys.includes(String(opt[this.keyToMap])));
+    } //for boolean
+    else if(this.element.fType == 0 || this.element.valueType == REV_VALUETYPE_ENUM['BOOLEAN']){
+      console.log(
+        'selectedkeysbool',
+        selectedKeys,
+        this.element.valueOptions,
+        this.dropDownApiLimit,
+        (this.element.valueOptions || []).filter(
+          (opt) => !selectedKeys.includes(Boolean(opt[this.keyToMap]))
+        )
+      );
+      if(typeof(selectedKeys[0])=='boolean'){
+        return (this.element.valueOptions || [])
+      .filter((opt) => !selectedKeys.includes(Boolean(opt[this.keyToMap])));
+      }
+      else if(typeof(selectedKeys[0])=='string'){
+        return (this.element.valueOptions || [])
+      .filter((opt) => !selectedKeys.includes(String(opt[this.keyToMap])));
+      }
+      else{
+        return []
+      }
     } else {
       return (this.element.valueOptions || []).filter(
         (opt) => !selectedKeys.includes(opt[this.keyToMap])
@@ -833,4 +977,16 @@ export class DropdownComponent
   isEditable() {
     return (this.element.edit && !this.element.edit.isEditable) as boolean;
   }
+
+  
+mergeArraysWithoutDuplicates<T extends { key: any }>(arr1: T[], arr2: T[]): T[] {
+    const map = new Map<any, T>();
+        for (const item of arr1) {
+        map.set(item.key, item);
+    }
+    for (const item of arr2) {
+        map.set(item.key, item);
+    }
+        return Array.from(map.values());
+}
 }

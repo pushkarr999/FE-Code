@@ -31,19 +31,21 @@
 
       <app-ui-builder
           *ngIf="gridstackPolicy && gridstackPolicy['header']"
-          style="height: 32px; width: 100%"
+          style="height: 48px; width: 100%"
           [bgColor]="'white'"
           [gridsterPolicy]="gridstackPolicy['header']"
+          [gridstackOptions]="gridstackHeaderOptions"
           [viewMap]="viewMap"
           [gridKey]="element._id || ''"
           [viewMapId]="viewMapId + 'tableCardHeader'"
-          [totalColumns]="12"
+          [totalColumns]="60"
           [autoHeight]="true"
+          [isInsideTableCard]="true"
       ></app-ui-builder>
 
       <app-ui-builder
           *ngIf="gridstackPolicy && gridstackPolicy['body']"
-          style="height: 32px; width: 100%"
+          style="height: calc(100% - 32px); width: 100%"
           [bgColor]="'white'"
           [gridsterPolicy]="gridstackPolicy['body']"
           [viewMap]="viewMap"
@@ -53,6 +55,7 @@
           [tableData]="tableData"
           [autoHeight]="true"
           [sfgData]="sfgData"
+          [isInsideTableCard]="true"
       ></app-ui-builder>
     </div>
   </div>

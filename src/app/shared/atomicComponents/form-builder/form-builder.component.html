@@ -172,7 +172,7 @@
                 item.isVisible &&
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'TIME_MENU'
-              " [element]="item" [menuTrigger]="menuTrigger" [formControlName]="item.key">
+              " [element]="item" [menuTrigger]="menuTrigger" [formControlName]="item.key" [parent]="'formBuilder'">
             </app-time-dropdown>
             <app-radio-button [formControlName]="item.key" [magicModeEnabled]="magicModeEnabled" [element]="item" *ngIf="
                 item.key &&
@@ -242,7 +242,11 @@
                   'TIME_PICKER'
               "></app-timepicker>
 
-            <app-toggle-chip [element]="item" [formControlName]="item.key" *ngIf="
+            <app-toggle-chip
+              [element]="item"
+              [formControlName]="item.key"
+              [magicModeEnabled]="magicModeEnabled"
+              *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&

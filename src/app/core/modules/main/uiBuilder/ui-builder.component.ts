@@ -79,6 +79,9 @@ export class UiBuilderComponent {
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
 
+  //signifies if it is inside table card
+  @Input() isInsideTableCard: boolean = false;
+
   @Input() bgColor!: string;
   VAL_REPRESENTATION: EnumInterface = VAL_REPRESENTATION;
   @Input() gridsterOptions!: GridsterConfig;
@@ -478,8 +481,7 @@ export class UiBuilderComponent {
         if (
           (view == 'detail' &&
             obj.element.id == 'components' &&
-            (id == '1' || id == '5')) ||
-          (obj.element.id == 'newFields' && id == '6')
+            (id == '1' || id == '5'))
         ) {
           let node: GridStackNode = obj.element.gridstackNode || {};
           node.w = 12;
@@ -693,7 +695,9 @@ export class UiBuilderComponent {
       });
 
     //This listener is for editing field and fieldView of selected element
-    this.selectedSubscription = this.commonService
+    //only allow if it is not inside table card
+    if(!this.isInsideTableCard){
+      this.selectedSubscription = this.commonService
       .getSelectedElement()
       .pipe(
         filter((elementKey: GridTypeInterface) => {
@@ -828,7 +832,9 @@ export class UiBuilderComponent {
         }
       });
 
-    //! Code to handle dynamic height of tabs, need to implement when tabs are changing
+  
+    }
+      //! Code to handle dynamic height of tabs, need to implement when tabs are changing
     this.changeTabHeightSubscription = this.commonService
       .getChangetabHeight()
       .subscribe((telement) => {
@@ -908,6 +914,10 @@ export class UiBuilderComponent {
               disableDrag:
                 this.magicModeEnabled && !this.tabContainer ? false : true,
               disableResize: true,
+              column:
+                this.gridstackOptions !== undefined
+                  ? this.gridstackOptions.column
+                  : 12,
               cellHeight:
                 this.gridstackOptions !== undefined
                   ? this.gridstackOptions.cellHeight
@@ -2502,7 +2512,7 @@ export class UiBuilderComponent {
   }
 
   selectItem(item: string, id: string = '', event?: any) {
-    if (event != undefined) event.stopPropagation();
+    if (event != undefined && !this.isInsideTableCard) event.stopPropagation();
     console.log('Selected item ', item);
     const presetElement = this.commonService.getSelectedElementKey();
     const element = document.getElementById(

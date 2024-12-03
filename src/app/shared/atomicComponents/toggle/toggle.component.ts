@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input,SimpleChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -20,11 +20,13 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class ToggleComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
+  @Input() hideLabel!: boolean;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel = '';
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
+    console.log('$toggleOnInit ',this.element);
     // this.commonService.setCanvasState(this.element.key as string,false)
     // if (!this.element.label?.endsWith(' ')) {
     //   this.element.label += ' ';
@@ -32,36 +34,40 @@ export class ToggleComponent implements ControlValueAccessor {
     // }
 
     //!WHAT WAS THIS USED FOR
-    // let toggleValue = this.commonService.getCanvasState(
-    //   this.element.key as string
-    //   );
-    //   console.log('$toggle element ', this.element.fValue);
-    // if (!isNotPresent(toggleValue)) {
-    //   this.element.fValue = toggleValue;
-    // }
+    let toggleValue = this.commonService.getCanvasState(
+      this.element.key as string
+      );
+      console.log('$toggle element ', this.element.fValue);
+    if (!isNotPresent(toggleValue)) {
+      this.element.fValue = toggleValue;
+    }
 
     //Set the value of caption label
-    if (this.element['1240'] && !!this.element['1240'].visibility) {
-      const visibility = this.element['1240'].visibility;
-      const valueOptions = this.element.valueOptions || [
-        { key: true, label: 'True' },
-        { key: false, label: 'False' },
-      ];
-      const isCaptionVisible =
-        visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
-        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+      if (this.element['1240'] && !!this.element['1240'].visibility) {
+        const visibility = this.element['1240'].visibility;
+        const valueOptions = this.element.valueOptions || [
+          { key: true, label: 'True' },
+          { key: false, label: 'False' },
+        ];
+        const isCaptionVisible =
+          visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
+          visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
 
-      if (isCaptionVisible) {
-        const trueOption = valueOptions.find((option) => option.key == true);
-        const falseOption = valueOptions.find((option) => option.key == false);
+        if (isCaptionVisible) {
+          const trueOption = valueOptions.find((option) => option.key == true);
+          const falseOption = valueOptions.find((option) => option.key == false);
 
-        if (this.element.fValue) {
-          this.captionLabel = trueOption?.label ?? 'True';
-        } else {
-          this.captionLabel = falseOption?.label ?? 'False';
+          if (this.element.fValue) {
+            this.captionLabel = trueOption?.label ?? 'True';
+          } else {
+            this.captionLabel = falseOption?.label ?? 'False';
+          }
         }
       }
-    }
+  }
+  ngOnChanges(changes: SimpleChanges){
+    console.log('$TOGGLE CHANGES', changes,this.element); 
+    this.element.fValue=this.element.fValue
   }
   valueChanged(value: boolean) {
     this.element.fValue = value;
@@ -92,6 +98,27 @@ export class ToggleComponent implements ControlValueAccessor {
 
   writeValue(input: any) {
     this.element.fValue = input;
+    if (this.element['1240'] && !!this.element['1240'].visibility) {
+      const visibility = this.element['1240'].visibility;
+      const valueOptions = this.element.valueOptions || [
+        { key: true, label: 'True' },
+        { key: false, label: 'False' },
+      ];
+      const isCaptionVisible =
+        visibility === VISIBILITY_ENUM.LABEL_WITH_VALUE_AND_CAPTION ||
+        visibility === VISIBILITY_ENUM.VALUE_WITH_CAPTION;
+
+      if (isCaptionVisible) {
+        const trueOption = valueOptions.find((option) => option.key == true);
+        const falseOption = valueOptions.find((option) => option.key == false);
+
+        if (this.element.fValue) {
+          this.captionLabel = trueOption?.label ?? 'True';
+        } else {
+          this.captionLabel = falseOption?.label ?? 'False';
+        }
+      }
+    }
   }
   onChange = (input: any) => {
     setTimeout(() => {

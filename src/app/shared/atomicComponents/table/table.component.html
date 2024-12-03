@@ -32,7 +32,7 @@
 >
   <div
     [id]="element._id + gridKey + 'tableBorder'"
-    [ngClass]="magicModeEnabled ? 'listViewListMagic' : 'listViewListNormal'"
+    [ngClass]="magicModeEnabled && !isInsideTableCard ? 'listViewListMagic' : 'listViewListNormal'"
     [ngStyle]="{
       'overflow-y':
         emptyTable || isLoading
@@ -66,7 +66,7 @@
       <div
         class="grid-stack-item tableColumns"
         [ngClass]="
-          magicModeEnabled && column.value.key !== 'check' && !itemSelected
+          magicModeEnabled && column.value.key !== 'check' && !itemSelected && !isInsideTableCard
             ? 'hoverClass'
             : ''
         "
@@ -80,6 +80,7 @@
         [attr.gs-id]="column.value.fieldviews_id"
         [attr.gs-min-w]="column.value.key !== 'check' ? minWidthOfTable : 3"
         [attr.gs-max-w]="maxWidthOfTable"
+        [attr.gs-no-resize]="isInsideTableCard"
       >
         <ng-container *ngIf="column.value">
           <div
@@ -287,7 +288,7 @@
     </div>
   </div>
 
-  <div class="tableSelect" *ngIf="magicModeEnabled">
+  <div class="tableSelect" *ngIf="magicModeEnabled && !isInsideTableCard">
     <!-- <mat-icon
       class="listViewSelect"
       (click)="openTableProperties(element)"

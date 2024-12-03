@@ -53,6 +53,7 @@ label: visibility != 0, -->
           : ''
       "
       >{{ item.name }}
+      </label>
       <span
         *ngIf="
           item.name &&
@@ -63,12 +64,15 @@ label: visibility != 0, -->
             item[1240].visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
             (item.visibility !== undefined &&
-              item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
-        "
+              item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))"
+          style="font-size: 12px;
+          display: flex;
+          align-items: center;
+          padding-right: 4px;"
       >
         :
-      </span></label
-    ><mat-icon
+      </span>
+      <mat-icon
       *ngIf="
         element &&
         element.name &&

@@ -110,6 +110,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   @Input() fullData: any;
   @Input() appliedGroup = false;
   @Input() calledFromTableGroupby = false;
+  @Input() isInsideTableCard = false;
 
   showHiddenElements: boolean = false;
   resizeClone!: FieldInterface;
@@ -226,10 +227,6 @@ export class TableComponent implements OnChanges, AfterViewInit {
     );
     let emptySpace = document.getElementById('emptyTableSpace');
 
-    if (!this.magicModeEnabled && toggle) {
-      // this.updateX(this.checkKey, -this.emptyColumnsInTable, 'magic');
-    }
-
     if (element) {
       if (this.grid) {
         this.grid.destroy(false); // Destroy the existing GridStack instance to reinitialize
@@ -253,12 +250,12 @@ export class TableComponent implements OnChanges, AfterViewInit {
           }
         });
 
-        if (this.totalColumnsInTable < 60) {
-          this.totalColumnsInTable = 60;
-        }
+        // if (this.totalColumnsInTable < 60) {
+        //   this.totalColumnsInTable = 60;
+        // }
         // this.totalColumnsInTable = 100;
         let widthScroll = Math.ceil(
-          ((this.magicModeEnabled
+          ((this.magicModeEnabled && !this.isInsideTableCard
             ? this.maxColumnsInTable
             : this.totalColumnsInTable) *
             width) /
@@ -268,7 +265,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.rowOptions = {
           staticGrid: false,
           animate: false,
-          column: this.magicModeEnabled
+          column: this.magicModeEnabled && !this.isInsideTableCard
             ? this.maxColumnsInTable
             : this.totalColumnsInTable,
           handle: '.drag',
@@ -298,7 +295,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.gridInitialized = true;
 
         //Calculate the width for empty space
-        if (this.magicModeEnabled) {
+        if (this.magicModeEnabled && !this.isInsideTableCard) {
           setTimeout(() => {
             this.cellWidth = this.grid.cellWidth();
             let totalOccupied =
@@ -361,64 +358,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
           this.gridstackBlockEventListeners();
         }
 
-        if (this.magicModeEnabled) {
-          this.updateX(this.checkKey, this.emptyColumnsInTable, 'magic');
-        }
         console.log('Table Gridstack', this.grid, widthScroll);
       }
     }
-  }
-
-  updateX(id: string, stepSize: number, event: string) {
-    // this.grid.batchUpdate(true);
-    // let increaseBy = 1;
-    // let resizeEventX = this.previousStateOfGridHashMapForResize[id]?.x;
-    // let index = 1;
-    // console.log('Position of last column', increaseBy * stepSize);
-    // for (let item of this.sortedPreviousStateOfGridHashMapForResize) {
-    //   console.log('This is the keys', item);
-    //   let currentX = this.previousStateOfGridHashMapForResize[item].x;
-    //   if (currentX > resizeEventX) {
-    //     if (event == 'magic') {
-    //       this.grid.update(this.previousStateOfGridHashMapForResize[item].el, {
-    //         x: currentX + stepSize * index,
-    //         w: this.previousStateOfGridHashMapForResize[item].w,
-    //         minW: index == 0 ? 3 : this.minWidthOfTable,
-    //         maxW: this.maxWidthOfTable,
-    //       });
-    //       this.previousStateOfGridHashMapForResize[item].x =
-    //         currentX + stepSize * index;
-    //       index += 1;
-    //     } else {
-    //       this.grid.update(this.previousStateOfGridHashMapForResize[item].el, {
-    //         x: currentX + stepSize,
-    //         w: this.previousStateOfGridHashMapForResize[item].w,
-    //         minW: index == 0 ? 3 : this.minWidthOfTable,
-    //         maxW: this.maxWidthOfTable,
-    //       });
-    //       this.resizedItems[
-    //         this.previousStateOfGridHashMapForResize[item].id
-    //       ] = 1;
-    //       this.previousStateOfGridHashMapForResize[item].x =
-    //         currentX + stepSize;
-    //     }
-    //   }
-    // }
-    // console.log('Entered if', this.previousStateOfGridHashMapForResize);
-    // if (event != 'magic') {
-    //   let emptySpace = document.getElementById('emptyTableSpace');
-    //   let emptyColumn = document.getElementById('emptyColumn');
-    //   if (emptySpace && emptyColumn) {
-    //     let width = emptySpace.offsetWidth;
-    //     let colWidth = emptyColumn?.offsetWidth;
-    //     width = width - stepSize * this.cellWidth;
-    //     colWidth = colWidth + stepSize * this.cellWidth;
-    //     if (width < this.cellWidth) width = 0;
-    //     this.renderer.setStyle(emptySpace, 'width', `${width}px`);
-    //     this.renderer.setStyle(emptyColumn, 'width', `${colWidth}px`);
-    //   }
-    // }
-    // this.grid.batchUpdate(false);
   }
 
   //this function checks if there are overlaps or extra gaps after resizing
@@ -1398,7 +1340,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log('TABLE INIT ', this.dataSource.data);
 
     //This listener is for editing field and fieldView of selected element
-    this.selectedSubscription = this.commonService
+    if(!this.isInsideTableCard){
+      this.selectedSubscription = this.commonService
       .getSelectedElement()
       .subscribe((elementKey: GridTypeInterface) => {
         const preSelectedElement = this.commonService.getSelectedElementKey();
@@ -1659,8 +1602,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.renderer.setStyle(element, 'border', 'none');
         }
       });
-
-    // this.commonService.getApplyFilterListener().subscribe((obj: any) => {
+    }
+     // this.commonService.getApplyFilterListener().subscribe((obj: any) => {
     //   this.setGridsterOptions();
     //   this.initializeGridStack();
     // });
@@ -1768,7 +1711,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       if (element && borderElement) {
         let width = borderElement.offsetWidth - 6;
         let widthScroll = Math.ceil(
-          ((this.magicModeEnabled
+          ((this.magicModeEnabled && !this.isInsideTableCard
             ? this.maxColumnsInTable
             : this.totalColumnsInTable) *
             width) /
@@ -1778,7 +1721,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
         this.renderer.setStyle(element, 'width', `${widthScroll}px`);
 
-        if (this.magicModeEnabled) {
+        if (this.magicModeEnabled && !this.isInsideTableCard) {
           setTimeout(() => {
             this.cellWidth = this.grid.cellWidth();
             let totalOccupied =
@@ -1872,12 +1815,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
         console.log('Filtered ids ', filteredIds, 'affected ', column);
         if (column.affectee) {
           // applyAffectee(column.affectee as Array<string>, this.commonService);
+          console.log("Data is here of affectee");
           for (let aff of column.affectee) {
             if (
               !!aff &&
               !!aff.action &&
               aff.action.includes(AFFECTED_ACTION['onClick'])
             ) {
+              
               this.commonService.setApplyAffectee(aff);
             }
           }
@@ -2615,8 +2560,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
   currentTarget!: HTMLElement;
 
   selectItem(item: string, event: any) {
+    if(!this.isInsideTableCard)
     event.stopPropagation();
-    if (this.magicModeEnabled) {
+    if (this.magicModeEnabled && !this.isInsideTableCard) {
       if (item !== undefined) {
         console.log('Table is selected');
         this.commonService.setSelectedElement({

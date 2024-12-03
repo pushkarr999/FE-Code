@@ -30,17 +30,33 @@
   border-radius: 1rem;
   padding: 0rem 0.75rem;
   background-color: var(--chip-background-color);
-  height: 100%;
+  height: 24px;
   overflow: hidden;
   width: auto;
   font-size: var(--chip-font-size);
   font-weight: var(--chip-font-weight);
   line-height: var(--chip-line-height);
+  user-select: none;
+  -webkit-user-select: none; /* For Safari */
+  -moz-user-select: none; /* For Firefox */
+  -ms-user-select: none; /* For Internet Explorer */
 }
 
 .custom-boolean-chip:hover {
   background-color: var(--chip-hover-color);
   cursor: pointer;
+}
+.custom-boolean-chip:active {
+  background-color: #e9ecef;
+  cursor: pointer;
+}
+.disabled:hover{
+  background-color: var(--chip-background-color);
+  cursor: default;
+}
+.disabled:active{
+  background-color: var(--chip-background-color);
+  cursor: default;
 }
 
 .operator {
@@ -54,14 +70,15 @@
 
 p {
   display: contents;
+  color: #6c757d;
 }
 
 .container {
   display: flex;
-  min-width: 26.5ch;
+  min-width: 19ch;
   // max-width: 26.5ch;
   // justify-content: space-between;
-  align-items: start;
+  align-items: center;
   .Label {
     // position: fixed;
     font-size: 0.75rem;
@@ -71,10 +88,11 @@ p {
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+    max-width: 160px;
   }
 }
 
 .labelAndIcon {
   display: flex;
-  min-width: 179px;
+  min-width: 19ch;
 }

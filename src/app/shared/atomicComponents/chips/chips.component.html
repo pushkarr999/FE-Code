@@ -22,7 +22,8 @@
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
       >{{ element.name }}
-      <span style="width: 1rem; align-items: end; position: relative"> </span>
+      </label>
+      <!-- <span style="width: 1rem; align-items: end; position: relative"> </span> -->
       <span
         *ngIf="
           element.name &&
@@ -34,12 +35,14 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
             (element.visibility !== undefined &&
               element.visibility ==
-                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
-        "
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))"
+        style="font-size: 12px;
+        display: flex;
+        align-items: center;
+        padding-right: 4px;"
       >
         :
-      </span></label
-    >
+      </span>
     <mat-icon
       *ngIf="
         element &&

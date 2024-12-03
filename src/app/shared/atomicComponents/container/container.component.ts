@@ -19,6 +19,7 @@ import {
   NOT_ALLOWED_PLACEHOLDER,
   VAL_REPRESENTATION,
   VISIBILITY_ENUM,
+  rowsBasedOnValRepresentation,
 } from 'src/app/utilities/constants/constants';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -98,6 +99,8 @@ export class ContainerComponent {
     //},
   };
   collection!: string;
+  isTableCardDragged: boolean = false;
+  changedItems: any;
 
   constructor(
     private commonService: CommonService,
@@ -505,6 +508,7 @@ export class ContainerComponent {
         const newClassName = 'grid-stack-placeholder';
         let newClassStyles = '';
 
+        this.changedItems = {}
         if (element && !(id == '1' && obj.element.id == 'components')) {
           //Mouse over/leave event
           const mouseOverHandler = (event: MouseEvent) =>
@@ -542,6 +546,25 @@ export class ContainerComponent {
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
+
+        //remembers if table card was dragged
+        if (((id == '6' || id == '8') && obj.element.id == 'newFields') || (obj.element.id == 'components' && id == '5')) {
+          this.isTableCardDragged = true;
+        }
+        else{
+          this.isTableCardDragged = false;
+        }
+
+        // //!THIS SETS THE NODE WIDTH IN CASE OF DETAIL VIEW(Tab drag drop functionality)
+        if (
+          (
+            obj.element.id == 'components' &&
+            (id == '1' || id == '5')) ||
+          (obj.element.id == 'newFields' && (id == '6' || id == '8'))
+        ) {
+          let node: GridStackNode = obj.element.gridstackNode || {};
+          node.w = 12;
+        }
 
         this.previousStateOfGrid = this.grid.getGridItems().map((item) => ({
           x: item.getAttribute('gs-x'),
@@ -699,9 +722,20 @@ export class ContainerComponent {
             : '';
           changedItems[id] = node;
         });
+
+        let objectKeys = Object.keys(changedItems);
+        objectKeys.forEach((gridId:string) =>{
+          this.changedItems[gridId] = {
+            x: structuredClone(changedItems[gridId].x),
+            y: structuredClone(changedItems[gridId].y),
+            w: structuredClone(changedItems[gridId].w),
+            h: structuredClone(changedItems[gridId].h),
+            id: structuredClone(changedItems[gridId].id)
+          }
+        })
         if (
           !this.containerFieldChangeDueToIncorrectDrop &&
-          !this.containerFieldChangeDueMagicModeToggle
+          !this.containerFieldChangeDueMagicModeToggle && !this.isTableCardDragged
         ) {
           this.containerFieldChanged(changedItems);
         } else {
@@ -709,7 +743,7 @@ export class ContainerComponent {
         }
         console.log(
           'Changed Items in container',
-          changedItems,
+          structuredClone(this.changedItems),
           this.containerFieldChangeDueMagicModeToggle,
         );
         setTimeout(() => {
@@ -786,7 +820,8 @@ export class ContainerComponent {
               action: 'create',
             };
 
-            if (id == '6') {
+            //add a table for many to many, one to many and table component
+            if (((id == '6'|| id == '8') && dropId == 'newFields') || (dropId == 'components' && id == '5')) {
               console.log('Add This Table');
               this.addTable(id, dropId, newWidget);
             } else {
@@ -838,6 +873,8 @@ export class ContainerComponent {
         this.renderer.appendChild(this.grid.el, styleElement);
 
         this.dynamicallyAddedStyle = styleElement;
+
+        this.changedItems = {}
         // this.commonService.setWidgetDragStart(event, el);
       });
       this.grid.on('dragstop', (event: Event, el: GridItemHTMLElement) => {
@@ -1059,171 +1096,6 @@ export class ContainerComponent {
     let maxHeight: number;
     let maxHeight0: number = 0;
     let maxHeight1: number = 0;
-    // let allGridItems = this.grid.getGridItems().reduce(
-    //   (acc, item) => {
-    //     const gridItem = {
-    //       x: parseInt(item.getAttribute('gs-x') || '1'),
-    //       y: parseInt(item.getAttribute('gs-y') || '1'),
-    //       h: parseInt(item.getAttribute('gs-h') || '1'),
-    //       id: item.id,
-    //       w: parseInt(item.getAttribute('gs-w') || '1'),
-    //       el: item,
-    //     };
-    //     if (gridItem.id) acc[gridItem.id] = gridItem;
-    //     return acc;
-    //   },
-    //   {} as { [key: string]: any },
-    // );
-
-    // console.log('These are all the grid items', allGridItems);
-
-    // let objectKeys0 = Object.keys(allGridItems)
-    //   .filter((key) => allGridItems[key].x == 0) // Filter keys with layout.x === 0
-    //   .sort((a, b) => {
-    //     const valueA = allGridItems[a].y;
-    //     const valueB = allGridItems[b].y;
-    //     return valueA - valueB;
-    //   });
-
-    // let objectKeys1 = Object.keys(allGridItems)
-    //   .filter((key) => (allGridItems[key].x == 1 || allGridItems[key].w == 2)) // Filter keys with layout.x === 1
-    //   .sort((a, b) => {
-    //     const valueA = allGridItems[a].y;
-    //     const valueB = allGridItems[b].y;
-    //     return valueA - valueB;
-    //   });
-
-    // //check if all the y are unique and they do no overlap
-    // let newPositions = {};
-    // let isOverLap = false;
-
-    // //make sure the first element has y of 0
-    // if (objectKeys0.length > 0) {
-    //   let firstElementLayout = allGridItems[objectKeys0[0]];
-    //   let firstElementChilds = this.child[objectKeys0[0]][1240].childs || {};
-    //   let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
-
-    //   let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
-
-    //   maxHeight0 += firstElementHeight;
-
-    //   if (
-    //     (firstElementLayout.y != 0 ||
-    //     firstElementLayout.h != firstElementHeight) && 
-    //     this.child[objectKeys0[0]][1240].valRepresentation != 44
-    //   ) {
-    //     isOverLap = true;
-    //     this.child[objectKeys0[0]][1240].layout.y = 0;
-    //     this.child[objectKeys0[0]][1240].layout.rows = firstElementHeight;
-    //     console.log('This is first element of x0', firstElementHeight);
-
-    //     changedItem[objectKeys0[0]] = {
-    //       x: 0,
-    //       y: 0,
-    //       w: allGridItems[objectKeys0[0]].w,
-    //       h: firstElementHeight,
-    //     };
-
-    //     allGridItems[objectKeys0[0]].x = 0;
-    //     allGridItems[objectKeys0[0]].y = 0;
-    //     allGridItems[objectKeys0[0]].h = firstElementHeight;
-    //   }
-    //   objectKeys0.forEach((key: string, ind) => {
-    //     if (ind != 0) {
-    //       let currentLayout = allGridItems[key];
-    //       let previousLayout = allGridItems[objectKeys0[ind - 1]];
-    //       let currentElementChilds =
-    //         this.child[objectKeys0[ind]][1240].childs || {};
-    //       let currentElementNumberOfChilds =
-    //         Object.keys(currentElementChilds).length;
-    //       let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
-    //       maxHeight0 += currentElementHeight;
-    //       if (
-    //         (currentLayout.y != previousLayout.y + previousLayout.h ||
-    //         currentLayout.h != currentElementHeight) && 
-    //         this.child[objectKeys0[0]][1240].valRepresentation != 44
-    //       ) {
-    //         isOverLap = true;
-    //         this.child[key][1240].layout.y =
-    //           previousLayout.y + previousLayout.h;
-    //         this.child[key][1240].layout.rows = currentElementHeight;
-    //         changedItem[objectKeys0[ind]] = {
-    //           x: 0,
-    //           y: previousLayout.y + previousLayout.h,
-    //           w: this.child[key][1240].layout.cols,
-    //           h: currentElementHeight,
-    //         };
-
-    //         allGridItems[objectKeys0[ind]].x = 0;
-    //         allGridItems[objectKeys0[ind]].x =
-    //           previousLayout.y + previousLayout.h;
-    //         allGridItems[objectKeys0[ind]].w = this.child[key][1240].layout.cols;
-    //         allGridItems[objectKeys0[ind]].h = currentElementHeight;
-    //       }
-    //     }
-    //   });
-    // }
-
-    // //make sure the first element has y of 0
-    // if (objectKeys1.length > 0) {
-    //   let firstElementLayout = allGridItems[objectKeys1[0]];
-    //   let firstElementChilds = this.child[objectKeys1[0]][1240].childs || {};
-    //   let firstElementNumberOfChilds = Object.keys(firstElementChilds).length;
-    //   let firstElementHeight = 2 * firstElementNumberOfChilds + 4;
-    //   maxHeight1 += firstElementHeight;
-    //   if (
-    //     (firstElementLayout.y != 0 ||
-    //     firstElementLayout.h != firstElementHeight) &&
-    //     this.child[objectKeys0[0]][1240].valRepresentation != 44
-    //   ) {
-    //     isOverLap = true;
-    //     this.child[objectKeys1[0]][1240].layout.y = 0;
-    //     this.child[objectKeys1[0]][1240].layout.rows = firstElementHeight;
-    //     changedItem[objectKeys1[0]] = {
-    //       x: 1,
-    //       y: 0,
-    //       w: allGridItems[objectKeys1[0]].w,
-    //       h: firstElementHeight,
-    //     };
-
-    //     allGridItems[objectKeys1[0]].x = 1;
-    //     allGridItems[objectKeys1[0]].y = 0;
-    //     allGridItems[objectKeys1[0]].h = firstElementHeight;
-    //   }
-    //   objectKeys1.forEach((key: string, ind) => {
-    //     if (ind != 0) {
-    //       let currentLayout = allGridItems[key];
-    //       let previousLayout = allGridItems[objectKeys1[ind - 1]];
-    //       let currentElementChilds =
-    //         this.child[objectKeys1[ind]][1240].childs || {};
-    //       let currentElementNumberOfChilds =
-    //         Object.keys(currentElementChilds).length;
-    //       let currentElementHeight = 2 * currentElementNumberOfChilds + 4;
-    //       maxHeight1 += currentElementHeight;
-    //       if (
-    //         (currentLayout.y != previousLayout.y + previousLayout.h ||
-    //         currentLayout.h != currentElementHeight) && 
-    //         this.child[objectKeys0[0]][1240].valRepresentation != 44
-    //       ) {
-    //         isOverLap = true;
-    //         this.child[key][1240].layout.rows = currentElementHeight;
-    //         this.child[key][1240].layout.y =
-    //           previousLayout.y + previousLayout.h;
-    //         changedItem[objectKeys1[ind]] = {
-    //           x: 1,
-    //           y: previousLayout.y + previousLayout.h,
-    //           w: this.child[key][1240].layout.cols,
-    //           h: currentElementHeight,
-    //         };
-    //         allGridItems[objectKeys1[ind]].x = 1;
-    //         allGridItems[objectKeys1[ind]].x =
-    //           previousLayout.y + previousLayout.h;
-    //         allGridItems[objectKeys1[ind]].h = currentElementHeight;
-    //       }
-    //     }
-    //   });
-    // }
-
     let changedKeys = Object.keys(changedItem);
     maxHeight = maxHeight0 >= maxHeight1 ? maxHeight0 : maxHeight1;
 
@@ -1250,10 +1122,15 @@ export class ContainerComponent {
         if (fieldViews['1240'].layout !== undefined) {
           fieldViews['1240'].layout.x = changedItem[key].x;
           fieldViews['1240'].layout.y = changedItem[key].y;
-          fieldViews['1240'].layout.rows = changedItem[key].h;
+          //-2 is for magic mode
+          fieldViews['1240'].layout.rows = changedItem[key].h - 2;
           fieldViews['1240'].layout.cols = changedItem[key].w;
         }
-
+        //add extra rows if table card was dropped
+        if(this.isTableCardDragged){
+          console.log("Adding Extra Rows now",this.isTableCardDragged);          
+          fieldViews['1240'].layout.y += rowsBasedOnValRepresentation[44].rows - 1;
+        }
         if (this.child[key].fieldviews_id != undefined) {
           changedData.push({
             view: { ...fieldViews },
@@ -1264,6 +1141,11 @@ export class ContainerComponent {
       }
     });
 
+    //reset this value to false after a timeout as forEach is async
+    setTimeout(() => {
+      this.isTableCardDragged = false
+    }, 1000);
+
     if (changedData.length > 0) {
       this.onChangeContainerItems(maxHeight, changedData);
     }
@@ -1271,7 +1153,7 @@ export class ContainerComponent {
 
   //This function is responsible for creating a new table
   addTable(inputId: string, dropId: string, droppedWidget: any) {
-    if (dropId == 'newFields' && inputId == '6') {
+    if ((dropId == 'newFields' && (inputId == '6' || inputId == '8'))) {
       const dialogRef = this.dialog.open(RelatedModalComponent, {
         height: '539px',
         width: '320px',
@@ -1290,7 +1172,6 @@ export class ContainerComponent {
           //dbConfig of actual table will be collection of related field
           let fieldData: any = [
             {
-              fType: 6,
               valueType: 8,
               relation: {},
               dbConfig: {
@@ -1323,10 +1204,21 @@ export class ContainerComponent {
               projectionKey: 'name',
               localKey: '_id',
             };
-            fieldData[0] = { ...fieldData[0], relation: relations };
+            fieldData[0] = { ...fieldData[0], relation: relations, fType: 6 };
 
             //!THIS WE HAVE TO CONFIRM
-            fieldData[1] = { ...fieldData[1], relation: relations };
+            fieldData[1] = { ...fieldData[1], relation: relations, fType: 6 };
+          }else if (result.buttonId == '8') {
+            const relations = {
+              source: result.object.key,
+              queryKey: '_id',
+              projectionKey: 'name',
+            };
+            fieldData[0].dbConfig.source = result.object.key;
+            fieldData[0] = { ...fieldData[0], relation: relations, fType: 8 };
+
+            //!THIS WE HAVE TO CONFIRM
+            fieldData[1] = { ...fieldData[1], relation: relations, fType: 8, valueType: 4 };
           }
 
           const userCredentials = this.commonService.getUserCredentials();
@@ -1344,6 +1236,47 @@ export class ContainerComponent {
           this.createFieldsForTable(apiData, 'table', droppedWidget);
         }
       });
+    } else if((dropId == 'components' && inputId == '5')){
+      let fieldData: any = [
+        {
+          valueType: 8,
+          relation: {},
+          dbConfig: {
+            source: this.collection,
+            idex: false,
+            dbType: 0,
+          },
+        },
+        {
+          fType: 100,
+          valueType: 3,
+          relation:{},
+          dbConfig: {
+            source: this.collection,
+            idex: false,
+            dbType: 0,
+          },
+        },
+      ];
+
+      //!do we need to insert typeId for o2m field
+      if (this.viewMapType !== undefined)
+      fieldData[1]['typeId'] = [this.viewMapType, '00000000'];
+      else fieldData[1]['typeId'] = ['00000000'];
+
+      const userCredentials = this.commonService.getUserCredentials();
+      const apiData: any = {
+        orgs_id: userCredentials.orgId,
+        action: 1,
+        users_id: userCredentials.userId,
+        roles_id: userCredentials.roleId,
+        data: fieldData,
+        viewMapId: this.viewMapId.substring(0, 8),
+        collection: 'fields',
+      };
+
+      this.commonService.setMagicModeLoaderListener(true);
+      this.createFieldsForTable(apiData, 'table', droppedWidget);
     }
   }
 
@@ -1385,7 +1318,7 @@ export class ContainerComponent {
       apiResult.forEach((data: any) => {
         if (data.data) {
           //this is a table
-          if (data.data.fType == 6) {
+          if (data.data.valueType == 8) {
             tableField = data.data;
             let viewObject = {
               '1240': {
@@ -1393,7 +1326,7 @@ export class ContainerComponent {
                 layout: {
                   x: 0,
                   y: 0,
-                  rows: 10,
+                  rows: 23,
                   cols: 12,
                 },
                 theme: {
@@ -1409,7 +1342,7 @@ export class ContainerComponent {
               name: data.data._id,
               view: viewObject,
             });
-          } else if (data.data.fType == 110) {
+          } else if (data.data.valueType == 3 || data.data.valueType == 4) {
             tableCardField = data.data;
             let viewObject = {
               '1240': {
@@ -1558,7 +1491,8 @@ export class ContainerComponent {
       };
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
-          this.commonService.changePage(0);
+          this.containerFieldChanged(this.changedItems);
+          // this.commonService.changePage(0);
           this.commonService.setMagicModeLoaderListener(false);
           this.snackBar.openFromComponent(
             ToasterComponent,

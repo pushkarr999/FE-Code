@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -6,9 +7,17 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   selector: 'app-toggle-chip',
   templateUrl: './toggle-chip.component.html',
   styleUrls: ['./toggle-chip.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: ToggleChipComponent,
+    },
+  ],
 })
-export class ToggleChipComponent {
-  @Input() element!: FieldInterface;
+export class ToggleChipComponent implements ControlValueAccessor{
+  @Input() element!: FieldInterface; 
+  @Input() magicModeEnabled!: boolean;
   captionLabel: string = '';
 
   VISIBILITY_ENUM = VISIBILITY_ENUM;
@@ -20,22 +29,7 @@ export class ToggleChipComponent {
       console.log('defaultvalset');
     }
 
-    //Set the value of caption label
-    if (this.element && this.element.fType == 0) {
-      const valueOptions = this.element.valueOptions || [
-        { key: true, label: 'True' },
-        { key: false, label: 'False' },
-      ];
-
-      const trueOption = valueOptions.find((option) => option.key == true);
-      const falseOption = valueOptions.find((option) => option.key == false);
-
-      if (this.element.fValue) {
-        this.captionLabel = trueOption?.label ?? 'True';
-      } else {
-        this.captionLabel = falseOption?.label ?? 'False';
-      }
-    }
+    this.setCaptions();
   }
 
   callCta(element: FieldInterface) {
@@ -45,9 +39,35 @@ export class ToggleChipComponent {
   }
 
   toggleChip(element: FieldInterface) {
-    //Set the value of caption label
+    if(!this.magicModeEnabled){
+      if (this.element && this.element.fType == 0)
+        this.element.fValue = !this.element.fValue;
+
+      this.setCaptions()
+      this.onChange(element.fValue)
+    }
+  }
+
+  writeValue(value: any): void {
+    console.log('writevalueboolean',value)
+    this.element.fValue = value;
+    this.setCaptions();
+    //set caption label accordingly
+  }
+  onChange = (input: any) => {
+    // setTimeout(() => {
+    //   this.commonService.callCta(this.element);
+    // }, 500);
+  };
+  registerOnChange(onChange: any) {
+    this.onChange = onChange;
+  }
+  registerOnTouched(onTouched: any) {    
+  }
+
+  //fucntion to set captions to call oninit,toggle and write value
+  setCaptions(){
     if (this.element && this.element.fType == 0) {
-      this.element.fValue = !this.element.fValue;
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },
         { key: false, label: 'False' },

@@ -7,14 +7,14 @@
     color: #6c757d;
     margin-right: 4px;
     white-space: nowrap;
-    width: 25ch;
-    max-width: 25ch;
-    min-width: 25ch;
+    // width: 25ch;
+    // max-width: 25ch;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
     height: 24px;
-    display: flex;
+    // display: flex;
+    max-width: 164px;
     // align-items: center;
   }
 }

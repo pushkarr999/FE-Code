@@ -1,5 +1,7 @@
 <div class="toggleContainer" [customStyle]="element">
-  <div class="labelAndIcon">
+  <div class="labelAndIcon" 
+  [ngClass]="hideLabel?'':'minWidthLabelAndIcon'"
+  >
     <label
       class="toggleLabel"
       for="element.name"
@@ -15,8 +17,9 @@
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
-      >{{ element.name
-      }}<span
+      >{{ element.name }}
+      </label>
+      <span
         class="colonSpace"
         *ngIf="
           element.name &&
@@ -28,12 +31,14 @@
             VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
             element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
             element[1240].visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
-        "
-      >
+              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])"
+              style="font-size: 12px;
+              display: flex;
+              align-items: center;
+              padding-right: 4px;" >
         :
-      </span></label
-    ><mat-icon
+      </span>
+      <mat-icon
       *ngIf="
         element.name &&
         element.help &&
@@ -52,7 +57,6 @@
       [customToolTip]="element.help"
     ></mat-icon>
   </div>
-
   <label
     class="switch"
     *ngIf="
@@ -78,16 +82,17 @@
   </label>
 
   <!-- this is for the caption -->
-  <label
-    class="toggleLabel"
-    *ngIf="
-      element &&
-      element[1240] &&
-      element[1240].visibility !== undefined &&
-      (element[1240].visibility ==
-        VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'] ||
-        element[1240].visibility == VISIBILITY_ENUM['VALUE_WITH_CAPTION'])
-    "
-    >{{ captionLabel }}</label
-  >
+  <div class="captions">
+    <label
+      class="toggleLabel"
+      *ngIf="
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'] ||
+          element[1240].visibility == VISIBILITY_ENUM['VALUE_WITH_CAPTION'])
+      "
+      >{{ captionLabel }}</label>
+  </div>
 </div>

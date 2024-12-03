@@ -73,7 +73,6 @@ export class DateTimePickerComponent implements ControlValueAccessor {
     console.log(
       'initiallll',
       this.element,
-      structuredClone(this.element.fValue)
     );
     let dateIntermediate: any;
     if (!this.element.fValue || this.element.fValue == null) {

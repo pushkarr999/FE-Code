@@ -78,7 +78,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   widgetData: any = {};
 
   viewMapListener: Subject<any> = new Subject<any>();
-  graphicDataListener: Subject<any> = new Subject<any>();
+  graphicDataListener!: any
   allFields: any;
   allFieldViews: any;
   graphicData: any;
@@ -110,7 +110,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         }
       });
 
-    // this.graphicDataListener =
+    this.graphicDataListener =
     this.commonService.getGraphicData().subscribe((data: any) => {
       console.log('GET GRAPHICDATA ', structuredClone(data));
 

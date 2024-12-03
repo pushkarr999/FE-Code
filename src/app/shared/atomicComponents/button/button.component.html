@@ -3,7 +3,7 @@
     element.childs == undefined &&
     (element.valRepresentation || element['1240'].valRepresentation)
   " class="buttonStyle" mat-flat-button (click)="callCta(element, $event, 'button')" [customStyle]="element"
-  [disabled]="element.disabled" color="primary" [ngClass]="[
+  [disabled]="isEditable() ? isEditable() : element.disabled" color="primary" [ngClass]="[
     ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButtonStroke' : '',
     ELEMENT_TYPES[elementType] === 'ICON_BUTTON' && !element.stroke
       ? 'noStroke'
@@ -19,6 +19,7 @@
     ] == 'MODAL_BUTTON'
       ? 'modalButton'
       : '',
+      isEditable() || element.disabled ? 'disabledButton' : '',
   ]">
   <mat-icon class="iconStyle" mat-icon-button [svgIcon]="element.fIcon" *ngIf="element.fIcon && !isLoading" [ngStyle]="{
       fill:
@@ -40,7 +41,7 @@
         ? 'button-text-color'
         : '',
       insideAccordion && !element.selected ? 'accordionButton' : '',
-      element.disabled ? 'disabledButton' : '',
+      isEditable() || element.disabled ? 'disabledButton' : '',
     ]">
     {{ element.name }}
   </p>

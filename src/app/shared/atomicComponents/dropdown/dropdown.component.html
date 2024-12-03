@@ -72,8 +72,8 @@
         [disabled]="!element.canEdit || magicModeEnabled || isEditable()" [(ngModel)]="dropdownValue"
         (opened)="callAPI(element)" (closed)="onClose()" (selectionChange)="selectionChange($event, element)"
         [placeholder]="
-          element.placeHolder != undefined ? element.placeHolder + '' : ''
-        " [multiple]="
+          element.placeHolder != undefined ? element.placeHolder + '' : '' "
+          [multiple]="
           element.fType == 6 ||
           element.fType == 8 ||
           element['1240'].valRepresentation == 39
@@ -84,6 +84,10 @@
           <mat-icon [svgIcon]="dropdownValue" style="width: 1rem; height: 1rem; min-width: 1rem !important">
           </mat-icon>
           {{ dropdownValue }}
+        </mat-select-trigger>
+
+        <mat-select-trigger *ngIf="!isDropdownValueArray && idNameMap[dropdownValue] == null">
+          --
         </mat-select-trigger>
 
         <!-- searchbar -->
@@ -105,28 +109,32 @@
             element.valueOptions && element['1240'].valRepresentation != 42
           " [ngClass]="!isDropdownLoaded ? 'hideOption' : ''">
           <!-- Show the selected options first -->
-          <!-- <ng-container *ngIf="dropdownValue"> -->
+          <ng-container *ngIf="dropdownValue">
           <!-- Handle single selection ftype -->
-          <!-- <mat-option 
+          <mat-option 
                 *ngIf="!isDropdownValueArray" 
                 [value]="dropdownValue"
               >
-                {{ idNameMap[dropdownValue] }}
-              </mat-option> -->
+                {{ idNameMap[dropdownValue] || '--' }}
+              </mat-option>
 
           <!-- Handle multiple selection ftype -->
-          <!-- <mat-option 
-                *ngFor="let selectedKey of (isDropdownValueArray ? dropdownValue : [])" 
-                [value]="selectedKey"
-              >
-                {{ idNameMap[selectedKey] }}
-              </mat-option>
-            </ng-container> -->
+           <div *ngFor="let selectedKey of (isDropdownValueArray ? dropdownValue : []); let j = index">
+              <mat-option 
+                  *ngIf=" j<6"
+                  [value]="selectedKey"
+                  >
+                  {{ idNameMap[selectedKey] }}
+                </mat-option>
+            </div>
+            </ng-container>
 
-          <div *ngFor="let data of element.valueOptions; let i = index">
+          <div *ngFor="let data of unselectedOptions; let i = index">
             <!-- {{data[keyToMap]}} -->
-            <mat-option [value]="data[keyToMap]" *ngIf="(data.label != '' || data.name != '') && i < 6">{{ data.label ||
-              data.name }}
+            <mat-option
+              [value]="element.valueType != 0 ? data[keyToMap]+'' : data[keyToMap] "
+              *ngIf="(data.label != '' || data.name != '') && i <  6 -(isDropdownValueArray? dropdownValue?.length : dropdownValue!= null? 1 : 0 )"
+              >  {{ data.label || data.name || '--' }}
             </mat-option>
           </div>
         </div>

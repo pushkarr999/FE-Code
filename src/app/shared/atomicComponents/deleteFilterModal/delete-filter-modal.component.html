@@ -1,12 +1,15 @@
 <div class="modalContainer">
   <div class="modalHeader">
-    <p>
+    <p *ngIf="!removeRelation">
       {{ data.key != "archiveAction" ? "Delete " : "Archive " }}
       {{
         data.key == "archiveAction" || data.key == "removeAction"
           ? "Record"
           : "Search"
       }}
+    </p>
+    <p *ngIf="removeRelation">
+      Remove Selected Relation?
     </p>
     <mat-icon
       class="authBackArrow close-icon"
@@ -15,7 +18,7 @@
     ></mat-icon>
   </div>
   <div class="modalBody">
-    <p>
+    <p *ngIf="!removeRelation">
       Are you sure you want to
       {{ data.key == "archiveAction" ? "archive" : "delete" }} this
       {{
@@ -23,6 +26,9 @@
           ? "Record"
           : "Search"
       }}?
+    </p>
+    <p *ngIf="removeRelation">
+      Are you sure you want to remove this relation?
     </p>
   </div>
   <div class="modalFooter">

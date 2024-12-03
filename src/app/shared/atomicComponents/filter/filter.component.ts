@@ -16,7 +16,7 @@ import {
   GridStackOptions,
 } from 'gridstack';
 import { GridstackComponent } from 'gridstack/dist/angular';
-import { BehaviorSubject, Subject, Subscription } from 'rxjs';
+import { BehaviorSubject, Subject, Subscription, filter } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VAL_REPRESENTATION } from 'src/app/utilities/constants/constants';
@@ -248,7 +248,180 @@ export class FilterComponent {
       'background-color': 'blue',
     },
   };
+  textBoxElement={
+    "1240": {
+        "valRepresentation": 11,
+        "visibility": 2,
+        "layout": {
+            "x": 0,
+            "y": 0,
+            "cols": 1,
+            "rows": 1
+        },
+        "theme": {
+            "font-weight": "400"
+        },
+        "canEdit": true,
+        "label": "sl_tm",
+        "name": "Slave TimeOut",
+        "visible": {
+            "isVisible": true,
+            "condition": {
+                "dependentField": [],
+                "expr": ""
+            }
+        },
+        "placeHolder": "Slave Timeout",
+        "fValue": 200,
+        "fType": 1,
+        "key": "sl_tm",
+        "_id": "00005026",
+        "fieldviews_id": "00005734",
+        "parent": "Modbus Settings",
+        "parentGridKey": "00005496",
+        "tempfValue": 200,
+        "edit": {
+            "isEditable": true,
+            "condition": {
+                "dependentField": [],
+                "expr": ""
+            }
+        },
+        "affectee": {}
+    },
+    "key": "sl_tm",
+    "fieldviews_id": "00005734",
+    "label": "sl_tm",
+    "_id": "00005026",
+    "valueType": 1,
+    "valueOptions": [],
+    "create": {
+        "canStore": true,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "edit": {
+        "isEditable": true,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "visible": {
+        "isVisible": true,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "onDelete": {
+        "dType": 4
+    },
+    "parsing": {
+        "ui2db": {
+            "dependentField": [],
+            "parsing": ""
+        },
+        "db2ui": {
+            "dependentField": [],
+            "parsing": ""
+        },
+        "device2db": {
+            "dependentField": [],
+            "parsing": ""
+        },
+        "db2device": {
+            "dependentField": [],
+            "parsing": ""
+        }
+    },
+    "expr": {
+        "user": "",
+        "sys": ""
+    },
+    "realTimeUpdate": true,
+    "read": {
+        "getSource": 0,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "copyValue": false,
+    "help": "Slave Timeout",
+    "typeId": [
+        "00000003"
+    ],
+    "relation": {
+        "source": null,
+        "localKey": "",
+        "queryKey": null,
+        "projectionKey": null
+    },
+    "dbConfig": {
+        "collectionType": false,
+        "primaryKey": "_id",
+        "source": "devices",
+        "dbType": 0,
+        "idex": false
+    },
+    "orgs_id": [
+        "00000001"
+    ],
+    "systemField": false,
+    "placeHolder": "Slave Timeout",
+    "logChanges": false,
+    "createdBy": "00000001",
+    "updatedBy": "00000001",
+    "state": 0,
+    "accessControl": false,
+    "access": {
+        "view": [],
+        "control": []
+    },
+    "parentId": [
+        0
+    ],
+    "value": [],
+    "isDefault": false,
+    "createdAt": "Tue Oct 15 2024 08:56:04 GMT+0000 (Coordinated Universal Time)",
+    "updatedAt": "Thu Oct 17 2024 12:05:52 GMT+0000 (Coordinated Universal Time)",
+    "chkv": {
+        "isValueCheck": false
+    },
+    "defv": {
+        "isDefault": false
+    },
+    "fType": 1,
+    "groups": [],
+    "name": "Slave TimeOut",
+    "reqv": {
+        "isRequired": false
+    },
+    "unqv": {
+        "isUnique": false
+    },
+    "updt": {
+        "updateSource": 1,
+        "sendToDevice": true,
+        "condition": {
+            "dependentField": [],
+            "expr": ""
+        }
+    },
+    "parsingDone": true,
+    "parent": "Modbus Settings",
+    "parentGridKey": "00005496",
+    "canEdit": true,
+    "isVisible": true,
+    "tempfValue": 200,
+    "fValue": 200,
+    "affectee": {}
+}
   @Input() isMagicModeEnabled: boolean = false;
+  @Input() isInsideTableCard: boolean = false;
   @Input() savedFilter!: {
     filterAndGroupBy: Array<string>;
     completeQuery: string;
@@ -334,6 +507,9 @@ export class FilterComponent {
     // this.getViewMap('00000009');
     this.pageListenerSubscription = this.commonService
       .getPageListener()
+      .pipe(
+        filter((element: any) => element == 0) // Filter only if filter page change is called
+      )
       .subscribe((page: number) => {
         console.log('Change page has been called');
 

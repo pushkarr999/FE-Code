@@ -561,6 +561,7 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   ];
   sortByFields!: any[];
   resourceId!: string | undefined;
+  collectionId!: string | undefined;
   dataInMagicNavBarSubscription!: Subscription;
   tableColumListenerSubscription!: Subscription;
   queryParamsSubscription!: Subscription;
@@ -985,6 +986,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         if (params['tabId'] != undefined) {
           this.paramsKey = params['tabId'];
         }
+
+        if (params['collectionId'] != undefined) {
+          this.collectionId = params['collectionId'];
+        }
       },
     );
 
@@ -1255,18 +1260,17 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             }
             if (
               this.router.url.includes('list?') &&
-              (element.field.key == 'check' || element.field.key == '_id')
+              (element.field.key == 'check' || element.field.key == '_id') && (this.paramsKey == this.collectionId)
             ) {
               this.disableDelete = true;
             } else {
               this.disableDelete = false;
             }
-
-            console.log('This is the field information', element);
-
-            if (element.field.systemField) {
+            
+            if((this.router.url.includes('list?') && (this.paramsKey != this.collectionId)) || element.field.systemField){
               this.disableFieldDeleteBtn = true;
-            } else {
+            }
+            else{
               this.disableFieldDeleteBtn = false;
             }
             //! OLD INPUT
@@ -1339,9 +1343,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 );
                 console.log('FIEDLVIEW ', structuredClone(editingField));
 
-                if (this.selectedElement.systemField) {
+                if((this.router.url.includes('list?') && (this.paramsKey != this.collectionId)) || element.field.systemField){
                   this.disableFieldDeleteBtn = true;
-                } else {
+                }
+                else{
                   this.disableFieldDeleteBtn = false;
                 }
 

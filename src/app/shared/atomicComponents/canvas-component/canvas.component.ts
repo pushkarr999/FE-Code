@@ -289,6 +289,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
       };
 
       console.log('Update this', fieldViewData);
+
       this.commonService.setGraphicData({ isLoading: true, data: null });
       this.backendService.updateAPI(fieldViewData).subscribe(
         (fieldViewResult: any) => {
@@ -301,7 +302,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
               'Update',
             ),
           );
-
+          
           this.commonService.setGraphicData({ isLoading: false, data: null });
 
           // this.onAddContainerItems(mainChangedItem)

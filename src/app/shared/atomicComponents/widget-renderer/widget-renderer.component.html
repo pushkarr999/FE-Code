@@ -16,6 +16,7 @@
     >
       <div
         class="grid-stack-content"
+        style="width: 100%;"
         *ngIf="
           item != undefined &&
           item['1240'] != undefined &&
@@ -78,6 +79,7 @@
         <app-time-dropdown
           [formControlName]="item['1240'].key"
           [element]="item"
+          [parent]="'widgetRenderer'"
          [resourceId]="widgetId"
           *ngIf="
             item.key &&
@@ -166,7 +168,7 @@
     }"
     [ngClass]="isCard ? 'cardBody' : ''"
   >
-    <ng-container *ngIf="!isCard">
+    <ng-container *ngIf="!isCard && !isUiBuilder">
       <ng-container
         *ngFor="let item of getObjectValues(element.body); let i = index"
       >
@@ -221,7 +223,7 @@
         </div>
       </ng-container>
     </ng-container>
-    <ng-container
+    <ng-container 
       *ngIf="isCard && widgetData?.series && widgetData?.series?.data"
     >
       <ng-container
@@ -289,6 +291,42 @@
       <ng-container *ngIf="widgetData?.series?.data?.length == 0">
         <div class="noDataFound">No Data Found</div>
       </ng-container>
+    </ng-container>
+    <ng-container *ngIf="isUiBuilder">
+       <ng-container
+        *ngFor="let item of getObjectValues(element.body); let i = index"
+      >
+        <div
+          class="grid-stack-item field"
+          [attr.gs-x]="item['1240'].layout"
+          [attr.gs-y]="item['1240'].layout.y"
+          [attr.gs-w]="item['1240'].layout.cols"
+          [attr.gs-h]="
+            calculateHeight(item['1240'].layout.rows, item._id + policy._id) ||
+            10
+          "
+          [attr.widgetId]="item._id + policy._id"
+          [attr.gs-id]="item.fieldviews_id"
+          [id]="item._id"
+          *ngIf="item && item['1240']"
+        >
+       
+          <app-toggle
+        
+          *ngIf="
+            item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible &&
+            VAL_REPRESENTATION[item['1240'].valRepresentation] == 'TOGGLE'
+          "
+          [formControlName]="item.key"
+          [magicModeEnabled]="false"
+          [element]="item['1240']"
+          [hideLabel]="true"
+        ></app-toggle>
+        </div>
+      </ng-container>
+      <!-- <app-ui-builder [gridsterPolicy]="element.body" style="position: relative;" ></app-ui-builder> -->
     </ng-container>
   </div>
 </div>

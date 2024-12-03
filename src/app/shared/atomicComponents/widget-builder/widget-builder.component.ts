@@ -67,14 +67,7 @@ export class WidgetBuilderComponent
   ngOnChanges(changes: SimpleChanges): void {
     console.log('Change triggered in widget builder ');
     this.loadData();
-    // const widgetCardIdFromGV$=this.commonService.getWidgetCardId().subscribe((widgetCardIdFromGV)=>{
-    //   console.log("widgetCard id in widget builder", widgetCardIdFromGV)
-    //   if(this.widgetCardId && widgetCardIdFromGV&& this.widgetCardId==widgetCardIdFromGV){
-    //     console.log("Ids matched in oninit")
-    //     setTimeout(() => {this.loadData(widgetCardIdFromGV)
-    //     },1000)
-    //   }
-    // })
+
   }
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ');
@@ -157,11 +150,13 @@ export class WidgetBuilderComponent
           this.isError=true
           throw new Error('Widget options undefined');
         } else {
+          console.log("Setting widget options, isError is false")
           this.widget?.dispose();
 
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = { ...this.option, animation: false };
           this.widget.setOption(this.option);
+          this.isError = false
         }
       } catch (error) {
         console.log('EROR:', error, this.widgetOptions);
@@ -349,7 +344,7 @@ export class WidgetBuilderComponent
         if (key === 'formatter' && typeof obj[key] === 'string') {
           try {
             // Unstringify the formatter function using eval
-            obj[key] = eval(`(${obj[key]})`);
+            obj[key] = eval(`(${obj[key]})`); 
           } catch (error) {
             console.error('Error unstringifying formatter:', error);
           }
@@ -358,7 +353,12 @@ export class WidgetBuilderComponent
         // If the value is an object, call the function recursively
         if (typeof obj[key] === 'object' && obj[key] !== null) {
           // console.log('$data ',obj[key]);
-          this.unstringifyFormatter(obj[key]);
+          try{
+
+            this.unstringifyFormatter(obj[key]);
+          }catch(e){
+            console.log('error while unstringifying ',e);
+          }
         }
       }
     }

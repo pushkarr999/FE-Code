@@ -20,12 +20,11 @@
       position: relative;
       .tableHeaderHC {
         display: flex;
-        height: 2rem;
-        width: calc(100% - 2rem);
+        height: 100%;
+        width: 100%;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
-        margin-inline: 1rem;
       }
   
       .tableTitleNew {

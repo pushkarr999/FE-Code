@@ -25,6 +25,24 @@ export class IconRegistryService {
       ),
     );
     this.iconRegistry.addSvgIcon(
+      'time',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/time.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'dateAndTime',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/dateAndTime.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
+      'multiSelection',
+      this.sanitizer.bypassSecurityTrustResourceUrl(
+        '../assets/images/multiSelection.svg', //svg resource
+      ),
+    );
+    this.iconRegistry.addSvgIcon(
       'singleCard',
       this.sanitizer.bypassSecurityTrustResourceUrl(
         '../assets/images/singleCard.svg', //svg resource
