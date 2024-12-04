@@ -302,7 +302,7 @@ export class CanvasComponent implements OnInit, OnDestroy, AfterViewInit {
               'Update',
             ),
           );
-          
+
           this.commonService.setGraphicData({ isLoading: false, data: null });
 
           // this.onAddContainerItems(mainChangedItem)

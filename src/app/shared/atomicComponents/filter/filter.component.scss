@@ -30,12 +30,10 @@
     background: #ffffff !important;
   }
 }
-.inputMenu{
- 
+.inputMenu {
   background-color: red;
-  
 }
-::ng-deep .inputMenu.mat-mdc-menu-panel{
+::ng-deep .inputMenu.mat-mdc-menu-panel {
   width: 678px;
   max-width: 678px;
   min-width: 678px;

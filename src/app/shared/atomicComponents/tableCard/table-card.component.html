@@ -10,19 +10,15 @@
     >
       <mat-icon
         class="iconStyle"
-        [ngStyle]="{ fill: element.theme?.fill ? element.theme?.fill : '#E3E6E8' }"
+        [ngStyle]="{
+          fill: element.theme?.fill ? element.theme?.fill : '#E3E6E8',
+        }"
         mat-icon-button
         [svgIcon]="element.fIcon"
         *ngIf="element.fIcon"
       ></mat-icon>
-      <p
-        *ngIf="element.name !== undefined"
-        class="labelButton"
-      >
-        Edit
-      </p>
+      <p *ngIf="element.name !== undefined" class="labelButton">Edit</p>
     </button>
-
   </div>
 
   <div class="tableDetailView">
@@ -30,32 +26,32 @@
       <!-- <p class="tableTitleNew">{{ element.name }}</p> -->
 
       <app-ui-builder
-          *ngIf="gridstackPolicy && gridstackPolicy['header']"
-          style="height: 48px; width: 100%"
-          [bgColor]="'white'"
-          [gridsterPolicy]="gridstackPolicy['header']"
-          [gridstackOptions]="gridstackHeaderOptions"
-          [viewMap]="viewMap"
-          [gridKey]="element._id || ''"
-          [viewMapId]="viewMapId + 'tableCardHeader'"
-          [totalColumns]="60"
-          [autoHeight]="true"
-          [isInsideTableCard]="true"
+        *ngIf="gridstackPolicy && gridstackPolicy['header']"
+        style="height: 48px; width: 100%"
+        [bgColor]="'white'"
+        [gridsterPolicy]="gridstackPolicy['header']"
+        [gridstackOptions]="gridstackHeaderOptions"
+        [viewMap]="viewMap"
+        [gridKey]="element._id || ''"
+        [viewMapId]="viewMapId + 'tableCardHeader'"
+        [totalColumns]="60"
+        [autoHeight]="true"
+        [isInsideTableCard]="true"
       ></app-ui-builder>
 
       <app-ui-builder
-          *ngIf="gridstackPolicy && gridstackPolicy['body']"
-          style="height: calc(100% - 32px); width: 100%"
-          [bgColor]="'white'"
-          [gridsterPolicy]="gridstackPolicy['body']"
-          [viewMap]="viewMap"
-          [gridKey]="element._id || ''"
-          [viewMapId]="viewMapId + 'tableCardBody'"
-          [totalColumns]="12"
-          [tableData]="tableData"
-          [autoHeight]="true"
-          [sfgData]="sfgData"
-          [isInsideTableCard]="true"
+        *ngIf="gridstackPolicy && gridstackPolicy['body']"
+        style="height: calc(100% - 32px); width: 100%"
+        [bgColor]="'white'"
+        [gridsterPolicy]="gridstackPolicy['body']"
+        [viewMap]="viewMap"
+        [gridKey]="element._id || ''"
+        [viewMapId]="viewMapId + 'tableCardBody'"
+        [totalColumns]="12"
+        [tableData]="tableData"
+        [autoHeight]="true"
+        [sfgData]="sfgData"
+        [isInsideTableCard]="true"
       ></app-ui-builder>
     </div>
   </div>

@@ -15,8 +15,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
     },
   ],
 })
-export class ToggleChipComponent implements ControlValueAccessor{
-  @Input() element!: FieldInterface; 
+export class ToggleChipComponent implements ControlValueAccessor {
+  @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   captionLabel: string = '';
 
@@ -39,17 +39,17 @@ export class ToggleChipComponent implements ControlValueAccessor{
   }
 
   toggleChip(element: FieldInterface) {
-    if(!this.magicModeEnabled){
+    if (!this.magicModeEnabled) {
       if (this.element && this.element.fType == 0)
         this.element.fValue = !this.element.fValue;
 
-      this.setCaptions()
-      this.onChange(element.fValue)
+      this.setCaptions();
+      this.onChange(element.fValue);
     }
   }
 
   writeValue(value: any): void {
-    console.log('writevalueboolean',value)
+    console.log('writevalueboolean', value);
     this.element.fValue = value;
     this.setCaptions();
     //set caption label accordingly
@@ -62,11 +62,10 @@ export class ToggleChipComponent implements ControlValueAccessor{
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
-  registerOnTouched(onTouched: any) {    
-  }
+  registerOnTouched(onTouched: any) {}
 
   //fucntion to set captions to call oninit,toggle and write value
-  setCaptions(){
+  setCaptions() {
     if (this.element && this.element.fType == 0) {
       const valueOptions = this.element.valueOptions || [
         { key: true, label: 'True' },

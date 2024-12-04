@@ -46,7 +46,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   isError: boolean = true;
   editMode!: boolean;
   readWidgetCalled: boolean = false;
-  isUiBuilder: boolean = false
+  isUiBuilder: boolean = false;
   ctaListener!: Subscription;
 
   VAL_REPRESENTATION = VAL_REPRESENTATION;
@@ -102,8 +102,8 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     private commonService: CommonService,
     private renderer: Renderer2,
     private _backendService: BackendService,
-    private snackBar: MatSnackBar
-  ) { }
+    private snackBar: MatSnackBar,
+  ) {}
   getObjectValues(obj: any): any[] {
     // return policy as array
     if (obj != undefined) {
@@ -399,7 +399,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       }
       // readData.fields['query'] +=
       //   ` and timeRange in [1, P_1_D_X, null]`;
-
     }
     if (!isNotPresent(matchingWidget?.mathOperation)) {
       readData.fields['query'] +=
@@ -440,7 +439,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           this.isError = true;
           this.isLoading = false;
           this.commonService.setWidgetOptions({}, this.widgetId);
-
         } else {
           this.processReadWidget(data, matchingWidget);
         }
@@ -449,7 +447,6 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
         this.isLoading = false;
         this.isError = true;
         this.commonService.setWidgetOptions({}, this.widgetId);
-
       },
     );
   }
@@ -494,16 +491,15 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     }
     if (this.isUiBuilder) {
       console.log('$UIBUILder ', this.element.body, this.widgetData);
-      const bodyIds = Object.keys(this.element.body)
+      const bodyIds = Object.keys(this.element.body);
       bodyIds.forEach((id: string) => {
         console.log('$setFVUALE ', this.element.body[id]);
         if (this.element.body[id].key == matchingWidget['widgetField']['key']) {
-          this.element.body[id].fValue = this.widgetData.series.data
-          this.element.body[id]['1240'].fValue = this.widgetData.series.data
+          this.element.body[id].fValue = this.widgetData.series.data;
+          this.element.body[id]['1240'].fValue = this.widgetData.series.data;
         }
-      })
+      });
     }
-
   }
   renderOptions() {
     console.log('$widgetOpts in rendrere ', this.widgetData);
@@ -553,7 +549,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
             }
             break;
           case 'callUpdateApi':
-            this.updateApi(element)
+            this.updateApi(element);
             break;
         }
       }
@@ -562,24 +558,35 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
   updateApi(element: any) {
     const userCredentials = this.commonService.getUserCredentials();
     const selectedElementDbConfig = this.commonService.getDbConfig();
-    console.log('$callingUPDATEAPI ', this.widgetInformation, this.widgetData, element);
+    console.log(
+      '$callingUPDATEAPI ',
+      this.widgetInformation,
+      this.widgetData,
+      element,
+    );
 
     const commands: any[] = [];
     let value = element.fValue;
-    if (this.widgetData.parameterFields[0].valueType != 0 && this.widgetData.parameterFields[0].valueOptions) {
-      console.log('$valueTypeSTring ', this.widgetData.parameterFields[0].valueOptions);
+    if (
+      this.widgetData.parameterFields[0].valueType != 0 &&
+      this.widgetData.parameterFields[0].valueOptions
+    ) {
+      console.log(
+        '$valueTypeSTring ',
+        this.widgetData.parameterFields[0].valueOptions,
+      );
       if (element.fValue) {
-        value = this.widgetData.parameterFields[0].valueOptions[1].key
+        value = this.widgetData.parameterFields[0].valueOptions[1].key;
       } else {
-        value = this.widgetData.parameterFields[0].valueOptions[0].key
+        value = this.widgetData.parameterFields[0].valueOptions[0].key;
       }
     }
     this.widgetInformation?.resourceId?.forEach((resourceId: string) => {
       commands.push({
         _id: resourceId,
         [this.widgetData.parameterFields[0].key]: value,
-      })
-    })
+      });
+    });
 
     // const dataKeys = Object.keys(data);
     // dataKeys.forEach((key) => {
@@ -603,7 +610,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
     this._backendService.updateAPI(updateData).subscribe(
       (result: any) => {
         console.log('UPDATE API RESULTS ', result);
-        this.isLoading = false
+        this.isLoading = false;
         this.snackBar.openFromComponent(
           ToasterComponent,
           showAPIStatus(
@@ -619,15 +626,22 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
         if (this.isUiBuilder) {
           console.log('$UIBUILder ', this.element.body, this.widgetData);
-          const bodyIds = Object.keys(this.element.body)
+          const bodyIds = Object.keys(this.element.body);
           bodyIds.forEach((id: string) => {
-            console.log('$setFVUALE ', this.element.body[id], structuredClone(this.widgetData.series.data));
-            if (this.element.body[id].key == this.widgetInformation['widgetField']['key']) {
+            console.log(
+              '$setFVUALE ',
+              this.element.body[id],
+              structuredClone(this.widgetData.series.data),
+            );
+            if (
+              this.element.body[id].key ==
+              this.widgetInformation['widgetField']['key']
+            ) {
               this.element.body[id].fValue = !element.fValue;
               this.element.body[id]['1240'].fValue = !element.fValue;
               // this.element.body=structuredClone(this.element.body)
             }
-          })
+          });
         }
         this.snackBar.openFromComponent(
           ToasterComponent,
@@ -862,7 +876,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           event: Event,
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
-        ) => { },
+        ) => {},
       );
       this.gridHeader.on(
         'dragstart',
@@ -937,7 +951,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
           event: Event,
           previousWidget: GridStackNode,
           newWidget: GridStackNode,
-        ) => { },
+        ) => {},
       );
       this.gridBody.on('dragstart', (event: Event, el: GridItemHTMLElement) => {
         console.log('entered grid dragstart', event, el);

@@ -50,11 +50,11 @@
   background-color: #e9ecef;
   cursor: pointer;
 }
-.disabled:hover{
+.disabled:hover {
   background-color: var(--chip-background-color);
   cursor: default;
 }
-.disabled:active{
+.disabled:active {
   background-color: var(--chip-background-color);
   cursor: default;
 }

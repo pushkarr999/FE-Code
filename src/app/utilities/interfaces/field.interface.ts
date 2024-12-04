@@ -148,4 +148,7 @@ export default interface FieldInterface {
   canvasId?: string;
   affectee?: Array<any>;
   partialEdit?: boolean;
+  visible_edit_affectee?: Array<string>;
+  access_view?: boolean;
+  access_control?: boolean;
 }

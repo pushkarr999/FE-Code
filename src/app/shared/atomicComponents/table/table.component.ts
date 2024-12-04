@@ -145,7 +145,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     private activatedRoute: ActivatedRoute,
     private dialog: MatDialog,
     private socketService: SocketService,
-    private router: Router
+    private router: Router,
   ) {}
 
   dynamicallyAddedStyle!: any;
@@ -223,7 +223,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
   private initializeGridStack(toggle?: boolean): void {
     let element = document.getElementById(
-      this.element._id + this.gridKey + 'table'
+      this.element._id + this.gridKey + 'table',
     );
     let emptySpace = document.getElementById('emptyTableSpace');
 
@@ -259,15 +259,16 @@ export class TableComponent implements OnChanges, AfterViewInit {
             ? this.maxColumnsInTable
             : this.totalColumnsInTable) *
             width) /
-            this.viewPortColumns
+            this.viewPortColumns,
         );
 
         this.rowOptions = {
           staticGrid: false,
           animate: false,
-          column: this.magicModeEnabled && !this.isInsideTableCard
-            ? this.maxColumnsInTable
-            : this.totalColumnsInTable,
+          column:
+            this.magicModeEnabled && !this.isInsideTableCard
+              ? this.maxColumnsInTable
+              : this.totalColumnsInTable,
           handle: '.drag',
           disableDrag: true,
           disableResize: false,
@@ -307,7 +308,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.renderer.setStyle(
               emptySpace,
               'width',
-              `${emptySpaceInPixels}px`
+              `${emptySpaceInPixels}px`,
             );
 
             let emptyColumnInPx = totalOccupied * this.cellWidth;
@@ -317,7 +318,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               'totalColumnsInTable',
               this.totalColumnsInTable,
               columnKeys,
-              this.emptyColumnsInTable
+              this.emptyColumnsInTable,
             );
           }, 50);
         } else {
@@ -330,20 +331,23 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
         this.previousStateOfGridHashMapForResize = this.grid
           .getGridItems()
-          .reduce((acc, item) => {
-            const gridItem = {
-              x: parseInt(item.getAttribute('gs-x') || '1'),
-              y: parseInt(item.getAttribute('gs-y') || '1'),
-              h: item.getAttribute('gs-h'),
-              id: item.getAttribute('gs-id'),
-              w: parseInt(item.getAttribute('gs-w') || '1'),
-              el: item,
-            };
-            if (gridItem.id) acc[gridItem.id] = gridItem;
-            return acc;
-          }, {} as { [key: string]: any });
+          .reduce(
+            (acc, item) => {
+              const gridItem = {
+                x: parseInt(item.getAttribute('gs-x') || '1'),
+                y: parseInt(item.getAttribute('gs-y') || '1'),
+                h: item.getAttribute('gs-h'),
+                id: item.getAttribute('gs-id'),
+                w: parseInt(item.getAttribute('gs-w') || '1'),
+                el: item,
+              };
+              if (gridItem.id) acc[gridItem.id] = gridItem;
+              return acc;
+            },
+            {} as { [key: string]: any },
+          );
         this.sortedPreviousStateOfGridHashMapForResize = Object.keys(
-          this.previousStateOfGridHashMapForResize
+          this.previousStateOfGridHashMapForResize,
         ).sort((a, b) => {
           const valueA = this.previousStateOfGridHashMapForResize[a].x;
           const valueB = this.previousStateOfGridHashMapForResize[b].x;
@@ -369,7 +373,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log(
       'THESE ARE KEYS',
       resizedItems,
-      this.previousStateOfGridHashMapForResize
+      this.previousStateOfGridHashMapForResize,
     );
 
     let keys = Object.keys(resizedItems);
@@ -431,7 +435,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       'These are the keys for resize',
       this.previousStateOfGridHashMapForResize,
       this.clonedPreviousStateOfGridHashMapForResize,
-      resizedItems
+      resizedItems,
     );
     this.commonService.setMagicModeLoaderListener(true);
     let changedData: any = [];
@@ -453,7 +457,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           flattenObj(this.columns[field_id]),
           fields,
           fieldViews,
-          extra
+          extra,
         );
         fieldViews = unflattenObject(fieldViews);
 
@@ -497,21 +501,24 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
       this.previousStateOfGridHashMapForResize = this.grid
         .getGridItems()
-        .reduce((acc, item) => {
-          const gridItem = {
-            x: parseInt(item.getAttribute('gs-x') || '1'),
-            y: parseInt(item.getAttribute('gs-y') || '1'),
-            h: item.getAttribute('gs-h'),
-            id: item.getAttribute('gs-id'),
-            w: parseInt(item.getAttribute('gs-w') || '1'),
-            el: item,
-          };
-          if (gridItem.id) acc[gridItem.id] = gridItem;
-          return acc;
-        }, {} as { [key: string]: any });
+        .reduce(
+          (acc, item) => {
+            const gridItem = {
+              x: parseInt(item.getAttribute('gs-x') || '1'),
+              y: parseInt(item.getAttribute('gs-y') || '1'),
+              h: item.getAttribute('gs-h'),
+              id: item.getAttribute('gs-id'),
+              w: parseInt(item.getAttribute('gs-w') || '1'),
+              el: item,
+            };
+            if (gridItem.id) acc[gridItem.id] = gridItem;
+            return acc;
+          },
+          {} as { [key: string]: any },
+        );
 
       this.sortedPreviousStateOfGridHashMapForResize = Object.keys(
-        this.previousStateOfGridHashMapForResize
+        this.previousStateOfGridHashMapForResize,
       ).sort((a, b) => {
         const valueA = this.previousStateOfGridHashMapForResize[a].x;
         const valueB = this.previousStateOfGridHashMapForResize[b].x;
@@ -526,8 +533,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
             showAPIStatus(
               fieldViewResult.data || [{ isSuccess: true }],
               fieldViewResult.message,
-              'Update'
-            )
+              'Update',
+            ),
           );
 
           //re-render when all api calls are completed
@@ -545,10 +552,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
           console.log('!! error from updateAPI', error);
           this.snackBar.openFromComponent(
             ToasterComponent,
-            showAPIStatus([], error.error.message)
+            showAPIStatus([], error.error.message),
           );
           console.log('error while updating', error);
-        }
+        },
       );
     }
   }
@@ -574,7 +581,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.previousStateOfGridHashMapForResize[this.checkKey].el,
       {
         noResize: true,
-      }
+      },
     );
     this.grid.on('dragstop', (event: Event, items: GridStackNode[]) => {
       this.tableFieldDragStop = true;
@@ -583,7 +590,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
     this.grid.on('resizestart', (event: Event, items: any) => {
       let gridstackElement = document.getElementById(
-        this.element._id + this.gridKey + 'table'
+        this.element._id + this.gridKey + 'table',
       );
       items.style.pointerEvents = 'none';
 
@@ -597,7 +604,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         gridstackElement?.offsetWidth,
         items.offsetWidth,
         items.getAttribute('gs-w'),
-        this.singlePercentWidth
+        this.singlePercentWidth,
       );
 
       this.tableFullToasterShown = false;
@@ -624,7 +631,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
           let id = gridItem.getAttribute('gs-id') || '';
           let newWidth = Math.ceil(
-            (this.finalWidthAfterResize / this.gridstackWidth) * 100
+            (this.finalWidthAfterResize / this.gridstackWidth) * 100,
           );
 
           currentX = previousSpan + newWidth;
@@ -669,7 +676,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       console.log(
         'Changed Items',
         this.resizedItems,
-        this.previousStateOfGridHashMapForResize
+        this.previousStateOfGridHashMapForResize,
       );
 
       //!UNCOMMENT THIS IS THE FINAL PUSH
@@ -726,13 +733,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 if (!this.tableFullToasterShown) {
                   this.snackBar.openFromComponent(
                     ToasterComponent,
-                    showAPIStatus([], 'Table full, cannot resize further')
+                    showAPIStatus([], 'Table full, cannot resize further'),
                   );
                   this.tableFullToasterShown = true;
                 }
 
                 console.log(
-                  'Resize prevented due to exceeding max allowed width.'
+                  'Resize prevented due to exceeding max allowed width.',
                 );
                 this.finalWidthAfterResize = currentWidth;
                 // Prevent resize by setting the width back to the previous allowed width
@@ -763,7 +770,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   // Move subsequent items forward/backward based on the width change
   private moveSubsequentItems = (
     resizedItem: HTMLElement,
-    widthChange: number
+    widthChange: number,
   ) => {
     let startMoving = false;
 
@@ -777,7 +784,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         const newLeft = currentLeft + widthChange; // Calculate the new left position based on widthChange
         gridItem.style.left = `${newLeft}px`; // Move the item forward or backward
         console.log(
-          `Moved item with ID: ${gridItem.id} to new position: ${newLeft}px`
+          `Moved item with ID: ${gridItem.id} to new position: ${newLeft}px`,
         );
       }
 
@@ -804,13 +811,13 @@ export class TableComponent implements OnChanges, AfterViewInit {
       'This is the newTotalWidth',
       newTotalWidth,
       this.gridstackWidth,
-      widthChange
+      widthChange,
     );
 
     // Check if the new total width exceeds the max allowed width
     if (newTotalWidth > this.gridstackWidth) {
       console.log(
-        `Resize would exceed max total width of ${this.gridstackWidth}px. Current total: ${totalWidth}px.`
+        `Resize would exceed max total width of ${this.gridstackWidth}px. Current total: ${totalWidth}px.`,
       );
       return false; // Disallow resizing
     }
@@ -938,7 +945,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         console.log('This is widget drag start');
         this.grid.batchUpdate(true);
         let element = document.getElementById(
-          this.element._id + this.gridKey + 'table'
+          this.element._id + this.gridKey + 'table',
         );
 
         if (element) {
@@ -995,7 +1002,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           'Magic mode enabled',
           this.magicModeEnabled,
           'empty table',
-          this.emptyTable
+          this.emptyTable,
         );
         if (this.magicModeEnabled) {
           // this.grid.column(this.maxColumnsInTable);
@@ -1052,7 +1059,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'table'
+              preSelectedElement.key + this.gridKey + 'table',
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -1067,7 +1074,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.element !== undefined
           ) {
             const element = document.getElementById(
-              preSelectedElement.key + this.gridKey + 'column'
+              preSelectedElement.key + this.gridKey + 'column',
             );
             console.log('Inside third if', element);
             if (element !== undefined && element !== null)
@@ -1108,7 +1115,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
           console.log(
             'This is deleted',
             widget.gridstackNode.id,
-            element.fieldviews_id
+            element.fieldviews_id,
           );
           if (widget.gridstackNode.id == element.fieldviews_id) {
             if (this.columns !== undefined) {
@@ -1122,7 +1129,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   this.tableFieldDeleted(
                     widget,
                     element.fieldviews_id,
-                    element
+                    element,
                   );
                 }
               });
@@ -1146,7 +1153,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       .getWidgetDragStop()
       .subscribe((obj: any) => {
         let element = document.getElementById(
-          this.element._id + this.gridKey + 'table'
+          this.element._id + this.gridKey + 'table',
         );
         this.grid.batchUpdate(true);
 
@@ -1169,11 +1176,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
             console.log('No Empty spaces in table available');
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], 'Table full, cannot drop')
+              showAPIStatus([], 'Table full, cannot drop'),
             );
           } else {
             let contentElement = obj.element.querySelector(
-              '.grid-stack-content'
+              '.grid-stack-content',
             );
             let id: string = contentElement ? contentElement.id : '';
             let dropId = obj.element.id;
@@ -1190,7 +1197,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             let item: any = {};
             let emptySpaces =
               this.sortedPreviousStateOfGridHashMapForResize.indexOf(
-                droppedOver.id
+                droppedOver.id,
               );
             console.log('Dropped over this', id, dropId, obj.element);
             if (dropId == 'components') {
@@ -1321,7 +1328,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.element.tempfValue[index]._id,
             this.element.tempfValue[index],
             fV,
-            this.columns
+            this.columns,
           );
           this.socketsConnected.push({
             socket: socket,
@@ -1340,270 +1347,270 @@ export class TableComponent implements OnChanges, AfterViewInit {
     console.log('TABLE INIT ', this.dataSource.data);
 
     //This listener is for editing field and fieldView of selected element
-    if(!this.isInsideTableCard){
+    if (!this.isInsideTableCard) {
       this.selectedSubscription = this.commonService
-      .getSelectedElement()
-      .subscribe((elementKey: GridTypeInterface) => {
-        const preSelectedElement = this.commonService.getSelectedElementKey();
-        console.log(
-          'Selected Element in table',
-          elementKey,
-          preSelectedElement,
-          this.columns
-        );
-        //trying to select table
-        if (
-          this.magicModeEnabled &&
-          elementKey.grid == GRID_TYPES[2] &&
-          elementKey.gridKey == this.gridKey &&
-          preSelectedElement.key !== elementKey.key
-        ) {
-          console.log('Inside table selection');
-          this.commonService.handleSelect({
-            field: this.element,
-            action: 'edit',
-          });
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey(elementKey);
-          }, 100);
-          const element = document.getElementById(
-            elementKey.key + this.gridKey + 'tableBorder'
+        .getSelectedElement()
+        .subscribe((elementKey: GridTypeInterface) => {
+          const preSelectedElement = this.commonService.getSelectedElementKey();
+          console.log(
+            'Selected Element in table',
+            elementKey,
+            preSelectedElement,
+            this.columns,
           );
-          this.tableSelected = true;
-          this.commonService.setMagicModeLoaderListener(true);
-          if (element !== undefined) {
-            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
+          //trying to select table
+          if (
+            this.magicModeEnabled &&
+            elementKey.grid == GRID_TYPES[2] &&
+            elementKey.gridKey == this.gridKey &&
+            preSelectedElement.key !== elementKey.key
+          ) {
+            console.log('Inside table selection');
+            this.commonService.handleSelect({
+              field: this.element,
+              action: 'edit',
+            });
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey(elementKey);
+            }, 100);
+            const element = document.getElementById(
+              elementKey.key + this.gridKey + 'tableBorder',
+            );
+            this.tableSelected = true;
+            this.commonService.setMagicModeLoaderListener(true);
+            if (element !== undefined) {
+              this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
+            }
           }
-        }
 
-        if (
-          this.magicModeEnabled &&
-          this.columns !== undefined &&
-          elementKey.grid == GRID_TYPES[6] &&
-          elementKey.gridKey == this.gridKey &&
-          preSelectedElement.key !== elementKey.key &&
-          this.columns[elementKey.key] !== undefined
-        ) {
-          console.log('Inside first if');
-          this.commonService.handleSelect({
-            field: this.columns[elementKey.key],
-            action: 'edit',
-          });
+          if (
+            this.magicModeEnabled &&
+            this.columns !== undefined &&
+            elementKey.grid == GRID_TYPES[6] &&
+            elementKey.gridKey == this.gridKey &&
+            preSelectedElement.key !== elementKey.key &&
+            this.columns[elementKey.key] !== undefined
+          ) {
+            console.log('Inside first if');
+            this.commonService.handleSelect({
+              field: this.columns[elementKey.key],
+              action: 'edit',
+            });
 
-          this.commonService.setMagicModeLoaderListener(true);
-          this.itemSelected = true;
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey(elementKey);
-          }, 100);
-          const element = document.getElementById(
-            elementKey.key + this.gridKey + 'column'
+            this.commonService.setMagicModeLoaderListener(true);
+            this.itemSelected = true;
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey(elementKey);
+            }, 100);
+            const element = document.getElementById(
+              elementKey.key + this.gridKey + 'column',
+            );
+
+            if (element !== undefined) {
+              this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
+            }
+          }
+
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[6] &&
+            elementKey.grid !== GRID_TYPES[6] &&
+            this.columns !== undefined &&
+            this.columns[elementKey.key] !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'column',
+            );
+
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null) {
+              this.renderer.setStyle(element, 'border', 'none');
+            }
+          }
+          console.log(
+            'Table condition column',
+            preSelectedElement.key !== '' &&
+              preSelectedElement.grid == GRID_TYPES[6] &&
+              preSelectedElement.key !== elementKey.key &&
+              this.columns !== undefined &&
+              this.columns[preSelectedElement.key] !== undefined,
           );
 
-          if (element !== undefined) {
-            this.renderer.setStyle(element, 'border', '1px solid #30D5C8');
-          }
-        }
-
-        if (
-          preSelectedElement.key !== '' &&
-          preSelectedElement.grid == GRID_TYPES[6] &&
-          elementKey.grid !== GRID_TYPES[6] &&
-          this.columns !== undefined &&
-          this.columns[elementKey.key] !== undefined
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'column'
-          );
-
-          console.log('Inside third if', element);
-          if (element !== undefined && element !== null) {
-            this.renderer.setStyle(element, 'border', 'none');
-          }
-        }
-        console.log(
-          'Table condition column',
-          preSelectedElement.key !== '' &&
+          if (
+            preSelectedElement.key !== '' &&
             preSelectedElement.grid == GRID_TYPES[6] &&
             preSelectedElement.key !== elementKey.key &&
             this.columns !== undefined &&
             this.columns[preSelectedElement.key] !== undefined
-        );
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'column',
+            );
 
-        if (
-          preSelectedElement.key !== '' &&
-          preSelectedElement.grid == GRID_TYPES[6] &&
-          preSelectedElement.key !== elementKey.key &&
-          this.columns !== undefined &&
-          this.columns[preSelectedElement.key] !== undefined
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'column'
-          );
-
-          console.log('Inside third if', element);
-          if (element !== undefined && element !== null) {
-            this.renderer.setStyle(element, 'border', 'none');
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null) {
+              this.renderer.setStyle(element, 'border', 'none');
+            }
           }
-        }
 
-        //This condition de-selects selected element when selected element if clicked
-        if (
-          preSelectedElement.grid == GRID_TYPES[6] &&
-          preSelectedElement.grid == elementKey.grid &&
-          preSelectedElement.key == elementKey.key &&
-          this.columns !== undefined &&
-          this.columns[preSelectedElement.key] !== undefined
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'column'
-          );
+          //This condition de-selects selected element when selected element if clicked
+          if (
+            preSelectedElement.grid == GRID_TYPES[6] &&
+            preSelectedElement.grid == elementKey.grid &&
+            preSelectedElement.key == elementKey.key &&
+            this.columns !== undefined &&
+            this.columns[preSelectedElement.key] !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'column',
+            );
 
-          this.commonService.handleSelect({
-            field: this.columns[preSelectedElement.key],
-            action: 'deselect',
-          });
-          this.itemSelected = false;
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey({
-              key: '',
-              grid: '',
-              gridKey: '',
+            this.commonService.handleSelect({
+              field: this.columns[preSelectedElement.key],
+              action: 'deselect',
             });
-          }, 100);
-          console.log('Inside fourth if', element);
-          if (element !== undefined && element !== null) {
-            this.renderer.setStyle(element, 'border', 'none');
+            this.itemSelected = false;
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey({
+                key: '',
+                grid: '',
+                gridKey: '',
+              });
+            }, 100);
+            console.log('Inside fourth if', element);
+            if (element !== undefined && element !== null) {
+              this.renderer.setStyle(element, 'border', 'none');
+            }
           }
-        }
-        //this condition deselects item when add tab is clicked
-        if (
-          preSelectedElement.key !== '' &&
-          preSelectedElement.grid == GRID_TYPES[6] &&
-          elementKey.grid !== GRID_TYPES[6] &&
-          elementKey.key == 'addTab'
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'column'
-          );
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey({
-              key: '',
-              grid: '',
-              gridKey: '',
+          //this condition deselects item when add tab is clicked
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[6] &&
+            elementKey.grid !== GRID_TYPES[6] &&
+            elementKey.key == 'addTab'
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'column',
+            );
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey({
+                key: '',
+                grid: '',
+                gridKey: '',
+              });
+            }, 100);
+            // console.log('add tab if', element);
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
+
+          //These are for table
+          if (
+            this.magicModeEnabled &&
+            this.columns !== undefined &&
+            elementKey.grid == GRID_TYPES[2] &&
+            this.element !== undefined
+          ) {
+            console.log('Inside first if');
+            this.commonService.handleSelect({
+              field: this.columns[elementKey.key],
+              action: 'edit',
             });
-          }, 100);
-          // console.log('add tab if', element);
-          if (element !== undefined && element !== null)
-            this.renderer.setStyle(element, 'border', 'none');
-        }
+            this.itemSelected = true;
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey(elementKey);
+            }, 100);
+            const element = document.getElementById(
+              elementKey.key + this.gridKey + 'tableBorder',
+            );
+            this.tableSelected = true;
+            if (element !== undefined)
+              this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
+          }
 
-        //These are for table
-        if (
-          this.magicModeEnabled &&
-          this.columns !== undefined &&
-          elementKey.grid == GRID_TYPES[2] &&
-          this.element !== undefined
-        ) {
-          console.log('Inside first if');
-          this.commonService.handleSelect({
-            field: this.columns[elementKey.key],
-            action: 'edit',
-          });
-          this.itemSelected = true;
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey(elementKey);
-          }, 100);
-          const element = document.getElementById(
-            elementKey.key + this.gridKey + 'tableBorder'
-          );
-          this.tableSelected = true;
-          if (element !== undefined)
-            this.renderer.setStyle(element, 'border', '4px solid #30D5C8');
-        }
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[2] &&
+            elementKey.grid !== GRID_TYPES[2] &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'tableBorder',
+            );
+            console.log('Inside third if', element);
+            this.tableSelected = false;
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
+          // console.log('Before third if', preSelectedElement, this.gridsterPolicy);
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[2] &&
+            preSelectedElement.key !== elementKey.key &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'tableBorder',
+            );
+            console.log('Inside third if', element);
+            this.tableSelected = false;
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
 
-        if (
-          preSelectedElement.key !== '' &&
-          preSelectedElement.grid == GRID_TYPES[2] &&
-          elementKey.grid !== GRID_TYPES[2] &&
-          this.element !== undefined
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'tableBorder'
-          );
-          console.log('Inside third if', element);
-          this.tableSelected = false;
-          if (element !== undefined && element !== null)
-            this.renderer.setStyle(element, 'border', 'none');
-        }
-        // console.log('Before third if', preSelectedElement, this.gridsterPolicy);
-        if (
-          preSelectedElement.key !== '' &&
-          preSelectedElement.grid == GRID_TYPES[2] &&
-          preSelectedElement.key !== elementKey.key &&
-          this.element !== undefined
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'tableBorder'
-          );
-          console.log('Inside third if', element);
-          this.tableSelected = false;
-          if (element !== undefined && element !== null)
-            this.renderer.setStyle(element, 'border', 'none');
-        }
-
-        //This condition de-selects selected element when selected element if clicked
-        if (
-          preSelectedElement.grid == GRID_TYPES[2] &&
-          preSelectedElement.grid == elementKey.grid &&
-          preSelectedElement.key == elementKey.key &&
-          this.element !== undefined
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'tableBorder'
-          );
-          this.commonService.handleSelect({
-            field: this.element,
-            action: 'deselect',
-          });
-          this.itemSelected = false;
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey({
-              key: '',
-              grid: '',
-              gridKey: '',
+          //This condition de-selects selected element when selected element if clicked
+          if (
+            preSelectedElement.grid == GRID_TYPES[2] &&
+            preSelectedElement.grid == elementKey.grid &&
+            preSelectedElement.key == elementKey.key &&
+            this.element !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'tableBorder',
+            );
+            this.commonService.handleSelect({
+              field: this.element,
+              action: 'deselect',
             });
-          }, 100);
-          this.tableSelected = false;
-          console.log('Inside fourth if', element);
-          if (element !== undefined && element !== null)
-            this.renderer.setStyle(element, 'border', 'none');
-        }
+            this.itemSelected = false;
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey({
+                key: '',
+                grid: '',
+                gridKey: '',
+              });
+            }, 100);
+            this.tableSelected = false;
+            console.log('Inside fourth if', element);
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
 
-        //this condition deselects item when add tab is clicked
-        if (
-          preSelectedElement.key !== '' &&
-          preSelectedElement.grid == GRID_TYPES[2] &&
-          elementKey.grid !== GRID_TYPES[2] &&
-          elementKey.key == 'addTab'
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'tableBorder'
-          );
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey({
-              key: '',
-              grid: '',
-              gridKey: '',
-            });
-          }, 100);
-          // console.log('add tab if', element);
-          this.tableSelected = false;
-          if (element !== undefined && element !== null)
-            this.renderer.setStyle(element, 'border', 'none');
-        }
-      });
+          //this condition deselects item when add tab is clicked
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[2] &&
+            elementKey.grid !== GRID_TYPES[2] &&
+            elementKey.key == 'addTab'
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'tableBorder',
+            );
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey({
+                key: '',
+                grid: '',
+                gridKey: '',
+              });
+            }, 100);
+            // console.log('add tab if', element);
+            this.tableSelected = false;
+            if (element !== undefined && element !== null)
+              this.renderer.setStyle(element, 'border', 'none');
+          }
+        });
     }
-     // this.commonService.getApplyFilterListener().subscribe((obj: any) => {
+    // this.commonService.getApplyFilterListener().subscribe((obj: any) => {
     //   this.setGridsterOptions();
     //   this.initializeGridStack();
     // });
@@ -1614,7 +1621,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       this.socketsConnected.forEach((socket) => {
         this.socketService.leaveRoom(
           this.collection + socket._id,
-          socket.socket
+          socket.socket,
         );
       });
     }
@@ -1700,10 +1707,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
       let element = document.getElementById(
-        this.element._id + this.gridKey + 'table'
+        this.element._id + this.gridKey + 'table',
       );
       let borderElement = document.getElementById(
-        this.element._id + this.gridKey + 'tableBorder'
+        this.element._id + this.gridKey + 'tableBorder',
       );
       let emptySpace = document.getElementById('emptyTableSpace');
       let columnKeys = Object.keys(this.columns || {});
@@ -1715,7 +1722,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             ? this.maxColumnsInTable
             : this.totalColumnsInTable) *
             width) /
-            this.viewPortColumns
+            this.viewPortColumns,
         );
         console.log('Resizing Table Now', width, event);
 
@@ -1733,7 +1740,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.renderer.setStyle(
               emptySpace,
               'width',
-              `${emptySpaceInPixels}px`
+              `${emptySpaceInPixels}px`,
             );
 
             let emptyColumnInPx = totalOccupied * this.cellWidth;
@@ -1774,7 +1781,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               this.clickedCheckBoxes.push(index);
             } else {
               this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
-                (v) => v !== index
+                (v) => v !== index,
               );
             }
           });
@@ -1787,7 +1794,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             this.clickedCheckBoxes.push(index);
           } else {
             this.clickedCheckBoxes = this.clickedCheckBoxes.filter(
-              (v) => v !== index
+              (v) => v !== index,
             );
           }
 
@@ -1810,19 +1817,24 @@ export class TableComponent implements OnChanges, AfterViewInit {
         }
         this.dataSource = new MatTableDataSource<any>(this.element.fValue);
         const filteredIds = this.clickedCheckBoxes.map(
-          (index) => this.element.fValue[index]._id
+          (index) => this.element.fValue[index]._id,
         );
         console.log('Filtered ids ', filteredIds, 'affected ', column);
+        if (column.visible_edit_affectee) {
+          applyAffectee(
+            column.visible_edit_affectee as Array<string>,
+            this.commonService,
+          );
+        }
         if (column.affectee) {
           // applyAffectee(column.affectee as Array<string>, this.commonService);
-          console.log("Data is here of affectee");
+          console.log('Data is here of affectee');
           for (let aff of column.affectee) {
             if (
               !!aff &&
               !!aff.action &&
               aff.action.includes(AFFECTED_ACTION['onClick'])
             ) {
-              
               this.commonService.setApplyAffectee(aff);
             }
           }
@@ -1849,7 +1861,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         index,
         cta,
         this.clickedCheckBoxes,
-        this.element.fValue
+        this.element.fValue,
       );
     }
   }
@@ -1857,7 +1869,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   tableFieldDeleted(
     widget: GridHTMLElement,
     fieldViewId: string,
-    element: any
+    element: any,
   ) {
     const userCredentials = this.commonService.getUserCredentials();
     let fieldType = element['fieldType'];
@@ -1898,8 +1910,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
           showAPIStatus(
             result.data || [{ isSuccess: true }],
             'Deleted Successfully',
-            ' Delete'
-          )
+            ' Delete',
+          ),
         );
         // this.completeViewMap = this.commonService.getCompleteViewMap();
         console.log(' this.completeViewMap ', this.viewMap);
@@ -1907,18 +1919,18 @@ export class TableComponent implements OnChanges, AfterViewInit {
         if (this.viewMap != undefined) {
           removedFieldViewId = removeFromViewMap(
             this.viewMap['body'],
-            fieldViewId
+            fieldViewId,
           );
           if (this.viewMap['header'] && !removedFieldViewId) {
             removedFieldViewId = removeFromViewMap(
               this.viewMap['header'],
-              fieldViewId
+              fieldViewId,
             );
           }
           if (this.viewMap['footer'] && !removedFieldViewId) {
             removedFieldViewId = removeFromViewMap(
               this.viewMap['footer'],
-              fieldViewId
+              fieldViewId,
             );
           }
         }
@@ -1957,7 +1969,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
 
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus(result.data, result.message)
+                showAPIStatus(result.data, result.message),
               );
             },
             (error: any) => {
@@ -1965,9 +1977,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
               console.log('!! error from updateAPI', error);
               this.snackBar.openFromComponent(
                 ToasterComponent,
-                showAPIStatus([], error.error.message)
+                showAPIStatus([], error.error.message),
               );
-            }
+            },
           );
         }
       },
@@ -1975,9 +1987,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
         console.log('!! error from delete', error);
         this.snackBar.openFromComponent(
           ToasterComponent,
-          showAPIStatus([], error.error.message, 'Delete')
+          showAPIStatus([], error.error.message, 'Delete'),
         );
-      }
+      },
     );
   }
 
@@ -2018,7 +2030,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   throwError(message: string) {
     this.snackBar.openFromComponent(
       ToasterComponent,
-      showAPIStatus([], message)
+      showAPIStatus([], message),
     );
   }
 
@@ -2082,7 +2094,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
-      }
+      },
     );
   }
 
@@ -2090,7 +2102,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
     fieldId: string,
     fieldKey: string,
     fieldviews_id: string,
-    fieldViews: any
+    fieldViews: any,
   ) {
     console.log('updateViewMap ', fieldId, fieldKey, fieldviews_id, fieldViews);
     //handle a case in if where the obj goes inside child
@@ -2140,7 +2152,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         console.log(
           'changed items',
           this.changedItems,
-          this.totalUpdateCallsAfterDrop
+          this.totalUpdateCallsAfterDrop,
         );
         this.updateCorrespondingFieldView(fieldViews, fieldviews_id);
         // this.tableFieldChanged(this.changedItems);
@@ -2148,7 +2160,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
-      }
+      },
     );
     this.callResize = false;
   }
@@ -2209,7 +2221,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             flattenObj(this.columns[field_id]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
           fieldViews = unflattenObject(fieldViews);
 
@@ -2243,8 +2255,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
                   showAPIStatus(
                     fieldViewResult.data || [{ isSuccess: true }],
                     fieldViewResult.message,
-                    'Update'
-                  )
+                    'Update',
+                  ),
                 );
                 this.commonService.changePage(0);
 
@@ -2255,10 +2267,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
                 console.log('!! error from updateAPI', error);
                 this.snackBar.openFromComponent(
                   ToasterComponent,
-                  showAPIStatus([], error.error.message)
+                  showAPIStatus([], error.error.message),
                 );
                 console.log('error while updating', error);
-              }
+              },
             );
           }
           console.log('This is the changed fieldview', fieldViews);
@@ -2287,7 +2299,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               flattenObj(this.columns[field_id]),
               fields,
               fieldViews,
-              extra
+              extra,
             );
             fieldViews = unflattenObject(fieldViews);
 
@@ -2337,8 +2349,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
               showAPIStatus(
                 fieldViewResult.data || [{ isSuccess: true }],
                 fieldViewResult.message,
-                'Update'
-              )
+                'Update',
+              ),
             );
 
             this.commonService.changePage(0);
@@ -2350,10 +2362,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
             console.log('!! error from updateAPI', error);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], error.error.message)
+              showAPIStatus([], error.error.message),
             );
             console.log('error while updating', error);
-          }
+          },
         );
       }
     }
@@ -2395,7 +2407,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
               flattenObj(this.columns[field_id]),
               fields,
               fieldViews,
-              extra
+              extra,
             );
             fieldViews = unflattenObject(fieldViews);
 
@@ -2438,8 +2450,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
               showAPIStatus(
                 fieldViewResult.data || [{ isSuccess: true }],
                 fieldViewResult.message,
-                'Update'
-              )
+                'Update',
+              ),
             );
 
             totalUpdateCalls == 0;
@@ -2452,10 +2464,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
             console.log('!! error from updateAPI', error);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], error.error.message)
+              showAPIStatus([], error.error.message),
             );
             console.log('error while updating', error);
-          }
+          },
         );
       }
     }
@@ -2483,7 +2495,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
-      }
+      },
     );
   }
 
@@ -2529,14 +2541,14 @@ export class TableComponent implements OnChanges, AfterViewInit {
           fieldId,
           fieldKey,
           result.data[0].data._id,
-          fieldViews
+          fieldViews,
         );
         // this.insertInViewMap(viewMapObj, field, result.savedData);
       },
       (err) => {
         this.commonService.setMagicModeLoaderListener(false);
         console.log('search error: ', err);
-      }
+      },
     );
   }
 
@@ -2560,8 +2572,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
   currentTarget!: HTMLElement;
 
   selectItem(item: string, event: any) {
-    if(!this.isInsideTableCard)
-    event.stopPropagation();
+    if (!this.isInsideTableCard) event.stopPropagation();
     if (this.magicModeEnabled && !this.isInsideTableCard) {
       if (item !== undefined) {
         console.log('Table is selected');
@@ -2645,7 +2656,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         ) {
           this.renderer.removeChild(
             this.gridHam.el,
-            this.dynamicallyAddedStyle
+            this.dynamicallyAddedStyle,
           );
           this.dynamicallyAddedStyle = null; // Reset reference
         }
@@ -2718,7 +2729,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.columns,
         hamKeys,
         changedKeys,
-        updatedFieldViewX
+        updatedFieldViewX,
       );
 
       let changedData: any = [];
@@ -2731,7 +2742,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
             flattenObj(this.columns[key.field_id]),
             fields,
             fieldViews,
-            extra
+            extra,
           );
 
           fieldViews = unflattenObject(fieldViews);
@@ -2775,8 +2786,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
               showAPIStatus(
                 fieldViewResult.data || [{ isSuccess: true }],
                 fieldViewResult.message,
-                'Update'
-              )
+                'Update',
+              ),
             );
 
             console.log('field updated', fieldViewResult);
@@ -2785,10 +2796,10 @@ export class TableComponent implements OnChanges, AfterViewInit {
             console.log('!! error from updateAPI', error);
             this.snackBar.openFromComponent(
               ToasterComponent,
-              showAPIStatus([], error.error.message)
+              showAPIStatus([], error.error.message),
             );
             console.log('error while updating', error);
-          }
+          },
         );
       }
     }

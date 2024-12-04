@@ -4,7 +4,14 @@ import { GridStackOptions } from 'gridstack';
 import { Subscription } from 'rxjs';
 import { BackendService } from 'src/app/core/commonServices/backend.service';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { addAffectee, applyAffectedv2, getKeysFromViewMap, makeGridsterPolicy, newGETFormat, showAPIStatus } from 'src/app/utilities/helpers';
+import {
+  addAffectee,
+  applyAffectedv2,
+  getKeysFromViewMap,
+  makeGridsterPolicy,
+  newGETFormat,
+  showAPIStatus,
+} from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import GridTypeInterface from 'src/app/utilities/interfaces/gridType.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
@@ -19,30 +26,30 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./table-card.component.scss'],
 })
 export class TableCardComponent {
-  @Input() element!:FieldInterface;
-  @Input() parentViewMapId!:string;
-  isElementSelectedInMagicMode:boolean = false;
-  isMagicModeEnabled: boolean = false
+  @Input() element!: FieldInterface;
+  @Input() parentViewMapId!: string;
+  isElementSelectedInMagicMode: boolean = false;
+  isMagicModeEnabled: boolean = false;
   viewMap!: any;
-  viewMapId:string = ''
-  limitFromViewMap:number = 10;
-  resourcePerPage:number = 10;
-  sortInViewMap:string = '';
+  viewMapId: string = '';
+  limitFromViewMap: number = 10;
+  resourcePerPage: number = 10;
+  sortInViewMap: string = '';
   activePage: number = 1;
 
   tableKeys: { key: string; elementType: number }[] = [];
   fieldViewIds: string[] = [];
   fieldProjection: any = {};
 
-  gridstackPolicy:any;
+  gridstackPolicy: any;
 
   sfgData: any = {
     sfg_type: 'list', // 'list' 'group'
   };
 
   tableData: { [key: string]: any } = {};
-  resourceId:string = '';
-  viewMapSource:string = '';
+  resourceId: string = '';
+  viewMapSource: string = '';
   selectedSubscription: any;
 
   gridstackHeaderOptions: GridStackOptions = {
@@ -50,16 +57,15 @@ export class TableCardComponent {
     cellHeight: 24,
     acceptWidgets: false,
     float: true,
-  }
+  };
   applyAffecteeSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
-  subscription!:Subscription;
+  subscription!: Subscription;
   //stores read result
   fields: FieldInterface[] | undefined;
   fieldView: any;
   data: any;
-  readAPIData:any = {}
-
+  readAPIData: any = {};
 
   constructor(
     private commonService: CommonService,
@@ -67,28 +73,27 @@ export class TableCardComponent {
     private activatedRoute: ActivatedRoute,
     public router: Router,
     private snackBar: MatSnackBar,
-    private dialog: MatDialog
-  ){
+    private dialog: MatDialog,
+  ) {
     this.applyAffecteeSubscription = this.commonService
       .getApplyAffectee()
       .subscribe((data) => {
-        console.log("Data is here of affectee",data);
-        
+        console.log('Data is here of affectee', data);
+
         if (data && data.field) {
           applyAffectedv2(data, this.gridstackPolicy);
         }
       });
   }
 
-  ngOnInit(){
-
+  ngOnInit() {
     //we need resource ID to fetch data of table
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['resourceId'] != undefined) {
         this.resourceId = params['resourceId'];
-      }       
+      }
 
-      if(this.router.url.includes("magic=true")){
+      if (this.router.url.includes('magic=true')) {
         this.isMagicModeEnabled = true;
       }
     });
@@ -108,35 +113,34 @@ export class TableCardComponent {
     this.pageListenerSubscription = this.commonService
       .getPageListener()
       .subscribe((page: number) => {
-        if(this.element.fType == 100){
+        if (this.element.fType == 100) {
           this.activePage = page;
           this.gridstackPolicy['header'] = structuredClone(
             this.viewMap.header,
           ) as any;
-  
+
           //set paginator manually for aoo
           let fValueLength = 0;
-          if(this.element.fType == 100){
-            let paginatorKeys:any = [];
-  
-            if(!!this.element.fValue){
-              fValueLength = this.element.fValue.length
+          if (this.element.fType == 100) {
+            let paginatorKeys: any = [];
+
+            if (!!this.element.fValue) {
+              fValueLength = this.element.fValue.length;
             }
-  
+
             this.fields?.forEach((field: FieldInterface) => {
-              if(field.fType == 11){
-                paginatorKeys.push(field.key)
+              if (field.fType == 11) {
+                paginatorKeys.push(field.key);
               }
-            })
-  
-            for(let paginator of paginatorKeys){
-              if(!!this.data[paginator]){
+            });
+
+            for (let paginator of paginatorKeys) {
+              if (!!this.data[paginator]) {
                 this.data[paginator] = fValueLength;
               }
             }
           }
-  
-  
+
           makeGridsterPolicy(
             this.gridstackPolicy['header'],
             this.fields,
@@ -146,16 +150,16 @@ export class TableCardComponent {
             this.resourcePerPage, //pass items per page hardcode 50
             this.activePage, //always first page is 1 while init
           );
-           
-  
-          this.gridstackPolicy['body'] = (structuredClone(this.viewMap.body) as any);
-          console.log('list view data...', structuredClone(this.viewMap.body));
-  
 
-          let data:any = {}
+          this.gridstackPolicy['body'] = structuredClone(
+            this.viewMap.body,
+          ) as any;
+          console.log('list view data...', structuredClone(this.viewMap.body));
+
+          let data: any = {};
           //the data for aoo will be the fValue of table card
-          data[this.tableKeys[0].key] = this.evaluateFValueForAOO(fValueLength)
-          
+          data[this.tableKeys[0].key] = this.evaluateFValueForAOO(fValueLength);
+
           makeGridsterPolicy(
             this.gridstackPolicy['body'],
             this.fields,
@@ -167,47 +171,52 @@ export class TableCardComponent {
             this.commonService,
             'list',
             {},
-          );        
-  
+          );
+
           addAffectee(this.commonService, this.gridstackPolicy);
         }
-    });
+      });
 
     //this selects table card
     this.selectedSubscription = this.commonService
-      .getSelectedElement()      
+      .getSelectedElement()
       .subscribe((elementKey: GridTypeInterface) => {
-        console.log("This is a table card",elementKey);
-        
-        if(elementKey.key == this.element._id){
-          this.isElementSelectedInMagicMode = !this.isElementSelectedInMagicMode;
+        console.log('This is a table card', elementKey);
+
+        if (elementKey.key == this.element._id) {
+          this.isElementSelectedInMagicMode =
+            !this.isElementSelectedInMagicMode;
+        } else if (elementKey.key != 'addTab') {
+          this.isElementSelectedInMagicMode = false;
         }
-        else if(elementKey.key != 'addTab'){
-          this.isElementSelectedInMagicMode = false
-        }
-      });    
+      });
   }
 
-  ngAfterViewInit(){
+  ngAfterViewInit() {
     //this function calls read API
-    if(this.element._id){
+    if (this.element._id) {
       //fetch saved viewMap
-      this.viewMap = this.commonService.getOtherViewMaps()[this.element._id].view
-      this.viewMapId = this.commonService.getOtherViewMaps()[this.element._id]._id
-      this.viewMapSource = this.commonService.getOtherViewMaps()[this.element._id].source
-      this.gridstackPolicy = structuredClone(this.viewMap)
+      this.viewMap =
+        this.commonService.getOtherViewMaps()[this.element._id].view;
+      this.viewMapId =
+        this.commonService.getOtherViewMaps()[this.element._id]._id;
+      this.viewMapSource =
+        this.commonService.getOtherViewMaps()[this.element._id].source;
+      this.gridstackPolicy = structuredClone(this.viewMap);
       this.callReadApi();
     }
   }
 
-  ngOnDestroy(){
-    if(this.selectedSubscription) this.selectedSubscription.unsubscribe()
-    if(this.applyAffecteeSubscription) this.applyAffecteeSubscription.unsubscribe()
-    if(this.pageListenerSubscription) this.pageListenerSubscription.unsubscribe()
-    if(this.subscription) this.subscription.unsubscribe()
+  ngOnDestroy() {
+    if (this.selectedSubscription) this.selectedSubscription.unsubscribe();
+    if (this.applyAffecteeSubscription)
+      this.applyAffecteeSubscription.unsubscribe();
+    if (this.pageListenerSubscription)
+      this.pageListenerSubscription.unsubscribe();
+    if (this.subscription) this.subscription.unsubscribe();
   }
-  callReadApi(){
-    if(this.viewMap){
+  callReadApi() {
+    if (this.viewMap) {
       this.limitFromViewMap = this.viewMap.lmt || 12;
       this.resourcePerPage = this.limitFromViewMap;
       let sortFromViewMap = this.viewMap.srt;
@@ -223,7 +232,6 @@ export class TableCardComponent {
       let query: any = [];
       let projection = fieldKeys;
       let fieldviews_id: string[] = fieldViewIDs || [];
-
 
       this.tableKeys = tableKeys || [];
       this.fieldViewIds = fieldViewIDs || [];
@@ -256,7 +264,7 @@ export class TableCardComponent {
           sort = '';
         }
 
-        console.log("This is the newFieldFormat", structuredClone(projection))
+        console.log('This is the newFieldFormat', structuredClone(projection));
 
         this.readAPIData = {
           query,
@@ -264,13 +272,12 @@ export class TableCardComponent {
           fieldviews_id,
           skip,
           limit,
-          sort
-        }
+          sort,
+        };
         this.getViewData(query, projection, fieldviews_id, skip, limit, sort);
       }
     }
   }
-
 
   //calls the actual read API
   getViewData(
@@ -295,7 +302,7 @@ export class TableCardComponent {
 
     const userCredentials = this.commonService.getUserCredentials();
 
-    console.log("This is the newFieldFormat", structuredClone(newFieldFormat))
+    console.log('This is the newFieldFormat', structuredClone(newFieldFormat));
 
     this.tableKeys.forEach((tableKey) => {
       if (
@@ -305,33 +312,45 @@ export class TableCardComponent {
         delete newFieldFormat[tableKey.key]['query'];
       }
 
-      if(this.resourceId != '' && this.element.fType == 6){
-        if(newFieldFormat[tableKey.key]['query'] == ''){
-          newFieldFormat[tableKey.key]['query'] = `${this.element.relation?.queryKey} eq '${this.resourceId}'`
+      if (this.resourceId != '' && this.element.fType == 6) {
+        if (newFieldFormat[tableKey.key]['query'] == '') {
+          newFieldFormat[tableKey.key]['query'] =
+            `${this.element.relation?.queryKey} eq '${this.resourceId}'`;
+        } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
+          newFieldFormat[tableKey.key]['query'] =
+            `${this.element.relation?.queryKey} eq '${this.resourceId}'`;
+        } else {
+          newFieldFormat[tableKey.key]['query'] =
+            ` and ${this.element.relation?.queryKey} eq '${this.resourceId}'`;
         }
-        else if(newFieldFormat[tableKey.key]['query'] == undefined){
-          newFieldFormat[tableKey.key]['query'] = `${this.element.relation?.queryKey} eq '${this.resourceId}'`
+      } else if (this.resourceId != '' && this.element.fType == 8) {
+        if (this.element.fValue == null) {
+          this.element.fValue = [{ _id: '0' }];
         }
-        else{
-          newFieldFormat[tableKey.key]['query'] = ` and ${this.element.relation?.queryKey} eq '${this.resourceId}'`
-        }
-      }
-      else if(this.resourceId != '' && this.element.fType == 8){
-        if(this.element.fValue == null){
-          this.element.fValue = [{_id:'0'}];
-        }
-        
-        if(newFieldFormat[tableKey.key]['query'] == ''){
-          newFieldFormat[tableKey.key]['query'] = `${this.element.relation?.queryKey} in [${this.element.fValue.map((item:any)=>{return `'${item._id}'` })}]`
-        }
-        else if(newFieldFormat[tableKey.key]['query'] == undefined){
-          newFieldFormat[tableKey.key]['query'] = `${this.element.relation?.queryKey} in [${this.element.fValue.map((item:any)=>{return `'${item._id}'` })}]`
-        }
-        else{
-          newFieldFormat[tableKey.key]['query'] = ` and ${this.element.relation?.queryKey} [${this.element.fValue.map((item:any)=>{return `'${item._id}'` })}]`
-        }
-      }
 
+        if (newFieldFormat[tableKey.key]['query'] == '') {
+          newFieldFormat[tableKey.key]['query'] =
+            `${this.element.relation?.queryKey} in [${this.element.fValue.map(
+              (item: any) => {
+                return `'${item._id}'`;
+              },
+            )}]`;
+        } else if (newFieldFormat[tableKey.key]['query'] == undefined) {
+          newFieldFormat[tableKey.key]['query'] =
+            `${this.element.relation?.queryKey} in [${this.element.fValue.map(
+              (item: any) => {
+                return `'${item._id}'`;
+              },
+            )}]`;
+        } else {
+          newFieldFormat[tableKey.key]['query'] =
+            ` and ${this.element.relation?.queryKey} [${this.element.fValue.map(
+              (item: any) => {
+                return `'${item._id}'`;
+              },
+            )}]`;
+        }
+      }
     });
 
     if (this.tableKeys.length === 1) {
@@ -353,15 +372,15 @@ export class TableCardComponent {
       roles_id: userCredentials.roleId,
       fields: newFieldFormat,
       fieldViews: fieldviews_id,
-      collection: this.element.relation?.source || this.element.dbConfig?.source,
+      collection:
+        this.element.relation?.source || this.element.dbConfig?.source,
       showHidden: false,
     };
 
-    console.log("This is the data API CALL",data);
-    
+    console.log('This is the data API CALL', data);
+
     this.backendService.readv4(data).subscribe(
       (result: any) => {
-
         //store data for pagination
         this.fields = structuredClone(result.result.fields);
         this.fieldView = structuredClone(result.result.fieldView);
@@ -373,26 +392,25 @@ export class TableCardComponent {
 
         //set paginator manually for aoo
         let fValueLength = 0;
-        if(this.element.fType == 100){
-          let paginatorKeys:any = [];
+        if (this.element.fType == 100) {
+          let paginatorKeys: any = [];
 
-          if(!!this.element.fValue){
-            fValueLength = this.element.fValue.length
+          if (!!this.element.fValue) {
+            fValueLength = this.element.fValue.length;
           }
 
           result.result.fields.forEach((field: FieldInterface) => {
-            if(field.fType == 11){
-              paginatorKeys.push(field.key)
+            if (field.fType == 11) {
+              paginatorKeys.push(field.key);
             }
-          })
+          });
 
-          for(let paginator of paginatorKeys){
-            if(!!result.result.data[paginator]){
+          for (let paginator of paginatorKeys) {
+            if (!!result.result.data[paginator]) {
               result.result.data[paginator] = fValueLength;
             }
           }
         }
-
 
         makeGridsterPolicy(
           this.gridstackPolicy['header'],
@@ -403,13 +421,14 @@ export class TableCardComponent {
           this.resourcePerPage, //pass items per page hardcode 50
           this.activePage, //always first page is 1 while init
         );
-         
 
-        this.gridstackPolicy['body'] = (structuredClone(this.viewMap.body) as any);
+        this.gridstackPolicy['body'] = structuredClone(
+          this.viewMap.body,
+        ) as any;
         console.log('list view data...', structuredClone(this.viewMap.body));
 
         //for aoo we take the parent elements data
-        if(this.element.fType != 100){
+        if (this.element.fType != 100) {
           makeGridsterPolicy(
             this.gridstackPolicy['body'],
             result.result.fields,
@@ -422,12 +441,11 @@ export class TableCardComponent {
             'list',
             {},
           );
-        }
-        else{
-          let data:any = {}
+        } else {
+          let data: any = {};
           //the data for aoo will be the fValue of table card
-          data[this.tableKeys[0].key] = this.evaluateFValueForAOO(fValueLength)
-          
+          data[this.tableKeys[0].key] = this.evaluateFValueForAOO(fValueLength);
+
           makeGridsterPolicy(
             this.gridstackPolicy['body'],
             result.result.fields,
@@ -473,9 +491,6 @@ export class TableCardComponent {
         //     this.gridsterPolicy['body'][bd].fValue = updatedFValue;
         //   }
         // });
-
-
-
       },
       (error: any) => {
         console.log('!! error from read', error);
@@ -484,22 +499,22 @@ export class TableCardComponent {
   }
 
   //from elements fValue and activePageNumber and resourcePerPage, this function assigns fValue to Table
-  evaluateFValueForAOO(fValueLength:number){
-    let startNumber = this.resourcePerPage * (this.activePage - 1) + 1
+  evaluateFValueForAOO(fValueLength: number) {
+    let startNumber = this.resourcePerPage * (this.activePage - 1) + 1;
     let endNumber = this.resourcePerPage * this.activePage;
 
-    if(endNumber > fValueLength){
-      endNumber = fValueLength
+    if (endNumber > fValueLength) {
+      endNumber = fValueLength;
     }
 
-    let returnData = []
-    for(let i = startNumber - 1; i < endNumber; i++){
-      returnData.push(this.element.fValue[i])
+    let returnData = [];
+    for (let i = startNumber - 1; i < endNumber; i++) {
+      returnData.push(this.element.fValue[i]);
     }
 
     return returnData;
   }
-  
+
   //calls cta function
   ctaFunctionCaller(element: FieldInterface) {
     if (element.cta) {
@@ -513,51 +528,48 @@ export class TableCardComponent {
           case 'removeRelationManyToMany':
             this.removeRelationManyToMany();
             break;
-          
         }
       }
     }
   }
 
   //this calls update API in case of one to many
-  removeRelationOneToMany(){
-
+  removeRelationOneToMany() {
     let relationSource = this.element.relation?.source;
     let updateKey = this.element.relation?.queryKey;
-    let removedIds = []
+    let removedIds = [];
 
     //find the removed IDs
-    for(let key in this.gridstackPolicy['body']){
+    for (let key in this.gridstackPolicy['body']) {
       let element = this.gridstackPolicy['body'][key];
-      if(element.elementType == 0){
+      if (element.elementType == 0) {
         let fValue = element.fValue;
-        if(fValue && Array.isArray(fValue)){
-          for(let obj of fValue){
-            if(obj['check']){
-              removedIds.push(obj['_id'])
+        if (fValue && Array.isArray(fValue)) {
+          for (let obj of fValue) {
+            if (obj['check']) {
+              removedIds.push(obj['_id']);
             }
           }
         }
-      }            
+      }
     }
 
-    console.log("These are the ids",removedIds);
-    
-    if(relationSource && updateKey && removedIds.length > 0){
+    console.log('These are the ids', removedIds);
 
-      let updateData = []
+    if (relationSource && updateKey && removedIds.length > 0) {
+      let updateData = [];
 
-      for(let ids of removedIds){
-        let obj:any = {}
-        obj[updateKey] = ""
-        obj['_id'] = ids
-        updateData.push(obj)
+      for (let ids of removedIds) {
+        let obj: any = {};
+        obj[updateKey] = '';
+        obj['_id'] = ids;
+        updateData.push(obj);
       }
 
       const userCredentials = this.commonService.getUserCredentials();
       const data = {
         orgs_id: userCredentials.orgId,
-        viewMapId: "00000093",
+        viewMapId: '00000093',
         // departments_id: '00000001',
         users_id: userCredentials.userId,
         roles_id: userCredentials.roleId,
@@ -566,8 +578,8 @@ export class TableCardComponent {
         collection: relationSource,
       };
 
-      console.log("This is the payload",data);
-      
+      console.log('This is the payload', data);
+
       this.backendService.updateAPI(data).subscribe(
         (result: any) => {
           // this.commonService.changePage(0);
@@ -592,56 +604,53 @@ export class TableCardComponent {
   }
 
   //this calls update API in case of many to many
-  removeRelationManyToMany(){
-
+  removeRelationManyToMany() {
     const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
       height: '10rem',
       width: '25rem',
       data: {
-        field:'removeRelation'
+        field: 'removeRelation',
       },
     });
-    
-    deleteDialog.afterClosed().subscribe((result: any) => {      
+
+    deleteDialog.afterClosed().subscribe((result: any) => {
       let updateSource = this.element.dbConfig?.source;
       let updateKey = this.element.key;
       let fValueManyToMany = this.element.fValue;
       let resultIds = [];
       let removedIds = [];
-      if(!fValueManyToMany){
-        fValueManyToMany = []
+      if (!fValueManyToMany) {
+        fValueManyToMany = [];
       }
-  
+
       //find the removed IDs
-      for(let key in this.gridstackPolicy['body']){
+      for (let key in this.gridstackPolicy['body']) {
         let element = this.gridstackPolicy['body'][key];
-        if(element.elementType == 0){
+        if (element.elementType == 0) {
           let fValue = element.fValue;
-          if(fValue && Array.isArray(fValue)){
-            for(let obj of fValue){
-              if(obj['check']){
-                removedIds.push(obj['_id'])
+          if (fValue && Array.isArray(fValue)) {
+            for (let obj of fValue) {
+              if (obj['check']) {
+                removedIds.push(obj['_id']);
               }
             }
           }
-        }            
-      }
-  
-      for(let value of fValueManyToMany){
-        if(!removedIds.includes(value['_id'])){
-          resultIds.push(value['_id'])
         }
       }
-  
-      
-      if(updateSource && updateKey && this.resourceId){
-  
-        let obj:any = {
-          _id: this.resourceId
+
+      for (let value of fValueManyToMany) {
+        if (!removedIds.includes(value['_id'])) {
+          resultIds.push(value['_id']);
         }
-        obj[updateKey] = resultIds;      
-        let updateData = [obj]
-  
+      }
+
+      if (updateSource && updateKey && this.resourceId) {
+        let obj: any = {
+          _id: this.resourceId,
+        };
+        obj[updateKey] = resultIds;
+        let updateData = [obj];
+
         const userCredentials = this.commonService.getUserCredentials();
         const data = {
           orgs_id: userCredentials.orgId,
@@ -652,16 +661,21 @@ export class TableCardComponent {
           data: updateData,
           collection: updateSource,
         };
-  
-        console.log("This is the payload",data);
-        
+
+        console.log('This is the payload', data);
+
         this.backendService.updateAPI(data).subscribe(
           (result: any) => {
             // this.commonService.changePage(0);
             //call READ api again
-            this.getViewData(this.readAPIData.query, this.readAPIData.projection,
-               this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit, 
-               this.readAPIData.sort);
+            this.getViewData(
+              this.readAPIData.query,
+              this.readAPIData.projection,
+              this.readAPIData.fieldviews_id,
+              this.readAPIData.skip,
+              this.readAPIData.limit,
+              this.readAPIData.sort,
+            );
             this.snackBar.openFromComponent(
               ToasterComponent,
               showAPIStatus(
@@ -684,15 +698,16 @@ export class TableCardComponent {
   }
 
   //used to navigate to the magic mode of the embedded viewMap
-  openEditMode(event:any){
+  openEditMode(event: any) {
     event.stopPropagation();
-    this.router.navigate(['list'], { 
-      queryParams:{
-        collection:this.element.relation?.source || this.element.dbConfig?.source,
-        tabId:this.element._id,
-        collectionId:this.viewMapSource,
-        magic:true
-      }
-     });
+    this.router.navigate(['list'], {
+      queryParams: {
+        collection:
+          this.element.relation?.source || this.element.dbConfig?.source,
+        tabId: this.element._id,
+        collectionId: this.viewMapSource,
+        magic: true,
+      },
+    });
   }
 }

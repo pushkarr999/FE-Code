@@ -271,7 +271,7 @@ export class BackendService {
     //     )
     //   )
     // );
-    return timer(0, interval*1000).pipe(
+    return timer(0, interval * 1000).pipe(
       switchMap(() =>
         this.readWidget(data).pipe(
           catchError((error) => {

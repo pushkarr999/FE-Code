@@ -89,6 +89,7 @@ export const VAL_REPRESENTATION: EnumInterface = {
   42: 'DROPDOWN_WITH_ICON',
   43: 'TIME_MENU',
   44: 'TABLE_CARD',
+  45: 'FORM_HEADER',
 };
 export const VALREP_FOR_TYPE: any = {
   0: 19,
@@ -145,6 +146,7 @@ export const REV_VAL_REPRESENTATION = {
   WIDGET_CARD: 35,
   ICON_DROPDOWN: 36,
   MULTI_DROPDOWN: 39,
+  FORM_HEADER: 45,
 };
 
 export const VALUE_TYPE_ENUM: EnumInterface = {
@@ -340,7 +342,9 @@ export const keysToInsertInsideScreen: string[] = [
   'partialEdit',
   'tempfValue',
   'affected',
-  'edit'
+  'edit',
+  'access_view',
+  'access_control',
 ];
 
 export const screenSizes: string[] = ['1240'];
@@ -1716,3 +1720,16 @@ export const AFFECTED_ACTION = {
   onChange: 1,
   onClick: 2,
 };
+
+export const AFFECTED_FIELD_CHANGES = [
+  'fValue',
+  'valueOptions',
+  'edit.isEditable',
+  'visible.isVisible',
+  'relation.expr',
+  '1240.theme',
+  'visibility',
+  'help',
+  'name',
+  'value',
+];

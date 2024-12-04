@@ -479,9 +479,9 @@ export class UiBuilderComponent {
 
         //!THIS SETS THE NODE WIDTH IN CASE OF DETAIL VIEW(Tab drag drop functionality)
         if (
-          (view == 'detail' &&
-            obj.element.id == 'components' &&
-            (id == '1' || id == '5'))
+          view == 'detail' &&
+          obj.element.id == 'components' &&
+          (id == '1' || id == '5')
         ) {
           let node: GridStackNode = obj.element.gridstackNode || {};
           node.w = 12;
@@ -696,145 +696,145 @@ export class UiBuilderComponent {
 
     //This listener is for editing field and fieldView of selected element
     //only allow if it is not inside table card
-    if(!this.isInsideTableCard){
+    if (!this.isInsideTableCard) {
       this.selectedSubscription = this.commonService
-      .getSelectedElement()
-      .pipe(
-        filter((elementKey: GridTypeInterface) => {
+        .getSelectedElement()
+        .pipe(
+          filter((elementKey: GridTypeInterface) => {
+            const preSelectedElement =
+              this.commonService.getSelectedElementKey();
+
+            const isMatchingKey =
+              elementKey.gridKey === this.gridKey ||
+              this.gridsterPolicy[preSelectedElement.key] !== undefined;
+
+            return isMatchingKey; // Return true or false based on the condition
+          }),
+        )
+        .subscribe((elementKey: GridTypeInterface) => {
           const preSelectedElement = this.commonService.getSelectedElementKey();
+          // console.log('This is selected element', elementKey);
 
-          const isMatchingKey =
-            elementKey.gridKey === this.gridKey ||
-            this.gridsterPolicy[preSelectedElement.key] !== undefined;
+          if (
+            this.magicModeEnabled &&
+            elementKey.grid == GRID_TYPES[0] &&
+            preSelectedElement.key !== elementKey.key &&
+            elementKey.gridKey == this.gridKey &&
+            this.gridsterPolicy[elementKey.key] !== undefined
+          ) {
+            console.log('Inside first if');
+            this.commonService.handleSelect({
+              field: this.gridsterPolicy[elementKey.key],
+              action: 'edit',
+              type: this.isGroupBy ? 1 : 3, //? 1 because we have to hide fields tab
+            }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey(elementKey);
+            }, 100);
+            const element = document.getElementById(
+              elementKey.key + this.gridKey + 'ui',
+            );
+            this.commonService.setMagicModeLoaderListener(true);
+            if (element !== undefined) {
+              this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
 
-          return isMatchingKey; // Return true or false based on the condition
-        }),
-      )
-      .subscribe((elementKey: GridTypeInterface) => {
-        const preSelectedElement = this.commonService.getSelectedElementKey();
-        // console.log('This is selected element', elementKey);
-
-        if (
-          this.magicModeEnabled &&
-          elementKey.grid == GRID_TYPES[0] &&
-          preSelectedElement.key !== elementKey.key &&
-          elementKey.gridKey == this.gridKey &&
-          this.gridsterPolicy[elementKey.key] !== undefined
-        ) {
-          console.log('Inside first if');
-          this.commonService.handleSelect({
-            field: this.gridsterPolicy[elementKey.key],
-            action: 'edit',
-            type: this.isGroupBy ? 1 : 3, //? 1 because we have to hide fields tab
-          }); // > SELECTED_ELEMENT_TYPE_ENUM for reference
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey(elementKey);
-          }, 100);
-          const element = document.getElementById(
-            elementKey.key + this.gridKey + 'ui',
-          );
-          this.commonService.setMagicModeLoaderListener(true);
-          if (element !== undefined) {
-            this.renderer.setStyle(element, 'outline', '1px solid #30D5C8');
-
-            if (
-              this.gridsterPolicy[elementKey.key][1240].valRepresentation != 14
-            )
-              this.renderer.setStyle(element, 'outline-offset', '-1px');
+              if (
+                this.gridsterPolicy[elementKey.key][1240].valRepresentation !=
+                14
+              )
+                this.renderer.setStyle(element, 'outline-offset', '-1px');
+            }
           }
-        }
 
-        //This condition de-selects the element of different gridKey and select is in another
-        if (
-          preSelectedElement.key !== '' &&
-          preSelectedElement.grid == GRID_TYPES[0] &&
-          elementKey.grid !== GRID_TYPES[0] &&
-          this.gridsterPolicy[preSelectedElement.key] !== undefined
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui',
-          );
-          console.log('Inside third if', element);
-          if (element !== undefined && element !== null) {
-            this.renderer.removeStyle(element, 'outline-offset');
-            this.renderer.removeStyle(element, 'outline');
+          //This condition de-selects the element of different gridKey and select is in another
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[0] &&
+            elementKey.grid !== GRID_TYPES[0] &&
+            this.gridsterPolicy[preSelectedElement.key] !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'ui',
+            );
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null) {
+              this.renderer.removeStyle(element, 'outline-offset');
+              this.renderer.removeStyle(element, 'outline');
+            }
           }
-        }
 
-        //This condition de-selects of the same grid
-        if (
-          preSelectedElement.key !== '' &&
-          preSelectedElement.grid == GRID_TYPES[0] &&
-          preSelectedElement.key !== elementKey.key &&
-          this.gridsterPolicy[preSelectedElement.key] !== undefined
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui',
-          );
+          //This condition de-selects of the same grid
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[0] &&
+            preSelectedElement.key !== elementKey.key &&
+            this.gridsterPolicy[preSelectedElement.key] !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'ui',
+            );
 
-          console.log('Inside third if', element);
-          if (element !== undefined && element !== null) {
-            this.renderer.removeStyle(element, 'outline-offset');
-            this.renderer.removeStyle(element, 'outline');
+            console.log('Inside third if', element);
+            if (element !== undefined && element !== null) {
+              this.renderer.removeStyle(element, 'outline-offset');
+              this.renderer.removeStyle(element, 'outline');
+            }
           }
-        }
 
-        //This condition de-selects selected element when selected element if clicked
-        if (
-          preSelectedElement.grid == GRID_TYPES[0] &&
-          preSelectedElement.grid == elementKey.grid &&
-          preSelectedElement.key == elementKey.key &&
-          this.gridsterPolicy[preSelectedElement.key] !== undefined
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui',
-          );
-          this.commonService.handleSelect({
-            field: this.gridsterPolicy[elementKey.key],
-            action: 'deselect',
-          });
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey({
-              key: '',
-              grid: '',
-              gridKey: '',
+          //This condition de-selects selected element when selected element if clicked
+          if (
+            preSelectedElement.grid == GRID_TYPES[0] &&
+            preSelectedElement.grid == elementKey.grid &&
+            preSelectedElement.key == elementKey.key &&
+            this.gridsterPolicy[preSelectedElement.key] !== undefined
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'ui',
+            );
+            this.commonService.handleSelect({
+              field: this.gridsterPolicy[elementKey.key],
+              action: 'deselect',
             });
-          }, 100);
-          console.log('Inside fourth if', element);
-          if (element !== undefined && element !== null) {
-            this.renderer.removeStyle(element, 'outline-offset');
-            this.renderer.removeStyle(element, 'outline');
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey({
+                key: '',
+                grid: '',
+                gridKey: '',
+              });
+            }, 100);
+            console.log('Inside fourth if', element);
+            if (element !== undefined && element !== null) {
+              this.renderer.removeStyle(element, 'outline-offset');
+              this.renderer.removeStyle(element, 'outline');
+            }
           }
-        }
-        //this condition deselects item when add tab is clicked
-        if (
-          preSelectedElement.key !== '' &&
-          preSelectedElement.grid == GRID_TYPES[0] &&
-          elementKey.grid !== GRID_TYPES[0] &&
-          this.gridsterPolicy[preSelectedElement.key] !== undefined &&
-          elementKey.key == 'addTab'
-        ) {
-          const element = document.getElementById(
-            preSelectedElement.key + this.gridKey + 'ui',
-          );
-          setTimeout(() => {
-            this.commonService.setSelectedElementKey({
-              key: '',
-              grid: '',
-              gridKey: '',
-            });
-          }, 100);
-          // console.log('add tab if', element);
-          if (element !== undefined && element !== null) {
-            this.renderer.removeStyle(element, 'outline-offset');
-            this.renderer.removeStyle(element, 'outline');
+          //this condition deselects item when add tab is clicked
+          if (
+            preSelectedElement.key !== '' &&
+            preSelectedElement.grid == GRID_TYPES[0] &&
+            elementKey.grid !== GRID_TYPES[0] &&
+            this.gridsterPolicy[preSelectedElement.key] !== undefined &&
+            elementKey.key == 'addTab'
+          ) {
+            const element = document.getElementById(
+              preSelectedElement.key + this.gridKey + 'ui',
+            );
+            setTimeout(() => {
+              this.commonService.setSelectedElementKey({
+                key: '',
+                grid: '',
+                gridKey: '',
+              });
+            }, 100);
+            // console.log('add tab if', element);
+            if (element !== undefined && element !== null) {
+              this.renderer.removeStyle(element, 'outline-offset');
+              this.renderer.removeStyle(element, 'outline');
+            }
           }
-        }
-      });
-
-  
+        });
     }
-      //! Code to handle dynamic height of tabs, need to implement when tabs are changing
+    //! Code to handle dynamic height of tabs, need to implement when tabs are changing
     this.changeTabHeightSubscription = this.commonService
       .getChangetabHeight()
       .subscribe((telement) => {
@@ -908,7 +908,10 @@ export class UiBuilderComponent {
         this.unitOptions != undefined
           ? this.unitOptions
           : {
-              staticGrid: false,
+              staticGrid:
+                this.gridstackOptions != undefined
+                  ? this.gridstackOptions.staticGrid
+                  : false,
               handle: '.drag',
               animate: false,
               disableDrag:

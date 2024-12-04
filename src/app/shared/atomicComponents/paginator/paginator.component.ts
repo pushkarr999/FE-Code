@@ -68,7 +68,7 @@ export class PaginatorComponent implements AfterViewInit {
       this.emitPage.emit(+1);
     }
   }
-  
+
   goPreviousPage(event: MouseEvent, shouldNotNavigate: boolean) {
     event.stopPropagation();
     if (!shouldNotNavigate) {

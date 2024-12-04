@@ -52,6 +52,11 @@
               'FORM_BUILDER'
           "
         >
+          <!-- <ng-container *ngFor="let ch of column.value.childs | keyvalue">
+            <app-ui-builder *ngIf="VAL_REPRESENTATION[ch.value['1240'].valRepresentation] === 'CONTAINER'"
+              [gridsterPolicy]="ch.value.childs || {}" [viewMapId]="viewMapId" [viewMap]="viewMap" [gridKey]="ch.key"
+              [element]="ch.value" [autoHeight]="true"></app-ui-builder>
+          </ng-container> -->
           <app-form-builder
             [id]="column.key"
             [element]="column.value"
@@ -60,7 +65,7 @@
             [gridFieldKey]="column.value.key || ''"
             [viewMap]="viewMap"
             [viewMapId]="viewMapId + 'container'"
-            [gridsterPolicy]="column.value.childs || {}"
+            [gridsterPolicy]="column.value.childs ? column.value.childs : {}"
           ></app-form-builder>
         </div>
 
@@ -78,7 +83,10 @@
               'TABLE_CARD'
           "
         >
-          <app-table-card [element]="column.value" [parentViewMapId]="viewMapId.substring(0,8)"></app-table-card>
+          <app-table-card
+            [element]="column.value"
+            [parentViewMapId]="viewMapId.substring(0, 8)"
+          ></app-table-card>
         </div>
 
         <div

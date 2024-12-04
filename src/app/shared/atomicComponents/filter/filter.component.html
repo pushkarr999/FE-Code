@@ -9,7 +9,7 @@
   *ngIf="!isMagicModeEnabled"
   [customStyle]="element.theme"
   [ngStyle]="{
-    'margin-top': isInsideTableCard ? '3%': ''
+    'margin-top': isInsideTableCard ? '3%' : '',
   }"
 >
   <div
@@ -66,7 +66,13 @@
 <!-- New Menu for Input Field -->
 <mat-menu class="inputMenu" #inputMenu="matMenu" xPosition="after">
   <div class="inputMenuContent">
-    <textarea name="Pata nahi" id="abc" cols="30" rows="10" (click)="stopPropagation($event)"></textarea>
+    <textarea
+      name="Pata nahi"
+      id="abc"
+      cols="30"
+      rows="10"
+      (click)="stopPropagation($event)"
+    ></textarea>
   </div>
 </mat-menu>
 

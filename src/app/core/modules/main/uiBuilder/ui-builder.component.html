@@ -6,7 +6,7 @@
     autoHeight ? '' : 'fullHeight',
     isGroupBy ? 'group' : isFilter ? 'filter' : isSaved ? 'saved' : 'uiBuilder',
     inlinePadding > 0 ? 'scroll' : '',
-    isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : ''
+    isGroupBy || isFilter || isSaved ? 'overflow-y__auto' : '',
   ]"
   *ngIf="gridsterPolicy"
   [id]="element && element.key ? element.key : viewMapId"
@@ -46,10 +46,10 @@
       id == "filters"
         ? " Filters"
         : id == "groupBy"
-        ? " Groups"
-        : id == "saved"
-        ? " Saved Searches"
-        : " Data"
+          ? " Groups"
+          : id == "saved"
+            ? " Saved Searches"
+            : " Data"
     }}
   </div>
 
@@ -77,12 +77,14 @@
       [id]="id"
       [attr.fieldId]="item.key"
       [attr.gs-locked]="
-        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CONTAINER' || isInsideTableCard
+        VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+          'CONTAINER' || isInsideTableCard
           ? true
           : false
       "
       [attr.gs-no-move]="
-        VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CONTAINER' || isInsideTableCard
+        VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+          'CONTAINER' || isInsideTableCard
           ? true
           : false
       "
@@ -95,7 +97,8 @@
 
         'padding-inline': inlinePadding + 'rem',
         height:
-          VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE' && currentView == 'list'
+          VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
+            'TABLE' && currentView == 'list'
             ? '100%'
             : VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
                   'MODAL_BUTTON' ||
@@ -121,7 +124,7 @@
             !item.value['1240'].visible.isVisible &&
             showHiddenElements
               ? 'hiddenElement'
-              : ''
+              : '',
           ]"
           *ngIf="
             item.value['1240'].layout !== undefined &&
@@ -261,7 +264,10 @@
           "
         >
           <!-- {{ item.value["1240"].layout.y }} -->
-          <app-icon [element]="item.value['1240']" [magicModeEnabled]="magicModeEnabled"></app-icon>
+          <app-icon
+            [element]="item.value['1240']"
+            [magicModeEnabled]="magicModeEnabled"
+          ></app-icon>
         </div>
 
         <div

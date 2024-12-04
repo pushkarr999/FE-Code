@@ -1260,17 +1260,21 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
             }
             if (
               this.router.url.includes('list?') &&
-              (element.field.key == 'check' || element.field.key == '_id') && (this.paramsKey == this.collectionId)
+              (element.field.key == 'check' || element.field.key == '_id') &&
+              this.paramsKey == this.collectionId
             ) {
               this.disableDelete = true;
             } else {
               this.disableDelete = false;
             }
-            
-            if((this.router.url.includes('list?') && (this.paramsKey != this.collectionId)) || element.field.systemField){
+
+            if (
+              (this.router.url.includes('list?') &&
+                this.paramsKey != this.collectionId) ||
+              element.field.systemField
+            ) {
               this.disableFieldDeleteBtn = true;
-            }
-            else{
+            } else {
               this.disableFieldDeleteBtn = false;
             }
             //! OLD INPUT
@@ -1343,10 +1347,13 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
                 );
                 console.log('FIEDLVIEW ', structuredClone(editingField));
 
-                if((this.router.url.includes('list?') && (this.paramsKey != this.collectionId)) || element.field.systemField){
+                if (
+                  (this.router.url.includes('list?') &&
+                    this.paramsKey != this.collectionId) ||
+                  element.field.systemField
+                ) {
                   this.disableFieldDeleteBtn = true;
-                }
-                else{
+                } else {
                   this.disableFieldDeleteBtn = false;
                 }
 

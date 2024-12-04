@@ -11,6 +11,9 @@ import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
  */
 export class CustomStyleDirectives implements OnInit {
   @Input('customStyle') element: any;
+  @Input('theme') set theme(value: any) {
+    this.applyStyle();
+  }
   constructor(
     private elRef: ElementRef,
     private renderer: Renderer2,
@@ -19,8 +22,12 @@ export class CustomStyleDirectives implements OnInit {
   ngOnInit() {
     //checks if the element is not undefined
     // console.log("Custom Style received for", this.element)
+    //checks if element has theme object to construct css class
+    this.applyStyle();
+  }
+
+  applyStyle() {
     if (this.element) {
-      //checks if element has theme object to construct css class
       let theme =
         this.element.theme ||
         (this.element['1240'] ? this.element['1240'].theme : '');

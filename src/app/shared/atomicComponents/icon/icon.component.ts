@@ -36,7 +36,7 @@ export class IconComponent {
   }
 
   callCta(element: FieldInterface) {
-    if(!this.magicModeEnabled){
+    if (!this.magicModeEnabled) {
       this.isMenuOpen = !this.isMenuOpen;
       this.commonService.callCta(element);
     }

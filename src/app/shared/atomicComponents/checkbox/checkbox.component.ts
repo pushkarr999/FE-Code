@@ -35,7 +35,7 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     console.log(
       'log for checkbox init, checking visibility',
       this.element.visibility,
-      this.element
+      this.element,
     );
 
     //assigning default value for boolean type
@@ -127,10 +127,10 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
             if (isCaptionVisible) {
               const trueOption = valueOptions.find(
-                (option) => option.key === this.element.fValue
+                (option) => option.key === this.element.fValue,
               );
               const falseOption = valueOptions.find(
-                (option) => option.key === this.element.fValue
+                (option) => option.key === this.element.fValue,
               );
 
               if (this.element.fValue) {

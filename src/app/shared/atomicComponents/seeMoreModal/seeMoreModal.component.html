@@ -20,17 +20,16 @@
       <app-filter [element]="filterElement" #searchBar></app-filter>
 
       <!-- <app-chips [element]="chipElement" class="chips"> </app-chips> -->
-      
+
       <!-- selected count chip  -->
       <div
-      class="custom-chips"
-      [ngClass]="{
-        stateDisabled: chipElement['1240']?.valRepresentation == 8,
-      }"
-    >
-      <p class="chipLabel">{{ chipElement.fValue }}</p>
-    </div>
-
+        class="custom-chips"
+        [ngClass]="{
+          stateDisabled: chipElement['1240']?.valRepresentation == 8,
+        }"
+      >
+        <p class="chipLabel">{{ chipElement.fValue }}</p>
+      </div>
 
       <!-- adding #searchBar reference to get ngOnDestory method in ts -->
       <app-paginator
@@ -67,15 +66,19 @@
 
         <!-- Name Column -->
         <ng-container matColumnDef="name" *ngIf="!data['isFieldList']">
-          <th mat-header-cell *matHeaderCellDef class="name-column">{{ data.fType == 7 || data.fType == 8? 'Name':'Label' }}</th>
+          <th mat-header-cell *matHeaderCellDef class="name-column">
+            {{ data.fType == 7 || data.fType == 8 ? "Name" : "Label" }}
+          </th>
           <td mat-cell *matCellDef="let element" class="name-column">
-            {{ element.name != null ? element.name : '--' }}
+            {{ element.name != null ? element.name : "--" }}
           </td>
         </ng-container>
         <!-- id column -->
 
         <ng-container matColumnDef="_id" *ngIf="!data['isFieldList']">
-          <th mat-header-cell *matHeaderCellDef class="name-column">{{ data.fType == 7 || data.fType == 8? '_id':'key' }}</th>
+          <th mat-header-cell *matHeaderCellDef class="name-column">
+            {{ data.fType == 7 || data.fType == 8 ? "_id" : "key" }}
+          </th>
           <td mat-cell *matCellDef="let element" class="name-column">
             {{ element._id }}
           </td>

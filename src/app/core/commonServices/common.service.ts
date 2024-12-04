@@ -169,7 +169,7 @@ export class CommonService {
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
 
-  otherViewMapsHashmap:any = {}
+  otherViewMapsHashmap: any = {};
 
   setOtherViewMaps(viewMaps: any) {
     this.otherViewMapsHashmap = viewMaps;
@@ -211,7 +211,7 @@ export class CommonService {
         console.log(
           'Differences detected in widgetPolicies',
           this.widgetPolicies[obj],
-          policies[obj]
+          policies[obj],
         );
         this.widgetPolicies[obj] = policies[obj];
       }
@@ -220,7 +220,7 @@ export class CommonService {
       '$Setting policies set',
       policies,
       policies.length,
-      this.widgetPolicies
+      this.widgetPolicies,
     );
   }
 
@@ -233,7 +233,7 @@ export class CommonService {
     fields: FieldInterface[],
     fieldView: FieldInterface[],
     data: any,
-    isGeneric: boolean
+    isGeneric: boolean,
   ) {
     if (isGeneric) {
       this.genericViewInformation = {
@@ -334,7 +334,7 @@ export class CommonService {
     };
     console.log(
       'Destorying detail view Reseting global form ',
-      this.globalFormValue
+      this.globalFormValue,
     );
   }
 
@@ -417,7 +417,7 @@ export class CommonService {
     name: string;
   }[];
   private tableColumnsListener = new BehaviorSubject<typeof this.tableColumns>(
-    this.tableColumns
+    this.tableColumns,
   );
 
   private setDatainMagicNavbarlistener = new BehaviorSubject<any>({});
@@ -668,7 +668,7 @@ export class CommonService {
   setToken(
     accessToken: string,
     refreshToken: string | null,
-    rememberMe: boolean
+    rememberMe: boolean,
   ) {
     if (accessToken != undefined || accessToken != null) {
       this.accessToken = accessToken;
@@ -710,12 +710,12 @@ export class CommonService {
   }
 
   setWorkflowToken(workflowToken: string) {
-this.workflowToken=workflowToken;
-localStorage.setItem('workflowToken', workflowToken);
+    this.workflowToken = workflowToken;
+    localStorage.setItem('workflowToken', workflowToken);
   }
   getWorkflowToken() {
-    if(isNotPresent(this.workflowToken)){
-      this.workflowToken=localStorage.getItem('workflowToken') as string;
+    if (isNotPresent(this.workflowToken)) {
+      this.workflowToken = localStorage.getItem('workflowToken') as string;
     }
     return this.workflowToken;
   }
@@ -850,7 +850,7 @@ localStorage.setItem('workflowToken', workflowToken);
   // }
 
   callCta(element: FieldInterface) {
-    console.log("Calling callcta",element)
+    console.log('Calling callcta', element);
     this.ctaListener.next(element);
   }
 
@@ -860,7 +860,7 @@ localStorage.setItem('workflowToken', workflowToken);
 
   setBreadcrumb(
     breadcrumb: BreadcrumbInterface[],
-    poppedItemArr?: BreadcrumbInterface[]
+    poppedItemArr?: BreadcrumbInterface[],
   ) {
     // if(breadcrumb.length > 1 && breadcrumb[0].name === 'toBeRemoved'){
     //     this.breadcrumb = breadcrumb.slice(1);
@@ -1069,7 +1069,7 @@ localStorage.setItem('workflowToken', workflowToken);
   }
 
   setselectElementForAddResource(
-    element: { key: string; name: string } | null
+    element: { key: string; name: string } | null,
   ) {
     this.selectElementForAddResource = element;
   }

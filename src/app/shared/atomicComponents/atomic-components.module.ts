@@ -70,7 +70,7 @@ import { MultiCheckboxComponent } from './multiCheckbox/multiCheckbox.component'
 import { ThemeDropdownComponent } from './theme-dropdown/theme-dropdown.component';
 import { TimeDropdownComponent } from './time-dropdown/time-dropdown.component';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
-import { TableCardComponent } from './tableCard/table-card.component'
+import { TableCardComponent } from './tableCard/table-card.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 
 @NgModule({
@@ -147,7 +147,7 @@ import { TableCardComponent } from './tableCard/table-card.component'
     RouterModule,
     ColorPickerModule,
     ClipboardModule,
-    NgxDaterangepickerMd.forRoot()
+    NgxDaterangepickerMd.forRoot(),
   ],
   exports: [
     ColorPickerComponent,

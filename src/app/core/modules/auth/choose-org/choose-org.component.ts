@@ -196,7 +196,7 @@ export class ChooseOrgComponent implements OnInit {
         }
         this.commonService.setToken(accessToken, refreshToken, rememberMe);
         this.commonService.setWorkflowToken(workflowToken);
-        
+
         if (
           getTokenResult.body.result &&
           getTokenResult.body.result.orgs?.length > 0

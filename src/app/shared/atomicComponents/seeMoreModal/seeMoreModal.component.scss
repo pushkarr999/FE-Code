@@ -238,16 +238,15 @@ th.mat-header-cell mat-checkbox {
   color: #adb5bd;
 }
 
-.chips{
+.chips {
   margin-right: 20px;
 }
-
 
 .custom-chips {
   display: inline-flex;
   align-items: center;
   padding: 0px 5px;
-  background-color: #EFF3F6;
+  background-color: #eff3f6;
   border: 1px solid #adb5bd;
   border-radius: 25px;
   margin: 0px 2px;
@@ -259,7 +258,7 @@ th.mat-header-cell mat-checkbox {
   left: 227px;
 }
 .hovered {
-  cursor: default !important;;
+  cursor: default !important;
   background-color: #f8f9fa;
 }
 .active {

@@ -32,7 +32,11 @@
 >
   <div
     [id]="element._id + gridKey + 'tableBorder'"
-    [ngClass]="magicModeEnabled && !isInsideTableCard ? 'listViewListMagic' : 'listViewListNormal'"
+    [ngClass]="
+      magicModeEnabled && !isInsideTableCard
+        ? 'listViewListMagic'
+        : 'listViewListNormal'
+    "
     [ngStyle]="{
       'overflow-y':
         emptyTable || isLoading
@@ -66,7 +70,10 @@
       <div
         class="grid-stack-item tableColumns"
         [ngClass]="
-          magicModeEnabled && column.value.key !== 'check' && !itemSelected && !isInsideTableCard
+          magicModeEnabled &&
+          column.value.key !== 'check' &&
+          !itemSelected &&
+          !isInsideTableCard
             ? 'hoverClass'
             : ''
         "

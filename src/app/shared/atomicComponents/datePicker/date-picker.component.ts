@@ -77,7 +77,7 @@ export class DatePickerComponent implements ControlValueAccessor {
       'on date input ',
       this.magicModeEnabled,
       this.element,
-      this.dateTimeInput
+      this.dateTimeInput,
     );
   }
 
@@ -119,7 +119,7 @@ export class DatePickerComponent implements ControlValueAccessor {
       console.log(
         'clicked date',
         this.dateTimePicker,
-        structuredClone(this.dateTimeInput)
+        structuredClone(this.dateTimeInput),
       );
 
       //setting only the date without affecting original time
@@ -127,7 +127,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         this.dateTimeInput.setFullYear(
           this.dateTimePicker.getFullYear(),
           this.dateTimePicker.getMonth(),
-          this.dateTimePicker.getDate()
+          this.dateTimePicker.getDate(),
         );
 
         this.dateTimePicker = this.dateTimeInput;
@@ -138,7 +138,7 @@ export class DatePickerComponent implements ControlValueAccessor {
       console.log(
         'date changed',
         this.dateTimePicker,
-        structuredClone(this.dateTimeInput)
+        structuredClone(this.dateTimeInput),
       );
 
       // this.dateTimeInput = structuredClone(this.dateTimePicker);
@@ -161,7 +161,7 @@ export class DatePickerComponent implements ControlValueAccessor {
       this.formattedDateTime,
       this.dateTimeInput,
       this.element.fValue,
-      input
+      input,
     );
     this.element.fValue = input;
     if (
@@ -174,7 +174,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         this.dateTimeInput = new Date(epochToUtc(this.element.fValue));
       }
       this.formattedDateTime = structuredClone(
-        this.formatDateTime(this.dateTimeInput)
+        this.formatDateTime(this.dateTimeInput),
       );
     } else {
       this.formattedDateTime = '';
@@ -243,7 +243,7 @@ export class DatePickerComponent implements ControlValueAccessor {
     };
 
     let formattedDate = new Intl.DateTimeFormat('en-GB', options).format(
-      validDate
+      validDate,
     );
 
     // Replace comma with hyphen (leave AM/PM as uppercase)
@@ -302,7 +302,7 @@ export class DatePickerComponent implements ControlValueAccessor {
         +day,
         hours24,
         +minutes,
-        +seconds
+        +seconds,
       );
       this.formattedDateTime = this.formatDateTime(this.dateTimeInput);
     } else {

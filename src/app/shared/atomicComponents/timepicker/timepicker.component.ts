@@ -77,7 +77,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       'timeeeeeee',
       this.element,
       this.element.fValue,
-      typeof this.element.fValue
+      typeof this.element.fValue,
     );
     if (!this.element.fValue || this.element.fValue == null) {
       // this.element.fValue = '';
@@ -98,7 +98,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       console.log(
         'timeeeeeee2',
         this.element.fValue,
-        typeof this.element.fValue
+        typeof this.element.fValue,
       );
       // this.element.fValue = 0;
     } else if (
@@ -122,7 +122,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'timee',
       structuredClone(this.element.fValue),
-      typeof this.element.fValue
+      typeof this.element.fValue,
     );
     //! CHECK
     if (this.element[1240].valRepresentation == 17)
@@ -133,7 +133,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeOffset,
       this.element.fValue,
       typeof this.element.fValue,
-      this.timeInput
+      this.timeInput,
     );
 
     this.calcTime();
@@ -149,7 +149,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     console.log(
       'utimeeupdate',
       this.element.fValue,
-      typeof this.element.fValue
+      typeof this.element.fValue,
     );
   }
 
@@ -162,7 +162,7 @@ export class TimepickerComponent implements ControlValueAccessor {
         changes['element'].currentValue,
         this.element.fValue,
         typeof this.element.fValue,
-        this.timeInput
+        this.timeInput,
       );
       // Handle the change as needed
       if (
@@ -284,7 +284,7 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.timeInput,
       this.element.fValue,
       'herrrrrrre',
-      this.element.fValue
+      this.element.fValue,
     );
     let timeString = `${this.hours}:${this.minutes}:${this.secs} ${this.meridian}`;
     let [time, period] = timeString.split(' '); // Split into time and period (AM/PM)
@@ -420,6 +420,10 @@ export class TimepickerComponent implements ControlValueAccessor {
       this.meridian = '';
     }
     // this.element.fValue = '';
+  }
+
+  themeClone() {
+    return { ...this.element['1240'].theme };
   }
 
   // parseTime(dateString: string) {

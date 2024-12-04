@@ -78,7 +78,7 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
   widgetData: any = {};
 
   viewMapListener: Subject<any> = new Subject<any>();
-  graphicDataListener!: any
+  graphicDataListener!: any;
   allFields: any;
   allFieldViews: any;
   graphicData: any;
@@ -110,33 +110,34 @@ export class GraphicalViewComponent implements OnInit, OnDestroy {
         }
       });
 
-    this.graphicDataListener =
-    this.commonService.getGraphicData().subscribe((data: any) => {
-      console.log('GET GRAPHICDATA ', structuredClone(data));
+    this.graphicDataListener = this.commonService
+      .getGraphicData()
+      .subscribe((data: any) => {
+        console.log('GET GRAPHICDATA ', structuredClone(data));
 
-      if (data.data) {
-        this.widgetsViewMapPerCard = {};
-        // let isNewWidgetViewMapLenght = this.allViewmaps.length;
-        this.allViewmaps.forEach((view) => {
-          if (isNotPresent(view.resourceId)) {
-          } else {
-            view.view.body = data.data.resourceViewMapView.body;
-          }
-        });
-        this.allViewmaps.push(...data.data['widgetViewMaps']);
-        console.log(
-          'CALLING API ',
-          data.data,
-          structuredClone(this.allViewmaps),
-        );
-        this.isHeaderLoading = true;
-        this.isBodyLoading = true;
-        this.processViewmaps(this.allViewmaps);
-        // this.mockFirstRead(readData);
-      } else {
-        this.isBodyLoading = data.isLoading;
-      }
-    });
+        if (data.data) {
+          this.widgetsViewMapPerCard = {};
+          // let isNewWidgetViewMapLenght = this.allViewmaps.length;
+          this.allViewmaps.forEach((view) => {
+            if (isNotPresent(view.resourceId)) {
+            } else {
+              view.view.body = data.data.resourceViewMapView.body;
+            }
+          });
+          this.allViewmaps.push(...data.data['widgetViewMaps']);
+          console.log(
+            'CALLING API ',
+            data.data,
+            structuredClone(this.allViewmaps),
+          );
+          this.isHeaderLoading = true;
+          this.isBodyLoading = true;
+          this.processViewmaps(this.allViewmaps);
+          // this.mockFirstRead(readData);
+        } else {
+          this.isBodyLoading = data.isLoading;
+        }
+      });
     this.activatedRoute.queryParams.subscribe((params) => {
       if (params['collection'] != undefined) {
         this.collection = params['collection'];

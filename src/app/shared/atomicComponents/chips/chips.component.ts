@@ -56,6 +56,6 @@ export class ChipsComponent implements OnChanges {
     }
   }
   ngOnChanges(changes: SimpleChanges) {
-    console.log('CHipssss', changes,this.element.fValue);
+    console.log('CHipssss', changes, this.element.fValue);
   }
 }

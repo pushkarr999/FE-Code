@@ -1,7 +1,5 @@
 <div class="toggleContainer" [customStyle]="element">
-  <div class="labelAndIcon" 
-  [ngClass]="hideLabel?'':'minWidthLabelAndIcon'"
-  >
+  <div class="labelAndIcon" [ngClass]="hideLabel ? '' : 'minWidthLabelAndIcon'">
     <label
       class="toggleLabel"
       for="element.name"
@@ -18,27 +16,31 @@
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
       >{{ element.name }}
-      </label>
-      <span
-        class="colonSpace"
-        *ngIf="
-          element.name &&
-          element.name.length > 0 &&
-          element &&
-          element[1240] &&
-          element[1240].visibility !== undefined &&
-          (element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
-            element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
-            element[1240].visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])"
-              style="font-size: 12px;
-              display: flex;
-              align-items: center;
-              padding-right: 4px;" >
-        :
-      </span>
-      <mat-icon
+    </label>
+    <span
+      class="colonSpace"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        padding-right: 4px;
+      "
+    >
+      :
+    </span>
+    <mat-icon
       *ngIf="
         element.name &&
         element.help &&
@@ -93,6 +95,7 @@
           VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'] ||
           element[1240].visibility == VISIBILITY_ENUM['VALUE_WITH_CAPTION'])
       "
-      >{{ captionLabel }}</label>
+      >{{ captionLabel }}</label
+    >
   </div>
 </div>

@@ -67,7 +67,6 @@ export class WidgetBuilderComponent
   ngOnChanges(changes: SimpleChanges): void {
     console.log('Change triggered in widget builder ');
     this.loadData();
-
   }
   ngOnInit(): void {
     console.log('This is the matchWIDGTE ');
@@ -147,16 +146,16 @@ export class WidgetBuilderComponent
           (this.option?.series as any).data?.length == 0
         ) {
           // this.isLoading=false
-          this.isError=true
+          this.isError = true;
           throw new Error('Widget options undefined');
         } else {
-          console.log("Setting widget options, isError is false")
+          console.log('Setting widget options, isError is false');
           this.widget?.dispose();
 
           this.widget = echarts.init(this.widgetHTMLElement);
           this.option = { ...this.option, animation: false };
           this.widget.setOption(this.option);
-          this.isError = false
+          this.isError = false;
         }
       } catch (error) {
         console.log('EROR:', error, this.widgetOptions);
@@ -167,7 +166,7 @@ export class WidgetBuilderComponent
         // this.isError = true;
       }
     } else if (!isNotPresent(this.widgetOptions)) {
-      this.isError=true
+      this.isError = true;
 
       console.log('$cardOptions ', this.widgetOptions);
     }
@@ -344,7 +343,7 @@ export class WidgetBuilderComponent
         if (key === 'formatter' && typeof obj[key] === 'string') {
           try {
             // Unstringify the formatter function using eval
-            obj[key] = eval(`(${obj[key]})`); 
+            obj[key] = eval(`(${obj[key]})`);
           } catch (error) {
             console.error('Error unstringifying formatter:', error);
           }
@@ -353,11 +352,10 @@ export class WidgetBuilderComponent
         // If the value is an object, call the function recursively
         if (typeof obj[key] === 'object' && obj[key] !== null) {
           // console.log('$data ',obj[key]);
-          try{
-
+          try {
             this.unstringifyFormatter(obj[key]);
-          }catch(e){
-            console.log('error while unstringifying ',e);
+          } catch (e) {
+            console.log('error while unstringifying ', e);
           }
         }
       }

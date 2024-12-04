@@ -172,7 +172,7 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   dynamicallyAddedStyle!: any;
   previousStateOfGrid: any;
   collection!: string;
-  @Input() gridsterPolicy: { [key: string]: FieldInterface } = {};
+  @Input() gridsterPolicy: any = {};
   tempGridsterPolicy = this.gridsterPolicy;
 
   private eventHandlers = new Map<
@@ -203,6 +203,27 @@ export class FormBuilderComponent implements OnInit, OnChanges {
       handle: '.drag',
       scroll: true,
     },
+    // resizable: {
+    //   handles: 'e, se, s, sw, w',
+    // },
+  };
+
+  formHeaderRowOptions = {
+    staticGrid: true,
+    disableDrag: true,
+    disableResize: true,
+    animate: false,
+    handle: '.drag',
+    cellHeight: 20,
+    margin: 0,
+    float: false,
+    minRow: 10,
+    acceptWidgets: false,
+    draggable: {
+      handle: '.drag',
+      scroll: true,
+    },
+    static: true,
     // resizable: {
     //   handles: 'e, se, s, sw, w',
     // },
@@ -1311,9 +1332,14 @@ export class FormBuilderComponent implements OnInit, OnChanges {
 
     Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
       const item: FieldInterface = this.gridsterPolicy[gridKey];
-
+      // if (
+      //   item &&
+      //   item['1240'] &&
+      //   item['1240'].valRepresentation == REV_VAL_REPRESENTATION['FORM_HEADER']
+      // ) {
       const tempFormGroup = this.addFormGroup(item);
       this.fieldsFormArray.push(tempFormGroup);
+      // }
       //console.log('fieldsFormArray after pushing', this.fieldsFormArray);
     });
     this.commonService.setGlobalFormOldValue(

@@ -3,7 +3,7 @@
   width: 100%;
 }
 .toggleLabel {
-  // display: flex; 
+  // display: flex;
   // align-items: center;
   font-size: 0.75rem;
   line-height: 0.975rem;
@@ -37,7 +37,7 @@ input[type="checkbox"]:disabled {
 .labelAndIcon {
   display: flex;
 }
-.minWidthLabelAndIcon{
+.minWidthLabelAndIcon {
   min-width: 19ch;
 }
 
@@ -123,6 +123,6 @@ input + .slider {
   padding-left: 4px;
 }
 
-.captions{
+.captions {
   padding-left: 1rem !important;
 }

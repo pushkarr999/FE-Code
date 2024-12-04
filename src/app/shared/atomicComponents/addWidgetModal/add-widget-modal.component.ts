@@ -226,13 +226,14 @@ export class AddWidgetModalComponent {
   }
 
   onChecked(element: any) {
-    const index=this.selectedWidgets.findIndex((id:string)=>{return id==element._id})
-  if (index==-1){
-
-    this.selectedWidgets.push(element._id);
-  }else{
-    this.selectedWidgets.splice(index,1)
-  }
+    const index = this.selectedWidgets.findIndex((id: string) => {
+      return id == element._id;
+    });
+    if (index == -1) {
+      this.selectedWidgets.push(element._id);
+    } else {
+      this.selectedWidgets.splice(index, 1);
+    }
     this.selectedWidgetsTypeId[element._id] = element.widgettypes_id.key;
   }
 

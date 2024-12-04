@@ -43,7 +43,7 @@ export class ButtonComponent {
     private commonService: CommonService,
     private router: Router,
     private overlayContainer: OverlayContainer,
-    private renderer: Renderer2
+    private renderer: Renderer2,
   ) {}
 
   ngOnInit() {
@@ -60,14 +60,14 @@ export class ButtonComponent {
   callCta(item: FieldInterface, event: Event, type: string) {
     console.log(
       'Overlay container ',
-      this.overlayContainer.getContainerElement()
+      this.overlayContainer.getContainerElement(),
     );
     if (!this.isLoading) {
       this.isMenuOpen = !this.isMenuOpen;
       if (type === 'menu') {
         this.commonService.setMenuOpen(true, this.menuTrigger);
         const overlayPane = document.querySelector(
-          '.cdk-overlay-pane .mat-mdc-menu-panel'
+          '.cdk-overlay-pane .mat-mdc-menu-panel',
         );
         console.log('Menu trigger ', overlayPane);
         if (overlayPane) {
@@ -82,14 +82,16 @@ export class ButtonComponent {
       }
 
       if (
-        item.edit && item.edit?.isEditable &&
+        item.edit &&
+        item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'closeMagic'
       ) {
         this.commonService.callCta(item);
       } else if (
-        item.edit && item.edit?.isEditable &&
+        item.edit &&
+        item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
         item.cta['click'].type == 1
@@ -107,7 +109,8 @@ export class ButtonComponent {
       }
       //! ADDED ELSE IF IN PLACE OF IF IT WAS CAUSING
       else if (
-        item.edit && item.edit?.isEditable &&
+        item.edit &&
+        item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'removeWidget'
@@ -117,7 +120,8 @@ export class ButtonComponent {
         this.commonService.callCta(item);
         console.log('Remove Widget Called');
       } else if (
-        item.edit && item.edit?.isEditable &&
+        item.edit &&
+        item.edit?.isEditable &&
         item.cta !== undefined &&
         item.cta['click'] != undefined &&
         item.cta['click'].detail.url == 'addWidgetModalInDetail'
@@ -155,7 +159,7 @@ export class ButtonComponent {
       'Button component style \n',
       $event,
       ' \n ',
-      this.overlayContainer
+      this.overlayContainer,
     );
   }
 
@@ -164,7 +168,7 @@ export class ButtonComponent {
     console.log('Menu trigger closeMenu', this.isMenuOpen);
   }
 
-  isEditable(){
-    return (this.element.edit && !this.element.edit.isEditable)
+  isEditable() {
+    return (this.element.edit && !this.element.edit.isEditable) as boolean;
   }
 }

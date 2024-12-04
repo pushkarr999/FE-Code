@@ -25,13 +25,20 @@ import { ChangeDetectorRef } from '@angular/core';
     },
   ],
 })
-export class TimeDropdownComponent implements ControlValueAccessor, AfterViewInit {
-  constructor(public dialogRef: MatDialogRef<TimeDropdownComponent>, private commonService: CommonService,private cdr: ChangeDetectorRef) {
+export class TimeDropdownComponent
+  implements ControlValueAccessor, AfterViewInit
+{
+  constructor(
+    public dialogRef: MatDialogRef<TimeDropdownComponent>,
+    private commonService: CommonService,
+    private cdr: ChangeDetectorRef,
+  ) {
     this.selected = {
-      startDate: dayjs(), endDate: dayjs()
+      startDate: dayjs(),
+      endDate: dayjs(),
     };
   }
-  @Input() parent!:string
+  @Input() parent!: string;
   @Input() element!: any;
   @Input() menuTrigger!: MatMenuTrigger;
   @Input() resourceId!: string;
@@ -41,15 +48,15 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
   @ViewChild('timepicker1') timepicker1!: TimepickerComponent; // Accessing first timepicker
   @ViewChild('timepicker2') timepicker2!: TimepickerComponent;
   selected: { startDate: dayjs.Dayjs; endDate: dayjs.Dayjs };
-  event: any
-  activeTabIndex: number = 0
+  event: any;
+  activeTabIndex: number = 0;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   isRelative: boolean = false;
   startDate = dayjs().utc().subtract(5, 'days');
   endDate = dayjs().subtract(4, 'days');
   duration: number | null = null;
   unitOfTime: string | null = null;
-  fValueCalculated!: string
+  fValueCalculated!: string;
   closeButtonPolicy: { [key: string]: any } = {
     name: 'Set',
     key: 'set',
@@ -66,20 +73,20 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
     valRepresentation: 2,
     '1240': {
       cta: {
-        "click": {
-          "type": 0,
-          "detail": {
-            "url": "changeTimeRange"
-          }
-        }
-      }
-    }
+        click: {
+          type: 0,
+          detail: {
+            url: 'changeTimeRange',
+          },
+        },
+      },
+    },
   };
   ngAfterViewInit() {
     this.updateTabStyles();
     const tabGroup = document.querySelector('.tabGroup');
     const activeTab = tabGroup?.querySelector('.mat-tab-label-active');
-    console.log("setting active color tab", activeTab)
+    console.log('setting active color tab', activeTab);
     if (activeTab) {
       (activeTab as HTMLElement).style.backgroundColor = 'white';
     }
@@ -90,7 +97,7 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
     //   this.cdr.detectChanges();
     // }, 100);
     const tabLabels = document.querySelectorAll('.mat-tab-label');
-    console.log("setting tab labels", tabLabels)
+    console.log('setting tab labels', tabLabels);
     tabLabels.forEach((tab, index) => {
       const tabElement = tab as HTMLElement;
 
@@ -113,7 +120,7 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
       valRepresentation: 18,
     },
     canEdit: true,
-    name: "Start Time",
+    name: 'Start Time',
     fValue: 0,
   };
   timeElement2: any = {
@@ -130,12 +137,14 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
   }
   convertUnixToDates(fValue: number[]): string {
     if (!Array.isArray(fValue) || fValue.length < 3) {
-      throw new Error("Invalid input: fValue must be an array with at least three elements.");
+      throw new Error(
+        'Invalid input: fValue must be an array with at least three elements.',
+      );
     }
-  
+
     const startDate = new Date(fValue[1] * 1000); // Convert to milliseconds
-    const endDate = new Date(fValue[2] * 1000);   // Convert to milliseconds
-  
+    const endDate = new Date(fValue[2] * 1000); // Convert to milliseconds
+
     const formatOptions: Intl.DateTimeFormatOptions = {
       year: 'numeric',
       month: '2-digit',
@@ -144,16 +153,16 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
       minute: '2-digit',
       hour12: true,
     };
-  
+
     const formatter = new Intl.DateTimeFormat('en-GB', formatOptions);
-  
+
     const startFormatted = formatter.format(startDate);
     const endFormatted = formatter.format(endDate);
-  
-    console.log("Formatted Start and End: ", startFormatted, endFormatted);
+
+    console.log('Formatted Start and End: ', startFormatted, endFormatted);
     return `${startFormatted} - ${endFormatted}`;
   }
-  
+
   selectValue(value: any) {
     console.log('Getting value from buttons:', value);
     this.isRelative = true;
@@ -188,29 +197,40 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
     console.log(
       'Checking viewchilds in time dropdown',
       this.timepicker1,
-      this.timepicker2, this.element,this.parent
+      this.timepicker2,
+      this.element,
+      this.parent,
     );
     if (Array.isArray(this.element.fValue) && this.element.fValue[0] == 0) {
-      console.log("Custom date range picker", this.selected)
-      this.fValueCalculated = this.convertUnixToDates(this.element.fValue)
+      console.log('Custom date range picker', this.selected);
+      this.fValueCalculated = this.convertUnixToDates(this.element.fValue);
       const startDate = dayjs.unix(this.element.fValue[1]);
       const endDate = dayjs.unix(this.element.fValue[2]);
       this.selected = {
         startDate: startDate,
-        endDate: endDate
+        endDate: endDate,
       };
       this.startDate = this.selected.startDate;
       this.endDate = this.selected.endDate;
       // this.startDate=this.convertUnixToDates(this.element.fValue)[1]
       // this.endDate=this.convertUnixToDates(this.element.fValue)[2]
-    } else if (Array.isArray(this.element.fValue) && this.element.fValue[0] == 1) {
-      console.log("Relative date range picker")
-      this.fValueCalculated = this.getMatchingLabel(this.element.valueOptions, this.element.fValue)
+    } else if (
+      Array.isArray(this.element.fValue) &&
+      this.element.fValue[0] == 1
+    ) {
+      console.log('Relative date range picker');
+      this.fValueCalculated = this.getMatchingLabel(
+        this.element.valueOptions,
+        this.element.fValue,
+      );
     }
 
     console.log('Time element in time dropdown: ', this.event, this.resourceId);
     if (this.element['1240'] && this.resourceId) {
-      this.element['1240'] = { ...this.element['1240'], resourceId: this.resourceId };
+      this.element['1240'] = {
+        ...this.element['1240'],
+        resourceId: this.resourceId,
+      };
     }
   }
 
@@ -224,7 +244,7 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
     this.updateTabStyles();
     const tabGroup = document.querySelector('.tabGroup');
     const activeTab = tabGroup?.querySelector('.mat-tab-label-active');
-    console.log("setting active color tab", activeTab)
+    console.log('setting active color tab', activeTab);
     if (activeTab) {
       (activeTab as HTMLElement).style.backgroundColor = 'white';
     }
@@ -242,20 +262,20 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
   chosenDateTime(e: any): void {
     this.selected = e;
   }
-  
+
   setButtonClicked(): void {
     console.log(
       'Checking viewchilds in time dropdown',
       this.timepicker1,
-    this.timepicker2,
-  );
-  if (!this.isRelative) {
+      this.timepicker2,
+    );
+    if (!this.isRelative) {
       // Convert timepicker values to 24-hour format
-  const startDateTime = this.convertTo24HrFormat(
-  parseInt(this.timepicker1.hours),
-  parseInt(this.timepicker1.minutes),
-  parseInt(this.timepicker1.secs),
-  this.timepicker1.meridian,
+      const startDateTime = this.convertTo24HrFormat(
+        parseInt(this.timepicker1.hours),
+        parseInt(this.timepicker1.minutes),
+        parseInt(this.timepicker1.secs),
+        this.timepicker1.meridian,
       );
       const endDateTime = this.convertTo24HrFormat(
         parseInt(this.timepicker2.hours),
@@ -263,7 +283,7 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
         parseInt(this.timepicker2.secs),
         this.timepicker2.meridian,
       );
-  
+
       // Replace the time portion in event.startDate and event.endDate with the new times
       const updatedStartDate = dayjs(
         this.event?.startDate?.format('YYYY-MM-DD') +
@@ -275,14 +295,14 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
           ' ' +
           endDateTime.split(' ')[1],
       );
-  
+
       const timepicker1Unix = updatedStartDate.unix();
       const timepicker2Unix = updatedEndDate.unix();
-  
+
       // Check if the new values differ from the current fValue
       if (
         this.element.fValue &&
-  Array.isArray(this.element.fValue) &&
+        Array.isArray(this.element.fValue) &&
         this.element.fValue[1] === timepicker1Unix &&
         this.element.fValue[2] === timepicker2Unix
       ) {
@@ -290,20 +310,20 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
         this.matMenuTrigger.closeMenu();
         return;
       }
-  
+
       console.log(
         'logging final setbutton values',
         `[0,${timepicker1Unix},${timepicker2Unix}]`,
         timepicker1Unix,
         timepicker2Unix,
       );
-  
+
       // Set the new values
       this.element.fValue = [0, timepicker1Unix, timepicker2Unix];
       if (this.element['1240']) {
         this.element['1240'].fValue = [0, timepicker1Unix, timepicker2Unix];
       }
-  
+
       const localOffset = dayjs().utcOffset();
       console.log(
         'Setting element fvalue in time dropdown',
@@ -339,10 +359,10 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
       this.commonService.callCta(this.element['1240']);
     }
   }
-  
+
   getMatchingLabel(valueOptions: any[], fValue: any): string {
     // Iterate through each valueOption to find a matching key
-    const matchingOption = valueOptions.find(option => {
+    const matchingOption = valueOptions.find((option) => {
       // Compare each element of fValue and option.key (both are arrays)
       return this.areArraysEqual(option.key, fValue);
     });
@@ -362,13 +382,14 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
     return true;
   }
   ngAfterViewChecked() {
-    const activeTabContent = document.querySelector('.mat-mdc-tab-body-active .mat-mdc-tab-body-content');
+    const activeTabContent = document.querySelector(
+      '.mat-mdc-tab-body-active .mat-mdc-tab-body-content',
+    );
     if (activeTabContent) {
       const contentElement = activeTabContent as HTMLElement;
       contentElement.style.visibility = 'visible'; // Explicitly set visibility
     }
   }
-  
 
   convertTo24HrFormat(
     hours: number,
@@ -398,19 +419,18 @@ export class TimeDropdownComponent implements ControlValueAccessor, AfterViewIni
     console.log('Value changed in time dropdown', event);
 
     this.onChange(event);
-
   }
   writeValue(input: any) {
     if (input && input != null) this.element.fValue = input;
-    console.log("Logging value of fvalue in writevalue", this.element.fValue);
-    this.commonService.callCta(this.element['1240'])
+    console.log('Logging value of fvalue in writevalue', this.element.fValue);
+    this.commonService.callCta(this.element['1240']);
   }
 
-  onChange = (input: any) => { };
+  onChange = (input: any) => {};
 
   registerOnChange(onChange: any) {
     this.onChange = onChange;
   }
 
-  registerOnTouched(onTouched: any) { }
+  registerOnTouched(onTouched: any) {}
 }

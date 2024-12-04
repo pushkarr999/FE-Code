@@ -51,12 +51,22 @@
         [id]="item._id" *ngIf="
           item && item['1240'] && item?.isVisible && item?.visible?.isVisible
         ">
+        <!-- " [attr.gs-no-move]="VAL_REPRESENTATION[item['1240'].valRepresentation] === 'FORM_HEADER'"
+                  [attr.gs-no-resize]="VAL_REPRESENTATION[item['1240'].valRepresentation] === 'FORM_HEADER'"
+                  [attr.gs-locked]="VAL_REPRESENTATION[item['1240'].valRepresentation] === 'FORM_HEADER'" -->
         <div class="grid-stack-content" *ngIf="
             item != undefined &&
             item['1240'] != undefined &&
             item.isVisible &&
             item['1240'].layout != undefined
           " (click)="selectItem(item._id, $event)" [id]="item._id + gridKey + 'form'">
+          <!-- [ngStyle]="{
+          width:
+            VAL_REPRESENTATION[item['1240'].valRepresentation] ===
+            'FORM_HEADER'
+              ? '100%'
+              : '',
+        }" -->
           <div style="height: 100%; width: 100%" [formGroup]="$any(fieldsFormArray.controls[i])"
             class="form-group-controls">
             <app-toggle [formControlName]="item.key" *ngIf="
@@ -242,11 +252,7 @@
                   'TIME_PICKER'
               "></app-timepicker>
 
-            <app-toggle-chip
-              [element]="item"
-              [formControlName]="item.key"
-              [magicModeEnabled]="magicModeEnabled"
-              *ngIf="
+            <app-toggle-chip [element]="item" [formControlName]="item.key" [magicModeEnabled]="magicModeEnabled" *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
                 item.isVisible &&
@@ -273,6 +279,12 @@
                 VAL_REPRESENTATION[item['1240'].valRepresentation] ==
                   'CONTAINER'
               "></app-container>
+            <!-- <app-ui-builder *ngIf="item.key &&
+            item['1240'].valRepresentation &&
+            item.isVisible && VAL_REPRESENTATION[item['1240'].valRepresentation] === 'FORM_HEADER'"
+              [gridsterPolicy]="item.childs || {}" [viewMapId]="viewMapId" [viewMap]="viewMap" [gridKey]="item.key"
+              [element]="item" [autoHeight]="true" [totalColumns]="12"
+              [gridstackOptions]="formHeaderRowOptions"></app-ui-builder> -->
             <app-label-button *ngIf="
                 item.key &&
                 item['1240'].valRepresentation &&
