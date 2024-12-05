@@ -111,6 +111,8 @@ export const makeGridsterPolicy = (
       } else {
         fields[fieldIndex].canEdit = fields[fieldIndex].edit?.isEditable;
         fields[fieldIndex].isVisible = fields[fieldIndex].visible?.isVisible;
+        fields[fieldIndex].access_view = fields[fieldIndex].visible?.isVisible;
+        fields[fieldIndex].access_control = fields[fieldIndex].edit?.isEditable;
       }
       if (fields[fieldIndex].access_view && fields[fieldIndex].access_control) {
         if (
@@ -506,9 +508,9 @@ export const addAffectee = (
         );
         if (!perPol.affectee) {
           perPol.affectee = new Set();
-          if (!!perPol['1240'] && !perPol['1240'].affectee) {
-            perPol['1240'].affectee = new Set();
-          }
+        }
+        if (!!perPol['1240'] && !perPol['1240'].affectee) {
+          perPol['1240'].affectee = new Set();
         }
         if (!!policy) {
           const headerPath = getFullPath(policy.header, referenceField);
@@ -3471,6 +3473,7 @@ function checkReturnKeyAreValid(exprReturn: Record<string, any>) {
 
 export function applyAffectedv2(data: { field: any }, policy: any) {
   const aff = data.field;
+  
   if (!!aff && !!aff.ref_id && !!aff.action) {
     // const affectee = field.affectee as Array<{
     //   ref_id: string;
@@ -3485,6 +3488,7 @@ export function applyAffectedv2(data: { field: any }, policy: any) {
         fieldDef = findFieldByKeyInPolicy(aff, policy['body']);
       }
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
+        console.log("Field def ", fieldDef)
         for (let aff of fieldDef['1240'].affected) {
           const dependentFields = aff.dependentFields;
           if (dependentFields.length != 0) {
@@ -3503,6 +3507,8 @@ export function applyAffectedv2(data: { field: any }, policy: any) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
               }
             }
+            console.log("[AFFECTED]data here",exprReturn);
+            
             if (
               Object.keys(exprReturn).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)

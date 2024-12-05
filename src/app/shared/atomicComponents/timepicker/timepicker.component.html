@@ -1,5 +1,11 @@
 <div class="timeContainer" [customStyle]="element">
-  <div class="labelAndIcon" *ngIf="element[1240].valRepresentation == 17">
+  <div class="labelAndIcon" *ngIf="element[1240].valRepresentation == 17 &&
+    element &&
+    ((element[1240] &&
+      element[1240].visibility !== undefined &&
+      element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+      (element.visibility !== undefined &&
+        element.visibility !== VISIBILITY_ENUM['VALUE'])) ">
     <label
       class="timeLabel"
       *ngIf="
@@ -50,6 +56,13 @@
   </div>
 
   <mat-form-field
+  *ngIf="
+  element &&
+  ((element[1240] &&
+    element[1240].visibility !== undefined &&
+    element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+    (element.visibility !== undefined &&
+      element.visibility != VISIBILITY_ENUM['LABEL']))"
     [(ngModel)]="element.fValue"
     class="timePicker"
     appearance="outline"

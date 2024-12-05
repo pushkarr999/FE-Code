@@ -115,11 +115,15 @@ input {
   align-items: center;
 }
 
-.captions {
+.captions{
   padding-left: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 19ch;
 }
 
-.checkboxAndCaption {
+.checkboxAndCaption{
   display: flex;
   align-items: center;
 }

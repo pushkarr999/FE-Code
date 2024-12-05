@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ViewChild } from '@angular/core';
 import { CompactType, DisplayGrid, GridType } from 'angular-gridster2';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -14,6 +14,7 @@ export class IconComponent {
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
   @Input() magicModeEnabled: boolean = false;
+
   isMenuOpen: boolean = false;
   menuRowHeight: number = 0;
 

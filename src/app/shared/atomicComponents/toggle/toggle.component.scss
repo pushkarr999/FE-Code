@@ -125,4 +125,8 @@ input + .slider {
 
 .captions {
   padding-left: 1rem !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 19ch;
 }

@@ -1,0 +1,138 @@
+.textArea {
+    resize: none;
+    width: 594px !important;
+    height: 92px !important;
+    margin-bottom: -6px;
+    border: none !important;
+    outline: none;
+    font-size: 12px;
+    padding-top: 8px;
+}
+
+.containerDiv {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    position: relative; /* Contain absolutely positioned elements */
+}
+
+.searchIconDiv {
+    width: 27px !important;
+    height: 100px;
+    box-shadow: 4px 0px 4px -4px rgba(0, 0, 0, 0.2509803922);
+}
+
+.filterButtonDiv {
+    width: 40px !important;
+    height: 100px;
+    box-shadow: -4px 0px 4px -4px rgba(0, 0, 0, 0.2509803922);
+}
+
+.searchIcon {
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
+    margin-top: 6px;
+}
+
+.filterIcon {
+    height: 24px;
+    width: 24px;
+    margin-left: 6px;
+    margin-top: 6px;
+}
+
+.textAreaDiv {
+    width: 608px;
+    display: flex;
+    justify-content: center;
+    position: relative; 
+}
+
+.textArea:focus-visible {
+    border: none;
+}
+
+.textArea::placeholder {
+    color: #ADB5BD;
+}
+
+/* Chip List Container - Positioning chips above the textarea */
+.chipList {
+    display: flex;
+    flex-wrap: wrap;
+    position: absolute;
+    top: 8px; /* Adjust this based on the space above the textarea */
+    left: 8px;
+    width: calc(100% - 16px); /* To ensure chips do not overflow */
+    z-index: 1; /* Ensure chips are on top of the textarea */
+}
+
+/* Individual Chip Styling */
+.mat-chip {
+    display: flex;
+    align-items: center;
+    margin: 2px 4px;
+    padding: 4px 8px;
+    background-color: #f1f1f1; /* Light gray background for chips */
+    border-radius: 16px;
+    font-size: 12px;
+    pointer-events: auto; /* Allow interaction with the chips */
+}
+
+/* Chip name on the left */
+.chip-name {
+    margin-right: 5px;
+    font-weight: bold;
+    color: #495057;
+}
+
+/* Editable input field inside chip on the right */
+.chip-input {
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    padding: 4px 6px;
+    width: 100px; /* Adjust the width of the input inside the chip */
+    color: #495057;
+}
+
+/* Remove icon for chips */
+.mat-icon[matChipRemove] {
+    font-size: 14px;
+    color: #6c757d;
+}
+
+/* Ensure chips are visible inside textarea */
+.textAreaDiv {
+    position: relative;
+    overflow-y: auto;
+}
+.crossClass{
+    background: white;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+.inputDivClass{
+    height: 100%;
+    align-items: center;
+    display: flex;
+    background: white;
+}
+.spanDivClass{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    margin-left: 12px;
+}
+::ng-deep .mat-mdc-chip-action-label {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+::ng-deep .mdc-evolution-chip__cell--trailing {
+    background: white;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+}

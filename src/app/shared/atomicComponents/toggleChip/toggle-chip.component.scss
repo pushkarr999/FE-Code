@@ -64,8 +64,12 @@
   display: flex;
   align-content: center;
   flex-wrap: wrap;
-  justify-content: center;
+  // justify-content: center;
   height: 100%;
+  max-width: 23ch;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 p {

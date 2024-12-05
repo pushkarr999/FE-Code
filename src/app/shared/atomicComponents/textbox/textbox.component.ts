@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -25,6 +25,8 @@ import { showAPIStatus } from 'src/app/utilities/helpers';
 export class TextboxComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
+  @Input() tableInput!:any;
+  @Output() valueChange = new EventEmitter<any>();
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   oldValue!: string;
@@ -40,6 +42,11 @@ export class TextboxComponent implements ControlValueAccessor {
 
     this.oldValue = structuredClone(this.element.fValue);
 
+    //if this is a table textbox then deep copy the reference of row
+    if(!!this.tableInput){
+      this.element = structuredClone(this.element)
+    }
+
     if (
       this.element.valRepresentation == 29 ||
       this.element['1240']?.valRepresentation
@@ -50,14 +57,14 @@ export class TextboxComponent implements ControlValueAccessor {
     }
   }
 
+  ngOnChanges(change: SimpleChanges){
+    if(!!change['tableInput']){
+      this.element.fValue = structuredClone(this.tableInput)      
+    }
+  }
+
   inputChanges(event: any) {
-    // if(event.target.value.length > 25){
-    //   this.element.fValue = structuredClone(this.oldValue);
-    // }
-    // else{
-    //   this.element.fValue = event.target.value;
-    //   this.oldValue = event.target.value;
-    // }
+    this.valueChange.emit(event.target.value)
     this.valueChanged(event?.target?.value);
 
     if (this.element.cta !== undefined) {
@@ -92,10 +99,11 @@ export class TextboxComponent implements ControlValueAccessor {
   //   this.hide = !this.hide;
   // }
 
-  valueChanged(value: any): void {
+  valueChanged(value: any): void {    
     this.onChange(value);
     this.element.fValue = value;
   }
+  
   writeValue(input: any) {
     this.element.fValue = input;
   }

@@ -9,7 +9,14 @@
 <!-- <button (click)="closeMenu()">Click Me</button> -->
 
 <div class="dateContainer">
-  <div class="labelAndIcon">
+  <div class="labelAndIcon" *ngIf="
+  element &&
+  ((element[1240] &&
+    element[1240].visibility !== undefined &&
+    element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+    (element.visibility !== undefined &&
+      element.visibility !== VISIBILITY_ENUM['VALUE']))
+  ">
     <label
       class="dateLabel"
       *ngIf="
@@ -60,6 +67,13 @@
   </div>
 
   <mat-form-field
+  *ngIf="
+  element &&
+  ((element[1240] &&
+    element[1240].visibility !== undefined &&
+    element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+    (element.visibility !== undefined &&
+      element.visibility != VISIBILITY_ENUM['LABEL']))"
     ngModel
     class="inputBoxDate small"
     appearance="outline"

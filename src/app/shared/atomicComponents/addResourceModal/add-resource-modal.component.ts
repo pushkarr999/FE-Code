@@ -36,7 +36,8 @@ export class AddRecourceModalComponent {
   isLoading: boolean = true;
   singleSelected: boolean = false;
   singleSelectedElement: any;
-  singleSelectedID: string = '';
+  singleSelectedID: any = '';
+  isRelationalModal:boolean = false;
   typeCollection = '';
 
   page_element!: FieldInterface & { page_type: string };
@@ -152,16 +153,22 @@ export class AddRecourceModalComponent {
   ngOnInit() {
     console.log('This is the data', this.data);
 
-    if (!this.data['isFieldList']) {
+    if (!this.data['isFieldList'] || this.data['type'] == 'addRelation') {
       this.displayedColumns.push('name');
     } else {
       this.displayedColumns.push('name');
       this.displayedColumns.push('key');
     }
+
+    if(this.data['type'] == 'addRelation'){
+      this.isRelationalModal = true;
+    }
+
     this.getSearchTextSubscription = this.commonService
       .getResourceModalSearchListener()
       .subscribe((result) => {
         this.searchText = result;
+        this.activepage=1;
         this.filterElement['fValue'] = this.searchText;
         this.getTableData();
         console.log('searchtext', this.searchText);
@@ -190,7 +197,7 @@ export class AddRecourceModalComponent {
   getTableData() {
     this.collectionTitle = this.data['collection'];
 
-    if (!this.data['isFieldList']) {
+    if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
       this.collectionTitle =
         this.collectionTitle.charAt(0).toUpperCase() +
         this.collectionTitle.slice(1);
@@ -205,7 +212,7 @@ export class AddRecourceModalComponent {
     this.filterElement.name = this.collectionTitle;
     let collection = this.data['collection'];
 
-    if (!this.data['isFieldList']) {
+    if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
       this.typeCollection =
         collection.substring(0, collection.length - 1) + 'types';
     } else {
@@ -238,12 +245,38 @@ export class AddRecourceModalComponent {
       showHidden: false,
     };
 
-    if (!this.data['isFieldList']) {
+    if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
       listPayload.fields.listTable['name'] = 1;
       listPayload.fields.listTable['query'] =
         `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
       listPayload.fields.paginator['query'] =
         `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
+    } else if (!this.data['isFieldList'] && this.data['type'] == 'addRelation') {
+      listPayload.fields.listTable['name'] = 1;
+
+      //do not include aleady selected ids
+      if(this.data['selectedValues'] && this.data['selectedValues'].length > 0){
+
+        listPayload.fields.listTable['query'] =
+          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data['selectedValues'].map(
+            (item: any) => {
+              return `'${item._id}'`;
+            }
+          )}] and state eq 0`;
+        listPayload.fields.paginator['query'] =
+          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data['selectedValues'].map(
+            (item: any) => {
+              return `'${item._id}'`;
+            }
+          )}] and state eq 0`;
+        
+      }
+      else{
+        listPayload.fields.listTable['query'] =
+          `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
+        listPayload.fields.paginator['query'] =
+          `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
+      }
     } else {
       let url = this.router.url;
       const match = url.match(/\/([^\/?#]+)/);
@@ -315,25 +348,44 @@ export class AddRecourceModalComponent {
   }
 
   onChecked(element: any) {
-    if (element['check']) {
-      this.singleSelected = false;
-      this.singleSelectedID = '';
-      element['check'] = false;
-      this.singleSelectedElement = null;
-    } else {
-      this.singleSelected = true;
-      this.singleSelectedID = element._id;
-      element['check'] = true;
-      this.singleSelectedElement = element;
+    //different expected behaviours for relational modal and others
+    if(!this.isRelationalModal){
+      if (element['check']) {
+        this.singleSelected = false;
+        this.singleSelectedID = '';
+        element['check'] = false;
+        this.singleSelectedElement = null;
+      } else {
+        this.singleSelected = true;
+        this.singleSelectedID = element._id;
+        element['check'] = true;
+        this.singleSelectedElement = element;
+      }
+      this.commonService.setselectElementForAddResource(
+        this.singleSelectedElement != null
+          ? {
+              key: this.singleSelectedElement._id,
+              name: this.singleSelectedElement.name,
+            }
+          : null,
+      );
+    }else{
+      console.log("This is single selected",this.singleSelectedID);
+      
+      if(this.singleSelectedID == ''){
+        this.singleSelectedID = []
+      }
+      if (element['check']) {
+        const index = this.singleSelectedID.indexOf(element._id);
+        if (index > -1) { // only splice array when item is found
+          this.singleSelectedID.splice(index, 1); // 2nd parameter means remove one item only
+        }
+        element['check'] = false;
+      } else {
+        this.singleSelectedID.push(element._id);
+        element['check'] = true;
+      }
     }
-    this.commonService.setselectElementForAddResource(
-      this.singleSelectedElement != null
-        ? {
-            key: this.singleSelectedElement._id,
-            name: this.singleSelectedElement.name,
-          }
-        : null,
-    );
     console.log('This is clicked', element);
   }
 
@@ -342,44 +394,52 @@ export class AddRecourceModalComponent {
     const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
-      if (!this.data['isFieldList']) {
-        addBtn['cta'] = {
-          click: {
-            type: 1,
-            detail: {
-              url: 'addResource',
-              view: 'detail',
-              data: {
-                params: {
-                  resourceType: this.singleSelectedID,
-                  resourceId: 'addResource',
-                  collection: qParams['collection'],
-                  collectionId: qParams['collectionId'],
-                  tabId: qParams['tabId'],
+      if(!this.isRelationalModal){
+        if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
+          addBtn['cta'] = {
+            click: {
+              type: 1,
+              detail: {
+                url: 'addResource',
+                view: 'detail',
+                data: {
+                  params: {
+                    resourceType: this.singleSelectedID,
+                    resourceId: 'addResource',
+                    collection: qParams['collection'],
+                    collectionId: qParams['collectionId'],
+                    tabId: qParams['tabId'],
+                  },
                 },
               },
             },
-          },
-        };
-      } else {
-        console.log('Enetered in Else');
-
-        addBtn['cta'] = {
-          click: {
-            type: 0,
-            detail: {
-              url: 'addExistingField',
-              data: this.singleSelectedElement,
-              gridKey: this.data['gridKey'],
-              layout: this.data['layout'],
+          };
+        } else if(this.data['isFieldList'] && this.data['type'] != 'addRelation') {
+          console.log('Enetered in Else');
+  
+          addBtn['cta'] = {
+            click: {
+              type: 0,
+              detail: {
+                url: 'addExistingField',
+                data: this.singleSelectedElement,
+                gridKey: this.data['gridKey'],
+                layout: this.data['layout'],
+              },
             },
-          },
-        };
+          };
+        }
+        
+        if (this.searchBar && this.searchBar.cleanUpSubscription)
+          this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
+
+        this.commonService.callCta(addBtn);
+        
+        this.dialogRef.close();
       }
-      if (this.searchBar && this.searchBar.cleanUpSubscription)
-        this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
-      this.commonService.callCta(addBtn);
-      this.dialogRef.close();
+      else{
+        this.dialogRef.close(this.singleSelectedID);
+      }
     }
   }
 

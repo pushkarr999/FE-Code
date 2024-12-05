@@ -1,8 +1,12 @@
 <div class="checkboxWIthLabel">
-  <div class="labelAndIcon">
-    <label
-      class="Label"
-      *ngIf="
+  <div class="labelAndIcon" *ngIf="element &&
+  ((element[1240] &&
+    element[1240].visibility !== undefined &&
+    element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+    (element.visibility !== undefined &&
+      element.visibility !== VISIBILITY_ENUM['VALUE']))
+    ">
+    <label class="Label" *ngIf="
         element &&
         element[1240] &&
         element[1240].visibility !== undefined &&
@@ -11,35 +15,32 @@
           element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
-      "
-      [ngClass]="{ 'disabled-label': !element.canEdit }"
-      >{{ element.name }}
-    </label>
-    <span
-      *ngIf="
-        element.name &&
-        element.name.length > 0 &&
-        element &&
-        element[1240] &&
-        element[1240].visibility !== undefined &&
-        (element[1240].visibility ==
+      " [ngClass]="{ 'disabled-label': !element.canEdit }"
+      #labelContent
+      [customToolTip]="tooltipText"
+      >{{ element.name
+      }}
+      </label>
+      <span *ngIf="element[1240].visibility ==
           VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
-          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
-          element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
-      "
-      style="
-        font-size: 12px;
-        display: flex;
-        align-items: center;
-        padding-right: 4px;
-      "
-    >
-      :
-    </span>
-
-    <mat-icon
-      *ngIf="
+          element.name &&
+          element.name.length > 0 &&
+          element &&
+          element[1240] &&
+          element[1240].visibility !== undefined &&
+          (element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+            element[1240].visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])"
+          style="font-size: 12px;
+          display: flex;
+          align-items: center;
+          padding-right: 4px;"        
+        >
+        :
+      </span>
+      
+      <mat-icon *ngIf="
         element.name &&
         element.name.length > 0 &&
         element.help &&
@@ -48,7 +49,8 @@
         element[1240].visibility !== undefined &&
         (element[1240].visibility ==
           VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
-          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+        element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL'] ||
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "

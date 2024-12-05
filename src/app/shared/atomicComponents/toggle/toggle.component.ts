@@ -1,7 +1,7 @@
 import { Component, Input, SimpleChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import { AFFECTED_ACTION, VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -21,6 +21,7 @@ export class ToggleComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
   @Input() hideLabel!: boolean;
+  @Input() isInsideForm = false;
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel = '';
   constructor(private commonService: CommonService) {}
@@ -121,6 +122,20 @@ export class ToggleComponent implements ControlValueAccessor {
     }
   }
   onChange = (input: any) => {
+
+    if(!this.isInsideForm){
+      if (this.element.affectee) {
+        for (let aff of this.element.affectee) {        
+          if (
+            !!aff &&
+            !!aff.action &&
+            aff.action.includes(AFFECTED_ACTION['onClick'])
+          ) {
+            this.commonService.setApplyAffectee(aff);
+          }
+        }
+      }
+    }
     setTimeout(() => {
       this.commonService.callCta(this.element);
     }, 500);
@@ -130,4 +145,9 @@ export class ToggleComponent implements ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
+
+  isOverflowing(element: HTMLElement) : void {
+  if(!!element)
+    console.log('overflw',element.clientWidth,element.scrollWidth)
+  }
 }

@@ -1483,7 +1483,8 @@ export class DetailViewComponent implements OnInit, OnDestroy {
      */
     if (this.resourceId === 'addRecord' || this.resourceId === 'addResource') {
       Object.keys(this.genericGridsterPolicy['header']).forEach((gheader) => {
-        if (this.genericGridsterPolicy['header'][gheader].key === 'name') {
+        if (this.genericGridsterPolicy['header'][gheader] && 
+        this.genericGridsterPolicy['header'][gheader].key === 'name') {
           if (this.resourceId === 'addRecord') {
             this.genericGridsterPolicy['header'][gheader].fValue = 'Add Record';
             this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
@@ -1491,23 +1492,34 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           } else {
             const selectTypeElement =
               this.commonService.getselectElementForAddResource();
-            this.genericGridsterPolicy['header'][gheader].fValue =
-              `Add ${selectTypeElement?.name}`;
-            this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
-              `Add ${selectTypeElement?.name}`;
+            if(this.genericGridsterPolicy['header'][gheader]){
+              this.genericGridsterPolicy['header'][gheader].fValue =
+                `Add ${selectTypeElement?.name}`;
+            }
+
+            if(this.genericGridsterPolicy['header'][gheader]['1240']){
+              this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
+                `Add ${selectTypeElement?.name}`;
+            }
           }
         } else if (
+          this.genericGridsterPolicy['header'][gheader] &&
           this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
           (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
         ) {
-          this.genericGridsterPolicy['header'][gheader].visible.isVisible =
-            false;
-          this.genericGridsterPolicy['header'][gheader][
-            '1240'
-          ].visible.isVisible = false;
-          this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
-            false;
-          this.genericGridsterPolicy['header'][gheader].isVisible = false;
+
+          if(this.genericGridsterPolicy['header'][gheader]['1240']){
+            this.genericGridsterPolicy['header'][gheader][
+              '1240'
+            ].visible.isVisible = false;
+            this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
+              false;
+          }
+          if(this.genericGridsterPolicy['header'][gheader]){
+            this.genericGridsterPolicy['header'][gheader].visible.isVisible =
+              false;
+            this.genericGridsterPolicy['header'][gheader].isVisible = false;
+          }
         }
       });
     }

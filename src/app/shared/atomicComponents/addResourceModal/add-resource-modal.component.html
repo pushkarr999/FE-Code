@@ -41,7 +41,7 @@
             <input
               type="checkbox"
               [disabled]="
-                singleSelected && singleSelectedID != element._id ? true : false
+                !isRelationalModal && singleSelected && singleSelectedID != element._id ? true : false
               "
               [(ngModel)]="element.check"
               (click)="onChecked(element)"

@@ -9,6 +9,14 @@
   margin-inline: 1rem;
   align-items: center;
 }
+.first+.cdk-overlay-connected-position-bounding-box {
+
+}
+::ng-deep .second+ .cdk-overlay-connected-position-bounding-box{
+top: 164px !important;
+right: 0px !important;
+left: auto !important;
+}
 
 .filterBox {
   ::ng-deep .mdc-text-field--outlined {
@@ -23,6 +31,15 @@
       --textbox-border-disabled-color
     );
   }
+
+  // ::ng-deep div.mat-mdc-text-field-wrapper > div > div.mdc-notched-outline > div.mdc-notched-outline__trailing {
+  //   border: none !important;
+  // }
+
+  // ::ng-deep div.mat-mdc-text-field-wrapper.mdc-text-field.mdc-text-field--outlined.mdc-text-field--no-label > div > div.mdc-notched-outline.mdc-notched-outline--no-label > div.mdc-notched-outline__leading{
+  //   border: none !important;
+  // }
+
 }
 
 .filterBoxMagic {
@@ -36,8 +53,9 @@
 ::ng-deep .inputMenu.mat-mdc-menu-panel {
   width: 678px;
   max-width: 678px;
-  min-width: 678px;
-  margin-left: -42px;
+  min-width: 680px;
+  margin-left: -44px;
+  margin-top: -24px;
 }
 .filterDiv {
   display: flex;
@@ -55,7 +73,7 @@
 }
 
 .filterIconMenu {
-  height: 1.2rem;
+  height: 1rem;
   margin-inline-start: 1.5rem;
   margin-inline-end: 1rem;
   cursor: pointer;
@@ -107,11 +125,11 @@
   ::ng-deep .mdc-notched-outline {
     height: 100% !important;
     .mdc-notched-outline__leading {
-      border-width: 2px !important;
+      border-width: 1px !important;
     }
 
     .mdc-notched-outline__trailing {
-      border-width: 2px !important;
+      border-width: 1px !important;
     }
   }
 
@@ -129,7 +147,48 @@
     background-color: var(--textbox-background-hover-color);
   }
 }
+.inputMenuDropdown{
+  position: absolute;
+  top: 500px;
+}
+.looperButtons:hover {
+  background-color: #f8f9fa;
+  cursor: pointer;
+}
+.looperButtons:active {
+  background-color: #f8f9fa;
+  cursor: pointer;
+}
+::ng-deep .inputMenuDropdown.mat-mdc-menu-panel{
+  height: auto !important;
+  min-height: 224px !important;
+  width:254px !important;
+  overflow-x: hidden;
+}
+.custom-dropdown {
+  position: absolute;
+  z-index: 1000; /* Ensure it appears above other components */
+  background: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  height: auto;
+  // padding: 10px;
+  // border-radius: 4px;
+  width: 252px; /* Adjust width based on your design */
+}
+.dropdown-option{
 
+}
+.looperButtons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 32px !important;
+  border: none;
+  background: none;
+  font-size: 12px !important;
+  color: #6c757d !important;
+}
 //this is for mat menu
 .customMenu ::ng-deep .mat-mdc-menu-content {
   padding: 0 !important;
@@ -360,10 +419,9 @@
   }
   .searchIcon {
     cursor: auto;
-    width: 1.25rem;
+    width: 1.5rem;
     height: 1.25rem;
     padding-right: 0.75rem;
-    margin-bottom: 2px;
   }
   ::ng-deep .mat-mdc-form-field-input-control {
     margin-top: 3px;
@@ -484,3 +542,13 @@
 //   margin-left: 1rem;
 //   justify-content: center;
 // }
+
+
+.dropDown{
+  top: 195px !important;
+}
+.triggerInput{
+  height: 0;
+  width: 0;
+  visibility: hidden;
+}

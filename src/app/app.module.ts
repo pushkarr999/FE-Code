@@ -9,6 +9,8 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { AuthGuard } from './core/modules/auth/auth-guard';
 import { GridstackModule } from 'gridstack/dist/angular';
 import { AuthInterceptorService } from './core/modules/auth/auth-interceptor';
+import { MatMenuModule } from '@angular/material/menu';
+// import { FocusedSearchComponent } from './focused-search/focused-search.component';
 
 @NgModule({
   declarations: [AppComponent],
@@ -19,6 +21,7 @@ import { AuthInterceptorService } from './core/modules/auth/auth-interceptor';
     BrowserAnimationsModule,
     HttpClientModule,
     GridstackModule,
+    MatMenuModule
   ],
   providers: [
     { provide: LocationStrategy, useClass: HashLocationStrategy },

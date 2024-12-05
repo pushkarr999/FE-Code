@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ColorPickerComponent } from './colorPicker/color-picker.component';
 import { LabelTextComponent } from './labelText/label-text.component';
@@ -71,6 +71,9 @@ import { ThemeDropdownComponent } from './theme-dropdown/theme-dropdown.componen
 import { TimeDropdownComponent } from './time-dropdown/time-dropdown.component';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { TableCardComponent } from './tableCard/table-card.component';
+import { FocusedSearchComponent } from './focused-search/focused-search.component'
+import { MatMenuModule } from '@angular/material/menu';
+import { SearchSeeMoreComponent } from './search-see-more/search-see-more.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 
 @NgModule({
@@ -133,6 +136,8 @@ import { TableCardComponent } from './tableCard/table-card.component';
     ThemeDropdownComponent,
     TimeDropdownComponent,
     TableCardComponent,
+    FocusedSearchComponent,
+    SearchSeeMoreComponent,
   ],
   imports: [
     CommonModule,
@@ -142,6 +147,7 @@ import { TableCardComponent } from './tableCard/table-card.component';
     GridsterModule,
     FormsModule,
     MatFormFieldModule,
+    MatMenuModule,
     MatInputModule,
     MatIconModule,
     RouterModule,
@@ -149,6 +155,7 @@ import { TableCardComponent } from './tableCard/table-card.component';
     ClipboardModule,
     NgxDaterangepickerMd.forRoot(),
   ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   exports: [
     ColorPickerComponent,
     UiBuilderComponent,

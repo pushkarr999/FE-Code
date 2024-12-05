@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, SimpleChange } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, SimpleChange, ViewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -18,6 +18,9 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class CheckboxComponent implements ControlValueAccessor, OnInit {
+
+  @ViewChild('myLabel') labelConent!: ElementRef;
+
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
   @Input() magicModeEnabled!: boolean;
@@ -28,10 +31,15 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel: string = '';
   selectedCheckBoxes: any = {};
+  tooltipText?: any;
 
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
+
+    
+
+
     console.log(
       'log for checkbox init, checking visibility',
       this.element.visibility,
@@ -93,6 +101,32 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
         }
       }
     }
+  }
+
+  ngAfterViewInit() {
+
+    // setTimeout(() => {
+
+    //   const element = document.querySelector('.Label') as HTMLElement;
+    //   console.log(element,'Text is overflowing',this.element)
+  
+    //   if (element) {
+    //   const clientWidth = element.clientWidth;
+    //   const scrollWidth = element.scrollWidth;
+  
+    //   if (scrollWidth > clientWidth) {
+    //     this.tooltipText = this.element.name
+    //     console.log('Text is overflowing!',element.clientWidth,element.scrollWidth);
+    //   }
+    //   else{
+    //     this.tooltipText = undefined;
+    //   }
+    //   }
+      
+    // }, 100);
+  
+  
+
   }
 
   toggleCheckbox(key: string): void {
@@ -209,5 +243,18 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   trackByKey(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.key;
+  }
+
+
+  isOverflowing(element: HTMLElement) {
+    if (element && element.scrollWidth > element.clientWidth) {
+      
+      this.tooltipText= this.element.name?.slice(0,5); // Return the name if the text is overflowing
+      console.log("Overflowingss", element.scrollWidth, element.clientWidth,this.tooltipText,this.element.name);
+    }
+    else{
+      console.log("Overflowingssnoo", element.scrollWidth, element.clientWidth,this.tooltipText);
+    this.tooltipText = undefined; // Return undefined otherwise
+    }
   }
 }

@@ -107,6 +107,7 @@ export class CommonService {
   private magicModeAction = new Subject<any>();
   private pageListener = new Subject<number>();
   private updateListener = new Subject<any>();
+  private chipDataListener = new Subject<any>();
   private fieldViewValRep = new Subject<any>();
   private widgetDataListener = new BehaviorSubject<any>(null);
   private groupbyPaginationListener = new Subject<any>();
@@ -170,6 +171,7 @@ export class CommonService {
   private applyAffected = new Subject<{ field: FieldInterface }>();
 
   otherViewMapsHashmap: any = {};
+
 
   setOtherViewMaps(viewMaps: any) {
     this.otherViewMapsHashmap = viewMaps;
@@ -477,7 +479,12 @@ export class CommonService {
   getWidgetDataListener() {
     return this.widgetDataListener.asObservable();
   }
-
+  setDataForChip(data: any) {
+    this.chipDataListener.next(data);
+  }
+  getDataForChip(){
+    return this.chipDataListener.asObservable();
+  }
   setUpdate(element: any) {
     this.updateListener.next(element);
   }

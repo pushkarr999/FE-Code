@@ -1,0 +1,53 @@
+<div class="containerDiv">
+    <div class="searchIconDiv">
+        <mat-icon [svgIcon]="'search'" class="searchIcon"></mat-icon>
+    </div>
+
+    <div class="textAreaDiv">
+        <!-- Chip List Display -->
+        <mat-chip-list #chipList aria-label="Chips for search" class="chipList">
+            <mat-chip *ngFor="let chip of chips; let i = index" [removable]="true" class="matChipClass" (removed)="removeChip(i)">
+                <!-- Static name part of the chip (on the left) -->
+                 <div class="spanDivClass">
+                <span class="chip-name">{{ chip.name }}</span></div>
+
+                <!-- Editable textbox (on the right) -->
+                 <div class="inputDivClass">
+                <input [(ngModel)]="chip.editableValue" (click)="stopPropogation($event)" class="chip-input" />
+            </div>
+                <!-- Remove Chip Icon -->
+                <mat-icon class="crossClass" matChipRemove>x</mat-icon>
+            </mat-chip>
+        </mat-chip-list>
+        <!-- {{chips.length}} -->
+        <!-- Textarea for user input -->
+        <textarea matInput 
+                  cols="58" 
+                  rows="3" 
+                  class="textArea" 
+                  [placeholder]="chips.length>0?'':'Search'" 
+                  [(ngModel)]="fValue"
+                  (click)="stopPropogation($event)"
+                  (input)="onInput($event)">
+        </textarea>
+    </div>
+
+    <div class="filterButtonDiv">
+        <mat-icon [svgIcon]="'searchbar_filter'" class="filterIcon"></mat-icon>
+    </div>
+</div>
+
+
+
+<!-- <div class="dropdownContainerForFocused">
+    <mat-form-field>
+        <mat-select>
+            <mat-option value="option">Search in Name</mat-option>
+            <mat-option value="option">Search in Name</mat-option>
+            <mat-option value="option">Search in Name</mat-option>
+            <mat-option value="option">Search in Name</mat-option>
+            <mat-option value="option">Search in Name</mat-option>
+            <mat-option value="option">Search in Name</mat-option>
+          </mat-select>
+    </mat-form-field>
+</div> -->

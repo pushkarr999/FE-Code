@@ -106,6 +106,7 @@ input {
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  max-width: 168px;
 }
 .multiCheckboxWIthLabel {
   display: flex;

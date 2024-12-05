@@ -2,13 +2,13 @@
   <div
     class="labelAndIcon"
     *ngIf="
-      element &&
-      ((element[1240] &&
-        element[1240].visibility !== undefined &&
-        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-        (element.visibility !== undefined &&
-          element.visibility !== VISIBILITY_ENUM['VALUE']))
-    "
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility !== VISIBILITY_ENUM['VALUE']))
+      "
   >
     <label
       class="textAreaLabel"
@@ -47,10 +47,15 @@
         ((element[1240] &&
           element[1240].visibility !== undefined &&
           element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+            element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL']
+          ) ||
           (element.visibility !== undefined &&
             element.visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])) &&
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+              element.visibility ==
+              VISIBILITY_ENUM['LABEL'] )) &&
         element.name.length > 0
       "
       [svgIcon]="'tooltip'"

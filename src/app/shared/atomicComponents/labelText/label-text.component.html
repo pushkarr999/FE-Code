@@ -9,22 +9,22 @@ label: visibility != 0, -->
         item.key === 'filterChipsContainer' ||
         item.key === 'groupByChipsContainer',
     }"
-    *ngIf="
-      (item &&
-        ((item[1240] &&
-          item[1240].visibility !== undefined &&
-          item[1240].visibility == VISIBILITY_ENUM['LABEL']) ||
-          (item.visibility !== undefined &&
-            item.visibility == VISIBILITY_ENUM['LABEL']))) ||
-      (item &&
-        ((item[1240] &&
-          item[1240].visibility !== undefined &&
-          item[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-          (item.visibility !== undefined &&
-            item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])))
-    "
   >
+  <!-- *ngIf="
+  (item &&
+    ((item[1240] &&
+      item[1240].visibility !== undefined &&
+      item[1240].visibility == VISIBILITY_ENUM['LABEL']) ||
+      (item.visibility !== undefined &&
+        item.visibility == VISIBILITY_ENUM['LABEL']))) ||
+  (item &&
+    ((item[1240] &&
+      item[1240].visibility !== undefined &&
+      item[1240].visibility ==
+        VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+      (item.visibility !== undefined &&
+        item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])))
+" -->
     <label
       [ngClass]="{
         label: visibility != 0,

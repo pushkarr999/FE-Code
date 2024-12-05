@@ -7,7 +7,8 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { MatMenuTrigger } from '@angular/material/menu';
+import { MatDialog } from '@angular/material/dialog';
+import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   GridItemHTMLElement,
@@ -32,6 +33,7 @@ import {
 } from 'src/app/utilities/interfaces/common.interface';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
+import { SearchSeeMoreComponent } from '../search-see-more/search-see-more.component';
 
 @Component({
   selector: 'app-filter',
@@ -48,10 +50,11 @@ export class FilterComponent {
     @Inject(DOCUMENT) private document: Document,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private commonService: CommonService,
+    private commonService: CommonService,private dialog: MatDialog,
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
+  @ViewChild('inputMenuDropdown', { static: true }) inputMenuDropdown!: MatMenu;
   @Input() element: FieldInterface & { page_type: string } = {
     valRepresentation: 10,
     page_type: '',
@@ -248,172 +251,6 @@ export class FilterComponent {
       'background-color': 'blue',
     },
   };
-  textBoxElement = {
-    '1240': {
-      valRepresentation: 11,
-      visibility: 2,
-      layout: {
-        x: 0,
-        y: 0,
-        cols: 1,
-        rows: 1,
-      },
-      theme: {
-        'font-weight': '400',
-      },
-      canEdit: true,
-      label: 'sl_tm',
-      name: 'Slave TimeOut',
-      visible: {
-        isVisible: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      placeHolder: 'Slave Timeout',
-      fValue: 200,
-      fType: 1,
-      key: 'sl_tm',
-      _id: '00005026',
-      fieldviews_id: '00005734',
-      parent: 'Modbus Settings',
-      parentGridKey: '00005496',
-      tempfValue: 200,
-      edit: {
-        isEditable: true,
-        condition: {
-          dependentField: [],
-          expr: '',
-        },
-      },
-      affectee: {},
-    },
-    key: 'sl_tm',
-    fieldviews_id: '00005734',
-    label: 'sl_tm',
-    _id: '00005026',
-    valueType: 1,
-    valueOptions: [],
-    create: {
-      canStore: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    edit: {
-      isEditable: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    visible: {
-      isVisible: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    onDelete: {
-      dType: 4,
-    },
-    parsing: {
-      ui2db: {
-        dependentField: [],
-        parsing: '',
-      },
-      db2ui: {
-        dependentField: [],
-        parsing: '',
-      },
-      device2db: {
-        dependentField: [],
-        parsing: '',
-      },
-      db2device: {
-        dependentField: [],
-        parsing: '',
-      },
-    },
-    expr: {
-      user: '',
-      sys: '',
-    },
-    realTimeUpdate: true,
-    read: {
-      getSource: 0,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    copyValue: false,
-    help: 'Slave Timeout',
-    typeId: ['00000003'],
-    relation: {
-      source: null,
-      localKey: '',
-      queryKey: null,
-      projectionKey: null,
-    },
-    dbConfig: {
-      collectionType: false,
-      primaryKey: '_id',
-      source: 'devices',
-      dbType: 0,
-      idex: false,
-    },
-    orgs_id: ['00000001'],
-    systemField: false,
-    placeHolder: 'Slave Timeout',
-    logChanges: false,
-    createdBy: '00000001',
-    updatedBy: '00000001',
-    state: 0,
-    accessControl: false,
-    access: {
-      view: [],
-      control: [],
-    },
-    parentId: [0],
-    value: [],
-    isDefault: false,
-    createdAt: 'Tue Oct 15 2024 08:56:04 GMT+0000 (Coordinated Universal Time)',
-    updatedAt: 'Thu Oct 17 2024 12:05:52 GMT+0000 (Coordinated Universal Time)',
-    chkv: {
-      isValueCheck: false,
-    },
-    defv: {
-      isDefault: false,
-    },
-    fType: 1,
-    groups: [],
-    name: 'Slave TimeOut',
-    reqv: {
-      isRequired: false,
-    },
-    unqv: {
-      isUnique: false,
-    },
-    updt: {
-      updateSource: 1,
-      sendToDevice: true,
-      condition: {
-        dependentField: [],
-        expr: '',
-      },
-    },
-    parsingDone: true,
-    parent: 'Modbus Settings',
-    parentGridKey: '00005496',
-    canEdit: true,
-    isVisible: true,
-    tempfValue: 200,
-    fValue: 200,
-    affectee: {},
-  };
   @Input() isMagicModeEnabled: boolean = false;
   @Input() isInsideTableCard: boolean = false;
   @Input() savedFilter!: {
@@ -459,20 +296,117 @@ export class FilterComponent {
   headerGrid!: GridStack;
   bodyGrid!: GridStack;
   footerGrid!: GridStack;
+  showSeeMore: boolean=false
 
   headerOptions!: GridStackOptions;
   bodyOptions!: GridStackOptions;
   unitOptions!: GridStackOptions;
   footerOptions!: GridStackOptions;
   updateSubscription!: Subscription;
+  apiData!:any
 
   activatedRouteSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
   loading: boolean = false;
   filter!: IFilter;
   noDataFound = false;
+  opened = false;
+  apiCalled=false;
+  showDropdown = false; // Controls visibility of the dropdown
+  dropdownPosition = {}; // Dropdown position dynamically
+  options = []; // Options for the dropdown
+  
 
+  onTextTyped(event: string,trigger:any,menu:MatMenu): void {
+    console.log("Something is being typed in focused-search",event,trigger,menu)
+    this.showDropdown = true; // Show the dropdown on typing
+    // if (!this.inputMenuDropdown.) {
+      // this.inputMenuDropdown.closed = false;
+      if(event.length>0){
+        console.log("calling open menu")
+        trigger.openMenu();
+        this.opened=true
+        if(!this.apiCalled){
+
+          this.callReadForDropdown()
+        }
+      }
+      else if(event.length<=0){
+        trigger.closeMenu();
+        this.opened=false
+        this.apiCalled=false
+      }
+      // setTimeout(() => {
+      //   const overlay = document.querySelector('.cdk-overlay-connected-position-bounding-box');
+      //   if (overlay) {
+      //     this.renderer.setStyle(overlay, 'background-color', 'rgba(255, 255, 255, 0.9)');
+      //     this.renderer.setStyle(overlay, 'border', '1px solid #ddd');
+      //     this.renderer.setStyle(overlay, 'z-index', '1050');
+      //   }
+      // }, 0);
+    // }
+    // You can dynamically adjust the position based on requirements
+    this.dropdownPosition = {
+      top: '200px', // Example value; adjust according to your layout
+      left: '300px',
+    };
+  }
+  seeMoreClicked(event:Event){
+    const openDialog=this.dialog.open(SearchSeeMoreComponent,{
+       height: '75vh',
+      width: '60vw',
+      data:{
+        data:this.apiData
+      }
+    })
+    // this.stopPropagation(event)
+  }
+  callReadForDropdown(){
+    this.apiCalled=true;
+    const userCredentials = this.commonService.getUserCredentials();
+    const data={
+      orgs_id: userCredentials.orgId,
+      users_id: userCredentials.userId,
+      roles_id: userCredentials.roleId,
+      collection:'fields',
+      
+      fieldViews:[],
+      fields:{
+        listTable:{
+          'name':1,
+          'key':1,
+          'limit':'listTable limit 20',
+          'skip':'listTable skip 0',
+          'query':`dbConfig.source eq '${this.collection}' and state eq 0`
+        },
+        paginator:{
+          '_id':1
+        },
+      }
+
+    }
+    this.backendService.readv4(data).subscribe((result)=>{
+      console.log("Logging result for deropdown read",result,result.result.data.paginator)
+      this.apiData=result
+      if(result.result.data.paginator>6){
+        this.showSeeMore=true
+        this.options = result.result.data.listTable.slice(0, 6).map((item: any) => item.name);
+      }
+      else{
+        this.showSeeMore=false
+        this.options = result.result.data.listTable.map((item: any) => item.name);
+      }
+
+    })
+  }
   ngOnInit() {
+    console.log("on init of filter")
+    if(!this.apiCalled&&this.element.page_type!='modal'){
+      setTimeout(()=>{
+        this.callReadForDropdown()
+      },300)
+      // this.callReadForDropdown()
+    }
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(
       (params) => {
         if (params['collectionId'] != undefined) {

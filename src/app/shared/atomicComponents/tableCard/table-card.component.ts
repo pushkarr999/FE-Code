@@ -19,6 +19,7 @@ import { ToasterComponent } from '../toaster/toaster.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DeleteFilterModalComponent } from '../deleteFilterModal/delete-filter-modal.component';
 import { MatDialog } from '@angular/material/dialog';
+import { AddRecourceModalComponent } from '../addResourceModal/add-resource-modal.component';
 
 @Component({
   selector: 'app-table-card',
@@ -31,10 +32,10 @@ export class TableCardComponent {
   isElementSelectedInMagicMode: boolean = false;
   isMagicModeEnabled: boolean = false;
   viewMap!: any;
-  viewMapId: string = '';
-  limitFromViewMap: number = 10;
-  resourcePerPage: number = 10;
-  sortInViewMap: string = '';
+  viewMapId:string = ''
+  limitFromViewMap:number = 15;
+  resourcePerPage:number = 15;
+  sortInViewMap:string = '';
   activePage: number = 1;
 
   tableKeys: { key: string; elementType: number }[] = [];
@@ -102,9 +103,11 @@ export class TableCardComponent {
     this.subscription = this.commonService
       .getCtaListener()
       .subscribe((element: FieldInterface) => {
-        if (element.cta) {
-          if (element.cta['click']?.type == 0 && !this.isMagicModeEnabled) {
-            this.ctaFunctionCaller(element);
+        if(element.fieldviews_id && this.isFieldviewsIdPresent(this.viewMap, element.fieldviews_id)){
+          if (element.cta) {
+            if (element.cta['click']?.type == 0 && !this.isMagicModeEnabled) {
+              this.ctaFunctionCaller(element);
+            }
           }
         }
       });
@@ -215,9 +218,9 @@ export class TableCardComponent {
       this.pageListenerSubscription.unsubscribe();
     if (this.subscription) this.subscription.unsubscribe();
   }
-  callReadApi() {
-    if (this.viewMap) {
-      this.limitFromViewMap = this.viewMap.lmt || 12;
+  callReadApi(){
+    if(this.viewMap){
+      this.limitFromViewMap = this.viewMap.lmt || 15;
       this.resourcePerPage = this.limitFromViewMap;
       let sortFromViewMap = this.viewMap.srt;
       this.sortInViewMap = sortFromViewMap;
@@ -517,6 +520,8 @@ export class TableCardComponent {
 
   //calls cta function
   ctaFunctionCaller(element: FieldInterface) {
+    console.log("This is the cta in tablecard");
+    
     if (element.cta) {
       if (element.cta['click'].detail?.url) {
         const functionName: string = element.cta['click'].detail?.url;
@@ -528,79 +533,246 @@ export class TableCardComponent {
           case 'removeRelationManyToMany':
             this.removeRelationManyToMany();
             break;
+          case 'addRelationManyToMany':
+            this.addRelationManyToMany(element);
+            break;
         }
       }
     }
   }
 
-  //this calls update API in case of one to many
-  removeRelationOneToMany() {
-    let relationSource = this.element.relation?.source;
-    let updateKey = this.element.relation?.queryKey;
-    let removedIds = [];
+  //this is used to add relations in many to many
+  addRelationManyToMany(element:FieldInterface){
+    console.log("This is the element in tablecard",element, this.viewMap);
+    
+    let data:any = {};
+    data['collection'] = this.element.relation?.source;
+    data['type'] = 'addRelation';
+    data['isFieldList'] = false;
+    let keys = Object.keys(this.gridstackPolicy['body'])
+    let fValueIds = this.gridstackPolicy['body'][keys[0]].fValue;
 
-    //find the removed IDs
-    for (let key in this.gridstackPolicy['body']) {
-      let element = this.gridstackPolicy['body'][key];
-      if (element.elementType == 0) {
-        let fValue = element.fValue;
-        if (fValue && Array.isArray(fValue)) {
-          for (let obj of fValue) {
-            if (obj['check']) {
-              removedIds.push(obj['_id']);
-            }
-          }
+    console.log("This is the add relation many to many");
+    
+    data['selectedValues'] = fValueIds;
+    const openDialog = this.dialog.open(AddRecourceModalComponent, {
+      height: '75vh',
+      width: '60vw',
+      data: data,
+    });
+
+    openDialog.afterClosed().subscribe((result: any) => {
+      console.log("This is the selected elements",result);
+      if(result && result.length > 0){
+        let updateSource = this.element.dbConfig?.source;
+        let updateKey = this.element.key;
+        let fValueManyToMany = this.element.fValue;
+        let resultIds = [];
+   
+        if(!fValueManyToMany){
+          fValueManyToMany = []
+        }    
+
+        for(let value of fValueManyToMany){
+          resultIds.push(value['_id'])
         }
-      }
-    }
 
-    console.log('These are the ids', removedIds);
+        resultIds = resultIds.concat(result)
+        if(updateSource && updateKey && this.resourceId){
+    
+          let obj:any = {
+            _id: this.resourceId
+          }
+          obj[updateKey] = resultIds;      
+          let updateData = [obj]
+    
+          const userCredentials = this.commonService.getUserCredentials();
+          const data = {
+            orgs_id: userCredentials.orgId,
+            viewMapId: this.parentViewMapId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            action: 1,
+            data: updateData,
+            collection: updateSource,
+          };
+    
+          console.log("This is the payload",data);
+          
+          this.backendService.updateAPI(data).subscribe(
+            (result: any) => {
+              // this.commonService.changePage(0);
 
-    if (relationSource && updateKey && removedIds.length > 0) {
-      let updateData = [];
+              //give response to table again
+              let data:any = []
+              let keys = Object.keys(this.gridstackPolicy['body'])
+              data[this.gridstackPolicy['body'][keys[0]].key] = result.data[0].data[this.element.key || '']
+              console.log("This is the data now",data);
+              
+              // this.element.fValue = result.data[0].data[this.element.key || ''];
+              makeGridsterPolicy(
+                this.gridstackPolicy['body'],
+                this.fields,
+                this.fieldView,
+                data,
+                150, //pass deviceCount here
+                this.resourcePerPage, //pass items per page hardcode 50
+                this.activePage, //always first page is 1 while init
+                this.commonService,
+                'list',
+                {},
+              );
+              addAffectee(this.commonService, this.gridstackPolicy);
+              // this.getViewData(this.readAPIData.query, this.readAPIData.projection,
+              //     this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit, 
+              //     this.readAPIData.sort);
 
-      for (let ids of removedIds) {
-        let obj: any = {};
-        obj[updateKey] = '';
-        obj['_id'] = ids;
-        updateData.push(obj);
-      }
-
-      const userCredentials = this.commonService.getUserCredentials();
-      const data = {
-        orgs_id: userCredentials.orgId,
-        viewMapId: '00000093',
-        // departments_id: '00000001',
-        users_id: userCredentials.userId,
-        roles_id: userCredentials.roleId,
-        action: 1,
-        data: updateData,
-        collection: relationSource,
-      };
-
-      console.log('This is the payload', data);
-
-      this.backendService.updateAPI(data).subscribe(
-        (result: any) => {
-          // this.commonService.changePage(0);
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus(
-              result.data || [{ isSuccess: true }],
-              result.message,
-              'Update',
-            ),
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  result.data || [{ isSuccess: true }],
+                  result.message,
+                  'Update',
+                ),
+              );
+            },
+            (err) => {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], err.error.message),
+              );
+              console.log('search error: ', err);
+            },
           );
-        },
-        (err) => {
-          this.snackBar.openFromComponent(
-            ToasterComponent,
-            showAPIStatus([], err.error.message),
-          );
-          console.log('search error: ', err);
-        },
-      );
-    }
+        }
+
+      }   
+        
+    })
+  }
+  
+  //this calls update API in case of one to many
+  removeRelationOneToMany(){
+
+    const deleteDialog = this.dialog.open(DeleteFilterModalComponent, {
+      height: '10rem',
+      width: '25rem',
+      data: {
+        field:'removeRelation'
+      },
+    });
+
+
+      deleteDialog.afterClosed().subscribe((result: any) => {     
+        if(!!result){
+          let updateSource = this.element.relation?.source;
+          let updateKey = this.element.relation?.queryKey;
+          let removedIds = [];
+
+    
+          //find the removed IDs
+          for(let key in this.gridstackPolicy['body']){
+            let element = this.gridstackPolicy['body'][key];
+            if(element.elementType == 0){
+              let fValue = element.fValue;
+              if(fValue && Array.isArray(fValue)){
+                for(let obj of fValue){
+                  if(obj['check']){
+                    removedIds.push(obj['_id'])
+                  }
+                }
+              }
+            }            
+          }
+
+          if(updateSource && updateKey && this.resourceId){
+      
+            let updateData:any = []
+            for(let id of removedIds){
+              let obj:any = {
+                _id: id
+              }
+              //!HAVE TO SEND NULL HERE
+              obj[updateKey] = "";
+              updateData.push(obj)      
+            }
+      
+            const userCredentials = this.commonService.getUserCredentials();
+            const data = {
+              orgs_id: userCredentials.orgId,
+              viewMapId: "00000093",
+              users_id: userCredentials.userId,
+              roles_id: userCredentials.roleId,
+              action: 1,
+              data: updateData,
+              collection: updateSource,
+            };
+      
+            console.log("This is the payload",data);
+            
+            this.backendService.updateAPI(data).subscribe(
+              (result: any) => {
+
+                //call READ api again
+                // this.getViewData(this.readAPIData.query, this.readAPIData.projection,
+                //     this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit, 
+                //     this.readAPIData.sort);
+
+                //give response to table again
+                let data:any = []
+                let keys = Object.keys(this.gridstackPolicy['body'])
+                let existingfValue = this.gridstackPolicy['body'][keys[0]].fValue;
+
+                console.log("This is existing fValue",existingfValue);
+                
+                if(result.data && result.data.length > 0){
+                  for(let resultData of result.data){
+                    console.log("This is data",resultData);
+                    
+                    const findIndex = existingfValue.findIndex((value:any) => (value._id) == resultData.data._id)
+
+                    findIndex !== -1 && existingfValue.splice(findIndex , 1)
+                  }
+                }
+                data[this.gridstackPolicy['body'][keys[0]].key] = existingfValue;
+                console.log("this is the data now",data);
+                
+                makeGridsterPolicy(
+                  this.gridstackPolicy['body'],
+                  this.fields,
+                  this.fieldView,
+                  data,
+                  150, //pass deviceCount here
+                  this.resourcePerPage, //pass items per page hardcode 50
+                  this.activePage, //always first page is 1 while init
+                  this.commonService,
+                  'list',
+                  {},
+                );
+                addAffectee(this.commonService, this.gridstackPolicy);
+
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus(
+                    result.data || [{ isSuccess: true }],
+                    result.message,
+                    'Update',
+                  ),
+                );
+              },
+              (err) => {
+                this.snackBar.openFromComponent(
+                  ToasterComponent,
+                  showAPIStatus([], err.error.message),
+                );
+                console.log('search error: ', err);
+              },
+            );
+          }
+        } 
+      });
+
+    
   }
 
   //this calls update API in case of many to many
@@ -612,88 +784,106 @@ export class TableCardComponent {
         field: 'removeRelation',
       },
     });
-
-    deleteDialog.afterClosed().subscribe((result: any) => {
-      let updateSource = this.element.dbConfig?.source;
-      let updateKey = this.element.key;
-      let fValueManyToMany = this.element.fValue;
-      let resultIds = [];
-      let removedIds = [];
-      if (!fValueManyToMany) {
-        fValueManyToMany = [];
-      }
-
-      //find the removed IDs
-      for (let key in this.gridstackPolicy['body']) {
-        let element = this.gridstackPolicy['body'][key];
-        if (element.elementType == 0) {
-          let fValue = element.fValue;
-          if (fValue && Array.isArray(fValue)) {
-            for (let obj of fValue) {
-              if (obj['check']) {
-                removedIds.push(obj['_id']);
+    
+    deleteDialog.afterClosed().subscribe((result: any) => {     
+      if(!!result){
+        let updateSource = this.element.dbConfig?.source;
+        let updateKey = this.element.key;
+        let fValueManyToMany = this.element.fValue;
+        let resultIds = [];
+        let removedIds = [];
+        if(!fValueManyToMany){
+          fValueManyToMany = []
+        }
+    
+        //find the removed IDs
+        for(let key in this.gridstackPolicy['body']){
+          let element = this.gridstackPolicy['body'][key];
+          if(element.elementType == 0){
+            let fValue = element.fValue;
+            if(fValue && Array.isArray(fValue)){
+              for(let obj of fValue){
+                if(obj['check']){
+                  removedIds.push(obj['_id'])
+                }
               }
             }
+          }            
+        }
+    
+        for(let value of fValueManyToMany){
+          if(!removedIds.includes(value['_id'])){
+            resultIds.push(value['_id'])
           }
         }
-      }
-
-      for (let value of fValueManyToMany) {
-        if (!removedIds.includes(value['_id'])) {
-          resultIds.push(value['_id']);
+    
+        
+        if(updateSource && updateKey && this.resourceId){
+    
+          let obj:any = {
+            _id: this.resourceId
+          }
+          obj[updateKey] = resultIds;      
+          let updateData = [obj]
+    
+          const userCredentials = this.commonService.getUserCredentials();
+          const data = {
+            orgs_id: userCredentials.orgId,
+            viewMapId: this.parentViewMapId,
+            users_id: userCredentials.userId,
+            roles_id: userCredentials.roleId,
+            action: 1,
+            data: updateData,
+            collection: updateSource,
+          };
+    
+          console.log("This is the payload",data);
+          
+          this.backendService.updateAPI(data).subscribe(
+            (result: any) => {
+              // this.commonService.changePage(0);
+              //call READ api again
+              //give response to table again
+              let data:any = []
+              let keys = Object.keys(this.gridstackPolicy['body'])
+              data[this.gridstackPolicy['body'][keys[0]].key] = result.data[0].data[this.element.key || '']
+              console.log("This is the data now",data);
+              // this.element.fValue = result.data[0].data[this.element.key || ''];
+              makeGridsterPolicy(
+                this.gridstackPolicy['body'],
+                this.fields,
+                this.fieldView,
+                data,
+                150, //pass deviceCount here
+                this.resourcePerPage, //pass items per page hardcode 50
+                this.activePage, //always first page is 1 while init
+                this.commonService,
+                'list',
+                {},
+              );
+              addAffectee(this.commonService, this.gridstackPolicy);
+              // this.getViewData(this.readAPIData.query, this.readAPIData.projection,
+              //    this.readAPIData.fieldviews_id, this.readAPIData.skip, this.readAPIData.limit, 
+              //    this.readAPIData.sort);
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus(
+                  result.data || [{ isSuccess: true }],
+                  result.message,
+                  'Update',
+                ),
+              );
+            },
+            (err) => {
+              this.snackBar.openFromComponent(
+                ToasterComponent,
+                showAPIStatus([], err.error.message),
+              );
+              console.log('search error: ', err);
+            },
+          );
         }
-      }
-
-      if (updateSource && updateKey && this.resourceId) {
-        let obj: any = {
-          _id: this.resourceId,
-        };
-        obj[updateKey] = resultIds;
-        let updateData = [obj];
-
-        const userCredentials = this.commonService.getUserCredentials();
-        const data = {
-          orgs_id: userCredentials.orgId,
-          viewMapId: this.parentViewMapId,
-          users_id: userCredentials.userId,
-          roles_id: userCredentials.roleId,
-          action: 1,
-          data: updateData,
-          collection: updateSource,
-        };
-
-        console.log('This is the payload', data);
-
-        this.backendService.updateAPI(data).subscribe(
-          (result: any) => {
-            // this.commonService.changePage(0);
-            //call READ api again
-            this.getViewData(
-              this.readAPIData.query,
-              this.readAPIData.projection,
-              this.readAPIData.fieldviews_id,
-              this.readAPIData.skip,
-              this.readAPIData.limit,
-              this.readAPIData.sort,
-            );
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus(
-                result.data || [{ isSuccess: true }],
-                result.message,
-                'Update',
-              ),
-            );
-          },
-          (err) => {
-            this.snackBar.openFromComponent(
-              ToasterComponent,
-              showAPIStatus([], err.error.message),
-            );
-            console.log('search error: ', err);
-          },
-        );
-      }
+      } 
     });
   }
 
@@ -709,5 +899,25 @@ export class TableCardComponent {
         magic: true,
       },
     });
+  }
+
+  isFieldviewsIdPresent(obj:any, targetId: string) {
+    // Base case: Check if the current object contains the fieldviews_id and matches the targetId
+    if (obj.fieldviews_id === targetId) {
+      return true;
+    }
+  
+    // Recursive case: Iterate over the keys in the object
+    for (const key in obj) {
+      if (typeof obj[key] === 'object' && obj[key] !== null) {
+        // Recursively check nested objects
+        if (this.isFieldviewsIdPresent(obj[key], targetId)) {
+          return true;
+        }
+      }
+    }
+  
+    // If no match is found
+    return false;
   }
 }

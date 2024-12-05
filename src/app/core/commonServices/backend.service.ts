@@ -99,6 +99,18 @@ export class BackendService {
     }>(backendUrl + 'v2/create', data, { headers });
   }
 
+  writeHarshit(data: any): Observable<any> {
+    // const accessToken = localStorage.getItem('accessToken') as string;
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('Content-Type', 'application/json');
+
+    const accessToken = this.commonService.getToken().accessToken as string;
+    headers = headers.append('token', accessToken);
+    return this.http.post<{
+      message: string;
+    }>('http://192.168.1.136:3009/api/' + 'v2/create', data, { headers });
+  }
+
   // update(data: any): Observable<any> {
   //   // const accessToken = localStorage.getItem('accessToken') as string;
   //   let headers: HttpHeaders = new HttpHeaders();

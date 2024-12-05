@@ -1845,13 +1845,15 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.clickedCheckBoxes.length == 0
       ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
-        let idColumn = idCTAPolicy['1240'];
-        let idCTA = idColumn.cta;
-        idCTA['click'].detail.url = row['_id'];
-        idCTA['click'].detail.data.params.resourceId = row['_id'];
-        idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
-        console.log('Column name idCTA ', idColumn);
-        this.commonService.callCta(idColumn);
+        if(idCTAPolicy){
+          let idColumn = idCTAPolicy['1240'];
+          let idCTA = idColumn.cta;
+          idCTA['click'].detail.url = row['_id'];
+          idCTA['click'].detail.data.params.resourceId = row['_id'];
+          idColumn.name = row['name'] != undefined ? row['name'] : row['label'];
+          console.log('Column name idCTA ', idColumn);
+          this.commonService.callCta(idColumn);
+        }
       }
 
       //! dangerous hardcode for checkbox
@@ -2847,5 +2849,9 @@ export class TableComponent implements OnChanges, AfterViewInit {
       typeof cta.click.detail?.url === 'string' &&
       cta.click.detail.url.includes('m2o')
     );
+  }
+
+  setProperty(event: any, key: number) {
+    console.log('eventt  ',event, key, this.viewMapId);
   }
 }

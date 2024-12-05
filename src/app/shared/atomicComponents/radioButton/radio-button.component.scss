@@ -36,6 +36,10 @@
       font-size: 12px !important;
       height: 38px;
       padding-top: 2px;
+      max-width: 23ch;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
     }
   }
 
