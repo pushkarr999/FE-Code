@@ -1,11 +1,16 @@
 <div class="timeContainer" [customStyle]="element">
-  <div class="labelAndIcon" *ngIf="element[1240].valRepresentation == 17 &&
-    element &&
-    ((element[1240] &&
-      element[1240].visibility !== undefined &&
-      element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-      (element.visibility !== undefined &&
-        element.visibility !== VISIBILITY_ENUM['VALUE'])) ">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element[1240].valRepresentation == 17 &&
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
     <label
       class="timeLabel"
       *ngIf="
@@ -18,8 +23,7 @@
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
       #labelContent
-      [customToolTip]="tooltipText != undefined? tooltipText : ''"
-      
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
     </label>
     <span
@@ -59,13 +63,14 @@
   </div>
 
   <mat-form-field
-  *ngIf="
-  element &&
-  ((element[1240] &&
-    element[1240].visibility !== undefined &&
-    element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
-    (element.visibility !== undefined &&
-      element.visibility != VISIBILITY_ENUM['LABEL']))"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility != VISIBILITY_ENUM['LABEL']) ||
+        (element.visibility !== undefined &&
+          element.visibility != VISIBILITY_ENUM['LABEL']))
+    "
     [(ngModel)]="element.fValue"
     class="timePicker"
     appearance="outline"

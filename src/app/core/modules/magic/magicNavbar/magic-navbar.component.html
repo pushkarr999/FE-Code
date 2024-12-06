@@ -220,7 +220,18 @@
         [element]="selectedElement"
       ></app-magic-accordions>
       <div class="advProperties">
-        <p class="advProperties">Advanced Properties</p>
+        <!-- <p class="advProperties">Advanced Properties</p> -->
+        <app-magic-button
+          (click)="openAdvanceProperties(MAGIC_TAB['FIELDVIEWS'])"
+          [element]="{
+            name: 'Advance Properties',
+            canEdit: true,
+            theme: {
+              color: '#30d5c8',
+              'margin-left': 0,
+            },
+          }"
+        ></app-magic-button>
       </div>
       <div class="buttonContainer">
         <div class="buttonDiv">
@@ -298,7 +309,18 @@
         ></app-magic-dropdown>
       </ng-container>
       <div class="advProperties">
-        <p class="advProperties">Advanced Properties</p>
+        <!-- <p class="advProperties">Advanced Properties</p> -->
+        <app-magic-button
+          (click)="openAdvanceProperties(MAGIC_TAB['FIELDS'])"
+          [element]="{
+            name: 'Advance Properties',
+            canEdit: true,
+            theme: {
+              color: '#30d5c8',
+              'margin-left': 0,
+            },
+          }"
+        ></app-magic-button>
       </div>
       <div class="buttonContainer">
         <div class="buttonDiv">

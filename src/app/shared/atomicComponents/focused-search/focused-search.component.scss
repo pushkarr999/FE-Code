@@ -1,184 +1,189 @@
 .textArea {
-    resize: none;
-    width: auto !important;
-    // height: 90px !important;
-    margin-bottom: -6px;
-    border: none !important;
-    outline: none;
-    font-size: 12px;
-    padding-top: 8px;
+  resize: none;
+  width: auto !important;
+  // height: 90px !important;
+  margin-bottom: -6px;
+  border: none !important;
+  outline: none;
+  font-size: 12px;
+  padding-top: 8px;
 }
 
 .containerDiv {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-    position: relative; /* Contain absolutely positioned elements */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  position: relative; /* Contain absolutely positioned elements */
 }
 
 .searchIconDiv {
-    width: 27px !important;
-    height: 100px;
-    box-shadow: 4px 0px 4px -4px rgba(0, 0, 0, 0.2509803922);
+  width: 27px !important;
+  height: 100px;
+  box-shadow: 4px 0px 4px -4px rgba(0, 0, 0, 0.2509803922);
 }
 
 .filterButtonDiv {
-    width: 40px !important;
-    height: 100px;
-    box-shadow: -4px 0px 4px -4px rgba(0, 0, 0, 0.2509803922);
+  width: 40px !important;
+  height: 100px;
+  box-shadow: -4px 0px 4px -4px rgba(0, 0, 0, 0.2509803922);
 }
 
 .searchIcon {
-    width: 16px;
-    height: 16px;
-    margin-left: 6px;
-    margin-top: 6px;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  margin-top: 6px;
 }
 
 .filterIcon {
-    height: 24px;
-    width: 24px;
-    margin-left: 6px;
-    margin-top: 6px;
+  height: 24px;
+  width: 24px;
+  margin-left: 6px;
+  margin-top: 6px;
 }
 
 .textAreaDiv {
-    width: 608px;
-    display: flex;
-    justify-content: center;
-    position: relative; 
+  width: 608px;
+  display: flex;
+  justify-content: center;
+  position: relative;
 }
 
 .textArea:focus-visible {
-    border: none;
+  border: none;
 }
 
 .textArea::placeholder {
-    color: #ADB5BD;
+  color: #adb5bd;
 }
 
 /* Chip List Container - Positioning chips above the textarea */
 .chipList {
-    display: flex;
-    // flex-wrap: wrap;
-    // position: absolute;
-    top: 8px; /* Adjust this based on the space above the textarea */
-    left: 8px;
-    width: 100%; /* To ensure chips do not overflow */
-    // z-index: 1; /* Ensure chips are on top of the textarea */
+  display: flex;
+  // flex-wrap: wrap;
+  // position: absolute;
+  top: 8px; /* Adjust this based on the space above the textarea */
+  left: 8px;
+  width: 100%; /* To ensure chips do not overflow */
+  // z-index: 1; /* Ensure chips are on top of the textarea */
 }
 
 /* Individual Chip Styling */
 .mat-chip {
-    display: flex;
-    align-items: center;
-    margin: 2px 4px;
-    padding: 4px 8px;
-    background-color: #f1f1f1; /* Light gray background for chips */
-    border-radius: 16px;
-    font-size: 12px;
-    pointer-events: auto; /* Allow interaction with the chips */
+  display: flex;
+  align-items: center;
+  margin: 2px 4px;
+  padding: 4px 8px;
+  background-color: #f1f1f1; /* Light gray background for chips */
+  border-radius: 16px;
+  font-size: 12px;
+  pointer-events: auto; /* Allow interaction with the chips */
 }
 
 /* Chip name on the left */
 .chip-name {
-    margin-right: 8px;
-    // font-weight: bold;
-    color:#212529;
-    font-size: 12px;
-    margin-left: 8px;
+  margin-right: 8px;
+  // font-weight: bold;
+  color: #212529;
+  font-size: 12px;
+  margin-left: 8px;
 }
 
 /* Editable input field inside chip on the right */
 .chip-input {
-    border: none;
-    background: transparent;
-    font-size: 12px;
-    padding: 4px 6px;
-    width: 100px; /* Adjust the width of the input inside the chip */
-    color: #495057;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  padding: 4px 6px;
+  width: 100px; /* Adjust the width of the input inside the chip */
+  color: #495057;
 }
-.chip-input:focus-visible{
-    border: none;
-    outline: none;
+.chip-input:focus-visible {
+  border: none;
+  outline: none;
 }
 
 /* Remove icon for chips */
 .mat-icon[matChipRemove] {
-    font-size: 14px;
-    color: #6c757d;
-    height:100% !important;
+  font-size: 14px;
+  color: #6c757d;
+  height: 100% !important;
 }
 
 /* Ensure chips are visible inside textarea */
 .textAreaDiv {
-    position: relative;
-    overflow-y: auto;
+  position: relative;
+  overflow-y: auto;
 }
-.crossClass{
-    background: white;
-    border-top-right-radius: 16px;
-    border-bottom-right-radius: 16px;
+.crossClass {
+  background: white;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
 }
-.inputDivClass{
-    height: 100%;
-    align-items: center;
-    display: flex;
-    background: white;
+.inputDivClass {
+  height: 100%;
+  align-items: center;
+  display: flex;
+  background: white;
 }
-.spanDivClass{
-    height: 100%;
-    display: flex;
-    align-items: center;
-    margin-left: 12px;
+.spanDivClass {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
 }
 ::ng-deep .mat-mdc-chip-action-label {
-    display: flex;
-    align-items: center;
-    height: 100%;
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 ::ng-deep .mdc-evolution-chip__cell--trailing {
-    background: white;
-    border-top-right-radius: 16px;
-    border-bottom-right-radius: 16px;
+  background: white;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
 }
-.matChipClass{
-    border: 1px solid #ADB5BD;
-    background-color: #DEE2E6 !important;
-    z-index: 10;
+.matChipClass {
+  border: 1px solid #adb5bd;
+  background-color: #dee2e6 !important;
+  z-index: 10;
 }
-::ng-deep .crossClass.mat-mdc-chip-remove{
-    opacity:1
+::ng-deep .crossClass.mat-mdc-chip-remove {
+  opacity: 1;
 }
-.matFormClass{
-    width: 100%;
-    height: 100%;
+.matFormClass {
+  width: 100%;
+  height: 100%;
 }
-::ng-deep .matFormClass .mat-mdc-form-field-infix{
-    padding: 4px 0 0 0 !important
+::ng-deep .matFormClass .mat-mdc-form-field-infix {
+  padding: 4px 0 0 0 !important;
 }
-::ng-deep .matFormClass .mdc-text-field--filled:not(.mdc-text-field--disabled) .mat-mdc-form-field-focus-overlay .mat-mdc-text-field-wrapper{
-    background: white !important;}
-::ng-deep .matFormClass .mat-mdc-text-field-wrapper{
-    background-color: white !important;
-    width: 98% !important;
-    margin-left: 6px;
-    padding: 0 4px;
+::ng-deep
+  .matFormClass
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+  .mat-mdc-form-field-focus-overlay
+  .mat-mdc-text-field-wrapper {
+  background: white !important;
 }
-::ng-deep .matFormClass .mat-mdc-form-field-focus-overlay{
-    background-color: white !important;
+::ng-deep .matFormClass .mat-mdc-text-field-wrapper {
+  background-color: white !important;
+  width: 98% !important;
+  margin-left: 6px;
+  padding: 0 4px;
 }
-::ng-deep .matFormClass .mdc-text-field--filled{
-    --mdc-filled-text-field-active-indicator-height:0px;
-    --mdc-filled-text-field-focus-active-indicator-height:0px
+::ng-deep .matFormClass .mat-mdc-form-field-focus-overlay {
+  background-color: white !important;
 }
-.inputClass{
-    font-size: 12px !important;
+::ng-deep .matFormClass .mdc-text-field--filled {
+  --mdc-filled-text-field-active-indicator-height: 0px;
+  --mdc-filled-text-field-focus-active-indicator-height: 0px;
 }
-.inputClass::placeholder{
-    color: #ADB5BD !important;
+.inputClass {
+  font-size: 12px !important;
 }
-.chip-row{
-    border: 1px solid #ADB5BD !important;
+.inputClass::placeholder {
+  color: #adb5bd !important;
+}
+.chip-row {
+  border: 1px solid #adb5bd !important;
 }

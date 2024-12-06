@@ -9,13 +9,12 @@
   margin-inline: 1rem;
   align-items: center;
 }
-.first+.cdk-overlay-connected-position-bounding-box {
-
+.first + .cdk-overlay-connected-position-bounding-box {
 }
-::ng-deep .second+ .cdk-overlay-connected-position-bounding-box{
-top: 164px !important;
-right: 0px !important;
-left: auto !important;
+::ng-deep .second + .cdk-overlay-connected-position-bounding-box {
+  top: 164px !important;
+  right: 0px !important;
+  left: auto !important;
 }
 
 .filterBox {
@@ -39,7 +38,6 @@ left: auto !important;
   // ::ng-deep div.mat-mdc-text-field-wrapper.mdc-text-field.mdc-text-field--outlined.mdc-text-field--no-label > div > div.mdc-notched-outline.mdc-notched-outline--no-label > div.mdc-notched-outline__leading{
   //   border: none !important;
   // }
-
 }
 
 .filterBoxMagic {
@@ -147,7 +145,7 @@ left: auto !important;
     background-color: var(--textbox-background-hover-color);
   }
 }
-.inputMenuDropdown{
+.inputMenuDropdown {
   position: absolute;
   top: 500px;
 }
@@ -159,10 +157,10 @@ left: auto !important;
   background-color: #f8f9fa;
   cursor: pointer;
 }
-::ng-deep .inputMenuDropdown.mat-mdc-menu-panel{
+::ng-deep .inputMenuDropdown.mat-mdc-menu-panel {
   height: auto !important;
   min-height: 224px !important;
-  width:254px !important;
+  width: 254px !important;
   overflow-x: hidden;
 }
 .custom-dropdown {
@@ -175,8 +173,7 @@ left: auto !important;
   // border-radius: 4px;
   width: 252px; /* Adjust width based on your design */
 }
-.dropdown-option{
-
+.dropdown-option {
 }
 .looperButtons {
   display: flex;
@@ -543,11 +540,10 @@ left: auto !important;
 //   justify-content: center;
 // }
 
-
-.dropDown{
+.dropDown {
   top: 195px !important;
 }
-.triggerInput{
+.triggerInput {
   height: 0;
   width: 0;
   visibility: hidden;

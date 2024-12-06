@@ -130,9 +130,11 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             ((item.value['1240'].visible !== undefined &&
-              item.value['1240'].visible.isVisible) ||
+              ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+                item.value['1240'].visible.isVisible)) ||
               showHiddenElements) &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TEXT'
           "
           (click)="selectItem(item.key, '', $event)"
@@ -148,7 +150,8 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
             (VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'BUTTON' ||
               VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
@@ -171,7 +174,8 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CANVAS'
           "
@@ -187,7 +191,8 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DIVIDER'
           "
@@ -210,8 +215,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABLE'
           "
         >
@@ -241,8 +248,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'CHIP'
           "
         >
@@ -258,8 +267,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'ICON'
           "
         >
@@ -278,8 +289,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'IMAGE'
           "
         >
@@ -297,8 +310,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TOGGLE_CHIP'
           "
@@ -317,8 +332,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'FILTER'
           "
@@ -339,8 +356,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TEXTBOX'
           "
@@ -359,8 +378,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TEXTAREA'
           "
@@ -377,8 +398,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'ACCORDION'
           "
@@ -403,8 +426,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] === 'TABS'
           "
         >
@@ -428,8 +453,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DATE_PICKER'
           "
@@ -446,8 +473,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TIME_PICKER'
           "
@@ -464,8 +493,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DATE_TIME_PICKER'
           "
@@ -484,8 +515,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CHECKBOX'
           "
@@ -504,8 +537,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'LABEL_WITH_MULTI_CHECKBOX'
           "
@@ -524,8 +559,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CUSTOM_CHECKBOX'
           "
@@ -547,8 +584,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'TOGGLE'
           "
@@ -568,8 +607,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'DROPDOWN'
           "
@@ -585,8 +626,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'COLOR_PICKER'
           "
@@ -606,8 +649,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'PAGINATOR'
           "
@@ -623,8 +668,10 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
-            item.value.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !item.value.isVisible) ||
+              item.value.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CARD' &&
             magicModeEnabled
@@ -647,7 +694,8 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CONTAINER'
           "
@@ -670,7 +718,8 @@
             item.value['1240'].layout !== undefined &&
             item.value['1240'].valRepresentation !== undefined &&
             item.value['1240'].visible !== undefined &&
-            item.value['1240'].visible.isVisible &&
+            ((magicModeEnabled && !item.value['1240'].visible.isVisible) ||
+              item.value['1240'].visible.isVisible) &&
             VAL_REPRESENTATION[item.value['1240'].valRepresentation] ===
               'CODE_EDITOR'
           "

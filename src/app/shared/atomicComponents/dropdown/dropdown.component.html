@@ -1,15 +1,19 @@
 <!-- element.visibility != VISIBILITY_ENUM["VALUE"] -->
 <div class="dropdownContainer" [customStyle]="element" *ngIf="!isIcon">
-  <div class="labelAndIcon" *ngIf="element &&
-  ((element[1240] &&
-    element[1240].visibility !== undefined &&
-    element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-    (element.visibility !== undefined &&
-      element.visibility !== VISIBILITY_ENUM['VALUE']))
-    ">
-
-
-    <label class="dropdownLabel" *ngIf="
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
+    <label
+      class="dropdownLabel"
+      *ngIf="
         element &&
         ((element[1240] &&
           element[1240].visibility !== undefined &&
@@ -18,7 +22,7 @@
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       #labelContent
-      [customToolTip]="tooltipText != undefined? tooltipText : ''"
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       [ngClass]="{ 'disabled-label': !element.canEdit || magicModeEnabled }"
       >{{ element.name }}</label
     >
@@ -45,12 +49,12 @@
         ((element[1240] &&
           element[1240].visibility !== undefined &&
           element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] || element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL']) ||
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
           (element.visibility !== undefined &&
             element.visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] || element.visibility ==
-              VISIBILITY_ENUM['LABEL'] )) &&
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            element.visibility == VISIBILITY_ENUM['LABEL']) &&
         element.help &&
         element.name &&
         element.name.length > 0

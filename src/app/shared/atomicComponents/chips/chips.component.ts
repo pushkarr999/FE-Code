@@ -6,7 +6,7 @@ import {
   Output,
   SimpleChanges,
   ViewChild,
-  ElementRef
+  ElementRef,
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -65,16 +65,18 @@ export class ChipsComponent implements OnChanges {
   }
 
   ngAfterViewInit() {
-    console.log('ngAfterViewInitchip',this.element,this.labelContent,)
+    console.log('ngAfterViewInitchip', this.element, this.labelContent);
 
-      if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-        this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth ||
-        this.labelContent?.nativeElement?.innerHTML.trim().endsWith('...')){
-        this.tooltipText = this.element.name
-      }
-      else{
-        this.tooltipText = undefined;
-      }
-  }	
-  
+    if (
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth ||
+      this.labelContent?.nativeElement?.innerHTML.trim().endsWith('...')
+    ) {
+      this.tooltipText = this.element.name;
+    } else {
+      this.tooltipText = undefined;
+    }
+  }
 }

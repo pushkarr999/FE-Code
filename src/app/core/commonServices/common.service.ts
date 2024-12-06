@@ -169,9 +169,9 @@ export class CommonService {
     null;
   private userVerified = false;
   private applyAffected = new Subject<{ field: FieldInterface }>();
+  private reCalulateContainer = new Subject();
 
   otherViewMapsHashmap: any = {};
-
 
   setOtherViewMaps(viewMaps: any) {
     this.otherViewMapsHashmap = viewMaps;
@@ -482,7 +482,7 @@ export class CommonService {
   setDataForChip(data: any) {
     this.chipDataListener.next(data);
   }
-  getDataForChip(){
+  getDataForChip() {
     return this.chipDataListener.asObservable();
   }
   setUpdate(element: any) {
@@ -1099,5 +1099,13 @@ export class CommonService {
 
   getApplyAffectee() {
     return this.applyAffected.asObservable();
+  }
+
+  setReCalculateContainer(trigger: boolean) {
+    this.reCalulateContainer.next(trigger);
+  }
+
+  getReCalculateContainer() {
+    return this.reCalulateContainer.asObservable();
   }
 }

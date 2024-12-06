@@ -188,11 +188,14 @@ export class TimepickerComponent implements ControlValueAccessor {
   }
 
   ngAfterViewInit() {
-    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
-      this.tooltipText = this.element.name
-    }
-    else{
+    if (
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth
+    ) {
+      this.tooltipText = this.element.name;
+    } else {
       this.tooltipText = undefined;
     }
   }
@@ -438,4 +441,3 @@ export class TimepickerComponent implements ControlValueAccessor {
     return { ...this.element['1240'].theme };
   }
 }
-

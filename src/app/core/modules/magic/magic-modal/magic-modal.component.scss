@@ -1,0 +1,105 @@
+.detailView {
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+.magicModelComponent {
+  height: 100%;
+  display: block;
+
+  .bodymagicModelView {
+    background-color: white !important;
+    height: calc(100% - 129.5px);
+    display: block;
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
+}
+.overlayLoader {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  top: 0;
+  left: 0;
+  .loader {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  }
+}
+
+.unselectedOverlay {
+  // position: fixed; /* Sit on top of the page content */
+  // display: none; /* Hidden by default */
+  // width: 100%; /* Full width (cover the whole page) */
+  // height: 100%; /* Full height (cover the whole page) */
+  // top: 0;
+  // left: 0;
+  // right: 0;
+  // bottom: 0;
+  // background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+  // z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
+  // cursor: pointer; /* Add a pointer on hover */
+}
+.rotated-div {
+  // width: 100%; /* Height of original div */
+  // height: 100%; /* Width of original div */
+  // background-color: lightcoral;
+  // position: absolute;
+  // line-height: 20%; /* Matches new height for vertical centering */
+  // text-align: center;
+  // overflow: hidden; /* To handle text overflow */
+}
+
+.overlayMagicModelLoader {
+  width: 50px;
+  aspect-ratio: 1;
+  top: 40%;
+  left: 49%;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #326ee9;
+  position: relative;
+  animation: l24 1s infinite linear;
+  z-index: 1000000000;
+}
+.overlayMagicModelLoader:before,
+.overlayMagicModelLoader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.overlayMagicModelLoader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  // width: 48rem;
+  background: #eaf1f8;
+  font-family: Poppins;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 15.6px;
+  text-align: left;
+  // margin-bottom: 1.5rem;
+  box-shadow: 0px 0px 4px 0px #00000040;
+  justify-content: space-between;
+}
+.headingText {
+  padding-left: 1.5rem;
+}

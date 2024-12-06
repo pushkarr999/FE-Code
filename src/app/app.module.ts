@@ -21,7 +21,7 @@ import { MatMenuModule } from '@angular/material/menu';
     BrowserAnimationsModule,
     HttpClientModule,
     GridstackModule,
-    MatMenuModule
+    MatMenuModule,
   ],
   providers: [
     { provide: LocationStrategy, useClass: HashLocationStrategy },

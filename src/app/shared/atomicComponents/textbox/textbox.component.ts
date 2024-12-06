@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+  ViewChild,
+  ElementRef,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -25,7 +34,7 @@ import { showAPIStatus } from 'src/app/utilities/helpers';
 export class TextboxComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
-  @Input() tableInput!:any;
+  @Input() tableInput!: any;
   @Output() valueChange = new EventEmitter<any>();
 
   @ViewChild('labelContent') labelContent!: ElementRef;
@@ -47,8 +56,8 @@ export class TextboxComponent implements ControlValueAccessor {
     this.oldValue = structuredClone(this.element.fValue);
 
     //if this is a table textbox then deep copy the reference of row
-    if(!!this.tableInput){
-      this.element = structuredClone(this.element)
+    if (!!this.tableInput) {
+      this.element = structuredClone(this.element);
     }
 
     if (
@@ -61,14 +70,14 @@ export class TextboxComponent implements ControlValueAccessor {
     }
   }
 
-  ngOnChanges(change: SimpleChanges){
-    if(!!change['tableInput']){
-      this.element.fValue = structuredClone(this.tableInput)      
+  ngOnChanges(change: SimpleChanges) {
+    if (!!change['tableInput']) {
+      this.element.fValue = structuredClone(this.tableInput);
     }
   }
 
   inputChanges(event: any) {
-    this.valueChange.emit({value:event.target.value, key: this.element.key})
+    this.valueChange.emit({ value: event.target.value, key: this.element.key });
     this.valueChanged(event?.target?.value);
 
     if (this.element.cta !== undefined) {
@@ -103,7 +112,7 @@ export class TextboxComponent implements ControlValueAccessor {
   //   this.hide = !this.hide;
   // }
 
-  valueChanged(value: any): void {    
+  valueChanged(value: any): void {
     this.onChange(value);
     this.element.fValue = value;
   }
@@ -124,14 +133,15 @@ export class TextboxComponent implements ControlValueAccessor {
   }
 
   ngAfterViewInit() {
-    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
-      this.tooltipText = this.element.name
-    }
-    else{
+    if (
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth
+    ) {
+      this.tooltipText = this.element.name;
+    } else {
       this.tooltipText = undefined;
     }
-  }	
-  
-  
+  }
 }

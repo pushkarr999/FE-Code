@@ -1,12 +1,15 @@
 <div class="dateTimeContainer">
-  <div class="labelAndIcon"*ngIf="
-  element &&
-  ((element[1240] &&
-    element[1240].visibility !== undefined &&
-    element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-    (element.visibility !== undefined &&
-      element.visibility !== VISIBILITY_ENUM['VALUE']))
-  ">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
     <label
       class="dateTimeLabel"
       *ngIf="
@@ -19,51 +22,47 @@
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
       #labelContent
-      [customToolTip]="tooltipText != undefined? tooltipText : ''"
-      >{{ element.name}}
-      </label>
-      <span
-        *ngIf="
-          element.name &&
-          element.name.length > 0 &&
-          element &&
-          ((element[1240] &&
-            element[1240].visibility !== undefined &&
-            element[1240].visibility ==
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
+      >{{ element.name }}
+    </label>
+    <span
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          (element.visibility !== undefined &&
+            element.visibility ==
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
+      "
+      style="font-size: 12px; display: flex; padding-right: 4px"
+    >
+      :
+    </span>
+    <mat-icon
+      class="calenderIcon"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element.help &&
+        element &&
+        ((element[1240] &&
+          element[1240].visibility !== undefined &&
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
+          (element.visibility !== undefined &&
+            element.visibility ==
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
-            (element.visibility !== undefined &&
-              element.visibility ==
-                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))"
-        style="font-size: 12px;
-        display: flex;
-        padding-right: 4px;"
-      >
-        : </span>
-        <mat-icon
-        class="calenderIcon"
-        *ngIf="
-          element.name &&
-          element.name.length > 0 &&
-          element.help &&
-          element &&
-          ((element[1240] &&
-            element[1240].visibility !== undefined &&
-            element[1240].visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] || 
-              element[1240].visibility ==
-              VISIBILITY_ENUM['LABEL']
-            ) ||
-            (element.visibility !== undefined &&
-              element.visibility ==
-                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] || 
-                element.visibility ==
-                VISIBILITY_ENUM['LABEL']))
-        "
-        [svgIcon]="'tooltip'"
-        style="height: 18px; width: 12px; align-items: center; display: flex"
-        [customToolTip]="element.help"
-      ></mat-icon>
-    
+            element.visibility == VISIBILITY_ENUM['LABEL'])
+      "
+      [svgIcon]="'tooltip'"
+      style="height: 18px; width: 12px; align-items: center; display: flex"
+      [customToolTip]="element.help"
+    ></mat-icon>
   </div>
   <mat-form-field
     ngModel

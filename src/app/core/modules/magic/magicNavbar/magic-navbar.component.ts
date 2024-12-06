@@ -48,6 +48,7 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import magictabInterface from 'src/app/utilities/interfaces/magictab.interface';
 import ViewMapInterface from 'src/app/utilities/interfaces/viewMap.interface';
 import { EnumInterface } from 'src/app/utilities/interfaces/common.interface';
+import { MagicModalComponent } from '../magic-modal/magic-modal.component';
 
 @Component({
   selector: 'app-magic-navbar',
@@ -757,6 +758,10 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   componentGrid: any;
   isTypeCollection = false;
   isNavBarPage = this.router.url.includes('navbar');
+  MAGIC_TAB = {
+    FIELDVIEWS: 3,
+    FIELDS: 4,
+  };
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -2639,5 +2644,20 @@ export class MagicNavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   trackByKey(index: number, item: any): any {
     // Assuming each item has a unique fieldviews_id or key
     return item.key;
+  }
+  openAdvanceProperties(activeTab: number) {
+    console.log(
+      'Selected element in advanceProperties ',
+      this.selectedElement,
+      activeTab,
+    );
+    const openMagicModal = this.dialog.open(MagicModalComponent, {
+      height: '75vh',
+      width: '80vw',
+      data: {
+        currentTab: activeTab,
+        field: this.selectedElement,
+      },
+    });
   }
 }

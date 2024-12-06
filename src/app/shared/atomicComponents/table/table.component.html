@@ -150,7 +150,7 @@
               "
             >
               <div
-                *ngFor="let row of dataSource?.data; let j = index;"
+                *ngFor="let row of dataSource?.data; let j = index"
                 class="tableRow bgColors"
                 [ngClass]="{
                   hoveredRow: !magicModeEnabled && hoveredRowIndex === j,
@@ -207,7 +207,7 @@
                           {{ row[column.value.key] }}
                         </div>
                       </ng-container>
-                      
+
                       <div
                         *ngIf="
                           column.value['1240'].valRepresentation !==
@@ -247,7 +247,12 @@
                           ] === 'TEXTBOX'
                         "
                       >
-                        <app-textbox (valueChange)="setProperty($event, j)" [element]="column.value" [tableInput]="row[column?.value?.key || '_id']" [magicModeEnabled]="magicModeEnabled"></app-textbox>
+                        <app-textbox
+                          (valueChange)="setProperty($event, j)"
+                          [element]="column.value"
+                          [tableInput]="row[column?.value?.key || '_id']"
+                          [magicModeEnabled]="magicModeEnabled"
+                        ></app-textbox>
                       </div>
 
                       <div

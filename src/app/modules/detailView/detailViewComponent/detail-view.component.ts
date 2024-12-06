@@ -208,6 +208,7 @@ export class DetailViewComponent implements OnInit, OnDestroy {
   socketConnected: any;
   viewMapDataArray: any = [];
   applyAffecteeSubscription!: Subscription;
+  reCalculateContainerLayoutSubscription!: Subscription;
   sendMsg() {
     console.log('RECEIVED MSG send');
 
@@ -227,9 +228,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       if (this.commonService.getDbConfig())
         this.collectionType = this.commonService.getDbConfig().collectionType;
 
-        if(this.collection == 'workflows'){
-          this.collectionType = true;
-        }
+      if (this.collection == 'workflows') {
+        this.collectionType = true;
+      }
     }, 500);
 
     if (this.route.url.includes('magic=true')) {
@@ -369,9 +370,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (navbarPolicyBody[navPolicyBody].key == this.navigationKey) {
             this.collectionType = navbarPolicyBody[navPolicyBody].dbConfig
               ?.collectionType as boolean;
-              if(this.collection == 'workflows'){
-                this.collectionType = true;
-              }
+            if (this.collection == 'workflows') {
+              this.collectionType = true;
+            }
           }
         });
       }
@@ -507,9 +508,19 @@ export class DetailViewComponent implements OnInit, OnDestroy {
       .getApplyAffectee()
       .subscribe((data) => {
         if (data && data.field) {
-          applyAffectedv2(data, this.genericGridsterPolicy);
+          applyAffectedv2(
+            data,
+            this.genericGridsterPolicy,
+            true,
+            this.commonService,
+          );
           if (Object.keys(this.gridsterPolicy).length != 0) {
-            applyAffectedv2(data, this.gridsterPolicy);
+            applyAffectedv2(
+              data,
+              this.gridsterPolicy,
+              true,
+              this.commonService,
+            );
           }
         }
       });
@@ -1490,8 +1501,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
      */
     if (this.resourceId === 'addRecord' || this.resourceId === 'addResource') {
       Object.keys(this.genericGridsterPolicy['header']).forEach((gheader) => {
-        if (this.genericGridsterPolicy['header'][gheader] && 
-        this.genericGridsterPolicy['header'][gheader].key === 'name') {
+        if (
+          this.genericGridsterPolicy['header'][gheader] &&
+          this.genericGridsterPolicy['header'][gheader].key === 'name'
+        ) {
           if (this.resourceId === 'addRecord') {
             this.genericGridsterPolicy['header'][gheader].fValue = 'Add Record';
             this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
@@ -1499,12 +1512,12 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           } else {
             const selectTypeElement =
               this.commonService.getselectElementForAddResource();
-            if(this.genericGridsterPolicy['header'][gheader]){
+            if (this.genericGridsterPolicy['header'][gheader]) {
               this.genericGridsterPolicy['header'][gheader].fValue =
                 `Add ${selectTypeElement?.name}`;
             }
 
-            if(this.genericGridsterPolicy['header'][gheader]['1240']){
+            if (this.genericGridsterPolicy['header'][gheader]['1240']) {
               this.genericGridsterPolicy['header'][gheader]['1240'].fValue =
                 `Add ${selectTypeElement?.name}`;
             }
@@ -1514,15 +1527,14 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           this.genericGridsterPolicy['header'][gheader].key === 'fetch' &&
           (this.resourceId === 'addRecord' || this.resourceId === 'addResource')
         ) {
-
-          if(this.genericGridsterPolicy['header'][gheader]['1240']){
+          if (this.genericGridsterPolicy['header'][gheader]['1240']) {
             this.genericGridsterPolicy['header'][gheader][
               '1240'
             ].visible.isVisible = false;
             this.genericGridsterPolicy['header'][gheader]['1240'].isVisible =
               false;
           }
-          if(this.genericGridsterPolicy['header'][gheader]){
+          if (this.genericGridsterPolicy['header'][gheader]) {
             this.genericGridsterPolicy['header'][gheader].visible.isVisible =
               false;
             this.genericGridsterPolicy['header'][gheader].isVisible = false;

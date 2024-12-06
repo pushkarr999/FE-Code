@@ -6,7 +6,7 @@ import {
   Output,
   Renderer2,
   ViewChild,
-  ElementRef
+  ElementRef,
 } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
@@ -58,7 +58,11 @@ export class ButtonComponent {
       this.isMagicMode = true;
     }
     if (this.element) {
-      console.log('element passed to app-button', this.element,this.labelContent);
+      console.log(
+        'element passed to app-button',
+        this.element,
+        this.labelContent,
+      );
     }
   }
 
@@ -179,14 +183,16 @@ export class ButtonComponent {
   ngAfterViewInit() {
     //for overflow
     setTimeout(() => {
-      if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
-        this.tooltipText = this.element.name
-      }
-      else{
+      if (
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >
+          this.labelContent?.nativeElement?.offsetWidth
+      ) {
+        this.tooltipText = this.element.name;
+      } else {
         this.tooltipText = undefined;
       }
     }, 100);
-  }	
-  
+  }
 }

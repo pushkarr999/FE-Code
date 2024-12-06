@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild ,ElementRef} from '@angular/core';
+import { Component, Input, ViewChild, ElementRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -473,12 +473,15 @@ export class DateTimePickerComponent implements ControlValueAccessor {
   }
 
   ngAfterViewInit() {
-    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
-      this.tooltipText = this.element.name
-    }
-    else{
+    if (
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth
+    ) {
+      this.tooltipText = this.element.name;
+    } else {
       this.tooltipText = undefined;
     }
-  }	
+  }
 }

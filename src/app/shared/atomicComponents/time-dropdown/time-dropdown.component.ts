@@ -1,4 +1,10 @@
-import { Component, Input, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  ViewChild,
+  AfterViewInit,
+  ElementRef,
+} from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { TimepickerComponent } from '../timepicker/timepicker.component';
@@ -94,11 +100,14 @@ export class TimeDropdownComponent
     }
 
     //for tooltip
-    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
-      this.tooltipText = this.element.name
-    }
-    else{
+    if (
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth
+    ) {
+      this.tooltipText = this.element.name;
+    } else {
       this.tooltipText = undefined;
     }
   }

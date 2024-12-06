@@ -83,3 +83,8 @@
 .buttonState:active {
   background-color: #e9ecef;
 }
+
+.invisibleField * {
+  color: #dee2e6 !important;
+  stroke: #dee2e6 !important;
+}

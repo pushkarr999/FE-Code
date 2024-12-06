@@ -135,7 +135,7 @@ export const makeGridsterPolicy = (
           fields[fieldIndex].visible?.condition?.expr != undefined &&
           (fields[fieldIndex].visible?.condition?.expr as string).length > 0
         ) {
-          evaluateVisibleCondtions(fields[fieldIndex], data);
+          evaluateVisibleCondtions(fields[fieldIndex], data, policy);
         } else {
           fields[fieldIndex].isVisible = fields[fieldIndex].visible?.isVisible;
         }
@@ -654,13 +654,13 @@ export const addAffectee = (
     affecteeKey: string,
   ) {
     function searchAndAddAffectee(obj: any) {
-      // console.log('AFFECTEEE key ', affecteeKey, dependentKey, policy);
+      console.log('AFFECTEEE key ', affecteeKey, dependentKey, policy);
       Object.keys(obj).forEach((fieldId) => {
         const field = obj[fieldId];
         // console.log('AFFeTCEE code ', field.key, affecteeKey);
         // Check if the key matches the dependentKey
         if (field._id === dependentKey) {
-          if (!field.affectee) {
+          if (!field.visible_edit_affectee) {
             field.visible_edit_affectee = []; // Initialize if not present
             if (!!field['1240']) field['1240'].visible_edit_affectee = [];
           }
@@ -729,19 +729,28 @@ export const getFilteredData = (
   return newData;
 };
 
-export const evaluateVisibleCondtions = (field: FieldInterface, data: any) => {
+export const evaluateVisibleCondtions = (
+  field: FieldInterface,
+  data: any,
+  policy: { [key: string]: FieldInterface },
+) => {
   if (field.visible !== undefined && field.visible.condition !== undefined) {
     // console.log('EVALUATING visible CONDITION', field, data);
-    const newData = getFilteredData(
-      data,
+    const newData = getDependentFieldData(
+      policy,
       field.visible.condition.dependentField as string[],
-      field.key as string,
     );
+    console.log('EVALUATING visible CONDITIONss data ', newData);
     const functionExpression = evaluateFunction(
       field.visible.condition.expr,
       newData,
     );
-    // console.log('EVALUATING visible CONDITIONss', functionExpression);
+    console.log(
+      'EVALUATING visible CONDITIONss',
+      functionExpression,
+      ' field ',
+      field,
+    );
     // field?.edit?.isEditable &&
     // field.visible.isVisible = functionExpression //temporarily commented
     field.isVisible = field?.visible.isVisible && functionExpression;
@@ -2189,11 +2198,26 @@ export function applyAffectee(
   );
   for (let aff of affectee) {
     if (!!gridsterPolicy['header'])
-      expressionEvalution(gridsterPolicy, gridsterPolicy['header'], aff);
+      expressionEvalution(
+        gridsterPolicy,
+        gridsterPolicy['header'],
+        aff,
+        commonService,
+      );
     if (!!gridsterPolicy['body'])
-      expressionEvalution(gridsterPolicy, gridsterPolicy['body'], aff);
+      expressionEvalution(
+        gridsterPolicy,
+        gridsterPolicy['body'],
+        aff,
+        commonService,
+      );
     if (!!gridsterPolicy['footer'])
-      expressionEvalution(gridsterPolicy, gridsterPolicy['footer'], aff);
+      expressionEvalution(
+        gridsterPolicy,
+        gridsterPolicy['footer'],
+        aff,
+        commonService,
+      );
 
     if (genericGridtserPolicy) {
       if (!!genericGridtserPolicy['header'])
@@ -2201,18 +2225,21 @@ export function applyAffectee(
           genericGridtserPolicy,
           genericGridtserPolicy['header'],
           aff,
+          commonService,
         );
       if (!!genericGridtserPolicy['body'])
         expressionEvalution(
           genericGridtserPolicy,
           genericGridtserPolicy['body'],
           aff,
+          commonService,
         );
       if (!!genericGridtserPolicy['footer'])
         expressionEvalution(
           genericGridtserPolicy,
           genericGridtserPolicy['footer'],
           aff,
+          commonService,
         );
     }
   }
@@ -2222,6 +2249,7 @@ export function expressionEvalution(
   gridsterPolicy: { [key: string]: FieldInterface },
   contentGridsterPolicy: { [key: string]: FieldInterface },
   affectee: string,
+  commonService: CommonService,
 ) {
   for (let gridPolicy in contentGridsterPolicy) {
     if (affectee === contentGridsterPolicy[gridPolicy]._id) {
@@ -2275,6 +2303,8 @@ export function expressionEvalution(
         );
         matchedPolicy['1240'].visible.isVisible = resultVisible;
         matchedPolicy.isVisible = resultVisible;
+        console.log('Container Array in express evalutions ', matchedPolicy);
+        commonService.setReCalculateContainer(true);
       }
       //evalute condition
     } else {
@@ -2285,6 +2315,7 @@ export function expressionEvalution(
             [key: string]: FieldInterface;
           },
           affectee,
+          commonService,
         );
       }
     }
@@ -2314,7 +2345,8 @@ export function getDependentFieldData(
   if (gridsterPolicy['header']) traverseFields(gridsterPolicy['header']);
   if (gridsterPolicy['body']) traverseFields(gridsterPolicy['body']);
   if (gridsterPolicy['footer']) traverseFields(gridsterPolicy['header']);
-
+  if (!gridsterPolicy['header'] && !gridsterPolicy['body'])
+    traverseFields(gridsterPolicy);
   return result;
 }
 
@@ -2519,9 +2551,9 @@ export function fixLayoutWithScreenSize(
   function processElement(element: any): number {
     let totalRows = 0;
     let currentY = 0;
-
+    // console.log('Container Array in processElement ', element);
     // Check visibility of the current element
-    if (element.visible && !element.visible.isVisible) {
+    if (element.visible && !element.visible.isVisible && !isMagicEnabled) {
       return totalRows; // Skip hidden elements
     }
 
@@ -2599,7 +2631,14 @@ export function fixLayoutWithScreenSize(
 
   for (const elementKey in layoutData) {
     const element = layoutData[elementKey][screenSize];
-
+    console.log(
+      'Element in fixLayoutWithScreenSize ',
+      element,
+      ' elementkey ',
+      elementKey,
+      ' layoutdata ',
+      layoutData,
+    );
     if (element.layout.x == 0) {
       elementWithX0[elementKey] = element;
     } else if (element.layout.x == 1) {
@@ -2669,6 +2708,7 @@ export function fixLayoutWithScreenSize(
   for (const elementKey of objectKeys0) {
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
     // Fetch rowConfig based on valRepresentation
+    console.log('Container array in elementKey ', elementKey);
     const rowConfig =
       rowsBasedOnValRepresentation[
         element[screenSize]?.valRepresentation || element.valRepresentation
@@ -2680,11 +2720,16 @@ export function fixLayoutWithScreenSize(
         screenSize,
       );
       const childRows = processElement(layoutData[elementKey]); // Process each parent element
+      console.log('Container array in childRows ', childRows);
       // const childKeys = Object.keys(element.childs);
       // const childKeyLength = childKeys?.length || 1;
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
+      console.log(
+        'Container array in extraRowForMagicMode ',
+        extraRowForMagicMode,
+      );
       const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
-
+      console.log('Container array in totalRow ', totalRows);
       // Update parent's rows based on children or valRepresentation
       if (element.layout.rows != totalRows) {
         changedElements.push(element);
@@ -2692,11 +2737,18 @@ export function fixLayoutWithScreenSize(
       }
 
       element.layout.y = currentY[element.layout.x];
+      console.log(
+        'Container array in fixLayoutWithScreenSize',
+        structuredClone(element),
+      );
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
+      console.log('Container array in maxHeight ', maxHeight);
       currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+      console.log('Container array in currentY ', structuredClone(currentY));
     } else if (rowConfig.ignoreElement) {
       //if ignoreElement then directly use original layouts
       let childRows = element.layout.rows;
+      console.log('Container array in ignore element childRows ', childRows);
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
 
       //no empty rows for table card are needed
@@ -2707,8 +2759,11 @@ export function fixLayoutWithScreenSize(
       //a buffer of 2 is added
       const totalRows =
         Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode + 2;
+      console.log('Container array in ignore element totalRows ', totalRows);
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
+      console.log('Container array in ignore element maxHeight ', maxHeight);
       currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
+      console.log('Container array in ignore element currentY ', currentY);
     }
   }
 
@@ -3471,9 +3526,14 @@ function checkReturnKeyAreValid(exprReturn: Record<string, any>) {
   return error;
 }
 
-export function applyAffectedv2(data: { field: any }, policy: any) {
+export function applyAffectedv2(
+  data: { field: any },
+  policy: any,
+  resize = false,
+  commonService?: CommonService,
+) {
   const aff = data.field;
-  
+
   if (!!aff && !!aff.ref_id && !!aff.action) {
     // const affectee = field.affectee as Array<{
     //   ref_id: string;
@@ -3488,8 +3548,9 @@ export function applyAffectedv2(data: { field: any }, policy: any) {
         fieldDef = findFieldByKeyInPolicy(aff, policy['body']);
       }
       if (!!fieldDef && !!fieldDef['1240'] && fieldDef['1240'].affected) {
-        console.log("Field def ", fieldDef)
+        console.log('Field def ', fieldDef);
         for (let aff of fieldDef['1240'].affected) {
+          let reCalculate = false;
           const dependentFields = aff.dependentFields;
           if (dependentFields.length != 0) {
             const dependentFieldData = getDependentFieldDataByFieldView(
@@ -3506,9 +3567,10 @@ export function applyAffectedv2(data: { field: any }, policy: any) {
               if (!fieldDef.access_control) {
                 if (expr === 'edit.isEditable') delete exprReturn[expr];
               }
+              if (expr === 'visible.isVisible') reCalculate = true;
             }
-            console.log("[AFFECTED]data here",exprReturn);
-            
+            console.log('[AFFECTED]data here', exprReturn);
+
             if (
               Object.keys(exprReturn).length != 0 &&
               !checkReturnKeyAreValid(exprReturn)
@@ -3520,6 +3582,9 @@ export function applyAffectedv2(data: { field: any }, policy: any) {
                 structuredClone(updatedField),
               );
               fieldDef = structuredClone(updatedField);
+              if (resize && reCalculate) {
+                commonService?.setReCalculateContainer(resize);
+              }
             }
           }
         }

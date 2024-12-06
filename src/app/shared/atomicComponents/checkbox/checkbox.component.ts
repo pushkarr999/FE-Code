@@ -1,4 +1,11 @@
-import { Component, ElementRef, Input, OnInit, SimpleChange, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Input,
+  OnInit,
+  SimpleChange,
+  ViewChild,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -18,7 +25,6 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
   ],
 })
 export class CheckboxComponent implements ControlValueAccessor, OnInit {
-
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
 
@@ -33,11 +39,9 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   captionLabel: string = '';
   selectedCheckBoxes: any = {};
 
-
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
-
     console.log(
       'log for checkbox init, checking visibility',
       this.element.visibility,
@@ -102,12 +106,16 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   }
 
   ngAfterViewInit() {
-    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
-      this.tooltipText = this.element.name
-    }
-    else{
+    if (
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth
+    ) {
+      this.tooltipText = this.element.name;
+    } else {
       this.tooltipText = undefined;
     }
   }
@@ -228,16 +236,24 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
     return item.key;
   }
 
-
   isOverflowing(element: HTMLElement) {
     if (element && element.scrollWidth > element.clientWidth) {
-      
-      this.tooltipText= this.element.name?.slice(0,5); // Return the name if the text is overflowing
-      console.log("Overflowingss", element.scrollWidth, element.clientWidth,this.tooltipText,this.element.name);
-    }
-    else{
-      console.log("Overflowingssnoo", element.scrollWidth, element.clientWidth,this.tooltipText);
-    this.tooltipText = undefined; // Return undefined otherwise
+      this.tooltipText = this.element.name?.slice(0, 5); // Return the name if the text is overflowing
+      console.log(
+        'Overflowingss',
+        element.scrollWidth,
+        element.clientWidth,
+        this.tooltipText,
+        this.element.name,
+      );
+    } else {
+      console.log(
+        'Overflowingssnoo',
+        element.scrollWidth,
+        element.clientWidth,
+        this.tooltipText,
+      );
+      this.tooltipText = undefined; // Return undefined otherwise
     }
   }
 }

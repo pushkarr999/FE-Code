@@ -9,7 +9,7 @@ label: visibility != 0, -->
         item.key === 'filterChipsContainer' ||
         item.key === 'groupByChipsContainer',
     }"
-      *ngIf="
+    *ngIf="
       (item &&
         ((item[1240] &&
           item[1240].visibility !== undefined &&
@@ -25,7 +25,6 @@ label: visibility != 0, -->
             item.visibility == VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])))
     "
   >
-
     <label
       [ngClass]="{
         label: visibility != 0,
@@ -45,7 +44,7 @@ label: visibility != 0, -->
             item.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       #labelContents
-      [customToolTip]="tooltipText != undefined? tooltipText : ''"
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       [customStyle]="item"
       >{{ item.name }}
       <!-- [customToolTip]="
@@ -88,16 +87,12 @@ label: visibility != 0, -->
         ((element[1240] &&
           element[1240].visibility !== undefined &&
           element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
-            element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL']
-          ) ||
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
           (element.visibility !== undefined &&
             element.visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']||
-              element.visibility ==
-              VISIBILITY_ENUM['LABEL']
-            ))
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            element.visibility == VISIBILITY_ENUM['LABEL'])
       "
       [svgIcon]="'tooltip'"
       style="height: 18px; width: 12px; align-items: center; display: flex"

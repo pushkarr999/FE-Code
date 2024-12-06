@@ -1,7 +1,16 @@
-import { Component, ElementRef, Input, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Input,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
-import { AFFECTED_ACTION, VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
+import {
+  AFFECTED_ACTION,
+  VISIBILITY_ENUM,
+} from 'src/app/utilities/constants/constants';
 import { isNotPresent } from 'src/app/utilities/helpers';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 
@@ -72,15 +81,17 @@ export class ToggleComponent implements ControlValueAccessor {
   }
 
   ngAfterViewInit() {
-    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
-      this.tooltipText = this.element.name
-    }
-    else{
+    if (
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth
+    ) {
+      this.tooltipText = this.element.name;
+    } else {
       this.tooltipText = undefined;
     }
-  }	
-  
+  }
 
   ngOnChanges(changes: SimpleChanges) {
     console.log('$TOGGLE CHANGES', changes, this.element);
@@ -138,10 +149,9 @@ export class ToggleComponent implements ControlValueAccessor {
     }
   }
   onChange = (input: any) => {
-
-    if(!this.isInsideForm){
+    if (!this.isInsideForm) {
       if (this.element.affectee) {
-        for (let aff of this.element.affectee) {        
+        for (let aff of this.element.affectee) {
           if (
             !!aff &&
             !!aff.action &&
@@ -162,8 +172,8 @@ export class ToggleComponent implements ControlValueAccessor {
   }
   registerOnTouched(onTouched: any) {}
 
-  isOverflowing(element: HTMLElement) : void {
-  if(!!element)
-    console.log('overflw',element.clientWidth,element.scrollWidth)
+  isOverflowing(element: HTMLElement): void {
+    if (!!element)
+      console.log('overflw', element.clientWidth, element.scrollWidth);
   }
 }

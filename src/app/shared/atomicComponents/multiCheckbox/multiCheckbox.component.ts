@@ -1,4 +1,4 @@
-import { Component, Input, OnInit,ElementRef,ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   REV_TYPE_ENUM,
@@ -23,7 +23,7 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
   @Input() magicModeEnabled!: boolean;
-    
+
   @ViewChild('labelContent') labelContent!: ElementRef;
   tooltipText: any = '';
 
@@ -147,13 +147,15 @@ export class MultiCheckboxComponent implements ControlValueAccessor, OnInit {
   }
 
   ngAfterViewInit() {
-    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
-      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
-      this.tooltipText = this.element.name
-    }
-    else{
+    if (
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >
+        this.labelContent?.nativeElement?.offsetWidth
+    ) {
+      this.tooltipText = this.element.name;
+    } else {
       this.tooltipText = undefined;
     }
   }
-
 }

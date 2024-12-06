@@ -1,28 +1,45 @@
-import { Component, EventEmitter, Output, Renderer2, OnInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Output,
+  Renderer2,
+  OnInit,
+  OnDestroy,
+} from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 
 @Component({
   selector: 'app-focused-search',
   templateUrl: './focused-search.component.html',
-  styleUrls: ['./focused-search.component.scss']
+  styleUrls: ['./focused-search.component.scss'],
 })
 export class FocusedSearchComponent implements OnInit, OnDestroy {
   fValue: string = ''; // User input
-  chips: { id: string, name: string, editableValue: string, isEditing: boolean }[] = []; // Array to store chip data
+  chips: {
+    id: string;
+    name: string;
+    editableValue: string;
+    isEditing: boolean;
+  }[] = []; // Array to store chip data
   @Output() textTyped = new EventEmitter<string>(); // Emit input value
   getChipDataSubscription!: Subscription; // Subscription for receiving chip data
   separatorKeysCodes: number[] = [13, 188]; // Enter, Comma for adding chips
   addOnBlur = true;
-  constructor(private renderer: Renderer2, private commonService: CommonService) {}
+  constructor(
+    private renderer: Renderer2,
+    private commonService: CommonService,
+  ) {}
 
   ngOnInit() {
     // Subscribe to the service to receive data for chips
-    this.getChipDataSubscription = this.commonService.getDataForChip().subscribe((data: any) => {
-      console.log("Receiving data from service:", data);
-      // Add data as chips
-      this.addChip(data);
-    });
+    this.getChipDataSubscription = this.commonService
+      .getDataForChip()
+      .subscribe((data: any) => {
+        console.log('Receiving data from service:', data);
+        // Add data as chips
+        this.addChip(data);
+      });
   }
 
   ngOnDestroy() {
@@ -45,13 +62,13 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
 
   // Add new chip to the list
   addChip(data: any) {
-    console.log("adding chip",data,this.fValue);
+    console.log('adding chip', data, this.fValue);
     if (data) {
       this.chips.push({
-        id: data._id,                // Chip ID from data
-        name: data.name,             // Chip name from data
-        editableValue: this.fValue,    // Initially set the editable value as the name
-        isEditing: false,            // Start in "view" mode
+        id: data._id, // Chip ID from data
+        name: data.name, // Chip name from data
+        editableValue: this.fValue, // Initially set the editable value as the name
+        isEditing: false, // Start in "view" mode
       });
       this.fValue = ''; // Clear the input field after adding the chip
     }

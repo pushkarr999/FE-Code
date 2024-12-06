@@ -1845,7 +1845,7 @@ export class TableComponent implements OnChanges, AfterViewInit {
         this.clickedCheckBoxes.length == 0
       ) {
         let idCTAPolicy = structuredClone(this.idColumnPolicyForCTA);
-        if(idCTAPolicy){
+        if (idCTAPolicy) {
           let idColumn = idCTAPolicy['1240'];
           let idCTA = idColumn.cta;
           idCTA['click'].detail.url = row['_id'];
@@ -2855,11 +2855,11 @@ export class TableComponent implements OnChanges, AfterViewInit {
   setProperty(event: any, index: number) {
     let fValue = this.element.fValue;
     let value = event.value;
-    let key = event.key
-    if(fValue && fValue.length > 0){
+    let key = event.key;
+    if (fValue && fValue.length > 0) {
       let row = fValue[index];
-      if(row && row[key]){
-        row[key] = value
+      if (row && row[key]) {
+        row[key] = value;
       }
     }
     this.element.fValue = fValue;

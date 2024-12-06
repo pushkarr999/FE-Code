@@ -98,6 +98,7 @@ export class UiBuilderComponent {
   @Input() isGroupBy: boolean = false;
   @Input() isSaved: boolean = false;
   @Input() isMagic: boolean = false;
+  @Input() magicModal: string = '';
   child: { [key: string]: FieldInterface } = {};
   @ViewChild('gridster') gridsterComponent!: GridsterComponent;
   columnWidth!: number;

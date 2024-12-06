@@ -16,13 +16,17 @@
 </div>
 
 <div class="container">
-  <div class="labelAndIcon" *ngIf="element &&
-  ((element[1240] &&
-    element[1240].visibility !== undefined &&
-    element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-    (element.visibility !== undefined &&
-      element.visibility !== VISIBILITY_ENUM['VALUE']))
-    ">
+  <div
+    class="labelAndIcon"
+    *ngIf="
+      element &&
+      ((element[1240] &&
+        element[1240].visibility !== undefined &&
+        element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+        (element.visibility !== undefined &&
+          element.visibility !== VISIBILITY_ENUM['VALUE']))
+    "
+  >
     <label
       class="Label"
       *ngIf="
@@ -36,29 +40,32 @@
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
       #labelContent
-      [customToolTip]="tooltipText != undefined? tooltipText : ''"
+      [customToolTip]="tooltipText != undefined ? tooltipText : ''"
       >{{ element.name }}
-      </label>
-      <span
-        class="Label"
-        *ngIf="
-          element.name &&
-          element.name.length > 0 &&
-          element &&
-          element[1240] &&
-          element[1240].visibility !== undefined &&
-          (element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
-            element[1240].visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])"
-            style="font-size: 12px;
-            display: flex;
-            align-items: center;
-            padding-right: 4px;"
-      >
-        :
-      </span>
-      <mat-icon
+    </label>
+    <span
+      class="Label"
+      *ngIf="
+        element.name &&
+        element.name.length > 0 &&
+        element &&
+        element[1240] &&
+        element[1240].visibility !== undefined &&
+        (element[1240].visibility ==
+          VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+          element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
+      "
+      style="
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        padding-right: 4px;
+      "
+    >
+      :
+    </span>
+    <mat-icon
       *ngIf="
         element.name &&
         element.name.length > 0 &&
@@ -68,8 +75,7 @@
         element[1240].visibility !== undefined &&
         (element[1240].visibility ==
           VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
-          element[1240].visibility ==
-          VISIBILITY_ENUM['LABEL'] ||
+          element[1240].visibility == VISIBILITY_ENUM['LABEL'] ||
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
@@ -91,7 +97,8 @@
     <div
       *ngIf="element.fType == 0"
       class="custom-boolean-chip"
-      [ngClass]="{ disabled: magicModeEnabled }"False
+      [ngClass]="{ disabled: magicModeEnabled }"
+      False
       (click)="toggleChip(element)"
       [customStyle]="element"
     >

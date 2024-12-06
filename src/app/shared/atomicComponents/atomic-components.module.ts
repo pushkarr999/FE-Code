@@ -71,7 +71,7 @@ import { ThemeDropdownComponent } from './theme-dropdown/theme-dropdown.componen
 import { TimeDropdownComponent } from './time-dropdown/time-dropdown.component';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { TableCardComponent } from './tableCard/table-card.component';
-import { FocusedSearchComponent } from './focused-search/focused-search.component'
+import { FocusedSearchComponent } from './focused-search/focused-search.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { SearchSeeMoreComponent } from './search-see-more/search-see-more.component';
 // import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';

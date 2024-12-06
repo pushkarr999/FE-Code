@@ -50,7 +50,8 @@ export class FilterComponent {
     @Inject(DOCUMENT) private document: Document,
     private activatedRoute: ActivatedRoute,
     private route: Router,
-    private commonService: CommonService,private dialog: MatDialog,
+    private commonService: CommonService,
+    private dialog: MatDialog,
   ) {}
   @ViewChild('filterIcon') filterIcon!: MatMenuTrigger;
   @ViewChild('menu') filterMenu!: MatMenuTrigger;
@@ -296,14 +297,14 @@ export class FilterComponent {
   headerGrid!: GridStack;
   bodyGrid!: GridStack;
   footerGrid!: GridStack;
-  showSeeMore: boolean=false
+  showSeeMore: boolean = false;
 
   headerOptions!: GridStackOptions;
   bodyOptions!: GridStackOptions;
   unitOptions!: GridStackOptions;
   footerOptions!: GridStackOptions;
   updateSubscription!: Subscription;
-  apiData!:any
+  apiData!: any;
 
   activatedRouteSubscription!: Subscription;
   pageListenerSubscription!: Subscription;
@@ -311,39 +312,41 @@ export class FilterComponent {
   filter!: IFilter;
   noDataFound = false;
   opened = false;
-  apiCalled=false;
+  apiCalled = false;
   showDropdown = false; // Controls visibility of the dropdown
   dropdownPosition = {}; // Dropdown position dynamically
-  options: { name: string, key: string }[] = []; // Options for the dropdown
-  
+  options: { name: string; key: string }[] = []; // Options for the dropdown
 
-  onTextTyped(event: string,trigger:any,menu:MatMenu): void {
-    console.log("Something is being typed in focused-search",event,trigger,menu)
+  onTextTyped(event: string, trigger: any, menu: MatMenu): void {
+    console.log(
+      'Something is being typed in focused-search',
+      event,
+      trigger,
+      menu,
+    );
     this.showDropdown = true; // Show the dropdown on typing
     // if (!this.inputMenuDropdown.) {
-      // this.inputMenuDropdown.closed = false;
-      if(event.length>0){
-        console.log("calling open menu")
-        trigger.openMenu();
-        this.opened=true
-        if(!this.apiCalled){
-
-          this.callReadForDropdown()
-        }
+    // this.inputMenuDropdown.closed = false;
+    if (event.length > 0) {
+      console.log('calling open menu');
+      trigger.openMenu();
+      this.opened = true;
+      if (!this.apiCalled) {
+        this.callReadForDropdown();
       }
-      else if(event.length<=0){
-        trigger.closeMenu();
-        this.opened=false
-        this.apiCalled=false
-      }
-      // setTimeout(() => {
-      //   const overlay = document.querySelector('.cdk-overlay-connected-position-bounding-box');
-      //   if (overlay) {
-      //     this.renderer.setStyle(overlay, 'background-color', 'rgba(255, 255, 255, 0.9)');
-      //     this.renderer.setStyle(overlay, 'border', '1px solid #ddd');
-      //     this.renderer.setStyle(overlay, 'z-index', '1050');
-      //   }
-      // }, 0);
+    } else if (event.length <= 0) {
+      trigger.closeMenu();
+      this.opened = false;
+      this.apiCalled = false;
+    }
+    // setTimeout(() => {
+    //   const overlay = document.querySelector('.cdk-overlay-connected-position-bounding-box');
+    //   if (overlay) {
+    //     this.renderer.setStyle(overlay, 'background-color', 'rgba(255, 255, 255, 0.9)');
+    //     this.renderer.setStyle(overlay, 'border', '1px solid #ddd');
+    //     this.renderer.setStyle(overlay, 'z-index', '1050');
+    //   }
+    // }, 0);
     // }
     // You can dynamically adjust the position based on requirements
     this.dropdownPosition = {
@@ -351,71 +354,76 @@ export class FilterComponent {
       left: '300px',
     };
   }
-  seeMoreClicked(event:Event){
-    const openDialog=this.dialog.open(SearchSeeMoreComponent,{
-       height: '75vh',
+  seeMoreClicked(event: Event) {
+    const openDialog = this.dialog.open(SearchSeeMoreComponent, {
+      height: '75vh',
       width: '60vw',
-      data:{
-        data:this.apiData
-      }
-    })
+      data: {
+        data: this.apiData,
+      },
+    });
     // this.stopPropagation(event)
   }
-  callReadForDropdown(){
-    this.apiCalled=true;
+  callReadForDropdown() {
+    this.apiCalled = true;
     const userCredentials = this.commonService.getUserCredentials();
-    const data={
+    const data = {
       orgs_id: userCredentials.orgId,
       users_id: userCredentials.userId,
       roles_id: userCredentials.roleId,
-      collection:'fields',
-      
-      fieldViews:[],
-      fields:{
-        listTable:{
-          'name':1,
-          'key':1,
-          'limit':'listTable limit 20',
-          'skip':'listTable skip 0',
-          'query':`dbConfig.source eq '${this.collection}' and state eq 0`
-        },
-        paginator:{
-          '_id':1
-        },
-      }
+      collection: 'fields',
 
-    }
-    this.backendService.readv4(data).subscribe((result)=>{
-      console.log("Logging result for deropdown read",result,result.result.data.paginator)
-      this.apiData=result
-      if(result.result.data.paginator>6){
-        this.showSeeMore=true
-        this.options = result.result.data.listTable.slice(0, 6).map((item: any) => ({
-          name: item.name,
-          key: item.key
-        }));
-        console.log("options in listTable",this.options)
+      fieldViews: [],
+      fields: {
+        listTable: {
+          name: 1,
+          key: 1,
+          limit: 'listTable limit 20',
+          skip: 'listTable skip 0',
+          query: `dbConfig.source eq '${this.collection}' and state eq 0`,
+        },
+        paginator: {
+          _id: 1,
+        },
+      },
+    };
+    this.backendService.readv4(data).subscribe((result) => {
+      console.log(
+        'Logging result for deropdown read',
+        result,
+        result.result.data.paginator,
+      );
+      this.apiData = result;
+      if (result.result.data.paginator > 6) {
+        this.showSeeMore = true;
+        this.options = result.result.data.listTable
+          .slice(0, 6)
+          .map((item: any) => ({
+            name: item.name,
+            key: item.key,
+          }));
+        console.log('options in listTable', this.options);
+      } else {
+        this.showSeeMore = false;
+        this.options = result.result.data.listTable
+          .slice(0, 6)
+          .map((item: any) => ({
+            name: item.name,
+            key: item.key,
+          }));
       }
-      else{
-        this.showSeeMore=false
-        this.options = result.result.data.listTable.slice(0, 6).map((item: any) => ({
-          name: item.name,
-          key: item.key
-        }));
-      }
-      
-    })
+    });
   }
-  optionButtonClicked(options:any){
-    console.log("Option button clicked",options)
-    this.commonService.setDataForChip(options)
+  optionButtonClicked(options: any) {
+    console.log('Option button clicked', options);
+    this.commonService.setDataForChip(options);
   }
   ngOnInit() {
-    console.log("on init of filter")
-    if(!this.apiCalled&&this.element.page_type!='modal'){
-      setTimeout(()=>{
-        this.callReadForDropdown()
-      },300)
+    console.log('on init of filter');
+    if (!this.apiCalled && this.element.page_type != 'modal') {
+      setTimeout(() => {
+        this.callReadForDropdown();
+      }, 300);
       // this.callReadForDropdown()
     }
     this.activatedRouteSubscription = this.activatedRoute.queryParams.subscribe(

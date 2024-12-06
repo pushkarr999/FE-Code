@@ -22,23 +22,22 @@
       [ngClass]="{ modalSearchIcon: element.page_type == 'modal' }"
     ></mat-icon>
     <input
-    *ngIf="element.page_type != 'modal'"
+      *ngIf="element.page_type != 'modal'"
       matInput
       [placeholder]="element.placeHolder || ''"
       [disabled]="isMagicModeEnabled"
       [(ngModel)]="element.fValue"
       (keyup.enter)="search(element)"
       [matMenuTriggerFor]="inputMenu"
-      />
-      <input
-    *ngIf="element.page_type == 'modal'"
+    />
+    <input
+      *ngIf="element.page_type == 'modal'"
       matInput
       [placeholder]="element.placeHolder || ''"
       [disabled]="isMagicModeEnabled"
       [(ngModel)]="element.fValue"
       (keyup.enter)="search(element)"
-      
-      />
+    />
 
     <mat-icon
       (menuOpened)="menuOpened()"
@@ -74,12 +73,18 @@
 </mat-menu>
 
 <!-- New Menu for Input Field -->
-<mat-menu class="inputMenu" #inputMenu="matMenu" xPosition="after" [backdropClass]="'first'">
+<mat-menu
+  class="inputMenu"
+  #inputMenu="matMenu"
+  xPosition="after"
+  [backdropClass]="'first'"
+>
   <div class="inputMenuContent">
     <!-- <textarea name="Pata nahi" (resize)="false" id="abc" cols="30" rows="10" (click)="stopPropagation($event)"></textarea> -->
-    <app-focused-search (textTyped)="onTextTyped($event,menuTrigger,inputMenuDropdown)"></app-focused-search>
+    <app-focused-search
+      (textTyped)="onTextTyped($event, menuTrigger, inputMenuDropdown)"
+    ></app-focused-search>
   </div>
-  
 </mat-menu>
 <!-- {{showDropdown}} -->
 <!-- [ngStyle]="dropdownPosition" -->
@@ -91,20 +96,42 @@
   [isMagicModeEnabled]="isMagicModeEnabled"
 ></app-filter-content>
 
-<input 
-matInput
-[placeholder]="'Search'"
-[matMenuTriggerFor]="inputMenuDropdown"#menuTrigger="matMenuTrigger" 
-class="triggerInput"
+<input
+  matInput
+  [placeholder]="'Search'"
+  [matMenuTriggerFor]="inputMenuDropdown"
+  #menuTrigger="matMenuTrigger"
+  class="triggerInput"
 />
-<mat-menu class="inputMenuDropdown" #inputMenuDropdown="matMenu" xPosition="after" yPosition="below" [backdropClass]="'second'" style="top:400px" (click)="stopPropagation($event)">
+<mat-menu
+  class="inputMenuDropdown"
+  #inputMenuDropdown="matMenu"
+  xPosition="after"
+  yPosition="below"
+  [backdropClass]="'second'"
+  style="top: 400px"
+  (click)="stopPropagation($event)"
+>
   <div class="inputMenuContent">
     <!-- SARVESH -->
     <div *ngIf="showDropdown" class="custom-dropdown">
       <div *ngFor="let option of options" class="dropdown-option">
-        <button mat-button class="looperButtons" (click)="optionButtonClicked(option)">Search in {{option.name}}</button>
+        <button
+          mat-button
+          class="looperButtons"
+          (click)="optionButtonClicked(option)"
+        >
+          Search in {{ option.name }}
+        </button>
       </div>
-      <button *ngIf="showSeeMore" mat-button class="looperButtons" (click)="seeMoreClicked($event)">See More</button>
+      <button
+        *ngIf="showSeeMore"
+        mat-button
+        class="looperButtons"
+        (click)="seeMoreClicked($event)"
+      >
+        See More
+      </button>
     </div>
   </div>
 </mat-menu>

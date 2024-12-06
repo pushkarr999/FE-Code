@@ -62,7 +62,7 @@
       isEditable() || element.disabled ? 'disabledButton' : '',
     ]"
     #labelContent
-    [customToolTip]="tooltipText != undefined? tooltipText : ''"
+    [customToolTip]="tooltipText != undefined ? tooltipText : ''"
   >
     {{ element.name }}
   </p>
@@ -111,7 +111,7 @@
       insideAccordion ? 'accordionButton' : '',
     ]"
     #labelContent
-    [customToolTip]="tooltipText != undefined? tooltipText : ''"
+    [customToolTip]="tooltipText != undefined ? tooltipText : ''"
   >
     {{ element.name }}
   </p>
@@ -145,7 +145,7 @@
     [ngClass]="insideAccordion ? 'accordionButton' : ''"
     (menuOpened)="setContainerStyle($event)"
     #labelContent
-    [customToolTip]="tooltipText != undefined? tooltipText : ''"
+    [customToolTip]="tooltipText != undefined ? tooltipText : ''"
   >
     {{ element.name }}
   </p>

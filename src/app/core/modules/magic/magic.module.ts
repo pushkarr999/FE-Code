@@ -23,6 +23,7 @@ import { AtomicComponentsModule } from 'src/app/shared/atomicComponents/atomic-c
 import { RelatedModalComponent } from 'src/app/shared/atomicComponents/relatedModal/relatedModal.component';
 import { ValOptionsComponent } from 'src/app/shared/atomicComponents/valOptions/valOptions.component';
 import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModal/navBarModal.component';
+import { MagicModalComponent } from './magic-modal/magic-modal.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { NavBarModalComponent } from 'src/app/shared/atomicComponents/navBarModa
     RelatedModalComponent,
     NavBarModalComponent,
     ValOptionsComponent,
+    MagicModalComponent,
   ],
   // imports: [CommonModule, MaterialModule, DirectivesModule, FormsModule],
   // exports: [

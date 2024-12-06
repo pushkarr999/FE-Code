@@ -37,7 +37,7 @@ export class AddRecourceModalComponent {
   singleSelected: boolean = false;
   singleSelectedElement: any;
   singleSelectedID: any = '';
-  isRelationalModal:boolean = false;
+  isRelationalModal: boolean = false;
   typeCollection = '';
 
   page_element!: FieldInterface & { page_type: string };
@@ -160,7 +160,7 @@ export class AddRecourceModalComponent {
       this.displayedColumns.push('key');
     }
 
-    if(this.data['type'] == 'addRelation'){
+    if (this.data['type'] == 'addRelation') {
       this.isRelationalModal = true;
     }
 
@@ -168,7 +168,7 @@ export class AddRecourceModalComponent {
       .getResourceModalSearchListener()
       .subscribe((result) => {
         this.searchText = result;
-        this.activepage=1;
+        this.activepage = 1;
         this.filterElement['fValue'] = this.searchText;
         this.getTableData();
         console.log('searchtext', this.searchText);
@@ -251,27 +251,30 @@ export class AddRecourceModalComponent {
         `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
       listPayload.fields.paginator['query'] =
         `orgs_id in ['${userCredentials.orgId}'] and _id ne '00000000' and state eq 0`;
-    } else if (!this.data['isFieldList'] && this.data['type'] == 'addRelation') {
+    } else if (
+      !this.data['isFieldList'] &&
+      this.data['type'] == 'addRelation'
+    ) {
       listPayload.fields.listTable['name'] = 1;
 
       //do not include aleady selected ids
-      if(this.data['selectedValues'] && this.data['selectedValues'].length > 0){
-
+      if (
+        this.data['selectedValues'] &&
+        this.data['selectedValues'].length > 0
+      ) {
         listPayload.fields.listTable['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data['selectedValues'].map(
-            (item: any) => {
-              return `'${item._id}'`;
-            }
-          )}] and state eq 0`;
+          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data[
+            'selectedValues'
+          ].map((item: any) => {
+            return `'${item._id}'`;
+          })}] and state eq 0`;
         listPayload.fields.paginator['query'] =
-          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data['selectedValues'].map(
-            (item: any) => {
-              return `'${item._id}'`;
-            }
-          )}] and state eq 0`;
-        
-      }
-      else{
+          `orgs_id in ['${userCredentials.orgId}'] and _id nin [${this.data[
+            'selectedValues'
+          ].map((item: any) => {
+            return `'${item._id}'`;
+          })}] and state eq 0`;
+      } else {
         listPayload.fields.listTable['query'] =
           `orgs_id in ['${userCredentials.orgId}'] and state eq 0`;
         listPayload.fields.paginator['query'] =
@@ -349,7 +352,7 @@ export class AddRecourceModalComponent {
 
   onChecked(element: any) {
     //different expected behaviours for relational modal and others
-    if(!this.isRelationalModal){
+    if (!this.isRelationalModal) {
       if (element['check']) {
         this.singleSelected = false;
         this.singleSelectedID = '';
@@ -369,15 +372,16 @@ export class AddRecourceModalComponent {
             }
           : null,
       );
-    }else{
-      console.log("This is single selected",this.singleSelectedID);
-      
-      if(this.singleSelectedID == ''){
-        this.singleSelectedID = []
+    } else {
+      console.log('This is single selected', this.singleSelectedID);
+
+      if (this.singleSelectedID == '') {
+        this.singleSelectedID = [];
       }
       if (element['check']) {
         const index = this.singleSelectedID.indexOf(element._id);
-        if (index > -1) { // only splice array when item is found
+        if (index > -1) {
+          // only splice array when item is found
           this.singleSelectedID.splice(index, 1); // 2nd parameter means remove one item only
         }
         element['check'] = false;
@@ -394,7 +398,7 @@ export class AddRecourceModalComponent {
     const qParams = this.activatedRoute.snapshot.queryParams;
 
     if (this.singleSelectedID.length > 0) {
-      if(!this.isRelationalModal){
+      if (!this.isRelationalModal) {
         if (!this.data['isFieldList'] && this.data['type'] != 'addRelation') {
           addBtn['cta'] = {
             click: {
@@ -414,9 +418,12 @@ export class AddRecourceModalComponent {
               },
             },
           };
-        } else if(this.data['isFieldList'] && this.data['type'] != 'addRelation') {
+        } else if (
+          this.data['isFieldList'] &&
+          this.data['type'] != 'addRelation'
+        ) {
           console.log('Enetered in Else');
-  
+
           addBtn['cta'] = {
             click: {
               type: 0,
@@ -429,15 +436,14 @@ export class AddRecourceModalComponent {
             },
           };
         }
-        
+
         if (this.searchBar && this.searchBar.cleanUpSubscription)
           this.searchBar.cleanUpSubscription(); // Unsubscribing all events in searchbar before calling
 
         this.commonService.callCta(addBtn);
-        
+
         this.dialogRef.close();
-      }
-      else{
+      } else {
         this.dialogRef.close(this.singleSelectedID);
       }
     }

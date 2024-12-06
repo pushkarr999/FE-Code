@@ -33,8 +33,10 @@
       *ngIf="
         column.value &&
         column.value['1240'].visible !== undefined &&
-        column.value['1240'].visible.isVisible &&
-        column.value.isVisible
+        ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+          column.value['1240'].visible.isVisible) &&
+        ((magicModeEnabled && !column.value.isVisible) ||
+          column.value.isVisible)
       "
     >
       <ng-container *ngIf="column.value">
@@ -46,8 +48,10 @@
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
             column.value['1240'].visible !== undefined &&
-            column.value['1240'].visible.isVisible &&
-            column.value.isVisible &&
+            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+              column.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !column.value.isVisible) ||
+              column.value.isVisible) &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'FORM_BUILDER'
           "
@@ -77,8 +81,10 @@
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
             column.value['1240'].visible !== undefined &&
-            column.value['1240'].visible.isVisible &&
-            column.value.isVisible &&
+            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+              column.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !column.value.isVisible) ||
+              column.value.isVisible) &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'TABLE_CARD'
           "
@@ -97,8 +103,10 @@
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
             column.value['1240'].visible !== undefined &&
-            column.value['1240'].visible.isVisible &&
-            column.value.isVisible &&
+            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+              column.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !column.value.isVisible) ||
+              column.value.isVisible) &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'CANVAS'
           "
@@ -114,8 +122,10 @@
             column.value['1240'].layout !== undefined &&
             column.value['1240'].valRepresentation !== undefined &&
             column.value['1240'].visible !== undefined &&
-            column.value['1240'].visible.isVisible &&
-            column.value.isVisible &&
+            ((magicModeEnabled && !column.value['1240'].visible.isVisible) ||
+              column.value['1240'].visible.isVisible) &&
+            ((magicModeEnabled && !column.value.isVisible) ||
+              column.value.isVisible) &&
             VAL_REPRESENTATION[column.value['1240'].valRepresentation] ===
               'TABLE'
           "
