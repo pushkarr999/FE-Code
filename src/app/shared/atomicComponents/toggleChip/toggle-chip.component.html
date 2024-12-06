@@ -35,6 +35,8 @@
           element[1240].visibility ==
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       "
+      #labelContent
+      [customToolTip]="tooltipText != undefined? tooltipText : ''"
       >{{ element.name }}
       </label>
       <span

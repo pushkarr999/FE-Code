@@ -2851,7 +2851,21 @@ export class TableComponent implements OnChanges, AfterViewInit {
     );
   }
 
-  setProperty(event: any, key: number) {
-    console.log('eventt  ',event, key, this.viewMapId);
+  //listens to changes in table and sets to fValue
+  setProperty(event: any, index: number) {
+    let fValue = this.element.fValue;
+    let value = event.value;
+    let key = event.key
+    if(fValue && fValue.length > 0){
+      let row = fValue[index];
+      if(row && row[key]){
+        row[key] = value
+      }
+    }
+    this.element.fValue = fValue;
+    this.columnData = fValue;
+    this.fullData = fValue;
+    this.dataSource = new MatTableDataSource<any>(this.element.fValue);
+    // console.log('eventt  ',event, index, this.columnData);
   }
 }

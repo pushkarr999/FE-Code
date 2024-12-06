@@ -38,6 +38,8 @@ export class TimepickerComponent implements ControlValueAccessor {
     // this.calcTime();
     this.ngOnInit();
   }
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
 
   @ViewChild('hoursInput') hoursInput!: ElementRef;
   @ViewChild('minutesInput') minutesInput!: ElementRef;
@@ -182,6 +184,16 @@ export class TimepickerComponent implements ControlValueAccessor {
         this.timeInput = this.element.fValue;
         this.calcTime();
       }
+    }
+  }
+
+  ngAfterViewInit() {
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
+      this.tooltipText = undefined;
     }
   }
 
@@ -425,55 +437,5 @@ export class TimepickerComponent implements ControlValueAccessor {
   themeClone() {
     return { ...this.element['1240'].theme };
   }
-
-  // parseTime(dateString: string) {
-  //   const date = new Date(dateString);
-
-  //   let hours = date.getUTCHours();
-  //   const minutes = date.getUTCMinutes();
-  //   const seconds = date.getUTCSeconds();
-
-  //   const meridian = hours >= 12 ? 'PM' : 'AM';
-
-  //   // Convert to 12-hour format
-  //   hours = hours % 12 || 12; // Convert '0' hour to '12'
-
-  //   return {
-  //     hours: hours,
-  //     minutes: minutes,
-  //     seconds: seconds,
-  //     meridian: meridian,
-  //   };
-  // }
 }
 
-// updateTime(dateString: string, totalSeconds: number) {
-//   // Convert the string to a Date object
-//   const dateObj = new Date(dateString);
-
-//   // Check if the date is valid
-//   if (isNaN(dateObj.getTime())) {
-//     console.log('Invalid date string', dateObj);
-//   }
-
-//   let hours = Math.floor(totalSeconds / 3600);
-//   if (this.meridian.toUpperCase() == 'PM' && hours < 12) {
-//     hours += 12;
-//   }
-//   if (this.meridian.toUpperCase() == 'AM' && hours == 12) {
-//     hours = 0;
-//   }
-//   // Calculate hours, minutes, and seconds
-//   let minutes = Math.floor((totalSeconds % 3600) / 60);
-//   const seconds = totalSeconds % 60;
-
-//   // hours += 6;
-//   // minutes += 30;
-
-//   // Update the time part of the date object in UTC
-//   dateObj.setUTCHours(hours);
-//   dateObj.setUTCMinutes(minutes);
-//   dateObj.setUTCSeconds(seconds);
-
-//   return dateObj;
-// }

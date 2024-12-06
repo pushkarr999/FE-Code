@@ -17,10 +17,9 @@
           (element.visibility !== undefined &&
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
+      #labelContent
+      [customToolTip]="tooltipText != undefined? tooltipText : ''"
       [ngClass]="{ 'disabled-label': !element.canEdit || magicModeEnabled }"
-      [customToolTip]="
-        element.name && element.name.length > 25 ? element.name + '' : ''
-      "
       >{{ element.name }}</label
     >
     <span

@@ -7,6 +7,7 @@ import {
   EventEmitter,
   OnChanges,
   SimpleChanges,
+  ElementRef
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
@@ -55,6 +56,9 @@ export class DropdownComponent
   @Input() isIcon: boolean = false;
   @Input() resourceId: string = '';
   @Output() selectEmitter: EventEmitter<any> = new EventEmitter();
+
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
 
   filteredOptions: any[] = [];
   searchQuery!: string;
@@ -352,8 +356,15 @@ export class DropdownComponent
   }
 
   ngAfterViewInit() {
-    // this.unselectedOptions = this.getUnselectedOptions();
-  }
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
+      this.tooltipText = undefined;
+    }
+  }	
+  
 
   //this calls read API for type o2m,m2o,m2m,related
   callAPI(element: FieldInterface) {

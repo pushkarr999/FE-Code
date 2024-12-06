@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, Input, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { TimepickerComponent } from '../timepicker/timepicker.component';
@@ -47,6 +47,8 @@ export class TimeDropdownComponent
   pickerDirective!: DaterangepickerDirective;
   @ViewChild('timepicker1') timepicker1!: TimepickerComponent; // Accessing first timepicker
   @ViewChild('timepicker2') timepicker2!: TimepickerComponent;
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
   selected: { startDate: dayjs.Dayjs; endDate: dayjs.Dayjs };
   event: any;
   activeTabIndex: number = 0;
@@ -89,6 +91,15 @@ export class TimeDropdownComponent
     console.log('setting active color tab', activeTab);
     if (activeTab) {
       (activeTab as HTMLElement).style.backgroundColor = 'white';
+    }
+
+    //for tooltip
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
+      this.tooltipText = undefined;
     }
   }
   updateTabStyles() {

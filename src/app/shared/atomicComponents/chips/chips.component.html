@@ -1,15 +1,15 @@
 <div class="chipsContainer">
   <div
     class="labelAndIcon"
+    *ngIf="
+    element &&
+    ((element[1240] &&
+      element[1240].visibility !== undefined &&
+      element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
+      (element.visibility !== undefined &&
+        element.visibility !== VISIBILITY_ENUM['VALUE']))
+  "
   >
-  <!-- *ngIf="
-  element &&
-  ((element[1240] &&
-    element[1240].visibility !== undefined &&
-    element[1240].visibility !== VISIBILITY_ENUM['VALUE']) ||
-    (element.visibility !== undefined &&
-      element.visibility !== VISIBILITY_ENUM['VALUE']))
-" -->
     <label
       class="chipsLabel"
       *ngIf="
@@ -21,6 +21,8 @@
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
+      #labelContent
+      [customToolTip]="tooltipText != undefined? tooltipText : ''"
       >{{ element.name }}
     </label>
     <!-- <span style="width: 1rem; align-items: end; position: relative"> </span> -->
@@ -52,10 +54,16 @@
         ((element[1240] &&
           element[1240].visibility !== undefined &&
           element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+            element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL']
+          ) ||
           (element.visibility !== undefined &&
             element.visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])) &&
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+              element.visibility ==
+              VISIBILITY_ENUM['LABEL']
+            )) &&
         element.help
       "
       [svgIcon]="'tooltip'"

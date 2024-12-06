@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonService } from 'src/app/core/commonServices/common.service';
@@ -27,6 +27,10 @@ export class TextboxComponent implements ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
   @Input() tableInput!:any;
   @Output() valueChange = new EventEmitter<any>();
+
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
+
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   REV_VAL_REPRESENTATION = REV_VAL_REPRESENTATION;
   oldValue!: string;
@@ -64,7 +68,7 @@ export class TextboxComponent implements ControlValueAccessor {
   }
 
   inputChanges(event: any) {
-    this.valueChange.emit(event.target.value)
+    this.valueChange.emit({value:event.target.value, key: this.element.key})
     this.valueChanged(event?.target?.value);
 
     if (this.element.cta !== undefined) {
@@ -103,7 +107,7 @@ export class TextboxComponent implements ControlValueAccessor {
     this.onChange(value);
     this.element.fValue = value;
   }
-  
+
   writeValue(input: any) {
     this.element.fValue = input;
   }
@@ -118,4 +122,16 @@ export class TextboxComponent implements ControlValueAccessor {
   isEditable() {
     return (this.element.edit && !this.element.edit.isEditable) as boolean;
   }
+
+  ngAfterViewInit() {
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
+      this.tooltipText = undefined;
+    }
+  }	
+  
+  
 }

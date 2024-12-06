@@ -6,6 +6,7 @@ import {
   Output,
   Renderer2,
   ViewChild,
+  ElementRef
 } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
@@ -30,6 +31,10 @@ export class ButtonComponent {
   @Input() insideAccordion: boolean = false;
   @Input() resourceId: string = '';
   @Input() canvasId: string = '';
+
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
+
   @Output() submitEmitter: EventEmitter<any> = new EventEmitter();
   @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
   isMenuOpen: boolean = false;
@@ -53,7 +58,7 @@ export class ButtonComponent {
       this.isMagicMode = true;
     }
     if (this.element) {
-      console.log('element passed to app-button', this.element);
+      console.log('element passed to app-button', this.element,this.labelContent);
     }
   }
 
@@ -171,4 +176,17 @@ export class ButtonComponent {
   isEditable() {
     return (this.element.edit && !this.element.edit.isEditable) as boolean;
   }
+  ngAfterViewInit() {
+    //for overflow
+    setTimeout(() => {
+      if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+        this.tooltipText = this.element.name
+      }
+      else{
+        this.tooltipText = undefined;
+      }
+    }, 100);
+  }	
+  
 }

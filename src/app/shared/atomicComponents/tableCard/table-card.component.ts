@@ -67,6 +67,7 @@ export class TableCardComponent {
   fieldView: any;
   data: any;
   readAPIData: any = {};
+  tablefValue:any;
 
   constructor(
     private commonService: CommonService,
@@ -448,7 +449,7 @@ export class TableCardComponent {
           let data: any = {};
           //the data for aoo will be the fValue of table card
           data[this.tableKeys[0].key] = this.evaluateFValueForAOO(fValueLength);
-
+          this.tablefValue = structuredClone(data[this.tableKeys[0].key])
           makeGridsterPolicy(
             this.gridstackPolicy['body'],
             result.result.fields,
@@ -535,6 +536,9 @@ export class TableCardComponent {
             break;
           case 'addRelationManyToMany':
             this.addRelationManyToMany(element);
+            break;
+          case 'saveArrayOfObjects':
+            this.saveArrayOfObjects(element);
             break;
         }
       }
@@ -885,6 +889,39 @@ export class TableCardComponent {
         }
       } 
     });
+  }
+
+
+  areObjectsEqual(obj1:any, obj2:any) {
+    const keys1 = Object.keys(obj1);
+    const keys2 = Object.keys(obj2);
+  
+    // Check if the keys are the same
+    if (keys1.length !== keys2.length) return false;
+    for (const key of keys2) {
+      if (obj1[key] != obj2[key]) return false;
+    }
+    return true;
+  }
+
+  //this calls update API for array of objects
+  saveArrayOfObjects(element: FieldInterface){
+    let keys = Object.keys(this.gridstackPolicy['body'])
+    let fValue = this.gridstackPolicy['body'][keys[0]].fValue;
+
+    let differingObjects:any = [];
+
+    for(let key in fValue){
+      if(this.tablefValue.length >= key){
+        delete fValue[key]['check']
+        if(!this.areObjectsEqual(fValue[key],this.tablefValue[key])){
+          differingObjects.push(fValue[key])
+        }
+      }
+    }
+    // let differingObject = this.findDifferingObjectsByValues(this.tablefValue,fValue)
+    console.log("These are the fValues now",differingObjects);
+    
   }
 
   //used to navigate to the magic mode of the embedded viewMap

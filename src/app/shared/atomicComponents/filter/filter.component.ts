@@ -314,7 +314,7 @@ export class FilterComponent {
   apiCalled=false;
   showDropdown = false; // Controls visibility of the dropdown
   dropdownPosition = {}; // Dropdown position dynamically
-  options = []; // Options for the dropdown
+  options: { name: string, key: string }[] = []; // Options for the dropdown
   
 
   onTextTyped(event: string,trigger:any,menu:MatMenu): void {
@@ -390,14 +390,25 @@ export class FilterComponent {
       this.apiData=result
       if(result.result.data.paginator>6){
         this.showSeeMore=true
-        this.options = result.result.data.listTable.slice(0, 6).map((item: any) => item.name);
+        this.options = result.result.data.listTable.slice(0, 6).map((item: any) => ({
+          name: item.name,
+          key: item.key
+        }));
+        console.log("options in listTable",this.options)
       }
       else{
         this.showSeeMore=false
-        this.options = result.result.data.listTable.map((item: any) => item.name);
+        this.options = result.result.data.listTable.slice(0, 6).map((item: any) => ({
+          name: item.name,
+          key: item.key
+        }));
       }
-
+      
     })
+  }
+  optionButtonClicked(options:any){
+    console.log("Option button clicked",options)
+    this.commonService.setDataForChip(options)
   }
   ngOnInit() {
     console.log("on init of filter")

@@ -4,6 +4,8 @@ import {
   Input,
   Output,
   SimpleChanges,
+  ElementRef,
+  ViewChild
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -43,6 +45,10 @@ export class TextareaComponent implements ControlValueAccessor {
   @Input() magicModeEnabled: boolean = false;
   @Input() element!: FieldInterface;
   @Input() selectedElement!: any;
+
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
+
   chips: string[] = [];
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   valOptions: any[] = [];
@@ -696,4 +702,18 @@ export class TextareaComponent implements ControlValueAccessor {
     this.onChange = onChange;
   }
   registerOnTouched(onTouched: any) {}
+
+
+  ngAfterViewInit() {
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
+      this.tooltipText = undefined;
+    }
+  }	
+  
+
+
 }

@@ -18,6 +18,8 @@
             element.visibility != VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
+      #labelContent
+      [customToolTip]="tooltipText != undefined? tooltipText : ''"
       >{{ element.name}}
       </label>
       <span

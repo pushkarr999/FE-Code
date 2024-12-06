@@ -35,6 +35,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 export class DatePickerComponent implements ControlValueAccessor {
   @Input() element!: FieldInterface;
   @Input() magicModeEnabled!: boolean;
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
   @Input() set fValue(value: number | string) {
     this.ngOnInit();
   }
@@ -340,4 +342,14 @@ export class DatePickerComponent implements ControlValueAccessor {
 
     return true; // The date is valid
   }
+
+  ngAfterViewInit() {
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
+      this.tooltipText = undefined;
+    }
+  }	
 }

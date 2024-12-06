@@ -5,6 +5,8 @@ import {
   OnChanges,
   Output,
   SimpleChanges,
+  ViewChild,
+  ElementRef
 } from '@angular/core';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -19,6 +21,9 @@ export class ChipsComponent implements OnChanges {
   @Input() chips: string[] = [];
   @Input() tableInput!: any;
   @Output() chipRemoved = new EventEmitter<string>();
+
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
 
   isHovered: boolean = false;
   isActive: boolean = false;
@@ -58,4 +63,18 @@ export class ChipsComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     console.log('CHipssss', changes, this.element.fValue);
   }
+
+  ngAfterViewInit() {
+    console.log('ngAfterViewInitchip',this.element,this.labelContent,)
+
+      if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+        this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth ||
+        this.labelContent?.nativeElement?.innerHTML.trim().endsWith('...')){
+        this.tooltipText = this.element.name
+      }
+      else{
+        this.tooltipText = undefined;
+      }
+  }	
+  
 }

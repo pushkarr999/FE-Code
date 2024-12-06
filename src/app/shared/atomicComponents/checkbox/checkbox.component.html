@@ -17,7 +17,7 @@
             VISIBILITY_ENUM['LABEL_WITH_VALUE_AND_CAPTION'])
       " [ngClass]="{ 'disabled-label': !element.canEdit }"
       #labelContent
-      [customToolTip]="tooltipText"
+      [customToolTip]="tooltipText != undefined? tooltipText : ''"
       >{{ element.name
       }}
       </label>

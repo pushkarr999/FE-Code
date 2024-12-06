@@ -22,8 +22,11 @@
             element.visibility !== VISIBILITY_ENUM['VALUE']))
       "
       [ngClass]="{ 'disabled-label': !element.canEdit }"
-      >{{ element.name
-      }}<span
+      #labelContent
+      [customToolTip]="tooltipText != undefined? tooltipText : ''"
+      >{{ element.name}}
+      </label>
+      <span
         *ngIf="
           element.name &&
           element.name.length > 0 &&
@@ -34,12 +37,15 @@
               VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
             (element.visibility !== undefined &&
               element.visibility ==
-                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))
-        "
+                VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']))"
+        style="
+        font-size: 12px;
+        display: flex;
+        padding-right: 4px;"
       >
         :
-      </span></label
-    ><mat-icon
+      </span>
+      <mat-icon
       *ngIf="
         element.help &&
         element.name &&
@@ -47,10 +53,15 @@
         ((element[1240] &&
           element[1240].visibility !== undefined &&
           element[1240].visibility ==
-            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE']) ||
+            VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] ||
+            element[1240].visibility ==
+            VISIBILITY_ENUM['LABEL'] ) ||
           (element.visibility !== undefined &&
             element.visibility ==
-              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'])) &&
+              VISIBILITY_ENUM['LABEL_WITH_COLON_AND_VALUE'] || 
+              element.visibility ==
+              VISIBILITY_ENUM['LABEL']
+            )) &&
         element.name.length > 0
       "
       [svgIcon]="'tooltip'"

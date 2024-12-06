@@ -226,6 +226,10 @@ export class DetailViewComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       if (this.commonService.getDbConfig())
         this.collectionType = this.commonService.getDbConfig().collectionType;
+
+        if(this.collection == 'workflows'){
+          this.collectionType = true;
+        }
     }, 500);
 
     if (this.route.url.includes('magic=true')) {
@@ -365,6 +369,9 @@ export class DetailViewComponent implements OnInit, OnDestroy {
           if (navbarPolicyBody[navPolicyBody].key == this.navigationKey) {
             this.collectionType = navbarPolicyBody[navPolicyBody].dbConfig
               ?.collectionType as boolean;
+              if(this.collection == 'workflows'){
+                this.collectionType = true;
+              }
           }
         });
       }

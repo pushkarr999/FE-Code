@@ -19,7 +19,8 @@ import FieldInterface from 'src/app/utilities/interfaces/field.interface';
 })
 export class CheckboxComponent implements ControlValueAccessor, OnInit {
 
-  @ViewChild('myLabel') labelConent!: ElementRef;
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
 
   @Input() element!: FieldInterface;
   @Input() rowValue!: any;
@@ -31,14 +32,11 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel: string = '';
   selectedCheckBoxes: any = {};
-  tooltipText?: any;
+
 
   constructor(private commonService: CommonService) {}
 
   ngOnInit(): void {
-
-    
-
 
     console.log(
       'log for checkbox init, checking visibility',
@@ -104,29 +102,14 @@ export class CheckboxComponent implements ControlValueAccessor, OnInit {
   }
 
   ngAfterViewInit() {
-
-    // setTimeout(() => {
-
-    //   const element = document.querySelector('.Label') as HTMLElement;
-    //   console.log(element,'Text is overflowing',this.element)
-  
-    //   if (element) {
-    //   const clientWidth = element.clientWidth;
-    //   const scrollWidth = element.scrollWidth;
-  
-    //   if (scrollWidth > clientWidth) {
-    //     this.tooltipText = this.element.name
-    //     console.log('Text is overflowing!',element.clientWidth,element.scrollWidth);
-    //   }
-    //   else{
-    //     this.tooltipText = undefined;
-    //   }
-    //   }
-      
-    // }, 100);
-  
-  
-
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
+      this.tooltipText = undefined;
+    }
   }
 
   toggleCheckbox(key: string): void {

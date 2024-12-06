@@ -102,7 +102,7 @@ class="triggerInput"
     <!-- SARVESH -->
     <div *ngIf="showDropdown" class="custom-dropdown">
       <div *ngFor="let option of options" class="dropdown-option">
-        <button mat-button class="looperButtons">Search in {{option}}</button>
+        <button mat-button class="looperButtons" (click)="optionButtonClicked(option)">Search in {{option.name}}</button>
       </div>
       <button *ngIf="showSeeMore" mat-button class="looperButtons" (click)="seeMoreClicked($event)">See More</button>
     </div>

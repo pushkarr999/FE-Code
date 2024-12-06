@@ -61,6 +61,8 @@
       insideAccordion && !element.selected ? 'accordionButton' : '',
       isEditable() || element.disabled ? 'disabledButton' : '',
     ]"
+    #labelContent
+    [customToolTip]="tooltipText != undefined? tooltipText : ''"
   >
     {{ element.name }}
   </p>
@@ -108,6 +110,8 @@
       ELEMENT_TYPES[elementType] === 'ICON_BUTTON' ? 'closeButton' : '',
       insideAccordion ? 'accordionButton' : '',
     ]"
+    #labelContent
+    [customToolTip]="tooltipText != undefined? tooltipText : ''"
   >
     {{ element.name }}
   </p>
@@ -140,6 +144,8 @@
     class="labelButton"
     [ngClass]="insideAccordion ? 'accordionButton' : ''"
     (menuOpened)="setContainerStyle($event)"
+    #labelContent
+    [customToolTip]="tooltipText != undefined? tooltipText : ''"
   >
     {{ element.name }}
   </p>

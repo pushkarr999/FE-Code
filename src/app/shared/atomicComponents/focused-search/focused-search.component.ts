@@ -12,7 +12,8 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
   chips: { id: string, name: string, editableValue: string, isEditing: boolean }[] = []; // Array to store chip data
   @Output() textTyped = new EventEmitter<string>(); // Emit input value
   getChipDataSubscription!: Subscription; // Subscription for receiving chip data
-
+  separatorKeysCodes: number[] = [13, 188]; // Enter, Comma for adding chips
+  addOnBlur = true;
   constructor(private renderer: Renderer2, private commonService: CommonService) {}
 
   ngOnInit() {
@@ -44,6 +45,7 @@ export class FocusedSearchComponent implements OnInit, OnDestroy {
 
   // Add new chip to the list
   addChip(data: any) {
+    console.log("adding chip",data,this.fValue);
     if (data) {
       this.chips.push({
         id: data._id,                // Chip ID from data

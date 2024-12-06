@@ -1,4 +1,4 @@
-import { Component, Input, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, Input, SimpleChanges, ViewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { AFFECTED_ACTION, VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
@@ -22,6 +22,10 @@ export class ToggleComponent implements ControlValueAccessor {
   @Input() magicModeEnabled!: boolean;
   @Input() hideLabel!: boolean;
   @Input() isInsideForm = false;
+
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
+
   VISIBILITY_ENUM = VISIBILITY_ENUM;
   captionLabel = '';
   constructor(private commonService: CommonService) {}
@@ -66,6 +70,18 @@ export class ToggleComponent implements ControlValueAccessor {
       }
     }
   }
+
+  ngAfterViewInit() {
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
+      this.tooltipText = undefined;
+    }
+  }	
+  
+
   ngOnChanges(changes: SimpleChanges) {
     console.log('$TOGGLE CHANGES', changes, this.element);
     this.element.fValue = this.element.fValue;

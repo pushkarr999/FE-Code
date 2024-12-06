@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { CommonService } from 'src/app/core/commonServices/common.service';
 import { VISIBILITY_ENUM } from 'src/app/utilities/constants/constants';
 import FieldInterface from 'src/app/utilities/interfaces/field.interface';
@@ -28,6 +28,9 @@ export class RadioButtonComponent implements ControlValueAccessor {
     ],
     visibility: 1,
   };
+
+  @ViewChild('labelContent') labelContent!: ElementRef;
+  tooltipText: any = '';
 
   constructor(private commonService: CommonService) {}
 
@@ -83,4 +86,15 @@ export class RadioButtonComponent implements ControlValueAccessor {
     // }
     console.log('magiccheck', this.magicModeEnabled);
   }
+
+  ngAfterViewInit() {
+    if( this.labelContent?.nativeElement?.scrollWidth > this.labelContent?.nativeElement?.clientWidth ||
+      this.labelContent?.nativeElement?.scrollWidth >  this.labelContent?.nativeElement?.offsetWidth){
+      this.tooltipText = this.element.name
+    }
+    else{
+      this.tooltipText = undefined;
+    }
+  }
+    
 }
