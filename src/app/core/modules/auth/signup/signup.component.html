@@ -1,0 +1,22 @@
+<div class="signUpContainer">
+  <div class="textContainer">
+    <p class="header">Sign Up</p>
+    <p class="description">
+      We will send a link on your email to verify you. Please enter your email.</p>
+  </div>
+  <app-auth-textbox
+  [element]="emailElement"
+  (fieldStatus)="setInvalid($event,emailElement)"
+
+></app-auth-textbox>
+
+<app-auth-button
+  [isLoading]="false"
+[element]="{ name: 'Continue', canEdit: true }"
+(click)="sendSignupLink()"
+></app-auth-button>
+
+  <div class="signInLink"(click)="navigate('/login')" >Have an account? Sign In</div>
+</div>
+
+<!-- <mat-icon [svgIcon]="'eazyCubeLoading'" ></mat-icon> -->

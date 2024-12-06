@@ -2,6 +2,7 @@
   // width: 100vw;
   height: 100vh;
   display: flex;
+
   background: linear-gradient(144deg, #326ee9 10.57%, #30d5c8 83.95%);
   .bannerContainer {
     // width: 75%;
@@ -14,6 +15,7 @@
   .authCard {
     // min-width: 500px;
     background-color: white;
+    position: relative;
 
     border-radius: 16px 0px 0px 16px;
 

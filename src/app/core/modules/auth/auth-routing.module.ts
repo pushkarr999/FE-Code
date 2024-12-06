@@ -9,6 +9,8 @@ import { VerifyComponent } from './verify/verify.component';
 import { ChooseOrgComponent } from './choose-org/choose-org.component';
 import { AuthGuard } from './auth-guard';
 import { OnboardingComponent } from './onboarding/onboarding.component';
+import { SignupComponent } from './signup/signup.component';
+import { RegisterComponent } from './register/register.component';
 
 const routes: Routes = [
   {
@@ -24,6 +26,15 @@ const routes: Routes = [
         path: 'signInWithLink',
         canActivate: [AuthGuard],
         component: SignInWithLinkComponent,
+      },
+      {
+        path: 'signUp',
+        component: SignupComponent,
+      },
+      {
+        path: 'register',
+        canActivate: [AuthGuard],
+        component: RegisterComponent,
       },
       {
         path: 'changePassword',

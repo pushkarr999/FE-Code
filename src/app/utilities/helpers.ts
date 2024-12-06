@@ -376,12 +376,15 @@ export const addDataToFvalue = (
   return fValue;
 };
 
-export const addAffectee = (commonService: CommonService, componentPolicy: any = null) => {
+export const addAffectee = (
+  commonService: CommonService,
+  componentPolicy: any = null
+) => {
   let policy: any = commonService.getGridsterPolicy();
   let genericPolicy: any = commonService.getGenericGridsterPolicy();
-  if(componentPolicy != null){
-    policy = componentPolicy
-    genericPolicy = null
+  if (componentPolicy != null) {
+    policy = componentPolicy;
+    genericPolicy = null;
   }
   // console.log('AFFEDT ', policy, genericPolicy);
   // Helper function to recursively traverse policy object
@@ -425,43 +428,45 @@ export const addAffectee = (commonService: CommonService, componentPolicy: any =
         field['1240'].affected.length != 0
       ) {
         console.log('$affectee ', field);
-        if(field['1240'] && field['1240'].affected && Array.isArray(field['1240'].affected)){
-
-        
-        for (let affect of field['1240'].affected) {
-          if (affect.dependentFields.length != 0) {
-            for (let dependentField of affect.dependentFields) {
-              console.log('matchFieldViews dependentFields ', dependentField);
-              if (!!policy) {
-                matchFieldViews(
-                  policy.header,
-                  dependentField,
-                  field,
-                  affect.action
-                );
-                matchFieldViews(
-                  policy.body,
-                  dependentField,
-                  field,
-                  affect.action
-                );
-              }
-              if (!!genericPolicy) {
-                matchFieldViews(
-                  genericPolicy.header,
-                  dependentField,
-                  field,
-                  affect.action
-                );
-                matchFieldViews(
-                  genericPolicy.body,
-                  dependentField,
-                  field,
-                  affect.action
-                );
+        if (
+          field['1240'] &&
+          field['1240'].affected &&
+          Array.isArray(field['1240'].affected)
+        ) {
+          for (let affect of field['1240'].affected) {
+            if (affect.dependentFields.length != 0) {
+              for (let dependentField of affect.dependentFields) {
+                console.log('matchFieldViews dependentFields ', dependentField);
+                if (!!policy) {
+                  matchFieldViews(
+                    policy.header,
+                    dependentField,
+                    field,
+                    affect.action
+                  );
+                  matchFieldViews(
+                    policy.body,
+                    dependentField,
+                    field,
+                    affect.action
+                  );
+                }
+                if (!!genericPolicy) {
+                  matchFieldViews(
+                    genericPolicy.header,
+                    dependentField,
+                    field,
+                    affect.action
+                  );
+                  matchFieldViews(
+                    genericPolicy.body,
+                    dependentField,
+                    field,
+                    affect.action
+                  );
+                }
               }
             }
-          }
           }
         }
       }
@@ -1885,7 +1890,8 @@ export function showAPIStatus(data: any, result: string, api?: string): any {
       api == 'login' ||
       api == 'forgotPassword' ||
       api == 'register' ||
-      api == 'mail'
+      api == 'mail' ||
+      api == 'sendMail'
     ) {
       msg.data.title = 'Error';
     } else {
@@ -2539,13 +2545,14 @@ export function fixLayoutWithScreenSize(
       if (rowConfig && !isNotPresent(newRowValue)) {
         if (
           rowConfig.useValOptions &&
-          element.valueOptions 
+          element.valueOptions
           // element.fType != 0
-          ) {
-            newRowValue = element.valueOptions.length; // Set rows based on valueOptions length
-          } else if(element.fType != 110) { //ignore table-card
-            newRowValue = rowConfig.rows; // Use the pre-defined rows from the config
-          }
+        ) {
+          newRowValue = element.valueOptions.length; // Set rows based on valueOptions length
+        } else if (element.fType != 110) {
+          //ignore table-card
+          newRowValue = rowConfig.rows; // Use the pre-defined rows from the config
+        }
       }
 
       // Update rows only if different, and add to changedElements
@@ -2586,7 +2593,7 @@ export function fixLayoutWithScreenSize(
     }
 
     //if it occupies two columns then push it in both
-    if(element.layout.cols == 2){
+    if (element.layout.cols == 2) {
       elementWithX1[elementKey] = element;
     }
   }
@@ -2602,11 +2609,11 @@ export function fixLayoutWithScreenSize(
     const valueB = elementWithX1[b].layout.y;
     return valueA - valueB;
   });
-    
+
   // Process each element in the layout for the given screen size
   for (const elementKey of objectKeys1) {
     const element = layoutData[elementKey][screenSize]; // Access the layout for the specific screen size
-    console.log("[FIXLAYOUT]These are the changed elements",element);
+    console.log('[FIXLAYOUT]These are the changed elements', element);
     //ignore dual column elements
     if (element && element.layout && element.layout.cols != 2) {
       console.log('This is the layoutData', layoutData[elementKey]);
@@ -2628,17 +2635,16 @@ export function fixLayoutWithScreenSize(
       }
 
       element.layout.y = currentY[element.layout.x];
-      console.log("[FIXLAYOUT]These are the changed elements",element.layout);
+      console.log('[FIXLAYOUT]These are the changed elements', element.layout);
       maxHeight[element.layout.x] = maxHeight[element.layout.x] + totalRows;
       currentY[element.layout.x] = currentY[element.layout.x] + totalRows;
-    }
-    else if(element.layout.cols == 2){
+    } else if (element.layout.cols == 2) {
       let childRows = element.layout.rows;
       let extraRowForMagicMode = isMagicEnabled ? 2 : 0;
 
       //no empty rows for table card are needed
-      if(element[screenSize]?.valRepresentation == 44){
-        extraRowForMagicMode = 0
+      if (element[screenSize]?.valRepresentation == 44) {
+        extraRowForMagicMode = 0;
       }
       const totalRows = Math.ceil(childRows * 2 + 1.5) + extraRowForMagicMode;
       maxHeight[1] = maxHeight[1] + totalRows;
@@ -2692,8 +2698,8 @@ export function fixLayoutWithScreenSize(
     }
   }
 
-  console.log("[FIXLAYOUT]These are the changed elements",changedElements);
-  
+  console.log('[FIXLAYOUT]These are the changed elements', changedElements);
+
   return { updatedLayout: layoutData, changedElements, maxHeight };
 }
 

@@ -2894,6 +2894,13 @@ export class FormBuilderComponent implements OnInit, OnChanges {
   onRefresh() {
     //console.log('Inside onrefresh');
     // this.commonService.changePage(0);
+    if (
+      this.magicModeEnabled ||
+      this.resourceId == 'addRecord' ||
+      this.resourceId == 'addResource'
+    ) {
+      return;
+    }
     const fieldKeys: any = {};
     Object.keys(this.gridsterPolicy).forEach((gridKey: string) => {
       console.log(

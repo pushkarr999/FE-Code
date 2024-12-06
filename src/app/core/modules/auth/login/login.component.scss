@@ -34,4 +34,21 @@
   .signInButton {
     // margin-bottom: 1.25rem;
   }
+  .signUpLink {
+    //styleName: body-bold;
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 15.6px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #326ee9;
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    white-space: nowrap;
+  }
 }

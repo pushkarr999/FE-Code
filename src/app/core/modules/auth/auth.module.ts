@@ -19,6 +19,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { AuthCardsComponent } from './components/auth-cards/auth-cards.component';
 import { ChooseOrgComponent } from './choose-org/choose-org.component';
 import { OnboardingComponent } from './onboarding/onboarding.component';
+import { SignupComponent } from './signup/signup.component';
+import { RegisterComponent } from './register/register.component';
 
 @NgModule({
   declarations: [
@@ -34,6 +36,8 @@ import { OnboardingComponent } from './onboarding/onboarding.component';
     AuthCardsComponent,
     ChooseOrgComponent,
     OnboardingComponent,
+    SignupComponent,
+    RegisterComponent,
   ],
   imports: [
     CommonModule,

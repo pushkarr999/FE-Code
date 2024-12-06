@@ -12,13 +12,10 @@ import { CommonService } from '../../commonServices/common.service';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(
-    private router: Router,
-    private commonService: CommonService,
-  ) {}
+  constructor(private router: Router, private commonService: CommonService) {}
   canActivate(
     route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot,
+    state: RouterStateSnapshot
   ):
     | boolean
     | UrlTree
@@ -39,7 +36,12 @@ export class AuthGuard implements CanActivate {
     }
     console.log('TOKEN IN auth guard: ', token, rememberMe, url);
 
-    const authUrls = ['/login', '/signInWithLink', '/forgotPassword'];
+    const authUrls = [
+      '/login',
+      '/signInWithLink',
+      '/forgotPassword',
+      '/signUp',
+    ];
 
     if (url == '/') {
       if (token == undefined) {
@@ -104,10 +106,22 @@ export class AuthGuard implements CanActivate {
           return false;
         }
       }
+    } else if (url.includes('/register')) {
+      console.log('$registration ', this.commonService.getAuthDetail());
+      if (this.commonService.getAuthDetail()) {
+        return true;
+      } else {
+        if (token == undefined) {
+          this.commonService.resetAuthDetail();
+          this.router.navigate(['/login']);
+        } else {
+          return false;
+        }
+      }
     } else if (url.includes('/chooseOrg')) {
       const orgs = this.commonService.getOrgList();
       console.log(
-        'Allowing access to verify page without token. in second else if',
+        'Allowing access to verify page without token. in second else if'
       );
       if (orgs != undefined && orgs.length > 0) {
         return true;
@@ -120,7 +134,7 @@ export class AuthGuard implements CanActivate {
     ) {
       const verifyData = this.commonService.getVerifyData();
       console.log(
-        'Allowing access to verify page without token. in second else if',
+        'Allowing access to verify page without token. in second else if'
       );
       if (verifyData != undefined) {
         return true;
@@ -133,7 +147,7 @@ export class AuthGuard implements CanActivate {
         'Allowing access to verify page without token. in else ...',
         url.indexOf('verify') === -1,
         url.indexOf('onboarding') === -1,
-        token,
+        token
       );
       const urlSplit = url.split('?')[0];
       if (
